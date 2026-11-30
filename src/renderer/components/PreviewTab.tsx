@@ -22,6 +22,7 @@ import { api } from "../api";
 import { useLang } from "../i18n";
 import { languageName } from "../lineLanguage";
 import { alternateLineLanguage } from "@shared/types";
+import { lineSheet, lineSheetIndex, type LineSheetTab } from "@shared/lineLearning";
 import { formatMs } from "../format";
 import { Badge, Button } from "./ui";
 
@@ -891,8 +892,10 @@ function SongSimulator({ detail, draft, timings }: { detail: ProjectDetail; draf
   const player = usePlayer(detail.summary.projectId, detail.media?.durationMs ?? 0);
   const [mode, setMode] = useState(0);
   const [dark, setDark] = useState(true);
+  const [sheetLineId, setSheetLineId] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const active = activeIndexAt(timings, player.ms);
+  const sheetLine = sheetLineId ? draft.lyrics.find((line) => line.id === sheetLineId) ?? null : null;
 
   /* Auto-scroll the active line to the middle of the list. */
   useEffect(() => {
@@ -941,7 +944,19 @@ function SongSimulator({ detail, draft, timings }: { detail: ProjectDetail; draf
                 >
                   ▶
                 </button>
-                <div className="ph-lyric-body">
+                <div
+                  className="ph-lyric-body"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSheetLineId(line.id)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setSheetLineId(line.id);
+                    }
+                  }}
+                  title={t("یادگیری این خط", "Learn this line")}
+                >
                   {foreign ? <span className="ph-lang-badge">{languageName(foreign, lang)}</span> : null}
                   <div className="ph-words">
                     {(line.tokens.length > 0 ? line.tokens : [{ surface: line.text, translationFa: "", translationEn: "" }]).map((token, tokenIndex) => (
@@ -987,12 +1002,152 @@ function SongSimulator({ detail, draft, timings }: { detail: ProjectDetail; draf
             ◐
           </button>
         </div>
+        {sheetLine ? (
+          <LineLearningSheet key={sheetLine.id} draft={draft} line={sheetLine} timings={timings} onPlay={player.playRange} onClose={() => setSheetLineId(null)} />
+        ) : null}
       </PhoneFrame>
       <div className="preview-caption tiny muted">
-        {t("سطر فعال با زمان‌بندی خروجی جلو می‌رود؛ «▶» هر سطر فقط همان بازه را پخش می‌کند.", "The active line follows the exported timing; each ▶ plays only that line's range.")}{" "}
+        {t(
+          "سطر فعال با زمان‌بندی خروجی جلو می‌رود؛ «▶» هر سطر فقط همان بازه را پخش می‌کند؛ با کلیک روی متن سطر، برگهٔ «یادگیری این خط» مثل اندروید باز می‌شود.",
+          "The active line follows the exported timing; each ▶ plays only that line's range; click a line's text to open the Android \"Learn this line\" sheet.",
+        )}{" "}
         <span dir="ltr">
           {formatMs(player.ms)} / {formatMs(player.durationMs)}
         </span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Android "Learn this line" bottom sheet (`LineLearningSheet.kt`): title, the
+ * line and its translation, then Grammar / Notes / Words pages. The content is
+ * selected by `@shared/lineLearning`, the same rules the phone uses.
+ */
+function LineLearningSheet({
+  draft,
+  line,
+  timings,
+  onPlay,
+  onClose,
+}: {
+  draft: DraftContent;
+  line: DraftContent["lyrics"][number];
+  timings: ResolvedTiming[];
+  onPlay: (startMs: number, endMs: number) => void;
+  onClose: () => void;
+}): React.ReactElement {
+  const { t } = useLang();
+  const sheet = useMemo(() => lineSheet(lineSheetIndex(draft), line), [draft, line]);
+  const [tab, setTab] = useState<LineSheetTab>(sheet.initialTab);
+  const hear = t("شنیدن در آهنگ", "Hear it in the song");
+  const linesOf = (lexemeId: string): string[] =>
+    draft.lyrics.filter((item) => item.tokens.some((token) => token.lexemeId === lexemeId)).map((item) => item.id);
+  const tabs: { id: LineSheetTab; label: string; count: number }[] = [
+    { id: "grammar", label: t("گرامر", "Grammar"), count: sheet.grammar.length },
+    { id: "notes", label: t("نکات", "Notes"), count: sheet.phrases.length },
+    { id: "words", label: t("لغات", "Words"), count: sheet.words.length },
+  ];
+  const count = tabs.find((item) => item.id === tab)?.count ?? 0;
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div className="ph-line-sheet-scrim" onClick={onClose}>
+      <div className="ph-line-sheet" role="dialog" aria-label={t("یادگیری این خط", "Learn this line")} onClick={(event) => event.stopPropagation()}>
+        <div className="ph-line-sheet-handle" />
+        <div className="ph-line-sheet-head">
+          <strong>{t("یادگیری این خط", "Learn this line")}</strong>
+          <button type="button" className="ph-line-sheet-x" onClick={onClose} aria-label={t("بستن", "Close")}>
+            ×
+          </button>
+        </div>
+        <div className="ph-line-sheet-text" dir="ltr">
+          {line.text}
+        </div>
+        <div className="ph-line-sheet-fa">{line.translationFa}</div>
+        <div className="ph-pills ph-line-sheet-pills">
+          {tabs.map((item) => (
+            <button key={item.id} type="button" className={`ph-pill${tab === item.id ? " is-on" : ""}`} onClick={() => setTab(item.id)}>
+              {item.label}
+              <span className="ph-pill-count">{item.count}</span>
+            </button>
+          ))}
+        </div>
+        <div className="ph-line-sheet-body">
+          {tab === "grammar"
+            ? sheet.grammar.map((item) => (
+                <article key={item.id} className="ph-card">
+                  <span className="ph-chip">{item.tagFa}</span>
+                  <strong>{item.titleFa}</strong>
+                  <p>{item.bodyFa}</p>
+                  {item.example?.text ? <Example text={item.example.text} fa={item.example.translationFa} /> : null}
+                  {(item.tables ?? []).map((table, index) => (
+                    <SongPhoneTable key={index} table={table} />
+                  ))}
+                  {item.takeawayFa ? <div className="ph-takeaway">💡 {item.takeawayFa}</div> : null}
+                  <HearButton range={unitRange(item.lineIds?.length ? item.lineIds : [line.id], timings)} label={hear} onPlay={onPlay} />
+                </article>
+              ))
+            : null}
+          {tab === "notes"
+            ? sheet.phrases.map(({ kind, phrase }) => (
+                <article key={`${kind}:${phrase.id}`} className="ph-card">
+                  <span className="ph-chip">{kind === "idioms" ? t("اصطلاح", "Idiom") : t("جمله", "Sentence")}</span>
+                  <div className="ph-card-head" dir="ltr">
+                    <strong>{phrase.text}</strong>
+                  </div>
+                  <div>{phrase.translationFa}</div>
+                  {phrase.contextFa ? <div className="ph-context">{phrase.contextFa}</div> : null}
+                  <HearButton range={unitRange([phrase.lineId ?? line.id], timings)} label={hear} onPlay={onPlay} />
+                </article>
+              ))
+            : null}
+          {tab === "words"
+            ? sheet.words.map((word, index) =>
+                word.card ? (
+                  <article key={word.card.lexemeId} className="ph-card">
+                    <div className="ph-card-head" dir="ltr">
+                      <strong>{word.card.lemma}</strong>
+                      {word.card.ipa ? <span className="ph-ipa">{word.card.ipa}</span> : null}
+                    </div>
+                    {word.card.faReading ? <div className="ph-reading">{word.card.faReading}</div> : null}
+                    <div>
+                      {word.card.translationFa}
+                      {word.card.partFa ? <span className="ph-line-sheet-part"> · {word.card.partFa}</span> : null}
+                    </div>
+                    <RelatedChips label={t("مترادف", "Synonyms")} kind="synonyms" items={word.card.synonyms} />
+                    <RelatedChips label={t("متضاد", "Antonyms")} kind="antonyms" items={word.card.antonyms} />
+                    {word.card.example?.text ? <Example text={word.card.example.text} fa={word.card.example.translationFa} /> : null}
+                    {(word.card.tables ?? []).map((table, tableIndex) => (
+                      <SongPhoneTable key={tableIndex} table={table} />
+                    ))}
+                    <HearButton range={unitRange(linesOf(word.card.lexemeId), timings)} label={hear} onPlay={onPlay} />
+                  </article>
+                ) : (
+                  <article key={`gloss:${index}`} className="ph-card is-gloss" title={t("این کلمه کارت لغت ندارد؛ اندروید فقط ترجمهٔ توکن را نشان می‌دهد.", "No vocabulary card — Android shows only the token gloss.")}>
+                    <div className="ph-card-head" dir="ltr">
+                      <strong>{word.lemma}</strong>
+                    </div>
+                    <div>{word.translationFa}</div>
+                  </article>
+                ),
+              )
+            : null}
+          {count === 0 ? (
+            <p className="ph-line-sheet-empty">
+              {sheet.foreign
+                ? t("این خط به زبان دیگری است و آموزش داده نمی‌شود.", "This line is in another language and is not taught.")
+                : t("برای این خط در این بخش محتوایی در دسترس نیست.", "Nothing is available for this line in this section.")}
+            </p>
+          ) : null}
+        </div>
       </div>
     </div>
   );

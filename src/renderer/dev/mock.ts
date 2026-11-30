@@ -296,6 +296,7 @@ function makeDemoContent(): DraftContent {
     grammar: [
       {
         id: "keep-object-adjective",
+        lineIds: ["line-2"],
         conceptId: "en:keep-object",
         tagFa: "ساختار جمله",
         tagEn: "Sentence pattern",
@@ -330,6 +331,7 @@ function makeDemoContent(): DraftContent {
       },
       {
         id: "present-continuous",
+        lineIds: ["line-4"],
         tagFa: "زمان",
         tagEn: "Tense",
         titleFa: "حال استمراری",

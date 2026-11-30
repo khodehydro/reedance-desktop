@@ -46,6 +46,15 @@
 - با انتخاب «کارت همین آهنگ»، مورد به کارت لغت دیگری از همین آهنگ وصل می‌شود و جاهای خالی از روی آن کارت پر می‌شوند. در اپ، با زدن روی آن مورد کارت همان لغت باز می‌شود.
 - **خطاها:** واژه‌ای که خود لغت است، مورد تکراری، واژه‌ای که هم مترادف و هم متضاد است، و پیوند به کارتی که وجود ندارد.
 - فهرست خالی در پکیج نمی‌رود. در شبیه‌ساز، کارت لغت چیپ‌های مترادف و متضاد و جدول‌های خود لغت (مثل صرف فعل) را نشان می‌دهد.
+
+**برگهٔ «یادگیری این خط» (از نسخهٔ 1.0.14):** مثل اندروید، که با زدن روی هر خط آهنگ گرامر، نکات و لغات همان خط را یکجا نشان می‌دهد.
+- **شبیه‌ساز:** روی متن هر خط کلیک کنید تا همان برگهٔ اندروید باز شود: سه زبانهٔ گرامر | نکات | لغات، با پخش «شنیدن در آهنگ». کلمه‌ای که کارت لغت ندارد با کادر خط‌چین نمایش داده می‌شود (در اپ فقط ترجمهٔ توکنش دیده می‌شود).
+- **آموزش ← بر اساس خط** (زبانهٔ پیش‌فرض): فهرست همهٔ خط‌ها با شمارندهٔ G/N/W (گرامر، نکات، لغات)، درصد پوشش آهنگ، و فیلتر «فقط خط‌های بدون گرامر و نکته».
+  - **گرامر:** کارت موجود را به خط (و همهٔ تکرارهایش) وصل یا جدا کنید، یا «نکتهٔ گرامری جدید برای این خط» بسازید. مثال کارت جدید از خود خط پر می‌شود.
+  - **نکات:** اصطلاح یا جملهٔ موجود را به خط منتقل کنید، یا اصطلاح/جملهٔ جدید بسازید.
+  - **لغات:** کلمهٔ بدون کارت را به یکی از کارت‌های موجود وصل کنید.
+  - همهٔ کارت‌ها همان‌جا قابل ویرایش‌اند.
+- قرارداد کامل: `docs/interop/LINE_LEARNING_SHEET_FA.md`.
 - ⚠️ پکیجی که مترادف یا متضاد دارد فقط در اندروید **0.1.2 به بعد** نصب می‌شود. آهنگ‌های بدون این بخش مثل قبل در همهٔ نسخه‌ها نصب می‌شوند.
 - قرارداد و راهنمای ایجنت‌ها: `docs/interop/SYNONYMS_ANTONYMS_FA.md`.
 
@@ -176,6 +185,14 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - An entry can link to another card of the same song.
 - Validation blocks the word itself, duplicates, a word in both lists and unknown links.
 - Empty lists are not exported.
+
+**"Learn this line" sheet (1.0.14).** Mirrors Android, where tapping a lyric line shows that line's grammar, notes and words together.
+- In the simulator, click a line's text to open the same bottom sheet: Grammar | Notes | Words.
+- *Learning → By line* (the default tab) lists every line with G/N/W counts and the song's coverage. For the selected line you can:
+  - link a grammar card to the line and all its repeats, or create a new one;
+  - move an idiom or sentence onto the line;
+  - link a card-less token to an existing word card.
+- Contract: `docs/interop/LINE_LEARNING_SHEET_FA.md`.
 - Packs that carry these fields need Android 0.1.2 or later.
 - Contract and agent guide: `docs/interop/SYNONYMS_ANTONYMS_FA.md`.
 

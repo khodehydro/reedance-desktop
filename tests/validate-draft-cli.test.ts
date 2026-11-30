@@ -71,3 +71,25 @@ test("validate:draft --baseline guards the ids a migration must keep", () => {
   const noOriginal = run(after, "--baseline", path.join(dir, "empty"));
   assert.match(noOriginal.out, /no original with songId "quiet-step"/);
 });
+
+test("validate:draft --strict checks the Android per-line learning sheet", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rd-sheet-"));
+  const draft = JSON.parse(fs.readFileSync(fixture, "utf8"));
+  // Line 3 repeats line 2; the grammar card is linked only to line 2.
+  draft.lyrics.push({ ...structuredClone(draft.lyrics[1]), id: "line-3" });
+  draft.grammar[0].lineIds = ["line-2"];
+  draft.idioms[0].lineId = undefined; // "one step at a time" is not a whole line
+  draft.sentences = [{ ...draft.sentences[0], lineId: undefined, text: "We keep going." }];
+  const file = path.join(dir, "sheet.rddraft.json");
+  fs.writeFileSync(file, JSON.stringify(draft));
+  const out = run(file).out;
+  assert.match(out, /lineSheets=67%/, "two of three lines show grammar or notes");
+  assert.match(out, /only 67% of song-language lines show a grammar card or note .* empty sheets: line-1/);
+  assert.match(out, /linked to a repeated line but not to its repeats line-3/);
+  assert.match(out, /idiom "one step at a time" has no lineId/);
+
+  draft.grammar[0].lineIds = undefined;
+  draft.grammar[0].example.text = "Hope keeps us alive.";
+  fs.writeFileSync(file, JSON.stringify(draft));
+  assert.match(run(file).out, /is not linked to any line — it never appears in Android's "Learn this line" sheet/);
+});

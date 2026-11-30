@@ -4,14 +4,15 @@ import { useLang } from "../i18n";
 import { PlaySegment, UnitLinker } from "./SegmentAudio";
 import { Badge, Button, Callout, Field, Mono, Section, Select, Tabs, TextArea, TextInput } from "./ui";
 import type { UpdateContent } from "./ProjectPage";
+import { LineLearningEditor } from "./LineLearningEditor";
 
 const TONES: Tone[] = ["blue", "mint", "amber", "coral", "rose", "apricot"];
 
-type LearningTabId = "vocabulary" | "grammar" | "phrases" | "tables";
+type LearningTabId = "lines" | "vocabulary" | "grammar" | "phrases" | "tables";
 
 export function LearningTab({ content, update }: { content: DraftContent; update: UpdateContent }): React.ReactElement {
   const { t } = useLang();
-  const [tab, setTab] = useState<LearningTabId>("vocabulary");
+  const [tab, setTab] = useState<LearningTabId>("lines");
 
   return (
     <div className="tab-body">
@@ -19,6 +20,7 @@ export function LearningTab({ content, update }: { content: DraftContent; update
         active={tab}
         onChange={setTab}
         tabs={[
+          { id: "lines", label: t("بر اساس خط", "By line"), badge: content.lyrics.length },
           { id: "vocabulary", label: t("واژگان", "Vocabulary"), badge: content.vocabulary.length },
           { id: "grammar", label: t("گرامر", "Grammar"), badge: content.grammar.length },
           { id: "phrases", label: t("اصطلاح و جمله", "Idioms & sentences"), badge: content.idioms.length + content.sentences.length },
@@ -26,6 +28,7 @@ export function LearningTab({ content, update }: { content: DraftContent; update
         ]}
       />
 
+      {tab === "lines" ? <LineLearningEditor content={content} update={update} /> : null}
       {tab === "vocabulary" ? <VocabularyEditor content={content} update={update} /> : null}
       {tab === "grammar" ? <GrammarEditor content={content} update={update} /> : null}
       {tab === "phrases" ? <PhraseEditor content={content} update={update} /> : null}
@@ -879,4 +882,4 @@ function PhraseCard({
   );
 }
 
-export { TableEditor };
+export { TableEditor, GrammarCard, PhraseCard };

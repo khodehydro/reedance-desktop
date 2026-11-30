@@ -280,6 +280,28 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(doc.querySelector(".ph-related-antonyms .ph-related-chip"), "word cards show antonyms in the simulator");
   assert.ok(doc.querySelector(".ph-learning .ph-card .ph-table"), "word tables (conjugation) render on the word card");
   assert.ok(Array.from(doc.querySelectorAll(".ph-evidence")).some((button) => /شنیدن در آهنگ/.test(button.textContent ?? "")), "cards linked to timed lines can play their part of the song");
+  // Tapping a lyric line opens Android's "Learn this line" sheet (Grammar / Notes / Words).
+  const originalPill = Array.from(doc.querySelectorAll(".ph-pill")).find((element) => (element.textContent ?? "").includes("متن اصلی")) as unknown as HTMLElement;
+  originalPill.click();
+  await wait(60);
+  const lineBodies = doc.querySelectorAll(".ph-lyric-body[role=button]");
+  assert.ok(lineBodies.length > 1, "lyric lines are tappable");
+  (lineBodies[1] as unknown as HTMLElement).click();
+  await wait(80);
+  const sheet = doc.querySelector(".ph-line-sheet");
+  assert.ok(sheet, "the line learning sheet opens");
+  assert.ok(/یادگیری این خط/.test(sheet?.textContent ?? ""), "the sheet has the Android title");
+  assert.equal(sheet?.querySelectorAll(".ph-pill").length, 3, "Grammar / Notes / Words tabs");
+  assert.ok((sheet?.querySelector(".ph-pill.is-on")?.textContent ?? "").includes("گرامر"), "opens on the first non-empty tab (grammar)");
+  assert.ok(sheet?.querySelector(".ph-line-sheet-body .ph-card"), "the grammar card of the line is shown");
+  const wordsPill = Array.from(sheet?.querySelectorAll(".ph-pill") ?? []).find((element) => (element.textContent ?? "").includes("لغات")) as unknown as HTMLElement;
+  wordsPill.click();
+  await wait(60);
+  assert.ok(doc.querySelectorAll(".ph-line-sheet-body .ph-card").length >= 2, "the words of the line are listed");
+  assert.ok(doc.querySelector(".ph-line-sheet-body .ph-card.is-gloss"), "a token without a card shows only its gloss");
+  (doc.querySelector(".ph-line-sheet-x") as unknown as HTMLElement).click();
+  await wait(60);
+  assert.ok(!doc.querySelector(".ph-line-sheet"), "the sheet closes");
 
   // The story tab must mount its story-audio timeline once a story audio is
   // added: same waveform/transport/capture-line toolkit as the lyric timeline.
@@ -313,6 +335,21 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   // Every song card can play its part of the song; line links use the line picker.
   const learningTab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("آموزش")) as unknown as HTMLElement;
   learningTab.click();
+  await wait(120);
+  // "By line" (default): the Android line sheet per line, with link controls.
+  assert.ok(doc.querySelectorAll(".line-learn-item").length > 1, "the by-line view lists the lyric lines");
+  assert.ok(/G1/.test(doc.querySelectorAll(".line-learn-item")[1]?.textContent ?? ""), "line 2 shows its grammar count");
+  (doc.querySelectorAll(".line-learn-item")[1] as unknown as HTMLElement).click();
+  await wait(80);
+  assert.ok(/keep|نگه/.test(doc.querySelector(".line-learn-detail")?.textContent ?? ""), "the selected line's sheet is shown");
+  assert.ok(doc.querySelector(".line-learn-token.is-gloss select"), "a token without a card can be linked to a card");
+  const newGrammar = Array.from(doc.querySelectorAll(".line-learn-detail button")).find((button) => /نکتهٔ گرامری جدید/.test(button.textContent ?? "")) as unknown as HTMLElement;
+  newGrammar.click();
+  await wait(100);
+  assert.ok(/G2/.test(doc.querySelectorAll(".line-learn-item")[1]?.textContent ?? ""), "a new grammar card is linked to the line");
+  assert.ok(doc.querySelector(".line-learn-detail .card"), "the new card opens for editing");
+  const vocabularyTab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("واژگان")) as unknown as HTMLElement;
+  vocabularyTab.click();
   await wait(120);
   assert.ok(doc.querySelectorAll(".card .seg-play").length > 0, "vocabulary cards have a ▶ button");
   // Synonyms / antonyms editor on every word card.

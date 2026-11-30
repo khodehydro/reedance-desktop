@@ -15,7 +15,11 @@
  * lyrics, a story of at least 25 lines plus its .story.txt twin, vocabulary
  * examples that are not copied from the song, pronunciation and part of
  * speech on every word, conjugation tables on verbs, noun gender/plural for
- * Spanish, lexeme coverage... These are warnings unless --strict is given.
+ * Spanish, lexeme coverage, and the Android per-line learning sheet
+ * (docs/interop/LINE_LEARNING_SHEET_FA.md): every grammar card reachable from
+ * its lines (including repeats), every idiom on its line, and at least 80% of
+ * the song-language lines with a grammar card or note. These are warnings
+ * unless --strict is given.
  *
  * Layer 3 (`--baseline`, for migrations of existing drafts; see
  * docs/prompts/DRAFT_MIGRATION_PROMPT_FA.md) compares every draft with its
@@ -32,6 +36,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { findForbiddenKeys, normalizeKey, parseStrictJson, validateContentSemantics, validateDraftStructure } from "../src/main/validation";
 import type { DraftContent, Issue } from "../src/shared/types";
+import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
 
 process.env.REEDANCE_CONTRACTS_DIR ??= path.join(__dirname, "..", "contracts");
 
@@ -40,6 +45,9 @@ const MIN_STORY_LINES = 25;
 const MIN_QUESTIONS = 12;
 const MIN_LEXEME_COVERAGE = 0.85;
 const MIN_RELATED_COVERAGE = 0.7;
+/** Share of song-language lines whose Android "Learn this line" sheet has at least one grammar card or note. */
+const MIN_LINE_SHEET_COVERAGE = 0.8;
+const MAX_GRAMMAR_LINE_IDS = 50;
 
 /** Structural labels that must never be part of the lyric text (en/es/ko/tr). */
 const LABEL_WORDS =
@@ -243,6 +251,53 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     );
   }
 
+  // Android "Learn this line" sheet (src/shared/lineLearning.ts mirrors LineLearning.kt).
+  const sheetStats = lineSheetStats(draft);
+  const mainSheets = sheetStats.filter((stat) => !stat.foreign);
+  const emptySheets = mainSheets.filter((stat) => stat.grammar + stat.notes === 0);
+  const sheetCoverage = mainSheets.length ? (mainSheets.length - emptySheets.length) / mainSheets.length : 1;
+  if (sheetCoverage < MIN_LINE_SHEET_COVERAGE) {
+    q(
+      "lyrics",
+      `only ${(sheetCoverage * 100).toFixed(0)}% of song-language lines show a grammar card or note when tapped on Android (minimum ${MIN_LINE_SHEET_COVERAGE * 100}%); empty sheets: ${emptySheets
+        .slice(0, 20)
+        .map((stat) => stat.lineId)
+        .join(", ")} — link grammar[].lineIds / idioms[].lineId to these lines`,
+    );
+  }
+  const mainLines = draft.lyrics.filter((line) => !isForeign(line));
+  const keyOf = new Map(mainLines.map((line) => [line.id, lineKey(line.text, draft.locale)]));
+  const repeatsOf = new Map<string, string[]>();
+  for (const line of mainLines) {
+    const key = keyOf.get(line.id) as string;
+    if (!key) continue;
+    repeatsOf.set(key, [...(repeatsOf.get(key) ?? []), line.id]);
+  }
+  draft.grammar.forEach((item, index) => {
+    const linked = item.lineIds ?? [];
+    const example = lineKey(item.example?.text ?? "", draft.locale);
+    const viaExample = !!example && mainLines.some((line) => keyOf.get(line.id) === example);
+    if (!linked.length && !viaExample) {
+      q(`grammar[${index}].lineIds`, `"${item.titleEn || item.id}" is not linked to any line — it never appears in Android's "Learn this line" sheet; list every line where it occurs`);
+      return;
+    }
+    if (linked.length >= MAX_GRAMMAR_LINE_IDS) return; // full: cannot add the repeats
+    const missingRepeats = new Set<string>();
+    for (const id of linked) {
+      for (const other of repeatsOf.get(keyOf.get(id) ?? "") ?? []) if (!linked.includes(other)) missingRepeats.add(other);
+    }
+    if (missingRepeats.size) {
+      q(`grammar[${index}].lineIds`, `"${item.titleEn || item.id}" is linked to a repeated line but not to its repeats ${[...missingRepeats].slice(0, 10).join(", ")} — the same lyric must show the same grammar on every repeat`);
+    }
+  });
+  draft.idioms.forEach((phrase, index) => {
+    if (phrase.lineId) return;
+    const key = lineKey(phrase.text, draft.locale);
+    if (!mainLines.some((line) => keyOf.get(line.id) === key)) {
+      q(`idioms[${index}].lineId`, `idiom "${phrase.text}" has no lineId — it never appears in Android's "Learn this line" sheet; set the line where it is sung`);
+    }
+  });
+
   // Android rejects any lesson that carries idAliases ("ID alias migration requires an app update").
   if (draft.idAliases?.length) {
     q("idAliases", "Android rejects packs with idAliases — never rename ids; remove idAliases and keep the original ids");
@@ -292,6 +347,7 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
       storyLines: storyLines.length,
       lexemeCoverage: `${(coverage * 100).toFixed(0)}%`,
       relatedWords: relatedTotal,
+      lineSheets: `${(sheetCoverage * 100).toFixed(0)}%`,
     },
   };
 }
