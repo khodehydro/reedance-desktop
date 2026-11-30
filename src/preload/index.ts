@@ -60,6 +60,10 @@ const api: StudioApi = {
     setReviewed: (projectId, lineIds, reviewed) => ipcRenderer.invoke(CH.marksSetReviewed, projectId, lineIds, reviewed),
     distribute: (projectId) => ipcRenderer.invoke(CH.marksDistribute, projectId),
   },
+  storyMarks: {
+    save: (projectId, marks) => ipcRenderer.invoke(CH.storyMarksSave, projectId, marks),
+    distribute: (projectId) => ipcRenderer.invoke(CH.storyMarksDistribute, projectId),
+  },
   review: {
     approve: (projectId, input) => ipcRenderer.invoke(CH.reviewApprove, projectId, input),
     revoke: (projectId) => ipcRenderer.invoke(CH.reviewRevoke, projectId),

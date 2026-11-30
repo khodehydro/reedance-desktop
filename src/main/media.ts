@@ -334,6 +334,15 @@ export function importAudio(projectId: string, sourcePath: string, previous: Med
     coverMimeType: previous?.coverMimeType,
     coverExtension: previous?.coverExtension,
     coverBytes: previous?.coverBytes,
+    // The story narration is independent of the song audio: replacing the
+    // song must not drop it (nor its line-by-line story sync).
+    storyAudioPath: previous?.storyAudioPath,
+    storyAudioFileName: previous?.storyAudioFileName,
+    storyAudioSha256: previous?.storyAudioSha256,
+    storyAudioMimeType: previous?.storyAudioMimeType,
+    storyAudioExtension: previous?.storyAudioExtension,
+    storyAudioDurationMs: previous?.storyAudioDurationMs,
+    storyAudioBytes: previous?.storyAudioBytes,
   };
 
   return {

@@ -331,7 +331,7 @@ export function ProjectPage({
       ) : tab === "lyrics" ? (
         <LyricsTab content={content as DraftContent} update={update} />
       ) : tab === "story" ? (
-        <StoryTab projectId={projectId} content={content as DraftContent} update={update} media={detail.media} onChanged={reload} />
+        <StoryTab projectId={projectId} content={content as DraftContent} update={update} media={detail.media} detail={detail} onChanged={reload} />
       ) : tab === "learning" ? (
         <LearningTab content={content as DraftContent} update={update} />
       ) : tab === "quiz" ? (

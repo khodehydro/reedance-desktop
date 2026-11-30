@@ -318,6 +318,11 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
 
   // Story: present, long enough, mirrored in <stem>.story.txt.
   const storyLines = draft.story?.pages.flatMap((page) => page.lines) ?? [];
+  const storyIds = new Set<string>();
+  for (const line of storyLines) {
+    if (storyIds.has(line.id)) q("story", `story line id "${line.id}" is used twice — Studio syncs the narration line by line by id, so every story line id must be unique`);
+    storyIds.add(line.id);
+  }
   if (!draft.story) q("story", "story is missing");
   else if (storyLines.length < MIN_STORY_LINES) q("story", `story has ${storyLines.length} lines (minimum ${MIN_STORY_LINES})`);
   const stem = path.basename(file).replace(/\.rddraft\.json$/i, "").replace(/\.json$/i, "");

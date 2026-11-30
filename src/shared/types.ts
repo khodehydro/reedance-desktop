@@ -119,6 +119,9 @@ export interface LessonStoryLine {
   meaningFa: string;
   meaningEn: string;
   words: LessonStoryGloss[];
+  /** Narration timing (only when `media.storyAudio` ships; then on every line). */
+  startMs?: number;
+  endMs?: number;
 }
 
 export interface LessonStoryPage {
@@ -641,6 +644,18 @@ export interface LyricMark {
   reviewedLineSha?: string | null;
 }
 
+/**
+ * Story narration timing (1.0.15): one row per published story line, keyed by
+ * the draft line id. Stored apart from the lyric marks and valid only for the
+ * story audio it was made against (`audioSha`).
+ */
+export interface StoryMark {
+  lineId: string;
+  startMs: number | null;
+  endMs: number | null;
+  audioSha: string | null;
+}
+
 export interface Issue {
   path: string;
   message: string;
@@ -737,6 +752,8 @@ export interface ProjectDetail {
   /** The stored draft: a song lesson or a ReeTalk dialogue (see `summary.kind`). */
   content: ProjectContent;
   marks: LyricMark[];
+  /** Story narration timing (song projects with a story audio; empty otherwise). */
+  storyMarks: StoryMark[];
   media: MediaInfo | null;
   rights: RightsChecklist;
   rawSha256: string;
@@ -968,6 +985,11 @@ export interface StudioApi {
     save(projectId: string, marks: { lineId: string; startMs: number | null; endMs: number | null }[]): Promise<ProjectDetail>;
     distribute(projectId: string): Promise<ProjectDetail>;
     setReviewed(projectId: string, lineIds: string[], reviewed: boolean): Promise<ProjectDetail>;
+  };
+  /** Story narration sync: same shape as `marks`, timed against `media.storyAudio`. */
+  storyMarks: {
+    save(projectId: string, marks: { lineId: string; startMs: number | null; endMs: number | null }[]): Promise<ProjectDetail>;
+    distribute(projectId: string): Promise<ProjectDetail>;
   };
   review: {
     approve(projectId: string, input: { approver: string; note: string }): Promise<ProjectDetail>;

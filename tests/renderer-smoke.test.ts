@@ -319,8 +319,40 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await new Promise((resolve) => setTimeout(resolve, 250));
   const storyText = window.document.body.textContent ?? "";
   assert.ok(/story\.mp3/.test(storyText), "the added story audio is shown");
-  assert.ok(window.document.querySelector(".timeline-ltr .playhead"), "the story audio timeline mounts the playhead (capture position)");
-  assert.ok(window.document.querySelector(".timeline-ltr .wave-canvas"), "the story audio timeline mounts the waveform");
+  // 1.0.15: the story is synced line by line in the "Sync with audio" view —
+  // the same CapCut-style editor as the lyric timeline, fed with story lines.
+  const syncView = Array.from(doc.querySelectorAll(".story-view-switch .bin-filter")).find((element) =>
+    (element.textContent ?? "").includes("سینک با صوت"),
+  ) as unknown as HTMLElement;
+  assert.ok(syncView, "the story tab offers the sync view once a story audio exists");
+  assert.match(syncView.textContent ?? "", /0\/\d+/, "the sync view shows the timed/total count");
+  syncView.click();
+  await wait(200);
+  assert.ok(window.document.querySelector(".story-timeline .timeline-ltr .playhead"), "the story audio timeline mounts the playhead (capture position)");
+  assert.ok(window.document.querySelector(".story-timeline .timeline-ltr .wave-canvas"), "the story audio timeline mounts the waveform");
+  const storyRows = doc.querySelectorAll(".story-timeline .line-row");
+  assert.ok(storyRows.length >= 2, "the story lines are the drag source of the story timeline");
+  assert.match(storyRows[0]?.textContent ?? "", /ص1/, "each story line carries its page badge");
+  assert.match(doc.body.textContent ?? "", /سینک ناقص/, "an unsynced story is flagged as blocking the export");
+  const distributeStory = Array.from(doc.querySelectorAll(".story-timeline button")).find((button) =>
+    /توزیع یکنواخت/.test(button.textContent ?? ""),
+  ) as unknown as HTMLElement;
+  assert.ok(distributeStory, "the story timeline can spread the lines over the narration");
+  distributeStory.click();
+  await wait(250);
+  assert.match(doc.body.textContent ?? "", /داستان کامل سینک شده/, "after distributing, the story counts as synced");
+  assert.equal(doc.querySelectorAll(".story-timeline .line-row.is-placed").length, storyRows.length, "every story line is on the timeline");
+
+  // The simulator's story reader highlights the line under the narration playhead.
+  (Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("شبیه‌ساز اندروید")) as unknown as HTMLElement).click();
+  await wait(200);
+  const storyPill = Array.from(doc.querySelectorAll(".ph-pill")).find((element) => (element.textContent ?? "").includes("داستان")) as unknown as HTMLElement;
+  assert.ok(storyPill, "the song simulator has a Story page");
+  storyPill.click();
+  await wait(120);
+  assert.ok(doc.querySelector(".ph-story .ph-story-title"), "the story reader renders its title");
+  assert.ok(doc.querySelector(".ph-story-line.is-active"), "the line at the narration playhead is highlighted");
+  assert.ok(doc.querySelector(".ph-story-line[role=button]"), "timed story lines can be tapped to seek");
 
   // Every remaining project tab must mount too: the content editors, the quiz
   // editor and the review/export panel all read from the same bridge.

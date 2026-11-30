@@ -246,6 +246,22 @@ export function validateContentSemantics(content: DraftContent): Issue[] {
 
   if (content.story) {
     const draftPages = content.story.pages as { id?: string; lines: { id?: string; text: string; tokens?: { surface: string }[]; words?: { text: string }[] }[] }[];
+    // Narration sync (1.0.15) keys story timing by line id: an id reused on
+    // another page cannot be timed apart (the story-timed gate then blocks).
+    const storySeen = new Map<string, number>();
+    draftPages.forEach((page, pageIndex) =>
+      (Array.isArray(page.lines) ? page.lines : []).forEach((line) => {
+        if (typeof line.id !== "string") return;
+        const first = storySeen.get(line.id);
+        if (first !== undefined && first !== pageIndex) {
+          issues.push({
+            path: `story.pages[${pageIndex}]`,
+            message: `story line id "${line.id}" is also used on page ${first + 1}; story line ids must be unique across the story for narration sync`,
+            severity: "warning",
+          });
+        } else if (first === undefined) storySeen.set(line.id, pageIndex);
+      }),
+    );
     draftPages.forEach((page, pageIndex) => {
       if (page.id !== undefined && !ID_RE.test(page.id)) {
         issues.push({ path: `story.pages[${pageIndex}].id`, message: `page id "${page.id}" is not a valid slug`, severity: "error" });
@@ -642,6 +658,65 @@ export function validateLessonSemantics(lesson: Lesson, mediaDurationMs: number,
       issues.push({ path: "media.storyAudio.path", message: "story audio path must be story.mp3, story.m4a or story.wav", severity: "error" });
     }
   }
+  issues.push(...validateStoryTiming(lesson));
+  return issues;
+}
+
+/**
+ * Story narration timing (1.0.15): all-or-nothing. With `media.storyAudio`
+ * every story line carries `startMs`/`endMs`; without it no line does. Starts
+ * strictly increase in reading order, ends follow their start, never pass the
+ * next line's start and stay inside the narration.
+ */
+export function validateStoryTiming(lesson: Lesson): Issue[] {
+  const issues: Issue[] = [];
+  const pages = lesson.story?.pages ?? [];
+  const lines: { path: string; startMs?: number; endMs?: number }[] = [];
+  pages.forEach((page, pageIndex) => {
+    if (typeof page === "string") {
+      if (lesson.media.storyAudio) {
+        issues.push({ path: `story.pages[${pageIndex}]`, message: "a story with story audio must use line pages so every line can be timed", severity: "error" });
+      }
+      return;
+    }
+    (page.lines ?? []).forEach((line, lineIndex) => {
+      lines.push({ path: `story.pages[${pageIndex}].lines[${lineIndex}]`, startMs: line.startMs, endMs: line.endMs });
+    });
+  });
+  const audio = lesson.media.storyAudio;
+  if (!audio) {
+    const timed = lines.find((line) => line.startMs !== undefined || line.endMs !== undefined);
+    if (timed) issues.push({ path: `${timed.path}.startMs`, message: "story line timing needs media.storyAudio", severity: "error" });
+    return issues;
+  }
+  let previousStart = -1;
+  lines.forEach((line, index) => {
+    if (line.startMs === undefined || line.endMs === undefined) {
+      issues.push({ path: line.path, message: "with media.storyAudio every story line needs startMs and endMs", severity: "error" });
+      return;
+    }
+    if (!Number.isInteger(line.startMs) || !Number.isInteger(line.endMs)) {
+      issues.push({ path: line.path, message: "story timing must be integer milliseconds", severity: "error" });
+      return;
+    }
+    if (line.startMs <= previousStart) {
+      issues.push({ path: `${line.path}.startMs`, message: "story line starts must strictly increase in reading order", severity: "error" });
+    }
+    previousStart = line.startMs;
+    if (line.startMs >= audio.durationMs) {
+      issues.push({ path: `${line.path}.startMs`, message: `startMs ${line.startMs} is outside the ${audio.durationMs} ms story audio`, severity: "error" });
+    }
+    if (line.endMs <= line.startMs) {
+      issues.push({ path: `${line.path}.endMs`, message: "endMs must be after startMs", severity: "error" });
+    }
+    if (line.endMs > audio.durationMs) {
+      issues.push({ path: `${line.path}.endMs`, message: `endMs ${line.endMs} is past the ${audio.durationMs} ms story audio`, severity: "error" });
+    }
+    const next = lines[index + 1];
+    if (next?.startMs !== undefined && line.endMs > next.startMs) {
+      issues.push({ path: `${line.path}.endMs`, message: "endMs overlaps the next story line", severity: "error" });
+    }
+  });
   return issues;
 }
 

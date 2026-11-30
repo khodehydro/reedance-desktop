@@ -5,6 +5,7 @@ import type {
   KeyRecord,
   LibraryData,
   LyricMark,
+  StoryMark,
   MediaInfo,
   PreflightGate,
   PreflightReport,
@@ -16,6 +17,7 @@ import type {
   StatsReport,
   StudioApi,
 } from "@shared/types";
+import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import reetalkDemo from "../../../tests/fixtures/reetalk-en-t01-s01.json";
 
 /**
@@ -553,6 +555,8 @@ export function createMockBridge(): StudioApi {
     reviewedAudioSha: index < 2 ? media.audioSha256 : null,
     reviewedLineSha: index < 2 ? "reviewed" : null,
   }));
+  let storyMarks: StoryMark[] = [];
+  const storyIds = (): string[] => storyTimingLines(content).map((line) => line.id);
   let approvedAt: string | null = null;
   let approvedBy: string | null = null;
   let exportsList: ExportSummary[] = [];
@@ -579,13 +583,19 @@ export function createMockBridge(): StudioApi {
       { key: "duration", labelFa: "مدت صوت измер شده", labelEn: "Duration measured", ok: true, detail: `${media.durationMs} ms` },
       { key: "timed", labelFa: "همهٔ سطرها زمان دارند", labelEn: "All lines timed", ok: timed.length === content.lyrics.length, detail: `${timed.length}/${content.lyrics.length}` },
       { key: "timing", labelFa: "زمان‌ها صعودی‌اند", labelEn: "Timings ascending", ok: ascending, detail: ascending ? "ok" : "out of order" },
+      (() => {
+        const check = checkStorySync(content, storyMarks, media.storyAudioDurationMs ?? 0);
+        return media.storyAudioPath
+          ? { key: "story-timed", labelFa: "سطرهای داستان سینک شده‌اند", labelEn: "Story synced", ok: check.ok, detail: `${check.timed}/${check.total}` }
+          : { key: "story-timed", labelFa: "سطرهای داستان سینک شده‌اند", labelEn: "Story synced", ok: true, detail: "no story audio" };
+      })(),
       { key: "content", labelFa: "محتوا بدون خطاست", labelEn: "Content valid", ok: true, detail: "0" },
     ];
   };
 
   const preflight = (): PreflightReport => ({
     projectId: "prj-preview",
-    canExport: gates().filter((gate) => ["audio", "duration", "timed", "timing", "content"].includes(gate.key)).every((gate) => gate.ok),
+    canExport: gates().filter((gate) => ["audio", "duration", "timed", "timing", "story-timed", "content"].includes(gate.key)).every((gate) => gate.ok),
     gates: gates(),
     issues: [],
     nextVersionCode: exportsList.length + 1,
@@ -629,6 +639,7 @@ export function createMockBridge(): StudioApi {
     summary: summary(),
     content: demoReetalk ? (JSON.parse(JSON.stringify(dialogue)) as ReetalkDraft) : (JSON.parse(JSON.stringify(content)) as DraftContent),
     marks: marks.map((mark) => ({ ...mark })),
+    storyMarks: media.storyAudioPath ? storyMarks.map((mark) => ({ ...mark })) : [],
     media,
     rights,
     rawSha256: "preview",
@@ -760,10 +771,12 @@ export function createMockBridge(): StudioApi {
       selectCover: async () => ({ media, warnings: [], durationSource: "container" }),
       removeCover: async () => ({ media, warnings: [], durationSource: "container" }),
       selectStoryAudio: async () => {
+        storyMarks = [];
         media = { ...media, storyAudioFileName: "story.mp3", storyAudioDurationMs: 42_000, storyAudioBytes: 1_048_576, storyAudioMimeType: "audio/mpeg", storyAudioSha256: media.audioSha256, storyAudioExtension: "mp3", storyAudioPath: media.audioPath };
         return { media, warnings: [], durationSource: "container" as const };
       },
       removeStoryAudio: async () => {
+        storyMarks = [];
         media = { ...media, storyAudioFileName: undefined, storyAudioDurationMs: undefined, storyAudioBytes: undefined, storyAudioMimeType: undefined, storyAudioSha256: undefined, storyAudioExtension: undefined, storyAudioPath: undefined };
         return { media, warnings: [], durationSource: "container" as const };
       },
@@ -805,6 +818,25 @@ export function createMockBridge(): StudioApi {
           if (!mark || !line) continue;
           mark.reviewedAudioSha = reviewed ? media.audioSha256 : null;
           mark.reviewedLineSha = reviewed ? lineHash(line) : null;
+        }
+        return detail();
+      },
+    },
+    storyMarks: {
+      distribute: async () => {
+        const ids = storyIds();
+        const duration = media.storyAudioDurationMs ?? 0;
+        const step = duration / Math.max(1, ids.length);
+        storyMarks = ids.map((lineId, index) => ({ lineId, startMs: Math.min(duration - 1, Math.round(step * index)), endMs: null, audioSha: media.storyAudioSha256 ?? null }));
+        return detail();
+      },
+      save: async (_projectId, patch) => {
+        for (const item of patch) {
+          const existing = storyMarks.find((mark) => mark.lineId === item.lineId);
+          if (existing) {
+            existing.startMs = item.startMs;
+            existing.endMs = item.startMs === null ? null : item.endMs;
+          } else storyMarks.push({ lineId: item.lineId, startMs: item.startMs, endMs: item.endMs, audioSha: media.storyAudioSha256 ?? null });
         }
         return detail();
       },

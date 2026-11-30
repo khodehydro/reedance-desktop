@@ -43,6 +43,13 @@ lexemes, no card or question may link to it; enforced by validation).
 ▶ that plays its linked lines or turns from the earliest start to the latest
 end; ReeTalk cards gain optional `evidenceTurnIds`. Contract for Android:
 [`docs/interop/CARD_AUDIO_AND_LINE_LANGUAGE.md`](docs/interop/CARD_AUDIO_AND_LINE_LANGUAGE.md).
+**Story narration sync (1.0.15)** — once a story audio is added, every story
+line is synced line by line on the same CapCut-style timeline (Story ›
+*Sync with audio*); the export is gated until the whole story is timed, each
+story line ships `startMs`/`endMs`, and the simulator's story reader highlights
+the line being read and turns the page by itself. Contract for Android:
+[`docs/interop/STORY_AUDIO_SYNC_FA.md`](docs/interop/STORY_AUDIO_SYNC_FA.md),
+agent prompt: [`docs/prompts/ANDROID_STORY_SYNC_PROMPT_FA.md`](docs/prompts/ANDROID_STORY_SYNC_PROMPT_FA.md).
 
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses

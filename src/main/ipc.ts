@@ -36,6 +36,8 @@ import {
   saveRights,
   saveMedia,
   setReviewed,
+  saveStoryMarks,
+  distributeStoryMarks,
 } from "./projects";
 import { getSettings, updateSettings } from "./settings";
 import { computeStats, statsJson, statsToCsv } from "./stats";
@@ -409,6 +411,27 @@ export function registerIpc(): void {
 
   ipcMain.handle(CH.marksDistribute, (_event, projectId: unknown) => {
     const detail = distributeMarks(id(projectId, "projectId"));
+    notifyChanged();
+    return detail;
+  });
+
+  ipcMain.handle(CH.storyMarksSave, (_event, projectId: unknown, marks: unknown) => {
+    const project = id(projectId, "projectId");
+    if (!Array.isArray(marks)) throw new Error("marks must be an array");
+    if (marks.length > 1500) throw new Error("too many marks in one call");
+    const patch = marks.map((raw) => {
+      const value = obj(raw, "mark");
+      const startMs = value.startMs === null ? null : num(value.startMs, "startMs", 0);
+      const endMs = value.endMs === null || value.endMs === undefined ? null : num(value.endMs, "endMs", 0);
+      return { lineId: id(value.lineId, "lineId"), startMs, endMs };
+    });
+    saveStoryMarks(project, patch);
+    notifyChanged();
+    return getProjectDetail(project);
+  });
+
+  ipcMain.handle(CH.storyMarksDistribute, (_event, projectId: unknown) => {
+    const detail = distributeStoryMarks(id(projectId, "projectId"));
     notifyChanged();
     return detail;
   });

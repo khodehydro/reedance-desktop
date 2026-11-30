@@ -187,6 +187,18 @@ const MIGRATIONS: string[] = [
   ALTER TABLE project_media ADD COLUMN story_audio_duration_ms INTEGER;
   ALTER TABLE project_media ADD COLUMN story_audio_bytes INTEGER;
   `,
+
+  /* v4 — story narration sync (1.0.15): one timing per story line, valid for one story audio. */
+  `
+  CREATE TABLE story_marks(
+    project_id TEXT NOT NULL REFERENCES projects(project_id) ON DELETE CASCADE,
+    line_id TEXT NOT NULL,
+    start_ms INTEGER,
+    end_ms INTEGER,
+    audio_sha TEXT,
+    PRIMARY KEY(project_id, line_id)
+  );
+  `,
 ];
 
 export async function openDatabase(): Promise<void> {

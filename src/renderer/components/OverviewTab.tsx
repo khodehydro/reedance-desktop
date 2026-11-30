@@ -88,7 +88,7 @@ export function OverviewTab({
   // Only the technical gates are shown: review flags, the rights checklist and
   // the approval are no longer part of the workflow.
   const gates = detail.preflight.gates.filter((gate) =>
-    ["audio", "duration", "timed", "timing", "content"].includes(gate.key),
+    ["audio", "duration", "timed", "timing", "story-timed", "content"].includes(gate.key),
   );
 
   return (

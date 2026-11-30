@@ -21,8 +21,10 @@ import {
   type ReetalkDraft,
   type ReplaceDraftOutcome,
   type RightsChecklist,
+  type StoryMark,
   type TargetLanguage,
 } from "../shared/types";
+import { checkStorySync, storyTimingLines } from "../shared/storyTiming";
 import { all, audit, flushNow, get, run, scalar, transaction } from "./db";
 import { projectDir, rawDraftPath, revisionsDir, writeFileAtomic } from "./paths";
 import { hashJson, nowIso, sha256Hex } from "./util";
@@ -133,12 +135,17 @@ export function contentHash(content: ProjectContent): string {
   return hashJson(content);
 }
 
-export function timelineHash(marks: LyricMark[]): string {
-  return hashJson(
-    [...marks]
-      .sort((a, b) => a.lineId.localeCompare(b.lineId))
-      .map((mark) => ({ lineId: mark.lineId, startMs: mark.startMs, endMs: mark.endMs })),
-  );
+export function timelineHash(marks: LyricMark[], storyMarks: readonly StoryMark[] = []): string {
+  const lyrics = [...marks]
+    .sort((a, b) => a.lineId.localeCompare(b.lineId))
+    .map((mark) => ({ lineId: mark.lineId, startMs: mark.startMs, endMs: mark.endMs }));
+  // Without story timing the hash is exactly the pre-1.0.15 one, so existing
+  // approvals stay valid; any story timing change invalidates the approval.
+  const story = storyMarks
+    .filter((mark) => mark.startMs !== null || mark.endMs !== null)
+    .sort((a, b) => a.lineId.localeCompare(b.lineId))
+    .map((mark) => ({ lineId: mark.lineId, startMs: mark.startMs, endMs: mark.endMs }));
+  return story.length === 0 ? hashJson(lyrics) : hashJson({ lyrics, story });
 }
 
 export function loadProject(projectId: string): ProjectRow {
@@ -205,6 +212,23 @@ export function readMarks(projectId: string): LyricMark[] {
   }));
 }
 
+/**
+ * Story narration marks valid for the project's *current* story audio. Marks
+ * made against another narration are never returned (saveMedia also deletes
+ * them when the story audio changes).
+ */
+export function readStoryMarks(projectId: string, media?: MediaInfo | null): StoryMark[] {
+  const current = media === undefined ? readMedia(projectId)?.media ?? null : media;
+  const sha = current?.storyAudioSha256 ?? null;
+  if (!sha) return [];
+  const rows = all<{ line_id: string; start_ms: number | null; end_ms: number | null; audio_sha: string | null }>(
+    "SELECT line_id, start_ms, end_ms, audio_sha FROM story_marks WHERE project_id = ?",
+    [projectId],
+  );
+  return rows
+    .filter((row) => row.audio_sha === sha)
+    .map((row) => ({ lineId: row.line_id, startMs: row.start_ms, endMs: row.end_ms, audioSha: row.audio_sha }));
+}
 
 export function markIsReviewed(mark: LyricMark, lineSha: string, audioSha: string | null): boolean {
   return mark.reviewedAudioSha === audioSha && mark.reviewedAudioSha !== null && audioSha !== null;
@@ -390,7 +414,7 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
  * depends only on what would make the pack wrong: audio, measured duration,
  * complete timings, and valid lesson content.
  */
-export const EXPORT_GATES = ["audio", "duration", "timed", "timing", "content"] as const;
+export const EXPORT_GATES = ["audio", "duration", "timed", "timing", "story-timed", "content"] as const;
 /** ReeTalk adds a hard cover gate: every dialogue pack ships one. */
 export const EXPORT_GATES_REETALK = ["audio", "duration", "timed", "timing", "cover", "content"] as const;
 
@@ -488,6 +512,35 @@ function reetalkPreflight(
   };
 }
 
+/**
+ * Story narration sync gate (1.0.15). Without a story audio there is nothing
+ * to sync and the gate passes; with one, every published story line must be
+ * timed inside the narration, in order and without overlaps.
+ */
+function storyGate(content: DraftContent, media: MediaInfo | null, storyMarks: StoryMark[]): PreflightGate {
+  const base = {
+    key: "story-timed",
+    labelFa: "سطرهای داستان با صوت داستان سینک شده‌اند",
+    labelEn: "Story lines are synced to the story audio",
+  };
+  if (!media?.storyAudioPath) {
+    return { ...base, ok: true, detail: "صوت داستان ندارد — سینک لازم نیست / no story audio" };
+  }
+  const duration = media.storyAudioDurationMs ?? 0;
+  const check = checkStorySync(content, storyMarks, duration);
+  if (check.total === 0) {
+    return { ...base, ok: false, detail: "صوت داستان هست ولی داستان سطری ندارد / story audio without story lines" };
+  }
+  const problems = [
+    duration > 0 ? "" : "duration unknown",
+    check.ascending ? "" : "out of order",
+    check.withinAudio ? "" : "outside story audio",
+    check.endsSane ? "" : "overlap",
+    check.duplicates.length ? `duplicate ids: ${check.duplicates.slice(0, 3).join(", ")}` : "",
+  ].filter(Boolean);
+  return { ...base, ok: check.ok, detail: `${check.timed}/${check.total}${problems.length ? ` · ${problems.join(" · ")}` : ""}` };
+}
+
 export function preflight(projectId: string): PreflightReport {
   const row = loadProject(projectId);
   const content = readProjectContent(row);
@@ -495,8 +548,9 @@ export function preflight(projectId: string): PreflightReport {
   const marks = withReviewState(readMarks(projectId), content, media);
   const { errors, warnings } = projectIssues(row, content, media);
   const issues = [...errors, ...warnings];
+  const storyMarks = isReeTalkContent(content) ? [] : readStoryMarks(projectId, media);
   const currentContentHash = contentHash(content);
-  const currentTimelineHash = timelineHash(marks);
+  const currentTimelineHash = timelineHash(marks, storyMarks);
 
   if (isReeTalkContent(content)) {
     return reetalkPreflight(projectId, content, media, marks, issues, errors, currentContentHash, currentTimelineHash);
@@ -558,6 +612,7 @@ export function preflight(projectId: string): PreflightReport {
       ok: timed.length === content.lyrics.length && strictlyIncreasing && withinAudio,
       detail: `${timed.length}/${content.lyrics.length} · ${strictlyIncreasing ? "ascending" : "out of order"}${withinAudio ? "" : " · outside audio"}`,
     },
+    storyGate(content, media, storyMarks),
     {
       key: "reviewed",
       labelFa: "همهٔ سطرها با همین صوت بازبینی شده‌اند",
@@ -761,6 +816,7 @@ export function getProjectDetail(projectId: string): ProjectDetail {
     summary: projectSummary(row),
     content,
     marks,
+    storyMarks: isReeTalkContent(content) ? [] : readStoryMarks(projectId, media),
     media,
     rights,
     rawSha256: row.raw_sha256,
@@ -874,6 +930,15 @@ function applyContent(
     for (const lineId of diff.removed) {
       run("DELETE FROM lyric_marks WHERE project_id = ? AND line_id = ?", [projectId, lineId]);
     }
+    // Story lines that no longer exist lose their narration timing; surviving
+    // ids keep it (text edits are caught by the content hash / approval).
+    if (!isReeTalkContent(next)) {
+      const storyIds = new Set((next.story?.pages ?? []).flatMap((page) => (page.lines ?? []).map((line) => line.id)));
+      const stored = all<{ line_id: string }>("SELECT line_id FROM story_marks WHERE project_id = ?", [projectId]);
+      for (const { line_id: lineId } of stored) {
+        if (!storyIds.has(lineId)) run("DELETE FROM story_marks WHERE project_id = ? AND line_id = ?", [projectId, lineId]);
+      }
+    }
     if (nextContentHash !== row.content_hash) invalidateApproval(projectId, raw ? "draft replaced" : "content changed");
     audit(projectId, raw ? "draft-replaced" : "content-saved", "operator", {
       changedLines: diff.changed.length,
@@ -931,11 +996,12 @@ export function saveRights(projectId: string, rights: RightsChecklist): ProjectD
 export function saveMedia(projectId: string, media: MediaInfo, resetReview: boolean): void {
   const timestamp = nowIso();
   transaction(() => {
-    const previousAudio = get<{ audio_sha256: string }>(
-      "SELECT audio_sha256 FROM project_media WHERE project_id = ?",
+    const previousAudio = get<{ audio_sha256: string; story_audio_sha256: string | null }>(
+      "SELECT audio_sha256, story_audio_sha256 FROM project_media WHERE project_id = ?",
       [projectId],
     );
     const audioChanged = !!previousAudio && previousAudio.audio_sha256 !== media.audioSha256;
+    const storyAudioChanged = (previousAudio?.story_audio_sha256 ?? null) !== (media.storyAudioSha256 ?? null);
     run(
       `INSERT INTO project_media(project_id, audio_copy_path, audio_source_name, audio_sha256, mime_type, extension, duration_ms, bytes,
         cover_copy_path, cover_sha256, cover_mime_type, cover_extension, cover_bytes,
@@ -995,6 +1061,12 @@ export function saveMedia(projectId: string, media: MediaInfo, resetReview: bool
         run("UPDATE lyric_marks SET reviewed_audio_sha = NULL, reviewed_line_sha = NULL WHERE project_id = ?", [projectId]);
       }
       invalidateApproval(projectId, audioChanged ? "audio replaced" : "audio re-imported");
+    }
+    if (storyAudioChanged) {
+      // Story timing points into one narration: another (or no) story audio
+      // makes every story mark meaningless. Re-saving the same file keeps them.
+      run("DELETE FROM story_marks WHERE project_id = ?", [projectId]);
+      if (previousAudio) invalidateApproval(projectId, media.storyAudioSha256 ? "story audio replaced" : "story audio removed");
     }
     run("UPDATE projects SET updated_at = ? WHERE project_id = ?", [timestamp, projectId]);
     audit(projectId, resetReview ? "audio-imported" : "media-updated", "operator", {
@@ -1094,6 +1166,95 @@ export function distributeMarks(projectId: string): ProjectDetail {
   return getProjectDetail(projectId);
 }
 
+/**
+ * Write story narration marks (1.0.15). Same validation as the lyric marks,
+ * against the story audio: known published story line, integer ms, start
+ * inside the narration, end after start and not past the narration.
+ */
+export function saveStoryMarks(
+  projectId: string,
+  patch: { lineId: string; startMs: number | null; endMs: number | null }[],
+): void {
+  const row = loadProject(projectId);
+  const content = readProjectContent(row);
+  if (isReeTalkContent(content)) throw new Error("ReeTalk dialogues have no story");
+  const media = readMedia(projectId)?.media ?? null;
+  const sha = media?.storyAudioSha256 ?? null;
+  if (!media || !sha) throw new Error("add the story audio before syncing the story / اول صوت داستان را اضافه کنید");
+  const duration = media.storyAudioDurationMs ?? 0;
+  const validIds = new Set(storyTimingLines(content).map((line) => line.id));
+  transaction(() => {
+    for (const mark of patch) {
+      if (!validIds.has(mark.lineId)) throw new Error(`unknown story line "${mark.lineId}"`);
+      if (mark.startMs !== null && (!Number.isInteger(mark.startMs) || mark.startMs < 0)) {
+        throw new Error(`invalid startMs for ${mark.lineId}`);
+      }
+      if (mark.endMs !== null && (!Number.isInteger(mark.endMs) || mark.endMs < 0)) {
+        throw new Error(`invalid endMs for ${mark.lineId}`);
+      }
+      if (duration > 0 && mark.startMs !== null && mark.startMs >= duration) {
+        throw new Error(
+          `startMs for ${mark.lineId} is outside the story audio: ${clock(mark.startMs)} ≥ ${clock(duration)}. ` +
+            `زمان شروع ${mark.lineId} بعد از پایان صوت داستان است.`,
+        );
+      }
+      if (duration > 0 && mark.endMs !== null && mark.endMs > duration) {
+        throw new Error(`endMs for ${mark.lineId} is past the end of the story audio (${clock(duration)})`);
+      }
+      if (mark.startMs !== null && mark.endMs !== null && mark.endMs <= mark.startMs) {
+        throw new Error(`endMs for ${mark.lineId} must be after startMs`);
+      }
+      const existing = get<{ start_ms: number | null; end_ms: number | null; audio_sha: string | null }>(
+        "SELECT start_ms, end_ms, audio_sha FROM story_marks WHERE project_id = ? AND line_id = ?",
+        [projectId, mark.lineId],
+      );
+      const endMs = mark.startMs === null ? null : mark.endMs;
+      if (!existing) {
+        run("INSERT INTO story_marks(project_id, line_id, start_ms, end_ms, audio_sha) VALUES (?, ?, ?, ?, ?)", [
+          projectId,
+          mark.lineId,
+          mark.startMs,
+          endMs,
+          sha,
+        ]);
+        if (mark.startMs !== null) invalidateApproval(projectId, `story timing changed for ${mark.lineId}`);
+      } else if (existing.start_ms !== mark.startMs || existing.end_ms !== endMs || existing.audio_sha !== sha) {
+        run("UPDATE story_marks SET start_ms = ?, end_ms = ?, audio_sha = ? WHERE project_id = ? AND line_id = ?", [
+          mark.startMs,
+          endMs,
+          sha,
+          projectId,
+          mark.lineId,
+        ]);
+        invalidateApproval(projectId, `story timing changed for ${mark.lineId}`);
+      }
+    }
+    run("UPDATE projects SET updated_at = ? WHERE project_id = ?", [nowIso(), projectId]);
+  });
+  refreshState(projectId);
+}
+
+/** Even starting grid for the story narration (the operator refines it by ear). */
+export function distributeStoryMarks(projectId: string): ProjectDetail {
+  const row = loadProject(projectId);
+  const content = readProjectContent(row);
+  if (isReeTalkContent(content)) throw new Error("ReeTalk dialogues have no story");
+  const media = readMedia(projectId)?.media ?? null;
+  const duration = media?.storyAudioDurationMs ?? 0;
+  if (!media?.storyAudioSha256 || duration <= 0) throw new Error("add the story audio first: distribution needs its duration");
+  const lines = storyTimingLines(content);
+  if (lines.length === 0) throw new Error("the story has no lines to time");
+  const step = duration / lines.length;
+  const patch = lines.map((line, index) => ({
+    lineId: line.id,
+    startMs: Math.min(duration - 1, Math.round(step * index)),
+    endMs: null,
+  }));
+  saveStoryMarks(projectId, patch);
+  audit(projectId, "story-timeline-distributed", "operator", { lines: patch.length, durationMs: duration });
+  return getProjectDetail(projectId);
+}
+
 export function setReviewed(projectId: string, lineIds: string[], reviewed: boolean): ProjectDetail {
   const row = loadProject(projectId);
   const content = readProjectContent(row);
@@ -1140,7 +1301,7 @@ export function setReviewed(projectId: string, lineIds: string[], reviewed: bool
  * the approval that is about to be created, so including them would make
  * approval impossible. The export path keeps using the full `preflight`.
  */
-export const PRE_APPROVAL_GATES = ["audio", "duration", "timed", "timing", "reviewed", "content", "rights"] as const;
+export const PRE_APPROVAL_GATES = ["audio", "duration", "timed", "timing", "story-timed", "reviewed", "content", "rights"] as const;
 
 export function approveProject(projectId: string, approver: string, note: string): ProjectDetail {
   const report = preflight(projectId);
@@ -1166,6 +1327,7 @@ export function approveProject(projectId: string, approver: string, note: string
     note,
     content,
     marks,
+    storyMarks: readStoryMarks(projectId, media),
     media,
     rights,
   };
@@ -1226,6 +1388,7 @@ export function removeProject(projectId: string): void {
   }
   transaction(() => {
     run("DELETE FROM lyric_marks WHERE project_id = ?", [projectId]);
+    run("DELETE FROM story_marks WHERE project_id = ?", [projectId]);
     run("DELETE FROM project_media WHERE project_id = ?", [projectId]);
     run("DELETE FROM revisions WHERE project_id = ?", [projectId]);
     run("DELETE FROM projects WHERE project_id = ?", [projectId]);
@@ -1256,7 +1419,8 @@ export function buildLessonForExport(projectId: string): { lesson: Lesson; media
   const media = readMedia(projectId)?.media ?? null;
   if (!media) throw new Error("select audio from the system before exporting");
   const marks = readMarks(projectId);
-  const lesson = assembleLesson({ content, marks, media, rights: readRights(row) });
+  const storyMarks = readStoryMarks(projectId, media);
+  const lesson = assembleLesson({ content, marks, storyMarks, media, rights: readRights(row) });
   const structural = validateLessonStructure(lesson);
   if (structural.length) {
     throw new Error(

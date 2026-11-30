@@ -49,7 +49,9 @@
       "type": "object", "additionalProperties": false, "required": ["text"], "properties": {
         "text": { "$ref": "#/$defs/shortText" },
         "meaningFa": { "$ref": "#/$defs/text" }, "meaningEn": { "$ref": "#/$defs/text" },
-        "words": { "type": "array", "maxItems": 80, "items": { "$ref": "#/$defs/storyGloss" } }
+        "words": { "type": "array", "maxItems": 80, "items": { "$ref": "#/$defs/storyGloss" } },
+        "startMs": { "type": "integer", "minimum": 0, "description": "Narration start in media.storyAudio (ms). Present on every story line exactly when media.storyAudio is present." },
+        "endMs": { "type": "integer", "minimum": 1, "description": "Narration end in media.storyAudio (ms); > startMs, <= next line's startMs and <= media.storyAudio.durationMs." }
       }
     },
     "storyGloss": {

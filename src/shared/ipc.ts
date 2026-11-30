@@ -36,6 +36,9 @@ export const CH = {
   marksSetReviewed: "marks:set-reviewed",
   marksDistribute: "marks:distribute",
 
+  storyMarksSave: "story-marks:save",
+  storyMarksDistribute: "story-marks:distribute",
+
   reviewApprove: "review:approve",
   reviewRevoke: "review:revoke",
 

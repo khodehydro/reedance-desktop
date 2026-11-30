@@ -3,13 +3,14 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test, { after, before } from "node:test";
-import type { DraftContent, LyricMark, MediaInfo, RightsChecklist } from "../src/shared/types";
+import type { DraftContent, LyricMark, MediaInfo, RightsChecklist, StoryMark } from "../src/shared/types";
+import { storyTimingLines } from "../src/shared/storyTiming";
 import { decryptPack, parsePackHeader } from "../src/main/crypto/pack";
 import { buildZip, readZipStrict, MAX_DEFLATE_LEVEL } from "../src/main/crypto/zip";
 import { getAesKey, PACK_KEY_ID, SIGNING_KEY_ID } from "../src/main/keys";
 import { importDraftFile } from "../src/main/import";
 import { importAudio, importStoryAudio } from "../src/main/media";
-import { getProjectDetail, readMedia, saveMarks, saveMedia, saveRights } from "../src/main/projects";
+import { getProjectDetail, readMedia, saveMarks, saveMedia, saveRights, saveStoryMarks } from "../src/main/projects";
 import { runExport } from "../src/main/exporter";
 import { closeDatabase, openDatabase } from "../src/main/db";
 import { sha256Hex } from "../src/main/util";
@@ -42,6 +43,8 @@ const rights: RightsChecklist = {
 
 let projectId = "";
 let media: MediaInfo;
+/** 1.0.15: with a story audio every story line must be synced before export. */
+let storyMarks: StoryMark[] = [];
 
 const marks: LyricMark[] = [
   { lineId: "line-1", startMs: 0, endMs: null, reviewed: false, reviewedAudioSha: null, reviewedLineSha: null },
@@ -110,13 +113,25 @@ test("the export gate opens once audio, marks and rights are complete", () => {
     draft,
   );
   saveRights(projectId, rights);
+  assert.equal(getProjectDetail(projectId).preflight.gates.find((gate) => gate.key === "story-timed")?.ok, false, "an unsynced story audio blocks the export");
+  const lines = storyTimingLines(draft);
+  const storyDuration = media.storyAudioDurationMs ?? 0;
+  assert.ok(storyDuration > 0 && lines.length > 0);
+  const step = Math.floor(storyDuration / lines.length);
+  saveStoryMarks(
+    projectId,
+    lines.map((line, index) => ({ lineId: line.id, startMs: index * step, endMs: null })),
+  );
   const detailAfter = getProjectDetail(projectId);
+  storyMarks = detailAfter.storyMarks;
+  assert.equal(storyMarks.length, lines.length);
+  assert.equal(detailAfter.preflight.gates.find((gate) => gate.key === "story-timed")?.ok, true, "a fully synced story opens the gate");
   assert.ok(detailAfter.marks.length > 0);
   assert.equal(detailAfter.summary.state, "sync-incomplete");
 });
 
 test("the exported pack ships the story audio at maximum DEFLATE and lesson.json references it", () => {
-  const lesson = assembleLesson({ content: draft, marks, media, rights });
+  const lesson = assembleLesson({ content: draft, marks, storyMarks, media, rights });
   assert.ok(lesson.media.storyAudio, "assembleLesson must map the story audio into lesson.json");
   assert.equal(lesson.media.storyAudio.path, "story.wav");
   assert.equal(lesson.media.storyAudio.sha256, media.storyAudioSha256);
@@ -150,7 +165,7 @@ test("the exported pack ships the story audio at maximum DEFLATE and lesson.json
 });
 
 test("story audio validation rejects an impossible duration and a bad path", () => {
-  const lesson = assembleLesson({ content: draft, marks, media, rights });
+  const lesson = assembleLesson({ content: draft, marks, storyMarks, media, rights });
   const broken = JSON.parse(JSON.stringify(lesson)) as typeof lesson;
   broken.media.storyAudio = { ...broken.media.storyAudio!, durationMs: 0 };
   assert.ok(

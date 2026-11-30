@@ -6,8 +6,10 @@ import type {
   LyricMark,
   MediaInfo,
   RightsChecklist,
+  StoryMark,
   Token,
 } from "../shared/types";
+import { resolveStoryTimings, storyTimingLines } from "../shared/storyTiming";
 
 /**
  * Pure conversion from the editable project to the published `lesson.json`.
@@ -20,10 +22,13 @@ import type {
 export function assembleLesson(input: {
   content: DraftContent;
   marks: LyricMark[];
+  /** Story narration timing; required for every story line once a story audio ships. */
+  storyMarks?: StoryMark[];
   media: MediaInfo;
   rights: RightsChecklist;
 }): Lesson {
   const { content, marks, media, rights } = input;
+  const storyTimes = storyLineTimes(content, input.storyMarks ?? [], media);
   const credits = content.credits ?? {};
   const byLine = new Map(marks.map((mark) => [mark.lineId, mark]));
 
@@ -98,13 +103,17 @@ export function assembleLesson(input: {
       ? {
           story: {
             title: content.story.title.trim(),
-            pages: content.story.pages
-              .map((page) => ({
-                lines: (page.lines ?? [])
+            // lesson v1 allows 12 lines per page while drafts may hold up to
+            // 50: long draft pages are split into consecutive ≤12-line pages
+            // (Android repaginates by screen size anyway, line order is kept).
+            pages: content.story.pages.flatMap((page) =>
+              chunk(
+                (page.lines ?? [])
                   .filter((line) => line.text.trim().length > 0)
-                  .map((line) => storyLineToLessonLine(line)),
-              }))
-              .filter((page) => page.lines.length > 0),
+                  .map((line) => storyLineToLessonLine(line, storyTimes?.get(line.id))),
+                STORY_LINES_PER_PAGE,
+              ).map((lines) => ({ lines })),
+            ),
           },
         }
       : {}),
@@ -142,16 +151,54 @@ function storyGlossToLessonGloss(token: Token): LessonStoryGloss {
   };
 }
 
-function storyLineToLessonLine(line: {
-  text: string;
-  translationFa: string;
-  translationEn: string;
-  tokens?: Token[];
-}): LessonStoryLine {
+function storyLineToLessonLine(
+  line: {
+    text: string;
+    translationFa: string;
+    translationEn: string;
+    tokens?: Token[];
+  },
+  time?: { startMs: number; endMs: number },
+): LessonStoryLine {
   return {
     text: line.text,
     meaningFa: line.translationFa,
     meaningEn: line.translationEn,
     words: (line.tokens ?? []).map(storyGlossToLessonGloss),
+    ...(time ? { startMs: time.startMs, endMs: time.endMs } : {}),
   };
+}
+
+const STORY_LINES_PER_PAGE = 12;
+
+function chunk<T>(items: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let index = 0; index < items.length; index += size) out.push(items.slice(index, index + size));
+  return out;
+}
+
+/**
+ * Narration time of every published story line, or null when no story audio
+ * ships (then no line carries a time — the all-or-nothing contract rule).
+ * Same derivation as the lyrics: recorded end, else the next line's start,
+ * else the end of the story audio.
+ */
+function storyLineTimes(
+  content: DraftContent,
+  storyMarks: StoryMark[],
+  media: MediaInfo,
+): Map<string, { startMs: number; endMs: number }> | null {
+  const hasStoryAudio = !!(media.storyAudioPath && media.storyAudioSha256 && media.storyAudioMimeType && media.storyAudioExtension);
+  const lines = storyTimingLines(content);
+  if (!hasStoryAudio || lines.length === 0) return null;
+  const duration = Math.round(media.storyAudioDurationMs ?? 0);
+  const timings = resolveStoryTimings(content, storyMarks, duration);
+  const times = new Map<string, { startMs: number; endMs: number }>();
+  for (const timing of timings) {
+    if (timing.startMs === null || timing.endMs === null) {
+      throw new Error(`story line "${timing.id}" has no start time: sync the story to its audio first`);
+    }
+    times.set(timing.id, { startMs: timing.startMs, endMs: timing.endMs });
+  }
+  return times;
 }

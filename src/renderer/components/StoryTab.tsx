@@ -1,10 +1,11 @@
-import React, { useState } from "react";
-import type { DraftContent, MediaInfo, Token } from "@shared/types";
+import React, { useMemo, useState } from "react";
+import type { DraftContent, MediaInfo, ProjectDetail, Token } from "@shared/types";
+import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { api } from "../api";
 import { useLang } from "../i18n";
-import { AudioTimeline } from "./AudioTimeline";
 import { Badge, Button, Callout, Field, Mono, Section, Select, TextArea, TextInput, useToast } from "./ui";
 import type { UpdateContent } from "./ProjectPage";
+import { TimelineTab, type TimelineLine } from "./TimelineTab";
 
 function nextLineId(prefix: string, taken: string[]): string {
   let max = 0;
@@ -22,22 +23,31 @@ function nextLineId(prefix: string, taken: string[]): string {
  * both translations and word-by-word tokens, so Android can render the story
  * reader. On top of that every line and every page has a voice button that
  * speaks the text with the OS voice, so the narration can be checked while
- * authoring. Story lines have no timing: they are never synced to the audio.
+ * authoring.
+ *
+ * Since 1.0.15 the story narration is synced line by line: once a story audio
+ * is added, the "Sync with audio" view is the same CapCut-style timeline as
+ * the song's, timing every story line against the narration. The export is
+ * blocked until every line is timed (gate `story-timed`).
  */
 export function StoryTab({
   projectId,
   content,
   update,
   media,
+  detail,
   onChanged,
 }: {
   projectId: string;
   content: DraftContent;
   update: UpdateContent;
   media: MediaInfo | null;
+  /** Needed by the sync view (story marks + preflight); optional for tests. */
+  detail?: ProjectDetail;
   onChanged: () => Promise<void>;
 }): React.ReactElement {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const [view, setView] = useState<"text" | "sync">("text");
   const toast = useToast();
   const story = content.story ?? { title: "", pages: [] };
   const [openPages, setOpenPages] = useState<string | null>(story.pages[0]?.id ?? null);
@@ -59,6 +69,8 @@ export function StoryTab({
       const outcome = await api.media.selectStoryAudio(projectId);
       if (outcome === null) return;
       await onChanged();
+      // A new narration has no timings yet: go straight to the sync view.
+      setView("sync");
       toast.push(
         t(
           `صدای داستان انتخاب شد: ${outcome.media.storyAudioFileName}`,
@@ -167,13 +179,27 @@ export function StoryTab({
 
   const storyLineIds = story.pages.flatMap((page) => page.lines.map((line) => line.id));
 
+  const syncLines: TimelineLine[] = useMemo(
+    () =>
+      storyTimingLines(content).map((line) => ({
+        id: line.id,
+        text: line.text,
+        translationEn: line.translationEn,
+        translationFa: line.translationFa,
+        badge: lang === "fa" ? `ص${line.pageIndex + 1}` : `p${line.pageIndex + 1}`,
+        tone: (line.pageIndex % 2) as 0 | 1,
+      })),
+    [content, lang],
+  );
+  const sync = storyAudio ? checkStorySync(content, detail?.storyMarks ?? [], storyAudio.durationMs) : null;
+
   return (
     <div className="tab-body">
       <Section
         title={t("داستان آهنگ", "Song story")}
         description={t(
-          "هر آهنگ می‌تواند بخش داستان داشته باشد: صفحات متن داستان، ترجمه هر سطر، ترجمه کلمه‌به‌کلمه و یک فایل صوت داستان (mp3، m4a یا wav) که خودتان به پروژه اضافه می‌کنید، مثل صوت آهنگ. داستان زمان‌بندی ندارد و با آهنگ سینک نمی‌شود.",
-          "Every song can carry a story section: story pages, a translation per line, word-by-word glosses and a story narration audio file (mp3, m4a or wav) that you add to the project, just like the song audio. Story lines are never timed or synced to the audio.",
+          "هر آهنگ می‌تواند بخش داستان داشته باشد: صفحات متن داستان، ترجمه هر سطر، ترجمه کلمه‌به‌کلمه و یک فایل صوت روایت (mp3، m4a یا wav) که خودتان اضافه می‌کنید. با صوت روایت، هر سطر داستان مثل لیریک‌ها خط‌به‌خط روی تایم‌لاین سینک می‌شود و اندروید سطر در حال خواندن را برجسته می‌کند و صفحه را خودش ورق می‌زند.",
+          "Every song can carry a story section: story pages, a translation per line, word-by-word glosses and a narration audio file (mp3, m4a or wav) that you add yourself. With a narration, every story line is synced line by line on the timeline, like the lyrics, so Android highlights the line being read and turns the page by itself.",
         )}
         actions={
           <Button size="sm" variant="primary" onClick={addPage}>
@@ -201,8 +227,8 @@ export function StoryTab({
               <strong>{t("صدای متن داستان", "Story narration audio")}</strong>
               <p className="tiny">
                 {t(
-                  "فایل صوتی (mp3، m4a یا wav) که خودتان انتخاب می‌کنید؛ در خروجی به صورت story.<نوع> و در lesson.json به همراه شناسه آن فشرده می‌شود. زیر این باکس همین تایم‌لاین (پخش، سینک، زوم، خط عموی جابه‌جا‌پذیر) برای راست‌چین کردن روایت در دسترس است.",
-                  "An audio file (mp3, m4a or wav) you choose yourself; it ships in the pack as story.<ext> and is referenced from lesson.json with its hash. The same timeline (play, seek, zoom, draggable capture line) sits right below for checking the narration.",
+                  "فایل صوتی (mp3، m4a یا wav) که خودتان انتخاب می‌کنید؛ در خروجی به صورت story.<نوع> و در lesson.json با هش آن می‌آید. بعد از افزودن، در نمای «سینک با صوت» همهٔ سطرهای داستان باید زمان بگیرند — بدون آن خروجی بسته است. عوض‌کردن فایل صوت، زمان‌ها را پاک می‌کند.",
+                  "An audio file (mp3, m4a or wav) you choose yourself; it ships in the pack as story.<ext> and is referenced from lesson.json with its hash. Once added, every story line must be timed in the “Sync with audio” view — the export stays blocked until then. Choosing another file clears the timings.",
                 )}
               </p>
             </div>
@@ -232,16 +258,43 @@ export function StoryTab({
         </div>
 
         {storyAudio ? (
-          <AudioTimeline
-            projectId={projectId}
-            kind="story-audio"
-            durationMs={storyAudio.durationMs}
-            shortcuts
-            compact
-          />
+          <div className="story-view-switch row between gap-sm wrap">
+            <span className="bin-filters" role="tablist" aria-label={t("نمای داستان", "Story view")}>
+              <button type="button" role="tab" aria-selected={view === "text"} className={`bin-filter${view === "text" ? " is-on" : ""}`} onClick={() => setView("text")}>
+                {t("متن داستان", "Story text")}
+              </button>
+              <button type="button" role="tab" aria-selected={view === "sync"} className={`bin-filter${view === "sync" ? " is-on" : ""}`} onClick={() => setView("sync")}>
+                {t("سینک با صوت", "Sync with audio")} <span>{sync ? `${sync.timed}/${sync.total}` : ""}</span>
+              </button>
+            </span>
+            {sync ? (
+              sync.ok ? (
+                <Badge tone="ok">{t("داستان کامل سینک شده", "Story fully synced")}</Badge>
+              ) : (
+                <Badge tone="warn">
+                  {sync.total === 0
+                    ? t("داستان سطری ندارد", "The story has no lines")
+                    : sync.duplicates.length
+                      ? t(`id تکراری: ${sync.duplicates.join("، ")}`, `duplicate ids: ${sync.duplicates.join(", ")}`)
+                      : t(`سینک ناقص (${sync.timed}/${sync.total}) — خروجی بسته است`, `Sync incomplete (${sync.timed}/${sync.total}) — export blocked`)}
+                </Badge>
+              )
+            ) : null}
+          </div>
         ) : null}
 
-        {story.pages.length === 0 ? (
+        {storyAudio && view === "sync" ? (
+          detail ? (
+            <TimelineTab
+              key={`${media?.storyAudioSha256 ?? ""}`}
+              detail={detail}
+              content={content}
+              lines={syncLines}
+              track="story"
+              onChanged={onChanged}
+            />
+          ) : null
+        ) : story.pages.length === 0 ? (
           <Callout tone="warn" title={t("هنوز داستان نداری", "No story yet")}>
             {t("یک صفحه داستان اضافه کنید و سطوحش را مثل لیریک‌ها بنویسید.", "Add a story page and write its lines like the lyrics.")}
           </Callout>
