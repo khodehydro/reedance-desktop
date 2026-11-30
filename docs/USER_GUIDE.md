@@ -41,6 +41,14 @@
   - سطرهای تغییرکرده دوباره نیاز به بازبینی دارند و سطرهای جدید باید زمان‌گذاری شوند.
   - پنجرهٔ نتیجه تعداد سطرهای جدید/تغییرکرده/حذف‌شده و **شمارهٔ نسخهٔ بعدی** را نشان می‌دهد؛ خروجی بعدی همیشه نسخهٔ جدید (latest + 1) می‌گیرد.
 
+**مترادف و متضاد (از نسخهٔ 1.0.13):** هر کارت لغت در زبانهٔ «آموزش» دو بخش «مترادف‌ها» و «متضادها» دارد.
+- هر کارت حداکثر ۸ مورد دارد. هر مورد این‌ها را دارد: واژه، معنی فارسی و انگلیسی، خوانش فارسی، و «تفاوت ظریف» (مثلاً «رسمی‌تر»).
+- با انتخاب «کارت همین آهنگ»، مورد به کارت لغت دیگری از همین آهنگ وصل می‌شود و جاهای خالی از روی آن کارت پر می‌شوند. در اپ، با زدن روی آن مورد کارت همان لغت باز می‌شود.
+- **خطاها:** واژه‌ای که خود لغت است، مورد تکراری، واژه‌ای که هم مترادف و هم متضاد است، و پیوند به کارتی که وجود ندارد.
+- فهرست خالی در پکیج نمی‌رود. در شبیه‌ساز، کارت لغت چیپ‌های مترادف و متضاد و جدول‌های خود لغت (مثل صرف فعل) را نشان می‌دهد.
+- ⚠️ پکیجی که مترادف یا متضاد دارد فقط در اندروید **0.1.2 به بعد** نصب می‌شود. آهنگ‌های بدون این بخش مثل قبل در همهٔ نسخه‌ها نصب می‌شوند.
+- قرارداد و راهنمای ایجنت‌ها: `docs/interop/SYNONYMS_ANTONYMS_FA.md`.
+
 **سطرهای زبان دیگر (بج زبان):** اگر بخشی از آهنگ به زبانی غیر از زبان اصلی است (مثلاً یک سطر انگلیسی در آهنگ اسپانیایی)، در زبانهٔ «متن و واژه» برای آن سطر **زبان سطر** را انتخاب کنید.
 - آن سطر در تایم‌لاین، شبیه‌ساز و اپ اندروید با بج نام زبان نمایش داده می‌شود.
 - **آموزش داده نمی‌شود:** توکن‌هایش واژه نمی‌گیرند و هیچ لغت، گرامر، اصطلاح، جمله یا سؤالی نمی‌تواند به آن ارجاع دهد. استودیو این ارجاع‌ها را هنگام انتخاب زبان برمی‌دارد و جلوی اضافه‌کردنشان را می‌گیرد.
@@ -162,6 +170,14 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - **ReeTalk cards** use evidence turns, exported as `evidenceTurnIds`.
 - In the simulator, songs have a new **Cards** page.
 - Android contract: `docs/interop/CARD_AUDIO_AND_LINE_LANGUAGE.md`.
+
+**Synonyms and antonyms (1.0.13).** Every word card has *Synonyms* and *Antonyms* sections.
+- Each has up to 8 entries. An entry holds the word, the FA/EN meaning, a Persian reading and an optional nuance note.
+- An entry can link to another card of the same song.
+- Validation blocks the word itself, duplicates, a word in both lists and unknown links.
+- Empty lists are not exported.
+- Packs that carry these fields need Android 0.1.2 or later.
+- Contract and agent guide: `docs/interop/SYNONYMS_ANTONYMS_FA.md`.
 
 **Cover.** The cover file is shipped byte-for-byte — no resize, no recompression. The preview shows its real resolution, format and size, and warns when the source is under 512 px (1024 px or more recommended). Maximum side: 8192 px for songs, 4096 px for ReeTalk (the Android installer limits).
 

@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   DraftContent,
+  LearningTable,
   ProjectContent,
+  RelatedWord,
   ProjectDetail,
   ReetalkDraft,
   ReetalkQuestion,
@@ -756,6 +758,59 @@ function Example({ text, fa }: { text: string; fa: string }): React.ReactElement
   );
 }
 
+/** Synonym/antonym chips as Android 0.1.2 shows them under the meaning. */
+function RelatedChips({ label, kind, items }: { label: string; kind: "synonyms" | "antonyms"; items?: RelatedWord[] }): React.ReactElement | null {
+  if (!items?.length) return null;
+  return (
+    <div className={`ph-related ph-related-${kind}`}>
+      <span className="ph-related-label">{label}</span>
+      <div className="ph-related-list">
+        {items.map((item, index) => (
+          <span key={index} className={`ph-related-chip${item.lexemeId ? " linked" : ""}`} title={item.noteFa ?? ""}>
+            <bdi dir="ltr">{item.text}</bdi>
+            <span className="ph-related-meaning">{item.translationFa}</span>
+            {item.noteFa ? <span className="ph-related-note">({item.noteFa})</span> : null}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** A song table (word or vocabulary table): plain strings are song-language text, {fa,en} cells are localized. */
+function SongPhoneTable({ table }: { table: LearningTable }): React.ReactElement {
+  const cell = (value: LearningTable["rows"][number][number]): { text: string; ltr: boolean } =>
+    typeof value === "string" ? { text: value, ltr: true } : { text: value.fa, ltr: false };
+  return (
+    <div className="ph-table-wrap">
+      <div className="ph-table-title">{table.titleFa}</div>
+      <table className="ph-table">
+        <thead>
+          <tr>
+            {table.columns.map((column, index) => (
+              <th key={index}>{cell(column).text}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {row.map((value, cellIndex) => {
+                const shown = cell(value);
+                return (
+                  <td key={cellIndex} dir={shown.ltr ? "ltr" : "rtl"}>
+                    {shown.text}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function cellText(cell: ReetalkTableCell): { text: string; ltr: boolean } {
   return "text" in cell ? { text: cell.text, ltr: true } : { text: cell.fa, ltr: false };
 }
@@ -969,6 +1024,11 @@ function SongCards({
           </div>
           {word.faReading ? <div className="ph-reading">{word.faReading}</div> : null}
           <div>{word.translationFa}</div>
+          <RelatedChips label={t("مترادف", "Synonyms")} kind="synonyms" items={word.synonyms} />
+          <RelatedChips label={t("متضاد", "Antonyms")} kind="antonyms" items={word.antonyms} />
+          {(word.tables ?? []).map((table, index) => (
+            <SongPhoneTable key={index} table={table} />
+          ))}
           <HearButton range={unitRange(linesOf(word.lexemeId), timings)} label={hear} onPlay={onPlay} />
         </article>
       ))}

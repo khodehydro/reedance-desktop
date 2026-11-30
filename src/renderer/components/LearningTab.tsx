@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import type { DraftContent, GrammarItem, LearningTable, Phrase, Tone, Word } from "@shared/types";
+import type { DraftContent, GrammarItem, LearningTable, Phrase, RelatedWord, Tone, Word } from "@shared/types";
 import { useLang } from "../i18n";
 import { PlaySegment, UnitLinker } from "./SegmentAudio";
 import { Badge, Button, Callout, Field, Mono, Section, Select, Tabs, TextArea, TextInput } from "./ui";
@@ -272,6 +272,7 @@ function VocabularyEditor({ content, update }: { content: DraftContent; update: 
               key={word.lexemeId + index}
               word={word}
               heardIn={content.lyrics.filter((line) => line.tokens.some((token) => token.lexemeId === word.lexemeId)).map((line) => line.id)}
+              vocabulary={content.vocabulary}
               onChange={(next) =>
                 update((draft) => {
                   draft.vocabulary[index] = next;
@@ -293,12 +294,15 @@ function VocabularyEditor({ content, update }: { content: DraftContent; update: 
 function WordCard({
   word,
   heardIn,
+  vocabulary,
   onChange,
   onRemove,
 }: {
   word: Word;
   /** Lines whose tokens point at this lexeme — what ▶ plays (Android derives the same). */
   heardIn: string[];
+  /** All cards of the song: a synonym/antonym may link to one of them. */
+  vocabulary: Word[];
   onChange: (word: Word) => void;
   onRemove: () => void;
 }): React.ReactElement {
@@ -407,7 +411,141 @@ function WordCard({
           </Field>
         </div>
       </div>
+      <RelatedWordsEditor
+        kind="synonyms"
+        word={word}
+        vocabulary={vocabulary}
+        onChange={(list) => patch({ synonyms: list.length ? list : undefined })}
+      />
+      <RelatedWordsEditor
+        kind="antonyms"
+        word={word}
+        vocabulary={vocabulary}
+        onChange={(list) => patch({ antonyms: list.length ? list : undefined })}
+      />
     </article>
+  );
+}
+
+const RELATED_MAX = 8;
+const NO_LINK = "__none__";
+
+/** Synonyms or antonyms of one word card (docs/interop/SYNONYMS_ANTONYMS_FA.md). */
+function RelatedWordsEditor({
+  kind,
+  word,
+  vocabulary,
+  onChange,
+}: {
+  kind: "synonyms" | "antonyms";
+  word: Word;
+  vocabulary: Word[];
+  onChange: (list: RelatedWord[]) => void;
+}): React.ReactElement {
+  const { t } = useLang();
+  const list = word[kind] ?? [];
+  const title = kind === "synonyms" ? t("مترادف‌ها", "Synonyms") : t("متضادها", "Antonyms");
+  const others = vocabulary.filter((other) => other.lexemeId !== word.lexemeId);
+  const set = (index: number, next: Partial<RelatedWord>): void => {
+    const copy = list.map((item) => ({ ...item }));
+    const merged: RelatedWord = { ...copy[index], ...next };
+    for (const key of ["faReading", "noteFa", "noteEn", "lexemeId"] as const) {
+      if (merged[key] !== undefined && merged[key]!.trim() === "") delete merged[key];
+    }
+    copy[index] = merged;
+    onChange(copy);
+  };
+  /** Picking a card fills the empty fields from it, so linking is one click. */
+  const link = (index: number, lexemeId: string): void => {
+    if (lexemeId === NO_LINK) {
+      set(index, { lexemeId: undefined });
+      return;
+    }
+    const target = others.find((other) => other.lexemeId === lexemeId);
+    const current = list[index];
+    set(index, {
+      lexemeId,
+      text: current.text || target?.lemma || "",
+      translationFa: current.translationFa || target?.translationFa || "",
+      translationEn: current.translationEn || target?.translationEn || "",
+      faReading: current.faReading || target?.faReading,
+    });
+  };
+  return (
+    <div className="sub-block related-words" data-kind={kind}>
+      <div className="row gap-sm related-head">
+        <strong>{title}</strong>
+        <span className="tiny muted">
+          {list.length}/{RELATED_MAX}
+        </span>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={list.length >= RELATED_MAX}
+          onClick={() => onChange([...list, { text: "", translationFa: "", translationEn: "" }])}
+        >
+          {kind === "synonyms" ? t("+ مترادف", "+ Synonym") : t("+ متضاد", "+ Antonym")}
+        </Button>
+      </div>
+      {list.length === 0 ? (
+        <p className="tiny muted">
+          {kind === "synonyms"
+            ? t("مترادفی ثبت نشده. فقط مترادف واقعی و رایج اضافه کنید.", "No synonym yet. Add only real, common synonyms.")
+            : t("متضادی ثبت نشده. فقط متضاد واقعی اضافه کنید.", "No antonym yet. Add only real antonyms.")}
+        </p>
+      ) : (
+        list.map((item, index) => (
+          <div key={index} className="related-row form-grid">
+            <Field label={t("واژه", "word")}>
+              <TextInput value={item.text} dir="ltr" onChange={(value) => set(index, { text: value })} />
+            </Field>
+            <Field label={t("معنی فارسی", "meaning (FA)")}>
+              <TextInput value={item.translationFa} dir="rtl" onChange={(value) => set(index, { translationFa: value })} />
+            </Field>
+            <Field label={t("معنی انگلیسی", "meaning (EN)")}>
+              <TextInput value={item.translationEn} dir="ltr" onChange={(value) => set(index, { translationEn: value })} />
+            </Field>
+            <Field label={t("خوانش فارسی", "Persian reading")}>
+              <TextInput value={item.faReading ?? ""} dir="rtl" onChange={(value) => set(index, { faReading: value })} />
+            </Field>
+            <Field label={t("تفاوت ظریف (فارسی)", "nuance (FA)")}>
+              <TextInput value={item.noteFa ?? ""} dir="rtl" onChange={(value) => set(index, { noteFa: value })} />
+            </Field>
+            <Field label={t("تفاوت ظریف (انگلیسی)", "nuance (EN)")}>
+              <TextInput value={item.noteEn ?? ""} dir="ltr" onChange={(value) => set(index, { noteEn: value })} />
+            </Field>
+            <Field label={t("کارت همین آهنگ (اختیاری)", "card in this song (optional)")}>
+              <Select
+                value={item.lexemeId ?? NO_LINK}
+                onChange={(value) => link(index, value)}
+                options={[
+                  { value: NO_LINK, label: t("— بدون پیوند —", "— no link —") },
+                  ...others.map((other) => ({ value: other.lexemeId, label: `${other.lemma} · ${other.lexemeId}` })),
+                ]}
+              />
+            </Field>
+            <div className="related-actions">
+              <Button
+                size="sm"
+                variant="ghost"
+                disabled={index === 0}
+                onClick={() => {
+                  const copy = [...list];
+                  [copy[index - 1], copy[index]] = [copy[index], copy[index - 1]];
+                  onChange(copy);
+                }}
+                title={t("بالا", "Up")}
+              >
+                ↑
+              </Button>
+              <Button size="sm" variant="danger" onClick={() => onChange(list.filter((_, other) => other !== index))}>
+                {t("حذف", "Remove")}
+              </Button>
+            </div>
+          </div>
+        ))
+      )}
+    </div>
   );
 }
 

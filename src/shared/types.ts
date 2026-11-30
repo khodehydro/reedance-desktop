@@ -168,6 +168,24 @@ export interface Word {
   tone?: Tone;
   example: Example;
   tables?: LearningTable[];
+  /** Words with (nearly) the same meaning — see docs/interop/SYNONYMS_ANTONYMS_FA.md. 1–8 when published. */
+  synonyms?: RelatedWord[];
+  /** Words with the opposite meaning. 1–8 when published. */
+  antonyms?: RelatedWord[];
+}
+
+/** A synonym or antonym shown on a word card (lesson v1 `$defs/relatedWord`). */
+export interface RelatedWord {
+  /** The related word in the song language (lemma form). */
+  text: string;
+  translationFa: string;
+  translationEn: string;
+  faReading?: string;
+  /** Short nuance, e.g. "رسمی‌تر" / "more formal". */
+  noteFa?: string;
+  noteEn?: string;
+  /** Only when the related word has its own card in this song's vocabulary. */
+  lexemeId?: string;
 }
 
 export interface GrammarCheck {

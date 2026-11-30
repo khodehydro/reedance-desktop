@@ -79,7 +79,8 @@ function newAjv(): Ajv2020 {
  * defines `grammar[].lineIds` (1–50 distinct lyric ids) and the studio
  * publishes it. While editing, a card may briefly have no line left (for
  * example after its only line was deleted), so the draft also accepts `[]`;
- * `assembleLesson` drops empty lists so lesson.json always satisfies v1.
+ * the same goes for `vocabulary[].synonyms/antonyms`. `assembleLesson` drops
+ * empty lists so lesson.json always satisfies v1.
  */
 export function extendDraftOnlyFields(lessonSchema: Record<string, unknown>): Record<string, unknown> {
   const defs = lessonSchema.$defs as Record<string, { properties?: Record<string, unknown> }>;
@@ -92,6 +93,12 @@ export function extendDraftOnlyFields(lessonSchema: Record<string, unknown>): Re
       uniqueItems: true,
       items: { $ref: "#/$defs/id" },
     };
+  }
+  // Same for a word whose last synonym/antonym was just removed in the editor.
+  const word = defs?.word;
+  for (const kind of ["synonyms", "antonyms"]) {
+    const list = word?.properties?.[kind] as Record<string, unknown> | undefined;
+    if (list) word!.properties![kind] = { ...list, minItems: 0 };
   }
   return lessonSchema;
 }
@@ -310,6 +317,39 @@ export function validateContentSemantics(content: DraftContent): Issue[] {
         });
       }
     });
+  });
+
+  // Synonyms / antonyms (lesson v1 since Studio 1.0.13 / Android 0.1.2):
+  // docs/interop/SYNONYMS_ANTONYMS_FA.md.
+  content.vocabulary.forEach((word, index) => {
+    const self = normalizeKey(word.lemma);
+    const seen = new Map<string, "synonyms" | "antonyms">();
+    for (const kind of ["synonyms", "antonyms"] as const) {
+      (word[kind] ?? []).forEach((related, relatedIndex) => {
+        const path = `vocabulary[${index}].${kind}[${relatedIndex}]`;
+        const key = normalizeKey(related.text ?? "");
+        if (!key) return;
+        if (key === self) {
+          issues.push({ path: `${path}.text`, message: `"${related.text}" is the word itself; a word is not its own ${kind === "synonyms" ? "synonym" : "antonym"}`, severity: "error" });
+        }
+        const previous = seen.get(key);
+        if (previous === kind) {
+          issues.push({ path: `${path}.text`, message: `"${related.text}" is listed twice in ${kind}`, severity: "error" });
+        } else if (previous) {
+          issues.push({ path: `${path}.text`, message: `"${related.text}" cannot be both a synonym and an antonym of "${word.lemma}"`, severity: "error" });
+        }
+        seen.set(key, kind);
+        if (related.lexemeId !== undefined) {
+          if (!related.lexemeId.startsWith(`${lang}:`)) {
+            issues.push({ path: `${path}.lexemeId`, message: `lexemeId prefix must match targetLanguage "${lang}"`, severity: "error" });
+          } else if (related.lexemeId === word.lexemeId) {
+            issues.push({ path: `${path}.lexemeId`, message: "a related word cannot link to the card itself", severity: "error" });
+          } else if (!lexemeIds.has(related.lexemeId)) {
+            issues.push({ path: `${path}.lexemeId`, message: `"${related.lexemeId}" is not in vocabulary[]; link only words that have their own card, otherwise omit lexemeId`, severity: "error" });
+          }
+        }
+      });
+    }
   });
 
   content.grammar.forEach((item, index) => {

@@ -110,7 +110,7 @@ Song `lesson.json` is strict v1. Android 0.1.1 added one optional key, `grammar[
 Line times are the published `lyrics[].startMs/endMs`. Never use foreign lines (§1.2); the studio guarantees there are none to find.
 
 **Grammar links (`grammar[].lineIds`).**
-- `contracts/lesson.schema.json` is byte-identical to Android `contracts/v1/lesson.schema.json` at `e2c511b`. That file includes `lineIds` and `tr`.
+- `contracts/lesson.schema.json` was byte-identical to Android `contracts/v1/lesson.schema.json` at `e2c511b`, which includes `lineIds` and `tr`. Studio 1.0.13 adds `vocabulary[].synonyms/antonyms` (see `SYNONYMS_ANTONYMS_FA.md`); Android copies the file again in 0.1.2.
 - **Studio 1.0.12 and later publish the field.** `assembleLesson` drops an empty list and writes the ids in lyric order. Export is blocked when an id is unknown or points to a foreign line.
 - Android 0.1.1 enforces the same rules in `LessonValidation.kt`.
 - ⚠️ Android **0.1.0** rejects a lesson that carries the key. Songs whose grammar cards have no linked line export exactly as before.

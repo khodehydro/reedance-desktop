@@ -167,7 +167,22 @@
         "plural": { "$ref": "#/$defs/shortText" },
         "tone": { "$ref": "#/$defs/tone" },
         "example": { "$ref": "#/$defs/example" },
-        "tables": { "type": "array", "maxItems": 10, "items": { "$ref": "#/$defs/table" } }
+        "tables": { "type": "array", "maxItems": 10, "items": { "$ref": "#/$defs/table" } },
+        "synonyms": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/relatedWord" } },
+        "antonyms": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/relatedWord" } }
+      }
+    },
+    "relatedWord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["text", "translationFa", "translationEn"],
+      "properties": {
+        "text": { "$ref": "#/$defs/shortText" },
+        "translationFa": { "$ref": "#/$defs/shortText" },
+        "translationEn": { "$ref": "#/$defs/shortText" },
+        "faReading": { "$ref": "#/$defs/shortText" },
+        "noteFa": { "$ref": "#/$defs/shortText" },
+        "noteEn": { "$ref": "#/$defs/shortText" },
+        "lexemeId": { "$ref": "#/$defs/lexemeId" }
       }
     },
     "cell": {

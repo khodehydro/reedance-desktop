@@ -108,7 +108,12 @@ export function assembleLesson(input: {
           },
         }
       : {}),
-    vocabulary: content.vocabulary,
+    // Synonyms/antonyms: empty lists stay in the draft, never in lesson.json.
+    vocabulary: content.vocabulary.map(({ synonyms, antonyms, ...word }) => ({
+      ...word,
+      ...(synonyms?.length ? { synonyms } : {}),
+      ...(antonyms?.length ? { antonyms } : {}),
+    })),
     // `grammar[].lineIds` (card → song playback) is part of lesson v1 since
     // Android 0.1.1. Empty or emptied lists are dropped; order follows the lyrics.
     grammar: content.grammar.map(({ lineIds, ...item }) => {

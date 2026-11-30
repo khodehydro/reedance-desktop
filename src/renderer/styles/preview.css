@@ -898,3 +898,46 @@
   font-weight: 800;
   color: var(--ph-ink-soft);
 }
+
+/* Synonyms / antonyms on a song word card (Android 0.1.2). */
+.ph-related {
+  display: grid;
+  gap: 4px;
+}
+
+.ph-related-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ph-ink-soft);
+}
+
+.ph-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ph-related-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--ph-surface-high);
+  border: 1px solid transparent;
+}
+
+.ph-related-antonyms .ph-related-chip {
+  background: transparent;
+  border-color: var(--ph-ink-soft);
+}
+
+.ph-related-chip.linked {
+  border-color: var(--ph-accent);
+}
+
+.ph-related-meaning,
+.ph-related-note {
+  color: var(--ph-ink-soft);
+}

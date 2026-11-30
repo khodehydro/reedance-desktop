@@ -101,7 +101,39 @@
         "text": "A quiet room.",
         "translationFa": "اتاقی آرام.",
         "translationEn": "A calm room."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "calm",
+          "translationFa": "آرام",
+          "translationEn": "peaceful and still",
+          "faReading": "کام",
+          "noteFa": "بیشتر برای حال و هوا و آدم‌ها",
+          "noteEn": "more about mood and people"
+        },
+        {
+          "text": "silent",
+          "translationFa": "ساکت؛ بی‌صدا",
+          "translationEn": "with no sound at all",
+          "faReading": "سایلِنت",
+          "noteFa": "شدیدتر: هیچ صدایی نیست",
+          "noteEn": "stronger: no sound at all"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "loud",
+          "translationFa": "بلند؛ پرسروصدا",
+          "translationEn": "making a lot of noise",
+          "faReading": "لاود"
+        },
+        {
+          "text": "noisy",
+          "translationFa": "شلوغ؛ پرسروصدا",
+          "translationEn": "full of noise",
+          "faReading": "نویزی"
+        }
+      ]
     },
     {
       "lexemeId": "en:step",
@@ -130,7 +162,25 @@
         "text": "Keep the note.",
         "translationFa": "یادداشت را نگه دار.",
         "translationEn": "Retain the note."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "maintain",
+          "translationFa": "حفظ کردن",
+          "translationEn": "to keep something as it is",
+          "faReading": "مِینتِین",
+          "noteFa": "رسمی‌تر",
+          "noteEn": "more formal"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "lose",
+          "translationFa": "از دست دادن",
+          "translationEn": "to stop having something",
+          "faReading": "لوز"
+        }
+      ]
     },
     {
       "lexemeId": "en:hope",
@@ -144,7 +194,15 @@
         "text": "There is hope.",
         "translationFa": "امید هست.",
         "translationEn": "Hope remains."
-      }
+      },
+      "antonyms": [
+        {
+          "text": "despair",
+          "translationFa": "ناامیدی",
+          "translationEn": "the complete loss of hope",
+          "faReading": "دیسپِر"
+        }
+      ]
     }
   ],
   "grammar": [

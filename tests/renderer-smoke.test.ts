@@ -276,6 +276,9 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   cardsPill.click();
   await wait(60);
   assert.ok(doc.querySelectorAll(".ph-learning .ph-card").length > 0, "song learning cards render in the simulator");
+  assert.ok(doc.querySelector(".ph-related-synonyms .ph-related-chip"), "word cards show synonyms in the simulator");
+  assert.ok(doc.querySelector(".ph-related-antonyms .ph-related-chip"), "word cards show antonyms in the simulator");
+  assert.ok(doc.querySelector(".ph-learning .ph-card .ph-table"), "word tables (conjugation) render on the word card");
   assert.ok(Array.from(doc.querySelectorAll(".ph-evidence")).some((button) => /شنیدن در آهنگ/.test(button.textContent ?? "")), "cards linked to timed lines can play their part of the song");
 
   // The story tab must mount its story-audio timeline once a story audio is
@@ -312,6 +315,18 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   learningTab.click();
   await wait(120);
   assert.ok(doc.querySelectorAll(".card .seg-play").length > 0, "vocabulary cards have a ▶ button");
+  // Synonyms / antonyms editor on every word card.
+  assert.ok(doc.querySelector('.related-words[data-kind="synonyms"] .related-row'), "existing synonyms are editable");
+  const antonymsOfKeep = doc.querySelectorAll('.related-words[data-kind="antonyms"]')[1] as unknown as HTMLElement;
+  assert.equal(antonymsOfKeep.querySelectorAll(".related-row").length, 0, "a word without antonyms shows none");
+  const addAntonym = Array.from(antonymsOfKeep.querySelectorAll("button")).find((button) => /متضاد/.test(button.textContent ?? "")) as unknown as HTMLElement;
+  addAntonym.click();
+  await wait(80);
+  assert.equal(
+    (doc.querySelectorAll('.related-words[data-kind="antonyms"]')[1] as unknown as HTMLElement).querySelectorAll(".related-row").length,
+    1,
+    "+ Antonym adds an editable row",
+  );
   const lyricsTab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("متن و واژه")) as unknown as HTMLElement;
   lyricsTab.click();
   await wait(120);

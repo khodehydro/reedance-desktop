@@ -217,6 +217,8 @@ function makeDemoContent(): DraftContent {
         partEn: "adjective",
         tone: "mint",
         example: { text: "A quiet room.", translationFa: "اتاقی آرام.", translationEn: "A calm room." },
+        synonyms: [{ text: "calm", translationFa: "آرام", translationEn: "peaceful", faReading: "کام", noteFa: "بیشتر برای حال و هوا", noteEn: "more about mood" }],
+        antonyms: [{ text: "loud", translationFa: "پرسروصدا", translationEn: "noisy", faReading: "لاود" }],
       },
       {
         lexemeId: "en:keep",

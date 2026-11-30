@@ -400,6 +400,22 @@
   gap: 9px;
 }
 
+.related-head {
+  align-items: center;
+}
+
+.related-row {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 9px 11px;
+}
+
+.related-actions {
+  display: flex;
+  gap: 6px;
+  align-items: end;
+}
+
 .table-editor {
   border: 1px solid var(--line);
   border-radius: 11px;

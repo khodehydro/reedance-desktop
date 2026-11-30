@@ -30,6 +30,7 @@ const DRAFT_MAX_BYTES = 4 * 1024 * 1024;
 const MIN_STORY_LINES = 25;
 const MIN_QUESTIONS = 12;
 const MIN_LEXEME_COVERAGE = 0.85;
+const MIN_RELATED_COVERAGE = 0.7;
 
 /** Structural labels that must never be part of the lyric text (en/es/ko/tr). */
 const LABEL_WORDS =
@@ -117,6 +118,40 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     }
   });
 
+  // Synonyms / antonyms (docs/interop/SYNONYMS_ANTONYMS_FA.md): most adjectives,
+  // adverbs and lexical verbs have at least one; related words that have their
+  // own card in this song must link to it.
+  const byLemma = new Map(draft.vocabulary.map((word) => [norm(word.lemma), word.lexemeId]));
+  let relatedTotal = 0;
+  let relatedEligible = 0;
+  let relatedCovered = 0;
+  const uncovered: string[] = [];
+  draft.vocabulary.forEach((word, index) => {
+    const part = (word.partEn ?? "").toLowerCase();
+    const related = [...(word.synonyms ?? []), ...(word.antonyms ?? [])];
+    relatedTotal += related.length;
+    if (/\b(adjective|adverb)\b/.test(part) || (/\bverb\b/.test(part) && !/auxiliary|modal/.test(part))) {
+      relatedEligible += 1;
+      if (related.length) relatedCovered += 1;
+      else uncovered.push(word.lemma);
+    }
+    (["synonyms", "antonyms"] as const).forEach((kind) =>
+      (word[kind] ?? []).forEach((item, itemIndex) => {
+        const own = byLemma.get(norm(item.text));
+        if (own && own !== word.lexemeId && !item.lexemeId) {
+          q(`vocabulary[${index}].${kind}[${itemIndex}].lexemeId`, `"${item.text}" has its own card (${own}) in this song — set lexemeId to link it`);
+        }
+      }),
+    );
+  });
+  const relatedCoverage = relatedEligible ? relatedCovered / relatedEligible : 1;
+  if (relatedCoverage < MIN_RELATED_COVERAGE) {
+    q(
+      "vocabulary",
+      `only ${(relatedCoverage * 100).toFixed(0)}% of adjectives/adverbs/verbs have a synonym or antonym (minimum ${MIN_RELATED_COVERAGE * 100}%); without: ${uncovered.slice(0, 20).join(", ")}`,
+    );
+  }
+
   // Phrases need context (this is where literal vs. real meaning is explained).
   (["idioms", "sentences"] as const).forEach((kind) =>
     draft[kind].forEach((phrase, index) => {
@@ -160,6 +195,7 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
       questions: draft.questions.length,
       storyLines: storyLines.length,
       lexemeCoverage: `${(coverage * 100).toFixed(0)}%`,
+      relatedWords: relatedTotal,
     },
   };
 }
