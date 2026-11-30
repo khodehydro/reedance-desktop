@@ -1,7 +1,7 @@
 /**
  * Offline validator for song drafts (`*.rddraft.json`) — for the content agent.
  *
- *   npm run validate:draft -- <file-or-dir> [...more] [--strict] [--json]
+ *   npm run validate:draft -- <file-or-dir> [...more] [--strict] [--json] [--baseline <file-or-dir>]
  *
  * Layer 1 (always blocking) runs the exact checks the studio runs on import:
  * UTF-8 without BOM, strict JSON (no duplicate keys), no media/timing keys,
@@ -16,6 +16,15 @@
  * examples that are not copied from the song, pronunciation and part of
  * speech on every word, conjugation tables on verbs, noun gender/plural for
  * Spanish, lexeme coverage... These are warnings unless --strict is given.
+ *
+ * Layer 3 (`--baseline`, for migrations of existing drafts; see
+ * docs/prompts/DRAFT_MIGRATION_PROMPT_FA.md) compares every draft with its
+ * original, matched by songId: the songId and language must not change, and
+ * no existing lyric line id or lexemeId may disappear. The studio keeps
+ * timings per line id on "Replace JSON" (it does not follow idAliases) and
+ * Android keeps review progress per lexemeId while rejecting any lesson with
+ * idAliases (LessonValidation.kt). Lost ids are quality issues (blocking with
+ * --strict); changed line texts are notes (the studio asks to re-check them).
  *
  * Exit code 0 = every file passes (in --strict mode: quality too), 1 otherwise.
  */
@@ -46,7 +55,89 @@ interface FileReport {
   errors: Issue[];
   warnings: Issue[];
   quality: Issue[];
+  /** Informational only, never blocking (e.g. a lyric text that changed under the same id). */
+  notes: Issue[];
   stats: Record<string, number | string>;
+}
+
+/** What a migration must preserve, read leniently from any earlier format. */
+interface Baseline {
+  file: string;
+  songId: string;
+  targetLanguage?: string;
+  lines: { id: string; text: string }[];
+  lexemeIds: string[];
+}
+
+function readBaseline(file: string): Baseline | null {
+  try {
+    const raw = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");
+    const data = JSON.parse(raw) as Record<string, unknown>;
+    // v1 draft / lesson.json use songId; the legacy web format uses id.
+    const songId = typeof data.songId === "string" ? data.songId : typeof data.id === "string" ? data.id : "";
+    if (!songId) return null;
+    const lyrics = Array.isArray(data.lyrics) ? (data.lyrics as Record<string, unknown>[]) : [];
+    const lines = lyrics
+      .filter((line) => line && typeof line.id === "string")
+      .map((line) => ({ id: line.id as string, text: typeof line.text === "string" ? line.text : "" }));
+    const vocabulary = Array.isArray(data.vocabulary) ? (data.vocabulary as Record<string, unknown>[]) : [];
+    const lexemeIds = vocabulary.map((word) => word?.lexemeId).filter((id): id is string => typeof id === "string");
+    return { file, songId, targetLanguage: typeof data.targetLanguage === "string" ? data.targetLanguage : undefined, lines, lexemeIds };
+  } catch {
+    return null;
+  }
+}
+
+function indexBaselines(target: string): Map<string, Baseline> {
+  const files: string[] = [];
+  const walk = (entry: string): void => {
+    const stat = fs.statSync(entry);
+    if (stat.isDirectory()) {
+      for (const name of fs.readdirSync(entry).sort()) {
+        if (name === "node_modules" || name.startsWith(".")) continue;
+        walk(path.join(entry, name));
+      }
+    } else if (/\.json$/i.test(entry)) files.push(entry);
+  };
+  walk(target);
+  const index = new Map<string, Baseline>();
+  for (const file of files) {
+    const baseline = readBaseline(file);
+    if (baseline && !index.has(baseline.songId)) index.set(baseline.songId, baseline);
+  }
+  return index;
+}
+
+function compareWithBaseline(draft: DraftContent, baseline: Baseline, report: FileReport): void {
+  const q = (where: string, message: string): void => void report.quality.push({ path: where, message, severity: "warning" });
+  const note = (where: string, message: string): void => void report.notes.push({ path: where, message, severity: "warning" });
+  if (baseline.targetLanguage && baseline.targetLanguage !== draft.targetLanguage) {
+    report.errors.push({ path: "targetLanguage", message: `was "${baseline.targetLanguage}" in ${path.basename(baseline.file)}; the language of a song never changes`, severity: "error" });
+  }
+  const lines = new Map(draft.lyrics.map((line) => [line.id, line]));
+  const squash = (value: string): string => value.normalize("NFC").replace(/\s+/g, " ").trim();
+  let changed = 0;
+  for (const old of baseline.lines) {
+    const now = lines.get(old.id);
+    if (!now) {
+      if (SECTION_LABEL.test(old.text) || BRACKETED_ONLY.test(old.text)) {
+        note(`lyrics`, `label line "${old.id}" ("${old.text}") was removed — expected`);
+      } else {
+        q("lyrics", `line "${old.id}" ("${old.text}") disappeared — the studio would lose its timing; keep this id on the line (or on the first part of a split line)`);
+      }
+    } else if (squash(now.text) !== squash(old.text)) {
+      changed += 1;
+      note(`lyrics[${draft.lyrics.indexOf(now)}].text`, `text of "${old.id}" changed ("${old.text}" → "${now.text}"); the studio will ask to re-check its timing`);
+    }
+  }
+  const lexemes = new Set(draft.vocabulary.map((word) => word.lexemeId));
+  for (const id of baseline.lexemeIds) {
+    if (!lexemes.has(id)) {
+      q("vocabulary", `lexemeId "${id}" disappeared — Android review progress and bookmarks are keyed by it; keep the card with the same lexemeId (fix its content instead)`);
+    }
+  }
+  report.stats.baseline = path.basename(baseline.file);
+  if (baseline.lines.length) report.stats.changedLines = changed;
 }
 
 function collect(target: string, out: string[]): void {
@@ -152,6 +243,11 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     );
   }
 
+  // Android rejects any lesson that carries idAliases ("ID alias migration requires an app update").
+  if (draft.idAliases?.length) {
+    q("idAliases", "Android rejects packs with idAliases — never rename ids; remove idAliases and keep the original ids");
+  }
+
   // Phrases need context (this is where literal vs. real meaning is explained).
   (["idioms", "sentences"] as const).forEach((kind) =>
     draft[kind].forEach((phrase, index) => {
@@ -200,8 +296,8 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
   };
 }
 
-function check(file: string): FileReport {
-  const report: FileReport = { file, errors: [], warnings: [], quality: [], stats: {} };
+function check(file: string, baselines?: Map<string, Baseline>): FileReport {
+  const report: FileReport = { file, errors: [], warnings: [], quality: [], notes: [], stats: {} };
   const fail = (message: string): FileReport => {
     report.errors.push({ path: "$", message, severity: "error" });
     return report;
@@ -230,6 +326,11 @@ function check(file: string): FileReport {
   const result = quality(file, draft);
   report.quality = result.issues;
   report.stats = result.stats;
+  if (baselines) {
+    const baseline = baselines.get(draft.songId);
+    if (baseline) compareWithBaseline(draft, baseline, report);
+    else report.quality.push({ path: "songId", message: `no original with songId "${draft.songId}" in --baseline; a migration must keep the songId`, severity: "warning" });
+  }
   return report;
 }
 
@@ -237,11 +338,23 @@ function main(): void {
   const args = process.argv.slice(2);
   const strict = args.includes("--strict");
   const asJson = args.includes("--json");
-  const targets = args.filter((arg) => !arg.startsWith("--"));
+  let baselinePath: string | undefined;
+  const targets: string[] = [];
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index];
+    if (arg === "--baseline") baselinePath = args[++index];
+    else if (arg.startsWith("--baseline=")) baselinePath = arg.slice("--baseline=".length);
+    else if (!arg.startsWith("--")) targets.push(arg);
+  }
   if (targets.length === 0) {
-    console.error("usage: npm run validate:draft -- <file-or-dir> [...] [--strict] [--json]");
+    console.error("usage: npm run validate:draft -- <file-or-dir> [...] [--strict] [--json] [--baseline <file-or-dir>]");
     process.exit(2);
   }
+  if (baselinePath !== undefined && !fs.existsSync(baselinePath)) {
+    console.error(`baseline not found: ${baselinePath}`);
+    process.exit(2);
+  }
+  const baselines = baselinePath !== undefined ? indexBaselines(path.resolve(baselinePath)) : undefined;
   const files: string[] = [];
   for (const target of targets) {
     if (!fs.existsSync(target)) {
@@ -252,7 +365,7 @@ function main(): void {
     collect(path.resolve(target), files);
     if (files.length === before && fs.statSync(target).isFile()) files.push(path.resolve(target));
   }
-  const reports = files.map(check);
+  const reports = files.map((file) => check(file, baselines));
   let failed = 0;
   for (const report of reports) {
     const blocking = report.errors.length + (strict ? report.quality.length : 0);
@@ -263,6 +376,7 @@ function main(): void {
     for (const issue of report.errors) console.log(`    ERROR    ${issue.path}: ${issue.message}`);
     for (const issue of report.quality) console.log(`    ${strict ? "QUALITY " : "quality "} ${issue.path}: ${issue.message}`);
     for (const issue of report.warnings) console.log(`    warning  ${issue.path}: ${issue.message}`);
+    for (const issue of report.notes) console.log(`    note     ${issue.path}: ${issue.message}`);
   }
   if (asJson) console.log(JSON.stringify(reports, null, 2));
   else console.log(`\n${reports.length - failed}/${reports.length} draft(s) pass${strict ? " (strict)" : ""}.`);

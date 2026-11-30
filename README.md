@@ -134,6 +134,7 @@ filesystem, SQLite database and crypto only exist in Electron.
 
 ```bash
 npm run validate:draft -- path/to/drafts --strict   # file or directory, add --json for machine output
+npm run validate:draft -- path/to/new --strict --baseline path/to/old   # migration: songId, line ids and lexemeIds must survive
 ```
 
 Runs the exact checks the studio applies when it imports a draft: schema,

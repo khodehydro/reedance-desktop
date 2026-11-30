@@ -36,3 +36,38 @@ test("validate:draft blocks what the studio import would reject", () => {
   assert.match(result.out, /UTF-8 BOM/);
   assert.match(result.out, /0\/2 draft\(s\) pass/);
 });
+
+test("validate:draft --baseline guards the ids a migration must keep", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rd-migrate-"));
+  const before = path.join(dir, "before");
+  const after = path.join(dir, "after");
+  fs.mkdirSync(before);
+  fs.mkdirSync(after);
+  fs.copyFileSync(fixture, path.join(before, "quiet-step.rddraft.json"));
+  const draft = JSON.parse(fs.readFileSync(fixture, "utf8"));
+  draft.lyrics[0].text = "One quiet step!";
+  draft.lyrics[0].tokens[draft.lyrics[0].tokens.length - 1].surface = "step!";
+  fs.writeFileSync(path.join(after, "quiet-step.rddraft.json"), JSON.stringify(draft));
+
+  const intact = run(after, "--baseline", before);
+  assert.equal(intact.code, 0, intact.out);
+  assert.match(intact.out, /baseline=quiet-step\.rddraft\.json changedLines=1/);
+  assert.match(intact.out, /note .*text of "line-1" changed/);
+
+  const renamed = structuredClone(draft);
+  renamed.vocabulary[0].lexemeId = "en:quiet-adj";
+  for (const line of renamed.lyrics) for (const token of line.tokens) if (token.lexemeId === "en:quiet") token.lexemeId = "en:quiet-adj";
+  for (const question of renamed.questions) {
+    if (question.relatedLexemeIds) question.relatedLexemeIds = question.relatedLexemeIds.map((id: string) => (id === "en:quiet" ? "en:quiet-adj" : id));
+    for (const pair of question.pairs ?? []) if (pair.lexemeId === "en:quiet") pair.lexemeId = "en:quiet-adj";
+  }
+  for (const word of renamed.vocabulary) for (const kind of ["synonyms", "antonyms"]) for (const item of word[kind] ?? []) if (item.lexemeId === "en:quiet") item.lexemeId = "en:quiet-adj";
+  fs.writeFileSync(path.join(after, "quiet-step.rddraft.json"), JSON.stringify(renamed));
+  const lost = run(after, "--baseline", before, "--strict");
+  assert.equal(lost.code, 1);
+  assert.match(lost.out, /lexemeId "en:quiet" disappeared/);
+
+  fs.mkdirSync(path.join(dir, "empty"));
+  const noOriginal = run(after, "--baseline", path.join(dir, "empty"));
+  assert.match(noOriginal.out, /no original with songId "quiet-step"/);
+});
