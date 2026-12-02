@@ -646,9 +646,22 @@ function offsetIn(envelope: Float32Array, threshold: number, fromMs: number, toM
 
 /** Start a little before the voice onset so the first consonant is not clipped. */
 export const PRE_ROLL_MS = 80;
-/** Pauses up to this long keep the previous line highlighted until the next one starts. */
+/** Pauses up to this long keep the previous line highlighted until the next one starts (story mode). */
 export const HOLD_GAP_MS = 1500;
-const TAIL_MS = 220;
+/** Kept after the last voiced frame so the decay of the final syllable is not cut. */
+export const TAIL_MS = 220;
+
+/**
+ * `story`: narration read by one voice; short pauses are bridged so the
+ * reader's highlight does not flicker between sentences.
+ * `dialogue`: ReeTalk turns; every turn ends where its speaker stops (plus
+ * the tail), so "play this turn" never runs into the other speaker's reply.
+ */
+export type AutoSyncMode = "story" | "dialogue";
+
+export function holdGapFor(mode: AutoSyncMode): number {
+  return mode === "dialogue" ? 0 : HOLD_GAP_MS;
+}
 
 export interface RefinedBoundary {
   startMs: number;
@@ -665,6 +678,7 @@ export function refineWithEnvelope(
   envelope: Float32Array,
   durationMs: number,
   hopMs = ENVELOPE_HOP_MS,
+  holdGapMs = HOLD_GAP_MS,
 ): RefinedBoundary[] {
   const count = estimates.length;
   const out: RefinedBoundary[] = estimates.map((estimate) => ({ startMs: estimate.startMs, endMs: estimate.endMs, pauseFound: false }));
@@ -734,7 +748,7 @@ export function refineWithEnvelope(
 
   // Keep the highlight through short pauses (no flicker between sentences).
   for (let k = 0; k < count - 1; k += 1) {
-    if (out[k + 1].startMs - out[k].endMs <= HOLD_GAP_MS) out[k].endMs = out[k + 1].startMs;
+    if (holdGapMs > 0 && out[k + 1].startMs - out[k].endMs <= holdGapMs) out[k].endMs = out[k + 1].startMs;
   }
   return out;
 }
@@ -815,15 +829,30 @@ function fillUnresolved(estimates: LineEstimate[], durationMs: number): { startM
   return out;
 }
 
-export function proposeStoryTimings(input: {
+export interface ProposeTimingsInput {
   lines: readonly AutoSyncInputLine[];
   words: readonly WhisperWord[];
   language: string;
   durationMs: number;
   envelope?: Float32Array | null;
   hopMs?: number;
-}): AutoSyncProposal {
+  /** Default `story`. */
+  mode?: AutoSyncMode;
+}
+
+/** Story narration (one voice): short pauses are held by the previous line. */
+export function proposeStoryTimings(input: Omit<ProposeTimingsInput, "mode">): AutoSyncProposal {
+  return proposeTimings({ ...input, mode: "story" });
+}
+
+/** ReeTalk turns: each turn ends with its speaker's voice. */
+export function proposeDialogueTimings(input: Omit<ProposeTimingsInput, "mode">): AutoSyncProposal {
+  return proposeTimings({ ...input, mode: "dialogue" });
+}
+
+export function proposeTimings(input: ProposeTimingsInput): AutoSyncProposal {
   const { lines, words, language, durationMs } = input;
+  const mode = input.mode ?? "story";
   const byChar = alignsByCharacter(language);
   const ref = referenceTokens(lines, language);
   const hyp = hypothesisTokens(words, language);
@@ -832,7 +861,7 @@ export function proposeStoryTimings(input: {
   const estimates = lineEstimates(lines.length, ref, matches);
   const filled = fillUnresolved(estimates, durationMs);
   const refined = input.envelope && input.envelope.length
-    ? refineWithEnvelope(filled, input.envelope, durationMs, input.hopMs ?? ENVELOPE_HOP_MS)
+    ? refineWithEnvelope(filled, input.envelope, durationMs, input.hopMs ?? ENVELOPE_HOP_MS, holdGapFor(mode))
     : filled.map((value) => ({ startMs: value.startMs, endMs: value.endMs, pauseFound: false }));
   const ordered = enforceOrder(refined, durationMs);
   const hasEnvelope = !!(input.envelope && input.envelope.length);

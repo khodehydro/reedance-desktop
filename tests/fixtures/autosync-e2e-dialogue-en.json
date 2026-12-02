@@ -1,0 +1,196 @@
+{
+  "language": "en",
+  "source": "Written for the Reedance auto-sync e2e (ReeTalk style: two speakers, short replies, varied gaps).",
+  "speakers": [
+    {
+      "id": "sara",
+      "gender": "female"
+    },
+    {
+      "id": "amir",
+      "gender": "male"
+    }
+  ],
+  "lines": [
+    {
+      "id": "t01",
+      "speaker": "sara",
+      "text": "Excuse me, is anyone sitting here?",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "t02",
+      "speaker": "amir",
+      "text": "No.",
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "t03",
+      "speaker": "sara",
+      "text": "Great, thank you! It is so busy today.",
+      "pauseAfterMs": 700
+    },
+    {
+      "id": "t04",
+      "speaker": "amir",
+      "text": "Yes, it is. Are you taking the train to Leeds?",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "t05",
+      "speaker": "sara",
+      "text": "I am. The eight fifteen.",
+      "pauseAfterMs": 900
+    },
+    {
+      "id": "t06",
+      "speaker": "amir",
+      "text": "Oh no.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "t07",
+      "speaker": "sara",
+      "text": "What is wrong?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "t08",
+      "speaker": "amir",
+      "text": "I think it is late. Look at the board.",
+      "pauseAfterMs": 1200
+    },
+    {
+      "id": "t09",
+      "speaker": "sara",
+      "text": "Forty minutes? Really?",
+      "pauseAfterMs": 200
+    },
+    {
+      "id": "t10",
+      "speaker": "amir",
+      "text": "Really.",
+      "pauseAfterMs": 600
+    },
+    {
+      "id": "t11",
+      "speaker": "sara",
+      "text": "Then I need a coffee.",
+      "pauseAfterMs": 450
+    },
+    {
+      "id": "t12",
+      "speaker": "amir",
+      "text": "There is a small café next to platform two.",
+      "pauseAfterMs": 500
+    },
+    {
+      "id": "t13",
+      "speaker": "sara",
+      "text": "Is it good?",
+      "pauseAfterMs": 180
+    },
+    {
+      "id": "t14",
+      "speaker": "amir",
+      "text": "The coffee is fine, but the cakes are amazing.",
+      "pauseAfterMs": 800
+    },
+    {
+      "id": "t15",
+      "speaker": "sara",
+      "text": "Now you are talking!",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "t16",
+      "speaker": "amir",
+      "text": "I can show you, if you want.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "t17",
+      "speaker": "sara",
+      "text": "Sure. My name is Sara, by the way.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "t18",
+      "speaker": "amir",
+      "text": "Nice to meet you, Sara. I am Amir.",
+      "pauseAfterMs": 1000
+    },
+    {
+      "id": "t19",
+      "speaker": "sara",
+      "text": "Do you take this train every day, Amir?",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "t20",
+      "speaker": "amir",
+      "text": "Every Monday and Friday. I work in Leeds.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "t21",
+      "speaker": "sara",
+      "text": "What do you do there?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "t22",
+      "speaker": "amir",
+      "text": "I teach music at a school for young children.",
+      "pauseAfterMs": 900
+    },
+    {
+      "id": "t23",
+      "speaker": "sara",
+      "text": "That sounds wonderful.",
+      "pauseAfterMs": 220
+    },
+    {
+      "id": "t24",
+      "speaker": "amir",
+      "text": "It is noisy, but I love it.",
+      "pauseAfterMs": 500
+    },
+    {
+      "id": "t25",
+      "speaker": "sara",
+      "text": "Okay.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "t26",
+      "speaker": "amir",
+      "text": "Here we are. Two coffees and two cakes?",
+      "pauseAfterMs": 700
+    },
+    {
+      "id": "t27",
+      "speaker": "sara",
+      "text": "Yes, please. This one is on me.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "t28",
+      "speaker": "amir",
+      "text": "Thank you!",
+      "pauseAfterMs": 260
+    },
+    {
+      "id": "t29",
+      "speaker": "sara",
+      "text": "Thank you for the tip about the cakes.",
+      "pauseAfterMs": 600
+    },
+    {
+      "id": "t30",
+      "speaker": "amir",
+      "text": "Any time. Enjoy your trip.",
+      "pauseAfterMs": 0
+    }
+  ]
+}

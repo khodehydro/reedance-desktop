@@ -45,7 +45,8 @@ function eta(event: AutoSyncProgressEvent | null): string {
 type Stage = "idle" | "downloading" | "decoding" | "running" | "done";
 
 /**
- * Automatic story sync dialog: engine/model status, one-time model download
+ * Automatic sync dialog (story narration or ReeTalk turns, see `mode`):
+ * engine/model status, one-time model download
  * (resumable, verified), recognition + alignment with live progress, and a
  * summary of the proposal with the lines worth checking by ear. "Apply"
  * hands the proposal to the timeline as one undoable edit.
@@ -59,9 +60,12 @@ export function AutoSyncDialog({
   lineText,
   onClose,
   onApply,
+  mode = "story",
 }: {
   open: boolean;
   projectId: string;
+  /** `story`: the story narration of a song project. `dialogue`: the recording of a ReeTalk project. */
+  mode?: "story" | "dialogue";
   lineCount: number;
   timedCount: number;
   lineNumber: (lineId: string) => number;
@@ -70,6 +74,8 @@ export function AutoSyncDialog({
   onApply: (result: AutoSyncRunResult) => void;
 }): React.ReactElement | null {
   const { t, lang } = useLang();
+  const dialogue = mode === "dialogue";
+  const unitFa = dialogue ? "نوبت" : "سطر";
   const [status, setStatus] = useState<AutoSyncStatus | null>(null);
   const [modelId, setModelId] = useState<AutoSyncModelId>("large-v3");
   const [stage, setStage] = useState<Stage>("idle");
@@ -145,8 +151,8 @@ export function AutoSyncDialog({
     startedRef.current = Date.now();
     setProgress({ phase: "prepare", percent: 0 });
     try {
-      const bytes = await api.media.bytes(projectId, "story-audio");
-      if (!bytes) throw new Error(t("صوت داستان پیدا نشد.", "The story audio was not found."));
+      const bytes = await api.media.bytes(projectId, dialogue ? "audio" : "story-audio");
+      if (!bytes) throw new Error(dialogue ? t("صوت مکالمه پیدا نشد.", "The dialogue audio was not found.") : t("صوت داستان پیدا نشد.", "The story audio was not found."));
       const { pcm } = await decodeForWhisper(bytes);
       setStage("running");
       const next = await api.autoSync.run(projectId, {
@@ -192,7 +198,9 @@ export function AutoSyncDialog({
       {stage === "done" && result ? (
         <>
           <Button variant="primary" onClick={() => onApply(result)}>
-            {t(`اعمال روی تایم‌لاین (${result.lines.length} سطر)`, `Apply to the timeline (${result.lines.length} lines)`)}
+            {dialogue
+              ? t(`اعمال روی تایم‌لاین (${result.lines.length} نوبت)`, `Apply to the timeline (${result.lines.length} turns)`)
+              : t(`اعمال روی تایم‌لاین (${result.lines.length} سطر)`, `Apply to the timeline (${result.lines.length} lines)`)}
           </Button>
           <Button variant="ghost" onClick={() => void run(true)} title={t("تشخیص گفتار را از اول اجرا می‌کند (بدون حافظهٔ قبلی).", "Runs the recognition again from scratch (ignores the cache).")}>
             {t("اجرای دوباره", "Run again")}
@@ -220,13 +228,18 @@ export function AutoSyncDialog({
   );
 
   return (
-    <Modal open={open} title={t("سینک خودکار داستان با هوش مصنوعی (Whisper)", "Automatic story sync with AI (Whisper)")} onClose={close} footer={footer} wide>
+    <Modal open={open} title={dialogue ? t("سینک خودکار مکالمه با هوش مصنوعی (Whisper)", "Automatic dialogue sync with AI (Whisper)") : t("سینک خودکار داستان با هوش مصنوعی (Whisper)", "Automatic story sync with AI (Whisper)")} onClose={close} footer={footer} wide>
       <div className="autosync">
         <p className="tiny muted">
-          {t(
-            "Whisper صدای راوی را روی همین کامپیوتر گوش می‌دهد، متن سطرهای داستان را با آن جور می‌کند و مرز هر سطر را روی مکث واقعی صدا می‌گذارد. هیچ صدایی به اینترنت فرستاده نمی‌شود؛ فقط مدل یک بار دانلود می‌شود. بعد از اعمال، سطرهای زرد را یک بار گوش کنید.",
-            "Whisper listens to the narration on this computer, matches it with the story lines and cuts every line at the real pause in the audio. No audio leaves the computer; only the model is downloaded once. After applying, listen to the yellow lines once.",
-          )}
+          {dialogue
+            ? t(
+                "Whisper صدای مکالمه را روی همین کامپیوتر گوش می‌دهد، متن نوبت‌ها را با آن جور می‌کند و شروع و پایان هر نوبت را روی صدای واقعی همان گوینده می‌گذارد (پایان نوبت = جایی که گوینده ساکت می‌شود، نه شروع جواب طرف مقابل). هیچ صدایی به اینترنت فرستاده نمی‌شود؛ فقط مدل یک بار دانلود می‌شود. بعد از اعمال، نوبت‌های زرد را یک بار گوش کنید.",
+                "Whisper listens to the dialogue on this computer, matches it with the turns and puts each turn's start and end on its speaker's real voice (a turn ends where its speaker stops, not where the reply starts). No audio leaves the computer; only the model is downloaded once. After applying, listen to the yellow turns once.",
+              )
+            : t(
+                "Whisper صدای راوی را روی همین کامپیوتر گوش می‌دهد، متن سطرهای داستان را با آن جور می‌کند و مرز هر سطر را روی مکث واقعی صدا می‌گذارد. هیچ صدایی به اینترنت فرستاده نمی‌شود؛ فقط مدل یک بار دانلود می‌شود. بعد از اعمال، سطرهای زرد را یک بار گوش کنید.",
+                "Whisper listens to the narration on this computer, matches it with the story lines and cuts every line at the real pause in the audio. No audio leaves the computer; only the model is downloaded once. After applying, listen to the yellow lines once.",
+              )}
         </p>
 
         {status && !status.engineAvailable && (
@@ -279,8 +292,8 @@ export function AutoSyncDialog({
             </span>
             <span className="tiny muted">
               {t(
-                `مدل بزرگ روی پردازنده کار می‌کند (${status?.threads ?? "?"} رشته)؛ برای داستان ۲ دقیقه‌ای معمولاً چند دقیقه طول می‌کشد. دفعهٔ بعد برای همین صدا فوری است.`,
-                `The large model runs on the CPU (${status?.threads ?? "?"} threads); a 2-minute story usually takes a few minutes. Re-running on the same audio is instant.`,
+                `مدل بزرگ روی پردازنده کار می‌کند (${status?.threads ?? "?"} رشته)؛ برای صوت ۲ دقیقه‌ای معمولاً چند دقیقه طول می‌کشد. دفعهٔ بعد برای همین صدا فوری است.`,
+                `The large model runs on the CPU (${status?.threads ?? "?"} threads); 2 minutes of audio usually take a few minutes. Re-running on the same audio is instant.`,
               )}
             </span>
           </div>
@@ -292,9 +305,9 @@ export function AutoSyncDialog({
           <div className="autosync-result">
             <div className="row gap-sm wrap">
               <Badge tone={result.flaggedCount === 0 ? "ok" : "warn"}>
-                {t(`${result.lines.length - result.flaggedCount} سطر مطمئن`, `${result.lines.length - result.flaggedCount} confident`)}
+                {t(`${result.lines.length - result.flaggedCount} ${unitFa} مطمئن`, `${result.lines.length - result.flaggedCount} confident`)}
               </Badge>
-              {result.flaggedCount > 0 && <Badge tone="warn">{t(`${result.flaggedCount} سطر برای بازبینی`, `${result.flaggedCount} to review`)}</Badge>}
+              {result.flaggedCount > 0 && <Badge tone="warn">{t(`${result.flaggedCount} ${unitFa} برای بازبینی`, `${result.flaggedCount} to review`)}</Badge>}
               <Badge tone="muted">{t(`تطبیق متن ${Math.round(result.matchedRatio * 100)}٪`, `text matched ${Math.round(result.matchedRatio * 100)}%`)}</Badge>
               <Badge tone="muted">
                 {result.cached ? t("از حافظهٔ قبلی", "from cache") : t(`${Math.round(result.elapsedMs / 1000)} ثانیه`, `${Math.round(result.elapsedMs / 1000)} s`)} · {result.modelId} · {result.language}
@@ -303,22 +316,26 @@ export function AutoSyncDialog({
             {result.matchedRatio < 0.5 && (
               <Callout tone="warn" title={t("متن و صدا زیاد با هم نمی‌خوانند", "Text and audio barely match")}>
                 {t(
-                  "مطمئن شوید صوت داستان همین متن را می‌خواند و زبان پروژه درست است. نتیجه را با دقت گوش کنید.",
-                  "Make sure the narration reads this exact text and the project language is right. Check the result carefully.",
+                  dialogue
+                    ? "مطمئن شوید صوت مکالمه همین نوبت‌ها را به همین ترتیب می‌خواند و زبان پروژه درست است. نتیجه را با دقت گوش کنید."
+                    : "مطمئن شوید صوت داستان همین متن را می‌خواند و زبان پروژه درست است. نتیجه را با دقت گوش کنید.",
+                  dialogue
+                    ? "Make sure the recording speaks these turns in this order and the project language is right. Check the result carefully."
+                    : "Make sure the narration reads this exact text and the project language is right. Check the result carefully.",
                 )}
               </Callout>
             )}
             {timedCount > 0 && (
               <p className="tiny muted">
                 {t(
-                  `${timedCount} از ${lineCount} سطر الان زمان دارد؛ با اعمال، همهٔ زمان‌ها جایگزین می‌شوند (با Ctrl+Z برمی‌گردد).`,
-                  `${timedCount} of ${lineCount} lines already have times; applying replaces all of them (Ctrl+Z undoes it).`,
+                  `${timedCount} از ${lineCount} ${unitFa} الان زمان دارد؛ با اعمال، همهٔ زمان‌ها جایگزین می‌شوند (با Ctrl+Z برمی‌گردد).`,
+                  `${timedCount} of ${lineCount} ${dialogue ? "turns" : "lines"} already have times; applying replaces all of them (Ctrl+Z undoes it).`,
                 )}
               </p>
             )}
             {flagged.length > 0 ? (
               <div className="autosync-flagged">
-                <strong className="tiny">{t("سطرهایی که بهتر است گوش کنید:", "Lines worth a listen:")}</strong>
+                <strong className="tiny">{dialogue ? t("نوبت‌هایی که بهتر است گوش کنید:", "Turns worth a listen:") : t("سطرهایی که بهتر است گوش کنید:", "Lines worth a listen:")}</strong>
                 <ul>
                   {flagged.map((line) => (
                     <li key={line.lineId}>
@@ -332,7 +349,11 @@ export function AutoSyncDialog({
                 </ul>
               </div>
             ) : (
-              <p className="tiny">{t("همهٔ سطرها با اطمینان پیدا شدند. بعد از اعمال، یک بار داستان را پخش کنید.", "Every line was found confidently. Play the story once after applying.")}</p>
+              <p className="tiny">
+                {dialogue
+                  ? t("همهٔ نوبت‌ها با اطمینان پیدا شدند. بعد از اعمال، یک بار مکالمه را پخش کنید.", "Every turn was found confidently. Play the dialogue once after applying.")
+                  : t("همهٔ سطرها با اطمینان پیدا شدند. بعد از اعمال، یک بار داستان را پخش کنید.", "Every line was found confidently. Play the story once after applying.")}
+              </p>
             )}
           </div>
         )}

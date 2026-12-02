@@ -5,9 +5,9 @@
  *
  * The content shapes mirror `contracts/v1/*.schema.json` (Reedance v1).
  */
-import type { AutoSyncModelId, AutoSyncProposal } from "./autoSync";
+import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
 
-export type { AutoSyncModelId, AutoSyncProposal, AutoSyncLine, AutoSyncReason } from "./autoSync";
+export type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal, AutoSyncLine, AutoSyncReason } from "./autoSync";
 
 /**
  * Languages the studio can build packs for.
@@ -934,7 +934,7 @@ export interface Settings {
   complianceAckAt?: string;
 }
 
-/* ---- Automatic story sync (1.0.16) ---- */
+/* ---- Automatic sync: story narration (1.0.16) and ReeTalk turns (1.0.18) ---- */
 
 export interface AutoSyncModelStatus {
   id: AutoSyncModelId;
@@ -968,7 +968,7 @@ export interface AutoSyncProgressEvent {
 }
 
 export interface AutoSyncRunInput {
-  /** 16-bit mono PCM of the story narration. */
+  /** 16-bit mono PCM: the story narration (song project) or the dialogue recording (ReeTalk). */
   pcm: Uint8Array;
   sampleRate: number;
   modelId: AutoSyncModelId;
@@ -977,6 +977,8 @@ export interface AutoSyncRunInput {
 }
 
 export interface AutoSyncRunResult extends AutoSyncProposal {
+  /** `story` for a song project, `dialogue` for a ReeTalk project. */
+  mode: AutoSyncMode;
   modelId: AutoSyncModelId;
   language: string;
   /** Recognition came from the cache of this exact narration + model. */

@@ -1,5 +1,7 @@
 /**
- * End-to-end check of the automatic story sync with the real engine (CI).
+ * End-to-end check of the automatic sync with the real engine (CI): story
+ * narration (`--mode story`, default) or a two-voice ReeTalk-style dialogue
+ * (`--mode dialogue`, where turn ends are scored too).
  *
  *   node --import tsx scripts/autosync-e2e.ts --wav n.wav --truth n.truth.json \
  *     --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper/whisper-cli.exe \
@@ -12,7 +14,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { energyEnvelope, proposeStoryTimings, whisperWords, PRE_ROLL_MS, type AutoSyncModelId } from "../src/shared/autoSync";
+import { energyEnvelope, proposeTimings, whisperWords, PRE_ROLL_MS, TAIL_MS, type AutoSyncMode, type AutoSyncModelId } from "../src/shared/autoSync";
 import { transcribe } from "../src/main/whisper";
 
 const args = process.argv.slice(2);
@@ -41,6 +43,20 @@ function readWav(file: string): { pcm: Int16Array; sampleRate: number } {
   throw new Error("no data chunk");
 }
 
+/**
+ * Reference end of a line's voice: the last sample above −40 dBFS inside its
+ * SAPI clip (the synthesizer pads clips with digital silence, the room tone
+ * between clips is far below this level).
+ */
+function voiceOffsetMs(pcm: Int16Array, sampleRate: number, clipStartMs: number, clipEndMs: number): number {
+  const level = Math.round(32768 * 10 ** (-40 / 20));
+  const from = Math.max(0, Math.floor((clipStartMs / 1000) * sampleRate));
+  for (let index = Math.min(pcm.length - 1, Math.ceil((clipEndMs / 1000) * sampleRate)); index >= from; index -= 1) {
+    if (Math.abs(pcm[index]) >= level) return Math.round(((index + 1) / sampleRate) * 1000);
+  }
+  return clipEndMs;
+}
+
 function stats(values: number[]): { median: number; p90: number; max: number; mean: number } {
   const sorted = [...values].sort((a, b) => a - b);
   const at = (q: number): number => sorted[Math.min(sorted.length - 1, Math.floor(q * (sorted.length - 1)))];
@@ -53,8 +69,10 @@ async function main(): Promise<void> {
   const truth = JSON.parse(fs.readFileSync(option("--truth"), "utf8").replace(/^\uFEFF/, "")) as {
     durationMs: number;
     voice: string;
-    lines: { id: string; onsetMs: number; clipStartMs: number; clipEndMs: number }[];
+    lines: { id: string; speaker?: string; onsetMs: number; clipStartMs: number; clipEndMs: number }[];
   };
+  const mode = option("--mode", "story") as AutoSyncMode;
+  if (mode !== "story" && mode !== "dialogue") throw new Error(`unknown --mode ${mode}`);
   const { pcm, sampleRate } = readWav(option("--wav"));
   const durationMs = Math.round((pcm.length / sampleRate) * 1000);
   const modelId = option("--model-id", "large-v3") as AutoSyncModelId;
@@ -79,18 +97,25 @@ async function main(): Promise<void> {
   });
   const words = whisperWords(result.json);
   const envelope = energyEnvelope(pcm, sampleRate);
-  const proposal = proposeStoryTimings({ lines: story.lines, words, language: story.language, durationMs, envelope });
-  const raw = proposeStoryTimings({ lines: story.lines, words, language: story.language, durationMs });
+  const lines = story.lines.map((line) => ({ id: line.id, text: line.text }));
+  const proposal = proposeTimings({ lines, words, language: story.language, durationMs, envelope, mode });
+  const raw = proposeTimings({ lines, words, language: story.language, durationMs, mode });
 
   const truthById = new Map(truth.lines.map((line) => [line.id, line]));
   const rows = proposal.lines.map((line, index) => {
     const reference = truthById.get(line.lineId)!;
+    const offset = voiceOffsetMs(pcm, sampleRate, reference.clipStartMs, reference.clipEndMs);
+    const nextStart = proposal.lines[index + 1]?.startMs ?? durationMs;
     return {
       n: index + 1,
       id: line.lineId,
+      speaker: reference.speaker ?? "",
       truthOnset: reference.onsetMs,
       start: line.startMs,
       end: line.endMs,
+      truthOffset: offset,
+      // Dialogue: the turn should end at the voice offset + tail (capped by the next turn).
+      endErrorMs: line.endMs - Math.min(offset + TAIL_MS, nextStart),
       // Signed error of the speech onset implied by the cut (start + pre-roll).
       errorMs: line.startMs + PRE_ROLL_MS - reference.onsetMs,
       rawErrorMs: raw.lines[index].startMs - reference.onsetMs,
@@ -117,6 +142,15 @@ async function main(): Promise<void> {
     whisperOnlyErrorMs: stats(rawAbsolute),
     within100ms: rows.filter((row) => Math.abs(row.errorMs) <= 100).length,
     within250ms: rows.filter((row) => Math.abs(row.errorMs) <= 250).length,
+    mode,
+    ...(mode === "dialogue"
+      ? {
+          endErrorMs: stats(rows.map((row) => Math.abs(row.endErrorMs))),
+          endsWithin100ms: rows.filter((row) => Math.abs(row.endErrorMs) <= 100).length,
+          // A turn whose end reaches into the next speaker's voice would play the reply.
+          endsIntoNextVoice: rows.filter((row, index) => index < rows.length - 1 && row.end > rows[index + 1].truthOnset - 20).length,
+        }
+      : {}),
   };
   console.log(JSON.stringify(summary, null, 2));
   console.table(rows);
@@ -125,7 +159,11 @@ async function main(): Promise<void> {
   const line = `${label}: whisper ${summary.whisperSeconds}s for ${summary.audioSeconds}s audio (x${summary.realtimeFactor}), matched ${Math.round(summary.matchedRatio * 100)}%, ` +
     `onset error median ${summary.refinedErrorMs.median}ms p90 ${summary.refinedErrorMs.p90}ms max ${summary.refinedErrorMs.max}ms ` +
     `(whisper-only median ${summary.whisperOnlyErrorMs.median}ms max ${summary.whisperOnlyErrorMs.max}ms), ` +
-    `${summary.within100ms}/${summary.lines} within 100ms, flagged ${summary.flagged}`;
+    `${summary.within100ms}/${summary.lines} within 100ms, flagged ${summary.flagged}` +
+    (mode === "dialogue" && "endErrorMs" in summary && summary.endErrorMs
+      ? `; turn ends: median ${summary.endErrorMs.median}ms p90 ${summary.endErrorMs.p90}ms max ${summary.endErrorMs.max}ms, ` +
+        `${summary.endsWithin100ms}/${summary.lines} within 100ms, ${summary.endsIntoNextVoice} reach into the reply`
+      : "");
   console.log(`::notice title=autosync ${label}::${line}`);
   const worst = [...rows].sort((a, b) => Math.abs(b.errorMs) - Math.abs(a.errorMs)).slice(0, 5);
   console.log(`::notice title=autosync ${label} worst::${worst.map((row) => `#${row.n} ${row.errorMs}ms${row.flagged ? " (flagged)" : ""}`).join(", ")}`);

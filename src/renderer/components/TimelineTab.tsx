@@ -153,9 +153,12 @@ export function TimelineTab({
   const [filter, setFilter] = useState<BinFilter>("all");
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [autoSyncOpen, setAutoSyncOpen] = useState(false);
-  const storyAudioSha = story ? detail.media?.storyAudioSha256 : undefined;
-  const reviewStorageKey = reviewKey(projectId, storyAudioSha);
-  const [review, setReviewState] = useState<ReviewMap>(() => (story ? loadReview(reviewStorageKey) : {}));
+  /** Whisper auto-sync: the story narration (1.0.16) and ReeTalk turns (1.0.18); sung lyrics are not supported. */
+  const autoSyncMode: "story" | "dialogue" | null = story ? "story" : detail.summary.kind === "reetalk" ? "dialogue" : null;
+  const dialogueMode = autoSyncMode === "dialogue";
+  const autoSyncAudioSha = story ? detail.media?.storyAudioSha256 : dialogueMode ? detail.media?.audioSha256 : undefined;
+  const reviewStorageKey = reviewKey(projectId, autoSyncAudioSha);
+  const [review, setReviewState] = useState<ReviewMap>(() => (autoSyncMode ? loadReview(reviewStorageKey) : {}));
   const setReview = useCallback(
     (next: ReviewMap) => {
       setReviewState(next);
@@ -165,8 +168,8 @@ export function TimelineTab({
     [reviewStorageKey],
   );
   useEffect(() => {
-    if (story) setReviewState(loadReview(reviewStorageKey));
-  }, [story, reviewStorageKey]);
+    if (autoSyncMode) setReviewState(loadReview(reviewStorageKey));
+  }, [autoSyncMode, reviewStorageKey]);
 
   useEffect(() => {
     if (storedDuration > 0) setDurationMs((current) => (current > 0 && Math.abs(current - storedDuration) <= 250 ? current : storedDuration));
@@ -615,13 +618,21 @@ export function TimelineTab({
         timelineRef.current?.reveal(first.startMs, first.endMs);
       }
       if (firstFlag) setFilter("review");
+      const dialogueResult = result.mode === "dialogue";
       toast.push(
         result.flaggedCount
-          ? t(
-              `سینک خودکار اعمال شد. ${result.flaggedCount} سطر زرد را گوش کنید و در صورت نیاز جابه‌جا کنید (Ctrl+Z = برگشت).`,
-              `Automatic sync applied. Listen to the ${result.flaggedCount} yellow line(s) and adjust if needed (Ctrl+Z undoes).`,
-            )
-          : t("سینک خودکار اعمال شد؛ همهٔ سطرها مطمئن بودند. یک بار داستان را پخش کنید.", "Automatic sync applied; every line was confident. Play the story once."),
+          ? dialogueResult
+            ? t(
+                `سینک خودکار اعمال شد. ${result.flaggedCount} نوبت زرد را گوش کنید و در صورت نیاز جابه‌جا کنید (Ctrl+Z = برگشت).`,
+                `Automatic sync applied. Listen to the ${result.flaggedCount} yellow turn(s) and adjust if needed (Ctrl+Z undoes).`,
+              )
+            : t(
+                `سینک خودکار اعمال شد. ${result.flaggedCount} سطر زرد را گوش کنید و در صورت نیاز جابه‌جا کنید (Ctrl+Z = برگشت).`,
+                `Automatic sync applied. Listen to the ${result.flaggedCount} yellow line(s) and adjust if needed (Ctrl+Z undoes).`,
+              )
+          : dialogueResult
+            ? t("سینک خودکار اعمال شد؛ همهٔ نوبت‌ها مطمئن بودند. یک بار مکالمه را پخش کنید.", "Automatic sync applied; every turn was confident. Play the dialogue once.")
+            : t("سینک خودکار اعمال شد؛ همهٔ سطرها مطمئن بودند. یک بار داستان را پخش کنید.", "Automatic sync applied; every line was confident. Play the story once."),
         "ok",
       );
     },
@@ -843,18 +854,24 @@ export function TimelineTab({
             <Badge tone="ok">{t("ذخیره شد", "saved")}</Badge>
           )}
         </div>
-        {story && (
+        {autoSyncMode && (
           <span className="row gap-sm wrap">
             {reviewIds.length > 0 && (
-              <Button variant="subtle" size="sm" onClick={goToNextReview} title={t("سطر زرد بعدی را انتخاب و پخش می‌کند", "Selects and plays the next yellow line")}>
-                {t(`سطر بعدیِ بازبینی (${reviewIds.length})`, `Next to review (${reviewIds.length})`)}
+              <Button variant="subtle" size="sm" onClick={goToNextReview} title={dialogueMode ? t("نوبت زرد بعدی را انتخاب و پخش می‌کند", "Selects and plays the next yellow turn") : t("سطر زرد بعدی را انتخاب و پخش می‌کند", "Selects and plays the next yellow line")}>
+                {dialogueMode
+                  ? t(`نوبت بعدیِ بازبینی (${reviewIds.length})`, `Next turn to review (${reviewIds.length})`)
+                  : t(`سطر بعدیِ بازبینی (${reviewIds.length})`, `Next to review (${reviewIds.length})`)}
               </Button>
             )}
             <Button
               variant="primary"
               size="sm"
               onClick={() => setAutoSyncOpen(true)}
-              title={t("Whisper صدای راوی را گوش می‌دهد و همهٔ سطرها را خودکار سینک می‌کند", "Whisper listens to the narration and syncs every line automatically")}
+              title={
+                dialogueMode
+                  ? t("Whisper صدای مکالمه را گوش می‌دهد و همهٔ نوبت‌ها را خودکار سینک می‌کند", "Whisper listens to the dialogue and syncs every turn automatically")
+                  : t("Whisper صدای راوی را گوش می‌دهد و همهٔ سطرها را خودکار سینک می‌کند", "Whisper listens to the narration and syncs every line automatically")
+              }
             >
               ✨ {t("سینک خودکار با هوش مصنوعی", "Auto-sync with AI")}
             </Button>
@@ -1035,10 +1052,11 @@ export function TimelineTab({
         {t("هش صوت:", "audio sha256:")} <Mono>{(story ? detail.media.storyAudioSha256 ?? "" : detail.media.audioSha256).slice(0, 16)}…</Mono>
       </div>
 
-      {story && (
+      {autoSyncMode && (
         <AutoSyncDialog
           open={autoSyncOpen}
           projectId={projectId}
+          mode={autoSyncMode}
           lineCount={lyricLines.length}
           timedCount={timedCount}
           lineNumber={lineNumber}

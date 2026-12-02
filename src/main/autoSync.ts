@@ -6,7 +6,8 @@ import {
   AUTO_SYNC_MODELS,
   autoSyncModel,
   energyEnvelope,
-  proposeStoryTimings,
+  proposeTimings,
+  type AutoSyncMode,
   whisperLanguage,
   whisperWords,
   type WhisperWord,
@@ -28,10 +29,14 @@ import {
 } from "./whisper";
 
 /**
- * Orchestration of the automatic story sync for the IPC layer: model
- * download with progress, recognition of the story narration, alignment to
- * the story lines. The renderer only receives a proposal; it applies it to
- * the timeline as one undoable edit and the normal save path validates it.
+ * Orchestration of the automatic sync for the IPC layer: model download with
+ * progress, recognition, alignment. What is synced follows from the project:
+ *   - song project   → the story narration (`media.storyAudio*`) against the
+ *                      story lines (1.0.16);
+ *   - ReeTalk project → the dialogue recording (`media.audio*`) against the
+ *                      turns (1.0.18), with every turn ending on its speaker.
+ * The renderer only receives a proposal; it applies it to the timeline as one
+ * undoable edit and the normal save path validates it.
  */
 
 let downloadAbort: AbortController | null = null;
@@ -117,20 +122,35 @@ export async function autoSyncRun(
   if (!spec) throw new Error(`unknown model ${input.modelId}`);
   const row = loadProject(projectId);
   const content = readProjectContent(row);
-  if (isReeTalkContent(content)) throw new Error("ReeTalk dialogues have no story");
   const media = readMedia(projectId)?.media ?? null;
-  if (!media?.storyAudioSha256) throw new Error("add the story audio first / اول صوت داستان را اضافه کنید");
-  const lines = storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
-  if (lines.length === 0) throw new Error("the story has no lines to sync / داستان سطری برای سینک ندارد");
-  const language = whisperLanguage(content.targetLanguage);
   const pcmDurationMs = Math.round((input.pcm.length / input.sampleRate) * 1000);
-  const durationMs = media.storyAudioDurationMs && media.storyAudioDurationMs > 0 ? media.storyAudioDurationMs : pcmDurationMs;
+  let mode: AutoSyncMode;
+  let audioSha: string;
+  let declaredMs: number | undefined;
+  let lines: { id: string; text: string }[];
+  if (isReeTalkContent(content)) {
+    mode = "dialogue";
+    if (!media?.audioSha256) throw new Error("add the dialogue audio first / اول صوت مکالمه را اضافه کنید");
+    audioSha = media.audioSha256;
+    declaredMs = media.durationMs;
+    lines = content.turns.filter((turn) => turn.text.trim()).map((turn) => ({ id: turn.id, text: turn.text }));
+    if (lines.length === 0) throw new Error("the dialogue has no turns to sync / مکالمه نوبتی برای سینک ندارد");
+  } else {
+    mode = "story";
+    if (!media?.storyAudioSha256) throw new Error("add the story audio first / اول صوت داستان را اضافه کنید");
+    audioSha = media.storyAudioSha256;
+    declaredMs = media.storyAudioDurationMs;
+    lines = storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
+    if (lines.length === 0) throw new Error("the story has no lines to sync / داستان سطری برای سینک ندارد");
+  }
+  const language = whisperLanguage(content.targetLanguage);
+  const durationMs = declaredMs && declaredMs > 0 ? declaredMs : pcmDurationMs;
   const controller = new AbortController();
   runAbort = controller;
   const started = Date.now();
   try {
     emit({ phase: "prepare", percent: 0 });
-    const cachePath = cacheFile(media.storyAudioSha256, spec.id, language);
+    const cachePath = cacheFile(audioSha, spec.id, language);
     let words = input.fresh ? null : readCache(cachePath);
     const cached = words !== null;
     if (!words) {
@@ -150,9 +170,10 @@ export async function autoSyncRun(
     if (controller.signal.aborted) throw new Error("cancelled");
     emit({ phase: "align", percent: 100 });
     const envelope = energyEnvelope(input.pcm, input.sampleRate);
-    const proposal = proposeStoryTimings({ lines, words, language, durationMs, envelope });
+    const proposal = proposeTimings({ lines, words, language, durationMs, envelope, mode });
     const elapsedMs = Date.now() - started;
-    audit(projectId, "story-auto-sync", "operator", {
+    audit(projectId, mode === "dialogue" ? "reetalk-auto-sync" : "story-auto-sync", "operator", {
+      mode,
       model: spec.id,
       language,
       cached,
@@ -161,7 +182,7 @@ export async function autoSyncRun(
       matchedRatio: proposal.matchedRatio,
       elapsedMs,
     });
-    return { ...proposal, modelId: spec.id, language, cached, elapsedMs, durationMs };
+    return { ...proposal, mode, modelId: spec.id, language, cached, elapsedMs, durationMs };
   } finally {
     runAbort = null;
   }

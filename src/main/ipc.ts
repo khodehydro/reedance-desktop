@@ -464,7 +464,7 @@ export function registerIpc(): void {
     if (!(raw instanceof Uint8Array)) throw new Error("pcm must be bytes");
     const sampleRate = num(value.sampleRate, "sampleRate", 8000, 48000);
     if (raw.byteLength % 2 !== 0 || raw.byteLength < sampleRate * 2) throw new Error("pcm is too short or not 16-bit");
-    if (raw.byteLength > sampleRate * 2 * 60 * 30) throw new Error("the story narration is longer than 30 minutes");
+    if (raw.byteLength > sampleRate * 2 * 60 * 30) throw new Error("the recording is longer than 30 minutes");
     const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
     const fresh = value.fresh === undefined ? false : bool(value.fresh, "fresh");
     return autoSyncRun(project, { pcm, sampleRate, modelId: modelId(value.modelId), fresh }, (payload) => {

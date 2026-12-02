@@ -18,7 +18,7 @@ import type {
   StudioApi,
 } from "@shared/types";
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
-import { AUTO_SYNC_MODELS, energyEnvelope, proposeStoryTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
+import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import type { AutoSyncProgressEvent } from "@shared/types";
 import reetalkDemo from "../../../tests/fixtures/reetalk-en-t01-s01.json";
 
@@ -599,7 +599,7 @@ export function createMockBridge(): StudioApi {
     const ascending = timed.every((mark, index) => index === 0 || (mark.startMs ?? 0) > (timed[index - 1].startMs ?? 0));
     return [
       { key: "audio", labelFa: "فایل صوتی انتخاب شده است", labelEn: "Audio selected", ok: true, detail: media.audioFileName },
-      { key: "duration", labelFa: "مدت صوت измер شده", labelEn: "Duration measured", ok: true, detail: `${media.durationMs} ms` },
+      { key: "duration", labelFa: "مدت صوت اندازه‌گیری شده", labelEn: "Duration measured", ok: true, detail: `${media.durationMs} ms` },
       { key: "timed", labelFa: "همهٔ سطرها زمان دارند", labelEn: "All lines timed", ok: timed.length === content.lyrics.length, detail: `${timed.length}/${content.lyrics.length}` },
       { key: "timing", labelFa: "زمان‌ها صعودی‌اند", labelEn: "Timings ascending", ok: ascending, detail: ascending ? "ok" : "out of order" },
       (() => {
@@ -888,9 +888,12 @@ export function createMockBridge(): StudioApi {
           await new Promise((resolve) => setTimeout(resolve, 150));
           syncListeners.forEach((listener) => listener({ phase: "transcribe", percent }));
         }
-        const lines = storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
+        const mode = demoReetalk ? "dialogue" : "story";
+        const lines = demoReetalk
+          ? dialogue.turns.map((turn) => ({ id: turn.id, text: turn.text }))
+          : storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
         const pcm = new Int16Array(input.pcm.buffer.slice(input.pcm.byteOffset, input.pcm.byteOffset + input.pcm.byteLength));
-        const durationMs = media.storyAudioDurationMs ?? Math.round((pcm.length / input.sampleRate) * 1000);
+        const durationMs = (demoReetalk ? media.durationMs : media.storyAudioDurationMs) ?? Math.round((pcm.length / input.sampleRate) * 1000);
         const words: WhisperWord[] = [];
         const total = lines.reduce((sum, line) => sum + line.text.length + 8, 0);
         let cursor = 0;
@@ -903,8 +906,9 @@ export function createMockBridge(): StudioApi {
           });
           cursor += span;
         }
-        const proposal = proposeStoryTimings({ lines, words, language: content.targetLanguage, durationMs, envelope: energyEnvelope(pcm, input.sampleRate) });
-        return { ...proposal, modelId: input.modelId, language: content.targetLanguage, cached: false, elapsedMs: 900, durationMs };
+        const language = demoReetalk ? dialogue.targetLanguage : content.targetLanguage;
+        const proposal = proposeTimings({ lines, words, language, durationMs, envelope: energyEnvelope(pcm, input.sampleRate), mode });
+        return { ...proposal, mode, modelId: input.modelId, language, cached: false, elapsedMs: 900, durationMs };
       },
     },
     review: {

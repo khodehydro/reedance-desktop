@@ -518,5 +518,21 @@ test("the Android simulator renders a ReeTalk scenario as the chat screen", asyn
   questionsTab.click();
   await wait(100);
   assert.ok(doc.querySelectorAll(".rt-option").length >= 2, "question options are editable");
+
+  // 1.0.18: the ReeTalk timeline offers the Whisper auto-sync in dialogue mode.
+  projectTab("تایم‌لاین").click();
+  await wait(200);
+  const autoSync = Array.from(doc.querySelectorAll("button")).find((button) => /سینک خودکار با هوش مصنوعی/.test(button.textContent ?? "")) as unknown as HTMLElement;
+  assert.ok(autoSync, "the ReeTalk timeline has the automatic sync button");
+  assert.match(autoSync.getAttribute("title") ?? "", /مکالمه/, "the button speaks about the dialogue");
+  autoSync.click();
+  await wait(100);
+  assert.ok(doc.querySelector(".modal .autosync"), "the automatic sync dialog opens for a dialogue");
+  assert.match(doc.querySelector(".modal")?.textContent ?? "", /سینک خودکار مکالمه/, "the dialog is in dialogue mode");
+  assert.match(doc.querySelector(".modal .autosync")?.textContent ?? "", /نوبت/, "turn wording, not story lines");
+  assert.equal(doc.querySelectorAll(".autosync-model").length, 2, "the same two models are offered");
+  (Array.from(doc.querySelectorAll(".modal button")).find((button) => /^بستن$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
+  await wait(50);
+  assert.equal(doc.querySelector(".modal .autosync"), null, "the dialog closes");
   assert.deepEqual(errors, [], errors.join("; "));
 });

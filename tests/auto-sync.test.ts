@@ -6,8 +6,10 @@ import {
   energyEnvelope,
   hypothesisTokens,
   normalizeWord,
+  proposeDialogueTimings,
   proposeStoryTimings,
   referenceTokens,
+  TAIL_MS,
   whisperLanguage,
   whisperWords,
   type AutoSyncInputLine,
@@ -38,7 +40,18 @@ interface TruthWord {
  * length follows its letters, short gaps between words, a real pause between
  * lines, a low noise floor everywhere.
  */
-function narrate(lines: readonly AutoSyncInputLine[], options: { pauseMs?: number; leadMs?: number; seed?: number } = {}) {
+function narrate(
+  lines: readonly AutoSyncInputLine[],
+  options: {
+    pauseMs?: number;
+    leadMs?: number;
+    seed?: number;
+    /** Per-line voice (dialogue tests): fundamental frequency and loudness. */
+    voice?: (lineIndex: number) => { pitch: number; gain: number };
+    /** Per-line pause after the line, overriding pauseMs + jitter. */
+    pauseAfter?: (lineIndex: number) => number;
+  } = {},
+) {
   const random = rng(options.seed ?? 7);
   const truth: TruthWord[] = [];
   let cursor = options.leadMs ?? 600;
@@ -49,7 +62,7 @@ function narrate(lines: readonly AutoSyncInputLine[], options: { pauseMs?: numbe
       truth.push({ text: word, line: lineIndex, startMs: Math.round(cursor), endMs: Math.round(cursor + length) });
       cursor += length + (index < words.length - 1 ? 30 + random() * 40 : 0);
     });
-    cursor += (options.pauseMs ?? 550) + random() * 250;
+    cursor += options.pauseAfter ? options.pauseAfter(lineIndex) : (options.pauseMs ?? 550) + random() * 250;
   });
   const durationMs = Math.round(cursor + 700);
   const pcm = new Int16Array(Math.ceil((durationMs / 1000) * SR));
@@ -60,8 +73,9 @@ function narrate(lines: readonly AutoSyncInputLine[], options: { pauseMs?: numbe
     for (let index = from; index < to && index < pcm.length; index += 1) {
       const t = index / SR;
       const edge = Math.min(1, (index - from) / 160, (to - index) / 160);
-      const voice = Math.sin(2 * Math.PI * 140 * t) * 0.5 + Math.sin(2 * Math.PI * 280 * t) * 0.25 + (random() - 0.5) * 0.2;
-      pcm[index] = Math.round(voice * 9000 * edge);
+      const { pitch, gain } = options.voice?.(word.line) ?? { pitch: 140, gain: 1 };
+      const voice = Math.sin(2 * Math.PI * pitch * t) * 0.5 + Math.sin(2 * Math.PI * pitch * 2 * t) * 0.25 + (random() - 0.5) * 0.2;
+      pcm[index] = Math.round(voice * 9000 * gain * edge);
     }
   }
   return { truth, pcm, durationMs };
@@ -192,6 +206,69 @@ test("short pauses keep the highlight on until the next line; long pauses releas
   const tight = narrate(STORY.slice(0, 3), { pauseMs: 450, seed: 2 });
   const tightProposal = proposeStoryTimings({ lines: STORY.slice(0, 3), words: recognise(tight.truth), language: "en", durationMs: tight.durationMs, envelope: energyEnvelope(tight.pcm, SR) });
   assert.equal(tightProposal.lines[0].endMs, tightProposal.lines[1].startMs);
+});
+
+/* ---------------------------------------------------------------------- */
+/* ReeTalk dialogue mode (1.0.18)                                          */
+/* ---------------------------------------------------------------------- */
+
+const DIALOGUE: AutoSyncInputLine[] = [
+  { id: "t01", text: "Excuse me, is this seat free?" },
+  { id: "t02", text: "Yes." },
+  { id: "t03", text: "Thanks! Are you waiting for the eight o'clock train?" },
+  { id: "t04", text: "Okay, no, the nine fifteen to Leeds." },
+  { id: "t05", text: "Oh, I think that one is cancelled today." },
+  { id: "t06", text: "Really?" },
+  { id: "t07", text: "Check the board over there, next to the café." },
+  { id: "t08", text: "Thank you so much." },
+];
+/** Speaker A: low and loud. Speaker B: higher and 8 dB quieter. Pauses from a quick reply to a long think. */
+const DIALOGUE_VOICES = (line: number) => (line % 2 === 0 ? { pitch: 125, gain: 1 } : { pitch: 220, gain: 0.4 });
+const DIALOGUE_PAUSES = [260, 900, 320, 1400, 240, 700, 500, 0];
+
+test("dialogue: every turn starts at its speaker's onset and ends where the speaker stops", () => {
+  const { truth, pcm, durationMs } = narrate(DIALOGUE, { voice: DIALOGUE_VOICES, pauseAfter: (line) => DIALOGUE_PAUSES[line], seed: 11 });
+  const proposal = proposeDialogueTimings({ lines: DIALOGUE, words: recognise(truth, undefined, 5), language: "en", durationMs, envelope: energyEnvelope(pcm, SR) });
+  assert.equal(proposal.lines.length, DIALOGUE.length);
+  assertGateValid(proposal.lines, durationMs);
+  proposal.lines.forEach((line, index) => {
+    const words = truth.filter((word) => word.line === index);
+    const onset = words[0].startMs;
+    const offset = words[words.length - 1].endMs;
+    assert.ok(Math.abs(line.startMs + 80 - onset) <= 60, `turn ${index + 1} start ${line.startMs} vs onset ${onset}`);
+    // Ends on the speaker's last voiced frame + tail — never stretched to the reply.
+    const expectedEnd = Math.min(offset + TAIL_MS, proposal.lines[index + 1]?.startMs ?? durationMs);
+    assert.ok(Math.abs(line.endMs - expectedEnd) <= 60, `turn ${index + 1} end ${line.endMs} vs ${expectedEnd} (offset ${offset})`);
+    assert.equal(line.flagged, false, `turn ${index + 1} flagged: ${line.reasons.join(",")}`);
+  });
+  // A gap of 900 ms after "Yes." stays silent instead of being held by the turn.
+  assert.ok(proposal.lines[2].startMs - proposal.lines[1].endMs > 400, "the pause after a short turn is not bridged");
+});
+
+test("dialogue: a one-word turn whisper dropped is placed in its gap and flagged", () => {
+  const { truth, pcm, durationMs } = narrate(DIALOGUE, { voice: DIALOGUE_VOICES, pauseAfter: (line) => DIALOGUE_PAUSES[line], seed: 11 });
+  // Whisper often swallows short interjections between two longer turns.
+  const words = recognise(truth, (list) => list.filter((word) => word.text !== "Yes." && word.text !== "Really?"), 5);
+  const proposal = proposeDialogueTimings({ lines: DIALOGUE, words, language: "en", durationMs, envelope: energyEnvelope(pcm, SR) });
+  assertGateValid(proposal.lines, durationMs);
+  for (const index of [1, 5]) {
+    const line = proposal.lines[index];
+    const word = truth.find((candidate) => candidate.line === index)!;
+    assert.ok(line.flagged && line.reasons.includes("unmatched"), `turn ${index + 1} is flagged as unmatched`);
+    assert.ok(line.startMs <= word.startMs && line.endMs >= word.startMs, `turn ${index + 1} still covers its voice (${line.startMs}–${line.endMs} vs ${word.startMs})`);
+  }
+  // The neighbours keep their exact boundaries.
+  for (const index of [0, 2, 4, 6]) assert.equal(proposal.lines[index].flagged, false, `turn ${index + 1}`);
+});
+
+test("story mode still bridges the same short pauses that dialogue mode keeps", () => {
+  const { truth, pcm, durationMs } = narrate(DIALOGUE, { voice: DIALOGUE_VOICES, pauseAfter: (line) => DIALOGUE_PAUSES[line], seed: 11 });
+  const input = { lines: DIALOGUE, words: recognise(truth, undefined, 5), language: "en", durationMs, envelope: energyEnvelope(pcm, SR) };
+  const story = proposeStoryTimings(input);
+  const dialogue = proposeDialogueTimings(input);
+  assert.equal(story.lines[1].endMs, story.lines[2].startMs, "story: held through the 900 ms pause");
+  assert.ok(dialogue.lines[1].endMs < dialogue.lines[2].startMs, "dialogue: released at the speaker's offset");
+  story.lines.forEach((line, index) => assert.equal(line.startMs, dialogue.lines[index].startMs, "starts are identical in both modes"));
 });
 
 test("Turkish, German, Russian and French normalisation", () => {
