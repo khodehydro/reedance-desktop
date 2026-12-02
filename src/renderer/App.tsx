@@ -15,6 +15,7 @@ import { ProjectPage } from "./components/ProjectPage";
 import { Splash } from "./components/Splash";
 import { StatsPage } from "./components/StatsPage";
 import { SettingsPage } from "./components/SettingsPage";
+import { useFileDragHint } from "./components/DropZone";
 import {
   Badge,
   Button,
@@ -47,6 +48,7 @@ const LOCALES: Record<TargetLanguage, string> = Object.fromEntries(
 ) as Record<TargetLanguage, string>;
 
 function AppInner(): React.ReactElement {
+  useFileDragHint();
   const [info, setInfo] = useState<AppInfo | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
   const [library, setLibrary] = useState<LibraryData>(EMPTY_LIBRARY);
@@ -130,10 +132,10 @@ function AppInner(): React.ReactElement {
     return offLibrary;
   }, [refreshLibrary]);
 
-  const runImport = useCallback(async () => {
+  const runImport = useCallback(async (file?: File) => {
     setBusy("import");
     try {
-      const outcome = await api.projects.importDraft();
+      const outcome = await api.projects.importDraft(file);
       if (!outcome) return;
       await refreshLibrary();
       setView({ name: "project", projectId: outcome.projectId });

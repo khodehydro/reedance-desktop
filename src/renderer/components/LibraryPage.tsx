@@ -4,6 +4,7 @@ import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate, formatSeconds, shortHash, versionLabel } from "../format";
 import { Badge, Button, Callout, Empty, Mono, Progress, Section, useToast } from "./ui";
+import { DropZone } from "./DropZone";
 
 const LANGUAGES: { id: TargetLanguage | "all"; fa: string; en: string; flag: string }[] = [
   { id: "all", fa: "همه", en: "All", flag: "◍" },
@@ -39,7 +40,8 @@ export function LibraryPage({
   busy: string | null;
   onRefresh: () => Promise<void>;
   onRescan: () => Promise<void>;
-  onImport: () => Promise<void>;
+  /** Open dialog, or import a draft dropped onto the library page. */
+  onImport: (file?: File) => Promise<void>;
   onNewProject: () => void;
   onOpenProject: (projectId: string) => void;
   onStats: () => void;
@@ -85,6 +87,13 @@ export function LibraryPage({
   };
 
   return (
+    <DropZone
+      kind="draft"
+      disabled={busy === "import"}
+      onFile={(file) => void onImport(file)}
+      label={t("رها کنید تا پیش‌نویس وارد شود (.rddraft.json)", "Drop to import the draft (.rddraft.json)")}
+      className="dropzone-page"
+    >
     <div className="page">
       <div className="page-head">
         <div>
@@ -164,8 +173,8 @@ export function LibraryPage({
         <Empty
           title={t("هنوز پروژه‌ای نیست", "No projects yet")}
           body={t(
-            "فایل .rddraft.json ساختهٔ ایجنت را وارد کنید یا یک پروژهٔ خالی بسازید. ورود پیش‌نویس مجوز انتشار نیست.",
-            "Import the agent's .rddraft.json or start a blank project. Importing a draft is not a publishing licence.",
+            "فایل .rddraft.json ساختهٔ ایجنت را وارد کنید (یا همین‌جا بکشید و رها کنید) یا یک پروژهٔ خالی بسازید. ورود پیش‌نویس مجوز انتشار نیست.",
+            "Import the agent's .rddraft.json (or drag & drop it here) or start a blank project. Importing a draft is not a publishing licence.",
           )}
           action={
             <div className="row gap">
@@ -342,6 +351,7 @@ export function LibraryPage({
         )}
       </p>
     </div>
+    </DropZone>
   );
 }
 

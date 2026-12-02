@@ -13,7 +13,17 @@ import type {
 } from "../shared/types";
 import { SUPPORTED_LANGUAGES, isReeTalkContent, isTargetLanguage } from "../shared/types";
 import { CH } from "../shared/ipc";
-import { all, audit, flushNow } from "./db";
+import { all, audit, flushNow, getSetting, setSetting } from "./db";
+import {
+  AUDIO_EXTENSIONS,
+  DRAFT_EXTENSIONS,
+  IMAGE_EXTENSIONS,
+  droppedFile,
+  lastDialogDir,
+  rememberDialogPath,
+  saveDefaultPath,
+  type DialogScope,
+} from "./fileInputs";
 import { rescanArchive, stageExport } from "./archive";
 import { runExport, runQuickExport, verifyExportReport } from "./exporter";
 import { createEmptyDraft, importDraftFile, replaceDraftFile } from "./import";
@@ -111,29 +121,56 @@ function speak(text: string, lang: string): boolean {
   }
 }
 
-async function pickFile(filters: Electron.FileFilter[], title: string): Promise<string | null> {
+/** Settings-table store for the remembered dialog folders. */
+const dialogStore = { get: getSetting, set: setSetting };
+
+/**
+ * Open dialog that starts in the folder this kind of file was last picked
+ * (or dropped) from, and remembers the new folder.
+ */
+async function pickFile(filters: Electron.FileFilter[], title: string, scope: DialogScope): Promise<string | null> {
   const parent = mainWindow();
-  const result = parent
-    ? await dialog.showOpenDialog(parent, { title, filters, properties: ["openFile"] })
-    : await dialog.showOpenDialog({ title, filters, properties: ["openFile"] });
-  return result.canceled || result.filePaths.length === 0 ? null : result.filePaths[0];
+  const options: Electron.OpenDialogOptions = { title, filters, properties: ["openFile"], defaultPath: lastDialogDir(dialogStore, scope) };
+  const result = parent ? await dialog.showOpenDialog(parent, options) : await dialog.showOpenDialog(options);
+  if (result.canceled || result.filePaths.length === 0) return null;
+  rememberDialogPath(dialogStore, scope, result.filePaths[0]);
+  return result.filePaths[0];
+}
+
+/** A dropped file (validated for this zone) or, without one, the open dialog. */
+async function fileFromDropOrDialog(
+  dropped: unknown,
+  extensions: readonly string[],
+  scope: DialogScope,
+  filters: Electron.FileFilter[],
+  title: string,
+): Promise<string | null> {
+  if (dropped === undefined || dropped === null) return pickFile(filters, title, scope);
+  const file = droppedFile(dropped, extensions, "dropped file");
+  rememberDialogPath(dialogStore, scope, file);
+  return file;
 }
 
 async function pickFolder(title: string): Promise<string | null> {
   const parent = mainWindow();
-  const result = parent
-    ? await dialog.showOpenDialog(parent, { title, properties: ["openDirectory", "createDirectory"] })
-    : await dialog.showOpenDialog({ title, properties: ["openDirectory", "createDirectory"] });
-  return result.canceled || result.filePaths.length === 0 ? null : result.filePaths[0];
+  const options: Electron.OpenDialogOptions = {
+    title,
+    properties: ["openDirectory", "createDirectory"],
+    defaultPath: lastDialogDir(dialogStore, "folder"),
+  };
+  const result = parent ? await dialog.showOpenDialog(parent, options) : await dialog.showOpenDialog(options);
+  if (result.canceled || result.filePaths.length === 0) return null;
+  rememberDialogPath(dialogStore, "folder", result.filePaths[0], true);
+  return result.filePaths[0];
 }
 
 async function saveTextFile(options: { defaultName: string; contents: string; filters?: Electron.FileFilter[] }): Promise<string | null> {
   const parent = mainWindow();
-  const result = parent
-    ? await dialog.showSaveDialog(parent, { defaultPath: options.defaultName, filters: options.filters })
-    : await dialog.showSaveDialog({ defaultPath: options.defaultName, filters: options.filters });
+  const dialogOptions: Electron.SaveDialogOptions = { defaultPath: saveDefaultPath(dialogStore, options.defaultName), filters: options.filters };
+  const result = parent ? await dialog.showSaveDialog(parent, dialogOptions) : await dialog.showSaveDialog(dialogOptions);
   if (result.canceled || !result.filePath) return null;
   fs.writeFileSync(result.filePath, options.contents, "utf8");
+  rememberDialogPath(dialogStore, "save", result.filePath);
   return result.filePath;
 }
 
@@ -195,9 +232,9 @@ export function registerIpc(): void {
     return listLibrary(settings.archiveDir, app.getPath("userData"));
   });
 
-  ipcMain.handle(CH.projectImport, () => {
+  ipcMain.handle(CH.projectImport, (_event, dropped: unknown) => {
     return (async () => {
-      const file = await pickFile([{ name: "Reedance draft", extensions: ["json"] }], "Import *.rddraft.json");
+      const file = await fileFromDropOrDialog(dropped, DRAFT_EXTENSIONS, "draft", [{ name: "Reedance draft", extensions: ["json"] }], "Import *.rddraft.json");
       if (!file) return null;
       const stat = fs.statSync(file);
       if (stat.size > DRAFT_MAX) throw new Error("draft is larger than 4 MiB");
@@ -239,6 +276,7 @@ export function registerIpc(): void {
     const file = await pickFile(
       [{ name: "Reedance / ReeTalk draft", extensions: ["json"] }],
       "Replace the project JSON (same id) — audio, cover and timings are kept",
+      "draft",
     );
     if (!file) return null;
     if (fs.statSync(file).size > DRAFT_MAX) throw new Error("draft is larger than 4 MiB");
@@ -258,10 +296,13 @@ export function registerIpc(): void {
     notifyChanged();
   });
 
-  ipcMain.handle(CH.mediaSelectAudio, async (_event, projectId: unknown) => {
+  ipcMain.handle(CH.mediaSelectAudio, async (_event, projectId: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
-    const file = await pickFile(
-      [{ name: "Audio", extensions: ["mp3", "m4a", "wav"] }],
+    const file = await fileFromDropOrDialog(
+      dropped,
+      AUDIO_EXTENSIONS,
+      "media",
+      [{ name: "Audio", extensions: [...AUDIO_EXTENSIONS] }],
       "Select the song audio from this computer",
     );
     if (!file) return null;
@@ -275,10 +316,13 @@ export function registerIpc(): void {
     return outcome;
   });
 
-  ipcMain.handle(CH.mediaSelectCover, async (_event, projectId: unknown) => {
+  ipcMain.handle(CH.mediaSelectCover, async (_event, projectId: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
-    const file = await pickFile(
-      [{ name: "Cover image", extensions: ["jpg", "jpeg", "png", "webp"] }],
+    const file = await fileFromDropOrDialog(
+      dropped,
+      IMAGE_EXTENSIONS,
+      "media",
+      [{ name: "Cover image", extensions: [...IMAGE_EXTENSIONS] }],
       "Select the cover art from this computer",
     );
     if (!file) return null;
@@ -293,12 +337,15 @@ export function registerIpc(): void {
     return { media: updated, warnings: [], durationSource: "container" as const };
   });
 
-  ipcMain.handle(CH.mediaSelectStoryAudio, async (_event, projectId: unknown) => {
+  ipcMain.handle(CH.mediaSelectStoryAudio, async (_event, projectId: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
     const media = readMedia(project)?.media;
     if (!media) throw new Error("select the song audio before the story audio");
-    const file = await pickFile(
-      [{ name: "Story audio", extensions: ["mp3", "m4a", "wav"] }],
+    const file = await fileFromDropOrDialog(
+      dropped,
+      AUDIO_EXTENSIONS,
+      "media",
+      [{ name: "Story audio", extensions: [...AUDIO_EXTENSIONS] }],
       "Select the story narration audio from this computer",
     );
     if (!file) return null;

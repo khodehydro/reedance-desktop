@@ -5,6 +5,7 @@ import { useLang } from "../i18n";
 import { formatMs } from "../format";
 import { decodeForWhisper, WHISPER_SAMPLE_RATE } from "../autoSyncAudio";
 import { Badge, Button, Callout, Modal, Progress } from "./ui";
+import { SparkleIcon } from "./AiSyncButton";
 
 export function reasonLabel(reason: AutoSyncReason, t: (fa: string, en: string) => string): string {
   switch (reason) {
@@ -28,7 +29,8 @@ export function reasonLabel(reason: AutoSyncReason, t: (fa: string, en: string) 
 }
 
 function gb(bytes: number): string {
-  return `${(bytes / 1e9).toFixed(2)} GB`;
+  // Left-to-right isolate: "3.10 GB" keeps its order inside Persian text.
+  return `\u2066${(bytes / 1e9).toFixed(2)} GB\u2069`;
 }
 
 function speedText(bytesPerSecond: number | undefined): string {
@@ -213,9 +215,13 @@ export function AutoSyncDialog({
           {stage === "downloading" ? t("توقف دانلود", "Pause download") : t("توقف", "Stop")}
         </Button>
       ) : model?.downloaded ? (
-        <Button variant="primary" onClick={() => void run(false)} disabled={!status?.engineAvailable}>
-          {t("شروع سینک خودکار", "Start automatic sync")}
-        </Button>
+        <button type="button" className="ai-sync-btn ai-sync-btn-compact" onClick={() => void run(false)} disabled={!status?.engineAvailable}>
+          <span className="ai-sync-glow" aria-hidden="true" />
+          <span className="ai-sync-icon">
+            <SparkleIcon size={16} />
+          </span>
+          <span className="ai-sync-label">{t("شروع سینک خودکار", "Start automatic sync")}</span>
+        </button>
       ) : (
         <Button variant="primary" onClick={() => void download()} disabled={!status?.engineAvailable || !model}>
           {model && model.partialBytes > 0

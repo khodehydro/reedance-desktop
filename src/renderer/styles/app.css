@@ -990,3 +990,143 @@
     max-height: 260px;
   }
 }
+
+/* ---- Drag & drop of files onto designated zones (1.0.19) ---- */
+
+.dropzone {
+  position: relative;
+  border-radius: var(--radius);
+}
+
+.dropzone-page {
+  min-height: 100%;
+}
+
+/* While files are dragged over the window, every zone shows it can take them. */
+.is-dragging-files .dropzone::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: calc(var(--radius) + 4px);
+  pointer-events: none;
+  z-index: 4;
+  animation: dropzone-breathe 1.6s ease-in-out infinite;
+}
+
+.is-dragging-files .dropzone-page::before {
+  inset: 8px;
+}
+
+/* A nested zone (the cover inside the audio section) is drawn on its own. */
+.is-dragging-files .dropzone .dropzone::before {
+  border-color: color-mix(in srgb, var(--mint) 60%, transparent);
+}
+
+.dropzone-overlay {
+  position: absolute;
+  inset: -4px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  border-radius: calc(var(--radius) + 4px);
+  border: 2px dashed var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, color-mix(in srgb, var(--bg) 78%, transparent));
+  backdrop-filter: blur(3px);
+  color: var(--text);
+  pointer-events: none;
+  animation: dropzone-in 0.14s ease-out;
+}
+
+.dropzone-overlay strong {
+  font-size: 15px;
+}
+
+.dropzone-overlay .tiny {
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.dropzone-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+.dropzone.is-reject > .dropzone-overlay {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, color-mix(in srgb, var(--bg) 80%, transparent));
+}
+
+.dropzone.is-reject > .dropzone-overlay .dropzone-icon {
+  background: var(--danger);
+  color: #fff;
+  box-shadow: none;
+}
+
+.dropzone-page > .dropzone-overlay {
+  position: fixed;
+  inset: 24px;
+}
+
+.dropzone-page > .dropzone-overlay strong {
+  font-size: 20px;
+}
+
+.dropzone-cover > .dropzone-overlay strong {
+  font-size: 13px;
+}
+
+.drop-hint {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cover-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.cover-placeholder .tiny {
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+  max-width: 85%;
+  text-align: center;
+}
+
+@keyframes dropzone-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dropzone-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}

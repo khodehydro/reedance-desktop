@@ -72,6 +72,10 @@ heard are flagged (`off-voice`). Real-engine check with **two SAPI voices**
 (median 5 ms, max 35 ms) and 30/30 ends within 100 ms (median 11 ms, max
 17 ms), none reaching into the reply; story results unchanged (40/40).
 
+**Drag & drop (1.0.19)** — audio, covers, story audio and drafts can be
+dropped onto their zones (validated again in the main process); every file
+dialog reopens in the last folder used for that kind of file.
+
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses
 the repository `logo.png` as window icon, sidebar mark, splash logo and

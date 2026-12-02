@@ -786,12 +786,19 @@ export function createMockBridge(): StudioApi {
       remove: async () => undefined,
     },
     media: {
-      selectAudio: async () => ({ media, warnings: [], durationSource: "container" }),
-      selectCover: async () => ({ media, warnings: [], durationSource: "container" }),
+      // A dropped file (browser preview: name and size only) is recorded like an import.
+      selectAudio: async (_projectId, file) => {
+        if (file) media = { ...media, audioFileName: file.name, sourceName: file.name, bytes: file.size || media.bytes, importedAt: new Date().toISOString() };
+        return { media, warnings: [], durationSource: "container" as const };
+      },
+      selectCover: async (_projectId, file) => {
+        if (file) media = { ...media, coverBytes: file.size || media.coverBytes, coverMimeType: file.type || media.coverMimeType };
+        return { media, warnings: [], durationSource: "container" as const };
+      },
       removeCover: async () => ({ media, warnings: [], durationSource: "container" }),
-      selectStoryAudio: async () => {
+      selectStoryAudio: async (_projectId, file) => {
         storyMarks = [];
-        media = { ...media, storyAudioFileName: "story.mp3", storyAudioDurationMs: 42_000, storyAudioBytes: 1_048_576, storyAudioMimeType: "audio/mpeg", storyAudioSha256: media.audioSha256, storyAudioExtension: "mp3", storyAudioPath: media.audioPath };
+        media = { ...media, storyAudioFileName: file?.name ?? "story.mp3", storyAudioDurationMs: 42_000, storyAudioBytes: 1_048_576, storyAudioMimeType: "audio/mpeg", storyAudioSha256: media.audioSha256, storyAudioExtension: "mp3", storyAudioPath: media.audioPath };
         return { media, warnings: [], durationSource: "container" as const };
       },
       removeStoryAudio: async () => {

@@ -9,6 +9,7 @@ import { clipBounds, estimateLineMs, hasRoom, MIN_CLIP_MS, type ClipBounds } fro
 import { AudioTimeline, type AudioTimelineHandle, type DropPayload, type TimelineClip } from "./AudioTimeline";
 import { Badge, Button, Callout, Mono, useToast } from "./ui";
 import type { AutoSyncReason, AutoSyncRunResult } from "@shared/types";
+import { AiSyncButton } from "./AiSyncButton";
 import { AutoSyncDialog, reasonLabel } from "./AutoSyncDialog";
 
 interface MarkDraft {
@@ -863,18 +864,15 @@ export function TimelineTab({
                   : t(`سطر بعدیِ بازبینی (${reviewIds.length})`, `Next to review (${reviewIds.length})`)}
               </Button>
             )}
-            <Button
-              variant="primary"
-              size="sm"
+            <AiSyncButton
               onClick={() => setAutoSyncOpen(true)}
+              refreshKey={autoSyncOpen}
               title={
                 dialogueMode
                   ? t("Whisper صدای مکالمه را گوش می‌دهد و همهٔ نوبت‌ها را خودکار سینک می‌کند", "Whisper listens to the dialogue and syncs every turn automatically")
                   : t("Whisper صدای راوی را گوش می‌دهد و همهٔ سطرها را خودکار سینک می‌کند", "Whisper listens to the narration and syncs every line automatically")
               }
-            >
-              ✨ {t("سینک خودکار با هوش مصنوعی", "Auto-sync with AI")}
-            </Button>
+            />
           </span>
         )}
         <Button

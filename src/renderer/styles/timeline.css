@@ -1174,3 +1174,237 @@ body.is-dragging-line * {
 .autosync-maintenance .link-btn {
   font-size: inherit;
 }
+
+/* ---- Auto-sync button (1.0.19 redesign) ---- */
+
+.ai-sync-btn {
+  --ai-a: #7b5cff;
+  --ai-b: #3d8bff;
+  --ai-c: #19c3e6;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 5px 8px 5px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--ai-a) 0%, var(--ai-b) 55%, var(--ai-c) 100%);
+  background-size: 160% 100%;
+  background-position: 0% 50%;
+  box-shadow:
+    0 8px 24px -10px color-mix(in srgb, var(--ai-a) 85%, transparent),
+    0 2px 6px -2px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.2s ease,
+    background-position 0.5s ease,
+    filter 0.2s ease;
+}
+
+[dir="rtl"] .ai-sync-btn {
+  padding: 5px 16px 5px 8px;
+}
+
+/* Moving sheen. */
+.ai-sync-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.38) 48%, transparent 66%);
+  transform: translateX(-120%);
+  animation: ai-sheen 5.5s ease-in-out 1.2s infinite;
+}
+
+.ai-sync-glow {
+  position: absolute;
+  inset: auto -20% -70% -20%;
+  height: 120%;
+  z-index: -2;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.28), transparent);
+  pointer-events: none;
+}
+
+.ai-sync-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-position: 100% 50%;
+  box-shadow:
+    0 14px 32px -10px color-mix(in srgb, var(--ai-a) 95%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--ai-b) 22%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.ai-sync-btn:hover:not(:disabled) .ai-sparkle {
+  transform: rotate(18deg) scale(1.08);
+}
+
+.ai-sync-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.ai-sync-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 5px var(--ai-c);
+}
+
+.ai-sync-btn:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.7) brightness(0.8);
+  opacity: 0.65;
+}
+
+.ai-sync-btn:disabled::after {
+  animation: none;
+}
+
+.ai-sync-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.ai-sparkle {
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.65));
+}
+
+.ai-sparkle-main {
+  transform-origin: 10px 9px;
+  animation: ai-twinkle 2.8s ease-in-out infinite;
+}
+
+.ai-sparkle-small {
+  transform-origin: 18.5px 16.5px;
+  animation: ai-twinkle 2.8s ease-in-out 0.9s infinite;
+}
+
+.ai-sparkle-dot {
+  animation: ai-blink 2.8s ease-in-out 1.6s infinite;
+}
+
+.ai-sync-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  text-align: start;
+}
+
+.ai-sync-label {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.ai-sync-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.82;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.ai-sync-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  background: rgba(8, 14, 32, 0.32);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.ai-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7dffc4;
+  box-shadow: 0 0 0 3px rgba(125, 255, 196, 0.25);
+}
+
+.ai-sync-chip.is-ready .ai-sync-dot {
+  animation: ai-pulse 2s ease-in-out infinite;
+}
+
+.ai-sync-chip.is-download .ai-sync-dot {
+  background: #ffd36b;
+  box-shadow: 0 0 0 3px rgba(255, 211, 107, 0.25);
+}
+
+/* Footer variant in the dialog ("Start automatic sync"). */
+.ai-sync-btn-compact {
+  min-height: 40px;
+  padding: 4px 18px 4px 6px;
+  gap: 8px;
+}
+
+[dir="rtl"] .ai-sync-btn-compact {
+  padding: 4px 6px 4px 18px;
+}
+
+.ai-sync-btn-compact .ai-sync-icon {
+  width: 30px;
+  height: 30px;
+}
+
+@keyframes ai-sheen {
+  0%,
+  70% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes ai-twinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.78);
+    opacity: 0.8;
+  }
+}
+
+@keyframes ai-blink {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ai-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(125, 255, 196, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(125, 255, 196, 0.08);
+  }
+}

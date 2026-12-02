@@ -1010,7 +1010,8 @@ export interface StudioApi {
     list(): Promise<LibraryData>;
   };
   projects: {
-    importDraft(): Promise<ImportOutcome | null>;
+    /** Open dialog, or import `file` when a draft was dropped onto the window. */
+    importDraft(file?: File): Promise<ImportOutcome | null>;
     createEmpty(input: {
       songId: string;
       title: string;
@@ -1027,10 +1028,15 @@ export interface StudioApi {
     remove(projectId: string): Promise<void>;
   };
   media: {
-    selectAudio(projectId: string): Promise<MediaOutcome | null>;
-    selectCover(projectId: string): Promise<MediaOutcome | null>;
+    /**
+     * Open dialog (starting in the last folder used), or — when `file` is
+     * given — import a file dropped onto the zone. The preload resolves the
+     * dropped File to its path; the main process re-validates it.
+     */
+    selectAudio(projectId: string, file?: File): Promise<MediaOutcome | null>;
+    selectCover(projectId: string, file?: File): Promise<MediaOutcome | null>;
     removeCover(projectId: string): Promise<MediaOutcome>;
-    selectStoryAudio(projectId: string): Promise<MediaOutcome | null>;
+    selectStoryAudio(projectId: string, file?: File): Promise<MediaOutcome | null>;
     removeStoryAudio(projectId: string): Promise<MediaOutcome>;
     reportDuration(projectId: string, durationMs: number, kind?: "audio" | "story-audio"): Promise<MediaOutcome>;
     playUrl(projectId: string, kind: "audio" | "cover" | "story-audio"): Promise<string | null>;

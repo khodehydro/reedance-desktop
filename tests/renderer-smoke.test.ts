@@ -519,11 +519,40 @@ test("the Android simulator renders a ReeTalk scenario as the chat screen", asyn
   await wait(100);
   assert.ok(doc.querySelectorAll(".rt-option").length >= 2, "question options are editable");
 
+  // 1.0.19: audio and cover can be dragged from the computer onto their zones.
+  projectTab("نمای کلی").click();
+  await wait(150);
+  const dropEvent = (type: string, names: string[]) => {
+    const event = new window.Event(type, { bubbles: true, cancelable: true });
+    const files = names.map((name) => ({ name, size: 2048, type: name.endsWith(".mp3") ? "audio/mpeg" : "" }));
+    Object.defineProperty(event, "dataTransfer", {
+      value: { types: ["Files"], files, items: files.map((file) => ({ kind: "file", type: file.type })), dropEffect: "none" },
+    });
+    return event;
+  };
+  const audioZone = doc.querySelector(".dropzone-audio .panel") as unknown as HTMLElement;
+  assert.ok(audioZone, "the audio section is a drop zone");
+  assert.match(doc.querySelector(".dropzone-audio")?.textContent ?? "", /بکشید و رها کنید/, "the zone tells that files can be dropped");
+  audioZone.dispatchEvent(dropEvent("dragenter", ["take-2.mp3"]));
+  await wait(30);
+  assert.match(doc.querySelector(".dropzone-audio.is-accept .dropzone-overlay")?.textContent ?? "", /رها کنید تا صوت جایگزین شود/, "dragging shows what the drop will do");
+  audioZone.dispatchEvent(dropEvent("drop", ["notes.txt", "take-2.mp3"]));
+  await wait(250);
+  assert.equal(doc.querySelector(".dropzone-overlay"), null, "the overlay goes away on drop");
+  assert.match(doc.body.textContent ?? "", /take-2\.mp3/, "the dropped audio (first accepted file) was imported");
+  const coverZone = doc.querySelector(".dropzone-cover .cover-box") as unknown as HTMLElement;
+  assert.ok(coverZone, "the cover is its own drop zone inside the audio section");
+  coverZone.dispatchEvent(dropEvent("drop", ["notes.pdf"]));
+  await wait(80);
+  assert.match(doc.body.textContent ?? "", /این نوع فایل اینجا پذیرفته نمی‌شود/, "a wrong file type is refused with a message");
+
   // 1.0.18: the ReeTalk timeline offers the Whisper auto-sync in dialogue mode.
   projectTab("تایم‌لاین").click();
   await wait(200);
   const autoSync = Array.from(doc.querySelectorAll("button")).find((button) => /سینک خودکار با هوش مصنوعی/.test(button.textContent ?? "")) as unknown as HTMLElement;
   assert.ok(autoSync, "the ReeTalk timeline has the automatic sync button");
+  assert.ok(autoSync.classList.contains("ai-sync-btn"), "the redesigned AI button is used");
+  assert.ok(autoSync.querySelector("svg.ai-sparkle"), "with its sparkle icon");
   assert.match(autoSync.getAttribute("title") ?? "", /مکالمه/, "the button speaks about the dialogue");
   autoSync.click();
   await wait(100);

@@ -3,6 +3,7 @@ import type { MediaInfo, ProjectDetail, ReetalkDraft } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { CoverBox } from "./CoverBox";
+import { DropZone } from "./DropZone";
 import { formatBytes, formatDate, formatSeconds, shortHash } from "../format";
 import { Button, Callout, KeyValue, Mono, Section, useToast } from "./ui";
 
@@ -39,10 +40,10 @@ export function ReeTalkOverviewTab({
     };
   }, [detail.media?.coverPath, detail.summary.projectId]);
 
-  const selectAudio = async (): Promise<void> => {
+  const selectAudio = async (file?: File): Promise<void> => {
     setBusy("audio");
     try {
-      const outcome = await api.media.selectAudio(detail.summary.projectId);
+      const outcome = await api.media.selectAudio(detail.summary.projectId, file);
       if (outcome) {
         toast.push(
           t(
@@ -61,12 +62,12 @@ export function ReeTalkOverviewTab({
     }
   };
 
-  const selectCover = async (): Promise<void> => {
+  const selectCover = async (file?: File): Promise<void> => {
     setBusy("cover");
     try {
-      await api.media.selectCover(detail.summary.projectId);
+      const outcome = await api.media.selectCover(detail.summary.projectId, file);
       await reload();
-      toast.push(t("کاور ثبت شد.", "Cover recorded."), "ok");
+      if (outcome) toast.push(t("کاور ثبت شد.", "Cover recorded."), "ok");
     } catch (error) {
       toast.push(error instanceof Error ? error.message : String(error), "bad");
     } finally {
@@ -126,56 +127,67 @@ export function ReeTalkOverviewTab({
         </p>
       </Section>
 
-      <Section
-        title={t("صوت ضبط‌شده و کاور", "Recorded audio and cover")}
-        description={t(
-          "خروجی ری‌تاک دقیقاً سه فایل دارد: dialogue.json، صوت گویندگان و یک کاور. کاور برای ری‌تاک الزامی است.",
-          "A ReeTalk pack holds exactly three files: dialogue.json, the recorded dialogue audio and one cover. The cover is mandatory.",
-        )}
-        actions={
-          <Button variant="primary" size="sm" onClick={() => void selectAudio()} disabled={busy !== null}>
-            {media ? t("تعویض صوت", "Replace audio") : t("انتخاب صوت ضبط‌شده", "Select recorded audio")}
-          </Button>
-        }
+      <DropZone
+        kind="audio"
+        disabled={busy !== null}
+        onFile={(file) => void selectAudio(file)}
+        label={media ? t("رها کنید تا صوت جایگزین شود", "Drop to replace the audio") : t("رها کنید تا صوت اضافه شود", "Drop to add the audio")}
       >
-        {media ? (
-          <div className="media-grid">
-            <KeyValue
-              items={[
-                { label: t("نام فایل", "file"), value: <Mono>{media.audioFileName}</Mono> },
-                { label: t("منبع اصلی", "source"), value: media.sourceName },
-                { label: t("نوع", "mime"), value: media.mimeType },
-                { label: t("حجم", "size"), value: formatBytes(media.bytes) },
-                { label: t("مدت", "duration"), value: `${formatSeconds(media.durationMs)} (${media.durationMs} ms)` },
-                { label: t("هش SHA-256", "sha256"), value: <Mono title={media.audioSha256}>{shortHash(media.audioSha256)}</Mono> },
-                { label: t("وارد‌شده در", "imported"), value: formatDate(media.importedAt) },
-              ]}
-            />
-            <CoverBox
-              coverUrl={coverUrl}
-              media={detail.media}
-              busy={busy !== null}
-              onSelect={() => void selectCover()}
-              onRemove={() => void removeCover()}
-            />
-          </div>
-        ) : (
-          <Callout tone="warn" title={t("صوت هنوز انتخاب نشده است", "No audio selected yet")}>
-            {t(
-              "تا انتخاب صوت گویندگان، تایم‌لاین و خروجی قفل‌اند. فایل خام ایجنت هرگز صوت ندارد؛ صوت را خودت ضبط و انتخاب می‌کنی.",
-              "Timeline and export stay locked until the recorded dialogue audio is selected. The agent draft never ships audio; you record and select it here.",
-            )}
-          </Callout>
-        )}
-        {!media?.coverPath ? (
-          <Callout tone="bad" title={t("کاور الزامی است", "Cover is mandatory")}>
-            {t(
-              "بستهٔ ری‌تاک بدون کاور ساخته نمی‌شود: یک تصویر مجوزدار با نسبت تقریبی ۵:۳ انتخاب کن.",
-              "No cover, no ReeTalk pack: pick a licensed image at roughly a 5:3 ratio.",
-            )}
-          </Callout>
-        ) : null}
-      </Section>
+        <Section
+          title={t("صوت ضبط‌شده و کاور", "Recorded audio and cover")}
+          description={t(
+            "خروجی ری‌تاک دقیقاً سه فایل دارد: dialogue.json، صوت گویندگان و یک کاور. کاور برای ری‌تاک الزامی است.",
+            "A ReeTalk pack holds exactly three files: dialogue.json, the recorded dialogue audio and one cover. The cover is mandatory.",
+          )}
+          actions={
+            <span className="row gap-sm">
+              <span className="drop-hint tiny">{t("یا فایل را اینجا بکشید و رها کنید", "or drag & drop the file here")}</span>
+              <Button variant="primary" size="sm" onClick={() => void selectAudio()} disabled={busy !== null}>
+                {media ? t("تعویض صوت", "Replace audio") : t("انتخاب صوت ضبط‌شده", "Select recorded audio")}
+              </Button>
+            </span>
+          }
+        >
+          {media ? (
+            <div className="media-grid">
+              <KeyValue
+                items={[
+                  { label: t("نام فایل", "file"), value: <Mono>{media.audioFileName}</Mono> },
+                  { label: t("منبع اصلی", "source"), value: media.sourceName },
+                  { label: t("نوع", "mime"), value: media.mimeType },
+                  { label: t("حجم", "size"), value: formatBytes(media.bytes) },
+                  { label: t("مدت", "duration"), value: `${formatSeconds(media.durationMs)} (${media.durationMs} ms)` },
+                  { label: t("هش SHA-256", "sha256"), value: <Mono title={media.audioSha256}>{shortHash(media.audioSha256)}</Mono> },
+                  { label: t("وارد‌شده در", "imported"), value: formatDate(media.importedAt) },
+                ]}
+              />
+              <CoverBox
+                coverUrl={coverUrl}
+                media={detail.media}
+                busy={busy !== null}
+                onSelect={() => void selectCover()}
+                onDropFile={(file) => void selectCover(file)}
+                onRemove={() => void removeCover()}
+              />
+            </div>
+          ) : (
+            <Callout tone="warn" title={t("صوت هنوز انتخاب نشده است", "No audio selected yet")}>
+              {t(
+                "تا انتخاب صوت گویندگان، تایم‌لاین و خروجی قفل‌اند. فایل خام ایجنت هرگز صوت ندارد؛ صوت را خودت ضبط و انتخاب می‌کنی.",
+                "Timeline and export stay locked until the recorded dialogue audio is selected. The agent draft never ships audio; you record and select it here.",
+              )}
+            </Callout>
+          )}
+          {!media?.coverPath ? (
+            <Callout tone="bad" title={t("کاور الزامی است", "Cover is mandatory")}>
+              {t(
+                "بستهٔ ری‌تاک بدون کاور ساخته نمی‌شود: یک تصویر مجوزدار با نسبت تقریبی ۵:۳ انتخاب کن.",
+                "No cover, no ReeTalk pack: pick a licensed image at roughly a 5:3 ratio.",
+              )}
+            </Callout>
+          ) : null}
+        </Section>
+      </DropZone>
 
       <Section
         title={t("بلوک‌های یادگیری", "Learning blocks")}

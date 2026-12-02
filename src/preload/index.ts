@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer } from "electron";
+import { contextBridge, ipcRenderer, webUtils } from "electron";
 import type { StudioApi } from "../shared/types";
 import { CH } from "../shared/ipc";
 
@@ -6,9 +6,22 @@ import { CH } from "../shared/ipc";
  * The only bridge between the sandboxed renderer and the main process.
  *
  * It exposes a fixed, typed allowlist of operations — no `ipcRenderer`, no
- * `require`, no filesystem paths, no arbitrary channel names. Every payload is
+ * `require`, no arbitrary channel names; the only paths that cross it are those
+ * of files the user dropped onto a drop zone (resolved here). Every payload is
  * re-validated inside the main process.
  */
+/**
+ * Path of a file dropped onto a drop zone (1.0.19). Only a real `File` from a
+ * drag & drop resolves to a path; anything else is rejected here, and the
+ * main process re-checks the path, the extension and the file itself.
+ */
+function droppedPath(file: File | undefined): string | undefined {
+  if (file === undefined || file === null) return undefined;
+  const target = webUtils.getPathForFile(file);
+  if (!target) throw new Error("the dropped item is not a file on this computer");
+  return target;
+}
+
 const api: StudioApi = {
   app: {
     info: () => ipcRenderer.invoke(CH.appInfo),
@@ -36,7 +49,7 @@ const api: StudioApi = {
     list: () => ipcRenderer.invoke(CH.libraryList),
   },
   projects: {
-    importDraft: () => ipcRenderer.invoke(CH.projectImport),
+    importDraft: (file) => ipcRenderer.invoke(CH.projectImport, droppedPath(file)),
     createEmpty: (input) => ipcRenderer.invoke(CH.projectCreate, input),
     get: (projectId) => ipcRenderer.invoke(CH.projectGet, projectId),
     saveContent: (projectId, content) => ipcRenderer.invoke(CH.projectSaveContent, projectId, content),
@@ -45,10 +58,10 @@ const api: StudioApi = {
     remove: (projectId) => ipcRenderer.invoke(CH.projectRemove, projectId),
   },
   media: {
-    selectAudio: (projectId) => ipcRenderer.invoke(CH.mediaSelectAudio, projectId),
-    selectCover: (projectId) => ipcRenderer.invoke(CH.mediaSelectCover, projectId),
+    selectAudio: (projectId, file) => ipcRenderer.invoke(CH.mediaSelectAudio, projectId, droppedPath(file)),
+    selectCover: (projectId, file) => ipcRenderer.invoke(CH.mediaSelectCover, projectId, droppedPath(file)),
     removeCover: (projectId) => ipcRenderer.invoke(CH.mediaRemoveCover, projectId),
-    selectStoryAudio: (projectId) => ipcRenderer.invoke(CH.mediaSelectStoryAudio, projectId),
+    selectStoryAudio: (projectId, file) => ipcRenderer.invoke(CH.mediaSelectStoryAudio, projectId, droppedPath(file)),
     removeStoryAudio: (projectId) => ipcRenderer.invoke(CH.mediaRemoveStoryAudio, projectId),
     reportDuration: (projectId, durationMs, kind) => ipcRenderer.invoke(CH.mediaReportDuration, projectId, durationMs, kind),
     playUrl: (projectId, kind) => ipcRenderer.invoke(CH.mediaPlayUrl, projectId, kind),

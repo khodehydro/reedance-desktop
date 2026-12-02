@@ -6,6 +6,7 @@ import { useLang } from "../i18n";
 import { Badge, Button, Callout, Field, Mono, Section, Select, TextArea, TextInput, useToast } from "./ui";
 import type { UpdateContent } from "./ProjectPage";
 import { TimelineTab, type TimelineLine } from "./TimelineTab";
+import { DropZone } from "./DropZone";
 
 function nextLineId(prefix: string, taken: string[]): string {
   let max = 0;
@@ -63,10 +64,10 @@ export function StoryTab({
       }
     : null;
 
-  const selectStoryAudio = async (): Promise<void> => {
+  const selectStoryAudio = async (file?: File): Promise<void> => {
     setStoryBusy(true);
     try {
-      const outcome = await api.media.selectStoryAudio(projectId);
+      const outcome = await api.media.selectStoryAudio(projectId, file);
       if (outcome === null) return;
       await onChanged();
       // A new narration has no timings yet: go straight to the sync view.
@@ -221,6 +222,12 @@ export function StoryTab({
           </Field>
         </div>
 
+        <DropZone
+          kind="audio"
+          disabled={storyBusy}
+          onFile={(file) => void selectStoryAudio(file)}
+          label={storyAudio ? t("رها کنید تا صوت داستان جایگزین شود", "Drop to replace the story audio") : t("رها کنید تا صوت داستان اضافه شود", "Drop to add the story audio")}
+        >
         <div className="story-audio-box">
           <div className="row between gap-sm">
             <div>
@@ -253,9 +260,12 @@ export function StoryTab({
               <Mono>{storyAudio.mimeType}</Mono>
             </div>
           ) : (
-            <p className="tiny">{t("هنوز صوت داستانی برای این آهنگ اضافه نشده.", "No story audio has been added to this song yet.")}</p>
+            <p className="tiny">
+              {t("هنوز صوت داستانی برای این آهنگ اضافه نشده. فایل صوتی را می‌توانید همین‌جا بکشید و رها کنید.", "No story audio has been added to this song yet. You can drag & drop the audio file right here.")}
+            </p>
           )}
         </div>
+        </DropZone>
 
         {storyAudio ? (
           <div className="story-view-switch row between gap-sm wrap">
