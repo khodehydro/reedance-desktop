@@ -62,10 +62,17 @@ jobs:
           }
 
       - name: Narrate the test story (SAPI, known word boundaries)
-        shell: pwsh
+        # Windows PowerShell 5.1 (.NET Framework): System.Speech is not part of .NET Core / pwsh 7.
+        shell: powershell
         run: |
           New-Item -ItemType Directory -Force e2e | Out-Null
-          ./scripts/e2e/sapi-narrate.ps1 -Story tests/fixtures/autosync-e2e-story-en.json -Out e2e/narration
+          try {
+            ./scripts/e2e/sapi-narrate.ps1 -Story tests/fixtures/autosync-e2e-story-en.json -Out e2e/narration
+          } catch {
+            $msg = ($_ | Out-String) -replace "`r?`n", ' | '
+            Write-Host "::error title=narration::$msg"
+            exit 1
+          }
 
       - name: Sync — BLAS build, large-v3
         run: node --import tsx scripts/autosync-e2e.ts --label blas-large-v3 --wav e2e/narration.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3.bin --model-id large-v3 --threads 4 --report e2e/blas-large-v3.json

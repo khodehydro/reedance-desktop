@@ -50,6 +50,12 @@ story line ships `startMs`/`endMs`, and the simulator's story reader highlights
 the line being read and turns the page by itself. Contract for Android:
 [`docs/interop/STORY_AUDIO_SYNC_FA.md`](docs/interop/STORY_AUDIO_SYNC_FA.md),
 agent prompt: [`docs/prompts/ANDROID_STORY_SYNC_PROMPT_FA.md`](docs/prompts/ANDROID_STORY_SYNC_PROMPT_FA.md).
+**Automatic story sync (1.0.16)** — *Auto-sync with AI* on the story timeline
+runs Whisper large-v3 locally (pinned whisper.cpp build shipped in the
+installer; the 3.1 GB model is downloaded once, resumable and SHA-256
+verified), aligns the known story text to the recognised words and snaps every
+boundary to the pause in the waveform; doubtful lines are flagged yellow for a
+quick listen. Real-engine check: `.github/workflows/autosync-e2e.yml`.
 
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses

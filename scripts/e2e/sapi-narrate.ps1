@@ -13,7 +13,8 @@ param(
 $ErrorActionPreference = "Stop"
 
 Add-Type -AssemblyName System.Speech
-Add-Type -ReferencedAssemblies System.Speech -TypeDefinition @"
+$speechDll = ([System.Speech.Synthesis.SpeechSynthesizer]).Assembly.Location
+Add-Type -ReferencedAssemblies $speechDll -TypeDefinition @"
 using System;
 using System.Collections.Generic;
 using System.IO;
