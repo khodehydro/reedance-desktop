@@ -167,6 +167,17 @@ async function main(): Promise<void> {
   console.log(`::notice title=autosync ${label}::${line}`);
   const worst = [...rows].sort((a, b) => Math.abs(b.errorMs) - Math.abs(a.errorMs)).slice(0, 5);
   console.log(`::notice title=autosync ${label} worst::${worst.map((row) => `#${row.n} ${row.errorMs}ms${row.flagged ? " (flagged)" : ""}`).join(", ")}`);
+  if (args.includes("--diagnose")) {
+    // Compact per-line dump + the recognised words, as annotations (CI logs/artifacts are not always reachable).
+    const lineDump = rows
+      .map((row) => `#${row.n} on=${row.truthOnset} off=${row.truthOffset} s=${row.start} e=${row.end} raw=${raw.lines[row.n - 1].startMs}-${raw.lines[row.n - 1].endMs} err=${row.errorMs}/${row.endErrorMs} c=${row.confidence.toFixed(2)}${row.flagged ? ` F:${row.reasons}` : ""}`)
+      .join(" | ");
+    console.log(`::notice title=autosync ${label} lines::${lineDump}`);
+    const wordDump = words.map((word) => `${word.text}@${word.startMs}-${word.endMs}`).join(" ");
+    for (let part = 0; part * 6000 < wordDump.length; part += 1) {
+      console.log(`::notice title=autosync ${label} words ${part + 1}::${wordDump.slice(part * 6000, (part + 1) * 6000)}`);
+    }
+  }
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${label}\n\n${line}\n\n`);
   }

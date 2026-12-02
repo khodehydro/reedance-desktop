@@ -64,6 +64,7 @@ jobs:
           }
 
       - name: Narrate the test story (SAPI, known word boundaries)
+        if: ${{ !contains(github.event.head_commit.message, '[dialogue-only]') }}
         # Windows PowerShell 5.1 (.NET Framework): System.Speech is not part of .NET Core / pwsh 7.
         shell: powershell
         run: |
@@ -91,21 +92,22 @@ jobs:
 
       - name: Dialogue sync — BLAS build, large-v3
         if: always()
-        run: node --import tsx scripts/autosync-e2e.ts --mode dialogue --label dialogue-blas-large-v3 --wav e2e/dialogue.wav --truth e2e/dialogue.truth.json --story tests/fixtures/autosync-e2e-dialogue-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3.bin --model-id large-v3 --threads 4 --report e2e/dialogue-blas-large-v3.json
+        run: node --import tsx scripts/autosync-e2e.ts --mode dialogue --label dialogue-blas-large-v3 --wav e2e/dialogue.wav --truth e2e/dialogue.truth.json --story tests/fixtures/autosync-e2e-dialogue-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3.bin --model-id large-v3 --threads 4 --report e2e/dialogue-blas-large-v3.json --diagnose
 
       - name: Dialogue sync — BLAS build, large-v3-turbo
         if: always()
-        run: node --import tsx scripts/autosync-e2e.ts --mode dialogue --label dialogue-blas-turbo --wav e2e/dialogue.wav --truth e2e/dialogue.truth.json --story tests/fixtures/autosync-e2e-dialogue-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3-turbo.bin --model-id large-v3-turbo --threads 4 --report e2e/dialogue-blas-turbo.json
+        run: node --import tsx scripts/autosync-e2e.ts --mode dialogue --label dialogue-blas-turbo --wav e2e/dialogue.wav --truth e2e/dialogue.truth.json --story tests/fixtures/autosync-e2e-dialogue-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3-turbo.bin --model-id large-v3-turbo --threads 4 --report e2e/dialogue-blas-turbo.json --diagnose
 
       - name: Sync — BLAS build, large-v3
+        if: ${{ !contains(github.event.head_commit.message, '[dialogue-only]') }}
         run: node --import tsx scripts/autosync-e2e.ts --label blas-large-v3 --wav e2e/narration.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3.bin --model-id large-v3 --threads 4 --report e2e/blas-large-v3.json
 
       - name: Sync — plain CPU build, large-v3
-        if: always()
+        if: ${{ always() && !contains(github.event.head_commit.message, '[dialogue-only]') }}
         run: node --import tsx scripts/autosync-e2e.ts --label cpu-large-v3 --wav e2e/narration.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-cpu/whisper-cli.exe --model e2e-models/ggml-large-v3.bin --model-id large-v3 --threads 4 --report e2e/cpu-large-v3.json
 
       - name: Sync — BLAS build, large-v3-turbo
-        if: always()
+        if: ${{ always() && !contains(github.event.head_commit.message, '[dialogue-only]') }}
         run: node --import tsx scripts/autosync-e2e.ts --label blas-turbo --wav e2e/narration.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3-turbo.bin --model-id large-v3-turbo --threads 4 --report e2e/blas-turbo.json
 
       - name: Upload reports
