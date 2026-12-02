@@ -63,6 +63,14 @@ quick listen. Real-engine check: `.github/workflows/autosync-e2e.yml` — on a
 matched 100 % of the lines and put every line start within 100 ms of the true
 voice onset (median 9 ms, max 85 ms; Whisper alone: median 95 ms, max 1.26 s);
 4-thread CI runner: 230 s with the BLAS build (shipped), 139 s with turbo.
+**Automatic ReeTalk dialogue sync (1.0.18)** — the same button on the ReeTalk
+timeline syncs every turn against the dialogue audio. Dialogue mode ends each
+turn at its own speaker's voice offset (+220 ms), never at the reply, so
+playing a turn never plays the other speaker; cuts that miss the words Whisper
+heard are flagged (`off-voice`). Real-engine check with **two SAPI voices**
+(female/male), 30 turns incl. one-word replies: 30/30 starts within 100 ms
+(median 5 ms, max 35 ms) and 30/30 ends within 100 ms (median 11 ms, max
+17 ms), none reaching into the reply; story results unchanged (40/40).
 
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses
