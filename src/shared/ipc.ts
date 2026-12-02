@@ -39,6 +39,13 @@ export const CH = {
   storyMarksSave: "story-marks:save",
   storyMarksDistribute: "story-marks:distribute",
 
+  autoSyncStatus: "auto-sync:status",
+  autoSyncDownload: "auto-sync:download",
+  autoSyncDelete: "auto-sync:delete",
+  autoSyncRun: "auto-sync:run",
+  autoSyncCancel: "auto-sync:cancel",
+  autoSyncProgress: "auto-sync:progress",
+
   reviewApprove: "review:approve",
   reviewRevoke: "review:revoke",
 

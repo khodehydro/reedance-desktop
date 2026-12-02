@@ -19,3 +19,6 @@ coverage/
 *.exe
 *.zip
 !release/*.zip
+
+# whisper.cpp engine fetched at build time (scripts/fetch-whisper.mjs)
+vendor/

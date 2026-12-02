@@ -1,0 +1,33 @@
+/**
+ * Story narration → 16 kHz mono 16-bit PCM for whisper (Studio 1.0.16).
+ *
+ * Decoding happens here, in Chromium, because it reads every format the
+ * studio accepts (mp3, m4a/AAC, wav) and resamples with a proper filter;
+ * whisper-cli alone cannot read m4a.
+ */
+export const WHISPER_SAMPLE_RATE = 16000;
+
+export async function decodeForWhisper(bytes: ArrayBuffer): Promise<{ pcm: Int16Array; durationMs: number }> {
+  const context = new AudioContext();
+  let decoded: AudioBuffer;
+  try {
+    decoded = await context.decodeAudioData(bytes.slice(0));
+  } finally {
+    void context.close();
+  }
+  const length = Math.max(1, Math.ceil(decoded.duration * WHISPER_SAMPLE_RATE));
+  const offline = new OfflineAudioContext(1, length, WHISPER_SAMPLE_RATE);
+  const source = offline.createBufferSource();
+  source.buffer = decoded;
+  // Stereo → mono is the standard speaker down-mix ((L + R) / 2).
+  source.connect(offline.destination);
+  source.start();
+  const rendered = await offline.startRendering();
+  const samples = rendered.getChannelData(0);
+  const pcm = new Int16Array(samples.length);
+  for (let index = 0; index < samples.length; index += 1) {
+    const value = Math.max(-1, Math.min(1, samples[index]));
+    pcm[index] = value < 0 ? Math.round(value * 32768) : Math.round(value * 32767);
+  }
+  return { pcm, durationMs: Math.round(decoded.duration * 1000) };
+}

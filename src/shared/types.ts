@@ -5,6 +5,9 @@
  *
  * The content shapes mirror `contracts/v1/*.schema.json` (Reedance v1).
  */
+import type { AutoSyncModelId, AutoSyncProposal } from "./autoSync";
+
+export type { AutoSyncModelId, AutoSyncProposal, AutoSyncLine, AutoSyncReason } from "./autoSync";
 
 /**
  * Languages the studio can build packs for.
@@ -927,6 +930,57 @@ export interface Settings {
   complianceAckAt?: string;
 }
 
+/* ---- Automatic story sync (1.0.16) ---- */
+
+export interface AutoSyncModelStatus {
+  id: AutoSyncModelId;
+  labelFa: string;
+  labelEn: string;
+  bytes: number;
+  recommended: boolean;
+  downloaded: boolean;
+  /** Bytes of an interrupted download that the next download resumes from. */
+  partialBytes: number;
+}
+
+export interface AutoSyncStatus {
+  /** whisper-cli is installed with the app. */
+  engineAvailable: boolean;
+  engineBuild: string;
+  models: AutoSyncModelStatus[];
+  busy: "idle" | "downloading" | "transcribing";
+  threads: number;
+}
+
+export type AutoSyncPhase = "download" | "prepare" | "transcribe" | "align";
+
+export interface AutoSyncProgressEvent {
+  phase: AutoSyncPhase;
+  /** 0..100 */
+  percent: number;
+  receivedBytes?: number;
+  totalBytes?: number;
+  bytesPerSecond?: number;
+}
+
+export interface AutoSyncRunInput {
+  /** 16-bit mono PCM of the story narration. */
+  pcm: Uint8Array;
+  sampleRate: number;
+  modelId: AutoSyncModelId;
+  /** Ignore the cached recognition of this narration and run whisper again. */
+  fresh?: boolean;
+}
+
+export interface AutoSyncRunResult extends AutoSyncProposal {
+  modelId: AutoSyncModelId;
+  language: string;
+  /** Recognition came from the cache of this exact narration + model. */
+  cached: boolean;
+  elapsedMs: number;
+  durationMs: number;
+}
+
 export interface StudioApi {
   app: {
     info(): Promise<AppInfo>;
@@ -990,6 +1044,15 @@ export interface StudioApi {
   storyMarks: {
     save(projectId: string, marks: { lineId: string; startMs: number | null; endMs: number | null }[]): Promise<ProjectDetail>;
     distribute(projectId: string): Promise<ProjectDetail>;
+  };
+  /** Automatic story sync with local Whisper (1.0.16). */
+  autoSync: {
+    status(): Promise<AutoSyncStatus>;
+    downloadModel(modelId: AutoSyncModelId): Promise<AutoSyncStatus>;
+    deleteModel(modelId: AutoSyncModelId): Promise<AutoSyncStatus>;
+    run(projectId: string, input: AutoSyncRunInput): Promise<AutoSyncRunResult>;
+    cancel(): Promise<void>;
+    onProgress(callback: (event: AutoSyncProgressEvent) => void): () => void;
   };
   review: {
     approve(projectId: string, input: { approver: string; note: string }): Promise<ProjectDetail>;

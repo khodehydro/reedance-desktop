@@ -3,6 +3,7 @@ import { BrowserWindow, Menu, app, dialog, nativeImage, session, shell } from "e
 import { CH } from "../shared/ipc";
 import { closeDatabase, flushNow, openDatabase } from "./db";
 import { registerIpc } from "./ipc";
+import { autoSyncCancel } from "./autoSync";
 import { ensureStudioKeys } from "./keys";
 import { ensureDirs } from "./paths";
 import { registerMediaProtocol, registerMediaScheme } from "./protocol";
@@ -207,6 +208,8 @@ app.on("window-all-closed", () => {
 });
 
 app.on("before-quit", () => {
+  // Stop a running whisper-cli / model download; a partial download resumes later.
+  autoSyncCancel();
   try {
     flushNow();
   } catch (error) {

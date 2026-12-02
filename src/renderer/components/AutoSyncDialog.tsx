@@ -1,0 +1,351 @@
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import type { AutoSyncModelId, AutoSyncProgressEvent, AutoSyncReason, AutoSyncRunResult, AutoSyncStatus } from "@shared/types";
+import { api } from "../api";
+import { useLang } from "../i18n";
+import { formatMs } from "../format";
+import { decodeForWhisper, WHISPER_SAMPLE_RATE } from "../autoSyncAudio";
+import { Badge, Button, Callout, Modal, Progress } from "./ui";
+
+export function reasonLabel(reason: AutoSyncReason, t: (fa: string, en: string) => string): string {
+  switch (reason) {
+    case "unmatched":
+      return t("در صدا پیدا نشد — زمان حدسی", "not found in the audio — guessed");
+    case "low-match":
+      return t("بخش زیادی از متن شنیده نشد", "much of the text was not heard");
+    case "edge-guessed":
+      return t("ابتدا یا انتهای سطر حدسی است", "start or end word guessed");
+    case "no-pause":
+      return t("مکث روشن قبل از سطر نبود", "no clear pause before the line");
+    case "odd-duration":
+      return t("مدت سطر غیرعادی است", "unusual line length");
+    case "low-probability":
+      return t("تشخیص گفتار مطمئن نبود", "recognition was unsure");
+    default:
+      return reason;
+  }
+}
+
+function gb(bytes: number): string {
+  return `${(bytes / 1e9).toFixed(2)} GB`;
+}
+
+function speedText(bytesPerSecond: number | undefined): string {
+  if (!bytesPerSecond || bytesPerSecond <= 0) return "";
+  return `${(bytesPerSecond / 1e6).toFixed(1)} MB/s`;
+}
+
+function eta(event: AutoSyncProgressEvent | null): string {
+  if (!event?.bytesPerSecond || !event.totalBytes || event.receivedBytes === undefined) return "";
+  const seconds = (event.totalBytes - event.receivedBytes) / event.bytesPerSecond;
+  if (!Number.isFinite(seconds) || seconds <= 0) return "";
+  const minutes = Math.floor(seconds / 60);
+  return minutes > 0 ? `${minutes}m ${Math.round(seconds % 60)}s` : `${Math.round(seconds)}s`;
+}
+
+type Stage = "idle" | "downloading" | "decoding" | "running" | "done";
+
+/**
+ * Automatic story sync dialog: engine/model status, one-time model download
+ * (resumable, verified), recognition + alignment with live progress, and a
+ * summary of the proposal with the lines worth checking by ear. "Apply"
+ * hands the proposal to the timeline as one undoable edit.
+ */
+export function AutoSyncDialog({
+  open,
+  projectId,
+  lineCount,
+  timedCount,
+  lineNumber,
+  lineText,
+  onClose,
+  onApply,
+}: {
+  open: boolean;
+  projectId: string;
+  lineCount: number;
+  timedCount: number;
+  lineNumber: (lineId: string) => number;
+  lineText: (lineId: string) => string;
+  onClose: () => void;
+  onApply: (result: AutoSyncRunResult) => void;
+}): React.ReactElement | null {
+  const { t, lang } = useLang();
+  const [status, setStatus] = useState<AutoSyncStatus | null>(null);
+  const [modelId, setModelId] = useState<AutoSyncModelId>("large-v3");
+  const [stage, setStage] = useState<Stage>("idle");
+  const [progress, setProgress] = useState<AutoSyncProgressEvent | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<AutoSyncRunResult | null>(null);
+  const startedRef = useRef(0);
+  const [, setTick] = useState(0);
+
+  const refresh = useCallback(async () => {
+    try {
+      const next = await api.autoSync.status();
+      setStatus(next);
+      return next;
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+      return null;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    setError(null);
+    setResult(null);
+    setStage("idle");
+    setProgress(null);
+    void refresh().then((next) => {
+      const remembered = window.localStorage.getItem("reedance.autosync.model") as AutoSyncModelId | null;
+      if (remembered && next?.models.some((model) => model.id === remembered)) setModelId(remembered);
+      else {
+        const downloaded = next?.models.find((model) => model.downloaded);
+        if (downloaded) setModelId(downloaded.id);
+      }
+    });
+    const off = api.autoSync.onProgress((event) => setProgress(event));
+    return off;
+  }, [open, refresh]);
+
+  // Elapsed-time ticker while working.
+  useEffect(() => {
+    if (stage !== "running" && stage !== "decoding") return undefined;
+    const timer = window.setInterval(() => setTick((value) => value + 1), 1000);
+    return () => window.clearInterval(timer);
+  }, [stage]);
+
+  const model = status?.models.find((candidate) => candidate.id === modelId) ?? null;
+  const busy = stage === "downloading" || stage === "decoding" || stage === "running";
+
+  const chooseModel = (id: AutoSyncModelId): void => {
+    setModelId(id);
+    window.localStorage.setItem("reedance.autosync.model", id);
+  };
+
+  const download = async (): Promise<void> => {
+    setError(null);
+    setStage("downloading");
+    setProgress({ phase: "download", percent: 0, receivedBytes: model?.partialBytes ?? 0, totalBytes: model?.bytes });
+    try {
+      setStatus(await api.autoSync.downloadModel(modelId));
+      setStage("idle");
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : String(cause);
+      setError(/cancelled/.test(message) ? t("دانلود متوقف شد؛ دفعهٔ بعد از همان‌جا ادامه می‌دهد.", "Download paused; next time it resumes where it stopped.") : message);
+      setStage("idle");
+      void refresh();
+    }
+  };
+
+  const run = async (fresh: boolean): Promise<void> => {
+    setError(null);
+    setResult(null);
+    setStage("decoding");
+    startedRef.current = Date.now();
+    setProgress({ phase: "prepare", percent: 0 });
+    try {
+      const bytes = await api.media.bytes(projectId, "story-audio");
+      if (!bytes) throw new Error(t("صوت داستان پیدا نشد.", "The story audio was not found."));
+      const { pcm } = await decodeForWhisper(bytes);
+      setStage("running");
+      const next = await api.autoSync.run(projectId, {
+        pcm: new Uint8Array(pcm.buffer, pcm.byteOffset, pcm.byteLength),
+        sampleRate: WHISPER_SAMPLE_RATE,
+        modelId,
+        fresh,
+      });
+      setResult(next);
+      setStage("done");
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : String(cause);
+      setError(/cancelled/.test(message) ? t("متوقف شد.", "Stopped.") : message.replace(/^Error invoking remote method '[^']+': (Error: )?/, ""));
+      setStage("idle");
+    } finally {
+      void refresh();
+    }
+  };
+
+  const cancel = (): void => {
+    void api.autoSync.cancel();
+  };
+
+  const removeModel = async (): Promise<void> => {
+    if (!model || !window.confirm(t(`مدل ${model.id} (${gb(model.bytes)}) از دیسک پاک شود؟`, `Delete model ${model.id} (${gb(model.bytes)}) from disk?`))) return;
+    try {
+      setStatus(await api.autoSync.deleteModel(model.id));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    }
+  };
+
+  const close = (): void => {
+    if (busy) cancel();
+    onClose();
+  };
+
+  const elapsed = startedRef.current ? Math.round((Date.now() - startedRef.current) / 1000) : 0;
+  const flagged = result?.lines.filter((line) => line.flagged) ?? [];
+
+  const footer = (
+    <div className="row gap-sm wrap autosync-foot">
+      {stage === "done" && result ? (
+        <>
+          <Button variant="primary" onClick={() => onApply(result)}>
+            {t(`اعمال روی تایم‌لاین (${result.lines.length} سطر)`, `Apply to the timeline (${result.lines.length} lines)`)}
+          </Button>
+          <Button variant="ghost" onClick={() => void run(true)} title={t("تشخیص گفتار را از اول اجرا می‌کند (بدون حافظهٔ قبلی).", "Runs the recognition again from scratch (ignores the cache).")}>
+            {t("اجرای دوباره", "Run again")}
+          </Button>
+        </>
+      ) : busy ? (
+        <Button variant="danger" onClick={cancel}>
+          {stage === "downloading" ? t("توقف دانلود", "Pause download") : t("توقف", "Stop")}
+        </Button>
+      ) : model?.downloaded ? (
+        <Button variant="primary" onClick={() => void run(false)} disabled={!status?.engineAvailable}>
+          {t("شروع سینک خودکار", "Start automatic sync")}
+        </Button>
+      ) : (
+        <Button variant="primary" onClick={() => void download()} disabled={!status?.engineAvailable || !model}>
+          {model && model.partialBytes > 0
+            ? t(`ادامهٔ دانلود مدل (${gb(model.partialBytes)} از ${gb(model.bytes)})`, `Resume model download (${gb(model.partialBytes)} of ${gb(model.bytes)})`)
+            : t(`دانلود مدل (${model ? gb(model.bytes) : "…"} — فقط یک بار)`, `Download the model (${model ? gb(model.bytes) : "…"} — once)`)}
+        </Button>
+      )}
+      <Button variant="ghost" onClick={close}>
+        {stage === "done" ? t("بستن بدون اعمال", "Close without applying") : t("بستن", "Close")}
+      </Button>
+    </div>
+  );
+
+  return (
+    <Modal open={open} title={t("سینک خودکار داستان با هوش مصنوعی (Whisper)", "Automatic story sync with AI (Whisper)")} onClose={close} footer={footer} wide>
+      <div className="autosync">
+        <p className="tiny muted">
+          {t(
+            "Whisper صدای راوی را روی همین کامپیوتر گوش می‌دهد، متن سطرهای داستان را با آن جور می‌کند و مرز هر سطر را روی مکث واقعی صدا می‌گذارد. هیچ صدایی به اینترنت فرستاده نمی‌شود؛ فقط مدل یک بار دانلود می‌شود. بعد از اعمال، سطرهای زرد را یک بار گوش کنید.",
+            "Whisper listens to the narration on this computer, matches it with the story lines and cuts every line at the real pause in the audio. No audio leaves the computer; only the model is downloaded once. After applying, listen to the yellow lines once.",
+          )}
+        </p>
+
+        {status && !status.engineAvailable && (
+          <Callout tone="bad" title={t("موتور Whisper در این نصب نیست", "The Whisper engine is missing from this installation")}>
+            {t("نسخهٔ نصب‌شده را با نصب‌کنندهٔ 1.0.16 یا جدیدتر به‌روز کنید.", "Reinstall with the 1.0.16 (or newer) installer.")}
+          </Callout>
+        )}
+
+        <div className="autosync-models" role="radiogroup" aria-label={t("مدل", "Model")}>
+          {(status?.models ?? []).map((candidate) => (
+            <label key={candidate.id} className={`autosync-model${candidate.id === modelId ? " is-on" : ""}`}>
+              <input type="radio" name="autosync-model" checked={candidate.id === modelId} disabled={busy} onChange={() => chooseModel(candidate.id)} />
+              <span className="autosync-model-body">
+                <strong>{lang === "fa" ? candidate.labelFa : candidate.labelEn}</strong>
+                <span className="tiny muted">
+                  {gb(candidate.bytes)} ·{" "}
+                  {candidate.downloaded ? (
+                    <Badge tone="ok">{t("دانلود شده", "downloaded")}</Badge>
+                  ) : candidate.partialBytes > 0 ? (
+                    <Badge tone="warn">{t(`نیمه‌کاره ${Math.floor((candidate.partialBytes / candidate.bytes) * 100)}٪`, `partial ${Math.floor((candidate.partialBytes / candidate.bytes) * 100)}%`)}</Badge>
+                  ) : (
+                    <Badge tone="muted">{t("دانلود نشده", "not downloaded")}</Badge>
+                  )}
+                  {candidate.recommended ? <> · {t("پیشنهادی", "recommended")}</> : null}
+                </span>
+              </span>
+            </label>
+          ))}
+        </div>
+
+        {stage === "downloading" && progress?.phase === "download" && (
+          <div className="autosync-progress">
+            <Progress value={progress.receivedBytes ?? 0} max={progress.totalBytes ?? 1} />
+            <span className="tiny" dir="ltr">
+              {gb(progress.receivedBytes ?? 0)} / {gb(progress.totalBytes ?? 0)} · {progress.percent}% {speedText(progress.bytesPerSecond)} {eta(progress) ? `· ${eta(progress)}` : ""}
+            </span>
+          </div>
+        )}
+
+        {(stage === "decoding" || stage === "running") && (
+          <div className="autosync-progress">
+            <Progress value={stage === "decoding" ? 0 : progress?.phase === "align" ? 100 : progress?.percent ?? 0} max={100} />
+            <span className="tiny">
+              {stage === "decoding" || progress?.phase === "prepare"
+                ? t("آماده‌سازی صدا…", "Preparing the audio…")
+                : progress?.phase === "align"
+                  ? t("هم‌ترازی متن با صدا…", "Aligning the text with the audio…")
+                  : t(`تشخیص گفتار ${progress?.percent ?? 0}٪`, `Recognising speech ${progress?.percent ?? 0}%`)}{" "}
+              · {t("زمان سپری‌شده", "elapsed")} {elapsed}s
+            </span>
+            <span className="tiny muted">
+              {t(
+                `مدل بزرگ روی پردازنده کار می‌کند (${status?.threads ?? "?"} رشته)؛ برای داستان ۲ دقیقه‌ای معمولاً چند دقیقه طول می‌کشد. دفعهٔ بعد برای همین صدا فوری است.`,
+                `The large model runs on the CPU (${status?.threads ?? "?"} threads); a 2-minute story usually takes a few minutes. Re-running on the same audio is instant.`,
+              )}
+            </span>
+          </div>
+        )}
+
+        {error && <Callout tone="bad">{error}</Callout>}
+
+        {stage === "done" && result && (
+          <div className="autosync-result">
+            <div className="row gap-sm wrap">
+              <Badge tone={result.flaggedCount === 0 ? "ok" : "warn"}>
+                {t(`${result.lines.length - result.flaggedCount} سطر مطمئن`, `${result.lines.length - result.flaggedCount} confident`)}
+              </Badge>
+              {result.flaggedCount > 0 && <Badge tone="warn">{t(`${result.flaggedCount} سطر برای بازبینی`, `${result.flaggedCount} to review`)}</Badge>}
+              <Badge tone="muted">{t(`تطبیق متن ${Math.round(result.matchedRatio * 100)}٪`, `text matched ${Math.round(result.matchedRatio * 100)}%`)}</Badge>
+              <Badge tone="muted">
+                {result.cached ? t("از حافظهٔ قبلی", "from cache") : t(`${Math.round(result.elapsedMs / 1000)} ثانیه`, `${Math.round(result.elapsedMs / 1000)} s`)} · {result.modelId} · {result.language}
+              </Badge>
+            </div>
+            {result.matchedRatio < 0.5 && (
+              <Callout tone="warn" title={t("متن و صدا زیاد با هم نمی‌خوانند", "Text and audio barely match")}>
+                {t(
+                  "مطمئن شوید صوت داستان همین متن را می‌خواند و زبان پروژه درست است. نتیجه را با دقت گوش کنید.",
+                  "Make sure the narration reads this exact text and the project language is right. Check the result carefully.",
+                )}
+              </Callout>
+            )}
+            {timedCount > 0 && (
+              <p className="tiny muted">
+                {t(
+                  `${timedCount} از ${lineCount} سطر الان زمان دارد؛ با اعمال، همهٔ زمان‌ها جایگزین می‌شوند (با Ctrl+Z برمی‌گردد).`,
+                  `${timedCount} of ${lineCount} lines already have times; applying replaces all of them (Ctrl+Z undoes it).`,
+                )}
+              </p>
+            )}
+            {flagged.length > 0 ? (
+              <div className="autosync-flagged">
+                <strong className="tiny">{t("سطرهایی که بهتر است گوش کنید:", "Lines worth a listen:")}</strong>
+                <ul>
+                  {flagged.map((line) => (
+                    <li key={line.lineId}>
+                      <b>{lineNumber(line.lineId)}</b> <span dir="ltr">{lineText(line.lineId).slice(0, 80)}</span>{" "}
+                      <span className="tiny muted" dir="ltr">
+                        {formatMs(line.startMs)}
+                      </span>{" "}
+                      <span className="tiny autosync-reason">{line.reasons.map((reason) => reasonLabel(reason, t)).join(" · ")}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <p className="tiny">{t("همهٔ سطرها با اطمینان پیدا شدند. بعد از اعمال، یک بار داستان را پخش کنید.", "Every line was found confidently. Play the story once after applying.")}</p>
+            )}
+          </div>
+        )}
+
+        {model?.downloaded && !busy && stage !== "done" && (
+          <div className="tiny muted autosync-maintenance">
+            <button type="button" className="link-btn" onClick={() => void removeModel()}>
+              {t("پاک‌کردن این مدل از دیسک", "Delete this model from disk")}
+            </button>{" "}
+            · whisper.cpp {status?.engineBuild}
+          </div>
+        )}
+      </div>
+    </Modal>
+  );
+}

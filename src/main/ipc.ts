@@ -40,6 +40,8 @@ import {
   distributeStoryMarks,
 } from "./projects";
 import { getSettings, updateSettings } from "./settings";
+import { autoSyncCancel, autoSyncDelete, autoSyncDownload, autoSyncRun, autoSyncStatus } from "./autoSync";
+import { autoSyncModel, type AutoSyncModelId } from "../shared/autoSync";
 import { computeStats, statsJson, statsToCsv } from "./stats";
 import { ensureDirs } from "./paths";
 
@@ -434,6 +436,40 @@ export function registerIpc(): void {
     const detail = distributeStoryMarks(id(projectId, "projectId"));
     notifyChanged();
     return detail;
+  });
+
+  /* ---- Automatic story sync (1.0.16) ---- */
+  const modelId = (value: unknown): AutoSyncModelId => {
+    const text = str(value, "modelId", 40);
+    if (!autoSyncModel(text)) throw new Error(`unknown model ${text}`);
+    return text as AutoSyncModelId;
+  };
+
+  ipcMain.handle(CH.autoSyncStatus, () => autoSyncStatus());
+
+  ipcMain.handle(CH.autoSyncDownload, (event, model: unknown) =>
+    autoSyncDownload(modelId(model), (payload) => {
+      if (!event.sender.isDestroyed()) event.sender.send(CH.autoSyncProgress, payload);
+    }),
+  );
+
+  ipcMain.handle(CH.autoSyncDelete, (_event, model: unknown) => autoSyncDelete(modelId(model)));
+
+  ipcMain.handle(CH.autoSyncCancel, () => autoSyncCancel());
+
+  ipcMain.handle(CH.autoSyncRun, (event, projectId: unknown, input: unknown) => {
+    const project = id(projectId, "projectId");
+    const value = obj(input, "input");
+    const raw = value.pcm;
+    if (!(raw instanceof Uint8Array)) throw new Error("pcm must be bytes");
+    const sampleRate = num(value.sampleRate, "sampleRate", 8000, 48000);
+    if (raw.byteLength % 2 !== 0 || raw.byteLength < sampleRate * 2) throw new Error("pcm is too short or not 16-bit");
+    if (raw.byteLength > sampleRate * 2 * 60 * 30) throw new Error("the story narration is longer than 30 minutes");
+    const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
+    const fresh = value.fresh === undefined ? false : bool(value.fresh, "fresh");
+    return autoSyncRun(project, { pcm, sampleRate, modelId: modelId(value.modelId), fresh }, (payload) => {
+      if (!event.sender.isDestroyed()) event.sender.send(CH.autoSyncProgress, payload);
+    });
   });
 
   ipcMain.handle(CH.marksSetReviewed, (_event, projectId: unknown, lineIds: unknown, reviewed: unknown) => {

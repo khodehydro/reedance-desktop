@@ -1,0 +1,89 @@
+name: autosync-e2e
+
+# Real-engine check of the automatic story sync (Studio 1.0.16): a SAPI
+# narration with known word boundaries is synced with the shipped whisper.cpp
+# build and the large-v3 model, and every line start is compared with the
+# truth. Runs on demand or for commits whose message contains [e2e].
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+
+concurrency:
+  group: autosync-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Whisper story sync (real engine)
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[e2e]') }}
+    runs-on: windows-latest
+    timeout-minutes: 150
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Fetch whisper.cpp (BLAS and plain CPU builds)
+        run: |
+          node scripts/fetch-whisper.mjs --variant blas --out vendor/whisper-blas
+          node scripts/fetch-whisper.mjs --variant cpu --out vendor/whisper-cpu
+
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: e2e-models
+          key: whisper-models-large-v3-64d182b4-turbo-1fc70f77
+
+      - name: Download models
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force e2e-models | Out-Null
+          $models = @(
+            @{ file = "ggml-large-v3.bin"; sha = "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2" },
+            @{ file = "ggml-large-v3-turbo.bin"; sha = "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69" }
+          )
+          foreach ($m in $models) {
+            $path = "e2e-models/$($m.file)"
+            if (-not (Test-Path $path) -or (Get-FileHash $path -Algorithm SHA256).Hash.ToLower() -ne $m.sha) {
+              curl.exe -L --fail --retry 3 -o $path "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/$($m.file)"
+            }
+            $hash = (Get-FileHash $path -Algorithm SHA256).Hash.ToLower()
+            if ($hash -ne $m.sha) { throw "sha256 mismatch for $($m.file): $hash" }
+            Write-Host "$($m.file) ok"
+          }
+
+      - name: Narrate the test story (SAPI, known word boundaries)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force e2e | Out-Null
+          ./scripts/e2e/sapi-narrate.ps1 -Story tests/fixtures/autosync-e2e-story-en.json -Out e2e/narration
+
+      - name: Sync — BLAS build, large-v3
+        run: node --import tsx scripts/autosync-e2e.ts --label blas-large-v3 --wav e2e/narration.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3.bin --model-id large-v3 --threads 4 --report e2e/blas-large-v3.json
+
+      - name: Sync — plain CPU build, large-v3
+        if: always()
+        run: node --import tsx scripts/autosync-e2e.ts --label cpu-large-v3 --wav e2e/narration.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-cpu/whisper-cli.exe --model e2e-models/ggml-large-v3.bin --model-id large-v3 --threads 4 --report e2e/cpu-large-v3.json
+
+      - name: Sync — BLAS build, large-v3-turbo
+        if: always()
+        run: node --import tsx scripts/autosync-e2e.ts --label blas-turbo --wav e2e/narration.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3-turbo.bin --model-id large-v3-turbo --threads 4 --report e2e/blas-turbo.json
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autosync-e2e
+          path: |
+            e2e/*.json
+            e2e/narration.wav
+          retention-days: 7

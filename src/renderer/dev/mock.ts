@@ -18,6 +18,8 @@ import type {
   StudioApi,
 } from "@shared/types";
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
+import { AUTO_SYNC_MODELS, energyEnvelope, proposeStoryTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
+import type { AutoSyncProgressEvent } from "@shared/types";
 import reetalkDemo from "../../../tests/fixtures/reetalk-en-t01-s01.json";
 
 /**
@@ -556,6 +558,23 @@ export function createMockBridge(): StudioApi {
     reviewedLineSha: index < 2 ? "reviewed" : null,
   }));
   let storyMarks: StoryMark[] = [];
+  const downloadedModels = new Set<AutoSyncModelId>();
+  const syncListeners = new Set<(event: AutoSyncProgressEvent) => void>();
+  const autoSyncStatus = () => ({
+    engineAvailable: true,
+    engineBuild: "preview",
+    models: AUTO_SYNC_MODELS.map((model) => ({
+      id: model.id,
+      labelFa: model.labelFa,
+      labelEn: model.labelEn,
+      bytes: model.bytes,
+      recommended: model.recommended,
+      downloaded: downloadedModels.has(model.id),
+      partialBytes: 0,
+    })),
+    busy: "idle" as const,
+    threads: 4,
+  });
   const storyIds = (): string[] => storyTimingLines(content).map((line) => line.id);
   let approvedAt: string | null = null;
   let approvedBy: string | null = null;
@@ -839,6 +858,53 @@ export function createMockBridge(): StudioApi {
           } else storyMarks.push({ lineId: item.lineId, startMs: item.startMs, endMs: item.endMs, audioSha: media.storyAudioSha256 ?? null });
         }
         return detail();
+      },
+    },
+    autoSync: {
+      status: async () => autoSyncStatus(),
+      downloadModel: async (modelId) => {
+        const spec = AUTO_SYNC_MODELS.find((model) => model.id === modelId);
+        for (let percent = 0; percent <= 100; percent += 10) {
+          await new Promise((resolve) => setTimeout(resolve, 120));
+          const received = Math.round(((spec?.bytes ?? 0) * percent) / 100);
+          syncListeners.forEach((listener) => listener({ phase: "download", percent, receivedBytes: received, totalBytes: spec?.bytes, bytesPerSecond: 60e6 }));
+        }
+        downloadedModels.add(modelId);
+        return autoSyncStatus();
+      },
+      deleteModel: async (modelId) => {
+        downloadedModels.delete(modelId);
+        return autoSyncStatus();
+      },
+      cancel: async () => undefined,
+      onProgress: (callback) => {
+        syncListeners.add(callback);
+        return () => syncListeners.delete(callback);
+      },
+      run: async (_projectId, input) => {
+        // Browser preview: no whisper. Words are simulated by spreading the
+        // story text over the narration; the waveform refinement is real.
+        for (let percent = 0; percent <= 100; percent += 20) {
+          await new Promise((resolve) => setTimeout(resolve, 150));
+          syncListeners.forEach((listener) => listener({ phase: "transcribe", percent }));
+        }
+        const lines = storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
+        const pcm = new Int16Array(input.pcm.buffer.slice(input.pcm.byteOffset, input.pcm.byteOffset + input.pcm.byteLength));
+        const durationMs = media.storyAudioDurationMs ?? Math.round((pcm.length / input.sampleRate) * 1000);
+        const words: WhisperWord[] = [];
+        const total = lines.reduce((sum, line) => sum + line.text.length + 8, 0);
+        let cursor = 0;
+        for (const line of lines) {
+          const span = ((line.text.length + 8) / total) * durationMs;
+          const parts = line.text.split(/\s+/).filter(Boolean);
+          parts.forEach((part, index) => {
+            const startMs = Math.round(cursor + (span * 0.9 * index) / parts.length);
+            words.push({ text: part, startMs, endMs: Math.round(startMs + (span * 0.9) / parts.length), p: 0.9 });
+          });
+          cursor += span;
+        }
+        const proposal = proposeStoryTimings({ lines, words, language: content.targetLanguage, durationMs, envelope: energyEnvelope(pcm, input.sampleRate) });
+        return { ...proposal, modelId: input.modelId, language: content.targetLanguage, cached: false, elapsedMs: 900, durationMs };
       },
     },
     review: {

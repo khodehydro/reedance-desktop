@@ -8,6 +8,8 @@ import { formatMs, parseTimecode } from "../format";
 import { clipBounds, estimateLineMs, hasRoom, MIN_CLIP_MS, type ClipBounds } from "../timelineMath";
 import { AudioTimeline, type AudioTimelineHandle, type DropPayload, type TimelineClip } from "./AudioTimeline";
 import { Badge, Button, Callout, Mono, useToast } from "./ui";
+import type { AutoSyncReason, AutoSyncRunResult } from "@shared/types";
+import { AutoSyncDialog, reasonLabel } from "./AutoSyncDialog";
 
 interface MarkDraft {
   startMs: number | null;
@@ -31,7 +33,33 @@ export interface TimelineLine {
 }
 
 type MarkMap = Record<string, MarkDraft>;
-type BinFilter = "all" | "unplaced" | "placed";
+type BinFilter = "all" | "unplaced" | "placed" | "review";
+
+/**
+ * Lines the automatic story sync was unsure about (1.0.16). Kept per project
+ * and story audio in localStorage; a flag clears once the operator moves the
+ * line or confirms it.
+ */
+interface ReviewFlag {
+  confidence: number;
+  reasons: AutoSyncReason[];
+  startMs: number;
+  endMs: number;
+}
+type ReviewMap = Record<string, ReviewFlag>;
+
+function reviewKey(projectId: string, audioSha: string | undefined): string {
+  return `reedance.autosync.review.${projectId}.${audioSha ?? "none"}`;
+}
+
+function loadReview(key: string): ReviewMap {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(key) ?? "{}") as ReviewMap;
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
 
 const HISTORY_LIMIT = 200;
 
@@ -124,6 +152,21 @@ export function TimelineTab({
   const [durationMs, setDurationMs] = useState(storedDuration);
   const [filter, setFilter] = useState<BinFilter>("all");
   const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [autoSyncOpen, setAutoSyncOpen] = useState(false);
+  const storyAudioSha = story ? detail.media?.storyAudioSha256 : undefined;
+  const reviewStorageKey = reviewKey(projectId, storyAudioSha);
+  const [review, setReviewState] = useState<ReviewMap>(() => (story ? loadReview(reviewStorageKey) : {}));
+  const setReview = useCallback(
+    (next: ReviewMap) => {
+      setReviewState(next);
+      if (Object.keys(next).length === 0) window.localStorage.removeItem(reviewStorageKey);
+      else window.localStorage.setItem(reviewStorageKey, JSON.stringify(next));
+    },
+    [reviewStorageKey],
+  );
+  useEffect(() => {
+    if (story) setReviewState(loadReview(reviewStorageKey));
+  }, [story, reviewStorageKey]);
 
   useEffect(() => {
     if (storedDuration > 0) setDurationMs((current) => (current > 0 && Math.abs(current - storedDuration) <= 250 ? current : storedDuration));
@@ -523,9 +566,10 @@ export function TimelineTab({
             selected: timing.id === selectedId,
             problem: timing.problems.some((problem) => problem !== "no-start" && isBlockingProblem(problem, projectKind)),
             tone: line?.tone ?? ((timing.index % 2) as 0 | 1),
+            review: !!review[timing.id],
           };
         }),
-    [timings, selectedId, lyricLines, projectKind],
+    [timings, selectedId, lyricLines, projectKind, review],
   );
 
   const onClipCommit = useCallback(
@@ -536,6 +580,76 @@ export function TimelineTab({
     },
     [commit],
   );
+
+  /* A flagged line the operator moved (or removed) counts as reviewed. */
+  useEffect(() => {
+    const ids = Object.keys(review);
+    if (ids.length === 0) return;
+    let changed = false;
+    const next: ReviewMap = {};
+    for (const id of ids) {
+      const mark = marks[id];
+      const flag = review[id];
+      if (!mark || mark.startMs !== flag.startMs || (mark.endMs !== null && mark.endMs !== flag.endMs)) changed = true;
+      else next[id] = flag;
+    }
+    if (changed) setReview(next);
+  }, [marks, review, setReview]);
+
+  const applyAutoSync = useCallback(
+    (result: AutoSyncRunResult) => {
+      const next: MarkMap = { ...marksRef.current };
+      const flags: ReviewMap = {};
+      for (const line of result.lines) {
+        if (!(line.lineId in next)) continue;
+        next[line.lineId] = { startMs: line.startMs, endMs: line.endMs };
+        if (line.flagged) flags[line.lineId] = { confidence: line.confidence, reasons: line.reasons, startMs: line.startMs, endMs: line.endMs };
+      }
+      commit(next);
+      setReview(flags);
+      setAutoSyncOpen(false);
+      const firstFlag = result.lines.find((line) => line.flagged);
+      const first = firstFlag ?? result.lines[0];
+      if (first) {
+        setSelectedId(first.lineId);
+        timelineRef.current?.reveal(first.startMs, first.endMs);
+      }
+      if (firstFlag) setFilter("review");
+      toast.push(
+        result.flaggedCount
+          ? t(
+              `سینک خودکار اعمال شد. ${result.flaggedCount} سطر زرد را گوش کنید و در صورت نیاز جابه‌جا کنید (Ctrl+Z = برگشت).`,
+              `Automatic sync applied. Listen to the ${result.flaggedCount} yellow line(s) and adjust if needed (Ctrl+Z undoes).`,
+            )
+          : t("سینک خودکار اعمال شد؛ همهٔ سطرها مطمئن بودند. یک بار داستان را پخش کنید.", "Automatic sync applied; every line was confident. Play the story once."),
+        "ok",
+      );
+    },
+    [commit, setReview, toast, t],
+  );
+
+  const confirmReview = useCallback(
+    (lineId: string) => {
+      if (!review[lineId]) return;
+      const next = { ...review };
+      delete next[lineId];
+      setReview(next);
+    },
+    [review, setReview],
+  );
+
+  const reviewIds = lyricLines.map((line) => line.id).filter((id) => review[id]);
+  const goToNextReview = (): void => {
+    if (reviewIds.length === 0) return;
+    const currentIndex = reviewIds.indexOf(selectedId);
+    const target = reviewIds[(currentIndex + 1) % reviewIds.length];
+    setSelectedId(target);
+    const timing = timingById.get(target);
+    if (timing?.startMs !== null && timing?.startMs !== undefined) {
+      timelineRef.current?.reveal(timing.startMs, timing.endMs ?? timing.startMs);
+      timelineRef.current?.seek(timing.startMs);
+    }
+  };
 
   const timedCount = timings.filter((timing) => timing.startMs !== null).length;
   const blockingCount = timings.filter((timing) =>
@@ -677,6 +791,7 @@ export function TimelineTab({
 
   const visibleLines = lyricLines.filter((line) => {
     if (filter === "all") return true;
+    if (filter === "review") return !!review[line.id];
     const placed = timingById.get(line.id)?.startMs !== null;
     return filter === "placed" ? placed : !placed;
   });
@@ -728,6 +843,23 @@ export function TimelineTab({
             <Badge tone="ok">{t("ذخیره شد", "saved")}</Badge>
           )}
         </div>
+        {story && (
+          <span className="row gap-sm wrap">
+            {reviewIds.length > 0 && (
+              <Button variant="subtle" size="sm" onClick={goToNextReview} title={t("سطر زرد بعدی را انتخاب و پخش می‌کند", "Selects and plays the next yellow line")}>
+                {t(`سطر بعدیِ بازبینی (${reviewIds.length})`, `Next to review (${reviewIds.length})`)}
+              </Button>
+            )}
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => setAutoSyncOpen(true)}
+              title={t("Whisper صدای راوی را گوش می‌دهد و همهٔ سطرها را خودکار سینک می‌کند", "Whisper listens to the narration and syncs every line automatically")}
+            >
+              ✨ {t("سینک خودکار با هوش مصنوعی", "Auto-sync with AI")}
+            </Button>
+          </span>
+        )}
         <Button
           variant="ghost"
           size="sm"
@@ -849,6 +981,7 @@ export function TimelineTab({
                   ["all", t("همه", "All"), lyricLines.length],
                   ["unplaced", t("بیرون", "Off"), lyricLines.length - timedCount],
                   ["placed", t("روی تایم‌لاین", "Placed"), timedCount],
+                  ...(reviewIds.length > 0 || filter === "review" ? ([["review", t("بازبینی", "Review"), reviewIds.length]] as [BinFilter, string, number][]) : []),
                 ] as [BinFilter, string, number][]
               ).map(([id, label, count]) => (
                 <button key={id} type="button" className={`bin-filter${filter === id ? " is-on" : ""}`} onClick={() => setFilter(id)}>
@@ -874,6 +1007,8 @@ export function TimelineTab({
                   lang={lang === "fa" ? "fa" : "en"}
                   onPointerDown={startRowDrag}
                   onPlay={playLine}
+                  review={review[line.id]}
+                  onConfirmReview={confirmReview}
                   t={t}
                 />
               );
@@ -900,6 +1035,19 @@ export function TimelineTab({
         {t("هش صوت:", "audio sha256:")} <Mono>{(story ? detail.media.storyAudioSha256 ?? "" : detail.media.audioSha256).slice(0, 16)}…</Mono>
       </div>
 
+      {story && (
+        <AutoSyncDialog
+          open={autoSyncOpen}
+          projectId={projectId}
+          lineCount={lyricLines.length}
+          timedCount={timedCount}
+          lineNumber={lineNumber}
+          lineText={(id) => lyricLines.find((line) => line.id === id)?.text ?? ""}
+          onClose={() => setAutoSyncOpen(false)}
+          onApply={applyAutoSync}
+        />
+      )}
+
       <div className="drag-ghost" ref={ghostRef} style={{ display: "none" }} aria-hidden="true">
         <b className="drag-ghost-number" />
         <span className="drag-ghost-text" />
@@ -920,6 +1068,8 @@ const BinRow = memo(function BinRow({
   lang,
   onPointerDown,
   onPlay,
+  review,
+  onConfirmReview,
   t,
 }: {
   line: TimelineLine;
@@ -933,6 +1083,8 @@ const BinRow = memo(function BinRow({
   lang: "fa" | "en";
   onPointerDown: (event: React.PointerEvent, line: TimelineLine) => void;
   onPlay: (lineId: string) => void;
+  review?: ReviewFlag;
+  onConfirmReview?: (lineId: string) => void;
   t: (fa: string, en: string) => string;
 }): React.ReactElement {
   const placed = timing?.startMs !== null && timing?.startMs !== undefined;
@@ -946,6 +1098,7 @@ const BinRow = memo(function BinRow({
     blocking ? "line-problem" : "",
     next && !placed ? "is-next" : "",
     dragging ? "is-dragging" : "",
+    review ? "needs-review" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -962,6 +1115,22 @@ const BinRow = memo(function BinRow({
         </span>
         {problems.length > 0 && (
           <span className={`line-issues${blocking ? " is-blocking" : ""}`}>{problems.map((problem) => problemLabel(problem, lang)).join(" · ")}</span>
+        )}
+        {review && (
+          <span className="review-note">
+            <span>
+              {t("بازبینی", "Review")} · {Math.round(review.confidence * 100)}% · {review.reasons.map((reason) => reasonLabel(reason, t)).join(" · ")}
+            </span>
+            <button
+              type="button"
+              className="review-ok"
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={() => onConfirmReview?.(line.id)}
+              title={t("گوش کردم، درست است", "Listened — it is right")}
+            >
+              ✓ {t("درست است", "OK")}
+            </button>
+          </span>
         )}
       </span>
       <span className="bin-time" dir="ltr">

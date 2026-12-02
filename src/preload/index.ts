@@ -64,6 +64,18 @@ const api: StudioApi = {
     save: (projectId, marks) => ipcRenderer.invoke(CH.storyMarksSave, projectId, marks),
     distribute: (projectId) => ipcRenderer.invoke(CH.storyMarksDistribute, projectId),
   },
+  autoSync: {
+    status: () => ipcRenderer.invoke(CH.autoSyncStatus),
+    downloadModel: (modelId) => ipcRenderer.invoke(CH.autoSyncDownload, modelId),
+    deleteModel: (modelId) => ipcRenderer.invoke(CH.autoSyncDelete, modelId),
+    run: (projectId, input) => ipcRenderer.invoke(CH.autoSyncRun, projectId, input),
+    cancel: () => ipcRenderer.invoke(CH.autoSyncCancel),
+    onProgress: (callback) => {
+      const listener = (_event: unknown, payload: unknown): void => callback(payload as Parameters<typeof callback>[0]);
+      ipcRenderer.on(CH.autoSyncProgress, listener);
+      return () => ipcRenderer.removeListener(CH.autoSyncProgress, listener);
+    },
+  },
   review: {
     approve: (projectId, input) => ipcRenderer.invoke(CH.reviewApprove, projectId, input),
     revoke: (projectId) => ipcRenderer.invoke(CH.reviewRevoke, projectId),

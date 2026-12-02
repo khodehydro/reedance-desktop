@@ -17,6 +17,15 @@ files:
   - "!**/*.map"
   - "!**/*.ts"
 
+# whisper.cpp (pinned build, fetched by scripts/fetch-whisper.mjs) for the
+# automatic story sync. The 3 GB model is not shipped: the studio downloads it
+# once, on demand, and verifies its SHA-256.
+extraResources:
+  - from: vendor/whisper
+    to: whisper
+    filter:
+      - "**/*"
+
 asar: true
 asarUnpack:
   - dist/main/sql-wasm.wasm

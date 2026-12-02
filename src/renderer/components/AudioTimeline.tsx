@@ -39,6 +39,8 @@ export interface TimelineClip {
   selected: boolean;
   problem: boolean;
   tone: 0 | 1;
+  /** Flagged by the automatic story sync: worth a listen (1.0.16). */
+  review?: boolean;
 }
 
 /** A line being dragged in from the line list. */
@@ -1190,6 +1192,7 @@ const ClipLayer = memo(function ClipLayer({
           clip.foreign ? "is-foreign" : "",
           clip.selected ? "is-selected" : "is-locked",
           clip.problem ? "has-problem" : "",
+          clip.review ? "needs-review" : "",
           live.endDerived ? "is-derived-end" : "",
           editing ? "is-editing" : "",
           pixels < 34 ? "is-narrow" : "",

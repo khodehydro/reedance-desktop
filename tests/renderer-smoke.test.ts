@@ -334,6 +334,28 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(storyRows.length >= 2, "the story lines are the drag source of the story timeline");
   assert.match(storyRows[0]?.textContent ?? "", /ص1/, "each story line carries its page badge");
   assert.match(doc.body.textContent ?? "", /سینک ناقص/, "an unsynced story is flagged as blocking the export");
+  // 1.0.16: the story timeline offers the automatic sync (local Whisper).
+  const autoSync = Array.from(doc.querySelectorAll(".story-timeline button")).find((button) =>
+    /سینک خودکار با هوش مصنوعی/.test(button.textContent ?? ""),
+  ) as unknown as HTMLElement;
+  assert.ok(autoSync, "the story timeline has the automatic sync button");
+  autoSync.click();
+  await wait(100);
+  assert.ok(doc.querySelector(".modal .autosync"), "the automatic sync dialog opens");
+  assert.equal(doc.querySelectorAll(".autosync-model").length, 2, "large-v3 and large-v3-turbo are offered");
+  assert.match(doc.querySelector(".autosync-model.is-on")?.textContent ?? "", /large-v3 — بهترین کیفیت/, "the best model is the default");
+  const downloadModel = Array.from(doc.querySelectorAll(".modal button")).find((button) => /دانلود مدل/.test(button.textContent ?? "")) as unknown as HTMLElement;
+  assert.ok(downloadModel, "the model can be downloaded from the dialog");
+  downloadModel.click();
+  await wait(1800);
+  assert.ok(
+    Array.from(doc.querySelectorAll(".modal button")).some((button) => /شروع سینک خودکار/.test(button.textContent ?? "")),
+    "after the download the sync can start",
+  );
+  (Array.from(doc.querySelectorAll(".modal button")).find((button) => /^بستن$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
+  await wait(50);
+  assert.equal(doc.querySelector(".modal .autosync"), null, "the dialog closes");
+
   const distributeStory = Array.from(doc.querySelectorAll(".story-timeline button")).find((button) =>
     /توزیع یکنواخت/.test(button.textContent ?? ""),
   ) as unknown as HTMLElement;
