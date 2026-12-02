@@ -47,6 +47,7 @@ export type AutoSyncReason =
   | "edge-guessed"
   | "no-pause"
   | "odd-duration"
+  | "off-voice"
   | "low-probability";
 
 export interface AutoSyncLine {
@@ -451,6 +452,9 @@ export interface LineEstimate {
   lastMatched: boolean;
   meanP: number;
   chars: number;
+  /** When the first recognised word of the line ended / the last one started (sanity bounds for the cut). */
+  firstWordEndMs: number | null;
+  lastWordStartMs: number | null;
 }
 
 function median(values: number[]): number | null {
@@ -495,7 +499,7 @@ export function lineEstimates(lineCount: number, ref: readonly RefToken[], match
       lastTimed = position;
     });
     if (firstTimed < 0) {
-      estimates.push({ startMs: null, endMs: null, coverage: 0, firstMatched: false, lastMatched: false, meanP: 0, chars });
+      estimates.push({ startMs: null, endMs: null, coverage: 0, firstMatched: false, lastMatched: false, meanP: 0, chars, firstWordEndMs: null, lastWordStartMs: null });
       continue;
     }
     const leadChars = indices.slice(0, firstTimed).reduce((sum, index) => sum + Array.from(ref[index].norm).length, 0);
@@ -512,6 +516,8 @@ export function lineEstimates(lineCount: number, ref: readonly RefToken[], match
       lastMatched: lastKind === "exact" || lastKind === "fuzzy",
       meanP: pCount ? pSum / pCount : 0,
       chars,
+      firstWordEndMs: first.kind === "weak" ? null : Math.round(first.endMs),
+      lastWordStartMs: last.kind === "weak" ? null : Math.round(last.startMs),
     });
   }
   return estimates;
@@ -627,6 +633,9 @@ function speechOnset(
     const runs = silentRuns(envelope, threshold, onset, Math.min(toMs, onset + 600), 150, hopMs);
     const blipEnd = runs.length ? runs[0].from : null;
     if (blipEnd === null || blipEnd - onset > 450) return onset;
+    // Whisper heard the line's first word inside this voiced stretch: it is the
+    // line itself (a one-word turn such as "Okay."), not a breath before it.
+    if (guessMs < blipEnd) return onset;
     const next = onsetIn(envelope, threshold, blipEnd, toMs, hopMs, speech);
     if (next === null) return onset;
     searchFrom = blipEnd;
@@ -758,6 +767,8 @@ export function refineWithEnvelope(
 /* ------------------------------------------------------------------------ */
 
 const MIN_LINE_MS = 200;
+/** Tolerance of the "cut contains the recognised words" check (whisper word edges wobble). */
+const OFF_VOICE_SLACK_MS = 200;
 
 /**
  * Make the times valid for the `story-timed` gate: integer ms, starts strictly
@@ -881,14 +892,23 @@ export function proposeTimings(input: ProposeTimingsInput): AutoSyncProposal {
     const perChar = estimate.chars > 0 ? spoken / estimate.chars : 0;
     // Only "too short" is suspicious: a long pause after the line is normal.
     if (estimate.chars > 0 && perChar < 25) reasons.push("odd-duration");
+    // The cut must contain the words Whisper heard: a voice onset after the
+    // first word had already ended (or, for a turn, an end before its last
+    // word began) means the waveform snapped to the wrong pause.
+    if (hasEnvelope && !filled[index].guessed) {
+      const lateStart = estimate.firstWordEndMs !== null && startMs + PRE_ROLL_MS > estimate.firstWordEndMs + OFF_VOICE_SLACK_MS;
+      const earlyEnd = mode === "dialogue" && estimate.lastWordStartMs !== null && endMs - TAIL_MS < estimate.lastWordStartMs - OFF_VOICE_SLACK_MS;
+      if (lateStart || earlyEnd) reasons.push("off-voice");
+    }
     let confidence = filled[index].guessed ? 0 : estimate.coverage;
     if (reasons.includes("edge-guessed")) confidence *= 0.8;
     if (reasons.includes("no-pause")) confidence *= 0.85;
     if (reasons.includes("odd-duration")) confidence *= 0.6;
     if (reasons.includes("low-probability")) confidence *= 0.85;
+    if (reasons.includes("off-voice")) confidence *= 0.5;
     confidence = Math.round(Math.max(0, Math.min(1, confidence)) * 100) / 100;
     const flagged =
-      reasons.includes("unmatched") || reasons.includes("low-match") || reasons.includes("odd-duration") || confidence < 0.7;
+      reasons.includes("unmatched") || reasons.includes("low-match") || reasons.includes("odd-duration") || reasons.includes("off-voice") || confidence < 0.7;
     return { lineId: line.id, startMs, endMs, confidence, flagged, reasons };
   });
 

@@ -6,6 +6,7 @@ import {
   energyEnvelope,
   hypothesisTokens,
   normalizeWord,
+  PRE_ROLL_MS,
   proposeDialogueTimings,
   proposeStoryTimings,
   referenceTokens,
@@ -243,6 +244,62 @@ test("dialogue: every turn starts at its speaker's onset and ends where the spea
   });
   // A gap of 900 ms after "Yes." stays silent instead of being held by the turn.
   assert.ok(proposal.lines[2].startMs - proposal.lines[1].endMs > 400, "the pause after a short turn is not bridged");
+});
+
+/*
+ * Reproduces the real-engine e2e (two SAPI voices, large-v3-turbo): "Okay." is
+ * a whole turn of ~0.4 s followed by a pause, and whisper put the word ~265 ms
+ * after its true onset. Whisper also starts every turn's first word where the
+ * previous word ended (the pause is swallowed), so word starts are early and
+ * only the late one-word turn exercises the breath/blip skipping.
+ */
+const CAFE: AutoSyncInputLine[] = [
+  { id: "c1", text: "It is noisy, but I love it." },
+  { id: "c2", text: "Okay." },
+  { id: "c3", text: "Here we are. Two coffees and two cakes?" },
+  { id: "c4", text: "Yes, please. This one is on me." },
+];
+const CAFE_PAUSES = [1400, 1100, 1600, 0];
+
+function whisperLike(truth: readonly TruthWord[], lateMs: Record<number, number> = {}): WhisperWord[] {
+  return truth.map((word, index) => {
+    const turnStart = index > 0 && truth[index - 1].line !== word.line;
+    const late = turnStart ? lateMs[word.line] : undefined;
+    if (late !== undefined) return { text: word.text, startMs: word.startMs + late, endMs: word.startMs + late + 1, p: 0.9 };
+    return { text: word.text, startMs: turnStart ? truth[index - 1].endMs : word.startMs, endMs: word.endMs, p: 0.9 };
+  });
+}
+
+test("dialogue: a short one-word turn heard late by whisper is not skipped as a breath", () => {
+  const { truth, pcm, durationMs } = narrate(CAFE, { voice: (line) => DIALOGUE_VOICES(line), pauseAfter: (line) => CAFE_PAUSES[line], seed: 21 });
+  const okay = truth.find((word) => word.line === 1)!;
+  assert.ok(okay.endMs - okay.startMs <= 450, "the one-word turn is shorter than the blip limit");
+  const words = whisperLike(truth, { 1: 265 });
+  for (const run of [proposeDialogueTimings, proposeStoryTimings]) {
+    const proposal = run({ lines: CAFE, words, language: "en", durationMs, envelope: energyEnvelope(pcm, SR) });
+    proposal.lines.forEach((line, index) => {
+      const onset = truth.find((word) => word.line === index)!.startMs;
+      assert.ok(Math.abs(line.startMs + PRE_ROLL_MS - onset) <= 60, `${run.name} turn ${index + 1}: ${line.startMs} vs onset ${onset}`);
+      assert.ok(!line.reasons.includes("off-voice"), `${run.name} turn ${index + 1} is not flagged off-voice`);
+    });
+    assertGateValid(proposal.lines, durationMs);
+  }
+});
+
+test("dialogue: a cut that misses the words whisper heard is flagged off-voice", () => {
+  const { truth, pcm, durationMs } = narrate(CAFE, { voice: (line) => DIALOGUE_VOICES(line), pauseAfter: (line) => CAFE_PAUSES[line], seed: 21 });
+  const words = whisperLike(truth);
+  // The waveform has no voice where whisper heard "Okay." (e.g. a very quiet
+  // reply under the room noise): the cut snaps to the next speaker's voice.
+  const okay = truth.find((word) => word.line === 1)!;
+  for (let index = Math.floor((okay.startMs / 1000) * SR); index < Math.ceil((okay.endMs / 1000) * SR); index += 1) pcm[index] = 0;
+  const proposal = proposeDialogueTimings({ lines: CAFE, words, language: "en", durationMs, envelope: energyEnvelope(pcm, SR) });
+  const turn = proposal.lines[1];
+  assert.ok(turn.startMs + PRE_ROLL_MS > okay.endMs + 100, "the cut snapped past the heard word (the failure being guarded)");
+  assert.ok(turn.reasons.includes("off-voice"), `reasons: ${turn.reasons.join(",")}`);
+  assert.ok(turn.flagged, "an off-voice turn is always shown yellow");
+  for (const index of [0, 2, 3]) assert.ok(!proposal.lines[index].reasons.includes("off-voice"), `turn ${index + 1} is fine`);
+  assertGateValid(proposal.lines, durationMs);
 });
 
 test("dialogue: a one-word turn whisper dropped is placed in its gap and flagged", () => {

@@ -18,6 +18,8 @@ export function reasonLabel(reason: AutoSyncReason, t: (fa: string, en: string) 
       return t("مکث روشن قبل از سطر نبود", "no clear pause before the line");
     case "odd-duration":
       return t("مدت سطر غیرعادی است", "unusual line length");
+    case "off-voice":
+      return t("برش با کلمه‌های شنیده‌شده جور نیست", "cut does not contain the heard words");
     case "low-probability":
       return t("تشخیص گفتار مطمئن نبود", "recognition was unsure");
     default:
