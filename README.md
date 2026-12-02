@@ -70,11 +70,11 @@ installer icon. The splash screen is signed "HYDRO team".
 
 | file | size | SHA-256 |
 | --- | --- | --- |
-| `Reedance-Studio-Setup-1.0.15-x64.exe` | 135,230,087 bytes | `d0b2e8e1c6c7b4bd2669cd277adbb0556be93434b3c5b90bff3478c4dbf7b3c4` |
+| `Reedance-Studio-Setup-1.0.16-x64.exe` | 147,996,803 bytes | `b33d7ded6807eaa39f3bd9b4a284c3cd495d730ab3584189e9245e78a0cfca78` |
 
 The installer sits at the repository root of this workspace. A copy of the same
 build is attached to the GitHub release
-[`build-38`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-38).
+[`build-44`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-44).
 It is unsigned, so Windows SmartScreen asks for **More info → Run anyway**.
 See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) for the Persian walkthrough, the
 English summary and the timeline shortcuts.
