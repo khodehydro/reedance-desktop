@@ -324,6 +324,9 @@ export interface TokenMatch {
   endMs: number;
   kind: MatchKind;
   p: number;
+  /** Edges of the whole recognised word when one word was split over two reference tokens. */
+  wordStartMs?: number;
+  wordEndMs?: number;
 }
 
 /**
@@ -430,8 +433,8 @@ export function alignTokens(ref: readonly RefToken[], hyp: readonly HypToken[], 
       const la = Array.from(first.norm).length;
       const lb = Array.from(second.norm).length;
       const cut = Math.round(h.startMs + ((h.endMs - h.startMs) * la) / Math.max(1, la + lb));
-      result[i - 2] = { startMs: h.startMs, endMs: Math.max(h.startMs + 1, cut), kind: "fuzzy", p: h.p };
-      result[i - 1] = { startMs: cut, endMs: Math.max(cut + 1, h.endMs), kind: "fuzzy", p: h.p };
+      result[i - 2] = { startMs: h.startMs, endMs: Math.max(h.startMs + 1, cut), kind: "fuzzy", p: h.p, wordStartMs: h.startMs, wordEndMs: h.endMs };
+      result[i - 1] = { startMs: cut, endMs: Math.max(cut + 1, h.endMs), kind: "fuzzy", p: h.p, wordStartMs: h.startMs, wordEndMs: h.endMs };
       i -= 2;
       j -= 1;
     }
@@ -462,6 +465,23 @@ function median(values: number[]): number | null {
   const sorted = [...values].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+/**
+ * Sanity bounds of a line from its recognised (non-weak) words: when the
+ * first word ended and the last one started. Split words use the whole
+ * recognised word, and a degenerate (near zero-length) whisper word defers to
+ * its neighbour, so the bounds are never earlier/later than what was heard.
+ */
+function wordBounds(lineMatches: readonly (TokenMatch | null)[]): { firstWordEndMs: number | null; lastWordStartMs: number | null } {
+  const heard = lineMatches.filter((match): match is TokenMatch => !!match && match.kind !== "weak");
+  if (heard.length === 0) return { firstWordEndMs: null, lastWordStartMs: null };
+  const end = (match: TokenMatch) => match.wordEndMs ?? match.endMs;
+  const start = (match: TokenMatch) => match.wordStartMs ?? match.startMs;
+  const degenerate = (match: TokenMatch) => end(match) - start(match) < 60;
+  const first = degenerate(heard[0]) && heard.length > 1 ? heard[1] : heard[0];
+  const last = degenerate(heard[heard.length - 1]) && heard.length > 1 ? heard[heard.length - 2] : heard[heard.length - 1];
+  return { firstWordEndMs: Math.round(end(first)), lastWordStartMs: Math.round(start(last)) };
 }
 
 export function lineEstimates(lineCount: number, ref: readonly RefToken[], matches: readonly (TokenMatch | null)[]): LineEstimate[] {
@@ -516,8 +536,7 @@ export function lineEstimates(lineCount: number, ref: readonly RefToken[], match
       lastMatched: lastKind === "exact" || lastKind === "fuzzy",
       meanP: pCount ? pSum / pCount : 0,
       chars,
-      firstWordEndMs: first.kind === "weak" ? null : Math.round(first.endMs),
-      lastWordStartMs: last.kind === "weak" ? null : Math.round(last.startMs),
+      ...wordBounds(indices.map((index) => matches[index])),
     });
   }
   return estimates;
@@ -768,7 +787,7 @@ export function refineWithEnvelope(
 
 const MIN_LINE_MS = 200;
 /** Tolerance of the "cut contains the recognised words" check (whisper word edges wobble). */
-const OFF_VOICE_SLACK_MS = 200;
+const OFF_VOICE_SLACK_MS = 350;
 
 /**
  * Make the times valid for the `story-timed` gate: integer ms, starts strictly

@@ -302,6 +302,22 @@ test("dialogue: a cut that misses the words whisper heard is flagged off-voice",
   assertGateValid(proposal.lines, durationMs);
 });
 
+test("dialogue: a merged word (\"Any time\" heard as \"Anytime\") swallowing the pause is not a false off-voice", () => {
+  const lines: AutoSyncInputLine[] = [...CAFE, { id: "c5", text: "Any time. Enjoy your trip." }];
+  const { truth, pcm, durationMs } = narrate(lines, { voice: (line) => DIALOGUE_VOICES(line), pauseAfter: (line) => [1400, 1100, 1600, 1300, 0][line], seed: 21 });
+  const words = whisperLike(truth);
+  // Whisper (large-v3, real e2e): "Anytime.@95360-96880" — one word, its start
+  // at the previous word's end, its end only ~230 ms after the true onset.
+  const any = truth.findIndex((word) => word.line === 4);
+  const onset = truth[any].startMs;
+  words.splice(any, 2, { text: "Anytime.", startMs: truth[any - 1].endMs, endMs: onset + 230, p: 0.9 });
+  const proposal = proposeDialogueTimings({ lines, words, language: "en", durationMs, envelope: energyEnvelope(pcm, SR) });
+  const turn = proposal.lines[4];
+  assert.ok(Math.abs(turn.startMs + PRE_ROLL_MS - onset) <= 60, `${turn.startMs} vs onset ${onset}`);
+  assert.ok(!turn.reasons.includes("off-voice"), `reasons: ${turn.reasons.join(",")}`);
+  proposal.lines.forEach((line, index) => assert.ok(!line.reasons.includes("off-voice"), `turn ${index + 1}`));
+});
+
 test("dialogue: a one-word turn whisper dropped is placed in its gap and flagged", () => {
   const { truth, pcm, durationMs } = narrate(DIALOGUE, { voice: DIALOGUE_VOICES, pauseAfter: (line) => DIALOGUE_PAUSES[line], seed: 11 });
   // Whisper often swallows short interjections between two longer turns.
