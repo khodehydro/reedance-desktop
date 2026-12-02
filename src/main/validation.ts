@@ -29,13 +29,15 @@ function loadSchema(name: string): Record<string, unknown> {
 
 /** `^(?:en|es|ko)` style prefix used by the locale and lexemeId patterns. */
 const LANGUAGE_PREFIX_PATTERN = `(?:${SUPPORTED_LANGUAGES.join("|")})`;
+/** Any `^(?:en|es|ko…)` language alternation in a vendored pattern (en/es/ko first). */
+const LANGUAGE_ALTERNATION = /\^\(\?:en\|es\|ko(?:\|[a-z]{2,3})*\)/g;
 
 /**
  * Widen the vendored v1 schemas to the languages the studio supports.
  *
  * The `contracts/` copies stay byte-identical to the upstream repository so
- * they can be diffed and audited; the (single) Turkish extension is applied in
- * memory instead, next to the validation code that owns it. Without this every
+ * they can be diffed and audited; any language the studio supports beyond a
+ * copy's list is applied in memory instead, next to the validation code that owns it. Without this every
  * field of a `tr` draft fails with "must be equal to one of the allowed values".
  */
 function extendContractLanguages(schema: Record<string, unknown>): Record<string, unknown> {
@@ -48,13 +50,16 @@ function extendContractLanguages(schema: Record<string, unknown>): Record<string
     const record = node as Record<string, unknown>;
     for (const [key, value] of Object.entries(record)) {
       if (key === "enum" && Array.isArray(value) && ["en", "es", "ko"].every((lang) => value.includes(lang))) {
-        // Already-widened upstream copies (Android 0.1.1 ships `tr`) stay as they are.
+        // Older upstream copies (en/es/ko, or en/es/ko/tr) gain the studio's full list.
         record[key] = [...new Set([...value, ...SUPPORTED_LANGUAGES])];
         continue;
       }
-      if (typeof value === "string" && value.includes("^(?:en|es|ko)")) {
-        record[key] = value.split("^(?:en|es|ko)").join(`^(?:${SUPPORTED_LANGUAGES.join("|")})`);
-        continue;
+      if (typeof value === "string") {
+        const widened = value.replace(LANGUAGE_ALTERNATION, `^${LANGUAGE_PREFIX_PATTERN}`);
+        if (widened !== value) {
+          record[key] = widened;
+          continue;
+        }
       }
       visit(value);
     }

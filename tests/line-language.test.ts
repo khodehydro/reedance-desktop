@@ -90,9 +90,11 @@ test("lesson.json keeps the line language and publishes grammar links (Android 0
   assert.ok(validateLessonStructure(broken).length > 0, "the published contract requires 1–50 ids");
 });
 
-test("the vendored lesson schema is Android 0.1.1's file, widened idempotently", () => {
+test("the vendored lesson schema lists the seven studio languages (Android copies it byte-identically)", () => {
   const raw = fs.readFileSync(path.join(__dirname, "..", "contracts", "lesson.schema.json"), "utf8");
   const schema = JSON.parse(raw) as { $defs: Record<string, { pattern?: string; enum?: string[]; properties?: Record<string, unknown> }> };
-  assert.deepEqual(schema.$defs.language.enum, ["en", "es", "ko", "tr"]);
+  assert.deepEqual(schema.$defs.language.enum, ["en", "es", "ko", "tr", "de", "fr", "ru"]);
+  assert.equal(schema.$defs.locale.pattern, "^(?:en|es|ko|tr|de|fr|ru)(?:-[A-Za-z0-9]{2,8}){1,3}$");
+  assert.equal(schema.$defs.lexemeId.pattern, "^(?:en|es|ko|tr|de|fr|ru):[a-z0-9]+(?:-[a-z0-9]+)*$");
   assert.ok(schema.$defs.grammarItem.properties?.lineIds, "grammar lineIds is in the contract");
 });

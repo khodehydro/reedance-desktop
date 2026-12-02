@@ -199,6 +199,21 @@ const MIGRATIONS: string[] = [
     PRIMARY KEY(project_id, line_id)
   );
   `,
+
+  /* v5 — German, French and Russian (1.0.17): widen the songs language CHECK. */
+  `
+  CREATE TABLE songs_next(
+    song_id TEXT PRIMARY KEY,
+    target_language TEXT NOT NULL CHECK(target_language IN ('en','es','ko','tr','de','fr','ru')),
+    title TEXT NOT NULL,
+    artist TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  );
+  INSERT INTO songs_next(song_id, target_language, title, artist, created_at)
+    SELECT song_id, target_language, title, artist, created_at FROM songs;
+  DROP TABLE songs;
+  ALTER TABLE songs_next RENAME TO songs;
+  `,
 ];
 
 export async function openDatabase(): Promise<void> {

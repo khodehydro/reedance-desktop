@@ -13,7 +13,7 @@
         "required": ["songId", "targetLanguage", "title", "artist", "manifestUrl"],
         "properties": {
           "songId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-          "targetLanguage": { "enum": ["en", "es", "ko"] },
+          "targetLanguage": { "enum": ["en", "es", "ko", "tr", "de", "fr", "ru"] },
           "title": { "type": "string", "minLength": 1, "maxLength": 256 },
           "artist": { "type": "string", "minLength": 1, "maxLength": 256 },
           "manifestUrl": { "type": "string", "format": "uri", "pattern": "^https://" },

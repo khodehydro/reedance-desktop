@@ -12,7 +12,11 @@
 
 ## زبان‌ها
 
-پیش‌نویس‌های `en`، `es`، `ko` و `tr` پذیرفته می‌شوند. زبان **ترکی** یک افزونهٔ سمت استودیو است: قرارداد v1 فقط `en/es/ko` را فهرست می‌کند، بنابراین بسته‌های `tr` با یک هشدار مشخص می‌شوند و باید فقط روی نسخه‌ای از اپ اندروید منتشر شوند که `tr` را می‌پذیرد. اگر پیش‌نویس فیلد `level` نداشته باشد (مثل بعضی فایل‌های ترکی)، در تب «نمای کلی» سطح A1–C2 را انتخاب کنید؛ تا آن زمان خروجی قفل است.
+پیش‌نویس‌های **انگلیسی (`en`)، اسپانیایی (`es`)، کره‌ای (`ko`)، ترکی (`tr`)، آلمانی (`de`)، فرانسوی (`fr`) و روسی (`ru`)** پذیرفته می‌شوند (از نسخهٔ 1.0.17). همهٔ امکانات (ویرایش، تایم‌لاین، سینک خودکار داستان، شبیه‌ساز و خروجی) برای هر هفت زبان یکسان است.
+
+- ⚠️ **آلمانی، فرانسوی و روسی هنوز در اپ اندروید نیستند.** اندروید 0.1.3 فقط بسته‌های en/es/ko/tr را نصب می‌کند، بنابراین پروژه‌های de/fr/ru یک هشدار زرد «needs the Android language update» دارند. خروجی گرفته می‌شود، ولی این بسته‌ها را تا انتشار آپدیت زبان اندروید منتشر نکنید. راهنمای ایجنت اندروید: [`docs/prompts/ANDROID_DE_FR_RU_PROMPT_FA.md`](prompts/ANDROID_DE_FR_RU_PROMPT_FA.md).
+- `lexemeId` در همهٔ زبان‌ها اسلاگ لاتین است (روسی با آوانویسی، مثل `ru:lyubov`؛ آلمانی `ä→ae`؛ فرانسوی بدون اعراب). قواعد کامل در پرامپت ایجنت محتوا آمده است.
+- اگر پیش‌نویس فیلد `level` نداشته باشد، در تب «نمای کلی» سطح A1–C2 را انتخاب کنید؛ تا آن زمان خروجی قفل است.
 
 ## جریان کار
 
@@ -162,11 +166,12 @@ The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
 
-Supported target languages are en, es, ko and tr. Turkish is a studio-side
-extension over the pinned v1 contract and is flagged in the UI; Turkish packs
-must only be published to an Android build that accepts `tr`. Drafts without a
-`level` (common in the Turkish set) need one chosen in the overview tab before
-export unlocks.
+Supported target languages are en, es, ko, tr, de, fr and ru (1.0.17). German,
+French and Russian work end to end in the studio, but Android 0.1.3 only installs
+en/es/ko/tr packs: de/fr/ru projects carry a warning until the Android update
+(`docs/prompts/ANDROID_DE_FR_RU_PROMPT_FA.md`) ships. lexemeIds stay ASCII slugs
+(Russian transliterated, e.g. `ru:lyubov`). Drafts without a `level` need one
+chosen in the overview tab before export unlocks.
 
 Long songs: use **Distribute N lines** (timeline or export tab) to lay a starting grid over the audio, then nudge only the lines that need it. The export error now lists only the technical reasons (audio, duration, timings, content), never review or approval.
 

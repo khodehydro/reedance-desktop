@@ -433,7 +433,7 @@ function NewProjectModal({
             onChange={(value) => setLanguage(value)}
             options={SUPPORTED_LANGUAGES.map((item) => ({
               value: item,
-              label: `${LANGUAGE_META[item].native} (${item})${LANGUAGE_META[item].experimental ? " · beta" : ""}`,
+              label: `${LANGUAGE_META[item].native} (${item})${LANGUAGE_META[item].experimental ? " · needs Android update" : ""}`,
             }))}
           />
         </Field>

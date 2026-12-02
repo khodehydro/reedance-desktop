@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
+  ANDROID_PENDING_LANGUAGES,
+  LANGUAGE_META,
   contentKindOf,
   isReeTalkContent,
   type ContentKind,
@@ -356,6 +358,20 @@ export function nextVersionCode(songId: string): number {
   return Number(max) + 1;
 }
 
+/**
+ * de/fr/ru packs export normally but Android 0.1.3 rejects them; the warning
+ * points at the Android hand-off until the language update ships.
+ */
+function androidLanguageWarning(language: string): Issue | null {
+  if (!(ANDROID_PENDING_LANGUAGES as readonly string[]).includes(language)) return null;
+  const name = LANGUAGE_META[language as TargetLanguage].en;
+  return {
+    path: "targetLanguage",
+    message: `${name} (${language}) needs the Android language update (docs/prompts/ANDROID_DE_FR_RU_PROMPT_FA.md): Android 0.1.3 only installs en/es/ko/tr packs, so publish this pack only to an Android build that accepts ${language}`,
+    severity: "warning",
+  };
+}
+
 function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInfo | null): { errors: Issue[]; warnings: Issue[] } {
   if (isReeTalkContent(content)) {
     // ReeTalk content is editable in the studio: the full contract validation
@@ -372,6 +388,8 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
         severity: "warning",
       });
     }
+    const pending = androidLanguageWarning(content.targetLanguage);
+    if (pending) warnings.push(pending);
     void row;
     return { errors, warnings };
   }
@@ -394,14 +412,8 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
   if (!media) {
     warnings.push({ path: "media", message: "no audio selected yet; timeline sync and export are locked", severity: "warning" });
   }
-  if (content.targetLanguage === "tr") {
-    warnings.push({
-      path: "targetLanguage",
-      message:
-        "Turkish (tr) is a studio extension: contract v1 pins en/es/ko, so publish these packs only to an Android build that accepts tr",
-      severity: "warning",
-    });
-  }
+  const pending = androidLanguageWarning(content.targetLanguage);
+  if (pending) warnings.push(pending);
   void row;
   return { errors, warnings };
 }

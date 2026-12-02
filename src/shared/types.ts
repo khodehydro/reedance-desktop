@@ -12,14 +12,22 @@ export type { AutoSyncModelId, AutoSyncProposal, AutoSyncLine, AutoSyncReason } 
 /**
  * Languages the studio can build packs for.
  *
- * `tr` is a studio-side extension: the pinned v1 contract
- * (`contracts/v1/lesson.schema.json`) only lists `en`, `es`, `ko`, while the
- * content pipeline already ships Turkish drafts. Turkish projects are therefore
- * accepted and exported, but flagged with a warning everywhere so nobody
- * publishes them to an Android build that still pins the older enum.
+ * `contracts/lesson.schema.json` lists the same seven codes (in this order) and
+ * is the copy the Android app vendors byte-identically. `tr` shipped with
+ * Android 0.1.1; `de`, `fr` and `ru` were added in Studio 1.0.17 and need the
+ * Android update described in `docs/prompts/ANDROID_DE_FR_RU_PROMPT_FA.md` —
+ * until then they are flagged (see `ANDROID_PENDING_LANGUAGES`).
  */
-export const SUPPORTED_LANGUAGES = ["en", "es", "ko", "tr"] as const;
+export const SUPPORTED_LANGUAGES = ["en", "es", "ko", "tr", "de", "fr", "ru"] as const;
 export type TargetLanguage = (typeof SUPPORTED_LANGUAGES)[number];
+
+/**
+ * Languages the released Android app (0.1.3, `reedance-android@b2a263d`) does
+ * not install yet: its installer, settings and vendored lesson schema still pin
+ * en/es/ko/tr. Packs in these languages are exported normally but carry a
+ * warning so nobody publishes them before the Android update ships.
+ */
+export const ANDROID_PENDING_LANGUAGES: readonly TargetLanguage[] = ["de", "fr", "ru"];
 
 export interface LanguageMeta {
   fa: string;
@@ -34,14 +42,10 @@ export const LANGUAGE_META: Record<TargetLanguage, LanguageMeta> = {
   en: { fa: "انگلیسی", en: "English", native: "English", locale: "en-GB", flag: "EN" },
   es: { fa: "اسپانیایی", en: "Spanish", native: "Español", locale: "es-ES", flag: "ES" },
   ko: { fa: "کره‌ای", en: "Korean", native: "한국어", locale: "ko-KR", flag: "KO" },
-  tr: {
-    fa: "ترکی استانبولی",
-    en: "Turkish",
-    native: "Türkçe",
-    locale: "tr-TR",
-    flag: "TR",
-    experimental: true,
-  },
+  tr: { fa: "ترکی استانبولی", en: "Turkish", native: "Türkçe", locale: "tr-TR", flag: "TR" },
+  de: { fa: "آلمانی", en: "German", native: "Deutsch", locale: "de-DE", flag: "DE", experimental: true },
+  fr: { fa: "فرانسوی", en: "French", native: "Français", locale: "fr-FR", flag: "FR", experimental: true },
+  ru: { fa: "روسی", en: "Russian", native: "Русский", locale: "ru-RU", flag: "RU", experimental: true },
 };
 
 export function isTargetLanguage(value: unknown): value is TargetLanguage {

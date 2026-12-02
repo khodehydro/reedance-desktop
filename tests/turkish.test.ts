@@ -95,8 +95,8 @@ test("a Turkish draft passes the widened contract and imports", () => {
   assert.equal(detail.summary.targetLanguage, "tr");
   assert.equal(detail.summary.state, "raw-imported");
   assert.ok(
-    detail.warnings.some((issue) => issue.path === "targetLanguage"),
-    "Turkish is flagged as an extension over the pinned contract",
+    !detail.warnings.some((issue) => issue.path === "targetLanguage"),
+    "Android has installed tr packs since 0.1.1, so Turkish is no longer flagged",
   );
   assert.ok(
     detail.issues.some((issue) => issue.path === "level"),

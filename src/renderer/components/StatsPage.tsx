@@ -117,7 +117,7 @@ export function StatsPage(): React.ReactElement {
                 { value: "all", label: t("همه", "all") },
                 ...SUPPORTED_LANGUAGES.map((item) => ({
                   value: item,
-                  label: `${LANGUAGE_META[item].native}${LANGUAGE_META[item].experimental ? t(" · آزمایشی", " · beta") : ""}`,
+                  label: `${LANGUAGE_META[item].native}${LANGUAGE_META[item].experimental ? t(" · نیازمند آپدیت اندروید", " · needs Android update") : ""}`,
                 })),
               ]}
             />

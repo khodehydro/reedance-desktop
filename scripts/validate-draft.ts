@@ -49,13 +49,13 @@ const MIN_RELATED_COVERAGE = 0.7;
 const MIN_LINE_SHEET_COVERAGE = 0.8;
 const MAX_GRAMMAR_LINE_IDS = 50;
 
-/** Structural labels that must never be part of the lyric text (en/es/ko/tr). */
+/** Structural labels that must never be part of the lyric text (en/es/ko/tr/de/fr/ru). */
 const LABEL_WORDS =
-  "intro|outro|verse|pre[- ]?chorus|post[- ]?chorus|chorus|hook|bridge|refrain|interlude|break|drop|rap|spoken|instrumental|coro|pre[- ]?coro|estribillo|verso|estrofa|puente|introducci[oó]n|nakarat|giri[sş]|k[oö]pr[uü]|후렴|벌스|브릿지|인트로|아웃트로|랩|훅|코러스";
+  "intro|outro|verse|pre[- ]?chorus|post[- ]?chorus|chorus|hook|bridge|refrain|interlude|break|drop|rap|spoken|instrumental|coro|pre[- ]?coro|estribillo|verso|estrofa|puente|introducci[oó]n|nakarat|giri[sş]|k[oö]pr[uü]|후렴|벌스|브릿지|인트로|아웃트로|랩|훅|코러스|strophe|vorrefrain|zwischenspiel|couplet|pr[ée][- ]?refrain|pont|припев|куплет|бридж|вступление|проигрыш|концовка|аутро|интро";
 /** A bare label ("Chorus", "Verse 2", "[Bridge]") or a label introducing text ("Coro: …"). */
 const SECTION_LABEL = new RegExp(`^\\s*[\\[(（【{]?\\s*(?:${LABEL_WORDS})(?:\\s*\\d+)?\\s*[\\])）】}]?\\s*(?::.*)?$`, "iu");
 const BRACKETED_ONLY = /^\s*[[(（【{][^\])）】}]*[\])）】}]\s*$/u;
-const REPEAT_MARK = /(?:^|\s)[x×]\s?\d+\s*$|\(\s*[x×]\s?\d+\s*\)|\brepeat\b|\brepetir\b|\btekrar\b|반복/iu;
+const REPEAT_MARK = /(?:^|\s)[x×]\s?\d+\s*$|\(\s*[x×]\s?\d+\s*\)|\brepeat\b|\brepetir\b|\btekrar\b|\(\s*(?:bis|wdh\.?|повтор)\s*\)|반복/iu;
 const LETTER = /\p{L}/u;
 
 interface FileReport {

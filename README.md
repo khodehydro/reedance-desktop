@@ -8,12 +8,15 @@ together with a signed `latest.json` — exactly as described by
 [`WINDOWS_AGENT.md`](https://github.com/khodehydro/reedance/blob/arena/e6a6294d-reedance/docs/architecture/WINDOWS_AGENT.md)
 and [`PACKAGE_V1.md`](https://github.com/khodehydro/reedance/blob/arena/e6a6294d-reedance/docs/architecture/PACKAGE_V1.md).
 
-Supported target languages: **en**, **es**, **ko** and **tr**. Turkish is a
-studio-side extension over the pinned v1 contract (`contracts/` still lists
-`en/es/ko`, and the vendored schemas stay byte-identical — the extension is
-applied in memory in `src/main/validation.ts`). Turkish projects are importable
-and exportable today and are flagged in the UI so they are only published to an
-Android build that accepts `tr`.
+Supported target languages: **en**, **es**, **ko**, **tr**, **de**, **fr** and
+**ru** (`SUPPORTED_LANGUAGES` in `src/shared/types.ts`; `contracts/lesson.schema.json`
+lists the same seven codes and is the copy Android vendors byte-identically).
+Turkish ships in Android since 0.1.1. **German, French and Russian (1.0.17)** are
+importable, editable, auto-syncable and exportable today, but Android 0.1.3 still
+pins en/es/ko/tr, so those projects carry a warning until the Android update
+described in [`docs/prompts/ANDROID_DE_FR_RU_PROMPT_FA.md`](docs/prompts/ANDROID_DE_FR_RU_PROMPT_FA.md)
+is released. Older vendored contract copies are still widened in memory
+(`src/main/validation.ts`).
 
 Alongside song lessons the studio imports **ReeTalk** dialogues
 (`*.reetalkdraft.json`, `contentType: "reetalk"`): a two-speaker conversation
