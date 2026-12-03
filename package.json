@@ -1,6 +1,6 @@
 {
   "name": "reedance-studio",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "private": true,
   "description": "Reedance Content Studio - Electron desktop app to import AI drafts, sync lyrics on a waveform timeline, review, and export encrypted .rdpack bundles.",
   "author": {
@@ -23,6 +23,7 @@
     "validate:draft": "node --import tsx scripts/validate-draft.ts"
   },
   "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "@fontsource/vazirmatn": "^5.3.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",

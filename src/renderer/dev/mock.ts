@@ -20,6 +20,17 @@ import type {
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import type { AutoSyncProgressEvent } from "@shared/types";
+import {
+  DEFAULT_TTS_MODEL,
+  autoVoices,
+  estimateSeconds,
+  narratorVoice,
+  ttsRequestCount,
+  ttsText,
+  type TtsModelId,
+  type TtsProgressEvent,
+  type TtsStatus,
+} from "@shared/tts";
 import reetalkDemo from "../../../tests/fixtures/reetalk-en-t01-s01.json";
 
 /**
@@ -867,6 +878,101 @@ export function createMockBridge(): StudioApi {
         return detail();
       },
     },
+    tts: (() => {
+      // Browser preview: nothing is sent to Google. The key is kept only in
+      // memory, the test answers locally, generation is simulated.
+      let key: string | null = null;
+      let model: TtsModelId = DEFAULT_TTS_MODEL;
+      const listeners = new Set<(event: TtsProgressEvent) => void>();
+      const status = (): TtsStatus => ({ configured: !!key, last4: key ? key.slice(-4) : null, encrypted: false, model });
+      const scriptLines = (target: "dialogue" | "story") =>
+        target === "dialogue"
+          ? dialogue.turns.map((turn) => ({ id: turn.id, text: turn.text }))
+          : storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
+      return {
+        status: async () => status(),
+        setKey: async (value: string) => {
+          if (value.trim().length < 20) throw new Error("this does not look like a Google AI Studio API key / این شبیه کلید API گوگل نیست");
+          key = value.trim();
+          return status();
+        },
+        clearKey: async () => {
+          key = null;
+          return status();
+        },
+        setModel: async (value: TtsModelId) => {
+          model = value;
+          return status();
+        },
+        test: async () => {
+          await new Promise((resolve) => setTimeout(resolve, 400));
+          if (!key) throw new Error("add your Google AI Studio API key in Settings first / اول کلید API را در تنظیمات وارد کنید");
+          return {
+            ok: true,
+            status: 200,
+            model,
+            modelAvailable: true,
+            ttsModels: ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"],
+            latencyMs: 400,
+            message: "Connected (browser preview) / اتصال برقرار است (پیش‌نمایش مرورگر)",
+          };
+        },
+        plan: async (_projectId: string, target: "dialogue" | "story") => {
+          const lines = scriptLines(target);
+          const characters = lines.reduce((sum, line) => sum + ttsText(line.text).length, 0);
+          const speakers =
+            target === "dialogue"
+              ? dialogue.speakers.map((speaker) => ({ id: speaker.id, name: speaker.name, gender: speaker.gender }))
+              : [{ id: "narrator", name: "Narrator", gender: "woman" as const }];
+          const picks = autoVoices(dialogue.dialogueId, speakers.map((speaker) => speaker.gender));
+          return {
+            target,
+            speakers,
+            voices:
+              target === "dialogue"
+                ? Object.fromEntries(speakers.map((speaker, index) => [speaker.id, picks[index]]))
+                : { narrator: narratorVoice(content.songId) },
+            lines: lines.length,
+            characters,
+            requests: { together: ttsRequestCount(lines, "together"), "per-line": ttsRequestCount(lines, "per-line") },
+            estimatedSeconds: estimateSeconds(characters, lines.length),
+            replaces: target === "dialogue" ? true : !!media.storyAudioSha256,
+            existingMarks: target === "dialogue" ? marks.filter((mark) => mark.startMs !== null).length : storyMarks.length,
+          };
+        },
+        generate: async (_projectId, input) => {
+          if (!key) throw new Error("add your Google AI Studio API key in Settings first / اول کلید API را در تنظیمات وارد کنید");
+          const lines = scriptLines(input.target);
+          const total = ttsRequestCount(lines, input.mode);
+          for (let done = 0; done <= total; done += 1) {
+            await new Promise((resolve) => setTimeout(resolve, 250));
+            listeners.forEach((listener) => listener({ phase: "request", done, total }));
+          }
+          listeners.forEach((listener) => listener({ phase: "encode", done: total, total }));
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          return {
+            target: input.target,
+            mode: input.mode,
+            model,
+            requests: total,
+            cached: 0,
+            durationMs: 24000,
+            bytes: 384000,
+            timed: input.mode === "per-line",
+            voices: input.voices,
+          };
+        },
+        cancel: async () => undefined,
+        voiceSample: async () => {
+          throw new Error("voice samples need the desktop app / نمونه صدا فقط در برنامه دسکتاپ");
+        },
+        convertWav: async (_projectId, kind) => ({ kind, beforeBytes: 384044, afterBytes: 48000, durationMs: 24046, keptMarks: marks.length }),
+        onProgress: (callback) => {
+          listeners.add(callback);
+          return () => listeners.delete(callback);
+        },
+      };
+    })(),
     autoSync: {
       status: async () => autoSyncStatus(),
       downloadModel: async (modelId) => {

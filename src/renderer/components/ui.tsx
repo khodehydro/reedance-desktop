@@ -90,7 +90,7 @@ export function TextInput({
   mono?: boolean;
   disabled?: boolean;
   onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-  type?: "text" | "number";
+  type?: "text" | "number" | "password";
 }): React.ReactElement {
   return (
     <input

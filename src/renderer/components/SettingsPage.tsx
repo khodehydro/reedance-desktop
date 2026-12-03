@@ -4,6 +4,7 @@ import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatDate } from "../format";
 import { Button, Callout, Field, KeyValue, Mono, Section, TextInput, useToast } from "./ui";
+import { TtsSettingsSection } from "./Tts";
 
 /**
  * Settings stays small on purpose: language, appearance, where exports go and
@@ -72,8 +73,8 @@ export function SettingsPage({
           <h1>{t("تنظیمات", "Settings")}</h1>
           <p className="muted">
             {t(
-              "چند تنظیم ساده: ظاهر، زبان و محل ذخیرهٔ فایل‌های خروجی.",
-              "A few simple settings: appearance, language and where output files are stored.",
+              "چند تنظیم ساده: ظاهر، زبان، ساخت صدا با Gemini و محل ذخیرهٔ فایل‌های خروجی.",
+              "A few simple settings: appearance, language, Gemini voice generation and where output files are stored.",
             )}
           </p>
         </div>
@@ -109,6 +110,8 @@ export function SettingsPage({
           </div>
         </Field>
       </Section>
+
+      <TtsSettingsSection />
 
       <Section
         title={t("خروجی", "Output")}

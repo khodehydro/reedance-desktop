@@ -89,6 +89,23 @@ const api: StudioApi = {
       return () => ipcRenderer.removeListener(CH.autoSyncProgress, listener);
     },
   },
+  tts: {
+    status: () => ipcRenderer.invoke(CH.ttsStatus),
+    setKey: (key) => ipcRenderer.invoke(CH.ttsSetKey, key),
+    clearKey: () => ipcRenderer.invoke(CH.ttsClearKey),
+    setModel: (model) => ipcRenderer.invoke(CH.ttsSetModel, model),
+    test: () => ipcRenderer.invoke(CH.ttsTest),
+    plan: (projectId, target) => ipcRenderer.invoke(CH.ttsPlan, projectId, target),
+    generate: (projectId, input) => ipcRenderer.invoke(CH.ttsGenerate, projectId, input),
+    cancel: () => ipcRenderer.invoke(CH.ttsCancel),
+    voiceSample: (voice) => ipcRenderer.invoke(CH.ttsVoiceSample, voice),
+    convertWav: (projectId, kind) => ipcRenderer.invoke(CH.ttsConvertWav, projectId, kind),
+    onProgress: (callback) => {
+      const listener = (_event: unknown, payload: unknown): void => callback(payload as Parameters<typeof callback>[0]);
+      ipcRenderer.on(CH.ttsProgress, listener);
+      return () => ipcRenderer.removeListener(CH.ttsProgress, listener);
+    },
+  },
   review: {
     approve: (projectId, input) => ipcRenderer.invoke(CH.reviewApprove, projectId, input),
     revoke: (projectId) => ipcRenderer.invoke(CH.reviewRevoke, projectId),

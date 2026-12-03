@@ -6,6 +6,18 @@
  * The content shapes mirror `contracts/v1/*.schema.json` (Reedance v1).
  */
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
+import type {
+  Mp3ConvertResult,
+  TtsGenerateInput,
+  TtsGenerateResult,
+  TtsModelId,
+  TtsPlan,
+  TtsProgressEvent,
+  TtsStatus,
+  TtsTarget,
+  TtsTestResult,
+  TtsVoiceName,
+} from "./tts";
 
 export type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal, AutoSyncLine, AutoSyncReason } from "./autoSync";
 
@@ -1065,6 +1077,24 @@ export interface StudioApi {
     run(projectId: string, input: AutoSyncRunInput): Promise<AutoSyncRunResult>;
     cancel(): Promise<void>;
     onProgress(callback: (event: AutoSyncProgressEvent) => void): () => void;
+  };
+  /** Gemini speech generation with the operator's own API key (1.0.20). */
+  tts: {
+    status(): Promise<TtsStatus>;
+    /** Store (encrypted) a Google AI Studio key. The key never comes back to the renderer. */
+    setKey(key: string): Promise<TtsStatus>;
+    clearKey(): Promise<TtsStatus>;
+    setModel(model: TtsModelId): Promise<TtsStatus>;
+    /** Checks the stored key and model without spending speech quota. */
+    test(): Promise<TtsTestResult>;
+    plan(projectId: string, target: TtsTarget): Promise<TtsPlan>;
+    generate(projectId: string, input: TtsGenerateInput): Promise<TtsGenerateResult>;
+    cancel(): Promise<void>;
+    /** Short MP3 sample of one studio voice (cached after the first time). */
+    voiceSample(voice: TtsVoiceName): Promise<ArrayBuffer>;
+    /** Re-encode the project's WAV audio / story audio as MP3 128 kbps. */
+    convertWav(projectId: string, kind: "audio" | "story-audio"): Promise<Mp3ConvertResult>;
+    onProgress(callback: (event: TtsProgressEvent) => void): () => void;
   };
   review: {
     approve(projectId: string, input: { approver: string; note: string }): Promise<ProjectDetail>;

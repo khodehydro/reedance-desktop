@@ -53,6 +53,9 @@ import { getSettings, updateSettings } from "./settings";
 import { autoSyncCancel, autoSyncDelete, autoSyncDownload, autoSyncRun, autoSyncStatus } from "./autoSync";
 import { autoSyncModel, type AutoSyncModelId } from "../shared/autoSync";
 import { computeStats, statsJson, statsToCsv } from "./stats";
+import { convertProjectWavToMp3, generateForProject, nodeTransport, planForProject, setTtsModel, testConnection, ttsModel, voiceSample } from "./tts";
+import { apiKeyInfo, clearApiKey, loadApiKey, saveApiKey } from "./ttsKey";
+import { isTtsModel, isTtsVoice, type TtsStatus, type TtsVoiceName } from "../shared/tts";
 import { ensureDirs } from "./paths";
 
 const DRAFT_MAX = 4 * 1024 * 1024;
@@ -517,6 +520,79 @@ export function registerIpc(): void {
     return autoSyncRun(project, { pcm, sampleRate, modelId: modelId(value.modelId), fresh }, (payload) => {
       if (!event.sender.isDestroyed()) event.sender.send(CH.autoSyncProgress, payload);
     });
+  });
+
+  /* ---- Gemini speech generation (1.0.20) ---- */
+  const ttsStatus = (): TtsStatus => ({ ...apiKeyInfo(), model: ttsModel() });
+  let ttsAbort: AbortController | null = null;
+
+  ipcMain.handle(CH.ttsStatus, () => ttsStatus());
+  ipcMain.handle(CH.ttsSetKey, (_event, key: unknown) => {
+    saveApiKey(str(key, "key", 300));
+    return ttsStatus();
+  });
+  ipcMain.handle(CH.ttsClearKey, () => {
+    clearApiKey();
+    return ttsStatus();
+  });
+  ipcMain.handle(CH.ttsSetModel, (_event, model: unknown) => {
+    if (!isTtsModel(model)) throw new Error("unknown TTS model");
+    setTtsModel(model);
+    return ttsStatus();
+  });
+  ipcMain.handle(CH.ttsTest, () => testConnection(nodeTransport, loadApiKey(), ttsModel()));
+  ipcMain.handle(CH.ttsPlan, (_event, projectId: unknown, target: unknown) => {
+    if (target !== "dialogue" && target !== "story") throw new Error("target must be dialogue or story");
+    return planForProject(id(projectId, "projectId"), target);
+  });
+  ipcMain.handle(CH.ttsGenerate, async (event, projectId: unknown, input: unknown) => {
+    const project = id(projectId, "projectId");
+    const value = obj(input, "input");
+    const target = value.target;
+    const mode = value.mode;
+    const pace = value.pace ?? "natural";
+    if (target !== "dialogue" && target !== "story") throw new Error("target must be dialogue or story");
+    if (mode !== "together" && mode !== "per-line") throw new Error("mode must be together or per-line");
+    if (pace !== "natural" && pace !== "slow") throw new Error("pace must be natural or slow");
+    const rawVoices = obj(value.voices ?? {}, "voices");
+    const voices: Record<string, TtsVoiceName> = {};
+    for (const [speaker, voice] of Object.entries(rawVoices)) {
+      if (!isTtsVoice(voice)) throw new Error(`unknown voice ${String(voice)}`);
+      voices[id(speaker, "speaker")] = voice;
+    }
+    if (ttsAbort) throw new Error("a speech generation is already running / یک ساخت صدا در حال اجراست");
+    const key = loadApiKey();
+    ttsAbort = new AbortController();
+    try {
+      const result = await generateForProject(
+        project,
+        { target, mode, pace, voices },
+        key,
+        nodeTransport,
+        (payload) => {
+          if (!event.sender.isDestroyed()) event.sender.send(CH.ttsProgress, payload);
+        },
+        ttsAbort.signal,
+      );
+      notifyChanged();
+      return result;
+    } finally {
+      ttsAbort = null;
+    }
+  });
+  ipcMain.handle(CH.ttsCancel, () => {
+    ttsAbort?.abort();
+  });
+  ipcMain.handle(CH.ttsVoiceSample, async (_event, voice: unknown) => {
+    if (!isTtsVoice(voice)) throw new Error("unknown voice");
+    const mp3 = await voiceSample(voice, loadApiKey(), ttsModel(), nodeTransport);
+    return mp3.buffer.slice(mp3.byteOffset, mp3.byteOffset + mp3.byteLength);
+  });
+  ipcMain.handle(CH.ttsConvertWav, (_event, projectId: unknown, kind: unknown) => {
+    if (kind !== "audio" && kind !== "story-audio") throw new Error("kind must be audio or story-audio");
+    const result = convertProjectWavToMp3(id(projectId, "projectId"), kind);
+    notifyChanged();
+    return result;
   });
 
   ipcMain.handle(CH.marksSetReviewed, (_event, projectId: unknown, lineIds: unknown, reviewed: unknown) => {

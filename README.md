@@ -76,6 +76,18 @@ heard are flagged (`off-voice`). Real-engine check with **two SAPI voices**
 dropped onto their zones (validated again in the main process); every file
 dialog reopens in the last folder used for that kind of file.
 
+**Gemini voice generation (1.0.20)** — with the operator's own Google AI
+Studio API key (Settings → *Gemini voice generation*, encrypted with Windows
+DPAPI, plus a *Test connection* button that spends no quota) one click voices a
+ReeTalk dialogue or a song story with `gemini-3.8-flash-tts` (or Flash-Lite).
+Three male and three female prebuilt voices are cast automatically by speaker
+gender (stable per project, never the same voice twice). *All at once* is one
+multi-speaker request (then Whisper auto-sync); *Line by line* generates each
+turn/line and writes exact timings immediately. Output is always **MP3 128
+kbps** (pure-JS LAME encoder) imported straight into the project; finished
+clips are cached so a rate limit or a retry never spends quota twice. A
+*Convert WAV to MP3* button shrinks existing WAV audio and keeps its timings.
+
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses
 the repository `logo.png` as window icon, sidebar mark, splash logo and

@@ -172,6 +172,11 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(!settings.includes("کلید رمزنگاری فایل‌ها"), "no key section is shown: keys are embedded, not operator-managed");
   assert.ok(!settings.includes("رمز فایل‌ها"), "no file-password field is left in Settings");
   assert.ok(!settings.includes("اثر انگشت"), "no key fingerprint is exposed");
+  // 1.0.20: Gemini TTS key, connection test, model choice and the six voices.
+  assert.ok(settings.includes("ساخت صدا با Gemini"), "the Gemini TTS section is in Settings");
+  assert.ok(settings.includes("تست اتصال"), "with a connection test button");
+  assert.equal(window.document.querySelectorAll(".tts-voice-row").length, 6, "three male and three female voices are listed");
+  assert.ok(window.document.querySelector(".tts-key input[type=password]"), "the key field hides the key");
 
   const library = await clickNav("کتابخانه");
   assert.ok(library.includes("کتابخانه"), "navigation returns to the library");
@@ -545,6 +550,30 @@ test("the Android simulator renders a ReeTalk scenario as the chat screen", asyn
   coverZone.dispatchEvent(dropEvent("drop", ["notes.pdf"]));
   await wait(80);
   assert.match(doc.body.textContent ?? "", /این نوع فایل اینجا پذیرفته نمی‌شود/, "a wrong file type is refused with a message");
+
+  // 1.0.20: one-click Gemini voice for the dialogue (mock bridge: nothing is sent).
+  const ttsButton = doc.querySelector(".tts-btn") as unknown as HTMLElement;
+  assert.ok(ttsButton, "the overview offers Gemini voice generation");
+  ttsButton.click();
+  await wait(150);
+  const ttsModal = () => doc.querySelector(".modal .tts-dialog");
+  assert.ok(ttsModal(), "the generate dialog opens");
+  assert.equal(doc.querySelectorAll(".tts-speaker select").length, 2, "one voice per speaker");
+  assert.match(ttsModal()?.textContent ?? "", /اول کلید API را وارد کنید/, "asks for the key when none is saved");
+  const keyInput = doc.querySelector(".modal .tts-key input") as unknown as HTMLInputElement;
+  setter.call(keyInput, "AIzaSyTEST-preview-key-0123456789");
+  keyInput.dispatchEvent(new window.Event("input", { bubbles: true }));
+  await wait(30);
+  (Array.from(doc.querySelectorAll(".modal button")).find((button) => /ذخیره کلید/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(100);
+  const generate = Array.from(doc.querySelectorAll(".modal button")).find((button) => /^ساخت صدا$/.test((button.textContent ?? "").trim())) as unknown as HTMLButtonElement;
+  assert.ok(generate && !generate.disabled, "generation is enabled once a key is saved");
+  generate.click();
+  await wait(1400);
+  assert.match(ttsModal()?.textContent ?? "", /صدا ساخته و روی پروژه قرار گرفت/, "the result is reported");
+  (Array.from(doc.querySelectorAll(".modal button")).find((button) => /^بستن$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
+  await wait(50);
+  assert.equal(ttsModal(), null, "the generate dialog closes");
 
   // 1.0.18: the ReeTalk timeline offers the Whisper auto-sync in dialogue mode.
   projectTab("تایم‌لاین").click();

@@ -46,6 +46,18 @@ export const CH = {
   autoSyncCancel: "auto-sync:cancel",
   autoSyncProgress: "auto-sync:progress",
 
+  ttsStatus: "tts:status",
+  ttsSetKey: "tts:set-key",
+  ttsClearKey: "tts:clear-key",
+  ttsSetModel: "tts:set-model",
+  ttsTest: "tts:test",
+  ttsPlan: "tts:plan",
+  ttsGenerate: "tts:generate",
+  ttsCancel: "tts:cancel",
+  ttsProgress: "tts:progress",
+  ttsVoiceSample: "tts:voice-sample",
+  ttsConvertWav: "tts:convert-wav",
+
   reviewApprove: "review:approve",
   reviewRevoke: "review:revoke",
 

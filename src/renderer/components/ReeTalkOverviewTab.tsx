@@ -6,6 +6,7 @@ import { CoverBox } from "./CoverBox";
 import { DropZone } from "./DropZone";
 import { formatBytes, formatDate, formatSeconds, shortHash } from "../format";
 import { Button, Callout, KeyValue, Mono, Section, useToast } from "./ui";
+import { ConvertWavButton, TtsGenerateButton, TtsGenerateDialog } from "./Tts";
 
 /**
  * Read-only overview for a ReeTalk dialogue project: the content arrives
@@ -27,6 +28,7 @@ export function ReeTalkOverviewTab({
   const toast = useToast();
   const [busy, setBusy] = useState<string | null>(null);
   const [coverUrl, setCoverUrl] = useState<string | null>(null);
+  const [ttsOpen, setTtsOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -178,6 +180,16 @@ export function ReeTalkOverviewTab({
               )}
             </Callout>
           )}
+          <div className="tts-actions">
+            <TtsGenerateButton onClick={() => setTtsOpen(true)} disabled={busy !== null} />
+            {media?.extension === "wav" ? <ConvertWavButton projectId={detail.summary.projectId} kind="audio" onDone={reload} /> : null}
+            <span className="tiny muted">
+              {t(
+                "بدون ضبط: Gemini دو گوینده را با دو صدای جدا (بر اساس جنسیت) می‌خواند و MP3 ۱۲۸ کیلوبیت مستقیم اینجا قرار می‌گیرد.",
+                "No recording needed: Gemini reads both speakers with two distinct voices (by gender) and a 128 kbps MP3 lands here directly.",
+              )}
+            </span>
+          </div>
           {!media?.coverPath ? (
             <Callout tone="bad" title={t("کاور الزامی است", "Cover is mandatory")}>
               {t(
@@ -188,6 +200,14 @@ export function ReeTalkOverviewTab({
           ) : null}
         </Section>
       </DropZone>
+      <TtsGenerateDialog
+        open={ttsOpen}
+        onClose={() => setTtsOpen(false)}
+        projectId={detail.summary.projectId}
+        target="dialogue"
+        onDone={reload}
+        onSyncNow={onOpenTimeline}
+      />
 
       <Section
         title={t("بلوک‌های یادگیری", "Learning blocks")}

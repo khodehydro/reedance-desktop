@@ -4,6 +4,7 @@ import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { Badge, Button, Callout, Field, Mono, Section, Select, TextArea, TextInput, useToast } from "./ui";
+import { ConvertWavButton, TtsGenerateButton, TtsGenerateDialog } from "./Tts";
 import type { UpdateContent } from "./ProjectPage";
 import { TimelineTab, type TimelineLine } from "./TimelineTab";
 import { DropZone } from "./DropZone";
@@ -54,6 +55,7 @@ export function StoryTab({
   const [openPages, setOpenPages] = useState<string | null>(story.pages[0]?.id ?? null);
   const [speaking, setSpeaking] = useState<string | null>(null);
   const [storyBusy, setStoryBusy] = useState(false);
+  const [ttsOpen, setTtsOpen] = useState(false);
 
   const storyAudio = media?.storyAudioFileName
     ? {
@@ -248,6 +250,11 @@ export function StoryTab({
               </Button>
             </div>
           </div>
+          <div className="tts-actions">
+            <TtsGenerateButton compact onClick={() => setTtsOpen(true)} disabled={storyBusy || !media} />
+            {media?.storyAudioExtension === "wav" ? <ConvertWavButton projectId={projectId} kind="story-audio" onDone={onChanged} /> : null}
+            {!media ? <span className="tiny muted">{t("اول صوت آهنگ را اضافه کنید.", "Add the song audio first.")}</span> : null}
+          </div>
           {storyAudio ? (
             <div className="row gap-sm">
               <Badge tone="info">{storyAudio.fileName}</Badge>
@@ -266,6 +273,14 @@ export function StoryTab({
           )}
         </div>
         </DropZone>
+        <TtsGenerateDialog
+          open={ttsOpen}
+          onClose={() => setTtsOpen(false)}
+          projectId={projectId}
+          target="story"
+          onDone={onChanged}
+          onSyncNow={() => setView("sync")}
+        />
 
         {storyAudio ? (
           <div className="story-view-switch row between gap-sm wrap">
