@@ -88,6 +88,15 @@ kbps** (pure-JS LAME encoder) imported straight into the project; finished
 clips are cached so a rate limit or a retry never spends quota twice. A
 *Convert WAV to MP3* button shrinks existing WAV audio and keeps its timings.
 
+**Ten API keys with automatic switching (1.0.21)** — Settings holds up to ten
+optional key slots (each encrypted, each with its own *Test*, plus *Test all
+keys*). The key that worked last is used first; when its daily quota runs out
+(Google's `PerDay` quota violation) the next filled slot takes over in the same
+run and the used-up key is set aside until midnight Pacific, when free-tier
+quotas reset. A per-minute rate limit also moves to the next key at once
+instead of waiting; rejected keys are skipped until replaced. Note that Google
+quotas are per Cloud project, so keys must come from different projects.
+
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses
 the repository `logo.png` as window icon, sidebar mark, splash logo and

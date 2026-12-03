@@ -22,6 +22,7 @@ import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId,
 import type { AutoSyncProgressEvent } from "@shared/types";
 import {
   DEFAULT_TTS_MODEL,
+  TTS_MAX_KEYS,
   autoVoices,
   estimateSeconds,
   narratorVoice,
@@ -879,44 +880,62 @@ export function createMockBridge(): StudioApi {
       },
     },
     tts: (() => {
-      // Browser preview: nothing is sent to Google. The key is kept only in
-      // memory, the test answers locally, generation is simulated.
-      let key: string | null = null;
+      // Browser preview: nothing is sent to Google. Keys are kept only in
+      // memory, tests answer locally, generation is simulated.
+      const keys = new Map<number, string>();
+      let activeSlot: number | null = null;
       let model: TtsModelId = DEFAULT_TTS_MODEL;
       const listeners = new Set<(event: TtsProgressEvent) => void>();
-      const status = (): TtsStatus => ({ configured: !!key, last4: key ? key.slice(-4) : null, encrypted: false, model });
+      const status = (): TtsStatus => ({
+        configured: keys.size > 0,
+        keys: Array.from({ length: TTS_MAX_KEYS }, (_, slot) => ({
+          slot,
+          configured: keys.has(slot),
+          last4: keys.get(slot)?.slice(-4) ?? null,
+          encrypted: false,
+          exhaustedUntil: null,
+          invalid: null,
+          lastOkAt: null,
+        })),
+        activeSlot: activeSlot !== null && keys.has(activeSlot) ? activeSlot : ([...keys.keys()].sort((a, b) => a - b)[0] ?? null),
+        model,
+      });
       const scriptLines = (target: "dialogue" | "story") =>
         target === "dialogue"
           ? dialogue.turns.map((turn) => ({ id: turn.id, text: turn.text }))
           : storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
+      const testSlot = async (slot: number) => {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        if (!keys.has(slot)) throw new Error(`key ${slot + 1} is empty / خانهٔ کلید ${slot + 1} خالی است`);
+        return {
+          slot,
+          ok: true,
+          status: 200,
+          model,
+          modelAvailable: true,
+          ttsModels: ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"],
+          latencyMs: 300,
+          message: "Connected (browser preview) / اتصال برقرار است (پیش‌نمایش مرورگر)",
+        };
+      };
       return {
         status: async () => status(),
-        setKey: async (value: string) => {
+        setKey: async (slot: number, value: string) => {
           if (value.trim().length < 20) throw new Error("this does not look like a Google AI Studio API key / این شبیه کلید API گوگل نیست");
-          key = value.trim();
+          keys.set(slot, value.trim());
           return status();
         },
-        clearKey: async () => {
-          key = null;
+        clearKey: async (slot: number) => {
+          keys.delete(slot);
           return status();
         },
+        resetKey: async () => status(),
         setModel: async (value: TtsModelId) => {
           model = value;
           return status();
         },
-        test: async () => {
-          await new Promise((resolve) => setTimeout(resolve, 400));
-          if (!key) throw new Error("add your Google AI Studio API key in Settings first / اول کلید API را در تنظیمات وارد کنید");
-          return {
-            ok: true,
-            status: 200,
-            model,
-            modelAvailable: true,
-            ttsModels: ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"],
-            latencyMs: 400,
-            message: "Connected (browser preview) / اتصال برقرار است (پیش‌نمایش مرورگر)",
-          };
-        },
+        test: (slot: number) => testSlot(slot),
+        testAll: async () => Promise.all([...keys.keys()].sort((a, b) => a - b).map((slot) => testSlot(slot))),
         plan: async (_projectId: string, target: "dialogue" | "story") => {
           const lines = scriptLines(target);
           const characters = lines.reduce((sum, line) => sum + ttsText(line.text).length, 0);
@@ -941,13 +960,27 @@ export function createMockBridge(): StudioApi {
           };
         },
         generate: async (_projectId, input) => {
-          if (!key) throw new Error("add your Google AI Studio API key in Settings first / اول کلید API را در تنظیمات وارد کنید");
+          if (keys.size === 0) throw new Error("add your Google AI Studio API key in Settings first / اول کلید API را در تنظیمات وارد کنید");
           const lines = scriptLines(input.target);
           const total = ttsRequestCount(lines, input.mode);
+          const slots = [...keys.keys()].sort((a, b) => a - b);
+          let slot = status().activeSlot ?? slots[0];
+          let switches = 0;
+          const used = new Set<number>([slot]);
           for (let done = 0; done <= total; done += 1) {
             await new Promise((resolve) => setTimeout(resolve, 250));
-            listeners.forEach((listener) => listener({ phase: "request", done, total }));
+            // With several keys the preview simulates the first one running out halfway.
+            if (slots.length > 1 && switches === 0 && done === Math.ceil(total / 2) && total > 1) {
+              const next = slots[(slots.indexOf(slot) + 1) % slots.length];
+              listeners.forEach((listener) => listener({ phase: "switch", done, total, fromSlot: slot, keySlot: next, reason: "daily" }));
+              await new Promise((resolve) => setTimeout(resolve, 500));
+              slot = next;
+              switches += 1;
+              used.add(slot);
+            }
+            listeners.forEach((listener) => listener({ phase: "request", done, total, keySlot: slot }));
           }
+          activeSlot = slot;
           listeners.forEach((listener) => listener({ phase: "encode", done: total, total }));
           await new Promise((resolve) => setTimeout(resolve, 300));
           return {
@@ -960,6 +993,8 @@ export function createMockBridge(): StudioApi {
             bytes: 384000,
             timed: input.mode === "per-line",
             voices: input.voices,
+            keySlots: [...used].sort((a, b) => a - b),
+            keySwitches: switches,
           };
         },
         cancel: async () => undefined,

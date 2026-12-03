@@ -53,9 +53,21 @@ import { getSettings, updateSettings } from "./settings";
 import { autoSyncCancel, autoSyncDelete, autoSyncDownload, autoSyncRun, autoSyncStatus } from "./autoSync";
 import { autoSyncModel, type AutoSyncModelId } from "../shared/autoSync";
 import { computeStats, statsJson, statsToCsv } from "./stats";
-import { convertProjectWavToMp3, generateForProject, nodeTransport, planForProject, setTtsModel, testConnection, ttsModel, voiceSample } from "./tts";
-import { apiKeyInfo, clearApiKey, loadApiKey, saveApiKey } from "./ttsKey";
-import { isTtsModel, isTtsVoice, type TtsStatus, type TtsVoiceName } from "../shared/tts";
+import {
+  KeyRing,
+  convertProjectWavToMp3,
+  dbKeyStateStore,
+  generateForProject,
+  keyStatus,
+  nodeTransport,
+  planForProject,
+  setTtsModel,
+  testConnection,
+  ttsModel,
+  voiceSample,
+} from "./tts";
+import { clearApiKey, loadApiKey, loadApiKeys, saveApiKey, storedKeyInfo } from "./ttsKey";
+import { TTS_MAX_KEYS, isTtsModel, isTtsVoice, type TtsStatus, type TtsTestResult, type TtsVoiceName } from "../shared/tts";
 import { ensureDirs } from "./paths";
 
 const DRAFT_MAX = 4 * 1024 * 1024;
@@ -523,16 +535,28 @@ export function registerIpc(): void {
   });
 
   /* ---- Gemini speech generation (1.0.20) ---- */
-  const ttsStatus = (): TtsStatus => ({ ...apiKeyInfo(), model: ttsModel() });
+  const ttsStatus = (): TtsStatus => keyStatus(storedKeyInfo(), ttsModel());
   let ttsAbort: AbortController | null = null;
+  const slot = (value: unknown): number => num(value, "slot", 0, TTS_MAX_KEYS - 1);
+  const testSlot = async (index: number): Promise<TtsTestResult> => {
+    const key = loadApiKey(index);
+    const result = { ...(await testConnection(nodeTransport, key.key, ttsModel())), slot: index };
+    if (result.ok) KeyRing.clearInvalid(dbKeyStateStore, key.fp);
+    return result;
+  };
 
   ipcMain.handle(CH.ttsStatus, () => ttsStatus());
-  ipcMain.handle(CH.ttsSetKey, (_event, key: unknown) => {
-    saveApiKey(str(key, "key", 300));
+  ipcMain.handle(CH.ttsSetKey, (_event, index: unknown, key: unknown) => {
+    saveApiKey(slot(index), str(key, "key", 300));
     return ttsStatus();
   });
-  ipcMain.handle(CH.ttsClearKey, () => {
-    clearApiKey();
+  ipcMain.handle(CH.ttsClearKey, (_event, index: unknown) => {
+    clearApiKey(slot(index));
+    return ttsStatus();
+  });
+  ipcMain.handle(CH.ttsResetKey, (_event, index: unknown) => {
+    const entry = storedKeyInfo().find((key) => key.slot === slot(index));
+    if (entry) KeyRing.reset(dbKeyStateStore, entry.fp);
     return ttsStatus();
   });
   ipcMain.handle(CH.ttsSetModel, (_event, model: unknown) => {
@@ -540,7 +564,18 @@ export function registerIpc(): void {
     setTtsModel(model);
     return ttsStatus();
   });
-  ipcMain.handle(CH.ttsTest, () => testConnection(nodeTransport, loadApiKey(), ttsModel()));
+  ipcMain.handle(CH.ttsTest, (_event, index: unknown) => testSlot(slot(index)));
+  ipcMain.handle(CH.ttsTestAll, async () => {
+    const results: TtsTestResult[] = [];
+    for (const entry of storedKeyInfo()) {
+      try {
+        results.push(await testSlot(entry.slot));
+      } catch (error) {
+        results.push({ slot: entry.slot, ok: false, status: 0, model: ttsModel(), modelAvailable: false, ttsModels: [], latencyMs: 0, message: (error as Error).message });
+      }
+    }
+    return results;
+  });
   ipcMain.handle(CH.ttsPlan, (_event, projectId: unknown, target: unknown) => {
     if (target !== "dialogue" && target !== "story") throw new Error("target must be dialogue or story");
     return planForProject(id(projectId, "projectId"), target);
@@ -561,13 +596,13 @@ export function registerIpc(): void {
       voices[id(speaker, "speaker")] = voice;
     }
     if (ttsAbort) throw new Error("a speech generation is already running / یک ساخت صدا در حال اجراست");
-    const key = loadApiKey();
+    const ring = new KeyRing(loadApiKeys(), dbKeyStateStore);
     ttsAbort = new AbortController();
     try {
       const result = await generateForProject(
         project,
         { target, mode, pace, voices },
-        key,
+        ring,
         nodeTransport,
         (payload) => {
           if (!event.sender.isDestroyed()) event.sender.send(CH.ttsProgress, payload);
@@ -585,7 +620,7 @@ export function registerIpc(): void {
   });
   ipcMain.handle(CH.ttsVoiceSample, async (_event, voice: unknown) => {
     if (!isTtsVoice(voice)) throw new Error("unknown voice");
-    const mp3 = await voiceSample(voice, loadApiKey(), ttsModel(), nodeTransport);
+    const mp3 = await voiceSample(voice, new KeyRing(loadApiKeys(), dbKeyStateStore), ttsModel(), nodeTransport);
     return mp3.buffer.slice(mp3.byteOffset, mp3.byteOffset + mp3.byteLength);
   });
   ipcMain.handle(CH.ttsConvertWav, (_event, projectId: unknown, kind: unknown) => {

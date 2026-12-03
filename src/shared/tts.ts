@@ -222,17 +222,37 @@ export function layoutClips(
 /* IPC payloads                                                         */
 /* ------------------------------------------------------------------ */
 
-export interface TtsStatus {
-  /** A key is stored. The key itself never leaves the main process. */
+/** Up to ten API keys; when one runs out of quota the next one is used (1.0.21). */
+export const TTS_MAX_KEYS = 10;
+
+export interface TtsKeySlot {
+  /** 0–9. */
+  slot: number;
   configured: boolean;
   /** Last four characters, to recognise which key is stored. */
   last4: string | null;
-  /** The key is protected by the OS (Windows DPAPI via safeStorage). */
+  /** Protected by the OS (Windows DPAPI via safeStorage). */
   encrypted: boolean;
+  /** ISO time until which the daily quota of this key is used up. */
+  exhaustedUntil: string | null;
+  /** The key was rejected by Google (invalid / revoked). */
+  invalid: string | null;
+  /** Last time a request with this key succeeded. */
+  lastOkAt: string | null;
+}
+
+export interface TtsStatus {
+  /** At least one key is stored. Keys never leave the main process. */
+  configured: boolean;
+  keys: TtsKeySlot[];
+  /** Slot used first for the next request (the last one that worked). */
+  activeSlot: number | null;
   model: TtsModelId;
 }
 
 export interface TtsTestResult {
+  /** Key slot that was tested. */
+  slot?: number;
   ok: boolean;
   /** HTTP status of the check (0 = no connection). */
   status: number;
@@ -277,7 +297,7 @@ export interface TtsGenerateInput {
   voices: Record<string, TtsVoiceName>;
 }
 
-export type TtsPhase = "prepare" | "request" | "wait" | "encode" | "save";
+export type TtsPhase = "prepare" | "request" | "wait" | "switch" | "encode" | "save";
 
 export interface TtsProgressEvent {
   phase: TtsPhase;
@@ -288,6 +308,11 @@ export interface TtsProgressEvent {
   waitSeconds?: number;
   /** Line being generated ("per-line") or first line of the chunk. */
   lineId?: string;
+  /** Key slot in use (0-based). */
+  keySlot?: number;
+  /** "switch": the slot that ran out and why. */
+  fromSlot?: number;
+  reason?: "daily" | "rate" | "invalid" | "denied";
 }
 
 export interface TtsGenerateResult {
@@ -302,6 +327,10 @@ export interface TtsGenerateResult {
   /** "per-line": every turn/line already has its exact timing. */
   timed: boolean;
   voices: Record<string, TtsVoiceName>;
+  /** Key slots that produced audio in this run. */
+  keySlots: number[];
+  /** How many times another key took over. */
+  keySwitches: number;
 }
 
 export interface Mp3ConvertResult {

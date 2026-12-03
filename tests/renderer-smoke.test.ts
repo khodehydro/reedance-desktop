@@ -174,9 +174,26 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(!settings.includes("اثر انگشت"), "no key fingerprint is exposed");
   // 1.0.20: Gemini TTS key, connection test, model choice and the six voices.
   assert.ok(settings.includes("ساخت صدا با Gemini"), "the Gemini TTS section is in Settings");
-  assert.ok(settings.includes("تست اتصال"), "with a connection test button");
+  assert.ok(settings.includes("تست همهٔ کلیدها"), "with a connection test button");
   assert.equal(window.document.querySelectorAll(".tts-voice-row").length, 6, "three male and three female voices are listed");
   assert.ok(window.document.querySelector(".tts-key input[type=password]"), "the key field hides the key");
+  // 1.0.21: ten optional key slots with automatic switching.
+  assert.equal(window.document.querySelectorAll(".tts-slot").length, 10, "ten key slots");
+  const valueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!;
+  for (const index of [0, 2]) {
+    const row = window.document.querySelectorAll(".tts-slot")[index];
+    const input = row.querySelector("input") as unknown as HTMLInputElement;
+    valueSetter.call(input, `AIzaSyPREVIEW-key-number-${index}-0123456789`);
+    input.dispatchEvent(new window.Event("input", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    (Array.from(row.querySelectorAll("button")).find((button) => /ذخیره/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+  }
+  assert.equal(window.document.querySelectorAll(".tts-slot.is-filled").length, 2, "slots 1 and 3 are filled, the rest stay optional");
+  assert.ok(window.document.querySelector(".tts-slot.is-active"), "the key in use is highlighted");
+  (Array.from(window.document.querySelectorAll("button")).find((button) => /تست همهٔ کلیدها/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  await new Promise((resolve) => setTimeout(resolve, 700));
+  assert.equal(window.document.querySelectorAll(".tts-slot-test.is-ok").length, 2, "every saved key is tested");
 
   const library = await clickNav("کتابخانه");
   assert.ok(library.includes("کتابخانه"), "navigation returns to the library");

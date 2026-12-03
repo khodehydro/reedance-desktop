@@ -1081,12 +1081,16 @@ export interface StudioApi {
   /** Gemini speech generation with the operator's own API key (1.0.20). */
   tts: {
     status(): Promise<TtsStatus>;
-    /** Store (encrypted) a Google AI Studio key. The key never comes back to the renderer. */
-    setKey(key: string): Promise<TtsStatus>;
-    clearKey(): Promise<TtsStatus>;
+    /** Store (encrypted) a Google AI Studio key in slot 0–9. Keys never come back to the renderer. */
+    setKey(slot: number, key: string): Promise<TtsStatus>;
+    clearKey(slot: number): Promise<TtsStatus>;
+    /** Forget the "quota used up" / "invalid" mark of a slot (e.g. after enabling billing). */
+    resetKey(slot: number): Promise<TtsStatus>;
     setModel(model: TtsModelId): Promise<TtsStatus>;
-    /** Checks the stored key and model without spending speech quota. */
-    test(): Promise<TtsTestResult>;
+    /** Checks one stored key and the model without spending speech quota. */
+    test(slot: number): Promise<TtsTestResult>;
+    /** Checks every stored key. */
+    testAll(): Promise<TtsTestResult[]>;
     plan(projectId: string, target: TtsTarget): Promise<TtsPlan>;
     generate(projectId: string, input: TtsGenerateInput): Promise<TtsGenerateResult>;
     cancel(): Promise<void>;

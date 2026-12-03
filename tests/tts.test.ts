@@ -18,7 +18,12 @@ import {
   voicesOf,
 } from "../src/shared/tts";
 import {
+  KeyRing,
   TtsError,
+  keyFingerprint,
+  keyStatus,
+  memoryKeyStateStore,
+  nextPacificMidnight,
   audioFromResponse,
   convertProjectWavToMp3,
   encodeMp3,
@@ -436,4 +441,115 @@ test("an existing WAV converts to MP3 128 kbps and keeps its timings", () => {
   assert.equal(mark.startMs, 1000 + shift);
   assert.equal(mark.endMs, 2000 + shift);
   assert.throws(() => convertProjectWavToMp3(projectId, "audio"), /only a WAV/);
+});
+
+/* ---------------- ten keys with automatic switching (1.0.21) ---------------- */
+
+const ringKey = (slot: number, key: string) => ({ slot, key, fp: keyFingerprint(key) });
+const dailyBody = JSON.stringify({
+  error: { code: 429, status: "RESOURCE_EXHAUSTED", message: "Quota exceeded", details: [{ violations: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] }, { retryDelay: "40s" }] },
+});
+
+test("the free-tier day ends at midnight Pacific time", () => {
+  for (const now of [Date.UTC(2026, 10, 25, 12, 0, 0), Date.UTC(2026, 6, 1, 6, 59, 0), Date.UTC(2026, 2, 8, 9, 30, 0)]) {
+    const reset = nextPacificMidnight(now);
+    assert.ok(reset > now && reset - now <= 25 * 3600_000, `${new Date(now).toISOString()} → ${new Date(reset).toISOString()}`);
+    const la = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).format(new Date(reset));
+    assert.ok(la === "00:00" || la === "01:00" || la === "23:00", `LA time ${la}`);
+  }
+});
+
+test("when a key's daily quota runs out the next key takes over, and it is remembered", async () => {
+  const fixture = JSON.parse(fs.readFileSync(path.join(repo, "tests", "fixtures", "reetalk-en-t01-s01.json"), "utf8")) as ReetalkDraft;
+  const store = memoryKeyStateStore();
+  const keys = [ringKey(0, "key-A-aaaaaaaaaaaaaaaaaaaa"), ringKey(3, "key-B-bbbbbbbbbbbbbbbbbbbb"), ringKey(7, "key-C-cccccccccccccccccccc")];
+  let bCount = 0;
+  const { transport, calls, sleeps } = fakeTransport((call) => {
+    const key = call.headers["x-goog-api-key"];
+    if (key === keys[0].key) return { status: 429, body: dailyBody };
+    if (key === keys[1].key) {
+      bCount += 1;
+      return bCount <= 3 ? { status: 200, body: geminiResponse(speechFor(call)) } : { status: 429, body: dailyBody };
+    }
+    return { status: 200, body: geminiResponse(speechFor(call)) };
+  });
+  const events: { phase: string; fromSlot?: number; keySlot?: number; reason?: string }[] = [];
+  const ring = new KeyRing(keys, store);
+  // Different text from the earlier tests, so nothing comes from the cache.
+  const script = {
+    target: "dialogue" as const,
+    seed: "rotation",
+    speakers: fixture.speakers.map((speaker) => ({ id: speaker.id, label: speaker.name, gender: speaker.gender })),
+    lines: fixture.turns.map((turn) => ({ id: turn.id, text: `${turn.text} (rotation)`, speaker: turn.speakerId })),
+  };
+  const { synthesize } = await import("../src/main/tts");
+  const voices = Object.fromEntries(script.speakers.map((speaker, index) => [speaker.id, index === 0 ? "Kore" : "Puck"])) as Record<string, "Kore" | "Puck">;
+  const result = await synthesize(script, { target: "dialogue", mode: "per-line", pace: "natural", voices }, ring, "gemini-3.8-flash-tts", transport, (event) => events.push(event));
+  assert.deepEqual(result.keySlots, [3, 7], "key A never produced audio; B then C did");
+  assert.equal(result.keySwitches, 2);
+  assert.deepEqual(sleeps, [], "switching keys needs no waiting");
+  const switches = events.filter((event) => event.phase === "switch");
+  assert.deepEqual(switches.map((event) => [event.fromSlot, event.keySlot, event.reason]), [
+    [0, 3, "daily"],
+    [3, 7, "daily"],
+  ]);
+  assert.equal(calls.filter((call) => call.headers["x-goog-api-key"] === keys[0].key).length, 1, "a used-up key is asked only once");
+
+  // Next run: A and B stay aside until the reset, C (the last that worked) is first.
+  const status = keyStatus(keys.map((key) => ({ slot: key.slot, last4: key.key.slice(-4), encrypted: true, fp: key.fp })), "gemini-3.8-flash-tts", store);
+  assert.equal(status.activeSlot, 7);
+  assert.ok(status.keys[0].exhaustedUntil && status.keys[3].exhaustedUntil);
+  assert.equal(status.keys[7].exhaustedUntil, null);
+  assert.equal(status.keys.length, 10);
+  assert.equal(status.keys.filter((slot) => slot.configured).length, 3);
+  const next = new KeyRing(keys, store);
+  const pick = next.pick();
+  assert.ok("key" in pick && pick.key.slot === 7);
+
+  // After the Pacific midnight every key is usable again.
+  const tomorrow = new KeyRing(keys, store, () => nextPacificMidnight() + 60_000);
+  assert.equal(tomorrow.blocked(keys[0]), null);
+});
+
+test("a rate limit moves to the next key at once instead of waiting", async () => {
+  const keys = [ringKey(0, "rate-A-aaaaaaaaaaaaaaaaaaaa"), ringKey(1, "rate-B-bbbbbbbbbbbbbbbbbbbb")];
+  const { transport, sleeps } = fakeTransport((call) =>
+    call.headers["x-goog-api-key"] === keys[0].key
+      ? { status: 429, body: JSON.stringify({ error: { message: "per minute", details: [{ retryDelay: "30s" }] } }) }
+      : { status: 200, body: geminiResponse(tone(200)) },
+  );
+  const ring = new KeyRing(keys);
+  const switches: unknown[] = [];
+  await generateWithRetry(transport, ring, "gemini-3.8-flash-tts", (options) => singleSpeakerRequest("rate", "Kore", "", options), { options: { rawPcm: true, singleVoiceForm: "voice", turnForm: "parts" } }, { onSwitch: (...args) => switches.push(args) });
+  assert.deepEqual(sleeps, []);
+  assert.deepEqual(switches, [[0, 1, "rate"]]);
+  assert.deepEqual([...ring.used], [1]);
+});
+
+test("rejected keys are skipped for good; with every key used up the error says when it resets", async () => {
+  const store = memoryKeyStateStore();
+  const keys = [ringKey(0, "bad-A-aaaaaaaaaaaaaaaaaaaaa"), ringKey(1, "out-B-bbbbbbbbbbbbbbbbbbbbb")];
+  const { transport, calls } = fakeTransport((call) =>
+    call.headers["x-goog-api-key"] === keys[0].key
+      ? { status: 400, body: JSON.stringify({ error: { message: "API key not valid. Please pass a valid API key.", details: [{ reason: "API_KEY_INVALID" }] } }) }
+      : { status: 429, body: dailyBody },
+  );
+  const build = (options: Parameters<typeof singleSpeakerRequest>[3]) => singleSpeakerRequest("x", "Kore", "", options);
+  await assert.rejects(
+    generateWithRetry(transport, new KeyRing(keys, store), "gemini-3.8-flash-tts", build, { options: { rawPcm: true, singleVoiceForm: "voice", turnForm: "parts" } }),
+    (error: unknown) => error instanceof TtsError && /هیچ کلید قابل‌استفاده/.test(error.message),
+  );
+  assert.equal(calls.length, 2);
+  const status = keyStatus(keys.map((key) => ({ slot: key.slot, last4: "xxxx", encrypted: true, fp: key.fp })), "gemini-3.8-flash-tts", store);
+  assert.ok(status.keys[0].invalid);
+  assert.ok(status.keys[1].exhaustedUntil);
+
+  // Replace the rejected key's state: only the used-up one is left → "all used up" message.
+  KeyRing.reset(store, keys[0].fp);
+  const onlyOut = fakeTransport(() => ({ status: 429, body: dailyBody }));
+  await assert.rejects(
+    generateWithRetry(onlyOut.transport, new KeyRing([keys[1]], store), "gemini-3.8-flash-tts", build, { options: { rawPcm: true, singleVoiceForm: "voice", turnForm: "parts" } }),
+    (error: unknown) => error instanceof TtsError && error.daily && /سهمیهٔ روزانهٔ همهٔ 1 کلید/.test(error.message),
+  );
+  assert.equal(onlyOut.calls.length, 0, "a key known to be used up is not even tried");
 });

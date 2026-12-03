@@ -51,6 +51,8 @@ export const CH = {
   ttsClearKey: "tts:clear-key",
   ttsSetModel: "tts:set-model",
   ttsTest: "tts:test",
+  ttsTestAll: "tts:test-all",
+  ttsResetKey: "tts:reset-key",
   ttsPlan: "tts:plan",
   ttsGenerate: "tts:generate",
   ttsCancel: "tts:cancel",

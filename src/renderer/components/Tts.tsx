@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
+  TTS_MAX_KEYS,
   TTS_MODELS,
   TTS_MP3_KBPS,
   TTS_VOICES,
   estimateSeconds,
   voicesOf,
   type TtsGenerateResult,
+  type TtsKeySlot,
   type TtsMode,
   type TtsModelId,
   type TtsPace,
@@ -66,67 +68,70 @@ export function GeminiIcon({ size = 18 }: { size?: number }): React.ReactElement
 /* Key form + connection test                                           */
 /* ------------------------------------------------------------------ */
 
-export function TtsKeyForm({ status, onStatus, compact }: { status: TtsStatus | null; onStatus: (status: TtsStatus) => void; compact?: boolean }): React.ReactElement {
-  const { t } = useLang();
+type Busy = "save" | "clear" | "test" | "reset" | null;
+
+function clock(iso: string, lang: "fa" | "en"): string {
+  return new Date(iso).toLocaleString(lang === "fa" ? "fa-IR" : "en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" });
+}
+
+/** One of the ten key slots. */
+function KeySlotRow({
+  slot,
+  active,
+  onStatus,
+  test,
+  onTest,
+}: {
+  slot: TtsKeySlot;
+  active: boolean;
+  onStatus: (status: TtsStatus) => void;
+  test: TtsTestResult | null;
+  onTest: (result: TtsTestResult | null) => void;
+}): React.ReactElement {
+  const { t, lang } = useLang();
   const toast = useToast();
   const [key, setKey] = useState("");
-  const [busy, setBusy] = useState<"save" | "clear" | "test" | null>(null);
-  const [test, setTest] = useState<TtsTestResult | null>(null);
+  const [busy, setBusy] = useState<Busy>(null);
+  const number = slot.slot + 1;
 
-  const save = async (): Promise<void> => {
-    setBusy("save");
-    setTest(null);
+  const run = async (kind: Busy, action: () => Promise<void>): Promise<void> => {
+    setBusy(kind);
     try {
-      const next = await api.tts.setKey(key);
-      onStatus(next);
+      await action();
+    } catch (error) {
+      toast.push(errorText(error), "bad");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const save = () =>
+    run("save", async () => {
+      onTest(null);
+      onStatus(await api.tts.setKey(slot.slot, key));
       setKey("");
-      toast.push(t("کلید ذخیره شد. حالا «تست اتصال» را بزنید.", "Key saved. Now press “Test connection”."), "ok");
-    } catch (error) {
-      toast.push(errorText(error), "bad");
-    } finally {
-      setBusy(null);
-    }
-  };
-
-  const clear = async (): Promise<void> => {
-    setBusy("clear");
-    setTest(null);
-    try {
-      onStatus(await api.tts.clearKey());
-    } catch (error) {
-      toast.push(errorText(error), "bad");
-    } finally {
-      setBusy(null);
-    }
-  };
-
-  const runTest = async (): Promise<void> => {
-    setBusy("test");
-    setTest(null);
-    try {
-      setTest(await api.tts.test());
-    } catch (error) {
-      setTest({ ok: false, status: 0, model: status?.model ?? TTS_MODELS[0].id, modelAvailable: false, ttsModels: [], latencyMs: 0, message: errorText(error) });
-    } finally {
-      setBusy(null);
-    }
-  };
+      toast.push(t(`کلید ${number} ذخیره شد.`, `Key ${number} saved.`), "ok");
+    });
 
   return (
-    <div className="tts-key">
-      <div className="row gap-sm wrap">
-        {status?.configured ? (
+    <div className={`tts-slot${slot.configured ? " is-filled" : ""}${active ? " is-active" : ""}`}>
+      <div className="tts-slot-head">
+        <strong className="tts-slot-num">{t(`کلید ${number}`, `Key ${number}`)}</strong>
+        {slot.configured ? (
           <Badge tone="ok">
-            {t("کلید ذخیره شده", "Key saved")} <bdi dir="ltr">••••{status.last4}</bdi>
+            <bdi dir="ltr">••••{slot.last4}</bdi>
           </Badge>
         ) : (
-          <Badge tone="warn">{t("کلیدی ذخیره نشده", "No key saved")}</Badge>
+          <Badge tone="muted">{t("خالی", "empty")}</Badge>
         )}
-        {status?.configured ? (
-          <Badge tone={status.encrypted ? "info" : "muted"}>
-            {status.encrypted ? t("رمزگذاری‌شده با ویندوز", "Encrypted by Windows") : t("بدون رمزگذاری سیستم", "Not OS-encrypted")}
+        {active ? <Badge tone="info">{t("در حال استفاده", "in use")}</Badge> : null}
+        {slot.exhaustedUntil ? (
+          <Badge tone="warn" title={t("سهمیهٔ روزانه نیمه‌شب آمریکا (حدود ۱۱:۳۰ صبح ایران / ۹ صبح هلند) پر می‌شود.", "Daily quotas reset at midnight Pacific time.")}>
+            {t(`سهمیهٔ امروز تمام · تا ${clock(slot.exhaustedUntil, lang)}`, `quota used up · until ${clock(slot.exhaustedUntil, lang)}`)}
           </Badge>
         ) : null}
+        {slot.invalid ? <Badge tone="bad" title={slot.invalid}>{t("نامعتبر", "rejected")}</Badge> : null}
+        {slot.configured && !slot.encrypted ? <Badge tone="muted">{t("بدون رمزگذاری سیستم", "not OS-encrypted")}</Badge> : null}
       </div>
       <div className="row gap-sm tts-key-row">
         <TextInput
@@ -135,43 +140,156 @@ export function TtsKeyForm({ status, onStatus, compact }: { status: TtsStatus | 
           onChange={setKey}
           dir="ltr"
           mono
-          placeholder={status?.configured ? t("کلید جدید (برای تعویض)", "New key (to replace)") : "AIza…"}
+          placeholder={slot.configured ? "AIza…  (replace)" : "AIza…  (optional)"}
           onKeyDown={(event) => {
             if (event.key === "Enter" && key.trim()) void save();
           }}
         />
         <Button variant="primary" size="sm" onClick={() => void save()} disabled={!key.trim() || busy !== null}>
-          {busy === "save" ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("ذخیره کلید", "Save key")}
+          {busy === "save" ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("ذخیره", "Save")}
         </Button>
-        <Button size="sm" onClick={() => void runTest()} disabled={!status?.configured || busy !== null}>
-          {busy === "test" ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("تست اتصال", "Test connection")}
+        <Button
+          size="sm"
+          onClick={() =>
+            void run("test", async () => {
+              onTest(null);
+              onTest(await api.tts.test(slot.slot));
+              onStatus(await api.tts.status());
+            })
+          }
+          disabled={!slot.configured || busy !== null}
+        >
+          {busy === "test" ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("تست", "Test")}
         </Button>
-        {status?.configured && !compact ? (
-          <Button size="sm" variant="ghost" onClick={() => void clear()} disabled={busy !== null}>
-            {t("حذف کلید", "Remove key")}
+        {slot.exhaustedUntil || slot.invalid ? (
+          <Button size="sm" variant="ghost" onClick={() => void run("reset", async () => onStatus(await api.tts.resetKey(slot.slot)))} disabled={busy !== null} title={t("مثلاً بعد از فعال کردن پرداخت", "e.g. after enabling billing")}>
+            {t("بازنشانی وضعیت", "Reset state")}
+          </Button>
+        ) : null}
+        {slot.configured ? (
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() =>
+              void run("clear", async () => {
+                onTest(null);
+                onStatus(await api.tts.clearKey(slot.slot));
+              })
+            }
+            disabled={busy !== null}
+          >
+            {t("حذف", "Remove")}
           </Button>
         ) : null}
       </div>
       {test ? (
-        <Callout tone={test.ok ? "ok" : "bad"} title={test.ok ? t("اتصال برقرار است ✓", "Connected ✓") : t("اتصال ناموفق", "Connection failed")}>
-          <p className="tiny">{test.message}</p>
+        <p className={`tiny tts-slot-test ${test.ok ? "is-ok" : "is-bad"}`}>
+          {test.ok ? "✓ " : "✗ "}
+          {test.message}
           {test.status > 0 ? (
-            <p className="tiny muted">
-              <bdi dir="ltr">
-                HTTP {test.status} · {test.latencyMs} ms{test.ttsModels.length ? ` · ${test.ttsModels.join(", ")}` : ""}
-              </bdi>
-            </p>
+            <bdi dir="ltr" className="muted">
+              {" "}
+              · HTTP {test.status} · {test.latencyMs} ms
+            </bdi>
           ) : null}
-        </Callout>
-      ) : null}
-      {!compact ? (
-        <p className="tiny muted">
-          {t(
-            "کلید را از aistudio.google.com/api-keys بسازید. فقط روی همین کامپیوتر و رمزگذاری‌شده نگه داشته می‌شود و فقط به سرور گوگل فرستاده می‌شود. «تست اتصال» سهمیه‌ای مصرف نمی‌کند. در سطح رایگان، گوگل ممکن است از متن‌ها برای بهبود مدل استفاده کند.",
-            "Create the key at aistudio.google.com/api-keys. It stays on this computer, encrypted, and is only ever sent to Google. “Test connection” uses no quota. On the free tier Google may use the text to improve its models.",
-          )}
         </p>
       ) : null}
+    </div>
+  );
+}
+
+/** Settings: the ten key slots, "test all" and the rotation explanation. */
+export function TtsKeyList({ status, onStatus }: { status: TtsStatus | null; onStatus: (status: TtsStatus) => void }): React.ReactElement {
+  const { t } = useLang();
+  const toast = useToast();
+  const [tests, setTests] = useState<Record<number, TtsTestResult | null>>({});
+  const [testingAll, setTestingAll] = useState(false);
+  const filled = status?.keys.filter((slot) => slot.configured).length ?? 0;
+
+  const testAll = async (): Promise<void> => {
+    setTestingAll(true);
+    setTests({});
+    try {
+      const results = await api.tts.testAll();
+      setTests(Object.fromEntries(results.map((result) => [result.slot ?? 0, result])));
+      onStatus(await api.tts.status());
+      const ok = results.filter((result) => result.ok).length;
+      toast.push(t(`${ok} از ${results.length} کلید سالم است.`, `${ok} of ${results.length} keys work.`), ok === results.length ? "ok" : "warn");
+    } catch (error) {
+      toast.push(errorText(error), "bad");
+    } finally {
+      setTestingAll(false);
+    }
+  };
+
+  return (
+    <div className="tts-key">
+      <div className="row between gap-sm wrap">
+        <span className="row gap-sm">
+          {filled > 0 ? <Badge tone="ok">{t(`${filled} کلید ذخیره شده`, `${filled} key(s) saved`)}</Badge> : <Badge tone="warn">{t("کلیدی ذخیره نشده", "No key saved")}</Badge>}
+        </span>
+        <Button size="sm" onClick={() => void testAll()} disabled={filled === 0 || testingAll}>
+          {testingAll ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("تست همهٔ کلیدها", "Test all keys")}
+        </Button>
+      </div>
+      <p className="tiny muted">
+        {t(
+          `تا ${TTS_MAX_KEYS} کلید؛ پر کردن همه لازم نیست. وقتی سهمیهٔ کلید در حال استفاده تمام شود یا به محدودیت تعداد درخواست بخورد، استودیو خودکار سراغ کلید بعدی می‌رود و کلید تمام‌شده را تا نیمه‌شب آمریکا کنار می‌گذارد. ⚠️ سهمیهٔ گوگل برای هر «پروژه» است، نه هر کلید: کلیدهای یک پروژه سهمیهٔ مشترک دارند، پس هر کلید را از یک پروژه (یا حساب گوگل) جدا بسازید.`,
+          `Up to ${TTS_MAX_KEYS} keys; filling all is optional. When the key in use runs out of quota or hits a rate limit, the studio moves to the next key automatically and sets the used-up one aside until midnight Pacific. ⚠️ Google quotas are per project, not per key: keys of one project share it, so create each key in a separate Google Cloud project (or account).`,
+        )}
+      </p>
+      <div className="tts-slots">
+        {(status?.keys ?? []).map((slot) => (
+          <KeySlotRow
+            key={slot.slot}
+            slot={slot}
+            active={filled > 1 && status?.activeSlot === slot.slot}
+            onStatus={onStatus}
+            test={tests[slot.slot] ?? null}
+            onTest={(result) => setTests((current) => ({ ...current, [slot.slot]: result }))}
+          />
+        ))}
+      </div>
+      <p className="tiny muted">
+        {t(
+          "کلیدها را از aistudio.google.com/api-keys بسازید. فقط روی همین کامپیوتر و رمزگذاری‌شده نگه داشته می‌شوند و فقط به سرور گوگل فرستاده می‌شوند. «تست» سهمیه‌ای مصرف نمی‌کند. در سطح رایگان، گوگل ممکن است از متن‌ها برای بهبود مدل استفاده کند.",
+          "Create keys at aistudio.google.com/api-keys. They stay on this computer, encrypted, and are only ever sent to Google. “Test” uses no quota. On the free tier Google may use the text to improve its models.",
+        )}
+      </p>
+    </div>
+  );
+}
+
+/** Generate dialog without any key: one field that fills the first empty slot. */
+function QuickKeyForm({ status, onStatus }: { status: TtsStatus | null; onStatus: (status: TtsStatus) => void }): React.ReactElement {
+  const { t } = useLang();
+  const toast = useToast();
+  const [key, setKey] = useState("");
+  const [busy, setBusy] = useState(false);
+  const save = async (): Promise<void> => {
+    setBusy(true);
+    try {
+      const slot = status?.keys.find((entry) => !entry.configured)?.slot ?? 0;
+      onStatus(await api.tts.setKey(slot, key));
+      setKey("");
+      toast.push(t("کلید ذخیره شد. کلیدهای بیشتر را در تنظیمات اضافه کنید.", "Key saved. Add more keys in Settings."), "ok");
+    } catch (error) {
+      toast.push(errorText(error), "bad");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="tts-key">
+      <div className="row gap-sm tts-key-row">
+        <TextInput type="password" value={key} onChange={setKey} dir="ltr" mono placeholder="AIza…" onKeyDown={(event) => {
+          if (event.key === "Enter" && key.trim()) void save();
+        }} />
+        <Button variant="primary" size="sm" onClick={() => void save()} disabled={!key.trim() || busy}>
+          {busy ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("ذخیره کلید", "Save key")}
+        </Button>
+      </div>
+      <p className="tiny muted">{t("تا ۱۰ کلید (با جابه‌جایی خودکار) در «تنظیمات»، بخش ساخت صدا با Gemini.", "Up to 10 keys (with automatic switching) in Settings → Gemini voice generation.")}</p>
     </div>
   );
 }
@@ -239,8 +357,8 @@ export function TtsSettingsSection(): React.ReactElement {
         "With your own Google AI Studio API key, ReeTalk dialogues and song stories are voiced with one click and land on the project as 128 kbps MP3.",
       )}
     >
-      <Field label={t("کلید API گوگل", "Google API key")} wide>
-        <TtsKeyForm status={status} onStatus={setStatus} />
+      <Field label={t("کلیدهای API گوگل", "Google API keys")} wide>
+        <TtsKeyList status={status} onStatus={setStatus} />
       </Field>
       <Field label={t("مدل", "model")} wide>
         <div className="theme-cards tts-model-cards">
@@ -334,12 +452,28 @@ function phaseText(event: TtsProgressEvent, t: (fa: string, en: string) => strin
     case "prepare":
       return t("آماده‌سازی…", "Preparing…");
     case "request":
-      return t(`ساخت صدا: ${event.done} از ${event.total}`, `Generating: ${event.done} of ${event.total}`);
+      return event.keySlot !== undefined
+        ? t(`ساخت صدا: ${event.done} از ${event.total} · کلید ${event.keySlot + 1}`, `Generating: ${event.done} of ${event.total} · key ${event.keySlot + 1}`)
+        : t(`ساخت صدا: ${event.done} از ${event.total}`, `Generating: ${event.done} of ${event.total}`);
     case "wait":
       return t(
         `محدودیت تعداد درخواست؛ ${event.waitSeconds ?? "?"} ثانیه صبر و تلاش دوباره…`,
         `Rate limit — waiting ${event.waitSeconds ?? "?"} s, then retrying…`,
       );
+    case "switch": {
+      const from = (event.fromSlot ?? 0) + 1;
+      const why =
+        event.reason === "daily"
+          ? t("سهمیه‌اش تمام شد", "ran out of quota")
+          : event.reason === "rate"
+            ? t("به محدودیت تعداد درخواست خورد", "hit the rate limit")
+            : event.reason === "invalid"
+              ? t("نامعتبر است", "was rejected")
+              : t("به این مدل دسترسی ندارد", "has no access to this model");
+      return event.keySlot !== undefined
+        ? t(`کلید ${from} ${why}؛ ادامه با کلید ${event.keySlot + 1}`, `Key ${from} ${why} → continuing with key ${event.keySlot + 1}`)
+        : t(`کلید ${from} ${why}`, `Key ${from} ${why}`);
+    }
     case "encode":
       return t("تبدیل به MP3 ۱۲۸ کیلوبیت…", "Encoding MP3 128 kbps…");
     case "save":
@@ -482,7 +616,7 @@ export function TtsGenerateDialog({
       <div className="tts-dialog">
         {!status?.configured ? (
           <Callout tone="warn" title={t("اول کلید API را وارد کنید", "Enter your API key first")}>
-            <TtsKeyForm status={status} onStatus={setStatus} compact />
+            <QuickKeyForm status={status} onStatus={setStatus} />
           </Callout>
         ) : null}
 
@@ -592,7 +726,7 @@ export function TtsGenerateDialog({
                 </bdi>
               </span>
             </div>
-            <Progress value={progress.phase === "encode" || progress.phase === "save" ? progress.total : progress.done} max={progress.total} tone={progress.phase === "wait" ? "warn" : "info"} />
+            <Progress value={progress.phase === "encode" || progress.phase === "save" ? progress.total : progress.done} max={progress.total} tone={progress.phase === "wait" || progress.phase === "switch" ? "warn" : "info"} />
             <p className="tiny muted">
               {t(
                 "بخش‌های ساخته‌شده روی کامپیوتر ذخیره می‌شوند؛ اگر قطع شد یا سهمیه تمام شد، اجرای دوباره از همان‌جا ادامه می‌دهد و دوباره هزینه ندارد.",
@@ -612,6 +746,14 @@ export function TtsGenerateDialog({
                 `MP3 ${TTS_MP3_KBPS} kbps · ${Math.round(result.durationMs / 1000)} s · ${formatBytes(result.bytes)} · ${result.requests} request(s)${result.cached ? ` (+${result.cached} from cache)` : ""}`,
               )}
             </p>
+            {result.keySlots.length > 0 ? (
+              <p className="tiny">
+                {t(
+                  `کلیدهای استفاده‌شده: ${result.keySlots.map((slot) => slot + 1).join("، ")}${result.keySwitches ? ` · ${result.keySwitches} بار جابه‌جایی خودکار` : ""}`,
+                  `Keys used: ${result.keySlots.map((slot) => slot + 1).join(", ")}${result.keySwitches ? ` · ${result.keySwitches} automatic switch(es)` : ""}`,
+                )}
+              </p>
+            ) : null}
             <p className="tiny">
               {result.timed
                 ? t("زمان همهٔ سطرها دقیق ثبت شد. در تایم‌لاین فقط یک بار گوش بدهید و تأیید کنید.", "Every line is already timed exactly. Listen once on the timeline and confirm.")
@@ -638,7 +780,7 @@ export function ConvertWavButton({ projectId, kind, onDone }: { projectId: strin
       const result = await api.tts.convertWav(projectId, kind);
       toast.push(
         t(
-          `به MP3 ۱۲۸ کیلوبیت تبدیل شد: ${formatBytes(result.beforeBytes)} ← ${formatBytes(result.afterBytes)}${result.keptMarks ? ` · ${result.keptMarks} زمان‌بندی حفظ شد` : ""}`,
+          `به MP3 ۱۲۸ کیلوبیت تبدیل شد: از ${formatBytes(result.beforeBytes)} به ${formatBytes(result.afterBytes)}${result.keptMarks ? ` · ${result.keptMarks} زمان‌بندی حفظ شد` : ""}`,
           `Converted to MP3 128 kbps: ${formatBytes(result.beforeBytes)} → ${formatBytes(result.afterBytes)}${result.keptMarks ? ` · ${result.keptMarks} timings kept` : ""}`,
         ),
         "ok",

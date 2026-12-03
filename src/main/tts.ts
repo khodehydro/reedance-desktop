@@ -18,6 +18,7 @@ import path from "node:path";
 import {
   DEFAULT_TTS_MODEL,
   MP3_ENCODER_DELAY,
+  TTS_MAX_KEYS,
   TTS_MP3_KBPS,
   TTS_SAMPLE_RATE,
   autoVoices,
@@ -36,6 +37,8 @@ import {
   type TtsLine,
   type TtsModelId,
   type TtsPlan,
+  type TtsKeySlot,
+  type TtsStatus,
   type TtsProgressEvent,
   type TtsTestResult,
   type TtsVoiceName,
@@ -506,25 +509,318 @@ function unknownField(error: unknown): string | null {
   return /unknown name|invalid json payload|cannot find field|unknown field/i.test(error.message) && match ? match[1] : null;
 }
 
+/* ------------------------------------------------------------------ */
+/* Key ring: up to ten keys, switching when one runs out (1.0.21)       */
+/* ------------------------------------------------------------------ */
+
+export interface RingKey {
+  slot: number;
+  key: string;
+  /** Short hash of the key: its state survives a reorder, a new key starts clean. */
+  fp: string;
+}
+
+export function keyFingerprint(key: string): string {
+  return sha256Hex(`reedance-tts:${key}`).slice(0, 16);
+}
+
+/** Persistent per-key state, by fingerprint. */
+export interface KeyStateEntry {
+  /** Epoch ms until which the daily quota is used up. */
+  exhaustedUntil?: number;
+  /** Google rejected the key. */
+  invalid?: string;
+  lastOkAt?: number;
+}
+
+export interface KeyStateStore {
+  load(): { keys: Record<string, KeyStateEntry>; activeSlot: number | null };
+  save(state: { keys: Record<string, KeyStateEntry>; activeSlot: number | null }): void;
+}
+
+const KEY_STATE_SETTING = "tts.keyState";
+
+export const dbKeyStateStore: KeyStateStore = {
+  load() {
+    try {
+      const parsed = JSON.parse(getSetting(KEY_STATE_SETTING) ?? "") as { keys?: Record<string, KeyStateEntry>; activeSlot?: number | null };
+      return { keys: parsed.keys ?? {}, activeSlot: Number.isInteger(parsed.activeSlot) ? (parsed.activeSlot as number) : null };
+    } catch {
+      return { keys: {}, activeSlot: null };
+    }
+  },
+  save(state) {
+    setSetting(KEY_STATE_SETTING, JSON.stringify(state));
+    flushNow();
+  },
+};
+
+export function memoryKeyStateStore(): KeyStateStore {
+  let state: { keys: Record<string, KeyStateEntry>; activeSlot: number | null } = { keys: {}, activeSlot: null };
+  return {
+    load: () => structuredClone(state),
+    save: (next) => {
+      state = structuredClone(next);
+    },
+  };
+}
+
 /**
- * POST with retries: rate limits wait the server's `retryDelay` (or a
- * backoff), server errors back off, an unknown-field 400 switches the request
- * to the older field form. Daily quota and key errors stop immediately.
+ * Free-tier daily quotas reset at midnight Pacific time. Returns that moment
+ * (epoch ms) after `now`.
+ */
+export function nextPacificMidnight(now = Date.now()): number {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23", hour: "numeric", minute: "numeric", second: "numeric" })
+      .formatToParts(new Date(now))
+      .filter((part) => part.type !== "literal")
+      .map((part) => [part.type, Number(part.value)]),
+  ) as { hour: number; minute: number; second: number };
+  const elapsed = ((parts.hour % 24) * 3600 + parts.minute * 60 + parts.second) * 1000 + (now % 1000);
+  return now - elapsed + 86_400_000;
+}
+
+export type SwitchReason = "daily" | "rate" | "invalid" | "denied";
+
+/**
+ * Picks the key for each request. Sticky: the key that worked last keeps
+ * being used; when it runs out (daily quota, repeated rate limits, rejected)
+ * the next filled slot takes over, wrapping around. Daily exhaustion and
+ * rejection are remembered across runs; short rate-limit cooldowns are not.
+ */
+export class KeyRing {
+  readonly keys: RingKey[];
+  private readonly store: KeyStateStore;
+  private readonly now: () => number;
+  private state: { keys: Record<string, KeyStateEntry>; activeSlot: number | null };
+  private readonly cooldown = new Map<string, number>();
+  private readonly skipped = new Map<string, SwitchReason>();
+  private readonly strikes = new Map<string, number>();
+  private current: number;
+  readonly used = new Set<number>();
+  switches = 0;
+
+  constructor(keys: RingKey[], store: KeyStateStore = memoryKeyStateStore(), now: () => number = Date.now) {
+    if (keys.length === 0) throw new Error("add your Google AI Studio API key in Settings first / اول کلید API را در تنظیمات وارد کنید");
+    this.keys = [...keys].sort((a, b) => a.slot - b.slot);
+    this.store = store;
+    this.now = now;
+    this.state = store.load();
+    const active = this.keys.findIndex((key) => key.slot === this.state.activeSlot);
+    this.current = active >= 0 ? active : 0;
+  }
+
+  static single(key: string): KeyRing {
+    return new KeyRing([{ slot: 0, key, fp: keyFingerprint(key) }]);
+  }
+
+  private entry(key: RingKey): KeyStateEntry {
+    return (this.state.keys[key.fp] ??= {});
+  }
+
+  private persist(): void {
+    this.store.save(this.state);
+  }
+
+  /** Why a key cannot be used right now (null = usable). */
+  blocked(key: RingKey): { reason: SwitchReason; until?: number } | null {
+    const entry = this.state.keys[key.fp];
+    const now = this.now();
+    if (entry?.invalid) return { reason: "invalid" };
+    if (entry?.exhaustedUntil && entry.exhaustedUntil > now) return { reason: "daily", until: entry.exhaustedUntil };
+    const skipped = this.skipped.get(key.fp);
+    if (skipped) return { reason: skipped };
+    const cool = this.cooldown.get(key.fp);
+    if (cool && cool > now) return { reason: "rate", until: cool };
+    return null;
+  }
+
+  /** The key to use, a wait (every usable key is cooling down), or a final error. */
+  pick(): { key: RingKey } | { waitMs: number } | { error: Error } {
+    for (let step = 0; step < this.keys.length; step += 1) {
+      const index = (this.current + step) % this.keys.length;
+      const key = this.keys[index];
+      if (!this.blocked(key)) {
+        if (index !== this.current) this.current = index;
+        return { key };
+      }
+    }
+    const waits = this.keys
+      .map((key) => this.blocked(key))
+      .filter((block): block is { reason: SwitchReason; until: number } => block?.reason === "rate" && typeof block.until === "number")
+      .map((block) => block.until - this.now());
+    if (waits.length > 0) return { waitMs: Math.max(0, Math.min(...waits)) };
+    return { error: this.exhaustedError() };
+  }
+
+  private exhaustedError(): TtsError {
+    const daily = this.keys.filter((key) => this.blocked(key)?.reason === "daily");
+    const reset = nextPacificMidnight(this.now());
+    const minutes = Math.max(1, Math.round((reset - this.now()) / 60_000));
+    const hours = Math.floor(minutes / 60);
+    const wait = hours > 0 ? `${hours}h ${minutes % 60}m` : `${minutes}m`;
+    if (daily.length === this.keys.length) {
+      return new TtsError(
+        `The daily quota of all ${this.keys.length} key(s) is used up; it resets in about ${wait} / سهمیهٔ روزانهٔ همهٔ ${this.keys.length} کلید تمام شده — حدود ${wait} دیگر (نیمه‌شب آمریکا) دوباره پر می‌شود. ` +
+          "بخش‌های ساخته‌شده ذخیره شده‌اند و دوباره هزینه ندارند. می‌توانید کلید دیگری (از پروژهٔ گوگل دیگری) اضافه کنید.",
+        429,
+        false,
+        undefined,
+        true,
+      );
+    }
+    return new TtsError(
+      `No usable API key left (used up: ${daily.length}, rejected or without access: ${this.keys.length - daily.length}) / هیچ کلید قابل‌استفاده‌ای نمانده — در تنظیمات «تست همه» را بزنید.`,
+      403,
+    );
+  }
+
+  /** After sleeping `waitMs`: every cooldown that ended by then is over. */
+  waited(startedAt: number, waitMs: number): void {
+    for (const [fp, until] of this.cooldown) if (until <= startedAt + waitMs + 50) this.cooldown.delete(fp);
+  }
+
+  /** Current time of the ring's clock. */
+  time(): number {
+    return this.now();
+  }
+
+  /** A request with `key` worked. */
+  succeeded(key: RingKey): void {
+    this.used.add(key.slot);
+    this.strikes.delete(key.fp);
+    const entry = this.entry(key);
+    entry.lastOkAt = this.now();
+    delete entry.exhaustedUntil;
+    this.state.activeSlot = key.slot;
+    this.persist();
+  }
+
+  /**
+   * Record a failure of `key`. Returns the reason when the key is taken out
+   * (the caller then reports a switch), or null when the same key will retry.
+   */
+  failed(key: RingKey, error: TtsError): SwitchReason | null {
+    const now = this.now();
+    if (error.status === 429) {
+      const strikes = (this.strikes.get(key.fp) ?? 0) + 1;
+      this.strikes.set(key.fp, strikes);
+      if (error.daily) {
+        this.entry(key).exhaustedUntil = nextPacificMidnight(now);
+        this.persist();
+        return this.moveOn("daily");
+      }
+      // Three rate limits in a row on one key during a run: treat its quota as gone for this run.
+      if (strikes >= 3 && this.keys.length > 1) {
+        this.skipped.set(key.fp, "daily");
+        return this.moveOn("daily");
+      }
+      this.cooldown.set(key.fp, now + Math.min(90, error.retryAfterSeconds ?? 20 * strikes) * 1000);
+      return this.keys.length > 1 ? this.moveOn("rate") : null;
+    }
+    if (error.status === 401) {
+      this.entry(key).invalid = error.message.slice(0, 200);
+      this.persist();
+      return this.moveOn("invalid");
+    }
+    if (error.status === 403 || error.status === 404) {
+      this.skipped.set(key.fp, "denied");
+      return this.moveOn("denied");
+    }
+    return null;
+  }
+
+  private moveOn(reason: SwitchReason): SwitchReason {
+    this.current = (this.current + 1) % this.keys.length;
+    return reason;
+  }
+
+  /** Mark a slot clean again (settings button / new key). */
+  static reset(store: KeyStateStore, fp: string): void {
+    const state = store.load();
+    delete state.keys[fp];
+    store.save(state);
+  }
+
+  static clearInvalid(store: KeyStateStore, fp: string): void {
+    const state = store.load();
+    if (state.keys[fp]?.invalid) {
+      delete state.keys[fp].invalid;
+      store.save(state);
+    }
+  }
+}
+
+/** Renderer-facing status of the ten slots (no key material). */
+export function keyStatus(
+  stored: { slot: number; last4: string; encrypted: boolean; fp: string }[],
+  model: TtsModelId,
+  store: KeyStateStore = dbKeyStateStore,
+  now = Date.now(),
+): TtsStatus {
+  const state = store.load();
+  const keys: TtsKeySlot[] = Array.from({ length: TTS_MAX_KEYS }, (_, slot) => {
+    const entry = stored.find((key) => key.slot === slot);
+    const info = entry ? state.keys[entry.fp] : undefined;
+    return {
+      slot,
+      configured: !!entry,
+      last4: entry?.last4 ?? null,
+      encrypted: entry?.encrypted ?? false,
+      exhaustedUntil: info?.exhaustedUntil && info.exhaustedUntil > now ? new Date(info.exhaustedUntil).toISOString() : null,
+      invalid: info?.invalid ?? null,
+      lastOkAt: info?.lastOkAt ? new Date(info.lastOkAt).toISOString() : null,
+    };
+  });
+  const activeSlot = stored.some((key) => key.slot === state.activeSlot) ? state.activeSlot : (stored[0]?.slot ?? null);
+  return { configured: stored.length > 0, keys, activeSlot, model };
+}
+
+export interface RetryEvents {
+  onWait?: (seconds: number, slot: number) => void;
+  onSwitch?: (fromSlot: number, toSlot: number | null, reason: SwitchReason) => void;
+  onKey?: (slot: number) => void;
+}
+
+/**
+ * POST with retries and key switching: a rate limit moves to the next key
+ * (or waits when there is only one / all are cooling down), a used-up daily
+ * quota or a rejected key moves on for good, server errors back off on the
+ * same key, an unknown-field 400 switches the request to the older field form.
  */
 export async function generateWithRetry(
   transport: TtsTransport,
-  key: string,
+  keys: KeyRing | string,
   model: TtsModelId,
   build: (options: RequestOptions) => JsonObject,
   state: { options: RequestOptions },
-  onWait: (seconds: number) => void,
+  events: RetryEvents | ((seconds: number) => void) = {},
   signal?: AbortSignal,
 ): Promise<PcmAudio> {
-  let attempt = 0;
-  for (;;) {
+  const ring = typeof keys === "string" ? KeyRing.single(keys) : keys;
+  const on: RetryEvents = typeof events === "function" ? { onWait: (seconds) => events(seconds) } : events;
+  let serverErrors = 0;
+  let waits = 0;
+  for (let guard = 0; guard < 200; guard += 1) {
     if (signal?.aborted) throw new Error("cancelled / لغو شد");
+    const pick = ring.pick();
+    if ("error" in pick) throw pick.error;
+    if ("waitMs" in pick) {
+      if (waits >= 12) throw new TtsError("Rate limit did not clear / محدودیت تعداد درخواست برطرف نشد — کمی بعد دوباره امتحان کنید", 429);
+      waits += 1;
+      const seconds = Math.max(1, Math.ceil(pick.waitMs / 1000));
+      const startedAt = ring.time();
+      on.onWait?.(seconds, -1);
+      await transport.sleep(seconds * 1000, signal);
+      ring.waited(startedAt, seconds * 1000);
+      continue;
+    }
+    const key = pick.key;
+    on.onKey?.(key.slot);
     try {
-      return await postGenerate(transport, key, model, build(state.options), signal);
+      const audio = await postGenerate(transport, key.key, model, build(state.options), signal);
+      ring.succeeded(key);
+      return audio;
     } catch (error) {
       const field = unknownField(error);
       if (field) {
@@ -536,13 +832,23 @@ export async function generateWithRetry(
         state.options = next;
         continue;
       }
-      if (!(error instanceof TtsError) || !error.retryable || attempt >= 6) throw error;
-      attempt += 1;
-      const seconds = Math.min(90, error.retryAfterSeconds ?? (error.status === 429 ? 20 * attempt : 4 * 2 ** (attempt - 1)));
-      onWait(seconds);
+      if (!(error instanceof TtsError)) throw error;
+      const reason = ring.failed(key, error);
+      if (reason) {
+        ring.switches += 1;
+        const after = ring.pick();
+        on.onSwitch?.(key.slot, "key" in after ? after.key.slot : null, reason);
+        continue;
+      }
+      if (error.status === 429) continue; // single key: pick() returns the cooldown wait
+      if (!error.retryable || serverErrors >= 6) throw error;
+      serverErrors += 1;
+      const seconds = Math.min(90, 4 * 2 ** (serverErrors - 1));
+      on.onWait?.(seconds, key.slot);
       await transport.sleep(seconds * 1000, signal);
     }
   }
+  throw new TtsError("too many retries / تلاش‌های زیادی ناموفق بود", 500);
 }
 
 /* ------------------------------------------------------------------ */
@@ -748,6 +1054,8 @@ export interface GeneratedAudio {
   marks: { lineId: string; startMs: number; endMs: number }[] | null;
   requests: number;
   cached: number;
+  keySlots: number[];
+  keySwitches: number;
 }
 
 /** Gap inserted between two "together" chunks. */
@@ -756,7 +1064,7 @@ const CHUNK_GAP_MS = 500;
 export async function synthesize(
   script: TtsScript,
   input: TtsGenerateInput,
-  key: string,
+  keys: KeyRing | string,
   model: TtsModelId,
   transport: TtsTransport,
   onProgress: (event: TtsProgressEvent) => void,
@@ -765,6 +1073,8 @@ export async function synthesize(
   const voices = checkVoices(script, input.voices);
   const style = paceStyle(input.pace);
   const state = { options: { ...DEFAULT_REQUEST_OPTIONS } };
+  const ring = typeof keys === "string" ? KeyRing.single(keys) : keys;
+  let keySlot: number | undefined;
   const labelOf = new Map(script.speakers.map((speaker) => [speaker.id, speaker.label]));
   const speakerVoices: SpeakerVoice[] = script.speakers.map((speaker) => ({ speaker: speaker.label, voice: voices[speaker.id] }));
 
@@ -799,21 +1109,30 @@ export async function synthesize(
     if (audio) {
       cached += 1;
     } else {
-      onProgress({ phase: "request", done: index, total: jobs.length, lineId: job.lineId });
+      onProgress({ phase: "request", done: index, total: jobs.length, lineId: job.lineId, keySlot });
       audio = await generateWithRetry(
         transport,
-        key,
+        ring,
         model,
         job.build,
         state,
-        (seconds) => onProgress({ phase: "wait", done: index, total: jobs.length, waitSeconds: seconds, lineId: job.lineId }),
+        {
+          onKey: (slot) => {
+            keySlot = slot;
+          },
+          onWait: (seconds) => onProgress({ phase: "wait", done: index, total: jobs.length, waitSeconds: seconds, lineId: job.lineId, keySlot }),
+          onSwitch: (fromSlot, toSlot, reason) => {
+            if (toSlot !== null) keySlot = toSlot;
+            onProgress({ phase: "switch", done: index, total: jobs.length, lineId: job.lineId, fromSlot, keySlot: toSlot ?? undefined, reason });
+          },
+        },
         signal,
       );
       if (audio.samples.length === 0) throw new TtsError("Gemini returned empty audio / جمینی صدای خالی برگرداند", 502);
       writeCache(key0, audio);
     }
     clips.push({ lineId: job.lineId, page: job.page, audio });
-    onProgress({ phase: "request", done: index + 1, total: jobs.length, lineId: job.lineId });
+    onProgress({ phase: "request", done: index + 1, total: jobs.length, lineId: job.lineId, keySlot });
   }
 
   onProgress({ phase: "encode", done: jobs.length, total: jobs.length });
@@ -847,7 +1166,7 @@ export async function synthesize(
   }
   const mp3 = encodeMp3({ samples: pcm, sampleRate, channels: 1 });
   const durationMs = Math.round(((pcm.length + MP3_ENCODER_DELAY) * 1000) / sampleRate);
-  return { mp3, durationMs, marks, requests: jobs.length - cached, cached };
+  return { mp3, durationMs, marks, requests: jobs.length - cached, cached, keySlots: [...ring.used].sort((a, b) => a - b), keySwitches: ring.switches };
 }
 
 /** Story chunk text: lines in reading order, a blank line between pages. */
@@ -871,7 +1190,7 @@ function tempMp3(buffer: Buffer): string {
 export async function generateForProject(
   projectId: string,
   input: TtsGenerateInput,
-  key: string,
+  keys: KeyRing | string,
   transport: TtsTransport,
   onProgress: (event: TtsProgressEvent) => void,
   signal?: AbortSignal,
@@ -885,7 +1204,7 @@ export async function generateForProject(
   }
   pruneTtsCache();
   const voices = checkVoices(script, input.voices);
-  const generated = await synthesize(script, { ...input, voices }, key, model, transport, onProgress, signal);
+  const generated = await synthesize(script, { ...input, voices }, keys, model, transport, onProgress, signal);
   if (signal?.aborted) throw new Error("cancelled / لغو شد");
 
   onProgress({ phase: "save", done: 1, total: 1 });
@@ -915,6 +1234,8 @@ export async function generateForProject(
     cached: generated.cached,
     durationMs: generated.durationMs,
     bytes: generated.mp3.length,
+    keySlots: generated.keySlots.map((slot) => slot + 1),
+    keySwitches: generated.keySwitches,
   });
   flushNow();
   return {
@@ -927,13 +1248,15 @@ export async function generateForProject(
     bytes: generated.mp3.length,
     timed: generated.marks !== null,
     voices,
+    keySlots: generated.keySlots,
+    keySwitches: generated.keySwitches,
   };
 }
 
 /** Short sample for the voice list in Settings (cached, so each voice costs one request once). */
 export async function voiceSample(
   voice: TtsVoiceName,
-  key: string,
+  keys: KeyRing | string,
   model: TtsModelId,
   transport: TtsTransport,
   signal?: AbortSignal,
@@ -943,7 +1266,7 @@ export async function voiceSample(
   const key0 = cacheKey(model, build(DEFAULT_REQUEST_OPTIONS));
   let audio = readCache(key0);
   if (!audio) {
-    audio = await generateWithRetry(transport, key, model, build, { options: { ...DEFAULT_REQUEST_OPTIONS } }, () => undefined, signal);
+    audio = await generateWithRetry(transport, keys, model, build, { options: { ...DEFAULT_REQUEST_OPTIONS } }, {}, signal);
     writeCache(key0, audio);
   }
   return encodeMp3({ ...audio, samples: trimSilence(audio.samples, audio.sampleRate) });
