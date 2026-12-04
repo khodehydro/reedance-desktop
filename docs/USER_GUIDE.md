@@ -60,6 +60,25 @@
 ۴. مدل و وضوح: Nano Banana 2.1 (پیشنهادی؛ 1K حدود ۰٫۰۳۴ دلار، 2K حدود ۰٫۰۵ دلار)، Flash-Lite Image (فقط 1K) یا 3 Pro Image (گران‌تر).
 ۵. «ساخت تصویر»: جمینی تصویر ۱۶:۹ می‌سازد و استودیو آن را دقیقاً به **۵:۳** برش می‌دهد (در 2K: ‏2560×1536، JPEG). تصویر اول نمایش داده می‌شود و **کاور فعلی تا تأیید شما عوض نمی‌شود**. «ساخت یکی دیگر» نسخهٔ تازه می‌سازد و نسخه‌های قبلی هم قابل انتخاب می‌مانند. «استفاده به‌عنوان کاور» تصویر انتخاب‌شده را ثبت می‌کند (صدای مکالمه باید از قبل وجود داشته باشد).
 
+### تصویرها در پوشهٔ پکیج (از نسخهٔ 1.0.23)
+
+هر تصویری که با Gemini ساخته می‌شود مستقیم در **پوشهٔ پکیج همان مکالمه** ذخیره می‌شود؛ همان پوشه‌ای که فایل‌های `.rdpack`، `latest.json` و پوشهٔ `manifests` در آن هستند:
+
+```
+<پوشهٔ خروجی>\<زبان>\<dialogueId>\
+    v000001-….rdpack
+    latest.json
+    manifests\
+    cover.jpg                  ← کاور فعلی مکالمه
+    generated-covers\
+        cover-20261125-143205-ab12cd34.jpg
+        cover-20261125-143951-9f0e77c1.jpg
+```
+
+- همهٔ تصویرهای ساخته‌شده در `generated-covers` می‌مانند و پاک نمی‌شوند (نام فایل: تاریخ و ساعت ساخت). اگر بعداً یکی از نسخه‌های قبلی را خواستید، کافی است آن را از همین پوشه روی کادر کاور بکشید.
+- بعد از «جایگزین کاور فعلی» / «استفاده به‌عنوان کاور»، فایل `cover.jpg` در پوشهٔ پکیج به‌روز می‌شود. در هر خروجی گرفتن هم کاورِ داخل پکیج در کنار آن (`cover.jpg|png|webp`) نوشته می‌شود؛ پس نسخهٔ خوانای کاور همیشه کنار پکیج رمزنگاری‌شده است.
+- در پنجرهٔ ساخت تصویر، زیر عنوان نتیجه نام فایل ذخیره‌شده و دکمهٔ **«نمایش در پوشه»** دیده می‌شود.
+
 ## کشیدن و رهاکردن فایل‌ها و پوشهٔ آخر (از نسخهٔ 1.0.19)
 
 - **کشیدن و رهاکردن (Drag & Drop):** لازم نیست هر بار پنجرهٔ انتخاب فایل را باز کنید؛ فایل را از File Explorer روی بخش مربوط بکشید و رها کنید:
@@ -307,6 +326,6 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 
 **Ten API keys with automatic switching (1.0.21).** Settings has ten optional key slots (each with Save / Test / Remove, plus *Test all keys*). The key that worked last is used first; when its daily quota runs out the next filled slot takes over within the same run, and the used-up key is marked *quota used up* until midnight Pacific. Per-minute rate limits also switch keys instead of waiting; rejected keys are skipped until replaced; *Reset state* clears a slot's mark. Google quotas are per Cloud project, so create each key in a separate project.
 
-**Unlimited keys in two lists, and Gemini cover images (1.0.22).** Each key list now holds any number of keys (paste several at once, one per line; numbered by position; 1.0.21 keys carry over). Speech keys and image keys are separate lists with separate quota state. ReeTalk *Overview* → **Generate cover with Gemini**: *Write the scene from the dialogue* (free `gemini-3.8-flash`; only the two speakers, a venue only when established, people merely discussed never drawn; editable and remembered per dialogue), then *Generate image* sends the fixed house-style prompt (angular gouache / cel-shading, no text, landscape 5:3) to Nano Banana 2.1 (or Flash-Lite Image / 3 Pro Image). The 16:9 result is cut to an exact 5:3 JPEG and previewed; the current cover is kept until *Use as cover*. Image models have no free tier — the image key's project needs billing (~$0.034 per 1K, ~$0.050 per 2K image).
+**Unlimited keys in two lists, and Gemini cover images (1.0.22).** Each key list now holds any number of keys (paste several at once, one per line; numbered by position; 1.0.21 keys carry over). Speech keys and image keys are separate lists with separate quota state. ReeTalk *Overview* → **Generate cover with Gemini**: *Write the scene from the dialogue* (free `gemini-3.8-flash`; only the two speakers, a venue only when established, people merely discussed never drawn; editable and remembered per dialogue), then *Generate image* sends the fixed house-style prompt (angular gouache / cel-shading, no text, landscape 5:3) to Nano Banana 2.1 (or Flash-Lite Image / 3 Pro Image). The 16:9 result is cut to an exact 5:3 JPEG and previewed; the current cover is kept until *Use as cover*. Image models have no free tier — the image key's project needs billing (~$0.034 per 1K, ~$0.050 per 2K image). **Since 1.0.23** every generated image is saved in the dialogue's package folder (`<archive>/<lang>/<dialogueId>/generated-covers/cover-YYYYMMDD-HHMMSS-<id>.jpg`, kept, never pruned), and a readable `cover.jpg` sits next to the `.rdpack` files and `latest.json` — updated when a cover is applied and on every export. *Show in folder* in the dialog opens it.
 
 **Drag & drop and remembered folders (1.0.19).** Files can be dragged from Explorer straight onto their zone instead of using the file dialog: song / ReeTalk audio onto the *Audio* section of *Overview*, the cover onto the cover box, the story audio onto the *Story narration audio* box, and a `.rddraft.json` anywhere on the *Library* page. While dragging, every zone is outlined and the one under the pointer says what the drop will do; wrong file types are shown red and refused; with several files the first allowed one is used. The import is exactly the same as from the dialog (byte-for-byte copy, same checks). Every file dialog now **opens in the folder you last picked (or dropped) that kind of file from**, across restarts: audio, cover and story audio share one folder, drafts, output folders and saved reports each remember their own; a folder that no longer exists falls back to the last one that does. The **✨ Auto-sync with AI** button was redesigned and shows the model state (green *Ready*, or the one-time download size).

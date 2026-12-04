@@ -9,6 +9,8 @@ import path from "node:path";
  *   raw/<sha>.json       the exact imported draft snapshot (audit trail)
  *   revisions/<id>.json  approved content snapshots
  *   archive/             immutable .rdpack + latest.json output tree
+ *                        (ReeTalk package folders also hold cover.jpg and
+ *                        generated-covers/, 1.0.23)
  *   keys/keystore.json   AES/Ed25519 material protected with safeStorage
  *   backups/             passphrase-encrypted key backups
  *
@@ -53,6 +55,16 @@ export function defaultArchiveDir(): string {
 
 export function projectDir(projectId: string): string {
   return path.join(studioRoot(), "projects", projectId);
+}
+
+/**
+ * The package folder of one song / dialogue inside the archive:
+ * `<archive>/<targetLanguage>/<songId|dialogueId>/` — the `.rdpack` versions,
+ * `latest.json`, `manifests/` and (ReeTalk, 1.0.23) `cover.jpg` plus the
+ * Gemini images in `generated-covers/`.
+ */
+export function packageDirFor(archiveRoot: string, targetLanguage: string, contentId: string): string {
+  return assertInside(archiveRoot, path.join(archiveRoot, targetLanguage, contentId));
 }
 
 export function rawDraftPath(sha256: string): string {

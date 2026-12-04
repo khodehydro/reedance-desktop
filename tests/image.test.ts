@@ -5,6 +5,7 @@ import path from "node:path";
 import test, { after, before } from "node:test";
 import type { ReetalkDraft } from "../src/shared/types";
 import {
+  GENERATED_COVERS,
   COVER_CLOSING,
   COVER_STYLE,
   IMAGE_MODELS,
@@ -21,7 +22,11 @@ import { cropBox, cropToRatio, decodeJpeg, decodePng, encodeJpeg, encodePng, typ
 import { KeyRing, TtsError, errorFromResponse, keyListStatus, memoryKeyStateStore, type FetchLike, type TtsTransport } from "../src/main/tts";
 import {
   applyCover,
+  candidateFileName,
   dialogueBrief,
+  findCandidate,
+  legacyCandidateDir,
+  packageDir,
   generateCover,
   imageFromResponse,
   imageRequest,
@@ -30,7 +35,7 @@ import {
   savedScene,
   writeScene,
 } from "../src/main/image";
-import { importAudio, withMeasuredDuration } from "../src/main/media";
+import { importAudio, withMeasuredDuration, writePackageCover } from "../src/main/media";
 import { importDraftFile } from "../src/main/import";
 import { readMedia, saveMedia } from "../src/main/projects";
 import { closeDatabase, openDatabase } from "../src/main/db";
@@ -355,7 +360,11 @@ test("end to end: generate → candidate (5:3 JPEG) → attach as the ReeTalk co
   assert.ok(plan.scene.endsWith(NEUTRAL_VENUE));
 
   const png = encodePng(bands(688, 384)); // a small 16:9 "Gemini" image
-  const { transport, calls } = fakeTransport(() => ({ status: 200, body: imageAnswer(png) }));
+  const other = bands(688, 384);
+  for (let at = 0; at < other.data.length; at += 4) other.data[at] = 255 - other.data[at];
+  const second = encodePng(other);
+  let served = 0;
+  const { transport, calls } = fakeTransport(() => ({ status: 200, body: imageAnswer(served++ === 0 ? png : second) }));
   const phases: string[] = [];
   const candidate = await generateCover(
     projectId,
@@ -370,6 +379,16 @@ test("end to end: generate → candidate (5:3 JPEG) → attach as the ReeTalk co
   assert.equal(candidate.sourceWidth, 688);
   assert.equal(candidate.priceUsd, 0.0504);
   assert.ok(phases.includes("request") && phases.includes("crop"));
+  // The image is saved in the dialogue's package folder, next to the packs (1.0.23).
+  const draft = JSON.parse(fs.readFileSync(path.join(fixtures, "reetalk-en-t01-s01.json"), "utf8")) as ReetalkDraft;
+  const pkg = path.join(workspace, "archive", draft.targetLanguage, draft.dialogueId);
+  assert.equal(plan.packageDir, pkg);
+  assert.equal(packageDir(projectId), pkg);
+  assert.equal(path.dirname(candidate.filePath), path.join(pkg, GENERATED_COVERS));
+  assert.match(candidate.fileName, new RegExp(`^cover-\\d{8}-\\d{6}-${candidate.token.slice(0, 8)}\\.jpg$`));
+  assert.deepEqual(fs.readFileSync(candidate.filePath), Buffer.from(candidate.data));
+  assert.equal(fs.existsSync(path.join(workspace, "cover-candidates")), false, "nothing is hidden in the studio folder any more");
+  assert.equal(fs.existsSync(path.join(pkg, "cover.jpg")), false, "cover.jpg appears only once the image is applied");
   const sent = (calls[0].body?.contents as { parts: { text: string }[] }[])[0].parts[0].text;
   assert.ok(sent.startsWith(COVER_STYLE));
   assert.ok(sent.includes("Scene: The two speakers laugh together."));
@@ -387,10 +406,45 @@ test("end to end: generate → candidate (5:3 JPEG) → attach as the ReeTalk co
   assert.equal(readMedia(projectId)?.media.coverSha256, media.coverSha256);
   assert.ok(fs.existsSync(media.coverPath!));
   assert.equal(planCover(projectId).hasCover, true);
+  assert.deepEqual(fs.readFileSync(path.join(pkg, "cover.jpg")), Buffer.from(candidate.data), "readable cover.jpg in the package folder");
   assert.throws(() => applyCover(projectId, "../../etc/passwd"), /bad image id/);
+  // An edited/renamed file is never attached under the old id.
+  const renamed = path.join(pkg, GENERATED_COVERS, `cover-20000101-000000-${candidate.token.slice(0, 8)}.jpg`);
+  fs.writeFileSync(renamed, Buffer.from("not the same image"));
+  assert.equal(findCandidate(projectId, candidate.token), candidate.filePath);
+  fs.rmSync(renamed);
 
   // A user-edited full prompt is sent as is.
   const custom = await generateCover(projectId, { scene: "x", prompt: "My own prompt." }, ring("paid"), transport, { model: "gemini-3.1-flash-lite-image", size: "2K" });
   assert.equal((calls[1].body?.contents as { parts: { text: string }[] }[])[0].parts[0].text, "My own prompt.");
   assert.equal(custom.size, "1K");
+  assert.equal(fs.readdirSync(path.join(pkg, GENERATED_COVERS)).length, 2, "every generated image is kept");
+  applyCover(projectId, custom.token);
+  assert.deepEqual(fs.readFileSync(path.join(pkg, "cover.jpg")), Buffer.from(custom.data), "cover.jpg follows the applied image");
+
+  // A 1.0.22 candidate from the studio folder can still be applied.
+  const legacyBytes = Buffer.from(candidate.data);
+  fs.mkdirSync(legacyCandidateDir(), { recursive: true });
+  fs.writeFileSync(path.join(legacyCandidateDir(), `${candidate.token}.jpg`), legacyBytes);
+  fs.rmSync(candidate.filePath);
+  assert.equal(findCandidate(projectId, candidate.token), path.join(legacyCandidateDir(), `${candidate.token}.jpg`));
+  applyCover(projectId, candidate.token);
+  assert.deepEqual(fs.readFileSync(path.join(pkg, "cover.jpg")), legacyBytes);
+  fs.rmSync(legacyCandidateDir(), { recursive: true, force: true });
+});
+
+test("generated images get a sortable, readable file name", () => {
+  assert.equal(candidateFileName("ab12cd34ef56ab12cd34ef56", new Date(2026, 10, 25, 9, 5, 7)), "cover-20261125-090507-ab12cd34.jpg");
+  assert.throws(() => candidateFileName("../x"), /bad image id/);
+});
+
+test("writePackageCover keeps exactly one readable cover in the package folder", () => {
+  const dir = fs.mkdtempSync(path.join(workspace, "pkg-"));
+  writePackageCover(dir, Buffer.from("png-bytes"), "png");
+  assert.ok(fs.existsSync(path.join(dir, "cover.png")));
+  const jpg = writePackageCover(dir, Buffer.from("jpg-bytes"), "jpg");
+  assert.equal(jpg, path.join(dir, "cover.jpg"));
+  assert.equal(fs.existsSync(path.join(dir, "cover.png")), false, "the old extension is removed");
+  writePackageCover(dir, Buffer.from("jpg-bytes-2"), "jpg");
+  assert.equal(fs.readFileSync(jpg, "utf8"), "jpg-bytes-2", "overwritten when the cover changes");
 });

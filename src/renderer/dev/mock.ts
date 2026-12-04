@@ -916,6 +916,7 @@ export function createMockBridge(): StudioApi {
           sceneSaved: !!saved,
           hasCover: !!media.coverBytes,
           hasAudio: true,
+          packageDir: `C:\\Users\\operator\\AppData\\Roaming\\Reedance Studio\\studio\\archive\\${dialogue.targetLanguage}\\${dialogue.dialogueId}`,
         };
       },
       writeScene: async () => {
@@ -946,8 +947,11 @@ export function createMockBridge(): StudioApi {
         const token = `${imageCount}`.padStart(24, "0");
         candidates.set(token, true);
         const size = sizeFor(imageOptions.model, imageOptions.size);
+        const fileName = `cover-20261125-1432${String(imageCount).padStart(2, "0")}-${token.slice(0, 8)}.jpg`;
         return {
           token,
+          filePath: `C:\\Users\\operator\\AppData\\Roaming\\Reedance Studio\\studio\\archive\\${dialogue.targetLanguage}\\${dialogue.dialogueId}\\generated-covers\\${fileName}`,
+          fileName,
           width: 1280,
           height: 768,
           bytes: data.byteLength,

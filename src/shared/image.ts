@@ -139,6 +139,9 @@ export interface ImageStatus {
   size: ImageSize;
 }
 
+/** Sub-folder of the dialogue's package folder that keeps every generated image (1.0.23). */
+export const GENERATED_COVERS = "generated-covers";
+
 export interface CoverPlan {
   title: string;
   cast: CoverCastMember[];
@@ -149,6 +152,8 @@ export interface CoverPlan {
   hasCover: boolean;
   /** A cover can only be attached after the dialogue audio exists. */
   hasAudio: boolean;
+  /** The dialogue's package folder (packs, latest.json, cover.jpg, generated-covers/). */
+  packageDir: string;
 }
 
 export interface CoverSceneResult {
@@ -158,8 +163,11 @@ export interface CoverSceneResult {
 }
 
 export interface CoverCandidate {
-  /** Id of the generated image in the studio's candidate folder. */
+  /** Id of the generated image (first 24 hex of its SHA-256). */
   token: string;
+  /** The saved JPEG in the package folder: `<archive>/<lang>/<dialogueId>/generated-covers/…`. */
+  filePath: string;
+  fileName: string;
   width: number;
   height: number;
   bytes: number;

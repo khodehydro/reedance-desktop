@@ -6,9 +6,10 @@
  *    paragraph (only the two speakers, a venue only if the dialogue
  *    establishes one). The operator can edit it before anything is paid for.
  * 2. Image: the house-style prompt is sent to the image model (16:9), the
- *    result is cut to the exact 5:3 cover and kept as a candidate.
+ *    result is cut to the exact 5:3 cover and saved in the dialogue's
+ *    package folder (`generated-covers/`, 1.0.23).
  * 3. Apply: the operator looks at the candidate and attaches it as the cover
- *    (or generates another one).
+ *    (or generates another one); `cover.jpg` in the package folder follows.
  * Image and scene requests rotate over the image keys like speech does.
  */
 import fs from "node:fs";
@@ -17,6 +18,7 @@ import {
   COVER_ASPECT,
   DEFAULT_IMAGE_MODEL,
   DEFAULT_IMAGE_SIZE,
+  GENERATED_COVERS,
   REQUEST_ASPECT,
   SCENE_MAX_CHARS,
   SCENE_TEXT_MODEL,
@@ -38,9 +40,10 @@ import {
 import { isReeTalkContent, type MediaInfo, type ReetalkDraft } from "../shared/types";
 import { audit, flushNow, getSetting, setSetting } from "./db";
 import { cropToRatio } from "./imageCodec";
-import { COVER_LIMITS, COVER_MAX_BYTES, importCover } from "./media";
-import { studioRoot, writeFileAtomic } from "./paths";
+import { COVER_LIMITS, COVER_MAX_BYTES, importCover, writePackageCover } from "./media";
+import { packageDirFor, studioRoot, writeFileAtomic } from "./paths";
 import { loadProject, readMedia, readProjectContent, saveMedia } from "./projects";
+import { getSettings } from "./settings";
 import { KeyRing, TtsError, postJson, withKeyRing, type JsonObject, type RetryEvents, type TtsTransport } from "./tts";
 import { sha256Hex } from "./util";
 
@@ -104,6 +107,7 @@ export function planCover(projectId: string): CoverPlan {
     sceneSaved: saved !== null,
     hasCover: !!media?.coverPath,
     hasAudio: !!media,
+    packageDir: packageDir(projectId),
   };
 }
 
@@ -302,19 +306,68 @@ export async function requestImage(
 /* Candidates                                                           */
 /* ------------------------------------------------------------------ */
 
-export function candidateDir(): string {
+/**
+ * Generated images live in the dialogue's package folder (1.0.23), next to
+ * the `.rdpack` versions and `latest.json`:
+ *   <archive>/<lang>/<dialogueId>/generated-covers/cover-YYYYMMDD-HHMMSS-<id8>.jpg
+ *   <archive>/<lang>/<dialogueId>/cover.jpg        ← the applied cover
+ * They are kept (never pruned) so an earlier picture can be reused later via
+ * the normal cover picker.
+ */
+export { GENERATED_COVERS };
+
+export function packageDir(projectId: string, archiveRoot: string = getSettings().archiveDir): string {
+  const dialogue = dialogueOf(projectId);
+  return packageDirFor(archiveRoot, dialogue.targetLanguage, dialogue.dialogueId);
+}
+
+export function generatedCoversDir(projectId: string, archiveRoot?: string): string {
+  return path.join(packageDir(projectId, archiveRoot), GENERATED_COVERS);
+}
+
+/** Where 1.0.22 kept candidates (studio-internal, pruned after three days). */
+export function legacyCandidateDir(): string {
   return path.join(studioRoot(), "cover-candidates");
 }
 
 const TOKEN = /^[a-f0-9]{24}$/;
 
-function candidatePath(token: string): string {
+function checkToken(token: string): void {
   if (!TOKEN.test(token)) throw new Error("bad image id");
-  return path.join(candidateDir(), `${token}.jpg`);
 }
 
-export function pruneCandidates(maxAgeDays = 3): void {
-  const dir = candidateDir();
+const pad = (value: number): string => String(value).padStart(2, "0");
+
+/** `cover-20261125-143205-ab12cd34.jpg` (local time, first 8 hex of the image id). */
+export function candidateFileName(token: string, at: Date = new Date()): string {
+  checkToken(token);
+  const stamp = `${at.getFullYear()}${pad(at.getMonth() + 1)}${pad(at.getDate())}-${pad(at.getHours())}${pad(at.getMinutes())}${pad(at.getSeconds())}`;
+  return `cover-${stamp}-${token.slice(0, 8)}.jpg`;
+}
+
+/** The generated file for `token`; the content hash is checked, so a renamed or edited file is never attached by mistake. */
+export function findCandidate(projectId: string, token: string, archiveRoot?: string): string | null {
+  checkToken(token);
+  const matches = (file: string): boolean => {
+    try {
+      return sha256Hex(fs.readFileSync(file)).slice(0, 24) === token;
+    } catch {
+      return false;
+    }
+  };
+  const dir = generatedCoversDir(projectId, archiveRoot);
+  if (fs.existsSync(dir)) {
+    for (const name of fs.readdirSync(dir)) {
+      if (name.endsWith(`-${token.slice(0, 8)}.jpg`) && matches(path.join(dir, name))) return path.join(dir, name);
+    }
+  }
+  const legacy = path.join(legacyCandidateDir(), `${token}.jpg`);
+  return fs.existsSync(legacy) && matches(legacy) ? legacy : null;
+}
+
+/** 1.0.22 leftovers in the studio folder (the new package-folder images are kept). */
+export function pruneLegacyCandidates(maxAgeDays = 3): void {
+  const dir = legacyCandidateDir();
   if (!fs.existsSync(dir)) return;
   const cutoff = Date.now() - maxAgeDays * 86_400_000;
   for (const name of fs.readdirSync(dir)) {
@@ -324,6 +377,11 @@ export function pruneCandidates(maxAgeDays = 3): void {
     } catch {
       /* ignore */
     }
+  }
+  try {
+    if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
+  } catch {
+    /* ignore */
   }
 }
 
@@ -338,7 +396,7 @@ export async function generateCover(
   input: GenerateCoverInput,
   ring: KeyRing,
   transport: TtsTransport,
-  options: { model: ImageModelId; size: ImageSize },
+  options: { model: ImageModelId; size: ImageSize; archiveRoot?: string },
   onProgress: (event: ImageProgressEvent) => void = () => undefined,
   signal?: AbortSignal,
 ): Promise<CoverCandidate> {
@@ -372,14 +430,17 @@ export async function generateCover(
   const limits = COVER_LIMITS.reetalk;
   if (cut.width > limits.maxSide || cut.height > limits.maxSide) throw new Error(`generated cover is ${cut.width}×${cut.height}, larger than the app accepts`);
   const token = sha256Hex(cut.buffer).slice(0, 24);
-  fs.mkdirSync(candidateDir(), { recursive: true });
-  writeFileAtomic(candidatePath(token), cut.buffer);
-  pruneCandidates();
-  audit(projectId, "cover-generate", "operator", { model: options.model, size, keySlot: image.keySlot, width: cut.width, height: cut.height });
+  const existing = findCandidate(projectId, token, options.archiveRoot);
+  const filePath = existing ?? path.join(generatedCoversDir(projectId, options.archiveRoot), candidateFileName(token));
+  if (!existing) writeFileAtomic(filePath, cut.buffer, 0o644);
+  pruneLegacyCandidates();
+  audit(projectId, "cover-generate", "operator", { model: options.model, size, keySlot: image.keySlot, width: cut.width, height: cut.height, file: path.basename(filePath) });
   flushNow();
   const data = cut.buffer.buffer.slice(cut.buffer.byteOffset, cut.buffer.byteOffset + cut.buffer.byteLength) as ArrayBuffer;
   return {
     token,
+    filePath,
+    fileName: path.basename(filePath),
     width: cut.width,
     height: cut.height,
     bytes: cut.buffer.length,
@@ -394,16 +455,25 @@ export async function generateCover(
   };
 }
 
-/** Attach a generated candidate as the dialogue cover (replaces the old cover). */
-export function applyCover(projectId: string, token: string): MediaInfo {
+/**
+ * Attach a generated image as the dialogue cover (replaces the old cover) and
+ * put a readable `cover.jpg` into the package folder next to the packs.
+ */
+export function applyCover(projectId: string, token: string, archiveRoot?: string): MediaInfo {
   dialogueOf(projectId);
-  const file = candidatePath(token);
-  if (!fs.existsSync(file)) throw new Error("this image is no longer available — generate it again / این تصویر دیگر موجود نیست؛ دوباره بسازید");
+  const file = findCandidate(projectId, token, archiveRoot);
+  if (!file) throw new Error("this image is no longer available — generate it again / این تصویر دیگر موجود نیست؛ دوباره بسازید");
   const media = readMedia(projectId)?.media;
   if (!media) throw new Error("make or select the dialogue audio before the cover / اول صدای گفت‌وگو را بسازید یا انتخاب کنید");
   const updated = importCover(projectId, file, media, COVER_LIMITS.reetalk);
   saveMedia(projectId, updated, false);
-  audit(projectId, "cover-apply-generated", "operator", { token });
+  let packageCover: string | null = null;
+  try {
+    packageCover = writePackageCover(packageDir(projectId, archiveRoot), fs.readFileSync(updated.coverPath!), updated.coverExtension ?? "jpg");
+  } catch (error) {
+    audit(projectId, "package-cover-failed", "system", { message: (error as Error).message });
+  }
+  audit(projectId, "cover-apply-generated", "operator", { token, file: path.basename(file), packageCover });
   flushNow();
   return updated;
 }

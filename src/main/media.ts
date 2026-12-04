@@ -484,6 +484,26 @@ export function importCover(
   };
 }
 
+/**
+ * Readable copy of the cover in the package folder (`cover.jpg|png|webp`,
+ * 1.0.23), next to the `.rdpack` versions and `latest.json`. The pack itself
+ * is encrypted, so this is the file the operator can open, upload or reuse.
+ * Overwritten whenever the cover changes; other extensions are removed so the
+ * folder never shows two different covers.
+ */
+export function writePackageCover(dir: string, buffer: Buffer, extension: "jpg" | "png" | "webp"): string {
+  fs.mkdirSync(dir, { recursive: true });
+  const target = assertInside(dir, path.join(dir, `cover.${extension}`));
+  const same = fs.existsSync(target) && hashFile(fs.readFileSync(target)) === hashFile(buffer);
+  if (!same) writeFileAtomic(target, buffer, 0o644);
+  for (const other of ["jpg", "png", "webp"] as const) {
+    if (other === extension) continue;
+    const stale = path.join(dir, `cover.${other}`);
+    if (fs.existsSync(stale)) fs.rmSync(stale, { force: true });
+  }
+  return target;
+}
+
 /** Duration measured by Chromium's decoder when the container has no header. */
 export function withMeasuredDuration(media: MediaInfo, durationMs: number): MediaInfo {
   if (!Number.isFinite(durationMs) || durationMs <= 0 || durationMs > 86_400_000) {

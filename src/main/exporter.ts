@@ -13,7 +13,7 @@ import {
 } from "../shared/types";
 import { audit, flushNow, get, run, scalar, transaction } from "./db";
 import { ensureStudioKeys, getAesKey, getSigningPrivateKey, getSigningPublicKey, PACK_KEY_ID, SIGNING_KEY_ID } from "./keys";
-import { assertInside, writeFileAtomic } from "./paths";
+import { assertInside, packageDirFor, writeFileAtomic } from "./paths";
 import {
   buildLessonForExport,
   buildReeTalkForExport,
@@ -25,6 +25,7 @@ import {
   readPayload,
   readProjectContent,
 } from "./projects";
+import { writePackageCover } from "./media";
 import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
 import { decryptPack, encryptPack, packFileName, parsePackHeader } from "./crypto/pack";
@@ -94,10 +95,10 @@ export function runQuickExport(projectId: string, input: QuickExportInput, conte
 }
 
 export function songArchiveDir(context: ExportContext, targetLanguage: string, songId: string): string {
-  const dir = path.join(context.archiveRoot, targetLanguage, songId);
+  const dir = packageDirFor(context.archiveRoot, targetLanguage, songId);
   ensureDir(dir);
   ensureDir(path.join(dir, "manifests"));
-  return assertInside(context.archiveRoot, dir);
+  return dir;
 }
 
 /**
@@ -440,6 +441,13 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   const manifestCopy = path.join(songDir, "manifests", fileName.replace(/\.rdpack$/, ".json"));
   if (!fs.existsSync(manifestCopy)) writeFileAtomic(manifestCopy, manifestJson, 0o444);
   writeFileAtomic(path.join(songDir, "latest.json"), manifestJson, 0o444);
+  // Readable cover next to the pack (1.0.23). Best effort: the pack and the
+  // manifest are the contract, a locked cover.jpg must not fail the export.
+  try {
+    writePackageCover(songDir, coverBytes, media.coverExtension);
+  } catch (error) {
+    audit(projectId, "package-cover-failed", "system", { message: (error as Error).message });
+  }
 
   const verification = verifyArtifacts({
     packPath,

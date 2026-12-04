@@ -368,6 +368,10 @@ test("an exportable ReeTalk pack holds exactly dialogue.json + audio + cover", (
     zip.files["cover.png"].equals(fs.readFileSync(path.join(workspace, "cover.png"))),
     "the cover ships byte-for-byte: no resize, no recompression",
   );
+  assert.ok(
+    fs.readFileSync(path.join(path.dirname(outcome.packPath), "cover.png")).equals(zip.files["cover.png"]),
+    "a readable copy of the cover sits in the package folder next to the pack (1.0.23)",
+  );
 
   const dialogue = JSON.parse(zip.files["dialogue.json"].toString("utf8")) as ReetalkDialogue;
   assert.deepEqual(

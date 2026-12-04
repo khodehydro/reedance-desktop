@@ -114,6 +114,14 @@ tier**: an image key's project needs billing (≈ $0.034 per 1K image, $0.050
 per 2K); a key answering "limit: 0" is reported as *billing off* and the next
 key is tried.
 
+**Generated images live in the package folder (1.0.23)** — every Gemini cover
+is saved straight into the dialogue's package folder next to the packs:
+`<archive>/<lang>/<dialogueId>/generated-covers/cover-YYYYMMDD-HHMMSS-<id>.jpg`
+(all kept), and a readable `cover.jpg|png|webp` is written next to the
+`.rdpack` files, `latest.json` and `manifests/` whenever a cover is applied and
+on every ReeTalk export. The dialog shows the saved file with *Show in folder*.
+1.0.22 candidates in the studio folder can still be applied.
+
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses
 the repository `logo.png` as window icon, sidebar mark, splash logo and

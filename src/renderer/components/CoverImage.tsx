@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   IMAGE_MODELS,
+  GENERATED_COVERS,
   SCENE_TEXT_MODEL,
   buildCoverPrompt,
   imagePrice,
@@ -283,7 +284,7 @@ export function CoverGenerateDialog({
     try {
       await api.image.apply(projectId, selected.token);
       await onApplied();
-      toast.push(t("تصویر به‌عنوان کاور ثبت شد.", "The image is now the cover."), "ok");
+      toast.push(t("تصویر به‌عنوان کاور ثبت شد و cover.jpg در پوشهٔ پکیج به‌روز شد.", "The image is now the cover; cover.jpg in the package folder is updated."), "ok");
       onClose();
     } catch (reason) {
       setError(errorText(reason));
@@ -429,6 +430,17 @@ export function CoverGenerateDialog({
 
             {selected ? (
               <div className="cover-gen-result" ref={resultRef}>
+                <div className="row gap-sm wrap cover-gen-saved">
+                  <span className="tiny">
+                    {t("ذخیره شد در پوشهٔ پکیج:", "Saved in the package folder:")}{" "}
+                    <bdi dir="ltr" className="mono">
+                      {GENERATED_COVERS}/{selected.fileName}
+                    </bdi>
+                  </span>
+                  <Button size="sm" variant="ghost" onClick={() => void api.app.showItemInFolder(selected.filePath).catch(() => undefined)}>
+                    {t("نمایش در پوشه", "Show in folder")}
+                  </Button>
+                </div>
                 <img src={selected.url} alt="generated cover" className="cover-gen-image" />
                 <div className="row gap-sm wrap tiny muted">
                   <bdi dir="ltr">
@@ -446,7 +458,10 @@ export function CoverGenerateDialog({
                 </div>
                 {!plan.hasAudio ? (
                   <Callout tone="warn">
-                    {t("کاور بعد از ساخت یا انتخاب صدای گفت‌وگو ثبت می‌شود. تصویر تا سه روز نگه داشته می‌شود.", "The cover can be attached once the dialogue audio exists. The image is kept for three days.")}
+                    {t(
+                      "کاور بعد از ساخت یا انتخاب صدای گفت‌وگو ثبت می‌شود. تصویر در پوشهٔ پکیج می‌ماند و بعداً هم می‌توانید آن را به‌عنوان کاور انتخاب کنید.",
+                      "The cover can be attached once the dialogue audio exists. The image stays in the package folder, so you can pick it as the cover later.",
+                    )}
                   </Callout>
                 ) : null}
               </div>
