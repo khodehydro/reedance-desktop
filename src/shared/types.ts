@@ -6,7 +6,12 @@
  * The content shapes mirror `contracts/v1/*.schema.json` (Reedance v1).
  */
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
+import type { CoverCandidate, CoverPlan, CoverSceneResult, ImageModelId, ImageProgressEvent, ImageSize, ImageStatus } from "./image";
 import type {
+  ApiKeyKind,
+  KeyAddResult,
+  KeyListStatus,
+  KeyTestResult,
   Mp3ConvertResult,
   TtsGenerateInput,
   TtsGenerateResult,
@@ -1081,16 +1086,7 @@ export interface StudioApi {
   /** Gemini speech generation with the operator's own API key (1.0.20). */
   tts: {
     status(): Promise<TtsStatus>;
-    /** Store (encrypted) a Google AI Studio key in slot 0–9. Keys never come back to the renderer. */
-    setKey(slot: number, key: string): Promise<TtsStatus>;
-    clearKey(slot: number): Promise<TtsStatus>;
-    /** Forget the "quota used up" / "invalid" mark of a slot (e.g. after enabling billing). */
-    resetKey(slot: number): Promise<TtsStatus>;
     setModel(model: TtsModelId): Promise<TtsStatus>;
-    /** Checks one stored key and the model without spending speech quota. */
-    test(slot: number): Promise<TtsTestResult>;
-    /** Checks every stored key. */
-    testAll(): Promise<TtsTestResult[]>;
     plan(projectId: string, target: TtsTarget): Promise<TtsPlan>;
     generate(projectId: string, input: TtsGenerateInput): Promise<TtsGenerateResult>;
     cancel(): Promise<void>;
@@ -1099,6 +1095,32 @@ export interface StudioApi {
     /** Re-encode the project's WAV audio / story audio as MP3 128 kbps. */
     convertWav(projectId: string, kind: "audio" | "story-audio"): Promise<Mp3ConvertResult>;
     onProgress(callback: (event: TtsProgressEvent) => void): () => void;
+  };
+  /** Google AI Studio keys, any number per kind: speech (TTS) and cover images (1.0.22). */
+  keys: {
+    status(kind: ApiKeyKind): Promise<KeyListStatus>;
+    /** Store (encrypted) one or more keys pasted together. Keys never come back to the renderer. */
+    add(kind: ApiKeyKind, keys: string): Promise<KeyAddResult>;
+    remove(kind: ApiKeyKind, slot: number): Promise<KeyListStatus>;
+    /** Forget the "quota used up" / "invalid" mark of a key (e.g. after enabling billing). */
+    reset(kind: ApiKeyKind, slot: number): Promise<KeyListStatus>;
+    /** Checks one stored key and the selected model without spending quota. */
+    test(kind: ApiKeyKind, slot: number): Promise<KeyTestResult>;
+    testAll(kind: ApiKeyKind): Promise<KeyTestResult[]>;
+  };
+  /** ReeTalk cover illustrations with Gemini image models (1.0.22). */
+  image: {
+    status(): Promise<ImageStatus>;
+    setOptions(options: { model?: ImageModelId; size?: ImageSize }): Promise<ImageStatus>;
+    plan(projectId: string): Promise<CoverPlan>;
+    /** The free text model reads the dialogue and writes the scene (not saved until generate/save). */
+    writeScene(projectId: string): Promise<CoverSceneResult>;
+    saveScene(projectId: string, scene: string): Promise<void>;
+    /** Paid request: one image, cut to 5:3. Not attached until `apply`. */
+    generate(projectId: string, input: { scene: string; prompt?: string }): Promise<CoverCandidate>;
+    apply(projectId: string, token: string): Promise<MediaOutcome>;
+    cancel(): Promise<void>;
+    onProgress(callback: (event: ImageProgressEvent) => void): () => void;
   };
   review: {
     approve(projectId: string, input: { approver: string; note: string }): Promise<ProjectDetail>;

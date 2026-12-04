@@ -22,7 +22,6 @@ import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId,
 import type { AutoSyncProgressEvent } from "@shared/types";
 import {
   DEFAULT_TTS_MODEL,
-  TTS_MAX_KEYS,
   autoVoices,
   estimateSeconds,
   narratorVoice,
@@ -30,8 +29,20 @@ import {
   ttsText,
   type TtsModelId,
   type TtsProgressEvent,
+  type ApiKeyKind,
+  type KeyListStatus,
   type TtsStatus,
 } from "@shared/tts";
+import {
+  DEFAULT_IMAGE_MODEL,
+  DEFAULT_IMAGE_SIZE,
+  fallbackScene,
+  imagePrice,
+  sizeFor,
+  type ImageModelId,
+  type ImageProgressEvent,
+  type ImageSize,
+} from "@shared/image";
 import reetalkDemo from "../../../tests/fixtures/reetalk-en-t01-s01.json";
 
 /**
@@ -519,6 +530,66 @@ function demoCoverUrl(): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+/** Placeholder 5:3 "illustration" drawn in the browser preview (nothing is sent to Google). */
+async function mockCoverJpeg(seed: number): Promise<ArrayBuffer> {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1280;
+  canvas.height = 768;
+  const g = canvas.getContext("2d") as CanvasRenderingContext2D | null;
+  if (!g || typeof g.createLinearGradient !== "function") return new ArrayBuffer(0);
+  const hue = (seed * 67) % 360;
+  const bg = g.createLinearGradient(0, 0, 1280, 768);
+  bg.addColorStop(0, `hsl(${hue} 55% 32%)`);
+  bg.addColorStop(1, `hsl(${(hue + 60) % 360} 50% 22%)`);
+  g.fillStyle = bg;
+  g.fillRect(0, 0, 1280, 768);
+  g.fillStyle = `hsl(${(hue + 180) % 360} 60% 60% / 0.25)`;
+  g.beginPath();
+  g.moveTo(0, 768);
+  g.lineTo(520, 260);
+  g.lineTo(1280, 640);
+  g.lineTo(1280, 768);
+  g.fill();
+  const person = (x: number, color: string): void => {
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(x - 150, 768);
+    g.lineTo(x - 90, 470);
+    g.lineTo(x + 90, 470);
+    g.lineTo(x + 150, 768);
+    g.fill();
+    g.beginPath();
+    g.moveTo(x, 210);
+    g.lineTo(x + 95, 300);
+    g.lineTo(x + 70, 430);
+    g.lineTo(x - 70, 430);
+    g.lineTo(x - 95, 300);
+    g.closePath();
+    g.fillStyle = "#f2c9a0";
+    g.fill();
+    g.lineWidth = 7;
+    g.strokeStyle = "#1c1c28";
+    g.stroke();
+    g.fillStyle = "#e8828a";
+    g.fillRect(x - 60, 350, 26, 14);
+    g.fillRect(x + 34, 350, 26, 14);
+  };
+  person(420, "#ffcf5a");
+  person(860, "#7fb3ff");
+  // Test environments without a real canvas never call back: give up after a moment.
+  const blob = await Promise.race([
+    new Promise<Blob | null>((resolve) => {
+      try {
+        canvas.toBlob(resolve, "image/jpeg", 0.9);
+      } catch {
+        resolve(null);
+      }
+    }),
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), 800)),
+  ]);
+  return blob ? blob.arrayBuffer() : new ArrayBuffer(0);
+}
+
 export function createMockBridge(): StudioApi {
   const demoReetalk = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("demo") === "reetalk";
   const dialogue = reetalkDemo as unknown as ReetalkDraft;
@@ -753,7 +824,154 @@ export function createMockBridge(): StudioApi {
           };
   };
 
+  // Browser preview: keys are kept only in memory, nothing is sent to Google.
+  const keyStore: Record<ApiKeyKind, { keys: Map<number, string>; next: number; active: number | null }> = {
+    tts: { keys: new Map(), next: 0, active: null },
+    image: { keys: new Map(), next: 0, active: null },
+  };
+  const keyListStatus = (kind: ApiKeyKind): KeyListStatus => {
+    const store = keyStore[kind];
+    const slots = [...store.keys.keys()].sort((a, b) => a - b);
+    return {
+      kind,
+      configured: slots.length > 0,
+      keys: slots.map((slot) => ({
+        slot,
+        configured: true,
+        last4: store.keys.get(slot)?.slice(-4) ?? null,
+        encrypted: false,
+        exhaustedUntil: null,
+        invalid: null,
+        lastOkAt: null,
+      })),
+      activeSlot: store.active !== null && store.keys.has(store.active) ? store.active : (slots[0] ?? null),
+    };
+  };
+  const testKey = async (kind: ApiKeyKind, slot: number) => {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    if (!keyStore[kind].keys.has(slot)) throw new Error("this key is not stored any more / این کلید دیگر ذخیره نیست");
+    return {
+      slot,
+      ok: true,
+      status: 200,
+      model: kind === "image" ? imageOptions.model : ttsModelValue.current,
+      modelAvailable: true,
+      models: kind === "image" ? ["gemini-3-pro-image", "gemini-nano-banana-2.1"] : ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"],
+      latencyMs: 300,
+      message: "Connected (browser preview) / اتصال برقرار است (پیش‌نمایش مرورگر)",
+    };
+  };
+  const ttsModelValue: { current: TtsModelId } = { current: DEFAULT_TTS_MODEL };
+  const imageOptions: { model: ImageModelId; size: ImageSize } = { model: DEFAULT_IMAGE_MODEL, size: DEFAULT_IMAGE_SIZE };
+  const scenes = new Map<string, string>();
+  const candidates = new Map<string, true>();
+  const imageListeners = new Set<(event: ImageProgressEvent) => void>();
+  let imageCount = 0;
+  const imageStatus = () => ({ keys: keyStore.image.keys.size, ttsKeys: keyStore.tts.keys.size, model: imageOptions.model, size: imageOptions.size });
+
   return {
+    keys: {
+      status: async (kind) => keyListStatus(kind),
+      add: async (kind, text) => {
+        const store = keyStore[kind];
+        const parts = text.split(/[\s,;]+/).filter(Boolean);
+        let added = 0;
+        let duplicates = 0;
+        let invalid = 0;
+        for (const part of parts) {
+          if (part.length < 20 || !/^[A-Za-z0-9_\-.]+$/.test(part)) invalid += 1;
+          else if ([...store.keys.values()].includes(part)) duplicates += 1;
+          else {
+            store.keys.set(store.next, part);
+            store.next += 1;
+            added += 1;
+          }
+        }
+        if (added === 0 && invalid > 0 && duplicates === 0) throw new Error("this does not look like a Google AI Studio API key / این شبیه کلید API گوگل نیست");
+        if (added === 0 && duplicates > 0 && invalid === 0) throw new Error("this key is already in the list / این کلید قبلاً در فهرست هست");
+        return { status: keyListStatus(kind), added, duplicates, invalid };
+      },
+      remove: async (kind, slot) => {
+        keyStore[kind].keys.delete(slot);
+        return keyListStatus(kind);
+      },
+      reset: async (kind) => keyListStatus(kind),
+      test: (kind, slot) => testKey(kind, slot),
+      testAll: async (kind) => Promise.all([...keyStore[kind].keys.keys()].sort((a, b) => a - b).map((slot) => testKey(kind, slot))),
+    },
+    image: {
+      status: async () => imageStatus(),
+      setOptions: async (options) => {
+        if (options.model) imageOptions.model = options.model;
+        if (options.size) imageOptions.size = options.size;
+        return imageStatus();
+      },
+      plan: async (projectId) => {
+        const cast = dialogue.speakers.map((speaker) => ({ name: speaker.name, gender: speaker.gender }));
+        const saved = scenes.get(projectId);
+        return {
+          title: dialogue.title.en,
+          cast,
+          scene: saved ?? fallbackScene(cast, dialogue.title.en),
+          sceneSaved: !!saved,
+          hasCover: !!media.coverBytes,
+          hasAudio: true,
+        };
+      },
+      writeScene: async () => {
+        if (keyStore.image.keys.size + keyStore.tts.keys.size === 0) throw new Error("add an API key in Settings first / اول در تنظیمات کلید API وارد کنید");
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        const [a, b] = dialogue.speakers;
+        return {
+          scene: `${a.name} greets ${b.name} with a warm, open smile and a small wave, while ${b.name} leans in, curious and a little shy, answering with a friendly nod. ` +
+            "The current venue and contact channel are not established. Use a neutral abstract background, with no identifiable cafe, school, home, park, or institutional room. The two figures represent the speaking roles without asserting a physical meeting.",
+          model: "gemini-3.8-flash",
+          keySlot: keyListStatus(keyStore.image.keys.size > 0 ? "image" : "tts").activeSlot,
+        };
+      },
+      saveScene: async (projectId, scene) => {
+        scenes.set(projectId, scene);
+      },
+      generate: async (projectId, input) => {
+        if (keyStore.image.keys.size === 0) {
+          throw new Error("add a Google AI Studio API key for images in Settings first (image models need billing) / اول در تنظیمات یک کلید API برای ساخت تصویر وارد کنید (مدل‌های تصویر به پرداخت نیاز دارند)");
+        }
+        scenes.set(projectId, input.scene);
+        const slot = keyListStatus("image").activeSlot ?? 0;
+        imageListeners.forEach((listener) => listener({ phase: "request", keySlot: slot }));
+        await new Promise((resolve) => setTimeout(resolve, 1400));
+        imageListeners.forEach((listener) => listener({ phase: "crop", keySlot: slot }));
+        imageCount += 1;
+        const data = await mockCoverJpeg(imageCount);
+        const token = `${imageCount}`.padStart(24, "0");
+        candidates.set(token, true);
+        const size = sizeFor(imageOptions.model, imageOptions.size);
+        return {
+          token,
+          width: 1280,
+          height: 768,
+          bytes: data.byteLength,
+          data,
+          model: imageOptions.model,
+          size,
+          priceUsd: imagePrice(imageOptions.model, size),
+          keySlot: slot,
+          keySwitches: 0,
+          sourceWidth: 1376,
+          sourceHeight: 768,
+        };
+      },
+      apply: async (_projectId, token) => {
+        if (!candidates.has(token)) throw new Error("this image is no longer available — generate it again / این تصویر دیگر موجود نیست؛ دوباره بسازید");
+        media = { ...media, coverBytes: 180_000, coverMimeType: "image/jpeg", coverExtension: "jpg" };
+        return { media, warnings: [], durationSource: "container" as const };
+      },
+      cancel: async () => undefined,
+      onProgress: (callback) => {
+        imageListeners.add(callback);
+        return () => imageListeners.delete(callback);
+      },
+    },
     app: {
       info: async () => ({
         version: "1.0.0 (browser preview)",
@@ -880,62 +1098,20 @@ export function createMockBridge(): StudioApi {
       },
     },
     tts: (() => {
-      // Browser preview: nothing is sent to Google. Keys are kept only in
-      // memory, tests answer locally, generation is simulated.
-      const keys = new Map<number, string>();
-      let activeSlot: number | null = null;
-      let model: TtsModelId = DEFAULT_TTS_MODEL;
+      // Browser preview: nothing is sent to Google; generation is simulated.
+      const keys = keyStore.tts.keys;
       const listeners = new Set<(event: TtsProgressEvent) => void>();
-      const status = (): TtsStatus => ({
-        configured: keys.size > 0,
-        keys: Array.from({ length: TTS_MAX_KEYS }, (_, slot) => ({
-          slot,
-          configured: keys.has(slot),
-          last4: keys.get(slot)?.slice(-4) ?? null,
-          encrypted: false,
-          exhaustedUntil: null,
-          invalid: null,
-          lastOkAt: null,
-        })),
-        activeSlot: activeSlot !== null && keys.has(activeSlot) ? activeSlot : ([...keys.keys()].sort((a, b) => a - b)[0] ?? null),
-        model,
-      });
+      const status = (): TtsStatus => ({ ...keyListStatus("tts"), model: ttsModelValue.current });
       const scriptLines = (target: "dialogue" | "story") =>
         target === "dialogue"
           ? dialogue.turns.map((turn) => ({ id: turn.id, text: turn.text }))
           : storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
-      const testSlot = async (slot: number) => {
-        await new Promise((resolve) => setTimeout(resolve, 300));
-        if (!keys.has(slot)) throw new Error(`key ${slot + 1} is empty / خانهٔ کلید ${slot + 1} خالی است`);
-        return {
-          slot,
-          ok: true,
-          status: 200,
-          model,
-          modelAvailable: true,
-          ttsModels: ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"],
-          latencyMs: 300,
-          message: "Connected (browser preview) / اتصال برقرار است (پیش‌نمایش مرورگر)",
-        };
-      };
       return {
         status: async () => status(),
-        setKey: async (slot: number, value: string) => {
-          if (value.trim().length < 20) throw new Error("this does not look like a Google AI Studio API key / این شبیه کلید API گوگل نیست");
-          keys.set(slot, value.trim());
-          return status();
-        },
-        clearKey: async (slot: number) => {
-          keys.delete(slot);
-          return status();
-        },
-        resetKey: async () => status(),
         setModel: async (value: TtsModelId) => {
-          model = value;
+          ttsModelValue.current = value;
           return status();
         },
-        test: (slot: number) => testSlot(slot),
-        testAll: async () => Promise.all([...keys.keys()].sort((a, b) => a - b).map((slot) => testSlot(slot))),
         plan: async (_projectId: string, target: "dialogue" | "story") => {
           const lines = scriptLines(target);
           const characters = lines.reduce((sum, line) => sum + ttsText(line.text).length, 0);
@@ -980,13 +1156,13 @@ export function createMockBridge(): StudioApi {
             }
             listeners.forEach((listener) => listener({ phase: "request", done, total, keySlot: slot }));
           }
-          activeSlot = slot;
+          keyStore.tts.active = slot;
           listeners.forEach((listener) => listener({ phase: "encode", done: total, total }));
           await new Promise((resolve) => setTimeout(resolve, 300));
           return {
             target: input.target,
             mode: input.mode,
-            model,
+            model: ttsModelValue.current,
             requests: total,
             cached: 0,
             durationMs: 24000,

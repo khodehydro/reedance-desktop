@@ -91,12 +91,7 @@ const api: StudioApi = {
   },
   tts: {
     status: () => ipcRenderer.invoke(CH.ttsStatus),
-    setKey: (slot, key) => ipcRenderer.invoke(CH.ttsSetKey, slot, key),
-    clearKey: (slot) => ipcRenderer.invoke(CH.ttsClearKey, slot),
-    resetKey: (slot) => ipcRenderer.invoke(CH.ttsResetKey, slot),
     setModel: (model) => ipcRenderer.invoke(CH.ttsSetModel, model),
-    test: (slot) => ipcRenderer.invoke(CH.ttsTest, slot),
-    testAll: () => ipcRenderer.invoke(CH.ttsTestAll),
     plan: (projectId, target) => ipcRenderer.invoke(CH.ttsPlan, projectId, target),
     generate: (projectId, input) => ipcRenderer.invoke(CH.ttsGenerate, projectId, input),
     cancel: () => ipcRenderer.invoke(CH.ttsCancel),
@@ -106,6 +101,29 @@ const api: StudioApi = {
       const listener = (_event: unknown, payload: unknown): void => callback(payload as Parameters<typeof callback>[0]);
       ipcRenderer.on(CH.ttsProgress, listener);
       return () => ipcRenderer.removeListener(CH.ttsProgress, listener);
+    },
+  },
+  keys: {
+    status: (kind) => ipcRenderer.invoke(CH.keysStatus, kind),
+    add: (kind, keys) => ipcRenderer.invoke(CH.keysAdd, kind, keys),
+    remove: (kind, slot) => ipcRenderer.invoke(CH.keysRemove, kind, slot),
+    reset: (kind, slot) => ipcRenderer.invoke(CH.keysReset, kind, slot),
+    test: (kind, slot) => ipcRenderer.invoke(CH.keysTest, kind, slot),
+    testAll: (kind) => ipcRenderer.invoke(CH.keysTestAll, kind),
+  },
+  image: {
+    status: () => ipcRenderer.invoke(CH.imageStatus),
+    setOptions: (options) => ipcRenderer.invoke(CH.imageSetOptions, options),
+    plan: (projectId) => ipcRenderer.invoke(CH.imagePlan, projectId),
+    writeScene: (projectId) => ipcRenderer.invoke(CH.imageWriteScene, projectId),
+    saveScene: (projectId, scene) => ipcRenderer.invoke(CH.imageSaveScene, projectId, scene),
+    generate: (projectId, input) => ipcRenderer.invoke(CH.imageGenerate, projectId, input),
+    apply: (projectId, token) => ipcRenderer.invoke(CH.imageApply, projectId, token),
+    cancel: () => ipcRenderer.invoke(CH.imageCancel),
+    onProgress: (callback) => {
+      const listener = (_event: unknown, payload: unknown): void => callback(payload as Parameters<typeof callback>[0]);
+      ipcRenderer.on(CH.imageProgress, listener);
+      return () => ipcRenderer.removeListener(CH.imageProgress, listener);
     },
   },
   review: {

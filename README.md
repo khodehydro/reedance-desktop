@@ -97,6 +97,23 @@ quotas reset. A per-minute rate limit also moves to the next key at once
 instead of waiting; rejected keys are skipped until replaced. Note that Google
 quotas are per Cloud project, so keys must come from different projects.
 
+**Unlimited keys, two kinds, and Gemini cover images (1.0.22)** — the fixed ten
+slots are gone: each list holds **any number of keys** (paste one or many, one
+per line; numbered by position; existing 1.0.21 keys carry over). There are two
+separate lists with separate quota state: **speech keys** (TTS, free tier) and
+**image keys** for ReeTalk covers. The ReeTalk *Overview* gets **Generate cover
+with Gemini**: the free text model `gemini-3.8-flash` reads the dialogue and
+writes the *Scene* (only the two speakers, a venue only when the dialogue
+establishes one, people merely discussed never drawn; editable), the fixed
+house-style prompt (angular gouache / cel-shading, bold ink, no text, 5:3, no
+speech bubbles) is sent to `gemini-nano-banana-2.1` (or Flash-Lite Image /
+3 Pro Image, 1K or 2K), the 16:9 result is cut to an exact **5:3 JPEG**
+(2560×1536 at 2K) and shown first — *Use as cover* attaches it, *Generate
+another* keeps earlier candidates selectable. Gemini image models **have no free
+tier**: an image key's project needs billing (≈ $0.034 per 1K image, $0.050
+per 2K); a key answering "limit: 0" is reported as *billing off* and the next
+key is tried.
+
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses
 the repository `logo.png` as window icon, sidebar mark, splash logo and

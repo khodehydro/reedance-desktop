@@ -5,6 +5,7 @@ import { useLang } from "../i18n";
 import { formatDate } from "../format";
 import { Button, Callout, Field, KeyValue, Mono, Section, TextInput, useToast } from "./ui";
 import { TtsSettingsSection } from "./Tts";
+import { ImageSettingsSection } from "./CoverImage";
 
 /**
  * Settings stays small on purpose: language, appearance, where exports go and
@@ -112,6 +113,7 @@ export function SettingsPage({
       </Section>
 
       <TtsSettingsSection />
+      <ImageSettingsSection />
 
       <Section
         title={t("خروجی", "Output")}

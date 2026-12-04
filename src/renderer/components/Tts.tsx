@@ -1,13 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  TTS_MAX_KEYS,
   TTS_MODELS,
   TTS_MP3_KBPS,
   TTS_VOICES,
   estimateSeconds,
   voicesOf,
   type TtsGenerateResult,
-  type TtsKeySlot,
   type TtsMode,
   type TtsModelId,
   type TtsPace,
@@ -15,19 +13,18 @@ import {
   type TtsProgressEvent,
   type TtsStatus,
   type TtsTarget,
-  type TtsTestResult,
   type TtsVoiceName,
 } from "@shared/tts";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes } from "../format";
+import { AddKeysForm, KeyList, errorText } from "./ApiKeys";
 import { Badge, Button, Callout, Field, Modal, Progress, Section, Spinner, TextInput, useToast } from "./ui";
 
 /* Gemini speech generation UI (Studio 1.0.20). */
 
-const errorText = (error: unknown): string => (error instanceof Error ? error.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, "") : String(error));
-
 function useTtsStatus(): [TtsStatus | null, (status: TtsStatus) => void] {
+  // TtsStatus = the speech key list + the selected model.
   const [status, setStatus] = useState<TtsStatus | null>(null);
   useEffect(() => {
     let active = true;
@@ -61,236 +58,6 @@ export function GeminiIcon({ size = 18 }: { size?: number }): React.ReactElement
         fill="currentColor"
       />
     </svg>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Key form + connection test                                           */
-/* ------------------------------------------------------------------ */
-
-type Busy = "save" | "clear" | "test" | "reset" | null;
-
-function clock(iso: string, lang: "fa" | "en"): string {
-  return new Date(iso).toLocaleString(lang === "fa" ? "fa-IR" : "en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" });
-}
-
-/** One of the ten key slots. */
-function KeySlotRow({
-  slot,
-  active,
-  onStatus,
-  test,
-  onTest,
-}: {
-  slot: TtsKeySlot;
-  active: boolean;
-  onStatus: (status: TtsStatus) => void;
-  test: TtsTestResult | null;
-  onTest: (result: TtsTestResult | null) => void;
-}): React.ReactElement {
-  const { t, lang } = useLang();
-  const toast = useToast();
-  const [key, setKey] = useState("");
-  const [busy, setBusy] = useState<Busy>(null);
-  const number = slot.slot + 1;
-
-  const run = async (kind: Busy, action: () => Promise<void>): Promise<void> => {
-    setBusy(kind);
-    try {
-      await action();
-    } catch (error) {
-      toast.push(errorText(error), "bad");
-    } finally {
-      setBusy(null);
-    }
-  };
-
-  const save = () =>
-    run("save", async () => {
-      onTest(null);
-      onStatus(await api.tts.setKey(slot.slot, key));
-      setKey("");
-      toast.push(t(`کلید ${number} ذخیره شد.`, `Key ${number} saved.`), "ok");
-    });
-
-  return (
-    <div className={`tts-slot${slot.configured ? " is-filled" : ""}${active ? " is-active" : ""}`}>
-      <div className="tts-slot-head">
-        <strong className="tts-slot-num">{t(`کلید ${number}`, `Key ${number}`)}</strong>
-        {slot.configured ? (
-          <Badge tone="ok">
-            <bdi dir="ltr">••••{slot.last4}</bdi>
-          </Badge>
-        ) : (
-          <Badge tone="muted">{t("خالی", "empty")}</Badge>
-        )}
-        {active ? <Badge tone="info">{t("در حال استفاده", "in use")}</Badge> : null}
-        {slot.exhaustedUntil ? (
-          <Badge tone="warn" title={t("سهمیهٔ روزانه نیمه‌شب آمریکا (حدود ۱۱:۳۰ صبح ایران / ۹ صبح هلند) پر می‌شود.", "Daily quotas reset at midnight Pacific time.")}>
-            {t(`سهمیهٔ امروز تمام · تا ${clock(slot.exhaustedUntil, lang)}`, `quota used up · until ${clock(slot.exhaustedUntil, lang)}`)}
-          </Badge>
-        ) : null}
-        {slot.invalid ? <Badge tone="bad" title={slot.invalid}>{t("نامعتبر", "rejected")}</Badge> : null}
-        {slot.configured && !slot.encrypted ? <Badge tone="muted">{t("بدون رمزگذاری سیستم", "not OS-encrypted")}</Badge> : null}
-      </div>
-      <div className="row gap-sm tts-key-row">
-        <TextInput
-          type="password"
-          value={key}
-          onChange={setKey}
-          dir="ltr"
-          mono
-          placeholder={slot.configured ? "AIza…  (replace)" : "AIza…  (optional)"}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && key.trim()) void save();
-          }}
-        />
-        <Button variant="primary" size="sm" onClick={() => void save()} disabled={!key.trim() || busy !== null}>
-          {busy === "save" ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("ذخیره", "Save")}
-        </Button>
-        <Button
-          size="sm"
-          onClick={() =>
-            void run("test", async () => {
-              onTest(null);
-              onTest(await api.tts.test(slot.slot));
-              onStatus(await api.tts.status());
-            })
-          }
-          disabled={!slot.configured || busy !== null}
-        >
-          {busy === "test" ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("تست", "Test")}
-        </Button>
-        {slot.exhaustedUntil || slot.invalid ? (
-          <Button size="sm" variant="ghost" onClick={() => void run("reset", async () => onStatus(await api.tts.resetKey(slot.slot)))} disabled={busy !== null} title={t("مثلاً بعد از فعال کردن پرداخت", "e.g. after enabling billing")}>
-            {t("بازنشانی وضعیت", "Reset state")}
-          </Button>
-        ) : null}
-        {slot.configured ? (
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() =>
-              void run("clear", async () => {
-                onTest(null);
-                onStatus(await api.tts.clearKey(slot.slot));
-              })
-            }
-            disabled={busy !== null}
-          >
-            {t("حذف", "Remove")}
-          </Button>
-        ) : null}
-      </div>
-      {test ? (
-        <p className={`tiny tts-slot-test ${test.ok ? "is-ok" : "is-bad"}`}>
-          {test.ok ? "✓ " : "✗ "}
-          {test.message}
-          {test.status > 0 ? (
-            <bdi dir="ltr" className="muted">
-              {" "}
-              · HTTP {test.status} · {test.latencyMs} ms
-            </bdi>
-          ) : null}
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-/** Settings: the ten key slots, "test all" and the rotation explanation. */
-export function TtsKeyList({ status, onStatus }: { status: TtsStatus | null; onStatus: (status: TtsStatus) => void }): React.ReactElement {
-  const { t } = useLang();
-  const toast = useToast();
-  const [tests, setTests] = useState<Record<number, TtsTestResult | null>>({});
-  const [testingAll, setTestingAll] = useState(false);
-  const filled = status?.keys.filter((slot) => slot.configured).length ?? 0;
-
-  const testAll = async (): Promise<void> => {
-    setTestingAll(true);
-    setTests({});
-    try {
-      const results = await api.tts.testAll();
-      setTests(Object.fromEntries(results.map((result) => [result.slot ?? 0, result])));
-      onStatus(await api.tts.status());
-      const ok = results.filter((result) => result.ok).length;
-      toast.push(t(`${ok} از ${results.length} کلید سالم است.`, `${ok} of ${results.length} keys work.`), ok === results.length ? "ok" : "warn");
-    } catch (error) {
-      toast.push(errorText(error), "bad");
-    } finally {
-      setTestingAll(false);
-    }
-  };
-
-  return (
-    <div className="tts-key">
-      <div className="row between gap-sm wrap">
-        <span className="row gap-sm">
-          {filled > 0 ? <Badge tone="ok">{t(`${filled} کلید ذخیره شده`, `${filled} key(s) saved`)}</Badge> : <Badge tone="warn">{t("کلیدی ذخیره نشده", "No key saved")}</Badge>}
-        </span>
-        <Button size="sm" onClick={() => void testAll()} disabled={filled === 0 || testingAll}>
-          {testingAll ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("تست همهٔ کلیدها", "Test all keys")}
-        </Button>
-      </div>
-      <p className="tiny muted">
-        {t(
-          `تا ${TTS_MAX_KEYS} کلید؛ پر کردن همه لازم نیست. وقتی سهمیهٔ کلید در حال استفاده تمام شود یا به محدودیت تعداد درخواست بخورد، استودیو خودکار سراغ کلید بعدی می‌رود و کلید تمام‌شده را تا نیمه‌شب آمریکا کنار می‌گذارد. ⚠️ سهمیهٔ گوگل برای هر «پروژه» است، نه هر کلید: کلیدهای یک پروژه سهمیهٔ مشترک دارند، پس هر کلید را از یک پروژه (یا حساب گوگل) جدا بسازید.`,
-          `Up to ${TTS_MAX_KEYS} keys; filling all is optional. When the key in use runs out of quota or hits a rate limit, the studio moves to the next key automatically and sets the used-up one aside until midnight Pacific. ⚠️ Google quotas are per project, not per key: keys of one project share it, so create each key in a separate Google Cloud project (or account).`,
-        )}
-      </p>
-      <div className="tts-slots">
-        {(status?.keys ?? []).map((slot) => (
-          <KeySlotRow
-            key={slot.slot}
-            slot={slot}
-            active={filled > 1 && status?.activeSlot === slot.slot}
-            onStatus={onStatus}
-            test={tests[slot.slot] ?? null}
-            onTest={(result) => setTests((current) => ({ ...current, [slot.slot]: result }))}
-          />
-        ))}
-      </div>
-      <p className="tiny muted">
-        {t(
-          "کلیدها را از aistudio.google.com/api-keys بسازید. فقط روی همین کامپیوتر و رمزگذاری‌شده نگه داشته می‌شوند و فقط به سرور گوگل فرستاده می‌شوند. «تست» سهمیه‌ای مصرف نمی‌کند. در سطح رایگان، گوگل ممکن است از متن‌ها برای بهبود مدل استفاده کند.",
-          "Create keys at aistudio.google.com/api-keys. They stay on this computer, encrypted, and are only ever sent to Google. “Test” uses no quota. On the free tier Google may use the text to improve its models.",
-        )}
-      </p>
-    </div>
-  );
-}
-
-/** Generate dialog without any key: one field that fills the first empty slot. */
-function QuickKeyForm({ status, onStatus }: { status: TtsStatus | null; onStatus: (status: TtsStatus) => void }): React.ReactElement {
-  const { t } = useLang();
-  const toast = useToast();
-  const [key, setKey] = useState("");
-  const [busy, setBusy] = useState(false);
-  const save = async (): Promise<void> => {
-    setBusy(true);
-    try {
-      const slot = status?.keys.find((entry) => !entry.configured)?.slot ?? 0;
-      onStatus(await api.tts.setKey(slot, key));
-      setKey("");
-      toast.push(t("کلید ذخیره شد. کلیدهای بیشتر را در تنظیمات اضافه کنید.", "Key saved. Add more keys in Settings."), "ok");
-    } catch (error) {
-      toast.push(errorText(error), "bad");
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <div className="tts-key">
-      <div className="row gap-sm tts-key-row">
-        <TextInput type="password" value={key} onChange={setKey} dir="ltr" mono placeholder="AIza…" onKeyDown={(event) => {
-          if (event.key === "Enter" && key.trim()) void save();
-        }} />
-        <Button variant="primary" size="sm" onClick={() => void save()} disabled={!key.trim() || busy}>
-          {busy ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("ذخیره کلید", "Save key")}
-        </Button>
-      </div>
-      <p className="tiny muted">{t("تا ۱۰ کلید (با جابه‌جایی خودکار) در «تنظیمات»، بخش ساخت صدا با Gemini.", "Up to 10 keys (with automatic switching) in Settings → Gemini voice generation.")}</p>
-    </div>
   );
 }
 
@@ -358,7 +125,7 @@ export function TtsSettingsSection(): React.ReactElement {
       )}
     >
       <Field label={t("کلیدهای API گوگل", "Google API keys")} wide>
-        <TtsKeyList status={status} onStatus={setStatus} />
+        <KeyList kind="tts" status={status} onStatus={(next) => setStatus({ ...next, model: status?.model ?? TTS_MODELS[0].id })} />
       </Field>
       <Field label={t("مدل", "model")} wide>
         <div className="theme-cards tts-model-cards">
@@ -616,7 +383,8 @@ export function TtsGenerateDialog({
       <div className="tts-dialog">
         {!status?.configured ? (
           <Callout tone="warn" title={t("اول کلید API را وارد کنید", "Enter your API key first")}>
-            <QuickKeyForm status={status} onStatus={setStatus} />
+            <AddKeysForm kind="tts" compact onStatus={(next) => setStatus({ ...next, model: status?.model ?? TTS_MODELS[0].id })} />
+            <p className="tiny muted">{t("کلیدهای بیشتر (هر تعداد، با جابه‌جایی خودکار) در «تنظیمات»، بخش ساخت صدا با Gemini.", "More keys (any number, with automatic switching) in Settings → Gemini voice generation.")}</p>
           </Callout>
         ) : null}
 

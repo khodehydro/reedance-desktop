@@ -222,11 +222,23 @@ export function layoutClips(
 /* IPC payloads                                                         */
 /* ------------------------------------------------------------------ */
 
-/** Up to ten API keys; when one runs out of quota the next one is used (1.0.21). */
-export const TTS_MAX_KEYS = 10;
+/**
+ * API keys: any number per kind (1.0.22; ten fixed slots in 1.0.21). When the
+ * key in use runs out of quota the next one takes over.
+ *  - "tts": speech generation (works on the free tier).
+ *  - "image": ReeTalk cover illustrations (Gemini image models need billing).
+ */
+export type ApiKeyKind = "tts" | "image";
+
+export function isApiKeyKind(value: unknown): value is ApiKeyKind {
+  return value === "tts" || value === "image";
+}
+
+/** Upper bound of the internal key id (not a limit on how many keys can be added). */
+export const KEY_SLOT_MAX = 999_999;
 
 export interface TtsKeySlot {
-  /** 0–9. */
+  /** Stable internal id of the key (its list position is shown to the operator). */
   slot: number;
   configured: boolean;
   /** Last four characters, to recognise which key is stored. */
@@ -240,30 +252,48 @@ export interface TtsKeySlot {
   /** Last time a request with this key succeeded. */
   lastOkAt: string | null;
 }
+export type ApiKeySlot = TtsKeySlot;
 
-export interface TtsStatus {
+/** The stored keys of one kind (no key material). */
+export interface KeyListStatus {
+  kind: ApiKeyKind;
   /** At least one key is stored. Keys never leave the main process. */
   configured: boolean;
+  /** Only stored keys, in order. */
   keys: TtsKeySlot[];
-  /** Slot used first for the next request (the last one that worked). */
+  /** Key used first for the next request (the last one that worked). */
   activeSlot: number | null;
+}
+
+export interface TtsStatus extends KeyListStatus {
   model: TtsModelId;
 }
 
+/** Result of "add keys": several keys can be pasted at once. */
+export interface KeyAddResult {
+  status: KeyListStatus;
+  added: number;
+  /** Already stored in this list. */
+  duplicates: number;
+  /** Did not look like a Google AI Studio key. */
+  invalid: number;
+}
+
 export interface TtsTestResult {
-  /** Key slot that was tested. */
+  /** Key that was tested. */
   slot?: number;
   ok: boolean;
   /** HTTP status of the check (0 = no connection). */
   status: number;
-  model: TtsModelId;
+  model: string;
   /** The selected model is listed for this key. */
   modelAvailable: boolean;
-  /** Every TTS model the key can use. */
-  ttsModels: string[];
+  /** Every model of this kind (TTS / image) the key can use. */
+  models: string[];
   latencyMs: number;
   message: string;
 }
+export type KeyTestResult = TtsTestResult;
 
 /** What the generate dialog shows before anything is sent. */
 export interface TtsPlan {

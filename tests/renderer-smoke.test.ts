@@ -176,24 +176,41 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(settings.includes("ساخت صدا با Gemini"), "the Gemini TTS section is in Settings");
   assert.ok(settings.includes("تست همهٔ کلیدها"), "with a connection test button");
   assert.equal(window.document.querySelectorAll(".tts-voice-row").length, 6, "three male and three female voices are listed");
-  assert.ok(window.document.querySelector(".tts-key input[type=password]"), "the key field hides the key");
-  // 1.0.21: ten optional key slots with automatic switching.
-  assert.equal(window.document.querySelectorAll(".tts-slot").length, 10, "ten key slots");
-  const valueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!;
-  for (const index of [0, 2]) {
-    const row = window.document.querySelectorAll(".tts-slot")[index];
-    const input = row.querySelector("input") as unknown as HTMLInputElement;
-    valueSetter.call(input, `AIzaSyPREVIEW-key-number-${index}-0123456789`);
-    input.dispatchEvent(new window.Event("input", { bubbles: true }));
+  // 1.0.22: any number of keys, in two separate lists (speech and image).
+  const ttsList = () => window.document.querySelector('.tts-key[data-kind="tts"]')!;
+  const imageList = () => window.document.querySelector('.tts-key[data-kind="image"]')!;
+  assert.ok(ttsList() && imageList(), "speech keys and image keys are separate lists");
+  assert.ok(settings.includes("ساخت تصویر کاور با"), "the Gemini cover image section is in Settings");
+  assert.equal(window.document.querySelectorAll(".tts-slot").length, 0, "no fixed empty slots any more: entering keys is optional");
+  const areaSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")!.set!;
+  const addKeys = async (list: Element, text: string): Promise<void> => {
+    const area = list.querySelector("textarea.tts-add-input") as unknown as HTMLTextAreaElement;
+    assert.ok(area, "the add-key field exists");
+    areaSetter.call(area, text);
+    area.dispatchEvent(new window.Event("input", { bubbles: true }));
     await new Promise((resolve) => setTimeout(resolve, 30));
-    (Array.from(row.querySelectorAll("button")).find((button) => /ذخیره/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+    (Array.from(list.querySelectorAll(".tts-add button")).find((button) => /افزودن/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
     await new Promise((resolve) => setTimeout(resolve, 80));
-  }
-  assert.equal(window.document.querySelectorAll(".tts-slot.is-filled").length, 2, "slots 1 and 3 are filled, the rest stay optional");
-  assert.ok(window.document.querySelector(".tts-slot.is-active"), "the key in use is highlighted");
-  (Array.from(window.document.querySelectorAll("button")).find((button) => /تست همهٔ کلیدها/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  };
+  // Two keys pasted together (one per line), then twelve more: well past the old limit of ten.
+  await addKeys(ttsList(), "AIzaSyPREVIEW-key-number-0-0123456789\nAIzaSyPREVIEW-key-number-1-0123456789");
+  assert.equal(ttsList().querySelectorAll(".tts-slot").length, 2, "two pasted keys become two entries");
+  await addKeys(ttsList(), Array.from({ length: 12 }, (_, index) => `AIzaSyPREVIEW-more-${index}-abcdefghijklmnop`).join("\n"));
+  assert.equal(ttsList().querySelectorAll(".tts-slot").length, 14, "fourteen speech keys: there is no upper limit");
+  assert.ok(ttsList().querySelector(".tts-slot.is-active"), "the key in use is highlighted");
+  assert.match(ttsList().textContent ?? "", /کلید ۱۴|کلید 14/, "keys are numbered by position");
+  await addKeys(imageList(), "AIzaSyIMAGE-billing-key-0123456789abc");
+  assert.equal(imageList().querySelectorAll(".tts-slot").length, 1, "the image key lands in the image list only");
+  assert.equal(ttsList().querySelectorAll(".tts-slot").length, 14, "the speech list is unchanged");
+  assert.match(imageList().textContent ?? "", /سطح رایگان ندارند/, "the image list explains that billing is required");
+  // Removing one speech key.
+  (Array.from(ttsList().querySelectorAll(".tts-slot")[13].querySelectorAll("button")).find((button) => /حذف/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  await new Promise((resolve) => setTimeout(resolve, 80));
+  assert.equal(ttsList().querySelectorAll(".tts-slot").length, 13, "a key can be removed");
+  (Array.from(ttsList().querySelectorAll("button")).find((button) => /تست همهٔ کلیدها/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
   await new Promise((resolve) => setTimeout(resolve, 700));
-  assert.equal(window.document.querySelectorAll(".tts-slot-test.is-ok").length, 2, "every saved key is tested");
+  assert.equal(ttsList().querySelectorAll(".tts-slot-test.is-ok").length, 13, "every saved key is tested");
+  assert.equal(imageList().querySelectorAll(".tts-slot-test").length, 0, "testing speech keys leaves the image list alone");
 
   const library = await clickNav("کتابخانه");
   assert.ok(library.includes("کتابخانه"), "navigation returns to the library");
@@ -577,8 +594,9 @@ test("the Android simulator renders a ReeTalk scenario as the chat screen", asyn
   assert.ok(ttsModal(), "the generate dialog opens");
   assert.equal(doc.querySelectorAll(".tts-speaker select").length, 2, "one voice per speaker");
   assert.match(ttsModal()?.textContent ?? "", /اول کلید API را وارد کنید/, "asks for the key when none is saved");
-  const keyInput = doc.querySelector(".modal .tts-key input") as unknown as HTMLInputElement;
-  setter.call(keyInput, "AIzaSyTEST-preview-key-0123456789");
+  const areaSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")!.set!;
+  const keyInput = doc.querySelector(".modal .tts-add textarea") as unknown as HTMLTextAreaElement;
+  areaSetter.call(keyInput, "AIzaSyTEST-preview-key-0123456789");
   keyInput.dispatchEvent(new window.Event("input", { bubbles: true }));
   await wait(30);
   (Array.from(doc.querySelectorAll(".modal button")).find((button) => /ذخیره کلید/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
@@ -591,6 +609,42 @@ test("the Android simulator renders a ReeTalk scenario as the chat screen", asyn
   (Array.from(doc.querySelectorAll(".modal button")).find((button) => /^بستن$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
   await wait(50);
   assert.equal(ttsModal(), null, "the generate dialog closes");
+
+  // 1.0.22: a Gemini cover illustration (mock bridge: nothing is sent).
+  const coverButton = doc.querySelector(".cover-gen-btn") as unknown as HTMLElement;
+  assert.ok(coverButton, "the overview offers a Gemini cover image");
+  coverButton.click();
+  await wait(150);
+  const coverModal = () => doc.querySelector(".modal .cover-gen");
+  assert.ok(coverModal(), "the cover dialog opens");
+  assert.match(coverModal()?.textContent ?? "", /کلید API برای تصویر لازم است/, "asks for an image key (the speech key is not reused for images)");
+  assert.match(coverModal()?.textContent ?? "", /Stylized 2D character illustration/, "the full prompt with the fixed house style is shown");
+  assert.match(coverModal()?.textContent ?? "", /No collage, speech bubbles, lettering/, "the prompt forbids any text");
+  const sceneArea = () => doc.querySelector(".modal .cover-gen textarea:not(.tts-add-input)") as unknown as HTMLTextAreaElement;
+  assert.match(sceneArea().value, /not established/, "the default scene asserts no venue");
+  const writeButton = () => Array.from(doc.querySelectorAll(".modal button")).find((button) => /نوشتن صحنه از روی گفت‌وگو/.test(button.textContent ?? "")) as unknown as HTMLButtonElement;
+  assert.ok(writeButton() && !writeButton().disabled, "the speech key may write the scene (free text model)");
+  const generateCover = () => Array.from(doc.querySelectorAll(".modal button")).find((button) => /ساخت تصویر|ساخت یکی دیگر/.test(button.textContent ?? "")) as unknown as HTMLButtonElement;
+  assert.ok(generateCover().disabled, "no image is generated without an image key");
+  const imageKey = doc.querySelector(".modal .cover-gen .tts-add textarea") as unknown as HTMLTextAreaElement;
+  areaSetter.call(imageKey, "AIzaSyIMAGE-preview-key-0123456789");
+  imageKey.dispatchEvent(new window.Event("input", { bubbles: true }));
+  await wait(30);
+  (Array.from(doc.querySelectorAll(".modal .cover-gen .tts-add button")).find((button) => /ذخیره کلید/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(100);
+  writeButton().click();
+  await wait(1100);
+  assert.match(sceneArea().value, /greets/, "the scene was written from the dialogue");
+  assert.ok(!generateCover().disabled, "generation is enabled once an image key is saved");
+  generateCover().click();
+  await wait(2600);
+  assert.ok(doc.querySelector(".cover-gen-image"), "the generated image is shown before it is attached");
+  assert.match(coverModal()?.textContent ?? "", /1280×768/, "the 5:3 size is reported");
+  const use = Array.from(doc.querySelectorAll(".modal button")).find((button) => /استفاده به‌عنوان کاور|جایگزین کاور فعلی/.test(button.textContent ?? "")) as unknown as HTMLElement;
+  assert.ok(use, "the image can be used as the cover");
+  use.click();
+  await wait(200);
+  assert.equal(coverModal(), null, "the dialog closes once the cover is attached");
 
   // 1.0.18: the ReeTalk timeline offers the Whisper auto-sync in dialogue mode.
   projectTab("تایم‌لاین").click();

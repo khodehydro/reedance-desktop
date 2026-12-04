@@ -303,7 +303,7 @@ test("connection test lists models without generating speech", async () => {
   }));
   const ok = await testConnection(transport, "key", "gemini-3.8-flash-tts");
   assert.equal(ok.ok, true);
-  assert.deepEqual(ok.ttsModels, ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"]);
+  assert.deepEqual(ok.models, ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"]);
   assert.equal(calls[0].body, null, "GET, no body");
   assert.match(calls[0].url, /\/v1beta\/models\?pageSize=1000$/);
   const bad = fakeTransport(() => ({ status: 400, body: JSON.stringify({ error: { message: "API key not valid." } }) }));
@@ -498,10 +498,12 @@ test("when a key's daily quota runs out the next key takes over, and it is remem
   // Next run: A and B stay aside until the reset, C (the last that worked) is first.
   const status = keyStatus(keys.map((key) => ({ slot: key.slot, last4: key.key.slice(-4), encrypted: true, fp: key.fp })), "gemini-3.8-flash-tts", store);
   assert.equal(status.activeSlot, 7);
-  assert.ok(status.keys[0].exhaustedUntil && status.keys[3].exhaustedUntil);
-  assert.equal(status.keys[7].exhaustedUntil, null);
-  assert.equal(status.keys.length, 10);
-  assert.equal(status.keys.filter((slot) => slot.configured).length, 3);
+  const bySlot = (slot: number) => status.keys.find((entry) => entry.slot === slot)!;
+  assert.ok(bySlot(0).exhaustedUntil && bySlot(3).exhaustedUntil);
+  assert.equal(bySlot(7).exhaustedUntil, null);
+  assert.equal(status.keys.length, 3, "1.0.22: only stored keys are listed, no fixed slots");
+  assert.deepEqual(status.keys.map((entry) => entry.slot), [0, 3, 7]);
+  assert.equal(status.kind, "tts");
   const next = new KeyRing(keys, store);
   const pick = next.pick();
   assert.ok("key" in pick && pick.key.slot === 7);

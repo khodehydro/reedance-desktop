@@ -9,7 +9,7 @@
  * - Every generated clip is cached on disk by a hash of (model, voice, style,
  *   text): re-running after a rate limit or a crash never spends quota twice.
  *
- * The electron-specific key storage lives in `ttsKey.ts`, so this module runs
+ * The electron-specific key storage lives in `apiKeys.ts`, so this module runs
  * under plain Node in the tests.
  */
 import fs from "node:fs";
@@ -18,7 +18,6 @@ import path from "node:path";
 import {
   DEFAULT_TTS_MODEL,
   MP3_ENCODER_DELAY,
-  TTS_MAX_KEYS,
   TTS_MP3_KBPS,
   TTS_SAMPLE_RATE,
   autoVoices,
@@ -37,6 +36,8 @@ import {
   type TtsLine,
   type TtsModelId,
   type TtsPlan,
+  type ApiKeyKind,
+  type KeyListStatus,
   type TtsKeySlot,
   type TtsStatus,
   type TtsProgressEvent,
@@ -49,7 +50,10 @@ import { audit, flushNow, getSetting, setSetting } from "./db";
 import { importAudio, importStoryAudio } from "./media";
 import { studioRoot, writeFileAtomic } from "./paths";
 import { loadProject, readMarks, readMedia, readProjectContent, readStoryMarks, saveMarks, saveMedia, saveStoryMarks } from "./projects";
+import { keyFingerprint } from "./keyList";
 import { sha256Hex } from "./util";
+
+export { keyFingerprint };
 
 export const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 
@@ -259,7 +263,7 @@ export interface SpeakerVoice {
   voice: TtsVoiceName;
 }
 
-type JsonObject = Record<string, unknown>;
+export type JsonObject = Record<string, unknown>;
 
 /** The request flavours, so a 400 about an unknown field can fall back once. */
 export interface RequestOptions {
@@ -422,6 +426,12 @@ export function errorFromResponse(status: number, body: JsonObject | null): TtsE
     );
   }
   if (status === 404) return new TtsError(`Model not found for this key / این مدل برای این کلید پیدا نشد — ${raw}`, 404);
+  if (status === 429 && /limit:\s*0\b/i.test(`${raw} ${reason}`)) {
+    return new TtsError(
+      "This key's Google project has no quota for this model (free-tier limit 0) — image models need billing enabled / پروژهٔ گوگلِ این کلید برای این مدل سهمیه ندارد (سطح رایگان: صفر)؛ برای مدل‌های تصویر باید پرداخت (billing) را در AI Studio فعال کنید.",
+      403,
+    );
+  }
   if (status === 429) {
     const daily = isDailyQuota(body);
     return new TtsError(
@@ -475,14 +485,16 @@ function parseJson(text: string): JsonObject | null {
   }
 }
 
-async function postGenerate(
+/** POST `generateContent` and return the parsed JSON (errors mapped to TtsError). */
+export async function postJson(
   transport: TtsTransport,
   key: string,
-  model: TtsModelId,
+  model: string,
   body: JsonObject,
   signal?: AbortSignal,
-): Promise<PcmAudio> {
-  const timeout = AbortSignal.timeout(240_000);
+  timeoutMs = 240_000,
+): Promise<JsonObject> {
+  const timeout = AbortSignal.timeout(timeoutMs);
   let response;
   try {
     response = await transport.fetch(`${GEMINI_BASE}/models/${model}:generateContent`, {
@@ -499,7 +511,11 @@ async function postGenerate(
   const json = parseJson(text);
   if (!response.ok) throw errorFromResponse(response.status, json);
   if (!json) throw new TtsError("Gemini returned an unreadable response / پاسخ جمینی قابل خواندن نبود", 502, true);
-  return audioFromResponse(json);
+  return json;
+}
+
+async function postGenerate(transport: TtsTransport, key: string, model: TtsModelId, body: JsonObject, signal?: AbortSignal): Promise<PcmAudio> {
+  return audioFromResponse(await postJson(transport, key, model, body, signal));
 }
 
 /** A 400 caused by one of the newer request fields — retried once with the older form. */
@@ -510,7 +526,7 @@ function unknownField(error: unknown): string | null {
 }
 
 /* ------------------------------------------------------------------ */
-/* Key ring: up to ten keys, switching when one runs out (1.0.21)       */
+/* Key ring: any number of keys, switching when one runs out (1.0.21+)  */
 /* ------------------------------------------------------------------ */
 
 export interface RingKey {
@@ -518,10 +534,6 @@ export interface RingKey {
   key: string;
   /** Short hash of the key: its state survives a reorder, a new key starts clean. */
   fp: string;
-}
-
-export function keyFingerprint(key: string): string {
-  return sha256Hex(`reedance-tts:${key}`).slice(0, 16);
 }
 
 /** Persistent per-key state, by fingerprint. */
@@ -538,22 +550,28 @@ export interface KeyStateStore {
   save(state: { keys: Record<string, KeyStateEntry>; activeSlot: number | null }): void;
 }
 
-const KEY_STATE_SETTING = "tts.keyState";
+const KEY_STATE_SETTINGS: Record<ApiKeyKind, string> = { tts: "tts.keyState", image: "image.keyState" };
 
-export const dbKeyStateStore: KeyStateStore = {
-  load() {
-    try {
-      const parsed = JSON.parse(getSetting(KEY_STATE_SETTING) ?? "") as { keys?: Record<string, KeyStateEntry>; activeSlot?: number | null };
-      return { keys: parsed.keys ?? {}, activeSlot: Number.isInteger(parsed.activeSlot) ? (parsed.activeSlot as number) : null };
-    } catch {
-      return { keys: {}, activeSlot: null };
-    }
-  },
-  save(state) {
-    setSetting(KEY_STATE_SETTING, JSON.stringify(state));
-    flushNow();
-  },
-};
+/** Persistent key state of one list (speech and image keys are tracked separately). */
+export function dbKeyStateStoreFor(kind: ApiKeyKind): KeyStateStore {
+  const name = KEY_STATE_SETTINGS[kind];
+  return {
+    load() {
+      try {
+        const parsed = JSON.parse(getSetting(name) ?? "") as { keys?: Record<string, KeyStateEntry>; activeSlot?: number | null };
+        return { keys: parsed.keys ?? {}, activeSlot: Number.isInteger(parsed.activeSlot) ? (parsed.activeSlot as number) : null };
+      } catch {
+        return { keys: {}, activeSlot: null };
+      }
+    },
+    save(state) {
+      setSetting(name, JSON.stringify(state));
+      flushNow();
+    },
+  };
+}
+
+export const dbKeyStateStore: KeyStateStore = dbKeyStateStoreFor("tts");
 
 export function memoryKeyStateStore(): KeyStateStore {
   let state: { keys: Record<string, KeyStateEntry>; activeSlot: number | null } = { keys: {}, activeSlot: null };
@@ -751,29 +769,37 @@ export class KeyRing {
   }
 }
 
-/** Renderer-facing status of the ten slots (no key material). */
-export function keyStatus(
+/** Renderer-facing status of one key list (no key material). */
+export function keyListStatus(
+  kind: ApiKeyKind,
   stored: { slot: number; last4: string; encrypted: boolean; fp: string }[],
-  model: TtsModelId,
-  store: KeyStateStore = dbKeyStateStore,
+  store: KeyStateStore = dbKeyStateStoreFor(kind),
   now = Date.now(),
-): TtsStatus {
+): KeyListStatus {
   const state = store.load();
-  const keys: TtsKeySlot[] = Array.from({ length: TTS_MAX_KEYS }, (_, slot) => {
-    const entry = stored.find((key) => key.slot === slot);
-    const info = entry ? state.keys[entry.fp] : undefined;
+  const keys: TtsKeySlot[] = stored.map((entry) => {
+    const info = state.keys[entry.fp];
     return {
-      slot,
-      configured: !!entry,
-      last4: entry?.last4 ?? null,
-      encrypted: entry?.encrypted ?? false,
+      slot: entry.slot,
+      configured: true,
+      last4: entry.last4,
+      encrypted: entry.encrypted,
       exhaustedUntil: info?.exhaustedUntil && info.exhaustedUntil > now ? new Date(info.exhaustedUntil).toISOString() : null,
       invalid: info?.invalid ?? null,
       lastOkAt: info?.lastOkAt ? new Date(info.lastOkAt).toISOString() : null,
     };
   });
   const activeSlot = stored.some((key) => key.slot === state.activeSlot) ? state.activeSlot : (stored[0]?.slot ?? null);
-  return { configured: stored.length > 0, keys, activeSlot, model };
+  return { kind, configured: stored.length > 0, keys, activeSlot };
+}
+
+export function keyStatus(
+  stored: { slot: number; last4: string; encrypted: boolean; fp: string }[],
+  model: TtsModelId,
+  store: KeyStateStore = dbKeyStateStore,
+  now = Date.now(),
+): TtsStatus {
+  return { ...keyListStatus("tts", stored, store, now), model };
 }
 
 export interface RetryEvents {
@@ -783,22 +809,18 @@ export interface RetryEvents {
 }
 
 /**
- * POST with retries and key switching: a rate limit moves to the next key
- * (or waits when there is only one / all are cooling down), a used-up daily
- * quota or a rejected key moves on for good, server errors back off on the
- * same key, an unknown-field 400 switches the request to the older field form.
+ * Run `run(key)` with retries and key switching: a rate limit moves to the
+ * next key (or waits when there is only one / all are cooling down), a used-up
+ * daily quota or a rejected key moves on for good, server errors back off on
+ * the same key. Shared by speech, cover images and scene writing.
  */
-export async function generateWithRetry(
+export async function withKeyRing<T>(
   transport: TtsTransport,
-  keys: KeyRing | string,
-  model: TtsModelId,
-  build: (options: RequestOptions) => JsonObject,
-  state: { options: RequestOptions },
-  events: RetryEvents | ((seconds: number) => void) = {},
+  ring: KeyRing,
+  run: (key: RingKey) => Promise<T>,
+  on: RetryEvents = {},
   signal?: AbortSignal,
-): Promise<PcmAudio> {
-  const ring = typeof keys === "string" ? KeyRing.single(keys) : keys;
-  const on: RetryEvents = typeof events === "function" ? { onWait: (seconds) => events(seconds) } : events;
+): Promise<T> {
   let serverErrors = 0;
   let waits = 0;
   for (let guard = 0; guard < 200; guard += 1) {
@@ -818,20 +840,10 @@ export async function generateWithRetry(
     const key = pick.key;
     on.onKey?.(key.slot);
     try {
-      const audio = await postGenerate(transport, key.key, model, build(state.options), signal);
+      const result = await run(key);
       ring.succeeded(key);
-      return audio;
+      return result;
     } catch (error) {
-      const field = unknownField(error);
-      if (field) {
-        const next = { ...state.options };
-        if (/response/i.test(field) && next.rawPcm) next.rawPcm = false;
-        else if (/metadata/i.test(field) && next.turnForm === "parts") next.turnForm = "transcript";
-        else if (/voice/i.test(field) && next.singleVoiceForm === "voice") next.singleVoiceForm = "prebuilt";
-        else throw error;
-        state.options = next;
-        continue;
-      }
       if (!(error instanceof TtsError)) throw error;
       const reason = ring.failed(key, error);
       if (reason) {
@@ -851,6 +863,45 @@ export async function generateWithRetry(
   throw new TtsError("too many retries / تلاش‌های زیادی ناموفق بود", 500);
 }
 
+/**
+ * Speech request through the key ring; an unknown-field 400 switches the
+ * request to the older field form and retries on the same key.
+ */
+export async function generateWithRetry(
+  transport: TtsTransport,
+  keys: KeyRing | string,
+  model: TtsModelId,
+  build: (options: RequestOptions) => JsonObject,
+  state: { options: RequestOptions },
+  events: RetryEvents | ((seconds: number) => void) = {},
+  signal?: AbortSignal,
+): Promise<PcmAudio> {
+  const ring = typeof keys === "string" ? KeyRing.single(keys) : keys;
+  const on: RetryEvents = typeof events === "function" ? { onWait: (seconds) => events(seconds) } : events;
+  return withKeyRing(
+    transport,
+    ring,
+    async (key) => {
+      for (let fallback = 0; ; fallback += 1) {
+        try {
+          return await postGenerate(transport, key.key, model, build(state.options), signal);
+        } catch (error) {
+          const field = fallback < 3 ? unknownField(error) : null;
+          if (!field) throw error;
+          const next = { ...state.options };
+          if (/response/i.test(field) && next.rawPcm) next.rawPcm = false;
+          else if (/metadata/i.test(field) && next.turnForm === "parts") next.turnForm = "transcript";
+          else if (/voice/i.test(field) && next.singleVoiceForm === "voice") next.singleVoiceForm = "prebuilt";
+          else throw error;
+          state.options = next;
+        }
+      }
+    },
+    on,
+    signal,
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Connection test                                                      */
 /* ------------------------------------------------------------------ */
@@ -859,7 +910,12 @@ export async function generateWithRetry(
  * Check the key without spending speech quota: list the models the key can
  * use (models.list is free) and confirm the selected TTS model is among them.
  */
-export async function testConnection(transport: TtsTransport, key: string, model: TtsModelId): Promise<TtsTestResult> {
+export async function testConnection(
+  transport: TtsTransport,
+  key: string,
+  model: string,
+  family: RegExp = /tts/i,
+): Promise<TtsTestResult> {
   const started = Date.now();
   const names: string[] = [];
   let pageToken = "";
@@ -872,7 +928,7 @@ export async function testConnection(transport: TtsTransport, key: string, model
       const json = parseJson(await response.text());
       if (!response.ok) {
         const error = errorFromResponse(response.status, json);
-        return { ok: false, status: error.status, model, modelAvailable: false, ttsModels: [], latencyMs: Date.now() - started, message: error.message };
+        return { ok: false, status: error.status, model, modelAvailable: false, models: [], latencyMs: Date.now() - started, message: error.message };
       }
       for (const entry of (json?.models as JsonObject[] | undefined) ?? []) {
         names.push(String(entry.name ?? "").replace(/^models\//, ""));
@@ -886,19 +942,19 @@ export async function testConnection(transport: TtsTransport, key: string, model
       status: 0,
       model,
       modelAvailable: false,
-      ttsModels: [],
+      models: [],
       latencyMs: Date.now() - started,
       message: `No connection to Google / اتصال به گوگل برقرار نشد — ${(error as Error).message}`,
     };
   }
-  const ttsModels = names.filter((name) => /tts/i.test(name)).sort();
+  const models = names.filter((name) => family.test(name)).sort();
   const modelAvailable = names.includes(model);
   return {
     ok: modelAvailable,
     status: 200,
     model,
     modelAvailable,
-    ttsModels,
+    models,
     latencyMs: Date.now() - started,
     message: modelAvailable
       ? `Connected — ${model} is available / اتصال برقرار است و مدل در دسترس است`

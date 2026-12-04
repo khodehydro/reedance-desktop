@@ -1561,3 +1561,168 @@ body.is-dragging-line * {
 .tts-slot-test.is-bad {
   color: var(--red, #ff7b7b);
 }
+
+/* ---- Any number of keys, speech + image lists (1.0.22) ---- */
+
+.tts-slot-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.tts-add {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tts-add-input {
+  flex: 1 1 260px;
+  min-width: 200px;
+  min-height: 0;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Keys are hidden while typed/pasted; the placeholder hint stays readable. */
+.tts-add-input.is-masked {
+  -webkit-text-security: disc;
+}
+
+.tts-add.is-compact .tts-add-input {
+  height: 36px;
+  resize: none;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ---- Gemini cover images (1.0.22) ---- */
+
+.tts-btn.cover-gen-btn {
+  --ai-a: #e8873a;
+  --ai-b: #d9568f;
+  --ai-c: #8a5cf0;
+}
+
+.cover-gen {
+  display: grid;
+  gap: 14px;
+}
+
+.cover-gen-cast {
+  align-items: center;
+}
+
+.cover-gen-scene-actions {
+  align-items: center;
+  margin-top: 6px;
+}
+
+.cover-gen-prompt,
+.cover-gen-model {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: var(--surface-low);
+}
+
+.cover-gen-prompt summary,
+.cover-gen-model summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted, inherit);
+}
+
+.cover-gen-prompt[open],
+.cover-gen-model[open] {
+  display: grid;
+  gap: 8px;
+}
+
+.cover-gen-prompt-text {
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 11.5px;
+  line-height: 1.55;
+  text-align: left;
+  opacity: 0.9;
+}
+
+.cover-gen-models {
+  display: grid;
+  gap: 10px;
+}
+
+.cover-gen-sizes {
+  align-items: center;
+}
+
+.cover-gen-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cover-gen-result {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.cover-gen-image {
+  width: min(100%, 78vh); /* height ≤ ~47% of the window */
+  max-width: 640px;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.cover-gen-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.cover-gen-thumb {
+  flex: 0 0 auto;
+  width: 120px;
+  aspect-ratio: 5 / 3;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.cover-gen-thumb.is-chosen {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.cover-gen-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-gen-foot {
+  width: 100%;
+  align-items: center;
+}
+
+/* The actions stay reachable while the preview is scrolled. */
+.modal:has(.cover-gen) .modal-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--panel);
+}

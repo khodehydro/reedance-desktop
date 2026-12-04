@@ -7,6 +7,7 @@ import { DropZone } from "./DropZone";
 import { formatBytes, formatDate, formatSeconds, shortHash } from "../format";
 import { Button, Callout, KeyValue, Mono, Section, useToast } from "./ui";
 import { ConvertWavButton, TtsGenerateButton, TtsGenerateDialog } from "./Tts";
+import { CoverGenerateButton, CoverGenerateDialog } from "./CoverImage";
 
 /**
  * Read-only overview for a ReeTalk dialogue project: the content arrives
@@ -29,6 +30,7 @@ export function ReeTalkOverviewTab({
   const [busy, setBusy] = useState<string | null>(null);
   const [coverUrl, setCoverUrl] = useState<string | null>(null);
   const [ttsOpen, setTtsOpen] = useState(false);
+  const [coverOpen, setCoverOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -190,6 +192,15 @@ export function ReeTalkOverviewTab({
               )}
             </span>
           </div>
+          <div className="tts-actions cover-gen-actions">
+            <CoverGenerateButton onClick={() => setCoverOpen(true)} disabled={busy !== null} />
+            <span className="tiny muted">
+              {t(
+                "کاور ۵:۳ به سبک ثابت استودیو: دو گوینده، بدون هیچ متن. Gemini صحنه را از روی گفت‌وگو می‌نویسد و قبل از ثبت، تصویر را می‌بینید.",
+                "A 5:3 cover in the studio's fixed style: the two speakers, no text. Gemini writes the scene from the dialogue and you see the image before it is attached.",
+              )}
+            </span>
+          </div>
           {!media?.coverPath ? (
             <Callout tone="bad" title={t("کاور الزامی است", "Cover is mandatory")}>
               {t(
@@ -208,6 +219,7 @@ export function ReeTalkOverviewTab({
         onDone={reload}
         onSyncNow={onOpenTimeline}
       />
+      <CoverGenerateDialog open={coverOpen} onClose={() => setCoverOpen(false)} projectId={detail.summary.projectId} onApplied={reload} />
 
       <Section
         title={t("بلوک‌های یادگیری", "Learning blocks")}

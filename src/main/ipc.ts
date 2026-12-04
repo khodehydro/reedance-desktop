@@ -57,7 +57,9 @@ import {
   KeyRing,
   convertProjectWavToMp3,
   dbKeyStateStore,
+  dbKeyStateStoreFor,
   generateForProject,
+  keyListStatus,
   keyStatus,
   nodeTransport,
   planForProject,
@@ -66,8 +68,21 @@ import {
   ttsModel,
   voiceSample,
 } from "./tts";
-import { clearApiKey, loadApiKey, loadApiKeys, saveApiKey, storedKeyInfo } from "./ttsKey";
-import { TTS_MAX_KEYS, isTtsModel, isTtsVoice, type TtsStatus, type TtsTestResult, type TtsVoiceName } from "../shared/tts";
+import { keyList, loadApiKey, loadApiKeys, storedKeyInfo } from "./apiKeys";
+import {
+  KEY_SLOT_MAX,
+  isApiKeyKind,
+  isTtsModel,
+  isTtsVoice,
+  type ApiKeyKind,
+  type KeyAddResult,
+  type KeyListStatus,
+  type TtsStatus,
+  type TtsTestResult,
+  type TtsVoiceName,
+} from "../shared/tts";
+import { SCENE_MAX_CHARS, isImageModel, isImageSize, type ImageStatus } from "../shared/image";
+import { applyCover, generateCover, imageModel, imageSize, planCover, saveScene, setImageOptions, writeScene } from "./image";
 import { ensureDirs } from "./paths";
 
 const DRAFT_MAX = 4 * 1024 * 1024;
@@ -534,47 +549,67 @@ export function registerIpc(): void {
     });
   });
 
-  /* ---- Gemini speech generation (1.0.20) ---- */
-  const ttsStatus = (): TtsStatus => keyStatus(storedKeyInfo(), ttsModel());
-  let ttsAbort: AbortController | null = null;
-  const slot = (value: unknown): number => num(value, "slot", 0, TTS_MAX_KEYS - 1);
-  const testSlot = async (index: number): Promise<TtsTestResult> => {
-    const key = loadApiKey(index);
-    const result = { ...(await testConnection(nodeTransport, key.key, ttsModel())), slot: index };
-    if (result.ok) KeyRing.clearInvalid(dbKeyStateStore, key.fp);
+  /* ---- Google AI Studio keys: any number of speech and image keys (1.0.22) ---- */
+  const kindOf = (value: unknown): ApiKeyKind => {
+    if (!isApiKeyKind(value)) throw new Error("key kind must be tts or image");
+    return value;
+  };
+  const slot = (value: unknown): number => num(value, "slot", 0, KEY_SLOT_MAX);
+  const listStatus = (kind: ApiKeyKind): KeyListStatus => keyListStatus(kind, storedKeyInfo(kind));
+  const ttsStatus = (): TtsStatus => keyStatus(storedKeyInfo("tts"), ttsModel());
+  /** Model a key test checks: the selected TTS model or image model. */
+  const testedModel = (kind: ApiKeyKind): { model: string; family: RegExp } =>
+    kind === "image" ? { model: imageModel(), family: /image|banana/i } : { model: ttsModel(), family: /tts/i };
+  const testKey = async (kind: ApiKeyKind, index: number): Promise<TtsTestResult> => {
+    const key = loadApiKey(kind, index);
+    const { model, family } = testedModel(kind);
+    const result = { ...(await testConnection(nodeTransport, key.key, model, family)), slot: index };
+    if (result.ok) KeyRing.clearInvalid(dbKeyStateStoreFor(kind), key.fp);
+    if (result.ok && kind === "image") {
+      result.message += " — listing the model does not prove billing is on; image models have no free tier / فهرست شدن مدل یعنی دسترسی، نه لزوماً فعال بودن پرداخت؛ مدل‌های تصویر سطح رایگان ندارند.";
+    }
     return result;
   };
 
+  ipcMain.handle(CH.keysStatus, (_event, kind: unknown) => listStatus(kindOf(kind)));
+  ipcMain.handle(CH.keysAdd, (_event, kind: unknown, keys: unknown): KeyAddResult => {
+    const which = kindOf(kind);
+    const outcome = keyList(which).add(str(keys, "keys", 200_000));
+    return { status: listStatus(which), added: outcome.added, duplicates: outcome.duplicates, invalid: outcome.invalid };
+  });
+  ipcMain.handle(CH.keysRemove, (_event, kind: unknown, index: unknown) => {
+    const which = kindOf(kind);
+    keyList(which).remove(slot(index));
+    return listStatus(which);
+  });
+  ipcMain.handle(CH.keysReset, (_event, kind: unknown, index: unknown) => {
+    const which = kindOf(kind);
+    const entry = storedKeyInfo(which).find((key) => key.slot === slot(index));
+    if (entry) KeyRing.reset(dbKeyStateStoreFor(which), entry.fp);
+    return listStatus(which);
+  });
+  ipcMain.handle(CH.keysTest, (_event, kind: unknown, index: unknown) => testKey(kindOf(kind), slot(index)));
+  ipcMain.handle(CH.keysTestAll, async (_event, kind: unknown) => {
+    const which = kindOf(kind);
+    const results: TtsTestResult[] = [];
+    for (const entry of storedKeyInfo(which)) {
+      try {
+        results.push(await testKey(which, entry.slot));
+      } catch (error) {
+        results.push({ slot: entry.slot, ok: false, status: 0, model: testedModel(which).model, modelAvailable: false, models: [], latencyMs: 0, message: (error as Error).message });
+      }
+    }
+    return results;
+  });
+
+  /* ---- Gemini speech generation (1.0.20) ---- */
+  let ttsAbort: AbortController | null = null;
+
   ipcMain.handle(CH.ttsStatus, () => ttsStatus());
-  ipcMain.handle(CH.ttsSetKey, (_event, index: unknown, key: unknown) => {
-    saveApiKey(slot(index), str(key, "key", 300));
-    return ttsStatus();
-  });
-  ipcMain.handle(CH.ttsClearKey, (_event, index: unknown) => {
-    clearApiKey(slot(index));
-    return ttsStatus();
-  });
-  ipcMain.handle(CH.ttsResetKey, (_event, index: unknown) => {
-    const entry = storedKeyInfo().find((key) => key.slot === slot(index));
-    if (entry) KeyRing.reset(dbKeyStateStore, entry.fp);
-    return ttsStatus();
-  });
   ipcMain.handle(CH.ttsSetModel, (_event, model: unknown) => {
     if (!isTtsModel(model)) throw new Error("unknown TTS model");
     setTtsModel(model);
     return ttsStatus();
-  });
-  ipcMain.handle(CH.ttsTest, (_event, index: unknown) => testSlot(slot(index)));
-  ipcMain.handle(CH.ttsTestAll, async () => {
-    const results: TtsTestResult[] = [];
-    for (const entry of storedKeyInfo()) {
-      try {
-        results.push(await testSlot(entry.slot));
-      } catch (error) {
-        results.push({ slot: entry.slot, ok: false, status: 0, model: ttsModel(), modelAvailable: false, ttsModels: [], latencyMs: 0, message: (error as Error).message });
-      }
-    }
-    return results;
   });
   ipcMain.handle(CH.ttsPlan, (_event, projectId: unknown, target: unknown) => {
     if (target !== "dialogue" && target !== "story") throw new Error("target must be dialogue or story");
@@ -596,7 +631,7 @@ export function registerIpc(): void {
       voices[id(speaker, "speaker")] = voice;
     }
     if (ttsAbort) throw new Error("a speech generation is already running / یک ساخت صدا در حال اجراست");
-    const ring = new KeyRing(loadApiKeys(), dbKeyStateStore);
+    const ring = new KeyRing(loadApiKeys("tts"), dbKeyStateStore);
     ttsAbort = new AbortController();
     try {
       const result = await generateForProject(
@@ -620,7 +655,7 @@ export function registerIpc(): void {
   });
   ipcMain.handle(CH.ttsVoiceSample, async (_event, voice: unknown) => {
     if (!isTtsVoice(voice)) throw new Error("unknown voice");
-    const mp3 = await voiceSample(voice, new KeyRing(loadApiKeys(), dbKeyStateStore), ttsModel(), nodeTransport);
+    const mp3 = await voiceSample(voice, new KeyRing(loadApiKeys("tts"), dbKeyStateStore), ttsModel(), nodeTransport);
     return mp3.buffer.slice(mp3.byteOffset, mp3.byteOffset + mp3.byteLength);
   });
   ipcMain.handle(CH.ttsConvertWav, (_event, projectId: unknown, kind: unknown) => {
@@ -628,6 +663,91 @@ export function registerIpc(): void {
     const result = convertProjectWavToMp3(id(projectId, "projectId"), kind);
     notifyChanged();
     return result;
+  });
+
+  /* ---- Gemini cover illustrations for ReeTalk (1.0.22) ---- */
+  let imageAbort: AbortController | null = null;
+  const imageStatus = (): ImageStatus => ({
+    keys: storedKeyInfo("image").length,
+    ttsKeys: storedKeyInfo("tts").length,
+    model: imageModel(),
+    size: imageSize(),
+  });
+  const imageRing = (): KeyRing => new KeyRing(loadApiKeys("image"), dbKeyStateStoreFor("image"));
+  const runImage = async <T>(work: (signal: AbortSignal) => Promise<T>): Promise<T> => {
+    if (imageAbort) throw new Error("an image request is already running / یک درخواست تصویر در حال اجراست");
+    imageAbort = new AbortController();
+    try {
+      return await work(imageAbort.signal);
+    } finally {
+      imageAbort = null;
+    }
+  };
+
+  ipcMain.handle(CH.imageStatus, () => imageStatus());
+  ipcMain.handle(CH.imageSetOptions, (_event, input: unknown) => {
+    const value = obj(input, "options");
+    if (value.model !== undefined && !isImageModel(value.model)) throw new Error("unknown image model");
+    if (value.size !== undefined && !isImageSize(value.size)) throw new Error("size must be 1K or 2K");
+    setImageOptions({ model: isImageModel(value.model) ? value.model : undefined, size: isImageSize(value.size) ? value.size : undefined });
+    return imageStatus();
+  });
+  ipcMain.handle(CH.imagePlan, (_event, projectId: unknown) => planCover(id(projectId, "projectId")));
+  ipcMain.handle(CH.imageSaveScene, (_event, projectId: unknown, scene: unknown) => {
+    const project = id(projectId, "projectId");
+    loadProject(project);
+    saveScene(project, str(scene, "scene", SCENE_MAX_CHARS * 2));
+  });
+  ipcMain.handle(CH.imageWriteScene, (event, projectId: unknown) => {
+    const project = id(projectId, "projectId");
+    const content = readProjectContent(loadProject(project));
+    if (!isReeTalkContent(content)) throw new Error("cover images are made for ReeTalk dialogues");
+    const rings: KeyRing[] = [];
+    if (storedKeyInfo("image").length > 0) rings.push(imageRing());
+    if (storedKeyInfo("tts").length > 0) rings.push(new KeyRing(loadApiKeys("tts"), dbKeyStateStore));
+    if (rings.length === 0) throw new Error("add an API key in Settings first / اول در تنظیمات کلید API وارد کنید");
+    return runImage((signal) =>
+      writeScene(
+        content,
+        rings,
+        nodeTransport,
+        {
+          onWait: (seconds) => {
+            if (!event.sender.isDestroyed()) event.sender.send(CH.imageProgress, { phase: "wait", waitSeconds: seconds });
+          },
+        },
+        signal,
+      ),
+    );
+  });
+  ipcMain.handle(CH.imageGenerate, (event, projectId: unknown, input: unknown) => {
+    const project = id(projectId, "projectId");
+    const value = obj(input, "input");
+    const scene = str(value.scene, "scene", SCENE_MAX_CHARS * 2);
+    const prompt = value.prompt === undefined ? undefined : str(value.prompt, "prompt", 12_000);
+    const ring = imageRing();
+    return runImage((signal) =>
+      generateCover(
+        project,
+        { scene, prompt },
+        ring,
+        nodeTransport,
+        { model: imageModel(), size: imageSize() },
+        (payload) => {
+          if (!event.sender.isDestroyed()) event.sender.send(CH.imageProgress, payload);
+        },
+        signal,
+      ),
+    );
+  });
+  ipcMain.handle(CH.imageApply, (_event, projectId: unknown, token: unknown) => {
+    const project = id(projectId, "projectId");
+    const media = applyCover(project, str(token, "token", 64));
+    notifyChanged();
+    return { media, warnings: [], durationSource: "container" as const };
+  });
+  ipcMain.handle(CH.imageCancel, () => {
+    imageAbort?.abort();
   });
 
   ipcMain.handle(CH.marksSetReviewed, (_event, projectId: unknown, lineIds: unknown, reviewed: unknown) => {
