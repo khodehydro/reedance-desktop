@@ -356,7 +356,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
 }
 
 /**
- * ReeTalk export: exactly `dialogue.json + audio + cover` sealed under the
+ * ReeTalk export: `dialogue.json + audio` (+ the optional cover) sealed under the
  * same container/keys as a song pack, with a manifestVersion 2 payload. The
  * version code is reserved first because it is embedded in dialogue.json, and
  * every turn carries an explicit interval (recorded end, else the next turn's
@@ -380,12 +380,15 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   if (sha256Hex(audioBytes) !== media.audioSha256) {
     throw new Error("the project audio copy changed after import; re-select the audio");
   }
-  if (!media.coverPath || !media.coverExtension) {
-    throw new Error("a ReeTalk pack needs a cover image: select the cover before exporting");
-  }
-  const coverBytes = fs.readFileSync(media.coverPath);
-  if (sha256Hex(coverBytes) !== media.coverSha256) {
-    throw new Error("the project cover copy changed after import; re-select the cover");
+  // Optional cover (1.0.24): shipped when selected, otherwise the pack is
+  // dialogue.json + audio. The same decision drives dialogue.media.cover.
+  const coverExtension = dialogue.media.cover ? media.coverExtension : undefined;
+  let coverBytes: Buffer | null = null;
+  if (dialogue.media.cover && media.coverPath && coverExtension) {
+    coverBytes = fs.readFileSync(media.coverPath);
+    if (sha256Hex(coverBytes) !== media.coverSha256) {
+      throw new Error("the project cover copy changed after import; re-select the cover");
+    }
   }
 
   const entries: ZipEntryInput[] = [
@@ -395,12 +398,10 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
       data: audioBytes,
       compress: true,
     },
-    {
-      name: `cover.${media.coverExtension}` as "cover.jpg" | "cover.png" | "cover.webp",
-      data: coverBytes,
-      compress: true,
-    },
   ];
+  if (coverBytes && coverExtension) {
+    entries.push({ name: `cover.${coverExtension}`, data: coverBytes, compress: true });
+  }
   const zip = buildZip(entries, "reetalk");
   const aesKey = getAesKey(options.encryptionKeyId);
   const pack = encryptPack(zip, options.encryptionKeyId, aesKey);
@@ -443,10 +444,12 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   writeFileAtomic(path.join(songDir, "latest.json"), manifestJson, 0o444);
   // Readable cover next to the pack (1.0.23). Best effort: the pack and the
   // manifest are the contract, a locked cover.jpg must not fail the export.
-  try {
-    writePackageCover(songDir, coverBytes, media.coverExtension);
-  } catch (error) {
-    audit(projectId, "package-cover-failed", "system", { message: (error as Error).message });
+  if (coverBytes && coverExtension) {
+    try {
+      writePackageCover(songDir, coverBytes, coverExtension);
+    } catch (error) {
+      audit(projectId, "package-cover-failed", "system", { message: (error as Error).message });
+    }
   }
 
   const verification = verifyArtifacts({
@@ -588,10 +591,16 @@ export function verifyArtifacts(input: VerifyInput) {
       throw new Error("audio hash inside the pack does not match the selected audio");
     }
     detail.push(`audio sha256 ok (${audioSha})`);
-    const coverBytes = zip.files[dialogue.media.cover.path];
-    if (!coverBytes) throw new Error("pack is missing the cover referenced by dialogue.json");
-    if (sha256Hex(coverBytes) !== dialogue.media.cover.sha256) throw new Error("cover hash mismatch inside the pack");
-    detail.push("cover sha256 ok");
+    const packedCovers = zip.entries.filter((entry) => entry.name.startsWith("cover."));
+    if (dialogue.media.cover) {
+      const coverBytes = zip.files[dialogue.media.cover.path];
+      if (!coverBytes) throw new Error("pack is missing the cover referenced by dialogue.json");
+      if (sha256Hex(coverBytes) !== dialogue.media.cover.sha256) throw new Error("cover hash mismatch inside the pack");
+      detail.push("cover sha256 ok");
+    } else {
+      if (packedCovers.length) throw new Error("pack holds a cover that dialogue.json does not declare");
+      detail.push("no cover in the pack (optional)");
+    }
     contentOk = true;
   } else {
     const lessonFromPack = zip.files["lesson.json"];
@@ -682,6 +691,15 @@ export function verifyExport(exportId: string): { verified: boolean; detail: str
         throw new Error(`packed dialogue failed validation: ${issues[0].path} ${issues[0].message}`);
       }
       detail.push("dialogue.json validates against the ReeTalk contract");
+      const packedCovers = zip.entries.filter((entry) => entry.name.startsWith("cover."));
+      if (dialogue.media.cover) {
+        const coverBytes = zip.files[dialogue.media.cover.path];
+        if (!coverBytes || sha256Hex(coverBytes) !== dialogue.media.cover.sha256) throw new Error("cover inside the pack does not match dialogue.json");
+        detail.push(`cover bytes match ${dialogue.media.cover.path}`);
+      } else {
+        if (packedCovers.length) throw new Error("pack holds a cover that dialogue.json does not declare");
+        detail.push("no cover in the pack (optional)");
+      }
       audioPath = dialogue.media.audio.path;
       audioDeclaredSha = dialogue.media.audio.sha256;
     } else {

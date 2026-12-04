@@ -427,8 +427,8 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
  * complete timings, and valid lesson content.
  */
 export const EXPORT_GATES = ["audio", "duration", "timed", "timing", "story-timed", "content"] as const;
-/** ReeTalk adds a hard cover gate: every dialogue pack ships one. */
-export const EXPORT_GATES_REETALK = ["audio", "duration", "timed", "timing", "cover", "content"] as const;
+/** The cover is not a gate since 1.0.24: a ReeTalk pack may ship without one. */
+export const EXPORT_GATES_REETALK = ["audio", "duration", "timed", "timing", "content"] as const;
 
 export function exportGatesFor(kind: ContentKind): readonly string[] {
   return kind === "reetalk" ? EXPORT_GATES_REETALK : EXPORT_GATES;
@@ -496,10 +496,11 @@ function reetalkPreflight(
     },
     {
       key: "cover",
-      labelFa: "کاور انتخاب شده است (برای ری‌تاک الزامی)",
-      labelEn: "Cover selected (mandatory for ReeTalk)",
-      ok: coverReady,
-      detail: coverReady ? `${media?.coverExtension} · ${media?.coverSha256?.slice(0, 12)}…` : "کاوری انتخاب نشده",
+      labelFa: "کاور (اختیاری)",
+      labelEn: "Cover (optional)",
+      // Informational only — not in EXPORT_GATES_REETALK.
+      ok: true,
+      detail: coverReady ? `${media?.coverExtension} · ${media?.coverSha256?.slice(0, 12)}…` : "بدون کاور — بسته بدون تصویر ساخته می‌شود",
     },
     {
       key: "content",

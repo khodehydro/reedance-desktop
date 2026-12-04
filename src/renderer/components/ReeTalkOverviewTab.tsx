@@ -12,7 +12,7 @@ import { CoverGenerateButton, CoverGenerateDialog } from "./CoverImage";
 /**
  * Read-only overview for a ReeTalk dialogue project: the content arrives
  * validated from the content agent and is never edited here — only the
- * recorded audio and the mandatory cover are managed from this tab.
+ * recorded audio and the optional cover (1.0.24) are managed from this tab.
  */
 export function ReeTalkOverviewTab({
   detail,
@@ -140,8 +140,8 @@ export function ReeTalkOverviewTab({
         <Section
           title={t("صوت ضبط‌شده و کاور", "Recorded audio and cover")}
           description={t(
-            "خروجی ری‌تاک دقیقاً سه فایل دارد: dialogue.json، صوت گویندگان و یک کاور. کاور برای ری‌تاک الزامی است.",
-            "A ReeTalk pack holds exactly three files: dialogue.json, the recorded dialogue audio and one cover. The cover is mandatory.",
+            "بستهٔ ری‌تاک شامل dialogue.json و صوت گویندگان است. کاور اختیاری است: اگر انتخاب شود داخل بسته هم می‌رود و همیشه یک نسخه‌اش (cover.jpg) کنار بسته در پوشهٔ پکیج قرار می‌گیرد.",
+            "A ReeTalk pack holds dialogue.json and the recorded dialogue audio. The cover is optional: when selected it ships inside the pack too, and a copy (cover.jpg) always sits next to the pack in the package folder.",
           )}
           actions={
             <span className="row gap-sm">
@@ -202,10 +202,10 @@ export function ReeTalkOverviewTab({
             </span>
           </div>
           {!media?.coverPath ? (
-            <Callout tone="bad" title={t("کاور الزامی است", "Cover is mandatory")}>
+            <Callout tone="warn" title={t("بدون کاور", "No cover")}>
               {t(
-                "بستهٔ ری‌تاک بدون کاور ساخته نمی‌شود: یک تصویر مجوزدار با نسبت تقریبی ۵:۳ انتخاب کن.",
-                "No cover, no ReeTalk pack: pick a licensed image at roughly a 5:3 ratio.",
+                "خروجی بدون کاور هم ساخته می‌شود (فقط dialogue.json و صوت). توجه: نسخهٔ فعلی اپ اندروید (0.1.4) هنوز کاور را داخل بسته لازم دارد و بستهٔ بدون کاور را نصب نمی‌کند، تا وقتی اپ به‌روز شود و تصویر را از لینک بگیرد.",
+                "The pack is built without a cover too (dialogue.json + audio only). Note: the current Android app (0.1.4) still requires the cover inside the pack and refuses a cover-less pack until it is updated to load the image from a link.",
               )}
             </Callout>
           ) : null}

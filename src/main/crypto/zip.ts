@@ -7,7 +7,7 @@ import { unzipSync, zipSync, type Zippable } from "fflate";
  * STORE or DEFLATE only, no extra fields, no data descriptors, no encryption,
  * no ZIP64 and no duplicate entries. A song pack has at most four entries
  * (lesson.json + one audio + optional cover + optional story audio); a ReeTalk
- * pack has exactly three (dialogue.json + one audio + one cover).
+ * pack has dialogue.json + one audio + an optional cover (1.0.24: the cover is no longer mandatory).
  *
  * Every entry is packed at the maximum DEFLATE level so the pack is tighter
  * than a standard ZIP: lesson.json and uncompressed sources (WAV PCM) shrink
@@ -22,7 +22,7 @@ export const ZIP_MAX_PLAINTEXT = 256 * 1024 * 1024;
  * Content profile of the plaintext ZIP.
  *
  * - `lesson`  — song pack: `lesson.json` + one audio + optional cover + optional story (2..4 entries).
- * - `reetalk` — dialogue pack: exactly `dialogue.json` + one audio + one cover (3 entries, cover mandatory).
+ * - `reetalk` — dialogue pack: `dialogue.json` + one audio + optional cover (2..3 entries).
  */
 export type ZipProfile = "lesson" | "reetalk";
 
@@ -46,14 +46,16 @@ const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/;
 function validateProfile(entries: ZipEntryInput[], profile: ZipProfile): void {
   const names = entries.map((entry) => entry.name);
   if (profile === "reetalk") {
-    if (entries.length !== 3) {
-      throw new Error(`a ReeTalk ZIP must contain exactly 3 entries (dialogue.json + audio + cover), found ${entries.length}`);
+    if (entries.length < 2 || entries.length > 3) {
+      throw new Error(`a ReeTalk ZIP must contain 2..3 entries (dialogue.json + audio + optional cover), found ${entries.length}`);
     }
     if (!names.includes("dialogue.json")) throw new Error("ReeTalk ZIP has no dialogue.json");
     if (names.includes("lesson.json")) throw new Error("a ReeTalk ZIP must not contain lesson.json");
     if (names.some((name) => name.startsWith("story."))) throw new Error("a ReeTalk ZIP must not contain story audio");
     if (!names.some((name) => name.startsWith("audio."))) throw new Error("a ReeTalk ZIP has no audio entry");
-    if (!names.some((name) => name.startsWith("cover."))) throw new Error("a ReeTalk ZIP has no cover entry");
+    if (names.filter((name) => name.startsWith("audio.")).length !== 1) throw new Error("a ReeTalk ZIP must contain exactly one audio entry");
+    if (names.filter((name) => name.startsWith("cover.")).length > 1) throw new Error("a ReeTalk ZIP may contain at most one cover");
+    if (entries.length === 3 && !names.some((name) => name.startsWith("cover."))) throw new Error("the third ReeTalk ZIP entry must be the cover");
     return;
   }
   if (entries.length < 2 || entries.length > ZIP_MAX_ENTRIES) {
@@ -125,11 +127,15 @@ export function readZipStrict(data: Buffer, maxTotal = ZIP_MAX_TOTAL, profile: Z
     entries.push({ name, size: bytes.length });
   }
   if (profile === "reetalk") {
-    if (entries.length !== 3) {
-      throw new Error(`a ReeTalk ZIP must contain exactly 3 entries, found ${entries.length}`);
+    if (entries.length < 2 || entries.length > 3) {
+      throw new Error(`a ReeTalk ZIP must contain 2..3 entries (cover optional), found ${entries.length}`);
     }
     if (!files["dialogue.json"]) throw new Error("ZIP has no dialogue.json");
     if (files["lesson.json"]) throw new Error("a ReeTalk ZIP must not contain lesson.json");
+    const names = entries.map((entry) => entry.name);
+    if (names.filter((name) => name.startsWith("audio.")).length !== 1) throw new Error("a ReeTalk ZIP must contain exactly one audio entry");
+    if (names.some((name) => name.startsWith("story."))) throw new Error("a ReeTalk ZIP must not contain story audio");
+    if (names.filter((name) => name.startsWith("cover.")).length !== entries.length - 2) throw new Error("the only optional ReeTalk ZIP entry is the cover");
     return { entries, files };
   }
   if (entries.length < 2 || entries.length > ZIP_MAX_ENTRIES) {

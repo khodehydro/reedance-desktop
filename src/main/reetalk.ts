@@ -1,4 +1,5 @@
 import type {
+  ReetalkMediaCover,
   Issue,
   LyricMark,
   MediaInfo,
@@ -13,7 +14,8 @@ import { SUPPORTED_LANGUAGES } from "../shared/types";
  *
  * A ReeTalk project is deliberately separate from the song lesson pipeline
  * (REETALK_PACKAGE_FA.md §3): its raw file never enters the lyric timeline
- * tools, its pack always ships exactly `dialogue.json + audio + cover`, and its
+ * tools, its pack ships `dialogue.json + audio` plus the cover when one is
+ * selected (optional since 1.0.24), and its
  * manifest is payload v2. Timings come only from the operator recording them
  * against the real audio — no TTS, no estimated text timings — so a turn keeps
  * a recorded end when there is one and otherwise derives it from the next
@@ -459,9 +461,9 @@ export function assembleDialogue(input: {
   contentVersionCode: number;
 }): ReetalkDialogue {
   const { draft, marks, media, contentVersionCode } = input;
-  if (!media.coverPath || !media.coverSha256 || !media.coverMimeType || !media.coverExtension) {
-    throw new Error("a ReeTalk pack needs a cover image: select the cover before exporting");
-  }
+  // The cover is optional (1.0.24): shipped when selected, otherwise the pack
+  // is dialogue.json + audio and the app shows its catalog image link.
+  const hasCover = !!(media.coverPath && media.coverSha256 && media.coverMimeType && media.coverExtension);
   const byTurn = new Map(marks.map((mark) => [mark.lineId, mark]));
   const durationMs = Math.round(media.durationMs);
 
@@ -495,11 +497,15 @@ export function assembleDialogue(input: {
         durationMs,
         sha256: media.audioSha256,
       },
-      cover: {
-        path: `cover.${media.coverExtension}` as ReetalkDialogue["media"]["cover"]["path"],
-        mimeType: media.coverMimeType as ReetalkDialogue["media"]["cover"]["mimeType"],
-        sha256: media.coverSha256,
-      },
+      ...(hasCover
+        ? {
+            cover: {
+              path: `cover.${media.coverExtension}` as ReetalkMediaCover["path"],
+              mimeType: media.coverMimeType as ReetalkMediaCover["mimeType"],
+              sha256: media.coverSha256!,
+            },
+          }
+        : {}),
     },
   };
 }
@@ -575,11 +581,13 @@ export function validateReeTalkDialogue(
       severity: "error",
     });
   }
-  if (!COVER_PAIRS[cover.path] || COVER_PAIRS[cover.path] !== cover.mimeType) {
-    issues.push({ path: "$.media.cover", message: "cover path/mimeType pair is not allowed", severity: "error" });
-  }
-  if (!SHA_RE.test(cover.sha256)) {
-    issues.push({ path: "$.media.cover.sha256", message: "sha256 must be lowercase hex", severity: "error" });
+  if (cover) {
+    if (!COVER_PAIRS[cover.path] || COVER_PAIRS[cover.path] !== cover.mimeType) {
+      issues.push({ path: "$.media.cover", message: "cover path/mimeType pair is not allowed", severity: "error" });
+    }
+    if (!SHA_RE.test(cover.sha256)) {
+      issues.push({ path: "$.media.cover.sha256", message: "sha256 must be lowercase hex", severity: "error" });
+    }
   }
 
   return issues;

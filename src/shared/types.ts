@@ -506,7 +506,8 @@ export interface ReetalkDialogue {
   speakers: ReetalkSpeaker[];
   turns: ReetalkTimedTurn[];
   learning: ReetalkLearning;
-  media: { audio: ReetalkMediaAudio; cover: ReetalkMediaCover };
+  /** `cover` is optional since Studio 1.0.24: the app can show a catalog image link instead. */
+  media: { audio: ReetalkMediaAudio; cover?: ReetalkMediaCover };
 }
 
 /** Signed `latest.json` payload for ReeTalk (manifestVersion 2). */

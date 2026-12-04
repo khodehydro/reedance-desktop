@@ -89,3 +89,49 @@ test("the ZIP reader refuses traversal, duplicates and unknown entries", () => {
   );
   assert.throws(() => readZipStrict(Buffer.from("not a zip")), /invalid|zip/i);
 });
+
+test("ReeTalk ZIP profile: the cover is optional (1.0.24), audio and dialogue.json are not", () => {
+  const dialogue = Buffer.from("{}", "utf8");
+  const cover = crypto.randomBytes(512);
+  const bare = buildZip(
+    [
+      { name: "dialogue.json", data: dialogue, compress: true },
+      { name: "audio.mp3", data: audio, compress: false },
+    ],
+    "reetalk",
+  );
+  assert.deepEqual(readZipStrict(bare, undefined, "reetalk").entries.map((entry) => entry.name), ["dialogue.json", "audio.mp3"]);
+  const full = buildZip(
+    [
+      { name: "dialogue.json", data: dialogue, compress: true },
+      { name: "audio.mp3", data: audio, compress: false },
+      { name: "cover.jpg", data: cover, compress: false },
+    ],
+    "reetalk",
+  );
+  assert.equal(readZipStrict(full, undefined, "reetalk").entries.length, 3);
+  assert.throws(() => buildZip([{ name: "dialogue.json", data: dialogue, compress: true }], "reetalk"), /2\.\.3 entries/);
+  assert.throws(
+    () =>
+      buildZip(
+        [
+          { name: "dialogue.json", data: dialogue, compress: true },
+          { name: "audio.mp3", data: audio, compress: false },
+          { name: "audio.wav", data: audio, compress: false },
+        ],
+        "reetalk",
+      ),
+    /exactly one audio/,
+  );
+  assert.throws(
+    () =>
+      buildZip(
+        [
+          { name: "dialogue.json", data: dialogue, compress: true },
+          { name: "cover.jpg", data: cover, compress: false },
+        ],
+        "reetalk",
+      ),
+    /no audio entry/,
+  );
+});

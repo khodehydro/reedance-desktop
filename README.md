@@ -21,8 +21,8 @@ is released. Older vendored contract copies are still widened in memory
 Alongside song lessons the studio imports **ReeTalk** dialogues
 (`*.reetalkdraft.json`, `contentType: "reetalk"`): a two-speaker conversation
 with its learning blocks, timed against the operator's own recorded audio. A
-ReeTalk pack is deliberately different — exactly `dialogue.json + audio + cover`
-(the cover is mandatory and, like every cover, ships byte-for-byte — never resized or recompressed), a `manifestVersion: 2` payload keyed by `dialogueId`,
+ReeTalk pack is deliberately different — `dialogue.json + audio`, plus the
+cover when one is selected (optional since 1.0.24; like every cover it ships byte-for-byte — never resized or recompressed), a `manifestVersion: 2` payload keyed by `dialogueId`,
 and no-overlap timing rules where a recorded turn end is kept as a silence gap
 and a missing end falls back to the next turn's start (last turn: the audio
 duration). ReeTalk content is fully editable after import (Dialogue & turns,
@@ -121,6 +121,15 @@ is saved straight into the dialogue's package folder next to the packs:
 `.rdpack` files, `latest.json` and `manifests/` whenever a cover is applied and
 on every ReeTalk export. The dialog shows the saved file with *Show in folder*.
 1.0.22 candidates in the studio folder can still be applied.
+
+**The cover is optional in ReeTalk packs (1.0.24)** — the Android app will
+show catalog image links before download, so a dialogue no longer needs a
+cover to export. Without one the pack is `dialogue.json + audio` and
+`dialogue.json` has no `media.cover`; with one, nothing changes (cover inside
+the pack, `cover.jpg` next to it). **Compatibility:** the Android app 0.1.4
+still requires exactly one cover in a ReeTalk pack and refuses a cover-less
+one until it is updated — see
+`docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses

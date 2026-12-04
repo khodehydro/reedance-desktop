@@ -311,12 +311,29 @@ test("state machine: timed turns flip sync-incomplete → review-ready", () => {
   assert.ok(detail.marks.every((mark) => mark.startMs !== null));
 });
 
-test("export stays locked until the mandatory cover is selected", () => {
+test("the cover is optional: a ReeTalk pack without one is dialogue.json + audio (1.0.24)", () => {
   const before = preflight(projectId);
   const coverGate = before.gates.find((gate) => gate.key === "cover");
-  assert.equal(coverGate?.ok, false);
-  assert.equal(before.canExport, false);
-  assert.throws(() => runQuickExport(projectId, {}, { archiveRoot }), /export is locked/);
+  assert.equal(coverGate?.ok, true, "the cover gate is informational only");
+  assert.equal(coverGate?.labelEn, "Cover (optional)");
+  assert.equal(before.canExport, true, before.gates.filter((gate) => !gate.ok).map((gate) => gate.key).join(","));
+
+  const bare = runQuickExport(projectId, {}, { archiveRoot });
+  assert.equal(bare.versionCode, 1);
+  const bareCheck = verifyExport(bare.exportId);
+  assert.ok(bareCheck.verified, bareCheck.detail.join(" | "));
+  assert.ok(bareCheck.detail.some((line) => line.includes("no cover in the pack")), bareCheck.detail.join(" | "));
+  const { encryptionKeyId } = ensureStudioKeys();
+  const bareZip = readZipStrict(decryptPack(fs.readFileSync(bare.packPath), getAesKey(encryptionKeyId)).plaintext, ZIP_MAX_TOTAL, "reetalk");
+  assert.deepEqual(bareZip.entries.map((entry) => entry.name), ["dialogue.json", "audio.wav"]);
+  const bareDialogue = JSON.parse(bareZip.files["dialogue.json"].toString("utf8")) as ReetalkDialogue;
+  assert.equal("cover" in bareDialogue.media, false, "dialogue.json declares no cover");
+  const packageFolder = path.dirname(bare.packPath);
+  assert.deepEqual(
+    fs.readdirSync(packageFolder).filter((name) => name.startsWith("cover.")),
+    [],
+    "no cover file appears in the package folder either",
+  );
 
   const coverSource = path.join(workspace, "cover.png");
   fs.writeFileSync(coverSource, pngHeader(1600, 1600, 4096));
@@ -330,10 +347,11 @@ test("export stays locked until the mandatory cover is selected", () => {
 
   const after = preflight(projectId);
   assert.equal(after.gates.find((gate) => gate.key === "cover")?.ok, true);
+  assert.match(after.gates.find((gate) => gate.key === "cover")?.detail ?? "", /^png · /);
   assert.equal(after.canExport, true, after.gates.filter((gate) => !gate.ok).map((gate) => gate.key).join(","));
 });
 
-test("an exportable ReeTalk pack holds exactly dialogue.json + audio + cover", () => {
+test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover", () => {
   // Record one explicit end (a silence gap) and leave the rest to the fallback.
   const detail = getProjectDetail(projectId);
   const media = detail.media!;
@@ -350,7 +368,7 @@ test("an exportable ReeTalk pack holds exactly dialogue.json + audio + cover", (
   );
 
   const outcome = runQuickExport(projectId, {}, { archiveRoot });
-  assert.equal(outcome.versionCode, 1);
+  assert.equal(outcome.versionCode, 2, "v1 was the cover-less pack");
   const check = verifyExport(outcome.exportId);
   assert.ok(check.verified, check.detail.join(" | "));
 
@@ -384,7 +402,7 @@ test("an exportable ReeTalk pack holds exactly dialogue.json + audio + cover", (
   }
   assert.equal(dialogue.schemaVersion, 1);
   assert.equal(dialogue.dialogueId, "greeting-dialogue");
-  assert.equal(dialogue.contentVersionCode, 1);
+  assert.equal(dialogue.contentVersionCode, 2);
 
   // Recorded end is kept (the gap stays), missing ends fall back to the next
   // turn's start, and the last turn closes at the audio duration.
@@ -409,7 +427,7 @@ test("an exportable ReeTalk pack holds exactly dialogue.json + audio + cover", (
   assert.equal(payload.manifestVersion, 2);
   assert.equal(payload.contentType, "reetalk");
   assert.equal(payload.dialogueId, "greeting-dialogue");
-  assert.equal(payload.contentVersionCode, 1);
+  assert.equal(payload.contentVersionCode, 2);
   assert.equal("displayVersion" in payload, false, "v2 has no displayVersion");
   assert.equal("releasedAt" in payload, false, "v2 has no releasedAt");
   assert.equal(payload.package && (payload.package as { sha256?: string }).sha256, outcome.packSha256);
