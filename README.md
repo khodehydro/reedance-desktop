@@ -126,9 +126,10 @@ on every ReeTalk export. The dialog shows the saved file with *Show in folder*.
 show catalog image links before download, so a dialogue no longer needs a
 cover to export. Without one the pack is `dialogue.json + audio` and
 `dialogue.json` has no `media.cover`; with one, nothing changes (cover inside
-the pack, `cover.jpg` next to it). **Compatibility:** the Android app 0.1.4
-still requires exactly one cover in a ReeTalk pack and refuses a cover-less
-one until it is updated — see
+the pack, `cover.jpg` next to it). **Compatibility:** Android **0.1.5**
+(`reedance-android` commit `8c97941`) installs cover-less ReeTalk packs and
+shows the catalog `coverUrl` instead; 0.1.4 and older still require exactly
+one cover. Android-side spec:
 `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
 The UI is Persian-first with a full English switch, RTL, blue/white, ships

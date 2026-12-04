@@ -202,10 +202,10 @@ export function ReeTalkOverviewTab({
             </span>
           </div>
           {!media?.coverPath ? (
-            <Callout tone="warn" title={t("بدون کاور", "No cover")}>
+            <Callout tone="info" title={t("بدون کاور", "No cover")}>
               {t(
-                "خروجی بدون کاور هم ساخته می‌شود (فقط dialogue.json و صوت). توجه: نسخهٔ فعلی اپ اندروید (0.1.4) هنوز کاور را داخل بسته لازم دارد و بستهٔ بدون کاور را نصب نمی‌کند، تا وقتی اپ به‌روز شود و تصویر را از لینک بگیرد.",
-                "The pack is built without a cover too (dialogue.json + audio only). Note: the current Android app (0.1.4) still requires the cover inside the pack and refuses a cover-less pack until it is updated to load the image from a link.",
+                "خروجی بدون کاور هم ساخته می‌شود (فقط dialogue.json و صوت). اپ اندروید از نسخهٔ 0.1.5 این بسته را نصب می‌کند و تصویر را از لینک کاتالوگ (coverUrl) نشان می‌دهد؛ نسخهٔ 0.1.4 و قبل‌تر بستهٔ بدون کاور را نصب نمی‌کنند.",
+                "The pack is built without a cover too (dialogue.json + audio only). The Android app installs it from 0.1.5 on and shows the catalog image link (coverUrl); 0.1.4 and older refuse a cover-less pack.",
               )}
             </Callout>
           ) : null}
