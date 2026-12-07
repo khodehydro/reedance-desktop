@@ -214,6 +214,23 @@ const MIGRATIONS: string[] = [
   DROP TABLE songs;
   ALTER TABLE songs_next RENAME TO songs;
   `,
+
+  /* v6 — sync preservation (1.0.27): timings of lines/turns/story lines that
+     disappear are parked per audio instead of deleted, and come back when the
+     same line (same id or same text) returns. */
+  `
+  CREATE TABLE IF NOT EXISTS parked_marks(
+    project_id TEXT NOT NULL REFERENCES projects(project_id) ON DELETE CASCADE,
+    track TEXT NOT NULL CHECK(track IN ('lyric','story')),
+    audio_sha TEXT NOT NULL,
+    line_id TEXT NOT NULL,
+    text_key TEXT NOT NULL,
+    start_ms INTEGER,
+    end_ms INTEGER,
+    parked_at TEXT NOT NULL,
+    PRIMARY KEY(project_id, track, audio_sha, line_id)
+  );
+  `,
 ];
 
 export async function openDatabase(): Promise<void> {

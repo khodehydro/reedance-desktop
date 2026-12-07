@@ -236,8 +236,8 @@ export function StoryTab({
               <strong>{t("صدای متن داستان", "Story narration audio")}</strong>
               <p className="tiny">
                 {t(
-                  "فایل صوتی (mp3، m4a یا wav) که خودتان انتخاب می‌کنید؛ در خروجی به صورت story.<نوع> و در lesson.json با هش آن می‌آید. بعد از افزودن، در نمای «سینک با صوت» همهٔ سطرهای داستان باید زمان بگیرند — بدون آن خروجی بسته است. عوض‌کردن فایل صوت، زمان‌ها را پاک می‌کند.",
-                  "An audio file (mp3, m4a or wav) you choose yourself; it ships in the pack as story.<ext> and is referenced from lesson.json with its hash. Once added, every story line must be timed in the “Sync with audio” view — the export stays blocked until then. Choosing another file clears the timings.",
+                  "فایل صوتی (mp3، m4a یا wav) که خودتان انتخاب می‌کنید؛ در خروجی به صورت story.<نوع> و در lesson.json با هش آن می‌آید. بعد از افزودن، در نمای «سینک با صوت» همهٔ سطرهای داستان باید زمان بگیرند — بدون آن خروجی بسته است. با عوض‌کردن فایل صوت، زمان‌ها برای صوت قبلی کنار گذاشته می‌شوند و اگر همان فایل را دوباره انتخاب کنید برمی‌گردند. تغییر متن JSON یا بخش آموزشی به این زمان‌ها دست نمی‌زند.",
+                  "An audio file (mp3, m4a or wav) you choose yourself; it ships in the pack as story.<ext> and is referenced from lesson.json with its hash. Once added, every story line must be timed in the “Sync with audio” view — the export stays blocked until then. Choosing another file parks the timings with the old audio; picking that file again brings them back. JSON or learning-layer changes never touch them.",
                 )}
               </p>
             </div>

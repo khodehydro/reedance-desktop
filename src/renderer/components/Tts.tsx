@@ -472,12 +472,12 @@ export function TtsGenerateDialog({
               <Callout tone="warn">
                 {target === "dialogue"
                   ? t(
-                      `صوت فعلی مکالمه جایگزین می‌شود${plan.existingMarks ? ` و ${plan.existingMarks} زمان‌بندی فعلی پاک می‌شود` : ""}.`,
-                      `The current dialogue audio will be replaced${plan.existingMarks ? ` and its ${plan.existingMarks} timings cleared` : ""}.`,
+                      `صوت فعلی مکالمه جایگزین می‌شود${plan.existingMarks ? `؛ ${plan.existingMarks} زمان‌بندی فعلی برای صوت قبلی کنار گذاشته می‌شود و اگر همان صوت را دوباره انتخاب کنید برمی‌گردد` : ""}.`,
+                      `The current dialogue audio will be replaced${plan.existingMarks ? `; its ${plan.existingMarks} timings are parked with the old audio and return if you pick that audio again` : ""}.`,
                     )
                   : t(
-                      `صوت فعلی داستان جایگزین می‌شود${plan.existingMarks ? ` و ${plan.existingMarks} زمان‌بندی فعلی پاک می‌شود` : ""}.`,
-                      `The current story audio will be replaced${plan.existingMarks ? ` and its ${plan.existingMarks} timings cleared` : ""}.`,
+                      `صوت فعلی داستان جایگزین می‌شود${plan.existingMarks ? `؛ ${plan.existingMarks} زمان‌بندی فعلی برای صوت قبلی کنار گذاشته می‌شود و اگر همان صوت را دوباره انتخاب کنید برمی‌گردد` : ""}.`,
+                      `The current story audio will be replaced${plan.existingMarks ? `; its ${plan.existingMarks} timings are parked with the old audio and return if you pick that audio again` : ""}.`,
                     )}
               </Callout>
             ) : null}

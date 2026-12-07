@@ -477,7 +477,7 @@ test("replacing the JSON keeps audio, cover and timings; the next export gets a 
 
   const outcome = replaceDraftFile(projectId, file);
   assert.equal(outcome.total, next.turns.length);
-  assert.equal(outcome.changed, 1, "one turn changed text/translation");
+  assert.equal(outcome.changed, 0, "a translation edit does not touch the timed text");
   assert.equal(outcome.added, 0);
   assert.equal(outcome.removed, 0);
   assert.equal(outcome.timingsKept, timedBefore, "every surviving turn keeps its timing");

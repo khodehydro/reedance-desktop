@@ -372,10 +372,30 @@ export function ProjectPage({
             <div className="replace-stats">
               <div><b>{replaced.total}</b><span>{reetalk ? t("نوبت", "turns") : t("سطر", "lines")}</span></div>
               <div className="is-ok"><b>{replaced.timingsKept}</b><span>{t("زمان حفظ شد", "timings kept")}</span></div>
+              {replaced.timingsMoved ? (
+                <div className="is-ok"><b>{replaced.timingsMoved}</b><span>{t("با متن به شناسهٔ تازه رفت", "followed their text to a new id")}</span></div>
+              ) : null}
+              {replaced.timingsRestored ? (
+                <div className="is-ok"><b>{replaced.timingsRestored}</b><span>{t("از قبل برگشت", "restored from earlier")}</span></div>
+              ) : null}
               <div className={replaced.added ? "is-warn" : ""}><b>{replaced.added}</b><span>{t("جدید (نیاز به زمان)", "new (need timing)")}</span></div>
-              <div className={replaced.changed ? "is-warn" : ""}><b>{replaced.changed}</b><span>{t("تغییرکرده (نیاز به بازبینی)", "changed (need review)")}</span></div>
-              <div><b>{replaced.removed}</b><span>{t("حذف شد", "removed")}</span></div>
+              <div className={replaced.changed ? "is-warn" : ""}><b>{replaced.changed}</b><span>{t("متن عوض شد (نیاز به بازبینی)", "text changed (need review)")}</span></div>
+              <div><b>{replaced.timingsParked}</b><span>{t("زمان کنار گذاشته شد", "timings parked")}</span></div>
             </div>
+            {replaced.story.total > 0 || replaced.story.parked > 0 ? (
+              <div className="replace-stats">
+                <div><b>{replaced.story.total}</b><span>{t("سطر داستان", "story lines")}</span></div>
+                <div className="is-ok"><b>{replaced.story.kept + replaced.story.moved + replaced.story.restored}</b><span>{t("زمان داستان حفظ شد", "story timings kept")}</span></div>
+                <div className={replaced.story.needTiming ? "is-warn" : ""}><b>{replaced.story.needTiming}</b><span>{t("نیاز به زمان", "need timing")}</span></div>
+                <div><b>{replaced.story.parked}</b><span>{t("کنار گذاشته شد", "parked")}</span></div>
+              </div>
+            ) : null}
+            <Callout tone="ok" title={t("سینک‌ها به متن وصل‌اند", "Timings follow the text")}>
+              {t(
+                "تغییر ترجمه، توکن‌ها، لغات، گرامر و بقیهٔ بخش آموزشی هیچ اثری روی سینک ندارد. اگر شناسهٔ سطرها عوض شده یا سطری اضافه شده باشد، زمان هر سطر با متن خودش جابه‌جا می‌شود. زمان سطرهایی که در فایل تازه نیستند پاک نمی‌شود؛ کنار گذاشته می‌شود و اگر همان سطر دوباره بیاید، خودکار برمی‌گردد.",
+                "Translations, tokens, vocabulary, grammar and the rest of the learning layer never touch the sync. Renumbered or inserted lines keep each timing on its own text. Timings of lines missing from the new file are not deleted: they are parked and return automatically when the same line comes back.",
+              )}
+            </Callout>
             <Callout tone="info" title={t(`خروجی بعدی: نسخهٔ ${replaced.nextVersionCode}`, `Next export: version ${replaced.nextVersionCode}`)}>
               {t(
                 "صوت و کاور دست‌نخورده ماندند. تأیید قبلی باطل شد؛ بعد از بررسی تایم‌لاین دوباره خروجی بگیرید تا نسخهٔ جدید ساخته شود.",

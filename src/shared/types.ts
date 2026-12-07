@@ -845,9 +845,17 @@ export interface ReplaceDraftOutcome {
   total: number;
   added: number;
   removed: number;
-  /** Same id, different text/translation/tokens: timing kept, review reset. */
+  /** Lines/turns whose sung or spoken text changed: timing kept, review reset. */
   changed: number;
   timingsKept: number;
+  /** Timings that followed their text to a new id (renumbered / inserted lines). */
+  timingsMoved: number;
+  /** Timings brought back from the parking (the line had disappeared earlier). */
+  timingsRestored: number;
+  /** Timings whose line is gone: parked, not deleted; they return with the line. */
+  timingsParked: number;
+  /** Story narration sync (songs; zeros for ReeTalk). */
+  story: { total: number; kept: number; moved: number; restored: number; parked: number; needTiming: number };
   nextVersionCode: number;
   warnings: number;
 }

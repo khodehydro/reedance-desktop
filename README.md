@@ -132,6 +132,22 @@ shows the catalog `coverUrl` instead; 0.1.4 and older still require exactly
 one cover. Android-side spec:
 `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+**Syncs survive JSON changes (1.0.27)** — timings belong to the sung or
+spoken *text*, not to the learning layer. Replace JSON and in-studio edits
+re-attach every song, story and ReeTalk timing by text (`src/shared/syncCarry.ts`):
+- same id and same text keeps its timing in place;
+- renumbered ids, inserted lines and repeated choruses pair up by identical text,
+  in order;
+- a same-id typo fix keeps its timing but needs review again.
+
+Translations, tokens, vocabulary, grammar and every other learning field never
+touch the sync. Reviews are bound to the text only (older reviews still count).
+Timings whose line disappears are **parked per audio** in `parked_marks` (DB v6)
+instead of deleted. They come back automatically when the same line returns,
+under the same id or the same text. The same holds when you pick another song or
+story audio and then the original again. The Replace JSON dialog reports kept /
+moved / restored / parked timings for lyrics and story.
+
 **Song highlights (1.0.26)** — every song lesson can carry an optional,
 ordered `highlights` list: the most useful words (≤12), grammar points,
 idioms and sentences (≤5 each) with optional `reasonFa`/`reasonEn`, so a

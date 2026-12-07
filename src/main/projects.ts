@@ -33,6 +33,7 @@ import { hashJson, nowIso, sha256Hex } from "./util";
 import { assembleLesson } from "./lesson";
 import { getSettings } from "./settings";
 import { compactHighlights } from "../shared/highlights";
+import { matchParked, planSyncCarry, syncExactText, syncTextKey, type CarryUnit, type ParkedTiming } from "../shared/syncCarry";
 import { assembleDialogue, turnIds, validateReeTalkDialogue, validateReeTalkDraft } from "./reetalk";
 import { validateContentSemantics, validateDraftStructure, validateLessonStructure } from "./validation";
 
@@ -114,6 +115,15 @@ export function lineHash(line: DraftContent["lyrics"][number]): string {
     translationEn: line.translationEn,
     tokens: line.tokens,
   });
+}
+
+/**
+ * Review binding since 1.0.27: only the *text* that was timed. Translations,
+ * tokens and the learning layer can change without un-reviewing a line.
+ * `lineHash` / `turnHash` remain accepted for reviews recorded earlier.
+ */
+export function syncHash(text: string | null | undefined): string {
+  return hashJson({ syncText: syncExactText(text) });
 }
 
 /** Review binding for a ReeTalk turn: the same idea as `lineHash`. */
@@ -240,11 +250,7 @@ export function markIsReviewed(mark: LyricMark, lineSha: string, audioSha: strin
 
 /** Attach the current review verdict to every mark (audio hash + line hash). */
 export function withReviewState(marks: LyricMark[], content: ProjectContent, media: MediaInfo | null): LyricMark[] {
-  const lineShas = new Map(
-    isReeTalkContent(content)
-      ? content.turns.map((turn) => [turn.id, turnHash(turn)])
-      : content.lyrics.map((line) => [line.id, lineHash(line)]),
-  );
+  const accepted = reviewHashes(content);
   return marks.map((mark) => ({
     ...mark,
     reviewed:
@@ -252,8 +258,249 @@ export function withReviewState(marks: LyricMark[], content: ProjectContent, med
       !!media &&
       mark.reviewedAudioSha === media.audioSha256 &&
       !!mark.reviewedLineSha &&
-      mark.reviewedLineSha === lineShas.get(mark.lineId),
+      (accepted.get(mark.lineId)?.includes(mark.reviewedLineSha) ?? false),
   }));
+}
+
+/** Review hashes that count for each line/turn id: the text-only one and the legacy full one. */
+function reviewHashes(content: ProjectContent): Map<string, string[]> {
+  return new Map(
+    isReeTalkContent(content)
+      ? content.turns.map((turn) => [turn.id, [syncHash(turn.text), turnHash(turn)]])
+      : content.lyrics.map((line) => [line.id, [syncHash(line.text), lineHash(line)]]),
+  );
+}
+
+/** Lines (song) or turns (ReeTalk) as sync units, first occurrence of each id. */
+function syncUnits(content: ProjectContent): CarryUnit[] {
+  const units = isReeTalkContent(content)
+    ? content.turns.map((turn) => ({ id: turn.id, text: turn.text }))
+    : content.lyrics.map((line) => ({ id: line.id, text: line.text }));
+  return uniqueUnits(units);
+}
+
+/** Published story lines as sync units (songs only). */
+function storySyncUnits(content: ProjectContent): CarryUnit[] {
+  if (isReeTalkContent(content)) return [];
+  return uniqueUnits(storyTimingLines(content).map((line) => ({ id: line.id, text: line.text })));
+}
+
+function uniqueUnits(units: CarryUnit[]): CarryUnit[] {
+  const seen = new Set<string>();
+  return units.filter((unit) => (typeof unit.id === "string" && !seen.has(unit.id) ? (seen.add(unit.id), true) : false));
+}
+
+type SyncTrack = "lyric" | "story";
+
+interface ParkInput {
+  lineId: string;
+  text: string;
+  startMs: number | null;
+  endMs: number | null;
+}
+
+/** Keep timings that lost their line, per audio, instead of deleting them. */
+function parkTimings(projectId: string, track: SyncTrack, audioSha: string, entries: readonly ParkInput[]): number {
+  let parked = 0;
+  const at = nowIso();
+  for (const entry of entries) {
+    if (entry.startMs === null && entry.endMs === null) continue;
+    run(
+      `INSERT OR REPLACE INTO parked_marks(project_id, track, audio_sha, line_id, text_key, start_ms, end_ms, parked_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [projectId, track, audioSha, entry.lineId, syncTextKey(entry.text), entry.startMs, entry.endMs, at],
+    );
+    parked += 1;
+  }
+  return parked;
+}
+
+function readParked(projectId: string, track: SyncTrack, audioSha: string): ParkedTiming[] {
+  return all<{ line_id: string; text_key: string; start_ms: number | null; end_ms: number | null }>(
+    "SELECT line_id, text_key, start_ms, end_ms FROM parked_marks WHERE project_id = ? AND track = ? AND audio_sha = ?",
+    [projectId, track, audioSha],
+  ).map((row) => ({ lineId: row.line_id, textKey: row.text_key, startMs: row.start_ms, endMs: row.end_ms }));
+}
+
+function unpark(projectId: string, track: SyncTrack, audioSha: string, lineIds: Iterable<string>): void {
+  for (const lineId of lineIds) {
+    run("DELETE FROM parked_marks WHERE project_id = ? AND track = ? AND audio_sha = ? AND line_id = ?", [projectId, track, audioSha, lineId]);
+  }
+}
+
+/** Parked timings currently waiting for their line, per track (for the UI). */
+export function parkedCounts(projectId: string): { lyric: number; story: number } {
+  const media = readMedia(projectId)?.media ?? null;
+  return {
+    lyric: readParked(projectId, "lyric", media?.audioSha256 ?? "").length,
+    story: media?.storyAudioSha256 ? readParked(projectId, "story", media.storyAudioSha256).length : 0,
+  };
+}
+
+interface LyricMarkRow {
+  line_id: string;
+  start_ms: number | null;
+  end_ms: number | null;
+  reviewed_audio_sha: string | null;
+  reviewed_line_sha: string | null;
+}
+
+export interface SyncCarryReport {
+  kept: number;
+  moved: number;
+  restored: number;
+  parked: number;
+  /** Units whose sung/spoken text changed (timing kept, review needed). */
+  textChanged: number;
+  /** Units with no timing source at all (need timing). */
+  fresh: number;
+  /** Previous units with no successor in the new content. */
+  orphaned: number;
+}
+
+const EMPTY_CARRY: SyncCarryReport = { kept: 0, moved: 0, restored: 0, parked: 0, textChanged: 0, fresh: 0, orphaned: 0 };
+
+/**
+ * Re-attach lyric/turn timings to the new content by text (see syncCarry.ts),
+ * restore parked timings, and park the ones that lost their line.
+ */
+function carryLyricMarks(projectId: string, previous: ProjectContent, next: ProjectContent, audioSha: string): SyncCarryReport {
+  const prevUnits = syncUnits(previous);
+  const nextUnits = syncUnits(next);
+  const plan = planSyncCarry(prevUnits, nextUnits);
+  const prevText = new Map(prevUnits.map((unit) => [unit.id, unit.text]));
+  const prevHashes = reviewHashes(previous);
+  const rows = all<LyricMarkRow>(
+    "SELECT line_id, start_ms, end_ms, reviewed_audio_sha, reviewed_line_sha FROM lyric_marks WHERE project_id = ?",
+    [projectId],
+  );
+  const rowById = new Map(rows.map((row) => [row.line_id, row]));
+  const report: SyncCarryReport = { ...EMPTY_CARRY, textChanged: plan.textChanged.length, orphaned: plan.orphaned.length };
+  const out: LyricMarkRow[] = [];
+  const usedRows = new Set<string>();
+  for (const unit of nextUnits) {
+    const source = plan.sources.get(unit.id);
+    const row = source === undefined ? undefined : rowById.get(source);
+    if (!row || source === undefined) continue;
+    usedRows.add(source);
+    const wasReviewed = !!row.reviewed_line_sha && (prevHashes.get(source)?.includes(row.reviewed_line_sha) ?? false);
+    const keepReview = wasReviewed && syncExactText(prevText.get(source)) === syncExactText(unit.text);
+    out.push({
+      line_id: unit.id,
+      start_ms: row.start_ms,
+      end_ms: row.end_ms,
+      reviewed_audio_sha: keepReview ? row.reviewed_audio_sha : null,
+      reviewed_line_sha: keepReview ? syncHash(unit.text) : null,
+    });
+    if (row.start_ms !== null) {
+      if (source === unit.id) report.kept += 1;
+      else report.moved += 1;
+    }
+  }
+  // Units with no mark row at all (new or returning lines): maybe a parked
+  // timing is waiting for them. A row the operator cleared on purpose stays empty.
+  const rowIds = new Set(out.map((row) => row.line_id));
+  const waiting = nextUnits.filter((unit) => !rowIds.has(unit.id));
+  const parked = readParked(projectId, "lyric", audioSha);
+  const parkedById = new Map(parked.map((entry) => [entry.lineId, entry]));
+  const restored = matchParked(waiting, parked);
+  for (const [unitId, parkedId] of restored) {
+    const entry = parkedById.get(parkedId)!;
+    const index = out.findIndex((row) => row.line_id === unitId);
+    const restoredRow = { line_id: unitId, start_ms: entry.startMs, end_ms: entry.endMs, reviewed_audio_sha: null, reviewed_line_sha: null };
+    if (index >= 0) out[index] = restoredRow;
+    else out.push(restoredRow);
+  }
+  report.restored = restored.size;
+  unpark(projectId, "lyric", audioSha, restored.values());
+  // Everything nobody inherited is parked, never deleted.
+  const orphans = rows.filter((row) => !usedRows.has(row.line_id));
+  report.parked = parkTimings(
+    projectId,
+    "lyric",
+    audioSha,
+    orphans.map((row) => ({ lineId: row.line_id, text: prevText.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms })),
+  );
+  const timedAfter = new Set(out.filter((row) => row.start_ms !== null).map((row) => row.line_id));
+  report.fresh = nextUnits.filter((unit) => !timedAfter.has(unit.id)).length;
+
+  run("DELETE FROM lyric_marks WHERE project_id = ?", [projectId]);
+  for (const row of out) {
+    run(
+      "INSERT INTO lyric_marks(project_id, line_id, start_ms, end_ms, reviewed_audio_sha, reviewed_line_sha) VALUES (?, ?, ?, ?, ?, ?)",
+      [projectId, row.line_id, row.start_ms, row.end_ms, row.reviewed_audio_sha, row.reviewed_line_sha],
+    );
+  }
+  return report;
+}
+
+/** The same for story narration marks (songs only). */
+function carryStoryMarks(projectId: string, previous: ProjectContent, next: ProjectContent, storySha: string | null): SyncCarryReport {
+  if (isReeTalkContent(next)) return { ...EMPTY_CARRY };
+  const prevUnits = storySyncUnits(previous);
+  const nextUnits = storySyncUnits(next);
+  const plan = planSyncCarry(prevUnits, nextUnits);
+  const prevText = new Map(prevUnits.map((unit) => [unit.id, unit.text]));
+  const rows = all<{ line_id: string; start_ms: number | null; end_ms: number | null; audio_sha: string | null }>(
+    "SELECT line_id, start_ms, end_ms, audio_sha FROM story_marks WHERE project_id = ?",
+    [projectId],
+  );
+  const rowById = new Map(rows.map((row) => [row.line_id, row]));
+  const report: SyncCarryReport = { ...EMPTY_CARRY, textChanged: plan.textChanged.length, orphaned: plan.orphaned.length };
+  const out: Array<{ line_id: string; start_ms: number | null; end_ms: number | null; audio_sha: string | null }> = [];
+  const usedRows = new Set<string>();
+  for (const unit of nextUnits) {
+    const source = plan.sources.get(unit.id);
+    const row = source === undefined ? undefined : rowById.get(source);
+    if (!row || source === undefined) continue;
+    usedRows.add(source);
+    out.push({ ...row, line_id: unit.id });
+    if (row.start_ms !== null && row.audio_sha === storySha) {
+      if (source === unit.id) report.kept += 1;
+      else report.moved += 1;
+    }
+  }
+  if (storySha) {
+    const rowIds = new Set(out.filter((row) => row.audio_sha === storySha).map((row) => row.line_id));
+    const waiting = nextUnits.filter((unit) => !rowIds.has(unit.id));
+    const parked = readParked(projectId, "story", storySha);
+    const parkedById = new Map(parked.map((entry) => [entry.lineId, entry]));
+    const restored = matchParked(waiting, parked);
+    for (const [unitId, parkedId] of restored) {
+      const entry = parkedById.get(parkedId)!;
+      const index = out.findIndex((row) => row.line_id === unitId);
+      const restoredRow = { line_id: unitId, start_ms: entry.startMs, end_ms: entry.endMs, audio_sha: storySha };
+      if (index >= 0) out[index] = restoredRow;
+      else out.push(restoredRow);
+    }
+    report.restored = restored.size;
+    unpark(projectId, "story", storySha, restored.values());
+  }
+  const orphans = rows.filter((row) => !usedRows.has(row.line_id) && row.audio_sha);
+  for (const sha of new Set(orphans.map((row) => row.audio_sha as string))) {
+    report.parked += parkTimings(
+      projectId,
+      "story",
+      sha,
+      orphans
+        .filter((row) => row.audio_sha === sha)
+        .map((row) => ({ lineId: row.line_id, text: prevText.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms })),
+    );
+  }
+  const timedAfter = new Set(out.filter((row) => row.start_ms !== null && row.audio_sha === storySha).map((row) => row.line_id));
+  report.fresh = storySha ? nextUnits.filter((unit) => !timedAfter.has(unit.id)).length : 0;
+
+  run("DELETE FROM story_marks WHERE project_id = ?", [projectId]);
+  for (const row of out) {
+    run("INSERT INTO story_marks(project_id, line_id, start_ms, end_ms, audio_sha) VALUES (?, ?, ?, ?, ?)", [
+      projectId,
+      row.line_id,
+      row.start_ms,
+      row.end_ms,
+      row.audio_sha,
+    ]);
+  }
+  return report;
 }
 
 function stateFor(content: ProjectContent, marks: LyricMark[], media: MediaInfo | null, approvedAt: string | null): ProjectState {
@@ -882,14 +1129,14 @@ interface ContentDiff {
   added: string[];
   removed: string[];
   changed: string[];
+  lyricSync?: SyncCarryReport;
+  storySync?: SyncCarryReport;
 }
 
-/** Line (song) or turn (ReeTalk) diff by id + review hash. */
+/** Line (song) or turn (ReeTalk) diff by id + timed text (translations/tokens do not count). */
 function diffUnits(previous: ProjectContent, next: ProjectContent): ContentDiff {
   const units = (content: ProjectContent): Map<string, string> =>
-    isReeTalkContent(content)
-      ? new Map(content.turns.map((turn) => [turn.id, turnHash(turn)]))
-      : new Map(content.lyrics.map((line) => [line.id, lineHash(line)]));
+    new Map(syncUnits(content).map((unit) => [unit.id, syncExactText(unit.text)]));
   const before = units(previous);
   const after = units(next);
   const added: string[] = [];
@@ -961,29 +1208,23 @@ function applyContent(
       ]);
     }
     run("UPDATE songs SET title = ?, artist = ? WHERE song_id = ?", [title, artist, row.song_id]);
-    for (const lineId of [...diff.changed, ...diff.removed]) {
-      run("UPDATE lyric_marks SET reviewed_audio_sha = NULL, reviewed_line_sha = NULL WHERE project_id = ? AND line_id = ?", [
-        projectId,
-        lineId,
-      ]);
-    }
-    for (const lineId of diff.removed) {
-      run("DELETE FROM lyric_marks WHERE project_id = ? AND line_id = ?", [projectId, lineId]);
-    }
-    // Story lines that no longer exist lose their narration timing; surviving
-    // ids keep it (text edits are caught by the content hash / approval).
-    if (!isReeTalkContent(next)) {
-      const storyIds = new Set((next.story?.pages ?? []).flatMap((page) => (page.lines ?? []).map((line) => line.id)));
-      const stored = all<{ line_id: string }>("SELECT line_id FROM story_marks WHERE project_id = ?", [projectId]);
-      for (const { line_id: lineId } of stored) {
-        if (!storyIds.has(lineId)) run("DELETE FROM story_marks WHERE project_id = ? AND line_id = ?", [projectId, lineId]);
-      }
-    }
+    // Timings follow the text, never the learning layer: renumbered or
+    // inserted lines keep their timing, vanished ones are parked (not deleted)
+    // and come back when the same line returns. See syncCarry.ts.
+    const media = readMedia(projectId)?.media ?? null;
+    diff.lyricSync = carryLyricMarks(projectId, previous, next, media?.audioSha256 ?? "");
+    diff.storySync = carryStoryMarks(projectId, previous, next, media?.storyAudioSha256 ?? null);
     if (nextContentHash !== row.content_hash) invalidateApproval(projectId, raw ? "draft replaced" : "content changed");
     audit(projectId, raw ? "draft-replaced" : "content-saved", "operator", {
       changedLines: diff.changed.length,
       removedLines: diff.removed.length,
       addedLines: diff.added.length,
+      ...(diff.lyricSync && (diff.lyricSync.moved || diff.lyricSync.restored || diff.lyricSync.parked)
+        ? { timingsMoved: diff.lyricSync.moved, timingsRestored: diff.lyricSync.restored, timingsParked: diff.lyricSync.parked }
+        : {}),
+      ...(diff.storySync && (diff.storySync.moved || diff.storySync.restored || diff.storySync.parked)
+        ? { storyMoved: diff.storySync.moved, storyRestored: diff.storySync.restored, storyParked: diff.storySync.parked }
+        : {}),
       ...(raw ? { rawSha256: raw.rawSha256 } : {}),
     });
   });
@@ -1006,13 +1247,26 @@ export function replaceProjectDraft(
   flushNow();
   const detail = getProjectDetail(projectId);
   const timingsKept = detail.marks.filter((mark) => mark.startMs !== null).length;
+  const lyric = diff.lyricSync ?? EMPTY_CARRY;
+  const story = diff.storySync ?? EMPTY_CARRY;
   return {
     detail,
     total: diff.total,
-    added: diff.added.length,
-    removed: diff.removed.length,
-    changed: diff.changed.length,
+    added: lyric.fresh,
+    removed: lyric.orphaned,
+    changed: lyric.textChanged,
     timingsKept,
+    timingsMoved: lyric.moved,
+    timingsRestored: lyric.restored,
+    timingsParked: lyric.parked,
+    story: {
+      total: storySyncUnits(draft).length,
+      kept: story.kept,
+      moved: story.moved,
+      restored: story.restored,
+      parked: story.parked,
+      needTiming: story.fresh,
+    },
     nextVersionCode: detail.preflight.nextVersionCode,
   };
 }
@@ -1031,6 +1285,57 @@ export function saveRights(projectId: string, rights: RightsChecklist): ProjectD
   ]);
   refreshState(projectId);
   return getProjectDetail(projectId);
+}
+
+/** Park every lyric/turn timing under the old audio and restore any parked under the new one. */
+function swapAudioMarks(projectId: string, oldSha: string, newSha: string): void {
+  const content = readProjectContent(loadProject(projectId));
+  const units = syncUnits(content);
+  const text = new Map(units.map((unit) => [unit.id, unit.text]));
+  const rows = all<{ line_id: string; start_ms: number | null; end_ms: number | null }>(
+    "SELECT line_id, start_ms, end_ms FROM lyric_marks WHERE project_id = ?",
+    [projectId],
+  );
+  parkTimings(projectId, "lyric", oldSha, rows.map((row) => ({ lineId: row.line_id, text: text.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms })));
+  run("DELETE FROM lyric_marks WHERE project_id = ?", [projectId]);
+  const parked = readParked(projectId, "lyric", newSha);
+  const byId = new Map(parked.map((entry) => [entry.lineId, entry]));
+  const restored = matchParked(units, parked);
+  for (const [unitId, parkedId] of restored) {
+    const entry = byId.get(parkedId)!;
+    run("INSERT INTO lyric_marks(project_id, line_id, start_ms, end_ms) VALUES (?, ?, ?, ?)", [projectId, unitId, entry.startMs, entry.endMs]);
+  }
+  unpark(projectId, "lyric", newSha, restored.values());
+  if (rows.length || restored.size) audit(projectId, "timings-swapped-with-audio", "system", { parked: rows.length, restored: restored.size });
+}
+
+/** The same for story narration timings. */
+function swapStoryMarks(projectId: string, newSha: string | null): void {
+  const content = readProjectContent(loadProject(projectId));
+  const units = storySyncUnits(content);
+  const text = new Map(units.map((unit) => [unit.id, unit.text]));
+  const rows = all<{ line_id: string; start_ms: number | null; end_ms: number | null; audio_sha: string | null }>(
+    "SELECT line_id, start_ms, end_ms, audio_sha FROM story_marks WHERE project_id = ?",
+    [projectId],
+  );
+  for (const sha of new Set(rows.map((row) => row.audio_sha).filter((sha): sha is string => !!sha && sha !== newSha))) {
+    parkTimings(
+      projectId,
+      "story",
+      sha,
+      rows.filter((row) => row.audio_sha === sha).map((row) => ({ lineId: row.line_id, text: text.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms })),
+    );
+  }
+  run("DELETE FROM story_marks WHERE project_id = ?", [projectId]);
+  if (!newSha) return;
+  const parked = readParked(projectId, "story", newSha);
+  const byId = new Map(parked.map((entry) => [entry.lineId, entry]));
+  const restored = matchParked(units, parked);
+  for (const [unitId, parkedId] of restored) {
+    const entry = byId.get(parkedId)!;
+    run("INSERT INTO story_marks(project_id, line_id, start_ms, end_ms, audio_sha) VALUES (?, ?, ?, ?, ?)", [projectId, unitId, entry.startMs, entry.endMs, newSha]);
+  }
+  unpark(projectId, "story", newSha, restored.values());
 }
 
 export function saveMedia(projectId: string, media: MediaInfo, resetReview: boolean): void {
@@ -1096,7 +1401,9 @@ export function saveMedia(projectId: string, media: MediaInfo, resetReview: bool
         // Different audio means the old millisecond positions no longer point
         // at the same syllables, so they are not just "unreviewed" — they are
         // gone. The operator re-syncs against the new waveform.
-        run("DELETE FROM lyric_marks WHERE project_id = ?", [projectId]);
+        // They are parked under the old audio, so choosing that audio again
+        // (a wrong file picked by mistake) brings every timing back.
+        swapAudioMarks(projectId, previousAudio.audio_sha256, media.audioSha256);
       } else {
         run("UPDATE lyric_marks SET reviewed_audio_sha = NULL, reviewed_line_sha = NULL WHERE project_id = ?", [projectId]);
       }
@@ -1105,7 +1412,8 @@ export function saveMedia(projectId: string, media: MediaInfo, resetReview: bool
     if (storyAudioChanged) {
       // Story timing points into one narration: another (or no) story audio
       // makes every story mark meaningless. Re-saving the same file keeps them.
-      run("DELETE FROM story_marks WHERE project_id = ?", [projectId]);
+      // Parked per narration: switching back to the earlier narration restores them.
+      swapStoryMarks(projectId, media.storyAudioSha256 ?? null);
       if (previousAudio) invalidateApproval(projectId, media.storyAudioSha256 ? "story audio replaced" : "story audio removed");
     }
     run("UPDATE projects SET updated_at = ? WHERE project_id = ?", [timestamp, projectId]);
@@ -1300,11 +1608,7 @@ export function setReviewed(projectId: string, lineIds: string[], reviewed: bool
   const content = readProjectContent(row);
   const media = readMedia(projectId)?.media ?? null;
   if (reviewed && !media) throw new Error("select the audio before reviewing lines");
-  const lineShas = new Map(
-    isReeTalkContent(content)
-      ? content.turns.map((turn) => [turn.id, turnHash(turn)])
-      : content.lyrics.map((line) => [line.id, lineHash(line)]),
-  );
+  const lineShas = new Map(syncUnits(content).map((unit) => [unit.id, syncHash(unit.text)]));
   transaction(() => {
     for (const lineId of lineIds) {
       const mark = get<{ start_ms: number | null }>("SELECT start_ms FROM lyric_marks WHERE project_id = ? AND line_id = ?", [
@@ -1429,6 +1733,7 @@ export function removeProject(projectId: string): void {
   transaction(() => {
     run("DELETE FROM lyric_marks WHERE project_id = ?", [projectId]);
     run("DELETE FROM story_marks WHERE project_id = ?", [projectId]);
+    run("DELETE FROM parked_marks WHERE project_id = ?", [projectId]);
     run("DELETE FROM project_media WHERE project_id = ?", [projectId]);
     run("DELETE FROM revisions WHERE project_id = ?", [projectId]);
     run("DELETE FROM projects WHERE project_id = ?", [projectId]);

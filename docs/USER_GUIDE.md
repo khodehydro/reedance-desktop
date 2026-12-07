@@ -86,6 +86,17 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## سینک‌ها با تغییر JSON خراب نمی‌شوند (از نسخهٔ 1.0.27)
+
+سینک به **متن** سطر وصل است، نه به بخش آموزشی. این قاعده برای سینک آهنگ، داستان و ری‌تاک یکی است:
+
+- **بخش آموزشی:** تغییر ترجمه‌ها، توکن‌ها، لغات، گرامر، اصطلاح‌ها، سؤال‌ها، «مهم‌ها» یا هر بخش آموزشی دیگر، چه با «جایگزینی JSON» و چه با ویرایش داخل استودیو، **هیچ اثری روی زمان‌ها و بازبینی سطرها ندارد**.
+- **شناسهٔ تازه یا سطر تازه:** اگر در فایل تازه شناسهٔ سطرها عوض شده یا سطری وسط کار اضافه شده باشد، زمان هر سطر **با متن خودش** جابه‌جا می‌شود. کُرِس‌های تکراری هم به ترتیب درست جفت می‌شوند.
+- **اصلاح غلط تایپی:** اگر متن سطری با همان شناسه کمی اصلاح شود، زمانش می‌ماند و فقط باید دوباره بازبینی شود.
+- **سطر حذف‌شده:** زمان سطری که در فایل تازه نیست **پاک نمی‌شود**. کنار گذاشته می‌شود و هر وقت همان سطر برگردد (با همان شناسه یا همان متن)، خودکار برمی‌گردد. حذف یک سطر در ویرایشگر و برگرداندنش هم همین‌طور است.
+- **عوض کردن فایل صوتی:** با انتخاب صوت آهنگ یا داستانِ دیگر، زمان‌ها برای صوت قبلی کنار گذاشته می‌شوند. اگر اشتباهی فایل دیگری انتخاب کرده بودید، با انتخاب دوبارهٔ همان فایل همهٔ زمان‌ها برمی‌گردند.
+- **پنجرهٔ نتیجهٔ «جایگزینی JSON»:** نشان می‌دهد چند زمان حفظ شد، چند تا با متن به شناسهٔ تازه رفت، چند تا برگشت و چند تا کنار گذاشته شد. این آمار برای لیریک و داستان جدا نشان داده می‌شود.
+
 ## «مهم‌ها»ی آهنگ (از نسخهٔ 1.0.26)
 
 برای کاربری که انرژی خواندن کل درس را ندارد، هر آهنگ می‌تواند یک فهرست کوتاه و مرتب از **مهم‌ترین** لغت‌ها، گرامرها، اصطلاح‌ها و جمله‌ها داشته باشد.
@@ -361,3 +372,10 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - **Publishing:** highlights reach `lesson.json` only when *Settings → Output → Publish highlights* is on. It is off by default. Leave it off until Android 0.1.6 ships, because 0.1.5 rejects lessons that contain the key.
 - **Content agent:** `docs/prompts/CONTENT_HIGHLIGHTS_PROMPT_FA.md` has it first commit its own selection-principles doc, then add highlights.
 - **Docs:** the contract is `docs/interop/SONG_HIGHLIGHTS_FA.md`, and the Android spec is `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
+
+**Syncs survive JSON changes (1.0.27).**
+- **Timings follow the text.** Translations, tokens, vocabulary, grammar and the rest of the learning layer never touch song, story or ReeTalk timings or reviews.
+- **New ids or inserted lines:** renumbered or inserted lines keep each timing on its own text, and repeated choruses pair up in order.
+- **Typo fixes:** a same-id typo fix keeps its timing but needs review again.
+- **Removed lines:** timings of vanished lines are parked, not deleted, and return when the same line (same id or same text) comes back. Deleting a line in the editor and restoring it works the same way.
+- **Audio changes:** choosing another song or story audio parks the timings with the old file, and picking that file again restores them.

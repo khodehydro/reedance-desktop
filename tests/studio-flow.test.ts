@@ -353,7 +353,9 @@ test("replacing the song JSON keeps audio and surviving timings, and bumps the n
   const outcome = replaceDraftFile(projectId, file);
   assert.equal(outcome.total, 3);
   assert.equal(outcome.added, 1, "the new line still needs timing");
-  assert.equal(outcome.changed, 1, "the edited line keeps its timing but needs review");
+  assert.equal(outcome.changed, 0, "a translation edit is not a text change: timing and review stay");
+  assert.equal(outcome.timingsMoved, 0);
+  assert.equal(outcome.timingsParked, 0);
   assert.equal(outcome.timingsKept, 2);
   assert.equal(outcome.nextVersionCode, latest + 1, "the next export is a new version");
   assert.equal(outcome.detail.media?.audioSha256, before.media?.audioSha256);
