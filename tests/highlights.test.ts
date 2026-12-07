@@ -227,7 +227,7 @@ test("the Android prompt embeds the exact contract fragment", () => {
   const prompt = fs.readFileSync(path.join(root, "docs", "prompts", "ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md"), "utf8");
   const marker = prompt.indexOf("<!-- highlights-fragment -->");
   assert.ok(marker >= 0, "marker present");
-  const block = /```json\n([\s\S]*?)\n```/.exec(prompt.slice(marker));
+  const block = /```json\r?\n([\s\S]*?)\r?\n```/.exec(prompt.slice(marker));
   assert.ok(block, "json block after the marker");
   const fragment = JSON.parse(fs.readFileSync(path.join(root, "contracts", "lesson-highlights.fragment.json"), "utf8"));
   assert.deepEqual(JSON.parse(block![1]), fragment);
