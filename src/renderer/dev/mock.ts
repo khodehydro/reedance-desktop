@@ -18,6 +18,7 @@ import type {
   StudioApi,
 } from "@shared/types";
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
+import { highlightCount } from "@shared/highlights";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import type { AutoSyncProgressEvent } from "@shared/types";
 import {
@@ -60,6 +61,7 @@ const SETTINGS: Settings = {
   theme: "dark",
   reducedMotion: false,
   allowTestKeys: true,
+  publishHighlights: false,
   defaultManifestBaseUrl: "https://content.example.com/reedance",
 };
 
@@ -423,6 +425,14 @@ function makeDemoContent(): DraftContent {
         rowHeader: false,
       },
     ],
+    highlights: {
+      vocabulary: [
+        { lexemeId: "en:keep", reasonFa: "از پرکاربردترین فعل‌های گفت‌وگوی روزمره", reasonEn: "One of the most common everyday verbs" },
+        { lexemeId: "en:learn", reasonFa: "برای حرف زدن از درس و کار هر روز لازم است", reasonEn: "Needed daily to talk about study and work" },
+        { lexemeId: "en:room" },
+      ],
+      grammar: [{ grammarId: "present-continuous", reasonFa: "برای گفتن کاری که الان انجام می‌شود", reasonEn: "Used for what is happening right now" }],
+    },
     questions: [
       {
         id: "q-quiet",
@@ -692,6 +702,15 @@ export function createMockBridge(): StudioApi {
           : { key: "story-timed", labelFa: "سطرهای داستان سینک شده‌اند", labelEn: "Story synced", ok: true, detail: "no story audio" };
       })(),
       { key: "content", labelFa: "محتوا بدون خطاست", labelEn: "Content valid", ok: true, detail: "0" },
+      {
+        key: "highlights",
+        labelFa: "«مهم‌ها» (اختیاری)",
+        labelEn: "Highlights (optional)",
+        ok: true,
+        detail: content.highlights
+          ? `${highlightCount(content)} · ${settings.publishHighlights ? "در بسته منتشر می‌شود" : "در بسته نمی‌آید (تنظیمات ← خروجی)"}`
+          : "تعریف نشده",
+      },
     ];
   };
 

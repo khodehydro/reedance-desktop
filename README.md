@@ -132,6 +132,22 @@ shows the catalog `coverUrl` instead; 0.1.4 and older still require exactly
 one cover. Android-side spec:
 `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+**Song highlights (1.0.26)** — every song lesson can carry an optional,
+ordered `highlights` list: the most useful words (≤12), grammar points,
+idioms and sentences (≤5 each) with optional `reasonFa`/`reasonEn`, so a
+low-energy learner can study just those. Entries only reference existing ids.
+Edit them in *Learning → ★ Highlights* or with the ☆/★ star on each card
+(renames follow, deletions prune). The schema lives in
+`contracts/lesson-highlights.fragment.json` and is merged in memory, so the vendored
+`lesson.schema.json` stays byte-identical to Android. Export writes
+`highlights` into `lesson.json` only when **Settings → Output → Publish
+highlights** is on (default off), because Android 0.1.5 rejects the key. Turn
+it on once Android 0.1.6 ships. `validate:draft` adds highlights quality
+checks. Contract: `docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
+`docs/prompts/CONTENT_HIGHLIGHTS_PROMPT_FA.md` (the content agent first commits
+its own selection-principles doc) and
+`docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
+
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses
 the repository `logo.png` as window icon, sidebar mark, splash logo and

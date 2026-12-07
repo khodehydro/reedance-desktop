@@ -86,6 +86,24 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## «مهم‌ها»ی آهنگ (از نسخهٔ 1.0.26)
+
+برای کاربری که انرژی خواندن کل درس را ندارد، هر آهنگ می‌تواند یک فهرست کوتاه و مرتب از **مهم‌ترین** لغت‌ها، گرامرها، اصطلاح‌ها و جمله‌ها داشته باشد.
+
+- **ویرایش:**
+  - تب «یادگیری»، زیرتب **«★ مهم‌ها»**: افزودن، جابه‌جایی ↑↓، برداشتن، و نوشتن دلیل فارسی و انگلیسی برای هر مورد.
+  - ستارهٔ ☆/★ کنار هر کارت (در تب‌ها و برگهٔ «بر اساس خط») هم مورد را اضافه یا حذف می‌کند.
+- **سقف‌ها:** لغت ۱۲، و گرامر، اصطلاح و جمله هر کدام ۵. پیشنهاد: ۵ تا ۱۰ لغت و ۱ تا ۳ گرامر.
+- **همگام با کارت‌ها:** اگر شناسهٔ کارتی را عوض کنید، «مهم‌ها» هم به‌روز می‌شود. اگر کارتی را حذف کنید، از «مهم‌ها» هم برداشته می‌شود.
+- **انتشار:**
+  - **تنظیمات ← خروجی ← «انتشار «مهم‌ها» در بستهٔ آهنگ»**. پیش‌فرض خاموش است.
+  - تا وقتی اپ اندروید 0.1.6 منتشر نشده، خاموش بماند؛ نسخهٔ 0.1.5 درسی را که این فیلد دارد نصب نمی‌کند.
+  - وقتی خاموش است، «مهم‌ها» در پروژه می‌ماند ولی در `lesson.json` نوشته نمی‌شود.
+- **ایجنت محتوا:**
+  - با `docs/prompts/CONTENT_HIGHLIGHTS_PROMPT_FA.md` اول اصول انتخاب را می‌نویسد و در ریپوی محتوا کامیت می‌کند، بعد `highlights` را اضافه می‌کند.
+  - `validate:draft --strict` نبودِ آن را خطای کیفی می‌داند.
+- **قرارداد:** `docs/interop/SONG_HIGHLIGHTS_FA.md`. پرامپت اندروید: `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
+
 ## کشیدن و رهاکردن فایل‌ها و پوشهٔ آخر (از نسخهٔ 1.0.19)
 
 - **کشیدن و رهاکردن (Drag & Drop):** لازم نیست هر بار پنجرهٔ انتخاب فایل را باز کنید؛ فایل را از File Explorer روی بخش مربوط بکشید و رها کنید:
@@ -336,3 +354,10 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 **Unlimited keys in two lists, and Gemini cover images (1.0.22).** Each key list now holds any number of keys (paste several at once, one per line; numbered by position; 1.0.21 keys carry over). Speech keys and image keys are separate lists with separate quota state. ReeTalk *Overview* → **Generate cover with Gemini**: *Write the scene from the dialogue* (free `gemini-3.8-flash`; only the two speakers, a venue only when established, people merely discussed never drawn; editable and remembered per dialogue), then *Generate image* sends the fixed house-style prompt (angular gouache / cel-shading, no text, landscape 5:3) to Nano Banana 2.1 (or Flash-Lite Image / 3 Pro Image). The 16:9 result is cut to an exact 5:3 JPEG and previewed; the current cover is kept until *Use as cover*. Image models have no free tier — the image key's project needs billing (~$0.034 per 1K, ~$0.050 per 2K image). **Since 1.0.23** every generated image is saved in the dialogue's package folder (`<archive>/<lang>/<dialogueId>/generated-covers/cover-YYYYMMDD-HHMMSS-<id>.jpg`, kept, never pruned), and a readable `cover.jpg` sits next to the `.rdpack` files and `latest.json` — updated when a cover is applied and on every export. *Show in folder* in the dialog opens it. **Since 1.0.24 the cover is optional in ReeTalk packs:** without one the pack is `dialogue.json + audio` (no `media.cover`), the *Cover (optional)* readiness row never blocks the export, and a selected cover still ships inside the pack. Android 0.1.5 and later install cover-less ReeTalk packs and show the catalog `coverUrl`; 0.1.4 and older still require the cover (`docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`).
 
 **Drag & drop and remembered folders (1.0.19).** Files can be dragged from Explorer straight onto their zone instead of using the file dialog: song / ReeTalk audio onto the *Audio* section of *Overview*, the cover onto the cover box, the story audio onto the *Story narration audio* box, and a `.rddraft.json` anywhere on the *Library* page. While dragging, every zone is outlined and the one under the pointer says what the drop will do; wrong file types are shown red and refused; with several files the first allowed one is used. The import is exactly the same as from the dialog (byte-for-byte copy, same checks). Every file dialog now **opens in the folder you last picked (or dropped) that kind of file from**, across restarts: audio, cover and story audio share one folder, drafts, output folders and saved reports each remember their own; a folder that no longer exists falls back to the last one that does. The **✨ Auto-sync with AI** button was redesigned and shows the model state (green *Ready*, or the one-time download size).
+
+**Song highlights (1.0.26).** Each song can carry a short, ordered list of its most useful items: words (max 12), and grammar, idioms and sentences (max 5 each). A learner with little energy can study just those.
+- **Editing:** use *Learning → ★ Highlights* to add, reorder, remove, and give each entry an optional Persian and English reason. The ☆/★ star on every card does the same.
+- **Sync with cards:** if you rename a card's id, its highlight follows. If you delete a card, its highlight is removed too.
+- **Publishing:** highlights reach `lesson.json` only when *Settings → Output → Publish highlights* is on. It is off by default. Leave it off until Android 0.1.6 ships, because 0.1.5 rejects lessons that contain the key.
+- **Content agent:** `docs/prompts/CONTENT_HIGHLIGHTS_PROMPT_FA.md` has it first commit its own selection-principles doc, then add highlights.
+- **Docs:** the contract is `docs/interop/SONG_HIGHLIGHTS_FA.md`, and the Android spec is `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.

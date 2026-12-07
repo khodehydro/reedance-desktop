@@ -7,6 +7,8 @@ import { languageName } from "../lineLanguage";
 import { PlaySegment } from "./SegmentAudio";
 import { Badge, Button, Callout, Mono, Section } from "./ui";
 import { GrammarCard, PhraseCard } from "./LearningTab";
+import { HighlightStar } from "./HighlightsEditor";
+import { followItemEdit } from "@shared/highlights";
 import type { UpdateContent } from "./ProjectPage";
 
 type PhraseKind = "idioms" | "sentences";
@@ -289,15 +291,19 @@ function LineDetail({
               {open && position >= 0 ? (
                 <GrammarCard
                   item={item}
+                  star={<HighlightStar content={content} update={update} kind="grammar" id={item.id} />}
                   onChange={(next: GrammarItem) =>
                     update((draft) => {
+                      const before = draft.grammar[position].id;
                       draft.grammar[position] = next;
+                      followItemEdit(draft, "grammar", before, next.id);
                     })
                   }
                   onRemove={() => {
                     setEditing(null);
                     update((draft) => {
-                      draft.grammar.splice(position, 1);
+                      const [removed] = draft.grammar.splice(position, 1);
+                      if (removed) followItemEdit(draft, "grammar", removed.id, null);
                     });
                   }}
                 />
@@ -373,15 +379,19 @@ function LineDetail({
               {open && position >= 0 ? (
                 <PhraseCard
                   phrase={phrase}
+                  star={<HighlightStar content={content} update={update} kind={kind} id={phrase.id} />}
                   onChange={(next: Phrase) =>
                     update((draft) => {
+                      const before = draft[kind][position].id;
                       draft[kind][position] = next;
+                      followItemEdit(draft, kind, before, next.id);
                     })
                   }
                   onRemove={() => {
                     setEditing(null);
                     update((draft) => {
-                      draft[kind].splice(position, 1);
+                      const [removed] = draft[kind].splice(position, 1);
+                      if (removed) followItemEdit(draft, kind, removed.id, null);
                     });
                   }}
                 />

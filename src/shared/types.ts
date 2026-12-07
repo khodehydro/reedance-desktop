@@ -330,6 +330,35 @@ export interface IdAlias {
   to: string;
 }
 
+/**
+ * `highlights` (1.0.26): the ordered "most important" selection of a song.
+ * Contract: contracts/lesson-highlights.fragment.json (merged into lesson v1
+ * in memory until the vendored Android copy carries it). Every entry points
+ * at an item of the same lesson; the reason is optional, shown in the app.
+ */
+export interface HighlightReason {
+  reasonFa?: string;
+  reasonEn?: string;
+}
+export interface HighlightWord extends HighlightReason {
+  lexemeId: string;
+}
+export interface HighlightGrammar extends HighlightReason {
+  grammarId: string;
+}
+export interface HighlightIdiom extends HighlightReason {
+  idiomId: string;
+}
+export interface HighlightSentence extends HighlightReason {
+  sentenceId: string;
+}
+export interface LessonHighlights {
+  vocabulary?: HighlightWord[];
+  grammar?: HighlightGrammar[];
+  idioms?: HighlightIdiom[];
+  sentences?: HighlightSentence[];
+}
+
 export interface DraftCredits {
   lyrics?: string;
   noticeFa?: string;
@@ -361,6 +390,7 @@ export interface DraftContent {
   vocabularyTables: LearningTable[];
   questions: Question[];
   idAliases?: IdAlias[];
+  highlights?: LessonHighlights;
 }
 
 /* ------------------------------------------------------------------ */
@@ -611,6 +641,7 @@ export interface Lesson {
   vocabularyTables: LearningTable[];
   questions: Question[];
   idAliases?: IdAlias[];
+  highlights?: LessonHighlights;
 }
 
 export interface ManifestPayload {
@@ -947,6 +978,8 @@ export interface Settings {
   theme: ThemeMode;
   reducedMotion: boolean;
   allowTestKeys: boolean;
+  /** Write `highlights` into lesson.json (needs an Android build that knows the field). */
+  publishHighlights: boolean;
   lastProjectId?: string;
   defaultManifestBaseUrl: string;
   complianceAckAt?: string;

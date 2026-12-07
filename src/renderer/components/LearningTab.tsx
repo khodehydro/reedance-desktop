@@ -5,10 +5,12 @@ import { PlaySegment, UnitLinker } from "./SegmentAudio";
 import { Badge, Button, Callout, Field, Mono, Section, Select, Tabs, TextArea, TextInput } from "./ui";
 import type { UpdateContent } from "./ProjectPage";
 import { LineLearningEditor } from "./LineLearningEditor";
+import { HighlightStar, HighlightsEditor } from "./HighlightsEditor";
+import { followItemEdit, highlightCount } from "@shared/highlights";
 
 const TONES: Tone[] = ["blue", "mint", "amber", "coral", "rose", "apricot"];
 
-type LearningTabId = "lines" | "vocabulary" | "grammar" | "phrases" | "tables";
+type LearningTabId = "lines" | "highlights" | "vocabulary" | "grammar" | "phrases" | "tables";
 
 export function LearningTab({ content, update }: { content: DraftContent; update: UpdateContent }): React.ReactElement {
   const { t } = useLang();
@@ -21,6 +23,7 @@ export function LearningTab({ content, update }: { content: DraftContent; update
         onChange={setTab}
         tabs={[
           { id: "lines", label: t("بر اساس خط", "By line"), badge: content.lyrics.length },
+          { id: "highlights", label: t("★ مهم‌ها", "★ Highlights"), badge: highlightCount(content) },
           { id: "vocabulary", label: t("واژگان", "Vocabulary"), badge: content.vocabulary.length },
           { id: "grammar", label: t("گرامر", "Grammar"), badge: content.grammar.length },
           { id: "phrases", label: t("اصطلاح و جمله", "Idioms & sentences"), badge: content.idioms.length + content.sentences.length },
@@ -29,6 +32,7 @@ export function LearningTab({ content, update }: { content: DraftContent; update
       />
 
       {tab === "lines" ? <LineLearningEditor content={content} update={update} /> : null}
+      {tab === "highlights" ? <HighlightsEditor content={content} update={update} /> : null}
       {tab === "vocabulary" ? <VocabularyEditor content={content} update={update} /> : null}
       {tab === "grammar" ? <GrammarEditor content={content} update={update} /> : null}
       {tab === "phrases" ? <PhraseEditor content={content} update={update} /> : null}
@@ -276,14 +280,18 @@ function VocabularyEditor({ content, update }: { content: DraftContent; update: 
               word={word}
               heardIn={content.lyrics.filter((line) => line.tokens.some((token) => token.lexemeId === word.lexemeId)).map((line) => line.id)}
               vocabulary={content.vocabulary}
+              star={<HighlightStar content={content} update={update} kind="vocabulary" id={word.lexemeId} />}
               onChange={(next) =>
                 update((draft) => {
+                  const before = draft.vocabulary[index].lexemeId;
                   draft.vocabulary[index] = next;
+                  followItemEdit(draft, "vocabulary", before, next.lexemeId);
                 })
               }
               onRemove={() =>
                 update((draft) => {
-                  draft.vocabulary.splice(index, 1);
+                  const [removed] = draft.vocabulary.splice(index, 1);
+                  if (removed) followItemEdit(draft, "vocabulary", removed.lexemeId, null);
                 })
               }
             />
@@ -298,10 +306,13 @@ function WordCard({
   word,
   heardIn,
   vocabulary,
+  star,
   onChange,
   onRemove,
 }: {
   word: Word;
+  /** Highlight toggle (★) rendered first in the header. */
+  star?: React.ReactNode;
   /** Lines whose tokens point at this lexeme — what ▶ plays (Android derives the same). */
   heardIn: string[];
   /** All cards of the song: a synonym/antonym may link to one of them. */
@@ -315,6 +326,7 @@ function WordCard({
     <article className="card">
       <header>
         <div className="row gap-sm">
+          {star}
           <PlaySegment playKey={`word:${word.lexemeId}`} ids={heardIn} />
           <Badge tone="info">{word.lemma || "—"}</Badge>
           <Mono>{word.lexemeId}</Mono>
@@ -597,14 +609,18 @@ function GrammarEditor({ content, update }: { content: DraftContent; update: Upd
             <GrammarCard
               key={item.id + index}
               item={item}
+              star={<HighlightStar content={content} update={update} kind="grammar" id={item.id} />}
               onChange={(next) =>
                 update((draft) => {
+                  const before = draft.grammar[index].id;
                   draft.grammar[index] = next;
+                  followItemEdit(draft, "grammar", before, next.id);
                 })
               }
               onRemove={() =>
                 update((draft) => {
-                  draft.grammar.splice(index, 1);
+                  const [removed] = draft.grammar.splice(index, 1);
+                  if (removed) followItemEdit(draft, "grammar", removed.id, null);
                 })
               }
             />
@@ -615,13 +631,24 @@ function GrammarEditor({ content, update }: { content: DraftContent; update: Upd
   );
 }
 
-function GrammarCard({ item, onChange, onRemove }: { item: GrammarItem; onChange: (item: GrammarItem) => void; onRemove: () => void }): React.ReactElement {
+function GrammarCard({
+  item,
+  star,
+  onChange,
+  onRemove,
+}: {
+  item: GrammarItem;
+  star?: React.ReactNode;
+  onChange: (item: GrammarItem) => void;
+  onRemove: () => void;
+}): React.ReactElement {
   const { t } = useLang();
   const patch = (next: Partial<GrammarItem>): void => onChange({ ...item, ...next });
   return (
     <article className="card">
       <header>
         <div className="row gap-sm">
+          {star}
           <PlaySegment playKey={`grammar:${item.id}`} ids={item.lineIds ?? []} />
           <Badge tone="info">{item.titleFa || item.titleEn || "—"}</Badge>
           <Mono>{item.id}</Mono>
@@ -803,14 +830,18 @@ function PhraseEditor({ content, update }: { content: DraftContent; update: Upda
             <PhraseCard
               key={phrase.id + index}
               phrase={phrase}
+              star={<HighlightStar content={content} update={update} kind={kind} id={phrase.id} />}
               onChange={(next) =>
                 update((draft) => {
+                  const before = draft[kind][index].id;
                   draft[kind][index] = next;
+                  followItemEdit(draft, kind, before, next.id);
                 })
               }
               onRemove={() =>
                 update((draft) => {
-                  draft[kind].splice(index, 1);
+                  const [removed] = draft[kind].splice(index, 1);
+                  if (removed) followItemEdit(draft, kind, removed.id, null);
                 })
               }
             />
@@ -830,10 +861,12 @@ function PhraseEditor({ content, update }: { content: DraftContent; update: Upda
 
 function PhraseCard({
   phrase,
+  star,
   onChange,
   onRemove,
 }: {
   phrase: Phrase;
+  star?: React.ReactNode;
   onChange: (phrase: Phrase) => void;
   onRemove: () => void;
 }): React.ReactElement {
@@ -843,6 +876,7 @@ function PhraseCard({
     <article className="card">
       <header>
         <div className="row gap-sm">
+          {star}
           <PlaySegment playKey={`phrase:${phrase.id}`} ids={phrase.lineId ? [phrase.lineId] : []} />
           <Badge tone="info">{phrase.text || "—"}</Badge>
           <Mono>{phrase.id}</Mono>

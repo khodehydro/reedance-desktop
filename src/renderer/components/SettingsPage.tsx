@@ -61,6 +61,21 @@ export function SettingsPage({
     if (folder) setArchiveDir(folder);
   };
 
+  const setPublishHighlights = async (publishHighlights: boolean): Promise<void> => {
+    try {
+      const next = await api.settings.set({ publishHighlights });
+      onSettings(next);
+      toast.push(
+        publishHighlights
+          ? t("«مهم‌ها» از این به بعد در بسته‌های آهنگ منتشر می‌شود.", "Highlights are now published in song packs.")
+          : t("«مهم‌ها» در بسته‌ها منتشر نمی‌شود.", "Highlights are no longer published in packs."),
+        "ok",
+      );
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    }
+  };
+
   const setTheme = async (theme: ThemeMode): Promise<void> => {
     if (!settings) return;
     const next = await api.settings.set({ theme });
@@ -139,6 +154,23 @@ export function SettingsPage({
             <TextInput value={manifestBase} onChange={setManifestBase} mono dir="ltr" />
           </Field>
         </div>
+        <label className="row gap-sm settings-check">
+          <input
+            type="checkbox"
+            checked={!!settings?.publishHighlights}
+            disabled={!settings}
+            onChange={(event) => void setPublishHighlights(event.target.checked)}
+          />
+          <span>
+            <strong>{t("انتشار «مهم‌ها» در بستهٔ آهنگ", "Publish highlights in song packs")}</strong>
+            <span className="tiny muted settings-check-hint">
+              {t(
+                "فهرست مرتب مهم‌ترین واژه‌ها، گرامرها، اصطلاح‌ها و جمله‌های هر آهنگ را در lesson.json می‌نویسد. فقط وقتی روشن کنید که نسخهٔ اندرویدی که «مهم‌ها» را می‌شناسد (0.1.6 به بعد) منتشر شده باشد؛ نسخه‌های قبلی بستهٔ دارای این بخش را نصب نمی‌کنند. خاموش باشد، انتخاب‌ها فقط در پروژه و پیش‌نویس می‌مانند.",
+                "Writes each song's ordered list of key words, grammar, idioms and sentences into lesson.json. Turn it on only once the Android build that knows highlights (0.1.6+) is out; older builds refuse a pack that carries it. While off, the selection stays in the project and the draft only.",
+              )}
+            </span>
+          </span>
+        </label>
         <div className="row gap-sm">
           <Button variant="primary" onClick={() => void save()} disabled={busy}>
             {t("ذخیره", "Save")}

@@ -31,6 +31,8 @@ import { all, audit, flushNow, get, run, scalar, transaction } from "./db";
 import { projectDir, rawDraftPath, revisionsDir, writeFileAtomic } from "./paths";
 import { hashJson, nowIso, sha256Hex } from "./util";
 import { assembleLesson } from "./lesson";
+import { getSettings } from "./settings";
+import { compactHighlights } from "../shared/highlights";
 import { assembleDialogue, turnIds, validateReeTalkDialogue, validateReeTalkDraft } from "./reetalk";
 import { validateContentSemantics, validateDraftStructure, validateLessonStructure } from "./validation";
 
@@ -554,6 +556,30 @@ function storyGate(content: DraftContent, media: MediaInfo | null, storyMarks: S
   return { ...base, ok: check.ok, detail: `${check.timed}/${check.total}${problems.length ? ` · ${problems.join(" · ")}` : ""}` };
 }
 
+/**
+ * Informational only (never blocks): how many "most important" items the
+ * song marks and whether they go into lesson.json (Settings → Output).
+ */
+function highlightsGate(content: DraftContent): PreflightGate {
+  const highlights = compactHighlights(content.highlights);
+  const publish = getSettings().publishHighlights;
+  const parts = [
+    highlights?.vocabulary?.length ? `${highlights.vocabulary.length} واژه` : "",
+    highlights?.grammar?.length ? `${highlights.grammar.length} گرامر` : "",
+    highlights?.idioms?.length ? `${highlights.idioms.length} اصطلاح` : "",
+    highlights?.sentences?.length ? `${highlights.sentences.length} جمله` : "",
+  ].filter(Boolean);
+  return {
+    key: "highlights",
+    labelFa: "«مهم‌ها» (اختیاری)",
+    labelEn: "Highlights (optional)",
+    ok: true,
+    detail: !highlights
+      ? "تعریف نشده"
+      : `${parts.join(" · ")} · ${publish ? "در بسته منتشر می‌شود" : "در بسته نمی‌آید (تنظیمات ← خروجی)"}`,
+  };
+}
+
 export function preflight(projectId: string): PreflightReport {
   const row = loadProject(projectId);
   const content = readProjectContent(row);
@@ -640,6 +666,7 @@ export function preflight(projectId: string): PreflightReport {
       ok: errors.length === 0,
       detail: errors.length ? `${errors.length} خطا` : "بدون خطا",
     },
+    highlightsGate(content),
     {
       key: "rights",
       labelFa: "چک‌لیست حقوق کامل است",
@@ -1433,7 +1460,14 @@ export function buildLessonForExport(projectId: string): { lesson: Lesson; media
   if (!media) throw new Error("select audio from the system before exporting");
   const marks = readMarks(projectId);
   const storyMarks = readStoryMarks(projectId, media);
-  const lesson = assembleLesson({ content, marks, storyMarks, media, rights: readRights(row) });
+  const lesson = assembleLesson({
+    content,
+    marks,
+    storyMarks,
+    media,
+    rights: readRights(row),
+    includeHighlights: getSettings().publishHighlights,
+  });
   const structural = validateLessonStructure(lesson);
   if (structural.length) {
     throw new Error(

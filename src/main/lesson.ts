@@ -10,6 +10,7 @@ import type {
   Token,
 } from "../shared/types";
 import { resolveStoryTimings, storyTimingLines } from "../shared/storyTiming";
+import { compactHighlights } from "../shared/highlights";
 
 /**
  * Pure conversion from the editable project to the published `lesson.json`.
@@ -26,8 +27,15 @@ export function assembleLesson(input: {
   storyMarks?: StoryMark[];
   media: MediaInfo;
   rights: RightsChecklist;
+  /**
+   * Write `highlights` into lesson.json. Off by default: Android builds
+   * without the field reject unknown keys, so the operator enables it in
+   * Settings once the app that reads it is out.
+   */
+  includeHighlights?: boolean;
 }): Lesson {
   const { content, marks, media, rights } = input;
+  const highlights = input.includeHighlights ? compactHighlights(content.highlights) : undefined;
   const storyTimes = storyLineTimes(content, input.storyMarks ?? [], media);
   const credits = content.credits ?? {};
   const byLine = new Map(marks.map((mark) => [mark.lineId, mark]));
@@ -135,6 +143,7 @@ export function assembleLesson(input: {
     vocabularyTables: content.vocabularyTables,
     questions: content.questions,
     ...(content.idAliases?.length ? { idAliases: content.idAliases } : {}),
+    ...(highlights ? { highlights } : {}),
   };
 }
 

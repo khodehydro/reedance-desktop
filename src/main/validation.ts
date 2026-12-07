@@ -3,6 +3,7 @@ import path from "node:path";
 import Ajv2020, { type ErrorObject, type ValidateFunction } from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import { SUPPORTED_LANGUAGES, type DraftContent, type Issue, type Lesson, type Question } from "../shared/types";
+import { HIGHLIGHT_KINDS, HIGHLIGHT_REF, highlightRef, itemIds, type HighlightEntry } from "../shared/highlights";
 
 /**
  * JSON Schema + semantic validation for the v1 contract.
@@ -108,17 +109,52 @@ export function extendDraftOnlyFields(lessonSchema: Record<string, unknown>): Re
   return lessonSchema;
 }
 
+/**
+ * `highlights` (1.0.26) lives in contracts/lesson-highlights.fragment.json
+ * until the vendored lesson v1 copy (Android) carries it: the fragment's
+ * properties and $defs are merged in memory. A copy that already defines
+ * `highlights` wins, so re-vendoring the upstream schema needs no change here.
+ * The studio only writes the field into lesson.json when the operator enabled
+ * publishing it (Settings), because older Android builds reject unknown keys.
+ */
+export function extendHighlights(lessonSchema: Record<string, unknown>): Record<string, unknown> {
+  const properties = lessonSchema.properties as Record<string, unknown> | undefined;
+  if (!properties || properties.highlights) return lessonSchema;
+  const file = path.join(contractsDir(), "lesson-highlights.fragment.json");
+  if (!fs.existsSync(file)) return lessonSchema;
+  const fragment = JSON.parse(fs.readFileSync(file, "utf8")) as {
+    properties: Record<string, unknown>;
+    $defs: Record<string, unknown>;
+  };
+  Object.assign(properties, fragment.properties);
+  const defs = (lessonSchema.$defs ??= {}) as Record<string, unknown>;
+  for (const [key, value] of Object.entries(fragment.$defs)) {
+    if (!(key in defs)) defs[key] = value;
+  }
+  return lessonSchema;
+}
+
+/** The draft accepts the same `highlights` object as the lesson. */
+function extendDraftHighlights(draftSchema: Record<string, unknown>, draftLesson: Record<string, unknown>): Record<string, unknown> {
+  const properties = draftSchema.properties as Record<string, unknown> | undefined;
+  const lessonDefs = draftLesson.$defs as Record<string, unknown> | undefined;
+  if (properties && !properties.highlights && lessonDefs?.highlights) {
+    properties.highlights = { $ref: "urn:reedance:lesson:v1#/$defs/highlights" };
+  }
+  return draftSchema;
+}
+
 function ensureAjv(): void {
   if (ajv) return;
-  // Published lesson: the pinned v1 contract, nothing more.
+  // Published lesson: the pinned v1 contract plus the optional `highlights`.
   const lessonInstance = newAjv();
-  const lessonSchema = extendContractLanguages(loadSchema("lesson.schema.json"));
+  const lessonSchema = extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json")));
   lessonInstance.addSchema(lessonSchema, "urn:reedance:lesson:v1");
   lessonValidator = lessonInstance.getSchema("urn:reedance:lesson:v1") ?? lessonInstance.compile(lessonSchema);
   // Draft: same definitions, but an emptied grammar link list is tolerated.
   const draftInstance = newAjv();
-  const draftLesson = extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json")));
-  const draftSchema = extendContractLanguages(loadSchema("draft.schema.json"));
+  const draftLesson = extendHighlights(extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json"))));
+  const draftSchema = extendDraftHighlights(extendContractLanguages(loadSchema("draft.schema.json")), draftLesson);
   draftInstance.addSchema(draftLesson, "urn:reedance:lesson:v1");
   draftInstance.addSchema(draftSchema, "urn:reedance:draft:v1");
   draftValidator = draftInstance.getSchema("urn:reedance:draft:v1") ?? draftInstance.compile(draftSchema);
@@ -436,6 +472,64 @@ export function validateContentSemantics(content: DraftContent): Issue[] {
     });
   }
 
+  issues.push(...validateHighlights(content, foreignLines));
+
+  return issues;
+}
+
+/**
+ * Cross references of `highlights` (the schema cannot express them): every
+ * entry points at an existing item, no item twice, at least one list. Editorial
+ * hints (too many, missing reason translation, a word never heard) are warnings.
+ */
+function validateHighlights(content: DraftContent, foreignLines: Map<string, string>): Issue[] {
+  const issues: Issue[] = [];
+  const highlights = content.highlights;
+  if (highlights === undefined) return issues;
+  if (!highlights || typeof highlights !== "object" || Array.isArray(highlights)) return issues; // schema reports the shape
+  if (!HIGHLIGHT_KINDS.some((kind) => Array.isArray(highlights[kind]) && highlights[kind]!.length > 0)) {
+    issues.push({ path: "highlights", message: "highlights needs at least one non-empty list (or omit the field)", severity: "error" });
+    return issues;
+  }
+  const heard = new Set(
+    content.lyrics
+      .filter((line) => !foreignLines.has(line.id))
+      .flatMap((line) => line.tokens.map((token) => token.lexemeId).filter((id): id is string => !!id)),
+  );
+  for (const kind of HIGHLIGHT_KINDS) {
+    const list = highlights[kind] as HighlightEntry[] | undefined;
+    if (!Array.isArray(list)) continue;
+    const known = new Set(itemIds(content, kind));
+    const seen = new Set<string>();
+    const field = HIGHLIGHT_REF[kind];
+    list.forEach((entry, index) => {
+      const at = `highlights.${kind}[${index}]`;
+      const ref = entry && typeof entry === "object" ? highlightRef(kind, entry) : "";
+      if (!ref) return; // schema: required
+      if (!known.has(ref)) {
+        const where = kind === "vocabulary" ? "vocabulary card" : kind === "grammar" ? "grammar card" : kind === "idioms" ? "idiom" : "sentence";
+        issues.push({ path: `${at}.${field}`, message: `no ${where} "${ref}" in this song`, severity: "error" });
+      }
+      if (seen.has(ref)) issues.push({ path: `${at}.${field}`, message: `"${ref}" is highlighted twice`, severity: "error" });
+      seen.add(ref);
+      if (!!entry.reasonFa?.trim() !== !!entry.reasonEn?.trim()) {
+        issues.push({ path: at, message: "write the reason in both Persian and English (reasonFa + reasonEn)", severity: "warning" });
+      }
+      if (kind === "vocabulary" && known.has(ref) && !heard.has(ref)) {
+        issues.push({ path: `${at}.${field}`, message: `"${ref}" is not linked from any lyric token, so it cannot be marked in the lyrics`, severity: "warning" });
+      }
+    });
+    const total = known.size;
+    const share = kind === "vocabulary" ? 0.4 : 0.5;
+    const roomy = Math.max(kind === "vocabulary" ? 3 : 1, Math.ceil(total * share));
+    if ((kind === "vocabulary" || kind === "grammar") && list.length > roomy) {
+      issues.push({
+        path: `highlights.${kind}`,
+        message: `${list.length} of ${total} ${kind === "vocabulary" ? "words" : "grammar cards"} are highlighted; keep only the most useful (at most ${roomy})`,
+        severity: "warning",
+      });
+    }
+  }
   return issues;
 }
 

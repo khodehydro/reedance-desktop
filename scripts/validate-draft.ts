@@ -18,8 +18,10 @@
  * Spanish, lexeme coverage, and the Android per-line learning sheet
  * (docs/interop/LINE_LEARNING_SHEET_FA.md): every grammar card reachable from
  * its lines (including repeats), every idiom on its line, and at least 80% of
- * the song-language lines with a grammar card or note. These are warnings
- * unless --strict is given.
+ * the song-language lines with a grammar card or note, and the song's
+ * `highlights` (key words/grammar with a bilingual reason, never an article,
+ * interjection or proper noun; docs/interop/SONG_HIGHLIGHTS_FA.md). These are
+ * warnings unless --strict is given.
  *
  * Layer 3 (`--baseline`, for migrations of existing drafts; see
  * docs/prompts/DRAFT_MIGRATION_PROMPT_FA.md) compares every draft with its
@@ -37,6 +39,7 @@ import path from "node:path";
 import { findForbiddenKeys, normalizeKey, parseStrictJson, validateContentSemantics, validateDraftStructure } from "../src/main/validation";
 import type { DraftContent, Issue } from "../src/shared/types";
 import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
+import { HIGHLIGHT_KINDS, HIGHLIGHT_LIMITS, highlightRef, type HighlightEntry } from "../src/shared/highlights";
 
 process.env.REEDANCE_CONTRACTS_DIR ??= path.join(__dirname, "..", "contracts");
 
@@ -310,6 +313,40 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     }),
   );
 
+  // Highlights (1.0.26): the ordered "most important" selection, chosen by
+  // the content repo's own principles (docs/interop/SONG_HIGHLIGHTS_FA.md).
+  const highlights = draft.highlights;
+  if (!highlights) {
+    q("highlights", "highlights is missing — select the key words and grammar by the content repo's highlight principles (docs/interop/SONG_HIGHLIGHTS_FA.md)");
+  } else {
+    const words = highlights.vocabulary ?? [];
+    const roomy = Math.min(draft.vocabulary.length, Math.max(3, Math.ceil(draft.vocabulary.length * 0.4)));
+    const wordsMin = Math.min(HIGHLIGHT_LIMITS.vocabulary.recommended[0], roomy);
+    if (words.length < wordsMin) q("highlights.vocabulary", `${words.length} key word(s); select at least ${wordsMin}`);
+    for (const kind of HIGHLIGHT_KINDS) {
+      const list = (highlights[kind] as HighlightEntry[] | undefined) ?? [];
+      const [, max] = HIGHLIGHT_LIMITS[kind].recommended;
+      if (list.length > max) q(`highlights.${kind}`, `${list.length} ${kind} highlighted (recommended at most ${max}) — keep only the most useful`);
+      list.forEach((entry, index) => {
+        if (!entry.reasonFa?.trim() || !entry.reasonEn?.trim()) {
+          q(`highlights.${kind}[${index}]`, `"${highlightRef(kind, entry)}" needs reasonFa and reasonEn (which principle selected it)`);
+        }
+      });
+    }
+    if (draft.grammar.length > 0 && !(highlights.grammar?.length)) q("highlights.grammar", "select at least 1 key grammar card");
+    const heard = new Set(
+      draft.lyrics.filter((line) => !isForeign(line)).flatMap((line) => line.tokens.map((token) => token.lexemeId).filter(Boolean)),
+    );
+    words.forEach((entry, index) => {
+      const word = draft.vocabulary.find((item) => item.lexemeId === entry.lexemeId);
+      if (!word) return; // layer 1 reports unknown ids
+      if (!heard.has(entry.lexemeId)) q(`highlights.vocabulary[${index}]`, `"${entry.lexemeId}" is not linked from any lyric token`);
+      if (/\b(article|interjection|proper noun)\b/i.test(word.partEn ?? "")) {
+        q(`highlights.vocabulary[${index}]`, `"${entry.lexemeId}" is a ${word.partEn} — not a key word for a learner`);
+      }
+    });
+  }
+
   // Questions.
   if (draft.questions.length < MIN_QUESTIONS) q("questions", `only ${draft.questions.length} questions (minimum ${MIN_QUESTIONS})`);
   draft.questions.forEach((question, index) => {
@@ -353,6 +390,9 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
       lexemeCoverage: `${(coverage * 100).toFixed(0)}%`,
       relatedWords: relatedTotal,
       lineSheets: `${(sheetCoverage * 100).toFixed(0)}%`,
+      highlights: highlights
+        ? `${highlights.vocabulary?.length ?? 0}w/${highlights.grammar?.length ?? 0}g/${highlights.idioms?.length ?? 0}i/${highlights.sentences?.length ?? 0}s`
+        : "—",
     },
   };
 }

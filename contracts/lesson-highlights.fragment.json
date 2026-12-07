@@ -1,0 +1,59 @@
+{
+  "$comment": "Reedance lesson v1 extension: `highlights` (the most important items of a song). Merge `properties` into the root `properties` of lesson.schema.json and `$defs` into its `$defs`. Every `$ref` points at a local definition of lesson.schema.json (lexemeId, id, shortText) or at a definition in this fragment. Only keywords the Android evaluator supports are used (no minProperties, no dependentRequired): the rules that need cross references (ids exist, no duplicates, at least one list) are semantic checks in the studio and the app. Optional for every lesson; the studio writes it into lesson.json only when publishing highlights is enabled in its settings.",
+  "properties": {
+    "highlights": { "$ref": "#/$defs/highlights" }
+  },
+  "$defs": {
+    "highlights": {
+      "description": "Ordered selection of the most important, most reusable items of this song for a learner with little time. Every entry points at an item that exists in the same lesson; the list order is the recommended learning order.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vocabulary": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/$defs/highlightWord" } },
+        "grammar": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/highlightGrammar" } },
+        "idioms": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/highlightIdiom" } },
+        "sentences": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/highlightSentence" } }
+      }
+    },
+    "highlightWord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lexemeId"],
+      "properties": {
+        "lexemeId": { "$ref": "#/$defs/lexemeId" },
+        "reasonFa": { "$ref": "#/$defs/shortText" },
+        "reasonEn": { "$ref": "#/$defs/shortText" }
+      }
+    },
+    "highlightGrammar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grammarId"],
+      "properties": {
+        "grammarId": { "$ref": "#/$defs/id" },
+        "reasonFa": { "$ref": "#/$defs/shortText" },
+        "reasonEn": { "$ref": "#/$defs/shortText" }
+      }
+    },
+    "highlightIdiom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idiomId"],
+      "properties": {
+        "idiomId": { "$ref": "#/$defs/id" },
+        "reasonFa": { "$ref": "#/$defs/shortText" },
+        "reasonEn": { "$ref": "#/$defs/shortText" }
+      }
+    },
+    "highlightSentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sentenceId"],
+      "properties": {
+        "sentenceId": { "$ref": "#/$defs/id" },
+        "reasonFa": { "$ref": "#/$defs/shortText" },
+        "reasonEn": { "$ref": "#/$defs/shortText" }
+      }
+    }
+  }
+}
