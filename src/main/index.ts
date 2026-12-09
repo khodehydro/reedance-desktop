@@ -9,6 +9,7 @@ import { autoSyncCancel } from "./autoSync";
 import { ensureStudioKeys } from "./keys";
 import { ensureDirs } from "./paths";
 import { registerMediaProtocol, registerMediaScheme } from "./protocol";
+import { nextZoomLevel, zoomKeyAction, type ZoomAction } from "./zoom";
 
 const isDev = process.env.REEDANCE_DEV === "1";
 const isSmokeTest = process.argv.includes("--smoke-test");
@@ -24,6 +25,11 @@ function sendCommand(command: "import-draft" | "new-project" | "open-settings" |
   for (const window of BrowserWindow.getAllWindows()) {
     window.webContents.send(CH.appCommand, command);
   }
+}
+
+function applyZoom(action: ZoomAction): void {
+  const contents = BrowserWindow.getFocusedWindow()?.webContents ?? BrowserWindow.getAllWindows()[0]?.webContents;
+  if (contents) contents.setZoomLevel(nextZoomLevel(contents.getZoomLevel(), action));
 }
 
 function buildMenu(): void {
@@ -49,9 +55,10 @@ function buildMenu(): void {
         { role: "reload" },
         ...(isDev ? ([{ role: "toggleDevTools" }] as Electron.MenuItemConstructorOptions[]) : []),
         { type: "separator" },
-        { role: "resetZoom" },
-        { role: "zoomIn" },
-        { role: "zoomOut" },
+        // The keys are handled in before-input-event (see zoom.ts); the menu only shows them.
+        { label: "Actual Size", accelerator: "CmdOrCtrl+0", registerAccelerator: false, click: () => applyZoom("reset") },
+        { label: "Zoom In", accelerator: "CmdOrCtrl+=", registerAccelerator: false, click: () => applyZoom("in") },
+        { label: "Zoom Out", accelerator: "CmdOrCtrl+-", registerAccelerator: false, click: () => applyZoom("out") },
         { type: "separator" },
         { role: "togglefullscreen" },
       ],
@@ -108,6 +115,14 @@ function createWindow(): BrowserWindow {
       webviewTag: false,
       navigateOnDragDrop: false,
     },
+  });
+
+  // Ctrl+= / Ctrl++ / Ctrl+- / Ctrl+0 on any layout and on the keypad.
+  window.webContents.on("before-input-event", (event, input) => {
+    const action = zoomKeyAction(input);
+    if (!action) return;
+    event.preventDefault();
+    window.webContents.setZoomLevel(nextZoomLevel(window.webContents.getZoomLevel(), action));
   });
 
   window.once("ready-to-show", () => {

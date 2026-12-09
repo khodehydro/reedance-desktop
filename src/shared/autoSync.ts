@@ -679,16 +679,23 @@ export const HOLD_GAP_MS = 1500;
 /** Kept after the last voiced frame so the decay of the final syllable is not cut. */
 export const TAIL_MS = 220;
 
+/** Sung lines: breaths between lines are bridged, an instrumental break is not (1.0.36). */
+export const LYRICS_HOLD_GAP_MS = 2500;
+
 /**
  * `story`: narration read by one voice; short pauses are bridged so the
  * reader's highlight does not flicker between sentences.
  * `dialogue`: ReeTalk turns; every turn ends where its speaker stops (plus
  * the tail), so "play this turn" never runs into the other speaker's reply.
+ * `lyrics`: the sung lyric lines of a song (1.0.36), recognised on the
+ * isolated vocal; singers often go from line to line without a real pause,
+ * so a missing pause is not a reason to review the line.
  */
-export type AutoSyncMode = "story" | "dialogue";
+export type AutoSyncMode = "story" | "dialogue" | "lyrics";
 
 export function holdGapFor(mode: AutoSyncMode): number {
-  return mode === "dialogue" ? 0 : HOLD_GAP_MS;
+  if (mode === "dialogue") return 0;
+  return mode === "lyrics" ? LYRICS_HOLD_GAP_MS : HOLD_GAP_MS;
 }
 
 export interface RefinedBoundary {
@@ -875,6 +882,11 @@ export function proposeStoryTimings(input: Omit<ProposeTimingsInput, "mode">): A
   return proposeTimings({ ...input, mode: "story" });
 }
 
+/** Song lyrics (sung, ideally on the isolated vocal). */
+export function proposeLyricsTimings(input: Omit<ProposeTimingsInput, "mode">): AutoSyncProposal {
+  return proposeTimings({ ...input, mode: "lyrics" });
+}
+
 /** ReeTalk turns: each turn ends with its speaker's voice. */
 export function proposeDialogueTimings(input: Omit<ProposeTimingsInput, "mode">): AutoSyncProposal {
   return proposeTimings({ ...input, mode: "dialogue" });
@@ -905,7 +917,7 @@ export function proposeTimings(input: ProposeTimingsInput): AutoSyncProposal {
       if (!estimate.firstMatched || !estimate.lastMatched) reasons.push("edge-guessed");
       if (estimate.meanP > 0 && estimate.meanP < 0.45) reasons.push("low-probability");
     }
-    if (hasEnvelope && index > 0 && !refined[index].pauseFound) reasons.push("no-pause");
+    if (hasEnvelope && index > 0 && !refined[index].pauseFound && mode !== "lyrics") reasons.push("no-pause");
     const { startMs, endMs } = ordered[index];
     const spoken = (index < lines.length - 1 ? Math.min(endMs, ordered[index + 1].startMs) : endMs) - startMs;
     const perChar = estimate.chars > 0 ? spoken / estimate.chars : 0;

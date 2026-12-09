@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   LANGUAGE_META,
   SUPPORTED_LANGUAGES,
@@ -30,11 +30,23 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
+  Zap,
 } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate, formatSeconds, shortHash, versionLabel } from "../format";
-import { PACKAGE_GROUPS, countByKindAndLanguage, groupOf, inScope, scopeTitle, type LibraryScope } from "../libraryScope";
+import {
+  PACKAGE_GROUPS,
+  countByKindAndLanguage,
+  facetOf,
+  facetOptions,
+  groupOf,
+  inScope,
+  scopeTitle,
+  seasonLabel,
+  type FacetValue,
+  type LibraryScope,
+} from "../libraryScope";
 import { Badge, Button, Callout, Empty, Mono, Progress, Section, StatCard, useToast } from "./ui";
 import { DropZone } from "./DropZone";
 import { KindIcon } from "./KindIcon";
@@ -84,12 +96,25 @@ export function LibraryPage({
   const toast = useToast();
   const [query, setQuery] = useState("");
   const [verifying, setVerifying] = useState<string | null>(null);
+  const [exporting, setExporting] = useState<string | null>(null);
+  /** Second filter: an artist (songs) or a season (ReeTalk) inside the scope; "" = all. */
+  const [facet, setFacet] = useState<FacetValue>("");
+
+  // A new package type or language starts with every artist / season.
+  useEffect(() => setFacet(""), [scope.kind, scope.language]);
 
   const needle = query.trim().toLowerCase();
   const kindById = useMemo(() => new Map(library.projects.map((project) => [project.projectId, project])), [library.projects]);
   const counts = useMemo(() => countByKindAndLanguage(library.projects), [library.projects]);
 
-  const scoped = useMemo(() => library.projects.filter((project) => inScope(project, scope)), [library.projects, scope]);
+  const inKindScope = useMemo(() => library.projects.filter((project) => inScope(project, scope)), [library.projects, scope]);
+  const facets = useMemo(() => (scope.kind === "all" ? [] : facetOptions(inKindScope, scope.kind)), [inKindScope, scope.kind]);
+  const activeFacet = facet && facets.some((option) => option.value === facet) ? facet : "";
+  const scoped = useMemo(
+    () => (activeFacet ? inKindScope.filter((project) => facetOf(project) === activeFacet) : inKindScope),
+    [inKindScope, activeFacet],
+  );
+  const scopedIds = useMemo(() => new Set(scoped.map((project) => project.projectId)), [scoped]);
   const projects = useMemo(
     () =>
       needle
@@ -103,9 +128,10 @@ export function LibraryPage({
       library.exports.filter((item) => {
         const project = kindById.get(item.projectId);
         const kind: ContentKind = project?.kind ?? "song";
+        if (activeFacet && !scopedIds.has(item.projectId)) return false;
         return inScope({ kind, targetLanguage: item.targetLanguage }, scope);
       }),
-    [library.exports, kindById, scope],
+    [library.exports, kindById, scope, activeFacet, scopedIds],
   );
   const exports = useMemo(
     () =>
@@ -141,6 +167,42 @@ export function LibraryPage({
       setVerifying(null);
     }
   };
+
+  /** One click from a library card: the same export as the project's export tab (1.0.36). */
+  const quickExport = async (project: ProjectSummary): Promise<void> => {
+    setExporting(project.projectId);
+    try {
+      const outcome = await api.exports.quick(project.projectId, {});
+      const file = outcome.packPath.split(/[\\/]/).pop() ?? "";
+      const host = outcome.hostCopy ? ` · ${outcome.hostCopy.fileName}` : "";
+      toast.push(
+        t(
+          `خروجی «${project.title}» ساخته شد: ${versionLabel(outcome.versionCode)} · ${file}${host}`,
+          `"${project.title}" exported: ${versionLabel(outcome.versionCode)} · ${file}${host}`,
+        ),
+        "ok",
+      );
+      if (outcome.hostCopyError) toast.push(`${t("نسخهٔ نام ساده نوشته نشد", "Simple-name copy not written")}: ${outcome.hostCopyError}`, "warn");
+      await onRefresh();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      toast.push(`${t(`خروجی «${project.title}» ساخته نشد`, `"${project.title}" was not exported`)}: ${message.replace(/^Error invoking remote method '[^']+': (Error: )?/, "")}`, "bad");
+    } finally {
+      setExporting(null);
+    }
+  };
+
+  const card = (project: ProjectSummary, showKind: boolean): React.ReactElement => (
+    <ProjectCard
+      key={project.projectId}
+      project={project}
+      showKind={showKind}
+      onOpen={onOpenProject}
+      exporting={exporting === project.projectId}
+      exportLocked={exporting !== null && exporting !== project.projectId}
+      onQuickExport={(item) => void quickExport(item)}
+    />
+  );
 
   const isHome = scope.kind === "all";
   const group = scope.kind === "all" ? null : groupOf(scope.kind);
@@ -296,6 +358,35 @@ export function LibraryPage({
           </div>
         </div>
 
+        {group && facets.length > 1 ? (
+          <div className="facet-row">
+            <span className="facet-label">{group.kind === "song" ? t("خواننده", "Artist") : t("فصل", "Season")}</span>
+            <div className="filter-chips" role="group" aria-label={group.kind === "song" ? t("فیلتر خواننده", "Artist filter") : t("فیلتر فصل", "Season filter")}>
+              <button className={`chip${activeFacet === "" ? " chip-active" : ""}`} onClick={() => setFacet("")} aria-pressed={activeFacet === ""}>
+                {group.kind === "song" ? t("همهٔ خواننده‌ها", "All artists") : t("همهٔ فصل‌ها", "All seasons")}
+                <span className="chip-count">{inKindScope.length}</span>
+              </button>
+              {facets.map((option) => (
+                <button
+                  key={option.value}
+                  className={`chip${activeFacet === option.value ? " chip-active" : ""}`}
+                  onClick={() => setFacet(activeFacet === option.value ? "" : option.value)}
+                  aria-pressed={activeFacet === option.value}
+                  title={option.hint ? `${t("دسته", "Category")}: ${option.hint}` : undefined}
+                >
+                  {group.kind === "song"
+                    ? option.value === "?"
+                      ? t("بدون خواننده", "No artist")
+                      : <bdi>{option.label}</bdi>
+                    : seasonLabel(option.value, lang)}
+                  {group.kind === "reetalk" && option.value !== "?" ? <span className="chip-code">{option.value}</span> : null}
+                  <span className="chip-count">{option.count}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
         {!info?.safeStorage ? (
           <Callout tone="warn" title={t("محافظت کلید در این سیستم‌عامل در دسترس نیست", "OS key protection is unavailable")}>
             {t(
@@ -341,7 +432,7 @@ export function LibraryPage({
                   .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
                   .slice(0, RECENT_PROJECTS)
                   .map((project) => (
-                    <ProjectCard key={project.projectId} project={project} showKind onOpen={onOpenProject} />
+                    card(project, true)
                   ))}
               </div>
             </Section>
@@ -369,7 +460,9 @@ export function LibraryPage({
                 title={
                   needle
                     ? t("چیزی پیدا نشد", "Nothing found")
-                    : t(`در ${scopeTitle(scope, "fa")} هنوز پروژه‌ای نیست`, `No projects in ${scopeTitle(scope, "en")} yet`)
+                    : activeFacet
+                      ? t("با این فیلتر پروژه‌ای نیست", "No projects with this filter")
+                      : t(`در ${scopeTitle(scope, "fa")} هنوز پروژه‌ای نیست`, `No projects in ${scopeTitle(scope, "en")} yet`)
                 }
                 body={
                   needle
@@ -401,7 +494,7 @@ export function LibraryPage({
                     </header>
                     <div className="project-grid">
                       {items.map((project) => (
-                        <ProjectCard key={project.projectId} project={project} showKind={isHome} onOpen={onOpenProject} />
+                        card(project, isHome)
                       ))}
                     </div>
                   </section>
@@ -410,7 +503,7 @@ export function LibraryPage({
             ) : (
               <div className="project-grid">
                 {projects.map((project) => (
-                  <ProjectCard key={project.projectId} project={project} showKind={isHome} onOpen={onOpenProject} />
+                  card(project, isHome)
                 ))}
               </div>
             )}
@@ -513,17 +606,36 @@ function KindPanel({
   );
 }
 
+/** Why the card's quick export is not available yet; null = ready. */
+function quickExportBlocker(project: ProjectSummary, t: (fa: string, en: string) => string): string | null {
+  if (!project.audio) return t("اول صوت را انتخاب کنید.", "Select the audio first.");
+  if (project.lineCount === 0) return t("محتوایی برای خروجی نیست.", "There is nothing to export.");
+  if (project.timedCount < project.lineCount)
+    return t(`${project.lineCount - project.timedCount} مورد هنوز سینک نشده است.`, `${project.lineCount - project.timedCount} item(s) are not synced yet.`);
+  if (project.issueCount > 0) return t(`${project.issueCount} خطای محتوایی را اول برطرف کنید.`, `Fix the ${project.issueCount} content error(s) first.`);
+  return null;
+}
+
 function ProjectCard({
   project,
   showKind,
   onOpen,
+  onQuickExport,
+  exporting = false,
+  exportLocked = false,
 }: {
   project: ProjectSummary;
   showKind: boolean;
   onOpen: (projectId: string) => void;
+  onQuickExport?: (project: ProjectSummary) => void;
+  /** This card's export is running. */
+  exporting?: boolean;
+  /** Another card's export is running. */
+  exportLocked?: boolean;
 }): React.ReactElement {
   const { t } = useLang();
   const talk = project.kind === "reetalk";
+  const blocker = quickExportBlocker(project, t);
   return (
     <article className="project-card">
       <header>
@@ -581,9 +693,29 @@ function ProjectCard({
       ) : null}
 
       <footer>
-        <Button size="sm" variant="primary" icon={FolderOpen} onClick={() => onOpen(project.projectId)}>
-          {t("باز کردن", "Open")}
-        </Button>
+        <div className="row gap-sm">
+          <Button size="sm" variant="primary" icon={FolderOpen} onClick={() => onOpen(project.projectId)}>
+            {t("باز کردن", "Open")}
+          </Button>
+          {onQuickExport ? (
+            <Button
+              size="sm"
+              variant="ghost"
+              icon={Zap}
+              disabled={!!blocker || exporting || exportLocked}
+              onClick={() => onQuickExport(project)}
+              title={
+                blocker ??
+                t(
+                  `خروجی سریع: بستهٔ ${project.latestExportVersion ? `نسخهٔ بعد از ${versionLabel(project.latestExportVersion)}` : "اول"} مستقیم در پوشهٔ آرشیو ساخته می‌شود (مثل دکمهٔ تب «خروجی»).`,
+                  `Quick export: builds the ${project.latestExportVersion ? `version after ${versionLabel(project.latestExportVersion)}` : "first version"} straight into the archive folder (same as the export tab's button).`,
+                )
+              }
+            >
+              {exporting ? t("در حال ساخت…", "Exporting…") : t("خروجی سریع", "Quick export")}
+            </Button>
+          ) : null}
+        </div>
         <span className="tiny">{formatDate(project.updatedAt)}</span>
       </footer>
     </article>

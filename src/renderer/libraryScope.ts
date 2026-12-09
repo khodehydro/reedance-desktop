@@ -53,3 +53,75 @@ export function scopeTitle(scope: LibraryScope, lang: "fa" | "en"): string {
   const base = lang === "fa" ? group.fa : group.en;
   return scope.language === "all" ? base : `${base} · ${languageLabel(scope.language, lang)}`;
 }
+
+/* ------------------------------------------------------------------------ */
+/* Second-level filter (1.0.36): artist for songs, season for ReeTalk        */
+/* ------------------------------------------------------------------------ */
+
+/** `""` = everything; otherwise an artist key (songs) or a season code such as `t01` (ReeTalk). */
+export type FacetValue = string;
+
+export interface FacetOption {
+  value: FacetValue;
+  /** Display text: the artist as written, or the season number. */
+  label: string;
+  count: number;
+  /** ReeTalk: the categories of the dialogues in this season (hint). */
+  hint?: string;
+}
+
+const DIALOGUE_ID_RE = /^[a-z]{2}-t([0-9]{2})-s[0-9]{2}$/;
+
+/** `t01` for `en-t01-s03`; null for ids outside the ReeTalk pattern. */
+export function seasonOf(project: Pick<ProjectSummary, "songId">): string | null {
+  const match = DIALOGUE_ID_RE.exec(project.songId);
+  return match ? `t${match[1]}` : null;
+}
+
+/** Artists group case- and space-insensitively ("Billie  Eilish" = "billie eilish"). */
+export function artistKey(artist: string): string {
+  return artist.trim().replace(/\s+/g, " ").toLocaleLowerCase();
+}
+
+/** Facet key of one project: artist key for songs, season for ReeTalk (`?` when unknown). */
+export function facetOf(project: Pick<ProjectSummary, "kind" | "songId" | "artist">): FacetValue {
+  if (project.kind === "reetalk") return seasonOf(project) ?? "?";
+  return artistKey(project.artist) || "?";
+}
+
+/** Options for the second filter row, most used first for artists, in order for seasons. */
+export function facetOptions(
+  projects: readonly Pick<ProjectSummary, "kind" | "songId" | "artist" | "categoryId">[],
+  kind: ContentKind,
+): FacetOption[] {
+  const byValue = new Map<FacetValue, { labels: Map<string, number>; count: number; hints: Set<string> }>();
+  for (const project of projects) {
+    if (project.kind !== kind) continue;
+    const value = facetOf(project);
+    const entry = byValue.get(value) ?? { labels: new Map(), count: 0, hints: new Set<string>() };
+    entry.count += 1;
+    const label = kind === "song" ? project.artist.trim().replace(/\s+/g, " ") : value;
+    entry.labels.set(label, (entry.labels.get(label) ?? 0) + 1);
+    if (project.categoryId) entry.hints.add(project.categoryId);
+    byValue.set(value, entry);
+  }
+  const options: FacetOption[] = [...byValue.entries()].map(([value, entry]) => {
+    // The spelling used most often wins as the label.
+    const label = [...entry.labels.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? value;
+    return {
+      value,
+      label: value === "?" ? "?" : label,
+      count: entry.count,
+      ...(entry.hints.size ? { hint: [...entry.hints].sort().join(" · ") } : {}),
+    };
+  });
+  if (kind === "reetalk") return options.sort((a, b) => (a.value === "?" ? 1 : b.value === "?" ? -1 : a.value.localeCompare(b.value)));
+  return options.sort((a, b) => (a.value === "?" ? 1 : b.value === "?" ? -1 : b.count - a.count || a.label.localeCompare(b.label)));
+}
+
+/** "فصل ۱" / "Season 1" for `t01`. */
+export function seasonLabel(season: string, lang: "fa" | "en"): string {
+  if (season === "?") return lang === "fa" ? "بدون فصل" : "No season";
+  const number = Number(season.slice(1));
+  return lang === "fa" ? `فصل ${number.toLocaleString("fa-IR")}` : `Season ${number}`;
+}

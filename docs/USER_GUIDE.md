@@ -84,6 +84,39 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## سینک خودکار لیریک آهنگ، فیلتر خواننده/فصل، خروجی سریع و Ctrl+= (از نسخهٔ 1.0.36)
+
+### سینک خودکار لیریک آهنگ با Whisper (آزمایشی)
+
+در **تایم‌لاین آهنگ** (سطرهای لیریک) هم حالا دکمهٔ **«✨ سینک خودکار با هوش مصنوعی»** هست.
+
+1. **جداسازی وکال (پیش‌فرض روشن):** قبل از Whisper، استودیو روی همین کامپیوتر لایه‌های آهنگ را جدا می‌کند تا بیشتر صدای خواننده بماند:
+   - **وسط استریو** نگه داشته می‌شود (صدای خواننده معمولاً وسط است) و سازهای چپ و راست و ریورب کم می‌شوند؛
+   - **درام** (ضربه‌ها) با جداسازی هارمونیک/کوبه‌ای پایین می‌آید؛
+   - **باس و کیک** (زیر ۱۲۰ هرتز) حذف و **سنج و های‌هت** (بالای ۵ کیلوهرتز) کم می‌شوند.
+   این کار برای آهنگ ۴ دقیقه‌ای چند ثانیه طول می‌کشد. بعد از آن می‌توانید **وکال جداشده** (همان چیزی که Whisper می‌شنود) را در همان پنجره گوش کنید.
+2. Whisper همان وکال را گوش می‌دهد و سطرهای لیریک را با آن جور می‌کند. مرز سطرها هم روی مکث‌های **صدای خواننده** گذاشته می‌شود، نه موسیقی.
+3. مکث تا ۲٫۵ ثانیه (نفس بین دو سطر) پل زده می‌شود؛ در قطعهٔ بی‌کلام، سطر با تمام‌شدن صدای خواننده تمام می‌شود.
+4. **اعمال روی تایم‌لاین** همه را یک‌جا می‌گذارد (Ctrl+Z برمی‌گردد). سطرهای نامطمئن **زرد** می‌شوند؛ حتماً گوششان کنید.
+
+- **محدودیت:** این جداسازی شبکهٔ عصبی نیست. سازها و صدای پشتیبانی که وسط استریو هستند کمتر جدا می‌شوند، و آواز برای Whisper سخت‌تر از گفتار است. اگر وکال جداشده هنوز موسیقی زیادی دارد، یک بار هم بدون جداسازی (تیک را بردارید) امتحان کنید. نتیجهٔ هر حالت جدا ذخیره می‌شود.
+- **لیریک باید کامل و به ترتیب خواندن باشد** (تکرار کُرس‌ها هم نوشته شود)؛ سطری که خوانده نمی‌شود حدسی و زرد می‌شود.
+- **سرعت:** large-v3 روی پردازنده برای یک آهنگ چند دقیقه طول می‌کشد؛ **large-v3-turbo** خیلی سریع‌تر است.
+
+### فیلتر خواننده و فصل در کتابخانه
+
+- وقتی از نوار کناری مثلاً **پکیج آهنگ‌ها ← انگلیسی** را باز کنید، زیر جست‌وجو ردیف **«خواننده»** می‌آید: روی نام خواننده بزنید تا فقط آهنگ‌های او (و خروجی‌هایشان) بماند. حروف بزرگ و کوچک و فاصلهٔ اضافه یک خواننده را دو تا نمی‌کند.
+- در **پکیج ری‌تاک ← انگلیسی** همین ردیف **«فصل»** است (فصل ۱ = `t01` در شناسهٔ `en-t01-s01`). دستهٔ دیالوگ‌های هر فصل با نگه‌داشتن ماوس روی آن دیده می‌شود.
+- با عوض‌کردن نوع پکیج یا زبان، فیلتر دوباره «همه» می‌شود.
+
+### دکمهٔ «خروجی سریع» روی کارت‌ها
+
+روی هر کارت پروژه، کنار «باز کردن»، دکمهٔ **«⚡ خروجی سریع»** هست. با یک کلیک همان خروجی تب «خروجی» ساخته می‌شود: نسخهٔ بعدی در پوشهٔ آرشیو، و اگر نام ساده تعریف کرده‌اید، `01.rdpack` هم کنارش. اگر خروجی ممکن نباشد (بدون صوت، سطر سینک‌نشده، خطای محتوایی)، دکمه غیرفعال است و با نگه‌داشتن ماوس دلیلش را می‌گوید. هر کلیک یک نسخهٔ تازه می‌سازد.
+
+### بزرگ‌نمایی با Ctrl و =
+
+قبلاً **Ctrl و =** (یا Ctrl و +) برنامه را بزرگ نمی‌کرد و فقط Ctrl و − کار می‌کرد. حالا **Ctrl+=**، **Ctrl++** و **+** صفحه‌کلید عددی بزرگ می‌کنند، **Ctrl+−** کوچک می‌کند و **Ctrl+0** به اندازهٔ عادی برمی‌گرداند؛ با صفحه‌کلید فارسی هم کار می‌کند.
+
 ## نام ساده برای فایل روی هاست دانلود (از نسخهٔ 1.0.35)
 
 اگر می‌خواهید فایل‌ها روی هاست نام ساده داشته باشند (مثل `01.rdpack`):
@@ -96,7 +129,7 @@
 - **قاعدهٔ نام:** فقط حروف کوچک انگلیسی، عدد، `-` و `_` (حداکثر ۶۴ حرف)، حرف اول حرف یا عدد، و **نباید با `v` و عدد شروع شود** (`v01` مخصوص نام نسخه‌دار است). همین قاعده در پنل و اندروید هست.
 - تغییر نام فوراً اعمال می‌شود (کپی قبلی پاک می‌شود)؛ «خاموش کردن نام ساده» کپی را پاک می‌کند. فایلی که استودیو نساخته هرگز بازنویسی نمی‌شود.
 - «انتشار» با لینک نام ساده هم کار می‌کند و اگر هاست هنوز نسخهٔ قبلی را می‌دهد، شمارهٔ آن نسخه را می‌گوید.
-- ⚠️ **اندروید 0.1.7 برای آهنگ هنوز فقط نام نسخه‌دار را می‌پذیرد** (ری‌تاک مشکلی ندارد). تا نسخهٔ تازهٔ اندروید (پرامپت `docs/prompts/ANDROID_SIMPLE_PACK_NAMES_PROMPT_FA.md`) آهنگ‌ها را با نام نسخه‌دار منتشر کنید. قرارداد کامل: `docs/interop/PACK_FILE_NAMES_FA.md`.
+- **اندروید:** نسخهٔ در حال توسعهٔ اندروید (branch `06244bb`) نام ساده را برای آهنگ و ری‌تاک می‌پذیرد. ⚠️ تا وقتی اپ کاتالوگ پنل را نخوانده (پرامپت `docs/prompts/ANDROID_PACK_VERSIONS_FOLLOWUP_PROMPT_FA.md`)، کاربرِ نسخهٔ قبلی دکمهٔ «به‌روزرسانی» آهنگ را نمی‌بیند و **فایل ری‌تاک را روی هاست جایگزین نکنید**، چون هش ری‌تاک داخل APK ثابت است. قرارداد کامل: `docs/interop/PACK_FILE_NAMES_FA.md`.
 
 ## نسخهٔ بسته داخل خود بسته؛ ری‌تاک هم فقط بسته (از نسخهٔ 1.0.34)
 
@@ -372,7 +405,9 @@ The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
 
-**Simple file names on the download host (1.0.35).** *Export* tab → *File name on the download host*: type e.g. `01` once per song/dialogue; every export then also writes the newest pack as `01.rdpack` next to the versioned archive files. Upload it over the previous file on the host and select the same file in the panel. Name rule (same in panel and Android): a–z, 0–9, `-`, `_`, max 64, never `v` + digit at the start. Renaming applies at once; Studio never overwrites a file it did not write. Android 0.1.7 still needs versioned names for songs (ReeTalk is fine) until the Android update (`docs/prompts/ANDROID_SIMPLE_PACK_NAMES_PROMPT_FA.md`).
+**Song lyric auto-sync, library filters, quick export, Ctrl+= (1.0.36).** The *Auto-sync with AI* button is now on the song lyrics timeline (experimental): the studio first isolates the lead vocal on this computer (stereo centre kept, side instruments, drums, bass and cymbals lowered — a few seconds; the isolated vocal can be played in the dialog), then Whisper and the pause detection read that vocal. Breaths up to 2.5 s are bridged, instrumental breaks are not; check the yellow lines by ear. Inside a package type the library has a second filter row — **artist** for songs, **season** (`t01`…) for ReeTalk. Every project card has **Quick export** (same as the export tab's button; disabled with the reason when the project cannot be exported). **Ctrl+=** / Ctrl++ / keypad + now zoom in (any keyboard layout), Ctrl+- out, Ctrl+0 resets.
+
+**Simple file names on the download host (1.0.35).** *Export* tab → *File name on the download host*: type e.g. `01` once per song/dialogue; every export then also writes the newest pack as `01.rdpack` next to the versioned archive files. Upload it over the previous file on the host and select the same file in the panel. Name rule (same in panel and Android): a–z, 0–9, `-`, `_`, max 64, never `v` + digit at the start. Renaming applies at once; Studio never overwrites a file it did not write. The Android branch (`06244bb`) accepts simple names for songs and ReeTalk; until it reads the panel catalog (`docs/prompts/ANDROID_PACK_VERSIONS_FOLLOWUP_PROMPT_FA.md`) song updates are not offered and a ReeTalk file must not be replaced on the host.
 
 **Package version inside the pack, ReeTalk pack-only (1.0.34).** The panel and the app read the version from inside the pack (song `lesson.json` `release.contentVersionCode`, ReeTalk `dialogue.json` `contentVersionCode`, 1…2147483647); the file name repeats it and export/verify fail on any mismatch. ReeTalk exports are now just the `.rdpack` (plus a cover if any): no `latest.json`, no `manifests/`, and old ones are cleaned up like the song ones. `dialogueId` must look like `en-t01-s01` and start with the dialogue language. Id, language and ReeTalk `categoryId` never change across versions (JSON replace and export both refuse). Version codes are picked locally, so do not re-export an uploaded version on another PC without its archive. Real test packs for Android with 23 expected outcomes: `contracts/fixtures/android-packs/`.
 

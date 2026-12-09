@@ -3,7 +3,8 @@ import type { AutoSyncModelId, AutoSyncProgressEvent, AutoSyncReason, AutoSyncRu
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatMs } from "../format";
-import { decodeForWhisper, WHISPER_SAMPLE_RATE } from "../autoSyncAudio";
+import { decodeForWhisper, decodeStereoForIsolation, WHISPER_SAMPLE_RATE } from "../autoSyncAudio";
+import { isolateVocals, toInt16, wavFromPcm } from "@shared/vocalIsolation";
 import { Badge, Button, Callout, Modal, Progress } from "./ui";
 import { SparkleIcon } from "./AiSyncButton";
 
@@ -46,7 +47,17 @@ function eta(event: AutoSyncProgressEvent | null): string {
   return minutes > 0 ? `${minutes}m ${Math.round(seconds % 60)}s` : `${Math.round(seconds)}s`;
 }
 
-type Stage = "idle" | "downloading" | "decoding" | "running" | "done";
+type Stage = "idle" | "downloading" | "decoding" | "isolating" | "running" | "done";
+
+const ISOLATE_KEY = "reedance.autosync.isolate";
+
+function readIsolate(): boolean {
+  try {
+    return window.localStorage.getItem(ISOLATE_KEY) !== "0";
+  } catch {
+    return true;
+  }
+}
 
 /**
  * Automatic sync dialog (story narration or ReeTalk turns, see `mode`):
@@ -68,8 +79,11 @@ export function AutoSyncDialog({
 }: {
   open: boolean;
   projectId: string;
-  /** `story`: the story narration of a song project. `dialogue`: the recording of a ReeTalk project. */
-  mode?: "story" | "dialogue";
+  /**
+   * `story`: the story narration of a song project. `dialogue`: the recording
+   * of a ReeTalk project. `lyrics`: the sung lyric lines of a song (1.0.36).
+   */
+  mode?: "story" | "dialogue" | "lyrics";
   lineCount: number;
   timedCount: number;
   lineNumber: (lineId: string) => number;
@@ -79,7 +93,22 @@ export function AutoSyncDialog({
 }): React.ReactElement | null {
   const { t, lang } = useLang();
   const dialogue = mode === "dialogue";
+  const lyrics = mode === "lyrics";
   const unitFa = dialogue ? "نوبت" : "سطر";
+  /** Songs: isolate the vocal before whisper (remembered). */
+  const [isolate, setIsolate] = useState<boolean>(readIsolate);
+  const [isolatePercent, setIsolatePercent] = useState(0);
+  const [vocalUrl, setVocalUrl] = useState<string | null>(null);
+  const [centreShare, setCentreShare] = useState<number | null>(null);
+  const [monoSource, setMonoSource] = useState(false);
+  const cancelledRef = useRef(false);
+  const vocalUrlRef = useRef<string | null>(null);
+  const replaceVocalUrl = useCallback((next: string | null) => {
+    if (vocalUrlRef.current) URL.revokeObjectURL(vocalUrlRef.current);
+    vocalUrlRef.current = next;
+    setVocalUrl(next);
+  }, []);
+  useEffect(() => () => replaceVocalUrl(null), [replaceVocalUrl]);
   const [status, setStatus] = useState<AutoSyncStatus | null>(null);
   const [modelId, setModelId] = useState<AutoSyncModelId>("large-v3");
   const [stage, setStage] = useState<Stage>("idle");
@@ -106,6 +135,9 @@ export function AutoSyncDialog({
     setResult(null);
     setStage("idle");
     setProgress(null);
+    replaceVocalUrl(null);
+    setCentreShare(null);
+    setMonoSource(false);
     void refresh().then((next) => {
       const remembered = window.localStorage.getItem("reedance.autosync.model") as AutoSyncModelId | null;
       if (remembered && next?.models.some((model) => model.id === remembered)) setModelId(remembered);
@@ -116,17 +148,17 @@ export function AutoSyncDialog({
     });
     const off = api.autoSync.onProgress((event) => setProgress(event));
     return off;
-  }, [open, refresh]);
+  }, [open, refresh, replaceVocalUrl]);
 
   // Elapsed-time ticker while working.
   useEffect(() => {
-    if (stage !== "running" && stage !== "decoding") return undefined;
+    if (stage !== "running" && stage !== "decoding" && stage !== "isolating") return undefined;
     const timer = window.setInterval(() => setTick((value) => value + 1), 1000);
     return () => window.clearInterval(timer);
   }, [stage]);
 
   const model = status?.models.find((candidate) => candidate.id === modelId) ?? null;
-  const busy = stage === "downloading" || stage === "decoding" || stage === "running";
+  const busy = stage === "downloading" || stage === "decoding" || stage === "isolating" || stage === "running";
 
   const chooseModel = (id: AutoSyncModelId): void => {
     setModelId(id);
@@ -148,22 +180,61 @@ export function AutoSyncDialog({
     }
   };
 
+  const chooseIsolate = (value: boolean): void => {
+    setIsolate(value);
+    try {
+      window.localStorage.setItem(ISOLATE_KEY, value ? "1" : "0");
+    } catch {
+      /* not persisted */
+    }
+  };
+
   const run = async (fresh: boolean): Promise<void> => {
     setError(null);
     setResult(null);
     setStage("decoding");
+    cancelledRef.current = false;
     startedRef.current = Date.now();
     setProgress({ phase: "prepare", percent: 0 });
+    const useVocals = lyrics && isolate;
     try {
-      const bytes = await api.media.bytes(projectId, dialogue ? "audio" : "story-audio");
-      if (!bytes) throw new Error(dialogue ? t("صوت مکالمه پیدا نشد.", "The dialogue audio was not found.") : t("صوت داستان پیدا نشد.", "The story audio was not found."));
-      const { pcm } = await decodeForWhisper(bytes);
+      const bytes = await api.media.bytes(projectId, dialogue || lyrics ? "audio" : "story-audio");
+      if (!bytes)
+        throw new Error(
+          dialogue
+            ? t("صوت مکالمه پیدا نشد.", "The dialogue audio was not found.")
+            : lyrics
+              ? t("صوت آهنگ پیدا نشد.", "The song audio was not found.")
+              : t("صوت داستان پیدا نشد.", "The story audio was not found."),
+        );
+      let pcm: Int16Array;
+      if (useVocals) {
+        const stereo = await decodeStereoForIsolation(bytes);
+        setMonoSource(!stereo.stereo);
+        setStage("isolating");
+        setIsolatePercent(0);
+        const isolated = await isolateVocals(stereo.left, stereo.right, WHISPER_SAMPLE_RATE, {
+          onProgress: setIsolatePercent,
+          yieldEvery: async () => {
+            await new Promise((resolve) => window.setTimeout(resolve, 0));
+            if (cancelledRef.current) throw new Error("cancelled");
+          },
+        });
+        pcm = toInt16(isolated.vocals);
+        setCentreShare(isolated.centreShare);
+        const wav = wavFromPcm(pcm, WHISPER_SAMPLE_RATE);
+        replaceVocalUrl(URL.createObjectURL(new Blob([wav.buffer as ArrayBuffer], { type: "audio/wav" })));
+      } else {
+        pcm = (await decodeForWhisper(bytes)).pcm;
+      }
+      if (cancelledRef.current) throw new Error("cancelled");
       setStage("running");
       const next = await api.autoSync.run(projectId, {
         pcm: new Uint8Array(pcm.buffer, pcm.byteOffset, pcm.byteLength),
         sampleRate: WHISPER_SAMPLE_RATE,
         modelId,
         fresh,
+        ...(lyrics ? { target: "lyrics" as const, vocals: useVocals } : {}),
       });
       setResult(next);
       setStage("done");
@@ -177,6 +248,7 @@ export function AutoSyncDialog({
   };
 
   const cancel = (): void => {
+    cancelledRef.current = true;
     void api.autoSync.cancel();
   };
 
@@ -236,10 +308,27 @@ export function AutoSyncDialog({
   );
 
   return (
-    <Modal open={open} title={dialogue ? t("سینک خودکار مکالمه با هوش مصنوعی (Whisper)", "Automatic dialogue sync with AI (Whisper)") : t("سینک خودکار داستان با هوش مصنوعی (Whisper)", "Automatic story sync with AI (Whisper)")} onClose={close} footer={footer} wide>
+    <Modal
+      open={open}
+      title={
+        dialogue
+          ? t("سینک خودکار مکالمه با هوش مصنوعی (Whisper)", "Automatic dialogue sync with AI (Whisper)")
+          : lyrics
+            ? t("سینک خودکار لیریک آهنگ با هوش مصنوعی (Whisper) — آزمایشی", "Automatic lyric sync with AI (Whisper) — experimental")
+            : t("سینک خودکار داستان با هوش مصنوعی (Whisper)", "Automatic story sync with AI (Whisper)")
+      }
+      onClose={close}
+      footer={footer}
+      wide
+    >
       <div className="autosync">
         <p className="tiny muted">
-          {dialogue
+          {lyrics
+            ? t(
+                "استودیو اول لایه‌های آهنگ را جدا می‌کند تا بیشتر صدای خواننده بماند (وسطِ استریو نگه داشته می‌شود، سازهای چپ و راست، درام، باس و سنج کم می‌شوند)، بعد Whisper همان وکال را روی همین کامپیوتر گوش می‌دهد و سطرهای لیریک را با آن جور می‌کند. آواز برای Whisper سخت‌تر از گفتار است: بعد از اعمال، سطرهای زرد را حتماً گوش کنید. هیچ صدایی به اینترنت فرستاده نمی‌شود.",
+                "The studio first separates the song's layers to keep mostly the singer (the stereo centre stays; left/right instruments, drums, bass and cymbals are lowered), then Whisper listens to that vocal on this computer and matches the lyric lines with it. Singing is harder for Whisper than speech: listen to the yellow lines after applying. No audio leaves the computer.",
+              )
+            : dialogue
             ? t(
                 "Whisper صدای مکالمه را روی همین کامپیوتر گوش می‌دهد، متن نوبت‌ها را با آن جور می‌کند و شروع و پایان هر نوبت را روی صدای واقعی همان گوینده می‌گذارد (پایان نوبت = جایی که گوینده ساکت می‌شود، نه شروع جواب طرف مقابل). هیچ صدایی به اینترنت فرستاده نمی‌شود؛ فقط مدل یک بار دانلود می‌شود. بعد از اعمال، نوبت‌های زرد را یک بار گوش کنید.",
                 "Whisper listens to the dialogue on this computer, matches it with the turns and puts each turn's start and end on its speaker's real voice (a turn ends where its speaker stops, not where the reply starts). No audio leaves the computer; only the model is downloaded once. After applying, listen to the yellow turns once.",
@@ -254,6 +343,38 @@ export function AutoSyncDialog({
           <Callout tone="bad" title={t("موتور Whisper در این نصب نیست", "The Whisper engine is missing from this installation")}>
             {t("نسخهٔ نصب‌شده را با نصب‌کنندهٔ 1.0.16 یا جدیدتر به‌روز کنید.", "Reinstall with the 1.0.16 (or newer) installer.")}
           </Callout>
+        )}
+
+        {lyrics && (
+          <div className="autosync-isolate">
+            <label className="check-row">
+              <input type="checkbox" checked={isolate} disabled={busy} onChange={(event) => chooseIsolate(event.target.checked)} />
+              <span>
+                <strong>{t("جداسازی وکال پیش از Whisper (پیشنهادی)", "Isolate the vocal before Whisper (recommended)")}</strong>
+                <span className="tiny muted">
+                  {t(
+                    " — چند ثانیه روی همین کامپیوتر؛ مرز سطرها هم روی مکث‌های صدای خواننده گذاشته می‌شود، نه روی موسیقی.",
+                    " — a few seconds on this computer; line cuts also follow the singer's pauses instead of the music.",
+                  )}
+                </span>
+              </span>
+            </label>
+            {vocalUrl && (
+              <div className="autosync-vocal">
+                <span className="tiny">{t("وکال جداشده (همان چیزی که Whisper می‌شنود):", "Isolated vocal (what Whisper hears):")}</span>
+                <audio controls src={vocalUrl} preload="metadata" />
+                {monoSource ? (
+                  <span className="tiny muted">
+                    {t("فایل آهنگ تک‌کاناله است؛ فقط درام، باس و سنج کم شد (جداسازی وسط استریو ممکن نبود).", "The song file is mono: only drums, bass and cymbals were lowered (no stereo centre to extract).")}
+                  </span>
+                ) : centreShare !== null && centreShare > 0.85 ? (
+                  <span className="tiny muted">
+                    {t("بیشتر صدای این آهنگ وسط استریو است؛ سازهای وسط کمتر جدا می‌شوند.", "Most of this mix sits in the stereo centre; centred instruments separate less.")}
+                  </span>
+                ) : null}
+              </div>
+            )}
+          </div>
         )}
 
         <div className="autosync-models" role="radiogroup" aria-label={t("مدل", "Model")}>
@@ -287,11 +408,13 @@ export function AutoSyncDialog({
           </div>
         )}
 
-        {(stage === "decoding" || stage === "running") && (
+        {(stage === "decoding" || stage === "isolating" || stage === "running") && (
           <div className="autosync-progress">
-            <Progress value={stage === "decoding" ? 0 : progress?.phase === "align" ? 100 : progress?.percent ?? 0} max={100} />
+            <Progress value={stage === "decoding" ? 0 : stage === "isolating" ? isolatePercent : progress?.phase === "align" ? 100 : progress?.percent ?? 0} max={100} />
             <span className="tiny">
-              {stage === "decoding" || progress?.phase === "prepare"
+              {stage === "isolating"
+                ? t(`جداسازی وکال از موسیقی ${isolatePercent}٪`, `Isolating the vocal ${isolatePercent}%`)
+                : stage === "decoding" || progress?.phase === "prepare"
                 ? t("آماده‌سازی صدا…", "Preparing the audio…")
                 : progress?.phase === "align"
                   ? t("هم‌ترازی متن با صدا…", "Aligning the text with the audio…")
@@ -300,7 +423,7 @@ export function AutoSyncDialog({
             </span>
             <span className="tiny muted">
               {t(
-                `مدل بزرگ روی پردازنده کار می‌کند (${status?.threads ?? "?"} رشته)؛ برای صوت ۲ دقیقه‌ای معمولاً چند دقیقه طول می‌کشد. دفعهٔ بعد برای همین صدا فوری است.`,
+                `مدل بزرگ روی پردازنده کار می‌کند (${status?.threads ?? "?"} رشته)؛ برای صوت ۲ دقیقه‌ای معمولاً چند دقیقه طول می‌کشد. دفعهٔ بعد برای همین صدا فوری است.${lyrics ? " مدل turbo برای آهنگ خیلی سریع‌تر است." : ""}`,
                 `The large model runs on the CPU (${status?.threads ?? "?"} threads); 2 minutes of audio usually take a few minutes. Re-running on the same audio is instant.`,
               )}
             </span>
@@ -326,10 +449,14 @@ export function AutoSyncDialog({
                 {t(
                   dialogue
                     ? "مطمئن شوید صوت مکالمه همین نوبت‌ها را به همین ترتیب می‌خواند و زبان پروژه درست است. نتیجه را با دقت گوش کنید."
-                    : "مطمئن شوید صوت داستان همین متن را می‌خواند و زبان پروژه درست است. نتیجه را با دقت گوش کنید.",
+                    : lyrics
+                      ? "مطمئن شوید لیریک کامل و به ترتیب خوانده‌شدن است (تکرار کُرس‌ها هم جدا نوشته شده باشد) و زبان پروژه درست است. وکال جداشده را گوش کنید؛ اگر موسیقی زیادی مانده، یک بار بدون جداسازی هم امتحان کنید."
+                      : "مطمئن شوید صوت داستان همین متن را می‌خواند و زبان پروژه درست است. نتیجه را با دقت گوش کنید.",
                   dialogue
                     ? "Make sure the recording speaks these turns in this order and the project language is right. Check the result carefully."
-                    : "Make sure the narration reads this exact text and the project language is right. Check the result carefully.",
+                    : lyrics
+                      ? "Make sure the lyrics are complete and in sung order (repeated choruses written out) and the project language is right. Listen to the isolated vocal; if much music is left, also try once without isolation."
+                      : "Make sure the narration reads this exact text and the project language is right. Check the result carefully.",
                 )}
               </Callout>
             )}
@@ -360,7 +487,9 @@ export function AutoSyncDialog({
               <p className="tiny">
                 {dialogue
                   ? t("همهٔ نوبت‌ها با اطمینان پیدا شدند. بعد از اعمال، یک بار مکالمه را پخش کنید.", "Every turn was found confidently. Play the dialogue once after applying.")
-                  : t("همهٔ سطرها با اطمینان پیدا شدند. بعد از اعمال، یک بار داستان را پخش کنید.", "Every line was found confidently. Play the story once after applying.")}
+                  : lyrics
+                    ? t("همهٔ سطرها با اطمینان پیدا شدند. بعد از اعمال، یک بار آهنگ را پخش کنید.", "Every line was found confidently. Play the song once after applying.")
+                    : t("همهٔ سطرها با اطمینان پیدا شدند. بعد از اعمال، یک بار داستان را پخش کنید.", "Every line was found confidently. Play the story once after applying.")}
               </p>
             )}
           </div>

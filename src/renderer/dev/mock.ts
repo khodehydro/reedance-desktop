@@ -787,16 +787,19 @@ export function createMockBridge(): StudioApi {
 
   /** Extra library rows so the sidebar's package groups show several types and languages (list only). */
   const showcase = (): ProjectSummary[] => {
-    const rows: [ProjectSummary["kind"], TargetLanguage, string, string, ProjectSummary["state"], number | null][] = [
-      ["song", "en", "Golden Hour", "song-golden-hour", "approved", 3],
-      ["song", "en", "Paper Planes", "song-paper-planes", "sync-incomplete", null],
-      ["song", "tr", "Gül Pembe", "song-gul-pembe", "review-ready", 1],
-      ["song", "es", "Bésame Mucho", "song-besame-mucho", "approved", 2],
-      ["reetalk", "en", "At the airport", "talk-airport", "approved", 1],
-      ["reetalk", "en", "Ordering coffee", "talk-coffee", "sync-incomplete", null],
-      ["reetalk", "tr", "Otelde", "talk-otelde", "audio-selected", null],
+    const rows: [ProjectSummary["kind"], TargetLanguage, string, string, ProjectSummary["state"], number | null, string][] = [
+      ["song", "en", "Golden Hour", "song-golden-hour", "approved", 3, "JVKE"],
+      ["song", "en", "Paper Planes", "song-paper-planes", "sync-incomplete", null, "M.I.A."],
+      ["song", "en", "Ocean Eyes", "song-ocean-eyes", "review-ready", 1, "Billie Eilish"],
+      ["song", "en", "Lovely", "song-lovely", "approved", 2, "Billie Eilish"],
+      ["song", "tr", "Gül Pembe", "song-gul-pembe", "review-ready", 1, "Barış Manço"],
+      ["song", "es", "Bésame Mucho", "song-besame-mucho", "approved", 2, "Consuelo Velázquez"],
+      ["reetalk", "en", "At the airport", "en-t01-s01", "approved", 1, "travel"],
+      ["reetalk", "en", "Hotel check-in", "en-t01-s02", "review-ready", null, "travel"],
+      ["reetalk", "en", "Ordering coffee", "en-t02-s01", "sync-incomplete", null, "food"],
+      ["reetalk", "tr", "Otelde", "tr-t01-s01", "audio-selected", null, "travel"],
     ];
-    return rows.map(([kind, language, title, songId, state, version], index) => ({
+    return rows.map(([kind, language, title, songId, state, version, extra], index) => ({
       ...summary(),
       projectId: `prj-showcase-${index}`,
       kind,
@@ -804,11 +807,13 @@ export function createMockBridge(): StudioApi {
       targetLanguage: language,
       locale: LANGUAGE_META[language].locale,
       title,
-      artist: kind === "song" ? "Preview Artist" : "",
+      artist: kind === "song" ? extra : "",
+      ...(kind === "reetalk" ? { categoryId: extra } : {}),
       state,
       timedCount: state === "approved" || state === "review-ready" ? 12 : 5,
       reviewedCount: state === "approved" ? 12 : 3,
       lineCount: 12,
+      issueCount: 0,
       exportCount: version ?? 0,
       latestExportVersion: version,
       updatedAt: new Date(Date.parse(NOW) - (index + 1) * 3_600_000).toISOString(),
@@ -1285,12 +1290,14 @@ export function createMockBridge(): StudioApi {
           await new Promise((resolve) => setTimeout(resolve, 150));
           syncListeners.forEach((listener) => listener({ phase: "transcribe", percent }));
         }
-        const mode = demoReetalk ? "dialogue" : "story";
+        const mode = demoReetalk ? "dialogue" : input.target === "lyrics" ? "lyrics" : "story";
         const lines = demoReetalk
           ? dialogue.turns.map((turn) => ({ id: turn.id, text: turn.text }))
-          : storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
+          : mode === "lyrics"
+            ? content.lyrics.map((line) => ({ id: line.id, text: line.text }))
+            : storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
         const pcm = new Int16Array(input.pcm.buffer.slice(input.pcm.byteOffset, input.pcm.byteOffset + input.pcm.byteLength));
-        const durationMs = (demoReetalk ? media.durationMs : media.storyAudioDurationMs) ?? Math.round((pcm.length / input.sampleRate) * 1000);
+        const durationMs = (demoReetalk || mode === "lyrics" ? media.durationMs : media.storyAudioDurationMs) ?? Math.round((pcm.length / input.sampleRate) * 1000);
         const words: WhisperWord[] = [];
         const total = lines.reduce((sum, line) => sum + line.text.length + 8, 0);
         let cursor = 0;

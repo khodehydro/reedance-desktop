@@ -155,10 +155,11 @@ export function TimelineTab({
   const [filter, setFilter] = useState<BinFilter>("all");
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [autoSyncOpen, setAutoSyncOpen] = useState(false);
-  /** Whisper auto-sync: the story narration (1.0.16) and ReeTalk turns (1.0.18); sung lyrics are not supported. */
-  const autoSyncMode: "story" | "dialogue" | null = story ? "story" : detail.summary.kind === "reetalk" ? "dialogue" : null;
+  /** Whisper auto-sync: the story narration (1.0.16), ReeTalk turns (1.0.18) and sung lyrics on the isolated vocal (1.0.36). */
+  const autoSyncMode: "story" | "dialogue" | "lyrics" = story ? "story" : detail.summary.kind === "reetalk" ? "dialogue" : "lyrics";
   const dialogueMode = autoSyncMode === "dialogue";
-  const autoSyncAudioSha = story ? detail.media?.storyAudioSha256 : dialogueMode ? detail.media?.audioSha256 : undefined;
+  const lyricsMode = autoSyncMode === "lyrics";
+  const autoSyncAudioSha = story ? detail.media?.storyAudioSha256 : detail.media?.audioSha256;
   const reviewStorageKey = reviewKey(projectId, autoSyncAudioSha);
   const [review, setReviewState] = useState<ReviewMap>(() => (autoSyncMode ? loadReview(reviewStorageKey) : {}));
   const setReview = useCallback(
@@ -621,6 +622,7 @@ export function TimelineTab({
       }
       if (firstFlag) setFilter("review");
       const dialogueResult = result.mode === "dialogue";
+      const lyricsResult = result.mode === "lyrics";
       toast.push(
         result.flaggedCount
           ? dialogueResult
@@ -634,7 +636,9 @@ export function TimelineTab({
               )
           : dialogueResult
             ? t("سینک خودکار اعمال شد؛ همهٔ نوبت‌ها مطمئن بودند. یک بار مکالمه را پخش کنید.", "Automatic sync applied; every turn was confident. Play the dialogue once.")
-            : t("سینک خودکار اعمال شد؛ همهٔ سطرها مطمئن بودند. یک بار داستان را پخش کنید.", "Automatic sync applied; every line was confident. Play the story once."),
+            : lyricsResult
+              ? t("سینک خودکار اعمال شد؛ همهٔ سطرها مطمئن بودند. یک بار آهنگ را پخش کنید.", "Automatic sync applied; every line was confident. Play the song once.")
+              : t("سینک خودکار اعمال شد؛ همهٔ سطرها مطمئن بودند. یک بار داستان را پخش کنید.", "Automatic sync applied; every line was confident. Play the story once."),
         "ok",
       );
     },
@@ -871,7 +875,9 @@ export function TimelineTab({
               title={
                 dialogueMode
                   ? t("Whisper صدای مکالمه را گوش می‌دهد و همهٔ نوبت‌ها را خودکار سینک می‌کند", "Whisper listens to the dialogue and syncs every turn automatically")
-                  : t("Whisper صدای راوی را گوش می‌دهد و همهٔ سطرها را خودکار سینک می‌کند", "Whisper listens to the narration and syncs every line automatically")
+                  : lyricsMode
+                    ? t("استودیو وکال آهنگ را از موسیقی جدا می‌کند و Whisper همهٔ سطرهای لیریک را خودکار سینک می‌کند (آزمایشی)", "The studio isolates the vocal and Whisper syncs every lyric line automatically (experimental)")
+                    : t("Whisper صدای راوی را گوش می‌دهد و همهٔ سطرها را خودکار سینک می‌کند", "Whisper listens to the narration and syncs every line automatically")
               }
             />
           </span>

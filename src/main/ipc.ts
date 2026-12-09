@@ -553,7 +553,10 @@ export function registerIpc(): void {
     if (raw.byteLength > sampleRate * 2 * 60 * 30) throw new Error("the recording is longer than 30 minutes");
     const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
     const fresh = value.fresh === undefined ? false : bool(value.fresh, "fresh");
-    return autoSyncRun(project, { pcm, sampleRate, modelId: modelId(value.modelId), fresh }, (payload) => {
+    if (value.target !== undefined && value.target !== "story" && value.target !== "lyrics") throw new Error("target must be story or lyrics");
+    const target = value.target as "story" | "lyrics" | undefined;
+    const vocals = value.vocals === undefined ? false : bool(value.vocals, "vocals");
+    return autoSyncRun(project, { pcm, sampleRate, modelId: modelId(value.modelId), fresh, target, vocals }, (payload) => {
       if (!event.sender.isDestroyed()) event.sender.send(CH.autoSyncProgress, payload);
     });
   });

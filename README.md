@@ -193,6 +193,35 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Song lyric auto-sync, library filters, quick export, Ctrl+= zoom (1.0.36)**
+
+- **Whisper for sung lyrics (experimental).** The *Auto-sync with AI* button
+  is now on the song lyrics timeline too (`target: "lyrics"`, mode `lyrics`).
+  Before whisper hears the song, the renderer reduces it to the lead vocal
+  with a model-free STFT chain (`src/shared/vocalIsolation.ts`, 16 kHz,
+  1024/256): stereo-centre extraction by inter-channel coherence, soft
+  median-filter harmonic/percussive separation against drums, and a vocal
+  band (cut < 120 Hz, lowered > 5 kHz). A 4-minute song takes a few seconds
+  and yields to the UI; the isolated vocal can be played in the dialog. Whisper
+  and the pause detection both read the isolated track (on a synthetic song
+  the mean line-start error drops from ~600 ms on the mix to ~1 ms). Lyrics
+  mode bridges breaths up to 2.5 s, releases instrumental breaks, and does not
+  flag a line only because singers run lines together. The recognition of the
+  isolated vocal is cached apart (`<sha>.<model>.<lang>.vocals.words.json`).
+  It is not a neural separator: centred bass/keys/backing vocals stay partly
+  audible, so yellow lines must be checked by ear.
+- **Second library filter.** Inside a package type (and language) a chip row
+  filters songs by **artist** (case/space-insensitive) and ReeTalk by
+  **season** (`tNN` from `en-tNN-sNN`, categories as a hint); the export list
+  and the stat cards follow it.
+- **Quick export on every card.** One click builds the next version exactly
+  like the export tab (`exports.quick`), including the simple-name host copy;
+  the button explains why it is disabled (no audio, untimed lines, errors).
+- **Zoom.** Ctrl+= (and Ctrl++, keypad +) now zooms in like Ctrl+- zooms
+  out: the keys are matched on the physical key in `before-input-event`
+  (`src/main/zoom.ts`), so any keyboard layout works; the menu role only
+  listened for Ctrl+Shift+=.
+
 **Simple file names on the download host (1.0.35)** — the name of a hosted
 pack no longer has to mean anything: `01.rdpack` works as well as
 `v000002-<sha256>.rdpack`, because the version is inside the pack and the
@@ -219,8 +248,9 @@ hash comes from the catalog.
 - `contracts/fixtures/android-packs/` now has 15 packs (incl. `simple/*/01.rdpack`)
   and 35 cases, each catalog record with its `packageUrl`.
 - Shared contract: `docs/interop/PACK_FILE_NAMES_FA.md`; prompts:
-  `docs/prompts/ANDROID_SIMPLE_PACK_NAMES_PROMPT_FA.md` (Android 0.1.7 still
-  requires versioned names for songs) and
+  `docs/prompts/ANDROID_SIMPLE_PACK_NAMES_PROMPT_FA.md` (the Android branch
+  accepts simple names for songs and ReeTalk since `06244bb`; until it reads
+  the panel catalog, see `docs/prompts/ANDROID_PACK_VERSIONS_FOLLOWUP_PROMPT_FA.md`) and
   `docs/prompts/PANEL_SIMPLE_PACK_NAMES_PROMPT_FA.md`.
 
 **Package version inside the pack, ReeTalk pack-only (1.0.34)** — implements

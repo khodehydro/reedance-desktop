@@ -971,6 +971,7 @@ export function projectSummary(row: ProjectRow): ProjectSummary {
     locale: content.locale,
     title: reetalk ? content.title.fa : content.title,
     artist: reetalk ? "" : content.artist ?? "",
+    ...(reetalk ? { categoryId: content.categoryId } : {}),
     level: content.level ?? "",
     state: (row.state as ProjectState) ?? "raw-imported",
     createdAt: row.created_at,

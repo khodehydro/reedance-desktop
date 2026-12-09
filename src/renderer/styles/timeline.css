@@ -1139,6 +1139,31 @@ body.is-dragging-line * {
   display: grid;
   gap: 4px;
 }
+/* Song lyrics (1.0.36): vocal isolation option and the isolated-vocal preview. */
+.autosync-isolate {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: 10px;
+}
+.autosync-isolate .check-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.autosync-isolate .check-row input {
+  margin-top: 3px;
+}
+.autosync-vocal {
+  display: grid;
+  gap: 6px;
+}
+.autosync-vocal audio {
+  width: 100%;
+  height: 34px;
+}
 .autosync-progress {
   display: grid;
   gap: 6px;

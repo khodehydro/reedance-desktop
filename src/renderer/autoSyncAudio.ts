@@ -31,3 +31,30 @@ export async function decodeForWhisper(bytes: ArrayBuffer): Promise<{ pcm: Int16
   }
   return { pcm, durationMs: Math.round(decoded.duration * 1000) };
 }
+
+/**
+ * Song audio → 16 kHz stereo for the vocal isolation (1.0.36). A mono file
+ * is up-mixed to two identical channels (the centre step then keeps it all).
+ */
+export async function decodeStereoForIsolation(bytes: ArrayBuffer): Promise<{ left: Float32Array; right: Float32Array; durationMs: number; stereo: boolean }> {
+  const context = new AudioContext();
+  let decoded: AudioBuffer;
+  try {
+    decoded = await context.decodeAudioData(bytes.slice(0));
+  } finally {
+    void context.close();
+  }
+  const length = Math.max(1, Math.ceil(decoded.duration * WHISPER_SAMPLE_RATE));
+  const offline = new OfflineAudioContext(2, length, WHISPER_SAMPLE_RATE);
+  const source = offline.createBufferSource();
+  source.buffer = decoded;
+  source.connect(offline.destination);
+  source.start();
+  const rendered = await offline.startRendering();
+  return {
+    left: rendered.getChannelData(0),
+    right: rendered.getChannelData(1),
+    durationMs: Math.round(decoded.duration * 1000),
+    stereo: decoded.numberOfChannels >= 2,
+  };
+}

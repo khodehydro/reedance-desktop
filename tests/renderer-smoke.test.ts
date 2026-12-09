@@ -216,6 +216,36 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   const library = await clickNav("داشبورد");
   assert.ok(library.includes("آخرین پروژه‌های ویرایش‌شده"), "navigation returns to the library dashboard");
 
+  // 1.0.36: every card has a one-click export; songs filter by artist, ReeTalk by season.
+  assert.ok(
+    Array.from(window.document.querySelectorAll(".project-card button")).some((button) => /خروجی سریع/.test(button.textContent ?? "")),
+    "project cards offer a quick export",
+  );
+  const clickSub = async (groupLabel: string, languageLabel: string): Promise<void> => {
+    const group = Array.from(window.document.querySelectorAll(".nav-group")).find((element) => (element.querySelector(".nav-group-title")?.textContent ?? "").includes(groupLabel));
+    assert.ok(group, `sidebar group ${groupLabel}`);
+    const item = Array.from(group!.querySelectorAll(".nav-sub-item")).find((element) => (element.textContent ?? "").includes(languageLabel));
+    assert.ok(item, `sidebar language ${languageLabel}`);
+    (item as unknown as HTMLElement).click();
+    await new Promise((resolve) => setTimeout(resolve, 120));
+  };
+  await clickSub("آهنگ", "انگلیسی");
+  const facetRow = (): Element | null => window.document.querySelector(".facet-row");
+  assert.ok(/همهٔ خواننده‌ها/.test(facetRow()?.textContent ?? ""), "English songs show the artist filter");
+  const cardsBefore = window.document.querySelectorAll(".project-card").length;
+  const billie = Array.from(facetRow()!.querySelectorAll(".chip")).find((chip) => (chip.textContent ?? "").includes("Billie Eilish")) as unknown as HTMLElement;
+  assert.ok(billie, "the artist chip is listed");
+  billie.click();
+  await new Promise((resolve) => setTimeout(resolve, 120));
+  assert.equal(window.document.querySelectorAll(".project-card").length, 2, `only Billie Eilish's songs remain (was ${cardsBefore})`);
+  await clickSub("ری‌تاک", "انگلیسی");
+  assert.ok(/همهٔ فصل‌ها/.test(facetRow()?.textContent ?? "") && /فصل ۱/.test(facetRow()?.textContent ?? ""), "English ReeTalk shows the season filter");
+  const season2 = Array.from(facetRow()!.querySelectorAll(".chip")).find((chip) => (chip.textContent ?? "").includes("فصل ۲")) as unknown as HTMLElement;
+  season2.click();
+  await new Promise((resolve) => setTimeout(resolve, 120));
+  assert.equal(window.document.querySelectorAll(".project-card").length, 1, "only season 2 remains");
+  await clickNav("داشبورد");
+
   const card = window.document.querySelector(".project-card");
   assert.ok(card, "the mock library lists at least one project");
   const openButton = Array.from(card!.querySelectorAll("button")).find((button) =>
@@ -237,6 +267,18 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await new Promise((resolve) => setTimeout(resolve, 250));
   const timelineText = window.document.body.textContent ?? "";
   assert.ok(/ثبت شروع سطر|Capture line start/.test(timelineText), "the waveform editor mounts");
+  assert.ok(
+    Array.from(window.document.querySelectorAll(".ai-sync-btn")).some((button) => /سینک خودکار با هوش مصنوعی/.test(button.textContent ?? "")),
+    "the song lyrics timeline offers the Whisper auto-sync (1.0.36)",
+  );
+  (Array.from(window.document.querySelectorAll(".ai-sync-btn")).find((button) => /سینک خودکار با هوش مصنوعی/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  const lyricsDialog = window.document.querySelector(".modal")?.textContent ?? "";
+  assert.ok(/سینک خودکار لیریک آهنگ/.test(lyricsDialog), "the lyrics auto-sync dialog opens");
+  assert.ok(/جداسازی وکال پیش از Whisper/.test(lyricsDialog), "the vocal isolation option is offered");
+  assert.ok((window.document.querySelector(".autosync-isolate input") as HTMLInputElement | null)?.checked, "isolation is on by default");
+  (Array.from(window.document.querySelectorAll(".modal button")).find((button) => /^بستن$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
+  await new Promise((resolve) => setTimeout(resolve, 100));
   assert.ok(window.document.querySelector(".wave-canvas"), "the waveform canvas is rendered");
   assert.ok(window.document.querySelectorAll(".line-row").length > 0, "lyric lines are listed under the waveform");
   assert.ok(window.document.querySelector(".capture-dock .capture-start"), "the start capture button sits in the capture dock");
@@ -731,7 +773,7 @@ test("1.0.32: the sidebar groups packages by type and language", async () => {
   (doc.querySelectorAll(".sidebar .nav-group-title")[1] as unknown as HTMLElement).click();
   await wait(80);
   assert.equal(doc.querySelectorAll(".lang-group").length, 2, "ReeTalk packs are grouped per language (EN, TR)");
-  assert.equal(doc.querySelectorAll(".project-card").length, 3, "three ReeTalk projects in the preview");
+  assert.equal(doc.querySelectorAll(".project-card").length, 4, "four ReeTalk projects in the preview");
 
   // Opening a project and going back returns to the same section.
   sub(0, "انگلیسی").click();

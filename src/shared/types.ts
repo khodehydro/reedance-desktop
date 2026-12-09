@@ -775,6 +775,8 @@ export interface ProjectSummary {
   locale: string;
   title: string;
   artist: string;
+  /** ReeTalk: the dialogue's category (library filter hint); absent for songs. */
+  categoryId?: string;
   level: string;
   state: ProjectState;
   createdAt: string;
@@ -1077,10 +1079,17 @@ export interface AutoSyncRunInput {
   modelId: AutoSyncModelId;
   /** Ignore the cached recognition of this narration and run whisper again. */
   fresh?: boolean;
+  /**
+   * Song projects: what to sync. `story` (default) = the story narration,
+   * `lyrics` = the sung lyric lines on the song audio (1.0.36). Ignored for ReeTalk.
+   */
+  target?: "story" | "lyrics";
+  /** The PCM is the isolated vocal of the song (kept apart in the recognition cache). */
+  vocals?: boolean;
 }
 
 export interface AutoSyncRunResult extends AutoSyncProposal {
-  /** `story` for a song project, `dialogue` for a ReeTalk project. */
+  /** `story` / `lyrics` for a song project, `dialogue` for a ReeTalk project. */
   mode: AutoSyncMode;
   modelId: AutoSyncModelId;
   language: string;

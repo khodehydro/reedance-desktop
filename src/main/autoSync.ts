@@ -34,7 +34,10 @@ import {
  *   - song project   → the story narration (`media.storyAudio*`) against the
  *                      story lines (1.0.16);
  *   - ReeTalk project → the dialogue recording (`media.audio*`) against the
- *                      turns (1.0.18), with every turn ending on its speaker.
+ *                      turns (1.0.18), with every turn ending on its speaker;
+ *   - song project, target `lyrics` → the song audio (`media.audio*`) against
+ *                      the lyric lines (1.0.36); the renderer sends the
+ *                      isolated vocal (see shared/vocalIsolation.ts).
  * The renderer only receives a proposal; it applies it to the timeline as one
  * undoable edit and the normal save path validates it.
  */
@@ -99,8 +102,8 @@ export function autoSyncCancel(): void {
   cancelTranscription();
 }
 
-function cacheFile(audioSha: string, modelId: AutoSyncModelId, language: string): string {
-  return path.join(whisperHome(), "cache", `${audioSha}.${modelId}.${language}.words.json`);
+function cacheFile(audioSha: string, modelId: AutoSyncModelId, language: string, vocals = false): string {
+  return path.join(whisperHome(), "cache", `${audioSha}.${modelId}.${language}${vocals ? ".vocals" : ""}.words.json`);
 }
 
 function readCache(file: string): WhisperWord[] | null {
@@ -114,7 +117,7 @@ function readCache(file: string): WhisperWord[] | null {
 
 export async function autoSyncRun(
   projectId: string,
-  input: { pcm: Int16Array; sampleRate: number; modelId: AutoSyncModelId; fresh: boolean },
+  input: { pcm: Int16Array; sampleRate: number; modelId: AutoSyncModelId; fresh: boolean; target?: "story" | "lyrics"; vocals?: boolean },
   emit: (event: AutoSyncProgressEvent) => void,
 ): Promise<AutoSyncRunResult> {
   if (runAbort) throw new Error("an automatic sync is already running");
@@ -135,6 +138,14 @@ export async function autoSyncRun(
     declaredMs = media.durationMs;
     lines = content.turns.filter((turn) => turn.text.trim()).map((turn) => ({ id: turn.id, text: turn.text }));
     if (lines.length === 0) throw new Error("the dialogue has no turns to sync / مکالمه نوبتی برای سینک ندارد");
+  } else if (input.target === "lyrics") {
+    mode = "lyrics";
+    if (!media?.audioSha256) throw new Error("add the song audio first / اول صوت آهنگ را اضافه کنید");
+    audioSha = media.audioSha256;
+    declaredMs = media.durationMs;
+    // Every lyric line keeps its slot (also the empty ones would break the order), so only empty text is skipped.
+    lines = content.lyrics.filter((line) => line.text.trim()).map((line) => ({ id: line.id, text: line.text }));
+    if (lines.length === 0) throw new Error("the song has no lyric lines to sync / آهنگ سطری برای سینک ندارد");
   } else {
     mode = "story";
     if (!media?.storyAudioSha256) throw new Error("add the story audio first / اول صوت داستان را اضافه کنید");
@@ -150,7 +161,8 @@ export async function autoSyncRun(
   const started = Date.now();
   try {
     emit({ phase: "prepare", percent: 0 });
-    const cachePath = cacheFile(audioSha, spec.id, language);
+    const vocals = mode === "lyrics" && input.vocals === true;
+    const cachePath = cacheFile(audioSha, spec.id, language, vocals);
     let words = input.fresh ? null : readCache(cachePath);
     const cached = words !== null;
     if (!words) {
@@ -165,15 +177,16 @@ export async function autoSyncRun(
       });
       words = whisperWords(result.json);
       fs.mkdirSync(path.dirname(cachePath), { recursive: true });
-      fs.writeFileSync(cachePath, JSON.stringify({ model: spec.id, language, build: WHISPER_BUILD, words }));
+      fs.writeFileSync(cachePath, JSON.stringify({ model: spec.id, language, build: WHISPER_BUILD, vocals, words }));
     }
     if (controller.signal.aborted) throw new Error("cancelled");
     emit({ phase: "align", percent: 100 });
     const envelope = energyEnvelope(input.pcm, input.sampleRate);
     const proposal = proposeTimings({ lines, words, language, durationMs, envelope, mode });
     const elapsedMs = Date.now() - started;
-    audit(projectId, mode === "dialogue" ? "reetalk-auto-sync" : "story-auto-sync", "operator", {
+    audit(projectId, mode === "dialogue" ? "reetalk-auto-sync" : mode === "lyrics" ? "lyrics-auto-sync" : "story-auto-sync", "operator", {
       mode,
+      vocals,
       model: spec.id,
       language,
       cached,
