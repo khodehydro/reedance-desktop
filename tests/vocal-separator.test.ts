@@ -106,6 +106,11 @@ after(() => {
   fs.rmSync(workspace, { recursive: true, force: true });
 });
 
+// The fake engine is a Node script with a shebang, which Windows cannot spawn directly
+// (same as the whisper tests); the real stems-split is exercised on Windows by the
+// `separator` job of autosync-e2e.
+const skipFake = process.platform === "win32";
+
 test("stems-split command line, progress parsing and the WAV helpers", () => {
   const fast = stemsSplitArgs({ model: "models/m.gguf", wav: "work/a.wav", out: "work/a", quality: "fast", threads: 6 });
   assert.deepEqual(fast, ["-m", "models/m.gguf", "-i", "work/a.wav", "-o", "work/a", "--stems", "vocals", "--overlap", "0.2", "--threads", "6"]);
@@ -139,7 +144,7 @@ test("stems-split command line, progress parsing and the WAV helpers", () => {
   assert.match(SEPARATOR_MODEL.url, /\/resolve\/[0-9a-f]{40}\/mel_band_roformer_kim-0\.2B-v1\.0-F16\.gguf$/);
 });
 
-test("separateVocals: relative paths, progress, cache per song and quality, fresh re-run", async () => {
+test("separateVocals: relative paths, progress, cache per song and quality, fresh re-run", { skip: skipFake }, async () => {
   const { separateVocals, vocalCachePath } = await import("../src/main/separator");
   const sha = "a".repeat(64);
   const input = songWav();
@@ -169,7 +174,7 @@ test("separateVocals: relative paths, progress, cache per song and quality, fres
   assert.equal(fresh.cached, false);
 });
 
-test("separateVocals: missing model, tool failure and cancel", async () => {
+test("separateVocals: missing model, tool failure and cancel", { skip: skipFake }, async () => {
   const { separateVocals, separationRunning } = await import("../src/main/separator");
   const sha = "b".repeat(64);
   await assert.rejects(separateVocals({ audioSha: sha, wav: songWav(), quality: "fast", binary: fakeBinary }), /download the separator model first/);
@@ -193,7 +198,7 @@ test("separateVocals: missing model, tool failure and cancel", async () => {
   await assert.rejects(separateVocals({ audioSha: "not-a-sha", wav: songWav(), quality: "fast", binary: fakeBinary, modelFile: "x.gguf" }), /invalid audio hash/);
 });
 
-test("autoSyncSeparate: song projects only, needs the downloaded model, status reports the separator", async () => {
+test("autoSyncSeparate: song projects only, needs the downloaded model, status reports the separator", { skip: skipFake }, async () => {
   const { autoSyncSeparate, autoSyncStatus, recognitionCacheFile } = await import("../src/main/autoSync");
   const { separatorModelsDir } = await import("../src/main/separator");
   const { projectId } = importDraftFile(path.join(fixtures, "quiet-step.rddraft.json"));
