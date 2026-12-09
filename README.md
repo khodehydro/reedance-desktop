@@ -216,12 +216,22 @@ validator check the links. Contract fragment:
   `.vocals-roformer-kim-<quality>` (apart from the mix and the DSP vocal).
 - **Choice in the dialog:** AI separation (default; *fast* = 20 % overlap,
   about 1.6× faster than *full* = the model's 50 %), the simple 1.0.36
-  isolation, or none. stems.cpp uses every physical core; a song takes several
-  minutes on a CPU, once.
+  isolation, or none. stems.cpp uses every physical core (no GPU needed).
 - **Real-engine CI check:** commits with `[sep-e2e]` (or `[e2e]`) run the
   `separator` job of `autosync-e2e`: SAPI narration as the voice over a
   synthetic band, scored by SI-SDR against the clean voice (mix / DSP / AI),
-  then whisper turbo on each (`scripts/separator-e2e.ts`).
+  then whisper turbo on each (`scripts/separator-e2e.ts`). First run
+  (2:43 of audio, GitHub `windows-latest`, 2 physical cores, *fast*):
+
+  | whisper turbo hears | voice SI-SDR | line onsets within 100 ms | median / p90 / max error |
+  | --- | --- | --- | --- |
+  | the mix | 1.0 dB | 13 / 40 | 280 / 896 / 1434 ms |
+  | simple DSP vocal (1.0.36) | 0.6 dB | 18 / 40 (5 flagged) | 105 / 1194 / 1713 ms |
+  | **AI vocal (1.0.37)** | **19.5 dB** | **40 / 40** | **13 / 44 / 85 ms** |
+
+  Cost: the separation took 1833 s for 163 s of audio (11× real time) on
+  those 2 cores; expect roughly 3–6× real time on a 4–8-core desktop i7, i.e.
+  about 10–25 minutes for a 4-minute song — once, then cached.
 
 **Song lyric auto-sync, library filters, quick export, Ctrl+= zoom (1.0.36)**
 
@@ -370,10 +380,10 @@ installer icon. The splash screen is signed "HYDRO team".
 
 | file | size | SHA-256 |
 | --- | --- | --- |
-| `Reedance-Studio-Setup-1.0.36-x64.exe` | 150,746,534 bytes | `4318466e789efde0703f43b69e8f275022c554aee5ac0517707e4c9a4e96c0b8` |
+| `Reedance-Studio-Setup-1.0.37-x64.exe` | 153,740,868 bytes | `bcc5e8225e1f653c1d261cb830fde8ade08a6d9704e841aa28828a09ab29aa34` |
 
 Download it from the GitHub release
-[`build-91`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-91).
+[`build-94`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-94).
 It is unsigned, so Windows SmartScreen asks for **More info → Run anyway**.
 See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) for the Persian walkthrough, the
 English summary and the timeline shortcuts.

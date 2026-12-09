@@ -2,13 +2,13 @@
 
 ## نصب
 
-1. فایل `Reedance-Studio-Setup-1.0.36-x64.exe` را اجرا کنید.
+1. فایل `Reedance-Studio-Setup-1.0.37-x64.exe` را اجرا کنید.
 2. چون فایل با گواهی تجاری امضا نشده است، ویندوز SmartScreen هشدار می‌دهد: **More info → Run anyway**.
 3. مسیر نصب را انتخاب کنید (نصب برای کاربر جاری، بدون نیاز به دسترسی مدیر).
 4. میان‌بر روی دسکتاپ و منوی استارت ساخته می‌شود.
 
-نسخهٔ فایل: `1.0.36` — SHA-256:
-`4318466e789efde0703f43b69e8f275022c554aee5ac0517707e4c9a4e96c0b8`
+نسخهٔ فایل: `1.0.37` — SHA-256:
+`bcc5e8225e1f653c1d261cb830fde8ade08a6d9704e841aa28828a09ab29aa34`
 
 ## زبان‌ها
 
@@ -98,7 +98,8 @@
 3. **سرعت جداسازی:** «سریع» (پیشنهادی برای پردازنده) یا «کامل» (حدود ۱٫۶ برابر کندتر، کمی تمیزتر). برای Whisper فرقی محسوس ندارند.
 4. **«شروع سینک خودکار»**: اول وکال جدا می‌شود (نوار پیشرفت، زمان سپری‌شده و **زمان تقریبی باقی‌مانده** را نشان می‌دهد)، بعد می‌توانید **وکال جداشده** را گوش کنید، و بعد Whisper شروع می‌کند.
 
-- **زمان:** روی پردازنده (بدون کارت گرافیک) جداسازی یک آهنگ چند دقیقه طول می‌کشد؛ ولی **برای هر آهنگ فقط یک بار** — نتیجه ذخیره می‌شود و دفعهٔ بعد فوری است. استودیو از همهٔ هسته‌های پردازنده استفاده می‌کند؛ در این مدت بهتر است برنامهٔ سنگین دیگری باز نباشد.
+- **زمان (مهم):** روی پردازنده (بدون کارت گرافیک) جداسازی کند است: در آزمایش، ۲ دقیقه و ۴۳ ثانیه صوت روی یک سرور ۲ هسته‌ای **۳۰ دقیقه** طول کشید. روی یک Core i7 رومیزی با ۴ تا ۸ هسته، برای آهنگ ۴ دقیقه‌ای حدود **۱۰ تا ۲۵ دقیقه** انتظار داشته باشید. ولی **برای هر آهنگ فقط یک بار** است — نتیجه ذخیره می‌شود و دفعهٔ بعد فوری است. زمان باقی‌مانده در پنجره نمایش داده می‌شود. استودیو از همهٔ هسته‌های پردازنده استفاده می‌کند؛ در این مدت بهتر است برنامهٔ سنگین دیگری باز نباشد.
+- **نتیجه در آزمایش:** وقتی Whisper وکال جداشده با هوش مصنوعی را شنید، **هر ۴۰ سطر** با خطای کمتر از ۱۰۰ میلی‌ثانیه سینک شدند (میانه ۱۳ میلی‌ثانیه). با جداسازی ساده فقط ۱۸ سطر و بدون جداسازی ۱۳ سطر این‌قدر دقیق بودند.
 - گزینه‌های **«جداسازی ساده»** (روش سریع 1.0.36) و **«بدون جداسازی»** هم هنوز هستند.
 - Whisper حتی با وکال تمیز، آواز را سخت‌تر از گفتار می‌فهمد؛ سطرهای زرد را بعد از اعمال گوش کنید.
 
@@ -417,13 +418,13 @@
 
 # Reedance Studio — user guide (English)
 
-Install `Reedance-Studio-Setup-1.0.36-x64.exe`, accept the SmartScreen warning (**More info → Run anyway**) because the build is not code-signed, and launch *Reedance Studio*.
+Install `Reedance-Studio-Setup-1.0.37-x64.exe`, accept the SmartScreen warning (**More info → Run anyway**) because the build is not code-signed, and launch *Reedance Studio*.
 
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
 
-**AI vocal separation (1.0.37).** The lyric auto-sync dialog now offers a real separation network before Whisper: Mel-Band RoFormer (Kimberley Jensen, MIT) run by stems.cpp on the CPU, shipped with the installer; only its 457 MB model is downloaded once from the dialog (resumable, SHA-256 checked). Choose *fast* (recommended on a CPU) or *full*; the separated vocal is cached per song and can be played before Whisper starts. A song takes several minutes on a CPU, once. The simple 1.0.36 isolation and *no separation* remain available.
+**AI vocal separation (1.0.37).** The lyric auto-sync dialog now offers a real separation network before Whisper: Mel-Band RoFormer (Kimberley Jensen, MIT) run by stems.cpp on the CPU, shipped with the installer; only its 457 MB model is downloaded once from the dialog (resumable, SHA-256 checked). Choose *fast* (recommended on a CPU) or *full*; the separated vocal is cached per song and can be played before Whisper starts. On a CPU it is slow — about 10–25 minutes for a 4-minute song on a 4–8-core i7 (measured 11× real time on a 2-core CI machine) — but only once per song. In the CI test, Whisper on the AI vocal placed all 40 lines within 100 ms (median 13 ms), against 18/40 with the simple isolation and 13/40 on the raw mix. The simple 1.0.36 isolation and *no separation* remain available.
 
 **Song lyric auto-sync, library filters, quick export, Ctrl+= (1.0.36).** The *Auto-sync with AI* button is now on the song lyrics timeline (experimental): the studio first isolates the lead vocal on this computer (stereo centre kept, side instruments, drums, bass and cymbals lowered — a few seconds; the isolated vocal can be played in the dialog), then Whisper and the pause detection read that vocal. Breaths up to 2.5 s are bridged, instrumental breaks are not; check the yellow lines by ear. Inside a package type the library has a second filter row — **artist** for songs, **season** (`t01`…) for ReeTalk. Every project card has **Quick export** (same as the export tab's button; disabled with the reason when the project cannot be exported). **Ctrl+=** / Ctrl++ / keypad + now zoom in (any keyboard layout), Ctrl+- out, Ctrl+0 resets.
 
