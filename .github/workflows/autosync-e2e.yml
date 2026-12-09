@@ -13,7 +13,9 @@ on:
 
 concurrency:
   group: autosync-e2e-${{ github.ref }}
-  cancel-in-progress: true
+  # Only a push that asks for an e2e run replaces a running one (a plain fix
+  # commit must not cancel a long real-engine run).
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[e2e]') || contains(github.event.head_commit.message, '[sep-e2e]') }}
 
 jobs:
   e2e:
