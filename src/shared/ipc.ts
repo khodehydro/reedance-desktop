@@ -46,6 +46,9 @@ export const CH = {
   autoSyncRun: "auto-sync:run",
   autoSyncCancel: "auto-sync:cancel",
   autoSyncProgress: "auto-sync:progress",
+  autoSyncSeparatorDownload: "auto-sync:separator-download",
+  autoSyncSeparatorDelete: "auto-sync:separator-delete",
+  autoSyncSeparate: "auto-sync:separate",
 
   ttsStatus: "tts:status",
   ttsSetModel: "tts:set-model",

@@ -1156,6 +1156,26 @@ body.is-dragging-line * {
 .autosync-isolate .check-row input {
   margin-top: 3px;
 }
+/* 1.0.37: AI / simple / no separation choice, separator download and speed. */
+.autosync-methods {
+  display: grid;
+  gap: 8px;
+}
+.autosync-separator {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding-inline-start: 34px;
+}
+.autosync-quality {
+  align-items: center;
+}
+.autosync-quality .check-row {
+  align-items: center;
+}
+.autosync-quality .check-row input {
+  margin-top: 0;
+}
 .autosync-vocal {
   display: grid;
   gap: 6px;

@@ -49,6 +49,17 @@ jobs:
       - name: Fetch the whisper.cpp engine (automatic story sync)
         run: node scripts/fetch-whisper.mjs --variant blas --out vendor/whisper
 
+      - name: Fetch the stems.cpp vocal separator (lyric sync, 1.0.37)
+        run: node scripts/fetch-stems.mjs --out vendor/stems
+
+      - name: Smoke-test the separator binary (loads its DLLs, prints its version)
+        shell: pwsh
+        run: |
+          Get-ChildItem vendor/stems -Recurse -File | Select-Object Name, Length | Format-Table -AutoSize
+          $v = & vendor/stems/stems-split.exe --version
+          if ($LASTEXITCODE -ne 0) { throw "stems-split --version failed ($LASTEXITCODE)" }
+          Write-Host "stems-split: $v"
+
       - name: Package installer
         run: npx electron-builder --win nsis --x64 --publish never --config electron-builder.yml
 

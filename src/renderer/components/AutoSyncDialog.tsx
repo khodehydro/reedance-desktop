@@ -3,8 +3,9 @@ import type { AutoSyncModelId, AutoSyncProgressEvent, AutoSyncReason, AutoSyncRu
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatMs } from "../format";
-import { decodeForWhisper, decodeStereoForIsolation, WHISPER_SAMPLE_RATE } from "../autoSyncAudio";
+import { decodeForSeparator, decodeForWhisper, decodeStereoForIsolation, SEPARATOR_SAMPLE_RATE, WHISPER_SAMPLE_RATE } from "../autoSyncAudio";
 import { isolateVocals, toInt16, wavFromPcm } from "@shared/vocalIsolation";
+import { remainingSeconds, separatorVocalTag, type SeparatorQuality } from "@shared/vocalSeparator";
 import { Badge, Button, Callout, Modal, Progress } from "./ui";
 import { SparkleIcon } from "./AiSyncButton";
 
@@ -34,6 +35,16 @@ function gb(bytes: number): string {
   return `\u2066${(bytes / 1e9).toFixed(2)} GB\u2069`;
 }
 
+function mb(bytes: number): string {
+  return `\u2066${Math.round(bytes / 1e6)} MB\u2069`;
+}
+
+function duration(seconds: number, t: (fa: string, en: string) => string): string {
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.round(seconds % 60);
+  return minutes > 0 ? t(`${minutes} دقیقه و ${rest} ثانیه`, `${minutes} min ${rest} s`) : t(`${rest} ثانیه`, `${rest} s`);
+}
+
 function speedText(bytesPerSecond: number | undefined): string {
   if (!bytesPerSecond || bytesPerSecond <= 0) return "";
   return `${(bytesPerSecond / 1e6).toFixed(1)} MB/s`;
@@ -47,15 +58,43 @@ function eta(event: AutoSyncProgressEvent | null): string {
   return minutes > 0 ? `${minutes}m ${Math.round(seconds % 60)}s` : `${Math.round(seconds)}s`;
 }
 
-type Stage = "idle" | "downloading" | "decoding" | "isolating" | "running" | "done";
+type Stage = "idle" | "downloading" | "decoding" | "separating" | "isolating" | "running" | "done";
+
+/**
+ * How the song's vocal is prepared for whisper: `ai` = the neural separator
+ * (Mel-Band RoFormer, 1.0.37), `dsp` = the quick 1.0.36 isolation, `off` = the
+ * full mix.
+ */
+type VocalMethod = "ai" | "dsp" | "off";
 
 const ISOLATE_KEY = "reedance.autosync.isolate";
+const METHOD_KEY = "reedance.autosync.vocalMethod";
+const QUALITY_KEY = "reedance.autosync.sepQuality";
 
-function readIsolate(): boolean {
+function readMethod(): VocalMethod {
   try {
-    return window.localStorage.getItem(ISOLATE_KEY) !== "0";
+    const stored = window.localStorage.getItem(METHOD_KEY);
+    if (stored === "ai" || stored === "dsp" || stored === "off") return stored;
+    // 1.0.36 only had an on/off isolation checkbox.
+    return window.localStorage.getItem(ISOLATE_KEY) === "0" ? "off" : "ai";
   } catch {
-    return true;
+    return "ai";
+  }
+}
+
+function readQuality(): SeparatorQuality {
+  try {
+    return window.localStorage.getItem(QUALITY_KEY) === "full" ? "full" : "fast";
+  } catch {
+    return "fast";
+  }
+}
+
+function remember(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* not persisted */
   }
 }
 
@@ -95,9 +134,12 @@ export function AutoSyncDialog({
   const dialogue = mode === "dialogue";
   const lyrics = mode === "lyrics";
   const unitFa = dialogue ? "نوبت" : "سطر";
-  /** Songs: isolate the vocal before whisper (remembered). */
-  const [isolate, setIsolate] = useState<boolean>(readIsolate);
+  /** Songs: how the vocal is prepared before whisper (remembered). */
+  const [method, setMethod] = useState<VocalMethod>(readMethod);
+  const [quality, setQuality] = useState<SeparatorQuality>(readQuality);
   const [isolatePercent, setIsolatePercent] = useState(0);
+  const [separation, setSeparation] = useState<{ cached: boolean; elapsedMs: number } | null>(null);
+  const separateStartedRef = useRef(0);
   const [vocalUrl, setVocalUrl] = useState<string | null>(null);
   const [centreShare, setCentreShare] = useState<number | null>(null);
   const [monoSource, setMonoSource] = useState(false);
@@ -138,6 +180,7 @@ export function AutoSyncDialog({
     replaceVocalUrl(null);
     setCentreShare(null);
     setMonoSource(false);
+    setSeparation(null);
     void refresh().then((next) => {
       const remembered = window.localStorage.getItem("reedance.autosync.model") as AutoSyncModelId | null;
       if (remembered && next?.models.some((model) => model.id === remembered)) setModelId(remembered);
@@ -152,13 +195,17 @@ export function AutoSyncDialog({
 
   // Elapsed-time ticker while working.
   useEffect(() => {
-    if (stage !== "running" && stage !== "decoding" && stage !== "isolating") return undefined;
+    if (stage !== "running" && stage !== "decoding" && stage !== "isolating" && stage !== "separating") return undefined;
     const timer = window.setInterval(() => setTick((value) => value + 1), 1000);
     return () => window.clearInterval(timer);
   }, [stage]);
 
   const model = status?.models.find((candidate) => candidate.id === modelId) ?? null;
-  const busy = stage === "downloading" || stage === "decoding" || stage === "isolating" || stage === "running";
+  const busy = stage === "downloading" || stage === "decoding" || stage === "separating" || stage === "isolating" || stage === "running";
+  const separator = status?.separator ?? null;
+  const separatorReady = Boolean(separator?.engineAvailable && separator.model.downloaded);
+  /** Lyrics with the AI separator chosen but not usable yet: whisper must wait. */
+  const separatorBlocks = lyrics && method === "ai" && !separatorReady;
 
   const chooseModel = (id: AutoSyncModelId): void => {
     setModelId(id);
@@ -180,12 +227,38 @@ export function AutoSyncDialog({
     }
   };
 
-  const chooseIsolate = (value: boolean): void => {
-    setIsolate(value);
+  const chooseMethod = (value: VocalMethod): void => {
+    setMethod(value);
+    remember(METHOD_KEY, value);
+  };
+
+  const chooseQuality = (value: SeparatorQuality): void => {
+    setQuality(value);
+    remember(QUALITY_KEY, value);
+  };
+
+  const downloadSeparator = async (): Promise<void> => {
+    if (!separator) return;
+    setError(null);
+    setStage("downloading");
+    setProgress({ phase: "download", percent: 0, receivedBytes: separator.model.partialBytes, totalBytes: separator.model.bytes });
     try {
-      window.localStorage.setItem(ISOLATE_KEY, value ? "1" : "0");
-    } catch {
-      /* not persisted */
+      setStatus(await api.autoSync.downloadSeparator());
+      setStage("idle");
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : String(cause);
+      setError(/cancelled/.test(message) ? t("دانلود متوقف شد؛ دفعهٔ بعد از همان‌جا ادامه می‌دهد.", "Download paused; next time it resumes where it stopped.") : message);
+      setStage("idle");
+      void refresh();
+    }
+  };
+
+  const removeSeparator = async (): Promise<void> => {
+    if (!separator || !window.confirm(t(`مدل جداساز (${mb(separator.model.bytes)}) از دیسک پاک شود؟`, `Delete the separator model (${mb(separator.model.bytes)}) from disk?`))) return;
+    try {
+      setStatus(await api.autoSync.deleteSeparator());
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
     }
   };
 
@@ -196,7 +269,8 @@ export function AutoSyncDialog({
     cancelledRef.current = false;
     startedRef.current = Date.now();
     setProgress({ phase: "prepare", percent: 0 });
-    const useVocals = lyrics && isolate;
+    const useVocals = lyrics && method !== "off";
+    let vocalSource: string | undefined;
     try {
       const bytes = await api.media.bytes(projectId, dialogue || lyrics ? "audio" : "story-audio");
       if (!bytes)
@@ -208,7 +282,30 @@ export function AutoSyncDialog({
               : t("صوت داستان پیدا نشد.", "The story audio was not found."),
         );
       let pcm: Int16Array;
-      if (useVocals) {
+      if (lyrics && method === "ai") {
+        // 1.0.37: neural separation (once per song, then cached), whisper hears the vocal stem.
+        const song = await decodeForSeparator(bytes);
+        if (cancelledRef.current) throw new Error("cancelled");
+        setMonoSource(false);
+        setCentreShare(null);
+        setStage("separating");
+        separateStartedRef.current = Date.now();
+        setProgress({ phase: "separate", percent: 0 });
+        const separated = await api.autoSync.separate(projectId, {
+          pcm: new Uint8Array(song.pcm.buffer, song.pcm.byteOffset, song.pcm.byteLength),
+          sampleRate: SEPARATOR_SAMPLE_RATE,
+          channels: song.channels,
+          quality,
+        });
+        setSeparation({ cached: separated.cached, elapsedMs: separated.elapsedMs });
+        const wav = separated.wav.slice();
+        replaceVocalUrl(URL.createObjectURL(new Blob([wav.buffer as ArrayBuffer], { type: "audio/wav" })));
+        if (cancelledRef.current) throw new Error("cancelled");
+        setStage("decoding");
+        pcm = (await decodeForWhisper(wav.buffer as ArrayBuffer)).pcm;
+        vocalSource = separatorVocalTag(separated.quality);
+      } else if (useVocals) {
+        setSeparation(null);
         const stereo = await decodeStereoForIsolation(bytes);
         setMonoSource(!stereo.stereo);
         setStage("isolating");
@@ -234,7 +331,7 @@ export function AutoSyncDialog({
         sampleRate: WHISPER_SAMPLE_RATE,
         modelId,
         fresh,
-        ...(lyrics ? { target: "lyrics" as const, vocals: useVocals } : {}),
+        ...(lyrics ? { target: "lyrics" as const, vocals: useVocals, ...(vocalSource ? { vocalSource } : {}) } : {}),
       });
       setResult(next);
       setStage("done");
@@ -287,7 +384,13 @@ export function AutoSyncDialog({
           {stage === "downloading" ? t("توقف دانلود", "Pause download") : t("توقف", "Stop")}
         </Button>
       ) : model?.downloaded ? (
-        <button type="button" className="ai-sync-btn ai-sync-btn-compact" onClick={() => void run(false)} disabled={!status?.engineAvailable}>
+        <button
+          type="button"
+          className="ai-sync-btn ai-sync-btn-compact"
+          onClick={() => void run(false)}
+          disabled={!status?.engineAvailable || separatorBlocks}
+          title={separatorBlocks ? t("اول مدل جداساز وکال را دانلود کنید یا روش دیگری انتخاب کنید.", "Download the vocal separator model first, or choose another method.") : undefined}
+        >
           <span className="ai-sync-glow" aria-hidden="true" />
           <span className="ai-sync-icon">
             <SparkleIcon size={16} />
@@ -325,8 +428,8 @@ export function AutoSyncDialog({
         <p className="tiny muted">
           {lyrics
             ? t(
-                "استودیو اول لایه‌های آهنگ را جدا می‌کند تا بیشتر صدای خواننده بماند (وسطِ استریو نگه داشته می‌شود، سازهای چپ و راست، درام، باس و سنج کم می‌شوند)، بعد Whisper همان وکال را روی همین کامپیوتر گوش می‌دهد و سطرهای لیریک را با آن جور می‌کند. آواز برای Whisper سخت‌تر از گفتار است: بعد از اعمال، سطرهای زرد را حتماً گوش کنید. هیچ صدایی به اینترنت فرستاده نمی‌شود.",
-                "The studio first separates the song's layers to keep mostly the singer (the stereo centre stays; left/right instruments, drums, bass and cymbals are lowered), then Whisper listens to that vocal on this computer and matches the lyric lines with it. Singing is harder for Whisper than speech: listen to the yellow lines after applying. No audio leaves the computer.",
+                "استودیو اول صدای خواننده را از موسیقی جدا می‌کند (پیشنهادی: با هوش مصنوعی)، بعد Whisper همان وکال را روی همین کامپیوتر گوش می‌دهد و سطرهای لیریک را با آن جور می‌کند. آواز برای Whisper سخت‌تر از گفتار است: بعد از اعمال، سطرهای زرد را حتماً گوش کنید. هیچ صدایی به اینترنت فرستاده نمی‌شود؛ فقط مدل‌ها یک بار دانلود می‌شوند.",
+                "The studio first separates the singer from the music (recommended: with AI), then Whisper listens to that vocal on this computer and matches the lyric lines with it. Singing is harder for Whisper than speech: listen to the yellow lines after applying. No audio leaves the computer; only the models are downloaded once.",
               )
             : dialogue
             ? t(
@@ -347,21 +450,104 @@ export function AutoSyncDialog({
 
         {lyrics && (
           <div className="autosync-isolate">
-            <label className="check-row">
-              <input type="checkbox" checked={isolate} disabled={busy} onChange={(event) => chooseIsolate(event.target.checked)} />
-              <span>
-                <strong>{t("جداسازی وکال پیش از Whisper (پیشنهادی)", "Isolate the vocal before Whisper (recommended)")}</strong>
-                <span className="tiny muted">
-                  {t(
-                    " — چند ثانیه روی همین کامپیوتر؛ مرز سطرها هم روی مکث‌های صدای خواننده گذاشته می‌شود، نه روی موسیقی.",
-                    " — a few seconds on this computer; line cuts also follow the singer's pauses instead of the music.",
-                  )}
+            <strong className="tiny">{t("آماده‌سازی صدای خواننده پیش از Whisper", "Preparing the singer's voice before Whisper")}</strong>
+            <div className="autosync-methods" role="radiogroup" aria-label={t("روش جداسازی وکال", "Vocal separation method")}>
+              <label className={`autosync-model${method === "ai" ? " is-on" : ""}`}>
+                <input type="radio" name="autosync-vocal" checked={method === "ai"} disabled={busy} onChange={() => chooseMethod("ai")} />
+                <span className="autosync-model-body">
+                  <strong>
+                    {t("جداسازی با هوش مصنوعی (Mel-Band RoFormer) — بهترین کیفیت", "AI separation (Mel-Band RoFormer) — best quality")}
+                  </strong>
+                  <span className="tiny muted">
+                    {separator ? mb(separator.model.bytes) : "…"} ·{" "}
+                    {separator?.model.downloaded ? (
+                      <Badge tone="ok">{t("دانلود شده", "downloaded")}</Badge>
+                    ) : separator && separator.model.partialBytes > 0 ? (
+                      <Badge tone="warn">
+                        {t(
+                          `نیمه‌کاره ${Math.floor((separator.model.partialBytes / separator.model.bytes) * 100)}٪`,
+                          `partial ${Math.floor((separator.model.partialBytes / separator.model.bytes) * 100)}%`,
+                        )}
+                      </Badge>
+                    ) : (
+                      <Badge tone="muted">{t("دانلود نشده", "not downloaded")}</Badge>
+                    )}{" "}
+                    · {t("پیشنهادی", "recommended")}
+                  </span>
+                  <span className="tiny muted">
+                    {t(
+                      "یک شبکهٔ عصبی که فقط برای جدا کردن صدای خواننده از ساز آموزش دیده؛ روی پردازندهٔ همین کامپیوتر اجرا می‌شود و برای هر آهنگ فقط یک بار لازم است (نتیجه ذخیره می‌شود).",
+                      "A neural network trained only to pull the singer out of the music; it runs on this computer's CPU and is needed once per song (the result is kept).",
+                    )}
+                  </span>
                 </span>
-              </span>
-            </label>
+              </label>
+              {method === "ai" && (
+                <div className="autosync-separator">
+                  {separator && !separator.engineAvailable ? (
+                    <Callout tone="bad" title={t("جداساز وکال در این نصب نیست", "The vocal separator is missing from this installation")}>
+                      {t("با نصب‌کنندهٔ 1.0.37 یا جدیدتر به‌روز کنید، یا فعلاً روش ساده را انتخاب کنید.", "Reinstall with the 1.0.37 (or newer) installer, or use the simple method for now.")}
+                    </Callout>
+                  ) : separator && !separator.model.downloaded ? (
+                    <Button variant="primary" onClick={() => void downloadSeparator()} disabled={busy}>
+                      {separator.model.partialBytes > 0
+                        ? t(
+                            `ادامهٔ دانلود مدل جداساز (${mb(separator.model.partialBytes)} از ${mb(separator.model.bytes)})`,
+                            `Resume the separator download (${mb(separator.model.partialBytes)} of ${mb(separator.model.bytes)})`,
+                          )
+                        : t(`دانلود مدل جداساز (${mb(separator.model.bytes)} — فقط یک بار)`, `Download the separator model (${mb(separator.model.bytes)} — once)`)}
+                    </Button>
+                  ) : separator ? (
+                    <div className="row gap-sm wrap autosync-quality">
+                      <span className="tiny">{t("سرعت جداسازی:", "Separation speed:")}</span>
+                      <label className="check-row">
+                        <input type="radio" name="autosync-quality" checked={quality === "fast"} disabled={busy} onChange={() => chooseQuality("fast")} />
+                        <span className="tiny">{t("سریع (پیشنهادی برای پردازنده)", "Fast (recommended on a CPU)")}</span>
+                      </label>
+                      <label className="check-row">
+                        <input type="radio" name="autosync-quality" checked={quality === "full"} disabled={busy} onChange={() => chooseQuality("full")} />
+                        <span className="tiny">{t("کامل (حدود ۱٫۶ برابر کندتر)", "Full (about 1.6× slower)")}</span>
+                      </label>
+                      <button type="button" className="link-btn tiny" onClick={() => void removeSeparator()} disabled={busy}>
+                        {t("پاک‌کردن مدل جداساز", "Delete the separator model")}
+                      </button>
+                    </div>
+                  ) : null}
+                  <span className="tiny muted" dir="ltr">
+                    {separator?.model.creditEn} · stems.cpp {separator?.engineBuild}
+                  </span>
+                </div>
+              )}
+              <label className={`autosync-model${method === "dsp" ? " is-on" : ""}`}>
+                <input type="radio" name="autosync-vocal" checked={method === "dsp"} disabled={busy} onChange={() => chooseMethod("dsp")} />
+                <span className="autosync-model-body">
+                  <strong>{t("جداسازی ساده (چند ثانیه، کیفیت پایین)", "Simple isolation (seconds, low quality)")}</strong>
+                  <span className="tiny muted">
+                    {t("روش 1.0.36: وسط استریو نگه داشته می‌شود و درام، باس و سنج کم می‌شوند؛ بدون دانلود.", "The 1.0.36 method: keeps the stereo centre and lowers drums, bass and cymbals; no download.")}
+                  </span>
+                </span>
+              </label>
+              <label className={`autosync-model${method === "off" ? " is-on" : ""}`}>
+                <input type="radio" name="autosync-vocal" checked={method === "off"} disabled={busy} onChange={() => chooseMethod("off")} />
+                <span className="autosync-model-body">
+                  <strong>{t("بدون جداسازی", "No separation")}</strong>
+                  <span className="tiny muted">{t("Whisper کل آهنگ را با موسیقی می‌شنود.", "Whisper hears the whole mix with the music.")}</span>
+                </span>
+              </label>
+            </div>
             {vocalUrl && (
               <div className="autosync-vocal">
-                <span className="tiny">{t("وکال جداشده (همان چیزی که Whisper می‌شنود):", "Isolated vocal (what Whisper hears):")}</span>
+                <span className="tiny">
+                  {t("وکال جداشده (همان چیزی که Whisper می‌شنود):", "Isolated vocal (what Whisper hears):")}
+                  {separation ? (
+                    <span className="muted">
+                      {" "}
+                      {separation.cached
+                        ? t("— از جداسازی قبلی همین آهنگ", "— from this song's earlier separation")
+                        : t(`— جداسازی در ${duration(Math.round(separation.elapsedMs / 1000), t)}`, `— separated in ${duration(Math.round(separation.elapsedMs / 1000), t)}`)}
+                    </span>
+                  ) : null}
+                </span>
                 <audio controls src={vocalUrl} preload="metadata" />
                 {monoSource ? (
                   <span className="tiny muted">
@@ -408,6 +594,26 @@ export function AutoSyncDialog({
           </div>
         )}
 
+        {stage === "separating" && (
+          <div className="autosync-progress">
+            <Progress value={progress?.phase === "separate" ? progress.percent : 0} max={100} />
+            <span className="tiny">
+              {t(`جداسازی وکال با هوش مصنوعی ${progress?.phase === "separate" ? progress.percent : 0}٪`, `AI vocal separation ${progress?.phase === "separate" ? progress.percent : 0}%`)} ·{" "}
+              {t("زمان سپری‌شده", "elapsed")} {duration(Math.round((Date.now() - separateStartedRef.current) / 1000), t)}
+              {(() => {
+                const left = remainingSeconds(Date.now() - separateStartedRef.current, progress?.phase === "separate" ? progress.percent : 0);
+                return left !== null ? <> · {t("حدود", "about")} {duration(left, t)} {t("مانده", "left")}</> : null;
+              })()}
+            </span>
+            <span className="tiny muted">
+              {t(
+                `روی پردازنده (${separator?.threads ?? "?"} رشته) اجرا می‌شود و برای یک آهنگ چند دقیقه طول می‌کشد. فقط یک بار برای هر آهنگ؛ دفعهٔ بعد فوری است. بعد از جداسازی، Whisper شروع می‌شود.`,
+                `Runs on the CPU (${separator?.threads ?? "?"} threads) and takes several minutes per song. Once per song; next time it is instant. Whisper starts after the separation.`,
+              )}
+            </span>
+          </div>
+        )}
+
         {(stage === "decoding" || stage === "isolating" || stage === "running") && (
           <div className="autosync-progress">
             <Progress value={stage === "decoding" ? 0 : stage === "isolating" ? isolatePercent : progress?.phase === "align" ? 100 : progress?.percent ?? 0} max={100} />
@@ -450,12 +656,12 @@ export function AutoSyncDialog({
                   dialogue
                     ? "مطمئن شوید صوت مکالمه همین نوبت‌ها را به همین ترتیب می‌خواند و زبان پروژه درست است. نتیجه را با دقت گوش کنید."
                     : lyrics
-                      ? "مطمئن شوید لیریک کامل و به ترتیب خوانده‌شدن است (تکرار کُرس‌ها هم جدا نوشته شده باشد) و زبان پروژه درست است. وکال جداشده را گوش کنید؛ اگر موسیقی زیادی مانده، یک بار بدون جداسازی هم امتحان کنید."
+                      ? "مطمئن شوید لیریک کامل و به ترتیب خوانده‌شدن است (تکرار کُرس‌ها هم جدا نوشته شده باشد) و زبان پروژه درست است. وکال جداشده را گوش کنید؛ اگر با روش ساده جدا شده و موسیقی زیادی مانده، «جداسازی با هوش مصنوعی» را امتحان کنید."
                       : "مطمئن شوید صوت داستان همین متن را می‌خواند و زبان پروژه درست است. نتیجه را با دقت گوش کنید.",
                   dialogue
                     ? "Make sure the recording speaks these turns in this order and the project language is right. Check the result carefully."
                     : lyrics
-                      ? "Make sure the lyrics are complete and in sung order (repeated choruses written out) and the project language is right. Listen to the isolated vocal; if much music is left, also try once without isolation."
+                      ? "Make sure the lyrics are complete and in sung order (repeated choruses written out) and the project language is right. Listen to the isolated vocal; if the simple method left much music, try the AI separation."
                       : "Make sure the narration reads this exact text and the project language is right. Check the result carefully.",
                 )}
               </Callout>

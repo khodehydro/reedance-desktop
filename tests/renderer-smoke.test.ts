@@ -275,8 +275,14 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await new Promise((resolve) => setTimeout(resolve, 150));
   const lyricsDialog = window.document.querySelector(".modal")?.textContent ?? "";
   assert.ok(/سینک خودکار لیریک آهنگ/.test(lyricsDialog), "the lyrics auto-sync dialog opens");
-  assert.ok(/جداسازی وکال پیش از Whisper/.test(lyricsDialog), "the vocal isolation option is offered");
-  assert.ok((window.document.querySelector(".autosync-isolate input") as HTMLInputElement | null)?.checked, "isolation is on by default");
+  assert.ok(/آماده‌سازی صدای خواننده پیش از Whisper/.test(lyricsDialog), "the vocal separation choice is offered");
+  const methods = Array.from(window.document.querySelectorAll('.autosync-methods input[name="autosync-vocal"]')) as unknown as HTMLInputElement[];
+  assert.equal(methods.length, 3, "AI / simple / no separation (1.0.37)");
+  assert.ok(methods[0].checked, "the AI separator is the default");
+  assert.ok(/Mel-Band RoFormer/.test(lyricsDialog), "the separator model is named");
+  const separatorDownload = Array.from(window.document.querySelectorAll(".autosync-separator button")).find((button) => /دانلود مدل جداساز/.test(button.textContent ?? ""));
+  assert.ok(separatorDownload, "the separator model can be downloaded from the dialog");
+  assert.ok(/457 MB/.test(separatorDownload?.textContent ?? ""), "its size is shown before the download");
   (Array.from(window.document.querySelectorAll(".modal button")).find((button) => /^بستن$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
   await new Promise((resolve) => setTimeout(resolve, 100));
   assert.ok(window.document.querySelector(".wave-canvas"), "the waveform canvas is rendered");

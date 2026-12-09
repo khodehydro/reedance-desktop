@@ -6,6 +6,7 @@
  * The content shapes mirror `contracts/v1/*.schema.json` (Reedance v1).
  */
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
+import type { SeparatorQuality } from "./vocalSeparator";
 import type { CoverCandidate, CoverPlan, CoverSceneResult, ImageModelId, ImageProgressEvent, ImageSize, ImageStatus } from "./image";
 import type {
   ApiKeyKind,
@@ -1052,16 +1053,34 @@ export interface AutoSyncModelStatus {
   partialBytes: number;
 }
 
+/** The neural vocal separator for the song lyric sync (1.0.37). */
+export interface VocalSeparatorStatus {
+  /** stems-split is installed with the app. */
+  engineAvailable: boolean;
+  engineBuild: string;
+  model: {
+    id: string;
+    labelFa: string;
+    labelEn: string;
+    creditEn: string;
+    bytes: number;
+    downloaded: boolean;
+    partialBytes: number;
+  };
+  threads: number;
+}
+
 export interface AutoSyncStatus {
   /** whisper-cli is installed with the app. */
   engineAvailable: boolean;
   engineBuild: string;
   models: AutoSyncModelStatus[];
-  busy: "idle" | "downloading" | "transcribing";
+  busy: "idle" | "downloading" | "transcribing" | "separating";
   threads: number;
+  separator: VocalSeparatorStatus;
 }
 
-export type AutoSyncPhase = "download" | "prepare" | "transcribe" | "align";
+export type AutoSyncPhase = "download" | "prepare" | "separate" | "transcribe" | "align";
 
 export interface AutoSyncProgressEvent {
   phase: AutoSyncPhase;
@@ -1086,6 +1105,32 @@ export interface AutoSyncRunInput {
   target?: "story" | "lyrics";
   /** The PCM is the isolated vocal of the song (kept apart in the recognition cache). */
   vocals?: boolean;
+  /**
+   * Which isolation made the vocal (1.0.37): absent = the 1.0.36 DSP
+   * isolation, otherwise the separator tag, e.g. `roformer-kim-fast`.
+   * Each source has its own recognition cache.
+   */
+  vocalSource?: string;
+}
+
+/** Song audio for the neural vocal separator (1.0.37). */
+export interface AutoSyncSeparateInput {
+  /** Interleaved 16-bit PCM of the song as decoded by the renderer. */
+  pcm: Uint8Array;
+  sampleRate: number;
+  channels: 1 | 2;
+  quality: SeparatorQuality;
+  /** Separate again even when this song already has a cached vocal. */
+  fresh?: boolean;
+}
+
+export interface AutoSyncSeparateResult {
+  /** WAV of the separated vocal (44.1 kHz stereo, 16-bit). */
+  wav: Uint8Array;
+  cached: boolean;
+  elapsedMs: number;
+  quality: SeparatorQuality;
+  threads: number;
 }
 
 export interface AutoSyncRunResult extends AutoSyncProposal {
@@ -1177,6 +1222,10 @@ export interface StudioApi {
     downloadModel(modelId: AutoSyncModelId): Promise<AutoSyncStatus>;
     deleteModel(modelId: AutoSyncModelId): Promise<AutoSyncStatus>;
     run(projectId: string, input: AutoSyncRunInput): Promise<AutoSyncRunResult>;
+    /** Vocal separator (1.0.37): download/delete its model, separate a song's vocal. */
+    downloadSeparator(): Promise<AutoSyncStatus>;
+    deleteSeparator(): Promise<AutoSyncStatus>;
+    separate(projectId: string, input: AutoSyncSeparateInput): Promise<AutoSyncSeparateResult>;
     cancel(): Promise<void>;
     onProgress(callback: (event: AutoSyncProgressEvent) => void): () => void;
   };

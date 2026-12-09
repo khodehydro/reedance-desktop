@@ -22,6 +22,7 @@ import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { highlightCount } from "@shared/highlights";
 import { normalizeHostFileName } from "@shared/packNames";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
+import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved } from "@shared/vocalSeparator";
 import type { AutoSyncProgressEvent } from "@shared/types";
 import { LANGUAGE_META, type TargetLanguage } from "@shared/types";
 import {
@@ -651,6 +652,7 @@ export function createMockBridge(): StudioApi {
   }));
   let storyMarks: StoryMark[] = [];
   const downloadedModels = new Set<AutoSyncModelId>();
+  let separatorDownloaded = false;
   const syncListeners = new Set<(event: AutoSyncProgressEvent) => void>();
   const autoSyncStatus = () => ({
     engineAvailable: true,
@@ -666,6 +668,20 @@ export function createMockBridge(): StudioApi {
     })),
     busy: "idle" as const,
     threads: 4,
+    separator: {
+      engineAvailable: true,
+      engineBuild: SEPARATOR_ENGINE_BUILD,
+      model: {
+        id: SEPARATOR_MODEL.id,
+        labelFa: SEPARATOR_MODEL.labelFa,
+        labelEn: SEPARATOR_MODEL.labelEn,
+        creditEn: SEPARATOR_MODEL.creditEn,
+        bytes: SEPARATOR_MODEL.bytes,
+        downloaded: separatorDownloaded,
+        partialBytes: 0,
+      },
+      threads: 4,
+    },
   });
   const storyIds = (): string[] => storyTimingLines(content).map((line) => line.id);
   let approvedAt: string | null = null;
@@ -1277,6 +1293,28 @@ export function createMockBridge(): StudioApi {
       deleteModel: async (modelId) => {
         downloadedModels.delete(modelId);
         return autoSyncStatus();
+      },
+      downloadSeparator: async () => {
+        for (let percent = 0; percent <= 100; percent += 20) {
+          await new Promise((resolve) => setTimeout(resolve, 120));
+          const received = Math.round((SEPARATOR_MODEL.bytes * percent) / 100);
+          syncListeners.forEach((listener) => listener({ phase: "download", percent, receivedBytes: received, totalBytes: SEPARATOR_MODEL.bytes, bytesPerSecond: 40e6 }));
+        }
+        separatorDownloaded = true;
+        return autoSyncStatus();
+      },
+      deleteSeparator: async () => {
+        separatorDownloaded = false;
+        return autoSyncStatus();
+      },
+      separate: async (_projectId, input) => {
+        // Browser preview: no network model; the "vocal" is the song itself.
+        for (let percent = 0; percent <= 100; percent += 10) {
+          await new Promise((resolve) => setTimeout(resolve, 120));
+          syncListeners.forEach((listener) => listener({ phase: "separate", percent }));
+        }
+        const pcm = new Int16Array(input.pcm.buffer.slice(input.pcm.byteOffset, input.pcm.byteOffset + input.pcm.byteLength));
+        return { wav: wavInterleaved(pcm, input.sampleRate, input.channels), cached: false, elapsedMs: 1300, quality: input.quality, threads: 4 };
       },
       cancel: async () => undefined,
       onProgress: (callback) => {

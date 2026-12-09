@@ -120,3 +120,92 @@ jobs:
             e2e/narration.wav
             e2e/dialogue.wav
           retention-days: 7
+
+  separator:
+    # Studio 1.0.37: the shipped stems.cpp build + Kim's Mel-Band RoFormer on a
+    # test song (SAPI narration as the voice over a synthetic band), scored
+    # against the clean voice, then whisper on the mix / simple DSP / AI vocal.
+    name: Vocal separator + Whisper on a test song (real engines)
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[e2e]') || contains(github.event.head_commit.message, '[sep-e2e]') }}
+    runs-on: windows-latest
+    timeout-minutes: 150
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Fetch whisper.cpp and stems.cpp (the builds the installer ships)
+        run: |
+          node scripts/fetch-whisper.mjs --variant blas --out vendor/whisper-blas
+          node scripts/fetch-stems.mjs --out vendor/stems
+
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: e2e-models
+          key: separator-kim-f16-096e097b-whisper-turbo-1fc70f77
+
+      - name: Download models
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force e2e-models | Out-Null
+          $models = @(
+            @{ file = "mel_band_roformer_kim-0.2B-v1.0-F16.gguf"; sha = "096e097b66367654c9b909979a55cf873a7a4d784f4599d4754ff420492ee139"; url = "https://huggingface.co/thepatch/mel-band-roformer-kim-GGUF/resolve/c94578e0fc8b280270cdb47e7e4822d6c76e1331/mel_band_roformer_kim-0.2B-v1.0-F16.gguf" },
+            @{ file = "ggml-large-v3-turbo.bin"; sha = "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69"; url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin" }
+          )
+          foreach ($m in $models) {
+            $path = "e2e-models/$($m.file)"
+            if (-not (Test-Path $path) -or (Get-FileHash $path -Algorithm SHA256).Hash.ToLower() -ne $m.sha) {
+              curl.exe -L --fail --retry 3 -o $path $m.url
+            }
+            $hash = (Get-FileHash $path -Algorithm SHA256).Hash.ToLower()
+            if ($hash -ne $m.sha) { throw "sha256 mismatch for $($m.file): $hash" }
+            Write-Host "$($m.file) ok"
+          }
+
+      - name: Narrate the test voice (SAPI, known line onsets)
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force e2e | Out-Null
+          try {
+            ./scripts/e2e/sapi-narrate.ps1 -Story tests/fixtures/autosync-e2e-story-en.json -Out e2e/narration
+          } catch {
+            $msg = ($_ | Out-String) -replace "`r?`n", ' | '
+            Write-Host "::error title=narration::$msg"
+            exit 1
+          }
+
+      - name: Separate the voice from the test song (AI vs simple DSP)
+        run: node --import tsx scripts/separator-e2e.ts --vocal e2e/narration.wav --bin vendor/stems/stems-split.exe --model e2e-models/mel_band_roformer_kim-0.2B-v1.0-F16.gguf --out e2e --report e2e/separator.json --quality fast
+
+      - name: Whisper on the full mix (turbo)
+        if: always()
+        run: node --import tsx scripts/autosync-e2e.ts --label song-mix-turbo --wav e2e/song-mix16k.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3-turbo.bin --model-id large-v3-turbo --threads 4 --report e2e/song-mix-turbo.json
+
+      - name: Whisper on the simple DSP vocal (turbo)
+        if: always()
+        run: node --import tsx scripts/autosync-e2e.ts --label song-dsp-turbo --wav e2e/song-dsp16k.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3-turbo.bin --model-id large-v3-turbo --threads 4 --report e2e/song-dsp-turbo.json
+
+      - name: Whisper on the AI vocal (turbo)
+        if: always()
+        run: node --import tsx scripts/autosync-e2e.ts --label song-ai-turbo --wav e2e/song-ai16k.wav --truth e2e/narration.truth.json --story tests/fixtures/autosync-e2e-story-en.json --bin vendor/whisper-blas/whisper-cli.exe --model e2e-models/ggml-large-v3-turbo.bin --model-id large-v3-turbo --threads 4 --report e2e/song-ai-turbo.json
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: separator-e2e
+          path: |
+            e2e/*.json
+            e2e/song-mix16k.wav
+            e2e/song-dsp16k.wav
+            e2e/song-ai16k.wav
+          retention-days: 7

@@ -83,6 +83,9 @@ const api: StudioApi = {
     downloadModel: (modelId) => ipcRenderer.invoke(CH.autoSyncDownload, modelId),
     deleteModel: (modelId) => ipcRenderer.invoke(CH.autoSyncDelete, modelId),
     run: (projectId, input) => ipcRenderer.invoke(CH.autoSyncRun, projectId, input),
+    downloadSeparator: () => ipcRenderer.invoke(CH.autoSyncSeparatorDownload),
+    deleteSeparator: () => ipcRenderer.invoke(CH.autoSyncSeparatorDelete),
+    separate: (projectId, input) => ipcRenderer.invoke(CH.autoSyncSeparate, projectId, input),
     cancel: () => ipcRenderer.invoke(CH.autoSyncCancel),
     onProgress: (callback) => {
       const listener = (_event: unknown, payload: unknown): void => callback(payload as Parameters<typeof callback>[0]);

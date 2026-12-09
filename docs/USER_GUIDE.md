@@ -84,6 +84,24 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## جداسازی وکال با هوش مصنوعی قبل از Whisper (از نسخهٔ 1.0.37)
+
+جداسازی سادهٔ نسخهٔ 1.0.36 روی آهنگ‌های واقعی موزیک زیادی باقی می‌گذاشت. حالا در پنجرهٔ **سینک خودکار لیریک** یک **شبکهٔ عصبی جداساز** هست که فقط برای جدا کردن صدای خواننده از ساز آموزش دیده است:
+
+- **مدل:** Mel-Band RoFormer (ساختهٔ Kimberley Jensen، مجوز MIT) — از بهترین مدل‌های آزاد جداسازی وکال؛ کیفیتش به‌طور محسوس از Demucs و از روش سادهٔ قبلی بهتر است.
+- **موتور:** stems.cpp (بدون Python، روی پردازنده). مثل Whisper همراه نصب‌کننده می‌آید؛ فقط **مدل ۴۵۷ مگابایتی یک بار** از داخل همان پنجره دانلود می‌شود (قابل ادامه، با بررسی SHA-256).
+
+**روش کار:**
+
+1. در تایم‌لاین آهنگ، **«✨ سینک خودکار با هوش مصنوعی»** را بزنید.
+2. در بخش «آماده‌سازی صدای خواننده»، گزینهٔ **«جداسازی با هوش مصنوعی»** (پیش‌فرض) را نگه دارید و اگر اولین بار است **«دانلود مدل جداساز (457 MB)»** را بزنید.
+3. **سرعت جداسازی:** «سریع» (پیشنهادی برای پردازنده) یا «کامل» (حدود ۱٫۶ برابر کندتر، کمی تمیزتر). برای Whisper فرقی محسوس ندارند.
+4. **«شروع سینک خودکار»**: اول وکال جدا می‌شود (نوار پیشرفت، زمان سپری‌شده و **زمان تقریبی باقی‌مانده** را نشان می‌دهد)، بعد می‌توانید **وکال جداشده** را گوش کنید، و بعد Whisper شروع می‌کند.
+
+- **زمان:** روی پردازنده (بدون کارت گرافیک) جداسازی یک آهنگ چند دقیقه طول می‌کشد؛ ولی **برای هر آهنگ فقط یک بار** — نتیجه ذخیره می‌شود و دفعهٔ بعد فوری است. استودیو از همهٔ هسته‌های پردازنده استفاده می‌کند؛ در این مدت بهتر است برنامهٔ سنگین دیگری باز نباشد.
+- گزینه‌های **«جداسازی ساده»** (روش سریع 1.0.36) و **«بدون جداسازی»** هم هنوز هستند.
+- Whisper حتی با وکال تمیز، آواز را سخت‌تر از گفتار می‌فهمد؛ سطرهای زرد را بعد از اعمال گوش کنید.
+
 ## سینک خودکار لیریک آهنگ، فیلتر خواننده/فصل، خروجی سریع و Ctrl+= (از نسخهٔ 1.0.36)
 
 ### سینک خودکار لیریک آهنگ با Whisper (آزمایشی)
@@ -404,6 +422,8 @@ Install `Reedance-Studio-Setup-1.0.36-x64.exe`, accept the SmartScreen warning (
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
+
+**AI vocal separation (1.0.37).** The lyric auto-sync dialog now offers a real separation network before Whisper: Mel-Band RoFormer (Kimberley Jensen, MIT) run by stems.cpp on the CPU, shipped with the installer; only its 457 MB model is downloaded once from the dialog (resumable, SHA-256 checked). Choose *fast* (recommended on a CPU) or *full*; the separated vocal is cached per song and can be played before Whisper starts. A song takes several minutes on a CPU, once. The simple 1.0.36 isolation and *no separation* remain available.
 
 **Song lyric auto-sync, library filters, quick export, Ctrl+= (1.0.36).** The *Auto-sync with AI* button is now on the song lyrics timeline (experimental): the studio first isolates the lead vocal on this computer (stereo centre kept, side instruments, drums, bass and cymbals lowered — a few seconds; the isolated vocal can be played in the dialog), then Whisper and the pause detection read that vocal. Breaths up to 2.5 s are bridged, instrumental breaks are not; check the yellow lines by ear. Inside a package type the library has a second filter row — **artist** for songs, **season** (`t01`…) for ReeTalk. Every project card has **Quick export** (same as the export tab's button; disabled with the reason when the project cannot be exported). **Ctrl+=** / Ctrl++ / keypad + now zoom in (any keyboard layout), Ctrl+- out, Ctrl+0 resets.
 

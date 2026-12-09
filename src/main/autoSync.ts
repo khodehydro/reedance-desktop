@@ -1,6 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { AutoSyncModelId, AutoSyncProgressEvent, AutoSyncRunResult, AutoSyncStatus } from "../shared/types";
+import type {
+  AutoSyncModelId,
+  AutoSyncProgressEvent,
+  AutoSyncRunResult,
+  AutoSyncSeparateResult,
+  AutoSyncStatus,
+  VocalSeparatorStatus,
+} from "../shared/types";
 import { isReeTalkContent } from "../shared/types";
 import {
   AUTO_SYNC_MODELS,
@@ -13,6 +20,17 @@ import {
   type WhisperWord,
 } from "../shared/autoSync";
 import { storyTimingLines } from "../shared/storyTiming";
+import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved, type SeparatorQuality } from "../shared/vocalSeparator";
+import {
+  cancelSeparation,
+  deleteSeparatorModel,
+  downloadSeparatorModel,
+  separateVocals,
+  separationRunning,
+  separatorModelState,
+  separatorThreads,
+  stemsBinary,
+} from "./separator";
 import { audit } from "./db";
 import { loadProject, readMedia, readProjectContent } from "./projects";
 import {
@@ -44,6 +62,25 @@ import {
 
 let downloadAbort: AbortController | null = null;
 let runAbort: AbortController | null = null;
+let separateAbort: AbortController | null = null;
+
+function separatorStatus(): VocalSeparatorStatus {
+  const state = separatorModelState();
+  return {
+    engineAvailable: stemsBinary() !== null,
+    engineBuild: SEPARATOR_ENGINE_BUILD,
+    model: {
+      id: SEPARATOR_MODEL.id,
+      labelFa: SEPARATOR_MODEL.labelFa,
+      labelEn: SEPARATOR_MODEL.labelEn,
+      creditEn: SEPARATOR_MODEL.creditEn,
+      bytes: SEPARATOR_MODEL.bytes,
+      downloaded: state.downloaded,
+      partialBytes: state.partialBytes,
+    },
+    threads: separatorThreads(),
+  };
+}
 
 export function autoSyncStatus(): AutoSyncStatus {
   const states = new Map(allModelStates().map((state) => [state.id, state]));
@@ -62,9 +99,96 @@ export function autoSyncStatus(): AutoSyncStatus {
         partialBytes: state?.partialBytes ?? 0,
       };
     }),
-    busy: downloadAbort ? "downloading" : transcriptionRunning() || runAbort ? "transcribing" : "idle",
+    busy: downloadAbort
+      ? "downloading"
+      : separationRunning() || separateAbort
+        ? "separating"
+        : transcriptionRunning() || runAbort
+          ? "transcribing"
+          : "idle",
     threads: whisperThreads(),
+    separator: separatorStatus(),
   };
+}
+
+/** Download (or resume) the vocal separator model (1.0.37), same progress events as a whisper model. */
+export async function autoSyncSeparatorDownload(emit: (event: AutoSyncProgressEvent) => void): Promise<AutoSyncStatus> {
+  if (downloadAbort) throw new Error("a model download is already running");
+  const controller = new AbortController();
+  downloadAbort = controller;
+  try {
+    await downloadSeparatorModel(
+      (progress) =>
+        emit({
+          phase: "download",
+          percent: progress.totalBytes ? Math.floor((progress.receivedBytes / progress.totalBytes) * 100) : 0,
+          receivedBytes: progress.receivedBytes,
+          totalBytes: progress.totalBytes,
+          bytesPerSecond: progress.bytesPerSecond,
+        }),
+      controller.signal,
+    );
+  } finally {
+    downloadAbort = null;
+  }
+  return autoSyncStatus();
+}
+
+export function autoSyncSeparatorDelete(): AutoSyncStatus {
+  if (downloadAbort || separationRunning()) throw new Error("wait for the running job to finish");
+  deleteSeparatorModel();
+  return autoSyncStatus();
+}
+
+/**
+ * Separate the vocal of a song project's audio (1.0.37). The renderer sends
+ * the decoded song; the vocal comes back as WAV for the preview and for
+ * whisper, and is cached per song audio + quality.
+ */
+export async function autoSyncSeparate(
+  projectId: string,
+  input: { pcm: Int16Array; sampleRate: number; channels: 1 | 2; quality: SeparatorQuality; fresh: boolean },
+  emit: (event: AutoSyncProgressEvent) => void,
+): Promise<AutoSyncSeparateResult> {
+  if (separateAbort) throw new Error("a vocal separation is already running");
+  const row = loadProject(projectId);
+  const content = readProjectContent(row);
+  if (isReeTalkContent(content)) throw new Error("vocal separation is for songs / جداسازی وکال فقط برای آهنگ است");
+  const media = readMedia(projectId)?.media ?? null;
+  if (!media?.audioSha256) throw new Error("add the song audio first / اول صوت آهنگ را اضافه کنید");
+  const controller = new AbortController();
+  separateAbort = controller;
+  try {
+    emit({ phase: "separate", percent: 0 });
+    const result = await separateVocals({
+      audioSha: media.audioSha256,
+      wav: wavInterleaved(input.pcm, input.sampleRate, input.channels),
+      quality: input.quality,
+      fresh: input.fresh,
+      signal: controller.signal,
+      onProgress: (percent) => emit({ phase: "separate", percent }),
+    });
+    emit({ phase: "separate", percent: 100 });
+    if (!result.cached) {
+      audit(projectId, "vocal-separation", "operator", {
+        model: SEPARATOR_MODEL.id,
+        engine: SEPARATOR_ENGINE_BUILD,
+        quality: input.quality,
+        threads: result.threads,
+        audioMs: Math.round((input.pcm.length / input.channels / input.sampleRate) * 1000),
+        elapsedMs: result.elapsedMs,
+      });
+    }
+    return {
+      wav: new Uint8Array(result.wav.buffer, result.wav.byteOffset, result.wav.byteLength),
+      cached: result.cached,
+      elapsedMs: result.elapsedMs,
+      quality: input.quality,
+      threads: result.threads,
+    };
+  } finally {
+    separateAbort = null;
+  }
 }
 
 export async function autoSyncDownload(modelId: AutoSyncModelId, emit: (event: AutoSyncProgressEvent) => void): Promise<AutoSyncStatus> {
@@ -99,11 +223,15 @@ export function autoSyncDelete(modelId: AutoSyncModelId): AutoSyncStatus {
 export function autoSyncCancel(): void {
   downloadAbort?.abort();
   runAbort?.abort();
+  separateAbort?.abort();
   cancelTranscription();
+  cancelSeparation();
 }
 
-function cacheFile(audioSha: string, modelId: AutoSyncModelId, language: string, vocals = false): string {
-  return path.join(whisperHome(), "cache", `${audioSha}.${modelId}.${language}${vocals ? ".vocals" : ""}.words.json`);
+/** Recognition cache; a separated vocal is cached apart per isolation (`.vocals` = 1.0.36 DSP, `.vocals-<tag>` = separator). */
+export function recognitionCacheFile(audioSha: string, modelId: AutoSyncModelId, language: string, vocals = false, vocalSource?: string): string {
+  const suffix = vocals ? (vocalSource ? `.vocals-${vocalSource}` : ".vocals") : "";
+  return path.join(whisperHome(), "cache", `${audioSha}.${modelId}.${language}${suffix}.words.json`);
 }
 
 function readCache(file: string): WhisperWord[] | null {
@@ -117,7 +245,15 @@ function readCache(file: string): WhisperWord[] | null {
 
 export async function autoSyncRun(
   projectId: string,
-  input: { pcm: Int16Array; sampleRate: number; modelId: AutoSyncModelId; fresh: boolean; target?: "story" | "lyrics"; vocals?: boolean },
+  input: {
+    pcm: Int16Array;
+    sampleRate: number;
+    modelId: AutoSyncModelId;
+    fresh: boolean;
+    target?: "story" | "lyrics";
+    vocals?: boolean;
+    vocalSource?: string;
+  },
   emit: (event: AutoSyncProgressEvent) => void,
 ): Promise<AutoSyncRunResult> {
   if (runAbort) throw new Error("an automatic sync is already running");
@@ -162,7 +298,8 @@ export async function autoSyncRun(
   try {
     emit({ phase: "prepare", percent: 0 });
     const vocals = mode === "lyrics" && input.vocals === true;
-    const cachePath = cacheFile(audioSha, spec.id, language, vocals);
+    const vocalSource = vocals ? input.vocalSource : undefined;
+    const cachePath = recognitionCacheFile(audioSha, spec.id, language, vocals, vocalSource);
     let words = input.fresh ? null : readCache(cachePath);
     const cached = words !== null;
     if (!words) {
@@ -177,7 +314,7 @@ export async function autoSyncRun(
       });
       words = whisperWords(result.json);
       fs.mkdirSync(path.dirname(cachePath), { recursive: true });
-      fs.writeFileSync(cachePath, JSON.stringify({ model: spec.id, language, build: WHISPER_BUILD, vocals, words }));
+      fs.writeFileSync(cachePath, JSON.stringify({ model: spec.id, language, build: WHISPER_BUILD, vocals, vocalSource: vocalSource ?? null, words }));
     }
     if (controller.signal.aborted) throw new Error("cancelled");
     emit({ phase: "align", percent: 100 });
@@ -187,6 +324,7 @@ export async function autoSyncRun(
     audit(projectId, mode === "dialogue" ? "reetalk-auto-sync" : mode === "lyrics" ? "lyrics-auto-sync" : "story-auto-sync", "operator", {
       mode,
       vocals,
+      vocalSource: vocalSource ?? (vocals ? "dsp" : null),
       model: spec.id,
       language,
       cached,

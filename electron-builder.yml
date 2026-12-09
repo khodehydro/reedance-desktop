@@ -25,6 +25,12 @@ extraResources:
     to: whisper
     filter:
       - "**/*"
+  # stems.cpp (pinned, scripts/fetch-stems.mjs): vocal separator for the
+  # song lyric sync (1.0.37). Its 457 MB model is downloaded on demand.
+  - from: vendor/stems
+    to: stems
+    filter:
+      - "**/*"
 
 asar: true
 asarUnpack:

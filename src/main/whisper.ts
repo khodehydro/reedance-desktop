@@ -28,7 +28,7 @@ import {
 /** Pinned whisper.cpp release; mirrored in .github/workflows and scripts/fetch-whisper.mjs. */
 export const WHISPER_BUILD = "b5907";
 
-function electronApp(): { isPackaged: boolean } | null {
+export function electronApp(): { isPackaged: boolean } | null {
   try {
     const loaded = require("electron") as { app?: { isPackaged: boolean } };
     return loaded.app ?? null;
@@ -37,7 +37,7 @@ function electronApp(): { isPackaged: boolean } | null {
   }
 }
 
-function studioRootLazy(): string {
+export function studioRootLazy(): string {
   // Imported lazily so this module also runs in plain Node (tests, scripts).
   const { studioRoot } = require("./paths") as typeof import("./paths");
   return studioRoot();
@@ -77,12 +77,21 @@ export function whisperBinary(): string | null {
   return null;
 }
 
-export function modelPath(spec: AutoSyncModelSpec): string {
-  return path.join(modelsDir(), spec.fileName);
+/** What the resumable, verified downloader needs (whisper models and, since 1.0.37, the vocal separator). */
+export interface DownloadSpec {
+  id: string;
+  fileName: string;
+  url: string;
+  sha256: string;
+  bytes: number;
 }
 
-function partPath(spec: AutoSyncModelSpec): string {
-  return `${modelPath(spec)}.part`;
+export function modelPath(spec: DownloadSpec, dir: string = modelsDir()): string {
+  return path.join(dir, spec.fileName);
+}
+
+function partPath(spec: DownloadSpec, dir: string = modelsDir()): string {
+  return `${modelPath(spec, dir)}.part`;
 }
 
 function sizeOf(file: string): number {
@@ -93,8 +102,8 @@ function sizeOf(file: string): number {
   }
 }
 
-export interface ModelState {
-  id: AutoSyncModelId;
+export interface ModelState<Id extends string = AutoSyncModelId> {
+  id: Id;
   bytes: number;
   downloaded: boolean;
   partialBytes: number;
@@ -105,8 +114,8 @@ export interface ModelState {
  * a `.verified` stamp written after the SHA-256 check (hashing 3 GB on every
  * status call would be too slow).
  */
-export function modelState(spec: AutoSyncModelSpec): ModelState {
-  const file = modelPath(spec);
+export function modelState<S extends DownloadSpec = AutoSyncModelSpec>(spec: S, dir: string = modelsDir()): ModelState<S["id"]> {
+  const file = modelPath(spec, dir);
   const size = sizeOf(file);
   const stamp = `${file}.verified`;
   let verified = false;
@@ -115,17 +124,21 @@ export function modelState(spec: AutoSyncModelSpec): ModelState {
   } catch {
     verified = false;
   }
-  return { id: spec.id, bytes: spec.bytes, downloaded: verified, partialBytes: sizeOf(partPath(spec)) };
+  return { id: spec.id, bytes: spec.bytes, downloaded: verified, partialBytes: sizeOf(partPath(spec, dir)) };
 }
 
 export function allModelStates(): ModelState[] {
   return AUTO_SYNC_MODELS.map((spec) => modelState(spec));
 }
 
+export function deleteDownloaded(spec: DownloadSpec, dir: string = modelsDir()): void {
+  for (const file of [modelPath(spec, dir), `${modelPath(spec, dir)}.verified`, partPath(spec, dir)]) fs.rmSync(file, { force: true });
+}
+
 export function deleteModel(id: AutoSyncModelId): void {
   const spec = autoSyncModel(id);
   if (!spec) throw new Error(`unknown model ${id}`);
-  for (const file of [modelPath(spec), `${modelPath(spec)}.verified`, partPath(spec)]) fs.rmSync(file, { force: true });
+  deleteDownloaded(spec);
 }
 
 async function freeBytes(dir: string): Promise<number | null> {
@@ -137,9 +150,9 @@ async function freeBytes(dir: string): Promise<number | null> {
   }
 }
 
-type FetchLike = (url: string, init: { headers: Record<string, string>; signal: AbortSignal }) => Promise<Response>;
+export type FetchLike = (url: string, init: { headers: Record<string, string>; signal: AbortSignal }) => Promise<Response>;
 
-function pickFetch(): FetchLike {
+export function pickFetch(): FetchLike {
   try {
     // Chromium's network stack honours the system proxy / VPN settings.
     const electron = require("electron") as { net?: { fetch?: FetchLike } };
@@ -178,22 +191,23 @@ async function hashFile(file: string, hash: crypto.Hash, signal: AbortSignal): P
  * move it in place. Cancelling keeps the `.part` file for a later resume.
  */
 export async function downloadModel(
-  id: AutoSyncModelId,
+  id: string,
   onProgress: (progress: DownloadProgress) => void,
   signal: AbortSignal,
   fetchImpl: FetchLike = pickFetch(),
-  spec: AutoSyncModelSpec | undefined = autoSyncModel(id),
+  spec: DownloadSpec | undefined = autoSyncModel(id),
+  dir: string = modelsDir(),
 ): Promise<void> {
   if (!spec) throw new Error(`unknown model ${id}`);
-  if (modelState(spec).downloaded) return;
-  fs.mkdirSync(modelsDir(), { recursive: true });
-  const part = partPath(spec);
+  if (modelState(spec, dir).downloaded) return;
+  fs.mkdirSync(dir, { recursive: true });
+  const part = partPath(spec, dir);
   let offset = sizeOf(part);
   if (offset > spec.bytes) {
     fs.rmSync(part, { force: true });
     offset = 0;
   }
-  const free = await freeBytes(modelsDir());
+  const free = await freeBytes(dir);
   if (free !== null && free < spec.bytes - offset + 256 * 1024 * 1024) {
     throw new Error(
       `not enough disk space: ${(spec.bytes / 1e9).toFixed(1)} GB needed / فضای دیسک کافی نیست (${(spec.bytes / 1e9).toFixed(1)} گیگابایت لازم است)`,
@@ -209,26 +223,27 @@ export async function downloadModel(
     // The server ignored the range: start over.
     offset = 0;
     hash.destroy?.();
-    return downloadModelFresh(spec, response, onProgress, signal);
+    return downloadModelFresh(spec, response, onProgress, signal, dir);
   }
   if (!(response.status === 200 || response.status === 206) || !response.body) {
     throw new Error(`model download failed: HTTP ${response.status}`);
   }
   await streamToFile(response, part, offset, hash, spec, onProgress, signal);
-  await finishModel(spec, part, hash.digest("hex"));
+  await finishModel(spec, part, hash.digest("hex"), dir);
 }
 
 async function downloadModelFresh(
-  spec: AutoSyncModelSpec,
+  spec: DownloadSpec,
   response: Response,
   onProgress: (progress: DownloadProgress) => void,
   signal: AbortSignal,
+  dir: string,
 ): Promise<void> {
-  const part = partPath(spec);
+  const part = partPath(spec, dir);
   fs.rmSync(part, { force: true });
   const hash = crypto.createHash("sha256");
   await streamToFile(response, part, 0, hash, spec, onProgress, signal);
-  await finishModel(spec, part, hash.digest("hex"));
+  await finishModel(spec, part, hash.digest("hex"), dir);
 }
 
 async function streamToFile(
@@ -236,7 +251,7 @@ async function streamToFile(
   part: string,
   offset: number,
   hash: crypto.Hash,
-  spec: AutoSyncModelSpec,
+  spec: DownloadSpec,
   onProgress: (progress: DownloadProgress) => void,
   signal: AbortSignal,
 ): Promise<void> {
@@ -280,14 +295,14 @@ async function streamToFile(
   onProgress({ receivedBytes: received, totalBytes: spec.bytes, bytesPerSecond: rate });
 }
 
-async function finishModel(spec: AutoSyncModelSpec, part: string, digest: string): Promise<void> {
+async function finishModel(spec: DownloadSpec, part: string, digest: string, dir: string): Promise<void> {
   const size = sizeOf(part);
   if (size !== spec.bytes) throw new Error(`model download incomplete (${size}/${spec.bytes} bytes) — try again to resume`);
   if (digest !== spec.sha256) {
     fs.rmSync(part, { force: true });
     throw new Error("model checksum mismatch — the file was discarded, download it again / فایل مدل خراب بود و حذف شد");
   }
-  const target = modelPath(spec);
+  const target = modelPath(spec, dir);
   fs.rmSync(target, { force: true });
   fs.renameSync(part, target);
   fs.writeFileSync(`${target}.verified`, spec.sha256);

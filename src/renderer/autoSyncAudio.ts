@@ -58,3 +58,39 @@ export async function decodeStereoForIsolation(bytes: ArrayBuffer): Promise<{ le
     stereo: decoded.numberOfChannels >= 2,
   };
 }
+
+/** The vocal separator's native rate (Mel-Band RoFormer works at 44.1 kHz). */
+export const SEPARATOR_SAMPLE_RATE = 44100;
+
+/**
+ * Song audio → interleaved 16-bit PCM at 44.1 kHz for the neural vocal
+ * separator (1.0.37). Stereo stays stereo (the model uses both channels);
+ * a mono file stays mono (stems-split up-mixes it itself).
+ */
+export async function decodeForSeparator(bytes: ArrayBuffer): Promise<{ pcm: Int16Array; channels: 1 | 2; durationMs: number }> {
+  const context = new AudioContext();
+  let decoded: AudioBuffer;
+  try {
+    decoded = await context.decodeAudioData(bytes.slice(0));
+  } finally {
+    void context.close();
+  }
+  const channels: 1 | 2 = decoded.numberOfChannels >= 2 ? 2 : 1;
+  const length = Math.max(1, Math.ceil(decoded.duration * SEPARATOR_SAMPLE_RATE));
+  const offline = new OfflineAudioContext(channels, length, SEPARATOR_SAMPLE_RATE);
+  const source = offline.createBufferSource();
+  source.buffer = decoded;
+  source.connect(offline.destination);
+  source.start();
+  const rendered = await offline.startRendering();
+  const planes = Array.from({ length: channels }, (_, index) => rendered.getChannelData(index));
+  const frames = rendered.length;
+  const pcm = new Int16Array(frames * channels);
+  for (let frame = 0; frame < frames; frame += 1) {
+    for (let channel = 0; channel < channels; channel += 1) {
+      const value = Math.max(-1, Math.min(1, planes[channel][frame]));
+      pcm[frame * channels + channel] = value < 0 ? Math.round(value * 32768) : Math.round(value * 32767);
+    }
+  }
+  return { pcm, channels, durationMs: Math.round(decoded.duration * 1000) };
+}

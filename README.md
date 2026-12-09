@@ -193,6 +193,36 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**AI vocal separation before Whisper (1.0.37)**
+
+- **Real separation network.** The 1.0.36 DSP isolation (stereo centre + HPSS
+  + vocal band) left too much music on real songs. The lyric sync now runs
+  Kimberley Jensen's **Mel-Band RoFormer** vocal model (MIT; vocal SDR about
+  11 dB on the MVSep multisong set, Demucs v4 ft about 8.4 dB) through
+  **stems.cpp** `stems-split` (C++/ggml, no Python, MIT) on the CPU.
+- **Shipped like whisper.cpp.** `scripts/fetch-stems.mjs` pins the stems.cpp
+  `v0.1.10` Windows x64 core runtime (SHA-256 checked) into `vendor/stems`,
+  which the installer ships as `resources/stems`; build-windows runs
+  `stems-split --version` as a smoke test. The model
+  (`mel_band_roformer_kim-0.2B-v1.0-F16.gguf`, 456,987,072 bytes, pinned
+  Hugging Face revision) is downloaded once from the dialog with resume and
+  SHA-256 verification into `<studio>/separator/models`.
+- **Flow** (`src/main/separator.ts`, `src/shared/vocalSeparator.ts`): the
+  renderer decodes the song to 44.1 kHz, `autoSync.separate` runs
+  `stems-split --stems vocals --overlap 0.2|0.5` with relative ASCII paths,
+  progress comes from its `[stems] segment i/n` lines, and the vocal stem is
+  cached per song audio + quality (`<sha>.roformer-kim.<quality>.vocals.wav`).
+  The dialog plays it, then whisper hears it; its recognition is cached as
+  `.vocals-roformer-kim-<quality>` (apart from the mix and the DSP vocal).
+- **Choice in the dialog:** AI separation (default; *fast* = 20 % overlap,
+  about 1.6× faster than *full* = the model's 50 %), the simple 1.0.36
+  isolation, or none. stems.cpp uses every physical core; a song takes several
+  minutes on a CPU, once.
+- **Real-engine CI check:** commits with `[sep-e2e]` (or `[e2e]`) run the
+  `separator` job of `autosync-e2e`: SAPI narration as the voice over a
+  synthetic band, scored by SI-SDR against the clean voice (mix / DSP / AI),
+  then whisper turbo on each (`scripts/separator-e2e.ts`).
+
 **Song lyric auto-sync, library filters, quick export, Ctrl+= zoom (1.0.36)**
 
 - **Whisper for sung lyrics (experimental).** The *Auto-sync with AI* button

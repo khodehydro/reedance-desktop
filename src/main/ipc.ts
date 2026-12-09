@@ -50,7 +50,17 @@ import {
   distributeStoryMarks,
 } from "./projects";
 import { getSettings, updateSettings } from "./settings";
-import { autoSyncCancel, autoSyncDelete, autoSyncDownload, autoSyncRun, autoSyncStatus } from "./autoSync";
+import {
+  autoSyncCancel,
+  autoSyncDelete,
+  autoSyncDownload,
+  autoSyncRun,
+  autoSyncSeparate,
+  autoSyncSeparatorDelete,
+  autoSyncSeparatorDownload,
+  autoSyncStatus,
+} from "./autoSync";
+import { isSeparatorQuality } from "../shared/vocalSeparator";
 import { autoSyncModel, type AutoSyncModelId } from "../shared/autoSync";
 import { computeStats, statsJson, statsToCsv } from "./stats";
 import {
@@ -556,7 +566,40 @@ export function registerIpc(): void {
     if (value.target !== undefined && value.target !== "story" && value.target !== "lyrics") throw new Error("target must be story or lyrics");
     const target = value.target as "story" | "lyrics" | undefined;
     const vocals = value.vocals === undefined ? false : bool(value.vocals, "vocals");
-    return autoSyncRun(project, { pcm, sampleRate, modelId: modelId(value.modelId), fresh, target, vocals }, (payload) => {
+    let vocalSource: string | undefined;
+    if (value.vocalSource !== undefined) {
+      vocalSource = str(value.vocalSource, "vocalSource", 40);
+      if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(vocalSource)) throw new Error("invalid vocalSource");
+    }
+    return autoSyncRun(project, { pcm, sampleRate, modelId: modelId(value.modelId), fresh, target, vocals, vocalSource }, (payload) => {
+      if (!event.sender.isDestroyed()) event.sender.send(CH.autoSyncProgress, payload);
+    });
+  });
+
+  /* ---- Neural vocal separator for the lyric sync (1.0.37) ---- */
+  ipcMain.handle(CH.autoSyncSeparatorDownload, (event) =>
+    autoSyncSeparatorDownload((payload) => {
+      if (!event.sender.isDestroyed()) event.sender.send(CH.autoSyncProgress, payload);
+    }),
+  );
+
+  ipcMain.handle(CH.autoSyncSeparatorDelete, () => autoSyncSeparatorDelete());
+
+  ipcMain.handle(CH.autoSyncSeparate, (event, projectId: unknown, input: unknown) => {
+    const project = id(projectId, "projectId");
+    const value = obj(input, "input");
+    const raw = value.pcm;
+    if (!(raw instanceof Uint8Array)) throw new Error("pcm must be bytes");
+    const sampleRate = num(value.sampleRate, "sampleRate", 8000, 96000);
+    const channels = num(value.channels, "channels", 1, 2) as 1 | 2;
+    if (!Number.isInteger(sampleRate) || !Number.isInteger(channels)) throw new Error("sampleRate and channels must be integers");
+    const frameBytes = 2 * channels;
+    if (raw.byteLength % frameBytes !== 0 || raw.byteLength < sampleRate * frameBytes) throw new Error("pcm is too short or not 16-bit");
+    if (raw.byteLength > sampleRate * frameBytes * 60 * 15) throw new Error("the song is longer than 15 minutes");
+    if (!isSeparatorQuality(value.quality)) throw new Error("quality must be fast or full");
+    const fresh = value.fresh === undefined ? false : bool(value.fresh, "fresh");
+    const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
+    return autoSyncSeparate(project, { pcm, sampleRate, channels, quality: value.quality, fresh }, (payload) => {
       if (!event.sender.isDestroyed()) event.sender.send(CH.autoSyncProgress, payload);
     });
   });
