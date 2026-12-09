@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import type { DraftContent } from "@shared/types";
 import {
   boldCounts,
@@ -14,7 +14,6 @@ import {
   type HighlightEntry,
   type HighlightKind,
 } from "@shared/highlights";
-import { api } from "../api";
 import { useLang } from "../i18n";
 import { Badge, Button, Callout, Mono, Section, TextInput } from "./ui";
 import type { UpdateContent } from "./ProjectPage";
@@ -85,21 +84,6 @@ export function HighlightStar({
 /** "Highlights" sub-tab: the ordered lists, their reasons and the add picker. */
 export function HighlightsEditor({ content, update }: { content: DraftContent; update: UpdateContent }): React.ReactElement {
   const { t } = useLang();
-  const [publish, setPublish] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    void api.settings
-      .get()
-      .then((settings) => {
-        if (alive) setPublish(!!settings.publishHighlights);
-      })
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   const dangling = HIGHLIGHT_KINDS.reduce((sum, kind) => {
     const known = new Set(itemIds(content, kind));
     return sum + highlightIds(content, kind).filter((id) => !known.has(id)).length;
@@ -115,14 +99,10 @@ export function HighlightsEditor({ content, update }: { content: DraftContent; u
           )}
         </p>
         <p className="tiny">
-          {publish === null
-            ? null
-            : publish
-              ? t("انتشار در بسته: روشن (تنظیمات ← خروجی).", "Published in packs: on (Settings → Output).")
-              : t(
-                  "انتشار در بسته: خاموش. انتخاب‌ها در پروژه و پیش‌نویس ذخیره می‌شوند، ولی تا وقتی نسخهٔ اندرویدی که این بخش را می‌شناسد منتشر نشده، در lesson.json نوشته نمی‌شوند (تنظیمات ← خروجی).",
-                  "Published in packs: off. The selection is saved in the project and the draft, but it is not written into lesson.json until an Android build that knows the field is out (Settings → Output).",
-                )}
+          {t(
+            "انتشار در بسته: همیشه. «مهم‌ها» در lesson.json نوشته می‌شود و در لیریک، واژه‌های مهم Bold نشان داده می‌شوند.",
+            "Published in packs: always. Highlights are written into lesson.json, and key words are drawn bold in the lyrics.",
+          )}
         </p>
       </Callout>
 

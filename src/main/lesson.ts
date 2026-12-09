@@ -30,24 +30,17 @@ export function assembleLesson(input: {
   media: MediaInfo;
   rights: RightsChecklist;
   /**
-   * Write `highlights` into lesson.json. Off by default: Android builds
-   * without the field reject unknown keys, so the operator enables it in
-   * Settings once the app that reads it is out.
+   * Pack version written into lesson.json (pack-only song export, 1.0.28).
+   * Highlights, `release` and the story song-word links are always published
+   * since 1.0.31; the target Android build accepts all three.
    */
-  includeHighlights?: boolean;
-  /** Pack version written into lesson.json (pack-only song export, 1.0.28). */
   release?: LessonRelease;
-  /**
-   * Write `lexemeId` on story words borrowed from the song lyrics (1.0.30).
-   * Off by default for the same reason as highlights.
-   */
-  includeStoryWordLinks?: boolean;
 }): Lesson {
   const { content, marks, media, rights } = input;
-  const highlights = input.includeHighlights ? compactHighlights(content.highlights) : undefined;
+  const highlights = compactHighlights(content.highlights);
   const storyTimes = storyLineTimes(content, input.storyMarks ?? [], media);
   // Only song words keep their link: lexemes heard on a song-language lyric line.
-  const songWords = input.includeStoryWordLinks ? songLexemes(content) : null;
+  const songWords = songLexemes(content);
   const credits = content.credits ?? {};
   const byLine = new Map(marks.map((mark) => [mark.lineId, mark]));
 

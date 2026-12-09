@@ -1,5 +1,5 @@
 {
-  "$comment": "Reedance lesson v1 extension: `release` (Studio 1.0.28, song packs without latest.json). Merge `properties` into the root `properties` of lesson.schema.json and `$defs` into its `$defs`. The block lives inside the encrypted pack, so the version travels with the content and does not depend on the file name or a manifest. Optional for the schema (older packs and bundled packs have no block); the studio writes it only when 'Version inside lesson.json' is enabled in its settings, because Android builds before pack-only support reject unknown keys. Only keywords the Android evaluator supports are used.",
+  "$comment": "Reedance lesson v1 extension: `release` (Studio 1.0.28, song packs without latest.json). Merge `properties` into the root `properties` of lesson.schema.json and `$defs` into its `$defs`. The block lives inside the encrypted pack, so the version travels with the content and does not depend on the file name or a manifest. Optional for the schema (older packs and bundled packs have no block); since Studio 1.0.31 every song pack carries it (Android builds before pack-only support reject it, so those builds cannot install new song packs). Only keywords the Android evaluator supports are used.",
   "properties": {
     "release": { "$ref": "#/$defs/release" }
   },

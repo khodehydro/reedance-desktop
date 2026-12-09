@@ -138,8 +138,8 @@ export interface LessonStoryGloss {
   meaningEn: string;
   /**
    * 1.0.30: present only on a word borrowed from the song lyrics (its lexeme
-   * is heard on a song-language lyric line); Android draws it bold. Written
-   * only when `Settings.publishStoryWordLinks` is on.
+   * is heard on a song-language lyric line); Android draws it bold. Always
+   * written since 1.0.31.
    */
   lexemeId?: string;
 }
@@ -1008,20 +1008,6 @@ export interface Settings {
   theme: ThemeMode;
   reducedMotion: boolean;
   allowTestKeys: boolean;
-  /** Write `highlights` into lesson.json (needs an Android build that knows the field). */
-  publishHighlights: boolean;
-  /**
-   * Write `release` (version) into a song's lesson.json (1.0.28). Song packs
-   * have no latest.json any more; this needs an Android build with pack-only
-   * install. Off by default.
-   */
-  embedReleaseInLesson: boolean;
-  /**
-   * Write `lexemeId` on story words borrowed from the song lyrics (1.0.30), so
-   * Android draws them bold. Needs an Android build that knows the field.
-   * Off by default.
-   */
-  publishStoryWordLinks: boolean;
   lastProjectId?: string;
   defaultManifestBaseUrl: string;
   complianceAckAt?: string;

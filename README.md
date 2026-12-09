@@ -156,10 +156,9 @@ low-energy learner can study just those. Entries only reference existing ids.
 Edit them in *Learning → ★ Highlights* or with the ☆/★ star on each card
 (renames follow, deletions prune). The schema lives in
 `contracts/lesson-highlights.fragment.json` and is merged in memory, so the vendored
-`lesson.schema.json` stays byte-identical to Android. Export writes
-`highlights` into `lesson.json` only when **Settings → Output → Publish
-highlights** is on (default off), because Android 0.1.5 rejects the key. Turn
-it on once Android 0.1.6 ships. `validate:draft` adds highlights quality
+`lesson.schema.json` stays byte-identical to Android. Export always writes
+`highlights` into `lesson.json` (since 1.0.31 there is no switch; Android
+0.1.6+ accepts it). `validate:draft` adds highlights quality
 checks. Contract: `docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
 `docs/prompts/CONTENT_HIGHLIGHTS_PROMPT_FA.md` (the content agent first commits
 its own selection-principles doc) and
@@ -183,8 +182,8 @@ the lyrics is drawn **bold**: a story token is a *song word* when its
 (all song words, not only highlights; same word incl. inflections, never
 synonyms). The draft already allows `lexemeId` on story tokens; the pack gains
 the optional `story.pages[].lines[].words[].lexemeId`, written only for song
-words and only when **Settings → Output → Song words in the story** is on
-(default off — Android ≤ 0.1.6 rejects the key). The Story tab and the
+words and — since 1.0.31 — always (no switch; Android ≤ 0.1.6 rejects the
+key, so new song packs need Android 0.1.7). The Story tab and the
 simulator show the bold words; the Story tab counts them and links unlinked
 exact repeats in one click. Validation, `validate:draft --strict` and the pack
 validator check the links. Contract fragment:
@@ -192,7 +191,18 @@ validator check the links. Contract fragment:
 `docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
 `docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`,
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
-`docs/prompts/STORY_BOLD_TASKS_FA.md`.
+`docs/prompts/SONG_UPDATE_TASKS_FA.md`.
+
+**Every song pack publishes everything (1.0.31)** — the three "default off"
+publishing switches (*Publish highlights*, *Version inside lesson.json*, *Song
+words in the story*) are gone: song packs always carry `highlights`,
+`release` and the story song-word links (stale stored values are dropped).
+Android 0.1.6 rejects `release` and story `lexemeId`, so new song packs need
+Android 0.1.7. `contracts/fixtures/android-0.1.7-sample.lesson.json` is the
+golden lesson the exporter writes (a test keeps it in sync). Agent guides for
+this round: `docs/prompts/CONTENT_SONG_UPDATE_PROMPT_FA.md`,
+`docs/prompts/ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md`; task list
+`docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
 **Song packs without a manifest (1.0.28)** — a song release is now just
 `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable
@@ -201,13 +211,12 @@ validator check the links. Contract fragment:
 older versions left in the archive are deleted at start-up, on archive rescan
 and on every song export (`src/main/songPacks.ts`; only signed song payloads
 are touched — ReeTalk keeps its manifests and its whole architecture). The
-version code is always in the file name; with **Settings → Output → Version
-inside lesson.json** (default off) the encrypted `lesson.json` also carries
-`release: {contentVersionCode, displayVersion, releasedAt}`
-(`contracts/lesson-release.fragment.json`, merged in memory like highlights)
-so the app can enforce anti-rollback from the content itself. Keep it off until
-the Android build that knows `release` ships: Android ≤ 0.1.6 rejects unknown
-lesson keys. *Publish* for a song checks the hosted `.rdpack` link (HTTPS,
+version code is always in the file name, and since 1.0.31 the encrypted
+`lesson.json` always carries `release: {contentVersionCode, displayVersion,
+releasedAt}` too (`contracts/lesson-release.fragment.json`, merged in memory
+like highlights) so the app can enforce anti-rollback from the content itself.
+Android ≤ 0.1.6 rejects unknown lesson keys, so new song packs need Android
+0.1.7. *Publish* for a song checks the hosted `.rdpack` link (HTTPS,
 same origin, byte-for-byte sha256 and size). Android-side spec:
 `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
 

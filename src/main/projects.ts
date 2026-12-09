@@ -806,11 +806,10 @@ function storyGate(content: DraftContent, media: MediaInfo | null, storyMarks: S
 
 /**
  * Informational only (never blocks): how many "most important" items the
- * song marks and whether they go into lesson.json (Settings → Output).
+ * song marks; they always go into lesson.json (1.0.31).
  */
 function highlightsGate(content: DraftContent): PreflightGate {
   const highlights = compactHighlights(content.highlights);
-  const publish = getSettings().publishHighlights;
   const parts = [
     highlights?.vocabulary?.length ? `${highlights.vocabulary.length} واژه` : "",
     highlights?.grammar?.length ? `${highlights.grammar.length} گرامر` : "",
@@ -824,7 +823,7 @@ function highlightsGate(content: DraftContent): PreflightGate {
     ok: true,
     detail: !highlights
       ? "تعریف نشده"
-      : `${parts.join(" · ")} · ${publish ? "در بسته منتشر می‌شود" : "در بسته نمی‌آید (تنظیمات ← خروجی)"}`,
+      : `${parts.join(" · ")} · در بسته منتشر می‌شود`,
   };
 }
 
@@ -1775,8 +1774,6 @@ export function buildLessonForExport(
     storyMarks,
     media,
     rights: readRights(row),
-    includeHighlights: getSettings().publishHighlights,
-    includeStoryWordLinks: getSettings().publishStoryWordLinks,
     release,
   });
   const structural = validateLessonStructure(lesson);

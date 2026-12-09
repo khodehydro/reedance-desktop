@@ -26,7 +26,6 @@ import {
   readProjectContent,
 } from "./projects";
 import { writePackageCover } from "./media";
-import { getSettings } from "./settings";
 import { purgeSongManifests } from "./songPacks";
 import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
@@ -166,11 +165,13 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   const songDir = songArchiveDir(context, stored.targetLanguage, stored.songId, false);
   const versionCode = nextFreeVersion(stored.songId, songDir);
   const releasedAt = nowIso();
-  const embedRelease = getSettings().embedReleaseInLesson;
-  const { lesson, media } = buildLessonForExport(
-    projectId,
-    embedRelease ? { contentVersionCode: versionCode, displayVersion: options.displayVersion, releasedAt } : undefined,
-  );
+  // 1.0.31: the version always travels inside lesson.json (no setting any more).
+  const embedRelease = true;
+  const { lesson, media } = buildLessonForExport(projectId, {
+    contentVersionCode: versionCode,
+    displayVersion: options.displayVersion,
+    releasedAt,
+  });
   const semantic = validateLessonSemantics(lesson, media.durationMs, media.audioSha256);
   const blocking = semantic.filter((issue) => issue.severity === "error");
   if (blocking.length) {

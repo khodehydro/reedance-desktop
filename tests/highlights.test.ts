@@ -200,14 +200,11 @@ const marks: LyricMark[] = [
   { lineId: "line-2", startMs: 2000, endMs: null, reviewed: true, reviewedAudioSha: media.audioSha256 },
 ];
 
-test("lesson.json carries highlights only when publishing is enabled, compacted and valid", () => {
+test("lesson.json always carries highlights (1.0.31), compacted and valid", () => {
   const draft = withHighlights();
   draft.highlights!.vocabulary![0].reasonFa = "  از پرکاربردترین فعل‌ها  ";
 
-  const off = assembleLesson({ content: draft, marks, media, rights });
-  assert.equal("highlights" in off, false, "off by default: older Android builds reject the key");
-
-  const on = assembleLesson({ content: draft, marks, media, rights, includeHighlights: true });
+  const on = assembleLesson({ content: draft, marks, media, rights });
   assert.deepEqual(on.highlights?.vocabulary?.[0], {
     lexemeId: "en:keep",
     reasonFa: "از پرکاربردترین فعل‌ها",
@@ -217,7 +214,7 @@ test("lesson.json carries highlights only when publishing is enabled, compacted 
   assert.deepEqual(validateLessonStructure(on), []);
   assert.deepEqual(validateLessonSemantics(on, media.durationMs, media.audioSha256).filter((issue) => issue.severity === "error"), []);
 
-  const none = assembleLesson({ content: base(), marks, media, rights, includeHighlights: true });
+  const none = assembleLesson({ content: base(), marks, media, rights });
   assert.equal("highlights" in none, false, "nothing selected = no key");
 });
 

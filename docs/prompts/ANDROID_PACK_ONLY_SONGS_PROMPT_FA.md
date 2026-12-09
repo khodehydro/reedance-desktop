@@ -26,9 +26,9 @@
 
 ---
 
-## ۱. قرارداد `release` (اختیاری)
+## ۱. قرارداد `release`
 
-استودیو این بلوک را فقط وقتی می‌نویسد که گزینهٔ «نسخه داخل lesson.json» روشن باشد. پیش‌فرض خاموش است، چون نسخهٔ 0.1.6 کلید ناشناخته را رد می‌کند. بعد از انتشار این نسخه، اپراتور روشنش می‌کند.
+**از استودیو 1.0.31 هر بستهٔ آهنگ این بلوک را دارد؛ گزینه‌ای برای خاموش کردنش نیست.** نسخهٔ 0.1.6 کلید ناشناخته را رد می‌کند، پس بسته‌های تازه فقط با همین نسخه (0.1.7) نصب می‌شوند. در اسکیما «اختیاری» می‌ماند فقط برای بسته‌های قدیمی و bundled.
 
 ```json
 "release": { "contentVersionCode": 7, "displayVersion": "1.2.0", "releasedAt": "2026-11-25T10:00:00Z" }
@@ -44,7 +44,7 @@
 
 ```json
 {
-  "$comment": "Reedance lesson v1 extension: `release` (Studio 1.0.28, song packs without latest.json). Merge `properties` into the root `properties` of lesson.schema.json and `$defs` into its `$defs`. The block lives inside the encrypted pack, so the version travels with the content and does not depend on the file name or a manifest. Optional for the schema (older packs and bundled packs have no block); the studio writes it only when 'Version inside lesson.json' is enabled in its settings, because Android builds before pack-only support reject unknown keys. Only keywords the Android evaluator supports are used.",
+  "$comment": "Reedance lesson v1 extension: `release` (Studio 1.0.28, song packs without latest.json). Merge `properties` into the root `properties` of lesson.schema.json and `$defs` into its `$defs`. The block lives inside the encrypted pack, so the version travels with the content and does not depend on the file name or a manifest. Optional for the schema (older packs and bundled packs have no block); since Studio 1.0.31 every song pack carries it (Android builds before pack-only support reject it, so those builds cannot install new song packs). Only keywords the Android evaluator supports are used.",
   "properties": {
     "release": { "$ref": "#/$defs/release" }
   },
@@ -113,5 +113,6 @@
 
 - `versionName` را 0.1.7 و `versionCode` را 8 کن.
 - در README اندروید بنویس که آهنگ‌ها از استودیو 1.0.28 بدون `latest.json` منتشر می‌شوند و این نسخه `release` را می‌شناسد.
-- به اپراتور بگو بعد از انتشار این نسخه گزینهٔ «نسخه داخل lesson.json» استودیو را روشن کند.
+- این نسخه همراه Bold لیریک و Bold داستان منتشر می‌شود؛ راهنمای کامل این دور: `ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md`.
+- به اپراتور بگو این نسخه باید **حداقل نسخهٔ لازم** شود، چون بسته‌های آهنگ استودیو 1.0.31 روی نسخه‌های قبلی نصب نمی‌شوند.
 - خلاصهٔ تغییرات و commit را گزارش بده.

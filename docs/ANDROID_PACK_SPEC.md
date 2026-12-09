@@ -94,9 +94,17 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
 
 - `release` (optional, Studio 1.0.28, `contracts/lesson-release.fragment.json`):
   `{ contentVersionCode: 1..2147483647, displayVersion: "x.y.z", releasedAt: "…Z" }`, no other
-  keys. Written only when the Studio setting *Version inside lesson.json* is on. When present,
+  keys. Always written by Studio 1.0.31+ (no setting). When present,
   `contentVersionCode` equals the `v<code>` of the file name and is the anti-rollback number
   for a pack installed without a manifest.
+- `highlights` (optional, Studio 1.0.26, `contracts/lesson-highlights.fragment.json`): always
+  written by Studio 1.0.31+ when the song has a selection. Key words of
+  `highlights.vocabulary` are drawn bold in song-language lyric lines (by token `lexemeId`).
+- `story.pages[].lines[].words[].lexemeId` (optional, Studio 1.0.30,
+  `contracts/lesson-story-words.fragment.json`): present only on a story word borrowed from the
+  song (the card exists and is linked from a song-language lyric token); always written by
+  Studio 1.0.31+. The app draws such words bold. Android ≤ 0.1.6 rejects it.
+- Golden sample of a Studio 1.0.31 lesson: `contracts/fixtures/android-0.1.7-sample.lesson.json`.
 
 ## 5. `latest.json` manifest (signed, sits next to the `.rdpack`) — ReeTalk only since 1.0.28
 

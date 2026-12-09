@@ -4,7 +4,7 @@
 > - متغیرهای بخش ۰ را پر کنید و از «شروع پرامپت» تا آخر فایل را برای ایجنت بفرستید.
 > - **پیش‌نیاز:** توکن‌های لیریک باید `lexemeId` داشته باشند، چون «واژهٔ آهنگ» از همین پیوندها ساخته می‌شود. اگر Bold لیریک را هنوز اجرا نکرده‌اید، اول [`CONTENT_LYRIC_BOLD_PROMPT_FA.md`](CONTENT_LYRIC_BOLD_PROMPT_FA.md) را اجرا کنید.
 > - آهنگ‌های تازه با [`SONG_DRAFT_AGENT_PROMPT_FA.md`](SONG_DRAFT_AGENT_PROMPT_FA.md) ساخته می‌شوند. آن پرامپت همین قاعده را دارد (بخش ۱۴).
-> - قرارداد: بخش ۷ از [`docs/interop/SONG_HIGHLIGHTS_FA.md`](../interop/SONG_HIGHLIGHTS_FA.md). فهرست کامل کارها: [`STORY_BOLD_TASKS_FA.md`](STORY_BOLD_TASKS_FA.md).
+> - قرارداد: بخش ۷ از [`docs/interop/SONG_HIGHLIGHTS_FA.md`](../interop/SONG_HIGHLIGHTS_FA.md). فهرست کامل کارها: [`SONG_UPDATE_TASKS_FA.md`](SONG_UPDATE_TASKS_FA.md).
 
 ---
 

@@ -61,9 +61,6 @@ const SETTINGS: Settings = {
   theme: "dark",
   reducedMotion: false,
   allowTestKeys: true,
-  publishHighlights: false,
-  embedReleaseInLesson: false,
-  publishStoryWordLinks: false,
   defaultManifestBaseUrl: "https://content.example.com/reedance",
 };
 
@@ -710,7 +707,7 @@ export function createMockBridge(): StudioApi {
         labelEn: "Highlights (optional)",
         ok: true,
         detail: content.highlights
-          ? `${highlightCount(content)} · ${settings.publishHighlights ? "در بسته منتشر می‌شود" : "در بسته نمی‌آید (تنظیمات ← خروجی)"}`
+          ? `${highlightCount(content)} · در بسته منتشر می‌شود`
           : "تعریف نشده",
       },
     ];
@@ -834,7 +831,7 @@ export function createMockBridge(): StudioApi {
             manifestSha256: "",
             manifestUrlHint: "",
             coverPath: `(preview)/en/${content.songId}/cover.jpg`,
-            releaseEmbedded: settings.embedReleaseInLesson,
+            releaseEmbedded: true,
             usedTestKeys: true,
             verification: {
               packLength: 412000,

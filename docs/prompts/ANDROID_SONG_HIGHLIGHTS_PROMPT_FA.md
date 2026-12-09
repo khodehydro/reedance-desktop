@@ -60,7 +60,7 @@
 <!-- highlights-fragment -->
 ```json
 {
-  "$comment": "Reedance lesson v1 extension: `highlights` (the most important items of a song). Merge `properties` into the root `properties` of lesson.schema.json and `$defs` into its `$defs`. Every `$ref` points at a local definition of lesson.schema.json (lexemeId, id, shortText) or at a definition in this fragment. Only keywords the Android evaluator supports are used (no minProperties, no dependentRequired): the rules that need cross references (ids exist, no duplicates, at least one list) are semantic checks in the studio and the app. Optional for every lesson; the studio writes it into lesson.json only when publishing highlights is enabled in its settings.",
+  "$comment": "Reedance lesson v1 extension: `highlights` (the most important items of a song). Merge `properties` into the root `properties` of lesson.schema.json and `$defs` into its `$defs`. Every `$ref` points at a local definition of lesson.schema.json (lexemeId, id, shortText) or at a definition in this fragment. Only keywords the Android evaluator supports are used (no minProperties, no dependentRequired): the rules that need cross references (ids exist, no duplicates, at least one list) are semantic checks in the studio and the app. Optional for every lesson; since Studio 1.0.31 the studio always writes it into lesson.json when the song has a selection (Android 0.1.6+ accepts it).",
   "properties": {
     "highlights": { "$ref": "#/$defs/highlights" }
   },
@@ -247,4 +247,4 @@ CI فعلی ریپو از قبل قرمز است: مرحلهٔ `setup-android` �
 - `docs/interop/`: یک یادداشت کوتاه با لینک به قرارداد استودیو (`docs/interop/SONG_HIGHLIGHTS_FA.md` در ریپوی استودیو).
 - `versionCode` به **7** و `versionName` به **0.1.6**.
 - یادداشت انتشار: «درس آهنگ می‌تواند فهرست «مهم‌ها» داشته باشد: برگهٔ مهم‌ترین‌ها، علامت واژه‌های مهم در متن، فیلتر فقط مهم‌ها.»
-- **مهم:** بعد از انتشار 0.1.6، به صاحب پروژه بگو در Reedance Studio گزینهٔ «تنظیمات ← خروجی ← انتشار «مهم‌ها» در بستهٔ آهنگ» را روشن کند. تا آن موقع استودیو این فیلد را در `lesson.json` نمی‌نویسد.
+- **یادداشت (استودیو 1.0.31):** این کار در 0.1.6 انجام شده است. استودیو از 1.0.31 `highlights` را همیشه در `lesson.json` می‌نویسد و دیگر گزینه‌ای برای خاموش کردنش ندارد.

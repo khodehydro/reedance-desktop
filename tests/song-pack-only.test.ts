@@ -14,7 +14,7 @@ import { importDraftFile } from "../src/main/import";
 import { getAesKey } from "../src/main/keys";
 import { importAudio, importCover, withMeasuredDuration } from "../src/main/media";
 import { distributeMarks, getProjectDetail, saveMedia, saveRights } from "../src/main/projects";
-import { updateSettings } from "../src/main/settings";
+import { getSettings, updateSettings } from "../src/main/settings";
 import { purgeSongManifests } from "../src/main/songPacks";
 import { extendRelease, validateLessonStructure } from "../src/main/validation";
 
@@ -96,15 +96,14 @@ test("a song export is the .rdpack plus a readable cover: no latest.json, no man
   assert.deepEqual(fs.readdirSync(dir).sort(), [path.basename(outcome.packPath), "cover.png"].sort());
   const { lesson, entries } = unpackLesson(outcome.packPath);
   assert.deepEqual(entries, ["audio.wav", "cover.png", "lesson.json"]);
-  assert.equal(lesson.release, undefined, "release is off by default (Android ≤ 0.1.6 rejects unknown keys)");
-  assert.equal(outcome.releaseEmbedded, false);
+  assert.equal(lesson.release?.contentVersionCode, outcome.versionCode, "the version always travels inside lesson.json (1.0.31)");
+  assert.equal(outcome.releaseEmbedded, true);
   const verdict = verifyExport(outcome.exportId);
   assert.equal(verdict.verified, true, verdict.detail.join("; "));
 });
 
-test("with embedReleaseInLesson the version travels inside lesson.json and validates", () => {
-  updateSettings({ embedReleaseInLesson: true });
-  try {
+test("the version travels inside lesson.json and validates", () => {
+  {
     const outcome = runQuickExport(projectId, { displayVersion: "2.1.0" }, { archiveRoot });
     const { lesson } = unpackLesson(outcome.packPath);
     assert.equal(outcome.releaseEmbedded, true);
@@ -118,9 +117,13 @@ test("with embedReleaseInLesson the version travels inside lesson.json and valid
       "unknown keys inside release are rejected",
     );
     assert.equal(verifyExport(outcome.exportId).verified, true);
-  } finally {
-    updateSettings({ embedReleaseInLesson: false });
   }
+});
+
+test("retired publishing switches are dropped from stored settings", () => {
+  updateSettings({ publishHighlights: false, embedReleaseInLesson: false, publishStoryWordLinks: false } as never);
+  const settings = getSettings() as unknown as Record<string, unknown>;
+  for (const key of ["publishHighlights", "embedReleaseInLesson", "publishStoryWordLinks"]) assert.equal(key in settings, false, key);
 });
 
 test("staging a song export copies the pack and the cover only", () => {

@@ -9,18 +9,26 @@ const DEFAULT_SETTINGS: Settings = {
   theme: "dark",
   reducedMotion: false,
   allowTestKeys: false,
-  publishHighlights: false,
-  embedReleaseInLesson: false,
-  publishStoryWordLinks: false,
   defaultManifestBaseUrl: "",
   complianceAckAt: undefined,
   lastProjectId: undefined,
 };
 
+/**
+ * Publishing switches retired in 1.0.31: highlights, the version inside a
+ * song's lesson.json and the song words in the story are always published.
+ */
+const RETIRED_KEYS = ["publishHighlights", "embedReleaseInLesson", "publishStoryWordLinks"] as const;
+
+function stripRetired(settings: Settings): void {
+  for (const key of RETIRED_KEYS) delete (settings as unknown as Record<string, unknown>)[key];
+}
+
 export function getSettings(): Settings {
   const raw = getSetting("studio.settings");
   const parsed = raw ? (JSON.parse(raw) as Partial<Settings>) : {};
   const merged: Settings = { ...DEFAULT_SETTINGS, ...parsed };
+  stripRetired(merged);
   if (!merged.archiveDir) merged.archiveDir = defaultArchiveDir();
   return merged;
 }
@@ -32,9 +40,7 @@ export function updateSettings(patch: Partial<Settings>): Settings {
     fs.mkdirSync(next.archiveDir, { recursive: true });
   }
   if (next.lang !== "fa" && next.lang !== "en") next.lang = "fa";
-  next.publishHighlights = next.publishHighlights === true;
-  next.embedReleaseInLesson = next.embedReleaseInLesson === true;
-  next.publishStoryWordLinks = next.publishStoryWordLinks === true;
+  stripRetired(next);
   if (next.theme !== "dark" && next.theme !== "light" && next.theme !== "system") next.theme = "dark";
   setSetting("studio.settings", JSON.stringify(next));
   return next;

@@ -2,14 +2,14 @@
 
 > این فایل را کامل به ایجنتی بدهید که روی ریپوی `khodehydro/reedance-android` کار می‌کند.
 > مسیرها و شماره‌خط‌ها از شاخهٔ `arena/52f06eda-reedance-android`، کامیت `5874501` برداشته شده‌اند (نسخهٔ 0.1.6، versionCode 7). اگر جابه‌جا شده‌اند، با جست‌وجوی متن پیدایشان کن. همهٔ مسیرهای کاتلین زیر `android/app/src/main/java/com/hydro/reedance/` هستند.
-> قرارداد مرجع در ریپوی استودیو (`khodehydro/reedance-desktop`، شاخهٔ `arena/0bd4efcc-reedance-desktop`): بخش ۷ از `docs/interop/SONG_HIGHLIGHTS_FA.md` و فایل `contracts/lesson-story-words.fragment.json`. فهرست کامل کارها: `docs/prompts/STORY_BOLD_TASKS_FA.md`.
+> قرارداد مرجع در ریپوی استودیو (`khodehydro/reedance-desktop`، شاخهٔ `arena/0bd4efcc-reedance-desktop`): بخش ۷ از `docs/interop/SONG_HIGHLIGHTS_FA.md` و فایل `contracts/lesson-story-words.fragment.json`. این کار بخش «ج» از راهنمای کامل این دور است: `docs/prompts/ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md`. فهرست کارها: `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 > **برخلاف Bold لیریک، این تغییر یک فیلد اختیاری تازه به `lesson.json` اضافه می‌کند.** پس اسکیما و اعتبارسنج نصب هم باید عوض شوند.
 
 ---
 
 ## نقش و هدف
 
-تو ایجنت اندروید Reedance هستی. داستان هر آهنگ با واژه‌های خود آهنگ نوشته شده است. صاحب محصول می‌خواهد **هر واژهٔ داستان که از متن آهنگ آمده Bold نمایش داده شود** تا زبان‌آموز آن را به آهنگ ربط بدهد. Reedance Studio از نسخهٔ **1.0.30** همین را در شبیه‌ساز و ویرایشگرش نشان می‌دهد و فیلدش را در بسته می‌نویسد.
+تو ایجنت اندروید Reedance هستی. داستان هر آهنگ با واژه‌های خود آهنگ نوشته شده است. صاحب محصول می‌خواهد **هر واژهٔ داستان که از متن آهنگ آمده Bold نمایش داده شود** تا زبان‌آموز آن را به آهنگ ربط بدهد. Reedance Studio همین را در شبیه‌ساز و ویرایشگرش نشان می‌دهد و از نسخهٔ **1.0.31** فیلدش را **همیشه** در بستهٔ آهنگ می‌نویسد.
 
 ---
 
@@ -39,7 +39,7 @@
 - استودیو `lexemeId` را **فقط** روی «واژهٔ آهنگ» می‌نویسد: کارتی که در `vocabulary[]` هست **و** دست‌کم یک توکن لیریک روی سطر زبان آهنگ (`!isForeignLyric`) به آن وصل است.
 - پس قاعدهٔ نمایش در اپ ساده است: **هر واژهٔ داستان که `lexemeId` دارد Bold است.** اپ هیچ‌وقت از روی متن حدس نمی‌زند.
 - داستان بدون این فیلد (همهٔ بسته‌های فعلی) دقیقاً مثل قبل نمایش داده می‌شود.
-- استودیو این فیلد را فقط وقتی می‌نویسد که اپراتور گزینهٔ «واژه‌های آهنگ در داستان (پررنگ)» را روشن کند، چون نسخه‌های فعلی اپ آن را رد می‌کنند (بخش ۲).
+- **گزینه‌ای در استودیو برای خاموش کردنش نیست.** هر بستهٔ آهنگ استودیو 1.0.31 که داستانش واژهٔ آهنگ دارد این فیلد را دارد. نسخه‌های تا 0.1.6 آن را رد می‌کنند (بخش ۲)، پس این نسخه باید منتشر و حداقل نسخهٔ لازم شود.
 
 ---
 
@@ -48,10 +48,27 @@
 ### `android/app/src/main/assets/lesson.schema.json`
 الان `$defs/storyGloss` این است: `additionalProperties: false` و فقط `text`، `meaningFa`، `meaningEn`. اعتبارسنج اسکیما (`install/LessonValidation.kt` خط ۳۹) کلید ناشناخته را رد می‌کند؛ به همین دلیل نسخه‌های تا 0.1.6 بستهٔ دارای این فیلد را **نصب نمی‌کنند**.
 
-این property را به `$defs.storyGloss.properties` اضافه کن (همان محتوای `contracts/lesson-story-words.fragment.json` در ریپوی استودیو):
+این property را به `$defs.storyGloss.properties` اضافه کن:
 
 ```json
 "lexemeId": {"$ref":"#/$defs/lexemeId"}
+```
+
+فرگمنت کامل استودیو (قاعدهٔ ادغام: هر کلید `defs.<name>.properties` را به `$defs.<name>.properties` اسکیمای اپ اضافه کن، اگر نیست):
+
+<!-- story-words-fragment -->
+
+```json
+{
+  "$comment": "Reedance lesson v1 extension: song words in the story (Studio 1.0.30; always published since 1.0.31). Adds the optional `lexemeId` to `$defs/storyGloss` (one word of story.pages[].lines[].words[]). It is present only on a story word that is borrowed from the song lyrics: the lexeme exists in vocabulary[] and is linked from a token on a song-language lyric line. The app draws such words bold. Merge rule: add every key of `defs.<name>.properties` to `$defs.<name>.properties` of lesson.schema.json when missing. Since Studio 1.0.31 the studio always writes it on song words (Android builds without this property reject it via additionalProperties:false, so they cannot install new song packs). Only keywords the Android evaluator supports are used.",
+  "defs": {
+    "storyGloss": {
+      "properties": {
+        "lexemeId": { "$ref": "#/$defs/lexemeId" }
+      }
+    }
+  }
+}
 ```
 
 - `additionalProperties: false` **بماند**؛ کلید ناشناختهٔ دیگری (مثلاً `bold`) همچنان رد شود.
@@ -185,14 +202,18 @@ Text(word.text, fontFamily = FontFamily.Serif, fontSize = font, textAlign = Text
 - `lexemeId` کارتی که فقط روی سطر لیریک خارجی وصل است یا هیچ‌جا وصل نیست ← رد می‌شود.
 - کلید ناشناختهٔ دیگر روی واژهٔ داستان (مثلاً `"bold": true`) ← همچنان رد می‌شود.
 
+**نمونهٔ طلایی:** فایل `contracts/fixtures/android-0.1.7-sample.lesson.json` از ریپوی استودیو را در تست‌ها کپی کن (مثلاً `src/test/resources/`). این دقیقاً همان `lesson.json` است که استودیو 1.0.31 در بسته می‌گذارد (`release`، `highlights` و `words[].lexemeId` روی `quiet`، `step` و `Hope`). تست کن که:
+- اعتبارسنج نصب (اسکیما + معنایی) آن را **بدون خطا** می‌پذیرد؛
+- `lessonStory()` برای سطر اول دقیقاً بازه‌های `quiet` و `step` را Bold می‌دهد.
+
 همهٔ تست‌های قبلی، به‌خصوص `StoryPaginationTest`، سبز بمانند.
 
 ---
 
 ## ۶. تحویل
 
-- `versionName`/`versionCode` را یک پله بالا ببر. اگر پرامپت‌های «نصب آهنگ بدون latest.json» (`ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`) و «Bold لیریک» (`ANDROID_LYRIC_BOLD_PROMPT_FA.md`) هم در همین دور انجام می‌شوند، همه را در یک نسخه منتشر کن.
+- این کار همراه «نصب آهنگ بدون latest.json» و «Bold لیریک» در **یک نسخه: 0.1.7 (versionCode 8)** منتشر می‌شود.
 - `docs/STATUS.md` و `docs/interop/SONG_HIGHLIGHTS.md` (یا سند قرارداد داستان) را با فیلد تازه و قاعدهٔ Bold به‌روز کن.
 - یک اسکرین‌شات (یا توضیح دقیق) از صفحهٔ داستان با واژهٔ Bold در حالت ۰ و ۲، روی کاغذ روشن و تیره، در گزارش بگذار.
-- **در گزارش، نسخهٔ دقیق اپ (versionName و versionCode) را که این فیلد را می‌پذیرد بنویس.** اپراتور فقط بعد از رسیدن همین نسخه به کاربران، گزینهٔ «واژه‌های آهنگ در داستان (پررنگ)» را در استودیو روشن می‌کند؛ کاربرانِ نسخه‌های قبلی بستهٔ دارای این فیلد را نمی‌توانند نصب کنند.
+- **در گزارش، نسخهٔ دقیق اپ (versionName و versionCode) را که این فیلد را می‌پذیرد بنویس** تا اپراتور آن را حداقل نسخهٔ لازم کند؛ کاربرانِ نسخه‌های قبلی بسته‌های تازهٔ آهنگ را نمی‌توانند نصب کنند.
 - خلاصهٔ تغییرات و commit را گزارش بده.

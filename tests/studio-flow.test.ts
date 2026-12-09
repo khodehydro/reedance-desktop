@@ -169,7 +169,7 @@ test("full pipeline: approve, export, verify, statistics", () => {
   assert.equal(outcome.manifestSha256, "");
   assert.ok(!fs.existsSync(path.join(path.dirname(outcome.packPath), "latest.json")));
   assert.ok(!fs.existsSync(path.join(path.dirname(outcome.packPath), "manifests")));
-  assert.equal(outcome.releaseEmbedded, false, "release stays out of lesson.json until the setting is on");
+  assert.equal(outcome.releaseEmbedded, true, "the version always travels inside lesson.json (1.0.31)");
   assert.equal(outcome.usedTestKeys, false);
   if (process.platform !== "win32") assert.equal(fs.statSync(outcome.packPath).mode & 0o777, 0o444);
 
@@ -185,10 +185,11 @@ test("full pipeline: approve, export, verify, statistics", () => {
   const { plaintext } = decryptPack(pack, getAesKey(encKeyId));
   const unpacked = readZipStrict(plaintext);
   assert.deepEqual(Object.keys(unpacked.files).sort(), ["audio.wav", "lesson.json"]);
-  assert.deepEqual(JSON.parse(unpacked.files["lesson.json"].toString("utf8")), lesson);
+  const packed = JSON.parse(unpacked.files["lesson.json"].toString("utf8")) as typeof lesson;
+  assert.equal(packed.release?.contentVersionCode, outcome.versionCode, "the version travels inside lesson.json");
+  const { release: _release, ...packedRest } = packed;
+  assert.deepEqual(packedRest, lesson);
   assert.equal(sha256Hex(unpacked.files["audio.wav"]), audio.audioSha256);
-
-  assert.equal(JSON.parse(unpacked.files["lesson.json"].toString("utf8")).release, undefined);
 
   const verification = verifyExport(outcome.exportId);
   assert.equal(verification.verified, true, verification.detail.join("; "));

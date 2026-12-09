@@ -94,8 +94,14 @@
 - **تب «متن»:** پیش‌نمایش هر سطر واژه‌های مهم را Bold نشان می‌دهد. کادر بالای تب می‌گوید چند واژهٔ مهم در چند جا Bold شده است. اگر تکراری از واژهٔ مهم `lexemeId` نداشته باشد، فهرستش را می‌آورد و دکمهٔ **«وصل کردن همه»** وصلشان می‌کند.
 - **شبیه‌ساز اندروید:** لیریک را همان‌طور که در اپ دیده می‌شود، با واژه‌های Bold نشان می‌دهد.
 - **زیرتب «★ مهم‌ها»:** کنار هر واژه نوشته چند بار در لیریک Bold شده، یا اینکه در لیریک پیدا نشد.
-- **انتشار:** در اپ اندروید، Bold فقط وقتی دیده می‌شود که «انتشار «مهم‌ها» در بستهٔ آهنگ» در تنظیمات روشن باشد (از اندروید 0.1.6 امن است). تا آپدیت اندروید، واژهٔ مهم در اپ زیرخط نقطه‌چین دارد.
+- **انتشار:** از 1.0.31 «مهم‌ها» همیشه در بسته هست. تا آپدیت اندروید (0.1.7)، واژهٔ مهم در اپ زیرخط نقطه‌چین دارد.
 - **پرامپت‌ها:** ایجنت محتوا `docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md`، ایجنت اندروید `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md`.
+
+## همه‌چیز همیشه در بستهٔ آهنگ منتشر می‌شود (از نسخهٔ 1.0.31)
+
+- گزینه‌های «انتشار «مهم‌ها»»، «نسخه داخل lesson.json» و «واژه‌های آهنگ در داستان» از تنظیمات **حذف شدند**. بستهٔ هر آهنگ همیشه «مهم‌ها»، `release` و `lexemeId` واژه‌های آهنگ در داستان را دارد.
+- **اندروید:** نسخه‌های تا 0.1.6 بسته‌های تازه را نصب نمی‌کنند. اول اندروید 0.1.7 را منتشر و **حداقل نسخهٔ لازم** کنید، بعد بسته‌های تازه را در پنل بگذارید.
+- **راهنمای ایجنت‌ها:** محتوا `docs/prompts/CONTENT_SONG_UPDATE_PROMPT_FA.md`، اندروید `docs/prompts/ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md`، فهرست کارها `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
 ## واژه‌های آهنگ در داستان Bold می‌شوند (از نسخهٔ 1.0.30)
 
@@ -104,8 +110,8 @@
 - **قاعده:** یک واژهٔ داستان Bold است اگر توکنش `lexemeId` داشته باشد و همان واژه در لیریک (سطرهای زبان آهنگ) هم به توکنی وصل باشد. همهٔ واژه‌های لیریک حساب‌اند، نه فقط «مهم‌ها». مترادف حساب نمی‌شود.
 - **زبانهٔ «داستان»:** زیر عنوان هر صفحه پیش‌نمایش Bold آن می‌آید و هر سطر باز هم پیش‌نمایش خودش را دارد. کادر بالای فهرست می‌گوید چند واژه از واژه‌های آهنگ در داستان آمده و در چند جا Bold است. اگر واژه‌ای دقیقاً هم‌متن با واژهٔ آهنگ ولی بدون `lexemeId` باشد، فهرستش را می‌آورد و **«وصل کردن همه»** وصلشان می‌کند. شکل‌های صرف‌شده را با انتخاب واژه در ستون آخر توکن وصل کنید.
 - **شبیه‌ساز اندروید:** داستان با واژه‌های Bold.
-- **انتشار:** تنظیمات ← خروجی ← **«واژه‌های آهنگ در داستان (پررنگ)»** (پیش‌فرض خاموش). تا نسخهٔ اندرویدی که این را می‌شناسد منتشر نشده، خاموش بماند؛ اندروید تا 0.1.6 بستهٔ دارای این فیلد را نصب نمی‌کند. بعد از روشن کردن، بسته‌ها را دوباره خروجی بگیرید.
-- **پرامپت‌ها:** ایجنت محتوا `docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`، ایجنت اندروید `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`، فهرست کارها `docs/prompts/STORY_BOLD_TASKS_FA.md`.
+- **انتشار:** همیشه (از 1.0.31 گزینه‌ای در کار نیست). اندروید تا 0.1.6 بستهٔ دارای این فیلد را نصب نمی‌کند؛ بسته‌های تازه به اندروید 0.1.7 نیاز دارند.
+- **پرامپت‌ها:** ایجنت محتوا `docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`، ایجنت اندروید `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`، فهرست کارها `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
 ## بستهٔ آهنگ بدون latest.json (از نسخهٔ 1.0.28)
 
@@ -119,7 +125,7 @@
 
 - **دیگر `latest.json` و پوشهٔ `manifests` برای آهنگ ساخته نمی‌شود.** در پنل فقط لینک فایل `.rdpack` و لینک `cover.jpg` را وارد کنید.
 - **پاک‌سازی آرشیو قدیمی:** `latest.json` و `manifests/` آهنگ‌هایی که نسخه‌های قبلی ساخته بودند، هنگام بازشدن برنامه، با «بازبینی آرشیو» و با هر خروجی آهنگ خودکار حذف می‌شوند. فقط فایل‌های امضاشدهٔ آهنگ حذف می‌شوند؛ **ری‌تاک دست نمی‌خورد** و مثل قبل `latest.json` و `manifests` دارد.
-- **نسخه:** شمارهٔ نسخه همیشه در نام فایل است (`v000007`). اگر **تنظیمات ← خروجی ← «نسخه داخل lesson.json بستهٔ آهنگ»** را روشن کنید، بخش `release` (شمارهٔ نسخه، نسخهٔ نمایشی و زمان انتشار) داخل `lesson.json` رمزشده هم نوشته می‌شود تا اپ جلوی نصب نسخهٔ قدیمی‌تر را از روی خود محتوا بگیرد. این گزینه پیش‌فرض خاموش است؛ تا وقتی نسخهٔ اندرویدی که `release` را می‌شناسد منتشر نشده روشنش نکنید، چون اندروید تا 0.1.6 بستهٔ دارای این بخش را نصب نمی‌کند.
+- **نسخه:** شمارهٔ نسخه همیشه در نام فایل است (`v000007`). از 1.0.31 بخش `release` (شمارهٔ نسخه، نسخهٔ نمایشی و زمان انتشار) **همیشه** داخل `lesson.json` رمزشده هم نوشته می‌شود تا اپ جلوی نصب نسخهٔ قدیمی‌تر را از روی خود محتوا بگیرد. اندروید تا 0.1.6 بستهٔ دارای این بخش را نصب نمی‌کند؛ بسته‌های تازه به اندروید 0.1.7 نیاز دارند.
 - **انتشار آهنگ:** به‌جای نشانی `latest.json`، لینک HTTPS خود فایل `.rdpack` بررسی می‌شود (دانلود، مقایسهٔ حجم و SHA-256 با نسخهٔ آرشیو).
 - مشخصات تغییر اندروید: `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
 
@@ -144,9 +150,7 @@
 - **سقف‌ها:** لغت ۱۲، و گرامر، اصطلاح و جمله هر کدام ۵. پیشنهاد: ۵ تا ۱۰ لغت و ۱ تا ۳ گرامر.
 - **همگام با کارت‌ها:** اگر شناسهٔ کارتی را عوض کنید، «مهم‌ها» هم به‌روز می‌شود. اگر کارتی را حذف کنید، از «مهم‌ها» هم برداشته می‌شود.
 - **انتشار:**
-  - **تنظیمات ← خروجی ← «انتشار «مهم‌ها» در بستهٔ آهنگ»**. پیش‌فرض خاموش است.
-  - تا وقتی اپ اندروید 0.1.6 منتشر نشده، خاموش بماند؛ نسخهٔ 0.1.5 درسی را که این فیلد دارد نصب نمی‌کند.
-  - وقتی خاموش است، «مهم‌ها» در پروژه می‌ماند ولی در `lesson.json` نوشته نمی‌شود.
+  - از 1.0.31 همیشه در `lesson.json` نوشته می‌شود (گزینه‌ای در کار نیست). اندروید 0.1.6 به بعد آن را می‌شناسد.
 - **ایجنت محتوا:**
   - با `docs/prompts/CONTENT_HIGHLIGHTS_PROMPT_FA.md` اول اصول انتخاب را می‌نویسد و در ریپوی محتوا کامیت می‌کند، بعد `highlights` را اضافه می‌کند.
   - `validate:draft --strict` نبودِ آن را خطای کیفی می‌داند.
@@ -406,7 +410,7 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 **Song highlights (1.0.26).** Each song can carry a short, ordered list of its most useful items: words (max 12), and grammar, idioms and sentences (max 5 each). A learner with little energy can study just those.
 - **Editing:** use *Learning → ★ Highlights* to add, reorder, remove, and give each entry an optional Persian and English reason. The ☆/★ star on every card does the same.
 - **Sync with cards:** if you rename a card's id, its highlight follows. If you delete a card, its highlight is removed too.
-- **Publishing:** highlights reach `lesson.json` only when *Settings → Output → Publish highlights* is on. It is off by default. Leave it off until Android 0.1.6 ships, because 0.1.5 rejects lessons that contain the key.
+- **Publishing:** since 1.0.31 highlights always reach `lesson.json` (no switch). Android 0.1.6+ accepts them.
 - **Content agent:** `docs/prompts/CONTENT_HIGHLIGHTS_PROMPT_FA.md` has it first commit its own selection-principles doc, then add highlights.
 - **Docs:** the contract is `docs/interop/SONG_HIGHLIGHTS_FA.md`, and the Android spec is `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
 
@@ -414,18 +418,23 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - **Rule:** a lyric token is bold when its `lexemeId` is in Highlights → vocabulary and its line is in the song language. No new field; every linked occurrence is bold.
 - **Lyrics tab:** each line shows a preview with the bold words; the box at the top counts them, lists key-word repeats without a `lexemeId` and links them with *Link them all*.
 - **Simulator and ★ Highlights:** the simulator draws the bold words; each highlighted word shows how often it is bold, or that it is missing from the lyrics.
-- **Android:** needs *Publish highlights* on; until the Android update the app shows a dotted underline instead of bold. Prompts: `docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md`, `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md`.
+- **Android:** highlights are always published (1.0.31); until Android 0.1.7 the app shows a dotted underline instead of bold. Prompts: `docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md`, `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md`.
+
+**Every song pack publishes everything (1.0.31).**
+- The switches *Publish highlights*, *Version inside lesson.json* and *Song words in the story* are gone. Song packs always carry highlights, `release` and the story song-word links.
+- New song packs need Android 0.1.7: make it the minimum app version before publishing them.
+- Agent guides: `docs/prompts/CONTENT_SONG_UPDATE_PROMPT_FA.md`, `docs/prompts/ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md`; task list `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
 **Song words are bold in the story (1.0.30).**
 - **Rule:** a story word is bold when its token has a `lexemeId` that is also linked from a lyric token on a song-language line. All song words count, not only highlights; synonyms never do.
 - **Story tab and simulator:** previews per page and per line show the bold words; the box counts them, lists exact repeats without a `lexemeId` and links them with *Link them all*.
-- **Publishing:** *Settings → Output → Song words in the story* (default off) writes `words[].lexemeId` into the pack's story. Keep it off until the Android build that knows it ships; Android ≤ 0.1.6 rejects it.
-- **Prompts:** `docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`, `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list `docs/prompts/STORY_BOLD_TASKS_FA.md`.
+- **Publishing:** always (no switch since 1.0.31): `words[].lexemeId` is written into the pack's story. Android ≤ 0.1.6 rejects it, so new song packs need Android 0.1.7.
+- **Prompts:** `docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`, `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
 **Song packs without latest.json (1.0.28).**
 - **Output:** a song release is just `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable `cover.*` next to it for the panel's image link. No `latest.json`, no `manifests/`.
 - **Cleanup:** song `latest.json` / `manifests/` left by older versions are deleted at start-up, on *Rescan archive* and on every song export. Only signed song manifests are touched; ReeTalk keeps its manifests.
-- **Version:** always in the file name. *Settings → Output → Version inside the song pack's lesson.json* (default off) also writes `release {contentVersionCode, displayVersion, releasedAt}` into the encrypted `lesson.json`. Keep it off until the Android build that knows `release` ships; Android ≤ 0.1.6 rejects it.
+- **Version:** always in the file name. Since 1.0.31 `release {contentVersionCode, displayVersion, releasedAt}` is always written into the encrypted `lesson.json` too. Android ≤ 0.1.6 rejects it, so new song packs need Android 0.1.7.
 - **Publish:** for songs the hosted `.rdpack` link itself is downloaded and compared (size + SHA-256).
 - **Android spec:** `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
 

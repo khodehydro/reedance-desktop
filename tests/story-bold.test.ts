@@ -152,15 +152,12 @@ const marks: LyricMark[] = [
 const storyWords = (lesson: Lesson) =>
   (lesson.story?.pages ?? []).flatMap((page) => (typeof page === "string" ? [] : page.lines.flatMap((line) => line.words ?? [])));
 
-test("lesson.json carries story-word links only when enabled, and only for song words", () => {
+test("lesson.json always carries story-word links (1.0.31), and only for song words", () => {
   const draft = base();
   draft.vocabulary.push({ ...draft.vocabulary[0], lexemeId: "en:night", lemma: "night" });
   draft.story!.pages[0].lines[0].tokens[5].lexemeId = "en:night"; // not heard in the song
 
-  const off = assembleLesson({ content: draft, marks, media, rights });
-  assert.equal(storyWords(off).some((word) => "lexemeId" in word), false, "off by default: older Android builds reject the key");
-
-  const on = assembleLesson({ content: draft, marks, media, rights, includeStoryWordLinks: true });
+  const on = assembleLesson({ content: draft, marks, media, rights });
   assert.deepEqual(
     storyWords(on).filter((word) => word.lexemeId).map((word) => [word.text, word.lexemeId]),
     [
@@ -175,14 +172,14 @@ test("lesson.json carries story-word links only when enabled, and only for song 
 });
 
 test("the published validator refuses a story link that is not a song word", () => {
-  const lesson = assembleLesson({ content: base(), marks, media, rights, includeStoryWordLinks: true });
+  const lesson = assembleLesson({ content: base(), marks, media, rights });
   const words = storyWords(lesson);
   words[0].lexemeId = "en:ghost"; // "One": unknown card
   words[5].lexemeId = "en:quiet"; // fine
   const errors = validateLessonSemantics(lesson, media.durationMs, media.audioSha256).filter((issue) => issue.severity === "error");
   assert.deepEqual(errors.map((issue) => issue.path), ["story.pages[0].lines[0].words[0].lexemeId"]);
 
-  const foreign = assembleLesson({ content: base(), marks, media, rights, includeStoryWordLinks: true });
+  const foreign = assembleLesson({ content: base(), marks, media, rights });
   foreign.lyrics[1].language = "es"; // keep and hope are no longer heard in the song language
   const notHeard = validateLessonSemantics(foreign, media.durationMs, media.audioSha256).filter(
     (issue) => issue.severity === "error" && issue.path.startsWith("story."),
@@ -219,4 +216,71 @@ test("both story-bold agent guides exist and describe the rule", () => {
   assert.match(android, /storyGloss/);
   const fragment = fs.readFileSync(path.join(root, "contracts", "lesson-story-words.fragment.json"), "utf8").trim();
   assert.ok(android.includes(JSON.stringify(JSON.parse(fragment).defs.storyGloss.properties.lexemeId)), "android guide embeds the schema change");
+});
+
+test("the Android story prompt embeds the exact story-words fragment", () => {
+  const prompt = fs.readFileSync(path.join(root, "docs", "prompts", "ANDROID_STORY_BOLD_PROMPT_FA.md"), "utf8");
+  const marker = prompt.indexOf("<!-- story-words-fragment -->");
+  assert.ok(marker >= 0, "marker present");
+  const block = /```json\r?\n([\s\S]*?)\r?\n```/.exec(prompt.slice(marker));
+  assert.ok(block, "json block after the marker");
+  const fragment = JSON.parse(fs.readFileSync(path.join(root, "contracts", "lesson-story-words.fragment.json"), "utf8"));
+  assert.deepEqual(JSON.parse(block![1]), fragment);
+});
+
+test("the round guides for both agents exist, name every part and the golden sample", () => {
+  const prompts = path.join(root, "docs", "prompts");
+  const android = fs.readFileSync(path.join(prompts, "ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md"), "utf8");
+  const content = fs.readFileSync(path.join(prompts, "CONTENT_SONG_UPDATE_PROMPT_FA.md"), "utf8");
+  const tasks = fs.readFileSync(path.join(prompts, "SONG_UPDATE_TASKS_FA.md"), "utf8");
+  for (const part of ["ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md", "ANDROID_LYRIC_BOLD_PROMPT_FA.md", "ANDROID_STORY_BOLD_PROMPT_FA.md"]) {
+    assert.ok(android.includes(part), part);
+    assert.ok(fs.existsSync(path.join(prompts, part)), part);
+  }
+  for (const part of ["CONTENT_HIGHLIGHTS_PROMPT_FA.md", "CONTENT_LYRIC_BOLD_PROMPT_FA.md", "CONTENT_STORY_BOLD_PROMPT_FA.md"]) {
+    assert.ok(content.includes(part), part);
+    assert.ok(fs.existsSync(path.join(prompts, part)), part);
+  }
+  assert.ok(android.includes("android-0.1.7-sample.lesson.json"));
+  assert.ok(tasks.includes("CONTENT_SONG_UPDATE_PROMPT_FA.md") && tasks.includes("ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md"));
+  // No guide may still tell anyone to flip a publishing switch.
+  for (const file of fs.readdirSync(prompts).filter((name) => /SONG_UPDATE|STORY_BOLD|LYRIC_BOLD|PACK_ONLY/.test(name))) {
+    assert.doesNotMatch(fs.readFileSync(path.join(prompts, file), "utf8"), /پیش‌فرض خاموش|default off/, file);
+  }
+});
+
+/* --------------------- golden sample for the Android agent --------------------- */
+
+/**
+ * `contracts/fixtures/android-0.1.7-sample.lesson.json` is what Studio 1.0.31
+ * puts in every song pack: `release`, `highlights` (bold key words in the
+ * lyrics) and story `words[].lexemeId` (bold song words in the story). The
+ * Android prompt asks for it to install as-is. Regenerate with
+ * `UPDATE_SAMPLES=1 npx tsx --test tests/story-bold.test.ts`.
+ */
+test("the Android golden sample is exactly what the exporter writes", () => {
+  const draft = base();
+  draft.songId = "quiet-step";
+  draft.highlights = {
+    vocabulary: [
+      { lexemeId: "en:keep", reasonFa: "از پرکاربردترین فعل‌ها", reasonEn: "One of the most common verbs" },
+      { lexemeId: "en:step", reasonFa: "در گفت‌وگوی روزمره زیاد می‌آید", reasonEn: "Frequent in everyday talk" },
+    ],
+    grammar: [{ grammarId: "keep-object", reasonFa: "الگوی پرکاربرد", reasonEn: "A very common pattern" }],
+  };
+  const lesson = assembleLesson({
+    content: draft,
+    marks,
+    media: { ...media, importedAt: "2026-11-25T10:00:00.000Z" },
+    rights,
+    release: { contentVersionCode: 8, displayVersion: "1.2.0", releasedAt: "2026-11-25T10:00:00Z" },
+  });
+  assert.deepEqual(validateLessonStructure(lesson), []);
+  assert.deepEqual(validateLessonSemantics(lesson, media.durationMs, media.audioSha256).filter((issue) => issue.severity === "error"), []);
+  assert.ok(lesson.release && lesson.highlights && storyWords(lesson).some((word) => word.lexemeId));
+
+  const file = path.join(fixtures, "android-0.1.7-sample.lesson.json");
+  const text = `${JSON.stringify(lesson, null, 2)}\n`;
+  if (process.env.UPDATE_SAMPLES === "1") fs.writeFileSync(file, text);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), JSON.parse(text), "run with UPDATE_SAMPLES=1 to regenerate");
 });

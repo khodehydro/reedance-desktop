@@ -205,7 +205,7 @@ export function ReviewExportTab({
                   <dd>
                     {result.releaseEmbedded
                       ? t(`بله (release، نسخهٔ ${result.versionCode})`, `yes (release, v${result.versionCode})`)
-                      : t("خیر (فقط در نام فایل؛ در تنظیمات روشن می‌شود)", "no (file name only; enable it in Settings)")}
+                      : t("خیر (بستهٔ قدیمی؛ فقط در نام فایل)", "no (older pack; file name only)")}
                   </dd>
                 </div>
               ) : null}
