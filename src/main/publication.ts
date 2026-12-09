@@ -59,6 +59,8 @@ export async function publishExport(exportId: string, manifestUrlRaw: string): P
   const row = exportRow(exportId);
   if (!row) throw new Error("export not found");
   if (row.used_test_keys === 1) throw new Error("exports produced with test-only keys cannot be published");
+  // Song packs (1.0.28) have no latest.json: the hosted link is the .rdpack itself.
+  if (!row.manifest_path) return publishPackLink(exportId, row, manifestUrlRaw);
   const manifestUrl = assertHttpsManifestUrl(manifestUrlRaw);
 
   const manifest = await fetchSameOrigin(manifestUrl, MAX_MANIFEST_DOWNLOAD);
@@ -116,6 +118,51 @@ export async function publishExport(exportId: string, manifestUrlRaw: string): P
     verifiedAt: timestamp,
     publishedAt: timestamp,
   };
+}
+
+function assertHttpsPackUrl(raw: string): URL {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error("pack link is not a valid URL");
+  }
+  if (url.protocol !== "https:") throw new Error("pack link must use HTTPS");
+  if (url.username || url.password) throw new Error("pack link must not contain credentials");
+  if (url.hash) throw new Error("pack link must not contain a fragment");
+  return url;
+}
+
+/**
+ * Song publication check: download the hosted `.rdpack` (the link given to the
+ * panel) and compare it byte-for-byte (sha256 + size) with the archived version.
+ */
+async function publishPackLink(
+  exportId: string,
+  row: { song_id: string; pack_sha256: string; pack_size: number },
+  packUrlRaw: string,
+): Promise<PublicationOutcome> {
+  const packUrl = assertHttpsPackUrl(packUrlRaw);
+  const pack = await fetchSameOrigin(packUrl, MAX_PACK_DOWNLOAD);
+  const remotePackSha = sha256Hex(pack.bytes);
+  if (pack.bytes.length !== row.pack_size) throw new Error("the hosted pack has a different size than this version");
+  if (remotePackSha !== row.pack_sha256) throw new Error("the hosted pack is not this version (sha256 differs)");
+  const timestamp = nowIso();
+  const alreadyPublished = scalar<number>("SELECT COUNT(*) FROM publications WHERE export_id = ?", [exportId]) ?? 0;
+  run(
+    `INSERT INTO publications(export_id, manifest_url, remote_pack_sha256, remote_manifest_sha256, verified_at, published_at)
+     VALUES (?, ?, ?, '', ?, ?)
+     ON CONFLICT(export_id) DO UPDATE SET manifest_url = excluded.manifest_url, remote_pack_sha256 = excluded.remote_pack_sha256,
+       remote_manifest_sha256 = excluded.remote_manifest_sha256, verified_at = excluded.verified_at, published_at = excluded.published_at`,
+    [exportId, packUrl.toString(), remotePackSha, timestamp, timestamp],
+  );
+  audit(exportId, alreadyPublished ? "publication-reverified" : "published", "operator", {
+    packUrl: packUrl.toString(),
+    remotePackSha256: remotePackSha,
+    packOnly: true,
+  });
+  flushNow();
+  return { exportId, manifestUrl: packUrl.toString(), remotePackSha256: remotePackSha, remoteManifestSha256: "", verifiedAt: timestamp, publishedAt: timestamp };
 }
 
 export function publicationFor(exportId: string) {

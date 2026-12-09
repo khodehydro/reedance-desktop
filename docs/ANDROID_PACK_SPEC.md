@@ -92,9 +92,24 @@ audio by `sha256` and duration:
 
 If `storyAudio` is present, verify its `sha256` against the extracted `story.*` bytes.
 
-## 5. `latest.json` manifest (signed, sits next to the `.rdpack`)
+- `release` (optional, Studio 1.0.28, `contracts/lesson-release.fragment.json`):
+  `{ contentVersionCode: 1..2147483647, displayVersion: "x.y.z", releasedAt: "…Z" }`, no other
+  keys. Written only when the Studio setting *Version inside lesson.json* is on. When present,
+  `contentVersionCode` equals the `v<code>` of the file name and is the anti-rollback number
+  for a pack installed without a manifest.
 
-The Studio writes a sibling `latest.json` per release. The Android app **must** verify the
+## 5. `latest.json` manifest (signed, sits next to the `.rdpack`) — ReeTalk only since 1.0.28
+
+**Songs (Studio 1.0.28+) have no manifest:** the release is the `.rdpack` alone (plus a readable
+`cover.*` next to it for the catalog image link). The app installs it from the catalog
+`packageUrl`: download with a size cap, check the file name pattern of §6, `sha256(file)` equals
+the name, decrypt (GCM authenticates the bytes), validate `lesson.json`, check `songId` /
+`targetLanguage` against the catalog item, and require the version (`release.contentVersionCode`,
+else the file-name code) to be greater than the installed one. Older song releases that still
+have a `latest.json` keep working through the path below. Full Android brief:
+`docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
+
+For ReeTalk the Studio writes a sibling `latest.json` per release. The Android app **must** verify the
 Ed25519 signature before trusting anything in it.
 
 Envelope shape (exactly three keys):
@@ -125,8 +140,8 @@ Payload fields the app may consume: `manifestVersion: 1`, `songId`, `targetLangu
 ## 6. File naming
 
 Packs are named `v<versionCode padded to 6 digits>-<sha256 hex of the whole pack bytes>.rdpack`,
-e.g. `v000001-93b278b8….rdpack`. Multiple versions of one song may exist side by side;
-`latest.json` points at the newest.
+e.g. `v000001-93b278b8….rdpack`. Multiple versions of one song may exist side by side; the
+highest `v<code>` is the newest (ReeTalk: `latest.json` points at the newest).
 
 ## 7. Acceptance checklist (test your implementation against this)
 

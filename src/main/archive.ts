@@ -6,6 +6,7 @@ import { exportRow } from "./projects";
 import { sha256Hex } from "./util";
 import { writeFileAtomic } from "./paths";
 import { exportSummaries } from "./projects";
+import { purgeSongManifests } from "./songPacks";
 
 interface ExportFileRow {
   export_id: string;
@@ -46,6 +47,7 @@ function walkPacks(root: string): string[] {
  * listed so the operator can decide what to do with them.
  */
 export function rescanArchive(archiveRoot: string): RescanReport {
+  purgeSongManifests(archiveRoot);
   const rows = all<ExportFileRow>(
     "SELECT export_id, song_id, version_code, pack_path, pack_sha256, pack_size, manifest_path, manifest_sha256, file_state FROM exports",
   );
@@ -54,7 +56,8 @@ export function rescanArchive(archiveRoot: string): RescanReport {
     let present = false;
     try {
       const stat = fs.statSync(row.pack_path);
-      if (!fs.existsSync(row.manifest_path)) {
+      // Song packs have no manifest since 1.0.28 (empty path); ReeTalk still does.
+      if (row.manifest_path && !fs.existsSync(row.manifest_path)) {
         report.warnings.push(`manifest copy is missing for v${row.version_code} ${row.song_id}`);
       }
       if (stat.size !== row.pack_size) {
@@ -109,6 +112,20 @@ export function stageExport(exportId: string, folder: string): StagedBundle {
   } else {
     writeFileAtomic(targetPack, packBytes, 0o444);
   }
+  // A readable cover sitting next to the archived pack travels with it.
+  let coverPath: string | undefined;
+  for (const extension of ["jpg", "png", "webp"]) {
+    const source = path.join(path.dirname(row.pack_path), `cover.${extension}`);
+    if (!fs.existsSync(source)) continue;
+    coverPath = path.join(folder, `cover.${extension}`);
+    writeFileAtomic(coverPath, fs.readFileSync(source), 0o644);
+    break;
+  }
+  if (!row.manifest_path) {
+    // Song pack (1.0.28): the .rdpack is the whole release, no latest.json.
+    audit(exportId, "staged", "operator", { folder, pack: targetPack, packOnly: true });
+    return { folder, packPath: targetPack, manifestPath: "", ...(coverPath ? { coverPath } : {}), packSha256: row.pack_sha256 };
+  }
   const manifestBytes = fs.readFileSync(row.manifest_path);
   if (sha256Hex(manifestBytes) !== row.manifest_sha256) {
     throw new Error("the stored manifest copy no longer matches its recorded hash");
@@ -120,6 +137,7 @@ export function stageExport(exportId: string, folder: string): StagedBundle {
     folder,
     packPath: targetPack,
     manifestPath: targetManifest,
+    ...(coverPath ? { coverPath } : {}),
     packSha256: row.pack_sha256,
   };
 }

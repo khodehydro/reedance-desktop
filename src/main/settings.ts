@@ -10,6 +10,7 @@ const DEFAULT_SETTINGS: Settings = {
   reducedMotion: false,
   allowTestKeys: false,
   publishHighlights: false,
+  embedReleaseInLesson: false,
   defaultManifestBaseUrl: "",
   complianceAckAt: undefined,
   lastProjectId: undefined,
@@ -31,6 +32,7 @@ export function updateSettings(patch: Partial<Settings>): Settings {
   }
   if (next.lang !== "fa" && next.lang !== "en") next.lang = "fa";
   next.publishHighlights = next.publishHighlights === true;
+  next.embedReleaseInLesson = next.embedReleaseInLesson === true;
   if (next.theme !== "dark" && next.theme !== "light" && next.theme !== "system") next.theme = "dark";
   setSetting("studio.settings", JSON.stringify(next));
   return next;

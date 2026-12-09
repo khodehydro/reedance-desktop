@@ -4,7 +4,8 @@ Electron desktop application for the Reedance content pipeline. It takes a
 **content-only** `*.rddraft.json`, lets the operator choose the audio locally,
 syncs every lyric line on a waveform timeline, enforces a human review and the
 rights checklist, and finally writes an encrypted, versioned `.rdpack` bundle
-together with a signed `latest.json` — exactly as described by
+(songs since 1.0.28: the pack alone plus a readable cover next to it; ReeTalk:
+plus a signed `latest.json`) — based on
 [`WINDOWS_AGENT.md`](https://github.com/khodehydro/reedance/blob/arena/e6a6294d-reedance/docs/architecture/WINDOWS_AGENT.md)
 and [`PACKAGE_V1.md`](https://github.com/khodehydro/reedance/blob/arena/e6a6294d-reedance/docs/architecture/PACKAGE_V1.md).
 
@@ -164,6 +165,23 @@ checks. Contract: `docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
 its own selection-principles doc) and
 `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
 
+**Song packs without a manifest (1.0.28)** — a song release is now just
+`<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable
+`cover.jpg|png|webp` next to it (for the image link in the admin panel). No
+`latest.json` and no `manifests/` are written for songs any more, and the ones
+older versions left in the archive are deleted at start-up, on archive rescan
+and on every song export (`src/main/songPacks.ts`; only signed song payloads
+are touched — ReeTalk keeps its manifests and its whole architecture). The
+version code is always in the file name; with **Settings → Output → Version
+inside lesson.json** (default off) the encrypted `lesson.json` also carries
+`release: {contentVersionCode, displayVersion, releasedAt}`
+(`contracts/lesson-release.fragment.json`, merged in memory like highlights)
+so the app can enforce anti-rollback from the content itself. Keep it off until
+the Android build that knows `release` ships: Android ≤ 0.1.6 rejects unknown
+lesson keys. *Publish* for a song checks the hosted `.rdpack` link (HTTPS,
+same origin, byte-for-byte sha256 and size). Android-side spec:
+`docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
+
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses
 the repository `logo.png` as window icon, sidebar mark, splash logo and
@@ -204,12 +222,14 @@ playable is produced here:
    untouched and are kept as silence gaps.
 4. **Export** — one button, no password anywhere. The plain ZIP (`lesson.json`
    + audio + optional cover) is sealed with AES-256-GCM under the fixed
-   distribution key `enc-main` into `v000001-<sha256>.rdpack`, and a signed
-   `latest.json` is written beside it. The Android app already carries the same
+   distribution key `enc-main` into `v000001-<sha256>.rdpack`. Songs (1.0.28)
+   get only a readable `cover.*` beside it; ReeTalk also gets a signed
+   `latest.json`. The Android app already carries the same
    key, so it opens the file itself — the operator never creates, reads or types
    a secret. See [`docs/CRYPTO.md`](docs/CRYPTO.md).
-5. **Publish** — optional HTTPS verification of a hosted `latest.json`/pack pair
-   with size caps, redirect restrictions and signature comparison.
+5. **Publish** — optional HTTPS verification with size caps and redirect
+   restrictions: songs check the hosted `.rdpack` link byte for byte; ReeTalk
+   checks a hosted `latest.json`/pack pair including the signature.
 
 Only the three things that would make the package wrong block an export: no
 audio, unmeasured duration, and lyric lines without a (strictly increasing,

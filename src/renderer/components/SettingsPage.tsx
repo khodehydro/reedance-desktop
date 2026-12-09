@@ -76,6 +76,21 @@ export function SettingsPage({
     }
   };
 
+  const setEmbedRelease = async (embedReleaseInLesson: boolean): Promise<void> => {
+    try {
+      const next = await api.settings.set({ embedReleaseInLesson });
+      onSettings(next);
+      toast.push(
+        embedReleaseInLesson
+          ? t("نسخه از این به بعد داخل lesson.json بستهٔ آهنگ نوشته می‌شود.", "The version is now written inside the song pack's lesson.json.")
+          : t("نسخه فقط در نام فایل بسته می‌ماند.", "The version stays in the pack file name only."),
+        "ok",
+      );
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    }
+  };
+
   const setTheme = async (theme: ThemeMode): Promise<void> => {
     if (!settings) return;
     const next = await api.settings.set({ theme });
@@ -167,6 +182,23 @@ export function SettingsPage({
               {t(
                 "فهرست مرتب مهم‌ترین واژه‌ها، گرامرها، اصطلاح‌ها و جمله‌های هر آهنگ را در lesson.json می‌نویسد. فقط وقتی روشن کنید که نسخهٔ اندرویدی که «مهم‌ها» را می‌شناسد (0.1.6 به بعد) منتشر شده باشد؛ نسخه‌های قبلی بستهٔ دارای این بخش را نصب نمی‌کنند. خاموش باشد، انتخاب‌ها فقط در پروژه و پیش‌نویس می‌مانند.",
                 "Writes each song's ordered list of key words, grammar, idioms and sentences into lesson.json. Turn it on only once the Android build that knows highlights (0.1.6+) is out; older builds refuse a pack that carries it. While off, the selection stays in the project and the draft only.",
+              )}
+            </span>
+          </span>
+        </label>
+        <label className="row gap-sm settings-check">
+          <input
+            type="checkbox"
+            checked={!!settings?.embedReleaseInLesson}
+            disabled={!settings}
+            onChange={(event) => void setEmbedRelease(event.target.checked)}
+          />
+          <span>
+            <strong>{t("نسخه داخل lesson.json بستهٔ آهنگ", "Version inside the song pack's lesson.json")}</strong>
+            <span className="tiny muted settings-check-hint">
+              {t(
+                "بسته‌های آهنگ دیگر latest.json ندارند؛ نسخه همیشه در نام فایل (v000007-…) است. با روشن‌کردن این گزینه، بخش release (شمارهٔ نسخه، نسخهٔ نمایشی و زمان انتشار) داخل lesson.json رمزشده هم نوشته می‌شود. فقط وقتی روشن کنید که نسخهٔ اندرویدی که release را می‌شناسد منتشر شده باشد؛ نسخه‌های تا 0.1.6 بستهٔ دارای این بخش را نصب نمی‌کنند. ریتاک تغییری نمی‌کند.",
+                "Song packs no longer have a latest.json; the version is always in the file name (v000007-…). Turning this on also writes a release block (version code, display version, release time) inside the encrypted lesson.json. Turn it on only once the Android build that knows release is out; builds up to 0.1.6 refuse a pack that carries it. ReeTalk is unchanged.",
               )}
             </span>
           </span>

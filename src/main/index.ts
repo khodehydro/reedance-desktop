@@ -2,6 +2,8 @@ import path from "node:path";
 import { BrowserWindow, Menu, app, dialog, nativeImage, session, shell } from "electron";
 import { CH } from "../shared/ipc";
 import { closeDatabase, flushNow, openDatabase } from "./db";
+import { purgeSongManifests } from "./songPacks";
+import { getSettings } from "./settings";
 import { registerIpc } from "./ipc";
 import { autoSyncCancel } from "./autoSync";
 import { ensureStudioKeys } from "./keys";
@@ -71,7 +73,7 @@ function buildMenu(): void {
               title: "Reedance Studio",
               message: `Reedance Studio ${app.getVersion()}`,
               detail:
-                "Content studio for the Reedance learning platform.\nImport an AI-authored .rddraft.json, select the song audio from this computer, sync every lyric line on the waveform timeline, review, and export an encrypted .rdpack plus a signed latest.json.\n\nDeveloped with ❤️ by HYDRO team",
+                "Content studio for the Reedance learning platform.\nImport an AI-authored .rddraft.json, select the song audio from this computer, sync every lyric line on the waveform timeline, review, and export an encrypted .rdpack (songs: the pack alone plus a cover next to it; ReeTalk: plus a signed latest.json).\n\nDeveloped with ❤️ by HYDRO team",
               buttons: ["OK"],
             });
           },
@@ -179,6 +181,12 @@ app.whenReady().then(async () => {
       ensureStudioKeys();
     } catch (error) {
       console.error("could not provision the studio keys", error);
+    }
+    // Songs ship as a bare .rdpack since 1.0.28: drop the old song latest.json/manifests/ (ReeTalk untouched).
+    try {
+      purgeSongManifests(getSettings().archiveDir);
+    } catch (error) {
+      console.error("could not remove old song manifests", error);
     }
     session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
     session.defaultSession.setPermissionCheckHandler(() => false);

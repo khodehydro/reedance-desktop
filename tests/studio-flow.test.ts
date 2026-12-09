@@ -5,12 +5,11 @@ import path from "node:path";
 import test, { after, before } from "node:test";
 import type { DraftContent, ExportOutcome, MediaInfo, RightsChecklist } from "../src/shared/types";
 import { decryptPack, sha256Hex } from "../src/main/crypto/pack";
-import { verifyManifest } from "../src/main/crypto/sign";
 import { readZipStrict } from "../src/main/crypto/zip";
 import { closeDatabase, openDatabase } from "../src/main/db";
 import { runExport, runQuickExport, verifyExport } from "../src/main/exporter";
 import { importDraftFile, replaceDraftFile } from "../src/main/import";
-import { PACK_KEY_ID, SIGNING_KEY_ID, getAesKey, getSigningPublicKey, listKeys } from "../src/main/keys";
+import { PACK_KEY_ID, SIGNING_KEY_ID, getAesKey, listKeys } from "../src/main/keys";
 import { importAudio, withMeasuredDuration } from "../src/main/media";
 import {
   approveProject,
@@ -165,7 +164,12 @@ test("full pipeline: approve, export, verify, statistics", () => {
   assert.equal(outcome.versionCode, 1);
   assert.match(path.basename(outcome.packPath), /^v000001-[a-f0-9]{64}\.rdpack$/);
   assert.ok(fs.existsSync(outcome.packPath));
-  assert.ok(fs.existsSync(outcome.manifestPath));
+  // Songs ship as the bare .rdpack (1.0.28): no latest.json, no manifests/.
+  assert.equal(outcome.manifestPath, "");
+  assert.equal(outcome.manifestSha256, "");
+  assert.ok(!fs.existsSync(path.join(path.dirname(outcome.packPath), "latest.json")));
+  assert.ok(!fs.existsSync(path.join(path.dirname(outcome.packPath), "manifests")));
+  assert.equal(outcome.releaseEmbedded, false, "release stays out of lesson.json until the setting is on");
   assert.equal(outcome.usedTestKeys, false);
   if (process.platform !== "win32") assert.equal(fs.statSync(outcome.packPath).mode & 0o777, 0o444);
 
@@ -184,14 +188,7 @@ test("full pipeline: approve, export, verify, statistics", () => {
   assert.deepEqual(JSON.parse(unpacked.files["lesson.json"].toString("utf8")), lesson);
   assert.equal(sha256Hex(unpacked.files["audio.wav"]), audio.audioSha256);
 
-  const envelope = JSON.parse(fs.readFileSync(outcome.manifestPath, "utf8"));
-  const signature = getSigningPublicKey(sigKeyId);
-  assert.ok(signature);
-  const verdict = verifyManifest(envelope, signature as Buffer);
-  assert.equal(verdict.ok, true, verdict.reason);
-  assert.equal(verdict.payload?.package.sha256, outcome.packSha256);
-  assert.equal(verdict.payload?.package.fileName, path.basename(outcome.packPath));
-  assert.equal(verdict.payload?.package.encryptionKeyId, encKeyId);
+  assert.equal(JSON.parse(unpacked.files["lesson.json"].toString("utf8")).release, undefined);
 
   const verification = verifyExport(outcome.exportId);
   assert.equal(verification.verified, true, verification.detail.join("; "));
@@ -235,8 +232,9 @@ test("a second export reserves the next version code and keeps the first pack", 
   assert.equal(second.versionCode, 2);
   assert.notEqual(second.packPath, outcome.packPath);
   assert.ok(fs.existsSync(outcome.packPath), "older versions stay on disk");
-  const manifests = fs.readdirSync(path.dirname(second.manifestPath));
-  assert.ok(manifests.length >= 2);
+  const files = fs.readdirSync(path.dirname(second.packPath)).filter((name) => name.endsWith(".rdpack"));
+  assert.equal(files.length, 2);
+  assert.ok(!fs.readdirSync(path.dirname(second.packPath)).some((name) => name === "latest.json" || name === "manifests"));
 });
 
 test("editing content keeps export possible but revokes the recorded approval and the review flags", () => {

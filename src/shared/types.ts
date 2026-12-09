@@ -642,6 +642,14 @@ export interface Lesson {
   questions: Question[];
   idAliases?: IdAlias[];
   highlights?: LessonHighlights;
+  /** Pack version inside the pack (1.0.28, contracts/lesson-release.fragment.json). */
+  release?: LessonRelease;
+}
+
+export interface LessonRelease {
+  contentVersionCode: number;
+  displayVersion: string;
+  releasedAt: string;
 }
 
 export interface ManifestPayload {
@@ -896,9 +904,14 @@ export interface ExportOutcome {
   packPath: string;
   packSha256: string;
   packSize: number;
+  /** Song packs (1.0.28): empty — the .rdpack is the only file. ReeTalk: the signed latest.json copy. */
   manifestPath: string;
   manifestSha256: string;
   manifestUrlHint: string;
+  /** Readable cover written next to the pack (for the panel's image link), when there is one. */
+  coverPath?: string;
+  /** Song packs: whether lesson.json carries `release` (Settings). */
+  releaseEmbedded?: boolean;
   usedTestKeys: boolean;
   verification: {
     packLength: number;
@@ -965,7 +978,10 @@ export interface AppInfo {
 export interface StagedBundle {
   folder: string;
   packPath: string;
+  /** Empty for song packs (no latest.json since 1.0.28). */
   manifestPath: string;
+  /** Readable cover copied next to the pack, when the export has one. */
+  coverPath?: string;
   packSha256: string;
 }
 
@@ -988,6 +1004,12 @@ export interface Settings {
   allowTestKeys: boolean;
   /** Write `highlights` into lesson.json (needs an Android build that knows the field). */
   publishHighlights: boolean;
+  /**
+   * Write `release` (version) into a song's lesson.json (1.0.28). Song packs
+   * have no latest.json any more; this needs an Android build with pack-only
+   * install. Off by default.
+   */
+  embedReleaseInLesson: boolean;
   lastProjectId?: string;
   defaultManifestBaseUrl: string;
   complianceAckAt?: string;

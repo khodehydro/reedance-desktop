@@ -486,7 +486,7 @@ export function importCover(
 
 /**
  * Readable copy of the cover in the package folder (`cover.jpg|png|webp`,
- * 1.0.23), next to the `.rdpack` versions and `latest.json`. The pack itself
+ * 1.0.23), next to the `.rdpack` versions (and ReeTalk's `latest.json`). The pack itself
  * is encrypted, so this is the file the operator can open, upload or reuse.
  * Overwritten whenever the cover changes; other extensions are removed so the
  * folder never shows two different covers.

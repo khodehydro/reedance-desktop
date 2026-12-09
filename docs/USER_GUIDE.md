@@ -86,6 +86,22 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## بستهٔ آهنگ بدون latest.json (از نسخهٔ 1.0.28)
+
+خروجی هر آهنگ حالا فقط **خود فایل `.rdpack`** است، به‌اضافهٔ یک `cover` خوانا کنارش برای لینک تصویر در پنل:
+
+```
+<آرشیو>/<زبان>/<songId>/
+    v000007-<sha256>.rdpack
+    cover.jpg
+```
+
+- **دیگر `latest.json` و پوشهٔ `manifests` برای آهنگ ساخته نمی‌شود.** در پنل فقط لینک فایل `.rdpack` و لینک `cover.jpg` را وارد کنید.
+- **پاک‌سازی آرشیو قدیمی:** `latest.json` و `manifests/` آهنگ‌هایی که نسخه‌های قبلی ساخته بودند، هنگام بازشدن برنامه، با «بازبینی آرشیو» و با هر خروجی آهنگ خودکار حذف می‌شوند. فقط فایل‌های امضاشدهٔ آهنگ حذف می‌شوند؛ **ری‌تاک دست نمی‌خورد** و مثل قبل `latest.json` و `manifests` دارد.
+- **نسخه:** شمارهٔ نسخه همیشه در نام فایل است (`v000007`). اگر **تنظیمات ← خروجی ← «نسخه داخل lesson.json بستهٔ آهنگ»** را روشن کنید، بخش `release` (شمارهٔ نسخه، نسخهٔ نمایشی و زمان انتشار) داخل `lesson.json` رمزشده هم نوشته می‌شود تا اپ جلوی نصب نسخهٔ قدیمی‌تر را از روی خود محتوا بگیرد. این گزینه پیش‌فرض خاموش است؛ تا وقتی نسخهٔ اندرویدی که `release` را می‌شناسد منتشر نشده روشنش نکنید، چون اندروید تا 0.1.6 بستهٔ دارای این بخش را نصب نمی‌کند.
+- **انتشار آهنگ:** به‌جای نشانی `latest.json`، لینک HTTPS خود فایل `.rdpack` بررسی می‌شود (دانلود، مقایسهٔ حجم و SHA-256 با نسخهٔ آرشیو).
+- مشخصات تغییر اندروید: `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
+
 ## سینک‌ها با تغییر JSON خراب نمی‌شوند (از نسخهٔ 1.0.27)
 
 سینک به **متن** سطر وصل است، نه به بخش آموزشی. این قاعده برای سینک آهنگ، داستان و ری‌تاک یکی است:
@@ -133,7 +149,7 @@
 | ۱. ورود پیش‌نویس | «ورود پیش‌نویس» → فایل `*.rddraft.json` | ساختار و قواعد محتوایی بدون خطا؛ هیچ timing/مدیایی در فایل نباشد |
 | ۲. انتخاب صوت | تب «صوت» → انتخاب فایل از سیستم | کپی محلی، هش SHA-256، کدک و مدت اندازه‌گیری شود |
 | ۳. سینک لیریک | تب «تایم‌لاین» → دکمهٔ **توزیع یکنواخت** یا ثبت دستی با `M` | هر سطر زمان شروع دارد، زمان‌ها صعودی و داخل مدت صوت‌اند |
-| ۴. خروجی | تب «خروجی» → دکمهٔ **دریافت فایل خروجی** | ساخت `.rdpack` (کلید `enc-main`) + `latest.json` امضاشده؛ بدون هیچ رمزی؛ همه‌ی داخلی بسته با حداکثر سطح DEFLATE فشرده می‌شود |
+| ۴. خروجی | تب «خروجی» → دکمهٔ **دریافت فایل خروجی** | ساخت `.rdpack` (کلید `enc-main`)؛ آهنگ: فقط بسته + `cover` کنارش، ری‌تاک: + `latest.json` امضاشده؛ بدون هیچ رمزی؛ همه‌ی داخلی بسته با حداکثر سطح DEFLATE فشرده می‌شود |
 
 سینک لیریک (از نسخهٔ 1.0.9): محور تایم‌لاین **از چپ به راست** است و waveform دقیقاً با زمان واقعی فایل هم‌تراز است — طول صوت را خودِ دیکدر صوتی اندازه می‌گیرد و اگر با سربرگ فایل (مثلاً MP3های VBR یا دارای کاور بزرگ) بیش از ۲۵۰ میلی‌ثانیه اختلاف داشت، مقدار دیکدر جایگزین می‌شود. فقط یک خط نارنجی (**نوک پخش**) وجود دارد: با گوش دادن پخش کنید و در لحظهٔ درست **ثبت شروع سطر (M)** را بزنید؛ سطر بعدی خودکار انتخاب می‌شود. **ثبت پایان سطر (E)** پایانِ سطرِ در حال پخش را ثبت می‌کند. این دو دکمهٔ بزرگ در «میز ثبت» زیر waveform کنار متن و ترجمهٔ سطر انتخابی قرار دارند. در جدول سطرها هر سطر دو ستون **شروع** و **پایان** دارد: ⏱ همان زمان را از نوک پخش ثبت می‌کند، می‌توانید زمان را تایپ کنید (Enter) و ▶ صدا را به آن نقطه می‌برد. پایانی که ثبت نکرده‌اید کم‌رنگ و ایتالیک نمایش داده می‌شود: این همان مقداری است که در خروجی پر می‌شود (شروع سطر بعدی، و برای آخرین سطر = پایان صوت). مشکلات (بدون شروع، ترتیب اشتباه، بیرون از صوت، هم‌پوشانی در ReeTalk) کنار همان سطر و روی waveform قرمز نشان داده می‌شوند و قبل از ذخیره جلویشان گرفته می‌شود. سرعت پخش 0.5× تا 1× برای سینک دقیق، بزرگ‌نمایی با دکمه‌ها یا `Ctrl` + چرخ ماوس (حول نشانگر ماوس)، و حلقهٔ A/B برای تکرار یک بازه در دسترس است.
 
@@ -266,7 +282,7 @@
 
 ## انتشار
 
-تب «کتابخانه» هر نسخه، حجم، هش، وضعیت (`ساخته‌شده`/`تأییدشده`/`منتشرشده`/`ناموفق`) و فایل‌های گم‌شده را نشان می‌دهد. «بازبینی آرشیو» فایل‌ها را دوباره اسکن می‌کند. انتشار، `latest.json` میزبانی‌شده روی HTTPS را با امضای محلی مقایسه می‌کند.
+تب «کتابخانه» هر نسخه، حجم، هش، وضعیت (`ساخته‌شده`/`تأییدشده`/`منتشرشده`/`ناموفق`) و فایل‌های گم‌شده را نشان می‌دهد. «بازبینی آرشیو» فایل‌ها را دوباره اسکن می‌کند. انتشار برای آهنگ، فایل `.rdpack` میزبانی‌شده روی HTTPS را بایت‌به‌بایت (حجم و SHA-256) با نسخهٔ آرشیو مقایسه می‌کند؛ برای ری‌تاک، `latest.json` میزبانی‌شده را با امضای محلی مقایسه می‌کند.
 
 ## آمار
 
@@ -372,6 +388,13 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - **Publishing:** highlights reach `lesson.json` only when *Settings → Output → Publish highlights* is on. It is off by default. Leave it off until Android 0.1.6 ships, because 0.1.5 rejects lessons that contain the key.
 - **Content agent:** `docs/prompts/CONTENT_HIGHLIGHTS_PROMPT_FA.md` has it first commit its own selection-principles doc, then add highlights.
 - **Docs:** the contract is `docs/interop/SONG_HIGHLIGHTS_FA.md`, and the Android spec is `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
+
+**Song packs without latest.json (1.0.28).**
+- **Output:** a song release is just `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable `cover.*` next to it for the panel's image link. No `latest.json`, no `manifests/`.
+- **Cleanup:** song `latest.json` / `manifests/` left by older versions are deleted at start-up, on *Rescan archive* and on every song export. Only signed song manifests are touched; ReeTalk keeps its manifests.
+- **Version:** always in the file name. *Settings → Output → Version inside the song pack's lesson.json* (default off) also writes `release {contentVersionCode, displayVersion, releasedAt}` into the encrypted `lesson.json`. Keep it off until the Android build that knows `release` ships; Android ≤ 0.1.6 rejects it.
+- **Publish:** for songs the hosted `.rdpack` link itself is downloaded and compared (size + SHA-256).
+- **Android spec:** `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
 
 **Syncs survive JSON changes (1.0.27).**
 - **Timings follow the text.** Translations, tokens, vocabulary, grammar and the rest of the learning layer never touch song, story or ReeTalk timings or reviews.

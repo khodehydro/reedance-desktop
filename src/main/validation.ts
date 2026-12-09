@@ -118,9 +118,21 @@ export function extendDraftOnlyFields(lessonSchema: Record<string, unknown>): Re
  * publishing it (Settings), because older Android builds reject unknown keys.
  */
 export function extendHighlights(lessonSchema: Record<string, unknown>): Record<string, unknown> {
+  return mergeFragment(lessonSchema, "highlights", "lesson-highlights.fragment.json");
+}
+
+/**
+ * `release` (1.0.28): the pack version inside lesson.json, so a song pack needs
+ * no latest.json. Same merge rules as `highlights`.
+ */
+export function extendRelease(lessonSchema: Record<string, unknown>): Record<string, unknown> {
+  return mergeFragment(lessonSchema, "release", "lesson-release.fragment.json");
+}
+
+function mergeFragment(lessonSchema: Record<string, unknown>, key: string, fileName: string): Record<string, unknown> {
   const properties = lessonSchema.properties as Record<string, unknown> | undefined;
-  if (!properties || properties.highlights) return lessonSchema;
-  const file = path.join(contractsDir(), "lesson-highlights.fragment.json");
+  if (!properties || properties[key]) return lessonSchema;
+  const file = path.join(contractsDir(), fileName);
   if (!fs.existsSync(file)) return lessonSchema;
   const fragment = JSON.parse(fs.readFileSync(file, "utf8")) as {
     properties: Record<string, unknown>;
@@ -148,7 +160,7 @@ function ensureAjv(): void {
   if (ajv) return;
   // Published lesson: the pinned v1 contract plus the optional `highlights`.
   const lessonInstance = newAjv();
-  const lessonSchema = extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json")));
+  const lessonSchema = extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json"))));
   lessonInstance.addSchema(lessonSchema, "urn:reedance:lesson:v1");
   lessonValidator = lessonInstance.getSchema("urn:reedance:lesson:v1") ?? lessonInstance.compile(lessonSchema);
   // Draft: same definitions, but an emptied grammar link list is tolerated.

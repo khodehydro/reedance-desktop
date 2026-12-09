@@ -33,6 +33,7 @@ export function ReviewExportTab({
   const [manifestBaseUrl, setManifestBaseUrl] = useState("");
   const [filling, setFilling] = useState(false);
 
+  const isTalk = isReeTalkContent(detail.content);
   const lineCount = isReeTalkContent(detail.content) ? detail.content.turns.length : detail.content.lyrics.length;
   const timedCount = detail.marks.filter((mark) => mark.startMs !== null).length;
   const audioReady = !!detail.media && detail.media.durationMs > 0;
@@ -43,7 +44,7 @@ export function ReviewExportTab({
     try {
       const outcome = await api.exports.quick(detail.summary.projectId, {
         displayVersion: advanced ? displayVersion.trim() || undefined : undefined,
-        manifestBaseUrl: advanced ? manifestBaseUrl.trim() : undefined,
+        manifestBaseUrl: advanced && isTalk ? manifestBaseUrl.trim() : undefined,
       });
       setResult(outcome);
       await onChanged();
@@ -94,10 +95,17 @@ export function ReviewExportTab({
     <div className="tab-body">
       <Section
         title={t("ساخت فایل خروجی", "Build the output file")}
-        description={t(
-          "یک کلیک: بستهٔ .rdpack به‌همراه latest.json امضاشده در پوشهٔ آرشیو ساخته می‌شود. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
-          "One click: the .rdpack plus a signed latest.json are written to the archive folder. The app manages the keys and the version.",
-        )}
+        description={
+          isTalk
+            ? t(
+                "یک کلیک: بستهٔ .rdpack به‌همراه latest.json امضاشده در پوشهٔ آرشیو ساخته می‌شود. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
+                "One click: the .rdpack plus a signed latest.json are written to the archive folder. The app manages the keys and the version.",
+              )
+            : t(
+                "یک کلیک: فقط بستهٔ .rdpack (و یک cover برای لینک تصویر در پنل، کنار آن) در پوشهٔ آرشیو ساخته می‌شود؛ latest.json و manifests دیگر ساخته نمی‌شوند. نسخه در نام فایل است. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
+                "One click: only the .rdpack (plus a cover next to it for the panel's image link) is written to the archive folder; no latest.json or manifests/ any more. The version is in the file name. The app manages the keys and the version.",
+              )
+        }
       >
         <div className="export-hero">
           <div className="export-hero-text">
@@ -174,12 +182,33 @@ export function ReviewExportTab({
                   <CopyButton value={result.packSha256} label={t("کپی", "copy")} />
                 </dd>
               </div>
-              <div>
-                <dt>latest.json</dt>
-                <dd>
-                  <Mono>{shortHash(result.manifestSha256, 16)}</Mono>
-                </dd>
-              </div>
+              {result.manifestSha256 ? (
+                <div>
+                  <dt>latest.json</dt>
+                  <dd>
+                    <Mono>{shortHash(result.manifestSha256, 16)}</Mono>
+                  </dd>
+                </div>
+              ) : null}
+              {result.coverPath ? (
+                <div>
+                  <dt>cover</dt>
+                  <dd className="path-cell">
+                    <Mono>{result.coverPath.split(/[\\/]/).pop()}</Mono>
+                    <CopyButton value={result.coverPath} label={t("کپی مسیر", "Copy path")} />
+                  </dd>
+                </div>
+              ) : null}
+              {!isTalk ? (
+                <div>
+                  <dt>{t("نسخه در lesson.json", "version in lesson.json")}</dt>
+                  <dd>
+                    {result.releaseEmbedded
+                      ? t(`بله (release، نسخهٔ ${result.versionCode})`, `yes (release, v${result.versionCode})`)
+                      : t("خیر (فقط در نام فایل؛ در تنظیمات روشن می‌شود)", "no (file name only; enable it in Settings)")}
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt>{t("مسیر", "path")}</dt>
                 <dd className="path-cell">
@@ -216,13 +245,15 @@ export function ReviewExportTab({
             <Field label="displayVersion" hint={t("پیش‌فرض 1.0.0", "defaults to 1.0.0")}>
               <TextInput value={displayVersion} onChange={setDisplayVersion} mono />
             </Field>
-            <Field
-              label={t("نشانی پایهٔ میزبانی", "hosting base URL")}
-              hint={t("خالی بگذارید اگر جایی منتشر نمی‌کنید", "leave empty when nothing is hosted")}
-              wide
-            >
-              <TextInput value={manifestBaseUrl} onChange={setManifestBaseUrl} mono dir="ltr" />
-            </Field>
+            {isTalk ? (
+              <Field
+                label={t("نشانی پایهٔ میزبانی", "hosting base URL")}
+                hint={t("خالی بگذارید اگر جایی منتشر نمی‌کنید", "leave empty when nothing is hosted")}
+                wide
+              >
+                <TextInput value={manifestBaseUrl} onChange={setManifestBaseUrl} mono dir="ltr" />
+              </Field>
+            ) : null}
           </div>
         ) : null}
 

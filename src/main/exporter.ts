@@ -26,6 +26,8 @@ import {
   readProjectContent,
 } from "./projects";
 import { writePackageCover } from "./media";
+import { getSettings } from "./settings";
+import { purgeSongManifests } from "./songPacks";
 import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
 import { decryptPack, encryptPack, packFileName, parsePackHeader } from "./crypto/pack";
@@ -94,10 +96,11 @@ export function runQuickExport(projectId: string, input: QuickExportInput, conte
   );
 }
 
-export function songArchiveDir(context: ExportContext, targetLanguage: string, songId: string): string {
+/** Package folder `<archive>/<lang>/<id>/`; ReeTalk also keeps its `manifests/` copies there. */
+export function songArchiveDir(context: ExportContext, targetLanguage: string, songId: string, withManifests = true): string {
   const dir = packageDirFor(context.archiveRoot, targetLanguage, songId);
   ensureDir(dir);
-  ensureDir(path.join(dir, "manifests"));
+  if (withManifests) ensureDir(path.join(dir, "manifests"));
   return dir;
 }
 
@@ -146,12 +149,28 @@ function assertCommonOptions(options: ExportOptions): void {
   }
 }
 
+/**
+ * Song export (1.0.28): the `.rdpack` is the whole release. No latest.json and
+ * no manifests/ copy are written; the version can travel inside lesson.json
+ * (`release`, Settings) and always in the file name `v<code>-<sha256>.rdpack`.
+ * A readable cover is written next to the pack for the panel's image link.
+ */
 function runSongExport(projectId: string, options: ExportOptions, context: ExportContext): ExportOutcome {
   const report = preflight(projectId);
   assertExportLock(report, "song");
   assertCommonOptions(options);
 
-  const { lesson, media } = buildLessonForExport(projectId);
+  // The version is decided first: with `release` enabled it is part of lesson.json.
+  const stored = readProjectContent(loadProject(projectId));
+  if (isReeTalkContent(stored)) throw new Error("this project is a ReeTalk dialogue: export it as a dialogue pack");
+  const songDir = songArchiveDir(context, stored.targetLanguage, stored.songId, false);
+  const versionCode = nextFreeVersion(stored.songId, songDir);
+  const releasedAt = nowIso();
+  const embedRelease = getSettings().embedReleaseInLesson;
+  const { lesson, media } = buildLessonForExport(
+    projectId,
+    embedRelease ? { contentVersionCode: versionCode, displayVersion: options.displayVersion, releasedAt } : undefined,
+  );
   const semantic = validateLessonSemantics(lesson, media.durationMs, media.audioSha256);
   const blocking = semantic.filter((issue) => issue.severity === "error");
   if (blocking.length) {
@@ -173,10 +192,12 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       compress: true,
     },
   ];
+  let coverBytes: Buffer | null = null;
   if (media.coverPath && media.coverExtension) {
+    coverBytes = fs.readFileSync(media.coverPath);
     entries.push({
       name: `cover.${media.coverExtension}` as "cover.jpg" | "cover.png" | "cover.webp",
-      data: fs.readFileSync(media.coverPath),
+      data: coverBytes,
       compress: true,
     });
   }
@@ -210,8 +231,6 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     }
   }
 
-  const songDir = songArchiveDir(context, lesson.targetLanguage, lesson.songId);
-  const versionCode = nextFreeVersion(lesson.songId, songDir);
   const fileName = packFileName(versionCode, packSha);
   const packPath = path.join(songDir, fileName);
   if (fs.existsSync(packPath)) {
@@ -220,7 +239,19 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   } else {
     writeFileAtomic(packPath, pack, 0o444);
   }
+  // Readable cover next to the pack (best effort: the pack is the contract).
+  let coverPath: string | undefined;
+  if (coverBytes && media.coverExtension) {
+    try {
+      coverPath = writePackageCover(songDir, coverBytes, media.coverExtension);
+    } catch (error) {
+      audit(projectId, "package-cover-failed", "system", { message: (error as Error).message });
+    }
+  }
+  // Leftovers of the manifest era are removed with every song export.
+  purgeSongManifests(context.archiveRoot);
 
+  // Unsigned record of this release, kept in the database only (never written as a file).
   const payload: ManifestPayload = {
     manifestVersion: 1,
     songId: lesson.songId,
@@ -229,41 +260,31 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     displayVersion: options.displayVersion,
     containerVersion: 1,
     lessonSchemaVersion: 1,
-    releasedAt: nowIso(),
+    releasedAt,
     package: {
       fileName,
-
       sizeBytes: pack.length,
       sha256: packSha,
       encryptionKeyId: options.encryptionKeyId,
     },
   };
   const payloadBytes = Buffer.from(JSON.stringify(payload), "utf8");
-  if (payloadBytes.length > 16 * 1024) throw new Error("manifest payload exceeds the 16 KiB contract limit");
-  const envelope: ManifestEnvelope = signManifest(payloadBytes, options.signatureKeyId, getSigningPrivateKey(options.signatureKeyId));
-  const manifestJson = JSON.stringify(envelope);
-  if (manifestJson.length > 32 * 1024) throw new Error("latest.json exceeds the 32 KiB contract limit");
-
-  const manifestCopy = path.join(songDir, "manifests", fileName.replace(/\.rdpack$/, ".json"));
-  if (!fs.existsSync(manifestCopy)) writeFileAtomic(manifestCopy, manifestJson, 0o444);
-  const latestPath = path.join(songDir, "latest.json");
-  writeFileAtomic(latestPath, manifestJson, 0o444);
 
   // Re-open everything we just produced before recording the version.
   const verification = verifyArtifacts({
     packPath,
-    manifestPath: manifestCopy,
+    manifestPath: "",
     contentBytes: lessonBytes,
     audioSha256: media.audioSha256,
     mediaDurationMs: media.durationMs,
-    publicKey: getSigningPublicKey(options.signatureKeyId),
+    publicKey: null,
     aesKey,
     expectedSha: packSha,
     profile: "lesson",
+    versionCode,
   });
 
   const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-  const row = loadProject(projectId);
   const revision = get<{ revision_id: string }>(
     "SELECT revision_id FROM revisions WHERE project_id = ? ORDER BY imported_at DESC LIMIT 1",
     [projectId],
@@ -272,7 +293,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     run(
       `INSERT INTO exports(export_id, project_id, revision_id, song_id, version_code, display_version, pack_path, pack_sha256, pack_size,
         manifest_path, manifest_sha256, payload_json, encryption_key_id, signature_key_id, used_test_keys, exported_at, file_state)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'present')`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, 'present')`,
       [
         exportId,
         projectId,
@@ -283,13 +304,11 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
         packPath,
         packSha,
         pack.length,
-        manifestCopy,
-        sha256Hex(manifestJson),
         payloadBytes.toString("utf8"),
         options.encryptionKeyId,
         options.signatureKeyId,
         0,
-        nowIso(),
+        releasedAt,
       ],
     );
     for (const word of lesson.vocabulary) {
@@ -323,10 +342,10 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       packSha256: packSha,
       sizeBytes: pack.length,
       encryptionKeyId: options.encryptionKeyId,
-      signatureKeyId: options.signatureKeyId,
+      packOnly: true,
+      releaseEmbedded: embedRelease,
       usedTestKeys: false,
     });
-    void row;
   });
   flushNow();
 
@@ -337,18 +356,18 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     packPath,
     packSha256: packSha,
     packSize: pack.length,
-    manifestPath: manifestCopy,
-    manifestSha256: sha256Hex(manifestJson),
-    manifestUrlHint: options.manifestBaseUrl
-      ? `${options.manifestBaseUrl.replace(/\/+$/, "")}/${lesson.targetLanguage}/${lesson.songId}/latest.json`
-      : "",
+    manifestPath: "",
+    manifestSha256: "",
+    manifestUrlHint: "",
+    ...(coverPath ? { coverPath } : {}),
+    releaseEmbedded: embedRelease,
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,
       packSha256: verification.packSha256,
       audioSha256: verification.audioSha256,
       lessonSchemaOk: verification.lessonSchemaOk,
-      signatureVerified: verification.signatureVerified,
+      signatureVerified: false,
       zipEntries: verification.zipEntries,
       nonceBase64url: verification.nonceBase64url,
     },
@@ -555,6 +574,8 @@ interface VerifyInput {
   aesKey: Buffer;
   expectedSha: string;
   profile: ZipProfile;
+  /** Song packs: the version code of the file name; `release` in lesson.json must agree. */
+  versionCode?: number;
 }
 
 export function verifyArtifacts(input: VerifyInput) {
@@ -632,7 +653,29 @@ export function verifyArtifacts(input: VerifyInput) {
       if (sha256Hex(storyBytes) !== lesson.media.storyAudio.sha256) throw new Error("story audio hash mismatch inside the pack");
       detail.push("story audio sha256 ok");
     }
+    if (lesson.release && input.versionCode !== undefined && lesson.release.contentVersionCode !== input.versionCode) {
+      throw new Error("release.contentVersionCode in lesson.json does not match the pack version");
+    }
+    if (lesson.release) detail.push(`release v${lesson.release.contentVersionCode} (${lesson.release.displayVersion}) inside lesson.json`);
     contentOk = true;
+  }
+
+  if (input.profile === "lesson") {
+    // Song packs carry no manifest (1.0.28): the file itself is the release.
+    const named = /^v(\d{6,10})-([a-f0-9]{64})\.rdpack$/.exec(path.basename(input.packPath));
+    if (!named || named[2] !== packSha) throw new Error("pack file name must be v<code>-<sha256 of the file>.rdpack");
+    if (input.versionCode !== undefined && Number(named[1]) !== input.versionCode) throw new Error("pack file name carries a different version");
+    detail.push("pack-only release: file name carries version and sha256");
+    return {
+      packLength: packBytes.length,
+      packSha256: packSha,
+      audioSha256: audioSha,
+      lessonSchemaOk: contentOk,
+      signatureVerified: false,
+      zipEntries: zip.entries.map((entry) => entry.name),
+      nonceBase64url: header.nonce.toString("base64url"),
+      detail,
+    };
   }
 
   const envelope = JSON.parse(fs.readFileSync(input.manifestPath, "utf8")) as ManifestEnvelope;
@@ -715,6 +758,20 @@ export function verifyExport(exportId: string): { verified: boolean; detail: str
     }
     const payload = readPayload(exportId) as ManifestPayload;
     if (payload.package.sha256 !== sha) throw new Error("manifest payload hash mismatch");
+    if (!reetalk) {
+      // Song packs (1.0.28) have no manifest: name, hash and lesson.json are the release.
+      const named = /^v(\d{6,10})-([a-f0-9]{64})\.rdpack$/.exec(path.basename(row.pack_path));
+      if (!named || named[2] !== sha || Number(named[1]) !== row.version_code) throw new Error("pack file name does not match its version and hash");
+      const lesson = JSON.parse(zip.files["lesson.json"].toString("utf8")) as Lesson;
+      if (lesson.release && lesson.release.contentVersionCode !== row.version_code) {
+        throw new Error("release.contentVersionCode in lesson.json does not match the recorded version");
+      }
+      detail.push(lesson.release ? `release v${lesson.release.contentVersionCode} inside lesson.json` : "version from the file name (no release block)");
+      if (sha256Hex(zip.files[audioPath] ?? Buffer.alloc(0)) !== audioDeclaredSha) throw new Error(`audio bytes differ from ${audioPath} in lesson.json`);
+      detail.push(`audio bytes match ${audioPath}`);
+      detail.push("pack-only song release (no latest.json)");
+      return { verified: true, detail };
+    }
     if (reetalk && (payload as unknown as ReetalkManifestPayload).contentType !== "reetalk") {
       throw new Error("manifest payload is not a ReeTalk payload");
     }

@@ -1,4 +1,5 @@
 import type {
+  LessonRelease,
   DraftContent,
   Lesson,
   LessonStoryGloss,
@@ -33,6 +34,8 @@ export function assembleLesson(input: {
    * Settings once the app that reads it is out.
    */
   includeHighlights?: boolean;
+  /** Pack version written into lesson.json (pack-only song export, 1.0.28). */
+  release?: LessonRelease;
 }): Lesson {
   const { content, marks, media, rights } = input;
   const highlights = input.includeHighlights ? compactHighlights(content.highlights) : undefined;
@@ -144,6 +147,7 @@ export function assembleLesson(input: {
     questions: content.questions,
     ...(content.idAliases?.length ? { idAliases: content.idAliases } : {}),
     ...(highlights ? { highlights } : {}),
+    ...(input.release ? { release: { ...input.release } } : {}),
   };
 }
 

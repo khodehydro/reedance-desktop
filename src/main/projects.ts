@@ -10,6 +10,7 @@ import {
   type ExportSummary,
   type Issue,
   type Lesson,
+  type LessonRelease,
   type LibraryData,
   type LyricMark,
   type MediaInfo,
@@ -1756,7 +1757,10 @@ export function latestRevision(projectId: string) {
   );
 }
 
-export function buildLessonForExport(projectId: string): { lesson: Lesson; media: MediaInfo; content: DraftContent } {
+export function buildLessonForExport(
+  projectId: string,
+  release?: LessonRelease,
+): { lesson: Lesson; media: MediaInfo; content: DraftContent } {
   const row = loadProject(projectId);
   const stored = readProjectContent(row);
   if (isReeTalkContent(stored)) throw new Error("this project is a ReeTalk dialogue: export it as a dialogue pack");
@@ -1772,6 +1776,7 @@ export function buildLessonForExport(projectId: string): { lesson: Lesson; media
     media,
     rights: readRights(row),
     includeHighlights: getSettings().publishHighlights,
+    release,
   });
   const structural = validateLessonStructure(lesson);
   if (structural.length) {
