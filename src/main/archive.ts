@@ -6,7 +6,7 @@ import { exportRow } from "./projects";
 import { sha256Hex } from "./util";
 import { writeFileAtomic } from "./paths";
 import { exportSummaries } from "./projects";
-import { purgeSongManifests } from "./songPacks";
+import { purgePackManifests } from "./songPacks";
 
 interface ExportFileRow {
   export_id: string;
@@ -47,7 +47,7 @@ function walkPacks(root: string): string[] {
  * listed so the operator can decide what to do with them.
  */
 export function rescanArchive(archiveRoot: string): RescanReport {
-  purgeSongManifests(archiveRoot);
+  purgePackManifests(archiveRoot);
   const rows = all<ExportFileRow>(
     "SELECT export_id, song_id, version_code, pack_path, pack_sha256, pack_size, manifest_path, manifest_sha256, file_state FROM exports",
   );
@@ -56,7 +56,7 @@ export function rescanArchive(archiveRoot: string): RescanReport {
     let present = false;
     try {
       const stat = fs.statSync(row.pack_path);
-      // Song packs have no manifest since 1.0.28 (empty path); ReeTalk still does.
+      // Packs have no manifest since 1.0.28 (songs) / 1.0.34 (ReeTalk): empty path.
       if (row.manifest_path && !fs.existsSync(row.manifest_path)) {
         report.warnings.push(`manifest copy is missing for v${row.version_code} ${row.song_id}`);
       }
@@ -122,7 +122,7 @@ export function stageExport(exportId: string, folder: string): StagedBundle {
     break;
   }
   if (!row.manifest_path) {
-    // Song pack (1.0.28): the .rdpack is the whole release, no latest.json.
+    // Pack-only release (songs 1.0.28, ReeTalk 1.0.34): the .rdpack is the whole release, no latest.json.
     audit(exportId, "staged", "operator", { folder, pack: targetPack, packOnly: true });
     return { folder, packPath: targetPack, manifestPath: "", ...(coverPath ? { coverPath } : {}), packSha256: row.pack_sha256 };
   }

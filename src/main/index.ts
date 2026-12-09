@@ -2,7 +2,7 @@ import path from "node:path";
 import { BrowserWindow, Menu, app, dialog, nativeImage, session, shell } from "electron";
 import { CH } from "../shared/ipc";
 import { closeDatabase, flushNow, openDatabase } from "./db";
-import { purgeSongManifests } from "./songPacks";
+import { purgePackManifests } from "./songPacks";
 import { getSettings } from "./settings";
 import { registerIpc } from "./ipc";
 import { autoSyncCancel } from "./autoSync";
@@ -182,11 +182,11 @@ app.whenReady().then(async () => {
     } catch (error) {
       console.error("could not provision the studio keys", error);
     }
-    // Songs ship as a bare .rdpack since 1.0.28: drop the old song latest.json/manifests/ (ReeTalk untouched).
+    // Songs (1.0.28) and ReeTalk (1.0.34) ship as a bare .rdpack: drop the old latest.json/manifests/.
     try {
-      purgeSongManifests(getSettings().archiveDir);
+      purgePackManifests(getSettings().archiveDir);
     } catch (error) {
-      console.error("could not remove old song manifests", error);
+      console.error("could not remove old pack manifests", error);
     }
     session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
     session.defaultSession.setPermissionCheckHandler(() => false);

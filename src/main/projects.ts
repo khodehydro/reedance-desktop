@@ -566,7 +566,8 @@ export function exportSummaries(projectId?: string, songId?: string): ExportSumm
   return rows.map((row) => {
     let present = false;
     try {
-      present = fs.statSync(row.pack_path).size > 0 && fs.existsSync(row.manifest_path);
+      // Pack-only releases (songs 1.0.28, ReeTalk 1.0.34) have no manifest copy to look for.
+      present = fs.statSync(row.pack_path).size > 0 && (!row.manifest_path || fs.existsSync(row.manifest_path));
     } catch {
       present = false;
     }
@@ -1164,6 +1165,9 @@ function assertSameIdentity(previous: ProjectContent, next: ProjectContent): voi
       throw new Error(`dialogueId is immutable ("${previous.dialogueId}" ≠ "${next.dialogueId}") / شناسهٔ دیالوگ نباید عوض شود`);
     }
     if (next.targetLanguage !== previous.targetLanguage) throw new Error("targetLanguage is immutable for a dialogueId");
+    if (next.categoryId !== previous.categoryId) {
+      throw new Error(`categoryId is immutable ("${previous.categoryId}" ≠ "${next.categoryId}") / دستهٔ دیالوگ نباید عوض شود`);
+    }
     if (!Array.isArray(next.turns) || next.turns.length === 0) throw new Error("a dialogue needs at least one turn");
     return;
   }

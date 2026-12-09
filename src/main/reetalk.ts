@@ -23,6 +23,8 @@ import { SUPPORTED_LANGUAGES } from "../shared/types";
  */
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** Android ReeTalk identity (`ReeTalkInstaller.path`): `<language>-t<NN>-s<NN>`. */
+export const REETALK_DIALOGUE_ID_RE = /^[a-z]{2}-t[0-9]{2}-s[0-9]{2}$/;
 const SHA_RE = /^[a-f0-9]{64}$/;
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 
@@ -127,8 +129,19 @@ export function validateReeTalkDraft(value: unknown): Issue[] {
   if (draft.contentType !== "reetalk") {
     issues.push({ path: "$.contentType", message: 'contentType must be "reetalk"', severity: "error" });
   }
-  if (typeof draft.dialogueId !== "string" || !SLUG_RE.test(draft.dialogueId) || draft.dialogueId.length > 64) {
-    issues.push({ path: "$.dialogueId", message: "dialogueId must be a slug of at most 64 chars", severity: "error" });
+  if (typeof draft.dialogueId !== "string" || !REETALK_DIALOGUE_ID_RE.test(draft.dialogueId)) {
+    // 1.0.34: the id Android installs under (ReeTalkInstaller): <language>-t<NN>-s<NN>, fixed for every version.
+    issues.push({
+      path: "$.dialogueId",
+      message: "dialogueId must look like en-t01-s01 (<language>-t<topic>-s<scenario>) / شناسهٔ دیالوگ باید مثل en-t01-s01 باشد",
+      severity: "error",
+    });
+  } else if (typeof draft.targetLanguage === "string" && !draft.dialogueId.startsWith(`${draft.targetLanguage}-`)) {
+    issues.push({
+      path: "$.dialogueId",
+      message: `dialogueId must start with its targetLanguage "${draft.targetLanguage}-" / شناسهٔ دیالوگ باید با کد زبان شروع شود`,
+      severity: "error",
+    });
   }
   if (typeof draft.categoryId !== "string" || !SLUG_RE.test(draft.categoryId) || draft.categoryId.length > 64) {
     issues.push({ path: "$.categoryId", message: "categoryId must be a slug of at most 64 chars", severity: "error" });
@@ -528,8 +541,11 @@ export function validateReeTalkDialogue(
   if (dialogue.schemaVersion !== 1) {
     issues.push({ path: "$.schemaVersion", message: "schemaVersion must be 1", severity: "error" });
   }
-  if (!Number.isInteger(dialogue.contentVersionCode) || dialogue.contentVersionCode < 1) {
-    issues.push({ path: "$.contentVersionCode", message: "contentVersionCode must be a positive integer", severity: "error" });
+  if (!Number.isInteger(dialogue.contentVersionCode) || dialogue.contentVersionCode < 1 || dialogue.contentVersionCode > 2147483647) {
+    issues.push({ path: "$.contentVersionCode", message: "contentVersionCode must be an integer 1…2147483647", severity: "error" });
+  }
+  if (typeof dialogue.dialogueId !== "string" || !REETALK_DIALOGUE_ID_RE.test(dialogue.dialogueId) || !dialogue.dialogueId.startsWith(`${dialogue.targetLanguage}-`)) {
+    issues.push({ path: "$.dialogueId", message: "dialogueId must look like <targetLanguage>-t01-s01", severity: "error" });
   }
 
   let previousEnd: number | null = null;

@@ -134,7 +134,7 @@ function assertHttpsPackUrl(raw: string): URL {
 }
 
 /**
- * Song publication check: download the hosted `.rdpack` (the link given to the
+ * Pack publication check (songs; ReeTalk too since 1.0.34): download the hosted `.rdpack` (the link given to the
  * panel) and compare it byte-for-byte (sha256 + size) with the archived version.
  */
 async function publishPackLink(

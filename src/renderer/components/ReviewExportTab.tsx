@@ -9,7 +9,7 @@ import { Badge, Button, Callout, CopyButton, Field, Mono, Section, TextInput, us
 /**
  * Export is one button.
  *
- * Keys, version and the manifest base URL are resolved by the main process, so
+ * Keys and the version are resolved by the main process (both kinds are pack-only), so
  * there is no key picker, no approval ceremony and no gate checklist here. The
  * only things that stop an export are the ones that would make the package
  * wrong: missing audio, unmeasured duration, untimed or out-of-order lines, or
@@ -31,7 +31,6 @@ export function ReviewExportTab({
   const [result, setResult] = useState<ExportOutcome | null>(null);
   const [advanced, setAdvanced] = useState(false);
   const [displayVersion, setDisplayVersion] = useState("1.0.0");
-  const [manifestBaseUrl, setManifestBaseUrl] = useState("");
   const [filling, setFilling] = useState(false);
 
   const isTalk = isReeTalkContent(detail.content);
@@ -45,7 +44,6 @@ export function ReviewExportTab({
     try {
       const outcome = await api.exports.quick(detail.summary.projectId, {
         displayVersion: advanced ? displayVersion.trim() || undefined : undefined,
-        manifestBaseUrl: advanced && isTalk ? manifestBaseUrl.trim() : undefined,
       });
       setResult(outcome);
       await onChanged();
@@ -99,8 +97,8 @@ export function ReviewExportTab({
         description={
           isTalk
             ? t(
-                "یک کلیک: بستهٔ .rdpack به‌همراه latest.json امضاشده در پوشهٔ آرشیو ساخته می‌شود. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
-                "One click: the .rdpack plus a signed latest.json are written to the archive folder. The app manages the keys and the version.",
+                "یک کلیک: فقط بستهٔ .rdpack (و اگر کاور دارد، cover کنار آن) در پوشهٔ آرشیو ساخته می‌شود؛ latest.json و manifests دیگر لازم نیست. شمارهٔ نسخه داخل dialogue.json است و پنل آن را از خود فایل می‌خواند. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
+                "One click: only the .rdpack (plus the cover next to it, if any) is written to the archive folder; no latest.json or manifests/ any more. The version is inside dialogue.json and the panel reads it from the file. The app manages the keys and the version.",
               )
             : t(
                 "یک کلیک: فقط بستهٔ .rdpack (و یک cover برای لینک تصویر در پنل، کنار آن) در پوشهٔ آرشیو ساخته می‌شود؛ latest.json و manifests دیگر ساخته نمی‌شوند. نسخه در نام فایل است. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
@@ -212,7 +210,12 @@ export function ReviewExportTab({
                       : t("خیر (بستهٔ قدیمی؛ فقط در نام فایل)", "no (older pack; file name only)")}
                   </dd>
                 </div>
-              ) : null}
+              ) : (
+                <div>
+                  <dt>{t("نسخه در dialogue.json", "version in dialogue.json")}</dt>
+                  <dd>{t(`بله (contentVersionCode، نسخهٔ ${result.versionCode})`, `yes (contentVersionCode, v${result.versionCode})`)}</dd>
+                </div>
+              )}
               <div>
                 <dt>{t("مسیر", "path")}</dt>
                 <dd className="path-cell">
@@ -249,15 +252,6 @@ export function ReviewExportTab({
             <Field label="displayVersion" hint={t("پیش‌فرض 1.0.0", "defaults to 1.0.0")}>
               <TextInput value={displayVersion} onChange={setDisplayVersion} mono />
             </Field>
-            {isTalk ? (
-              <Field
-                label={t("نشانی پایهٔ میزبانی", "hosting base URL")}
-                hint={t("خالی بگذارید اگر جایی منتشر نمی‌کنید", "leave empty when nothing is hosted")}
-                wide
-              >
-                <TextInput value={manifestBaseUrl} onChange={setManifestBaseUrl} mono dir="ltr" />
-              </Field>
-            ) : null}
           </div>
         ) : null}
 

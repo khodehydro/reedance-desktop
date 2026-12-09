@@ -910,7 +910,7 @@ export interface ExportOutcome {
   packPath: string;
   packSha256: string;
   packSize: number;
-  /** Song packs (1.0.28): empty — the .rdpack is the only file. ReeTalk: the signed latest.json copy. */
+  /** Empty for every new export: the .rdpack is the only file (songs 1.0.28, ReeTalk 1.0.34). */
   manifestPath: string;
   manifestSha256: string;
   manifestUrlHint: string;

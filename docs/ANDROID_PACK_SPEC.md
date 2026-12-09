@@ -106,7 +106,20 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
   Studio 1.0.31+. The app draws such words bold. Android ≤ 0.1.6 rejects it.
 - Golden sample of a Studio 1.0.31 lesson: `contracts/fixtures/android-0.1.7-sample.lesson.json`.
 
-## 5. `latest.json` manifest (signed, sits next to the `.rdpack`) — ReeTalk only since 1.0.28
+## 5. `latest.json` manifest — legacy only (songs ≤ 1.0.27, ReeTalk ≤ 1.0.33)
+
+**Studio 1.0.34+ writes no manifest for either kind.** The version is inside the pack (song
+`lesson.json` `release.contentVersionCode`, ReeTalk `dialogue.json` `contentVersionCode`,
+integer 1…2147483647) and the file name repeats it; identity (`songId` / `dialogueId`),
+`targetLanguage` and ReeTalk `categoryId` never change across versions. ReeTalk ids match
+`^[a-z]{2}-t[0-9]{2}-s[0-9]{2}$` and start with the dialogue language. The catalog
+(`/api/catalog/v1`) carries `packageVersion` read from the pack. App rules (reference
+implementation `src/main/packCheck.ts`): no install → download; higher version → update;
+same version and hash → up to date; same version with another hash → error; lower → refuse (no
+rollback); after download, every identity field, the version, sha256 and size must equal the
+catalog record, otherwise keep the previous install. Real packs and 23 expected outcomes:
+`contracts/fixtures/android-packs/index.json`.
+
 
 **Songs (Studio 1.0.28+) have no manifest:** the release is the `.rdpack` alone (plus a readable
 `cover.*` next to it for the catalog image link). The app installs it from the catalog
@@ -117,7 +130,7 @@ else the file-name code) to be greater than the installed one. Older song releas
 have a `latest.json` keep working through the path below. Full Android brief:
 `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
 
-For ReeTalk the Studio writes a sibling `latest.json` per release. The Android app **must** verify the
+Older ReeTalk releases (≤ 1.0.33) wrote a sibling `latest.json` per release. An app that still reads one **must** verify the
 Ed25519 signature before trusting anything in it.
 
 Envelope shape (exactly three keys):
@@ -149,7 +162,7 @@ Payload fields the app may consume: `manifestVersion: 1`, `songId`, `targetLangu
 
 Packs are named `v<versionCode padded to 6 digits>-<sha256 hex of the whole pack bytes>.rdpack`,
 e.g. `v000001-93b278b8….rdpack`. Multiple versions of one song may exist side by side; the
-highest `v<code>` is the newest (ReeTalk: `latest.json` points at the newest).
+highest `v<code>` is the newest. The code in the name must equal the version inside the pack.
 
 ## 7. Acceptance checklist (test your implementation against this)
 

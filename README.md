@@ -4,8 +4,8 @@ Electron desktop application for the Reedance content pipeline. It takes a
 **content-only** `*.rddraft.json`, lets the operator choose the audio locally,
 syncs every lyric line on a waveform timeline, enforces a human review and the
 rights checklist, and finally writes an encrypted, versioned `.rdpack` bundle
-(songs since 1.0.28: the pack alone plus a readable cover next to it; ReeTalk:
-plus a signed `latest.json`) — based on
+(the pack alone plus a readable cover next to it — songs since 1.0.28, ReeTalk
+since 1.0.34; the version lives inside the pack) — based on
 [`WINDOWS_AGENT.md`](https://github.com/khodehydro/reedance/blob/arena/e6a6294d-reedance/docs/architecture/WINDOWS_AGENT.md)
 and [`PACKAGE_V1.md`](https://github.com/khodehydro/reedance/blob/arena/e6a6294d-reedance/docs/architecture/PACKAGE_V1.md).
 
@@ -119,8 +119,8 @@ key is tried.
 is saved straight into the dialogue's package folder next to the packs:
 `<archive>/<lang>/<dialogueId>/generated-covers/cover-YYYYMMDD-HHMMSS-<id>.jpg`
 (all kept), and a readable `cover.jpg|png|webp` is written next to the
-`.rdpack` files, `latest.json` and `manifests/` whenever a cover is applied and
-on every ReeTalk export. The dialog shows the saved file with *Show in folder*.
+`.rdpack` files whenever a cover is applied and on every ReeTalk export (no
+`latest.json`/`manifests/` since 1.0.34). The dialog shows the saved file with *Show in folder*.
 1.0.22 candidates in the studio folder can still be applied.
 
 **The cover is optional in ReeTalk packs (1.0.24)** — the Android app will
@@ -193,6 +193,40 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Package version inside the pack, ReeTalk pack-only (1.0.34)** — implements
+the Studio part of the site-doc `docs/package-version-handoff.md`:
+
+- The version the panel and the app trust is the one **inside** the pack:
+  songs `lesson.json` → `release.contentVersionCode`, ReeTalk `dialogue.json`
+  → `contentVersionCode` (integer 1…2147483647). The file name
+  `v<code>-<sha256>.rdpack` repeats it; export and *Verify* fail if the two
+  ever differ, and a song pack without `release` is refused.
+- **ReeTalk is pack-only:** no `latest.json` and no `manifests/` are written;
+  the record stays in the local database. Leftover ReeTalk `latest.json` /
+  `manifests/` (and song ones) are removed at start-up, on archive rescan and
+  on every export; foreign or unreadable files are never touched.
+  *Publish* checks the hosted `.rdpack` link for both kinds; the manifest base
+  URL fields are gone.
+- **ReeTalk id format:** `dialogueId` must be `<language>-t<NN>-s<NN>`
+  (e.g. `en-t01-s01`) and start with the dialogue's own language; anything
+  else (`greeting-dialogue`) is an import/validation error.
+- **Stable identity:** the content id, language and (ReeTalk) `categoryId`
+  never change between versions. Replacing the JSON refuses a new
+  `categoryId`, and an export refuses a language or category that differs from
+  any earlier export of the same id.
+- The version code is chosen locally (next free number for this id on this
+  PC). The operator decides what gets uploaded; the panel refuses the same
+  version with different bytes, so never re-export an uploaded version on
+  another machine without its archive.
+- `src/main/packCheck.ts` is a pure module with the app-side rules
+  (`inspectPack`, `parsePackName`, `decideUpdate`, `checkAgainstCatalog`), and
+  `contracts/fixtures/android-packs/` holds real Studio packs (song v1/v2,
+  ReeTalk `en-t01-s01` v1 without and v2 with a cover, and 6 broken packs)
+  with `index.json` listing 23 catalog/installed cases and their expected
+  outcomes for the Android device tests. Regenerate them with
+  `npx tsx scripts/make-android-fixtures.ts`; `tests/pack-check.test.ts`
+  checks the committed files.
+
 **Flat admin-panel look (1.0.33)** — the whole Studio was restyled after the
 site-doc admin panel: solid colours only (a CSS test fails the build if the
 word *gradient* appears anywhere in the renderer), no drop shadows, 1px
@@ -227,7 +261,7 @@ this round: `docs/prompts/CONTENT_SONG_UPDATE_PROMPT_FA.md`,
 `latest.json` and no `manifests/` are written for songs any more, and the ones
 older versions left in the archive are deleted at start-up, on archive rescan
 and on every song export (`src/main/songPacks.ts`; only signed song payloads
-are touched — ReeTalk keeps its manifests and its whole architecture). The
+were touched; since 1.0.34 ReeTalk is pack-only as well, see the 1.0.34 notes above). The
 version code is always in the file name, and since 1.0.31 the encrypted
 `lesson.json` always carries `release: {contentVersionCode, displayVersion,
 releasedAt}` too (`contracts/lesson-release.fragment.json`, merged in memory
@@ -277,14 +311,14 @@ playable is produced here:
    untouched and are kept as silence gaps.
 4. **Export** — one button, no password anywhere. The plain ZIP (`lesson.json`
    + audio + optional cover) is sealed with AES-256-GCM under the fixed
-   distribution key `enc-main` into `v000001-<sha256>.rdpack`. Songs (1.0.28)
-   get only a readable `cover.*` beside it; ReeTalk also gets a signed
-   `latest.json`. The Android app already carries the same
+   distribution key `enc-main` into `v000001-<sha256>.rdpack`, with only a
+   readable `cover.*` beside it (songs since 1.0.28, ReeTalk since 1.0.34). The
+   version is inside the pack. The Android app already carries the same
    key, so it opens the file itself — the operator never creates, reads or types
    a secret. See [`docs/CRYPTO.md`](docs/CRYPTO.md).
 5. **Publish** — optional HTTPS verification with size caps and redirect
-   restrictions: songs check the hosted `.rdpack` link byte for byte; ReeTalk
-   checks a hosted `latest.json`/pack pair including the signature.
+   restrictions: the hosted `.rdpack` link is checked byte for byte (size and
+   SHA-256) against the archived version, for songs and ReeTalk alike.
 
 Only the three things that would make the package wrong block an export: no
 audio, unmeasured duration, and lyric lines without a (strictly increasing,

@@ -11,7 +11,7 @@ import {
   type ReetalkDialogue,
   type ReetalkManifestPayload,
 } from "../shared/types";
-import { audit, flushNow, get, run, scalar, transaction } from "./db";
+import { all, audit, flushNow, get, run, scalar, transaction } from "./db";
 import { ensureStudioKeys, getAesKey, getSigningPrivateKey, getSigningPublicKey, PACK_KEY_ID, SIGNING_KEY_ID } from "./keys";
 import { assertInside, packageDirFor, writeFileAtomic } from "./paths";
 import {
@@ -26,11 +26,10 @@ import {
   readProjectContent,
 } from "./projects";
 import { writePackageCover } from "./media";
-import { purgeSongManifests } from "./songPacks";
+import { purgePackManifests } from "./songPacks";
 import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
 import { decryptPack, encryptPack, packFileName, parsePackHeader } from "./crypto/pack";
-import { signManifest, verifyManifest } from "./crypto/sign";
 import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ZipEntryInput, type ZipProfile } from "./crypto/zip";
 import { normalizeKey, validateLessonSemantics, validateLessonStructure } from "./validation";
 
@@ -66,6 +65,30 @@ function nextFreeVersion(songId: string, songDir: string): number {
   const next = Math.max(fromDb, fromFiles) + 1;
   if (next > 2147483647) throw new Error("contentVersionCode limit reached for this song");
   return next;
+}
+
+/**
+ * Identity is fixed across versions (package-version handoff): every earlier
+ * export of this id must carry the same language (and, for ReeTalk, the same
+ * category). The panel and Android compare the new pack with the installed one
+ * and refuse a change, so the studio refuses it before writing a file.
+ */
+function assertStableIdentity(contentId: string, language: string, categoryId?: string): void {
+  const rows = all<{ payload_json: string; version_code: number }>("SELECT payload_json, version_code FROM exports WHERE song_id = ?", [contentId]);
+  for (const row of rows) {
+    let payload: { targetLanguage?: unknown; categoryId?: unknown };
+    try {
+      payload = JSON.parse(row.payload_json) as typeof payload;
+    } catch {
+      continue;
+    }
+    if (typeof payload.targetLanguage === "string" && payload.targetLanguage !== language) {
+      throw new Error(`"${contentId}" was exported as ${payload.targetLanguage} (v${row.version_code}); the language of a package can never change`);
+    }
+    if (categoryId !== undefined && typeof payload.categoryId === "string" && payload.categoryId !== categoryId) {
+      throw new Error(`"${contentId}" was exported in category ${payload.categoryId} (v${row.version_code}); the category of a dialogue can never change`);
+    }
+  }
 }
 
 export interface QuickExportInput {
@@ -162,6 +185,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   // The version is decided first: with `release` enabled it is part of lesson.json.
   const stored = readProjectContent(loadProject(projectId));
   if (isReeTalkContent(stored)) throw new Error("this project is a ReeTalk dialogue: export it as a dialogue pack");
+  assertStableIdentity(stored.songId, stored.targetLanguage);
   const songDir = songArchiveDir(context, stored.targetLanguage, stored.songId, false);
   const versionCode = nextFreeVersion(stored.songId, songDir);
   const releasedAt = nowIso();
@@ -250,7 +274,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     }
   }
   // Leftovers of the manifest era are removed with every song export.
-  purgeSongManifests(context.archiveRoot);
+  purgePackManifests(context.archiveRoot);
 
   // Unsigned record of this release, kept in the database only (never written as a file).
   const payload: ManifestPayload = {
@@ -389,7 +413,8 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
 
   const stored = readProjectContent(loadProject(projectId));
   if (!isReeTalkContent(stored)) throw new Error("this project is not a ReeTalk dialogue");
-  const songDir = songArchiveDir(context, stored.targetLanguage, stored.dialogueId);
+  assertStableIdentity(stored.dialogueId, stored.targetLanguage, stored.categoryId);
+  const songDir = songArchiveDir(context, stored.targetLanguage, stored.dialogueId, false);
   const versionCode = nextFreeVersion(stored.dialogueId, songDir);
   const { dialogue, media } = buildReeTalkForExport(projectId, versionCode);
 
@@ -437,13 +462,15 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     writeFileAtomic(packPath, pack, 0o444);
   }
 
-  // Payload v2: exactly the fields the ReeTalk contract defines — no
-  // displayVersion, no releasedAt, no lesson schema versions.
-  const payload: ReetalkManifestPayload = {
+  // 1.0.34 (package-version handoff): the .rdpack is the whole ReeTalk release
+  // too — dialogue.json carries the version and identity. No latest.json or
+  // manifests/ are written; this record stays in the database only.
+  const payload: ReetalkManifestPayload & { categoryId: string } = {
     manifestVersion: 2,
     contentType: "reetalk",
     dialogueId: dialogue.dialogueId,
     targetLanguage: dialogue.targetLanguage,
+    categoryId: dialogue.categoryId,
     dialogueSchemaVersion: 1,
     contentVersionCode: versionCode,
     package: {
@@ -454,34 +481,30 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     },
   };
   const payloadBytes = Buffer.from(JSON.stringify(payload), "utf8");
-  if (payloadBytes.length > 16 * 1024) throw new Error("manifest payload exceeds the 16 KiB contract limit");
-  const envelope: ManifestEnvelope = signManifest(payloadBytes, options.signatureKeyId, getSigningPrivateKey(options.signatureKeyId));
-  const manifestJson = JSON.stringify(envelope);
-  if (manifestJson.length > 32 * 1024) throw new Error("latest.json exceeds the 32 KiB contract limit");
-
-  const manifestCopy = path.join(songDir, "manifests", fileName.replace(/\.rdpack$/, ".json"));
-  if (!fs.existsSync(manifestCopy)) writeFileAtomic(manifestCopy, manifestJson, 0o444);
-  writeFileAtomic(path.join(songDir, "latest.json"), manifestJson, 0o444);
-  // Readable cover next to the pack (1.0.23). Best effort: the pack and the
-  // manifest are the contract, a locked cover.jpg must not fail the export.
+  // Readable cover next to the pack (1.0.23). Best effort: the pack is the
+  // contract, a locked cover file must not fail the export.
+  let coverPath: string | undefined;
   if (coverBytes && coverExtension) {
     try {
-      writePackageCover(songDir, coverBytes, coverExtension);
+      coverPath = writePackageCover(songDir, coverBytes, coverExtension);
     } catch (error) {
       audit(projectId, "package-cover-failed", "system", { message: (error as Error).message });
     }
   }
+  // Leftovers of the manifest era (songs and dialogues) are removed with every export.
+  purgePackManifests(context.archiveRoot);
 
   const verification = verifyArtifacts({
     packPath,
-    manifestPath: manifestCopy,
+    manifestPath: "",
     contentBytes: dialogueBytes,
     audioSha256: media.audioSha256,
     mediaDurationMs: media.durationMs,
-    publicKey: getSigningPublicKey(options.signatureKeyId),
+    publicKey: null,
     aesKey,
     expectedSha: packSha,
     profile: "reetalk",
+    versionCode,
   });
 
   const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -504,8 +527,8 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
         packPath,
         packSha,
         pack.length,
-        manifestCopy,
-        sha256Hex(manifestJson),
+        "",
+        "",
         payloadBytes.toString("utf8"),
         options.encryptionKeyId,
         options.signatureKeyId,
@@ -534,7 +557,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
       packSha256: packSha,
       sizeBytes: pack.length,
       encryptionKeyId: options.encryptionKeyId,
-      signatureKeyId: options.signatureKeyId,
+      packOnly: true,
       usedTestKeys: false,
     });
   });
@@ -547,11 +570,10 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     packPath,
     packSha256: packSha,
     packSize: pack.length,
-    manifestPath: manifestCopy,
-    manifestSha256: sha256Hex(manifestJson),
-    manifestUrlHint: options.manifestBaseUrl
-      ? `${options.manifestBaseUrl.replace(/\/+$/, "")}/${dialogue.targetLanguage}/${dialogue.dialogueId}/latest.json`
-      : "",
+    manifestPath: "",
+    manifestSha256: "",
+    manifestUrlHint: "",
+    ...(coverPath ? { coverPath } : {}),
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,
@@ -601,6 +623,9 @@ export function verifyArtifacts(input: VerifyInput) {
       throw new Error("dialogue.json inside the pack differs from the reviewed dialogue");
     }
     const dialogue = JSON.parse(dialogueFromPack.toString("utf8")) as ReetalkDialogue;
+    if (input.versionCode !== undefined && dialogue.contentVersionCode !== input.versionCode) {
+      throw new Error("contentVersionCode in dialogue.json does not match the pack version");
+    }
     const contentIssues = validateReeTalkDialogue(dialogue, input.mediaDurationMs, input.audioSha256);
     if (contentIssues.length) {
       throw new Error(`packed dialogue failed validation: ${contentIssues[0].path} ${contentIssues[0].message}`);
@@ -654,54 +679,26 @@ export function verifyArtifacts(input: VerifyInput) {
       if (sha256Hex(storyBytes) !== lesson.media.storyAudio.sha256) throw new Error("story audio hash mismatch inside the pack");
       detail.push("story audio sha256 ok");
     }
-    if (lesson.release && input.versionCode !== undefined && lesson.release.contentVersionCode !== input.versionCode) {
+    // Handoff: a new song pack without its version inside is an error.
+    if (!lesson.release) throw new Error("lesson.json has no release block; every new song pack carries its version inside");
+    if (input.versionCode !== undefined && lesson.release.contentVersionCode !== input.versionCode) {
       throw new Error("release.contentVersionCode in lesson.json does not match the pack version");
     }
     if (lesson.release) detail.push(`release v${lesson.release.contentVersionCode} (${lesson.release.displayVersion}) inside lesson.json`);
     contentOk = true;
   }
 
-  if (input.profile === "lesson") {
-    // Song packs carry no manifest (1.0.28): the file itself is the release.
-    const named = /^v(\d{6,10})-([a-f0-9]{64})\.rdpack$/.exec(path.basename(input.packPath));
-    if (!named || named[2] !== packSha) throw new Error("pack file name must be v<code>-<sha256 of the file>.rdpack");
-    if (input.versionCode !== undefined && Number(named[1]) !== input.versionCode) throw new Error("pack file name carries a different version");
-    detail.push("pack-only release: file name carries version and sha256");
-    return {
-      packLength: packBytes.length,
-      packSha256: packSha,
-      audioSha256: audioSha,
-      lessonSchemaOk: contentOk,
-      signatureVerified: false,
-      zipEntries: zip.entries.map((entry) => entry.name),
-      nonceBase64url: header.nonce.toString("base64url"),
-      detail,
-    };
-  }
-
-  const envelope = JSON.parse(fs.readFileSync(input.manifestPath, "utf8")) as ManifestEnvelope;
-  const verification = verifyManifest(envelope, input.publicKey ?? Buffer.alloc(0));
-  if (!verification.ok) throw new Error(`latest.json signature is invalid: ${verification.reason}`);
-  if (verification.payload?.package.sha256 !== packSha) throw new Error("manifest does not point at this pack");
-  if (verification.payload?.package.sizeBytes !== packBytes.length) throw new Error("manifest size does not match the pack");
-  if (input.profile === "reetalk") {
-    const payload = verification.payload as unknown as ReetalkManifestPayload;
-    const dialogue = JSON.parse(input.contentBytes.toString("utf8")) as ReetalkDialogue;
-    if (payload.manifestVersion !== 2 || payload.contentType !== "reetalk") {
-      throw new Error("manifest payload is not a ReeTalk v2 payload");
-    }
-    if (payload.dialogueId !== dialogue.dialogueId) throw new Error("manifest dialogueId does not match dialogue.json");
-    if (payload.contentVersionCode !== dialogue.contentVersionCode) {
-      throw new Error("manifest contentVersionCode does not match dialogue.json");
-    }
-  }
-  detail.push("Ed25519 signature verified");
+  // Songs (1.0.28) and ReeTalk (1.0.34) carry no manifest: the file itself is the release.
+  const named = /^v(\d{6,10})-([a-f0-9]{64})\.rdpack$/.exec(path.basename(input.packPath));
+  if (!named || named[2] !== packSha) throw new Error("pack file name must be v<code>-<sha256 of the file>.rdpack");
+  if (input.versionCode !== undefined && Number(named[1]) !== input.versionCode) throw new Error("pack file name carries a different version");
+  detail.push("pack-only release: the version and identity live inside the pack; the file name carries version and sha256");
   return {
     packLength: packBytes.length,
     packSha256: packSha,
     audioSha256: audioSha,
     lessonSchemaOk: contentOk,
-    signatureVerified: true,
+    signatureVerified: false,
     zipEntries: zip.entries.map((entry) => entry.name),
     nonceBase64url: header.nonce.toString("base64url"),
     detail,
@@ -758,34 +755,30 @@ export function verifyExport(exportId: string): { verified: boolean; detail: str
       audioDeclaredSha = lesson.media.audio.sha256;
     }
     const payload = readPayload(exportId) as ManifestPayload;
-    if (payload.package.sha256 !== sha) throw new Error("manifest payload hash mismatch");
-    if (!reetalk) {
-      // Song packs (1.0.28) have no manifest: name, hash and lesson.json are the release.
-      const named = /^v(\d{6,10})-([a-f0-9]{64})\.rdpack$/.exec(path.basename(row.pack_path));
-      if (!named || named[2] !== sha || Number(named[1]) !== row.version_code) throw new Error("pack file name does not match its version and hash");
+    if (payload.package.sha256 !== sha) throw new Error("recorded payload hash mismatch");
+    // Pack-only releases (songs 1.0.28, ReeTalk 1.0.34): name, hash and the version inside are the release.
+    const named = /^v(\d{6,10})-([a-f0-9]{64})\.rdpack$/.exec(path.basename(row.pack_path));
+    if (!named || named[2] !== sha || Number(named[1]) !== row.version_code) throw new Error("pack file name does not match its version and hash");
+    if (reetalk) {
+      const dialogue = JSON.parse(zip.files["dialogue.json"].toString("utf8")) as ReetalkDialogue;
+      if (dialogue.dialogueId !== row.song_id) throw new Error("dialogueId inside the pack differs from the recorded id");
+      if (dialogue.contentVersionCode !== row.version_code) throw new Error("contentVersionCode in dialogue.json does not match the recorded version");
+      detail.push(`contentVersionCode v${dialogue.contentVersionCode} inside dialogue.json`);
+    } else {
       const lesson = JSON.parse(zip.files["lesson.json"].toString("utf8")) as Lesson;
+      if (lesson.songId !== row.song_id) throw new Error("songId inside the pack differs from the recorded id");
       if (lesson.release && lesson.release.contentVersionCode !== row.version_code) {
         throw new Error("release.contentVersionCode in lesson.json does not match the recorded version");
       }
-      detail.push(lesson.release ? `release v${lesson.release.contentVersionCode} inside lesson.json` : "version from the file name (no release block)");
-      if (sha256Hex(zip.files[audioPath] ?? Buffer.alloc(0)) !== audioDeclaredSha) throw new Error(`audio bytes differ from ${audioPath} in lesson.json`);
-      detail.push(`audio bytes match ${audioPath}`);
-      detail.push("pack-only song release (no latest.json)");
-      return { verified: true, detail };
+      detail.push(
+        lesson.release
+          ? `release v${lesson.release.contentVersionCode} inside lesson.json`
+          : "legacy pack (before 1.0.31): version only in the file name, no release block",
+      );
     }
-    if (reetalk && (payload as unknown as ReetalkManifestPayload).contentType !== "reetalk") {
-      throw new Error("manifest payload is not a ReeTalk payload");
-    }
-    const publicKey = getSigningPublicKey(row.signature_key_id);
-    const envelope = JSON.parse(fs.readFileSync(row.manifest_path, "utf8")) as ManifestEnvelope;
-    const verdict = verifyManifest(envelope, publicKey ?? Buffer.alloc(0));
-    if (!verdict.ok) throw new Error(`signature invalid: ${verdict.reason}`);
-    detail.push("Ed25519 manifest signature verified");
-    detail.push(
-      sha256Hex(zip.files[audioPath] ?? Buffer.alloc(0)) === audioDeclaredSha
-        ? `audio bytes match ${audioPath}`
-        : "audio mismatch",
-    );
+    if (sha256Hex(zip.files[audioPath] ?? Buffer.alloc(0)) !== audioDeclaredSha) throw new Error(`audio bytes differ from ${audioPath}`);
+    detail.push(`audio bytes match ${audioPath}`);
+    detail.push("pack-only release (no latest.json or manifest needed)");
     return { verified: true, detail };
   } catch (error) {
     detail.push(error instanceof Error ? error.message : String(error));

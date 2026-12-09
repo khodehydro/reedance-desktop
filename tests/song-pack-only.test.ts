@@ -134,7 +134,7 @@ test("staging a song export copies the pack and the cover only", () => {
   assert.deepEqual(fs.readdirSync(folder).sort(), [path.basename(bundle.packPath), "cover.png"].sort());
 });
 
-test("old song latest.json and manifests/ are removed; ReeTalk manifests are kept", () => {
+test("old latest.json and manifests/ are removed for songs and, since 1.0.34, ReeTalk too", () => {
   const songDir = path.join(archiveRoot, "en", "old-song");
   const talkDir = path.join(archiveRoot, "en", "talk-1");
   fs.mkdirSync(path.join(songDir, "manifests"), { recursive: true });
@@ -161,9 +161,9 @@ test("old song latest.json and manifests/ are removed; ReeTalk manifests are kep
   assert.ok(!fs.existsSync(path.join(songDir, "manifests")));
   assert.ok(fs.existsSync(path.join(songDir, "notes.json")), "unrelated files stay");
   assert.ok(!fs.existsSync(legacyCopy));
-  assert.ok(fs.existsSync(path.join(talkDir, "latest.json")), "ReeTalk keeps latest.json");
-  assert.ok(fs.existsSync(path.join(talkDir, "manifests", "v000001.json")), "ReeTalk keeps manifests/");
-  assert.equal(report.removedFiles.length, 3);
+  assert.ok(!fs.existsSync(path.join(talkDir, "latest.json")), "ReeTalk latest.json removed (pack-only since 1.0.34)");
+  assert.ok(!fs.existsSync(path.join(talkDir, "manifests")), "ReeTalk manifests/ removed");
+  assert.equal(report.removedFiles.length, 5);
   assert.equal(report.clearedRows, 1);
   assert.equal(verifyExport(latest.exportId).verified, true, "a cleared row verifies as a pack-only release");
   assert.deepEqual(purgeSongManifests(archiveRoot).removedFiles, [], "idempotent");
@@ -173,8 +173,14 @@ test("the manifest of a song is never deleted while it is unreadable as a song m
   const dir = path.join(archiveRoot, "en", "odd");
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "latest.json"), "not json");
+  fs.writeFileSync(path.join(dir, "manifests.json"), "{}");
+  const foreign = path.join(dir, "manifests");
+  fs.mkdirSync(foreign, { recursive: true });
+  // A manifest-shaped file that is neither a studio song nor ReeTalk payload stays.
+  fs.writeFileSync(path.join(foreign, "other.json"), envelope({ manifestVersion: 3, kind: "something-else" }));
   purgeSongManifests(archiveRoot);
   assert.ok(fs.existsSync(path.join(dir, "latest.json")));
+  assert.ok(fs.existsSync(path.join(foreign, "other.json")));
 });
 
 test("the Android prompt embeds the exact release fragment", () => {

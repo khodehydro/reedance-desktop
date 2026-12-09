@@ -811,7 +811,7 @@ export function registerIpc(): void {
   ipcMain.handle(CH.exportVerify, (_event, exportId: unknown) => verifyExportReport(id(exportId, "exportId")));
 
   ipcMain.handle(CH.exportStage, async (_event, exportId: unknown) => {
-    const target = await pickFolder("Choose a folder that will host the pack (and latest.json for ReeTalk)");
+    const target = await pickFolder("Choose a folder that will host the pack");
     if (!target) return null;
     const bundle = stageExport(id(exportId, "exportId"), target);
     notifyChanged();

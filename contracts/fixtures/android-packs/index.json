@@ -1,0 +1,624 @@
+{
+  "description": "Real Reedance Studio packs for the shared package-version tests (reedance-site-doc docs/package-version-handoff.md). Every pack is encrypted with the embedded enc-main key. `cases`: given the installed state and the catalog record, `button` is what the app shows before downloading and `expect` is the outcome after downloading `file` (install = activate; reject = keep the previous install untouched; refuse = never download; no-action = up to date).",
+  "generatedBy": "Reedance Studio 1.0.33",
+  "generatedAt": "2026-12-09T17:10:58.625Z",
+  "encryptionKeyId": "enc-main",
+  "versionRule": "song: lesson.json release.contentVersionCode; ReeTalk: dialogue.json contentVersionCode. Integer 1…2147483647, identity and language fixed across versions.",
+  "packs": [
+    {
+      "file": "song/v000001-adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb.rdpack",
+      "kind": "song",
+      "contentId": "quiet-step",
+      "language": "en",
+      "version": 1,
+      "sha256": "adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb",
+      "sizeBytes": 4034,
+      "cover": true,
+      "entries": [
+        "lesson.json",
+        "audio.wav",
+        "cover.png"
+      ],
+      "installable": true
+    },
+    {
+      "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+      "kind": "song",
+      "contentId": "quiet-step",
+      "language": "en",
+      "version": 2,
+      "sha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba",
+      "sizeBytes": 4049,
+      "cover": true,
+      "entries": [
+        "lesson.json",
+        "audio.wav",
+        "cover.png"
+      ],
+      "installable": true
+    },
+    {
+      "file": "reetalk/v000001-520d4973e5998bd43f3f38097aadb815e1cb4d80ee3e45526ff6b85859ad17a0.rdpack",
+      "kind": "reetalk",
+      "contentId": "en-t01-s01",
+      "language": "en",
+      "categoryId": "introductions",
+      "version": 1,
+      "sha256": "520d4973e5998bd43f3f38097aadb815e1cb4d80ee3e45526ff6b85859ad17a0",
+      "sizeBytes": 7508,
+      "cover": false,
+      "entries": [
+        "dialogue.json",
+        "audio.wav"
+      ],
+      "installable": true
+    },
+    {
+      "file": "reetalk/v000002-c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5.rdpack",
+      "kind": "reetalk",
+      "contentId": "en-t01-s01",
+      "language": "en",
+      "categoryId": "introductions",
+      "version": 2,
+      "sha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5",
+      "sizeBytes": 7814,
+      "cover": true,
+      "entries": [
+        "dialogue.json",
+        "audio.wav",
+        "cover.png"
+      ],
+      "installable": true
+    },
+    {
+      "file": "invalid/song-no-release/v000003-cf04660d28c7523ebaceaf3d552b01777c1935d01f9c270ddffa01fe32a0c5d3.rdpack",
+      "kind": "song",
+      "contentId": "quiet-step",
+      "language": "en",
+      "version": null,
+      "sha256": "cf04660d28c7523ebaceaf3d552b01777c1935d01f9c270ddffa01fe32a0c5d3",
+      "sizeBytes": 3980,
+      "cover": true,
+      "entries": [
+        "lesson.json",
+        "audio.wav",
+        "cover.png"
+      ],
+      "installable": false,
+      "problems": [
+        "lesson.json has no release block (required for new packs)"
+      ]
+    },
+    {
+      "file": "invalid/song-release-3-named-4/v000004-f2605dbc89fc048cb22745423ef7eec3d8d1002caff3d03d77a49595b995a28e.rdpack",
+      "kind": "song",
+      "contentId": "quiet-step",
+      "language": "en",
+      "version": 3,
+      "sha256": "f2605dbc89fc048cb22745423ef7eec3d8d1002caff3d03d77a49595b995a28e",
+      "sizeBytes": 4049,
+      "cover": true,
+      "entries": [
+        "lesson.json",
+        "audio.wav",
+        "cover.png"
+      ],
+      "installable": false,
+      "problems": [
+        "file name says v4 but the pack says v3"
+      ]
+    },
+    {
+      "file": "invalid/song-broken-audio/v000003-8ded4b78e2f3ada26ea96df5c2c83315cbd83830d756c970049b532a09726a5e.rdpack",
+      "kind": "song",
+      "contentId": "quiet-step",
+      "language": "en",
+      "version": 3,
+      "sha256": "8ded4b78e2f3ada26ea96df5c2c83315cbd83830d756c970049b532a09726a5e",
+      "sizeBytes": 4056,
+      "cover": true,
+      "entries": [
+        "lesson.json",
+        "audio.wav",
+        "cover.png"
+      ],
+      "installable": false,
+      "problems": [
+        "audio bytes do not match the sha256 declared in the content file"
+      ]
+    },
+    {
+      "file": "invalid/reetalk-version-3-named-4/v000004-d22689ed0ca1af6c16562d8d2556a2d1fa1d441c6444e12d7f701e69b42c171f.rdpack",
+      "kind": "reetalk",
+      "contentId": "en-t01-s01",
+      "language": "en",
+      "categoryId": "introductions",
+      "version": 3,
+      "sha256": "d22689ed0ca1af6c16562d8d2556a2d1fa1d441c6444e12d7f701e69b42c171f",
+      "sizeBytes": 7814,
+      "cover": true,
+      "entries": [
+        "dialogue.json",
+        "audio.wav",
+        "cover.png"
+      ],
+      "installable": false,
+      "problems": [
+        "file name says v4 but the pack says v3"
+      ]
+    },
+    {
+      "file": "invalid/reetalk-broken-audio/v000003-7470f1d69b56003d5c563a9a0a3c7f1fa68089b670f2175096a2f3457753bb04.rdpack",
+      "kind": "reetalk",
+      "contentId": "en-t01-s01",
+      "language": "en",
+      "categoryId": "introductions",
+      "version": 3,
+      "sha256": "7470f1d69b56003d5c563a9a0a3c7f1fa68089b670f2175096a2f3457753bb04",
+      "sizeBytes": 7821,
+      "cover": true,
+      "entries": [
+        "dialogue.json",
+        "audio.wav",
+        "cover.png"
+      ],
+      "installable": false,
+      "problems": [
+        "audio bytes do not match the sha256 declared in the content file"
+      ]
+    },
+    {
+      "file": "invalid/song-tampered/v000002-2488148f3d7189fbde77027570143f7be674773c00368188d0a338ca997189a3.rdpack",
+      "kind": null,
+      "contentId": "",
+      "language": "",
+      "version": null,
+      "sha256": "2488148f3d7189fbde77027570143f7be674773c00368188d0a338ca997189a3",
+      "sizeBytes": 4049,
+      "cover": false,
+      "entries": [],
+      "installable": false,
+      "problems": [
+        "cannot open the pack (header/AES-GCM): Unsupported state or unable to authenticate data"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "song-install-v1",
+      "installed": null,
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb",
+        "packageSizeBytes": 4034
+      },
+      "file": "song/v000001-adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb.rdpack",
+      "expect": "install",
+      "button": "download"
+    },
+    {
+      "id": "song-update-v2",
+      "installed": {
+        "file": "song/v000001-adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb.rdpack",
+        "version": 1,
+        "sha256": "adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba",
+        "packageSizeBytes": 4049
+      },
+      "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+      "expect": "install",
+      "button": "update"
+    },
+    {
+      "id": "song-up-to-date",
+      "installed": {
+        "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+        "version": 2,
+        "sha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba",
+        "packageSizeBytes": 4049
+      },
+      "file": null,
+      "expect": "no-action",
+      "button": "none"
+    },
+    {
+      "id": "song-rollback-v1-after-v2",
+      "installed": {
+        "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+        "version": 2,
+        "sha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb",
+        "packageSizeBytes": 4034
+      },
+      "file": null,
+      "expect": "refuse",
+      "button": "none",
+      "reason": "older than the installed version"
+    },
+    {
+      "id": "song-same-version-other-hash",
+      "installed": {
+        "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+        "version": 2,
+        "sha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb",
+        "packageSizeBytes": 4049
+      },
+      "file": null,
+      "expect": "refuse",
+      "button": "none",
+      "reason": "same version with a different sha256"
+    },
+    {
+      "id": "song-wrong-song-id",
+      "installed": null,
+      "catalog": {
+        "kind": "song",
+        "songId": "another-song",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba",
+        "packageSizeBytes": 4049
+      },
+      "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+      "expect": "reject",
+      "button": "download",
+      "reason": "identity"
+    },
+    {
+      "id": "song-wrong-language",
+      "installed": null,
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "es",
+        "packageVersion": 2,
+        "packageSha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba",
+        "packageSizeBytes": 4049
+      },
+      "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+      "expect": "reject",
+      "button": "download",
+      "reason": "language"
+    },
+    {
+      "id": "song-catalog-version-differs",
+      "installed": {
+        "file": "song/v000001-adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb.rdpack",
+        "version": 1,
+        "sha256": "adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 3,
+        "packageSha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba",
+        "packageSizeBytes": 4049
+      },
+      "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "pack version 2 ≠ catalog packageVersion 3"
+    },
+    {
+      "id": "song-no-release",
+      "installed": {
+        "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+        "version": 2,
+        "sha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 3,
+        "packageSha256": "cf04660d28c7523ebaceaf3d552b01777c1935d01f9c270ddffa01fe32a0c5d3",
+        "packageSizeBytes": 3980
+      },
+      "file": "invalid/song-no-release/v000003-cf04660d28c7523ebaceaf3d552b01777c1935d01f9c270ddffa01fe32a0c5d3.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "no release block"
+    },
+    {
+      "id": "song-release-differs-from-name",
+      "installed": {
+        "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+        "version": 2,
+        "sha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 4,
+        "packageSha256": "f2605dbc89fc048cb22745423ef7eec3d8d1002caff3d03d77a49595b995a28e",
+        "packageSizeBytes": 4049
+      },
+      "file": "invalid/song-release-3-named-4/v000004-f2605dbc89fc048cb22745423ef7eec3d8d1002caff3d03d77a49595b995a28e.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "file name says v4 but the pack says v3"
+    },
+    {
+      "id": "song-broken-audio",
+      "installed": {
+        "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+        "version": 2,
+        "sha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 3,
+        "packageSha256": "8ded4b78e2f3ada26ea96df5c2c83315cbd83830d756c970049b532a09726a5e",
+        "packageSizeBytes": 4056
+      },
+      "file": "invalid/song-broken-audio/v000003-8ded4b78e2f3ada26ea96df5c2c83315cbd83830d756c970049b532a09726a5e.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "audio bytes do not match"
+    },
+    {
+      "id": "song-tampered-ciphertext",
+      "installed": {
+        "file": "song/v000001-adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb.rdpack",
+        "version": 1,
+        "sha256": "adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "2488148f3d7189fbde77027570143f7be674773c00368188d0a338ca997189a3",
+        "packageSizeBytes": 4049
+      },
+      "file": "invalid/song-tampered/v000002-2488148f3d7189fbde77027570143f7be674773c00368188d0a338ca997189a3.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "AES-GCM"
+    },
+    {
+      "id": "song-download-wrong-bytes",
+      "installed": {
+        "file": "song/v000001-adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb.rdpack",
+        "version": 1,
+        "sha256": "adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5",
+        "packageSizeBytes": 4049
+      },
+      "file": "song/v000002-7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "sha256 differs from catalog"
+    },
+    {
+      "id": "song-catalog-without-version",
+      "installed": {
+        "file": "song/v000001-adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb.rdpack",
+        "version": 1,
+        "sha256": "adc4b2782ce04198aa708b51ae7e13adc40a1736ecc3186f2196849e065b62eb"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": null,
+        "packageSha256": "7fe34271a7eb94f4b8b4ea590a2f2590cf8312da5d94d2c8ca53995275fc88ba",
+        "packageSizeBytes": 4049
+      },
+      "file": null,
+      "expect": "refuse",
+      "button": "none",
+      "reason": "no verified packageVersion"
+    },
+    {
+      "id": "reetalk-install-v1-without-cover",
+      "installed": null,
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s01",
+        "categoryId": "introductions",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "520d4973e5998bd43f3f38097aadb815e1cb4d80ee3e45526ff6b85859ad17a0",
+        "packageSizeBytes": 7508
+      },
+      "file": "reetalk/v000001-520d4973e5998bd43f3f38097aadb815e1cb4d80ee3e45526ff6b85859ad17a0.rdpack",
+      "expect": "install",
+      "button": "download"
+    },
+    {
+      "id": "reetalk-update-v2-with-cover",
+      "installed": {
+        "file": "reetalk/v000001-520d4973e5998bd43f3f38097aadb815e1cb4d80ee3e45526ff6b85859ad17a0.rdpack",
+        "version": 1,
+        "sha256": "520d4973e5998bd43f3f38097aadb815e1cb4d80ee3e45526ff6b85859ad17a0"
+      },
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s01",
+        "categoryId": "introductions",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5",
+        "packageSizeBytes": 7814
+      },
+      "file": "reetalk/v000002-c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5.rdpack",
+      "expect": "install",
+      "button": "update"
+    },
+    {
+      "id": "reetalk-rollback-v1-after-v2",
+      "installed": {
+        "file": "reetalk/v000002-c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5.rdpack",
+        "version": 2,
+        "sha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5"
+      },
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s01",
+        "categoryId": "introductions",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "520d4973e5998bd43f3f38097aadb815e1cb4d80ee3e45526ff6b85859ad17a0",
+        "packageSizeBytes": 7508
+      },
+      "file": null,
+      "expect": "refuse",
+      "button": "none",
+      "reason": "older than the installed version"
+    },
+    {
+      "id": "reetalk-same-version-other-hash",
+      "installed": {
+        "file": "reetalk/v000002-c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5.rdpack",
+        "version": 2,
+        "sha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5"
+      },
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s01",
+        "categoryId": "introductions",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "520d4973e5998bd43f3f38097aadb815e1cb4d80ee3e45526ff6b85859ad17a0",
+        "packageSizeBytes": 7814
+      },
+      "file": null,
+      "expect": "refuse",
+      "button": "none",
+      "reason": "same version with a different sha256"
+    },
+    {
+      "id": "reetalk-wrong-dialogue-id",
+      "installed": null,
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s02",
+        "categoryId": "introductions",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5",
+        "packageSizeBytes": 7814
+      },
+      "file": "reetalk/v000002-c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5.rdpack",
+      "expect": "reject",
+      "button": "download",
+      "reason": "identity"
+    },
+    {
+      "id": "reetalk-wrong-category",
+      "installed": null,
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s01",
+        "categoryId": "food-and-restaurants",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5",
+        "packageSizeBytes": 7814
+      },
+      "file": "reetalk/v000002-c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5.rdpack",
+      "expect": "reject",
+      "button": "download",
+      "reason": "categoryId"
+    },
+    {
+      "id": "reetalk-wrong-language",
+      "installed": null,
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s01",
+        "categoryId": "introductions",
+        "language": "tr",
+        "packageVersion": 2,
+        "packageSha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5",
+        "packageSizeBytes": 7814
+      },
+      "file": "reetalk/v000002-c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5.rdpack",
+      "expect": "reject",
+      "button": "download",
+      "reason": "language"
+    },
+    {
+      "id": "reetalk-version-differs-from-name",
+      "installed": {
+        "file": "reetalk/v000002-c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5.rdpack",
+        "version": 2,
+        "sha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5"
+      },
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s01",
+        "categoryId": "introductions",
+        "language": "en",
+        "packageVersion": 4,
+        "packageSha256": "d22689ed0ca1af6c16562d8d2556a2d1fa1d441c6444e12d7f701e69b42c171f",
+        "packageSizeBytes": 7814
+      },
+      "file": "invalid/reetalk-version-3-named-4/v000004-d22689ed0ca1af6c16562d8d2556a2d1fa1d441c6444e12d7f701e69b42c171f.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "file name says v4 but the pack says v3"
+    },
+    {
+      "id": "reetalk-broken-audio",
+      "installed": {
+        "file": "reetalk/v000002-c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5.rdpack",
+        "version": 2,
+        "sha256": "c5fb7ea793e21db92856f4570fa340a463af88ea4baa20d098d20a18ba8eb4c5"
+      },
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s01",
+        "categoryId": "introductions",
+        "language": "en",
+        "packageVersion": 3,
+        "packageSha256": "7470f1d69b56003d5c563a9a0a3c7f1fa68089b670f2175096a2f3457753bb04",
+        "packageSizeBytes": 7821
+      },
+      "file": "invalid/reetalk-broken-audio/v000003-7470f1d69b56003d5c563a9a0a3c7f1fa68089b670f2175096a2f3457753bb04.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "audio bytes do not match"
+    }
+  ]
+}

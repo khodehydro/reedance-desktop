@@ -308,7 +308,7 @@ export async function requestImage(
 
 /**
  * Generated images live in the dialogue's package folder (1.0.23), next to
- * the `.rdpack` versions and `latest.json`:
+ * the `.rdpack` versions (the ReeTalk `latest.json` is gone since 1.0.34):
  *   <archive>/<lang>/<dialogueId>/generated-covers/cover-YYYYMMDD-HHMMSS-<id8>.jpg
  *   <archive>/<lang>/<dialogueId>/cover.jpg        ← the applied cover
  * They are kept (never pruned) so an earlier picture can be reused later via

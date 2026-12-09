@@ -8,7 +8,7 @@ import path from "node:path";
  *   projects/<id>/       immutable copies of operator-selected audio/cover
  *   raw/<sha>.json       the exact imported draft snapshot (audit trail)
  *   revisions/<id>.json  approved content snapshots
- *   archive/             immutable .rdpack output tree (+ latest.json for ReeTalk)
+ *   archive/             immutable .rdpack output tree (pack-only, no latest.json)
  *                        (ReeTalk package folders also hold cover.jpg and
  *                        generated-covers/, 1.0.23)
  *   keys/keystore.json   AES/Ed25519 material protected with safeStorage
@@ -60,8 +60,8 @@ export function projectDir(projectId: string): string {
 /**
  * The package folder of one song / dialogue inside the archive:
  * `<archive>/<targetLanguage>/<songId|dialogueId>/` — the `.rdpack` versions
- * and `cover.*`. Songs (1.0.28) have nothing else; ReeTalk also keeps
- * `latest.json`, `manifests/` and the Gemini images in `generated-covers/`.
+ * and `cover.*`. No `latest.json`/`manifests/` (songs 1.0.28, ReeTalk 1.0.34);
+ * ReeTalk also keeps the Gemini images in `generated-covers/`.
  */
 export function packageDirFor(archiveRoot: string, targetLanguage: string, contentId: string): string {
   return assertInside(archiveRoot, path.join(archiveRoot, targetLanguage, contentId));

@@ -5,12 +5,11 @@ import path from "node:path";
 import test, { after, before } from "node:test";
 import type { ReetalkDraft, ReetalkDialogue } from "../src/shared/types";
 import { decryptPack } from "../src/main/crypto/pack";
-import { verifyManifest } from "../src/main/crypto/sign";
 import { readZipStrict, ZIP_MAX_TOTAL } from "../src/main/crypto/zip";
 import { closeDatabase, openDatabase } from "../src/main/db";
 import { runQuickExport, verifyExport } from "../src/main/exporter";
 import { importDraftFile, replaceDraftFile } from "../src/main/import";
-import { ensureStudioKeys, getAesKey, getSigningPublicKey } from "../src/main/keys";
+import { ensureStudioKeys, getAesKey } from "../src/main/keys";
 import { COVER_LIMITS, coverDimensions, importAudio, importCover, withMeasuredDuration } from "../src/main/media";
 import {
   distributeMarks,
@@ -79,7 +78,7 @@ function makeDraft(): ReetalkDraft {
   return {
     draftSchemaVersion: 1,
     contentType: "reetalk",
-    dialogueId: "greeting-dialogue",
+    dialogueId: "en-t02-s01",
     categoryId: "daily-life",
     targetLanguage: "en",
     locale: "en-US",
@@ -244,10 +243,10 @@ test("importing the draft creates a separate ReeTalk project", () => {
 
   const result = importDraftFile(filePath);
   projectId = result.projectId;
-  assert.equal(result.songId, "greeting-dialogue");
+  assert.equal(result.songId, "en-t02-s01");
   const detail = getProjectDetail(projectId);
   assert.equal(detail.summary.kind, "reetalk");
-  assert.equal(detail.summary.songId, "greeting-dialogue");
+  assert.equal(detail.summary.songId, "en-t02-s01");
   assert.equal(detail.summary.state, "raw-imported");
   assert.equal(detail.summary.lineCount, 12);
   assert.equal(detail.summary.title, "سلام و احوالپرسی");
@@ -260,7 +259,7 @@ test("ReeTalk content is editable in the studio, identity stays fixed", () => {
   assert.throws(() => saveContent(projectId, {} as never), /ReeTalk dialogue/);
   const original = getProjectDetail(projectId).content as ReetalkDraft;
   const renamed = structuredClone(original);
-  renamed.dialogueId = "another-dialogue";
+  renamed.dialogueId = "en-t02-s02";
   assert.throws(() => saveContent(projectId, renamed), /dialogueId is immutable/);
 
   // Edit a card and link it to the turns it comes from.
@@ -401,7 +400,7 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
     assert.ok(card.evidenceTurnIds === undefined || card.evidenceTurnIds.length > 0, "an empty card evidence list is never published");
   }
   assert.equal(dialogue.schemaVersion, 1);
-  assert.equal(dialogue.dialogueId, "greeting-dialogue");
+  assert.equal(dialogue.dialogueId, "en-t02-s01");
   assert.equal(dialogue.contentVersionCode, 2);
 
   // Recorded end is kept (the gap stays), missing ends fall back to the next
@@ -422,20 +421,22 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
     [],
   );
 
-  // Manifest payload v2: exactly the contract fields, no displayVersion.
+  // 1.0.34 pack-only: the record stays in the database; no latest.json / manifests/ on disk.
   const payload = readPayload(outcome.exportId) as Record<string, unknown>;
   assert.equal(payload.manifestVersion, 2);
   assert.equal(payload.contentType, "reetalk");
-  assert.equal(payload.dialogueId, "greeting-dialogue");
+  assert.equal(payload.dialogueId, "en-t02-s01");
+  assert.equal(payload.categoryId, "daily-life");
   assert.equal(payload.contentVersionCode, 2);
   assert.equal("displayVersion" in payload, false, "v2 has no displayVersion");
-  assert.equal("releasedAt" in payload, false, "v2 has no releasedAt");
   assert.equal(payload.package && (payload.package as { sha256?: string }).sha256, outcome.packSha256);
-
-  const envelope = JSON.parse(fs.readFileSync(outcome.manifestPath, "utf8"));
-  const verdict = verifyManifest(envelope, getSigningPublicKey(signatureKeyId) ?? Buffer.alloc(0));
-  assert.equal(verdict.ok, true, verdict.reason);
-  assert.equal(verdict.payload?.package.sha256, outcome.packSha256);
+  assert.equal(outcome.manifestPath, "");
+  assert.equal(outcome.manifestUrlHint, "");
+  const folder = path.dirname(outcome.packPath);
+  assert.equal(fs.existsSync(path.join(folder, "latest.json")), false, "no latest.json for ReeTalk any more");
+  assert.equal(fs.existsSync(path.join(folder, "manifests")), false, "no manifests/ for ReeTalk any more");
+  assert.equal(path.basename(outcome.packPath), `v000002-${outcome.packSha256}.rdpack`);
+  void signatureKeyId;
 });
 
 test("a recorded end that overlaps the next turn locks the export", () => {
@@ -490,7 +491,7 @@ test("replacing the JSON keeps audio, cover and timings; the next export gets a 
 
   // Same profile and id only.
   const renamed = structuredClone(next);
-  renamed.dialogueId = "other-dialogue";
+  renamed.dialogueId = "en-t02-s03";
   fs.writeFileSync(file, JSON.stringify(renamed));
   assert.throws(() => replaceDraftFile(projectId, file), /dialogueId is immutable/);
   assert.throws(() => replaceDraftFile(projectId, path.join(fixtures, "quiet-step.rddraft.json")), /song draft cannot replace/);

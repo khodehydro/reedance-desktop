@@ -62,13 +62,11 @@
 
 ### تصویرها در پوشهٔ پکیج (از نسخهٔ 1.0.23)
 
-هر تصویری که با Gemini ساخته می‌شود مستقیم در **پوشهٔ پکیج همان مکالمه** ذخیره می‌شود؛ همان پوشه‌ای که فایل‌های `.rdpack`، `latest.json` و پوشهٔ `manifests` در آن هستند:
+هر تصویری که با Gemini ساخته می‌شود مستقیم در **پوشهٔ پکیج همان مکالمه** ذخیره می‌شود؛ همان پوشه‌ای که فایل‌های `.rdpack` در آن هستند (از 1.0.34 دیگر `latest.json` و `manifests` ساخته نمی‌شود):
 
 ```
 <پوشهٔ خروجی>\<زبان>\<dialogueId>\
     v000001-….rdpack
-    latest.json
-    manifests\
     cover.jpg                  ← کاور فعلی مکالمه
     generated-covers\
         cover-20261125-143205-ab12cd34.jpg
@@ -85,6 +83,15 @@
 - اگر کاور انتخاب کرده باشید، مثل قبل داخل بسته می‌رود و `cover.jpg` هم کنار بسته در پوشهٔ پکیج قرار می‌گیرد؛ همان فایلی که بعداً می‌شود لینکش را به اپ داد تا کاربر قبل از دانلود ببیند.
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
+
+## نسخهٔ بسته داخل خود بسته؛ ری‌تاک هم فقط بسته (از نسخهٔ 1.0.34)
+
+- **نسخه داخل فایل است:** پنل و اپ شمارهٔ نسخه را از داخل بسته می‌خوانند — آهنگ: `release.contentVersionCode` در `lesson.json`، ری‌تاک: `contentVersionCode` در `dialogue.json` (عدد صحیح ۱ تا ۲۱۴۷۴۸۳۶۴۷). نام فایل (`v000002-<sha256>.rdpack`) همان عدد را تکرار می‌کند و اگر روزی با داخل بسته فرق کند، خروجی و «بازبینی» خطا می‌دهند.
+- **ری‌تاک هم مثل آهنگ فقط `.rdpack` است** (و اگر کاور دارد، `cover` کنارش). دیگر `latest.json` و `manifests` ساخته نمی‌شود و نسخه‌های قدیمی آن‌ها هنگام بازشدن برنامه، «بازبینی آرشیو» و هر خروجی خودکار حذف می‌شوند (فایل‌های ناشناس دست نمی‌خورند). در پنل فقط فایل `.rdpack` را انتخاب کنید. فیلدهای «نشانی پایهٔ میزبانی» حذف شدند.
+- **شناسهٔ ری‌تاک:** `dialogueId` باید به شکل `<زبان>-t<دو رقم>-s<دو رقم>` باشد، مثل `en-t01-s01`، و با زبان خود دیالوگ شروع شود. شناسه‌ای مثل `greeting-dialogue` دیگر وارد نمی‌شود.
+- **هویت ثابت:** شناسه، زبان و دستهٔ ری‌تاک (`categoryId`) بین نسخه‌ها عوض نمی‌شود. جایگزینی JSON با دستهٔ دیگر رد می‌شود، و خروجی‌ای که زبان یا دسته‌اش با خروجی‌های قبلی همان شناسه فرق کند ساخته نمی‌شود. برای محتوای واقعاً تازه شناسهٔ تازه بسازید.
+- **شمارهٔ نسخه محلی است:** برنامه شمارهٔ بعدیِ آزاد همین شناسه را روی همین کامپیوتر انتخاب می‌کند. شما تصمیم می‌گیرید چه چیزی آپلود شود؛ پنل همان نسخه با بایت‌های متفاوت را رد می‌کند، پس نسخه‌ای را که آپلود کرده‌اید روی کامپیوتر دیگری بدون آرشیوش دوباره نسازید.
+- **برای اندروید:** پوشهٔ `contracts/fixtures/android-packs/` بسته‌های واقعی استودیو (آهنگ v1/v2، ری‌تاک `en-t01-s01` نسخهٔ ۱ بدون کاور و نسخهٔ ۲ با کاور، و ۶ بستهٔ خراب) و فایل `index.json` با ۲۳ حالت آزمون (چه دکمه‌ای نشان داده شود و نتیجهٔ نصب) را دارد. قواعد در `src/main/packCheck.ts` هستند.
 
 ## ظاهر تخت، شبیه پنل مدیریت (از نسخهٔ 1.0.33)
 
@@ -148,7 +155,7 @@
 ```
 
 - **دیگر `latest.json` و پوشهٔ `manifests` برای آهنگ ساخته نمی‌شود.** در پنل فقط لینک فایل `.rdpack` و لینک `cover.jpg` را وارد کنید.
-- **پاک‌سازی آرشیو قدیمی:** `latest.json` و `manifests/` آهنگ‌هایی که نسخه‌های قبلی ساخته بودند، هنگام بازشدن برنامه، با «بازبینی آرشیو» و با هر خروجی آهنگ خودکار حذف می‌شوند. فقط فایل‌های امضاشدهٔ آهنگ حذف می‌شوند؛ **ری‌تاک دست نمی‌خورد** و مثل قبل `latest.json` و `manifests` دارد.
+- **پاک‌سازی آرشیو قدیمی:** `latest.json` و `manifests/` آهنگ‌هایی که نسخه‌های قبلی ساخته بودند، هنگام بازشدن برنامه، با «بازبینی آرشیو» و با هر خروجی آهنگ خودکار حذف می‌شوند. فقط فایل‌های امضاشدهٔ استودیو حذف می‌شوند. (از 1.0.34 همین کار برای ری‌تاک هم انجام می‌شود.)
 - **نسخه:** شمارهٔ نسخه همیشه در نام فایل است (`v000007`). از 1.0.31 بخش `release` (شمارهٔ نسخه، نسخهٔ نمایشی و زمان انتشار) **همیشه** داخل `lesson.json` رمزشده هم نوشته می‌شود تا اپ جلوی نصب نسخهٔ قدیمی‌تر را از روی خود محتوا بگیرد. اندروید تا 0.1.6 بستهٔ دارای این بخش را نصب نمی‌کند؛ بسته‌های تازه به اندروید 0.1.7 نیاز دارند.
 - **انتشار آهنگ:** به‌جای نشانی `latest.json`، لینک HTTPS خود فایل `.rdpack` بررسی می‌شود (دانلود، مقایسهٔ حجم و SHA-256 با نسخهٔ آرشیو).
 - مشخصات تغییر اندروید: `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
@@ -198,7 +205,7 @@
 | ۱. ورود پیش‌نویس | «ورود پیش‌نویس» → فایل `*.rddraft.json` | ساختار و قواعد محتوایی بدون خطا؛ هیچ timing/مدیایی در فایل نباشد |
 | ۲. انتخاب صوت | تب «صوت» → انتخاب فایل از سیستم | کپی محلی، هش SHA-256، کدک و مدت اندازه‌گیری شود |
 | ۳. سینک لیریک | تب «تایم‌لاین» → دکمهٔ **توزیع یکنواخت** یا ثبت دستی با `M` | هر سطر زمان شروع دارد، زمان‌ها صعودی و داخل مدت صوت‌اند |
-| ۴. خروجی | تب «خروجی» → دکمهٔ **دریافت فایل خروجی** | ساخت `.rdpack` (کلید `enc-main`)؛ آهنگ: فقط بسته + `cover` کنارش، ری‌تاک: + `latest.json` امضاشده؛ بدون هیچ رمزی؛ همه‌ی داخلی بسته با حداکثر سطح DEFLATE فشرده می‌شود |
+| ۴. خروجی | تب «خروجی» → دکمهٔ **دریافت فایل خروجی** | ساخت `.rdpack` (کلید `enc-main`)؛ فقط بسته + `cover` کنارش (آهنگ و ری‌تاک)؛ بدون هیچ رمزی؛ همه‌ی داخلی بسته با حداکثر سطح DEFLATE فشرده می‌شود |
 
 سینک لیریک (از نسخهٔ 1.0.9): محور تایم‌لاین **از چپ به راست** است و waveform دقیقاً با زمان واقعی فایل هم‌تراز است — طول صوت را خودِ دیکدر صوتی اندازه می‌گیرد و اگر با سربرگ فایل (مثلاً MP3های VBR یا دارای کاور بزرگ) بیش از ۲۵۰ میلی‌ثانیه اختلاف داشت، مقدار دیکدر جایگزین می‌شود. فقط یک خط نارنجی (**نوک پخش**) وجود دارد: با گوش دادن پخش کنید و در لحظهٔ درست **ثبت شروع سطر (M)** را بزنید؛ سطر بعدی خودکار انتخاب می‌شود. **ثبت پایان سطر (E)** پایانِ سطرِ در حال پخش را ثبت می‌کند. این دو دکمهٔ بزرگ در «میز ثبت» زیر waveform کنار متن و ترجمهٔ سطر انتخابی قرار دارند. در جدول سطرها هر سطر دو ستون **شروع** و **پایان** دارد: ⏱ همان زمان را از نوک پخش ثبت می‌کند، می‌توانید زمان را تایپ کنید (Enter) و ▶ صدا را به آن نقطه می‌برد. پایانی که ثبت نکرده‌اید کم‌رنگ و ایتالیک نمایش داده می‌شود: این همان مقداری است که در خروجی پر می‌شود (شروع سطر بعدی، و برای آخرین سطر = پایان صوت). مشکلات (بدون شروع، ترتیب اشتباه، بیرون از صوت، هم‌پوشانی در ReeTalk) کنار همان سطر و روی waveform قرمز نشان داده می‌شوند و قبل از ذخیره جلویشان گرفته می‌شود. سرعت پخش 0.5× تا 1× برای سینک دقیق، بزرگ‌نمایی با دکمه‌ها یا `Ctrl` + چرخ ماوس (حول نشانگر ماوس)، و حلقهٔ A/B برای تکرار یک بازه در دسترس است.
 
@@ -331,7 +338,7 @@
 
 ## انتشار
 
-تب «کتابخانه» هر نسخه، حجم، هش، وضعیت (`ساخته‌شده`/`تأییدشده`/`منتشرشده`/`ناموفق`) و فایل‌های گم‌شده را نشان می‌دهد. «بازبینی آرشیو» فایل‌ها را دوباره اسکن می‌کند. انتشار برای آهنگ، فایل `.rdpack` میزبانی‌شده روی HTTPS را بایت‌به‌بایت (حجم و SHA-256) با نسخهٔ آرشیو مقایسه می‌کند؛ برای ری‌تاک، `latest.json` میزبانی‌شده را با امضای محلی مقایسه می‌کند.
+تب «کتابخانه» هر نسخه، حجم، هش، وضعیت (`ساخته‌شده`/`تأییدشده`/`منتشرشده`/`ناموفق`) و فایل‌های گم‌شده را نشان می‌دهد. «بازبینی آرشیو» فایل‌ها را دوباره اسکن می‌کند. انتشار، فایل `.rdpack` میزبانی‌شده روی HTTPS را بایت‌به‌بایت (حجم و SHA-256) با نسخهٔ آرشیو مقایسه می‌کند (آهنگ و ری‌تاک).
 
 ## آمار
 
@@ -350,6 +357,8 @@ Install `Reedance-Studio-Setup-1.0.33-x64.exe`, accept the SmartScreen warning (
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
+
+**Package version inside the pack, ReeTalk pack-only (1.0.34).** The panel and the app read the version from inside the pack (song `lesson.json` `release.contentVersionCode`, ReeTalk `dialogue.json` `contentVersionCode`, 1…2147483647); the file name repeats it and export/verify fail on any mismatch. ReeTalk exports are now just the `.rdpack` (plus a cover if any): no `latest.json`, no `manifests/`, and old ones are cleaned up like the song ones. `dialogueId` must look like `en-t01-s01` and start with the dialogue language. Id, language and ReeTalk `categoryId` never change across versions (JSON replace and export both refuse). Version codes are picked locally, so do not re-export an uploaded version on another PC without its archive. Real test packs for Android with 23 expected outcomes: `contracts/fixtures/android-packs/`.
 
 **Flat admin-panel look (1.0.33).** The whole Studio now matches the site admin panel: solid colours only (no gradients or shadows anywhere, just 1px borders), the Estedad font, line icons instead of text glyphs (sidebar, project tabs, transport, move/delete buttons, highlight stars, empty states), a top bar with a breadcrumb and round icon buttons, and stat cards with a tinted icon tile and a large number. Light and dark use the site palette with `#2e70df` as the primary blue.
 
@@ -461,7 +470,7 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 
 **Song packs without latest.json (1.0.28).**
 - **Output:** a song release is just `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable `cover.*` next to it for the panel's image link. No `latest.json`, no `manifests/`.
-- **Cleanup:** song `latest.json` / `manifests/` left by older versions are deleted at start-up, on *Rescan archive* and on every song export. Only signed song manifests are touched; ReeTalk keeps its manifests.
+- **Cleanup:** song `latest.json` / `manifests/` left by older versions are deleted at start-up, on *Rescan archive* and on every song export. Only signed studio manifests are touched (ReeTalk ones too since 1.0.34).
 - **Version:** always in the file name. Since 1.0.31 `release {contentVersionCode, displayVersion, releasedAt}` is always written into the encrypted `lesson.json` too. Android ≤ 0.1.6 rejects it, so new song packs need Android 0.1.7.
 - **Publish:** for songs the hosted `.rdpack` link itself is downloaded and compared (size + SHA-256).
 - **Android spec:** `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.

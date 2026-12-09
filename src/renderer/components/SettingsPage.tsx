@@ -29,13 +29,11 @@ export function SettingsPage({
   const { t, lang, setLang } = useLang();
   const toast = useToast();
   const [archiveDir, setArchiveDir] = useState(settings?.archiveDir ?? "");
-  const [manifestBase, setManifestBase] = useState(settings?.defaultManifestBaseUrl ?? "");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (settings) {
       setArchiveDir(settings.archiveDir);
-      setManifestBase(settings.defaultManifestBaseUrl);
     }
   }, [settings]);
 
@@ -44,7 +42,6 @@ export function SettingsPage({
     try {
       const next = await api.settings.set({
         archiveDir,
-        defaultManifestBaseUrl: manifestBase,
         ...patch,
       });
       onSettings(next);
@@ -131,13 +128,6 @@ export function SettingsPage({
                 {t("انتخاب…", "Choose…")}
               </Button>
             </div>
-          </Field>
-          <Field
-            label={t("نشانی پایهٔ میزبانی (اختیاری)", "hosting base URL (optional)")}
-            hint={t("اگر جایی منتشر نمی‌کنید خالی بگذارید.", "Leave empty when nothing is hosted.")}
-            wide
-          >
-            <TextInput value={manifestBase} onChange={setManifestBase} mono dir="ltr" />
           </Field>
         </div>
         <p className="tiny muted">
