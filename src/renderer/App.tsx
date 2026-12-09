@@ -11,6 +11,8 @@ import {
 import { api, isMock } from "./api";
 import { LangContext, type Lang } from "./i18n";
 import { LibraryPage } from "./components/LibraryPage";
+import { SidebarNav } from "./components/Sidebar";
+import { HOME_SCOPE, groupOf, scopeTitle, type LibraryScope } from "./libraryScope";
 import { ProjectPage } from "./components/ProjectPage";
 import { Splash } from "./components/Splash";
 import { StatsPage } from "./components/StatsPage";
@@ -30,7 +32,7 @@ import {
 } from "./components/ui";
 
 type View =
-  | { name: "library" }
+  | ({ name: "library" } & LibraryScope)
   | { name: "project"; projectId: string }
   | { name: "stats" }
   | { name: "settings" };
@@ -52,7 +54,10 @@ function AppInner(): React.ReactElement {
   const [info, setInfo] = useState<AppInfo | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
   const [library, setLibrary] = useState<LibraryData>(EMPTY_LIBRARY);
-  const [view, setView] = useState<View>({ name: "library" });
+  const [view, setView] = useState<View>({ name: "library", ...HOME_SCOPE });
+  /** Where "back" from a project returns: the library scope it was opened from. */
+  const [lastScope, setLastScope] = useState<LibraryScope>(HOME_SCOPE);
+  const [newProjectLanguage, setNewProjectLanguage] = useState<TargetLanguage | undefined>(undefined);
   const [booted, setBooted] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const [fatal, setFatal] = useState<string | null>(null);
@@ -60,6 +65,12 @@ function AppInner(): React.ReactElement {
   const [busy, setBusy] = useState<string | null>(null);
   const toast = useToast();
   const bootStarted = useRef(Date.now());
+
+  const openScope = useCallback((scope: LibraryScope) => {
+    setLastScope(scope);
+    setView({ name: "library", ...scope });
+  }, []);
+  const backToLibrary = useCallback(() => setView({ name: "library", ...lastScope }), [lastScope]);
 
   const lang: Lang = settings?.lang ?? "fa";
   const theme: ThemeMode = settings?.theme ?? "dark";
@@ -204,42 +215,34 @@ function AppInner(): React.ReactElement {
     }
   }, [refreshLibrary, t, toast]);
 
+  const openProject = view.name === "project" ? library.projects.find((project) => project.projectId === view.projectId) ?? null : null;
+  const currentScope: LibraryScope | null =
+    view.name === "library"
+      ? { kind: view.kind, language: view.language }
+      : openProject
+        ? { kind: openProject.kind, language: openProject.targetLanguage }
+        : null;
+
   return (
     <LangContext.Provider value={ctxValue}>
       <div className="app" dir={lang === "fa" ? "rtl" : "ltr"}>
         {showSplash || !booted ? <Splash fading={booted && !showSplash} /> : null}
         <aside className="sidebar">
-          <button className="brand" onClick={() => setView({ name: "library" })} title="Reedance Studio">
+          <button className="brand" onClick={() => openScope(HOME_SCOPE)} title="Reedance Studio">
             <img src="./logo.png" alt="" />
             <span>
               <strong>Reedance</strong>
               <small>Content Studio</small>
             </span>
           </button>
-          <nav className="nav">
-            <button
-              className={`nav-item${view.name === "library" ? " nav-active" : ""}`}
-              onClick={() => setView({ name: "library" })}
-            >
-              <span className="nav-icon">▤</span>
-              <span>{t("کتابخانه", "Library")}</span>
-              <span className="nav-count">{library.counts.projects}</span>
-            </button>
-            <button
-              className={`nav-item${view.name === "stats" ? " nav-active" : ""}`}
-              onClick={() => setView({ name: "stats" })}
-            >
-              <span className="nav-icon">◔</span>
-              <span>{t("آمار", "Statistics")}</span>
-            </button>
-            <button
-              className={`nav-item${view.name === "settings" ? " nav-active" : ""}`}
-              onClick={() => setView({ name: "settings" })}
-            >
-              <span className="nav-icon">⚙</span>
-              <span>{t("تنظیمات", "Settings")}</span>
-            </button>
-          </nav>
+          <SidebarNav
+            library={library}
+            page={view.name}
+            scope={currentScope}
+            onScope={openScope}
+            onStats={() => setView({ name: "stats" })}
+            onSettings={() => setView({ name: "settings" })}
+          />
 
           <div className="sidebar-foot">
             {info ? (
@@ -263,20 +266,30 @@ function AppInner(): React.ReactElement {
         <main className="workspace">
           <header className="topbar">
             <div className="crumbs">
-              {view.name !== "library" ? (
-                <button className="crumb-back" onClick={() => setView({ name: "library" })}>
-                  ‹ {t("کتابخانه", "Library")}
-                </button>
-              ) : null}
-              <span className="crumb-current">
-                {view.name === "library"
-                  ? t("کتابخانهٔ محتوا", "Content library")
-                  : view.name === "stats"
-                    ? t("آمار و گزارش", "Statistics")
-                    : view.name === "settings"
-                      ? t("تنظیمات", "Settings")
-                      : t("ویرایش پروژه", "Project editor")}
-              </span>
+              {view.name === "project" ? (
+                <>
+                  <button className="crumb-back" onClick={backToLibrary}>
+                    ‹ {scopeTitle(lastScope, lang)}
+                  </button>
+                  <span className="crumb-current">
+                    {openProject ? `${openProject.title || openProject.songId}` : t("ویرایش پروژه", "Project editor")}
+                  </span>
+                  {openProject ? (
+                    <Badge tone="muted">
+                      {t(groupOf(openProject.kind).itemFa, groupOf(openProject.kind).itemEn)} · {openProject.targetLanguage.toUpperCase()}
+                    </Badge>
+                  ) : null}
+                </>
+              ) : view.name === "library" ? (
+                <span className="crumb-current">{scopeTitle(view, lang)}</span>
+              ) : (
+                <>
+                  <button className="crumb-back" onClick={backToLibrary}>
+                    ‹ {scopeTitle(lastScope, lang)}
+                  </button>
+                  <span className="crumb-current">{view.name === "stats" ? t("آمار و گزارش", "Statistics") : t("تنظیمات", "Settings")}</span>
+                </>
+              )}
             </div>
             <div className="topbar-actions">
               {isMock ? <Badge tone="warn">{t("پیش‌نمایش مرورگر", "browser preview")}</Badge> : null}
@@ -313,10 +326,15 @@ function AppInner(): React.ReactElement {
                 library={library}
                 info={info}
                 busy={busy}
+                scope={{ kind: view.kind, language: view.language }}
+                onScope={openScope}
                 onRefresh={refreshLibrary}
                 onRescan={rescan}
                 onImport={runImport}
-                onNewProject={() => setNewProjectOpen(true)}
+                onNewProject={(language) => {
+                  setNewProjectLanguage(language);
+                  setNewProjectOpen(true);
+                }}
                 onOpenProject={(projectId) => setView({ name: "project", projectId })}
                 onStats={() => setView({ name: "stats" })}
               />
@@ -324,7 +342,7 @@ function AppInner(): React.ReactElement {
               <ProjectPage
                 key={view.projectId}
                 projectId={view.projectId}
-                onBack={() => setView({ name: "library" })}
+                onBack={backToLibrary}
                 onRefreshLibrary={refreshLibrary}
                 onOpenStats={() => setView({ name: "stats" })}
               />
@@ -344,6 +362,7 @@ function AppInner(): React.ReactElement {
 
         <NewProjectModal
           open={newProjectOpen}
+          initialLanguage={newProjectLanguage}
           onClose={() => setNewProjectOpen(false)}
           onCreated={async (projectId) => {
             setNewProjectOpen(false);
@@ -358,10 +377,13 @@ function AppInner(): React.ReactElement {
 
 function NewProjectModal({
   open,
+  initialLanguage,
   onClose,
   onCreated,
 }: {
   open: boolean;
+  /** Preset from the language being viewed in the library. */
+  initialLanguage?: TargetLanguage;
   onClose: () => void;
   onCreated: (projectId: string) => Promise<void>;
 }): React.ReactElement {
@@ -377,6 +399,10 @@ function NewProjectModal({
   useEffect(() => {
     setLocale(LOCALES[language]);
   }, [language]);
+
+  useEffect(() => {
+    if (open && initialLanguage) setLanguage(initialLanguage);
+  }, [open, initialLanguage]);
 
   const submit = async (): Promise<void> => {
     setError(null);

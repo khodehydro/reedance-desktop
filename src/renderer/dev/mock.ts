@@ -21,6 +21,7 @@ import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { highlightCount } from "@shared/highlights";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import type { AutoSyncProgressEvent } from "@shared/types";
+import { LANGUAGE_META, type TargetLanguage } from "@shared/types";
 import {
   DEFAULT_TTS_MODEL,
   autoVoices,
@@ -772,14 +773,44 @@ export function createMockBridge(): StudioApi {
     preflight: preflight(),
   });
 
+  /** Extra library rows so the sidebar's package groups show several types and languages (list only). */
+  const showcase = (): ProjectSummary[] => {
+    const rows: [ProjectSummary["kind"], TargetLanguage, string, string, ProjectSummary["state"], number | null][] = [
+      ["song", "en", "Golden Hour", "song-golden-hour", "approved", 3],
+      ["song", "en", "Paper Planes", "song-paper-planes", "sync-incomplete", null],
+      ["song", "tr", "Gül Pembe", "song-gul-pembe", "review-ready", 1],
+      ["song", "es", "Bésame Mucho", "song-besame-mucho", "approved", 2],
+      ["reetalk", "en", "At the airport", "talk-airport", "approved", 1],
+      ["reetalk", "en", "Ordering coffee", "talk-coffee", "sync-incomplete", null],
+      ["reetalk", "tr", "Otelde", "talk-otelde", "audio-selected", null],
+    ];
+    return rows.map(([kind, language, title, songId, state, version], index) => ({
+      ...summary(),
+      projectId: `prj-showcase-${index}`,
+      kind,
+      songId,
+      targetLanguage: language,
+      locale: LANGUAGE_META[language].locale,
+      title,
+      artist: kind === "song" ? "Preview Artist" : "",
+      state,
+      timedCount: state === "approved" || state === "review-ready" ? 12 : 5,
+      reviewedCount: state === "approved" ? 12 : 3,
+      lineCount: 12,
+      exportCount: version ?? 0,
+      latestExportVersion: version,
+      updatedAt: new Date(Date.parse(NOW) - (index + 1) * 3_600_000).toISOString(),
+    }));
+  };
+
   const library = (): LibraryData => ({
-    projects: [summary()],
+    projects: [summary(), ...showcase()],
     exports: exportsList,
     archiveDir: settings.archiveDir,
     dataDir: "(browser preview) memory only",
     counts: {
-      songs: 1,
-      projects: 1,
+      songs: 1 + showcase().length,
+      projects: 1 + showcase().length,
       exports: exportsList.length,
       published: exportsList.filter((item) => item.publication).length,
       missing: 0,

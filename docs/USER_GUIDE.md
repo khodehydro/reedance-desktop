@@ -86,6 +86,19 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## نوار کناری: پکیج آهنگ‌ها و پکیج ری‌تاک (از نسخهٔ 1.0.32)
+
+کتابخانه دیگر همهٔ پکیج‌ها را کنار هم نشان نمی‌دهد. نوار کناری این بخش‌ها را دارد:
+
+- **داشبورد:** برای هر نوع پکیج یک کارت دارد و در آن، برای هر زبان یک کاشی با تعداد پروژه‌ها، تعداد خروجی‌گرفته، تعداد آماده و تعداد پروژه‌های دارای خطا. زیر آن فقط ۶ پروژهٔ آخر و ۸ خروجی آخر می‌آید.
+- **پکیج آهنگ‌ها** و **پکیج ری‌تاک:** هر کدام یک منوی بازشونده است با فلش ▾ که فهرست زبان‌ها را باز و بسته می‌کند. باز یا بسته بودن هر منو به خاطر سپرده می‌شود.
+  - زیر هر منو همهٔ زبان‌ها می‌آیند (انگلیسی، اسپانیایی، کره‌ای، ترکی استانبولی، آلمانی، فرانسوی، روسی) و کنار هر زبان تعداد پروژه‌هایش.
+  - کلیک روی نام منو همهٔ پکیج‌های آن نوع را نشان می‌دهد، دسته‌بندی‌شده بر اساس زبان.
+  - کلیک روی یک زبان فقط پکیج‌های همان نوع و همان زبان را نشان می‌دهد، همراه با جدول نسخه‌ها و آمار همان بخش.
+- **آمار** و **تنظیمات:** مثل قبل.
+
+عنوان صفحه و نوار بالا نشان می‌دهند در کدام بخش هستید؛ مثلاً «پکیج آهنگ‌ها · انگلیسی». اگر پروژه‌ای را باز کنید، دکمهٔ «‹» در نوار بالا شما را به همان بخش برمی‌گرداند. دکمهٔ «آهنگ خالی» در بخش یک زبان، همان زبان را از پیش انتخاب می‌کند. در بخش ری‌تاک این دکمه نیست، چون ری‌تاک فقط از پیش‌نویس ساخته می‌شود. نوع پکیج و زبان هنگام ورود پیش‌نویس از خود فایل خوانده می‌شود.
+
 ## واژه‌های مهم در لیریک Bold می‌شوند (از نسخهٔ 1.0.29)
 
 واژه‌هایی که در «★ مهم‌ها» انتخاب شده‌اند، داخل متن لیریک **Bold** نمایش داده می‌شوند. فیلد تازه‌ای لازم نیست؛ Bold از `lexemeId` توکن‌ها ساخته می‌شود:
@@ -326,6 +339,8 @@ Install `Reedance-Studio-Setup-1.0.31-x64.exe`, accept the SmartScreen warning (
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
+
+**Sidebar: song packs and ReeTalk packs (1.0.32).** The library no longer mixes every pack on one page. The sidebar has a **Dashboard** (one panel per package type with a tile per language: projects, exported, ready, with errors; then only the 6 most recent projects and 8 latest exports), then two collapsible groups, **Song packs** and **ReeTalk packs**. The ▾ caret opens or closes each group and the state is remembered. Each group lists every supported language with its project count: the group title shows all packs of that type grouped by language, and a language shows only that type in that language, with its own versions table and stats. The page title and top bar name the section (e.g. *Song packs · English*), and the back crumb of an opened project returns to it. *Blank song* inside a language preselects that language.
 
 Supported target languages are en, es, ko, tr, de, fr and ru (1.0.17). German,
 French and Russian work end to end in the studio, but Android 0.1.3 only installs

@@ -148,7 +148,7 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   const text = window.document.body.textContent ?? "";
   assert.deepEqual(errors, []);
   assert.ok(text.includes("HYDRO team"), "the splash/footer credits the HYDRO team");
-  assert.ok(text.includes("کتابخانه") || text.includes("Library"), "the library screen renders");
+  assert.ok(text.includes("داشبورد") || text.includes("Dashboard"), "the library dashboard renders");
   assert.ok(window.document.querySelector(".sidebar"), "the app shell renders the navigation");
 
   const clickNav = async (label: string): Promise<string> => {
@@ -212,8 +212,8 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.equal(ttsList().querySelectorAll(".tts-slot-test.is-ok").length, 13, "every saved key is tested");
   assert.equal(imageList().querySelectorAll(".tts-slot-test").length, 0, "testing speech keys leaves the image list alone");
 
-  const library = await clickNav("کتابخانه");
-  assert.ok(library.includes("کتابخانه"), "navigation returns to the library");
+  const library = await clickNav("داشبورد");
+  assert.ok(library.includes("آخرین پروژه‌های ویرایش‌شده"), "navigation returns to the library dashboard");
 
   const card = window.document.querySelector(".project-card");
   assert.ok(card, "the mock library lists at least one project");
@@ -663,5 +663,82 @@ test("the Android simulator renders a ReeTalk scenario as the chat screen", asyn
   (Array.from(doc.querySelectorAll(".modal button")).find((button) => /^بستن$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
   await wait(50);
   assert.equal(doc.querySelector(".modal .autosync"), null, "the dialog closes");
+  assert.deepEqual(errors, [], errors.join("; "));
+});
+
+test("1.0.32: the sidebar groups packages by type and language", async () => {
+  const { window, errors } = await boot("http://localhost/");
+  const doc = window.document;
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  const text = () => doc.body.textContent ?? "";
+
+  const groups = Array.from(doc.querySelectorAll(".sidebar .nav-group"));
+  assert.equal(groups.length, 2, "two package groups in the sidebar");
+  assert.match(groups[0].textContent ?? "", /پکیج آهنگ‌ها/, "the first group is song packs");
+  assert.match(groups[1].textContent ?? "", /پکیج ری‌تاک/, "the second group is ReeTalk packs");
+  for (const group of groups) {
+    const subs = group.querySelectorAll(".nav-sub-item");
+    assert.equal(subs.length, 7, "every supported language is listed under each group");
+    assert.match(group.textContent ?? "", /انگلیسی/);
+    assert.match(group.textContent ?? "", /ترکی/);
+    assert.match(group.textContent ?? "", /اسپانیایی/);
+  }
+
+  // The dashboard summarises both types instead of mixing every project in one grid.
+  assert.equal(doc.querySelectorAll(".kind-panel").length, 2, "the dashboard has one panel per package type");
+  assert.ok(doc.querySelectorAll(".project-card").length <= 6, "the dashboard shows only the recent projects");
+
+  // Collapse / expand the song group.
+  const caret = groups[0].querySelector(".nav-caret") as unknown as HTMLElement;
+  assert.equal(caret.getAttribute("aria-expanded"), "true");
+  caret.click();
+  await wait(40);
+  assert.equal(doc.querySelectorAll(".sidebar .nav-group")[0].querySelectorAll(".nav-sub-item").length, 0, "the song group collapses");
+  assert.equal(window.localStorage.getItem("reedance.sidebar.open"), JSON.stringify({ song: false, reetalk: true }), "the open state is remembered");
+  (doc.querySelectorAll(".sidebar .nav-caret")[0] as unknown as HTMLElement).click();
+  await wait(40);
+
+  const sub = (groupIndex: number, label: string) =>
+    Array.from(doc.querySelectorAll(".sidebar .nav-group")[groupIndex].querySelectorAll(".nav-sub-item")).find((element) =>
+      (element.textContent ?? "").includes(label),
+    ) as unknown as HTMLElement;
+
+  // Songs · English: only English songs, no ReeTalk.
+  sub(0, "انگلیسی").click();
+  await wait(80);
+  assert.match(doc.querySelector(".page-head h1")?.textContent ?? "", /پکیج آهنگ‌ها · انگلیسی/, "the page title names the type and language");
+  const englishSongs = Array.from(doc.querySelectorAll(".project-card h3")).map((element) => element.textContent);
+  assert.ok(englishSongs.includes("Golden Hour") && englishSongs.includes("Paper Planes"), "English songs are listed");
+  assert.ok(!englishSongs.includes("At the airport"), "ReeTalk packs are not mixed in");
+  assert.ok(!englishSongs.includes("Gül Pembe"), "other languages are not mixed in");
+  assert.ok(sub(0, "انگلیسی").classList.contains("nav-active"), "the sub-item is highlighted");
+  assert.match(doc.querySelector(".topbar .crumb-current")?.textContent ?? "", /انگلیسی/, "the top bar shows the section");
+
+  // ReeTalk · Turkish.
+  sub(1, "ترکی").click();
+  await wait(80);
+  const turkishTalks = Array.from(doc.querySelectorAll(".project-card h3")).map((element) => element.textContent);
+  assert.deepEqual(turkishTalks, ["Otelde"], "only Turkish ReeTalk packs");
+  assert.ok(!Array.from(doc.querySelectorAll(".page-actions button")).some((button) => /آهنگ خالی/.test(button.textContent ?? "")), "no blank-song button in the ReeTalk section");
+
+  // The group header shows every language of that type, grouped.
+  (doc.querySelectorAll(".sidebar .nav-group-title")[1] as unknown as HTMLElement).click();
+  await wait(80);
+  assert.equal(doc.querySelectorAll(".lang-group").length, 2, "ReeTalk packs are grouped per language (EN, TR)");
+  assert.equal(doc.querySelectorAll(".project-card").length, 3, "three ReeTalk projects in the preview");
+
+  // Opening a project and going back returns to the same section.
+  sub(0, "انگلیسی").click();
+  await wait(80);
+  const openButton = Array.from(doc.querySelectorAll(".project-card button")).find((button) => /باز کردن/.test(button.textContent ?? "")) as unknown as HTMLElement;
+  openButton.click();
+  await wait(200);
+  assert.ok(doc.querySelector(".topbar .crumb-back"), "the project page has a back crumb");
+  assert.match(doc.querySelector(".topbar .crumb-back")?.textContent ?? "", /پکیج آهنگ‌ها · انگلیسی/, "the back crumb names the section it came from");
+  (doc.querySelector(".topbar .crumb-back") as unknown as HTMLElement).click();
+  await wait(100);
+  assert.match(doc.querySelector(".page-head h1")?.textContent ?? "", /پکیج آهنگ‌ها · انگلیسی/, "back returns to the same section");
+  assert.ok(text().includes("Golden Hour"));
+
   assert.deepEqual(errors, [], errors.join("; "));
 });

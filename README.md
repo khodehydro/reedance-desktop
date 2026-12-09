@@ -193,6 +193,14 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Sidebar by package type and language (1.0.32)** — the library is no longer
+one mixed grid. The sidebar has a *Dashboard* plus two collapsible groups,
+*Song packs* and *ReeTalk packs*; each lists every supported language with a
+project count. A group shows that type grouped by language; a language shows
+only that type in that language (projects, versions table, stats). Opening a
+project and going back returns to the same section
+(`src/renderer/components/Sidebar.tsx`, `src/renderer/libraryScope.ts`).
+
 **Every song pack publishes everything (1.0.31)** — the three "default off"
 publishing switches (*Publish highlights*, *Version inside lesson.json*, *Song
 words in the story*) are gone: song packs always carry `highlights`,
