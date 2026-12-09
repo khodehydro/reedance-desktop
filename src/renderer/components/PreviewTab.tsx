@@ -25,6 +25,7 @@ import { alternateLineLanguage } from "@shared/types";
 import { lineSheet, lineSheetIndex, type LineSheetTab } from "@shared/lineLearning";
 import { boldLexemes, isBoldToken } from "@shared/highlights";
 import { resolveStoryTimings, storyTimingLines } from "@shared/storyTiming";
+import { songLexemes, storySegments } from "@shared/storyWords";
 import { formatMs } from "../format";
 import { Badge, Button } from "./ui";
 
@@ -1055,6 +1056,9 @@ function StoryReaderSim({ detail, draft }: { detail: ProjectDetail; draft: Draft
   const storyDuration = detail.media?.storyAudioDurationMs ?? 0;
   const player = usePlayer(detail.summary.projectId, storyDuration, undefined, "story-audio");
   const lines = useMemo(() => storyTimingLines(draft), [draft]);
+  /* 1.0.30: story words borrowed from the lyrics are bold, the same text walk Android uses. */
+  const heard = useMemo(() => songLexemes(draft), [draft]);
+  const tokensOf = (pageIndex: number, lineIndex: number) => draft.story?.pages[pageIndex]?.lines[lineIndex]?.tokens ?? [];
   const timings = useMemo(() => resolveStoryTimings(draft, detail.storyMarks ?? [], storyDuration), [draft, detail.storyMarks, storyDuration]);
   const pageIndexes = useMemo(() => [...new Set(lines.map((line) => line.pageIndex))], [lines]);
   const [page, setPage] = useState(0);
@@ -1098,7 +1102,17 @@ function StoryReaderSim({ detail, draft }: { detail: ProjectDetail; draft: Draft
               }}
               title={hasAudio ? (timed ? `${formatMs(timing.startMs)} → ${formatMs(timing.endMs)}` : t("زمان ندارد", "untimed")) : undefined}
             >
-              <span className="ph-story-text">{line.text}</span>
+              <span className="ph-story-text">
+                {storySegments(line.text, tokensOf(line.pageIndex, line.lineIndex), heard).map((segment, segmentIndex) =>
+                  segment.bold ? (
+                    <strong key={segmentIndex} className="ph-story-key">
+                      {segment.text}
+                    </strong>
+                  ) : (
+                    <React.Fragment key={segmentIndex}>{segment.text}</React.Fragment>
+                  ),
+                )}
+              </span>
               {meaning && line.translationFa ? (
                 <span className="ph-story-meaning" dir="rtl">
                   {line.translationFa}

@@ -1,0 +1,10 @@
+{
+  "$comment": "Reedance lesson v1 extension: song words in the story (Studio 1.0.30). Adds the optional `lexemeId` to `$defs/storyGloss` (one word of story.pages[].lines[].words[]). It is present only on a story word that is borrowed from the song lyrics: the lexeme exists in vocabulary[] and is linked from a token on a song-language lyric line. The app draws such words bold. Merge rule: add every key of `defs.<name>.properties` to `$defs.<name>.properties` of lesson.schema.json when missing. The studio writes the field only when 'Song words in the story' is enabled in its settings, because Android builds without it reject unknown keys (additionalProperties:false). Only keywords the Android evaluator supports are used.",
+  "defs": {
+    "storyGloss": {
+      "properties": {
+        "lexemeId": { "$ref": "#/$defs/lexemeId" }
+      }
+    }
+  }
+}

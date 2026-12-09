@@ -103,3 +103,29 @@
 **پرامپت‌ها:**
 - ایجنت محتوا: [`docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md`](../prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md)
 - ایجنت اندروید: [`docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md`](../prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md). در اندروید 0.1.6 واژهٔ مهم زیرخط نقطه‌چین دارد؛ این پرامپت آن را به `FontWeight.Bold` تبدیل می‌کند.
+
+## ۷. واژه‌های آهنگ در داستان Bold می‌شوند (از نسخهٔ 1.0.30)
+
+داستان هر آهنگ با واژه‌های خود آهنگ نوشته می‌شود. هر واژهٔ داستان که از متن آهنگ آمده Bold نمایش داده می‌شود تا زبان‌آموز آن را به آهنگ ربط بدهد.
+
+> یک واژهٔ داستان **«واژهٔ آهنگ»** است (و Bold) اگر و فقط اگر:
+> 1. `lexemeId` داشته باشد؛
+> 2. همان `lexemeId` روی دست‌کم یک توکن لیریکِ سطر زبان آهنگ آمده باشد.
+
+- همهٔ واژه‌های لیریک حساب‌اند، نه فقط `highlights`. فقط همان واژه (شامل شکل صرف‌شده با همان معنا)، نه مترادف. هیچ حدسی از روی متن زده نمی‌شود.
+- **پیش‌نویس:** فیلد تازه‌ای نیست؛ توکن‌های `story.pages[].lines[].tokens[]` از قبل `lexemeId` اختیاری دارند.
+- **بسته:** فیلد اختیاری تازهٔ `story.pages[].lines[].words[].lexemeId` (`$defs/storyGloss`، فایل [`contracts/lesson-story-words.fragment.json`](../../contracts/lesson-story-words.fragment.json)). استودیو آن را **فقط روی واژه‌های آهنگ** می‌نویسد؛ پیوند به کارت ناشناخته یا کارتی که در لیریک نیست حذف می‌شود. اپ هر واژهٔ داستان را که `lexemeId` دارد Bold می‌کند.
+- **گزینهٔ انتشار:** تنظیمات ← خروجی ← «واژه‌های آهنگ در داستان (پررنگ)»، پیش‌فرض خاموش. اندروید تا 0.1.6 کلید ناشناخته در `storyGloss` را رد می‌کند (`additionalProperties: false`)؛ فقط بعد از انتشار نسخهٔ اندرویدی که این فیلد را می‌شناسد روشنش کنید. به گزینهٔ «مهم‌ها» وابسته نیست.
+- **اعتبارسنج بسته:** `lexemeId` روی واژهٔ داستان که در `vocabulary` نیست یا در لیریک زبان آهنگ شنیده نمی‌شود **خطا**ست. اندروید هم همین را بررسی می‌کند.
+- **پیمایش متن (حالت‌های فقط‌متن):** واژه‌های `words[]` به ترتیب روی `text` سطر پیدا می‌شوند؛ هر `text` از انتهای پیدا شدن قبلی جست‌وجو می‌شود، اول با حروف دقیق و بعد بدون حساسیت به بزرگی حروف. واژهٔ پیدانشده نادیده گرفته می‌شود و متن هیچ‌وقت عوض نمی‌شود. کد مرجع: `storySegments` در `src/shared/storyWords.ts`.
+
+**استودیو:**
+- زبانهٔ «داستان»: پیش‌نمایش هر صفحه (بسته) و هر سطر (باز) با واژه‌های Bold؛ ردیف توکنِ واژهٔ آهنگ Bold و با حاشیهٔ رنگی است.
+- کادر «واژه‌های آهنگ در داستان پررنگ‌اند»: چند واژه از واژه‌های آهنگ در داستان آمده و در چند جا Bold است؛ توکن‌های هم‌متن با واژهٔ آهنگ که وصل نیستند، با دکمهٔ **«وصل کردن همه»**؛ و پیوندهایی که در لیریک نیستند.
+- شبیه‌ساز گوشی: داستان با واژه‌های Bold.
+- **هشدارها** (مسدودکننده نیستند) و QUALITYهای `validate:draft --strict`: `… is the song word … but has no lexemeId`، `… which no song-language lyric token links`، `… is not found in the line text`، `the story reuses X of the Y words …`، و آمار `storySongWords`.
+
+**پرامپت‌ها:**
+- ایجنت محتوا: [`docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`](../prompts/CONTENT_STORY_BOLD_PROMPT_FA.md)
+- ایجنت اندروید: [`docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`](../prompts/ANDROID_STORY_BOLD_PROMPT_FA.md)
+- فهرست کارهای هر دو و ترتیب انتشار: [`docs/prompts/STORY_BOLD_TASKS_FA.md`](../prompts/STORY_BOLD_TASKS_FA.md)

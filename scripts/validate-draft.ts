@@ -41,6 +41,7 @@ import { findForbiddenKeys, normalizeKey, parseStrictJson, validateContentSemant
 import type { DraftContent, Issue } from "../src/shared/types";
 import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_LIMITS, boldGaps, highlightRef, type HighlightEntry } from "../src/shared/highlights";
+import { storyWordGaps, storyWordMisses, storyWordProblems, storyWordStats } from "../src/shared/storyWords";
 
 process.env.REEDANCE_CONTRACTS_DIR ??= path.join(__dirname, "..", "contracts");
 
@@ -383,6 +384,38 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     }
   }
 
+  // Song words in the story (1.0.30): a story token that reuses a word heard
+  // in the lyrics carries that lyric lexemeId, and is drawn bold.
+  const storyWords = storyWordStats(draft);
+  if (draft.story && storyLines.length) {
+    for (const gap of storyWordGaps(draft)) {
+      q(
+        `story.pages[${gap.pageIndex}].lines[${gap.lineIndex}].tokens[${gap.tokenIndex}].lexemeId`,
+        `"${gap.surface}" (${gap.lineId}) is the song word "${gap.lexemeId}" but has no lexemeId — it will not be bold in the story`,
+      );
+    }
+    for (const problem of storyWordProblems(draft)) {
+      if (problem.reason !== "not-in-song") continue; // layer 1 reports unknown ids
+      q(
+        `story.pages[${problem.pageIndex}].lines[${problem.lineIndex}].tokens[${problem.tokenIndex}].lexemeId`,
+        `"${problem.surface}" (${problem.lineId}) links "${problem.lexemeId}", which no song-language lyric token links — it is not a song word, so it is not bold and is dropped from the pack; link the lyric occurrence too, or remove it`,
+      );
+    }
+    for (const miss of storyWordMisses(draft)) {
+      q(
+        `story.pages[${miss.pageIndex}].lines[${miss.lineIndex}].tokens[${miss.tokenIndex}].surface`,
+        `song word "${miss.surface}" (${miss.lineId}) is not found in the line text at its position — the app walks the tokens over the text in order, so it cannot be bold; make the surface match the text exactly`,
+      );
+    }
+    const wanted = Math.min(storyWords.songLexemes, Math.max(3, Math.ceil(storyWords.songLexemes * 0.25)));
+    if (storyWords.usedLexemes < wanted) {
+      q(
+        "story",
+        `the story reuses ${storyWords.usedLexemes} of the ${storyWords.songLexemes} words linked in the lyrics (at least ${wanted} expected) — retell the song with its own words and set lexemeId on those story tokens`,
+      );
+    }
+  }
+
   const foreignLines = draft.lyrics.filter(isForeign).length;
   return {
     issues,
@@ -395,6 +428,7 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
       sentences: draft.sentences.length,
       questions: draft.questions.length,
       storyLines: storyLines.length,
+      storySongWords: `${storyWords.usedLexemes}/${storyWords.songLexemes} (${storyWords.boldTokens} bold)`,
       lexemeCoverage: `${(coverage * 100).toFixed(0)}%`,
       relatedWords: relatedTotal,
       lineSheets: `${(sheetCoverage * 100).toFixed(0)}%`,

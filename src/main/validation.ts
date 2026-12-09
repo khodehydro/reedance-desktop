@@ -4,6 +4,7 @@ import Ajv2020, { type ErrorObject, type ValidateFunction } from "ajv/dist/2020"
 import addFormats from "ajv-formats";
 import { SUPPORTED_LANGUAGES, type DraftContent, type Issue, type Lesson, type Question } from "../shared/types";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_REF, boldGaps, highlightRef, itemIds, type HighlightEntry } from "../shared/highlights";
+import { songLexemes, storyWordGaps, storyWordProblems } from "../shared/storyWords";
 
 /**
  * JSON Schema + semantic validation for the v1 contract.
@@ -129,6 +130,31 @@ export function extendRelease(lessonSchema: Record<string, unknown>): Record<str
   return mergeFragment(lessonSchema, "release", "lesson-release.fragment.json");
 }
 
+/**
+ * Song words in the story (1.0.30): optional `lexemeId` on a published story
+ * word (`$defs/storyGloss`). A vendored copy that already has it wins.
+ */
+export function extendStoryWords(lessonSchema: Record<string, unknown>): Record<string, unknown> {
+  return mergeDefProperties(lessonSchema, "lesson-story-words.fragment.json");
+}
+
+/** Add the missing properties of `fragment.defs.<name>` to `$defs.<name>.properties`. */
+function mergeDefProperties(lessonSchema: Record<string, unknown>, fileName: string): Record<string, unknown> {
+  const file = path.join(contractsDir(), fileName);
+  const defs = lessonSchema.$defs as Record<string, { properties?: Record<string, unknown> }> | undefined;
+  if (!defs || !fs.existsSync(file)) return lessonSchema;
+  const fragment = JSON.parse(fs.readFileSync(file, "utf8")) as { defs: Record<string, { properties: Record<string, unknown> }> };
+  for (const [name, patch] of Object.entries(fragment.defs)) {
+    const target = defs[name];
+    if (!target) continue;
+    const properties = (target.properties ??= {});
+    for (const [key, value] of Object.entries(patch.properties)) {
+      if (!(key in properties)) properties[key] = value;
+    }
+  }
+  return lessonSchema;
+}
+
 function mergeFragment(lessonSchema: Record<string, unknown>, key: string, fileName: string): Record<string, unknown> {
   const properties = lessonSchema.properties as Record<string, unknown> | undefined;
   if (!properties || properties[key]) return lessonSchema;
@@ -160,7 +186,7 @@ function ensureAjv(): void {
   if (ajv) return;
   // Published lesson: the pinned v1 contract plus the optional `highlights`.
   const lessonInstance = newAjv();
-  const lessonSchema = extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json"))));
+  const lessonSchema = extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json")))));
   lessonInstance.addSchema(lessonSchema, "urn:reedance:lesson:v1");
   lessonValidator = lessonInstance.getSchema("urn:reedance:lesson:v1") ?? lessonInstance.compile(lessonSchema);
   // Draft: same definitions, but an emptied grammar link list is tolerated.
@@ -342,6 +368,26 @@ export function validateContentSemantics(content: DraftContent): Issue[] {
         }
       });
     });
+    // Song words in the story (1.0.30): links that can be bold, and song words left unlinked.
+    for (const problem of storyWordProblems(content)) {
+      const at = `story.pages[${problem.pageIndex}].lines[${problem.lineIndex}].tokens[${problem.tokenIndex}].lexemeId`;
+      issues.push(
+        problem.reason === "unknown"
+          ? { path: at, message: `story token links "${problem.lexemeId}", which is not in vocabulary[]; it is dropped from the pack`, severity: "warning" }
+          : {
+              path: at,
+              message: `story token "${problem.surface}" links "${problem.lexemeId}", which no song-language lyric token uses; it is not bold in the story`,
+              severity: "warning",
+            },
+      );
+    }
+    for (const gap of storyWordGaps(content)) {
+      issues.push({
+        path: `story.pages[${gap.pageIndex}].lines[${gap.lineIndex}].tokens[${gap.tokenIndex}].lexemeId`,
+        message: `story word "${gap.surface}" (${gap.lineId}) is the song word "${gap.lexemeId}" but has no lexemeId, so it is not bold`,
+        severity: "warning",
+      });
+    }
   }
 
   content.vocabulary.forEach((word, index) => {
@@ -725,8 +771,31 @@ export function findForbiddenKeys(value: unknown, prefix = "$"): Issue[] {
 }
 
 /** Timing + reference checks that only apply to the published lesson. */
+/**
+ * Published story words (1.0.30): a `lexemeId` is only allowed on a word
+ * borrowed from the song, i.e. a vocabulary card heard on a song-language lyric line.
+ */
+function validatePublishedStoryWords(lesson: Lesson): Issue[] {
+  const issues: Issue[] = [];
+  const known = new Set(lesson.vocabulary.map((word) => word.lexemeId));
+  const heard = songLexemes(lesson as unknown as DraftContent);
+  (lesson.story?.pages ?? []).forEach((page, pageIndex) => {
+    if (typeof page === "string" || !Array.isArray(page?.lines)) return;
+    page.lines.forEach((line, lineIndex) => {
+      (line.words ?? []).forEach((word, wordIndex) => {
+        if (word.lexemeId === undefined) return;
+        const at = `story.pages[${pageIndex}].lines[${lineIndex}].words[${wordIndex}].lexemeId`;
+        if (!known.has(word.lexemeId)) issues.push({ path: at, message: `story word links "${word.lexemeId}", which is not in vocabulary[]`, severity: "error" });
+        else if (!heard.has(word.lexemeId)) issues.push({ path: at, message: `story word links "${word.lexemeId}", which is not heard in the song lyrics`, severity: "error" });
+      });
+    });
+  });
+  return issues;
+}
+
 export function validateLessonSemantics(lesson: Lesson, mediaDurationMs: number, audioSha256: string): Issue[] {
   const issues = validateContentSemantics(lesson as unknown as DraftContent);
+  issues.push(...validatePublishedStoryWords(lesson));
   const seen = new Set<number>();
   lesson.lyrics.forEach((line, index) => {
     if (!Number.isInteger(line.startMs) || line.startMs < 0) {

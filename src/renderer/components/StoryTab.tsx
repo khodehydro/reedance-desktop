@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import type { DraftContent, MediaInfo, ProjectDetail, Token } from "@shared/types";
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
+import { isSongWord, songLexemes, storySegments, storyWordGaps, storyWordProblems, storyWordStats } from "@shared/storyWords";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { Badge, Button, Callout, Field, Mono, Section, Select, TextArea, TextInput, useToast } from "./ui";
@@ -102,6 +103,36 @@ export function StoryTab({
   };
 
   const lexemes = content.vocabulary.map((word) => ({ value: word.lexemeId, label: `${word.lemma} (${word.lexemeId})` }));
+  // 1.0.30: story words borrowed from the song lyrics are drawn bold.
+  const heard = songLexemes(content);
+  const wordGaps = storyWordGaps(content);
+  const wordProblems = storyWordProblems(content).filter((problem) => problem.reason === "not-in-song");
+  const wordStats = storyWordStats(content);
+
+  const linkSongWords = (): void => {
+    const count = wordGaps.length;
+    update((draft) => {
+      for (const gap of storyWordGaps(draft)) {
+        const token = draft.story?.pages[gap.pageIndex]?.lines[gap.lineIndex]?.tokens[gap.tokenIndex];
+        if (token && !token.lexemeId) token.lexemeId = gap.lexemeId;
+      }
+    });
+    toast.push(t(`${count} واژهٔ آهنگ در داستان وصل و پررنگ شد.`, `${count} song word(s) in the story linked and now bold.`), "ok");
+  };
+
+  const renderPreview = (text: string, tokens: Token[], key?: string): React.ReactElement => (
+    <span key={key} dir="ltr">
+      {storySegments(text, tokens, heard).map((segment, index) =>
+        segment.bold ? (
+          <strong key={index} className="is-song-word" title={t(`از متن آهنگ: ${segment.lexemeId}`, `from the song: ${segment.lexemeId}`)}>
+            {segment.text}
+          </strong>
+        ) : (
+          <React.Fragment key={index}>{segment.text}</React.Fragment>
+        ),
+      )}
+    </span>
+  );
 
   const ensureStory = (draft: DraftContent): NonNullable<DraftContent["story"]> => {
     if (!draft.story) draft.story = { title: "", pages: [] };
@@ -308,6 +339,39 @@ export function StoryTab({
           </div>
         ) : null}
 
+        {!(storyAudio && view === "sync") && story.pages.some((page) => page.lines.some((line) => line.tokens.length > 0)) ? (
+          <Callout
+            tone={wordGaps.length || wordProblems.length ? "warn" : "info"}
+            title={t("واژه‌های آهنگ در داستان پررنگ‌اند", "Song words are bold in the story")}
+          >
+            <div className="row between wrap gap-sm">
+              <span>
+                {t(
+                  `${wordStats.usedLexemes} واژه از ${wordStats.songLexemes} واژهٔ متن آهنگ در داستان آمده و ${wordStats.boldTokens} جای داستان پررنگ است. پررنگ‌بودن از lexemeId توکن‌های داستان می‌آید.`,
+                  `${wordStats.usedLexemes} of the song's ${wordStats.songLexemes} words appear in the story, bold in ${wordStats.boldTokens} place(s). Bold comes from each story token's lexemeId.`,
+                )}
+                {wordGaps.length
+                  ? t(
+                      ` ${wordGaps.length} واژهٔ آهنگ بدون lexemeId مانده و پررنگ نمی‌شود: ${wordGaps.slice(0, 4).map((gap) => `«${gap.surface}»`).join("، ")}`,
+                      ` ${wordGaps.length} song word(s) have no lexemeId and are not bold: ${wordGaps.slice(0, 4).map((gap) => `"${gap.surface}"`).join(", ")}`,
+                    )
+                  : null}
+                {wordProblems.length
+                  ? t(
+                      ` ${wordProblems.length} توکن به واژه‌ای وصل است که در لیریک شنیده نمی‌شود و پررنگ نیست.`,
+                      ` ${wordProblems.length} token(s) link a word that is not heard in the lyrics and are not bold.`,
+                    )
+                  : null}
+              </span>
+              {wordGaps.length ? (
+                <Button size="sm" variant="primary" onClick={linkSongWords}>
+                  {t("وصل کردن همه", "Link them all")}
+                </Button>
+              ) : null}
+            </div>
+          </Callout>
+        ) : null}
+
         {storyAudio && view === "sync" ? (
           detail ? (
             <TimelineTab
@@ -366,6 +430,12 @@ export function StoryTab({
                     </div>
                   </header>
 
+                  {!open ? (
+                    <p className="story-page-preview">
+                      {page.lines.map((line) => renderPreview(`${line.text} `, line.tokens, line.id))}
+                    </p>
+                  ) : null}
+
                   {open ? (
                     <div className="token-editor">
                       {page.lines.map((line, lineIndex) => (
@@ -383,6 +453,7 @@ export function StoryTab({
                                 : t("صدای این سطر", "Speak line")}
                             </Button>
                           </div>
+                          {line.tokens.length > 0 ? <p className="story-line-preview">{renderPreview(line.text, line.tokens)}</p> : null}
                           <div className="form-grid">
                             <Field label={t("متن سطر داستان", "story line text")} wide>
                               <TextInput
@@ -454,6 +525,7 @@ export function StoryTab({
                                     key={`${line.id}-${tokenIndex}`}
                                     token={token}
                                     lexemes={lexemes}
+                                    songWord={isSongWord(heard, token)}
                                     onChange={(patch) =>
                                       update((draft) => {
                                         const target = ensureStory(draft).pages.find((candidate) => candidate.id === page.id)?.lines[lineIndex]?.tokens[tokenIndex];
@@ -502,17 +574,20 @@ function nextPageId(story: NonNullable<DraftContent["story"]>): string {
 function TokenRow({
   token,
   lexemes,
+  songWord,
   onChange,
   onRemove,
 }: {
   token: Token;
   lexemes: { value: string; label: string }[];
+  /** 1.0.30: borrowed from the song lyrics, drawn bold in the story. */
+  songWord?: boolean;
   onChange: (patch: Partial<Token>) => void;
   onRemove: () => void;
 }): React.ReactElement {
   const { t } = useLang();
   return (
-    <div className="token-row">
+    <div className={`token-row${songWord ? " is-key" : ""}`} title={songWord ? t("واژهٔ آهنگ: در داستان پررنگ است", "Song word: bold in the story") : undefined}>
       <TextInput value={token.surface} dir="ltr" mono onChange={(value) => onChange({ surface: value })} />
       <TextInput value={token.translationFa} dir="rtl" onChange={(value) => onChange({ translationFa: value })} />
       <TextInput value={token.translationEn} dir="ltr" onChange={(value) => onChange({ translationEn: value })} />

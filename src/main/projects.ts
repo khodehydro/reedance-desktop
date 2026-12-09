@@ -1776,6 +1776,7 @@ export function buildLessonForExport(
     media,
     rights: readRights(row),
     includeHighlights: getSettings().publishHighlights,
+    includeStoryWordLinks: getSettings().publishStoryWordLinks,
     release,
   });
   const structural = validateLessonStructure(lesson);

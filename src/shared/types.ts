@@ -136,6 +136,12 @@ export interface LessonStoryGloss {
   text: string;
   meaningFa: string;
   meaningEn: string;
+  /**
+   * 1.0.30: present only on a word borrowed from the song lyrics (its lexeme
+   * is heard on a song-language lyric line); Android draws it bold. Written
+   * only when `Settings.publishStoryWordLinks` is on.
+   */
+  lexemeId?: string;
 }
 
 export interface LessonStoryLine {
@@ -1010,6 +1016,12 @@ export interface Settings {
    * install. Off by default.
    */
   embedReleaseInLesson: boolean;
+  /**
+   * Write `lexemeId` on story words borrowed from the song lyrics (1.0.30), so
+   * Android draws them bold. Needs an Android build that knows the field.
+   * Off by default.
+   */
+  publishStoryWordLinks: boolean;
   lastProjectId?: string;
   defaultManifestBaseUrl: string;
   complianceAckAt?: string;

@@ -97,6 +97,16 @@
 - **انتشار:** در اپ اندروید، Bold فقط وقتی دیده می‌شود که «انتشار «مهم‌ها» در بستهٔ آهنگ» در تنظیمات روشن باشد (از اندروید 0.1.6 امن است). تا آپدیت اندروید، واژهٔ مهم در اپ زیرخط نقطه‌چین دارد.
 - **پرامپت‌ها:** ایجنت محتوا `docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md`، ایجنت اندروید `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md`.
 
+## واژه‌های آهنگ در داستان Bold می‌شوند (از نسخهٔ 1.0.30)
+
+هر واژهٔ داستان که از متن آهنگ آمده، در داستان **Bold** نمایش داده می‌شود تا زبان‌آموز آن را به آهنگ ربط بدهد.
+
+- **قاعده:** یک واژهٔ داستان Bold است اگر توکنش `lexemeId` داشته باشد و همان واژه در لیریک (سطرهای زبان آهنگ) هم به توکنی وصل باشد. همهٔ واژه‌های لیریک حساب‌اند، نه فقط «مهم‌ها». مترادف حساب نمی‌شود.
+- **زبانهٔ «داستان»:** زیر عنوان هر صفحه پیش‌نمایش Bold آن می‌آید و هر سطر باز هم پیش‌نمایش خودش را دارد. کادر بالای فهرست می‌گوید چند واژه از واژه‌های آهنگ در داستان آمده و در چند جا Bold است. اگر واژه‌ای دقیقاً هم‌متن با واژهٔ آهنگ ولی بدون `lexemeId` باشد، فهرستش را می‌آورد و **«وصل کردن همه»** وصلشان می‌کند. شکل‌های صرف‌شده را با انتخاب واژه در ستون آخر توکن وصل کنید.
+- **شبیه‌ساز اندروید:** داستان با واژه‌های Bold.
+- **انتشار:** تنظیمات ← خروجی ← **«واژه‌های آهنگ در داستان (پررنگ)»** (پیش‌فرض خاموش). تا نسخهٔ اندرویدی که این را می‌شناسد منتشر نشده، خاموش بماند؛ اندروید تا 0.1.6 بستهٔ دارای این فیلد را نصب نمی‌کند. بعد از روشن کردن، بسته‌ها را دوباره خروجی بگیرید.
+- **پرامپت‌ها:** ایجنت محتوا `docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`، ایجنت اندروید `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`، فهرست کارها `docs/prompts/STORY_BOLD_TASKS_FA.md`.
+
 ## بستهٔ آهنگ بدون latest.json (از نسخهٔ 1.0.28)
 
 خروجی هر آهنگ حالا فقط **خود فایل `.rdpack`** است، به‌اضافهٔ یک `cover` خوانا کنارش برای لینک تصویر در پنل:
@@ -405,6 +415,12 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - **Lyrics tab:** each line shows a preview with the bold words; the box at the top counts them, lists key-word repeats without a `lexemeId` and links them with *Link them all*.
 - **Simulator and ★ Highlights:** the simulator draws the bold words; each highlighted word shows how often it is bold, or that it is missing from the lyrics.
 - **Android:** needs *Publish highlights* on; until the Android update the app shows a dotted underline instead of bold. Prompts: `docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md`, `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md`.
+
+**Song words are bold in the story (1.0.30).**
+- **Rule:** a story word is bold when its token has a `lexemeId` that is also linked from a lyric token on a song-language line. All song words count, not only highlights; synonyms never do.
+- **Story tab and simulator:** previews per page and per line show the bold words; the box counts them, lists exact repeats without a `lexemeId` and links them with *Link them all*.
+- **Publishing:** *Settings → Output → Song words in the story* (default off) writes `words[].lexemeId` into the pack's story. Keep it off until the Android build that knows it ships; Android ≤ 0.1.6 rejects it.
+- **Prompts:** `docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`, `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list `docs/prompts/STORY_BOLD_TASKS_FA.md`.
 
 **Song packs without latest.json (1.0.28).**
 - **Output:** a song release is just `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable `cover.*` next to it for the panel's image link. No `latest.json`, no `manifests/`.

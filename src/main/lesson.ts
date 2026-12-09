@@ -12,6 +12,7 @@ import type {
 } from "../shared/types";
 import { resolveStoryTimings, storyTimingLines } from "../shared/storyTiming";
 import { compactHighlights } from "../shared/highlights";
+import { isSongWord, songLexemes } from "../shared/storyWords";
 
 /**
  * Pure conversion from the editable project to the published `lesson.json`.
@@ -36,10 +37,17 @@ export function assembleLesson(input: {
   includeHighlights?: boolean;
   /** Pack version written into lesson.json (pack-only song export, 1.0.28). */
   release?: LessonRelease;
+  /**
+   * Write `lexemeId` on story words borrowed from the song lyrics (1.0.30).
+   * Off by default for the same reason as highlights.
+   */
+  includeStoryWordLinks?: boolean;
 }): Lesson {
   const { content, marks, media, rights } = input;
   const highlights = input.includeHighlights ? compactHighlights(content.highlights) : undefined;
   const storyTimes = storyLineTimes(content, input.storyMarks ?? [], media);
+  // Only song words keep their link: lexemes heard on a song-language lyric line.
+  const songWords = input.includeStoryWordLinks ? songLexemes(content) : null;
   const credits = content.credits ?? {};
   const byLine = new Map(marks.map((mark) => [mark.lineId, mark]));
 
@@ -121,7 +129,7 @@ export function assembleLesson(input: {
               chunk(
                 (page.lines ?? [])
                   .filter((line) => line.text.trim().length > 0)
-                  .map((line) => storyLineToLessonLine(line, storyTimes?.get(line.id))),
+                  .map((line) => storyLineToLessonLine(line, storyTimes?.get(line.id), songWords)),
                 STORY_LINES_PER_PAGE,
               ).map((lines) => ({ lines })),
             ),
@@ -156,11 +164,12 @@ export function assembleLesson(input: {
  * are named `meaningFa`/`meaningEn` and the word glosses keep their own
  * two translations, mirroring `contracts/v1/lesson.schema.json#/$defs/storyLine`.
  */
-function storyGlossToLessonGloss(token: Token): LessonStoryGloss {
+function storyGlossToLessonGloss(token: Token, songWords: ReadonlySet<string> | null): LessonStoryGloss {
   return {
     text: token.surface,
     meaningFa: token.translationFa,
     meaningEn: token.translationEn,
+    ...(songWords && isSongWord(songWords, token) ? { lexemeId: token.lexemeId } : {}),
   };
 }
 
@@ -172,12 +181,13 @@ function storyLineToLessonLine(
     tokens?: Token[];
   },
   time?: { startMs: number; endMs: number },
+  songWords: ReadonlySet<string> | null = null,
 ): LessonStoryLine {
   return {
     text: line.text,
     meaningFa: line.translationFa,
     meaningEn: line.translationEn,
-    words: (line.tokens ?? []).map(storyGlossToLessonGloss),
+    words: (line.tokens ?? []).map((token) => storyGlossToLessonGloss(token, songWords)),
     ...(time ? { startMs: time.startMs, endMs: time.endMs } : {}),
   };
 }

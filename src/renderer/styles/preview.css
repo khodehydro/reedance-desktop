@@ -1135,6 +1135,10 @@
 .ph-story-line.is-untimed {
   opacity: 0.6;
 }
+/* 1.0.30: words borrowed from the song lyrics */
+.ph-story-key {
+  font-weight: 800;
+}
 .ph-story-meaning {
   font-family: inherit;
   font-size: 12.5px;

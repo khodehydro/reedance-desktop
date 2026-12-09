@@ -367,6 +367,22 @@
   font-weight: 800;
 }
 
+/* 1.0.30: song words borrowed into the story are bold */
+.story-page-preview,
+.story-line-preview {
+  margin: 4px 0 8px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  direction: ltr;
+  text-align: left;
+}
+
+.story-page-preview .is-song-word,
+.story-line-preview .is-song-word {
+  font-weight: 800;
+}
+
 .option-row {
   display: grid;
   grid-template-columns: auto 90px 1fr 1fr auto;

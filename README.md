@@ -177,6 +177,23 @@ already carry highlights need no re-export. Prompts:
 `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md` (dotted underline →
 `FontWeight.Bold`); contract: §6 of `docs/interop/SONG_HIGHLIGHTS_FA.md`.
 
+**Song words are bold in the story (1.0.30)** — a story word borrowed from
+the lyrics is drawn **bold**: a story token is a *song word* when its
+`lexemeId` is linked from at least one lyric token on a song-language line
+(all song words, not only highlights; same word incl. inflections, never
+synonyms). The draft already allows `lexemeId` on story tokens; the pack gains
+the optional `story.pages[].lines[].words[].lexemeId`, written only for song
+words and only when **Settings → Output → Song words in the story** is on
+(default off — Android ≤ 0.1.6 rejects the key). The Story tab and the
+simulator show the bold words; the Story tab counts them and links unlinked
+exact repeats in one click. Validation, `validate:draft --strict` and the pack
+validator check the links. Contract fragment:
+`contracts/lesson-story-words.fragment.json`, §7 of
+`docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
+`docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`,
+`docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
+`docs/prompts/STORY_BOLD_TASKS_FA.md`.
+
 **Song packs without a manifest (1.0.28)** — a song release is now just
 `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable
 `cover.jpg|png|webp` next to it (for the image link in the admin panel). No

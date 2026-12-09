@@ -91,6 +91,21 @@ export function SettingsPage({
     }
   };
 
+  const setStoryWordLinks = async (publishStoryWordLinks: boolean): Promise<void> => {
+    try {
+      const next = await api.settings.set({ publishStoryWordLinks });
+      onSettings(next);
+      toast.push(
+        publishStoryWordLinks
+          ? t("واژه‌های آهنگ در داستان از این به بعد در بسته علامت می‌خورند تا اندروید پررنگشان کند.", "Song words in the story are now marked in packs so Android draws them bold.")
+          : t("واژه‌های آهنگ در داستان دیگر در بسته علامت نمی‌خورند.", "Song words in the story are no longer marked in packs."),
+        "ok",
+      );
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    }
+  };
+
   const setTheme = async (theme: ThemeMode): Promise<void> => {
     if (!settings) return;
     const next = await api.settings.set({ theme });
@@ -199,6 +214,23 @@ export function SettingsPage({
               {t(
                 "بسته‌های آهنگ دیگر latest.json ندارند؛ نسخه همیشه در نام فایل (v000007-…) است. با روشن‌کردن این گزینه، بخش release (شمارهٔ نسخه، نسخهٔ نمایشی و زمان انتشار) داخل lesson.json رمزشده هم نوشته می‌شود. فقط وقتی روشن کنید که نسخهٔ اندرویدی که release را می‌شناسد منتشر شده باشد؛ نسخه‌های تا 0.1.6 بستهٔ دارای این بخش را نصب نمی‌کنند. ریتاک تغییری نمی‌کند.",
                 "Song packs no longer have a latest.json; the version is always in the file name (v000007-…). Turning this on also writes a release block (version code, display version, release time) inside the encrypted lesson.json. Turn it on only once the Android build that knows release is out; builds up to 0.1.6 refuse a pack that carries it. ReeTalk is unchanged.",
+              )}
+            </span>
+          </span>
+        </label>
+        <label className="row gap-sm settings-check">
+          <input
+            type="checkbox"
+            checked={!!settings?.publishStoryWordLinks}
+            disabled={!settings}
+            onChange={(event) => void setStoryWordLinks(event.target.checked)}
+          />
+          <span>
+            <strong>{t("واژه‌های آهنگ در داستان (پررنگ)", "Song words in the story (bold)")}</strong>
+            <span className="tiny muted settings-check-hint">
+              {t(
+                "برای هر واژهٔ داستان که از متن آهنگ آمده، lexemeId را در words[] داستانِ lesson.json می‌نویسد تا اندروید آن را پررنگ نشان دهد. فقط وقتی روشن کنید که نسخهٔ اندرویدی که این فیلد را می‌شناسد منتشر شده باشد؛ نسخه‌های قبلی بستهٔ دارای این فیلد را نصب نمی‌کنند. خاموش باشد، پیوندها فقط در پروژه و پیش‌نویس می‌مانند و پیش‌نمایش استودیو همچنان پررنگ نشان می‌دهد.",
+                "For every story word borrowed from the song lyrics, writes its lexemeId into the story words[] of lesson.json so Android draws it bold. Turn it on only once the Android build that knows this field is out; older builds refuse a pack that carries it. While off, the links stay in the project and the draft, and the Studio preview still shows them bold.",
               )}
             </span>
           </span>

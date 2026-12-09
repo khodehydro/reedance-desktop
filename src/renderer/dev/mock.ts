@@ -63,6 +63,7 @@ const SETTINGS: Settings = {
   allowTestKeys: true,
   publishHighlights: false,
   embedReleaseInLesson: false,
+  publishStoryWordLinks: false,
   defaultManifestBaseUrl: "https://content.example.com/reedance",
 };
 
