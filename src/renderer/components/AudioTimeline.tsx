@@ -1,4 +1,5 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Magnet, Maximize2, Pause, Play, SkipBack, X } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatMs } from "../format";
@@ -1001,11 +1002,11 @@ export const AudioTimeline = forwardRef<AudioTimelineHandle, AudioTimelineProps>
       <div className="transport">
         <div className="transport-left">
           <button type="button" className={`tl-play${playing ? " is-playing" : ""}`} onClick={togglePlay} title={t("پخش / مکث (Space)", "Play / pause (Space)")}>
-            {playing ? "❚❚" : "▶"}
+            {playing ? <Pause size={17} fill="currentColor" aria-hidden="true" /> : <Play size={17} fill="currentColor" aria-hidden="true" />}
           </button>
           <span className="step-group">
             <button type="button" className="tl-icon" onClick={() => seek(0)} title={t("ابتدای صوت", "To start")}>
-              ⏮
+              <SkipBack size={15} aria-hidden="true" />
             </button>
             <button type="button" className="tl-icon" onClick={() => seek(lastTimeRef.current - 1000)} title="−1s">
               −1s
@@ -1057,7 +1058,7 @@ export const AudioTimeline = forwardRef<AudioTimelineHandle, AudioTimelineProps>
               +
             </button>
             <button type="button" className="tl-icon tl-fit" onClick={fit} title={t("کل صوت در یک نما", "Fit the whole audio")}>
-              ⊡
+              <Maximize2 size={14} aria-hidden="true" />
             </button>
             <span className="zoom-readout" title={t("دقت هر پیکسل", "time per pixel")}>
               {msPerPx >= 10 ? `${Math.round(msPerPx)}` : msPerPx.toFixed(msPerPx >= 1 ? 1 : 2)} ms/px
@@ -1070,7 +1071,7 @@ export const AudioTimeline = forwardRef<AudioTimelineHandle, AudioTimelineProps>
               onClick={() => setSnapOn((value) => !value)}
               title={t("چسبیدن به لبه‌ها و نوک پخش (Alt = موقتاً برعکس)", "Snap to edges and the playhead (hold Alt to invert)")}
             >
-              🧲
+              <Magnet size={15} aria-hidden="true" />
             </button>
           )}
           {!compact && (
@@ -1083,7 +1084,7 @@ export const AudioTimeline = forwardRef<AudioTimelineHandle, AudioTimelineProps>
               </button>
               {loop.a !== null && loop.b !== null && (
                 <button type="button" className="tl-icon is-on" onClick={() => setLoop({ a: null, b: null })} title={t("حذف بازهٔ تکرار", "Clear the loop")}>
-                  ✕
+                  <X size={14} aria-hidden="true" />
                 </button>
               )}
             </span>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ArrowDown, ArrowUp, X } from "lucide-react";
 import { alternateLineLanguage, type DraftContent, type Token } from "@shared/types";
 import { boldCounts, boldGaps, boldLexemes, isBoldToken } from "@shared/highlights";
 import { useLang } from "../i18n";
@@ -198,10 +199,10 @@ export function LyricsTab({ content, update }: { content: DraftContent; update: 
                   </div>
                   <div className="row gap-sm">
                     <Button size="sm" variant="ghost" onClick={() => moveLine(index, -1)} title="move up">
-                      ↑
+                      <ArrowUp size={14} aria-hidden="true" />
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => moveLine(index, 1)} title="move down">
-                      ↓
+                      <ArrowDown size={14} aria-hidden="true" />
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => setOpenTokens(open ? null : line.id)}>
                       {open ? t("بستن", "Close") : t("توکن‌ها", "Tokens")}
@@ -385,7 +386,7 @@ function TokenRow({
         options={[{ value: "", label: noTeach ? t("— زبان دیگر، بدون واژه —", "— other language, no lexeme —") : t("— بدون واژه —", "— no lexeme —") }, ...lexemes]}
       />
       <Button size="sm" variant="ghost" onClick={onRemove} title="remove">
-        ✕
+        <X size={14} aria-hidden="true" />
       </Button>
     </div>
   );

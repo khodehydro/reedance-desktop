@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ArrowDown, ArrowUp, X } from "lucide-react";
 import type {
   Issue,
   Level,
@@ -126,10 +127,10 @@ function CardShell({
         </div>
         <div className="row gap-sm">
           <Button size="sm" variant="ghost" onClick={() => onMove(-1)} title={t("بالا", "Move up")}>
-            ↑
+            <ArrowUp size={14} aria-hidden="true" />
           </Button>
           <Button size="sm" variant="ghost" onClick={() => onMove(1)} title={t("پایین", "Move down")}>
-            ↓
+            <ArrowDown size={14} aria-hidden="true" />
           </Button>
           <Button size="sm" variant="danger" onClick={onRemove}>
             {t("حذف", "Remove")}
@@ -340,10 +341,10 @@ export function ReeTalkDialogueTab({
                   </div>
                   <div className="row gap-sm">
                     <Button size="sm" variant="ghost" onClick={() => update((draft) => move(draft.turns, index, -1))} title={t("بالا", "Move up")}>
-                      ↑
+                      <ArrowUp size={14} aria-hidden="true" />
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => update((draft) => move(draft.turns, index, 1))} title={t("پایین", "Move down")}>
-                      ↓
+                      <ArrowDown size={14} aria-hidden="true" />
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => addTurn(index)} title={t("نوبت جدید بعد از این", "New turn after this one")}>
                       +
@@ -416,7 +417,7 @@ export function ReeTalkDialogueTab({
                             onChange={(en) => update((draft) => void (draft.turns[index].tokens[tokenIndex].gloss.en = en))}
                           />
                           <Button size="sm" variant="ghost" onClick={() => update((draft) => void draft.turns[index].tokens.splice(tokenIndex, 1))}>
-                            ×
+                            <X size={14} aria-hidden="true" />
                           </Button>
                         </div>
                       ))}
@@ -512,7 +513,7 @@ function TableEditor({
                       })
                     }
                   >
-                    × {t("ستون", "column")}
+                    <X size={13} aria-hidden="true" /> {t("ستون", "column")}
                   </button>
                 </th>
               ))}
@@ -547,7 +548,7 @@ function TableEditor({
                 })}
                 <td>
                   <Button size="sm" variant="ghost" onClick={() => onChange({ ...table, rows: table.rows.filter((_, index) => index !== rowIndex) })}>
-                    ×
+                    <X size={14} aria-hidden="true" />
                   </Button>
                 </td>
               </tr>
@@ -966,7 +967,7 @@ function QuestionCard({ item, issues, onChange, onMove, onRemove }: CardProps<Re
                   patch({ options, correctOptionId: option.id === item.correctOptionId ? options[0]?.id ?? "" : item.correctOptionId });
                 }}
               >
-                ×
+                <X size={14} aria-hidden="true" />
               </Button>
             </div>
           ))}

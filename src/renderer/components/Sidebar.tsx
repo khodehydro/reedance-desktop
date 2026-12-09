@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { LANGUAGE_META, SUPPORTED_LANGUAGES, type ContentKind, type LibraryData } from "@shared/types";
+import { BarChart3, ChevronDown, LayoutDashboard, Settings as SettingsIcon } from "lucide-react";
 import { useLang } from "../i18n";
 import { PACKAGE_GROUPS, countByKindAndLanguage, type LibraryScope } from "../libraryScope";
+import { KindIcon } from "./KindIcon";
 
 const OPEN_KEY = "reedance.sidebar.open";
 
@@ -62,9 +64,13 @@ export function SidebarNav({
 
   return (
     <nav className="nav" aria-label={t("پیمایش", "Navigation")}>
-      <button className={`nav-item${homeActive ? " nav-active" : ""}`} onClick={() => onScope({ kind: "all", language: "all" })}>
-        <span className="nav-icon">▤</span>
-        <span>{t("داشبورد", "Dashboard")}</span>
+      <div className="nav-section-label">{t("منوی اصلی", "Main menu")}</div>
+
+      <button className={`nav-item${homeActive ? " nav-active" : ""}`} onClick={() => onScope({ kind: "all", language: "all" })} title={t("داشبورد", "Dashboard")}>
+        <span className="nav-icon">
+          <LayoutDashboard size={18} strokeWidth={2} aria-hidden="true" />
+        </span>
+        <span className="nav-label-text">{t("داشبورد", "Dashboard")}</span>
         <span className="nav-count">{library.counts.projects}</span>
       </button>
 
@@ -87,8 +93,10 @@ export function SidebarNav({
                 }}
                 title={t(group.fa, group.en)}
               >
-                <span className="nav-icon">{group.icon}</span>
-                <span>{t(group.fa, group.en)}</span>
+                <span className="nav-icon">
+                  <KindIcon kind={group.kind} size={18} />
+                </span>
+                <span className="nav-label-text">{t(group.fa, group.en)}</span>
                 <span className="nav-count">{total}</span>
               </button>
               <button
@@ -99,7 +107,7 @@ export function SidebarNav({
                 aria-label={isOpen ? t("بستن فهرست زبان‌ها", "Collapse languages") : t("باز کردن فهرست زبان‌ها", "Expand languages")}
                 title={isOpen ? t("بستن", "Collapse") : t("باز کردن", "Expand")}
               >
-                <span aria-hidden="true">▾</span>
+                <ChevronDown size={15} strokeWidth={2.2} aria-hidden="true" />
               </button>
             </div>
             {isOpen ? (
@@ -129,13 +137,17 @@ export function SidebarNav({
 
       <div className="nav-section-label">{t("ابزارها", "Tools")}</div>
 
-      <button className={`nav-item${page === "stats" ? " nav-active" : ""}`} onClick={onStats}>
-        <span className="nav-icon">◔</span>
-        <span>{t("آمار", "Statistics")}</span>
+      <button className={`nav-item${page === "stats" ? " nav-active" : ""}`} onClick={onStats} title={t("آمار", "Statistics")}>
+        <span className="nav-icon">
+          <BarChart3 size={18} strokeWidth={2} aria-hidden="true" />
+        </span>
+        <span className="nav-label-text">{t("آمار", "Statistics")}</span>
       </button>
-      <button className={`nav-item${page === "settings" ? " nav-active" : ""}`} onClick={onSettings}>
-        <span className="nav-icon">⚙</span>
-        <span>{t("تنظیمات", "Settings")}</span>
+      <button className={`nav-item${page === "settings" ? " nav-active" : ""}`} onClick={onSettings} title={t("تنظیمات", "Settings")}>
+        <span className="nav-icon">
+          <SettingsIcon size={18} strokeWidth={2} aria-hidden="true" />
+        </span>
+        <span className="nav-label-text">{t("تنظیمات", "Settings")}</span>
       </button>
     </nav>
   );

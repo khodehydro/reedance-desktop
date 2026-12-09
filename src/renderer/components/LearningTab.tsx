@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ArrowUp, Star, X } from "lucide-react";
 import type { DraftContent, GrammarItem, LearningTable, Phrase, RelatedWord, Tone, Word } from "@shared/types";
 import { useLang } from "../i18n";
 import { PlaySegment, UnitLinker } from "./SegmentAudio";
@@ -23,7 +24,7 @@ export function LearningTab({ content, update }: { content: DraftContent; update
         onChange={setTab}
         tabs={[
           { id: "lines", label: t("بر اساس خط", "By line"), badge: content.lyrics.length },
-          { id: "highlights", label: t("★ مهم‌ها", "★ Highlights"), badge: highlightCount(content) },
+          { id: "highlights", icon: Star, label: t("مهم‌ها", "Highlights"), badge: highlightCount(content) },
           { id: "vocabulary", label: t("واژگان", "Vocabulary"), badge: content.vocabulary.length },
           { id: "grammar", label: t("گرامر", "Grammar"), badge: content.grammar.length },
           { id: "phrases", label: t("اصطلاح و جمله", "Idioms & sentences"), badge: content.idioms.length + content.sentences.length },
@@ -172,7 +173,7 @@ function TableEditor({
                     onClick={() => onChange({ ...table, rows: table.rows.filter((_, index) => index !== rowIndex) })}
                     title="remove row"
                   >
-                    ✕
+                    <X size={14} aria-hidden="true" />
                   </button>
                 </td>
               </tr>
@@ -551,7 +552,7 @@ function RelatedWordsEditor({
                 }}
                 title={t("بالا", "Up")}
               >
-                ↑
+                <ArrowUp size={14} aria-hidden="true" />
               </Button>
               <Button size="sm" variant="danger" onClick={() => onChange(list.filter((_, other) => other !== index))}>
                 {t("حذف", "Remove")}

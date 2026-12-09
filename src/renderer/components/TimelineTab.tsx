@@ -1,4 +1,5 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowDownToLine, ArrowRightFromLine, ArrowRightToLine, ArrowUpFromLine, Check, ChevronDown, ChevronUp, GripVertical, Play, Redo2, Timer, Undo2 } from "lucide-react";
 import { alternateLineLanguage, type DraftContent, type ProjectDetail } from "@shared/types";
 import { languageName } from "../lineLanguage";
 import { isBlockingProblem, problemLabel, resolveTimings, type ResolvedTiming } from "@shared/timing";
@@ -811,10 +812,10 @@ export function TimelineTab({
   const historyControls = (
     <span className="history-group">
       <button type="button" className="tl-icon" onClick={undo} disabled={undoRef.current.length === 0} title={t("واگرد (Ctrl+Z)", "Undo (Ctrl+Z)")}>
-        ↶
+        <Undo2 size={15} aria-hidden="true" />
       </button>
       <button type="button" className="tl-icon" onClick={redo} disabled={redoRef.current.length === 0} title={t("ازنو (Ctrl+Shift+Z)", "Redo (Ctrl+Shift+Z)")}>
-        ↷
+        <Redo2 size={15} aria-hidden="true" />
       </button>
     </span>
   );
@@ -951,35 +952,35 @@ export function TimelineTab({
 
           <div className="capture-main">
             <button type="button" className="capture-btn capture-start" onClick={() => captureStart()} title={t("زمان شروع سطر انتخابی = نوک پخش؛ بعد سطر بعدی انتخاب می‌شود", "Selected line's start = playhead, then select the next line")}>
-              <span className="capture-icon">⏵|</span>
+              <span className="capture-icon"><ArrowRightFromLine size={16} aria-hidden="true" /></span>
               <span className="capture-label">{t("ثبت شروع سطر", "Capture line start")}</span>
               <kbd>M</kbd>
             </button>
             <button type="button" className="capture-btn capture-end" onClick={() => captureEnd()} title={t("زمان پایان سطرِ در حال پخش = نوک پخش", "End of the line being played = playhead")}>
-              <span className="capture-icon">|⏴</span>
+              <span className="capture-icon"><ArrowRightToLine size={16} aria-hidden="true" /></span>
               <span className="capture-label">{t("ثبت پایان سطر", "Capture line end")}</span>
               <kbd>E</kbd>
             </button>
           </div>
           <div className="capture-secondary">
             <Button size="sm" variant="ghost" onClick={() => selectIndex(selectedIndex - 1)} disabled={selectedIndex <= 0} title="J / ↑">
-              ↑ {t("قبلی", "Previous")}
+              <ChevronUp size={14} aria-hidden="true" /> {t("قبلی", "Previous")}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => selectIndex(selectedIndex + 1)} disabled={selectedIndex >= lyricLines.length - 1} title="K / ↓">
-              ↓ {t("بعدی", "Next")}
+              <ChevronDown size={14} aria-hidden="true" /> {t("بعدی", "Next")}
             </Button>
             {selectedPlaced ? (
               <>
                 <Button size="sm" variant="ghost" onClick={() => selectedId && playLine(selectedId)} title="P">
-                  ▶ {t("پخش همین سطر", "Play this line")}
+                  <Play size={13} fill="currentColor" aria-hidden="true" /> {t("پخش همین سطر", "Play this line")}
                 </Button>
                 <Button size="sm" variant="ghost" onClick={() => selectedId && removeFromTimeline(selectedId)} title={t("برگرداندن به فهرست (Delete)", "Back to the list (Delete)")}>
-                  ⤒ {t("برداشتن از تایم‌لاین", "Remove from timeline")}
+                  <ArrowUpFromLine size={14} aria-hidden="true" /> {t("برداشتن از تایم‌لاین", "Remove from timeline")}
                 </Button>
               </>
             ) : (
               <Button size="sm" variant="ghost" onClick={() => selectedId && placeAtPlayhead(selectedId)} title={t("سطر را از نوک پخش شروع می‌کند", "Starts the line at the playhead")}>
-                ⤓ {t("گذاشتن روی نوک پخش", "Place at playhead")}
+                <ArrowDownToLine size={14} aria-hidden="true" /> {t("گذاشتن روی نوک پخش", "Place at playhead")}
               </Button>
             )}
           </div>
@@ -1121,7 +1122,7 @@ const BinRow = memo(function BinRow({
   return (
     <div className={classes} data-line-id={line.id} onPointerDown={(event) => onPointerDown(event, line)} title={line.translationFa || line.translationEn}>
       <span className="drag-grip" aria-hidden="true">
-        ⠿
+        <GripVertical size={14} aria-hidden="true" />
       </span>
       <span className="line-number">{index + 1}</span>
       <span className="line-body">
@@ -1144,7 +1145,7 @@ const BinRow = memo(function BinRow({
               onClick={() => onConfirmReview?.(line.id)}
               title={t("گوش کردم، درست است", "Listened — it is right")}
             >
-              ✓ {t("درست است", "OK")}
+              <Check size={14} aria-hidden="true" /> {t("درست است", "OK")}
             </button>
           </span>
         )}
@@ -1164,7 +1165,7 @@ const BinRow = memo(function BinRow({
         )}
       </span>
       <button type="button" className="icon-btn" onClick={() => onPlay(line.id)} disabled={!placed} title={t("پخش فقط همین سطر", "Play just this line")}>
-        ▶
+        <Play size={13} fill="currentColor" aria-hidden="true" />
       </button>
     </div>
   );
@@ -1266,7 +1267,7 @@ function TimeCell({
   return (
     <span className="time-cell">
       <button type="button" className="time-capture" onClick={onCapture} title={captureTitle}>
-        ⏱
+        <Timer size={14} aria-hidden="true" />
       </button>
       <input
         className={`input timecode${invalid ? " input-invalid" : ""}${value === null && derived !== null ? " is-derived" : ""}`}
@@ -1286,7 +1287,7 @@ function TimeCell({
         dir="ltr"
       />
       <button type="button" className="time-seek" title="seek" onClick={onSeek} disabled={value === null && derived === null}>
-        ▸
+        <Play size={12} fill="currentColor" aria-hidden="true" />
       </button>
     </span>
   );

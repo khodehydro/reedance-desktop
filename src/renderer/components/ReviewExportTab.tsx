@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { CircleCheck } from "lucide-react";
 import { isReeTalkContent, type ExportOutcome, type ExportSummary, type ProjectDetail } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -161,7 +162,10 @@ export function ReviewExportTab({
         {result ? (
           <div className="export-result">
             <div className="row between wrap gap">
-              <h3>{t("آماده است ✓", "Done ✓")}</h3>
+              <h3 className="row gap-sm">
+              <CircleCheck size={18} aria-hidden="true" />
+              {t("آماده است", "Done")}
+            </h3>
               <Badge tone={result.usedTestKeys ? "warn" : "ok"}>{result.usedTestKeys ? "test keys" : "studio keys"}</Badge>
             </div>
             <div className="kv">

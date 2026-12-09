@@ -1,4 +1,5 @@
 import React from "react";
+import { X } from "lucide-react";
 import { alternateLineLanguage } from "@shared/types";
 import type {
   ChoiceQuestion,
@@ -302,7 +303,7 @@ function ChoiceEditor({ question, onChange }: { question: ChoiceQuestion; onChan
             disabled={question.options.length <= 2}
             onClick={() => onChange({ ...question, options: question.options.filter((_, position) => position !== index) })}
           >
-            ✕
+            <X size={14} aria-hidden="true" />
           </Button>
         </div>
       ))}
@@ -401,7 +402,7 @@ function MatchEditor({
             disabled={question.pairs.length <= 2}
             onClick={() => onChange({ ...question, pairs: question.pairs.filter((_, position) => position !== index) })}
           >
-            ✕
+            <X size={14} aria-hidden="true" />
           </Button>
         </div>
       ))}
@@ -456,7 +457,7 @@ function OrderEditor({ question, onChange }: { question: OrderQuestion; onChange
             disabled={question.chunks.length <= 2}
             onClick={() => onChange({ ...question, chunks: question.chunks.filter((_, position) => position !== index) })}
           >
-            ✕
+            <X size={14} aria-hidden="true" />
           </Button>
         </div>
       ))}

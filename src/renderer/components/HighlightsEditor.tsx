@@ -1,4 +1,5 @@
 import React from "react";
+import { ArrowDown, ArrowUp, Star } from "lucide-react";
 import type { DraftContent } from "@shared/types";
 import {
   boldCounts,
@@ -75,7 +76,7 @@ export function HighlightStar({
         })
       }
     >
-      <span aria-hidden>{position ? "★" : "☆"}</span>
+      <Star size={15} fill={position ? "currentColor" : "none"} aria-hidden="true" />
       {position ? <span className="hl-star-pos">{position}</span> : null}
     </button>
   );
@@ -201,7 +202,7 @@ function HighlightList({ content, update, kind }: { content: DraftContent; updat
                   </div>
                   <div className="row gap-sm">
                     <Button size="sm" variant="ghost" disabled={index === 0} title={t("بالا", "Up")} onClick={() => update((draft) => moveHighlight(draft, kind, id, -1))}>
-                      ↑
+                      <ArrowUp size={14} aria-hidden="true" />
                     </Button>
                     <Button
                       size="sm"
@@ -210,7 +211,7 @@ function HighlightList({ content, update, kind }: { content: DraftContent; updat
                       title={t("پایین", "Down")}
                       onClick={() => update((draft) => moveHighlight(draft, kind, id, 1))}
                     >
-                      ↓
+                      <ArrowDown size={14} aria-hidden="true" />
                     </Button>
                     <Button size="sm" variant="danger" onClick={() => update((draft) => void toggleHighlight(draft, kind, id))}>
                       {t("برداشتن", "Remove")}

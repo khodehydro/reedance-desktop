@@ -86,18 +86,29 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## ظاهر تخت، شبیه پنل مدیریت (از نسخهٔ 1.0.33)
+
+کل ظاهر استودیو از نو و هم‌شکل پنل مدیریت سایت ساخته شده است:
+
+- **فقط رنگ‌های تخت:** در هیچ بخشی گرادیان یا سایه نیست. جداسازی بخش‌ها فقط با حاشیهٔ یک‌پیکسلی است.
+- **آیکون‌های خطی یکدست** به جای نمادهای متنی قدیمی: منوی کناری، زبانه‌های پروژه، دکمه‌های پخش و تایم‌لاین، جابه‌جایی بالا و پایین، حذف، ستاره‌های «مهم‌ها» و حالت‌های خالی.
+- **فونت «استعداد» (Estedad)** برای متن فارسی.
+- **نوار بالا:** مسیر صفحه (مثلاً «ریدنس / پکیج آهنگ‌ها · انگلیسی»)، و دکمه‌های گرد تغییر تیره و روشن و زبان.
+- **کارت‌های آمار:** یک کاشی رنگی کوچک با آیکون و یک عدد بزرگ.
+- حالت تیره و روشن همان رنگ‌های سایت را دارند و رنگ اصلی آبی `#2e70df` است.
+
 ## نوار کناری: پکیج آهنگ‌ها و پکیج ری‌تاک (از نسخهٔ 1.0.32)
 
 کتابخانه دیگر همهٔ پکیج‌ها را کنار هم نشان نمی‌دهد. نوار کناری این بخش‌ها را دارد:
 
 - **داشبورد:** برای هر نوع پکیج یک کارت دارد و در آن، برای هر زبان یک کاشی با تعداد پروژه‌ها، تعداد خروجی‌گرفته، تعداد آماده و تعداد پروژه‌های دارای خطا. زیر آن فقط ۶ پروژهٔ آخر و ۸ خروجی آخر می‌آید.
-- **پکیج آهنگ‌ها** و **پکیج ری‌تاک:** هر کدام یک منوی بازشونده است با فلش ▾ که فهرست زبان‌ها را باز و بسته می‌کند. باز یا بسته بودن هر منو به خاطر سپرده می‌شود.
+- **پکیج آهنگ‌ها** و **پکیج ری‌تاک:** هر کدام یک منوی بازشونده است با فلش کوچک کنار نام که فهرست زبان‌ها را باز و بسته می‌کند. باز یا بسته بودن هر منو به خاطر سپرده می‌شود.
   - زیر هر منو همهٔ زبان‌ها می‌آیند (انگلیسی، اسپانیایی، کره‌ای، ترکی استانبولی، آلمانی، فرانسوی، روسی) و کنار هر زبان تعداد پروژه‌هایش.
   - کلیک روی نام منو همهٔ پکیج‌های آن نوع را نشان می‌دهد، دسته‌بندی‌شده بر اساس زبان.
   - کلیک روی یک زبان فقط پکیج‌های همان نوع و همان زبان را نشان می‌دهد، همراه با جدول نسخه‌ها و آمار همان بخش.
 - **آمار** و **تنظیمات:** مثل قبل.
 
-عنوان صفحه و نوار بالا نشان می‌دهند در کدام بخش هستید؛ مثلاً «پکیج آهنگ‌ها · انگلیسی». اگر پروژه‌ای را باز کنید، دکمهٔ «‹» در نوار بالا شما را به همان بخش برمی‌گرداند. دکمهٔ «آهنگ خالی» در بخش یک زبان، همان زبان را از پیش انتخاب می‌کند. در بخش ری‌تاک این دکمه نیست، چون ری‌تاک فقط از پیش‌نویس ساخته می‌شود. نوع پکیج و زبان هنگام ورود پیش‌نویس از خود فایل خوانده می‌شود.
+عنوان صفحه و نوار بالا نشان می‌دهند در کدام بخش هستید؛ مثلاً «پکیج آهنگ‌ها · انگلیسی». اگر پروژه‌ای را باز کنید، دکمهٔ «بازگشت به فهرست» بالای صفحه شما را به همان بخش برمی‌گرداند. دکمهٔ «آهنگ خالی» در بخش یک زبان، همان زبان را از پیش انتخاب می‌کند. در بخش ری‌تاک این دکمه نیست، چون ری‌تاک فقط از پیش‌نویس ساخته می‌شود. نوع پکیج و زبان هنگام ورود پیش‌نویس از خود فایل خوانده می‌شود.
 
 ## واژه‌های مهم در لیریک Bold می‌شوند (از نسخهٔ 1.0.29)
 
@@ -340,7 +351,9 @@ The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
 
-**Sidebar: song packs and ReeTalk packs (1.0.32).** The library no longer mixes every pack on one page. The sidebar has a **Dashboard** (one panel per package type with a tile per language: projects, exported, ready, with errors; then only the 6 most recent projects and 8 latest exports), then two collapsible groups, **Song packs** and **ReeTalk packs**. The ▾ caret opens or closes each group and the state is remembered. Each group lists every supported language with its project count: the group title shows all packs of that type grouped by language, and a language shows only that type in that language, with its own versions table and stats. The page title and top bar name the section (e.g. *Song packs · English*), and the back crumb of an opened project returns to it. *Blank song* inside a language preselects that language.
+**Flat admin-panel look (1.0.33).** The whole Studio now matches the site admin panel: solid colours only (no gradients or shadows anywhere, just 1px borders), the Estedad font, line icons instead of text glyphs (sidebar, project tabs, transport, move/delete buttons, highlight stars, empty states), a top bar with a breadcrumb and round icon buttons, and stat cards with a tinted icon tile and a large number. Light and dark use the site palette with `#2e70df` as the primary blue.
+
+**Sidebar: song packs and ReeTalk packs (1.0.32).** The library no longer mixes every pack on one page. The sidebar has a **Dashboard** (one panel per package type with a tile per language: projects, exported, ready, with errors; then only the 6 most recent projects and 8 latest exports), then two collapsible groups, **Song packs** and **ReeTalk packs**. The small caret opens or closes each group and the state is remembered. Each group lists every supported language with its project count: the group title shows all packs of that type grouped by language, and a language shows only that type in that language, with its own versions table and stats. The page title and top bar name the section (e.g. *Song packs · English*), and the back crumb of an opened project returns to it. *Blank song* inside a language preselects that language.
 
 Supported target languages are en, es, ko, tr, de, fr and ru (1.0.17). German,
 French and Russian work end to end in the studio, but Android 0.1.3 only installs

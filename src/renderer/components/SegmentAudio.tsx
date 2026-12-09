@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { Play, Square, X } from "lucide-react";
 import { resolveTimings, type ResolvedTiming } from "@shared/timing";
 import type { LyricMark } from "@shared/types";
 import { api } from "../api";
@@ -208,7 +209,7 @@ export function PlaySegment({
       title={reason ?? t(`پخش ${label}`, `Play ${label}`)}
       aria-label={playing ? t("توقف", "Stop") : t("پخش قسمت مربوط", "Play the linked part")}
     >
-      <span className="seg-play-icon" aria-hidden="true">{playing ? "■" : "▶"}</span>
+      <span className="seg-play-icon" aria-hidden="true">{playing ? <Square size={8} fill="currentColor" /> : <Play size={9} fill="currentColor" />}</span>
       {compact ? null : <span className="seg-play-label" dir="ltr">{label}</span>}
     </button>
   );
@@ -275,7 +276,7 @@ export function UnitLinker({
               <b>{unit ? unit.number : "?"}</b>
               <span>{unit ? unit.text : id}</span>
               <button type="button" onClick={() => onChange(value.filter((item) => item !== id))} aria-label={t("برداشتن", "Remove")}>
-                ×
+                <X size={14} aria-hidden="true" />
               </button>
             </span>
           );

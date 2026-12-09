@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { ArrowDown, ArrowUp, X } from "lucide-react";
 import type { DraftContent, MediaInfo, ProjectDetail, Token } from "@shared/types";
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { isSongWord, songLexemes, storySegments, storyWordGaps, storyWordProblems, storyWordStats } from "@shared/storyWords";
@@ -403,10 +404,10 @@ export function StoryTab({
                     </div>
                     <div className="row gap-sm">
                       <Button size="sm" variant="ghost" onClick={() => movePage(pageIndex, -1)} title="move up">
-                        ↑
+                        <ArrowUp size={14} aria-hidden="true" />
                       </Button>
                       <Button size="sm" variant="ghost" onClick={() => movePage(pageIndex, 1)} title="move down">
-                        ↓
+                        <ArrowDown size={14} aria-hidden="true" />
                       </Button>
                       <Button
                         size="sm"
@@ -597,7 +598,7 @@ function TokenRow({
         options={[{ value: "", label: t("— بدون واژه —", "— no lexeme —") }, ...lexemes]}
       />
       <Button size="sm" variant="ghost" onClick={onRemove} title="remove">
-        ✕
+        <X size={14} aria-hidden="true" />
       </Button>
     </div>
   );

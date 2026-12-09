@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { LANGUAGE_META, SUPPORTED_LANGUAGES, type StatsReport, type StatsScope, type TargetLanguage } from "@shared/types";
+import { BookA, FileJson, FileSpreadsheet, MessageSquareQuote, Music, PackageCheck, RefreshCw } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatDate } from "../format";
-import { Badge, Button, Callout, Field, Mono, Section, Select, Spinner, useToast } from "./ui";
+import { Badge, Button, Callout, Field, Mono, Section, Select, Spinner, StatCard, useToast } from "./ui";
 
 const SCOPES: { id: StatsScope["scope"]; fa: string; en: string; hintFa: string; hintEn: string }[] = [
   {
@@ -88,13 +89,13 @@ export function StatsPage(): React.ReactElement {
           </p>
         </div>
         <div className="page-actions">
-          <Button variant="ghost" onClick={() => void load()} disabled={loading}>
+          <Button variant="ghost" icon={RefreshCw} onClick={() => void load()} disabled={loading}>
             {t("تازه‌سازی", "Refresh")}
           </Button>
-          <Button onClick={() => void save("csv")} disabled={busy !== null}>
+          <Button icon={FileSpreadsheet} onClick={() => void save("csv")} disabled={busy !== null}>
             CSV
           </Button>
-          <Button onClick={() => void save("json")} disabled={busy !== null}>
+          <Button icon={FileJson} onClick={() => void save("json")} disabled={busy !== null}>
             JSON
           </Button>
         </div>
@@ -134,22 +135,10 @@ export function StatsPage(): React.ReactElement {
       ) : report ? (
         <>
           <div className="stat-strip">
-            <div className="stat-card stat-info">
-              <span className="stat-value">{report.songs}</span>
-              <span className="stat-label">{t("آهنگ", "songs")}</span>
-            </div>
-            <div className="stat-card stat-info">
-              <span className="stat-value">{report.versions}</span>
-              <span className="stat-label">{t("نسخه", "versions")}</span>
-            </div>
-            <div className="stat-card stat-muted">
-              <span className="stat-value">{report.languages.reduce((total, item) => total + item.uniqueLexemes, 0)}</span>
-              <span className="stat-label">{t("واژهٔ یکتا (جمع زبان‌ها)", "unique lexemes (all)")}</span>
-            </div>
-            <div className="stat-card stat-muted">
-              <span className="stat-value">{report.languages.reduce((total, item) => total + item.sentences, 0)}</span>
-              <span className="stat-label">{t("جملهٔ کاربردی", "sentences")}</span>
-            </div>
+            <StatCard icon={Music} label={t("آهنگ", "songs")} value={report.songs} />
+            <StatCard icon={PackageCheck} label={t("نسخه", "versions")} value={report.versions} />
+            <StatCard icon={BookA} label={t("واژهٔ یکتا (جمع زبان‌ها)", "unique lexemes (all)")} value={report.languages.reduce((total, item) => total + item.uniqueLexemes, 0)} />
+            <StatCard icon={MessageSquareQuote} label={t("جملهٔ کاربردی", "sentences")} value={report.languages.reduce((total, item) => total + item.sentences, 0)} />
           </div>
 
           <Section

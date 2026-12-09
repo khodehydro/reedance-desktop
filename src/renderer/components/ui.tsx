@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { Check, CircleAlert, CircleCheck, Inbox, Info, TriangleAlert, X, type LucideIcon } from "lucide-react";
 
 export type ButtonVariant = "primary" | "default" | "ghost" | "danger" | "subtle";
 
@@ -11,8 +12,9 @@ export function Button({
   title,
   type = "button",
   full,
+  icon: IconComponent,
 }: {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   onClick?: () => void;
   variant?: ButtonVariant;
   size?: "sm" | "md";
@@ -20,6 +22,8 @@ export function Button({
   title?: string;
   type?: "button" | "submit";
   full?: boolean;
+  /** Lucide icon drawn before the label. */
+  icon?: LucideIcon;
 }): React.ReactElement {
   return (
     <button
@@ -29,6 +33,7 @@ export function Button({
       disabled={disabled}
       title={title}
     >
+      {IconComponent ? <IconComponent size={size === "sm" ? 14 : 16} strokeWidth={2} aria-hidden="true" /> : null}
       {children}
     </button>
   );
@@ -199,7 +204,7 @@ export function Tabs<T extends string>({
   active,
   onChange,
 }: {
-  tabs: { id: T; label: string; badge?: string | number }[];
+  tabs: { id: T; label: string; badge?: string | number; icon?: LucideIcon }[];
   active: T;
   onChange: (id: T) => void;
 }): React.ReactElement {
@@ -213,6 +218,7 @@ export function Tabs<T extends string>({
           className={`tab${active === tab.id ? " tab-active" : ""}`}
           onClick={() => onChange(tab.id)}
         >
+          {tab.icon ? <tab.icon size={15} strokeWidth={2} aria-hidden="true" /> : null}
           {tab.label}
           {tab.badge !== undefined ? <span className="tab-badge">{tab.badge}</span> : null}
         </button>
@@ -250,8 +256,8 @@ export function Modal({
       <div className={`modal${wide ? " modal-wide" : ""}`} role="dialog" aria-modal="true" aria-label={title}>
         <div className="modal-head">
           <h2>{title}</h2>
-          <button className="icon-btn" onClick={onClose} aria-label="close">
-            ✕
+          <button className="icon-btn modal-close" onClick={onClose} aria-label="close">
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
         <div className="modal-body">{children}</div>
@@ -281,27 +287,66 @@ export function Callout({
 }): React.ReactElement {
   return (
     <div className={`callout callout-${tone}`}>
-      {title ? <strong>{title}</strong> : null}
+      {title ? (
+        <strong className="callout-title">
+          <CalloutIcon tone={tone} />
+          {title}
+        </strong>
+      ) : null}
       {children ? <div className="callout-body">{children}</div> : null}
     </div>
   );
+}
+
+function CalloutIcon({ tone }: { tone: "info" | "warn" | "bad" | "ok" }): React.ReactElement {
+  const IconComponent = tone === "warn" ? TriangleAlert : tone === "bad" ? CircleAlert : tone === "ok" ? CircleCheck : Info;
+  return <IconComponent size={15} strokeWidth={2} aria-hidden="true" />;
 }
 
 export function Empty({
   title,
   body,
   action,
+  icon: IconComponent = Inbox,
 }: {
   title: string;
   body?: string;
   action?: React.ReactNode;
+  icon?: LucideIcon;
 }): React.ReactElement {
   return (
     <div className="empty">
-      <div className="empty-mark">◌</div>
+      <div className="empty-mark">
+        <IconComponent size={26} strokeWidth={1.8} aria-hidden="true" />
+      </div>
       <h3>{title}</h3>
       {body ? <p>{body}</p> : null}
       {action}
+    </div>
+  );
+}
+
+/** Admin-panel stat card: label + tinted icon square on top, big number below. */
+export function StatCard({
+  label,
+  value,
+  tone = "info",
+  icon: IconComponent,
+}: {
+  label: string;
+  value: number | string;
+  tone?: "info" | "ok" | "muted" | "bad";
+  icon: LucideIcon;
+}): React.ReactElement {
+  return (
+    <div className={`stat-card stat-${tone}`}>
+      <div className="stat-top">
+        <span className="stat-label">{label}</span>
+        <span className="stat-icon" aria-hidden="true">
+          <IconComponent size={19} strokeWidth={2} />
+        </span>
+      </div>
+      <span className="stat-value">{typeof value === "number" ? value.toLocaleString("en-US") : value}</span>
     </div>
   );
 }
@@ -320,18 +365,28 @@ export function Section({
   description,
   actions,
   children,
+  icon: IconComponent,
 }: {
   title: string;
   description?: string;
   actions?: React.ReactNode;
   children: React.ReactNode;
+  /** Optional Lucide icon shown in a tinted square before the title. */
+  icon?: LucideIcon;
 }): React.ReactElement {
   return (
     <section className="panel">
       <header className="panel-head">
-        <div>
+        <div className={IconComponent ? "panel-title-row" : undefined}>
+          {IconComponent ? (
+            <span className="panel-icon" aria-hidden="true">
+              <IconComponent size={17} strokeWidth={2} />
+            </span>
+          ) : null}
+          <div>
           <h2>{title}</h2>
           {description ? <p>{description}</p> : null}
+          </div>
         </div>
         {actions ? <div className="panel-actions">{actions}</div> : null}
       </header>
@@ -379,7 +434,7 @@ export function CopyButton({ value, label }: { value: string; label: string }): 
   }, [value]);
   return (
     <Button variant="ghost" size="sm" onClick={() => void copy()}>
-      {copied ? "✓" : label}
+      {copied ? <Check size={14} aria-label="copied" /> : label}
     </Button>
   );
 }

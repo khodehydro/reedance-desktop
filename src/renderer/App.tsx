@@ -10,6 +10,7 @@ import {
 } from "@shared/types";
 import { api, isMock } from "./api";
 import { LangContext, type Lang } from "./i18n";
+import { Heart, Monitor, Moon, Sun } from "lucide-react";
 import { LibraryPage } from "./components/LibraryPage";
 import { SidebarNav } from "./components/Sidebar";
 import { HOME_SCOPE, groupOf, scopeTitle, type LibraryScope } from "./libraryScope";
@@ -231,7 +232,7 @@ function AppInner(): React.ReactElement {
           <button className="brand" onClick={() => openScope(HOME_SCOPE)} title="Reedance Studio">
             <img src="./logo.png" alt="" />
             <span>
-              <strong>Reedance</strong>
+              <strong>reedance</strong>
               <small>Content Studio</small>
             </span>
           </button>
@@ -258,7 +259,7 @@ function AppInner(): React.ReactElement {
               onClick={() => setView({ name: "settings" })}
               title={t("دربارهٔ برنامه", "About the app")}
             >
-              developed with <span aria-hidden="true">❤️</span> by <strong>HYDRO team</strong>
+              developed with <Heart size={11} fill="currentColor" aria-label="love" /> by <strong>HYDRO team</strong>
             </button>
           </div>
         </aside>
@@ -266,11 +267,14 @@ function AppInner(): React.ReactElement {
         <main className="workspace">
           <header className="topbar">
             <div className="crumbs">
+              <span className="crumb-root">{t("ریدنس", "Reedance")}</span>
+              <span className="crumb-sep">/</span>
               {view.name === "project" ? (
                 <>
                   <button className="crumb-back" onClick={backToLibrary}>
-                    ‹ {scopeTitle(lastScope, lang)}
+                    {scopeTitle(lastScope, lang)}
                   </button>
+                  <span className="crumb-sep">/</span>
                   <span className="crumb-current">
                     {openProject ? `${openProject.title || openProject.songId}` : t("ویرایش پروژه", "Project editor")}
                   </span>
@@ -284,23 +288,24 @@ function AppInner(): React.ReactElement {
                 <span className="crumb-current">{scopeTitle(view, lang)}</span>
               ) : (
                 <>
-                  <button className="crumb-back" onClick={backToLibrary}>
-                    ‹ {scopeTitle(lastScope, lang)}
-                  </button>
                   <span className="crumb-current">{view.name === "stats" ? t("آمار و گزارش", "Statistics") : t("تنظیمات", "Settings")}</span>
                 </>
               )}
             </div>
             <div className="topbar-actions">
-              {isMock ? <Badge tone="warn">{t("پیش‌نمایش مرورگر", "browser preview")}</Badge> : null}
+              {isMock ? (
+                <span className="env-pill">
+                  <i aria-hidden="true" />
+                  {t("پیش‌نمایش مرورگر", "browser preview")}
+                </span>
+              ) : null}
               <button
-                className="theme-toggle"
+                className="icon-button theme-toggle"
                 onClick={() => void toggleTheme()}
-                title={t("تغییر تیره/روشن", "Toggle light/dark")}
+                title={`${t("حالت رنگ", "Colour mode")}: ${theme === "light" ? t("روشن", "light") : theme === "system" ? t("سیستم", "system") : t("تیره", "dark")}`}
                 aria-label={t("تغییر تیره/روشن", "Toggle light/dark")}
               >
-                {theme === "light" ? "☀" : theme === "system" ? "◐" : "☾"}
-                <span className="tiny">{theme === "light" ? t("روشن", "light") : theme === "system" ? t("سیستم", "system") : t("تیره", "dark")}</span>
+                {theme === "light" ? <Sun size={18} aria-hidden="true" /> : theme === "system" ? <Monitor size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
               </button>
               <div className="lang-switch" role="group" aria-label="language">
                 <button className={lang === "fa" ? "active" : ""} onClick={() => void changeLang("fa")}>

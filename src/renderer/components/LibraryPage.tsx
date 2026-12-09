@@ -9,12 +9,35 @@ import {
   type ProjectSummary,
   type TargetLanguage,
 } from "@shared/types";
+import {
+  Archive,
+  BarChart3,
+  CircleAlert,
+  Clock3,
+  Disc3,
+  FileUp,
+  FolderOpen,
+  History,
+  Layers,
+  type LucideIcon,
+  MessagesSquare,
+  Music,
+  PackageCheck,
+  Plus,
+  RefreshCw,
+  ScanSearch,
+  Search,
+  Send,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate, formatSeconds, shortHash, versionLabel } from "../format";
 import { PACKAGE_GROUPS, countByKindAndLanguage, groupOf, inScope, scopeTitle, type LibraryScope } from "../libraryScope";
-import { Badge, Button, Callout, Empty, Mono, Progress, Section, useToast } from "./ui";
+import { Badge, Button, Callout, Empty, Mono, Progress, Section, StatCard, useToast } from "./ui";
 import { DropZone } from "./DropZone";
+import { KindIcon } from "./KindIcon";
 
 const STATE_LABEL: Record<ProjectSummary["state"], { fa: string; en: string; tone: "muted" | "info" | "warn" | "ok" }> = {
   "raw-imported": { fa: "پیش‌نویس وارد‌شده", en: "raw imported", tone: "muted" },
@@ -165,10 +188,20 @@ export function LibraryPage({
                 )}
               </nav>
             ) : null}
-            <h1>
-              {group ? <span className="scope-icon">{group.icon}</span> : null}
-              {scopeTitle(scope, lang)}
-            </h1>
+            {isHome ? (
+              <div className="page-eyebrow">
+                <Sparkles size={13} aria-hidden="true" />
+                {t("مدیریت پکیج‌ها، ساده و یکپارچه", "Package management, simple and unified")}
+              </div>
+            ) : null}
+            <div className="page-title-row">
+              {group ? (
+                <span className="scope-icon">
+                  <KindIcon kind={group.kind} size={19} />
+                </span>
+              ) : null}
+              <h1>{scopeTitle(scope, lang)}</h1>
+            </div>
             <p className="muted">
               {isHome
                 ? t(
@@ -187,29 +220,35 @@ export function LibraryPage({
             </p>
           </div>
           <div className="page-actions">
-            <Button variant="primary" onClick={() => void onImport()} disabled={busy === "import"}>
-              {busy === "import" ? "…" : t("ورود پیش‌نویس", "Import draft")}
+            <Button variant="ghost" icon={RefreshCw} onClick={() => void onRefresh()}>
+              {t("تازه‌سازی", "Refresh")}
             </Button>
             {scope.kind !== "reetalk" ? (
-              <Button onClick={() => onNewProject(scope.language === "all" ? undefined : scope.language)}>
+              <Button icon={Plus} onClick={() => onNewProject(scope.language === "all" ? undefined : scope.language)}>
                 {t("آهنگ خالی", "Blank song")}
               </Button>
             ) : null}
-            <Button variant="ghost" onClick={() => void onRefresh()}>
-              {t("تازه‌سازی", "Refresh")}
+            <Button variant="primary" icon={FileUp} onClick={() => void onImport()} disabled={busy === "import"}>
+              {busy === "import" ? "…" : t("ورود پیش‌نویس", "Import draft")}
             </Button>
           </div>
         </div>
 
         <div className="stat-strip">
-          <StatCard label={isHome ? t("آهنگ‌ها و گفت‌وگوها", "Songs & dialogues") : t(`${unitFa}\u200cهای یکتا`, `Unique ${unitEn}s`)} value={stats.songs} />
-          <StatCard label={t("پروژه‌ها", "Projects")} value={stats.projects} />
-          <StatCard label={t("نسخه‌های صادرشده", "Exported versions")} value={stats.exports} />
-          <StatCard label={t("منتشرشده", "Published")} value={stats.published} tone={stats.published ? "ok" : "muted"} />
-          <StatCard label={t("فایل گم‌شده", "Missing files")} value={stats.missing} tone={stats.missing ? "bad" : "muted"} />
+          <StatCard
+            icon={isHome ? Disc3 : scope.kind === "reetalk" ? KIND_STAT_ICON.reetalk : KIND_STAT_ICON.song}
+            label={isHome ? t("آهنگ‌ها و گفت‌وگوها", "Songs & dialogues") : t(`${unitFa}\u200cهای یکتا`, `Unique ${unitEn}s`)}
+            value={stats.songs}
+          />
+          <StatCard icon={Layers} label={t("پروژه‌ها", "Projects")} value={stats.projects} />
+          <StatCard icon={PackageCheck} label={t("نسخه‌های صادرشده", "Exported versions")} value={stats.exports} />
+          <StatCard icon={Send} label={t("منتشرشده", "Published")} value={stats.published} tone={stats.published ? "ok" : "muted"} />
+          <StatCard icon={CircleAlert} label={t("فایل گم‌شده", "Missing files")} value={stats.missing} tone={stats.missing ? "bad" : "muted"} />
         </div>
 
         <div className="toolbar">
+          <label className="search-box">
+            <Search size={15} aria-hidden="true" />
           <input
             className="input search"
             placeholder={
@@ -220,6 +259,7 @@ export function LibraryPage({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
+          </label>
           {group ? (
             <div className="filter-chips" role="group" aria-label={t("زبان", "Language")}>
               <button
@@ -244,12 +284,13 @@ export function LibraryPage({
           ) : null}
           <div className="toolbar-right">
             <span className="archive-path" title={library.archiveDir}>
+              <Archive size={13} aria-hidden="true" />
               {t("پوشهٔ بایگانی", "Archive")}: <Mono>{library.archiveDir || "—"}</Mono>
             </span>
-            <Button variant="ghost" size="sm" onClick={() => void onRescan()} disabled={busy === "rescan"}>
+            <Button variant="ghost" size="sm" icon={ScanSearch} onClick={() => void onRescan()} disabled={busy === "rescan"}>
               {busy === "rescan" ? "…" : t("اسکن مجدد", "Rescan")}
             </Button>
-            <Button variant="ghost" size="sm" onClick={onStats}>
+            <Button variant="ghost" size="sm" icon={BarChart3} onClick={onStats}>
               {t("آمار", "Statistics")}
             </Button>
           </div>
@@ -273,10 +314,12 @@ export function LibraryPage({
             )}
             action={
               <div className="row gap">
-                <Button variant="primary" onClick={() => void onImport()}>
+                <Button variant="primary" icon={FileUp} onClick={() => void onImport()}>
                   {t("ورود پیش‌نویس", "Import draft")}
                 </Button>
-                <Button onClick={() => onNewProject()}>{t("آهنگ خالی", "Blank song")}</Button>
+                <Button icon={Plus} onClick={() => onNewProject()}>
+                  {t("آهنگ خالی", "Blank song")}
+                </Button>
               </div>
             }
           />
@@ -289,6 +332,7 @@ export function LibraryPage({
             </div>
 
             <Section
+              icon={Clock3}
               title={t("آخرین پروژه‌های ویرایش‌شده", "Recently edited projects")}
               description={t("برای دیدن همهٔ پروژه‌ها، یک نوع پکیج یا زبان را از نوار کناری باز کنید.", "Open a package type or a language in the sidebar to see every project.")}
             >
@@ -303,6 +347,7 @@ export function LibraryPage({
             </Section>
 
             <Section
+              icon={History}
               title={t("آخرین خروجی‌ها", "Latest exports")}
               description={t(
                 "فقط چند خروجی آخر. فهرست کامل هر نوع و هر زبان در صفحهٔ همان پکیج است.",
@@ -320,6 +365,7 @@ export function LibraryPage({
           <>
             {projects.length === 0 ? (
               <Empty
+                icon={needle ? Search : group ? KIND_STAT_ICON[group.kind] : Layers}
                 title={
                   needle
                     ? t("چیزی پیدا نشد", "Nothing found")
@@ -370,13 +416,14 @@ export function LibraryPage({
             )}
 
             <Section
+              icon={PackageCheck}
               title={t(`نسخه‌ها و فایل‌های خروجی · ${scopeTitle(scope, "fa")}`, `Versions and output files · ${scopeTitle(scope, "en")}`)}
               description={t(
                 "«آخرین نسخه» را با «همهٔ نسخه‌ها» اشتباه نگیرید؛ نسخه‌های قدیمی به‌عنوان منسوخ علامت می‌خورند.",
                 "Do not confuse the latest version with all versions; older packs are marked superseded.",
               )}
               actions={
-                <Button variant="ghost" size="sm" onClick={() => void onRefresh()}>
+                <Button variant="ghost" size="sm" icon={RefreshCw} onClick={() => void onRefresh()}>
                   {t("تازه‌سازی", "Refresh")}
                 </Button>
               }
@@ -424,7 +471,9 @@ function KindPanel({
     <section className="kind-panel">
       <header className="kind-panel-head">
         <button className="kind-panel-title" onClick={() => onScope({ kind, language: "all" })}>
-          <span className="scope-icon">{group.icon}</span>
+          <span className="scope-icon">
+            <KindIcon kind={kind} size={17} />
+          </span>
           {t(group.fa, group.en)}
         </button>
         <Badge tone={own.length ? "info" : "muted"}>
@@ -483,7 +532,10 @@ function ProjectCard({
           <div className="project-sub">
             {showKind ? (
               <>
-                <span className="kind-tag">{t(groupOf(project.kind).itemFa, groupOf(project.kind).itemEn)}</span>
+                <span className="kind-tag">
+                  <KindIcon kind={project.kind} size={11} />
+                  {t(groupOf(project.kind).itemFa, groupOf(project.kind).itemEn)}
+                </span>
                 <span>·</span>
               </>
             ) : null}
@@ -529,7 +581,7 @@ function ProjectCard({
       ) : null}
 
       <footer>
-        <Button size="sm" variant="primary" onClick={() => onOpen(project.projectId)}>
+        <Button size="sm" variant="primary" icon={FolderOpen} onClick={() => onOpen(project.projectId)}>
           {t("باز کردن", "Open")}
         </Button>
         <span className="tiny">{formatDate(project.updatedAt)}</span>
@@ -612,10 +664,10 @@ function ExportsTable({
                 <td className="tiny">{formatDate(item.exportedAt)}</td>
                 <td>
                   <div className="row gap-sm">
-                    <Button size="sm" variant="ghost" disabled={item.fileState === "missing" || verifying === item.exportId} onClick={() => onVerify(item)}>
+                    <Button size="sm" variant="ghost" icon={ShieldCheck} disabled={item.fileState === "missing" || verifying === item.exportId} onClick={() => onVerify(item)}>
                       {verifying === item.exportId ? "…" : t("بررسی", "Verify")}
                     </Button>
-                    <Button size="sm" variant="ghost" onClick={() => void api.exports.openFolder(item.exportId)}>
+                    <Button size="sm" variant="ghost" icon={FolderOpen} onClick={() => void api.exports.openFolder(item.exportId)}>
                       {t("پوشه", "Folder")}
                     </Button>
                   </div>
@@ -629,11 +681,5 @@ function ExportsTable({
   );
 }
 
-function StatCard({ label, value, tone = "info" }: { label: string; value: number; tone?: "info" | "ok" | "muted" | "bad" }): React.ReactElement {
-  return (
-    <div className={`stat-card stat-${tone}`}>
-      <span className="stat-value">{value}</span>
-      <span className="stat-label">{label}</span>
-    </div>
-  );
-}
+const KIND_STAT_ICON: Record<ContentKind, LucideIcon> = { song: Music, reetalk: MessagesSquare };
+

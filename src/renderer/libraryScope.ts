@@ -11,9 +11,9 @@ export interface LibraryScope {
 
 export const HOME_SCOPE: LibraryScope = { kind: "all", language: "all" };
 
-export const PACKAGE_GROUPS: { kind: ContentKind; icon: string; fa: string; en: string; itemFa: string; itemEn: string }[] = [
-  { kind: "song", icon: "♪", fa: "پکیج آهنگ‌ها", en: "Song packs", itemFa: "آهنگ", itemEn: "song" },
-  { kind: "reetalk", icon: "❝", fa: "پکیج ری‌تاک", en: "ReeTalk packs", itemFa: "ری‌تاک", itemEn: "ReeTalk" },
+export const PACKAGE_GROUPS: { kind: ContentKind; fa: string; en: string; itemFa: string; itemEn: string }[] = [
+  { kind: "song", fa: "پکیج آهنگ‌ها", en: "Song packs", itemFa: "آهنگ", itemEn: "song" },
+  { kind: "reetalk", fa: "پکیج ری‌تاک", en: "ReeTalk packs", itemFa: "ری‌تاک", itemEn: "ReeTalk" },
 ];
 
 export function groupOf(kind: ContentKind): (typeof PACKAGE_GROUPS)[number] {

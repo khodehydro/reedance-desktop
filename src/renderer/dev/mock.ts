@@ -534,8 +534,7 @@ function makeDemoAudio(): Blob {
 function demoCoverUrl(): string {
   const svg =
     "<svg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'>" +
-    "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2b5876'/><stop offset='1' stop-color='#4e4376'/></linearGradient></defs>" +
-    "<rect width='500' height='300' fill='url(#g)'/><circle cx='170' cy='150' r='54' fill='#ffd66e' opacity='0.85'/>" +
+    "<rect width='500' height='300' fill='#34506b'/><circle cx='170' cy='150' r='54' fill='#ffd66e' opacity='0.85'/>" +
     "<circle cx='330' cy='150' r='54' fill='#9bc4ff' opacity='0.85'/><text x='250' y='272' font-family='sans-serif' font-size='22' fill='#fff' text-anchor='middle'>Hello, Sara and Amir</text></svg>";
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
@@ -546,12 +545,9 @@ async function mockCoverJpeg(seed: number): Promise<ArrayBuffer> {
   canvas.width = 1280;
   canvas.height = 768;
   const g = canvas.getContext("2d") as CanvasRenderingContext2D | null;
-  if (!g || typeof g.createLinearGradient !== "function") return new ArrayBuffer(0);
+  if (!g || typeof g.fillRect !== "function") return new ArrayBuffer(0);
   const hue = (seed * 67) % 360;
-  const bg = g.createLinearGradient(0, 0, 1280, 768);
-  bg.addColorStop(0, `hsl(${hue} 55% 32%)`);
-  bg.addColorStop(1, `hsl(${(hue + 60) % 360} 50% 22%)`);
-  g.fillStyle = bg;
+  g.fillStyle = `hsl(${hue} 45% 30%)`;
   g.fillRect(0, 0, 1280, 768);
   g.fillStyle = `hsl(${(hue + 180) % 360} 60% 60% / 0.25)`;
   g.beginPath();

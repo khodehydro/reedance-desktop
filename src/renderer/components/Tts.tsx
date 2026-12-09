@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Play, Square } from "lucide-react";
 import {
   TTS_MODELS,
   TTS_MP3_KBPS,
@@ -97,7 +98,7 @@ function VoicePreview({ voice, disabled }: { voice: TtsVoiceName; disabled?: boo
   };
   return (
     <Button size="sm" variant="ghost" onClick={() => void play()} disabled={disabled || state === "loading"} title={t("شنیدن نمونه (بار اول یک درخواست)", "Listen to a sample (one request the first time)")}>
-      {state === "loading" ? <span className="spinner tts-spin" aria-hidden="true" /> : state === "playing" ? "■" : "▶"} {t("نمونه", "Sample")}
+      {state === "loading" ? <span className="spinner tts-spin" aria-hidden="true" /> : state === "playing" ? <Square size={12} fill="currentColor" aria-hidden="true" /> : <Play size={12} fill="currentColor" aria-hidden="true" />} {t("نمونه", "Sample")}
     </Button>
   );
 }
@@ -507,7 +508,7 @@ export function TtsGenerateDialog({
         {error ? <Callout tone="bad" title={t("ساخت صدا ناموفق بود", "Generation failed")}>{error}</Callout> : null}
 
         {result ? (
-          <Callout tone="ok" title={t("صدا ساخته و روی پروژه قرار گرفت ✓", "Audio generated and added to the project ✓")}>
+          <Callout tone="ok" title={t("صدا ساخته و روی پروژه قرار گرفت", "Audio generated and added to the project")}>
             <p>
               {t(
                 `MP3 ${TTS_MP3_KBPS} کیلوبیت · ${Math.round(result.durationMs / 1000)} ثانیه · ${formatBytes(result.bytes)} · ${result.requests} درخواست${result.cached ? ` (+${result.cached} از حافظه)` : ""}`,

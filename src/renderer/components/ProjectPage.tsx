@@ -1,5 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { alternateLineLanguage, isReeTalkContent, type DraftContent, type ProjectContent, type ProjectDetail, type ReetalkDraft, type ReplaceDraftOutcome } from "@shared/types";
+import {
+  ArrowLeft,
+  AudioWaveform,
+  BookOpen,
+  FileAudio,
+  FileText,
+  GraduationCap,
+  ListChecks,
+  MessagesSquare,
+  PackageCheck,
+  RefreshCcw,
+  Smartphone,
+} from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { OverviewTab } from "./OverviewTab";
@@ -202,7 +215,8 @@ export function ProjectPage({
       <div className="page-head project-head">
         <div className="project-head-main">
           <button className="crumb-back" onClick={onBack}>
-            ‹ {t("کتابخانه", "Library")}
+            <ArrowLeft size={14} className="flip-rtl" aria-hidden="true" />
+            {t("بازگشت به فهرست", "Back to the list")}
           </button>
           <h1>{pageTitle}</h1>
           <div className="project-sub">
@@ -248,6 +262,7 @@ export function ProjectPage({
           <Button
             variant="ghost"
             size="sm"
+            icon={RefreshCcw}
             onClick={() => void replaceJson()}
             disabled={replacing}
             title={t(
@@ -255,12 +270,12 @@ export function ProjectPage({
               "Pick an updated JSON for the same song/dialogue; audio, cover and the timing of unchanged lines are kept and the next export gets a new version.",
             )}
           >
-            ⟳ {t("جایگزینی JSON", "Replace JSON")}
+            {t("جایگزینی JSON", "Replace JSON")}
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => setTab("preview")} title={t("پیش‌نمایش شبیه صفحهٔ اندروید، قبل از خروجی", "Android-style preview before exporting")}>
-            📱 {t("شبیه‌ساز", "Simulator")}
+          <Button variant="ghost" size="sm" icon={Smartphone} onClick={() => setTab("preview")} title={t("پیش‌نمایش شبیه صفحهٔ اندروید، قبل از خروجی", "Android-style preview before exporting")}>
+            {t("شبیه‌ساز", "Simulator")}
           </Button>
-          <Button variant="primary" size="sm" onClick={() => setTab("review")}>
+          <Button variant="primary" size="sm" icon={PackageCheck} onClick={() => setTab("review")}>
             {t("بازبینی و خروجی", "Review & export")}
           </Button>
         </div>
@@ -272,30 +287,32 @@ export function ProjectPage({
         tabs={
           reetalk
             ? [
-                { id: "overview", label: t("نمای کلی و صوت", "Overview & audio") },
-                { id: "timeline", label: t("تایم‌لاین", "Timeline"), badge: `${summary.timedCount}/${summary.lineCount}` },
-                { id: "dialogue", label: t("گفت‌وگو و نوبت‌ها", "Dialogue & turns"), badge: content.turns.length },
+                { id: "overview", label: t("نمای کلی و صوت", "Overview & audio"), icon: FileAudio },
+                { id: "timeline", label: t("تایم‌لاین", "Timeline"), badge: `${summary.timedCount}/${summary.lineCount}`, icon: AudioWaveform },
+                { id: "dialogue", label: t("گفت‌وگو و نوبت‌ها", "Dialogue & turns"), badge: content.turns.length, icon: MessagesSquare },
                 {
                   id: "talk-learning",
+                  icon: GraduationCap,
                   label: t("آموزش و سؤال", "Learning & questions"),
                   badge: content.learning.words.length + content.learning.grammar.length + content.learning.phrases.length + content.learning.questions.length,
                 },
-                { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator") },
-                { id: "review", label: t("خروجی", "Export") },
+                { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator"), icon: Smartphone },
+                { id: "review", label: t("خروجی", "Export"), icon: PackageCheck },
               ]
             : [
-                { id: "overview", label: t("نمای کلی و صوت", "Overview & audio") },
-                { id: "timeline", label: t("تایم‌لاین", "Timeline"), badge: `${summary.timedCount}/${summary.lineCount}` },
-                { id: "lyrics", label: t("متن و واژه", "Lyrics") },
+                { id: "overview", label: t("نمای کلی و صوت", "Overview & audio"), icon: FileAudio },
+                { id: "timeline", label: t("تایم‌لاین", "Timeline"), badge: `${summary.timedCount}/${summary.lineCount}`, icon: AudioWaveform },
+                { id: "lyrics", label: t("متن و واژه", "Lyrics"), icon: FileText },
                 {
                   id: "story",
+                  icon: BookOpen,
                   label: t("داستان", "Story"),
                   badge: isReeTalkContent(content) ? 0 : content.story?.pages.reduce((sum, page) => sum + page.lines.length, 0) ?? 0,
                 },
-                { id: "learning", label: t("آموزش", "Learning") },
-                { id: "quiz", label: t("آزمون", "Quiz"), badge: isReeTalkContent(content) ? 0 : content.questions.length },
-                { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator") },
-                { id: "review", label: t("خروجی", "Export") },
+                { id: "learning", label: t("آموزش", "Learning"), icon: GraduationCap },
+                { id: "quiz", label: t("آزمون", "Quiz"), badge: isReeTalkContent(content) ? 0 : content.questions.length, icon: ListChecks },
+                { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator"), icon: Smartphone },
+                { id: "review", label: t("خروجی", "Export"), icon: PackageCheck },
               ]
         }
       />

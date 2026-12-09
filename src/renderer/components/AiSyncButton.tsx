@@ -19,7 +19,7 @@ export function SparkleIcon({ size = 18 }: { size?: number }): React.ReactElemen
 
 /**
  * Entry point of the Whisper auto-sync on the story and ReeTalk timelines
- * (1.0.19 redesign): a gradient pill with an animated sparkle, the engine name
+ * (1.0.19 redesign): a flat pill with a sparkle icon, the engine name
  * and a live readiness chip — "ready" once the large-v3 model is on disk,
  * otherwise the one-time download size.
  */

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Check, X } from "lucide-react";
 import type { ApiKeyKind, KeyListStatus, KeyTestResult, TtsKeySlot } from "@shared/tts";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -129,7 +130,7 @@ function KeyRow({
       </div>
       {test ? (
         <p className={`tiny tts-slot-test ${test.ok ? "is-ok" : "is-bad"}`}>
-          {test.ok ? "✓ " : "✗ "}
+          {test.ok ? <Check size={13} aria-hidden="true" /> : <X size={13} aria-hidden="true" />}{" "}
           {test.message}
           {test.status > 0 ? (
             <bdi dir="ltr" className="muted">

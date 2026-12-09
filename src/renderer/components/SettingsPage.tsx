@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import type { AppInfo, Settings, ThemeMode } from "@shared/types";
+import { Heart, Monitor, Moon, Sun } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatDate } from "../format";
@@ -85,9 +86,9 @@ export function SettingsPage({
         <div className="theme-cards">
           {(
             [
-              { id: "dark" as ThemeMode, fa: "تیره", en: "Dark", icon: "☾" },
-              { id: "light" as ThemeMode, fa: "روشن", en: "Light", icon: "☀" },
-              { id: "system" as ThemeMode, fa: "مطابق سیستم", en: "System", icon: "◐" },
+              { id: "dark" as ThemeMode, fa: "تیره", en: "Dark", icon: <Moon size={18} aria-hidden="true" /> },
+              { id: "light" as ThemeMode, fa: "روشن", en: "Light", icon: <Sun size={18} aria-hidden="true" /> },
+              { id: "system" as ThemeMode, fa: "مطابق سیستم", en: "System", icon: <Monitor size={18} aria-hidden="true" /> },
             ] as const
           ).map((option) => (
             <button
@@ -175,7 +176,7 @@ export function SettingsPage({
           ]}
         />
         <p className="tiny hydro-line">
-          developed with <span aria-hidden="true">❤️</span> by <strong>HYDRO team</strong>
+          developed with <Heart size={12} fill="currentColor" className="heart" aria-label="love" /> by <strong>HYDRO team</strong>
         </p>
       </Section>
     </div>

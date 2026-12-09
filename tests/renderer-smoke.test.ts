@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { build } from "esbuild";
@@ -477,7 +478,7 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(toggle, "the theme toggle is in the top bar");
   (toggle as unknown as HTMLElement).click();
   await new Promise((resolve) => setTimeout(resolve, 120));
-  assert.ok((window.document.querySelector(".theme-toggle")?.textContent ?? "").includes("سیستم"), "dark → system");
+  assert.ok((window.document.querySelector(".theme-toggle")?.getAttribute("title") ?? "").includes("سیستم"), "dark → system");
   (window.document.querySelector(".theme-toggle") as unknown as HTMLElement).click();
   await new Promise((resolve) => setTimeout(resolve, 120));
   assert.equal(window.document.documentElement.dataset.theme, "light");
@@ -485,6 +486,10 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await new Promise((resolve) => setTimeout(resolve, 120));
   assert.equal(window.document.documentElement.dataset.theme, "dark");
   assert.ok(window.document.querySelector(".app"), "the shell survives the theme change");
+
+  // 1.0.33 flat redesign: no gradients, lucide icons in the shell.
+  assert.ok(window.document.querySelector(".theme-toggle svg"), "the theme toggle is a lucide icon");
+  assert.ok(window.document.querySelectorAll(".sidebar svg").length >= 4, "sidebar items carry icons");
 
   assert.deepEqual(errors, [], errors.join("; "));
 });
@@ -741,4 +746,19 @@ test("1.0.32: the sidebar groups packages by type and language", async () => {
   assert.ok(text().includes("Golden Hour"));
 
   assert.deepEqual(errors, [], errors.join("; "));
+});
+
+test("1.0.33: the renderer styles and components contain no gradients", () => {
+  const roots = ["src/renderer/styles", "src/renderer/components", "src/renderer/dev"];
+  const offenders: string[] = [];
+  for (const root of roots) {
+    for (const name of fs.readdirSync(root)) {
+      const file = path.join(root, name);
+      const text = fs.readFileSync(file, "utf8");
+      if (/gradient/i.test(text)) offenders.push(file);
+    }
+  }
+  const html = fs.readFileSync("src/renderer/index.html", "utf8");
+  if (/gradient/i.test(html)) offenders.push("src/renderer/index.html");
+  assert.deepEqual(offenders, [], `gradients found in: ${offenders.join(", ")}`);
 });

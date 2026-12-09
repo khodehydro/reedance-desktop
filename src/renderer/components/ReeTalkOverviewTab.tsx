@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Check, Circle } from "lucide-react";
 import type { MediaInfo, ProjectDetail, ReetalkDraft } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -263,7 +264,7 @@ export function ReeTalkOverviewTab({
         <ul className="gate-list">
           {gates.map((gate) => (
             <li key={gate.key} className={gate.ok ? "gate-ok" : "gate-blocked"}>
-              <span className="gate-dot">{gate.ok ? "✓" : "•"}</span>
+              <span className="gate-dot">{gate.ok ? <Check size={13} strokeWidth={2.6} aria-hidden="true" /> : <Circle size={7} fill="currentColor" aria-hidden="true" />}</span>
               <span className="gate-label">{t(gate.labelFa, gate.labelEn)}</span>
               <span className="gate-detail">{gate.detail}</span>
             </li>

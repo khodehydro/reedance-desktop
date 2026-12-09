@@ -193,6 +193,15 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Flat admin-panel look (1.0.33)** — the whole Studio was restyled after the
+site-doc admin panel: solid colours only (a CSS test fails the build if the
+word *gradient* appears anywhere in the renderer), no drop shadows, 1px
+borders, the Estedad font, a 250px sidebar with a «منوی اصلی» section, a 64px
+top bar with breadcrumbs and icon buttons, stat cards with tinted icon tiles,
+and Lucide line icons (`lucide-react`) instead of Unicode glyphs throughout
+(tabs, transport, row actions, empty states). Light and dark palettes use the
+same tokens as the site (`#2e70df` primary, `#121212`/`#f2f2f7` page).
+
 **Sidebar by package type and language (1.0.32)** — the library is no longer
 one mixed grid. The sidebar has a *Dashboard* plus two collapsible groups,
 *Song packs* and *ReeTalk packs*; each lists every supported language with a
