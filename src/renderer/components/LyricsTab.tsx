@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { alternateLineLanguage, type DraftContent, type Token } from "@shared/types";
+import { boldCounts, boldGaps, boldLexemes, isBoldToken } from "@shared/highlights";
 import { useLang } from "../i18n";
 import { LINE_LANGUAGE_CODES, languageName } from "../lineLanguage";
 import { PlaySegment } from "./SegmentAudio";
@@ -20,6 +21,21 @@ export function LyricsTab({ content, update }: { content: DraftContent; update: 
   const toast = useToast();
   const [openTokens, setOpenTokens] = useState<string | null>(content.lyrics[0]?.id ?? null);
   const lexemes = content.vocabulary.map((word) => ({ value: word.lexemeId, label: `${word.lemma} (${word.lexemeId})` }));
+  // 1.0.29: highlighted vocabulary is bold inside the lyrics (derived from token lexemeIds).
+  const bold = boldLexemes(content);
+  const gaps = boldGaps(content);
+  const boldTotal = [...boldCounts(content).values()].reduce((sum, count) => sum + count, 0);
+
+  const linkGaps = (): void => {
+    const count = gaps.length;
+    update((draft) => {
+      for (const gap of boldGaps(draft)) {
+        const token = draft.lyrics[gap.lineIndex]?.tokens[gap.tokenIndex];
+        if (token && !token.lexemeId) token.lexemeId = gap.lexemeId;
+      }
+    });
+    toast.push(t(`${count} تکرار واژهٔ مهم به واژه‌اش وصل و پررنگ شد.`, `${count} key-word occurrence(s) linked and now bold.`), "ok");
+  };
 
   const addLine = (): void => {
     const id = nextLineId(content);
@@ -125,6 +141,33 @@ export function LyricsTab({ content, update }: { content: DraftContent; update: 
 
   return (
     <div className="tab-body">
+      {bold.size > 0 ? (
+        <Callout
+          tone={gaps.length ? "warn" : "info"}
+          title={t("واژه‌های مهم در لیریک پررنگ‌اند", "Key words are bold in the lyrics")}
+        >
+          <div className="row between wrap gap-sm">
+            <span>
+              {t(
+                `${bold.size} واژهٔ مهم (از «مهم‌ها») در ${boldTotal} جای متن پررنگ نمایش داده می‌شوند. پررنگ‌بودن از lexemeId توکن‌ها می‌آید؛ هر تکرار واژه باید lexemeId داشته باشد.`,
+                `${bold.size} key word(s) (from Highlights) are bold in ${boldTotal} place(s). Bold comes from each token's lexemeId, so every occurrence needs it.`,
+              )}
+              {gaps.length
+                ? t(
+                    ` ${gaps.length} تکرار بدون lexemeId پیدا شد و پررنگ نمی‌شود: ${gaps.slice(0, 4).map((gap) => `«${gap.surface}» (${gap.lineId})`).join("، ")}`,
+                    ` ${gaps.length} occurrence(s) have no lexemeId and are not bold: ${gaps.slice(0, 4).map((gap) => `"${gap.surface}" (${gap.lineId})`).join(", ")}`,
+                  )
+                : null}
+            </span>
+            {gaps.length ? (
+              <Button size="sm" variant="primary" onClick={linkGaps}>
+                {t("وصل کردن همه", "Link them all")}
+              </Button>
+            ) : null}
+          </div>
+        </Callout>
+      ) : null}
+
       <Section
         title={t("سطرهای متن", "Lyric lines")}
         description={t(
@@ -168,6 +211,19 @@ export function LyricsTab({ content, update }: { content: DraftContent; update: 
                     </Button>
                   </div>
                 </header>
+                {line.tokens.length > 0 ? (
+                  <div className="lyric-token-preview" dir="ltr" aria-label={t("پیش‌نمایش سطر", "line preview")}>
+                    {line.tokens.map((token, tokenIndex) =>
+                      isBoldToken(bold, content.targetLanguage, line, token) ? (
+                        <strong key={tokenIndex} className="is-key" title={t("واژهٔ مهم", "Key word")}>
+                          {token.surface}
+                        </strong>
+                      ) : (
+                        <span key={tokenIndex}>{token.surface}</span>
+                      ),
+                    )}
+                  </div>
+                ) : null}
                 <div className="form-grid">
                   <Field
                     label={t("زبان سطر", "line language")}
@@ -265,6 +321,7 @@ export function LyricsTab({ content, update }: { content: DraftContent; update: 
                             token={token}
                             lexemes={lexemes}
                             noTeach={!!foreign}
+                            isKey={isBoldToken(bold, content.targetLanguage, line, token)}
                             onChange={(patch) =>
                               update((draft) => {
                                 const target = draft.lyrics[index]?.tokens[tokenIndex];
@@ -302,10 +359,13 @@ function TokenRow({
   token,
   lexemes,
   noTeach,
+  isKey,
   onChange,
   onRemove,
 }: {
   token: Token;
+  /** 1.0.29: the token is a highlighted word and is drawn bold in the lyrics. */
+  isKey?: boolean;
   lexemes: { value: string; label: string }[];
   /** Foreign-language line: tokens keep their glosses but get no lexeme. */
   noTeach?: boolean;
@@ -314,7 +374,7 @@ function TokenRow({
 }): React.ReactElement {
   const { t } = useLang();
   return (
-    <div className="token-row">
+    <div className={`token-row${isKey ? " is-key" : ""}`} title={isKey ? t("واژهٔ مهم: در لیریک پررنگ است", "Key word: bold in the lyrics") : undefined}>
       <TextInput value={token.surface} dir="ltr" mono onChange={(value) => onChange({ surface: value })} />
       <TextInput value={token.translationFa} dir="rtl" onChange={(value) => onChange({ translationFa: value })} />
       <TextInput value={token.translationEn} dir="ltr" onChange={(value) => onChange({ translationEn: value })} />

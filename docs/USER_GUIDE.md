@@ -86,6 +86,17 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## واژه‌های مهم در لیریک Bold می‌شوند (از نسخهٔ 1.0.29)
+
+واژه‌هایی که در «★ مهم‌ها» انتخاب شده‌اند، داخل متن لیریک **Bold** نمایش داده می‌شوند. فیلد تازه‌ای لازم نیست؛ Bold از `lexemeId` توکن‌ها ساخته می‌شود:
+
+- یک واژه در لیریک Bold است اگر توکنش به واژه‌ای از «مهم‌ها» وصل باشد و سطرش به زبان آهنگ باشد. همهٔ تکرارها، از جمله کُرِس‌ها و شکل‌های صرف‌شده، Bold می‌شوند، به شرطی که `lexemeId` داشته باشند.
+- **تب «متن»:** پیش‌نمایش هر سطر واژه‌های مهم را Bold نشان می‌دهد. کادر بالای تب می‌گوید چند واژهٔ مهم در چند جا Bold شده است. اگر تکراری از واژهٔ مهم `lexemeId` نداشته باشد، فهرستش را می‌آورد و دکمهٔ **«وصل کردن همه»** وصلشان می‌کند.
+- **شبیه‌ساز اندروید:** لیریک را همان‌طور که در اپ دیده می‌شود، با واژه‌های Bold نشان می‌دهد.
+- **زیرتب «★ مهم‌ها»:** کنار هر واژه نوشته چند بار در لیریک Bold شده، یا اینکه در لیریک پیدا نشد.
+- **انتشار:** در اپ اندروید، Bold فقط وقتی دیده می‌شود که «انتشار «مهم‌ها» در بستهٔ آهنگ» در تنظیمات روشن باشد (از اندروید 0.1.6 امن است). تا آپدیت اندروید، واژهٔ مهم در اپ زیرخط نقطه‌چین دارد.
+- **پرامپت‌ها:** ایجنت محتوا `docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md`، ایجنت اندروید `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md`.
+
 ## بستهٔ آهنگ بدون latest.json (از نسخهٔ 1.0.28)
 
 خروجی هر آهنگ حالا فقط **خود فایل `.rdpack`** است، به‌اضافهٔ یک `cover` خوانا کنارش برای لینک تصویر در پنل:
@@ -388,6 +399,12 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - **Publishing:** highlights reach `lesson.json` only when *Settings → Output → Publish highlights* is on. It is off by default. Leave it off until Android 0.1.6 ships, because 0.1.5 rejects lessons that contain the key.
 - **Content agent:** `docs/prompts/CONTENT_HIGHLIGHTS_PROMPT_FA.md` has it first commit its own selection-principles doc, then add highlights.
 - **Docs:** the contract is `docs/interop/SONG_HIGHLIGHTS_FA.md`, and the Android spec is `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
+
+**Key words are bold in the lyrics (1.0.29).**
+- **Rule:** a lyric token is bold when its `lexemeId` is in Highlights → vocabulary and its line is in the song language. No new field; every linked occurrence is bold.
+- **Lyrics tab:** each line shows a preview with the bold words; the box at the top counts them, lists key-word repeats without a `lexemeId` and links them with *Link them all*.
+- **Simulator and ★ Highlights:** the simulator draws the bold words; each highlighted word shows how often it is bold, or that it is missing from the lyrics.
+- **Android:** needs *Publish highlights* on; until the Android update the app shows a dotted underline instead of bold. Prompts: `docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md`, `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md`.
 
 **Song packs without latest.json (1.0.28).**
 - **Output:** a song release is just `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable `cover.*` next to it for the panel's image link. No `latest.json`, no `manifests/`.

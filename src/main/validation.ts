@@ -3,7 +3,7 @@ import path from "node:path";
 import Ajv2020, { type ErrorObject, type ValidateFunction } from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import { SUPPORTED_LANGUAGES, type DraftContent, type Issue, type Lesson, type Question } from "../shared/types";
-import { HIGHLIGHT_KINDS, HIGHLIGHT_REF, highlightRef, itemIds, type HighlightEntry } from "../shared/highlights";
+import { HIGHLIGHT_KINDS, HIGHLIGHT_REF, boldGaps, highlightRef, itemIds, type HighlightEntry } from "../shared/highlights";
 
 /**
  * JSON Schema + semantic validation for the v1 contract.
@@ -528,7 +528,11 @@ function validateHighlights(content: DraftContent, foreignLines: Map<string, str
         issues.push({ path: at, message: "write the reason in both Persian and English (reasonFa + reasonEn)", severity: "warning" });
       }
       if (kind === "vocabulary" && known.has(ref) && !heard.has(ref)) {
-        issues.push({ path: `${at}.${field}`, message: `"${ref}" is not linked from any lyric token, so it cannot be marked in the lyrics`, severity: "warning" });
+        issues.push({
+          path: `${at}.${field}`,
+          message: `"${ref}" is not linked from any lyric token, so it is never bold in the lyrics (set lexemeId on its tokens)`,
+          severity: "warning",
+        });
       }
     });
     const total = known.size;
@@ -541,6 +545,14 @@ function validateHighlights(content: DraftContent, foreignLines: Map<string, str
         severity: "warning",
       });
     }
+  }
+  // Bold key words (1.0.29): every occurrence of a key word should carry its lexemeId.
+  for (const gap of boldGaps(content)) {
+    issues.push({
+      path: `lyrics[${gap.lineIndex}].tokens[${gap.tokenIndex}].lexemeId`,
+      message: `"${gap.surface}" (line ${gap.lineId}) looks like the key word "${gap.lexemeId}" but has no lexemeId, so this occurrence is not bold`,
+      severity: "warning",
+    });
   }
   return issues;
 }

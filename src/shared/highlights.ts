@@ -187,3 +187,89 @@ export function followItemEdit(
   }
   if (!stillThere) renameHighlightRef(content, kind, before, after);
 }
+
+/* ------------------------- bold key words in the lyrics ------------------------- */
+
+/**
+ * Bold key words in the lyrics (1.0.29). No new field: a lyric token is shown
+ * **bold** when its `lexemeId` is in `highlights.vocabulary` and its line is in
+ * the song language. Every occurrence is bold (choruses included), inflected
+ * forms too, as long as the token carries the lexemeId. Derived, so packs that
+ * already carry highlights render bold on Android without a re-export.
+ */
+type LyricSource = Pick<DraftContent, "targetLanguage" | "lyrics"> & WithHighlights;
+
+export function boldLexemes(content: WithHighlights): Set<string> {
+  return new Set(highlightIds(content, "vocabulary").filter(Boolean));
+}
+
+/** True when this token of this line is drawn bold. */
+export function isBoldToken(
+  bold: ReadonlySet<string>,
+  targetLanguage: string,
+  line: { language?: string },
+  token: { lexemeId?: string },
+): boolean {
+  if (!token.lexemeId || !bold.has(token.lexemeId)) return false;
+  return !line.language || line.language === targetLanguage;
+}
+
+/** Comparable form of a token surface: case-folded, without surrounding punctuation. */
+export function surfaceKey(surface: string): string {
+  return surface
+    .normalize("NFC")
+    .toLocaleLowerCase()
+    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+}
+
+export interface BoldGap {
+  lineId: string;
+  lineIndex: number;
+  tokenIndex: number;
+  surface: string;
+  /** The key word this occurrence most likely is. */
+  lexemeId: string;
+}
+
+/**
+ * Occurrences of a key word that will NOT be bold: a song-language token with
+ * no lexemeId whose surface equals a surface already linked to a highlighted
+ * word elsewhere in the lyrics (typically the second chorus).
+ */
+export function boldGaps(content: LyricSource): BoldGap[] {
+  const bold = boldLexemes(content);
+  if (!bold.size) return [];
+  const linked = new Map<string, string>();
+  for (const line of content.lyrics) {
+    for (const token of line.tokens) {
+      if (isBoldToken(bold, content.targetLanguage, line, token)) {
+        const key = surfaceKey(token.surface);
+        if (key && !linked.has(key)) linked.set(key, token.lexemeId as string);
+      }
+    }
+  }
+  const gaps: BoldGap[] = [];
+  content.lyrics.forEach((line, lineIndex) => {
+    if (line.language && line.language !== content.targetLanguage) return;
+    line.tokens.forEach((token, tokenIndex) => {
+      if (token.lexemeId) return;
+      const lexemeId = linked.get(surfaceKey(token.surface));
+      if (lexemeId) gaps.push({ lineId: line.id, lineIndex, tokenIndex, surface: token.surface, lexemeId });
+    });
+  });
+  return gaps;
+}
+
+/** How many lyric tokens are drawn bold for each highlighted word. */
+export function boldCounts(content: LyricSource): Map<string, number> {
+  const bold = boldLexemes(content);
+  const counts = new Map<string, number>();
+  for (const line of content.lyrics) {
+    for (const token of line.tokens) {
+      if (isBoldToken(bold, content.targetLanguage, line, token)) {
+        counts.set(token.lexemeId as string, (counts.get(token.lexemeId as string) ?? 0) + 1);
+      }
+    }
+  }
+  return counts;
+}

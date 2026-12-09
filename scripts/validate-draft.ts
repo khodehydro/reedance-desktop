@@ -20,7 +20,8 @@
  * its lines (including repeats), every idiom on its line, and at least 80% of
  * the song-language lines with a grammar card or note, and the song's
  * `highlights` (key words/grammar with a bilingual reason, never an article,
- * interjection or proper noun; docs/interop/SONG_HIGHLIGHTS_FA.md). These are
+ * interjection or proper noun; every lyric occurrence of a key word linked so it
+ * is bold; docs/interop/SONG_HIGHLIGHTS_FA.md). These are
  * warnings unless --strict is given.
  *
  * Layer 3 (`--baseline`, for migrations of existing drafts; see
@@ -39,7 +40,7 @@ import path from "node:path";
 import { findForbiddenKeys, normalizeKey, parseStrictJson, validateContentSemantics, validateDraftStructure } from "../src/main/validation";
 import type { DraftContent, Issue } from "../src/shared/types";
 import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
-import { HIGHLIGHT_KINDS, HIGHLIGHT_LIMITS, highlightRef, type HighlightEntry } from "../src/shared/highlights";
+import { HIGHLIGHT_KINDS, HIGHLIGHT_LIMITS, boldGaps, highlightRef, type HighlightEntry } from "../src/shared/highlights";
 
 process.env.REEDANCE_CONTRACTS_DIR ??= path.join(__dirname, "..", "contracts");
 
@@ -340,11 +341,18 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     words.forEach((entry, index) => {
       const word = draft.vocabulary.find((item) => item.lexemeId === entry.lexemeId);
       if (!word) return; // layer 1 reports unknown ids
-      if (!heard.has(entry.lexemeId)) q(`highlights.vocabulary[${index}]`, `"${entry.lexemeId}" is not linked from any lyric token`);
+      if (!heard.has(entry.lexemeId)) q(`highlights.vocabulary[${index}]`, `"${entry.lexemeId}" is not linked from any lyric token, so it is never bold in the lyrics`);
       if (/\b(article|interjection|proper noun)\b/i.test(word.partEn ?? "")) {
         q(`highlights.vocabulary[${index}]`, `"${entry.lexemeId}" is a ${word.partEn} — not a key word for a learner`);
       }
     });
+    // Key words are bold in the lyrics (1.0.29): every occurrence needs the lexemeId.
+    for (const gap of boldGaps(draft)) {
+      q(
+        `lyrics[${gap.lineIndex}].tokens[${gap.tokenIndex}].lexemeId`,
+        `"${gap.surface}" (${gap.lineId}) is the key word "${gap.lexemeId}" but has no lexemeId — that occurrence will not be bold`,
+      );
+    }
   }
 
   // Questions.

@@ -165,6 +165,18 @@ checks. Contract: `docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
 its own selection-principles doc) and
 `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
 
+**Key words are bold in the lyrics (1.0.29)** — no new field: a lyric token
+is drawn **bold** when its `lexemeId` is in `highlights.vocabulary` and its
+line is in the song language (every occurrence, inflected forms included; the
+app never guesses from the text). The simulator and the Lyrics tab show it;
+the Lyrics tab lists key-word repeats that lack a `lexemeId` and links them in
+one click (*Link them all*), and *★ Highlights* shows how often each word is
+bold. Validation and `validate:draft --strict` flag unlinked repeats. Packs that
+already carry highlights need no re-export. Prompts:
+`docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md` (complete token lexemeIds) and
+`docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md` (dotted underline →
+`FontWeight.Bold`); contract: §6 of `docs/interop/SONG_HIGHLIGHTS_FA.md`.
+
 **Song packs without a manifest (1.0.28)** — a song release is now just
 `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable
 `cover.jpg|png|webp` next to it (for the image link in the admin panel). No

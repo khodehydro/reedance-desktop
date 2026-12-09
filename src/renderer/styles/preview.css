@@ -841,7 +841,12 @@
 
 .ph-lyric-word {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
+}
+
+/* 1.0.29: a highlighted (key) word inside the lyrics is bold. */
+.ph-lyric-word.is-key {
+  font-weight: 800;
 }
 
 .ph-mini {

@@ -23,6 +23,7 @@ import { useLang } from "../i18n";
 import { languageName } from "../lineLanguage";
 import { alternateLineLanguage } from "@shared/types";
 import { lineSheet, lineSheetIndex, type LineSheetTab } from "@shared/lineLearning";
+import { boldLexemes, isBoldToken } from "@shared/highlights";
 import { resolveStoryTimings, storyTimingLines } from "@shared/storyTiming";
 import { formatMs } from "../format";
 import { Badge, Button } from "./ui";
@@ -895,6 +896,8 @@ function SongSimulator({ detail, draft, timings }: { detail: ProjectDetail; draf
   const [dark, setDark] = useState(true);
   const [sheetLineId, setSheetLineId] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
+  // 1.0.29: highlighted vocabulary is drawn bold wherever its tokens occur.
+  const bold = useMemo(() => boldLexemes(draft), [draft]);
   const active = activeIndexAt(timings, player.ms);
   const sheetLine = sheetLineId ? draft.lyrics.find((line) => line.id === sheetLineId) ?? null : null;
   const hasStory = storyTimingLines(draft).length > 0 && !!draft.story?.title?.trim();
@@ -975,7 +978,12 @@ function SongSimulator({ detail, draft, timings }: { detail: ProjectDetail; draf
                   <div className="ph-words">
                     {(line.tokens.length > 0 ? line.tokens : [{ surface: line.text, translationFa: "", translationEn: "" }]).map((token, tokenIndex) => (
                       <span key={tokenIndex} className="ph-word">
-                        <span className="ph-lyric-word">{token.surface}</span>
+                        <span
+                          className={`ph-lyric-word${isBoldToken(bold, draft.targetLanguage, line, token) ? " is-key" : ""}`}
+                          title={isBoldToken(bold, draft.targetLanguage, line, token) ? t("واژهٔ مهم", "Key word") : undefined}
+                        >
+                          {token.surface}
+                        </span>
                         {mode === 2 && (
                           <span className="ph-gloss" dir="rtl">
                             {token.translationFa}

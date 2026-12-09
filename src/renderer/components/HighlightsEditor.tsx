@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import type { DraftContent } from "@shared/types";
 import {
+  boldCounts,
   HIGHLIGHT_KINDS,
   HIGHLIGHT_LIMITS,
   highlightIds,
@@ -157,6 +158,7 @@ function HighlightList({ content, update, kind }: { content: DraftContent; updat
   const chosen = new Set(ids);
   const candidates = itemIds(content, kind).filter((id, index, all) => !chosen.has(id) && all.indexOf(id) === index);
   const [min, max] = limits.recommended;
+  const boldIn = kind === "vocabulary" ? boldCounts(content) : null;
   const tone = ids.length > limits.max ? "bad" : ids.length > max || (ids.length < min && candidates.length > 0) ? "warn" : ids.length ? "ok" : "muted";
 
   return (
@@ -209,6 +211,13 @@ function HighlightList({ content, update, kind }: { content: DraftContent; updat
                     {item?.sub ? <span className="muted tiny">{item.sub}</span> : null}
                     <Mono>{id}</Mono>
                     {item ? null : <Badge tone="bad">{t("کارت ناموجود", "missing card")}</Badge>}
+                    {boldIn && item ? (
+                      (boldIn.get(id) ?? 0) > 0 ? (
+                        <Badge tone="info">{t(`پررنگ در لیریک: ${boldIn.get(id)} بار`, `bold in lyrics: ${boldIn.get(id)}×`)}</Badge>
+                      ) : (
+                        <Badge tone="warn">{t("در لیریک پیدا نشد (lexemeId توکن)", "not in the lyrics (token lexemeId)")}</Badge>
+                      )
+                    ) : null}
                   </div>
                   <div className="row gap-sm">
                     <Button size="sm" variant="ghost" disabled={index === 0} title={t("بالا", "Up")} onClick={() => update((draft) => moveHighlight(draft, kind, id, -1))}>

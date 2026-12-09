@@ -348,6 +348,25 @@
   align-items: center;
 }
 
+/* 1.0.29: bold key words in the lyrics */
+.token-row.is-key input:first-child {
+  font-weight: 800;
+  border-color: var(--accent, #2f6fed);
+}
+
+.lyric-token-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin: 4px 0 8px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.lyric-token-preview .is-key {
+  font-weight: 800;
+}
+
 .option-row {
   display: grid;
   grid-template-columns: auto 90px 1fr 1fr auto;
