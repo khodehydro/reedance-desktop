@@ -22,11 +22,25 @@ import { validateReeTalkDialogue, validateReeTalkDraft } from "./reetalk";
 import { sha256Hex } from "./util";
 import { validateLessonSemantics, validateLessonStructure } from "./validation";
 
-export const MAX_CONTENT_VERSION = 2147483647;
+import {
+  classifyPackName,
+  MAX_CONTENT_VERSION,
+  packageUrlName,
+} from "../shared/packNames";
+
+export {
+  classifyPackName,
+  isSimplePackName,
+  MAX_CONTENT_VERSION,
+  normalizeHostFileName,
+  PACK_NAME_RE,
+  packageUrlName,
+  parsePackName,
+  SIMPLE_PACK_NAME_RE,
+  type PackFileName,
+} from "../shared/packNames";
 /** Android ReeTalk ids: `<language>-t<topic>-s<scenario>`, e.g. `en-t01-s01`. */
 export const REETALK_ID_RE = /^([a-z]{2})-t([0-9]{2})-s([0-9]{2})$/;
-export const PACK_NAME_RE = /^v([0-9]{6,10})-([a-f0-9]{64})\.rdpack$/;
-
 export type PackKind = "song" | "reetalk";
 
 export interface PackInspection {
@@ -47,15 +61,6 @@ export interface PackInspection {
   hasCover: boolean;
   /** Version and hash carried by a `v<code>-<sha256>.rdpack` file name, when the name has that shape. */
   name?: { version: number; sha256: string };
-}
-
-/** Optional identity checks of the *file name* (a fixed name such as `01.rdpack` has none). */
-export function parsePackName(fileName: string): { version: number; sha256: string } | null {
-  const match = PACK_NAME_RE.exec(path.basename(fileName));
-  if (!match) return null;
-  const version = Number(match[1]);
-  if (!Number.isSafeInteger(version) || version < 1 || version > MAX_CONTENT_VERSION) return null;
-  return { version, sha256: match[2] };
 }
 
 function validVersion(value: unknown): value is number {
@@ -92,10 +97,12 @@ export function inspectPack(
   };
 
   if (options.fileName) {
-    const named = parsePackName(options.fileName);
-    if (named) {
-      result.name = named;
-      if (named.sha256 !== result.sha256) result.problems.push("file name hash differs from the sha256 of the file");
+    const classified = classifyPackName(path.basename(options.fileName));
+    if (!classified) {
+      result.problems.push(`invalid pack file name "${path.basename(options.fileName)}"`);
+    } else if (classified.type === "versioned") {
+      result.name = { version: classified.version, sha256: classified.sha256 };
+      if (classified.sha256 !== result.sha256) result.problems.push("file name hash differs from the sha256 of the file");
     }
   }
 
@@ -207,6 +214,13 @@ export interface CatalogEntry {
   packageVersion: number;
   packageSha256?: string;
   packageSizeBytes?: number;
+  /**
+   * The public download link (null for premium items). When present its file
+   * name is checked before downloading: a versioned name must agree with
+   * `packageVersion`/`packageSha256`; a simple name (`01.rdpack`) carries no
+   * information, so the catalog must then provide `packageSha256`.
+   */
+  packageUrl?: string | null;
 }
 
 /** Installed state on the device for one content identity. */
@@ -230,6 +244,24 @@ export type UpdateDecision =
  */
 export function decideUpdate(entry: CatalogEntry, installed: InstalledState | null): UpdateDecision {
   if (!validVersion(entry.packageVersion)) return { action: "refuse", reason: "catalog has no verified packageVersion" };
+  if (entry.packageSha256 !== undefined && !/^[a-f0-9]{64}$/.test(entry.packageSha256)) {
+    return { action: "refuse", reason: "catalog packageSha256 is not 64 lowercase hex" };
+  }
+  if (entry.packageUrl === null) return { action: "refuse", reason: "no public package link (premium item)" };
+  if (entry.packageUrl !== undefined) {
+    const link = packageUrlName(entry.packageUrl);
+    if ("error" in link) return { action: "refuse", reason: link.error };
+    if (link.name.type === "versioned") {
+      if (link.name.version !== entry.packageVersion) {
+        return { action: "refuse", reason: `file name says v${link.name.version}, catalog packageVersion is ${entry.packageVersion}` };
+      }
+      if (entry.packageSha256 && link.name.sha256 !== entry.packageSha256) {
+        return { action: "refuse", reason: "file name hash differs from catalog packageSha256" };
+      }
+    } else if (!entry.packageSha256) {
+      return { action: "refuse", reason: "a simple file name needs packageSha256 in the catalog" };
+    }
+  }
   if (!installed) return { action: "download" };
   if (entry.packageVersion > installed.version) return { action: "update" };
   if (entry.packageVersion < installed.version) return { action: "refuse", reason: "older than the installed version (no rollback)" };
@@ -242,6 +274,14 @@ export function decideUpdate(entry: CatalogEntry, installed: InstalledState | nu
 /** Every reason a downloaded pack must not be activated for this catalog record. */
 export function checkAgainstCatalog(inspection: PackInspection, entry: CatalogEntry): string[] {
   const problems = [...inspection.problems];
+  if (entry.packageSha256 !== undefined && entry.packageSha256 !== inspection.sha256 && entry.packageUrl) {
+    const link = packageUrlName(entry.packageUrl);
+    if (!("error" in link) && link.name.type === "simple" && inspection.version !== null && inspection.version < entry.packageVersion) {
+      problems.push(
+        `the host still serves v${inspection.version} under this name; the catalog already expects v${entry.packageVersion} (upload the new file or wait for the cache)`,
+      );
+    }
+  }
   if (inspection.kind !== entry.kind) problems.push(`catalog expects a ${entry.kind} pack, the file is ${inspection.kind ?? "unreadable"}`);
   const expectedId = entry.kind === "song" ? entry.songId : entry.dialogueId;
   if (!expectedId) problems.push("catalog record has no package identity");

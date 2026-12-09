@@ -817,8 +817,26 @@ export interface PreflightReport {
   audioSha256: string | null;
 }
 
+/**
+ * The simple-name copy of the newest pack for the download host (1.0.35):
+ * `<archive>/<lang>/<id>/<fileName>` next to the versioned archive files.
+ */
+export interface HostCopyInfo {
+  /** e.g. `01.rdpack` (rule: src/shared/packNames.ts, same as the panel). */
+  fileName: string;
+  path: string;
+  /** The export version the copy currently holds (always the newest export). */
+  versionCode: number;
+  sha256: string;
+  /** False when the file was moved or deleted outside Studio (re-export or save the name again). */
+  present: boolean;
+}
+
 export interface ProjectDetail {
   summary: ProjectSummary;
+  /** Simple host file name chosen for this content id (null = versioned name only). */
+  hostFileName: string | null;
+  hostCopy: HostCopyInfo | null;
   /** The stored draft: a song lesson or a ReeTalk dialogue (see `summary.kind`). */
   content: ProjectContent;
   marks: LyricMark[];
@@ -916,6 +934,10 @@ export interface ExportOutcome {
   manifestUrlHint: string;
   /** Readable cover written next to the pack (for the panel's image link), when there is one. */
   coverPath?: string;
+  /** The same pack under the simple host file name, when one is set (1.0.35). */
+  hostCopy?: HostCopyInfo;
+  /** Set when the export succeeded but the host copy could not be written. */
+  hostCopyError?: string;
   /** Song packs: whether lesson.json carries `release` (Settings). */
   releaseEmbedded?: boolean;
   usedTestKeys: boolean;
@@ -988,6 +1010,8 @@ export interface StagedBundle {
   manifestPath: string;
   /** Readable cover copied next to the pack, when the export has one. */
   coverPath?: string;
+  /** The pack copied under the simple host file name too (1.0.35), when one is set. */
+  hostCopyPath?: string;
   packSha256: string;
 }
 
@@ -1104,6 +1128,8 @@ export interface StudioApi {
     /** Pick a new draft file for this project (same id + profile); null when cancelled. */
     replaceDraft(projectId: string): Promise<ReplaceDraftOutcome | null>;
     saveRights(projectId: string, rights: RightsChecklist): Promise<ProjectDetail>;
+    /** Simple file name for the download host (e.g. "01" → 01.rdpack); null/"" turns it off. */
+    setHostFileName(projectId: string, fileName: string | null): Promise<ProjectDetail>;
     remove(projectId: string): Promise<void>;
   };
   media: {

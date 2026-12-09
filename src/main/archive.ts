@@ -7,6 +7,7 @@ import { sha256Hex } from "./util";
 import { writeFileAtomic } from "./paths";
 import { exportSummaries } from "./projects";
 import { purgePackManifests } from "./songPacks";
+import { getHostFileName, hostCopyPaths } from "./hostCopy";
 
 interface ExportFileRow {
   export_id: string;
@@ -83,8 +84,21 @@ export function rescanArchive(archiveRoot: string): RescanReport {
     }
   }
   const known = new Set(rows.map((row) => path.resolve(row.pack_path)));
+  // Simple-name copies for the download host (1.0.35) are Studio's own files, not orphans.
+  const hostCopies = hostCopyPaths();
+  for (const [copyPath, copy] of hostCopies) {
+    let sha: string | null = null;
+    try {
+      sha = sha256Hex(fs.readFileSync(copyPath));
+    } catch {
+      sha = null;
+    }
+    if (sha === null) report.warnings.push(`host copy ${path.basename(copyPath)} of ${copy.song_id} is missing (export again or save the host name)`);
+    else if (sha !== copy.sha256) report.warnings.push(`host copy ${path.basename(copyPath)} of ${copy.song_id} was changed outside Studio`);
+  }
   for (const pack of walkPacks(archiveRoot)) {
-    if (!known.has(path.resolve(pack))) report.orphans.push(pack);
+    const resolved = path.resolve(pack);
+    if (!known.has(resolved) && !hostCopies.has(resolved)) report.orphans.push(pack);
   }
   audit("archive", "rescan", "operator", {
     scanned: report.scanned,
@@ -102,6 +116,7 @@ export function stageExport(exportId: string, folder: string): StagedBundle {
   if (!row) throw new Error("export not found");
   const packName = path.basename(row.pack_path);
   const targetPack = path.join(folder, packName);
+  const hostName = getHostFileName(row.song_id);
   fs.mkdirSync(folder, { recursive: true });
   const packBytes = fs.readFileSync(row.pack_path);
   if (fs.existsSync(targetPack)) {
@@ -111,6 +126,13 @@ export function stageExport(exportId: string, folder: string): StagedBundle {
     }
   } else {
     writeFileAtomic(targetPack, packBytes, 0o444);
+  }
+  // 1.0.35: the same bytes under the simple host name, ready to upload over the previous file.
+  let hostCopyPath: string | undefined;
+  if (hostName) {
+    hostCopyPath = path.join(folder, hostName);
+    if (fs.existsSync(hostCopyPath)) fs.chmodSync(hostCopyPath, 0o644);
+    writeFileAtomic(hostCopyPath, packBytes, 0o644);
   }
   // A readable cover sitting next to the archived pack travels with it.
   let coverPath: string | undefined;
@@ -123,8 +145,15 @@ export function stageExport(exportId: string, folder: string): StagedBundle {
   }
   if (!row.manifest_path) {
     // Pack-only release (songs 1.0.28, ReeTalk 1.0.34): the .rdpack is the whole release, no latest.json.
-    audit(exportId, "staged", "operator", { folder, pack: targetPack, packOnly: true });
-    return { folder, packPath: targetPack, manifestPath: "", ...(coverPath ? { coverPath } : {}), packSha256: row.pack_sha256 };
+    audit(exportId, "staged", "operator", { folder, pack: targetPack, packOnly: true, ...(hostCopyPath ? { hostCopyPath } : {}) });
+    return {
+      folder,
+      packPath: targetPack,
+      manifestPath: "",
+      ...(coverPath ? { coverPath } : {}),
+      ...(hostCopyPath ? { hostCopyPath } : {}),
+      packSha256: row.pack_sha256,
+    };
   }
   const manifestBytes = fs.readFileSync(row.manifest_path);
   if (sha256Hex(manifestBytes) !== row.manifest_sha256) {

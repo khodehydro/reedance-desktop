@@ -9,6 +9,7 @@ import type {
   MediaInfo,
   PreflightGate,
   PreflightReport,
+  HostCopyInfo,
   ProjectDetail,
   ProjectSummary,
   ReetalkDraft,
@@ -19,6 +20,7 @@ import type {
 } from "@shared/types";
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { highlightCount } from "@shared/highlights";
+import { normalizeHostFileName } from "@shared/packNames";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import type { AutoSyncProgressEvent } from "@shared/types";
 import { LANGUAGE_META, type TargetLanguage } from "@shared/types";
@@ -613,6 +615,7 @@ export function createMockBridge(): StudioApi {
   }
   const audioBlob = makeDemoAudio();
   const audioUrl = URL.createObjectURL(audioBlob);
+  let hostFileName: string | null = null;
   let rights: RightsChecklist = {
     audioRights: false,
     lyricsRights: true,
@@ -752,8 +755,21 @@ export function createMockBridge(): StudioApi {
     warningCount: 0,
   });
 
+  const hostCopyNow = (): HostCopyInfo | null =>
+    hostFileName && exportsList[0]
+      ? {
+          fileName: hostFileName,
+          path: `(preview)/en/${content.songId}/${hostFileName}`,
+          versionCode: exportsList[0].versionCode,
+          sha256: exportsList[0].packSha256,
+          present: true,
+        }
+      : null;
+
   const detail = (): ProjectDetail => ({
     summary: summary(),
+    hostFileName,
+    hostCopy: hostCopyNow(),
     content: demoReetalk ? (JSON.parse(JSON.stringify(dialogue)) as ReetalkDraft) : (JSON.parse(JSON.stringify(content)) as DraftContent),
     marks: marks.map((mark) => ({ ...mark })),
     storyMarks: media.storyAudioPath ? storyMarks.map((mark) => ({ ...mark })) : [],
@@ -858,6 +874,7 @@ export function createMockBridge(): StudioApi {
             manifestSha256: "",
             manifestUrlHint: "",
             coverPath: `(preview)/en/${content.songId}/cover.jpg`,
+            ...(hostCopyNow() ? { hostCopy: hostCopyNow()! } : {}),
             releaseEmbedded: true,
             usedTestKeys: true,
             verification: {
@@ -1061,6 +1078,10 @@ export function createMockBridge(): StudioApi {
       },
       saveRights: async (_projectId, next) => {
         rights = { ...rights, ...next };
+        return detail();
+      },
+      setHostFileName: async (_projectId, next) => {
+        hostFileName = next === null || next.trim() === "" ? null : normalizeHostFileName(next);
         return detail();
       },
       // No file picker in the browser preview.

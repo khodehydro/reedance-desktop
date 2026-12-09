@@ -32,6 +32,7 @@ import { all, audit, flushNow, get, run, scalar, transaction } from "./db";
 import { projectDir, rawDraftPath, revisionsDir, writeFileAtomic } from "./paths";
 import { hashJson, nowIso, sha256Hex } from "./util";
 import { assembleLesson } from "./lesson";
+import { getHostFileName, hostCopyInfo } from "./hostCopy";
 import { getSettings } from "./settings";
 import { compactHighlights } from "../shared/highlights";
 import { matchParked, planSyncCarry, syncExactText, syncTextKey, type CarryUnit, type ParkedTiming } from "../shared/syncCarry";
@@ -1102,6 +1103,8 @@ export function getProjectDetail(projectId: string): ProjectDetail {
     scalar<number>("SELECT COUNT(*) FROM revisions WHERE project_id = ?", [projectId]) ?? 0;
   return {
     summary: projectSummary(row),
+    hostFileName: getHostFileName(row.song_id),
+    hostCopy: hostCopyInfo(row.song_id),
     content,
     marks,
     storyMarks: isReeTalkContent(content) ? [] : readStoryMarks(projectId, media),

@@ -5,6 +5,7 @@ import { exportRow } from "./projects";
 import { nowIso, sha256Hex } from "./util";
 import { verifyManifest } from "./crypto/sign";
 import { toBase64Url } from "./crypto/pack";
+import { packageUrlName } from "../shared/packNames";
 
 const MAX_PACK_DOWNLOAD = 256 * 1024 * 1024;
 const MAX_MANIFEST_DOWNLOAD = 32 * 1024;
@@ -130,6 +131,9 @@ function assertHttpsPackUrl(raw: string): URL {
   if (url.protocol !== "https:") throw new Error("pack link must use HTTPS");
   if (url.username || url.password) throw new Error("pack link must not contain credentials");
   if (url.hash) throw new Error("pack link must not contain a fragment");
+  // Same link rule as the panel and Android: no query, and a versioned or simple pack name (1.0.35).
+  const link = packageUrlName(url.toString());
+  if ("error" in link) throw new Error(link.error);
   return url;
 }
 
@@ -145,8 +149,20 @@ async function publishPackLink(
   const packUrl = assertHttpsPackUrl(packUrlRaw);
   const pack = await fetchSameOrigin(packUrl, MAX_PACK_DOWNLOAD);
   const remotePackSha = sha256Hex(pack.bytes);
-  if (pack.bytes.length !== row.pack_size) throw new Error("the hosted pack has a different size than this version");
-  if (remotePackSha !== row.pack_sha256) throw new Error("the hosted pack is not this version (sha256 differs)");
+  if (remotePackSha !== row.pack_sha256) {
+    // A simple host name (01.rdpack, 1.0.35) is overwritten per release: say which version the host serves.
+    const served = get<{ version_code: number }>("SELECT version_code FROM exports WHERE song_id = ? AND pack_sha256 = ?", [
+      row.song_id,
+      remotePackSha,
+    ]);
+    if (served) {
+      throw new Error(
+        `the host serves v${served.version_code} of this content, not this version (upload the new file or wait for the host cache) / روی هاست هنوز نسخهٔ ${served.version_code} است`,
+      );
+    }
+    if (pack.bytes.length !== row.pack_size) throw new Error("the hosted pack has a different size than this version");
+    throw new Error("the hosted pack is not this version (sha256 differs)");
+  }
   const timestamp = nowIso();
   const alreadyPublished = scalar<number>("SELECT COUNT(*) FROM publications WHERE export_id = ?", [exportId]) ?? 0;
   run(

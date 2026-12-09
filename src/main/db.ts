@@ -231,6 +231,26 @@ const MIGRATIONS: string[] = [
     PRIMARY KEY(project_id, track, audio_sha, line_id)
   );
   `,
+  /* v7 — simple file names for the download host (1.0.35): the operator picks
+     one name per content id (e.g. 01.rdpack); every export also writes the
+     newest pack under that name next to the immutable versioned archive file.
+     host_copies tracks the copy so rescans know it and stale copies can be
+     removed safely when the name changes. */
+  `
+  CREATE TABLE IF NOT EXISTS host_names(
+    song_id TEXT PRIMARY KEY,
+    file_name TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS host_copies(
+    song_id TEXT PRIMARY KEY,
+    path TEXT NOT NULL,
+    sha256 TEXT NOT NULL,
+    version_code INTEGER NOT NULL,
+    export_id TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+  `,
 ];
 
 export async function openDatabase(): Promise<void> {

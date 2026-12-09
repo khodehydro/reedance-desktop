@@ -84,6 +84,20 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## نام ساده برای فایل روی هاست دانلود (از نسخهٔ 1.0.35)
+
+اگر می‌خواهید فایل‌ها روی هاست نام ساده داشته باشند (مثل `01.rdpack`):
+
+1. تب «خروجی» ← بخش **«نام فایل روی هاست دانلود»** ← مثلاً `01` بنویسید و «ذخیره» بزنید (یک بار برای هر آهنگ/دیالوگ؛ دکمهٔ «پیشنهاد» شناسهٔ محتوا را می‌گذارد).
+2. هر خروجی، تازه‌ترین بسته را با نام `01.rdpack` کنار فایل‌های نسخه‌دار می‌گذارد. آرشیو نسخه‌ها مثل قبل با نام `v000002-….rdpack` می‌ماند.
+3. `01.rdpack` را روی هاست **روی فایل قبلی** آپلود کنید و در پنل هم همان فایل را برای همان محتوا انتخاب کنید (لینک عوض نمی‌شود).
+4. تا هر دو کار انجام نشده، اپ نسخهٔ قبلی را نگه می‌دارد و می‌گوید «فایل روی هاست هنوز نسخهٔ قبلی است». اگر هاست کش دارد، برای `*.rdpack` هدر `Cache-Control: no-cache` بگذارید.
+
+- **قاعدهٔ نام:** فقط حروف کوچک انگلیسی، عدد، `-` و `_` (حداکثر ۶۴ حرف)، حرف اول حرف یا عدد، و **نباید با `v` و عدد شروع شود** (`v01` مخصوص نام نسخه‌دار است). همین قاعده در پنل و اندروید هست.
+- تغییر نام فوراً اعمال می‌شود (کپی قبلی پاک می‌شود)؛ «خاموش کردن نام ساده» کپی را پاک می‌کند. فایلی که استودیو نساخته هرگز بازنویسی نمی‌شود.
+- «انتشار» با لینک نام ساده هم کار می‌کند و اگر هاست هنوز نسخهٔ قبلی را می‌دهد، شمارهٔ آن نسخه را می‌گوید.
+- ⚠️ **اندروید 0.1.7 برای آهنگ هنوز فقط نام نسخه‌دار را می‌پذیرد** (ری‌تاک مشکلی ندارد). تا نسخهٔ تازهٔ اندروید (پرامپت `docs/prompts/ANDROID_SIMPLE_PACK_NAMES_PROMPT_FA.md`) آهنگ‌ها را با نام نسخه‌دار منتشر کنید. قرارداد کامل: `docs/interop/PACK_FILE_NAMES_FA.md`.
+
 ## نسخهٔ بسته داخل خود بسته؛ ری‌تاک هم فقط بسته (از نسخهٔ 1.0.34)
 
 - **نسخه داخل فایل است:** پنل و اپ شمارهٔ نسخه را از داخل بسته می‌خوانند — آهنگ: `release.contentVersionCode` در `lesson.json`، ری‌تاک: `contentVersionCode` در `dialogue.json` (عدد صحیح ۱ تا ۲۱۴۷۴۸۳۶۴۷). نام فایل (`v000002-<sha256>.rdpack`) همان عدد را تکرار می‌کند و اگر روزی با داخل بسته فرق کند، خروجی و «بازبینی» خطا می‌دهند.
@@ -357,6 +371,8 @@ Install `Reedance-Studio-Setup-1.0.34-x64.exe`, accept the SmartScreen warning (
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
+
+**Simple file names on the download host (1.0.35).** *Export* tab → *File name on the download host*: type e.g. `01` once per song/dialogue; every export then also writes the newest pack as `01.rdpack` next to the versioned archive files. Upload it over the previous file on the host and select the same file in the panel. Name rule (same in panel and Android): a–z, 0–9, `-`, `_`, max 64, never `v` + digit at the start. Renaming applies at once; Studio never overwrites a file it did not write. Android 0.1.7 still needs versioned names for songs (ReeTalk is fine) until the Android update (`docs/prompts/ANDROID_SIMPLE_PACK_NAMES_PROMPT_FA.md`).
 
 **Package version inside the pack, ReeTalk pack-only (1.0.34).** The panel and the app read the version from inside the pack (song `lesson.json` `release.contentVersionCode`, ReeTalk `dialogue.json` `contentVersionCode`, 1…2147483647); the file name repeats it and export/verify fail on any mismatch. ReeTalk exports are now just the `.rdpack` (plus a cover if any): no `latest.json`, no `manifests/`, and old ones are cleaned up like the song ones. `dialogueId` must look like `en-t01-s01` and start with the dialogue language. Id, language and ReeTalk `categoryId` never change across versions (JSON replace and export both refuse). Version codes are picked locally, so do not re-export an uploaded version on another PC without its archive. Real test packs for Android with 23 expected outcomes: `contracts/fixtures/android-packs/`.
 

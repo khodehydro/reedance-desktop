@@ -164,6 +164,12 @@ Packs are named `v<versionCode padded to 6 digits>-<sha256 hex of the whole pack
 e.g. `v000001-93b278b8….rdpack`. Multiple versions of one song may exist side by side; the
 highest `v<code>` is the newest. The code in the name must equal the version inside the pack.
 
+**Simple names (Studio 1.0.35):** a hosted pack may also be called e.g. `01.rdpack`
+(`^[a-z0-9][a-z0-9_-]{0,63}\.rdpack$`, not starting with `v` + digit). Such a name means nothing:
+the version comes from inside the pack and the expected hash from catalog `packageSha256`
+(required for simple names). Contract: `docs/interop/PACK_FILE_NAMES_FA.md`; reference
+`src/shared/packNames.ts`; Android brief `docs/prompts/ANDROID_SIMPLE_PACK_NAMES_PROMPT_FA.md`.
+
 ## 7. Acceptance checklist (test your implementation against this)
 
 1. Embed the exact key bytes from §1 — a wrong byte must break decryption.

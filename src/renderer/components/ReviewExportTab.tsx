@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CircleCheck } from "lucide-react";
 import { isReeTalkContent, type ExportOutcome, type ExportSummary, type ProjectDetail } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate, shortHash } from "../format";
+import { normalizeHostFileName } from "@shared/packNames";
 import { Badge, Button, Callout, CopyButton, Field, Mono, Section, TextInput, useToast } from "./ui";
 
 /**
@@ -101,8 +102,8 @@ export function ReviewExportTab({
                 "One click: only the .rdpack (plus the cover next to it, if any) is written to the archive folder; no latest.json or manifests/ any more. The version is inside dialogue.json and the panel reads it from the file. The app manages the keys and the version.",
               )
             : t(
-                "یک کلیک: فقط بستهٔ .rdpack (و یک cover برای لینک تصویر در پنل، کنار آن) در پوشهٔ آرشیو ساخته می‌شود؛ latest.json و manifests دیگر ساخته نمی‌شوند. نسخه در نام فایل است. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
-                "One click: only the .rdpack (plus a cover next to it for the panel's image link) is written to the archive folder; no latest.json or manifests/ any more. The version is in the file name. The app manages the keys and the version.",
+                "یک کلیک: فقط بستهٔ .rdpack (و یک cover برای لینک تصویر در پنل، کنار آن) در پوشهٔ آرشیو ساخته می‌شود؛ latest.json و manifests دیگر ساخته نمی‌شوند. شمارهٔ نسخه داخل lesson.json (release) است و پنل آن را از خود فایل می‌خواند. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
+                "One click: only the .rdpack (plus a cover next to it for the panel's image link) is written to the archive folder; no latest.json or manifests/ any more. The version is inside lesson.json (release) and the panel reads it from the file. The app manages the keys and the version.",
               )
         }
       >
@@ -222,7 +223,22 @@ export function ReviewExportTab({
                   <Mono>{result.packPath}</Mono>
                 </dd>
               </div>
+              {result.hostCopy ? (
+                <div>
+                  <dt>{t("برای آپلود روی هاست", "for the download host")}</dt>
+                  <dd className="path-cell">
+                    <Mono>{result.hostCopy.fileName}</Mono>
+                    <span className="tiny muted">{t(`(همان بسته، نسخهٔ ${result.hostCopy.versionCode})`, `(same pack, v${result.hostCopy.versionCode})`)}</span>
+                    <CopyButton value={result.hostCopy.path} label={t("کپی مسیر", "Copy path")} />
+                  </dd>
+                </div>
+              ) : null}
             </div>
+            {result.hostCopyError ? (
+              <Callout tone="warn" title={t("فایل با نام ساده ساخته نشد", "The simple-name copy was not written")}>
+                {result.hostCopyError}
+              </Callout>
+            ) : null}
             <div className="row gap-sm wrap">
               <Button onClick={() => void openFolder(result.packPath)}>{t("نمایش در پوشه", "Show in folder")}</Button>
               <CopyButton value={result.packPath} label={t("کپی مسیر", "Copy path")} />
@@ -266,6 +282,8 @@ export function ReviewExportTab({
           </Callout>
         ) : null}
       </Section>
+
+      <HostFileNameSection detail={detail} onChanged={onChanged} onOpenFolder={openFolder} />
 
       <Section
         title={t("نسخه‌های این آهنگ", "Versions of this song")}
@@ -318,5 +336,134 @@ export function ReviewExportTab({
         )}
       </Section>
     </div>
+  );
+}
+
+/**
+ * Simple file name for the download host (1.0.35). The archive keeps the
+ * versioned files; with a name set, every export also writes the newest pack
+ * as e.g. `01.rdpack` next to them, to upload over the previous file. The
+ * version is inside the pack, so the panel and Android do not need the name.
+ */
+function HostFileNameSection({
+  detail,
+  onChanged,
+  onOpenFolder,
+}: {
+  detail: ProjectDetail;
+  onChanged: () => Promise<void>;
+  onOpenFolder: (target: string) => Promise<void>;
+}): React.ReactElement {
+  const { t } = useLang();
+  const toast = useToast();
+  const stored = detail.hostFileName ?? "";
+  const [value, setValue] = useState(stored.replace(/\.rdpack$/, ""));
+  const [saving, setSaving] = useState(false);
+  useEffect(() => setValue(stored.replace(/\.rdpack$/, "")), [stored]);
+
+  const isTalk = isReeTalkContent(detail.content);
+  const contentId = detail.summary.songId;
+  let preview = "";
+  let problem = "";
+  if (value.trim()) {
+    try {
+      preview = normalizeHostFileName(value);
+    } catch (error) {
+      problem = error instanceof Error ? error.message : String(error);
+    }
+  }
+  const unchanged = (preview || "") === stored;
+
+  const save = async (next: string | null): Promise<void> => {
+    setSaving(true);
+    try {
+      await api.projects.setHostFileName(detail.summary.projectId, next);
+      await onChanged();
+      toast.push(
+        next
+          ? t("نام فایل هاست ذخیره شد.", "Host file name saved.")
+          : t("نام ساده خاموش شد؛ فقط نام نسخه‌دار ساخته می‌شود.", "Simple name turned off; only versioned names are written."),
+        "ok",
+      );
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const copy = detail.hostCopy;
+  return (
+    <Section
+      title={t("نام فایل روی هاست دانلود (اختیاری)", "File name on the download host (optional)")}
+      description={t(
+        "اگر می‌خواهید روی هاست همیشه یک نام ساده داشته باشید (مثل 01.rdpack)، اینجا بنویسید. آرشیو همچنان نسخه‌ها را با نام نسخه‌دار نگه می‌دارد و هر خروجی، تازه‌ترین بسته را با همین نام ساده هم کنارشان می‌گذارد؛ همان را روی فایل قبلی هاست آپلود کنید و در پنل هم همان فایل را انتخاب کنید. شمارهٔ نسخه داخل بسته است، پس پنل و اندروید به نام فایل نیازی ندارند.",
+        "Want one simple name on the host (e.g. 01.rdpack)? Set it here. The archive still keeps every version under its versioned name; each export also writes the newest pack under this simple name next to them. Upload it over the previous file on the host and select the same file in the panel. The version is inside the pack, so the panel and Android do not need the name.",
+      )}
+    >
+      <div className="form-grid">
+        <Field
+          label={t("نام فایل", "file name")}
+          hint={
+            problem
+              ? problem
+              : preview
+                ? t(`فایل: ${preview}`, `file: ${preview}`)
+                : t("خالی = فقط نام نسخه‌دار (v000001-….rdpack)", "empty = versioned name only (v000001-….rdpack)")
+          }
+          wide
+        >
+          <div className="row gap-sm">
+            <TextInput value={value} onChange={setValue} mono dir="ltr" />
+            <span className="tiny muted">.rdpack</span>
+          </div>
+        </Field>
+      </div>
+      <div className="row gap-sm wrap">
+        <Button variant="primary" size="sm" disabled={saving || !!problem || unchanged || !value.trim()} onClick={() => void save(value)}>
+          {t("ذخیره", "Save")}
+        </Button>
+        {!stored && !value.trim() ? (
+          <Button size="sm" variant="ghost" disabled={saving} onClick={() => setValue(contentId)}>
+            {t(`پیشنهاد: ${contentId}`, `suggest: ${contentId}`)}
+          </Button>
+        ) : null}
+        {stored ? (
+          <Button size="sm" variant="ghost" disabled={saving} onClick={() => void save(null)}>
+            {t("خاموش کردن نام ساده", "Turn the simple name off")}
+          </Button>
+        ) : null}
+      </div>
+      {copy ? (
+        <div className="kv">
+          <div>
+            <dt>{t("فایل آماده برای آپلود", "ready to upload")}</dt>
+            <dd className="path-cell">
+              <Mono>{copy.fileName}</Mono>
+              <span className="tiny muted">
+                {copy.present
+                  ? t(`نسخهٔ ${copy.versionCode} · ${shortHash(copy.sha256, 12)}`, `v${copy.versionCode} · ${shortHash(copy.sha256, 12)}`)
+                  : t("فایل پیدا نشد؛ دوباره ذخیره کنید یا خروجی بگیرید", "file not found; save again or export")}
+              </span>
+              {copy.present ? <Button size="sm" variant="ghost" onClick={() => void onOpenFolder(copy.path)}>{t("نمایش در پوشه", "Show in folder")}</Button> : null}
+              <CopyButton value={copy.sha256} label={t("کپی sha256", "copy sha256")} />
+            </dd>
+          </div>
+        </div>
+      ) : stored ? (
+        <p className="tiny muted">{t("با اولین خروجی ساخته می‌شود.", "Written with the first export.")}</p>
+      ) : null}
+      <p className="tiny muted">
+        {isTalk
+          ? t(
+              "قاعدهٔ نام: فقط a تا z، عدد، - و _ (حداکثر ۶۴ حرف)؛ نباید با v و عدد شروع شود. اندروید ری‌تاک را با شناسه، نسخه و SHA-256 کاتالوگ نصب می‌کند.",
+              "Name rule: a–z, 0–9, - and _ only (max 64), never v + digit at the start. Android installs ReeTalk by the catalog id, version and SHA-256.",
+            )
+          : t(
+              "قاعدهٔ نام: فقط a تا z، عدد، - و _ (حداکثر ۶۴ حرف)؛ نباید با v و عدد شروع شود. برای آهنگ با نام ساده، اندروید باید نسخه‌ای باشد که نام ساده را می‌پذیرد (پرامپت اندروید 1.0.35).",
+              "Name rule: a–z, 0–9, - and _ only (max 64), never v + digit at the start. Songs under a simple name need an Android build that accepts simple names (Android prompt 1.0.35).",
+            )}
+      </p>
+    </Section>
   );
 }

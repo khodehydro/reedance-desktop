@@ -471,6 +471,7 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(/دریافت فایل خروجی|Get the output file/.test(reviewText), "the one-click export button renders");
   assert.ok(window.document.querySelector(".export-hero"), "the export panel explains readiness");
   assert.ok(!reviewText.includes("چک‌لیست حقوق"), "the rights checklist page is gone");
+  assert.ok(/نام فایل روی هاست دانلود|File name on the download host/.test(reviewText), "the simple host file name section renders (1.0.35)");
 
   // Light/dark/System theme switch: the resolved theme lands on <html>.
   assert.equal(window.document.documentElement.dataset.theme, "dark");

@@ -193,6 +193,36 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Simple file names on the download host (1.0.35)** — the name of a hosted
+pack no longer has to mean anything: `01.rdpack` works as well as
+`v000002-<sha256>.rdpack`, because the version is inside the pack and the
+hash comes from the catalog.
+
+- *Export* tab → **File name on the download host**: type e.g. `01` once per
+  content id. The archive keeps every version under its immutable versioned
+  name; each export also writes the newest pack as `01.rdpack` next to them
+  (upload it over the previous file and select the same file in the panel).
+  Renaming applies at once, the old copy is removed, a file Studio did not
+  write is never overwritten, rescans do not call the copy an orphan, and
+  *Stage* writes it too (`src/main/hostCopy.ts`, tables `host_names` /
+  `host_copies`, DB migration v7).
+- One name rule for Studio, panel and Android (`src/shared/packNames.ts`,
+  identical to the panel's `package-identity.js`, parity-tested): versioned
+  `^v([0-9]{6,10})-([a-f0-9]{64})\.rdpack$` (canonical padding, must match
+  the pack) or simple `^[a-z0-9][a-z0-9_-]{0,63}\.rdpack$` not starting with
+  `v` + digit. Links: https, no credentials, query or fragment.
+- `decideUpdate` checks the link before downloading (a versioned name must
+  agree with the catalog; a simple name needs `packageSha256`), and
+  `checkAgainstCatalog` reports a host that still serves the previous version
+  under the simple name. *Publish* applies the same link rule and names the
+  version the host actually serves.
+- `contracts/fixtures/android-packs/` now has 15 packs (incl. `simple/*/01.rdpack`)
+  and 35 cases, each catalog record with its `packageUrl`.
+- Shared contract: `docs/interop/PACK_FILE_NAMES_FA.md`; prompts:
+  `docs/prompts/ANDROID_SIMPLE_PACK_NAMES_PROMPT_FA.md` (Android 0.1.7 still
+  requires versioned names for songs) and
+  `docs/prompts/PANEL_SIMPLE_PACK_NAMES_PROMPT_FA.md`.
+
 **Package version inside the pack, ReeTalk pack-only (1.0.34)** — implements
 the Studio part of the site-doc `docs/package-version-handoff.md`:
 

@@ -3,6 +3,7 @@ import path from "node:path";
 import {
   isReeTalkContent,
   type ExportOutcome,
+  type HostCopyInfo,
   type Lesson,
   type ManifestEnvelope,
   type ManifestPayload,
@@ -32,6 +33,7 @@ import { nowIso, sha256Hex } from "./util";
 import { decryptPack, encryptPack, packFileName, parsePackHeader } from "./crypto/pack";
 import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ZipEntryInput, type ZipProfile } from "./crypto/zip";
 import { normalizeKey, validateLessonSemantics, validateLessonStructure } from "./validation";
+import { refreshHostCopy } from "./hostCopy";
 
 const LESSON_MAX_BYTES = 4 * 1024 * 1024;
 const PACK_MAX_BYTES = 256 * 1024 * 1024;
@@ -88,6 +90,16 @@ function assertStableIdentity(contentId: string, language: string, categoryId?: 
     if (categoryId !== undefined && typeof payload.categoryId === "string" && payload.categoryId !== categoryId) {
       throw new Error(`"${contentId}" was exported in category ${payload.categoryId} (v${row.version_code}); the category of a dialogue can never change`);
     }
+  }
+}
+
+/** The simple-name copy for the download host; never fails the export itself. */
+function writeHostCopy(contentId: string): { hostCopy?: HostCopyInfo; hostCopyError?: string } {
+  try {
+    const copy = refreshHostCopy(contentId);
+    return copy ? { hostCopy: copy } : {};
+  } catch (error) {
+    return { hostCopyError: error instanceof Error ? error.message : String(error) };
   }
 }
 
@@ -373,6 +385,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     });
   });
   flushNow();
+  const host = writeHostCopy(stored.songId);
 
   return {
     exportId,
@@ -385,6 +398,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     manifestSha256: "",
     manifestUrlHint: "",
     ...(coverPath ? { coverPath } : {}),
+    ...host,
     releaseEmbedded: embedRelease,
     usedTestKeys: false,
     verification: {
@@ -562,6 +576,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     });
   });
   flushNow();
+  const host = writeHostCopy(stored.dialogueId);
 
   return {
     exportId,
@@ -574,6 +589,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     manifestSha256: "",
     manifestUrlHint: "",
     ...(coverPath ? { coverPath } : {}),
+    ...host,
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,

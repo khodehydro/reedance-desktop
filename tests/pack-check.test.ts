@@ -225,13 +225,21 @@ test("contracts/fixtures/android-packs: every pack matches index.json", () => {
     }
   }
   // The valid set covers a cover-less ReeTalk v1 and a ReeTalk v2 with a cover.
-  const talks = index.packs.filter((pack) => pack.kind === "reetalk" && pack.installable);
+  const talks = index.packs.filter((pack) => pack.kind === "reetalk" && pack.installable && pack.file.startsWith("reetalk/"));
   assert.deepEqual(talks.map((pack) => [pack.version, pack.cover]), [[1, false], [2, true]]);
   assert.ok(talks.every((pack) => pack.contentId === "en-t01-s01" && pack.language === "en"));
+  // 1.0.35: the simple-name copies are byte-identical to the versioned packs.
+  const simple = index.packs.filter((pack) => pack.file.startsWith("simple/"));
+  assert.equal(simple.length, 4);
+  for (const pack of simple) {
+    assert.equal(path.posix.basename(pack.file), "01.rdpack");
+    assert.ok(index.packs.some((other) => other.file !== pack.file && !other.file.startsWith("simple/") && other.sha256 === pack.sha256));
+  }
 });
 
 test("contracts/fixtures/android-packs: every acceptance case gives the stated outcome", () => {
-  assert.ok(index.cases.length >= 20);
+  assert.ok(index.cases.length >= 35);
+  assert.ok(index.cases.every((item) => "packageUrl" in item.catalog), "every catalog record carries its link");
   for (const item of index.cases) {
     const decision = decideUpdate(item.catalog, item.installed);
     const button = decision.action === "download" ? "download" : decision.action === "update" ? "update" : "none";

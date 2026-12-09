@@ -73,7 +73,7 @@ function buildMenu(): void {
               title: "Reedance Studio",
               message: `Reedance Studio ${app.getVersion()}`,
               detail:
-                "Content studio for the Reedance learning platform.\nImport an AI-authored .rddraft.json, select the song audio from this computer, sync every lyric line on the waveform timeline, review, and export an encrypted .rdpack (songs: the pack alone plus a cover next to it; ReeTalk: plus a signed latest.json).\n\nDeveloped with ❤️ by HYDRO team",
+                "Content studio for the Reedance learning platform.\nImport an AI-authored .rddraft.json, select the song audio from this computer, sync every lyric line on the waveform timeline, review, and export an encrypted .rdpack (the pack alone plus a cover next to it; the version is inside the pack, and an optional simple file name such as 01.rdpack for the download host).\n\nDeveloped with ❤️ by HYDRO team",
               buttons: ["OK"],
             });
           },

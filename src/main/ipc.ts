@@ -84,6 +84,7 @@ import {
 import { SCENE_MAX_CHARS, isImageModel, isImageSize, type ImageStatus } from "../shared/image";
 import { applyCover, generateCover, imageModel, imageSize, planCover, saveScene, setImageOptions, writeScene } from "./image";
 import { ensureDirs } from "./paths";
+import { setHostFileName } from "./hostCopy";
 
 const DRAFT_MAX = 4 * 1024 * 1024;
 
@@ -319,6 +320,14 @@ export function registerIpc(): void {
     const detail = saveRights(id(projectId, "projectId"), obj(rights, "rights") as unknown as RightsChecklist);
     notifyChanged();
     return detail;
+  });
+
+  ipcMain.handle(CH.projectSetHostFileName, (_event, projectId: unknown, fileName: unknown) => {
+    const project = id(projectId, "projectId");
+    const value = fileName === null || fileName === undefined ? null : str(fileName, "fileName", 80);
+    setHostFileName(getProjectDetail(project).summary.songId, value);
+    notifyChanged();
+    return getProjectDetail(project);
   });
 
   ipcMain.handle(CH.projectRemove, (_event, projectId: unknown) => {
