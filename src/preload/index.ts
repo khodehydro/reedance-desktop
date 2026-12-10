@@ -65,6 +65,7 @@ const api: StudioApi = {
     removeCover: (projectId) => ipcRenderer.invoke(CH.mediaRemoveCover, projectId),
     selectStoryAudio: (projectId, file) => ipcRenderer.invoke(CH.mediaSelectStoryAudio, projectId, droppedPath(file)),
     removeStoryAudio: (projectId) => ipcRenderer.invoke(CH.mediaRemoveStoryAudio, projectId),
+    restore: (projectId, slot, target) => ipcRenderer.invoke(CH.mediaRestore, projectId, slot, target),
     reportDuration: (projectId, durationMs, kind) => ipcRenderer.invoke(CH.mediaReportDuration, projectId, durationMs, kind),
     playUrl: (projectId, kind) => ipcRenderer.invoke(CH.mediaPlayUrl, projectId, kind),
     bytes: (projectId, kind) => ipcRenderer.invoke(CH.mediaBytes, projectId, kind),

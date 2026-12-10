@@ -193,6 +193,28 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Undo / redo for media files (1.0.39)**
+
+- **Files are kept, not lost.** `importAudio` / `importStoryAudio` /
+  `importCover` and the remove handlers first keep the outgoing project copy
+  as `<project>/media-history/<sha256>.<ext>` (`keepMediaFile`: hard link,
+  copy as fallback; a `.json` note keeps the source name and the measured
+  duration; newest `KEEP_PER_SLOT` = 6 per slot).
+- **`media.restore(projectId, slot, {sha256, extension} | null)`**
+  (`src/main/mediaRestore.ts`) re-imports a kept file through the normal
+  import path (sha re-checked) and `saveMedia`, so timings follow by
+  themselves: lyric and story timings are parked per audio sha and come
+  back with the earlier file. `null` empties the cover / story slot; the song
+  audio can only be replaced. A cover restore also refreshes an existing
+  readable `cover.*` in the package folder.
+- **Renderer:** every `ProjectDetail` from the server passes `acceptDetail`;
+  a changed audio/cover/story sha between two loads becomes one
+  non-mergeable step `{ kind: "media", files }` in the same `UndoHistory` as
+  the content edits — whatever made the change (picker, drop, TTS, WAV
+  conversion, generated cover). Undo/redo of such a step calls
+  `media.restore` for each differing slot (audio first), keeps the replaced
+  files for redo, and drops the step with a message when a file is gone.
+
 **Undo / redo for every content edit, package-folder button (1.0.38)**
 
 - **One history for the content.** All content tabs edit through

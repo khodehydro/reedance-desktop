@@ -451,6 +451,20 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await new Promise((resolve) => setTimeout(resolve, 250));
   const storyText = window.document.body.textContent ?? "";
   assert.ok(/story\.mp3/.test(storyText), "the added story audio is shown");
+  // 1.0.39: adding (or replacing, removing) a media file is an undo step too.
+  assert.match(historyButton("برگشت").getAttribute("title") ?? "", /تعویض صوت داستان/, "the undo step names the story audio");
+  historyButton("برگشت").click();
+  await wait(300);
+  // (the toast still mentions story.mp3; the sync view exists only while a story audio does)
+  assert.equal(doc.querySelectorAll(".story-view-switch").length, 0, "undo removes the added story audio");
+  assert.ok(
+    Array.from(doc.querySelectorAll("button")).some((button) => /افزودن صوت داستان|Add story audio/.test(button.textContent ?? "")),
+    "the story tab offers adding it again",
+  );
+  assert.match(historyButton("جلو").getAttribute("title") ?? "", /صوت داستان/);
+  historyButton("جلو").click();
+  await wait(300);
+  assert.equal(doc.querySelectorAll(".story-view-switch").length, 1, "redo brings the story audio back");
   // 1.0.15: the story is synced line by line in the "Sync with audio" view —
   // the same CapCut-style editor as the lyric timeline, fed with story lines.
   const syncView = Array.from(doc.querySelectorAll(".story-view-switch .bin-filter")).find((element) =>

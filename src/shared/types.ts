@@ -895,6 +895,14 @@ export interface ReplaceDraftOutcome {
   warnings: number;
 }
 
+/** One media file of a project, by content (undo / redo of media, 1.0.39). */
+export interface MediaFileRef {
+  sha256: string;
+  extension: string;
+}
+
+export type MediaSlot = "audio" | "cover" | "story";
+
 export interface MediaOutcome {
   media: MediaInfo;
   warnings: Issue[];
@@ -1199,6 +1207,12 @@ export interface StudioApi {
     removeCover(projectId: string): Promise<MediaOutcome>;
     selectStoryAudio(projectId: string, file?: File): Promise<MediaOutcome | null>;
     removeStoryAudio(projectId: string): Promise<MediaOutcome>;
+    /**
+     * Undo / redo of a media change: put an earlier file back into `slot`
+     * (`null` empties the cover / story slot). Earlier files are kept in the
+     * project's media-history folder whenever a file is replaced or removed.
+     */
+    restore(projectId: string, slot: MediaSlot, target: MediaFileRef | null): Promise<MediaOutcome>;
     reportDuration(projectId: string, durationMs: number, kind?: "audio" | "story-audio"): Promise<MediaOutcome>;
     playUrl(projectId: string, kind: "audio" | "cover" | "story-audio"): Promise<string | null>;
     bytes(projectId: string, kind: "audio" | "cover" | "story-audio"): Promise<ArrayBuffer | null>;

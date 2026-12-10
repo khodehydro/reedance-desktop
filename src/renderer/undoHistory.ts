@@ -1,3 +1,5 @@
+import type { MediaFileRef, MediaInfo, MediaSlot } from "@shared/types";
+
 /**
  * Undo / redo for the project content (1.0.38).
  *
@@ -28,16 +30,36 @@ export class UndoHistory<T, M = undefined> {
     private readonly mergeMs = 1000,
   ) {}
 
-  /** Call before applying an edit, with the state it replaces. */
-  record(before: T, meta: M, now: number = Date.now()): void {
-    const merge = now - this.lastAt < this.mergeMs && this.lastMeta === meta && this.past.length > 0;
+  /** Call before applying an edit, with the state it replaces. `mergeable: false` = always its own step (media changes). */
+  record(before: T, meta: M, now: number = Date.now(), mergeable = true): void {
+    const merge = mergeable && now - this.lastAt < this.mergeMs && this.lastMeta === meta && this.past.length > 0;
     if (!merge) {
       this.past.push({ state: before, meta });
       if (this.past.length > this.limit) this.past.shift();
     }
     this.future = [];
-    this.lastAt = now;
+    this.lastAt = mergeable ? now : Number.NEGATIVE_INFINITY;
     this.lastMeta = meta;
+  }
+
+  /** The step the next undo / redo would restore (without taking it). */
+  peekUndo(): HistoryEntry<T, M> | null {
+    return this.past[this.past.length - 1] ?? null;
+  }
+
+  peekRedo(): HistoryEntry<T, M> | null {
+    return this.future[this.future.length - 1] ?? null;
+  }
+
+  /** Drop the next undo / redo step (it can no longer be applied, e.g. its file is gone). */
+  discardUndo(): void {
+    this.past.pop();
+    this.breakMerge();
+  }
+
+  discardRedo(): void {
+    this.future.pop();
+    this.breakMerge();
   }
 
   /** The next edit starts a new step (focus moved, undo/redo, tab change). */
@@ -140,4 +162,37 @@ export function contentHistoryTakes(target: ElementLike | null | undefined): boo
   if (target?.closest?.("[data-native-undo], .modal-backdrop")) return false;
   if (isTextEditable(target)) return true;
   return !timelineOwnsUndo();
+}
+
+/* ------------------------- media steps (1.0.39) ------------------------- */
+
+
+/** The files of a project's three media slots, by content. */
+export type MediaFiles = Record<MediaSlot, MediaFileRef | null>;
+
+export function mediaFilesOf(media: MediaInfo | null | undefined): MediaFiles {
+  return {
+    audio: media ? { sha256: media.audioSha256, extension: media.extension } : null,
+    cover: media?.coverSha256 && media.coverExtension ? { sha256: media.coverSha256, extension: media.coverExtension } : null,
+    story: media?.storyAudioSha256 && media.storyAudioExtension ? { sha256: media.storyAudioSha256, extension: media.storyAudioExtension } : null,
+  };
+}
+
+function sameFile(a: MediaFileRef | null, b: MediaFileRef | null): boolean {
+  return a === null || b === null ? a === b : a.sha256 === b.sha256 && a.extension === b.extension;
+}
+
+/**
+ * Slots whose file differs, in the order a restore must run (the song audio
+ * first: cover and story need it). A duration re-measure keeps the file and
+ * is not a change.
+ */
+export function changedMediaSlots(from: MediaFiles, to: MediaFiles): MediaSlot[] {
+  return (["audio", "cover", "story"] as const).filter((slot) => !sameFile(from[slot], to[slot]));
+}
+
+/** A song audio cannot go back to "none" (the first import has nothing to return to). */
+export function restorableMediaStep(before: MediaFiles, after: MediaFiles): boolean {
+  const slots = changedMediaSlots(before, after);
+  return slots.length > 0 && !(slots.includes("audio") && before.audio === null);
 }

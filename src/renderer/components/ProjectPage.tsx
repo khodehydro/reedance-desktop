@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { alternateLineLanguage, isReeTalkContent, type DraftContent, type ProjectContent, type ProjectDetail, type ReetalkDraft, type ReplaceDraftOutcome } from "@shared/types";
+import { alternateLineLanguage, isReeTalkContent, type DraftContent, type MediaSlot, type ProjectContent, type ProjectDetail, type ReplaceDraftOutcome } from "@shared/types";
 import {
   ArrowLeft,
   AudioWaveform,
@@ -30,7 +30,7 @@ import { QuizTab } from "./QuizTab";
 import { ReviewExportTab } from "./ReviewExportTab";
 import { PreviewTab } from "./PreviewTab";
 import { Badge, Button, Callout, Modal, Spinner, Tabs, useToast } from "./ui";
-import { contentHistoryTakes, undoKeyOf, UndoHistory } from "../undoHistory";
+import { changedMediaSlots, contentHistoryTakes, mediaFilesOf, restorableMediaStep, undoKeyOf, UndoHistory, type MediaFiles } from "../undoHistory";
 
 export type UpdateContent = (mutator: (draft: DraftContent) => void) => void;
 
@@ -57,6 +57,15 @@ const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   review: { fa: "خروجی", en: "Export" },
 };
 
+/** One undo step: the content before an edit, or the media files before a file change (1.0.39). */
+type HistoryStep = { kind: "content"; content: ProjectContent } | { kind: "media"; files: MediaFiles };
+
+const SLOT_NAME: Record<MediaSlot, { fa: string; en: string }> = {
+  audio: { fa: "فایل صوت", en: "audio file" },
+  cover: { fa: "کاور", en: "cover" },
+  story: { fa: "صوت داستان", en: "story audio" },
+};
+
 export function ProjectPage({
   projectId,
   onBack,
@@ -81,7 +90,12 @@ export function ProjectPage({
   const pendingRef = useRef<ProjectContent | null>(null);
   // Undo / redo of every content edit (1.0.38); the timeline keeps its own for timings.
   const contentRef = useRef<ProjectContent | null>(null);
-  const historyRef = useRef(new UndoHistory<ProjectContent, TabId>());
+  const historyRef = useRef(new UndoHistory<HistoryStep, TabId>());
+  // Media files as last seen from the server: a change between two loads is an undo step.
+  const detailRef = useRef<ProjectDetail | null>(null);
+  const filesRef = useRef<MediaFiles | null>(null);
+  const restoringRef = useRef(false);
+  const [historyBusy, setHistoryBusy] = useState(false);
   const tabRef = useRef<TabId>(tab);
   tabRef.current = tab;
   const [, setHistoryTick] = useState(0);
@@ -91,15 +105,32 @@ export function ProjectPage({
     setContent(next);
   }, []);
 
+  /**
+   * Every project detail from the server passes here. A replaced, removed or
+   * added cover / audio / story audio — from the picker, drag and drop, TTS,
+   * WAV conversion or a generated cover — becomes one undo step.
+   */
+  const acceptDetail = useCallback((next: ProjectDetail) => {
+    detailRef.current = next;
+    setDetail(next);
+    const files = mediaFilesOf(next.media);
+    const before = filesRef.current;
+    filesRef.current = files;
+    if (!before || restoringRef.current || !restorableMediaStep(before, files)) return;
+    const slots = changedMediaSlots(before, files);
+    historyRef.current.record({ kind: "media", files: before }, slots.length === 1 && slots[0] === "story" ? "story" : "overview", Date.now(), false);
+    setHistoryTick((value) => value + 1);
+  }, []);
+
   const load = useCallback(async () => {
     try {
       const next = await api.projects.get(projectId);
-      setDetail(next);
+      acceptDetail(next);
       if (!dirtyRef.current) showContent(next.content);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
-  }, [projectId, showContent]);
+  }, [acceptDetail, projectId, showContent]);
 
   useEffect(() => {
     void load();
@@ -113,7 +144,7 @@ export function ProjectPage({
     try {
       const next = await api.projects.saveContent(projectId, payload);
       dirtyRef.current = false;
-      setDetail(next);
+      acceptDetail(next);
       setSaveState("saved");
       void onRefreshLibrary();
       return next;
@@ -122,7 +153,7 @@ export function ProjectPage({
       toast.push(err instanceof Error ? err.message : String(err), "bad");
       return null;
     }
-  }, [onRefreshLibrary, projectId, toast]);
+  }, [acceptDetail, onRefreshLibrary, projectId, toast]);
 
   useEffect(() => {
     if (!content || !dirtyRef.current) return undefined;
@@ -149,7 +180,7 @@ export function ProjectPage({
       const next = structuredClone(current);
       (mutator as (draft: ProjectContent) => void)(next);
       if (JSON.stringify(next) === JSON.stringify(current)) return;
-      historyRef.current.record(current, tabRef.current);
+      historyRef.current.record({ kind: "content", content: current }, tabRef.current);
       setHistoryTick((value) => value + 1);
       commit(next);
     },
@@ -162,17 +193,47 @@ export function ProjectPage({
   const updateTalk: UpdateReeTalk = useCallback((mutator) => edit(true, mutator as (draft: never) => void), [edit]);
 
   const stepHistory = useCallback(
-    (direction: "undo" | "redo") => {
-      const current = contentRef.current;
-      if (!current) return;
-      const entry = direction === "undo" ? historyRef.current.undo(current) : historyRef.current.redo(current);
+    async (direction: "undo" | "redo") => {
+      if (restoringRef.current) return;
+      const history = historyRef.current;
+      const entry = direction === "undo" ? history.peekUndo() : history.peekRedo();
       if (!entry) return;
-      commit(entry.state);
+      const step = entry.state;
+      if (step.kind === "content") {
+        const current = contentRef.current;
+        if (!current) return;
+        if (direction === "undo") history.undo({ kind: "content", content: current });
+        else history.redo({ kind: "content", content: current });
+        commit(step.content);
+      } else {
+        // Media: put the earlier files back (kept by the main process), then reload.
+        const currentFiles = filesRef.current ?? mediaFilesOf(detailRef.current?.media);
+        restoringRef.current = true;
+        setHistoryBusy(true);
+        try {
+          for (const slot of changedMediaSlots(currentFiles, step.files)) {
+            await api.media.restore(projectId, slot, step.files[slot]);
+          }
+          if (direction === "undo") history.undo({ kind: "media", files: currentFiles });
+          else history.redo({ kind: "media", files: currentFiles });
+        } catch (err) {
+          if (direction === "undo") history.discardUndo();
+          else history.discardRedo();
+          const message = err instanceof Error ? err.message : String(err);
+          toast.push(`${t("برگشت فایل انجام نشد", "Could not restore the file")}: ${message.replace(/^Error invoking remote method '[^']+': (Error: )?/, "")}`, "bad");
+        } finally {
+          await flush();
+          await load();
+          restoringRef.current = false;
+          setHistoryBusy(false);
+          void onRefreshLibrary();
+        }
+      }
       setHistoryTick((value) => value + 1);
       // Show where the change happens (the timeline tab has no content edits, stay there).
       if (entry.meta !== tabRef.current && entry.meta !== "timeline") setTab(entry.meta);
     },
-    [commit],
+    [commit, flush, load, onRefreshLibrary, projectId, t, toast],
   );
 
   // Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y anywhere on the project page, also inside content text fields.
@@ -181,7 +242,7 @@ export function ProjectPage({
       const kind = undoKeyOf(event);
       if (!kind || !contentHistoryTakes(event.target as HTMLElement | null)) return;
       event.preventDefault();
-      stepHistory(kind);
+      void stepHistory(kind);
     };
     // Moving to another field or button starts a new undo step.
     const onFocus = (): void => historyRef.current.breakMerge();
@@ -202,10 +263,10 @@ export function ProjectPage({
       if (!outcome) return;
       dirtyRef.current = false;
       pendingRef.current = null;
-      setDetail(outcome.detail);
-      showContent(outcome.detail.content);
       // The server rebuilt the content and moved timings: earlier steps no longer apply.
       historyRef.current.clear();
+      acceptDetail(outcome.detail);
+      showContent(outcome.detail.content);
       setHistoryTick((value) => value + 1);
       setSaveState("idle");
       setReplaced(outcome);
@@ -215,7 +276,7 @@ export function ProjectPage({
     } finally {
       setReplacing(false);
     }
-  }, [flush, onRefreshLibrary, projectId, showContent, toast]);
+  }, [acceptDetail, flush, onRefreshLibrary, projectId, showContent, toast]);
 
   // Lines / turns the "play this part" buttons can reach.
   const segmentUnits: SegmentUnit[] = useMemo(() => {
@@ -272,6 +333,13 @@ export function ProjectPage({
 
   const reetalk = isReeTalkContent(content);
   const summary = detail.summary;
+  /** "change in «Lyrics»" or "the cover" / "the audio file" for the history tooltips. */
+  const stepLabel = (entry: { state: HistoryStep; meta: TabId }): string => {
+    if (entry.state.kind === "content") return t(`تغییر در «${TAB_NAME[entry.meta].fa}»`, `change in "${TAB_NAME[entry.meta].en}"`);
+    const slots = changedMediaSlots(entry.state.files, filesRef.current ?? mediaFilesOf(detail.media));
+    const names = slots.map((slot) => t(SLOT_NAME[slot].fa, SLOT_NAME[slot].en)).join(t(" و ", " and "));
+    return t(`تعویض ${names || "فایل"}`, `${names || "file"} change`);
+  };
   const state = STATE_LABEL[summary.state] ?? STATE_LABEL["raw-imported"];
   const pageTitle = reetalk ? content.title.fa : content.title || summary.songId;
   const pageLevel = content.level || "—";
@@ -331,15 +399,12 @@ export function ProjectPage({
                 variant="ghost"
                 size="sm"
                 icon={Undo2}
-                disabled={historyRef.current.undoCount === 0}
-                onClick={() => stepHistory("undo")}
+                disabled={historyBusy || historyRef.current.undoCount === 0}
+                onClick={() => void stepHistory("undo")}
                 title={
                   historyRef.current.undoCount === 0
                     ? t("تغییری برای برگشت نیست (Ctrl+Z)", "Nothing to undo (Ctrl+Z)")
-                    : t(
-                        `برگشت آخرین تغییر در «${TAB_NAME[historyRef.current.nextUndoMeta ?? tab].fa}» — Ctrl+Z (${historyRef.current.undoCount} قدم)`,
-                        `Undo the last change in "${TAB_NAME[historyRef.current.nextUndoMeta ?? tab].en}" — Ctrl+Z (${historyRef.current.undoCount} step(s))`,
-                      )
+                    : `${t("برگشت", "Undo")}: ${stepLabel(historyRef.current.peekUndo()!)} — Ctrl+Z (${historyRef.current.undoCount} ${t("قدم", "step(s)")})`
                 }
               >
                 {t("برگشت", "Undo")}
@@ -348,15 +413,12 @@ export function ProjectPage({
                 variant="ghost"
                 size="sm"
                 icon={Redo2}
-                disabled={historyRef.current.redoCount === 0}
-                onClick={() => stepHistory("redo")}
+                disabled={historyBusy || historyRef.current.redoCount === 0}
+                onClick={() => void stepHistory("redo")}
                 title={
                   historyRef.current.redoCount === 0
                     ? t("چیزی برای جلو رفتن نیست (Ctrl+Y)", "Nothing to redo (Ctrl+Y)")
-                    : t(
-                        `دوباره انجام دادن تغییر در «${TAB_NAME[historyRef.current.nextRedoMeta ?? tab].fa}» — Ctrl+Y یا Ctrl+Shift+Z (${historyRef.current.redoCount} قدم)`,
-                        `Redo the change in "${TAB_NAME[historyRef.current.nextRedoMeta ?? tab].en}" — Ctrl+Y or Ctrl+Shift+Z (${historyRef.current.redoCount} step(s))`,
-                      )
+                    : `${t("جلو", "Redo")}: ${stepLabel(historyRef.current.peekRedo()!)} — Ctrl+Y / Ctrl+Shift+Z (${historyRef.current.redoCount} ${t("قدم", "step(s)")})`
                 }
               >
                 {t("جلو", "Redo")}

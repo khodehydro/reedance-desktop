@@ -91,7 +91,7 @@ export function StoryTab({
   };
 
   const removeStoryAudio = async (): Promise<void> => {
-    if (!window.confirm(t("صدای داستان از پروژه حذف شود؟", "Remove the story audio from the project?"))) return;
+    if (!window.confirm(t("صدای داستان از پروژه حذف شود؟ (با «برگشت» یا Ctrl+Z برمی‌گردد)", "Remove the story audio from the project? (Undo / Ctrl+Z brings it back)"))) return;
     setStoryBusy(true);
     try {
       await api.media.removeStoryAudio(projectId);

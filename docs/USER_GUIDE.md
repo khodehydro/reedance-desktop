@@ -84,6 +84,24 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## برگشت و جلو برای صوت و کاور (از نسخهٔ 1.0.39)
+
+حالا تعویض، حذف یا اضافه کردن **فایل‌ها** هم در همان تاریخچهٔ «برگشت / جلو» است:
+
+- **صوت آهنگ / گفت‌وگو:** انتخاب فایل تازه (با دکمه یا کشیدن و رها کردن)، ساخت صدا با Gemini، و «تبدیل WAV».
+- **کاور:** انتخاب، حذف، و «استفاده به‌عنوان کاور» برای تصویر ساخته‌شده با Gemini.
+- **صوت داستان:** انتخاب، حذف، ساخت با Gemini و تبدیل WAV.
+
+با **«برگشت»** یا **Ctrl+Z** فایل قبلی سر جایش برمی‌گردد و با **«جلو»** یا **Ctrl+Y** دوباره فایل تازه. ترتیب برگشت همان ترتیب کارهای شماست؛ یعنی اگر اول متن را عوض کنید و بعد کاور را، اولین Ctrl+Z کاور را برمی‌گرداند. راهنمای دکمه هم می‌گوید قدم بعدی «تعویض کاور» است یا «تعویض فایل صوت» یا «تغییر در …».
+
+- **سینک‌ها هم برمی‌گردند:** وقتی صوت قبلی برمی‌گردد، زمان‌گذاری همهٔ سطرهایی که روی همان صوت انجام داده بودید هم برمی‌گردد. برای صوت داستان و سینک داستان هم همین‌طور است.
+- **فایل‌های قبلی کجا هستند:** استودیو قبل از عوض یا حذف کردن هر فایل، یک نسخه از آن را در پوشهٔ داخلی همان پروژه (`media-history`) نگه می‌دارد. از هر نوع (صوت، کاور، صوت داستان) **۶ فایل آخر** نگه داشته می‌شود. تا جایی که ویندوز اجازه بدهد این نسخه فضای اضافه نمی‌گیرد (پیوند به همان فایل).
+- **محدودیت:**
+  - اولین صوتی که به پروژه می‌دهید را نمی‌شود «برگشت» زد، چون پروژه بدون صوت نمی‌ماند؛ فقط می‌شود عوضش کرد.
+  - فایل‌هایی که پیش از نسخهٔ 1.0.39 عوض یا حذف شده‌اند نگه داشته نشده‌اند.
+  - اگر فایل قبلی دیگر نگه داشته نشده باشد، پیام می‌دهد و آن قدم از تاریخچه کنار می‌رود.
+- برگشت صوت، مثل هر تعویض صوت دیگری، تأیید خروجی قبلی را باطل می‌کند؛ بعد از بررسی دوباره خروجی بگیرید.
+
 ## برگشت و جلو برای هر تغییر، دکمهٔ «پوشه» روی کارت‌ها (از نسخهٔ 1.0.38)
 
 ### برگشت (Undo) و جلو (Redo)
@@ -97,7 +115,7 @@
 - Ctrl+Z داخل کادرهای متن محتوا هم همین برگشت را انجام می‌دهد؛ با کیبورد فارسی هم کار می‌کند.
 - برگشت مثل هر ویرایش دیگری خودکار ذخیره می‌شود. اگر سطری را پاک کنید و برگردانید، **زمان سینک آن سطر هم برمی‌گردد**.
 - **تایم‌لاین** مثل قبل برگشت/جلوی خودش را برای زمان‌ها دارد (دکمه‌های داخل تایم‌لاین و Ctrl+Z وقتی تایم‌لاین روی صفحه است).
-- **محدودیت:** تاریخچه تا ۱۵۰ قدم است و با بستن پروژه یا «جایگزینی JSON» پاک می‌شود. انتخاب صوت و کاور (فایل‌ها) جزو این تاریخچه نیستند.
+- **محدودیت:** تاریخچه تا ۱۵۰ قدم است و با بستن پروژه یا «جایگزینی JSON» پاک می‌شود. (از 1.0.39 صوت و کاور هم در همین تاریخچه‌اند؛ پایین‌تر.)
 
 ### دکمهٔ «پوشه» روی کارت‌ها
 
@@ -442,7 +460,9 @@ The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
 
-**Undo / redo everywhere, folder button on cards (1.0.38).** Every content edit in every tab (overview, lyrics, story, learning, quiz; ReeTalk dialogue and learning) can be undone with **Undo** in the project header or **Ctrl+Z**, and redone with **Redo**, **Ctrl+Y** or **Ctrl+Shift+Z** — also inside text fields and with a Persian keyboard layout. Continuous typing in one field is one step; undo jumps to the tab where the change was made. Undone edits are saved like any other, and a deleted line that comes back gets its timing back. The timeline keeps its own undo for timings. The history (150 steps) is cleared when the project is closed or its JSON replaced; audio and cover file changes are not part of it. Every library card also has a **Folder** button next to *Quick export* that opens the package folder (`<archive>\<language>\<id>\`, created if missing).
+**Undo / redo for audio and cover (1.0.39).** Replacing, removing or adding a file is now part of the same undo history: the song/dialogue audio (picked, dropped, made with Gemini TTS or converted from WAV), the cover (picked, removed, or a generated image applied) and the story audio. Undo puts the earlier file back, redo the newer one, in the order you worked; the timings made on an audio come back with it (song and story). Before any file is replaced or removed the studio keeps it in the project's internal `media-history` folder (a hard link where possible, so no extra space; the last 6 files per kind). The very first audio of a project cannot be undone (a project always has audio), and files replaced before 1.0.39 were not kept. Restoring an audio, like any audio change, clears the approval.
+
+**Undo / redo everywhere, folder button on cards (1.0.38).** Every content edit in every tab (overview, lyrics, story, learning, quiz; ReeTalk dialogue and learning) can be undone with **Undo** in the project header or **Ctrl+Z**, and redone with **Redo**, **Ctrl+Y** or **Ctrl+Shift+Z** — also inside text fields and with a Persian keyboard layout. Continuous typing in one field is one step; undo jumps to the tab where the change was made. Undone edits are saved like any other, and a deleted line that comes back gets its timing back. The timeline keeps its own undo for timings. The history (150 steps) is cleared when the project is closed or its JSON replaced. Every library card also has a **Folder** button next to *Quick export* that opens the package folder (`<archive>\<language>\<id>\`, created if missing).
 
 **AI vocal separation (1.0.37).** The lyric auto-sync dialog now offers a real separation network before Whisper: Mel-Band RoFormer (Kimberley Jensen, MIT) run by stems.cpp on the CPU, shipped with the installer; only its 457 MB model is downloaded once from the dialog (resumable, SHA-256 checked). Choose *fast* (recommended on a CPU) or *full*; the separated vocal is cached per song and can be played before Whisper starts. On a CPU it is slow — about 10–25 minutes for a 4-minute song on a 4–8-core i7 (measured 11× real time on a 2-core CI machine) — but only once per song. In the CI test, Whisper on the AI vocal placed all 40 lines within 100 ms (median 13 ms), against 18/40 with the simple isolation and 13/40 on the raw mix. The simple 1.0.36 isolation and *no separation* remain available.
 

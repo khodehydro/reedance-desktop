@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { claimTimelineUndo, contentHistoryTakes, timelineOwnsUndo, undoKeyOf, UndoHistory } from "../src/renderer/undoHistory";
+import { changedMediaSlots, claimTimelineUndo, contentHistoryTakes, mediaFilesOf, restorableMediaStep, timelineOwnsUndo, undoKeyOf, UndoHistory } from "../src/renderer/undoHistory";
+import type { MediaInfo } from "../src/shared/types";
 
 test("undo history: steps, grouping of quick edits, redo cleared by a new edit, tab memory", () => {
   const history = new UndoHistory<string, string>(150, 1000);
@@ -82,4 +83,34 @@ test("Ctrl+Z routing: content fields, dialogs, timeline areas", () => {
   release();
   release();
   assert.ok(!timelineOwnsUndo(), "releasing twice is harmless");
+});
+
+test("media steps: never merged, peek before an async restore, discard when the file is gone", () => {
+  const history = new UndoHistory<string, string>(150, 1000);
+  history.record("a", "overview", 0);
+  history.record("b", "overview", 10, false);
+  history.record("c", "overview", 20);
+  assert.equal(history.undoCount, 3, "a media step stays apart from the edits around it");
+  assert.deepEqual(history.peekUndo(), { state: "c", meta: "overview" });
+  assert.equal(history.undoCount, 3, "peeking takes nothing");
+  history.discardUndo();
+  assert.deepEqual(history.peekUndo(), { state: "b", meta: "overview" });
+  history.undo("now");
+  assert.deepEqual(history.peekRedo(), { state: "now", meta: "overview" });
+  history.discardRedo();
+  assert.equal(history.redoCount, 0);
+});
+
+test("media files: which slots changed, and which steps can be restored", () => {
+  const base = { audioSha256: "a".repeat(64), extension: "mp3" } as MediaInfo;
+  const withCover = { ...base, coverSha256: "c".repeat(64), coverExtension: "png" } as MediaInfo;
+  const withStory = { ...withCover, storyAudioSha256: "d".repeat(64), storyAudioExtension: "wav" } as MediaInfo;
+  const otherAudio = { ...withStory, audioSha256: "b".repeat(64), extension: "wav", durationMs: 5 } as MediaInfo;
+  assert.deepEqual(changedMediaSlots(mediaFilesOf(base), mediaFilesOf(withCover)), ["cover"]);
+  assert.deepEqual(changedMediaSlots(mediaFilesOf(withCover), mediaFilesOf(withStory)), ["story"]);
+  assert.deepEqual(changedMediaSlots(mediaFilesOf(otherAudio), mediaFilesOf(base)), ["audio", "cover", "story"], "audio first: the others need it");
+  assert.deepEqual(changedMediaSlots(mediaFilesOf(withStory), mediaFilesOf({ ...withStory, durationMs: 999 })), [], "a re-measured duration is no change");
+  assert.ok(restorableMediaStep(mediaFilesOf(base), mediaFilesOf(withCover)));
+  assert.ok(!restorableMediaStep(mediaFilesOf(null), mediaFilesOf(base)), "the very first audio has nothing to go back to");
+  assert.ok(!restorableMediaStep(mediaFilesOf(base), mediaFilesOf(base)));
 });

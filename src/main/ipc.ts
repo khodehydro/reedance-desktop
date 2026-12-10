@@ -5,6 +5,7 @@ import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from "electro
 import type {
   AppInfo,
   DraftContent,
+  MediaFileRef,
   ProjectContent,
   RightsChecklist,
   Settings,
@@ -14,6 +15,7 @@ import type {
 import { SUPPORTED_LANGUAGES, isReeTalkContent, isTargetLanguage } from "../shared/types";
 import { CH } from "../shared/ipc";
 import { all, audit, flushNow, getSetting, setSetting } from "./db";
+import { removeCoverKept, removeStoryAudioKept, restoreMedia } from "./mediaRestore";
 import {
   AUDIO_EXTENSIONS,
   DRAFT_EXTENSIONS,
@@ -419,31 +421,29 @@ export function registerIpc(): void {
 
   ipcMain.handle(CH.mediaRemoveCover, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
-    const media = readMedia(project)?.media;
-    if (!media) throw new Error("this project has no media yet");
-    if (media.coverPath && fs.existsSync(media.coverPath)) fs.rmSync(media.coverPath, { force: true });
-    const updated = { ...media, coverPath: undefined, coverSha256: undefined, coverMimeType: undefined, coverExtension: undefined, coverBytes: undefined };
-    saveMedia(project, updated, false);
+    // Kept in media-history first: the removal can be undone.
+    const updated = removeCoverKept(project);
     notifyChanged();
     return { media: updated, warnings: [], durationSource: "container" as const };
   });
 
   ipcMain.handle(CH.mediaRemoveStoryAudio, (_event, projectId: unknown) => {
+    // Kept in media-history first: the removal (and the story timings) can be undone.
+    const updated = removeStoryAudioKept(id(projectId, "projectId"));
+    notifyChanged();
+    return { media: updated, warnings: [], durationSource: "container" as const };
+  });
+
+  // Undo / redo of a media change (1.0.39).
+  ipcMain.handle(CH.mediaRestore, (_event, projectId: unknown, slot: unknown, target: unknown) => {
     const project = id(projectId, "projectId");
-    const media = readMedia(project)?.media;
-    if (!media) throw new Error("this project has no media yet");
-    if (media.storyAudioPath && fs.existsSync(media.storyAudioPath)) fs.rmSync(media.storyAudioPath, { force: true });
-    const updated = {
-      ...media,
-      storyAudioPath: undefined,
-      storyAudioFileName: undefined,
-      storyAudioSha256: undefined,
-      storyAudioMimeType: undefined,
-      storyAudioExtension: undefined,
-      storyAudioDurationMs: undefined,
-      storyAudioBytes: undefined,
-    };
-    saveMedia(project, updated, false);
+    if (slot !== "audio" && slot !== "cover" && slot !== "story") throw new Error("slot must be audio, cover or story");
+    let ref: MediaFileRef | null = null;
+    if (target !== null && target !== undefined) {
+      const value = obj(target, "target");
+      ref = { sha256: str(value.sha256, "sha256", 64), extension: str(value.extension, "extension", 8) };
+    }
+    const updated = restoreMedia(project, slot, ref, getSettings().archiveDir);
     notifyChanged();
     return { media: updated, warnings: [], durationSource: "container" as const };
   });

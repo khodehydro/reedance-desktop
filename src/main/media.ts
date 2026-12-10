@@ -30,6 +30,109 @@ const COVER_MIME: Record<CoverExtension, "image/jpeg" | "image/png" | "image/web
   webp: "image/webp",
 };
 
+/* ------------------------- earlier media files ------------------------- */
+
+/**
+ * Undo / redo of media (1.0.39): a project file that is about to be replaced
+ * or removed is kept first in `<project>/media-history/<sha256>.<ext>` (a hard
+ * link when the volume allows it — no extra space — otherwise a copy), with a
+ * small `.json` note (source name, measured duration). `media.restore` puts
+ * such a file back. The newest KEEP_PER_SLOT files per slot are kept.
+ */
+export const MEDIA_HISTORY_DIR = "media-history";
+export const KEEP_PER_SLOT = 6;
+export type { MediaSlot } from "../shared/types";
+import type { MediaSlot } from "../shared/types";
+
+export interface KeptMediaInfo {
+  slot: MediaSlot;
+  sha256: string;
+  extension: string;
+  sourceName?: string;
+  durationMs?: number;
+  keptAt: string;
+}
+
+const SLOT_EXTENSIONS: Record<MediaSlot, readonly string[]> = {
+  audio: ["mp3", "m4a", "wav"],
+  story: ["mp3", "m4a", "wav"],
+  cover: ["jpg", "png", "webp"],
+};
+
+export function mediaHistoryDir(projectId: string): string {
+  return path.join(projectDir(projectId), MEDIA_HISTORY_DIR);
+}
+
+/** Path of a kept file; rejects anything that is not a sha256 + a known extension of that slot. */
+export function keptMediaPath(projectId: string, slot: MediaSlot, sha256: string, extension: string): string {
+  if (!/^[0-9a-f]{64}$/.test(sha256)) throw new Error("invalid media sha256");
+  if (!SLOT_EXTENSIONS[slot].includes(extension)) throw new Error(`invalid ${slot} extension "${extension}"`);
+  const dir = mediaHistoryDir(projectId);
+  return assertInside(dir, path.join(dir, `${sha256}.${extension}`));
+}
+
+export function readKeptInfo(projectId: string, slot: MediaSlot, sha256: string, extension: string): KeptMediaInfo | null {
+  try {
+    return JSON.parse(fs.readFileSync(`${keptMediaPath(projectId, slot, sha256, extension)}.json`, "utf8")) as KeptMediaInfo;
+  } catch {
+    return null;
+  }
+}
+
+/** Keep `file` (the current copy of `slot`) before it is overwritten or deleted. Best effort: never blocks the change. */
+export function keepMediaFile(
+  projectId: string,
+  slot: MediaSlot,
+  file: string | undefined,
+  sha256: string | undefined,
+  note: { sourceName?: string; durationMs?: number } = {},
+): void {
+  if (!file || !sha256) return;
+  try {
+    if (!fs.existsSync(file)) return;
+    const extension = path.extname(file).slice(1).toLowerCase();
+    const target = keptMediaPath(projectId, slot, sha256, extension);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    if (!fs.existsSync(target)) {
+      try {
+        fs.linkSync(file, target);
+      } catch {
+        fs.copyFileSync(file, target);
+      }
+    }
+    const info: KeptMediaInfo = { slot, sha256, extension, ...note, keptAt: new Date().toISOString() };
+    fs.writeFileSync(`${target}.json`, JSON.stringify(info));
+    pruneKeptMedia(projectId);
+  } catch {
+    // Undo then reports that the earlier file was not kept; the change itself goes on.
+  }
+}
+
+/** The newest KEEP_PER_SLOT kept files of each slot survive. */
+export function pruneKeptMedia(projectId: string): void {
+  const dir = mediaHistoryDir(projectId);
+  if (!fs.existsSync(dir)) return;
+  const notes = fs
+    .readdirSync(dir)
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => {
+      try {
+        return { name, info: JSON.parse(fs.readFileSync(path.join(dir, name), "utf8")) as KeptMediaInfo };
+      } catch {
+        return null;
+      }
+    })
+    .filter((entry): entry is { name: string; info: KeptMediaInfo } => !!entry);
+  for (const slot of Object.keys(SLOT_EXTENSIONS) as MediaSlot[]) {
+    const ofSlot = notes.filter((entry) => entry.info.slot === slot).sort((a, b) => b.info.keptAt.localeCompare(a.info.keptAt));
+    for (const stale of ofSlot.slice(KEEP_PER_SLOT)) {
+      const media = path.join(dir, stale.name.replace(/\.json$/, ""));
+      fs.rmSync(media, { force: true });
+      fs.rmSync(path.join(dir, stale.name), { force: true });
+    }
+  }
+}
+
 /** Detect the real container from magic bytes; the file name is only a hint. */
 export function sniffAudio(buffer: Buffer, fileName: string): AudioExtension {
   if (buffer.length < 12) throw new Error("audio file is too small to be valid");
@@ -291,6 +394,9 @@ export function importAudio(projectId: string, sourcePath: string, previous: Med
   const sha = hashFile(buffer);
   const dir = projectDir(projectId);
   fs.mkdirSync(dir, { recursive: true });
+  if (previous && previous.audioSha256 !== sha) {
+    keepMediaFile(projectId, "audio", previous.audioPath, previous.audioSha256, { sourceName: previous.sourceName, durationMs: previous.durationMs });
+  }
   const target = assertInside(dir, path.join(dir, `audio.${probe.extension}`));
   writeFileAtomic(target, buffer, 0o444);
   // Remove stale copies with another extension so the folder stays unambiguous.
@@ -367,6 +473,12 @@ export function importStoryAudio(projectId: string, sourcePath: string, previous
   const sha = hashFile(buffer);
   const dir = projectDir(projectId);
   fs.mkdirSync(dir, { recursive: true });
+  if (previous.storyAudioSha256 && previous.storyAudioSha256 !== sha) {
+    keepMediaFile(projectId, "story", previous.storyAudioPath, previous.storyAudioSha256, {
+      sourceName: previous.storyAudioFileName,
+      durationMs: previous.storyAudioDurationMs,
+    });
+  }
   const target = assertInside(dir, path.join(dir, `story.${probe.extension}`));
   writeFileAtomic(target, buffer, 0o444);
   for (const extension of ["mp3", "m4a", "wav"] as const) {
@@ -467,6 +579,7 @@ export function importCover(
   }
   const sha = hashFile(buffer);
   const dir = projectDir(projectId);
+  if (media.coverSha256 && media.coverSha256 !== sha) keepMediaFile(projectId, "cover", media.coverPath, media.coverSha256);
   const target = assertInside(dir, path.join(dir, `cover.${extension}`));
   writeFileAtomic(target, buffer, 0o444);
   for (const other of ["jpg", "png", "webp"] as const) {

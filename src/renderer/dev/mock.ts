@@ -23,7 +23,18 @@ import { highlightCount } from "@shared/highlights";
 import { normalizeHostFileName } from "@shared/packNames";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved } from "@shared/vocalSeparator";
-import type { AutoSyncProgressEvent } from "@shared/types";
+import type { AutoSyncProgressEvent, MediaSlot } from "@shared/types";
+
+/** Deterministic 64-hex stand-in for a file hash (the preview has no file bytes). */
+function fakeSha(seed: string): string {
+  let out = "";
+  for (let round = 0; out.length < 64; round += 1) {
+    let hash = 0x811c9dc5 ^ round;
+    for (let index = 0; index < seed.length; index += 1) hash = Math.imul(hash ^ seed.charCodeAt(index), 0x01000193) >>> 0;
+    out += hash.toString(16).padStart(8, "0");
+  }
+  return out.slice(0, 64);
+}
 import { LANGUAGE_META, type TargetLanguage } from "@shared/types";
 import {
   DEFAULT_TTS_MODEL,
@@ -651,6 +662,20 @@ export function createMockBridge(): StudioApi {
     reviewedLineSha: index < 2 ? "reviewed" : null,
   }));
   let storyMarks: StoryMark[] = [];
+  // Media undo in the preview: every replaced/removed slot is kept by sha (the app keeps the files).
+  const SLOT_KEYS: Record<MediaSlot, (keyof MediaInfo)[]> = {
+    audio: ["audioPath", "audioFileName", "audioSha256", "mimeType", "extension", "durationMs", "bytes", "importedAt", "sourceName"],
+    cover: ["coverPath", "coverSha256", "coverMimeType", "coverExtension", "coverBytes"],
+    story: ["storyAudioPath", "storyAudioFileName", "storyAudioSha256", "storyAudioMimeType", "storyAudioExtension", "storyAudioDurationMs", "storyAudioBytes"],
+  };
+  const keptSlots = new Map<string, Partial<MediaInfo>>();
+  const slotSha = (slot: MediaSlot): string | undefined => (slot === "audio" ? media.audioSha256 : slot === "cover" ? media.coverSha256 : media.storyAudioSha256);
+  const keepSlot = (slot: MediaSlot): void => {
+    const sha = slotSha(slot);
+    if (!sha) return;
+    keptSlots.set(`${slot}:${sha}`, Object.fromEntries(SLOT_KEYS[slot].map((key) => [key, media[key]])) as Partial<MediaInfo>);
+  };
+  const emptySlot = (slot: MediaSlot): Partial<MediaInfo> => Object.fromEntries(SLOT_KEYS[slot].map((key) => [key, undefined])) as Partial<MediaInfo>;
   const downloadedModels = new Set<AutoSyncModelId>();
   let separatorDownloaded = false;
   const syncListeners = new Set<(event: AutoSyncProgressEvent) => void>();
@@ -1114,22 +1139,60 @@ export function createMockBridge(): StudioApi {
     media: {
       // A dropped file (browser preview: name and size only) is recorded like an import.
       selectAudio: async (_projectId, file) => {
-        if (file) media = { ...media, audioFileName: file.name, sourceName: file.name, bytes: file.size || media.bytes, importedAt: new Date().toISOString() };
+        if (file) {
+          keepSlot("audio");
+          media = { ...media, audioFileName: file.name, sourceName: file.name, bytes: file.size || media.bytes, importedAt: new Date().toISOString(), audioSha256: fakeSha(`audio:${file.name}:${file.size}`) };
+        }
         return { media, warnings: [], durationSource: "container" as const };
       },
       selectCover: async (_projectId, file) => {
-        if (file) media = { ...media, coverBytes: file.size || media.coverBytes, coverMimeType: file.type || media.coverMimeType };
+        if (file) {
+          keepSlot("cover");
+          media = {
+            ...media,
+            coverPath: "browser-preview://cover.svg",
+            coverSha256: fakeSha(`cover:${file.name}:${file.size}`),
+            coverBytes: file.size || media.coverBytes || 2048,
+            coverMimeType: (file.type as MediaInfo["coverMimeType"]) || media.coverMimeType || "image/png",
+            coverExtension: media.coverExtension ?? "png",
+          };
+        }
         return { media, warnings: [], durationSource: "container" as const };
       },
-      removeCover: async () => ({ media, warnings: [], durationSource: "container" }),
+      removeCover: async () => {
+        keepSlot("cover");
+        media = { ...media, ...emptySlot("cover") };
+        return { media, warnings: [], durationSource: "container" as const };
+      },
       selectStoryAudio: async (_projectId, file) => {
+        keepSlot("story");
         storyMarks = [];
-        media = { ...media, storyAudioFileName: file?.name ?? "story.mp3", storyAudioDurationMs: 42_000, storyAudioBytes: 1_048_576, storyAudioMimeType: "audio/mpeg", storyAudioSha256: media.audioSha256, storyAudioExtension: "mp3", storyAudioPath: media.audioPath };
+        media = {
+          ...media,
+          storyAudioFileName: file?.name ?? "story.mp3",
+          storyAudioDurationMs: 42_000,
+          storyAudioBytes: 1_048_576,
+          storyAudioMimeType: "audio/mpeg",
+          storyAudioSha256: fakeSha(`story:${file?.name ?? "story.mp3"}:${file?.size ?? 0}`),
+          storyAudioExtension: "mp3",
+          storyAudioPath: media.audioPath,
+        };
         return { media, warnings: [], durationSource: "container" as const };
       },
       removeStoryAudio: async () => {
+        keepSlot("story");
         storyMarks = [];
-        media = { ...media, storyAudioFileName: undefined, storyAudioDurationMs: undefined, storyAudioBytes: undefined, storyAudioMimeType: undefined, storyAudioSha256: undefined, storyAudioExtension: undefined, storyAudioPath: undefined };
+        media = { ...media, ...emptySlot("story") };
+        return { media, warnings: [], durationSource: "container" as const };
+      },
+      // Undo / redo of media: the kept slot fields come back (like media-history/ in the app).
+      restore: async (_projectId, slot, target) => {
+        if (slot === "audio" && !target) throw new Error("the song audio can be replaced but not removed");
+        const fields = target ? keptSlots.get(`${slot}:${target.sha256}`) : emptySlot(slot);
+        if (!fields) throw new Error("the earlier file is no longer kept");
+        keepSlot(slot);
+        if (slot === "story") storyMarks = [];
+        media = { ...media, ...fields };
         return { media, warnings: [], durationSource: "container" as const };
       },
       reportDuration: async () => ({ media, warnings: [], durationSource: "container" }),
