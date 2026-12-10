@@ -111,21 +111,21 @@ interface WaveLevel {
   data: Float32Array;
 }
 
-interface WaveData {
+export interface WaveData {
   samples: Float32Array;
   sampleRate: number;
   levels: WaveLevel[];
   gain: number;
 }
 
-interface DecodedLike {
+export interface DecodedLike {
   length: number;
   numberOfChannels: number;
   sampleRate: number;
   getChannelData: (channel: number) => Float32Array;
 }
 
-function buildWave(buffer: DecodedLike): WaveData {
+export function buildWave(buffer: DecodedLike): WaveData {
   const length = buffer.length;
   let samples: Float32Array;
   if (buffer.numberOfChannels <= 1) {
@@ -184,7 +184,7 @@ function buildWave(buffer: DecodedLike): WaveData {
 }
 
 /** Draws the waveform for [fromMs, fromMs + width·msPerPx) as one min/max bar per pixel. */
-function drawWave(
+export function drawWave(
   ctx: CanvasRenderingContext2D,
   wave: WaveData,
   fromMs: number,

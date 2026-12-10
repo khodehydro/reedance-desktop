@@ -472,6 +472,79 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(window.document.querySelector(".phone .ph-lyrics"), "the simulator renders the phone lyric player");
   assert.ok(window.document.querySelectorAll(".ph-lyric").length > 0, "the simulator lists the lyric lines");
   assert.ok(/آمادگی خروجی|Export readiness/.test(window.document.body.textContent ?? ""), "the simulator shows export readiness");
+
+  // ---- 1.0.43: line-by-line sync editor beside the phone ----
+  const panel = () => doc.querySelector(".ss-panel") as unknown as HTMLElement;
+  assert.ok(panel(), "the simulator opens with the line-by-line sync editor");
+  assert.match(panel().textContent ?? "", /ویرایشگر سینک خط‌به‌خط/);
+  assert.ok(panel().querySelector(".ss-scope canvas"), "the selected line gets a waveform close-up");
+  assert.equal(doc.querySelectorAll(".ss-item").length, doc.querySelectorAll(".ph-lyric").length, "every lyric line is listed in the editor");
+  assert.match(panel().querySelector(".ss-line-n")?.textContent ?? "", /سطر 1/, "the first line is in front");
+  assert.ok(doc.querySelector(".ph-lyric.is-sync-selected[data-index='0']"), "the phone marks the line being edited");
+  const ssButton = (label: RegExp) => Array.from(panel().querySelectorAll("button")).find((button) => label.test((button.textContent ?? "").trim())) as unknown as HTMLButtonElement;
+  const startField = () => panel().querySelector(".ss-edge input") as unknown as HTMLInputElement;
+  const parseClock = (value: string) => {
+    const match = /^(\d+):(\d+)\.(\d+)$/.exec(value.trim());
+    return match ? Number(match[1]) * 60000 + Number(match[2]) * 1000 + Number(match[3]) : NaN;
+  };
+  // Second line: nudge its start, then undo it with Ctrl+Z.
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true }));
+  await wait(60);
+  assert.match(panel().querySelector(".ss-line-n")?.textContent ?? "", /سطر 2/, "↓ moves to the next line");
+  const before = parseClock(startField().value);
+  assert.ok(Number.isFinite(before), `the start is shown as a clock (${startField().value})`);
+  ssButton(/^\+20$/).click();
+  await wait(40);
+  assert.equal(parseClock(startField().value), before + 20, "+20 moves the start 20 ms later");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "]", code: "BracketRight", shiftKey: true, bubbles: true }));
+  await wait(40);
+  assert.equal(parseClock(startField().value), before + 120, "Shift+] moves it 100 ms more");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", code: "KeyZ", ctrlKey: true, bubbles: true }));
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", code: "KeyZ", ctrlKey: true, bubbles: true }));
+  await wait(40);
+  assert.equal(parseClock(startField().value), before, "Ctrl+Z undoes both nudges");
+  // A typed start before the previous line is refused with the reason.
+  const inputSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!;
+  startField().focus();
+  inputSetter.call(startField(), "00:00.000");
+  startField().dispatchEvent(new window.Event("input", { bubbles: true }));
+  startField().blur();
+  await wait(60);
+  assert.match(doc.body.textContent ?? "", /نمی‌تواند قبل از سطر قبلی شروع شود/, "an out-of-order start is refused with the reason");
+  assert.equal(parseClock(startField().value), before, "and nothing changed");
+  // A valid typed start is saved like the timeline does.
+  startField().focus();
+  const typed = before + 300;
+  inputSetter.call(startField(), `${String(Math.floor(typed / 60000)).padStart(2, "0")}:${String(Math.floor((typed % 60000) / 1000)).padStart(2, "0")}.${String(typed % 1000).padStart(3, "0")}`);
+  startField().dispatchEvent(new window.Event("input", { bubbles: true }));
+  startField().blur();
+  await wait(900);
+  assert.equal(parseClock(startField().value), before + 300, "a typed start is applied");
+  assert.match(panel().querySelector(".ss-save")?.textContent ?? "", /ذخیره شد/, "and saved after a short pause");
+  // ▶ on a phone line puts that line in the editor.
+  (doc.querySelectorAll(".ph-lyric-play")[3] as unknown as HTMLElement).click();
+  await wait(60);
+  assert.match(panel().querySelector(".ss-line-n")?.textContent ?? "", /سطر 4/, "playing a phone line opens it in the editor");
+  assert.ok(ssButton(/پخش سطر/) && ssButton(/تکرار/) && ssButton(/با پیش‌پخش/), "play, loop and lead-in are offered");
+  ssButton(/^\+0\.5s$/).click();
+  await wait(60);
+  assert.match(doc.body.textContent ?? "", /از سطر 4 به بعد 0\.5 ثانیه دیرتر شد/, "a ripple shift moves this and every later line");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", code: "KeyZ", ctrlKey: true, bubbles: true }));
+  await wait(40);
+  // Filters: the untimed list is empty for a fully timed song.
+  (Array.from(panel().querySelectorAll(".ss-chip")).find((chip) => /بی‌زمان/.test(chip.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(40);
+  assert.match(panel().querySelector(".ss-list")?.textContent ?? "", /چیزی در این فهرست نیست/);
+  (Array.from(panel().querySelectorAll(".ss-chip")).find((chip) => /^همه/.test((chip.textContent ?? "").trim())) as unknown as HTMLElement).click();
+  // The editor can be closed (and is remembered closed); the phone stays.
+  (doc.querySelector(".ss-toggle") as unknown as HTMLElement).click();
+  await wait(40);
+  assert.ok(!doc.querySelector(".ss-panel"), "the editor closes");
+  assert.ok(!doc.querySelector(".ph-lyric.is-sync-selected"), "and the phone loses the editor outline");
+  (doc.querySelector(".ss-toggle") as unknown as HTMLElement).click();
+  await wait(60);
+  assert.ok(doc.querySelector(".ss-panel"), "and opens again");
+  await wait(700);
   const cardsPill = Array.from(doc.querySelectorAll(".ph-pill")).find((element) => (element.textContent ?? "").includes("کارت‌ها")) as unknown as HTMLElement;
   assert.ok(cardsPill, "the song simulator has a Cards page");
   cardsPill.click();
@@ -696,6 +769,9 @@ test("the Android simulator renders a ReeTalk scenario as the chat screen", asyn
   assert.equal(doc.querySelectorAll(".ph-avatar").length, 2, "both speakers have an avatar");
   assert.ok((doc.querySelector(".ph-player")?.textContent ?? "").includes("Sara"), "speaker names come from the scenario");
   assert.ok(doc.querySelector(".ph-play"), "the central play button exists");
+  // 1.0.43: the sync editor works turn by turn for ReeTalk too.
+  assert.match(doc.querySelector(".ss-panel .ss-line-n")?.textContent ?? "", /نوبت 1/, "the ReeTalk simulator edits turns");
+  assert.ok(doc.querySelector(".ss-panel .ss-line .badge"), "the turn shows its speaker");
 
   // Learning pages render from the scenario's learning block.
   const pill = (label: string) =>

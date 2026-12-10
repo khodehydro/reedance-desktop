@@ -521,7 +521,7 @@ export function ProjectPage({
       ) : tab === "quiz" ? (
         <QuizTab content={content as DraftContent} update={update} />
       ) : tab === "preview" ? (
-        <PreviewTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} onOpenExport={() => setTab("review")} />
+        <PreviewTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} onOpenExport={() => setTab("review")} onChanged={reload} />
       ) : (
         <ReviewExportTab
           detail={detail}

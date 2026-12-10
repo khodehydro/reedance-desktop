@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type {
   DraftContent,
   LearningTable,
@@ -14,7 +15,6 @@ import {
   activeIndexAt,
   isBlockingProblem,
   problemLabel,
-  resolveTimings,
   revealedCountAt,
   type ResolvedTiming,
 } from "@shared/timing";
@@ -28,6 +28,16 @@ import { resolveStoryTimings, storyTimingLines } from "@shared/storyTiming";
 import { songLexemes, storySegments } from "@shared/storyWords";
 import { formatMs } from "../format";
 import { Badge, Button } from "./ui";
+import { SimSyncPanel, useSimSync, type SimSync, type SyncLine } from "./SimSyncPanel";
+
+/** The sync editor beside the phone (1.0.43): the live timings plus where to draw the panel. */
+interface SimEditor {
+  sync: SimSync;
+  /** The panel's place in the side column; null while the editor is closed. */
+  host: HTMLElement | null;
+}
+
+const EDITOR_KEY = "reedance.simulator.syncEditor";
 
 /* ================================================================== */
 /* Shared: palette, player, readiness                                  */
@@ -101,7 +111,12 @@ interface Player {
   play: () => void;
   pause: () => void;
   seek: (ms: number) => void;
-  playRange: (startMs: number, endMs: number) => void;
+  /** `loop`: start again at `startMs` each time the range end is reached (sync editor, 1.0.43). */
+  playRange: (startMs: number, endMs: number, loop?: boolean) => void;
+  /** True while a range loops. */
+  looping: boolean;
+  /** Exact position, read from the audio element (capture by ear). */
+  getTime: () => number;
   setVolume: (volume: number) => void;
   failed: boolean;
 }
@@ -110,6 +125,8 @@ interface Player {
 function usePlayer(projectId: string, storedDuration: number, onRangeEnd?: () => void, kind: "audio" | "story-audio" = "audio"): Player {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const stopAtRef = useRef<number | null>(null);
+  const loopRef = useRef<{ startMs: number; endMs: number } | null>(null);
+  const [looping, setLooping] = useState(false);
   const rangeEndRef = useRef(onRangeEnd);
   rangeEndRef.current = onRangeEnd;
   const [url, setUrl] = useState<string | null>(null);
@@ -138,7 +155,11 @@ function usePlayer(projectId: string, storedDuration: number, onRangeEnd?: () =>
       if (!audio) return;
       let now = audio.currentTime * 1000;
       const stopAt = stopAtRef.current;
-      if (stopAt !== null && now >= stopAt) {
+      const loop = loopRef.current;
+      if (stopAt !== null && now >= stopAt && loop) {
+        audio.currentTime = loop.startMs / 1000;
+        now = loop.startMs;
+      } else if (stopAt !== null && now >= stopAt) {
         audio.pause();
         audio.currentTime = stopAt / 1000;
         now = stopAt;
@@ -158,11 +179,20 @@ function usePlayer(projectId: string, storedDuration: number, onRangeEnd?: () =>
     setEnded(false);
     void audio.play().catch(() => setFailed(true));
   }, []);
-  const pause = useCallback(() => audioRef.current?.pause(), []);
+  const endLoop = useCallback(() => {
+    if (!loopRef.current) return;
+    loopRef.current = null;
+    setLooping(false);
+  }, []);
+  const pause = useCallback(() => {
+    endLoop();
+    audioRef.current?.pause();
+  }, [endLoop]);
   const seek = useCallback((value: number) => {
     const audio = audioRef.current;
     if (!audio) return;
     stopAtRef.current = null;
+    endLoop();
     audio.currentTime = Math.max(0, value) / 1000;
     setMs(Math.max(0, value));
     setEnded(false);
@@ -172,16 +202,22 @@ function usePlayer(projectId: string, storedDuration: number, onRangeEnd?: () =>
     if (!audio) return;
     if (audio.paused) {
       stopAtRef.current = null;
+      endLoop();
       play();
-    } else audio.pause();
-  }, [play]);
+    } else {
+      endLoop();
+      audio.pause();
+    }
+  }, [play, endLoop]);
   const playRange = useCallback(
-    (startMs: number, endMs: number) => {
+    (startMs: number, endMs: number, loop = false) => {
       const audio = audioRef.current;
       if (!audio) return;
       audio.currentTime = startMs / 1000;
       setMs(startMs);
       stopAtRef.current = endMs;
+      loopRef.current = loop && endMs > startMs ? { startMs, endMs } : null;
+      setLooping(loop && endMs > startMs);
       play();
     },
     [play],
@@ -224,6 +260,8 @@ function usePlayer(projectId: string, storedDuration: number, onRangeEnd?: () =>
     pause,
     seek,
     playRange,
+    looping,
+    getTime: () => (audioRef.current && !audioRef.current.paused ? Math.round(audioRef.current.currentTime * 1000) : Math.round(ms)),
     setVolume: (volume) => {
       if (audioRef.current) audioRef.current.volume = volume;
     },
@@ -246,12 +284,6 @@ function useCoverUrl(detail: ProjectDetail): string | null {
     };
   }, [detail.media?.coverPath, detail.media?.coverSha256, detail.summary.projectId]);
   return url;
-}
-
-function marksRecord(detail: ProjectDetail): Record<string, { startMs: number | null; endMs: number | null }> {
-  const map: Record<string, { startMs: number | null; endMs: number | null }> = {};
-  for (const mark of detail.marks) map[mark.lineId] = { startMs: mark.startMs, endMs: mark.endMs };
-  return map;
 }
 
 /** Earliest start → latest end of the given units (the Android evidence rule). */
@@ -301,11 +333,14 @@ export function PreviewTab({
   content,
   onOpenTimeline,
   onOpenExport,
+  onChanged,
 }: {
   detail: ProjectDetail;
   content: ProjectContent;
   onOpenTimeline: () => void;
   onOpenExport: () => void;
+  /** Reload after the sync editor saved timings. */
+  onChanged: () => Promise<void>;
 }): React.ReactElement {
   const { t } = useLang();
   const reetalk = "contentType" in content && content.contentType === "reetalk";
@@ -313,8 +348,16 @@ export function PreviewTab({
     () => (reetalk ? (content as ReetalkDraft).turns.map((turn) => turn.id) : (content as DraftContent).lyrics.map((line) => line.id)),
     [content, reetalk],
   );
-  const durationMs = detail.media?.durationMs ?? 0;
-  const timings = useMemo(() => resolveTimings(lines, marksRecord(detail), durationMs), [lines, detail, durationMs]);
+  // 1.0.43: the phone, the readiness card and the sync editor share the live timings.
+  const sync = useSimSync(detail, lines, onChanged);
+  const timings = sync.timings;
+  const [editorOpen, setEditorOpenState] = useState(() => window.localStorage.getItem(EDITOR_KEY) !== "closed");
+  const setEditorOpen = (open: boolean): void => {
+    setEditorOpenState(open);
+    window.localStorage.setItem(EDITOR_KEY, open ? "open" : "closed");
+  };
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  const editor: SimEditor = { sync, host: editorOpen ? host : null };
 
   if (!detail.media) {
     return (
@@ -334,12 +377,25 @@ export function PreviewTab({
       <div className="preview-layout">
         <div className="preview-stage">
           {reetalk ? (
-            <ReeTalkSimulator detail={detail} draft={content as ReetalkDraft} timings={timings} />
+            <ReeTalkSimulator detail={detail} draft={content as ReetalkDraft} timings={timings} editor={editor} />
           ) : (
-            <SongSimulator detail={detail} draft={content as DraftContent} timings={timings} />
+            <SongSimulator detail={detail} draft={content as DraftContent} timings={timings} editor={editor} />
           )}
         </div>
-        <Readiness detail={detail} timings={timings} kind={reetalk ? "reetalk" : "song"} onOpenTimeline={onOpenTimeline} onOpenExport={onOpenExport} />
+        <Readiness
+          detail={detail}
+          timings={timings}
+          kind={reetalk ? "reetalk" : "song"}
+          onOpenTimeline={onOpenTimeline}
+          onOpenExport={onOpenExport}
+          editorOpen={editorOpen}
+          onToggleEditor={() => setEditorOpen(!editorOpen)}
+          editorHost={setHost}
+          onPickLine={(id) => {
+            sync.select(id);
+            if (!editorOpen) setEditorOpen(true);
+          }}
+        />
       </div>
     </div>
   );
@@ -351,12 +407,22 @@ function Readiness({
   kind,
   onOpenTimeline,
   onOpenExport,
+  editorOpen,
+  onToggleEditor,
+  editorHost,
+  onPickLine,
 }: {
   detail: ProjectDetail;
   timings: ResolvedTiming[];
   kind: "song" | "reetalk";
   onOpenTimeline: () => void;
   onOpenExport: () => void;
+  editorOpen: boolean;
+  onToggleEditor: () => void;
+  /** Where the simulator draws the sync editor. */
+  editorHost: (element: HTMLElement | null) => void;
+  /** A problem row opens its line in the sync editor. */
+  onPickLine: (id: string) => void;
 }): React.ReactElement {
   const { t, lang } = useLang();
   const timed = timings.filter((timing) => timing.startMs !== null).length;
@@ -368,6 +434,12 @@ function Readiness({
 
   return (
     <aside className="preview-side">
+      <div className="ss-toggle-row">
+        <button type="button" className={`ss-toggle${editorOpen ? " is-on" : ""}`} onClick={onToggleEditor} aria-pressed={editorOpen}>
+          {editorOpen ? t("بستن ویرایشگر سینک", "Close the sync editor") : t("ویرایشگر سینک خط‌به‌خط", "Line-by-line sync editor")}
+        </button>
+      </div>
+      {editorOpen ? <div className="ss-host" ref={editorHost} /> : null}
       <section className="preview-card">
         <h3>{t("آمادگی خروجی", "Export readiness")}</h3>
         <div className="row gap-sm wrap">
@@ -414,7 +486,12 @@ function Readiness({
           <ul className="preview-list preview-problems">
             {problems.slice(0, 40).map((timing) => (
               <li key={timing.id}>
-                <button type="button" className="link-btn" onClick={onOpenTimeline}>
+                <button
+                  type="button"
+                  className="link-btn"
+                  onClick={() => onPickLine(timing.id)}
+                  title={t("باز کردن در ویرایشگر سینک", "Open in the sync editor")}
+                >
                   {unit} {timing.index + 1}
                 </button>
                 : {timing.problems.map((problem) => problemLabel(problem, lang === "fa" ? "fa" : "en")).join(" · ")}
@@ -448,8 +525,12 @@ const MODE_FLAGS: Record<SpeakerMode, { audio: boolean; messages: boolean }> = {
 type Translation = "original" | "sentence" | "word";
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 
-function ReeTalkSimulator({ detail, draft, timings }: { detail: ProjectDetail; draft: ReetalkDraft; timings: ResolvedTiming[] }): React.ReactElement {
+function ReeTalkSimulator({ detail, draft, timings, editor }: { detail: ProjectDetail; draft: ReetalkDraft; timings: ResolvedTiming[]; editor: SimEditor }): React.ReactElement {
   const { t } = useLang();
+  const syncLines: SyncLine[] = useMemo(() => {
+    const names = new Map(draft.speakers.map((speaker) => [speaker.id, speaker.name]));
+    return draft.turns.map((turn) => ({ id: turn.id, text: turn.text, meaning: turn.translation.fa, badge: names.get(turn.speakerId) ?? turn.speakerId }));
+  }, [draft]);
   const coverUrl = useCoverUrl(detail);
   const [tab, setTab] = useState(0);
   const [started, setStarted] = useState(false);
@@ -507,6 +588,7 @@ function ReeTalkSimulator({ detail, draft, timings }: { detail: ProjectDetail; d
   };
 
   const selectTurn = (index: number): void => {
+    if (editor.host && draft.turns[index]) editor.sync.select(draft.turns[index].id);
     const timing = timings[index];
     if (!timing || timing.startMs === null || timing.endMs === null) return;
     setSingleTurn(index);
@@ -725,6 +807,12 @@ function ReeTalkSimulator({ detail, draft, timings }: { detail: ProjectDetail; d
           </div>
         )}
       </PhoneFrame>
+      {editor.host
+        ? createPortal(
+            <SimSyncPanel sync={editor.sync} player={player} lines={syncLines} kind="reetalk" projectId={detail.summary.projectId} audioSha={detail.media?.audioSha256} />,
+            editor.host,
+          )
+        : null}
       <div className="preview-caption tiny muted">
         {t("روی هر پیام بزنید تا فقط همان نوبت پخش شود و درست در پایانش بایستد.", "Tap a message to replay just that turn — it must stop exactly at its end.")}
         {singleTurn !== null && (
@@ -889,10 +977,19 @@ function QuestionCard({ question, onEvidence }: { question: ReetalkQuestion; onE
 /* Song: lyric player                                                  */
 /* ================================================================== */
 
-function SongSimulator({ detail, draft, timings }: { detail: ProjectDetail; draft: DraftContent; timings: ResolvedTiming[] }): React.ReactElement {
+function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDetail; draft: DraftContent; timings: ResolvedTiming[]; editor: SimEditor }): React.ReactElement {
   const { t, lang } = useLang();
   const coverUrl = useCoverUrl(detail);
   const player = usePlayer(detail.summary.projectId, detail.media?.durationMs ?? 0);
+  const syncLines: SyncLine[] = useMemo(
+    () =>
+      draft.lyrics.map((line) => {
+        const foreign = alternateLineLanguage(draft.targetLanguage, line);
+        return { id: line.id, text: line.text, meaning: line.translationFa, badge: foreign ? languageName(foreign, lang) : undefined };
+      }),
+    [draft, lang],
+  );
+  const editing = editor.host !== null;
   const [mode, setMode] = useState(0);
   const [dark, setDark] = useState(true);
   const [sheetLineId, setSheetLineId] = useState<string | null>(null);
@@ -952,12 +1049,20 @@ function SongSimulator({ detail, draft, timings }: { detail: ProjectDetail; draf
             const playable = timing?.startMs !== null && timing?.endMs !== null;
             const foreign = alternateLineLanguage(draft.targetLanguage, line);
             return (
-              <div key={line.id} data-index={index} className={`ph-lyric${index === active ? " is-active" : ""}${playable ? "" : " is-untimed"}`} dir="ltr">
+              <div
+                key={line.id}
+                data-index={index}
+                className={`ph-lyric${index === active ? " is-active" : ""}${playable ? "" : " is-untimed"}${editing && line.id === editor.sync.selectedId ? " is-sync-selected" : ""}`}
+                dir="ltr"
+              >
                 <button
                   type="button"
                   className="ph-lyric-play"
                   disabled={!playable}
-                  onClick={() => playable && player.playRange(timing.startMs as number, timing.endMs as number)}
+                  onClick={() => {
+                    if (editing) editor.sync.select(line.id);
+                    if (playable) player.playRange(timing.startMs as number, timing.endMs as number);
+                  }}
                   title={playable ? `${formatMs(timing.startMs)} → ${formatMs(timing.endMs)}` : t("زمان ندارد", "untimed")}
                 >
                   ▶
@@ -1031,6 +1136,12 @@ function SongSimulator({ detail, draft, timings }: { detail: ProjectDetail; draf
           <LineLearningSheet key={sheetLine.id} draft={draft} line={sheetLine} timings={timings} onPlay={player.playRange} onClose={() => setSheetLineId(null)} />
         ) : null}
       </PhoneFrame>
+      {editor.host && !(mode === 4 && hasStory)
+        ? createPortal(
+            <SimSyncPanel sync={editor.sync} player={player} lines={syncLines} kind="song" projectId={detail.summary.projectId} audioSha={detail.media?.audioSha256} />,
+            editor.host,
+          )
+        : null}
       <div className="preview-caption tiny muted">
         {t(
           "سطر فعال با زمان‌بندی خروجی جلو می‌رود؛ «▶» هر سطر فقط همان بازه را پخش می‌کند؛ با کلیک روی متن سطر، برگهٔ «یادگیری این خط» مثل اندروید باز می‌شود.",

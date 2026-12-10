@@ -193,6 +193,31 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Simulator sync editor (1.0.43)**
+
+- **`src/renderer/syncEdit.ts`** (pure, `tests/sync-edit.test.ts`):
+  `setStart`, `setEnd`, `nudge`, `moveLine`, `autoEnd`, `clearLine` and
+  `rippleShift` over the mark map.
+  - The lesson order is a hard rule: an edit that would cross a neighbour is
+    refused with the limit it hit. Ends are clamped to the next start or the
+    audio end, and an overlapping previous end is cut back.
+  - Hand edits drop the imported/Whisper label; ripple shifts keep it.
+  - `unconfirmedIds` and `nextOf` drive the review queue.
+- **`SimSyncPanel.tsx`:**
+  - `useSimSync` holds the live timings for the phone, the readiness card
+    and the editor: undo/redo (and claims Ctrl+Z like the timeline),
+    debounced `marks.save` with the same labels, flush on unmount, and
+    `setReviewed` after a flush.
+  - The panel is portalled from the simulator (which owns the player) into
+    the side column: a waveform close-up with draggable handles
+    (`buildWave`/`drawWave` exported from `AudioTimeline`), transport
+    (play, lead-in, loop via `playRange(..., loop)`, + next, speed), nudges,
+    typed times, tap sync (M/E), ripple shift, confirm, the line list with
+    filters and keyboard shortcuts.
+  - Works for song lines and ReeTalk turns; it is hidden on the story page.
+- **Styles:** in `styles/simsync.css`; the phone's Android look
+  (`preview.css`) is untouched.
+
 **Sync from LRCLIB (1.0.42)**
 
 - **`src/main/lrclib.ts`:** `searchLrclib` — `/api/get` by signature

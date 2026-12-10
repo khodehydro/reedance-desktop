@@ -84,6 +84,54 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## ویرایشگر سینک خط‌به‌خط در شبیه‌ساز (از نسخهٔ 1.0.43)
+
+در «شبیه‌ساز اندروید»، کنار گوشی، **ویرایشگر سینک خط‌به‌خط** باز است. با دکمهٔ بالای ستون کناری بسته و باز می‌شود و استودیو وضعیتش را به خاطر می‌سپارد. هر تغییری که بدهید همان لحظه در گوشی دیده و شنیده می‌شود. بعد از مکث کوتاهی خودش ذخیره می‌شود («ذخیره شد») و همان زمان‌هایی است که تایم‌لاین و بستهٔ خروجی دارند.
+
+**سطر جلوی شما:**
+- شماره، متن، معنی و برچسب منبع سطر را نشان می‌دهد: دستی، وارداتی یا Whisper با درصد اطمینان، و تأییدشده یا تأییدنشده.
+- سطر کم‌اطمینان زرد و سطر مشکل‌دار قرمز است.
+- با ▶ هر خط در گوشی، یا با کلیک روی «سطر N» در کارت «بررسی زمان‌بندی»، همان سطر در ویرایشگر باز می‌شود. گوشی سطر در حال ویرایش را با خط‌چین نشان می‌دهد.
+
+**موج صدای همین سطر:**
+- نمای نزدیک از موج صدا، با سطر قبلی کم‌رنگ و خط شروع سطر بعد.
+- لبهٔ سبز (شروع) و نارنجی (پایان) را با موس بکشید. هر کشیدن یک قدم برگشت است.
+- جای دیگر موج را کلیک کنید تا پخش از همان‌جا شروع شود. با + و − نزدیک‌تر یا دورتر می‌شود.
+
+**گوش دادن:**
+- «پخش سطر» (P).
+- «با پیش‌پخش»: از ۱٫۵ ثانیه قبل از شروع (Shift+P).
+- «تکرار» (L): سطر پشت‌سرهم تکرار می‌شود تا درستش کنید.
+- «+ بعدی»: این سطر و سطر بعد با هم پخش می‌شوند تا مرز دو سطر را بشنوید.
+- سرعت ۰٫۵، ۰٫۷۵ و ۱.
+
+**شروع و پایان:**
+- ‎−100‎، ‎−20‎، ‎+20‎ و ‎+100‎ میلی‌ثانیه. با کلید: `[` و `]` برای شروع، `,` و `.` برای پایان؛ با Shift، ۱۰۰ میلی‌ثانیه.
+- زمان را می‌شود دقیق تایپ کرد (`mm:ss.mmm`).
+- «الان (M)»: شروع این سطر همین لحظهٔ پخش است و سطر بعد جلو می‌آید. یعنی آهنگ را پخش کنید و سر هر خط M بزنید (سینک با ضربه).
+- «الان (E)»: پایان این سطر همین لحظه.
+- «پایان خودکار شود»: سطر تا شروع سطر بعد ادامه پیدا می‌کند.
+- «کل سطر ∓50»: کل سطر جابه‌جا می‌شود و طولش ثابت می‌ماند.
+- **ترتیب خط‌ها همیشه حفظ می‌شود.** زمانی که سطر را جلوتر از سطر قبلی یا عقب‌تر از سطر بعدی ببرد پذیرفته نمی‌شود، و پیام می‌گوید زودترین یا دیرترین زمان مجاز چیست. پایان هم به شروع سطر بعد یا پایان صوت محدود می‌شود.
+
+**تصمیم:**
+- «درست است»: زمان وارداتی یا Whisper را تأیید می‌کند.
+- «تأیید و بعدی» (Enter): تأیید می‌کند و به سطر تأییدنشدهٔ بعدی می‌رود.
+- «بعدیِ نیازمند توجه» (N): به سطر مشکل‌دار یا تأییدنشدهٔ بعدی می‌رود.
+- «پاک کردن» (Delete): زمان این سطر را برمی‌دارد.
+
+**از این سطر به بعد:** وقتی از یک جا به بعد همه با هم جلو یا عقب‌اند، این سطر و همهٔ بعدی‌ها را ‎±0.1‎ یا ‎±0.5‎ ثانیه، یا هر مقدار دلخواه، جابه‌جا کنید. برچسب «وارداتی» می‌ماند تا یک بار گوش کنید.
+
+**فهرست همهٔ سطرها:**
+- هر سطر با زمان شروع و یک نقطهٔ رنگی: سبز درست، زرد کم‌اطمینان، آبی تأییدنشده، قرمز مشکل، توخالی بی‌زمان.
+- فیلترهای «همه»، «مشکل‌دار»، «تأییدنشده» و «بی‌زمان».
+- کلیک برای انتخاب و دوبار کلیک برای پخش.
+- «دنبال کردن پخش»: هنگام پخش، سطری که خوانده می‌شود خودکار در ویرایشگر باز می‌شود.
+
+**برگشت و جلو:** Ctrl+Z و Ctrl+Shift+Z، یا دکمه‌های بالای ویرایشگر، برای همهٔ تغییرهای زمان کار می‌کنند. Space پخش و توقف است و ↑ و ↓ سطر قبل و بعد.
+
+برای مکالمه‌های ReeTalk همین ابزارها نوبت به نوبت کار می‌کنند و نام گوینده کنار نوبت نمایش داده می‌شود.
+
 ## سینک لیریک از LRCLIB (از نسخهٔ 1.0.42)
 
 در تایم‌لاین آهنگ، کنار دکمهٔ «سینک خودکار با هوش مصنوعی»، دکمهٔ **«سینک از LRCLIB»** هست. [LRCLIB](https://lrclib.net) یک پایگاه آزاد و رایگانِ لیریک سینک‌شده است و کلید یا ثبت‌نام لازم ندارد.
@@ -504,6 +552,18 @@ Install `Reedance-Studio-Setup-1.0.42-x64.exe`, accept the SmartScreen warning (
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
+
+**Line-by-line sync editor in the simulator (1.0.43).** Beside the phone in the Android simulator, a sync editor works on one line (or ReeTalk turn) at a time, and the phone follows every change at once:
+- **Waveform close-up:** drag the start (green) and end (orange) handles; click elsewhere to seek.
+- **Listening:** play the line, play it with a 1.5 s lead-in, loop it, or play it together with the next line; speeds 0.5×, 0.75× and 1×.
+- **Nudges:** ±20 and ±100 ms with buttons or `[` `]` (start) and `,` `.` (end); Shift = 100 ms.
+- **Typed times:** start and end can be typed exactly.
+- **Tap sync:** "Now (M)" sets the start at the playhead and moves to the next line; "Now (E)" sets the end.
+- **Other edits:** make the end automatic, move the whole line, or ripple-shift this line and every later one ("From this line on", labels kept).
+- **Confirming:** confirm imported or Whisper timings ("Confirm & next" = Enter), jump to the next problem or unconfirmed line (N), and clear a timing (Delete).
+- **Line list:** filters (all, problems, unconfirmed, untimed), "Follow playback", and undo/redo (Ctrl+Z / Ctrl+Shift+Z).
+- **Order is always kept:** an edit that would cross a neighbour is refused, and the message names the limit.
+- **Saving:** edits are saved after a short pause, through the same API and labels as the timeline. Clicking a problem in "Timing check" or ▶ on a phone line opens that line in the editor.
 
 **Sync from LRCLIB (1.0.42).** Next to the AI sync on the song timeline, "Sync from LRCLIB" searches the free LRCLIB database (online; only the title, artist and audio duration are sent) and lists the records, synced ones and the closest duration first. The preview shows the time each of *your* lines would get. LRCLIB's text is only used to find the right line: each LRC line is paired with one of your lines by its words, in order, ignoring punctuation, case, accents and apostrophes. Lines LRCLIB split in two take the first stamp; a long LRCLIB line that your JSON split in two gives the second half an estimated, always-yellow start; lines missing in LRCLIB stay untimed. "Apply sync" puts the timings on the timeline labelled "imported" and unconfirmed, as one undo step, filling only untimed lines unless you confirm "replace all". A duration mismatch is flagged (use "Shift all"). Rate-limit answers report how long to wait.
 

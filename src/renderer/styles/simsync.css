@@ -1,0 +1,404 @@
+/* Line-by-line sync editor beside the Android simulator (1.0.43).
+   The phone itself keeps its Android look (preview.css); only the selected
+   line gets an editor outline while the editor is open. */
+
+.ss-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ss-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ss-toggle:hover {
+  border-color: var(--line-strong);
+}
+.ss-toggle.is-on {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.ss-host:empty {
+  display: none;
+}
+
+.ss-panel {
+  gap: 10px;
+}
+
+.ss-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ss-head h3 {
+  flex: 1;
+}
+
+.ss-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ss-save-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.ss-save-pending .ss-save-dot,
+.ss-save-saving .ss-save-dot {
+  background: var(--amber);
+}
+.ss-save-error {
+  color: var(--danger);
+}
+.ss-save-error .ss-save-dot {
+  background: var(--danger);
+}
+
+.ss-grow {
+  flex: 1;
+}
+
+.ss-stats,
+.ss-row,
+.ss-filters,
+.ss-scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ss-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+/* Buttons: compact, keyboard-first. */
+.ss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ss-btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--surface-high, var(--panel-2));
+}
+.ss-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ss-btn:focus-visible,
+.ss-chip:focus-visible,
+.ss-item:focus-visible,
+.ss-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.ss-btn-icon {
+  width: 28px;
+  padding: 0;
+}
+.ss-btn-accent {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ss-btn-ok {
+  border-color: var(--ok-line);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.ss-btn-warn {
+  border-color: var(--warn-line);
+  background: var(--warn-soft);
+  color: var(--amber);
+}
+.ss-btn.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft-2, var(--accent-soft));
+  color: var(--accent);
+}
+
+.ss-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.ss-chip.is-on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ss-chip-n {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+.ss-speeds {
+  display: inline-flex;
+  gap: 4px;
+  direction: ltr;
+}
+
+/* The line in front of you. */
+.ss-line {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-wash, var(--panel-2));
+}
+.ss-line.is-low {
+  border-color: var(--warn-line);
+  background: var(--warn-soft);
+}
+.ss-line.is-problem {
+  border-color: var(--bad-line);
+  background: var(--bad-soft);
+}
+.ss-line-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ss-line-n {
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ss-line-text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ss-line-problems {
+  color: var(--danger);
+}
+
+/* Waveform close-up. */
+.ss-scope {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f1724;
+  touch-action: none;
+}
+.ss-scope-canvas {
+  display: block;
+  cursor: pointer;
+}
+.ss-scope-drag {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(15, 23, 36, 0.85);
+  color: #e8ebf1;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.ss-scope-wait {
+  position: absolute;
+  inset: auto 0 6px 0;
+  text-align: center;
+  color: #c8d8f0;
+}
+
+/* Start / end rows: label, nudges, the typed time, "now". */
+.ss-edge {
+  display: grid;
+  grid-template-columns: 44px auto auto minmax(96px, 1fr) auto auto auto;
+  align-items: center;
+  gap: 5px;
+}
+.ss-edge-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+.ss-edge-start {
+  color: var(--ok);
+}
+.ss-edge-end {
+  color: var(--amber);
+}
+.ss-time-input {
+  min-width: 0;
+  height: 28px;
+  padding: 2px 8px;
+  text-align: center;
+  font-size: 12.5px;
+}
+.ss-edge-extra .link-btn {
+  font-size: 12px;
+}
+
+.ss-decide {
+  padding-top: 2px;
+}
+
+.ss-ripple {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+}
+.ss-ripple-label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-inline-end: 4px;
+}
+.ss-ripple-input {
+  width: 70px;
+  height: 28px;
+  padding: 2px 6px;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Every line. */
+.ss-list {
+  display: grid;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.ss-empty {
+  margin: 10px;
+}
+.ss-item {
+  display: grid;
+  grid-template-columns: 26px 10px 78px 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.ss-item:hover {
+  background: var(--panel-2);
+}
+.ss-item.is-selected {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.ss-item.is-playing .ss-item-n {
+  color: var(--accent);
+  font-weight: 700;
+}
+.ss-item-n {
+  color: var(--muted);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.ss-item-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.ss-item.is-untimed .ss-item-dot {
+  background: transparent;
+  border: 1px solid var(--muted);
+}
+.ss-item.is-bad .ss-item-dot {
+  background: var(--danger);
+}
+.ss-item.is-low .ss-item-dot {
+  background: var(--amber);
+}
+.ss-item.is-pending .ss-item-dot {
+  background: var(--accent);
+}
+.ss-item-time {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-soft);
+}
+.ss-item.is-untimed .ss-item-time,
+.ss-item.is-untimed .ss-item-text {
+  color: var(--muted);
+}
+.ss-item-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ss-keys {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* The selected line on the phone, only while the editor is open. */
+.ph-lyric.is-sync-selected {
+  outline: 2px dashed var(--ph-accent, var(--accent));
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+@media (max-width: 1280px) {
+  .ss-edge {
+    grid-template-columns: 44px auto auto minmax(90px, 1fr) auto auto;
+  }
+  .ss-edge > .ss-btn:last-child {
+    grid-column: 2 / -1;
+  }
+}
