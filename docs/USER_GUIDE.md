@@ -84,6 +84,27 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## سینک لیریک از LRCLIB (از نسخهٔ 1.0.42)
+
+در تایم‌لاین آهنگ، کنار دکمهٔ «سینک خودکار با هوش مصنوعی»، دکمهٔ **«سینک از LRCLIB»** هست. [LRCLIB](https://lrclib.net) یک پایگاه آزاد و رایگانِ لیریک سینک‌شده است و کلید یا ثبت‌نام لازم ندارد.
+
+1. دکمه را بزنید. استودیو بلافاصله با نام آهنگ، خواننده و مدت فایل صوتی جستجو می‌کند. اگر چیزی پیدا نشد، نام آهنگ یا خواننده را اصلاح کنید و «جستجو» را بزنید.
+2. نتیجه‌ها فهرست می‌شوند:
+   - رکوردهای «سینک‌شده» اول می‌آیند و نزدیک‌ترین مدت به صوت شما بالاتر است.
+   - برچسب سبز «هم‌اندازهٔ صوت شما» یعنی مدت آن نسخه حداکثر ۲ ثانیه با فایل شما فرق دارد، پس احتمالاً همان نسخه است.
+   - رکورد «بدون زمان» قابل انتخاب نیست.
+3. بهترین رکورد خودکار انتخاب می‌شود. پیش‌نمایش نشان می‌دهد هر سطرِ **جیسون خودتان** چه زمانی می‌گیرد، چند سطر جفت شد، کدام‌ها کم‌اطمینان‌اند و کدام‌ها بی‌زمان می‌مانند.
+4. «اعمال سینک» را بزنید. زمان‌ها با برچسب «وارداتی» و تأییدنشده روی تایم‌لاین می‌نشینند. همه با هم یک قدم‌اند و با **Ctrl+Z** برمی‌گردند. قواعد مثل جیسون سینک‌شده است: فقط سطرهای بی‌زمان پر می‌شوند، مگر خودتان «جایگزینی همه» را تأیید کنید.
+
+**نکته‌ها:**
+- **متن و ترجمه هرگز از LRCLIB نمی‌آید.** متن آن‌جا فقط برای پیدا کردن سطر درست است: هر سطر LRCLIB با کلمه‌ها، به ترتیب، با یکی از سطرهای جیسون شما جفت می‌شود. علامت‌ها، حروف بزرگ و کوچک، اعراب و آپاستروف مهم نیستند، و تکرارها هر کدام زمان خودشان را می‌گیرند.
+- اگر LRCLIB سطری را دو تکه کرده باشد، زمان تکهٔ اول برداشته می‌شود.
+- اگر جیسون شما یک سطر بلند LRCLIB را دو سطر کرده باشد، شروع سطر دوم از روی طول متن **تخمین زده می‌شود** و همیشه زرد است تا گوش کنید.
+- سطرهایی که در LRCLIB نیستند (مثلاً ad-lib یا «ooh») بی‌زمان می‌مانند. آن‌ها را دستی یا با Whisper و گزینهٔ «فقط سطرهای بی‌زمان» پر کنید.
+- اگر مدت نسخهٔ LRCLIB با صوت شما فرق داشته باشد، هشدار داده می‌شود. بعد از اعمال گوش کنید و اگر همه با هم جلو یا عقب بودند، «جابه‌جایی همه» را بزنید.
+- **جستجو آنلاین است** و فقط نام آهنگ، خواننده و مدت صوت فرستاده می‌شود. اگر LRCLIB بخواهد صبر کنید (محدودیت تعداد درخواست)، پیام چند ثانیه صبر را نشان می‌دهد.
+- در آزمایش با جیسون واقعی Rare (۶۴ سطر)، ۶۳ سطر زمان گرفتند و ۷ سطر برای بررسی زرد شدند.
+
 ## سینک آمادهٔ لیریک داخل خود جیسون (از نسخهٔ 1.0.41)
 
 ایجنت محتوا می‌تواند زمان پیشنهادی هر سطر را **روی همان سطر و در همان فایل `.rddraft.json`** بگذارد. فایل جداگانه‌ای لازم نیست:
@@ -483,6 +504,8 @@ Install `Reedance-Studio-Setup-1.0.41-x64.exe`, accept the SmartScreen warning (
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
+
+**Sync from LRCLIB (1.0.42).** Next to the AI sync on the song timeline, "Sync from LRCLIB" searches the free LRCLIB database (online; only the title, artist and audio duration are sent) and lists the records, synced ones and the closest duration first. The preview shows the time each of *your* lines would get. LRCLIB's text is only used to find the right line: each LRC line is paired with one of your lines by its words, in order, ignoring punctuation, case, accents and apostrophes. Lines LRCLIB split in two take the first stamp; a long LRCLIB line that your JSON split in two gives the second half an estimated, always-yellow start; lines missing in LRCLIB stay untimed. "Apply sync" puts the timings on the timeline labelled "imported" and unconfirmed, as one undo step, filling only untimed lines unless you confirm "replace all". A duration mismatch is flagged (use "Shift all"). Rate-limit answers report how long to wait.
 
 **Synced lyrics inside the JSON (1.0.41).** The content agent may put a suggested timing on each song line of the draft itself: `lyrics[].sync` = `{ startMs, endMs?, confidence?, source? }`. That is the only place a draft may carry `startMs`/`endMs`; anywhere else still refuses the file. The studio takes the timings out on import and on "Replace JSON" (project content never keeps `sync`), and the timeline button "Timings from a synced JSON" takes them from a newer draft of an existing song without replacing its content (one undo step; each timing follows its line text). Timings land labelled "imported" with their confidence; lines under 60% are yellow and in the "Review" filter. "OK" / "Confirm all" confirm them after listening, and "Clear imported" removes the unconfirmed ones. Only lines without a timing are filled: your own, Whisper's or confirmed timings are never overwritten unless you agree. Impossible single timings are left out with the reason, and the line order is never broken. "Shift all" moves every timing earlier or later at once; the Whisper dialog can fill "only the untimed lines". Nothing of this reaches `lesson.json` or the pack. The separate `.lyricsync.json` of 1.0.40 is no longer read. Format: `docs/prompts/STUDIO_LYRIC_SYNC_IMPORT_FA.md`.
 

@@ -193,6 +193,28 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Sync from LRCLIB (1.0.42)**
+
+- **`src/main/lrclib.ts`:** `searchLrclib` — `/api/get` by signature
+  (title, artist, duration ±2 s) when possible, then `/api/search` by fields,
+  then one free `q` search; sequential, `User-Agent: Reedance Studio <ver>
+  (repo URL)` as the API asks, 20 s timeout, 8 MiB cap, a 429/503 is
+  reported with its `Retry-After` (never retried). Records are trimmed to
+  what the studio uses; synced first, closest duration first. IPC
+  `marks:search-lrclib`, only on the operator's request.
+- **`src/shared/lrc.ts`** (pure): `parseLrc` (several stamps per line,
+  `[offset]`, metadata, `<word>` tags, empty gap markers) and `planLrcSync`:
+  a monotonic DP alignment of LRC lines to the project's lines on character
+  bigram Dice similarity (`lrcKey` drops case, accents, punctuation,
+  apostrophes; works for ko). 1:1, 1:2 (source split a line) and 2:1 (we
+  split a long line; the second start is estimated from text length and
+  always below the review threshold) pairings; gap markers become ends; the
+  result is a normal `LyricSyncPlan` (`source: "lrclib"`). LRC text never
+  enters the project.
+- **Renderer:** `LrclibDialog` (search on open, results, per-line preview,
+  duration warning) → the same `applyLyricSyncPlan` as a synced JSON: one
+  undo step, fill unless "replace all" is confirmed, labelled imported.
+
 **Synced lyrics inside the draft (1.0.41)**
 
 - **One file.** A song draft line may carry a suggested timing:

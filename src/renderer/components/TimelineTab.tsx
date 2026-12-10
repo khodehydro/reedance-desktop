@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDownToLine, ArrowLeftRight, ArrowRightFromLine, ArrowRightToLine, ArrowUpFromLine, Check, CheckCheck, ChevronDown, ChevronUp, Eraser, FileInput, GripVertical, Play, Redo2, Timer, Undo2 } from "lucide-react";
-import { alternateLineLanguage, type DraftContent, type MarkSource, type ProjectDetail } from "@shared/types";
+import { ArrowDownToLine, ArrowLeftRight, ArrowRightFromLine, ArrowRightToLine, ArrowUpFromLine, Check, CheckCheck, ChevronDown, ChevronUp, Eraser, FileInput, GripVertical, Play, Redo2, Search, Timer, Undo2 } from "lucide-react";
+import { alternateLineLanguage, type DraftContent, type LyricSyncLoad, type MarkSource, type ProjectDetail } from "@shared/types";
 import { countReasons, LOW_SYNC_CONFIDENCE, mergeTimings, skipReasonLabel, type LyricSyncSkip, type TimelineSlot } from "@shared/lyricsync";
 import { languageName } from "../lineLanguage";
 import { isBlockingProblem, problemLabel, resolveTimings, type ResolvedTiming } from "@shared/timing";
@@ -13,6 +13,7 @@ import { Badge, Button, Callout, Mono, useToast } from "./ui";
 import type { AutoSyncReason, AutoSyncRunResult } from "@shared/types";
 import { AiSyncButton } from "./AiSyncButton";
 import { AutoSyncDialog, reasonLabel } from "./AutoSyncDialog";
+import { LrclibDialog } from "./LrclibDialog";
 import { claimTimelineUndo } from "../undoHistory";
 
 interface MarkDraft {
@@ -178,6 +179,7 @@ export function TimelineTab({
   const [filter, setFilter] = useState<BinFilter>("all");
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [autoSyncOpen, setAutoSyncOpen] = useState(false);
+  const [lrclibOpen, setLrclibOpen] = useState(false);
   /** Whisper auto-sync: the story narration (1.0.16), ReeTalk turns (1.0.18) and sung lyrics on the isolated vocal (1.0.36). */
   const autoSyncMode: "story" | "dialogue" | "lyrics" = story ? "story" : detail.summary.kind === "reetalk" ? "dialogue" : "lyrics";
   const dialogueMode = autoSyncMode === "dialogue";
@@ -736,22 +738,24 @@ export function TimelineTab({
     [t],
   );
 
-  const importLyricSync = useCallback(async () => {
-    setSyncBusy(true);
-    try {
-      const loaded = await api.marks.loadLyricSync(projectId);
-      if (!loaded) return;
+  /**
+   * Put a checked plan on the timeline as one undo step (a synced JSON or an
+   * LRCLIB record): fill mode, with the "replace all?" question when timed
+   * lines are in the way. false = nothing was applied.
+   */
+  const applyLyricSyncPlan = useCallback(
+    (loaded: LyricSyncLoad): boolean => {
       const { plan } = loaded;
       if (plan.rejected) {
-        toast.push(`${t("زمان‌های این جیسون استفاده نشد", "The timings of this JSON were not used")} (${loaded.fileName}): ${plan.rejected}`, "bad");
-        return;
+        toast.push(`${t("این زمان‌ها استفاده نشد", "These timings were not used")} (${loaded.fileName}): ${plan.rejected}`, "bad");
+        return false;
       }
       if (plan.candidates.length === 0) {
         toast.push(
-          `${t("این جیسون هیچ زمان قابل‌استفاده‌ای نداشت", "This JSON had no usable timing")} (${loaded.fileName})${plan.skipped.length ? ` — ${skipSummary(plan.skipped)}` : ""}`,
+          `${t("هیچ زمان قابل‌استفاده‌ای پیدا نشد", "No usable timing was found")} (${loaded.fileName})${plan.skipped.length ? ` — ${skipSummary(plan.skipped)}` : ""}`,
           "warn",
         );
-        return;
+        return false;
       }
       const current = marksRef.current;
       const slots = (lockMode: "fill" | "replace"): Record<string, TimelineSlot> => {
@@ -773,16 +777,16 @@ export function TimelineTab({
         kept > 0 &&
         window.confirm(
           t(
-            `${kept} سطر از قبل زمان دارد (دستی، Whisper یا تأییدشده). زمان‌های جیسون سینک‌شده جای آن‌ها را هم بگیرند؟\n«تأیید» = جایگزینی همه · «لغو» = آن‌ها حفظ شوند و فقط بقیه پر شوند.\n(در هر دو حالت با Ctrl+Z برمی‌گردد.)`,
-            `${kept} line(s) already have a timing (by hand, Whisper or confirmed). Replace them with the synced JSON too?\nOK = replace all · Cancel = keep them and fill only the rest.\n(Either way Ctrl+Z undoes it.)`,
+            `${kept} سطر از قبل زمان دارد (دستی، Whisper یا تأییدشده). زمان‌های تازه جای آن‌ها را هم بگیرند؟\n«تأیید» = جایگزینی همه · «لغو» = آن‌ها حفظ شوند و فقط بقیه پر شوند.\n(در هر دو حالت با Ctrl+Z برمی‌گردد.)`,
+            `${kept} line(s) already have a timing (by hand, Whisper or confirmed). Replace them with the new timings too?\nOK = replace all · Cancel = keep them and fill only the rest.\n(Either way Ctrl+Z undoes it.)`,
           ),
         )
       ) {
         merged = mergeTimings(lineIds, slots("replace"), plan.candidates);
       }
       if (merged.applied.length === 0) {
-        toast.push(`${t("هیچ زمانی از جیسون سینک‌شده جا نشد", "No timing of the synced JSON fitted")} — ${skipSummary([...plan.skipped, ...merged.skipped])}`, "warn");
-        return;
+        toast.push(`${t("هیچ‌کدام از زمان‌های تازه جا نشد", "None of the new timings fitted")} — ${skipSummary([...plan.skipped, ...merged.skipped])}`, "warn");
+        return false;
       }
       const confidence = new Map(plan.candidates.map((candidate) => [candidate.lineId, candidate.confidence]));
       const next: MarkMap = { ...current };
@@ -806,13 +810,23 @@ export function TimelineTab({
       setSelectedId(first.lineId);
       timelineRef.current?.reveal(first.startMs, first.endMs ?? undefined);
       if (low.length) setFilter("review");
+      return true;
+    },
+    [commit, lineIds, reviewedIds, skipSummary, t, toast],
+  );
+
+  const importLyricSync = useCallback(async () => {
+    setSyncBusy(true);
+    try {
+      const loaded = await api.marks.loadLyricSync(projectId);
+      if (loaded) applyLyricSyncPlan(loaded);
     } catch (error) {
       const raw = error instanceof Error ? error.message : String(error);
       toast.push(raw.replace(/^Error invoking remote method '[^']+': (Error: )?/, ""), "bad");
     } finally {
       setSyncBusy(false);
     }
-  }, [commit, lineIds, projectId, reviewedIds, skipSummary, t, toast]);
+  }, [applyLyricSyncPlan, projectId, toast]);
 
   /** "Listened — it is right": the imported timing is reviewed against this audio (needs the saved mark). */
   const confirmImported = useCallback(
@@ -1107,6 +1121,20 @@ export function TimelineTab({
                     : t("Whisper صدای راوی را گوش می‌دهد و همهٔ سطرها را خودکار سینک می‌کند", "Whisper listens to the narration and syncs every line automatically")
               }
             />
+            {lyricsMode && (
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={Search}
+                onClick={() => setLrclibOpen(true)}
+                title={t(
+                  "لیریک سینک‌شدهٔ همین آهنگ را در LRCLIB (پایگاه آزاد، آنلاین) جستجو می‌کند و زمان سطرها را روی متن خود شما می‌گذارد",
+                  "Searches LRCLIB (free, online) for synced lyrics of this song and puts their line times on your own text",
+                )}
+              >
+                {t("سینک از LRCLIB", "Sync from LRCLIB")}
+              </Button>
+            )}
           </span>
         )}
         {lyricSyncMode && (
@@ -1373,6 +1401,17 @@ export function TimelineTab({
           lineText={(id) => lyricLines.find((line) => line.id === id)?.text ?? ""}
           onClose={() => setAutoSyncOpen(false)}
           onApply={applyAutoSync}
+        />
+      )}
+      {lyricsMode && (
+        <LrclibDialog
+          open={lrclibOpen}
+          title={(detail.content as DraftContent).title ?? ""}
+          artist={(detail.content as DraftContent).artist ?? ""}
+          durationMs={durationMs}
+          lines={lyricLines}
+          onClose={() => setLrclibOpen(false)}
+          onApply={applyLyricSyncPlan}
         />
       )}
 

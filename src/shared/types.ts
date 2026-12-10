@@ -759,6 +759,28 @@ export interface LyricSyncLoad {
   plan: LyricSyncPlan;
 }
 
+/** What the LRCLIB dialog searches for (1.0.42). */
+export interface LrclibQuery {
+  trackName: string;
+  artistName?: string;
+  albumName?: string;
+  /** Audio duration in seconds: enables the exact-signature lookup (±2 s). */
+  durationSec?: number | null;
+}
+
+/** One LRCLIB record, trimmed to what the studio uses. */
+export interface LrclibRecord {
+  id: number;
+  trackName: string;
+  artistName: string;
+  albumName: string;
+  durationSec: number | null;
+  instrumental: boolean;
+  hasPlainLyrics: boolean;
+  /** LRC text (line timestamps); null = the record has no synced lyrics. */
+  syncedLyrics: string | null;
+}
+
 /**
  * Story narration timing (1.0.15): one row per published story line, keyed by
  * the draft line id. Stored apart from the lyric marks and valid only for the
@@ -1276,6 +1298,8 @@ export interface StudioApi {
     setReviewed(projectId: string, lineIds: string[], reviewed: boolean): Promise<ProjectDetail>;
     /** Pick a synced draft and check its `lyrics[].sync` against the song (null = cancelled). Nothing is written. */
     loadLyricSync(projectId: string): Promise<LyricSyncLoad | null>;
+    /** Search synced lyrics on LRCLIB (online, only on request). Only the timestamps are used. */
+    searchLrclib(query: LrclibQuery): Promise<LrclibRecord[]>;
   };
   /** Story narration sync: same shape as `marks`, timed against `media.storyAudio`. */
   storyMarks: {

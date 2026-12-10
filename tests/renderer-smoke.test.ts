@@ -435,6 +435,33 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true }));
   await wait(700); // undo the import too and let the debounced save settle
 
+  // ---- 1.0.42: LRCLIB synced-lyrics search next to the AI sync ----
+  const lrclibButton = Array.from(doc.querySelectorAll("button")).find((button) => /سینک از LRCLIB/.test(button.textContent ?? "")) as unknown as HTMLButtonElement;
+  assert.ok(lrclibButton, "the song timeline offers LRCLIB next to the AI sync");
+  assert.ok(lrclibButton.closest("span")?.querySelector(".ai-sync-btn"), "it sits beside the AI sync button");
+  lrclibButton.click();
+  await wait(250); // the dialog searches right away
+  const lrclibModal = () => doc.querySelector(".modal") as unknown as HTMLElement;
+  assert.match(lrclibModal().textContent ?? "", /سینک لیریک از LRCLIB/);
+  assert.equal(doc.querySelectorAll(".lrclib-result").length, 2, "both demo records are listed");
+  assert.ok(doc.querySelector(".lrclib-result.is-selected"), "the first synced record is picked");
+  assert.ok((doc.querySelectorAll(".lrclib-result")[1] as unknown as HTMLButtonElement).disabled, "a record without timings cannot be picked");
+  assert.match(lrclibModal().textContent ?? "", new RegExp(`${lineTotal - 1} از ${lineTotal} سطر جفت شد`), "every line but the missing one is paired by its words");
+  assert.equal(doc.querySelectorAll(".lrclib-pairs li.is-missing").length, 1);
+  const applySync = Array.from(lrclibModal().querySelectorAll("button")).find((button) => /اعمال سینک/.test(button.textContent ?? "")) as unknown as HTMLButtonElement;
+  assert.ok(!applySync.disabled);
+  window.confirm = () => true;
+  applySync.click();
+  await wait(150);
+  window.confirm = originalConfirm;
+  assert.ok(!doc.querySelector(".lrclib-results"), "the dialog closes after applying");
+  (Array.from(doc.querySelectorAll(".bin-filter")).find((button) => (button.textContent ?? "").includes("همه")) as unknown as HTMLElement).click();
+  await wait(50);
+  assert.equal(doc.querySelectorAll(".line-row .import-chip").length, lineTotal - 1, "LRCLIB timings arrive labelled imported");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true }));
+  await wait(700);
+  assert.equal(doc.querySelectorAll(".line-row .import-chip").length, 0, "Ctrl+Z undoes the LRCLIB sync in one step");
+
   // Android simulator: phone frame with the lyric player.
   const previewTab = Array.from(window.document.querySelectorAll(".tab")).find((element) =>
     (element.textContent ?? "").includes("شبیه‌ساز اندروید"),

@@ -1246,6 +1246,25 @@ export function createMockBridge(): StudioApi {
           plan: planLyricSync(sync!, { songId: content.songId, targetLanguage: content.targetLanguage, lines: content.lyrics }, { durationMs: media.durationMs }),
         };
       },
+      // A demo LRCLIB answer: one synced record (lower case, no punctuation, an extra
+      // ad-lib, the second line missing) and one record with plain lyrics only.
+      searchLrclib: async (query) => {
+        await new Promise((resolve) => setTimeout(resolve, 60));
+        const step = Math.max(1000, Math.floor(media.durationMs / Math.max(1, content.lyrics.length + 1)));
+        const stamp = (ms: number): string => `[${String(Math.floor(ms / 60_000)).padStart(2, "0")}:${((ms % 60_000) / 1000).toFixed(2).padStart(5, "0")}]`;
+        const lrc = [
+          `${stamp(200)} (ooh)`,
+          ...content.lyrics
+            .map((line, index) => (index === 1 ? "" : `${stamp(600 + index * step)} ${line.text.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, "")}`))
+            .filter(Boolean),
+          `${stamp(600 + content.lyrics.length * step)}`,
+        ].join("\n");
+        const seconds = Math.round(media.durationMs / 1000);
+        return [
+          { id: 4242, trackName: query.trackName || content.title, artistName: query.artistName || content.artist || "", albumName: "Demo Album", durationSec: seconds, instrumental: false, hasPlainLyrics: true, syncedLyrics: lrc },
+          { id: 4243, trackName: `${query.trackName || content.title} (Live)`, artistName: query.artistName || content.artist || "", albumName: "Live", durationSec: seconds + 14, instrumental: false, hasPlainLyrics: true, syncedLyrics: null },
+        ];
+      },
       setReviewed: async (_projectId, lineIds, reviewed) => {
         for (const lineId of lineIds) {
           const mark = marks.find((candidate) => candidate.lineId === lineId);

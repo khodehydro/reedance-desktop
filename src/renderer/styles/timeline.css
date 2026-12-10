@@ -1752,3 +1752,100 @@ body.is-dragging-line * {
   width: 150px;
   height: 28px;
 }
+
+/* ---- LRCLIB synced-lyrics search (1.0.42) ---- */
+.lrclib-intro {
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+.lrclib-search {
+  margin-bottom: 10px;
+}
+.lrclib-search .input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.lrclib-results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 210px;
+  overflow-y: auto;
+  margin: 8px 0;
+}
+.lrclib-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.lrclib-result:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+.lrclib-result.is-selected {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.lrclib-result:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.lrclib-result-title {
+  font-weight: 600;
+}
+.lrclib-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lrclib-preview {
+  margin-top: 8px;
+}
+.lrclib-pairs {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lrclib-pairs li {
+  display: grid;
+  grid-template-columns: 34px 82px 1fr;
+  gap: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.lrclib-pairs li:last-child {
+  border-bottom: none;
+}
+.lrclib-pairs li.is-low .lrclib-pair-time {
+  color: var(--amber);
+}
+.lrclib-pairs li.is-missing {
+  color: var(--muted);
+}
+.lrclib-pair-n {
+  color: var(--muted);
+  text-align: end;
+}
+.lrclib-pair-time {
+  font-family: var(--mono, ui-monospace, monospace);
+  direction: ltr;
+}
+.lrclib-pair-text {
+  direction: ltr;
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

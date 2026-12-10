@@ -2,6 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from "electron";
+import { searchLrclib } from "./lrclib";
 import type {
   AppInfo,
   DraftContent,
@@ -528,6 +529,19 @@ export function registerIpc(): void {
     const file = await pickFile([{ name: "Synced Reedance draft (*.rddraft.json)", extensions: ["json"] }], "Take the timings from a synced draft (lyrics[].sync)", "draft");
     if (!file) return null;
     return loadLyricSyncFor(project, file);
+  });
+
+  ipcMain.handle(CH.marksSearchLrclib, async (_event, query: unknown) => {
+    const value = obj(query, "query") as Record<string, unknown>;
+    return searchLrclib(
+      {
+        trackName: typeof value.trackName === "string" ? value.trackName : "",
+        artistName: typeof value.artistName === "string" ? value.artistName : "",
+        albumName: typeof value.albumName === "string" ? value.albumName : "",
+        durationSec: typeof value.durationSec === "number" ? value.durationSec : null,
+      },
+      { version: app.getVersion() },
+    );
   });
 
   ipcMain.handle(CH.marksDistribute, (_event, projectId: unknown) => {
