@@ -193,6 +193,26 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Undo / redo for every content edit, package-folder button (1.0.38)**
+
+- **One history for the content.** All content tabs edit through
+  `ProjectPage`'s `update` / `updateTalk`; each edit records the previous
+  state in `UndoHistory` (`src/renderer/undoHistory.ts`): 150 steps, edits
+  within 1 s in the same tab without a focus change merge (typing = one
+  step), redo is dropped by a new edit, and each step remembers its tab so
+  undo/redo switches there. Undo/redo go through the same debounced
+  `saveContent`, so timings follow the text as always (a restored line gets
+  its parked timing back). Replace JSON clears the history.
+- **Keys:** Ctrl/⌘+Z, Ctrl+Shift+Z, Ctrl+Y (by `code`, so any layout),
+  also inside content text fields (the page prevents the native/menu undo
+  there). Dialogs and `[data-native-undo]` areas (the timeline, the export
+  tab) keep native field undo; while a timeline is mounted
+  (`claimTimelineUndo`) Ctrl+Z outside text fields stays the timeline's
+  timing undo.
+- **Folder button** on every library card: `projects.openFolder` opens
+  `projectPackageDir()` = `<archive>/<lang>/<songId|dialogueId>/` (the export
+  folder; created when missing).
+
 **AI vocal separation before Whisper (1.0.37)**
 
 - **Real separation network.** The 1.0.36 DSP isolation (stereo centre + HPSS

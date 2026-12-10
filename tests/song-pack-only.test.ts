@@ -13,7 +13,7 @@ import { encodePng } from "../src/main/imageCodec";
 import { importDraftFile } from "../src/main/import";
 import { getAesKey } from "../src/main/keys";
 import { importAudio, importCover, withMeasuredDuration } from "../src/main/media";
-import { distributeMarks, getProjectDetail, saveMedia, saveRights } from "../src/main/projects";
+import { distributeMarks, getProjectDetail, projectPackageDir, saveMedia, saveRights } from "../src/main/projects";
 import { getSettings, updateSettings } from "../src/main/settings";
 import { purgeSongManifests } from "../src/main/songPacks";
 import { extendRelease, validateLessonStructure } from "../src/main/validation";
@@ -89,6 +89,7 @@ test("a song export is the .rdpack plus a readable cover: no latest.json, no man
   const outcome = runQuickExport(projectId, {}, { archiveRoot });
   const dir = path.dirname(outcome.packPath);
   assert.equal(path.resolve(dir), path.resolve(archiveRoot, "en", "quiet-step"));
+  assert.equal(path.resolve(projectPackageDir(projectId, archiveRoot)), path.resolve(dir), "the library card's folder button opens the export folder (1.0.38)");
   assert.equal(outcome.manifestPath, "");
   assert.equal(outcome.manifestUrlHint, "");
   assert.ok(outcome.coverPath && fs.existsSync(outcome.coverPath), "cover.* sits next to the pack");

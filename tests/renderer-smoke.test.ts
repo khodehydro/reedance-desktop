@@ -221,6 +221,12 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
     Array.from(window.document.querySelectorAll(".project-card button")).some((button) => /خروجی سریع/.test(button.textContent ?? "")),
     "project cards offer a quick export",
   );
+  // 1.0.38: and a button that opens the content's package folder.
+  const folderButton = Array.from(window.document.querySelectorAll(".project-card button")).find((button) => /^پوشه$/.test((button.textContent ?? "").trim()));
+  assert.ok(folderButton, "project cards offer the package folder");
+  assert.ok(/پوشهٔ خروجی/.test(folderButton!.getAttribute("title") ?? ""), "the folder button explains which folder opens");
+  (folderButton as unknown as HTMLElement).click();
+  await new Promise((resolve) => setTimeout(resolve, 60));
   const clickSub = async (groupLabel: string, languageLabel: string): Promise<void> => {
     const group = Array.from(window.document.querySelectorAll(".nav-group")).find((element) => (element.querySelector(".nav-group-title")?.textContent ?? "").includes(groupLabel));
     assert.ok(group, `sidebar group ${groupLabel}`);
@@ -259,6 +265,43 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(/نمای کلی|Overview/.test(projectText), "the overview tab is the default");
   assert.ok(projectText.includes("تایم‌لاین"), "the timeline tab is present");
 
+  // 1.0.38: undo / redo for content edits (buttons + Ctrl+Z / Ctrl+Y, also inside the field).
+  const historyButton = (label: string): HTMLButtonElement =>
+    Array.from(window.document.querySelectorAll(".history-buttons button")).find((button) => (button.textContent ?? "").trim() === label) as unknown as HTMLButtonElement;
+  assert.ok(historyButton("برگشت") && historyButton("جلو"), "the project header has undo and redo");
+  assert.ok(historyButton("برگشت").disabled && historyButton("جلو").disabled, "nothing to undo or redo before an edit");
+  const titleInput = (): HTMLInputElement => {
+    const field = Array.from(window.document.querySelectorAll(".field")).find((element) => element.querySelector(".field-label")?.textContent === "title");
+    return field!.querySelector("input") as unknown as HTMLInputElement;
+  };
+  const originalTitle = titleInput().value;
+  const typeInto = (input: HTMLInputElement, value: string): void => {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!.call(input, value);
+    input.dispatchEvent(new window.Event("input", { bubbles: true }));
+  };
+  const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  typeInto(titleInput(), `${originalTitle} A`);
+  typeInto(titleInput(), `${originalTitle} AB`); // typing without a pause = one step
+  await pause(50);
+  assert.equal(titleInput().value, `${originalTitle} AB`);
+  assert.ok(!historyButton("برگشت").disabled, "an edit can be undone");
+  assert.match(historyButton("برگشت").getAttribute("title") ?? "", /نمای کلی/, "the undo tooltip names the tab of the change");
+  historyButton("برگشت").click();
+  await pause(50);
+  assert.equal(titleInput().value, originalTitle, "undo restores the title (both keystrokes are one step)");
+  assert.ok(historyButton("برگشت").disabled && !historyButton("جلو").disabled, "the step moved to redo");
+  historyButton("جلو").click();
+  await pause(50);
+  assert.equal(titleInput().value, `${originalTitle} AB`, "redo brings the edit back");
+  titleInput().dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", code: "KeyZ", ctrlKey: true, bubbles: true }));
+  await pause(50);
+  assert.equal(titleInput().value, originalTitle, "Ctrl+Z inside the content field undoes the content edit");
+  window.document.body.dispatchEvent(new window.KeyboardEvent("keydown", { key: "y", code: "KeyY", ctrlKey: true, bubbles: true }));
+  await pause(50);
+  assert.equal(titleInput().value, `${originalTitle} AB`, "Ctrl+Y redoes");
+  historyButton("برگشت").click();
+  await pause(900); // let the debounced save write the restored title before moving on
+
   const timelineTab = Array.from(window.document.querySelectorAll(".tab")).find((element) =>
     (element.textContent ?? "").includes("تایم‌لاین"),
   );
@@ -267,6 +310,7 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await new Promise((resolve) => setTimeout(resolve, 250));
   const timelineText = window.document.body.textContent ?? "";
   assert.ok(/ثبت شروع سطر|Capture line start/.test(timelineText), "the waveform editor mounts");
+  assert.equal(window.document.querySelectorAll(".history-buttons").length, 0, "the timeline uses its own undo for timings");
   assert.ok(
     Array.from(window.document.querySelectorAll(".ai-sync-btn")).some((button) => /سینک خودکار با هوش مصنوعی/.test(button.textContent ?? "")),
     "the song lyrics timeline offers the Whisper auto-sync (1.0.36)",

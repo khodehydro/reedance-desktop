@@ -22,6 +22,7 @@ export const CH = {
   projectSaveRights: "project:save-rights",
   projectSetHostFileName: "project:set-host-file-name",
   projectRemove: "project:remove",
+  projectOpenFolder: "project:open-folder",
 
   mediaSelectAudio: "media:select-audio",
   mediaSelectCover: "media:select-cover",

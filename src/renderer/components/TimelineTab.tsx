@@ -12,6 +12,7 @@ import { Badge, Button, Callout, Mono, useToast } from "./ui";
 import type { AutoSyncReason, AutoSyncRunResult } from "@shared/types";
 import { AiSyncButton } from "./AiSyncButton";
 import { AutoSyncDialog, reasonLabel } from "./AutoSyncDialog";
+import { claimTimelineUndo } from "../undoHistory";
 
 interface MarkDraft {
   startMs: number | null;
@@ -173,6 +174,8 @@ export function TimelineTab({
   useEffect(() => {
     if (autoSyncMode) setReviewState(loadReview(reviewStorageKey));
   }, [autoSyncMode, reviewStorageKey]);
+  // While a timeline is on screen, Ctrl+Z outside text fields undoes timings (not the content).
+  useEffect(() => claimTimelineUndo(), []);
 
   useEffect(() => {
     if (storedDuration > 0) setDurationMs((current) => (current > 0 && Math.abs(current - storedDuration) <= 250 ? current : storedDuration));
@@ -825,7 +828,7 @@ export function TimelineTab({
   );
 
   return (
-    <div className={story ? "timeline-tab story-timeline" : "tab-body timeline-tab"}>
+    <div className={story ? "timeline-tab story-timeline" : "tab-body timeline-tab"} data-native-undo="">
       <AudioTimeline
         ref={timelineRef}
         projectId={projectId}

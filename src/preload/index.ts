@@ -56,6 +56,7 @@ const api: StudioApi = {
     replaceDraft: (projectId) => ipcRenderer.invoke(CH.projectReplaceDraft, projectId),
     saveRights: (projectId, rights) => ipcRenderer.invoke(CH.projectSaveRights, projectId, rights),
     setHostFileName: (projectId, fileName) => ipcRenderer.invoke(CH.projectSetHostFileName, projectId, fileName),
+    openFolder: (projectId) => ipcRenderer.invoke(CH.projectOpenFolder, projectId),
     remove: (projectId) => ipcRenderer.invoke(CH.projectRemove, projectId),
   },
   media: {

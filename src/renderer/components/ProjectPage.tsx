@@ -10,8 +10,10 @@ import {
   ListChecks,
   MessagesSquare,
   PackageCheck,
+  Redo2,
   RefreshCcw,
   Smartphone,
+  Undo2,
 } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -28,6 +30,7 @@ import { QuizTab } from "./QuizTab";
 import { ReviewExportTab } from "./ReviewExportTab";
 import { PreviewTab } from "./PreviewTab";
 import { Badge, Button, Callout, Modal, Spinner, Tabs, useToast } from "./ui";
+import { contentHistoryTakes, undoKeyOf, UndoHistory } from "../undoHistory";
 
 export type UpdateContent = (mutator: (draft: DraftContent) => void) => void;
 
@@ -40,6 +43,19 @@ const STATE_LABEL: Record<string, { fa: string; en: string; tone: "muted" | "inf
 };
 
 type TabId = "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "dialogue" | "talk-learning" | "preview" | "review";
+
+const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
+  overview: { fa: "نمای کلی", en: "Overview" },
+  timeline: { fa: "تایم‌لاین", en: "Timeline" },
+  lyrics: { fa: "متن و واژه", en: "Lyrics" },
+  story: { fa: "داستان", en: "Story" },
+  learning: { fa: "آموزش", en: "Learning" },
+  quiz: { fa: "آزمون", en: "Quiz" },
+  dialogue: { fa: "گفت‌وگو و نوبت‌ها", en: "Dialogue & turns" },
+  "talk-learning": { fa: "آموزش و سؤال", en: "Learning & questions" },
+  preview: { fa: "شبیه‌ساز", en: "Simulator" },
+  review: { fa: "خروجی", en: "Export" },
+};
 
 export function ProjectPage({
   projectId,
@@ -63,16 +79,27 @@ export function ProjectPage({
   const [error, setError] = useState<string | null>(null);
   const dirtyRef = useRef(false);
   const pendingRef = useRef<ProjectContent | null>(null);
+  // Undo / redo of every content edit (1.0.38); the timeline keeps its own for timings.
+  const contentRef = useRef<ProjectContent | null>(null);
+  const historyRef = useRef(new UndoHistory<ProjectContent, TabId>());
+  const tabRef = useRef<TabId>(tab);
+  tabRef.current = tab;
+  const [, setHistoryTick] = useState(0);
+
+  const showContent = useCallback((next: ProjectContent) => {
+    contentRef.current = next;
+    setContent(next);
+  }, []);
 
   const load = useCallback(async () => {
     try {
       const next = await api.projects.get(projectId);
       setDetail(next);
-      if (!dirtyRef.current) setContent(next.content);
+      if (!dirtyRef.current) showContent(next.content);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
-  }, [projectId]);
+  }, [projectId, showContent]);
 
   useEffect(() => {
     void load();
@@ -107,28 +134,64 @@ export function ProjectPage({
     return () => clearTimeout(timer);
   }, [content, flush]);
 
-  const update: UpdateContent = useCallback((mutator) => {
-    setContent((current) => {
-      if (!current || isReeTalkContent(current)) return current;
-      const next = structuredClone(current) as DraftContent;
-      mutator(next);
-      dirtyRef.current = true;
-      pendingRef.current = next;
-      return next;
-    });
-  }, []);
+  /** A new content state from an edit or from undo/redo: shown at once, saved by the debounce above. */
+  const commit = useCallback((next: ProjectContent) => {
+    dirtyRef.current = true;
+    pendingRef.current = next;
+    showContent(next);
+  }, [showContent]);
+
+  /** Every content edit: one undo step per action (typing is grouped until a pause or a focus change). */
+  const edit = useCallback(
+    (reetalkEdit: boolean, mutator: (draft: never) => void) => {
+      const current = contentRef.current;
+      if (!current || isReeTalkContent(current) !== reetalkEdit) return;
+      const next = structuredClone(current);
+      (mutator as (draft: ProjectContent) => void)(next);
+      if (JSON.stringify(next) === JSON.stringify(current)) return;
+      historyRef.current.record(current, tabRef.current);
+      setHistoryTick((value) => value + 1);
+      commit(next);
+    },
+    [commit],
+  );
+
+  const update: UpdateContent = useCallback((mutator) => edit(false, mutator as (draft: never) => void), [edit]);
 
   // ReeTalk content is edited the same way (identity fields stay fixed on the server).
-  const updateTalk: UpdateReeTalk = useCallback((mutator) => {
-    setContent((current) => {
-      if (!current || !isReeTalkContent(current)) return current;
-      const next = structuredClone(current) as ReetalkDraft;
-      mutator(next);
-      dirtyRef.current = true;
-      pendingRef.current = next;
-      return next;
-    });
-  }, []);
+  const updateTalk: UpdateReeTalk = useCallback((mutator) => edit(true, mutator as (draft: never) => void), [edit]);
+
+  const stepHistory = useCallback(
+    (direction: "undo" | "redo") => {
+      const current = contentRef.current;
+      if (!current) return;
+      const entry = direction === "undo" ? historyRef.current.undo(current) : historyRef.current.redo(current);
+      if (!entry) return;
+      commit(entry.state);
+      setHistoryTick((value) => value + 1);
+      // Show where the change happens (the timeline tab has no content edits, stay there).
+      if (entry.meta !== tabRef.current && entry.meta !== "timeline") setTab(entry.meta);
+    },
+    [commit],
+  );
+
+  // Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y anywhere on the project page, also inside content text fields.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent): void => {
+      const kind = undoKeyOf(event);
+      if (!kind || !contentHistoryTakes(event.target as HTMLElement | null)) return;
+      event.preventDefault();
+      stepHistory(kind);
+    };
+    // Moving to another field or button starts a new undo step.
+    const onFocus = (): void => historyRef.current.breakMerge();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("focusin", onFocus);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("focusin", onFocus);
+    };
+  }, [stepHistory]);
 
   /** Replace the JSON (like replacing the audio): same song/dialogue, new content, next export = new version. */
   const replaceJson = useCallback(async () => {
@@ -140,7 +203,10 @@ export function ProjectPage({
       dirtyRef.current = false;
       pendingRef.current = null;
       setDetail(outcome.detail);
-      setContent(outcome.detail.content);
+      showContent(outcome.detail.content);
+      // The server rebuilt the content and moved timings: earlier steps no longer apply.
+      historyRef.current.clear();
+      setHistoryTick((value) => value + 1);
       setSaveState("idle");
       setReplaced(outcome);
       void onRefreshLibrary();
@@ -149,7 +215,7 @@ export function ProjectPage({
     } finally {
       setReplacing(false);
     }
-  }, [flush, onRefreshLibrary, projectId, toast]);
+  }, [flush, onRefreshLibrary, projectId, showContent, toast]);
 
   // Lines / turns the "play this part" buttons can reach.
   const segmentUnits: SegmentUnit[] = useMemo(() => {
@@ -259,6 +325,44 @@ export function ProjectPage({
                     ? t("خطای ذخیره", "save error")
                     : ""}
           </span>
+          {tab !== "timeline" ? (
+            <span className="history-buttons" role="group" aria-label={t("برگشت و جلو", "Undo and redo")}>
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={Undo2}
+                disabled={historyRef.current.undoCount === 0}
+                onClick={() => stepHistory("undo")}
+                title={
+                  historyRef.current.undoCount === 0
+                    ? t("تغییری برای برگشت نیست (Ctrl+Z)", "Nothing to undo (Ctrl+Z)")
+                    : t(
+                        `برگشت آخرین تغییر در «${TAB_NAME[historyRef.current.nextUndoMeta ?? tab].fa}» — Ctrl+Z (${historyRef.current.undoCount} قدم)`,
+                        `Undo the last change in "${TAB_NAME[historyRef.current.nextUndoMeta ?? tab].en}" — Ctrl+Z (${historyRef.current.undoCount} step(s))`,
+                      )
+                }
+              >
+                {t("برگشت", "Undo")}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={Redo2}
+                disabled={historyRef.current.redoCount === 0}
+                onClick={() => stepHistory("redo")}
+                title={
+                  historyRef.current.redoCount === 0
+                    ? t("چیزی برای جلو رفتن نیست (Ctrl+Y)", "Nothing to redo (Ctrl+Y)")
+                    : t(
+                        `دوباره انجام دادن تغییر در «${TAB_NAME[historyRef.current.nextRedoMeta ?? tab].fa}» — Ctrl+Y یا Ctrl+Shift+Z (${historyRef.current.redoCount} قدم)`,
+                        `Redo the change in "${TAB_NAME[historyRef.current.nextRedoMeta ?? tab].en}" — Ctrl+Y or Ctrl+Shift+Z (${historyRef.current.redoCount} step(s))`,
+                      )
+                }
+              >
+                {t("جلو", "Redo")}
+              </Button>
+            </span>
+          ) : null}
           <Button
             variant="ghost"
             size="sm"

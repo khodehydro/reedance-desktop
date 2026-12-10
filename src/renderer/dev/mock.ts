@@ -1107,6 +1107,8 @@ export function createMockBridge(): StudioApi {
       },
       // No file picker in the browser preview.
       replaceDraft: async () => null,
+      // No file manager in the browser preview: report the folder that would open.
+      openFolder: async () => "C:\\Users\\you\\Reedance Studio\\archive\\en\\song-id",
       remove: async () => undefined,
     },
     media: {

@@ -1184,6 +1184,8 @@ export interface StudioApi {
     saveRights(projectId: string, rights: RightsChecklist): Promise<ProjectDetail>;
     /** Simple file name for the download host (e.g. "01" → 01.rdpack); null/"" turns it off. */
     setHostFileName(projectId: string, fileName: string | null): Promise<ProjectDetail>;
+    /** Open the package folder (`<archive>/<lang>/<id>/`, created if missing) in the file manager; returns its path. */
+    openFolder(projectId: string): Promise<string>;
     remove(projectId: string): Promise<void>;
   };
   media: {

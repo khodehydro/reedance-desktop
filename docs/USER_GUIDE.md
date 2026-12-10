@@ -84,7 +84,25 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
-## جداسازی وکال با هوش مصنوعی قبل از Whisper (از نسخهٔ 1.0.37)
+## برگشت و جلو برای هر تغییر، دکمهٔ «پوشه» روی کارت‌ها (از نسخهٔ 1.0.38)
+
+### برگشت (Undo) و جلو (Redo)
+
+هر تغییری که در محتوای یک پروژه می‌دهید — در **همهٔ بخش‌ها**: نمای کلی، متن و واژه، داستان، آموزش، آزمون، و در ری‌تاک گفت‌وگو و نوبت‌ها و آموزش و سؤال — برگشت‌پذیر است:
+
+- **برگشت:** دکمهٔ **«↶ برگشت»** بالای صفحهٔ پروژه، یا **Ctrl+Z**.
+- **جلو** (دوباره انجام دادن چیزی که برگشت زدید): دکمهٔ **«↷ جلو»**، یا **Ctrl+Y** / **Ctrl+Shift+Z**.
+- تایپ پشت‌سرهم در یک کادر **یک قدم** حساب می‌شود؛ با مکث کوتاه، رفتن به کادر دیگر یا زدن یک دکمه، قدم بعدی شروع می‌شود.
+- اگر تغییر در بخش دیگری بوده باشد، با برگشت/جلو همان بخش باز می‌شود تا ببینید چه چیزی عوض شد. راهنمای دکمه هم می‌گوید تغییر در کدام بخش است.
+- Ctrl+Z داخل کادرهای متن محتوا هم همین برگشت را انجام می‌دهد؛ با کیبورد فارسی هم کار می‌کند.
+- برگشت مثل هر ویرایش دیگری خودکار ذخیره می‌شود. اگر سطری را پاک کنید و برگردانید، **زمان سینک آن سطر هم برمی‌گردد**.
+- **تایم‌لاین** مثل قبل برگشت/جلوی خودش را برای زمان‌ها دارد (دکمه‌های داخل تایم‌لاین و Ctrl+Z وقتی تایم‌لاین روی صفحه است).
+- **محدودیت:** تاریخچه تا ۱۵۰ قدم است و با بستن پروژه یا «جایگزینی JSON» پاک می‌شود. انتخاب صوت و کاور (فایل‌ها) جزو این تاریخچه نیستند.
+
+### دکمهٔ «پوشه» روی کارت‌ها
+
+کنار **«خروجی سریع»** روی هر کارت آهنگ و ری‌تاک، دکمهٔ **«پوشه»** هست که پوشهٔ همان محتوا را در ویندوز باز می‌کند: `<پوشهٔ خروجی>\<زبان>\<شناسه>\` — همان پوشه‌ای که فایل‌های `.rdpack`، کاور و (در ری‌تاک) `generated-covers` در آن هستند. اگر هنوز خروجی نگرفته باشید، پوشه ساخته و باز می‌شود.
+
 
 جداسازی سادهٔ نسخهٔ 1.0.36 روی آهنگ‌های واقعی موزیک زیادی باقی می‌گذاشت. حالا در پنجرهٔ **سینک خودکار لیریک** یک **شبکهٔ عصبی جداساز** هست که فقط برای جدا کردن صدای خواننده از ساز آموزش دیده است:
 
@@ -423,6 +441,8 @@ Install `Reedance-Studio-Setup-1.0.37-x64.exe`, accept the SmartScreen warning (
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
+
+**Undo / redo everywhere, folder button on cards (1.0.38).** Every content edit in every tab (overview, lyrics, story, learning, quiz; ReeTalk dialogue and learning) can be undone with **Undo** in the project header or **Ctrl+Z**, and redone with **Redo**, **Ctrl+Y** or **Ctrl+Shift+Z** — also inside text fields and with a Persian keyboard layout. Continuous typing in one field is one step; undo jumps to the tab where the change was made. Undone edits are saved like any other, and a deleted line that comes back gets its timing back. The timeline keeps its own undo for timings. The history (150 steps) is cleared when the project is closed or its JSON replaced; audio and cover file changes are not part of it. Every library card also has a **Folder** button next to *Quick export* that opens the package folder (`<archive>\<language>\<id>\`, created if missing).
 
 **AI vocal separation (1.0.37).** The lyric auto-sync dialog now offers a real separation network before Whisper: Mel-Band RoFormer (Kimberley Jensen, MIT) run by stems.cpp on the CPU, shipped with the installer; only its 457 MB model is downloaded once from the dialog (resumable, SHA-256 checked). Choose *fast* (recommended on a CPU) or *full*; the separated vocal is cached per song and can be played before Whisper starts. On a CPU it is slow — about 10–25 minutes for a 4-minute song on a 4–8-core i7 (measured 11× real time on a 2-core CI machine) — but only once per song. In the CI test, Whisper on the AI vocal placed all 40 lines within 100 ms (median 13 ms), against 18/40 with the simple isolation and 13/40 on the raw mix. The simple 1.0.36 isolation and *no separation* remain available.
 

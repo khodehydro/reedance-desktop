@@ -19,6 +19,7 @@ import {
   saveContent,
   saveMarks,
   saveMedia,
+  projectPackageDir,
 } from "../src/main/projects";
 import {
   REETALK_MIN_TURNS,
@@ -368,6 +369,7 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
 
   const outcome = runQuickExport(projectId, {}, { archiveRoot });
   assert.equal(outcome.versionCode, 2, "v1 was the cover-less pack");
+  assert.equal(path.resolve(projectPackageDir(projectId, archiveRoot)), path.resolve(path.dirname(outcome.packPath)), "the card's folder button opens the dialogue's package folder");
   const check = verifyExport(outcome.exportId);
   assert.ok(check.verified, check.detail.join(" | "));
 

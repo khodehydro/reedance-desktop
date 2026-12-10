@@ -38,6 +38,7 @@ import {
   readProjectContent,
   readMarks,
   readMedia,
+  projectPackageDir,
   removeProject,
   revokeApproval,
   saveContent,
@@ -338,6 +339,15 @@ export function registerIpc(): void {
     setHostFileName(getProjectDetail(project).summary.songId, value);
     notifyChanged();
     return getProjectDetail(project);
+  });
+
+  // Library card "folder" button: the package folder, created when nothing was exported yet.
+  ipcMain.handle(CH.projectOpenFolder, async (_event, projectId: unknown) => {
+    const dir = projectPackageDir(id(projectId, "projectId"), getSettings().archiveDir);
+    fs.mkdirSync(dir, { recursive: true });
+    const failure = await shell.openPath(dir);
+    if (failure) throw new Error(failure);
+    return dir;
   });
 
   ipcMain.handle(CH.projectRemove, (_event, projectId: unknown) => {

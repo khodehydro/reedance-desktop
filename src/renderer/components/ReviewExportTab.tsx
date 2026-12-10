@@ -92,7 +92,7 @@ export function ReviewExportTab({
   const exports: ExportSummary[] = detail.exports;
 
   return (
-    <div className="tab-body">
+    <div className="tab-body" data-native-undo="">
       <Section
         title={t("ساخت فایل خروجی", "Build the output file")}
         description={

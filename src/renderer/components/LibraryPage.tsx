@@ -9,29 +9,7 @@ import {
   type ProjectSummary,
   type TargetLanguage,
 } from "@shared/types";
-import {
-  Archive,
-  BarChart3,
-  CircleAlert,
-  Clock3,
-  Disc3,
-  FileUp,
-  FolderOpen,
-  History,
-  Layers,
-  type LucideIcon,
-  MessagesSquare,
-  Music,
-  PackageCheck,
-  Plus,
-  RefreshCw,
-  ScanSearch,
-  Search,
-  Send,
-  ShieldCheck,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { Archive, BarChart3, CircleAlert, Clock3, Disc3, FileUp, FolderOpen, FolderSearch, History, Layers, MessagesSquare, Music, PackageCheck, Plus, RefreshCw, ScanSearch, Search, Send, ShieldCheck, Sparkles, Zap, type LucideIcon } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate, formatSeconds, shortHash, versionLabel } from "../format";
@@ -192,6 +170,16 @@ export function LibraryPage({
     }
   };
 
+  /** Card button: the package folder (.rdpack versions, cover) in the file manager. */
+  const openFolder = async (project: ProjectSummary): Promise<void> => {
+    try {
+      await api.projects.openFolder(project.projectId);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      toast.push(`${t("پوشه باز نشد", "Could not open the folder")}: ${message.replace(/^Error invoking remote method '[^']+': (Error: )?/, "")}`, "bad");
+    }
+  };
+
   const card = (project: ProjectSummary, showKind: boolean): React.ReactElement => (
     <ProjectCard
       key={project.projectId}
@@ -201,6 +189,7 @@ export function LibraryPage({
       exporting={exporting === project.projectId}
       exportLocked={exporting !== null && exporting !== project.projectId}
       onQuickExport={(item) => void quickExport(item)}
+      onOpenFolder={(item) => void openFolder(item)}
     />
   );
 
@@ -621,6 +610,7 @@ function ProjectCard({
   showKind,
   onOpen,
   onQuickExport,
+  onOpenFolder,
   exporting = false,
   exportLocked = false,
 }: {
@@ -628,6 +618,7 @@ function ProjectCard({
   showKind: boolean;
   onOpen: (projectId: string) => void;
   onQuickExport?: (project: ProjectSummary) => void;
+  onOpenFolder?: (project: ProjectSummary) => void;
   /** This card's export is running. */
   exporting?: boolean;
   /** Another card's export is running. */
@@ -713,6 +704,20 @@ function ProjectCard({
               }
             >
               {exporting ? t("در حال ساخت…", "Exporting…") : t("خروجی سریع", "Quick export")}
+            </Button>
+          ) : null}
+          {onOpenFolder ? (
+            <Button
+              size="sm"
+              variant="ghost"
+              icon={FolderSearch}
+              onClick={() => onOpenFolder(project)}
+              title={t(
+                `پوشهٔ این ${talk ? "مکالمه" : "آهنگ"} را در ویندوز باز می‌کند: ${project.targetLanguage}\\${project.songId} داخل پوشهٔ خروجی (فایل‌های .rdpack و کاور).`,
+                `Opens this ${talk ? "dialogue" : "song"}'s folder in Explorer: ${project.targetLanguage}\\${project.songId} inside the archive folder (.rdpack files and cover).`,
+              )}
+            >
+              {t("پوشه", "Folder")}
             </Button>
           ) : null}
         </div>

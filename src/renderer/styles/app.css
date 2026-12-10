@@ -112,6 +112,15 @@
   flex-wrap: wrap;
 }
 
+/* Undo / redo of the content (1.0.38): one joined pair. */
+.history-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-inline-end: 6px;
+  border-inline-end: 1px solid var(--line);
+}
+
 .save-pill {
   font-size: 10.5px;
   color: var(--muted);

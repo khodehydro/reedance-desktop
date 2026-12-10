@@ -29,7 +29,7 @@ import {
 } from "../shared/types";
 import { checkStorySync, storyTimingLines } from "../shared/storyTiming";
 import { all, audit, flushNow, get, run, scalar, transaction } from "./db";
-import { projectDir, rawDraftPath, revisionsDir, writeFileAtomic } from "./paths";
+import { packageDirFor, projectDir, rawDraftPath, revisionsDir, writeFileAtomic } from "./paths";
 import { hashJson, nowIso, sha256Hex } from "./util";
 import { assembleLesson } from "./lesson";
 import { getHostFileName, hostCopyInfo } from "./hostCopy";
@@ -168,6 +168,17 @@ export function loadProject(projectId: string): ProjectRow {
   const row = get<ProjectRow>("SELECT * FROM projects WHERE project_id = ?", [projectId]);
   if (!row) throw new Error("project not found");
   return row;
+}
+
+/**
+ * The package folder of a project: `<archive>/<language>/<songId|dialogueId>/`
+ * (the .rdpack versions, cover.*, ReeTalk's generated-covers/), the same
+ * folder the export writes into.
+ */
+export function projectPackageDir(projectId: string, archiveRoot: string): string {
+  const content = readProjectContent(loadProject(projectId));
+  const contentId = isReeTalkContent(content) ? content.dialogueId : content.songId;
+  return packageDirFor(archiveRoot, content.targetLanguage, contentId);
 }
 
 export function readContent(row: ProjectRow): DraftContent {
