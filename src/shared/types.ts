@@ -7,6 +7,7 @@
  */
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
 import type { SeparatorQuality } from "./vocalSeparator";
+import type { LyricSyncPlan, LyricSyncSkipReason } from "./lyricsync";
 import type { CoverCandidate, CoverPlan, CoverSceneResult, ImageModelId, ImageProgressEvent, ImageSize, ImageStatus } from "./image";
 import type {
   ApiKeyKind,
@@ -713,6 +714,45 @@ export interface LyricMark {
   reviewed: boolean;
   reviewedAudioSha: string | null;
   reviewedLineSha?: string | null;
+  /** Where the timing came from (1.0.40); absent / null = made by hand (or before 1.0.40). */
+  source?: MarkSource | null;
+  /** 0..1 for imported / Whisper timings; null otherwise. */
+  confidence?: number | null;
+}
+
+/** Origin of a lyric timing: the operator, an imported `.lyricsync.json`, or the automatic Whisper sync. */
+export type MarkSource = "manual" | "imported" | "whisper";
+
+/** One row sent by the timeline when it saves (source/confidence optional: absent = manual). */
+export interface MarkPatch {
+  lineId: string;
+  startMs: number | null;
+  endMs: number | null;
+  source?: MarkSource;
+  confidence?: number | null;
+}
+
+/** What happened to a `<stem>.lyricsync.json` found next to a draft (1.0.40). */
+export interface LyricSyncReport {
+  fileName: string;
+  /** Lines that got an imported timing. */
+  applied: number;
+  /** …of which under the low-confidence threshold (yellow on the timeline). */
+  lowConfidence: number;
+  skipped: number;
+  skippedReasons: Partial<Record<LyricSyncSkipReason, number>>;
+  /** Lines the file lists as not found in its sources. */
+  unmatched: number;
+  lineCount: number;
+  /** Set when the whole file was refused (the draft itself is imported anyway). */
+  rejected: string | null;
+  warnings: string[];
+}
+
+/** A sync file read for the timeline: checked, not applied yet (the timeline applies it as one undo step). */
+export interface LyricSyncLoad {
+  fileName: string;
+  plan: LyricSyncPlan;
 }
 
 /**
@@ -871,6 +911,8 @@ export interface ImportOutcome {
   title: string;
   issues: Issue[];
   warnings: Issue[];
+  /** Present when a `<stem>.lyricsync.json` lay next to the draft. */
+  lyricSync?: LyricSyncReport;
 }
 
 /** Result of replacing a project's JSON with a new draft file. */
@@ -893,6 +935,8 @@ export interface ReplaceDraftOutcome {
   story: { total: number; kept: number; moved: number; restored: number; parked: number; needTiming: number };
   nextVersionCode: number;
   warnings: number;
+  /** Present when a `<stem>.lyricsync.json` lay next to the new draft. */
+  lyricSync?: LyricSyncReport;
 }
 
 /** One media file of a project, by content (undo / redo of media, 1.0.39). */
@@ -1223,9 +1267,11 @@ export interface StudioApi {
     speak(input: { text: string; lang: string }): Promise<boolean>;
   };
   marks: {
-    save(projectId: string, marks: { lineId: string; startMs: number | null; endMs: number | null }[]): Promise<ProjectDetail>;
+    save(projectId: string, marks: MarkPatch[]): Promise<ProjectDetail>;
     distribute(projectId: string): Promise<ProjectDetail>;
     setReviewed(projectId: string, lineIds: string[], reviewed: boolean): Promise<ProjectDetail>;
+    /** Pick a `.lyricsync.json` and check it against the song (null = cancelled). Nothing is written. */
+    loadLyricSync(projectId: string): Promise<LyricSyncLoad | null>;
   };
   /** Story narration sync: same shape as `marks`, timed against `media.storyAudio`. */
   storyMarks: {

@@ -1,3 +1,4 @@
+import { parseLyricSync, planLyricSync } from "@shared/lyricsync";
 import type {
   DraftContent,
   ExportOutcome,
@@ -1223,8 +1224,30 @@ export function createMockBridge(): StudioApi {
             existing.reviewedAudioSha = null;
             existing.reviewedLineSha = null;
           }
+          const source = item.startMs === null ? "manual" : item.source ?? "manual";
+          existing.source = source;
+          existing.confidence = source === "manual" ? null : item.confidence ?? null;
         }
         return detail();
+      },
+      // A demo .lyricsync.json: every line but the second, one of them unsure.
+      loadLyricSync: async () => {
+        const step = Math.max(1000, Math.floor(media.durationMs / Math.max(1, content.lyrics.length)));
+        const sync = parseLyricSync(
+          JSON.stringify({
+            syncSchemaVersion: 1,
+            songId: content.songId,
+            targetLanguage: content.targetLanguage,
+            lines: content.lyrics
+              .map((line, index) => ({ lineId: line.id, text: line.text, startMs: 400 + index * step, endMs: 400 + index * step + step - 300, confidence: index === 2 ? 0.42 : 0.93, source: "provider-a" }))
+              .filter((_, index) => index !== 1),
+            unmatched: content.lyrics[1] ? [{ lineId: content.lyrics[1].id, reason: "not-in-source" }] : [],
+          }),
+        );
+        return {
+          fileName: `${content.songId}.lyricsync.json`,
+          plan: planLyricSync(sync, { songId: content.songId, targetLanguage: content.targetLanguage, lines: content.lyrics }, { hashMatches: false, durationMs: media.durationMs }),
+        };
       },
       setReviewed: async (_projectId, lineIds, reviewed) => {
         for (const lineId of lineIds) {

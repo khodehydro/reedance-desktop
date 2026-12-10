@@ -1,6 +1,7 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDownToLine, ArrowRightFromLine, ArrowRightToLine, ArrowUpFromLine, Check, ChevronDown, ChevronUp, GripVertical, Play, Redo2, Timer, Undo2 } from "lucide-react";
-import { alternateLineLanguage, type DraftContent, type ProjectDetail } from "@shared/types";
+import { ArrowDownToLine, ArrowLeftRight, ArrowRightFromLine, ArrowRightToLine, ArrowUpFromLine, Check, CheckCheck, ChevronDown, ChevronUp, Eraser, FileInput, GripVertical, Play, Redo2, Timer, Undo2 } from "lucide-react";
+import { alternateLineLanguage, type DraftContent, type MarkSource, type ProjectDetail } from "@shared/types";
+import { countReasons, LOW_SYNC_CONFIDENCE, mergeTimings, skipReasonLabel, type LyricSyncSkip, type TimelineSlot } from "@shared/lyricsync";
 import { languageName } from "../lineLanguage";
 import { isBlockingProblem, problemLabel, resolveTimings, type ResolvedTiming } from "@shared/timing";
 import { api } from "../api";
@@ -17,6 +18,20 @@ import { claimTimelineUndo } from "../undoHistory";
 interface MarkDraft {
   startMs: number | null;
   endMs: number | null;
+  /** 1.0.40: absent = made by hand; imported (.lyricsync.json) and Whisper timings keep their label until edited. */
+  source?: MarkSource;
+  confidence?: number | null;
+}
+
+/** Same timing and the same label (what the debounced save compares). */
+function sameMark(a: MarkDraft | undefined, b: MarkDraft): boolean {
+  return (
+    !!a &&
+    a.startMs === b.startMs &&
+    a.endMs === b.endMs &&
+    (a.source ?? "manual") === (b.source ?? "manual") &&
+    ((a.source ?? "manual") === "manual" || (a.confidence ?? null) === (b.confidence ?? null))
+  );
 }
 
 /**
@@ -72,7 +87,14 @@ export type TimelineTrack = "lyrics" | "story";
 function marksFrom(lines: TimelineLine[], detail: ProjectDetail, track: TimelineTrack): MarkMap {
   const map: MarkMap = {};
   for (const line of lines) map[line.id] = { startMs: null, endMs: null };
-  for (const mark of track === "story" ? detail.storyMarks ?? [] : detail.marks) map[mark.lineId] = { startMs: mark.startMs, endMs: mark.endMs };
+  if (track === "story") {
+    for (const mark of detail.storyMarks ?? []) map[mark.lineId] = { startMs: mark.startMs, endMs: mark.endMs };
+    return map;
+  }
+  for (const mark of detail.marks) {
+    const source = mark.startMs !== null && (mark.source === "imported" || mark.source === "whisper") ? mark.source : undefined;
+    map[mark.lineId] = source ? { startMs: mark.startMs, endMs: mark.endMs, source, confidence: mark.confidence ?? null } : { startMs: mark.startMs, endMs: mark.endMs };
+  }
   return map;
 }
 
@@ -191,6 +213,15 @@ export function TimelineTab({
 
   const timings = useMemo(() => resolveTimings(lineIds, marks, durationMs), [lineIds, marks, durationMs]);
   const timingById = useMemo(() => new Map(timings.map((timing) => [timing.id, timing])), [timings]);
+  /** Song lyrics only: dialogue turns and the story have no sync files. */
+  const lyricSyncMode = lyricsMode;
+  const reviewedIds = useMemo(() => new Set(story ? [] : detail.marks.filter((mark) => mark.reviewed).map((mark) => mark.lineId)), [detail.marks, story]);
+  /** Imported timings nobody confirmed yet (moving a line by hand makes it the operator's own). */
+  const importedPending = useMemo(
+    () => (lyricSyncMode ? lineIds.filter((id) => marks[id]?.source === "imported" && marks[id]?.startMs !== null && !reviewedIds.has(id)) : []),
+    [lineIds, lyricSyncMode, marks, reviewedIds],
+  );
+  const importedLow = useMemo(() => new Set(importedPending.filter((id) => (marks[id]?.confidence ?? 0) < LOW_SYNC_CONFIDENCE)), [importedPending, marks]);
   const selectedIndex = lyricLines.findIndex((line) => line.id === selectedId);
   const selectedLine = selectedIndex >= 0 ? lyricLines[selectedIndex] : null;
   const selectedTiming = selectedLine ? timingById.get(selectedLine.id) ?? null : null;
@@ -234,7 +265,8 @@ export function TimelineTab({
     setHistoryTick((value) => value + 1);
   }, [setMarks]);
 
-  const update = useCallback((lineId: string, next: MarkDraft) => commit({ ...marksRef.current, [lineId]: next }), [commit]);
+  /** A hand edit: the line loses its imported / Whisper label. */
+  const update = useCallback((lineId: string, next: MarkDraft) => commit({ ...marksRef.current, [lineId]: { startMs: next.startMs, endMs: next.endMs } }), [commit]);
 
   const boundsFor = useCallback(
     (id: string): ClipBounds => clipBounds(lineIds, marksRef.current, id, effectiveDuration(), MIN_CLIP_MS),
@@ -493,11 +525,12 @@ export function TimelineTab({
     const timer = setTimeout(() => {
       const saved = savedRef.current;
       const payload = Object.entries(marks)
-        .filter(([lineId, mark]) => {
-          const before = saved[lineId];
-          return !before || before.startMs !== mark.startMs || before.endMs !== mark.endMs;
-        })
-        .map(([lineId, mark]) => ({ lineId, startMs: mark.startMs, endMs: mark.endMs }));
+        .filter(([lineId, mark]) => !sameMark(saved[lineId], mark))
+        .map(([lineId, mark]) =>
+          !story && mark.source && mark.startMs !== null
+            ? { lineId, startMs: mark.startMs, endMs: mark.endMs, source: mark.source, confidence: mark.confidence ?? null }
+            : { lineId, startMs: mark.startMs, endMs: mark.endMs },
+        );
       if (payload.length === 0) {
         setDirty(false);
         return;
@@ -506,7 +539,7 @@ export function TimelineTab({
         .save(projectId, payload)
         .then(() => {
           const next = { ...savedRef.current };
-          for (const entry of payload) next[entry.lineId] = { startMs: entry.startMs, endMs: entry.endMs };
+          for (const entry of payload) next[entry.lineId] = marks[entry.lineId] ?? { startMs: entry.startMs, endMs: entry.endMs };
           savedRef.current = next;
           setDirty(false);
           setSaveError(null);
@@ -526,7 +559,7 @@ export function TimelineTab({
         });
     }, 600);
     return () => clearTimeout(timer);
-  }, [dirty, marks, onChanged, projectId, toast, t, lineNumber, marksApi]);
+  }, [dirty, marks, onChanged, projectId, toast, t, lineNumber, marksApi, story]);
 
   const distribute = async (): Promise<void> => {
     const timed = timings.filter((timing) => timing.startMs !== null).length;
@@ -575,10 +608,10 @@ export function TimelineTab({
             selected: timing.id === selectedId,
             problem: timing.problems.some((problem) => problem !== "no-start" && isBlockingProblem(problem, projectKind)),
             tone: line?.tone ?? ((timing.index % 2) as 0 | 1),
-            review: !!review[timing.id],
+            review: !!review[timing.id] || importedLow.has(timing.id),
           };
         }),
-    [timings, selectedId, lyricLines, projectKind, review],
+    [timings, selectedId, lyricLines, projectKind, review, importedLow],
   );
 
   const onClipCommit = useCallback(
@@ -606,24 +639,52 @@ export function TimelineTab({
   }, [marks, review, setReview]);
 
   const applyAutoSync = useCallback(
-    (result: AutoSyncRunResult) => {
-      const next: MarkMap = { ...marksRef.current };
-      const flags: ReviewMap = {};
-      for (const line of result.lines) {
-        if (!(line.lineId in next)) continue;
-        next[line.lineId] = { startMs: line.startMs, endMs: line.endMs };
-        if (line.flagged) flags[line.lineId] = { confidence: line.confidence, reasons: line.reasons, startMs: line.startMs, endMs: line.endMs };
+    (result: AutoSyncRunResult, options?: { onlyUntimed?: boolean }) => {
+      const current = marksRef.current;
+      const next: MarkMap = { ...current };
+      const flags: ReviewMap = options?.onlyUntimed ? { ...review } : {};
+      let lines: { lineId: string; startMs: number; endMs: number | null; confidence: number; flagged: boolean; reasons: AutoSyncReason[] }[] = result.lines.filter(
+        (line) => line.lineId in next,
+      );
+      let notFitting = 0;
+      if (options?.onlyUntimed) {
+        // 1.0.40: keep every timing already there (imported, by hand…) and fill only the gaps, in order.
+        const slots: Record<string, TimelineSlot> = {};
+        for (const id of lineIds) slots[id] = { startMs: current[id]?.startMs ?? null, endMs: current[id]?.endMs ?? null, locked: true };
+        const merged = mergeTimings(lineIds, slots, lines);
+        const applied = new Map(merged.applied.map((entry) => [entry.lineId, entry]));
+        notFitting = merged.skipped.filter((entry) => entry.reason === "conflicts-existing").length;
+        lines = lines.filter((line) => applied.has(line.lineId)).map((line) => ({ ...line, endMs: applied.get(line.lineId)!.endMs }));
+      }
+      for (const line of lines) {
+        next[line.lineId] = story ? { startMs: line.startMs, endMs: line.endMs } : { startMs: line.startMs, endMs: line.endMs, source: "whisper", confidence: line.confidence };
+        if (line.flagged) flags[line.lineId] = { confidence: line.confidence, reasons: line.reasons, startMs: line.startMs, endMs: line.endMs ?? line.startMs };
+      }
+      if (options?.onlyUntimed && lines.length === 0) {
+        toast.push(t("هیچ سطر بی‌زمانی بین زمان‌های موجود جا نشد؛ چیزی تغییر نکرد.", "No untimed line fitted between the existing timings; nothing changed."), "warn");
+        setAutoSyncOpen(false);
+        return;
       }
       commit(next);
       setReview(flags);
       setAutoSyncOpen(false);
-      const firstFlag = result.lines.find((line) => line.flagged);
-      const first = firstFlag ?? result.lines[0];
+      if (options?.onlyUntimed) {
+        toast.push(
+          t(
+            `Whisper فقط ${lines.length} سطر بی‌زمان را پر کرد؛ زمان‌های موجود دست نخورد.${notFitting ? ` ${notFitting} سطر بین زمان‌های موجود جا نشد و بیرون ماند.` : ""}`,
+            `Whisper filled only ${lines.length} untimed line(s); existing timings were kept.${notFitting ? ` ${notFitting} line(s) did not fit between them and stay off.` : ""}`,
+          ),
+          "ok",
+        );
+      }
+      const firstFlag = lines.find((line) => line.flagged);
+      const first = firstFlag ?? lines[0];
       if (first) {
         setSelectedId(first.lineId);
-        timelineRef.current?.reveal(first.startMs, first.endMs);
+        timelineRef.current?.reveal(first.startMs, first.endMs ?? undefined);
       }
       if (firstFlag) setFilter("review");
+      if (options?.onlyUntimed) return;
       const dialogueResult = result.mode === "dialogue";
       const lyricsResult = result.mode === "lyrics";
       toast.push(
@@ -645,7 +706,7 @@ export function TimelineTab({
         "ok",
       );
     },
-    [commit, setReview, toast, t],
+    [commit, lineIds, review, setReview, story, toast, t],
   );
 
   const confirmReview = useCallback(
@@ -658,7 +719,170 @@ export function TimelineTab({
     [review, setReview],
   );
 
-  const reviewIds = lyricLines.map((line) => line.id).filter((id) => review[id]);
+  /* ---------------- imported lyric timings (.lyricsync.json, 1.0.40) ---------------- */
+
+  const [syncBusy, setSyncBusy] = useState(false);
+  const [shiftOpen, setShiftOpen] = useState(false);
+  const [shiftText, setShiftText] = useState("");
+
+  const skipSummary = useCallback(
+    (skipped: readonly LyricSyncSkip[]): string =>
+      Object.entries(countReasons(skipped))
+        .map(([reason, count]) => {
+          const label = skipReasonLabel(reason as LyricSyncSkip["reason"]);
+          return `${t(label.fa, label.en)}: ${count}`;
+        })
+        .join(t("، ", ", ")),
+    [t],
+  );
+
+  const importLyricSync = useCallback(async () => {
+    setSyncBusy(true);
+    try {
+      const loaded = await api.marks.loadLyricSync(projectId);
+      if (!loaded) return;
+      const { plan } = loaded;
+      if (plan.rejected) {
+        toast.push(`${t("فایل سینک استفاده نشد", "Sync file not used")} (${loaded.fileName}): ${plan.rejected}`, "bad");
+        return;
+      }
+      if (plan.candidates.length === 0) {
+        toast.push(
+          `${t("فایل سینک هیچ زمان قابل‌استفاده‌ای نداشت", "The sync file had no usable timing")} (${loaded.fileName})${plan.skipped.length ? ` — ${skipSummary(plan.skipped)}` : ""}`,
+          "warn",
+        );
+        return;
+      }
+      const current = marksRef.current;
+      const slots = (lockMode: "fill" | "replace"): Record<string, TimelineSlot> => {
+        const out: Record<string, TimelineSlot> = {};
+        for (const id of lineIds) {
+          const mark = current[id];
+          const timed = !!mark && mark.startMs !== null;
+          out[id] = {
+            startMs: mark?.startMs ?? null,
+            endMs: mark?.endMs ?? null,
+            locked: lockMode === "fill" && timed && (mark?.source !== "imported" || reviewedIds.has(id)),
+          };
+        }
+        return out;
+      };
+      let merged = mergeTimings(lineIds, slots("fill"), plan.candidates);
+      const kept = merged.skipped.filter((entry) => entry.reason === "kept-existing").length;
+      if (
+        kept > 0 &&
+        window.confirm(
+          t(
+            `${kept} سطر از قبل زمان دارد (دستی، Whisper یا تأییدشده). زمان‌های فایل سینک جای آن‌ها را هم بگیرند؟\n«تأیید» = جایگزینی همه · «لغو» = آن‌ها حفظ شوند و فقط بقیه پر شوند.\n(در هر دو حالت با Ctrl+Z برمی‌گردد.)`,
+            `${kept} line(s) already have a timing (by hand, Whisper or confirmed). Replace them with the sync file too?\nOK = replace all · Cancel = keep them and fill only the rest.\n(Either way Ctrl+Z undoes it.)`,
+          ),
+        )
+      ) {
+        merged = mergeTimings(lineIds, slots("replace"), plan.candidates);
+      }
+      if (merged.applied.length === 0) {
+        toast.push(`${t("هیچ زمانی از فایل سینک جا نشد", "No timing of the sync file fitted")} — ${skipSummary([...plan.skipped, ...merged.skipped])}`, "warn");
+        return;
+      }
+      const confidence = new Map(plan.candidates.map((candidate) => [candidate.lineId, candidate.confidence]));
+      const next: MarkMap = { ...current };
+      for (const lineId of merged.cleared) next[lineId] = { startMs: null, endMs: null };
+      for (const entry of merged.applied) next[entry.lineId] = { startMs: entry.startMs, endMs: entry.endMs, source: "imported", confidence: confidence.get(entry.lineId) ?? null };
+      commit(next);
+      const low = merged.applied.filter((entry) => (confidence.get(entry.lineId) ?? 0) < LOW_SYNC_CONFIDENCE);
+      const skipped = [...plan.skipped, ...merged.skipped];
+      toast.push(
+        t(
+          `${merged.applied.length} سطر از «${loaded.fileName}» زمان گرفت (برچسب «وارداتی»، هنوز تأیید نشده). یک بار گوش کنید؛ اگر همه با هم جلو/عقب‌اند «جابه‌جایی همه» را بزنید. Ctrl+Z = برگشت.` +
+            (low.length ? ` ${low.length} سطر کم‌اطمینان زرد شد.` : "") +
+            (skipped.length ? ` بیرون ماند: ${skipSummary(skipped)}.` : ""),
+          `${merged.applied.length} line(s) got a timing from "${loaded.fileName}" (labelled "imported", not confirmed yet). Listen once; if all are early/late together use "Shift all". Ctrl+Z undoes.` +
+            (low.length ? ` ${low.length} low-confidence line(s) are yellow.` : "") +
+            (skipped.length ? ` Left out: ${skipSummary(skipped)}.` : ""),
+        ),
+        "ok",
+      );
+      const first = low[0] ?? merged.applied[0];
+      setSelectedId(first.lineId);
+      timelineRef.current?.reveal(first.startMs, first.endMs ?? undefined);
+      if (low.length) setFilter("review");
+    } catch (error) {
+      const raw = error instanceof Error ? error.message : String(error);
+      toast.push(raw.replace(/^Error invoking remote method '[^']+': (Error: )?/, ""), "bad");
+    } finally {
+      setSyncBusy(false);
+    }
+  }, [commit, lineIds, projectId, reviewedIds, skipSummary, t, toast]);
+
+  /** "Listened — it is right": the imported timing is reviewed against this audio (needs the saved mark). */
+  const confirmImported = useCallback(
+    async (lineIds: string[]) => {
+      if (lineIds.length === 0) return;
+      try {
+        await api.marks.setReviewed(projectId, lineIds, true);
+        await onChanged();
+      } catch (error) {
+        const raw = error instanceof Error ? error.message : String(error);
+        toast.push(raw.replace(/^Error invoking remote method '[^']+': (Error: )?/, ""), "bad");
+      }
+    },
+    [onChanged, projectId, toast],
+  );
+
+  const clearImported = useCallback(() => {
+    if (importedPending.length === 0) return;
+    const next: MarkMap = { ...marksRef.current };
+    for (const id of importedPending) next[id] = { startMs: null, endMs: null };
+    commit(next);
+    toast.push(
+      t(`${importedPending.length} زمان وارداتیِ تأییدنشده برداشته شد (Ctrl+Z = برگشت).`, `${importedPending.length} unconfirmed imported timing(s) removed (Ctrl+Z undoes).`),
+      "ok",
+    );
+  }, [commit, importedPending, t, toast]);
+
+  /** Move every timing by the same amount (the sync was made on a version with more / less lead-in). */
+  const shiftAll = useCallback(() => {
+    const text = shiftText.trim().replace(",", ".");
+    const seconds = Number(text);
+    if (!text || !Number.isFinite(seconds) || seconds === 0) {
+      toast.push(t("مقدار جابه‌جایی را به ثانیه بنویسید، مثلاً 0.35 یا ‎-1.2‎.", "Type the shift in seconds, e.g. 0.35 or -1.2."), "bad");
+      return;
+    }
+    const delta = Math.round(seconds * 1000);
+    const current = marksRef.current;
+    const timed = lineIds.filter((id) => current[id]?.startMs !== null && current[id]?.startMs !== undefined);
+    if (timed.length === 0) {
+      toast.push(t("هیچ سطری زمان ندارد.", "No line has a timing."), "warn");
+      return;
+    }
+    const earliest = Math.min(...timed.map((id) => current[id]!.startMs!));
+    if (earliest + delta < 0) {
+      toast.push(t(`حداکثر ${(earliest / 1000).toFixed(3)} ثانیه می‌شود به عقب برد.`, `At most ${(earliest / 1000).toFixed(3)} s earlier is possible.`), "bad");
+      return;
+    }
+    const total = effectiveDuration();
+    const latest = Math.max(...timed.map((id) => current[id]!.startMs!));
+    if (total > 0 && latest + delta >= total) {
+      toast.push(t(`حداکثر ${((total - 1 - latest) / 1000).toFixed(3)} ثانیه می‌شود جلو برد.`, `At most ${((total - 1 - latest) / 1000).toFixed(3)} s later is possible.`), "bad");
+      return;
+    }
+    const next: MarkMap = { ...current };
+    for (const id of timed) {
+      const mark = current[id]!;
+      const endMs = mark.endMs === null ? null : total > 0 && mark.endMs + delta > total ? null : mark.endMs + delta;
+      // The label stays: a shifted imported timing still needs a listen.
+      next[id] = { ...mark, startMs: mark.startMs! + delta, endMs };
+    }
+    commit(next);
+    setShiftOpen(false);
+    setShiftText("");
+    toast.push(
+      t(`${timed.length} سطر ${Math.abs(seconds)} ثانیه ${delta > 0 ? "دیرتر" : "زودتر"} شد (Ctrl+Z = برگشت).`, `${timed.length} line(s) moved ${Math.abs(seconds)} s ${delta > 0 ? "later" : "earlier"} (Ctrl+Z undoes).`),
+      "ok",
+    );
+  }, [commit, effectiveDuration, lineIds, shiftText, t, toast]);
+
+  const reviewIds = lyricLines.map((line) => line.id).filter((id) => review[id] || importedLow.has(id));
   const goToNextReview = (): void => {
     if (reviewIds.length === 0) return;
     const currentIndex = reviewIds.indexOf(selectedId);
@@ -811,7 +1035,7 @@ export function TimelineTab({
 
   const visibleLines = lyricLines.filter((line) => {
     if (filter === "all") return true;
-    if (filter === "review") return !!review[line.id];
+    if (filter === "review") return !!review[line.id] || importedLow.has(line.id);
     const placed = timingById.get(line.id)?.startMs !== null;
     return filter === "placed" ? placed : !placed;
   });
@@ -884,6 +1108,78 @@ export function TimelineTab({
               }
             />
           </span>
+        )}
+        {lyricSyncMode && (
+          <span className="row gap-sm wrap lyric-sync-controls">
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={FileInput}
+              onClick={() => void importLyricSync()}
+              disabled={syncBusy}
+              title={t(
+                "زمان‌های آماده از فایل ‎.lyricsync.json‎ (کنار جیسون آهنگ) — فقط سطرهای بدون زمان پر می‌شوند و همه با برچسب «وارداتی» می‌آیند.",
+                "Ready-made timings from a .lyricsync.json (next to the song JSON) — only lines without a timing are filled, all labelled \"imported\".",
+              )}
+            >
+              {t("ورود فایل سینک", "Import sync file")}
+            </Button>
+            {importedPending.length > 0 && (
+              <>
+                <Badge tone="warn">
+                  {t("وارداتیِ تأییدنشده", "imported, unconfirmed")}: {importedPending.length}
+                </Badge>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  icon={CheckCheck}
+                  onClick={() => void confirmImported(importedPending)}
+                  disabled={dirty}
+                  title={dirty ? t("چند لحظه صبر کنید تا ذخیره شود", "Wait a moment for the save") : t("کل آهنگ را گوش کردم؛ همهٔ زمان‌های وارداتی درست‌اند", "I listened to the whole song; every imported timing is right")}
+                >
+                  {t("تأیید همه", "Confirm all")}
+                </Button>
+                <Button variant="ghost" size="sm" icon={Eraser} onClick={clearImported} title={t("زمان‌های وارداتیِ تأییدنشده را برمی‌دارد (Ctrl+Z = برگشت)", "Removes the unconfirmed imported timings (Ctrl+Z undoes)")}>
+                  {t("پاک کردن وارداتی‌ها", "Clear imported")}
+                </Button>
+              </>
+            )}
+          </span>
+        )}
+        {shiftOpen ? (
+          <span className="row gap-sm shift-all" role="group" aria-label={t("جابه‌جایی همه", "Shift all")}>
+            <input
+              className="input shift-input"
+              dir="ltr"
+              inputMode="decimal"
+              value={shiftText}
+              placeholder={t("ثانیه، مثلاً 0.35", "seconds, e.g. 0.35")}
+              aria-label={t("جابه‌جایی به ثانیه (منفی = زودتر)", "Shift in seconds (negative = earlier)")}
+              onChange={(event) => setShiftText(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") shiftAll();
+                if (event.key === "Escape") setShiftOpen(false);
+              }}
+              autoFocus
+            />
+            <Button variant="subtle" size="sm" onClick={shiftAll}>
+              {t("اعمال", "Apply")}
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => setShiftOpen(false)}>
+              {t("بستن", "Close")}
+            </Button>
+          </span>
+        ) : (
+          <Button
+            variant="ghost"
+            size="sm"
+            icon={ArrowLeftRight}
+            onClick={() => setShiftOpen(true)}
+            disabled={timedCount === 0}
+            title={t("همهٔ زمان‌ها را با هم زودتر یا دیرتر می‌کند (مثبت = دیرتر، منفی = زودتر)", "Moves every timing earlier or later together (positive = later, negative = earlier)")}
+          >
+            {t("جابه‌جایی همه", "Shift all")}
+          </Button>
         )}
         <Button
           variant="ghost"
@@ -1034,6 +1330,12 @@ export function TimelineTab({
                   onPlay={playLine}
                   review={review[line.id]}
                   onConfirmReview={confirmReview}
+                  imported={
+                    lyricSyncMode && marks[line.id]?.source === "imported" && marks[line.id]?.startMs !== null
+                      ? { confidence: marks[line.id]?.confidence ?? null, reviewed: reviewedIds.has(line.id), canConfirm: !dirty }
+                      : undefined
+                  }
+                  onConfirmImported={(id) => void confirmImported([id])}
                   t={t}
                 />
               );
@@ -1096,6 +1398,8 @@ const BinRow = memo(function BinRow({
   onPlay,
   review,
   onConfirmReview,
+  imported,
+  onConfirmImported,
   t,
 }: {
   line: TimelineLine;
@@ -1111,8 +1415,12 @@ const BinRow = memo(function BinRow({
   onPlay: (lineId: string) => void;
   review?: ReviewFlag;
   onConfirmReview?: (lineId: string) => void;
+  /** 1.0.40: the timing came from a .lyricsync.json. */
+  imported?: { confidence: number | null; reviewed: boolean; canConfirm: boolean };
+  onConfirmImported?: (lineId: string) => void;
   t: (fa: string, en: string) => string;
 }): React.ReactElement {
+  const importedLow = !!imported && !imported.reviewed && (imported.confidence ?? 0) < LOW_SYNC_CONFIDENCE;
   const placed = timing?.startMs !== null && timing?.startMs !== undefined;
   const problems = (timing?.problems ?? []).filter((problem) => problem !== "no-start");
   const blocking = problems.some((problem) => isBlockingProblem(problem, projectKind));
@@ -1124,7 +1432,7 @@ const BinRow = memo(function BinRow({
     blocking ? "line-problem" : "",
     next && !placed ? "is-next" : "",
     dragging ? "is-dragging" : "",
-    review ? "needs-review" : "",
+    review || importedLow ? "needs-review" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -1141,6 +1449,27 @@ const BinRow = memo(function BinRow({
         </span>
         {problems.length > 0 && (
           <span className={`line-issues${blocking ? " is-blocking" : ""}`}>{problems.map((problem) => problemLabel(problem, lang)).join(" · ")}</span>
+        )}
+        {imported && (
+          <span className={`import-note${importedLow ? " is-low" : ""}${imported.reviewed ? " is-ok" : ""}`}>
+            <span className="import-chip" title={t("زمان از فایل ‎.lyricsync.json‎ آمده", "Timing came from a .lyricsync.json")}>
+              {t("وارداتی", "imported")}
+              {imported.confidence !== null ? ` · ${Math.round(imported.confidence * 100)}%` : ""}
+              {imported.reviewed ? " · ✓" : ""}
+            </span>
+            {!imported.reviewed && (
+              <button
+                type="button"
+                className="review-ok"
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={() => onConfirmImported?.(line.id)}
+                disabled={!imported.canConfirm}
+                title={imported.canConfirm ? t("گوش کردم، درست است", "Listened — it is right") : t("چند لحظه صبر کنید تا ذخیره شود", "Wait a moment for the save")}
+              >
+                <Check size={14} aria-hidden="true" /> {t("درست است", "OK")}
+              </button>
+            )}
+          </span>
         )}
         {review && (
           <span className="review-note">

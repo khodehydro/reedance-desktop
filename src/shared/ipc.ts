@@ -37,6 +37,7 @@ export const CH = {
 
   marksSave: "marks:save",
   marksSetReviewed: "marks:set-reviewed",
+  marksLoadLyricSync: "marks:load-lyric-sync",
   marksDistribute: "marks:distribute",
 
   storyMarksSave: "story-marks:save",

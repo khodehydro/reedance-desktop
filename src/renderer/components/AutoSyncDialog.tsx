@@ -128,7 +128,8 @@ export function AutoSyncDialog({
   lineNumber: (lineId: string) => number;
   lineText: (lineId: string) => string;
   onClose: () => void;
-  onApply: (result: AutoSyncRunResult) => void;
+  /** `onlyUntimed` (1.0.40): keep every existing timing and fill only the lines without one. */
+  onApply: (result: AutoSyncRunResult, options?: { onlyUntimed?: boolean }) => void;
 }): React.ReactElement | null {
   const { t, lang } = useLang();
   const dialogue = mode === "dialogue";
@@ -375,6 +376,20 @@ export function AutoSyncDialog({
               ? t(`اعمال روی تایم‌لاین (${result.lines.length} نوبت)`, `Apply to the timeline (${result.lines.length} turns)`)
               : t(`اعمال روی تایم‌لاین (${result.lines.length} سطر)`, `Apply to the timeline (${result.lines.length} lines)`)}
           </Button>
+          {timedCount > 0 && timedCount < lineCount ? (
+            <Button
+              variant="subtle"
+              onClick={() => onApply(result, { onlyUntimed: true })}
+              title={t(
+                "زمان‌های موجود (دستی یا وارداتی) دست نمی‌خورند؛ فقط سطرهایی که زمان ندارند و بین آن‌ها جا می‌شوند پر می‌شوند.",
+                "Existing timings (by hand or imported) stay; only lines without a timing that fit between them are filled.",
+              )}
+            >
+              {dialogue
+                ? t(`فقط ${lineCount - timedCount} نوبت بی‌زمان`, `Only the ${lineCount - timedCount} untimed turns`)
+                : t(`فقط ${lineCount - timedCount} سطر بی‌زمان`, `Only the ${lineCount - timedCount} untimed lines`)}
+            </Button>
+          ) : null}
           <Button variant="ghost" onClick={() => void run(true)} title={t("تشخیص گفتار را از اول اجرا می‌کند (بدون حافظهٔ قبلی).", "Runs the recognition again from scratch (ignores the cache).")}>
             {t("اجرای دوباره", "Run again")}
           </Button>
@@ -669,8 +684,8 @@ export function AutoSyncDialog({
             {timedCount > 0 && (
               <p className="tiny muted">
                 {t(
-                  `${timedCount} از ${lineCount} ${unitFa} الان زمان دارد؛ با اعمال، همهٔ زمان‌ها جایگزین می‌شوند (با Ctrl+Z برمی‌گردد).`,
-                  `${timedCount} of ${lineCount} ${dialogue ? "turns" : "lines"} already have times; applying replaces all of them (Ctrl+Z undoes it).`,
+                  `${timedCount} از ${lineCount} ${unitFa} الان زمان دارد؛ «اعمال روی تایم‌لاین» همهٔ زمان‌ها را جایگزین می‌کند و «فقط … بی‌زمان» آن‌ها را نگه می‌دارد (هر دو با Ctrl+Z برمی‌گردد).`,
+                  `${timedCount} of ${lineCount} ${dialogue ? "turns" : "lines"} already have times; "Apply to the timeline" replaces all of them, "Only the … untimed" keeps them (Ctrl+Z undoes either).`,
                 )}
               </p>
             )}

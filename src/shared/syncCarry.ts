@@ -129,6 +129,9 @@ export interface ParkedTiming {
   textKey: string;
   startMs: number | null;
   endMs: number | null;
+  /** Origin of the timing (lyric track, 1.0.40). */
+  source?: string | null;
+  confidence?: number | null;
 }
 
 /**

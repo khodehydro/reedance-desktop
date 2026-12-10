@@ -393,6 +393,48 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await wait(50);
   assert.equal(endInput().value, "00:03.500", "Ctrl+Shift+Z redoes it");
 
+  // ---- 1.0.40: imported lyric timings (.lyricsync.json) and "Shift all" ----
+  const toolbarButton = (pattern: RegExp) =>
+    Array.from(doc.querySelectorAll(".timeline-status button")).find((button) => pattern.test(button.textContent ?? "")) as unknown as HTMLButtonElement;
+  assert.ok(toolbarButton(/ورود فایل سینک/), "the song timeline offers importing a sync file");
+  const lineTotal = doc.querySelectorAll(".line-row").length;
+  const originalConfirm = window.confirm;
+  window.confirm = () => true; // every mock line is timed already: replace them all
+  toolbarButton(/ورود فایل سینک/).click();
+  await wait(200);
+  window.confirm = originalConfirm;
+  assert.ok(doc.querySelector(".import-note.is-low"), "the unsure imported line is yellow");
+  assert.ok((doc.querySelector(".bin-filter.is-on")?.textContent ?? "").includes("بازبینی"), "the list jumps to the lines to review");
+  (Array.from(doc.querySelectorAll(".bin-filter")).find((button) => (button.textContent ?? "").includes("همه")) as unknown as HTMLElement).click();
+  await wait(50);
+  assert.equal(doc.querySelectorAll(".line-row .import-chip").length, lineTotal - 1, "every line but the unmatched one is labelled imported");
+  assert.match(doc.querySelector(".timeline-status")?.textContent ?? "", /وارداتیِ تأییدنشده: \d+/, "the unconfirmed count is shown");
+  assert.ok(toolbarButton(/تأیید همه/) && toolbarButton(/پاک کردن وارداتی‌ها/), "confirm-all and clear are offered");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true }));
+  await wait(50);
+  assert.equal(doc.querySelectorAll(".line-row .import-chip").length, 0, "Ctrl+Z undoes the whole import in one step");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", ctrlKey: true, shiftKey: true, bubbles: true }));
+  await wait(50);
+  assert.equal(doc.querySelectorAll(".line-row .import-chip").length, lineTotal - 1, "Ctrl+Shift+Z brings it back");
+
+  const firstStart = () => (doc.querySelectorAll(".line-row .bin-time")[0]?.textContent ?? "").slice(0, 9);
+  const startBefore = firstStart();
+  toolbarButton(/جابه‌جایی همه/).click();
+  await wait(30);
+  const shiftInput = doc.querySelector(".shift-all input") as unknown as HTMLInputElement;
+  assert.ok(shiftInput, "the shift field opens");
+  typeInto(shiftInput, "0.5");
+  await wait(20);
+  (Array.from(doc.querySelectorAll(".shift-all button")).find((button) => (button.textContent ?? "").trim() === "اعمال") as unknown as HTMLElement).click();
+  await wait(50);
+  assert.notEqual(firstStart(), startBefore, "every timing moved");
+  assert.equal(doc.querySelectorAll(".line-row .import-chip").length, lineTotal - 1, "shifted imported timings keep their label (still to be confirmed)");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true }));
+  await wait(50);
+  assert.equal(firstStart(), startBefore, "Ctrl+Z undoes the shift");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true }));
+  await wait(700); // undo the import too and let the debounced save settle
+
   // Android simulator: phone frame with the lyric player.
   const previewTab = Array.from(window.document.querySelectorAll(".tab")).find((element) =>
     (element.textContent ?? "").includes("شبیه‌ساز اندروید"),

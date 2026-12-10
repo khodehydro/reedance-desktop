@@ -74,6 +74,7 @@ const api: StudioApi = {
   marks: {
     save: (projectId, marks) => ipcRenderer.invoke(CH.marksSave, projectId, marks),
     setReviewed: (projectId, lineIds, reviewed) => ipcRenderer.invoke(CH.marksSetReviewed, projectId, lineIds, reviewed),
+    loadLyricSync: (projectId) => ipcRenderer.invoke(CH.marksLoadLyricSync, projectId),
     distribute: (projectId) => ipcRenderer.invoke(CH.marksDistribute, projectId),
   },
   storyMarks: {

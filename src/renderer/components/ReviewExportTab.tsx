@@ -39,6 +39,8 @@ export function ReviewExportTab({
   const timedCount = detail.marks.filter((mark) => mark.startMs !== null).length;
   const audioReady = !!detail.media && detail.media.durationMs > 0;
   const ready = audioReady && timedCount === lineCount && lineCount > 0;
+  // 1.0.40: imported (.lyricsync.json) timings nobody has listened to yet. A reminder, never a gate.
+  const importedPending = detail.marks.filter((mark) => mark.source === "imported" && mark.startMs !== null && !mark.reviewed).length;
 
   const runExport = async (): Promise<void> => {
     setBusy(true);
@@ -279,6 +281,15 @@ export function ReviewExportTab({
                   `${lineCount - timedCount} line(s) still have no start time.`,
                 )
               : t("هیچ فایل صوتی برای این پروژه کپی نشده است.", "No audio has been copied for this project yet.")}
+          </Callout>
+        ) : null}
+
+        {importedPending > 0 ? (
+          <Callout tone="warn" title={t(`${importedPending} سطر با زمان وارداتیِ تأییدنشده`, `${importedPending} line(s) with an unconfirmed imported timing`)}>
+            {t(
+              "این زمان‌ها از فایل ‎.lyricsync.json‎ آمده‌اند و هنوز کسی آن‌ها را با فایل صوتی شما گوش نداده است. خروجی ساخته می‌شود، ولی بهتر است اول در تایم‌لاین «درست است» یا «تأیید همه» را بزنید.",
+              "These timings came from a .lyricsync.json and nobody has listened to them against your audio yet. The export still works, but confirm them on the timeline first (\"OK\" or \"Confirm all\").",
+            )}
           </Callout>
         ) : null}
       </Section>

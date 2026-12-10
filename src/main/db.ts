@@ -15,7 +15,24 @@ let db: Database | null = null;
 let dirty = false;
 let flushTimer: NodeJS.Timeout | null = null;
 
-const MIGRATIONS: string[] = [
+/**
+ * A migration is SQL, or a function for steps SQLite cannot express
+ * idempotently (ADD COLUMN has no IF NOT EXISTS). Every step must be safe to
+ * run again on a database that already has it.
+ */
+type Migration = string | ((database: Database) => void);
+
+/** ADD COLUMN only when the column is missing (re-run safe). */
+function addColumns(table: string, columns: readonly [name: string, type: string][]): (database: Database) => void {
+  return (database) => {
+    const existing = new Set((database.exec(`PRAGMA table_info(${table});`)[0]?.values ?? []).map((row) => String(row[1])));
+    for (const [name, type] of columns) {
+      if (!existing.has(name)) database.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${type};`);
+    }
+  };
+}
+
+const MIGRATIONS: Migration[] = [
   /* v1 */ `
   CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
@@ -251,6 +268,15 @@ const MIGRATIONS: string[] = [
     updated_at TEXT NOT NULL
   );
   `,
+  /* v8 — synced lyrics next to the draft (1.0.40): every lyric timing knows
+     where it came from ('manual' / NULL = the operator, 'imported' = a
+     .lyricsync.json, 'whisper' = the automatic sync) and, for imported and
+     automatic timings, how sure the source was. Existing rows stay NULL
+     (= made by hand); parked timings keep both so they return labelled. */
+  (database) => {
+    addColumns("lyric_marks", [["source", "TEXT"], ["confidence", "REAL"]])(database);
+    addColumns("parked_marks", [["source", "TEXT"], ["confidence", "REAL"]])(database);
+  },
 ];
 
 export async function openDatabase(): Promise<void> {
@@ -282,7 +308,9 @@ function migrate(): void {
     for (let version = current; version < MIGRATIONS.length; version += 1) {
       database.exec("BEGIN;");
       try {
-        database.exec(MIGRATIONS[version]);
+        const step = MIGRATIONS[version];
+        if (typeof step === "string") database.exec(step);
+        else step(database);
         database.exec(`PRAGMA user_version = ${version + 1};`);
         database.exec("COMMIT;");
       } catch (error) {

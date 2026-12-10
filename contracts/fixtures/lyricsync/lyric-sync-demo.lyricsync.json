@@ -1,0 +1,64 @@
+{
+  "syncSchemaVersion": 1,
+  "songId": "lyric-sync-demo",
+  "targetLanguage": "en",
+  "draftSha256": "af665d21a45b63f2ea8b7c948ea7da5c901fa3e170a6957e2d4e4e9dd47f35df",
+  "generatedAt": "2026-11-25T10:00:00Z",
+  "generator": "reedance contract fixture (lyricsync)",
+  "alignment": {
+    "matchedLines": 5,
+    "draftLines": 7,
+    "coverage": 0.714,
+    "method": "order-preserving-fuzzy",
+    "notes": "line-4 ambiguous (repeat of line-1), line-7 not in source"
+  },
+  "lines": [
+    {
+      "lineId": "line-1",
+      "text": "One quiet step.",
+      "startMs": 1480,
+      "endMs": 2960,
+      "confidence": 0.98,
+      "source": "provider-a"
+    },
+    {
+      "lineId": "line-2",
+      "text": "I keep hope alive.",
+      "startMs": 3850,
+      "endMs": 7430,
+      "confidence": 0.91,
+      "source": "provider-a"
+    },
+    {
+      "lineId": "line-3",
+      "text": "We walk the long road home.",
+      "startMs": 9540,
+      "confidence": 0.74,
+      "source": "provider-b"
+    },
+    {
+      "lineId": "line-5",
+      "text": "Hope is a little light.",
+      "startMs": 15000,
+      "endMs": 17500,
+      "confidence": 0.42,
+      "source": "provider-b"
+    },
+    {
+      "lineId": "line-6",
+      "startMs": 18000,
+      "confidence": 0.9,
+      "source": "provider-a"
+    }
+  ],
+  "unmatched": [
+    {
+      "lineId": "line-4",
+      "reason": "ambiguous"
+    },
+    {
+      "lineId": "line-7",
+      "reason": "not-in-source"
+    }
+  ]
+}

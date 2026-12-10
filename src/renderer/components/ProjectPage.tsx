@@ -30,6 +30,7 @@ import { QuizTab } from "./QuizTab";
 import { ReviewExportTab } from "./ReviewExportTab";
 import { PreviewTab } from "./PreviewTab";
 import { Badge, Button, Callout, Modal, Spinner, Tabs, useToast } from "./ui";
+import { lyricSyncMessage } from "../lyricSyncText";
 import { changedMediaSlots, contentHistoryTakes, mediaFilesOf, restorableMediaStep, undoKeyOf, UndoHistory, type MediaFiles } from "../undoHistory";
 
 export type UpdateContent = (mutator: (draft: DraftContent) => void) => void;
@@ -585,6 +586,16 @@ export function ProjectPage({
                 "Audio and cover are untouched. The previous approval was cleared; check the timeline and export again to build the new version.",
               )}
             </Callout>
+            {replaced.lyricSync
+              ? (() => {
+                  const message = lyricSyncMessage(replaced.lyricSync, t);
+                  return (
+                    <Callout tone={message.tone} title={message.title}>
+                      {message.body}
+                    </Callout>
+                  );
+                })()
+              : null}
             {replaced.warnings > 0 ? (
               <Callout tone="warn" title={t(`${replaced.warnings} هشدار`, `${replaced.warnings} warning(s)`)}>
                 {t("جزئیات در بخش نمای کلی / خروجی آمده است.", "See the overview / export tab for details.")}

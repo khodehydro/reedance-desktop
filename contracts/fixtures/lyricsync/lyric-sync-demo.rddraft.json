@@ -1,0 +1,668 @@
+{
+  "draftSchemaVersion": 1,
+  "songId": "lyric-sync-demo",
+  "targetLanguage": "en",
+  "locale": "en-GB",
+  "title": "Lyric Sync Demo (test only)",
+  "artist": "Reedance Contract Tests",
+  "level": "A1",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "generator": "Reedance contract test generator",
+  "notes": "Original test lyrics; the timings live in lyric-sync-demo.lyricsync.json next to this file, never in the draft.",
+  "sources": {
+    "lyrics": {
+      "description": "Original invented test lines; not sung",
+      "rightsStatus": "documented",
+      "sourceReference": "scripts/generate_contract_fixture.mjs",
+      "permissionRef": "fixture-only"
+    },
+    "lesson": {
+      "description": "Original test translations and questions",
+      "rightsStatus": "documented",
+      "sourceReference": "scripts/generate_contract_fixture.mjs",
+      "permissionRef": "fixture-only"
+    }
+  },
+  "credits": {
+    "lyrics": "Original test text for this repository",
+    "noticeFa": "فقط نمونهٔ آزمایشی؛ آهنگ واقعی یا خروجی انتشار نیست.",
+    "noticeEn": "Test fixture only; not a real song or production release."
+  },
+  "lyrics": [
+    {
+      "id": "line-1",
+      "text": "One quiet step.",
+      "translationFa": "یک قدم آرام.",
+      "translationEn": "One calm step.",
+      "tokens": [
+        {
+          "surface": "One",
+          "translationFa": "یک",
+          "translationEn": "one"
+        },
+        {
+          "surface": "quiet",
+          "translationFa": "آرام",
+          "translationEn": "calm",
+          "lexemeId": "en:quiet"
+        },
+        {
+          "surface": "step.",
+          "translationFa": "قدم",
+          "translationEn": "step",
+          "lexemeId": "en:step"
+        }
+      ]
+    },
+    {
+      "id": "line-2",
+      "text": "I keep hope alive.",
+      "translationFa": "من امید را زنده نگه می‌دارم.",
+      "translationEn": "I hold on to hope.",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I"
+        },
+        {
+          "surface": "keep",
+          "translationFa": "نگه می‌دارم",
+          "translationEn": "keep",
+          "lexemeId": "en:keep"
+        },
+        {
+          "surface": "hope",
+          "translationFa": "امید",
+          "translationEn": "hope",
+          "lexemeId": "en:hope"
+        },
+        {
+          "surface": "alive.",
+          "translationFa": "زنده",
+          "translationEn": "alive"
+        }
+      ]
+    },
+    {
+      "id": "line-3",
+      "text": "We walk the long road home.",
+      "translationFa": "ما راه طولانی خانه را می‌رویم.",
+      "translationEn": "We go the long way home.",
+      "tokens": [
+        {
+          "surface": "We",
+          "translationFa": "—",
+          "translationEn": "we"
+        },
+        {
+          "surface": "walk",
+          "translationFa": "—",
+          "translationEn": "walk"
+        },
+        {
+          "surface": "the",
+          "translationFa": "—",
+          "translationEn": "the"
+        },
+        {
+          "surface": "long",
+          "translationFa": "—",
+          "translationEn": "long"
+        },
+        {
+          "surface": "road",
+          "translationFa": "—",
+          "translationEn": "road"
+        },
+        {
+          "surface": "home.",
+          "translationFa": "—",
+          "translationEn": "home"
+        }
+      ]
+    },
+    {
+      "id": "line-4",
+      "text": "One quiet step.",
+      "translationFa": "یک قدم آرام.",
+      "translationEn": "One calm step.",
+      "tokens": [
+        {
+          "surface": "One",
+          "translationFa": "—",
+          "translationEn": "one"
+        },
+        {
+          "surface": "quiet",
+          "translationFa": "—",
+          "translationEn": "quiet"
+        },
+        {
+          "surface": "step.",
+          "translationFa": "—",
+          "translationEn": "step"
+        }
+      ]
+    },
+    {
+      "id": "line-5",
+      "text": "Hope is a little light.",
+      "translationFa": "امید یک نور کوچک است.",
+      "translationEn": "Hope is a small light.",
+      "tokens": [
+        {
+          "surface": "Hope",
+          "translationFa": "—",
+          "translationEn": "hope"
+        },
+        {
+          "surface": "is",
+          "translationFa": "—",
+          "translationEn": "is"
+        },
+        {
+          "surface": "a",
+          "translationFa": "—",
+          "translationEn": "a"
+        },
+        {
+          "surface": "little",
+          "translationFa": "—",
+          "translationEn": "little"
+        },
+        {
+          "surface": "light.",
+          "translationFa": "—",
+          "translationEn": "light"
+        }
+      ]
+    },
+    {
+      "id": "line-6",
+      "text": "We keep it alive.",
+      "translationFa": "ما آن را زنده نگه می‌داریم.",
+      "translationEn": "We keep it going.",
+      "tokens": [
+        {
+          "surface": "We",
+          "translationFa": "—",
+          "translationEn": "we"
+        },
+        {
+          "surface": "keep",
+          "translationFa": "—",
+          "translationEn": "keep"
+        },
+        {
+          "surface": "it",
+          "translationFa": "—",
+          "translationEn": "it"
+        },
+        {
+          "surface": "alive.",
+          "translationFa": "—",
+          "translationEn": "alive"
+        }
+      ]
+    },
+    {
+      "id": "line-7",
+      "text": "Step by step.",
+      "translationFa": "قدم به قدم.",
+      "translationEn": "Little by little.",
+      "tokens": [
+        {
+          "surface": "Step",
+          "translationFa": "—",
+          "translationEn": "step"
+        },
+        {
+          "surface": "by",
+          "translationFa": "—",
+          "translationEn": "by"
+        },
+        {
+          "surface": "step.",
+          "translationFa": "—",
+          "translationEn": "step"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "lexemeId": "en:quiet",
+      "lemma": "quiet",
+      "normalizedKey": "quiet",
+      "translationFa": "آرام",
+      "translationEn": "calm",
+      "ipa": "/ˈkwaɪət/",
+      "faReading": "کوایِت",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "mint",
+      "example": {
+        "text": "A quiet room.",
+        "translationFa": "اتاقی آرام.",
+        "translationEn": "A calm room."
+      },
+      "synonyms": [
+        {
+          "text": "calm",
+          "translationFa": "آرام",
+          "translationEn": "peaceful and still",
+          "faReading": "کام",
+          "noteFa": "بیشتر برای حال و هوا و آدم‌ها",
+          "noteEn": "more about mood and people"
+        },
+        {
+          "text": "silent",
+          "translationFa": "ساکت؛ بی‌صدا",
+          "translationEn": "with no sound at all",
+          "faReading": "سایلِنت",
+          "noteFa": "شدیدتر: هیچ صدایی نیست",
+          "noteEn": "stronger: no sound at all"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "loud",
+          "translationFa": "بلند؛ پرسروصدا",
+          "translationEn": "making a lot of noise",
+          "faReading": "لاود"
+        },
+        {
+          "text": "noisy",
+          "translationFa": "شلوغ؛ پرسروصدا",
+          "translationEn": "full of noise",
+          "faReading": "نویزی"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:step",
+      "lemma": "step",
+      "normalizedKey": "step",
+      "translationFa": "قدم",
+      "translationEn": "a step",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "One step at a time.",
+        "translationFa": "هر بار یک قدم.",
+        "translationEn": "One step at a time."
+      }
+    },
+    {
+      "lexemeId": "en:keep",
+      "lemma": "keep",
+      "normalizedKey": "keep",
+      "translationFa": "نگه داشتن",
+      "translationEn": "to keep",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "example": {
+        "text": "Keep the note.",
+        "translationFa": "یادداشت را نگه دار.",
+        "translationEn": "Retain the note."
+      },
+      "synonyms": [
+        {
+          "text": "maintain",
+          "translationFa": "حفظ کردن",
+          "translationEn": "to keep something as it is",
+          "faReading": "مِینتِین",
+          "noteFa": "رسمی‌تر",
+          "noteEn": "more formal"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "lose",
+          "translationFa": "از دست دادن",
+          "translationEn": "to stop having something",
+          "faReading": "لوز"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:hope",
+      "lemma": "hope",
+      "normalizedKey": "hope",
+      "translationFa": "امید",
+      "translationEn": "hope",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "example": {
+        "text": "There is hope.",
+        "translationFa": "امید هست.",
+        "translationEn": "Hope remains."
+      },
+      "antonyms": [
+        {
+          "text": "despair",
+          "translationFa": "ناامیدی",
+          "translationEn": "the complete loss of hope",
+          "faReading": "دیسپِر"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "keep-object",
+      "conceptId": "en:keep-object",
+      "tagFa": "ساختار جمله",
+      "tagEn": "Sentence pattern",
+      "titleFa": "keep + مفعول + صفت",
+      "titleEn": "Keep + object + adjective",
+      "bodyFa": "پس از keep می‌توان مفعول و سپس صفت آورد تا ادامهٔ یک حالت را نشان دهیم.",
+      "bodyEn": "An object followed by an adjective after keep expresses maintaining a state.",
+      "example": {
+        "text": "I keep hope alive.",
+        "translationFa": "امید را زنده نگه می‌دارم.",
+        "translationEn": "I preserve hope."
+      },
+      "tone": "blue",
+      "tables": [
+        {
+          "titleFa": "بخش‌های جمله",
+          "titleEn": "Parts of the sentence",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "بخش",
+              "en": "Part"
+            },
+            {
+              "fa": "نمونه",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            [
+              "فاعل",
+              "I"
+            ],
+            [
+              "فعل",
+              "keep"
+            ],
+            [
+              "مفعول + صفت",
+              "hope alive"
+            ]
+          ]
+        }
+      ],
+      "takeawayFa": "پس از مفعول، صفت حالت او را توضیح می‌دهد.",
+      "takeawayEn": "The adjective describes the object's state.",
+      "check": {
+        "promptFa": "در keep hope alive، مفعول چیست؟",
+        "promptEn": "What is the object in keep hope alive?",
+        "answerFa": "hope",
+        "answerEn": "hope"
+      }
+    }
+  ],
+  "idioms": [
+    {
+      "id": "one-step",
+      "text": "one step at a time",
+      "translationFa": "قدم‌به‌قدم",
+      "translationEn": "gradually",
+      "contextFa": "برای پیشرفت آرام.",
+      "contextEn": "For gradual progress.",
+      "lineId": "line-1"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "hope-sentence",
+      "text": "I keep hope alive.",
+      "translationFa": "من امید را زنده نگه می‌دارم.",
+      "translationEn": "I hold on to hope.",
+      "contextFa": "برای حفظ امید.",
+      "contextEn": "For keeping hope.",
+      "lineId": "line-2"
+    }
+  ],
+  "vocabularyTables": [
+    {
+      "titleFa": "معنی واژه‌ها",
+      "titleEn": "Word meanings",
+      "columns": [
+        {
+          "fa": "واژه",
+          "en": "Word"
+        },
+        {
+          "fa": "معنی",
+          "en": "Meaning"
+        }
+      ],
+      "rows": [
+        [
+          "quiet",
+          {
+            "fa": "آرام",
+            "en": "calm"
+          }
+        ],
+        [
+          "hope",
+          {
+            "fa": "امید",
+            "en": "hope"
+          }
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "quiet-choice",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Meaning",
+      "promptFa": "quiet در متن یعنی چه؟",
+      "promptEn": "What does quiet mean?",
+      "explanationFa": "quiet یعنی آرام.",
+      "explanationEn": "Quiet means calm.",
+      "lineId": "line-1",
+      "relatedLexemeIds": [
+        "en:quiet"
+      ],
+      "options": [
+        {
+          "id": "fast",
+          "fa": "سریع",
+          "en": "fast"
+        },
+        {
+          "id": "calm",
+          "fa": "آرام",
+          "en": "calm"
+        },
+        {
+          "id": "loud",
+          "fa": "بلند",
+          "en": "loud"
+        }
+      ],
+      "correctId": "calm"
+    },
+    {
+      "id": "word-match",
+      "type": "match",
+      "skillFa": "وصل کردن",
+      "skillEn": "Match",
+      "promptFa": "واژه‌ها و معنی‌ها را وصل کن.",
+      "promptEn": "Match words to meanings.",
+      "explanationFa": "quiet آرام و hope امید است.",
+      "explanationEn": "Quiet is calm and hope is hope.",
+      "pairs": [
+        {
+          "id": "quiet",
+          "text": "quiet",
+          "fa": "آرام",
+          "en": "calm",
+          "lexemeId": "en:quiet"
+        },
+        {
+          "id": "hope",
+          "text": "hope",
+          "fa": "امید",
+          "en": "hope",
+          "lexemeId": "en:hope"
+        }
+      ],
+      "meaningOrder": [
+        "hope",
+        "quiet"
+      ]
+    },
+    {
+      "id": "line-order",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Build a line",
+      "promptFa": "بخش‌های جمله را مرتب کن.",
+      "promptEn": "Put the chunks in order.",
+      "explanationFa": "ترتیب: I keep + hope + alive.",
+      "explanationEn": "The line is I keep hope alive.",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:hope"
+      ],
+      "chunks": [
+        {
+          "id": "i-keep",
+          "text": "I keep"
+        },
+        {
+          "id": "hope",
+          "text": "hope"
+        },
+        {
+          "id": "alive",
+          "text": "alive."
+        }
+      ],
+      "presentationOrder": [
+        "alive",
+        "i-keep",
+        "hope"
+      ]
+    },
+    {
+      "id": "hope-type",
+      "type": "typing",
+      "skillFa": "تایپ واژه",
+      "skillEn": "Type the word",
+      "promptFa": "واژهٔ جاافتاده را بنویس.",
+      "promptEn": "Type the missing word.",
+      "explanationFa": "واژه hope است.",
+      "explanationEn": "The missing word is hope.",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:hope"
+      ],
+      "context": "I keep ____ alive.",
+      "accepted": [
+        "hope"
+      ]
+    }
+  ],
+  "story": {
+    "title": "The quiet step",
+    "pages": [
+      {
+        "id": "page-1",
+        "lines": [
+          {
+            "id": "story-line-1",
+            "text": "One quiet step starts the night.",
+            "translationFa": "یک قدم آرام شب را شروع می‌کند.",
+            "translationEn": "One calm step begins the night.",
+            "tokens": [
+              {
+                "surface": "One",
+                "translationFa": "یک",
+                "translationEn": "one"
+              },
+              {
+                "surface": "quiet",
+                "translationFa": "آرام",
+                "translationEn": "calm",
+                "lexemeId": "en:quiet"
+              },
+              {
+                "surface": "step",
+                "translationFa": "قدم",
+                "translationEn": "step",
+                "lexemeId": "en:step"
+              },
+              {
+                "surface": "starts",
+                "translationFa": "شروع می‌کند",
+                "translationEn": "begins"
+              },
+              {
+                "surface": "the",
+                "translationFa": "—",
+                "translationEn": "the"
+              },
+              {
+                "surface": "night.",
+                "translationFa": "شب.",
+                "translationEn": "night"
+              }
+            ]
+          },
+          {
+            "id": "story-line-2",
+            "text": "Hope stays alive in the dark.",
+            "translationFa": "امید در تاریکی زنده می‌ماند.",
+            "translationEn": "Hope remains alive in the dark.",
+            "tokens": [
+              {
+                "surface": "Hope",
+                "translationFa": "امید",
+                "translationEn": "hope",
+                "lexemeId": "en:hope"
+              },
+              {
+                "surface": "stays",
+                "translationFa": "می‌ماند",
+                "translationEn": "remains"
+              },
+              {
+                "surface": "alive",
+                "translationFa": "زنده",
+                "translationEn": "alive"
+              },
+              {
+                "surface": "in",
+                "translationFa": "در",
+                "translationEn": "in"
+              },
+              {
+                "surface": "the",
+                "translationFa": "—",
+                "translationEn": "the"
+              },
+              {
+                "surface": "dark.",
+                "translationFa": "تاریکی.",
+                "translationEn": "the dark"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

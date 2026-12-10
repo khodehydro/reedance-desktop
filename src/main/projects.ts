@@ -26,7 +26,11 @@ import {
   type RightsChecklist,
   type StoryMark,
   type TargetLanguage,
+  type MarkPatch,
+  type MarkSource,
+  type LyricSyncReport,
 } from "../shared/types";
+import { countReasons, LOW_SYNC_CONFIDENCE, mergeTimings, type LyricSyncPlan } from "../shared/lyricsync";
 import { checkStorySync, storyTimingLines } from "../shared/storyTiming";
 import { all, audit, flushNow, get, run, scalar, transaction } from "./db";
 import { packageDirFor, projectDir, rawDraftPath, revisionsDir, writeFileAtomic } from "./paths";
@@ -225,10 +229,7 @@ export function readMedia(projectId: string): { media: MediaInfo; row: MediaRow 
 }
 
 export function readMarks(projectId: string): LyricMark[] {
-  const rows = all<{ line_id: string; start_ms: number | null; end_ms: number | null; reviewed_audio_sha: string | null; reviewed_line_sha: string | null }>(
-    "SELECT line_id, start_ms, end_ms, reviewed_audio_sha, reviewed_line_sha FROM lyric_marks WHERE project_id = ?",
-    [projectId],
-  );
+  const rows = all<LyricMarkRow>(`SELECT ${LYRIC_MARK_COLUMNS} FROM lyric_marks WHERE project_id = ?`, [projectId]);
   return rows.map((row) => ({
     lineId: row.line_id,
     startMs: row.start_ms,
@@ -236,7 +237,22 @@ export function readMarks(projectId: string): LyricMark[] {
     reviewed: false,
     reviewedAudioSha: row.reviewed_audio_sha,
     reviewedLineSha: row.reviewed_line_sha,
+    source: markSource(row.source),
+    confidence: row.confidence,
   }));
+}
+
+const LYRIC_MARK_COLUMNS = "line_id, start_ms, end_ms, reviewed_audio_sha, reviewed_line_sha, source, confidence";
+
+function markSource(value: string | null | undefined): MarkSource | null {
+  return value === "imported" || value === "whisper" || value === "manual" ? value : null;
+}
+
+function insertLyricMark(projectId: string, row: LyricMarkRow): void {
+  run(
+    `INSERT INTO lyric_marks(project_id, ${LYRIC_MARK_COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    [projectId, row.line_id, row.start_ms, row.end_ms, row.reviewed_audio_sha, row.reviewed_line_sha, row.source ?? null, row.confidence ?? null],
+  );
 }
 
 /**
@@ -310,6 +326,8 @@ interface ParkInput {
   text: string;
   startMs: number | null;
   endMs: number | null;
+  source?: string | null;
+  confidence?: number | null;
 }
 
 /** Keep timings that lost their line, per audio, instead of deleting them. */
@@ -319,9 +337,9 @@ function parkTimings(projectId: string, track: SyncTrack, audioSha: string, entr
   for (const entry of entries) {
     if (entry.startMs === null && entry.endMs === null) continue;
     run(
-      `INSERT OR REPLACE INTO parked_marks(project_id, track, audio_sha, line_id, text_key, start_ms, end_ms, parked_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [projectId, track, audioSha, entry.lineId, syncTextKey(entry.text), entry.startMs, entry.endMs, at],
+      `INSERT OR REPLACE INTO parked_marks(project_id, track, audio_sha, line_id, text_key, start_ms, end_ms, parked_at, source, confidence)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [projectId, track, audioSha, entry.lineId, syncTextKey(entry.text), entry.startMs, entry.endMs, at, entry.source ?? null, entry.confidence ?? null],
     );
     parked += 1;
   }
@@ -329,10 +347,10 @@ function parkTimings(projectId: string, track: SyncTrack, audioSha: string, entr
 }
 
 function readParked(projectId: string, track: SyncTrack, audioSha: string): ParkedTiming[] {
-  return all<{ line_id: string; text_key: string; start_ms: number | null; end_ms: number | null }>(
-    "SELECT line_id, text_key, start_ms, end_ms FROM parked_marks WHERE project_id = ? AND track = ? AND audio_sha = ?",
+  return all<{ line_id: string; text_key: string; start_ms: number | null; end_ms: number | null; source: string | null; confidence: number | null }>(
+    "SELECT line_id, text_key, start_ms, end_ms, source, confidence FROM parked_marks WHERE project_id = ? AND track = ? AND audio_sha = ?",
     [projectId, track, audioSha],
-  ).map((row) => ({ lineId: row.line_id, textKey: row.text_key, startMs: row.start_ms, endMs: row.end_ms }));
+  ).map((row) => ({ lineId: row.line_id, textKey: row.text_key, startMs: row.start_ms, endMs: row.end_ms, source: row.source, confidence: row.confidence }));
 }
 
 function unpark(projectId: string, track: SyncTrack, audioSha: string, lineIds: Iterable<string>): void {
@@ -356,6 +374,8 @@ interface LyricMarkRow {
   end_ms: number | null;
   reviewed_audio_sha: string | null;
   reviewed_line_sha: string | null;
+  source: string | null;
+  confidence: number | null;
 }
 
 export interface SyncCarryReport {
@@ -383,10 +403,7 @@ function carryLyricMarks(projectId: string, previous: ProjectContent, next: Proj
   const plan = planSyncCarry(prevUnits, nextUnits);
   const prevText = new Map(prevUnits.map((unit) => [unit.id, unit.text]));
   const prevHashes = reviewHashes(previous);
-  const rows = all<LyricMarkRow>(
-    "SELECT line_id, start_ms, end_ms, reviewed_audio_sha, reviewed_line_sha FROM lyric_marks WHERE project_id = ?",
-    [projectId],
-  );
+  const rows = all<LyricMarkRow>(`SELECT ${LYRIC_MARK_COLUMNS} FROM lyric_marks WHERE project_id = ?`, [projectId]);
   const rowById = new Map(rows.map((row) => [row.line_id, row]));
   const report: SyncCarryReport = { ...EMPTY_CARRY, textChanged: plan.textChanged.length, orphaned: plan.orphaned.length };
   const out: LyricMarkRow[] = [];
@@ -404,6 +421,9 @@ function carryLyricMarks(projectId: string, previous: ProjectContent, next: Proj
       end_ms: row.end_ms,
       reviewed_audio_sha: keepReview ? row.reviewed_audio_sha : null,
       reviewed_line_sha: keepReview ? syncHash(unit.text) : null,
+      // An imported / automatic timing stays labelled when it follows its text.
+      source: row.source,
+      confidence: row.confidence,
     });
     if (row.start_ms !== null) {
       if (source === unit.id) report.kept += 1;
@@ -420,7 +440,15 @@ function carryLyricMarks(projectId: string, previous: ProjectContent, next: Proj
   for (const [unitId, parkedId] of restored) {
     const entry = parkedById.get(parkedId)!;
     const index = out.findIndex((row) => row.line_id === unitId);
-    const restoredRow = { line_id: unitId, start_ms: entry.startMs, end_ms: entry.endMs, reviewed_audio_sha: null, reviewed_line_sha: null };
+    const restoredRow: LyricMarkRow = {
+      line_id: unitId,
+      start_ms: entry.startMs,
+      end_ms: entry.endMs,
+      reviewed_audio_sha: null,
+      reviewed_line_sha: null,
+      source: entry.source ?? null,
+      confidence: entry.confidence ?? null,
+    };
     if (index >= 0) out[index] = restoredRow;
     else out.push(restoredRow);
   }
@@ -432,18 +460,13 @@ function carryLyricMarks(projectId: string, previous: ProjectContent, next: Proj
     projectId,
     "lyric",
     audioSha,
-    orphans.map((row) => ({ lineId: row.line_id, text: prevText.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms })),
+    orphans.map((row) => ({ lineId: row.line_id, text: prevText.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms, source: row.source, confidence: row.confidence })),
   );
   const timedAfter = new Set(out.filter((row) => row.start_ms !== null).map((row) => row.line_id));
   report.fresh = nextUnits.filter((unit) => !timedAfter.has(unit.id)).length;
 
   run("DELETE FROM lyric_marks WHERE project_id = ?", [projectId]);
-  for (const row of out) {
-    run(
-      "INSERT INTO lyric_marks(project_id, line_id, start_ms, end_ms, reviewed_audio_sha, reviewed_line_sha) VALUES (?, ?, ?, ?, ?, ?)",
-      [projectId, row.line_id, row.start_ms, row.end_ms, row.reviewed_audio_sha, row.reviewed_line_sha],
-    );
-  }
+  for (const row of out) insertLyricMark(projectId, row);
   return report;
 }
 
@@ -1311,18 +1334,28 @@ function swapAudioMarks(projectId: string, oldSha: string, newSha: string): void
   const content = readProjectContent(loadProject(projectId));
   const units = syncUnits(content);
   const text = new Map(units.map((unit) => [unit.id, unit.text]));
-  const rows = all<{ line_id: string; start_ms: number | null; end_ms: number | null }>(
-    "SELECT line_id, start_ms, end_ms FROM lyric_marks WHERE project_id = ?",
-    [projectId],
+  const rows = all<LyricMarkRow>(`SELECT ${LYRIC_MARK_COLUMNS} FROM lyric_marks WHERE project_id = ?`, [projectId]);
+  parkTimings(
+    projectId,
+    "lyric",
+    oldSha,
+    rows.map((row) => ({ lineId: row.line_id, text: text.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms, source: row.source, confidence: row.confidence })),
   );
-  parkTimings(projectId, "lyric", oldSha, rows.map((row) => ({ lineId: row.line_id, text: text.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms })));
   run("DELETE FROM lyric_marks WHERE project_id = ?", [projectId]);
   const parked = readParked(projectId, "lyric", newSha);
   const byId = new Map(parked.map((entry) => [entry.lineId, entry]));
   const restored = matchParked(units, parked);
   for (const [unitId, parkedId] of restored) {
     const entry = byId.get(parkedId)!;
-    run("INSERT INTO lyric_marks(project_id, line_id, start_ms, end_ms) VALUES (?, ?, ?, ?)", [projectId, unitId, entry.startMs, entry.endMs]);
+    insertLyricMark(projectId, {
+      line_id: unitId,
+      start_ms: entry.startMs,
+      end_ms: entry.endMs,
+      reviewed_audio_sha: null,
+      reviewed_line_sha: null,
+      source: entry.source ?? null,
+      confidence: entry.confidence ?? null,
+    });
   }
   unpark(projectId, "lyric", newSha, restored.values());
   if (rows.length || restored.size) audit(projectId, "timings-swapped-with-audio", "system", { parked: rows.length, restored: restored.size });
@@ -1454,7 +1487,7 @@ function clock(ms: number): string {
 
 export function saveMarks(
   projectId: string,
-  patch: { lineId: string; startMs: number | null; endMs: number | null }[],
+  patch: MarkPatch[],
   media: MediaInfo | null,
   content: ProjectContent,
 ): void {
@@ -1483,28 +1516,104 @@ export function saveMarks(
       if (mark.startMs !== null && mark.endMs !== null && mark.endMs <= mark.startMs) {
         throw new Error(`endMs for ${mark.lineId} must be after startMs`);
       }
-      const existing = get<{ start_ms: number | null; end_ms: number | null }>(
-        "SELECT start_ms, end_ms FROM lyric_marks WHERE project_id = ? AND line_id = ?",
+      // 1.0.40: a timing knows where it came from; absent = the operator's own.
+      const source: MarkSource = mark.startMs === null ? "manual" : mark.source ?? "manual";
+      const confidence =
+        source !== "manual" && typeof mark.confidence === "number" && Number.isFinite(mark.confidence) ? Math.min(1, Math.max(0, mark.confidence)) : null;
+      const existing = get<{ start_ms: number | null; end_ms: number | null; source: string | null; confidence: number | null }>(
+        "SELECT start_ms, end_ms, source, confidence FROM lyric_marks WHERE project_id = ? AND line_id = ?",
         [projectId, mark.lineId],
       );
       if (!existing) {
-        run("INSERT INTO lyric_marks(project_id, line_id, start_ms, end_ms) VALUES (?, ?, ?, ?)", [
+        run("INSERT INTO lyric_marks(project_id, line_id, start_ms, end_ms, source, confidence) VALUES (?, ?, ?, ?, ?, ?)", [
           projectId,
           mark.lineId,
           mark.startMs,
           mark.endMs,
+          source,
+          confidence,
         ]);
       } else if (existing.start_ms !== mark.startMs || existing.end_ms !== mark.endMs) {
         run(
-          "UPDATE lyric_marks SET start_ms = ?, end_ms = ?, reviewed_audio_sha = NULL, reviewed_line_sha = NULL WHERE project_id = ? AND line_id = ?",
-          [mark.startMs, mark.endMs, projectId, mark.lineId],
+          "UPDATE lyric_marks SET start_ms = ?, end_ms = ?, reviewed_audio_sha = NULL, reviewed_line_sha = NULL, source = ?, confidence = ? WHERE project_id = ? AND line_id = ?",
+          [mark.startMs, mark.endMs, source, confidence, projectId, mark.lineId],
         );
         invalidateApproval(projectId, `timing changed for ${mark.lineId}`);
+      } else if ((markSource(existing.source) ?? "manual") !== source || (existing.confidence ?? null) !== confidence) {
+        // Same times, other label (an undo / redo across an import): the review stays.
+        run("UPDATE lyric_marks SET source = ?, confidence = ? WHERE project_id = ? AND line_id = ?", [source, confidence, projectId, mark.lineId]);
       }
     }
     run("UPDATE projects SET updated_at = ? WHERE project_id = ?", [nowIso(), projectId]);
   });
   refreshState(projectId);
+}
+
+/**
+ * Put the timings of a checked `.lyricsync.json` on a song (1.0.40, import
+ * and replace JSON). "Fill" only: a timing the operator made, an automatic
+ * one, or an imported one already confirmed stays; an unconfirmed imported
+ * timing may be refreshed by the newer file. Every written row is labelled
+ * `imported` with its confidence and is not reviewed.
+ */
+export function applyLyricSync(projectId: string, plan: LyricSyncPlan, fileName: string): LyricSyncReport {
+  const content = readProjectContent(loadProject(projectId));
+  const base: LyricSyncReport = {
+    fileName,
+    applied: 0,
+    lowConfidence: 0,
+    skipped: plan.skipped.length,
+    skippedReasons: countReasons(plan.skipped),
+    unmatched: plan.unmatched,
+    lineCount: plan.lineCount,
+    rejected: plan.rejected,
+    warnings: plan.warnings,
+  };
+  if (isReeTalkContent(content)) return { ...base, rejected: "lyric sync files are for songs only" };
+  if (plan.rejected || plan.candidates.length === 0) return base;
+  const order = content.lyrics.map((line) => line.id);
+  const rows = all<LyricMarkRow>(`SELECT ${LYRIC_MARK_COLUMNS} FROM lyric_marks WHERE project_id = ?`, [projectId]);
+  const existing = Object.fromEntries(
+    rows.map((row) => [
+      row.line_id,
+      { startMs: row.start_ms, endMs: row.end_ms, locked: row.start_ms !== null && (row.source !== "imported" || row.reviewed_audio_sha !== null) },
+    ]),
+  );
+  const merged = mergeTimings(order, existing, plan.candidates);
+  const byId = new Map(plan.candidates.map((candidate) => [candidate.lineId, candidate]));
+  transaction(() => {
+    for (const entry of merged.applied) {
+      const confidence = byId.get(entry.lineId)?.confidence ?? null;
+      run("DELETE FROM lyric_marks WHERE project_id = ? AND line_id = ?", [projectId, entry.lineId]);
+      insertLyricMark(projectId, {
+        line_id: entry.lineId,
+        start_ms: entry.startMs,
+        end_ms: entry.endMs,
+        reviewed_audio_sha: null,
+        reviewed_line_sha: null,
+        source: "imported",
+        confidence,
+      });
+    }
+    for (const lineId of merged.cleared) {
+      run("UPDATE lyric_marks SET start_ms = NULL, end_ms = NULL, source = NULL, confidence = NULL WHERE project_id = ? AND line_id = ?", [projectId, lineId]);
+    }
+    if (merged.applied.length || merged.cleared.length) {
+      invalidateApproval(projectId, "imported lyric timings");
+      run("UPDATE projects SET updated_at = ? WHERE project_id = ?", [nowIso(), projectId]);
+    }
+  });
+  const skipped = [...plan.skipped, ...merged.skipped];
+  const report: LyricSyncReport = {
+    ...base,
+    applied: merged.applied.length,
+    lowConfidence: merged.applied.filter((entry) => (byId.get(entry.lineId)?.confidence ?? 1) < LOW_SYNC_CONFIDENCE).length,
+    skipped: skipped.length,
+    skippedReasons: countReasons(skipped),
+  };
+  audit(projectId, "lyric-sync-imported", "operator", { fileName, applied: report.applied, skipped: report.skipped, lowConfidence: report.lowConfidence });
+  refreshState(projectId);
+  return report;
 }
 
 /**

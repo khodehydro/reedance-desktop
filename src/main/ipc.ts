@@ -5,6 +5,7 @@ import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from "electro
 import type {
   AppInfo,
   DraftContent,
+  MarkPatch,
   MediaFileRef,
   ProjectContent,
   RightsChecklist,
@@ -28,7 +29,7 @@ import {
 } from "./fileInputs";
 import { rescanArchive, stageExport } from "./archive";
 import { runExport, runQuickExport, verifyExportReport } from "./exporter";
-import { createEmptyDraft, importDraftFile, replaceDraftFile } from "./import";
+import { createEmptyDraft, importDraftFile, loadLyricSyncFor, replaceDraftFile } from "./import";
 import { ensureStudioKeys } from "./keys";
 import { COVER_LIMITS, importAudio, importCover, importStoryAudio, reconcileDecodedDuration } from "./media";
 import { publishExport } from "./publication";
@@ -509,12 +510,24 @@ export function registerIpc(): void {
       const value = obj(raw, "mark");
       const startMs = value.startMs === null ? null : num(value.startMs, "startMs", 0);
       const endMs = value.endMs === null || value.endMs === undefined ? null : num(value.endMs, "endMs", 0);
-      return { lineId: id(value.lineId, "lineId"), startMs, endMs };
+      // 1.0.40: where the timing came from (absent = the operator's own).
+      const source = value.source === undefined || value.source === null ? undefined : str(value.source, "source", 16);
+      if (source !== undefined && source !== "manual" && source !== "imported" && source !== "whisper") throw new Error("source must be manual, imported or whisper");
+      const confidence = value.confidence === undefined || value.confidence === null ? null : num(value.confidence, "confidence", 0);
+      if (confidence !== null && confidence > 1) throw new Error("confidence must be between 0 and 1");
+      return { lineId: id(value.lineId, "lineId"), startMs, endMs, source, confidence } as MarkPatch;
     });
     const content = readProjectContent(loadProject(project));
     saveMarks(project, patch, readMedia(project)?.media ?? null, content);
     notifyChanged();
     return getProjectDetail(project);
+  });
+
+  ipcMain.handle(CH.marksLoadLyricSync, async (_event, projectId: unknown) => {
+    const project = id(projectId, "projectId");
+    const file = await pickFile([{ name: "Reedance lyric sync (*.lyricsync.json)", extensions: ["json"] }], "Import synced lyric timings (*.lyricsync.json)", "draft");
+    if (!file) return null;
+    return loadLyricSyncFor(project, file);
   });
 
   ipcMain.handle(CH.marksDistribute, (_event, projectId: unknown) => {

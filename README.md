@@ -193,6 +193,32 @@ validator check the links. Contract fragment:
 `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
 `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
+**Synced lyrics next to the draft (1.0.40)**
+
+- **Sidecar, not draft.** `findForbiddenKeys` still refuses timings anywhere in
+  a draft. Timing suggestions travel in `<stem>.lyricsync.json`
+  (`syncSchemaVersion` 1; per line `lineId`, `startMs`, optional `endMs`,
+  `confidence`, neutral `source` label and, recommended, the draft line `text`).
+  Format and rules: `docs/prompts/STUDIO_LYRIC_SYNC_IMPORT_FA.md`; fixture:
+  `contracts/fixtures/lyricsync/`.
+- **`src/shared/lyricsync.ts`** (pure): `parseLyricSync` (strict),
+  `planLyricSync` (song/language must match; `draftSha256` checked against the
+  raw, LF and CRLF bytes; without a match only lines carrying `text` are used,
+  re-attached by `syncTextKey`; per-line skips with reasons; longest increasing
+  subsequence keeps the order; overlapping ends dropped) and `mergeTimings`
+  (fills only gaps between staying timings).
+- **Main:** `importDraftFile` / `replaceDraftFile` read the sidecar
+  (`importSidecarSync`; a bad file is `rejected`, never fatal) and
+  `applyLyricSync` writes "fill" only — manual, Whisper and confirmed imported
+  timings stay. `marks:load-lyric-sync` checks a picked file for the timeline
+  without writing. DB v8 adds `source` / `confidence` to `lyric_marks` and
+  `parked_marks` (re-run safe `addColumns`); JSON replace, parking and audio
+  swaps carry both. `saveMarks` accepts them (absent = manual).
+- **Renderer:** the timeline applies imported timings as one undo step,
+  labels rows, flags < 0.6 for review, confirms through `marks.setReviewed`,
+  offers "Shift all" and Whisper "only the untimed lines"
+  (`AutoSyncDialog` `onApply(result, { onlyUntimed })`).
+
 **Undo / redo for media files (1.0.39)**
 
 - **Files are kept, not lost.** `importAudio` / `importStoryAudio` /

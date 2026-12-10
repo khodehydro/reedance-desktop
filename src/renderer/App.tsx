@@ -19,6 +19,7 @@ import { Splash } from "./components/Splash";
 import { StatsPage } from "./components/StatsPage";
 import { SettingsPage } from "./components/SettingsPage";
 import { useFileDragHint } from "./components/DropZone";
+import { lyricSyncMessage } from "./lyricSyncText";
 import {
   Badge,
   Button,
@@ -164,6 +165,10 @@ function AppInner(): React.ReactElement {
             : `${outcome.warnings.length} content warnings recorded.`,
           "warn",
         );
+      }
+      if (outcome.lyricSync) {
+        const message = lyricSyncMessage(outcome.lyricSync, (fa, en) => (lang === "fa" ? fa : en));
+        toast.push(`${message.title} — ${message.body}`, message.tone);
       }
     } catch (error) {
       toast.push(error instanceof Error ? error.message : String(error), "bad");
