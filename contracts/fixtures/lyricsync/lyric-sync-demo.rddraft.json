@@ -8,7 +8,7 @@
   "level": "A1",
   "createdAt": "2026-01-01T00:00:00Z",
   "generator": "Reedance contract test generator",
-  "notes": "Original test lyrics; the timings live in lyric-sync-demo.lyricsync.json next to this file, never in the draft.",
+  "notes": "Original test lyrics; the timings live in lyric-sync-demo.lyricsync.json next to this file, never in the draft. Lines carry suggested timings in lyrics[].sync (Reedance Studio 1.0.41); line-4 and line-7 have none.",
   "sources": {
     "lyrics": {
       "description": "Original invented test lines; not sung",
@@ -52,7 +52,13 @@
           "translationEn": "step",
           "lexemeId": "en:step"
         }
-      ]
+      ],
+      "sync": {
+        "startMs": 1480,
+        "endMs": 2960,
+        "confidence": 0.98,
+        "source": "provider-a"
+      }
     },
     {
       "id": "line-2",
@@ -82,7 +88,13 @@
           "translationFa": "زنده",
           "translationEn": "alive"
         }
-      ]
+      ],
+      "sync": {
+        "startMs": 3850,
+        "endMs": 7430,
+        "confidence": 0.91,
+        "source": "provider-a"
+      }
     },
     {
       "id": "line-3",
@@ -120,7 +132,12 @@
           "translationFa": "—",
           "translationEn": "home"
         }
-      ]
+      ],
+      "sync": {
+        "startMs": 9540,
+        "confidence": 0.74,
+        "source": "provider-b"
+      }
     },
     {
       "id": "line-4",
@@ -176,7 +193,13 @@
           "translationFa": "—",
           "translationEn": "light"
         }
-      ]
+      ],
+      "sync": {
+        "startMs": 15000,
+        "endMs": 17500,
+        "confidence": 0.42,
+        "source": "provider-b"
+      }
     },
     {
       "id": "line-6",
@@ -204,7 +227,12 @@
           "translationFa": "—",
           "translationEn": "alive"
         }
-      ]
+      ],
+      "sync": {
+        "startMs": 18000,
+        "confidence": 0.9,
+        "source": "provider-a"
+      }
     },
     {
       "id": "line-7",

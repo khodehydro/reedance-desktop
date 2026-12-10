@@ -270,7 +270,7 @@ const MIGRATIONS: Migration[] = [
   `,
   /* v8 — synced lyrics next to the draft (1.0.40): every lyric timing knows
      where it came from ('manual' / NULL = the operator, 'imported' = a
-     .lyricsync.json, 'whisper' = the automatic sync) and, for imported and
+     lyrics[].sync of a draft, 'whisper' = the automatic sync) and, for imported and
      automatic timings, how sure the source was. Existing rows stay NULL
      (= made by hand); parked timings keep both so they return labelled. */
   (database) => {

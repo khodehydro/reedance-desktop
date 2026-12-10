@@ -1,62 +1,66 @@
 /**
- * Synced lyric timings that arrive next to a draft (1.0.40).
+ * Synced lyric timings inside the song draft (1.0.41).
  *
- * A content-only draft may never carry timings (`findForbiddenKeys` refuses
- * `startMs`/`endMs` anywhere in it: Windows owns timing). The content agent
- * can still *suggest* line timings in a separate file next to the draft:
+ * The content agent may put a suggested timing on every lyric line of the
+ * `.rddraft.json` it delivers — in one file, next to the text it belongs to:
  *
- *     <stem>.rddraft.json      content (unchanged rules)
- *     <stem>.lyricsync.json    optional timing suggestions for its lines
+ *     { "id": "line-1", "text": "…", "translationFa": "…", "translationEn": "…", "tokens": [ … ],
+ *       "sync": { "startMs": 1480, "endMs": 2960, "confidence": 0.98, "source": "provider-a" } }
  *
- * The studio reads the sidecar, checks every line against the project's own
- * lyrics and puts the timings on the timeline labelled "imported" — never as
- * reviewed, never over a timing the operator made, and never into the pack
- * beyond the usual `startMs`/`endMs`.
+ * `lyrics[].sync` is the only place a draft may carry `startMs`/`endMs`
+ * (`findForbiddenKeys` still refuses them anywhere else; the published lesson
+ * line shape stays Windows-only). The studio takes the timings out of the
+ * draft on import / "Replace JSON" / the timeline button, checks every line
+ * and puts them on the timeline labelled "imported" — never as reviewed,
+ * never over a timing the operator made. The stored project content never
+ * keeps `sync`, and lesson.json / the pack carry only the usual
+ * `startMs`/`endMs`.
  *
- * Pure functions only (no Node, no DOM): shared by the main process (import,
- * replace JSON) and the timeline (import button, Whisper for the rest).
+ * Pure functions only (no Node, no DOM): shared by the main process and the
+ * timeline (import button, Whisper for the rest).
  */
 import { syncTextKey } from "./syncCarry";
 
-export const LYRIC_SYNC_SUFFIX = ".lyricsync.json";
-export const LYRIC_SYNC_MAX_BYTES = 1024 * 1024;
-export const LYRIC_SYNC_SCHEMA_VERSION = 1;
 /** Imported lines under this confidence are flagged yellow on the timeline. */
 export const LOW_SYNC_CONFIDENCE = 0.6;
 export const DEFAULT_SYNC_CONFIDENCE = 0.5;
-const MAX_LINES = 4000;
-const MAX_MS = 6 * 60 * 60 * 1000;
+export const DEFAULT_SYNC_SOURCE = "provider";
+
+/** `lyrics[].sync` of a song draft (validated by contracts/draft-lyric-sync.fragment.json). */
+export interface DraftLineSync {
+  startMs: number;
+  /** Absent = the line lasts until the next line starts. */
+  endMs?: number;
+  /** 0..1 (default 0.5). */
+  confidence?: number;
+  /** Short neutral provider label (`provider-a`); never a brand name in the product. */
+  source?: string;
+}
 
 export interface LyricSyncLine {
   lineId: string;
+  /** The line text the timing belongs to (lets a timing follow its words to another id). */
+  text: string;
   startMs: number;
   endMs: number | null;
-  /** 0..1 (default 0.5). */
   confidence: number;
-  /** Short neutral provider label (`provider-a`); never a brand name in the product. */
   source: string;
-  /** The draft line text the timing was made for (optional, recommended): lets the studio check each line on its own. */
-  text?: string;
 }
 
-export interface LyricSyncFile {
-  syncSchemaVersion: 1;
+/** The timings found in one draft. */
+export interface LyricSyncSet {
   songId: string;
   targetLanguage: string;
-  /** sha256 of the `.rddraft.json` bytes the sync was made for. */
-  draftSha256: string | null;
-  generatedAt: string | null;
-  generator: string | null;
   lines: LyricSyncLine[];
-  unmatched: { lineId: string; reason: string }[];
+  /** Lyric lines of that draft without a `sync`. */
+  untimed: number;
 }
 
-/** Why a timing of the sync file was not put on the timeline. */
+/** Why a timing of the draft was not put on the timeline. */
 export type LyricSyncSkipReason =
   | "unknown-line"
   | "duplicate"
   | "text-changed"
-  | "unverified"
   | "end-before-start"
   | "after-audio-end"
   | "out-of-order"
@@ -79,7 +83,7 @@ export interface LyricSyncSkip {
 export interface LyricSyncPlan {
   candidates: LyricSyncCandidate[];
   skipped: LyricSyncSkip[];
-  /** Lines the file itself lists as not found in its sources. */
+  /** Lyric lines the draft delivered without a timing. */
   unmatched: number;
   /** Lyric lines of the project. */
   lineCount: number;
@@ -87,98 +91,80 @@ export interface LyricSyncPlan {
   relocated: number;
   /** Ends removed because they ran into the next line or past the audio. */
   endsTrimmed: number;
-  /** null = usable; otherwise why the whole file was refused. */
+  /** null = usable; otherwise why the draft's timings were refused as a whole. */
   rejected: string | null;
   warnings: string[];
 }
 
-/** `Rare.rddraft.json` → `Rare`, `rare.json` → `rare`. */
-export function lyricSyncStem(fileName: string): string {
-  return fileName.replace(/\.rddraft\.json$/i, "").replace(/\.lyricsync\.json$/i, "").replace(/\.json$/i, "");
-}
+type SyncedLine = { id: string; text: string; sync?: unknown };
 
-/** The sidecar name for a draft file name. */
-export function lyricSyncNameFor(draftFileName: string): string {
-  return `${lyricSyncStem(draftFileName)}${LYRIC_SYNC_SUFFIX}`;
-}
-
-export function isLyricSyncFileName(fileName: string): boolean {
-  return fileName.toLowerCase().endsWith(LYRIC_SYNC_SUFFIX);
-}
-
-function fail(message: string): never {
-  throw new Error(`lyric sync file: ${message}`);
-}
-
-function wholeMs(value: unknown, where: string): number {
-  if (typeof value !== "number" || !Number.isInteger(value) || value < 0 || value > MAX_MS) fail(`${where} must be a whole number of milliseconds ≥ 0`);
-  return value;
-}
-
-/** Strict parse; throws a readable error for anything structurally wrong. Unknown keys are ignored (forward compatible). */
-export function parseLyricSync(text: string): LyricSyncFile {
-  if (text.charCodeAt(0) === 0xfeff) fail("starts with a UTF-8 BOM; save it as UTF-8 without BOM");
-  let raw: unknown;
-  try {
-    raw = JSON.parse(text);
-  } catch (error) {
-    fail(`not valid JSON (${error instanceof Error ? error.message : String(error)})`);
-  }
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) fail("must be a JSON object");
-  const value = raw as Record<string, unknown>;
-  if (value.syncSchemaVersion !== LYRIC_SYNC_SCHEMA_VERSION) fail(`syncSchemaVersion must be ${LYRIC_SYNC_SCHEMA_VERSION}`);
-  if (typeof value.songId !== "string" || !value.songId.trim()) fail("songId is missing");
-  if (typeof value.targetLanguage !== "string" || !/^[a-z]{2}$/.test(value.targetLanguage)) fail("targetLanguage must be a two-letter code");
-  let draftSha256: string | null = null;
-  if (value.draftSha256 !== undefined && value.draftSha256 !== null) {
-    if (typeof value.draftSha256 !== "string" || !/^[0-9a-f]{64}$/i.test(value.draftSha256)) fail("draftSha256 must be 64 hex characters");
-    draftSha256 = value.draftSha256.toLowerCase();
-  }
-  if (!Array.isArray(value.lines)) fail("lines must be an array");
-  if (value.lines.length > MAX_LINES) fail(`more than ${MAX_LINES} lines`);
-  const lines = value.lines.map((entry, index): LyricSyncLine => {
-    const where = `lines[${index}]`;
-    if (!entry || typeof entry !== "object" || Array.isArray(entry)) fail(`${where} must be an object`);
-    const line = entry as Record<string, unknown>;
-    if (typeof line.lineId !== "string" || !line.lineId || line.lineId.length > 80) fail(`${where}.lineId is missing`);
-    const startMs = wholeMs(line.startMs, `${where}.startMs`);
-    const endMs = line.endMs === undefined || line.endMs === null ? null : wholeMs(line.endMs, `${where}.endMs`);
-    let confidence = DEFAULT_SYNC_CONFIDENCE;
-    if (line.confidence !== undefined && line.confidence !== null) {
-      if (typeof line.confidence !== "number" || !Number.isFinite(line.confidence) || line.confidence < 0 || line.confidence > 1) fail(`${where}.confidence must be between 0 and 1`);
-      confidence = line.confidence;
+/**
+ * Split a (schema-valid) song draft into its content without any `sync` and
+ * the timings it carried. `sync` is null when no line had one, so a draft
+ * without timings behaves exactly as before. Only the `lyrics` array and the
+ * lines that had a `sync` are copied.
+ */
+export function splitDraftSync<T extends { songId: string; targetLanguage: string; lyrics: SyncedLine[] }>(
+  draft: T,
+): { draft: T; sync: LyricSyncSet | null } {
+  if (!draft.lyrics.some((line) => line.sync !== undefined)) return { draft, sync: null };
+  const lines: LyricSyncLine[] = [];
+  const lyrics = draft.lyrics.map((line) => {
+    if (line.sync === undefined) return line;
+    const { sync, ...rest } = line;
+    const timing = sync as DraftLineSync | null;
+    if (timing && typeof timing === "object" && typeof timing.startMs === "number") {
+      lines.push({
+        lineId: line.id,
+        text: line.text,
+        startMs: timing.startMs,
+        endMs: typeof timing.endMs === "number" ? timing.endMs : null,
+        confidence: typeof timing.confidence === "number" ? timing.confidence : DEFAULT_SYNC_CONFIDENCE,
+        source: typeof timing.source === "string" && timing.source ? timing.source : DEFAULT_SYNC_SOURCE,
+      });
     }
-    let source = "provider";
-    if (line.source !== undefined && line.source !== null) {
-      if (typeof line.source !== "string" || !/^[a-z0-9][a-z0-9-]{0,31}$/.test(line.source)) fail(`${where}.source must be a short label like provider-a`);
-      source = line.source;
-    }
-    let lineText: string | undefined;
-    if (line.text !== undefined && line.text !== null) {
-      if (typeof line.text !== "string" || line.text.length > 1000) fail(`${where}.text must be the line text`);
-      lineText = line.text;
-    }
-    return { lineId: line.lineId, startMs, endMs, confidence, source, ...(lineText !== undefined ? { text: lineText } : {}) };
+    return rest;
   });
-  const unmatched: { lineId: string; reason: string }[] = [];
-  if (Array.isArray(value.unmatched)) {
-    for (const entry of value.unmatched) {
-      if (entry && typeof entry === "object" && typeof (entry as { lineId?: unknown }).lineId === "string") {
-        const reason = (entry as { reason?: unknown }).reason;
-        unmatched.push({ lineId: (entry as { lineId: string }).lineId, reason: typeof reason === "string" ? reason : "" });
-      }
-    }
-  }
   return {
-    syncSchemaVersion: 1,
-    songId: value.songId,
-    targetLanguage: value.targetLanguage,
-    draftSha256,
-    generatedAt: typeof value.generatedAt === "string" ? value.generatedAt : null,
-    generator: typeof value.generator === "string" ? value.generator : null,
-    lines,
-    unmatched,
+    draft: { ...draft, lyrics } as T,
+    sync: { songId: draft.songId, targetLanguage: draft.targetLanguage, lines, untimed: draft.lyrics.length - lines.length },
   };
+}
+
+/**
+ * Checks for the content agent's validator (scripts/validate-draft.ts) on
+ * the timings of a schema-valid draft. The studio itself is lenient (it
+ * leaves such lines out and reports them); the validator makes the agent
+ * fix them before committing.
+ * - error: an end at or before its start; a start not after the previous
+ *   timed line's start (the pack needs strictly increasing starts).
+ * - warning: an end that runs into the next timed line; low confidence.
+ */
+export function draftSyncIssues(lyrics: readonly SyncedLine[]): { path: string; message: string; severity: "error" | "warning" }[] {
+  const issues: { path: string; message: string; severity: "error" | "warning" }[] = [];
+  let previous: { index: number; startMs: number; endMs: number | null } | null = null;
+  lyrics.forEach((line, index) => {
+    const sync = line.sync as DraftLineSync | undefined;
+    if (!sync || typeof sync.startMs !== "number") return;
+    const at = `lyrics[${index}].sync`;
+    if (typeof sync.endMs === "number" && sync.endMs <= sync.startMs) {
+      issues.push({ path: `${at}.endMs`, message: `endMs ${sync.endMs} is not after startMs ${sync.startMs}`, severity: "error" });
+    }
+    if (previous && sync.startMs <= previous.startMs) {
+      issues.push({
+        path: `${at}.startMs`,
+        message: `startMs ${sync.startMs} is not after lyrics[${previous.index}].sync.startMs ${previous.startMs} — timings must follow the line order (leave sync out on a line you are not sure about)`,
+        severity: "error",
+      });
+    } else if (previous && previous.endMs !== null && previous.endMs > sync.startMs) {
+      issues.push({ path: `lyrics[${previous.index}].sync.endMs`, message: `endMs ${previous.endMs} runs into the next timed line (starts ${sync.startMs}); the studio will drop this end`, severity: "warning" });
+    }
+    if (typeof sync.confidence === "number" && sync.confidence < LOW_SYNC_CONFIDENCE) {
+      issues.push({ path: `${at}.confidence`, message: `confidence ${sync.confidence} is under ${LOW_SYNC_CONFIDENCE}: the operator will be asked to check this line`, severity: "warning" });
+    }
+    if (!previous || sync.startMs > previous.startMs) previous = { index, startMs: sync.startMs, endMs: typeof sync.endMs === "number" ? sync.endMs : null };
+  });
+  return issues;
 }
 
 function rejectedPlan(lineCount: number, unmatched: number, reason: string): LyricSyncPlan {
@@ -210,36 +196,29 @@ function longestIncreasing(values: readonly number[]): Set<number> {
 }
 
 /**
- * Check a sync file against the project's lyric lines and turn it into
- * timeline candidates. Nothing here throws: a stale or foreign file comes
- * back `rejected`, single bad lines come back in `skipped`.
+ * Check a draft's timings against the project's lyric lines and turn them
+ * into timeline candidates. Nothing here throws: a foreign draft comes back
+ * `rejected`, single bad lines come back in `skipped`.
  *
- * - `hashMatches`: the file's `draftSha256` is the draft the project was made
- *   from. Then a line id is enough. Otherwise only lines that carry their
- *   `text` are used, each checked (and if needed re-attached) by that text.
+ * - Every timing travels with its line text. Same id + same text = used;
+ *   otherwise the timing follows its words to the nearest unused line with
+ *   the same text (a newer JSON with inserted or renumbered lines), or is
+ *   skipped when the text no longer exists.
  * - Timings come out in line order, strictly increasing; a line that breaks
  *   the order is skipped (the fewest possible), never re-ordered.
  */
 export function planLyricSync(
-  sync: LyricSyncFile,
+  sync: LyricSyncSet,
   target: { songId: string; targetLanguage: string; lines: readonly { id: string; text: string }[] },
-  options: { hashMatches: boolean; durationMs?: number },
+  options: { durationMs?: number } = {},
 ): LyricSyncPlan {
   const lineCount = target.lines.length;
-  const unmatched = sync.unmatched.length;
+  const unmatched = sync.untimed;
   if (sync.songId !== target.songId) {
-    return rejectedPlan(lineCount, unmatched, `the sync file is for "${sync.songId}", this song is "${target.songId}"`);
+    return rejectedPlan(lineCount, unmatched, `the timings are for "${sync.songId}", this song is "${target.songId}"`);
   }
   if (sync.targetLanguage !== target.targetLanguage) {
-    return rejectedPlan(lineCount, unmatched, `the sync file is for language "${sync.targetLanguage}", this song is "${target.targetLanguage}"`);
-  }
-  const withText = sync.lines.filter((line) => line.text !== undefined).length;
-  if (!options.hashMatches && withText === 0 && sync.lines.length > 0) {
-    return rejectedPlan(
-      lineCount,
-      unmatched,
-      "the JSON changed after the sync file was made (draftSha256 does not match) and its lines carry no text to check them by",
-    );
+    return rejectedPlan(lineCount, unmatched, `the timings are for language "${sync.targetLanguage}", this song is "${target.targetLanguage}"`);
   }
 
   const index = new Map(target.lines.map((line, position) => [line.id, position]));
@@ -252,29 +231,21 @@ export function planLyricSync(
 
   for (const line of sync.lines) {
     let position = index.get(line.lineId);
-    if (line.text !== undefined) {
-      const key = syncTextKey(line.text);
-      if (position === undefined || keys[position] !== key || used.has(position)) {
-        // Follow the text: the nearest unused line with the same words.
-        const anchor = position ?? placed[placed.length - 1]?.position ?? 0;
-        let best: number | undefined;
-        keys.forEach((candidateKey, candidatePosition) => {
-          if (candidateKey !== key || used.has(candidatePosition) || !key) return;
-          if (best === undefined || Math.abs(candidatePosition - anchor) < Math.abs(best - anchor)) best = candidatePosition;
-        });
-        if (best === undefined) {
-          skipped.push({ lineId: line.lineId, reason: position === undefined ? "unknown-line" : "text-changed" });
-          continue;
-        }
-        if (best !== position) relocated += 1;
-        position = best;
+    const key = syncTextKey(line.text);
+    if (position === undefined || keys[position] !== key || used.has(position)) {
+      // Follow the text: the nearest unused line with the same words.
+      const anchor = position ?? placed[placed.length - 1]?.position ?? 0;
+      let best: number | undefined;
+      keys.forEach((candidateKey, candidatePosition) => {
+        if (candidateKey !== key || used.has(candidatePosition) || !key) return;
+        if (best === undefined || Math.abs(candidatePosition - anchor) < Math.abs(best - anchor)) best = candidatePosition;
+      });
+      if (best === undefined) {
+        skipped.push({ lineId: line.lineId, reason: position === undefined ? "unknown-line" : "text-changed" });
+        continue;
       }
-    } else if (!options.hashMatches) {
-      skipped.push({ lineId: line.lineId, reason: "unverified" });
-      continue;
-    } else if (position === undefined) {
-      skipped.push({ lineId: line.lineId, reason: "unknown-line" });
-      continue;
+      if (best !== position) relocated += 1;
+      position = best;
     }
     const lineId = target.lines[position].id;
     if (used.has(position)) {
@@ -315,8 +286,6 @@ export function planLyricSync(
   }
 
   const warnings: string[] = [];
-  if (!options.hashMatches && sync.draftSha256) warnings.push("the JSON changed after the sync file was made; each line was checked by its text");
-  if (!options.hashMatches && withText < sync.lines.length) warnings.push(`${sync.lines.length - withText} timing(s) without line text could not be checked and were left out`);
   if (lineCount > 0 && ordered.length / lineCount < 0.5) warnings.push(`only ${ordered.length} of ${lineCount} lines got a timing`);
   return { candidates: ordered, skipped, unmatched, lineCount, relocated, endsTrimmed, rejected: null, warnings };
 }
@@ -414,13 +383,11 @@ export function countReasons(skipped: readonly LyricSyncSkip[]): Partial<Record<
 export function skipReasonLabel(reason: LyricSyncSkipReason): { fa: string; en: string } {
   switch (reason) {
     case "unknown-line":
-      return { fa: "سطر در JSON نیست", en: "line not in the JSON" };
+      return { fa: "سطر در JSON پروژه نیست", en: "line not in the project JSON" };
     case "duplicate":
       return { fa: "تکراری", en: "duplicate" };
     case "text-changed":
       return { fa: "متن سطر عوض شده", en: "line text changed" };
-    case "unverified":
-      return { fa: "بدون متن، قابل بررسی نبود", en: "no text to check" };
     case "end-before-start":
       return { fa: "پایان قبل از شروع", en: "end before start" };
     case "after-audio-end":

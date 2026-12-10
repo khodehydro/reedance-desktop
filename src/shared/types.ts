@@ -373,7 +373,11 @@ export interface DraftCredits {
   noticeEn?: string;
 }
 
-/** Content-only `.rddraft.json` (v1). No media, no timings, no keys. */
+/**
+ * Content-only `.rddraft.json` (v1). No media, no keys, no published timings.
+ * A delivered draft may suggest line timings in `lyrics[].sync` (1.0.41); they
+ * are taken out on import, so a project's content never holds them.
+ */
 export interface DraftContent {
   draftSchemaVersion: 1;
   songId: string;
@@ -720,7 +724,7 @@ export interface LyricMark {
   confidence?: number | null;
 }
 
-/** Origin of a lyric timing: the operator, an imported `.lyricsync.json`, or the automatic Whisper sync. */
+/** Origin of a lyric timing: the operator, imported `lyrics[].sync` of a draft, or the automatic Whisper sync. */
 export type MarkSource = "manual" | "imported" | "whisper";
 
 /** One row sent by the timeline when it saves (source/confidence optional: absent = manual). */
@@ -732,7 +736,7 @@ export interface MarkPatch {
   confidence?: number | null;
 }
 
-/** What happened to a `<stem>.lyricsync.json` found next to a draft (1.0.40). */
+/** What happened to the timings a draft carried on its lines (`lyrics[].sync`, 1.0.41). */
 export interface LyricSyncReport {
   fileName: string;
   /** Lines that got an imported timing. */
@@ -911,7 +915,7 @@ export interface ImportOutcome {
   title: string;
   issues: Issue[];
   warnings: Issue[];
-  /** Present when a `<stem>.lyricsync.json` lay next to the draft. */
+  /** Present when the draft carried timings on its lines (`lyrics[].sync`). */
   lyricSync?: LyricSyncReport;
 }
 
@@ -935,7 +939,7 @@ export interface ReplaceDraftOutcome {
   story: { total: number; kept: number; moved: number; restored: number; parked: number; needTiming: number };
   nextVersionCode: number;
   warnings: number;
-  /** Present when a `<stem>.lyricsync.json` lay next to the new draft. */
+  /** Present when the new draft carried timings on its lines (`lyrics[].sync`). */
   lyricSync?: LyricSyncReport;
 }
 
@@ -1270,7 +1274,7 @@ export interface StudioApi {
     save(projectId: string, marks: MarkPatch[]): Promise<ProjectDetail>;
     distribute(projectId: string): Promise<ProjectDetail>;
     setReviewed(projectId: string, lineIds: string[], reviewed: boolean): Promise<ProjectDetail>;
-    /** Pick a `.lyricsync.json` and check it against the song (null = cancelled). Nothing is written. */
+    /** Pick a synced draft and check its `lyrics[].sync` against the song (null = cancelled). Nothing is written. */
     loadLyricSync(projectId: string): Promise<LyricSyncLoad | null>;
   };
   /** Story narration sync: same shape as `marks`, timed against `media.storyAudio`. */

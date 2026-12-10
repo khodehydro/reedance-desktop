@@ -1,0 +1,41 @@
+{
+  "$comment": "Reedance Studio 1.0.41: optional suggested timing on a song draft lyric line (lyrics[].sync). Draft only — merged into $defs.untimedLine of the draft validator. lesson.json keeps its own line shape; the studio strips sync on import and publishes only startMs/endMs from its timeline.",
+  "properties": {
+    "sync": {
+      "$ref": "#/$defs/lineSync"
+    }
+  },
+  "$defs": {
+    "lineSync": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Suggested timing of this line against a common release of the song (from public synced-lyrics sources). The studio imports it labelled 'imported' and unconfirmed; the operator confirms it on the timeline. Omit sync on lines without a trustworthy timing.",
+      "required": ["startMs"],
+      "properties": {
+        "startMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 21600000,
+          "description": "Line start in milliseconds from the start of the song."
+        },
+        "endMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 21600000,
+          "description": "Optional line end (> startMs). Omit = the line lasts until the next line starts."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How sure the agent is about this timing (default 0.5). Under 0.6 is flagged for review."
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
+          "description": "Neutral label of the timing source (provider-a, provider-b, …). Never a brand name."
+        }
+      }
+    }
+  }
+}

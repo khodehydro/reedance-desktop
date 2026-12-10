@@ -393,14 +393,14 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await wait(50);
   assert.equal(endInput().value, "00:03.500", "Ctrl+Shift+Z redoes it");
 
-  // ---- 1.0.40: imported lyric timings (.lyricsync.json) and "Shift all" ----
+  // ---- 1.0.40/1.0.41: imported lyric timings (lyrics[].sync of a draft) and "Shift all" ----
   const toolbarButton = (pattern: RegExp) =>
     Array.from(doc.querySelectorAll(".timeline-status button")).find((button) => pattern.test(button.textContent ?? "")) as unknown as HTMLButtonElement;
-  assert.ok(toolbarButton(/ورود فایل سینک/), "the song timeline offers importing a sync file");
+  assert.ok(toolbarButton(/زمان‌ها از جیسون سینک‌شده/), "the song timeline can take the timings of a synced JSON");
   const lineTotal = doc.querySelectorAll(".line-row").length;
   const originalConfirm = window.confirm;
   window.confirm = () => true; // every mock line is timed already: replace them all
-  toolbarButton(/ورود فایل سینک/).click();
+  toolbarButton(/زمان‌ها از جیسون سینک‌شده/).click();
   await wait(200);
   window.confirm = originalConfirm;
   assert.ok(doc.querySelector(".import-note.is-low"), "the unsure imported line is yellow");

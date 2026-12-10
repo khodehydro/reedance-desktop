@@ -14,7 +14,7 @@ import {
   type ReetalkDraft,
   type TargetLanguage,
 } from "../shared/types";
-import { isLyricSyncFileName, LYRIC_SYNC_MAX_BYTES, lyricSyncNameFor, lyricSyncStem, parseLyricSync, planLyricSync, type LyricSyncFile } from "../shared/lyricsync";
+import { planLyricSync, splitDraftSync, type LyricSyncSet } from "../shared/lyricsync";
 import { audit, flushNow } from "./db";
 import { readFileLimited } from "./paths";
 import { applyLyricSync, createProject, getProjectDetail, loadProject, readMedia, readProjectContent, replaceProjectDraft, saveRawSnapshot } from "./projects";
@@ -43,17 +43,26 @@ const DRAFT_MAX_BYTES = 4 * 1024 * 1024;
  */
 export type ParsedDraft =
   | { kind: "reetalk"; draft: ReetalkDraft; bytes: Buffer; sha: string; warnings: Issue[] }
-  | { kind: "song"; draft: DraftContent; bytes: Buffer; sha: string; warnings: Issue[] };
+  | {
+      kind: "song";
+      /** The content without any `lyrics[].sync` (that is what a project stores). */
+      draft: DraftContent;
+      bytes: Buffer;
+      sha: string;
+      warnings: Issue[];
+      /** 1.0.41: the suggested timings the draft carried on its lines; null = none. */
+      sync: LyricSyncSet | null;
+    };
 
 /**
  * Read + fully validate a draft file without touching the database. Shared by
  * the first import and by "replace JSON" on an existing project.
  */
 export function parseDraftFile(filePath: string): ParsedDraft {
-  if (isLyricSyncFileName(path.basename(filePath))) {
+  if (/\.lyricsync\.json$/i.test(path.basename(filePath))) {
     throw new Error(
-      `this is a lyric sync file, not a draft: import "${lyricSyncStem(path.basename(filePath))}.rddraft.json" next to it — its timings are read automatically. ` +
-        "این فایل سینک لیریک است، نه پیش‌نویس: فایل ‎.rddraft.json‎ کنارش را وارد کنید؛ سینک خودکار خوانده می‌شود.",
+      "separate .lyricsync.json files are not used: the timings go into the draft itself, as lyrics[].sync on each line. " +
+        "فایل جداگانهٔ سینک استفاده نمی‌شود: زمان هر سطر داخل خود پیش‌نویس، در lyrics[].sync همان سطر، می‌آید.",
     );
   }
   const bytes = readFileLimited(filePath, DRAFT_MAX_BYTES);
@@ -91,13 +100,14 @@ export function parseDraftFile(filePath: string): ParsedDraft {
   if (structural.length) {
     throw new Error(`draft failed schema validation: ${formatIssues(structural.slice(0, 6))}`);
   }
-  const draft = parsed as DraftContent;
+  // The timings leave the content here: a project never stores lyrics[].sync.
+  const { draft, sync } = splitDraftSync(parsed as DraftContent & { lyrics: (DraftContent["lyrics"][number] & { sync?: unknown })[] });
   const semantic = validateContentSemantics(draft);
   const errors = semantic.filter((issue) => issue.severity === "error");
   if (errors.length) {
     throw new Error(`draft has blocking content errors: ${formatIssues(errors.slice(0, 6))}`);
   }
-  return { kind: "song", draft, bytes, sha, warnings: semantic.filter((issue) => issue.severity === "warning") };
+  return { kind: "song", draft, bytes, sha, warnings: semantic.filter((issue) => issue.severity === "warning"), sync };
 }
 
 export function importDraftFile(filePath: string): ImportOutcome {
@@ -108,7 +118,7 @@ export function importDraftFile(filePath: string): ImportOutcome {
   if (parsed.kind === "reetalk") {
     audit(projectId, "reetalk-draft-imported", "operator", { dialogueId: parsed.draft.dialogueId, turns: parsed.draft.turns.length });
   }
-  const lyricSync = importSidecarSync(projectId, filePath, parsed.bytes);
+  const lyricSync = parsed.kind === "song" ? applyDraftSync(projectId, parsed.sync, path.basename(filePath)) : undefined;
   flushNow();
   const outcome: ImportOutcome =
     parsed.kind === "reetalk"
@@ -117,76 +127,45 @@ export function importDraftFile(filePath: string): ImportOutcome {
   return lyricSync ? { ...outcome, lyricSync } : outcome;
 }
 
-/* ----------------------- synced lyrics (1.0.40) ----------------------- */
-
-/** sha256 of the draft bytes as written, with LF and with CRLF line ends (git may convert them). */
-function draftShaVariants(bytes: Buffer): Set<string> {
-  const text = bytes.toString("utf8");
-  const lf = text.replace(/\r\n/g, "\n");
-  return new Set([sha256Hex(bytes), sha256Hex(Buffer.from(lf, "utf8")), sha256Hex(Buffer.from(lf.replace(/\n/g, "\r\n"), "utf8"))]);
-}
-
-function readLyricSyncFile(file: string): LyricSyncFile {
-  const bytes = readFileLimited(file, LYRIC_SYNC_MAX_BYTES);
-  let text: string;
-  try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-  } catch {
-    throw new Error("lyric sync file: not valid UTF-8");
-  }
-  if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) throw new Error("lyric sync file: starts with a UTF-8 BOM; save it as UTF-8 without BOM");
-  return parseLyricSync(text);
-}
+/* ----------------------- synced lyrics (1.0.40, in the draft since 1.0.41) ----------------------- */
 
 /**
- * The optional `<stem>.lyricsync.json` next to a draft that was just
- * imported or used to replace a project's JSON. A broken, foreign or stale
- * file never fails the draft: it comes back `rejected` with the reason.
+ * Put the timings a draft carried (`lyrics[].sync`) on the project that was
+ * just imported or replaced: fill only, labelled imported, unconfirmed.
+ * undefined = the draft had no timings (nothing to report, nothing changes).
  */
-function importSidecarSync(projectId: string, draftPath: string, draftBytes: Buffer): LyricSyncReport | undefined {
-  const fileName = lyricSyncNameFor(path.basename(draftPath));
-  const file = path.join(path.dirname(draftPath), fileName);
-  if (!fs.existsSync(file)) return undefined;
-  const empty: LyricSyncReport = { fileName, applied: 0, lowConfidence: 0, skipped: 0, skippedReasons: {}, unmatched: 0, lineCount: 0, rejected: null, warnings: [] };
+function applyDraftSync(projectId: string, sync: LyricSyncSet | null, fileName: string): LyricSyncReport | undefined {
+  if (!sync) return undefined;
   const content = readProjectContent(loadProject(projectId));
-  if (isReeTalkContent(content)) return { ...empty, rejected: "lyric sync files are for songs only" };
-  let sync: LyricSyncFile;
-  try {
-    sync = readLyricSyncFile(file);
-  } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
-    audit(projectId, "lyric-sync-rejected", "system", { fileName, reason });
-    return { ...empty, lineCount: content.lyrics.length, rejected: reason };
-  }
+  if (isReeTalkContent(content)) return undefined;
   const plan = planLyricSync(
     sync,
     { songId: content.songId, targetLanguage: content.targetLanguage, lines: content.lyrics },
-    { hashMatches: !!sync.draftSha256 && draftShaVariants(draftBytes).has(sync.draftSha256), durationMs: readMedia(projectId)?.media.durationMs ?? 0 },
+    { durationMs: readMedia(projectId)?.media.durationMs ?? 0 },
   );
   if (plan.rejected) audit(projectId, "lyric-sync-rejected", "system", { fileName, reason: plan.rejected });
   return applyLyricSync(projectId, plan, fileName);
 }
 
 /**
- * A sync file picked on the timeline: checked against the song as it is now
- * (its draft hash against the JSON the project was last imported from).
- * Nothing is written — the timeline applies it as one undoable step.
+ * A synced draft picked on the timeline (for a song made before its JSON had
+ * timings): fully validated like an import, then its timings are checked
+ * against the song as it is now — each by its line text. The project content
+ * is NOT replaced and nothing is written; the timeline applies the timings as
+ * one undoable step.
  */
 export function loadLyricSyncFor(projectId: string, file: string): LyricSyncLoad {
-  const row = loadProject(projectId);
-  const content = readProjectContent(row);
-  if (isReeTalkContent(content)) throw new Error("lyric sync files are for songs only");
-  const sync = readLyricSyncFile(file);
-  let hashes = new Set([row.raw_sha256]);
-  try {
-    if (row.raw_json_path && fs.existsSync(row.raw_json_path)) hashes = draftShaVariants(fs.readFileSync(row.raw_json_path));
-  } catch {
-    // the stored hash alone
+  const content = readProjectContent(loadProject(projectId));
+  if (isReeTalkContent(content)) throw new Error("synced lyrics are for songs only");
+  const parsed = parseDraftFile(file);
+  if (parsed.kind !== "song") throw new Error("this is a ReeTalk draft, not a song");
+  if (!parsed.sync || !parsed.sync.lines.length) {
+    throw new Error("this JSON has no timings (no lyrics[].sync) · این جیسون زمانی ندارد (lyrics[].sync ندارد)");
   }
   const plan = planLyricSync(
-    sync,
+    parsed.sync,
     { songId: content.songId, targetLanguage: content.targetLanguage, lines: content.lyrics },
-    { hashMatches: !!sync.draftSha256 && hashes.has(sync.draftSha256), durationMs: readMedia(projectId)?.media.durationMs ?? 0 },
+    { durationMs: readMedia(projectId)?.media.durationMs ?? 0 },
   );
   audit(projectId, "lyric-sync-loaded", "operator", { fileName: path.basename(file), candidates: plan.candidates.length, rejected: plan.rejected });
   return { fileName: path.basename(file), plan };
@@ -201,7 +180,7 @@ export function replaceDraftFile(projectId: string, filePath: string): ReplaceDr
   const parsed = parseDraftFile(filePath);
   const snapshotPath = saveRawSnapshot(parsed.sha, parsed.bytes);
   const outcome = replaceProjectDraft(projectId, parsed.draft, { rawPath: snapshotPath, rawSha256: parsed.sha });
-  const lyricSync = importSidecarSync(projectId, filePath, parsed.bytes);
+  const lyricSync = parsed.kind === "song" ? applyDraftSync(projectId, parsed.sync, path.basename(filePath)) : undefined;
   if (!lyricSync) return { ...outcome, warnings: parsed.warnings.length };
   flushNow();
   return { ...outcome, detail: lyricSync.applied ? getProjectDetail(projectId) : outcome.detail, warnings: parsed.warnings.length, lyricSync };

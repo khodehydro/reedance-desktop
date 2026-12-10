@@ -525,7 +525,7 @@ export function registerIpc(): void {
 
   ipcMain.handle(CH.marksLoadLyricSync, async (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
-    const file = await pickFile([{ name: "Reedance lyric sync (*.lyricsync.json)", extensions: ["json"] }], "Import synced lyric timings (*.lyricsync.json)", "draft");
+    const file = await pickFile([{ name: "Synced Reedance draft (*.rddraft.json)", extensions: ["json"] }], "Take the timings from a synced draft (lyrics[].sync)", "draft");
     if (!file) return null;
     return loadLyricSyncFor(project, file);
   });

@@ -1,25 +1,25 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test, { after, before } from "node:test";
 import type { DraftContent, RightsChecklist } from "../src/shared/types";
 import { closeDatabase, openDatabase } from "../src/main/db";
-import { importDraftFile, loadLyricSyncFor, replaceDraftFile } from "../src/main/import";
+import { importDraftFile, loadLyricSyncFor, parseDraftFile, replaceDraftFile } from "../src/main/import";
 import { importAudio } from "../src/main/media";
-import { getProjectDetail, readMarks, readMedia, saveMarks, saveMedia, setReviewed } from "../src/main/projects";
+import { getProjectDetail, loadProject, readMarks, readMedia, readProjectContent, saveMarks, saveMedia, setReviewed } from "../src/main/projects";
 import { assembleLesson } from "../src/main/lesson";
-import { validateLessonStructure } from "../src/main/validation";
+import { validateDraftStructure, validateLessonStructure } from "../src/main/validation";
 
 /**
- * 1.0.40: a `<stem>.lyricsync.json` next to a draft puts imported, labelled,
- * unconfirmed timings on the song — without changing the draft rules, the
- * lesson or the pack.
+ * 1.0.41: the content agent puts suggested timings on the lines of the song
+ * draft itself (`lyrics[].sync`). The studio takes them out on import, puts
+ * them on the timeline labelled "imported" and unconfirmed, and never lets
+ * them reach the project content, lesson.json or the pack.
  */
 const repo = path.join(__dirname, "..");
 const fixtures = path.join(repo, "contracts", "fixtures");
-const demoDir = path.join(fixtures, "lyricsync");
+const demo = path.join(fixtures, "lyricsync", "lyric-sync-demo.rddraft.json");
 const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "reedance-lyricsync-test-"));
 process.env.REEDANCE_STUDIO_ROOT = workspace;
 process.env.REEDANCE_SQL_WASM_DIR = path.join(repo, "node_modules", "sql.js", "dist");
@@ -37,6 +37,9 @@ const rights: RightsChecklist = {
   coverCredit: "",
 };
 
+type Line = DraftContent["lyrics"][number] & { sync?: Record<string, unknown> };
+type Synced = Omit<DraftContent, "lyrics"> & { lyrics: Line[] };
+
 const timing = (projectId: string) =>
   Object.fromEntries(
     readMarks(projectId)
@@ -44,28 +47,25 @@ const timing = (projectId: string) =>
       .map((mark) => [mark.lineId, { startMs: mark.startMs, endMs: mark.endMs, source: mark.source ?? null, confidence: mark.confidence ?? null }]),
   );
 
-/**
- * A copy of the demo pair in its own folder. `songId` renames the song in both
- * files (one project per id); `rehash` re-stamps draftSha256 for the copied
- * draft before `draft` edits it (as the content agent would), `crlf` then writes the draft with CRLF.
- */
-function demoCopy(
-  name: string,
-  options: { songId?: string; draft?: (text: string) => string; sync?: (text: string) => string; rehash?: boolean; crlf?: boolean } = {},
-): string {
-  const dir = path.join(workspace, name);
-  fs.mkdirSync(dir, { recursive: true });
-  const rename = (text: string) => (options.songId ? text.split('"lyric-sync-demo"').join(`"${options.songId}"`) : text);
-  let draft = rename(fs.readFileSync(path.join(demoDir, "lyric-sync-demo.rddraft.json"), "utf8"));
-  // The sync is stamped for the draft as it was *before* any later edit.
-  const stamped = createHash("sha256").update(draft, "utf8").digest("hex");
-  if (options.draft) draft = options.draft(draft);
-  let sync = rename(fs.readFileSync(path.join(demoDir, "lyric-sync-demo.lyricsync.json"), "utf8"));
-  if (options.rehash) sync = sync.replace(/"draftSha256": "[0-9a-f]{64}"/, `"draftSha256": "${stamped}"`);
-  if (options.sync) sync = options.sync(sync);
-  fs.writeFileSync(path.join(dir, "lyric-sync-demo.rddraft.json"), options.crlf ? draft.replace(/\n/g, "\r\n") : draft);
-  fs.writeFileSync(path.join(dir, "lyric-sync-demo.lyricsync.json"), sync);
-  return path.join(dir, "lyric-sync-demo.rddraft.json");
+const demoDraft = (): Synced => JSON.parse(fs.readFileSync(demo, "utf8")) as Synced;
+
+/** Write a (changed) copy of the synced demo draft; `songId` gives it its own project. */
+function draftCopy(name: string, change: (draft: Synced) => void = () => undefined, songId?: string): string {
+  const draft = demoDraft();
+  if (songId) draft.songId = songId;
+  change(draft);
+  const file = path.join(workspace, name, `${draft.songId}.rddraft.json`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(draft, null, 2)}\n`);
+  return file;
+}
+
+/** The demo with a spoken intro first: every line id shifts by one. */
+function withIntro(draft: Synced, introSync?: Record<string, unknown>): void {
+  const intro: Line = { ...draft.lyrics[0], id: "line-1", text: "Hey.", tokens: [{ surface: "Hey.", translationFa: "هی", translationEn: "hey" }] };
+  delete intro.sync;
+  if (introSync) intro.sync = introSync;
+  draft.lyrics = [intro, ...draft.lyrics.map((line, index) => ({ ...line, id: `line-${index + 2}` }))];
 }
 
 before(async () => {
@@ -79,15 +79,25 @@ after(() => {
 
 let projectId = "";
 
-test("import: the sidecar timings land labelled, unconfirmed, with their confidence", () => {
-  const outcome = importDraftFile(path.join(demoDir, "lyric-sync-demo.rddraft.json"));
+test("the synced fixture passes the draft schema; the timings never enter the project content", () => {
+  assert.deepEqual(validateDraftStructure(demoDraft()), [], "lyrics[].sync is part of the draft contract");
+  const parsed = parseDraftFile(demo);
+  assert.equal(parsed.kind, "song");
+  if (parsed.kind !== "song") return;
+  assert.equal(parsed.sync?.lines.length, 5);
+  assert.equal(parsed.sync?.untimed, 2);
+  assert.ok(parsed.draft.lyrics.every((line) => !("sync" in line)), "parse hands out the content without sync");
+});
+
+test("import: the timings on the lines land labelled, unconfirmed, with their confidence", () => {
+  const outcome = importDraftFile(demo);
   projectId = outcome.projectId;
   assert.ok(outcome.lyricSync, "the report is part of the import outcome");
-  assert.equal(outcome.lyricSync.fileName, "lyric-sync-demo.lyricsync.json");
+  assert.equal(outcome.lyricSync.fileName, "lyric-sync-demo.rddraft.json");
   assert.equal(outcome.lyricSync.rejected, null);
-  assert.equal(outcome.lyricSync.applied, 5, "the hash matches, so line-6 (no text) counts too");
+  assert.equal(outcome.lyricSync.applied, 5);
   assert.equal(outcome.lyricSync.lowConfidence, 1);
-  assert.equal(outcome.lyricSync.unmatched, 2);
+  assert.equal(outcome.lyricSync.unmatched, 2, "line-4 and line-7 came without a timing");
   assert.equal(outcome.lyricSync.lineCount, 7);
   const marks = timing(projectId);
   assert.deepEqual(Object.keys(marks).sort(), ["line-1", "line-2", "line-3", "line-5", "line-6"]);
@@ -97,47 +107,58 @@ test("import: the sidecar timings land labelled, unconfirmed, with their confide
   const detail = getProjectDetail(projectId);
   assert.ok(detail.marks.every((mark) => !mark.reviewed), "imported timings are never reviewed on arrival");
   assert.equal(detail.summary.timedCount, 5);
+  const stored = readProjectContent(loadProject(projectId)) as Synced;
+  assert.ok(stored.lyrics.every((line) => !("sync" in line)), "the project content holds no sync");
+  assert.match(fs.readFileSync(loadProject(projectId).raw_json_path!, "utf8"), /"sync"/, "the raw snapshot keeps the delivered bytes");
 });
 
-test("import: a draft without a sidecar is exactly as before", () => {
+test("import: a draft without timings is exactly as before", () => {
   const outcome = importDraftFile(path.join(fixtures, "quiet-step.rddraft.json"));
   assert.equal(outcome.lyricSync, undefined);
   assert.equal(readMarks(outcome.projectId).filter((mark) => mark.startMs !== null).length, 0);
 });
 
-test("import: a broken or foreign sidecar never fails the draft", () => {
-  const broken = importDraftFile(demoCopy("broken", { songId: "broken-sync", sync: () => "{ not json" }));
-  assert.match(broken.lyricSync?.rejected ?? "", /not valid JSON/);
-  assert.equal(readMarks(broken.projectId).filter((mark) => mark.startMs !== null).length, 0);
-  const foreign = importDraftFile(demoCopy("foreign", { songId: "foreign-sync", sync: (text) => text.replace('"songId": "foreign-sync"', '"songId": "rare"') }));
-  assert.match(foreign.lyricSync?.rejected ?? "", /for "rare"/);
-  assert.throws(() => importDraftFile(path.join(demoDir, "lyric-sync-demo.lyricsync.json")), /lyric sync file, not a draft/);
+test("the draft rules stay strict: sync only on lyric lines, only its own keys, no flat startMs", () => {
+  const refused = (name: string, change: (draft: Synced) => void, pattern: RegExp) =>
+    assert.throws(() => importDraftFile(draftCopy(name, change, `refused-${name}`)), pattern, name);
+  refused("negative", (draft) => (draft.lyrics[0].sync = { startMs: -5 }), /schema validation/);
+  refused("decimal", (draft) => (draft.lyrics[0].sync = { startMs: 1.5 }), /schema validation/);
+  refused("text-ms", (draft) => (draft.lyrics[0].sync = { startMs: "1480" }), /schema validation/);
+  refused("extra-key", (draft) => (draft.lyrics[0].sync = { startMs: 1, provider: "x" }), /schema validation/);
+  refused("brand", (draft) => (draft.lyrics[0].sync = { startMs: 1, source: "Musixmatch API" }), /schema validation/);
+  refused("confidence", (draft) => (draft.lyrics[0].sync = { startMs: 1, confidence: 1.5 }), /schema validation/);
+  refused("flat", (draft) => Object.assign(draft.lyrics[0], { startMs: 1480 }), /only Windows may add/);
+  refused("elsewhere", (draft) => Object.assign(draft, { sync: { startMs: 1 } }), /only Windows may add|schema validation/);
+  refused("in-sync-media", (draft) => (draft.lyrics[0].sync = { startMs: 1, media: {} }), /schema validation/);
+  assert.throws(() => importDraftFile(path.join(workspace, "Rare.lyricsync.json")), /lyrics\[\]\.sync/);
 });
 
-test("import: CRLF line ends (git on Windows) still match the draft hash", () => {
-  const outcome = importDraftFile(demoCopy("crlf", { songId: "crlf-sync", rehash: true, crlf: true }));
-  assert.equal(outcome.lyricSync?.applied, 5);
-  assert.equal(outcome.lyricSync?.skippedReasons.unverified, undefined);
+test("import: impossible single timings are left out and reported, the rest still lands", () => {
+  const outcome = importDraftFile(
+    draftCopy(
+      "bad-lines",
+      (draft) => {
+        draft.lyrics[1].sync = { startMs: 3850, endMs: 3000 }; // end before start
+        draft.lyrics[2].sync = { startMs: 500 }; // before line-1: out of order
+      },
+      "bad-lines-sync",
+    ),
+  );
+  assert.equal(outcome.lyricSync?.applied, 3);
+  assert.deepEqual(outcome.lyricSync?.skippedReasons, { "end-before-start": 1, "out-of-order": 1 });
 });
 
-test("import: an edited draft keeps the lines whose text still matches, drops the unverifiable one", () => {
-  const outcome = importDraftFile(demoCopy("edited", { songId: "edited-sync", rehash: true, draft: (text) => text.replace("Hope is a small light.", "Hope: a small light.") }));
-  assert.equal(outcome.lyricSync?.applied, 4, "translation edited: the hash differs, line-6 has no text to check");
-  assert.equal(outcome.lyricSync?.skippedReasons.unverified, 1);
-  assert.ok(outcome.lyricSync?.warnings.some((warning) => /checked by its text/.test(warning)));
-});
-
-test("the lesson and the pack get startMs/endMs only — never the label or the confidence", () => {
+test("the lesson and the pack get startMs/endMs only — never the label, the confidence or sync", () => {
   const { media } = importAudio(projectId, path.join(fixtures, "audio.wav"), null);
   saveMedia(projectId, { ...media, durationMs: Math.max(media.durationMs, 30_000) }, true);
-  const detail = getProjectDetail(projectId);
-  const content = detail.content as DraftContent;
+  const content = getProjectDetail(projectId).content as DraftContent;
   // Time the two remaining lines by hand so the lesson can be built.
   saveMarks(projectId, [{ lineId: "line-4", startMs: 12_000, endMs: null }, { lineId: "line-7", startMs: 20_000, endMs: null }], readMedia(projectId)!.media, content);
   const lesson = assembleLesson({ content, marks: readMarks(projectId), media: readMedia(projectId)!.media, rights });
   assert.deepEqual(validateLessonStructure(lesson), []);
   const json = JSON.stringify(lesson);
-  assert.ok(!/"source"\s*:\s*"imported"|confidence|provider-a|lyricsync/.test(json), "no sync metadata in lesson.json");
+  assert.ok(!/"sync"|"source"\s*:\s*"imported"|confidence|provider-a/.test(json), "no sync metadata in lesson.json");
+  assert.equal(lesson.lyrics[0].startMs, 1480);
   assert.equal(timing(projectId)["line-4"].source, "manual", "a timing made by hand is labelled manual");
 });
 
@@ -155,52 +176,32 @@ test("editing an imported line by hand makes it manual; the same times with anot
   saveMarks(projectId, [{ lineId: "line-1", startMs: 1480, endMs: 2960, source: "imported", confidence: 0.98 }], media, content);
 });
 
-test("replace JSON: imported timings follow their text (renumbered ids) and keep label + confidence", () => {
-  // The new JSON inserts a spoken intro first: every id shifts by one.
-  const replacing = demoCopy("replace", {
-    draft: (text) => {
-      const draft = JSON.parse(text) as DraftContent;
-      const intro = { ...draft.lyrics[0], id: "line-1", text: "Hey.", tokens: [{ surface: "Hey.", translationFa: "هی", translationEn: "hey" }] };
-      draft.lyrics = [intro, ...draft.lyrics.map((line, index) => ({ ...line, id: `line-${index + 2}` }))];
-      return `${JSON.stringify(draft, null, 2)}\n`;
-    },
-    sync: () => "{}",
+test("replace JSON without timings: imported timings follow their text (renumbered ids) and keep label + confidence", () => {
+  const replacing = draftCopy("replace", (draft) => {
+    withIntro(draft);
+    for (const line of draft.lyrics) delete line.sync;
   });
-  fs.rmSync(replacing.replace(".rddraft.json", ".lyricsync.json"));
   const before = timing(projectId);
   const outcome = replaceDraftFile(projectId, replacing);
-  assert.equal(outcome.lyricSync, undefined, "no sidecar this time");
+  assert.equal(outcome.lyricSync, undefined, "no timings in this JSON");
   const after = timing(projectId);
   assert.deepEqual(after["line-2"], before["line-1"], "old line-1 → new line-2, still imported (0.98)");
   assert.deepEqual(after["line-6"], before["line-5"], "old line-5 → new line-6, still imported and low (0.42)");
-  assert.equal(after["line-6"].source, "imported");
   assert.equal(after["line-1"], undefined, "the new intro has no timing");
 });
 
-test("replace JSON with a sidecar: fills only what has no timing, never overwrites the operator", () => {
-  const replacing = demoCopy("replace-2", {
-    draft: (text) => {
-      const draft = JSON.parse(text) as DraftContent;
-      const intro = { ...draft.lyrics[0], id: "line-1", text: "Hey.", tokens: [{ surface: "Hey.", translationFa: "هی", translationEn: "hey" }] };
-      draft.lyrics = [intro, ...draft.lyrics.map((line, index) => ({ ...line, id: `line-${index + 2}` }))];
-      return `${JSON.stringify(draft, null, 2)}\n`;
-    },
-    // Same content agent file, now with an intro timing (text-checked; the hash no longer matches).
-    sync: (text) => {
-      const sync = JSON.parse(text) as { lines: object[] };
-      sync.lines = [{ lineId: "x", text: "Hey.", startMs: 300, endMs: 900, confidence: 0.8, source: "provider-c" }, ...sync.lines];
-      return JSON.stringify(sync);
-    },
-  });
+test("replace JSON with timings: fills only what has no timing, never overwrites the operator", () => {
+  const replacing = draftCopy("replace-2", (draft) => withIntro(draft, { startMs: 300, endMs: 900, confidence: 0.8, source: "provider-c" }));
   const before = timing(projectId);
   const outcome = replaceDraftFile(projectId, replacing);
   assert.equal(outcome.lyricSync?.rejected, null);
   const after = timing(projectId);
-  assert.deepEqual(after["line-1"], { startMs: 300, endMs: 900, source: "imported", confidence: 0.8 }, "the new intro got the imported timing");
-  assert.deepEqual(after["line-3"], before["line-3"], "the hand-made line-2 (now line-3) is untouched");
-  assert.equal(after["line-5"].source, "manual", "the hand-made line-4 (now line-5) is untouched");
+  assert.deepEqual(after["line-1"], { startMs: 300, endMs: 900, source: "imported", confidence: 0.8 }, "the new intro got its timing");
+  assert.deepEqual(after["line-3"], before["line-3"], "the hand-made line (now line-3) is untouched");
+  assert.equal(after["line-5"].source, "manual", "the other hand-made line (now line-5) is untouched");
   assert.ok((outcome.lyricSync?.skippedReasons["kept-existing"] ?? 0) >= 2);
   assert.equal(outcome.detail.marks.find((mark) => mark.lineId === "line-1")?.source, "imported", "the returned detail already shows it");
+  assert.ok((readProjectContent(loadProject(projectId)) as Synced).lyrics.every((line) => !("sync" in line)));
 });
 
 test("a new audio parks the imported timings with their label; the old audio brings them back", () => {
@@ -218,11 +219,16 @@ test("a new audio parks the imported timings with their label; the old audio bri
   assert.deepEqual(timing(projectId), before);
 });
 
-test("timeline import: a picked file is checked, nothing is written", () => {
+test("timeline button: a synced JSON is checked against the song (by text), nothing is written, the content stays", () => {
   const before = timing(projectId);
-  const loaded = loadLyricSyncFor(projectId, path.join(demoDir, "lyric-sync-demo.lyricsync.json"));
-  assert.equal(loaded.fileName, "lyric-sync-demo.lyricsync.json");
+  const contentBefore = JSON.stringify(readProjectContent(loadProject(projectId)));
+  const loaded = loadLyricSyncFor(projectId, demo);
+  assert.equal(loaded.fileName, "lyric-sync-demo.rddraft.json");
   assert.equal(loaded.plan.rejected, null);
   assert.ok(loaded.plan.relocated >= 4, "the project's ids moved: the timings follow the text");
   assert.deepEqual(timing(projectId), before);
+  assert.equal(JSON.stringify(readProjectContent(loadProject(projectId))), contentBefore, "picking a JSON here never replaces the content");
+  assert.throws(() => loadLyricSyncFor(projectId, path.join(fixtures, "quiet-step.rddraft.json")), /no timings/);
+  const other = loadLyricSyncFor(projectId, draftCopy("other-song", () => undefined, "another-song"));
+  assert.match(other.plan.rejected ?? "", /for "another-song"/);
 });

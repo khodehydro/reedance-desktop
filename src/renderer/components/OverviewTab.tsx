@@ -284,7 +284,7 @@ export function OverviewTab({
           ))}
         </ul>
         {(() => {
-          // 1.0.40: timings from a .lyricsync.json stay "imported" until someone listened.
+          // 1.0.40: timings from a draft's lyrics[].sync stay "imported" until someone listened.
           const imported = detail.marks.filter((mark) => mark.source === "imported" && mark.startMs !== null);
           const pending = imported.filter((mark) => !mark.reviewed);
           if (pending.length === 0) return null;
@@ -293,8 +293,8 @@ export function OverviewTab({
           return (
             <Callout tone="warn" title={t(`سینک وارداتی: ${pending.length} سطر هنوز تأیید نشده`, `Imported sync: ${pending.length} line(s) not confirmed yet`)}>
               {t(
-                `${imported.length} از ${detail.summary.lineCount} سطر زمانش را از فایل ‎.lyricsync.json‎ گرفته${average !== null ? ` (میانگین اطمینان ${average}٪)` : ""}. در تایم‌لاین یک بار گوش کنید و «درست است» یا «تأیید همه» را بزنید. خروجی قفل نمی‌شود، ولی زمان منابع عمومی همیشه با فایل صوتی شما یکی نیست.`,
-                `${imported.length} of ${detail.summary.lineCount} lines took their timing from a .lyricsync.json${average !== null ? ` (average confidence ${average}%)` : ""}. Listen once on the timeline and press "OK" or "Confirm all". The export is not locked, but public timings do not always match your audio file.`,
+                `${imported.length} از ${detail.summary.lineCount} سطر زمانش را از جیسون سینک‌شده (lyrics[].sync) گرفته${average !== null ? ` (میانگین اطمینان ${average}٪)` : ""}. در تایم‌لاین یک بار گوش کنید و «درست است» یا «تأیید همه» را بزنید. خروجی قفل نمی‌شود، ولی زمان منابع عمومی همیشه با فایل صوتی شما یکی نیست.`,
+                `${imported.length} of ${detail.summary.lineCount} lines took their timing from a synced JSON (lyrics[].sync)${average !== null ? ` (average confidence ${average}%)` : ""}. Listen once on the timeline and press "OK" or "Confirm all". The export is not locked, but public timings do not always match your audio file.`,
               )}
             </Callout>
           );

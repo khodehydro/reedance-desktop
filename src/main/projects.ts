@@ -1550,7 +1550,7 @@ export function saveMarks(
 }
 
 /**
- * Put the timings of a checked `.lyricsync.json` on a song (1.0.40, import
+ * Put the timings of checked draft timings (`lyrics[].sync`) on a song (1.0.40, import
  * and replace JSON). "Fill" only: a timing the operator made, an automatic
  * one, or an imported one already confirmed stays; an unconfirmed imported
  * timing may be refreshed by the newer file. Every written row is labelled

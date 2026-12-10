@@ -1719,7 +1719,7 @@ body.is-dragging-line * {
   background: var(--panel);
 }
 
-/* ---- Imported lyric timings (.lyricsync.json, 1.0.40) ---- */
+/* ---- Imported lyric timings (lyrics[].sync of a draft, 1.0.40/1.0.41) ---- */
 .import-note {
   display: flex;
   align-items: center;

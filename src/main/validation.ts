@@ -172,6 +172,26 @@ function mergeFragment(lessonSchema: Record<string, unknown>, key: string, fileN
   return lessonSchema;
 }
 
+/**
+ * 1.0.41: a song draft line may carry a suggested timing (`lyrics[].sync`,
+ * contracts/draft-lyric-sync.fragment.json). Draft validator only: the
+ * published line keeps the v1 shape. A vendored copy that already defines
+ * `untimedLine.properties.sync` wins.
+ */
+export function extendDraftLyricSync(lessonSchema: Record<string, unknown>): Record<string, unknown> {
+  const defs = lessonSchema.$defs as Record<string, { properties?: Record<string, unknown> }> | undefined;
+  const line = defs?.untimedLine;
+  if (!line?.properties || line.properties.sync) return lessonSchema;
+  const file = path.join(contractsDir(), "draft-lyric-sync.fragment.json");
+  if (!fs.existsSync(file)) return lessonSchema;
+  const fragment = JSON.parse(fs.readFileSync(file, "utf8")) as { properties: Record<string, unknown>; $defs: Record<string, unknown> };
+  Object.assign(line.properties, fragment.properties);
+  for (const [key, value] of Object.entries(fragment.$defs)) {
+    if (!(key in defs!)) (defs as Record<string, unknown>)[key] = value;
+  }
+  return lessonSchema;
+}
+
 /** The draft accepts the same `highlights` object as the lesson. */
 function extendDraftHighlights(draftSchema: Record<string, unknown>, draftLesson: Record<string, unknown>): Record<string, unknown> {
   const properties = draftSchema.properties as Record<string, unknown> | undefined;
@@ -191,7 +211,7 @@ function ensureAjv(): void {
   lessonValidator = lessonInstance.getSchema("urn:reedance:lesson:v1") ?? lessonInstance.compile(lessonSchema);
   // Draft: same definitions, but an emptied grammar link list is tolerated.
   const draftInstance = newAjv();
-  const draftLesson = extendHighlights(extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json"))));
+  const draftLesson = extendHighlights(extendDraftLyricSync(extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json")))));
   const draftSchema = extendDraftHighlights(extendContractLanguages(loadSchema("draft.schema.json")), draftLesson);
   draftInstance.addSchema(draftLesson, "urn:reedance:lesson:v1");
   draftInstance.addSchema(draftSchema, "urn:reedance:draft:v1");
@@ -742,6 +762,8 @@ const FORBIDDEN_KEYS = new Set([
 ]);
 
 /** Reject media/timings/keys smuggled through the content-only draft. */
+const LYRIC_LINE = /^\$\.lyrics\[\d+\]$/;
+
 export function findForbiddenKeys(value: unknown, prefix = "$"): Issue[] {
   const issues: Issue[] = [];
   const walk = (node: unknown, location: string): void => {
@@ -756,6 +778,8 @@ export function findForbiddenKeys(value: unknown, prefix = "$"): Issue[] {
       return;
     }
     for (const [key, child] of Object.entries(node as Record<string, unknown>)) {
+      // 1.0.41: the one place a song draft may suggest a timing (checked by the draft schema).
+      if (key === "sync" && LYRIC_LINE.test(location)) continue;
       if (FORBIDDEN_KEYS.has(key)) {
         issues.push({
           path: `${location}.${key}`,

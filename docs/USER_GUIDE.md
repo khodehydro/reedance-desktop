@@ -84,29 +84,29 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
-## سینک آمادهٔ لیریک کنار جیسون (از نسخهٔ 1.0.40)
+## سینک آمادهٔ لیریک داخل خود جیسون (از نسخهٔ 1.0.41)
 
-پیش‌نویس آهنگ همچنان هیچ زمانی ندارد، ولی ایجنت محتوا می‌تواند زمان‌های پیشنهادیِ سطرها را در یک **فایل جدا کنار جیسون** بگذارد:
+ایجنت محتوا می‌تواند زمان پیشنهادی هر سطر را **روی همان سطر و در همان فایل `.rddraft.json`** بگذارد. فایل جداگانه‌ای لازم نیست:
 
+```json
+{ "id": "line-1", "text": "…", …, "sync": { "startMs": 1480, "endMs": 2960, "confidence": 0.98, "source": "provider-a" } }
 ```
-Rare.rddraft.json      محتوا (مثل قبل)
-Rare.lyricsync.json    زمان‌های پیشنهادی سطرها (اختیاری)
-```
 
-- **موقع ورود پیش‌نویس:** اگر فایل سینک کنار جیسون باشد، استودیو خودکار آن را می‌خواند. پیام ورود می‌گوید چند سطر از چند سطر زمان گرفت، چند سطر کم‌اطمینان است و چه سطرهایی کنار ماندند و چرا. آهنگ‌هایی که فایل سینک ندارند دقیقاً مثل قبل وارد می‌شوند.
-- **موقع «جایگزینی JSON»:** سینک‌های قبلی مثل همیشه با متن هر سطر منتقل می‌شوند. فایل سینکِ کنار جیسون تازه فقط سطرهایی را پر می‌کند که زمان ندارند.
-- **دکمهٔ «ورود فایل سینک» در تایم‌لاین:** برای آهنگ‌هایی که قبلاً ساخته‌اید. ورود فایل یک قدم در تاریخچه است و با **Ctrl+Z** برمی‌گردد. اگر سطرها از قبل زمان داشته باشند، استودیو می‌پرسد: «تأیید» یعنی همه جایگزین شوند و «لغو» یعنی زمان‌های فعلی بمانند و فقط بقیه پر شوند.
-- **برچسب «وارداتی»:** هر سطری که زمانش از فایل سینک آمده، در فهرست سطرها برچسب «وارداتی» و درصد اطمینان دارد. سطرهای کم‌اطمینان (زیر ۶۰٪) زرد می‌شوند و در فیلتر «بازبینی» می‌آیند. بعد از گوش دادن، «درست است» (برای یک سطر) یا «تأیید همه» را بزنید. اگر سطری را دستی جابه‌جا کنید، دیگر وارداتی حساب نمی‌شود. «پاک کردن وارداتی‌ها» همهٔ زمان‌های وارداتیِ تأییدنشده را برمی‌دارد.
-- **«جابه‌جایی همه»:** اگر همهٔ سطرها با هم کمی زودتر یا دیرتر از صدا هستند (فایل صوتی شما در شروع آهنگ سکوتِ بیشتر یا کمتری از نسخهٔ منبع دارد)، این دکمه را بزنید و مقدار را به ثانیه بنویسید: مثبت یعنی دیرتر و منفی یعنی زودتر، مثلاً `0.35` یا `-1.2`. این کار هم با Ctrl+Z برمی‌گردد.
-- **بقیه با Whisper:** اگر چند سطر زمان ندارند، در پنجرهٔ سینک خودکار دکمهٔ **«فقط … سطر بی‌زمان»** را بزنید. زمان‌های موجود (وارداتی یا دستی) دست نمی‌خورند و فقط سطرهای بی‌زمانی که بین آن‌ها جا می‌شوند پر می‌شوند.
+- **موقع ورود پیش‌نویس:** زمان‌ها خودکار برداشته می‌شوند. پیام ورود می‌گوید چند سطر از چند سطر زمان گرفت، چند سطر کم‌اطمینان است و چه سطرهایی کنار ماندند و چرا. محتوای پروژه `sync` را نگه نمی‌دارد. جیسون بدون زمان دقیقاً مثل قبل وارد می‌شود.
+- **موقع «جایگزینی JSON»:** سینک‌های قبلی مثل همیشه با متن هر سطر منتقل می‌شوند. زمان‌های داخل جیسون تازه فقط سطرهایی را پر می‌کنند که زمان ندارند.
+- **دکمهٔ «زمان‌ها از جیسون سینک‌شده» در تایم‌لاین:** برای آهنگی که قبلاً بدون زمان ساخته‌اید و حالا نسخهٔ سینک‌شدهٔ جیسونش رسیده است. فقط زمان‌ها برداشته می‌شوند و **محتوای پروژه عوض نمی‌شود**. هر زمان با متن سطرش به سطر درست وصل می‌شود. این کار با **Ctrl+Z** برمی‌گردد. اگر سطرها از قبل زمان داشته باشند، استودیو می‌پرسد: «تأیید» یعنی همه جایگزین شوند و «لغو» یعنی زمان‌های فعلی بمانند و فقط بقیه پر شوند.
+- **برچسب «وارداتی»:** هر سطری که زمانش از جیسون آمده، در فهرست سطرها برچسب «وارداتی» و درصد اطمینان دارد. سطرهای کم‌اطمینان (زیر ۶۰٪) زرد می‌شوند و در فیلتر «بازبینی» می‌آیند. بعد از گوش دادن، «درست است» (برای یک سطر) یا «تأیید همه» را بزنید. اگر سطری را دستی جابه‌جا کنید، دیگر وارداتی حساب نمی‌شود. «پاک کردن وارداتی‌ها» همهٔ زمان‌های وارداتیِ تأییدنشده را برمی‌دارد.
+- **«جابه‌جایی همه»:** اگر همهٔ سطرها با هم کمی زودتر یا دیرتر از صدا هستند (فایل صوتی شما در شروع آهنگ سکوتِ بیشتر یا کمتری از نسخهٔ رایج دارد)، این دکمه را بزنید و مقدار را به ثانیه بنویسید: مثبت یعنی دیرتر و منفی یعنی زودتر، مثلاً `0.35` یا `-1.2`. این کار هم با Ctrl+Z برمی‌گردد.
+- **بقیه با Whisper:** اگر چند سطر زمان ندارند، در پنجرهٔ سینک خودکار دکمهٔ **«فقط … سطر بی‌زمان»** را بزنید. زمان‌های موجود دست نمی‌خورند و فقط سطرهای بی‌زمانی که بین آن‌ها جا می‌شوند پر می‌شوند.
 - **قواعد ایمنی:**
   - زمانی که خودتان گذاشته‌اید، زمان Whisper و زمان وارداتیِ تأییدشده هیچ‌وقت بی‌اجازه بازنویسی نمی‌شوند.
-  - اگر فایل سینک مال آهنگ یا زبان دیگری باشد یا خراب باشد، کنار گذاشته می‌شود و دلیلش نمایش داده می‌شود؛ پیش‌نویس در هر حال وارد می‌شود.
-  - اگر جیسون بعد از ساخت فایل سینک اصلاح شده باشد، هر سطر با متن خودش بررسی می‌شود و فقط سطرهایی که متنشان عوض شده کنار می‌روند.
+  - سطری که زمانش ناممکن است (پایان قبل از شروع، بعد از پایان صوت، یا خارج از ترتیب) کنار می‌رود و دلیلش گزارش می‌شود.
   - ترتیب سطرها هیچ‌وقت به هم نمی‌خورد.
+  - زمان روی هر جای دیگر جیسون (بیرون از `lyrics[].sync`) مثل قبل کل فایل را رد می‌کند.
 - در «نمای کلی» و «بازبینی و خروجی»، تا وقتی سطر وارداتیِ تأییدنشده‌ای باقی است، تعداد این سطرها یادآوری می‌شود. خروجی قفل نمی‌شود، ولی زمان منابع عمومی همیشه با فایل صوتی شما یکی نیست؛ یک بار گوش دادن لازم است.
-- برچسب و درصد اطمینان فقط داخل استودیو هستند. فایل `lesson.json` و بستهٔ نهایی مثل همیشه فقط زمان شروع و پایان سطرها را دارند.
-- قالب دقیق فایل برای ایجنت محتوا: `docs/prompts/STUDIO_LYRIC_SYNC_IMPORT_FA.md`. نمونهٔ کامل: `contracts/fixtures/lyricsync/`.
+- `sync`، برچسب و درصد اطمینان فقط داخل استودیو هستند. فایل `lesson.json` و بستهٔ نهایی مثل همیشه فقط زمان شروع و پایان سطرها را دارند.
+- فایل جداگانهٔ `.lyricsync.json` نسخهٔ 1.0.40 دیگر خوانده نمی‌شود.
+- قالب دقیق برای ایجنت محتوا: `docs/prompts/STUDIO_LYRIC_SYNC_IMPORT_FA.md`. نمونهٔ کامل: `contracts/fixtures/lyricsync/lyric-sync-demo.rddraft.json`.
 
 ## برگشت و جلو برای صوت و کاور (از نسخهٔ 1.0.39)
 
@@ -484,7 +484,7 @@ The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
 
-**Synced lyrics next to the JSON (1.0.40).** A song draft still carries no timings, but a `<stem>.lyricsync.json` next to `<stem>.rddraft.json` can suggest them. The studio reads it on import and on "Replace JSON", and the timeline has an "Import sync file" button for existing songs (one undo step). Timings land labelled "imported" with their confidence; lines under 60% are yellow and in the "Review" filter. "OK" / "Confirm all" confirm them after listening, and "Clear imported" removes the unconfirmed ones. Only lines without a timing are filled: your own, Whisper's or confirmed timings are never overwritten unless you agree. A foreign, broken or stale file is refused with the reason while the draft imports anyway; after a JSON edit each line is checked by its text, and the line order is never broken. "Shift all" moves every timing earlier or later at once (for audio with more or less lead-in). The Whisper dialog can fill "only the untimed lines". Labels never reach `lesson.json` or the pack. File format: `docs/prompts/STUDIO_LYRIC_SYNC_IMPORT_FA.md`; example: `contracts/fixtures/lyricsync/`.
+**Synced lyrics inside the JSON (1.0.41).** The content agent may put a suggested timing on each song line of the draft itself: `lyrics[].sync` = `{ startMs, endMs?, confidence?, source? }`. That is the only place a draft may carry `startMs`/`endMs`; anywhere else still refuses the file. The studio takes the timings out on import and on "Replace JSON" (project content never keeps `sync`), and the timeline button "Timings from a synced JSON" takes them from a newer draft of an existing song without replacing its content (one undo step; each timing follows its line text). Timings land labelled "imported" with their confidence; lines under 60% are yellow and in the "Review" filter. "OK" / "Confirm all" confirm them after listening, and "Clear imported" removes the unconfirmed ones. Only lines without a timing are filled: your own, Whisper's or confirmed timings are never overwritten unless you agree. Impossible single timings are left out with the reason, and the line order is never broken. "Shift all" moves every timing earlier or later at once; the Whisper dialog can fill "only the untimed lines". Nothing of this reaches `lesson.json` or the pack. The separate `.lyricsync.json` of 1.0.40 is no longer read. Format: `docs/prompts/STUDIO_LYRIC_SYNC_IMPORT_FA.md`.
 
 **Undo / redo for audio and cover (1.0.39).** Replacing, removing or adding a file is now part of the same undo history: the song/dialogue audio (picked, dropped, made with Gemini TTS or converted from WAV), the cover (picked, removed, or a generated image applied) and the story audio. Undo puts the earlier file back, redo the newer one, in the order you worked; the timings made on an audio come back with it (song and story). Before any file is replaced or removed the studio keeps it in the project's internal `media-history` folder (a hard link where possible, so no extra space; the last 6 files per kind). The very first audio of a project cannot be undone (a project always has audio), and files replaced before 1.0.39 were not kept. Restoring an audio, like any audio change, clears the approval.
 

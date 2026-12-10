@@ -18,7 +18,7 @@ import { claimTimelineUndo } from "../undoHistory";
 interface MarkDraft {
   startMs: number | null;
   endMs: number | null;
-  /** 1.0.40: absent = made by hand; imported (.lyricsync.json) and Whisper timings keep their label until edited. */
+  /** 1.0.40: absent = made by hand; imported (lyrics[].sync) and Whisper timings keep their label until edited. */
   source?: MarkSource;
   confidence?: number | null;
 }
@@ -213,7 +213,7 @@ export function TimelineTab({
 
   const timings = useMemo(() => resolveTimings(lineIds, marks, durationMs), [lineIds, marks, durationMs]);
   const timingById = useMemo(() => new Map(timings.map((timing) => [timing.id, timing])), [timings]);
-  /** Song lyrics only: dialogue turns and the story have no sync files. */
+  /** Song lyrics only: dialogue turns and the story carry no imported timings. */
   const lyricSyncMode = lyricsMode;
   const reviewedIds = useMemo(() => new Set(story ? [] : detail.marks.filter((mark) => mark.reviewed).map((mark) => mark.lineId)), [detail.marks, story]);
   /** Imported timings nobody confirmed yet (moving a line by hand makes it the operator's own). */
@@ -719,7 +719,7 @@ export function TimelineTab({
     [review, setReview],
   );
 
-  /* ---------------- imported lyric timings (.lyricsync.json, 1.0.40) ---------------- */
+  /* ---------------- imported lyric timings (lyrics[].sync of a draft, 1.0.40/1.0.41) ---------------- */
 
   const [syncBusy, setSyncBusy] = useState(false);
   const [shiftOpen, setShiftOpen] = useState(false);
@@ -743,12 +743,12 @@ export function TimelineTab({
       if (!loaded) return;
       const { plan } = loaded;
       if (plan.rejected) {
-        toast.push(`${t("فایل سینک استفاده نشد", "Sync file not used")} (${loaded.fileName}): ${plan.rejected}`, "bad");
+        toast.push(`${t("زمان‌های این جیسون استفاده نشد", "The timings of this JSON were not used")} (${loaded.fileName}): ${plan.rejected}`, "bad");
         return;
       }
       if (plan.candidates.length === 0) {
         toast.push(
-          `${t("فایل سینک هیچ زمان قابل‌استفاده‌ای نداشت", "The sync file had no usable timing")} (${loaded.fileName})${plan.skipped.length ? ` — ${skipSummary(plan.skipped)}` : ""}`,
+          `${t("این جیسون هیچ زمان قابل‌استفاده‌ای نداشت", "This JSON had no usable timing")} (${loaded.fileName})${plan.skipped.length ? ` — ${skipSummary(plan.skipped)}` : ""}`,
           "warn",
         );
         return;
@@ -773,15 +773,15 @@ export function TimelineTab({
         kept > 0 &&
         window.confirm(
           t(
-            `${kept} سطر از قبل زمان دارد (دستی، Whisper یا تأییدشده). زمان‌های فایل سینک جای آن‌ها را هم بگیرند؟\n«تأیید» = جایگزینی همه · «لغو» = آن‌ها حفظ شوند و فقط بقیه پر شوند.\n(در هر دو حالت با Ctrl+Z برمی‌گردد.)`,
-            `${kept} line(s) already have a timing (by hand, Whisper or confirmed). Replace them with the sync file too?\nOK = replace all · Cancel = keep them and fill only the rest.\n(Either way Ctrl+Z undoes it.)`,
+            `${kept} سطر از قبل زمان دارد (دستی، Whisper یا تأییدشده). زمان‌های جیسون سینک‌شده جای آن‌ها را هم بگیرند؟\n«تأیید» = جایگزینی همه · «لغو» = آن‌ها حفظ شوند و فقط بقیه پر شوند.\n(در هر دو حالت با Ctrl+Z برمی‌گردد.)`,
+            `${kept} line(s) already have a timing (by hand, Whisper or confirmed). Replace them with the synced JSON too?\nOK = replace all · Cancel = keep them and fill only the rest.\n(Either way Ctrl+Z undoes it.)`,
           ),
         )
       ) {
         merged = mergeTimings(lineIds, slots("replace"), plan.candidates);
       }
       if (merged.applied.length === 0) {
-        toast.push(`${t("هیچ زمانی از فایل سینک جا نشد", "No timing of the sync file fitted")} — ${skipSummary([...plan.skipped, ...merged.skipped])}`, "warn");
+        toast.push(`${t("هیچ زمانی از جیسون سینک‌شده جا نشد", "No timing of the synced JSON fitted")} — ${skipSummary([...plan.skipped, ...merged.skipped])}`, "warn");
         return;
       }
       const confidence = new Map(plan.candidates.map((candidate) => [candidate.lineId, candidate.confidence]));
@@ -1118,11 +1118,11 @@ export function TimelineTab({
               onClick={() => void importLyricSync()}
               disabled={syncBusy}
               title={t(
-                "زمان‌های آماده از فایل ‎.lyricsync.json‎ (کنار جیسون آهنگ) — فقط سطرهای بدون زمان پر می‌شوند و همه با برچسب «وارداتی» می‌آیند.",
-                "Ready-made timings from a .lyricsync.json (next to the song JSON) — only lines without a timing are filled, all labelled \"imported\".",
+                "زمان‌های آماده از یک جیسون سینک‌شدهٔ همین آهنگ (lyrics[].sync) — محتوای پروژه عوض نمی‌شود؛ فقط سطرهای بدون زمان پر می‌شوند و همه با برچسب «وارداتی» می‌آیند.",
+                "Ready-made timings from a synced JSON of this song (lyrics[].sync) — the project content is not replaced; only lines without a timing are filled, all labelled \"imported\".",
               )}
             >
-              {t("ورود فایل سینک", "Import sync file")}
+              {t("زمان‌ها از جیسون سینک‌شده", "Timings from a synced JSON")}
             </Button>
             {importedPending.length > 0 && (
               <>
@@ -1415,7 +1415,7 @@ const BinRow = memo(function BinRow({
   onPlay: (lineId: string) => void;
   review?: ReviewFlag;
   onConfirmReview?: (lineId: string) => void;
-  /** 1.0.40: the timing came from a .lyricsync.json. */
+  /** 1.0.40: the timing came from a draft's lyrics[].sync. */
   imported?: { confidence: number | null; reviewed: boolean; canConfirm: boolean };
   onConfirmImported?: (lineId: string) => void;
   t: (fa: string, en: string) => string;
@@ -1452,7 +1452,7 @@ const BinRow = memo(function BinRow({
         )}
         {imported && (
           <span className={`import-note${importedLow ? " is-low" : ""}${imported.reviewed ? " is-ok" : ""}`}>
-            <span className="import-chip" title={t("زمان از فایل ‎.lyricsync.json‎ آمده", "Timing came from a .lyricsync.json")}>
+            <span className="import-chip" title={t("زمان از جیسون سینک‌شده آمده", "Timing came from a synced JSON")}>
               {t("وارداتی", "imported")}
               {imported.confidence !== null ? ` · ${Math.round(imported.confidence * 100)}%` : ""}
               {imported.reviewed ? " · ✓" : ""}

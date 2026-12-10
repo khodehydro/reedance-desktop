@@ -4,9 +4,10 @@
  *   npm run validate:draft -- <file-or-dir> [...more] [--strict] [--json] [--baseline <file-or-dir>]
  *
  * Layer 1 (always blocking) runs the exact checks the studio runs on import:
- * UTF-8 without BOM, strict JSON (no duplicate keys), no media/timing keys,
- * the draft JSON schema (with the studio's tr extension and draft-only
- * grammar.lineIds) and every semantic rule (token reconstruction, lexeme
+ * UTF-8 without BOM, strict JSON (no duplicate keys), no media/timing keys
+ * (except the suggested line timings in lyrics[].sync, whose order and ends
+ * are checked too), the draft JSON schema (with the studio's tr extension,
+ * draft-only grammar.lineIds and lyrics[].sync) and every semantic rule (token reconstruction, lexeme
  * references, foreign-language lines that must not be taught, question
  * integrity, tables...).
  *
@@ -40,6 +41,7 @@ import path from "node:path";
 import { findForbiddenKeys, normalizeKey, parseStrictJson, validateContentSemantics, validateDraftStructure } from "../src/main/validation";
 import type { DraftContent, Issue } from "../src/shared/types";
 import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
+import { draftSyncIssues } from "../src/shared/lyricsync";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_LIMITS, boldGaps, highlightRef, type HighlightEntry } from "../src/shared/highlights";
 import { storyWordGaps, storyWordMisses, storyWordProblems, storyWordStats } from "../src/shared/storyWords";
 
@@ -466,9 +468,14 @@ function check(file: string, baselines?: Map<string, Baseline>): FileReport {
   if (structural.length) return report; // semantics assume a schema-valid draft
   const draft = parsed as DraftContent;
   for (const issue of validateContentSemantics(draft)) (issue.severity === "error" ? report.errors : report.warnings).push(issue);
+  // Suggested line timings (lyrics[].sync, studio 1.0.41).
+  const syncIssues = draftSyncIssues(draft.lyrics as (DraftContent["lyrics"][number] & { sync?: unknown })[]);
+  for (const issue of syncIssues) (issue.severity === "error" ? report.errors : report.warnings).push(issue);
   const result = quality(file, draft);
   report.quality = result.issues;
   report.stats = result.stats;
+  const synced = (draft.lyrics as { sync?: unknown }[]).filter((line) => line.sync !== undefined).length;
+  if (synced) report.stats.synced = `${synced}/${draft.lyrics.length}`;
   if (baselines) {
     const baseline = baselines.get(draft.songId);
     if (baseline) compareWithBaseline(draft, baseline, report);
