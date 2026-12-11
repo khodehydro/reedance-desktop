@@ -63,6 +63,7 @@
    - `src/main/validation.ts`: قوانین معنایی که استودیو هنگام ورود فایل اجرا می‌کند.
    - `scripts/validate-draft.ts`: اعتبارسنج آفلاین که باید روی خروجی اجرا کنی (بخش ۱۷).
    - `docs/interop/SONG_HIGHLIGHTS_FA.md` و `contracts/lesson-highlights.fragment.json`: قرارداد «مهم‌ها» (`highlights`).
+   - `docs/interop/SONG_CLASS_FA.md` و `contracts/lesson-class.fragment.json`: قرارداد «کلاس آهنگ» (`class`). هر پیش‌نویس آهنگ باید `class` هم داشته باشد. روند کامل نوشتنش در `docs/prompts/CONTENT_CLASS_PROMPT_FA.md` است.
 4. **اصول انتخاب مهم‌ها در ریپوی محتوا:** `docs/HIGHLIGHT_PRINCIPLES_FA.md`. انتخاب `highlights` هر آهنگ **فقط** بر اساس همین سند است (بخش ۱۳-ب). اگر این فایل در ریپو نیست، کار را شروع نکن و در گزارش بنویس که اول باید `CONTENT_HIGHLIGHTS_PROMPT_FA.md` اجرا شود.
 
 ---

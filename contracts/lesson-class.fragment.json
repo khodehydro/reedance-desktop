@@ -1,0 +1,1350 @@
+{
+  "$comment": "Reedance lesson v1 extension (Studio 1.0.46, docs/interop/SONG_CLASS_FA.md): the interactive song class. Merge `properties` into the root properties of lesson.schema.json, `$defs` into its $defs, and every `patchDefs.<name>.properties` into `$defs.<name>.properties` (media gains classTeacher/classModel). The draft accepts `class` as `$defs/classDraft` (no timings). Only keywords the Android evaluator supports are used ($ref to #/$defs, oneOf, const, enum, single-string type without number, required, properties, additionalProperties:false, items, min/max, minLength/maxLength, pattern, uniqueItems). Cross references and every rule below the schema are semantic checks listed in the guide (§10) and run by both the studio and the app.",
+  "properties": {
+    "class": {
+      "$ref": "#/$defs/class"
+    }
+  },
+  "patchDefs": {
+    "media": {
+      "properties": {
+        "classTeacher": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "mimeType", "durationMs", "sha256"],
+          "properties": {
+            "path": {
+              "enum": ["class-teacher.mp3", "class-teacher.m4a", "class-teacher.wav"]
+            },
+            "mimeType": {
+              "enum": ["audio/mpeg", "audio/mp4", "audio/wav"]
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400000
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "classModel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "mimeType", "durationMs", "sha256"],
+          "properties": {
+            "path": {
+              "enum": ["class-model.mp3", "class-model.m4a", "class-model.wav"]
+            },
+            "mimeType": {
+              "enum": ["audio/mpeg", "audio/mp4", "audio/wav"]
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400000
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "classSegmentId": {
+      "type": "string",
+      "pattern": "^[tm]-[0-9]{3,4}$"
+    },
+    "classStepId": {
+      "type": "string",
+      "pattern": "^s-[0-9]{3}$"
+    },
+    "classChapterId": {
+      "type": "string",
+      "pattern": "^ch-[0-9]{1,2}$"
+    },
+    "classElementId": {
+      "type": "string",
+      "pattern": "^b-[0-9]{1,2}$"
+    },
+    "classDraftSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "track", "text"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "track": {
+          "enum": ["teacher", "model"],
+          "description": "teacher = Persian teacher voice (class-teacher audio); model = target-language model voice (class-model audio)."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "pattern": "\\S"
+        },
+        "speaker": {
+          "enum": ["a", "b"],
+          "description": "Model track only: a = main model voice (default), b = second voice for mini dialogues."
+        },
+        "slow": {
+          "type": "boolean",
+          "description": "Model track only: spoken slowly and clearly (repeat-after-me items)."
+        }
+      },
+      "description": "Authoring segment: one or two sentences of one voice. No timings in the draft."
+    },
+    "classSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "track", "text", "startMs", "endMs"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "track": {
+          "enum": ["teacher", "model"],
+          "description": "teacher = Persian teacher voice (class-teacher audio); model = target-language model voice (class-model audio)."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "pattern": "\\S"
+        },
+        "speaker": {
+          "enum": ["a", "b"],
+          "description": "Model track only: a = main model voice (default), b = second voice for mini dialogues."
+        },
+        "slow": {
+          "type": "boolean",
+          "description": "Model track only: spoken slowly and clearly (repeat-after-me items)."
+        },
+        "startMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "Published segment with its position inside its own track (class-teacher or class-model audio)."
+    },
+    "classAbout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "lineIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "lexemeIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/lexemeId"
+          },
+          "uniqueItems": true
+        },
+        "grammarIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "idiomIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "sentenceIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "description": "Anchors only (what the step is about): used for the end-of-class report, review and replay. Never a source of displayed text."
+    },
+    "classBoardOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op"],
+      "properties": {
+        "op": {
+          "enum": ["show", "hide", "clear", "highlight", "morph", "focus", "unfocus"]
+        },
+        "el": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        }
+      },
+      "description": "show/hide/highlight/morph/focus need el; highlight also needs text (a substring of the element); clear/unfocus take nothing."
+    },
+    "classCue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "say": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "song": {
+          "$ref": "#/$defs/id"
+        },
+        "songTo": {
+          "$ref": "#/$defs/id"
+        },
+        "pauseMs": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 15000
+        },
+        "pauseFor": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "wait": {
+          "const": "tap"
+        },
+        "board": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/classBoardOp"
+          }
+        }
+      },
+      "description": "One playback action: exactly one of say | song (+ optional songTo) | pauseMs | pauseFor | wait, or none of them when the cue only changes the board. board ops run when the cue starts."
+    },
+    "classRewriteChunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^w-[0-9]{1,2}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "\\S"
+        },
+        "mark": {
+          "enum": ["added", "removed", "changed"]
+        }
+      }
+    },
+    "classLyricElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "lineId"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "type": {
+          "const": "lyric"
+        },
+        "lineId": {
+          "$ref": "#/$defs/id"
+        },
+        "tap": {
+          "const": "song"
+        }
+      },
+      "description": "A song line, shown verbatim from lyrics[].text (the only reused text). tap=song: tapping plays that line of the song."
+    },
+    "classTextElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "text", "lang", "style"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "type": {
+          "const": "text"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "lang": {
+          "enum": ["fa", "target"]
+        },
+        "style": {
+          "enum": ["title", "body", "note", "rule", "tip", "warning"]
+        }
+      },
+      "description": "Short board text written for the class."
+    },
+    "classWordElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "text", "meaningFa"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "type": {
+          "const": "word"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "\\S"
+        },
+        "lexemeId": {
+          "$ref": "#/$defs/lexemeId"
+        },
+        "ipa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "meaningFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "partFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "\\S"
+        },
+        "noteFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "segment": {
+          "$ref": "#/$defs/classSegmentId"
+        }
+      },
+      "description": "Word or chunk card with the class's own short gloss. segment = model segment played when the card is tapped."
+    },
+    "classExampleElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "text", "meaningFa"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "type": {
+          "const": "example"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "meaningFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "segment": {
+          "$ref": "#/$defs/classSegmentId"
+        }
+      },
+      "description": "A new example sentence (never copied from the other sections)."
+    },
+    "classRewriteElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "from", "to"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "type": {
+          "const": "rewrite"
+        },
+        "from": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/classRewriteChunk"
+          }
+        },
+        "to": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/classRewriteChunk"
+          }
+        },
+        "noteFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        }
+      },
+      "description": "Song wording -> everyday wording. Same chunk id in from and to = the same chunk (it moves; changed when its text differs). Only in from = removed, only in to = added."
+    },
+    "classTableElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "columns", "rows"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "type": {
+          "const": "table"
+        },
+        "titleFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "\\S"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "\\S"
+            }
+          }
+        }
+      },
+      "description": "A small original table (every row has as many cells as columns)."
+    },
+    "classCompareElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "items"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "type": {
+          "const": "compare"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "correct"],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "correct": {
+                "type": "boolean"
+              },
+              "noteFa": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      },
+      "description": "Right vs wrong (typical mistakes of Persian speakers) or two forms side by side."
+    },
+    "classDialogueElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "lines"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "type": {
+          "const": "dialogue"
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["speaker", "text", "meaningFa"],
+            "properties": {
+              "speaker": {
+                "enum": ["a", "b"]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 140,
+                "pattern": "\\S"
+              },
+              "meaningFa": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180,
+                "pattern": "\\S"
+              },
+              "segment": {
+                "$ref": "#/$defs/classSegmentId"
+              }
+            }
+          }
+        }
+      },
+      "description": "A mini dialogue in the target language."
+    },
+    "classSoundElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "written", "spoken"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classElementId"
+        },
+        "type": {
+          "const": "sound"
+        },
+        "written": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "\\S"
+        },
+        "spoken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "\\S"
+        },
+        "ipa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "noteFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        }
+      },
+      "description": "Pronunciation corner: how it is written vs how it is sung/said (e.g. going to -> gonna)."
+    },
+    "classElement": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/classLyricElement"
+        },
+        {
+          "$ref": "#/$defs/classTextElement"
+        },
+        {
+          "$ref": "#/$defs/classWordElement"
+        },
+        {
+          "$ref": "#/$defs/classExampleElement"
+        },
+        {
+          "$ref": "#/$defs/classRewriteElement"
+        },
+        {
+          "$ref": "#/$defs/classTableElement"
+        },
+        {
+          "$ref": "#/$defs/classCompareElement"
+        },
+        {
+          "$ref": "#/$defs/classDialogueElement"
+        },
+        {
+          "$ref": "#/$defs/classSoundElement"
+        }
+      ]
+    },
+    "classOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^o-[1-4]$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "classChoiceCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "questionFa", "prompt", "explainFa", "options", "correctId"],
+      "properties": {
+        "type": {
+          "const": "choice"
+        },
+        "questionFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "prompt": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "explainFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/classOption"
+          }
+        },
+        "correctId": {
+          "type": "string",
+          "pattern": "^o-[1-4]$"
+        }
+      },
+      "description": "Multiple choice."
+    },
+    "classListenCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "questionFa", "prompt", "explainFa", "listen", "options", "correctId"],
+      "properties": {
+        "type": {
+          "const": "listen"
+        },
+        "questionFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "prompt": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "explainFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "listen": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/classOption"
+          }
+        },
+        "correctId": {
+          "type": "string",
+          "pattern": "^o-[1-4]$"
+        }
+      },
+      "description": "Hear a model segment, pick what was said or meant."
+    },
+    "classTrueFalseCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "questionFa", "prompt", "explainFa", "statement", "answer"],
+      "properties": {
+        "type": {
+          "const": "truefalse"
+        },
+        "questionFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "prompt": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "explainFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "answer": {
+          "type": "boolean"
+        }
+      },
+      "description": "True or false."
+    },
+    "classBlankCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "questionFa", "prompt", "explainFa", "text", "answers"],
+      "properties": {
+        "type": {
+          "const": "blank"
+        },
+        "questionFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "prompt": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "explainFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        }
+      },
+      "description": "Fill the gap: text has exactly one ___ . With options = pick one (must contain answers[0]); without = typed."
+    },
+    "classMatchCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "questionFa", "prompt", "explainFa", "pairs"],
+      "properties": {
+        "type": {
+          "const": "match"
+        },
+        "questionFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "prompt": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "explainFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "pairs": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "left", "right"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^p-[1-5]$"
+              },
+              "left": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "\\S"
+              },
+              "right": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "\\S"
+              },
+              "replay": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "$ref": "#/$defs/classReplay"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "Match target-language items (left) with Persian meanings (right). A pair may carry its own replay."
+    },
+    "classOrderCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "questionFa", "prompt", "explainFa", "chunks"],
+      "properties": {
+        "type": {
+          "const": "order"
+        },
+        "questionFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "prompt": {
+          "$ref": "#/$defs/classSegmentId"
+        },
+        "explainFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "chunks": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^c-[1-8]$"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      },
+      "description": "Put the chunks in order (they are listed in the correct order; the app shuffles)."
+    },
+    "classCheck": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/classChoiceCheck"
+        },
+        {
+          "$ref": "#/$defs/classListenCheck"
+        },
+        {
+          "$ref": "#/$defs/classTrueFalseCheck"
+        },
+        {
+          "$ref": "#/$defs/classBlankCheck"
+        },
+        {
+          "$ref": "#/$defs/classMatchCheck"
+        },
+        {
+          "$ref": "#/$defs/classOrderCheck"
+        }
+      ]
+    },
+    "classReplay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step"],
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/classStepId"
+        },
+        "fromCue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 79
+        },
+        "toCue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 79
+        }
+      },
+      "description": "A teaching step (or a cue range of it, inclusive) replayed after a wrong answer."
+    },
+    "classTeachStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "cues"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classStepId"
+        },
+        "kind": {
+          "enum": [
+            "intro",
+            "warmup",
+            "line",
+            "word",
+            "phrase",
+            "grammar",
+            "rewrite",
+            "pronunciation",
+            "culture",
+            "examples",
+            "practice",
+            "recall",
+            "recap",
+            "outro"
+          ]
+        },
+        "about": {
+          "$ref": "#/$defs/classAbout"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "keepBoard": {
+          "type": "boolean"
+        },
+        "board": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/classElement"
+          }
+        },
+        "cues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 80,
+          "items": {
+            "$ref": "#/$defs/classCue"
+          }
+        }
+      },
+      "description": "A teaching step: board elements plus the ordered cues that voice and animate them."
+    },
+    "classCheckStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "check", "replay"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classStepId"
+        },
+        "kind": {
+          "const": "check"
+        },
+        "about": {
+          "$ref": "#/$defs/classAbout"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "check": {
+          "$ref": "#/$defs/classCheck"
+        },
+        "replay": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/classReplay"
+          }
+        },
+        "feedback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "correct": {
+              "$ref": "#/$defs/classSegmentId"
+            },
+            "wrong": {
+              "$ref": "#/$defs/classSegmentId"
+            }
+          }
+        }
+      },
+      "description": "An interactive question. Asked once; a wrong answer replays `replay` and the class moves on."
+    },
+    "classStep": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/classTeachStep"
+        },
+        {
+          "$ref": "#/$defs/classCheckStep"
+        }
+      ]
+    },
+    "classChapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "titleFa", "steps"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/classChapterId"
+        },
+        "kind": {
+          "enum": ["intro", "section", "grammar", "review", "outro"]
+        },
+        "titleFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "$ref": "#/$defs/classStep"
+          }
+        }
+      }
+    },
+    "classBank": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["praise", "streak", "wrong", "dontKnow", "listenAgain", "continue", "waiting", "resume"],
+      "properties": {
+        "praise": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/classSegmentId"
+          },
+          "uniqueItems": true
+        },
+        "streak": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/classSegmentId"
+          },
+          "uniqueItems": true
+        },
+        "wrong": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/classSegmentId"
+          },
+          "uniqueItems": true
+        },
+        "dontKnow": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/classSegmentId"
+          },
+          "uniqueItems": true
+        },
+        "listenAgain": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/classSegmentId"
+          },
+          "uniqueItems": true
+        },
+        "continue": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/classSegmentId"
+          },
+          "uniqueItems": true
+        },
+        "waiting": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/classSegmentId"
+          },
+          "uniqueItems": true
+        },
+        "resume": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/classSegmentId"
+          },
+          "uniqueItems": true
+        }
+      },
+      "description": "Reusable teacher phrases (teacher segments), rotated by the app."
+    },
+    "classLineRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lineId", "role"],
+      "properties": {
+        "lineId": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": ["teach", "quick", "recall", "skip"]
+        },
+        "sameAs": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "classDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "titleFa", "summaryFa", "goalsFa", "voices", "segments", "bank", "lineRoles", "chapters"],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "titleFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "summaryFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "goalsFa": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "\\S"
+          }
+        },
+        "voices": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["teacher", "model"],
+          "properties": {
+            "teacher": {
+              "enum": ["woman", "man"]
+            },
+            "model": {
+              "enum": ["woman", "man"]
+            }
+          }
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 900,
+          "items": {
+            "$ref": "#/$defs/classDraftSegment"
+          }
+        },
+        "bank": {
+          "$ref": "#/$defs/classBank"
+        },
+        "lineRoles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/classLineRole"
+          }
+        },
+        "chapters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/classChapter"
+          }
+        }
+      },
+      "description": "Song class as authored in the draft (no timings)."
+    },
+    "class": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "titleFa", "summaryFa", "goalsFa", "voices", "segments", "bank", "lineRoles", "chapters"],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "titleFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "summaryFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "goalsFa": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "\\S"
+          }
+        },
+        "voices": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["teacher", "model"],
+          "properties": {
+            "teacher": {
+              "enum": ["woman", "man"]
+            },
+            "model": {
+              "enum": ["woman", "man"]
+            }
+          }
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 900,
+          "items": {
+            "$ref": "#/$defs/classSegment"
+          }
+        },
+        "bank": {
+          "$ref": "#/$defs/classBank"
+        },
+        "lineRoles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/classLineRole"
+          }
+        },
+        "chapters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/classChapter"
+          }
+        }
+      },
+      "description": "Song class as published in lesson.json (segments carry their timings)."
+    }
+  }
+}

@@ -1,0 +1,1736 @@
+{
+  "draftSchemaVersion": 1,
+  "songId": "quiet-step",
+  "targetLanguage": "en",
+  "locale": "en-GB",
+  "title": "Quiet Step (test only)",
+  "artist": "Reedance Contract Tests",
+  "level": "A1",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "generator": "Reedance contract test generator",
+  "notes": "Original test lyrics; no audio or timeline markers are in this draft.",
+  "sources": {
+    "lyrics": {
+      "description": "Original invented test lines; not sung",
+      "rightsStatus": "documented",
+      "sourceReference": "scripts/generate_contract_fixture.mjs",
+      "permissionRef": "fixture-only"
+    },
+    "lesson": {
+      "description": "Original test translations and questions",
+      "rightsStatus": "documented",
+      "sourceReference": "scripts/generate_contract_fixture.mjs",
+      "permissionRef": "fixture-only"
+    }
+  },
+  "credits": {
+    "lyrics": "Original test text for this repository",
+    "noticeFa": "فقط نمونهٔ آزمایشی؛ آهنگ واقعی یا خروجی انتشار نیست.",
+    "noticeEn": "Test fixture only; not a real song or production release."
+  },
+  "lyrics": [
+    {
+      "id": "line-1",
+      "text": "One quiet step.",
+      "translationFa": "یک قدم آرام.",
+      "translationEn": "One calm step.",
+      "tokens": [
+        {
+          "surface": "One",
+          "translationFa": "یک",
+          "translationEn": "one"
+        },
+        {
+          "surface": "quiet",
+          "translationFa": "آرام",
+          "translationEn": "calm",
+          "lexemeId": "en:quiet"
+        },
+        {
+          "surface": "step.",
+          "translationFa": "قدم",
+          "translationEn": "step",
+          "lexemeId": "en:step"
+        }
+      ]
+    },
+    {
+      "id": "line-2",
+      "text": "I keep hope alive.",
+      "translationFa": "من امید را زنده نگه می‌دارم.",
+      "translationEn": "I hold on to hope.",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I"
+        },
+        {
+          "surface": "keep",
+          "translationFa": "نگه می‌دارم",
+          "translationEn": "keep",
+          "lexemeId": "en:keep"
+        },
+        {
+          "surface": "hope",
+          "translationFa": "امید",
+          "translationEn": "hope",
+          "lexemeId": "en:hope"
+        },
+        {
+          "surface": "alive.",
+          "translationFa": "زنده",
+          "translationEn": "alive"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "lexemeId": "en:quiet",
+      "lemma": "quiet",
+      "normalizedKey": "quiet",
+      "translationFa": "آرام",
+      "translationEn": "calm",
+      "ipa": "/ˈkwaɪət/",
+      "faReading": "کوایِت",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "mint",
+      "example": {
+        "text": "A quiet room.",
+        "translationFa": "اتاقی آرام.",
+        "translationEn": "A calm room."
+      },
+      "synonyms": [
+        {
+          "text": "calm",
+          "translationFa": "آرام",
+          "translationEn": "peaceful and still",
+          "faReading": "کام",
+          "noteFa": "بیشتر برای حال و هوا و آدم‌ها",
+          "noteEn": "more about mood and people"
+        },
+        {
+          "text": "silent",
+          "translationFa": "ساکت؛ بی‌صدا",
+          "translationEn": "with no sound at all",
+          "faReading": "سایلِنت",
+          "noteFa": "شدیدتر: هیچ صدایی نیست",
+          "noteEn": "stronger: no sound at all"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "loud",
+          "translationFa": "بلند؛ پرسروصدا",
+          "translationEn": "making a lot of noise",
+          "faReading": "لاود"
+        },
+        {
+          "text": "noisy",
+          "translationFa": "شلوغ؛ پرسروصدا",
+          "translationEn": "full of noise",
+          "faReading": "نویزی"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:step",
+      "lemma": "step",
+      "normalizedKey": "step",
+      "translationFa": "قدم",
+      "translationEn": "a step",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "One step at a time.",
+        "translationFa": "هر بار یک قدم.",
+        "translationEn": "One step at a time."
+      }
+    },
+    {
+      "lexemeId": "en:keep",
+      "lemma": "keep",
+      "normalizedKey": "keep",
+      "translationFa": "نگه داشتن",
+      "translationEn": "to keep",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "example": {
+        "text": "Keep the note.",
+        "translationFa": "یادداشت را نگه دار.",
+        "translationEn": "Retain the note."
+      },
+      "synonyms": [
+        {
+          "text": "maintain",
+          "translationFa": "حفظ کردن",
+          "translationEn": "to keep something as it is",
+          "faReading": "مِینتِین",
+          "noteFa": "رسمی‌تر",
+          "noteEn": "more formal"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "lose",
+          "translationFa": "از دست دادن",
+          "translationEn": "to stop having something",
+          "faReading": "لوز"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:hope",
+      "lemma": "hope",
+      "normalizedKey": "hope",
+      "translationFa": "امید",
+      "translationEn": "hope",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "example": {
+        "text": "There is hope.",
+        "translationFa": "امید هست.",
+        "translationEn": "Hope remains."
+      },
+      "antonyms": [
+        {
+          "text": "despair",
+          "translationFa": "ناامیدی",
+          "translationEn": "the complete loss of hope",
+          "faReading": "دیسپِر"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "keep-object",
+      "conceptId": "en:keep-object",
+      "tagFa": "ساختار جمله",
+      "tagEn": "Sentence pattern",
+      "titleFa": "keep + مفعول + صفت",
+      "titleEn": "Keep + object + adjective",
+      "bodyFa": "پس از keep می‌توان مفعول و سپس صفت آورد تا ادامهٔ یک حالت را نشان دهیم.",
+      "bodyEn": "An object followed by an adjective after keep expresses maintaining a state.",
+      "example": {
+        "text": "I keep hope alive.",
+        "translationFa": "امید را زنده نگه می‌دارم.",
+        "translationEn": "I preserve hope."
+      },
+      "tone": "blue",
+      "tables": [
+        {
+          "titleFa": "بخش‌های جمله",
+          "titleEn": "Parts of the sentence",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "بخش",
+              "en": "Part"
+            },
+            {
+              "fa": "نمونه",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            ["فاعل", "I"],
+            ["فعل", "keep"],
+            ["مفعول + صفت", "hope alive"]
+          ]
+        }
+      ],
+      "takeawayFa": "پس از مفعول، صفت حالت او را توضیح می‌دهد.",
+      "takeawayEn": "The adjective describes the object's state.",
+      "check": {
+        "promptFa": "در keep hope alive، مفعول چیست؟",
+        "promptEn": "What is the object in keep hope alive?",
+        "answerFa": "hope",
+        "answerEn": "hope"
+      }
+    }
+  ],
+  "idioms": [
+    {
+      "id": "one-step",
+      "text": "one step at a time",
+      "translationFa": "قدم‌به‌قدم",
+      "translationEn": "gradually",
+      "contextFa": "برای پیشرفت آرام.",
+      "contextEn": "For gradual progress.",
+      "lineId": "line-1"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "hope-sentence",
+      "text": "I keep hope alive.",
+      "translationFa": "من امید را زنده نگه می‌دارم.",
+      "translationEn": "I hold on to hope.",
+      "contextFa": "برای حفظ امید.",
+      "contextEn": "For keeping hope.",
+      "lineId": "line-2"
+    }
+  ],
+  "vocabularyTables": [
+    {
+      "titleFa": "معنی واژه‌ها",
+      "titleEn": "Word meanings",
+      "columns": [
+        {
+          "fa": "واژه",
+          "en": "Word"
+        },
+        {
+          "fa": "معنی",
+          "en": "Meaning"
+        }
+      ],
+      "rows": [
+        [
+          "quiet",
+          {
+            "fa": "آرام",
+            "en": "calm"
+          }
+        ],
+        [
+          "hope",
+          {
+            "fa": "امید",
+            "en": "hope"
+          }
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "quiet-choice",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Meaning",
+      "promptFa": "quiet در متن یعنی چه؟",
+      "promptEn": "What does quiet mean?",
+      "explanationFa": "quiet یعنی آرام.",
+      "explanationEn": "Quiet means calm.",
+      "lineId": "line-1",
+      "relatedLexemeIds": ["en:quiet"],
+      "options": [
+        {
+          "id": "fast",
+          "fa": "سریع",
+          "en": "fast"
+        },
+        {
+          "id": "calm",
+          "fa": "آرام",
+          "en": "calm"
+        },
+        {
+          "id": "loud",
+          "fa": "بلند",
+          "en": "loud"
+        }
+      ],
+      "correctId": "calm"
+    },
+    {
+      "id": "word-match",
+      "type": "match",
+      "skillFa": "وصل کردن",
+      "skillEn": "Match",
+      "promptFa": "واژه‌ها و معنی‌ها را وصل کن.",
+      "promptEn": "Match words to meanings.",
+      "explanationFa": "quiet آرام و hope امید است.",
+      "explanationEn": "Quiet is calm and hope is hope.",
+      "pairs": [
+        {
+          "id": "quiet",
+          "text": "quiet",
+          "fa": "آرام",
+          "en": "calm",
+          "lexemeId": "en:quiet"
+        },
+        {
+          "id": "hope",
+          "text": "hope",
+          "fa": "امید",
+          "en": "hope",
+          "lexemeId": "en:hope"
+        }
+      ],
+      "meaningOrder": ["hope", "quiet"]
+    },
+    {
+      "id": "line-order",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Build a line",
+      "promptFa": "بخش‌های جمله را مرتب کن.",
+      "promptEn": "Put the chunks in order.",
+      "explanationFa": "ترتیب: I keep + hope + alive.",
+      "explanationEn": "The line is I keep hope alive.",
+      "lineId": "line-2",
+      "relatedLexemeIds": ["en:hope"],
+      "chunks": [
+        {
+          "id": "i-keep",
+          "text": "I keep"
+        },
+        {
+          "id": "hope",
+          "text": "hope"
+        },
+        {
+          "id": "alive",
+          "text": "alive."
+        }
+      ],
+      "presentationOrder": ["alive", "i-keep", "hope"]
+    },
+    {
+      "id": "hope-type",
+      "type": "typing",
+      "skillFa": "تایپ واژه",
+      "skillEn": "Type the word",
+      "promptFa": "واژهٔ جاافتاده را بنویس.",
+      "promptEn": "Type the missing word.",
+      "explanationFa": "واژه hope است.",
+      "explanationEn": "The missing word is hope.",
+      "lineId": "line-2",
+      "relatedLexemeIds": ["en:hope"],
+      "context": "I keep ____ alive.",
+      "accepted": ["hope"]
+    }
+  ],
+  "story": {
+    "title": "The quiet step",
+    "pages": [
+      {
+        "id": "page-1",
+        "lines": [
+          {
+            "id": "story-line-1",
+            "text": "One quiet step starts the night.",
+            "translationFa": "یک قدم آرام شب را شروع می‌کند.",
+            "translationEn": "One calm step begins the night.",
+            "tokens": [
+              {
+                "surface": "One",
+                "translationFa": "یک",
+                "translationEn": "one"
+              },
+              {
+                "surface": "quiet",
+                "translationFa": "آرام",
+                "translationEn": "calm",
+                "lexemeId": "en:quiet"
+              },
+              {
+                "surface": "step",
+                "translationFa": "قدم",
+                "translationEn": "step",
+                "lexemeId": "en:step"
+              },
+              {
+                "surface": "starts",
+                "translationFa": "شروع می‌کند",
+                "translationEn": "begins"
+              },
+              {
+                "surface": "the",
+                "translationFa": "—",
+                "translationEn": "the"
+              },
+              {
+                "surface": "night.",
+                "translationFa": "شب.",
+                "translationEn": "night"
+              }
+            ]
+          },
+          {
+            "id": "story-line-2",
+            "text": "Hope stays alive in the dark.",
+            "translationFa": "امید در تاریکی زنده می‌ماند.",
+            "translationEn": "Hope remains alive in the dark.",
+            "tokens": [
+              {
+                "surface": "Hope",
+                "translationFa": "امید",
+                "translationEn": "hope",
+                "lexemeId": "en:hope"
+              },
+              {
+                "surface": "stays",
+                "translationFa": "می‌ماند",
+                "translationEn": "remains"
+              },
+              {
+                "surface": "alive",
+                "translationFa": "زنده",
+                "translationEn": "alive"
+              },
+              {
+                "surface": "in",
+                "translationFa": "در",
+                "translationEn": "in"
+              },
+              {
+                "surface": "the",
+                "translationFa": "—",
+                "translationEn": "the"
+              },
+              {
+                "surface": "dark.",
+                "translationFa": "تاریکی.",
+                "translationEn": "the dark"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "class": {
+    "version": 1,
+    "titleFa": "کلاس آهنگ The Quiet Step",
+    "summaryFa": "یه کلاس کوتاه نمونه: معنی دو خط آهنگ، چهار کلمه با تکرار، الگوی keep + چیزی + حالت و چند سؤال تعاملی.",
+    "goalsFa": ["معنی و حس دو خط آهنگ رو بفهمی", "quiet، step و keep … alive رو درست تلفظ و استفاده کنی", "با الگوی keep + چیزی + حالت جملهٔ خودت رو بسازی"],
+    "voices": {
+      "teacher": "woman",
+      "model": "man"
+    },
+    "segments": [
+      {
+        "id": "t-001",
+        "track": "teacher",
+        "text": "سلام! به کلاس آهنگ The Quiet Step خوش اومدی."
+      },
+      {
+        "id": "t-002",
+        "track": "teacher",
+        "text": "امروز دو تا خط کوتاه این آهنگ رو قدم‌به‌قدم با هم یاد می‌گیریم."
+      },
+      {
+        "id": "t-003",
+        "track": "teacher",
+        "text": "هر جا گفتم با من تکرار کن، بعد از من بلند بگو. من صبر می‌کنم تا بگی."
+      },
+      {
+        "id": "t-004",
+        "track": "teacher",
+        "text": "اول یه بار آهنگ رو گوش کن، فقط گوش کن."
+      },
+      {
+        "id": "m-001",
+        "track": "model",
+        "text": "quiet",
+        "slow": true
+      },
+      {
+        "id": "m-002",
+        "track": "model",
+        "text": "step",
+        "slow": true
+      },
+      {
+        "id": "t-005",
+        "track": "teacher",
+        "text": "این خط فقط سه کلمه‌ست، ولی یه تصویر کامل می‌سازه: یه قدم آروم."
+      },
+      {
+        "id": "t-006",
+        "track": "teacher",
+        "text": "کلمهٔ quiet یعنی بی‌سروصدا. با من تکرار کن."
+      },
+      {
+        "id": "t-007",
+        "track": "teacher",
+        "text": "step هم یعنی قدم. گوش کن و تکرار کن."
+      },
+      {
+        "id": "m-003",
+        "track": "model",
+        "text": "Please be quiet, the baby is sleeping."
+      },
+      {
+        "id": "m-004",
+        "track": "model",
+        "text": "Take one small step forward."
+      },
+      {
+        "id": "t-008",
+        "track": "teacher",
+        "text": "حالا ببین این دو تا کلمه بیرون از آهنگ چطوری به کار می‌رن."
+      },
+      {
+        "id": "t-009",
+        "track": "teacher",
+        "text": "یه سؤال کوچیک: کدوم جمله quiet رو درست به کار برده؟"
+      },
+      {
+        "id": "t-010",
+        "track": "teacher",
+        "text": "توی شعر خیلی وقتا فعل رو حذف می‌کنن تا خط کوتاه و آهنگین بمونه."
+      },
+      {
+        "id": "t-011",
+        "track": "teacher",
+        "text": "توی یه جملهٔ کامل می‌گیم: It is one quiet step."
+      },
+      {
+        "id": "m-005",
+        "track": "model",
+        "text": "It is one quiet step.",
+        "slow": true
+      },
+      {
+        "id": "t-012",
+        "track": "teacher",
+        "text": "درست یا غلط: توی خط اول آهنگ، فعل جمله حذف شده."
+      },
+      {
+        "id": "t-031",
+        "track": "teacher",
+        "text": "آره، is رو انداخته تا خط آهنگین بمونه."
+      },
+      {
+        "id": "m-006",
+        "track": "model",
+        "text": "keep hope alive",
+        "slow": true
+      },
+      {
+        "id": "t-013",
+        "track": "teacher",
+        "text": "خط دوم می‌گه امیدم رو زنده نگه می‌دارم."
+      },
+      {
+        "id": "t-014",
+        "track": "teacher",
+        "text": "keep something alive یعنی نذاری یه چیزی خاموش بشه. با من تکرار کن."
+      },
+      {
+        "id": "t-015",
+        "track": "teacher",
+        "text": "خوب گوش کن و بگو چی شنیدی."
+      },
+      {
+        "id": "m-007",
+        "track": "model",
+        "text": "Keep the fire alive."
+      },
+      {
+        "id": "t-016",
+        "track": "teacher",
+        "text": "یه الگوی خیلی کاربردی توی این خط هست: keep، بعد یه چیز، بعد حالتش."
+      },
+      {
+        "id": "t-017",
+        "track": "teacher",
+        "text": "مثلاً وقتی می‌خوای بگی در رو باز نگه دار:"
+      },
+      {
+        "id": "m-008",
+        "track": "model",
+        "text": "Keep the door open.",
+        "slow": true
+      },
+      {
+        "id": "t-018",
+        "track": "teacher",
+        "text": "حواست باشه، حالت رو قبل از اون چیز نیار. این اشتباه خیلی رایجه."
+      },
+      {
+        "id": "t-019",
+        "track": "teacher",
+        "text": "حالا نوبت توئه: بگو پنجره رو باز نگه دار. هر وقت گفتی، بزن ادامه."
+      },
+      {
+        "id": "m-009",
+        "track": "model",
+        "text": "Keep the window open."
+      },
+      {
+        "id": "t-020",
+        "track": "teacher",
+        "text": "این جمله رو کامل کن: غذا رو گرم نگه دار."
+      },
+      {
+        "id": "t-021",
+        "track": "teacher",
+        "text": "این تکه‌ها رو بچین تا بشه: اتاقت رو تمیز نگه دار."
+      },
+      {
+        "id": "t-022",
+        "track": "teacher",
+        "text": "توی حرف زدن تند، keep it به هم می‌چسبه. گوش کن و تکرار کن."
+      },
+      {
+        "id": "m-010",
+        "track": "model",
+        "text": "keep it",
+        "slow": true
+      },
+      {
+        "id": "m-011",
+        "track": "model",
+        "text": "You look tired. Are you okay?"
+      },
+      {
+        "id": "m-012",
+        "track": "model",
+        "text": "I'm tired, but I keep going.",
+        "speaker": "b"
+      },
+      {
+        "id": "t-023",
+        "track": "teacher",
+        "text": "یه گفت‌وگوی کوتاه بشنو. ببین keep اینجا چه حسی داره."
+      },
+      {
+        "id": "t-024",
+        "track": "teacher",
+        "text": "انگلیسی‌زبون‌ها برای دلگرمی خیلی می‌گن keep going. یعنی ادامه بده، وا نده."
+      },
+      {
+        "id": "t-025",
+        "track": "teacher",
+        "text": "یه مرور سریع از کلمه‌های امروز."
+      },
+      {
+        "id": "t-026",
+        "track": "teacher",
+        "text": "حالا هر کلمه رو به معنی خودش وصل کن."
+      },
+      {
+        "id": "t-027",
+        "track": "teacher",
+        "text": "آفرین که تا آخر کلاس موندی!"
+      },
+      {
+        "id": "t-028",
+        "track": "teacher",
+        "text": "حالا برو یه بار دیگه آهنگ رو کامل گوش کن. می‌بینی چقدر بیشتر می‌فهمی."
+      },
+      {
+        "id": "t-101",
+        "track": "teacher",
+        "text": "آفرین، کاملاً درسته!"
+      },
+      {
+        "id": "t-102",
+        "track": "teacher",
+        "text": "دقیقاً همینه، عالی بود."
+      },
+      {
+        "id": "t-103",
+        "track": "teacher",
+        "text": "ایول، درست گفتی."
+      },
+      {
+        "id": "t-104",
+        "track": "teacher",
+        "text": "درسته! خوب حواست بود."
+      },
+      {
+        "id": "t-105",
+        "track": "teacher",
+        "text": "سه تا پشت سر هم درست! داری می‌ترکونی."
+      },
+      {
+        "id": "t-106",
+        "track": "teacher",
+        "text": "یکی‌یکی درست جواب می‌دی، فوق‌العاده‌ست."
+      },
+      {
+        "id": "t-107",
+        "track": "teacher",
+        "text": "نه، این یکی نبود. بیشتر دقت کن."
+      },
+      {
+        "id": "t-108",
+        "track": "teacher",
+        "text": "اشکال نداره، یه کم دقیق‌تر نگاه کنیم."
+      },
+      {
+        "id": "t-109",
+        "track": "teacher",
+        "text": "نزدیک بود، ولی درستش یه چیز دیگه‌ست."
+      },
+      {
+        "id": "t-110",
+        "track": "teacher",
+        "text": "عیبی نداره که نمی‌دونی، با هم می‌بینیمش."
+      },
+      {
+        "id": "t-111",
+        "track": "teacher",
+        "text": "مهم نیست، الان یادش می‌گیریم."
+      },
+      {
+        "id": "t-112",
+        "track": "teacher",
+        "text": "بیا یه بار دیگه با هم گوش کنیم."
+      },
+      {
+        "id": "t-113",
+        "track": "teacher",
+        "text": "یه بار دیگه این قسمت رو مرور کنیم."
+      },
+      {
+        "id": "t-114",
+        "track": "teacher",
+        "text": "خب، بریم سراغ بعدی."
+      },
+      {
+        "id": "t-115",
+        "track": "teacher",
+        "text": "حالا بریم جلوتر."
+      },
+      {
+        "id": "t-116",
+        "track": "teacher",
+        "text": "خیلی خب، ادامه بدیم."
+      },
+      {
+        "id": "t-117",
+        "track": "teacher",
+        "text": "منتظرتم! هر وقت آماده بودی جواب بده."
+      },
+      {
+        "id": "t-118",
+        "track": "teacher",
+        "text": "خوش برگشتی! از همین‌جا ادامه می‌دیم."
+      }
+    ],
+    "bank": {
+      "praise": ["t-101", "t-102", "t-103", "t-104"],
+      "streak": ["t-105", "t-106"],
+      "wrong": ["t-107", "t-108", "t-109"],
+      "dontKnow": ["t-110", "t-111"],
+      "listenAgain": ["t-112", "t-113"],
+      "continue": ["t-114", "t-115", "t-116"],
+      "waiting": ["t-117"],
+      "resume": ["t-118"]
+    },
+    "lineRoles": [
+      {
+        "lineId": "line-1",
+        "role": "teach"
+      },
+      {
+        "lineId": "line-2",
+        "role": "teach"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "ch-1",
+        "kind": "intro",
+        "titleFa": "شروع کلاس",
+        "steps": [
+          {
+            "id": "s-001",
+            "kind": "intro",
+            "board": [
+              {
+                "id": "b-1",
+                "type": "text",
+                "text": "کلاس آهنگ The Quiet Step",
+                "lang": "fa",
+                "style": "title"
+              },
+              {
+                "id": "b-2",
+                "type": "text",
+                "text": "دو خط، چهار کلمه، یک الگوی گرامری",
+                "lang": "fa",
+                "style": "body"
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-001",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "t-002",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-2"
+                  }
+                ]
+              },
+              {
+                "say": "t-003"
+              }
+            ]
+          },
+          {
+            "id": "s-002",
+            "kind": "warmup",
+            "about": {
+              "lineIds": ["line-1", "line-2"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "lyric",
+                "lineId": "line-1",
+                "tap": "song"
+              },
+              {
+                "id": "b-2",
+                "type": "lyric",
+                "lineId": "line-2",
+                "tap": "song"
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-004",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  },
+                  {
+                    "op": "show",
+                    "el": "b-2"
+                  }
+                ]
+              },
+              {
+                "song": "line-1",
+                "songTo": "line-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch-2",
+        "kind": "section",
+        "titleFa": "خط‌های آهنگ",
+        "steps": [
+          {
+            "id": "s-003",
+            "kind": "line",
+            "about": {
+              "lineIds": ["line-1"],
+              "lexemeIds": ["en:quiet", "en:step"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "lyric",
+                "lineId": "line-1",
+                "tap": "song"
+              },
+              {
+                "id": "b-2",
+                "type": "word",
+                "text": "quiet",
+                "lexemeId": "en:quiet",
+                "ipa": "/ˈkwaɪ.ət/",
+                "meaningFa": "بی‌سروصدا، آروم",
+                "partFa": "صفت",
+                "segment": "m-001"
+              },
+              {
+                "id": "b-3",
+                "type": "word",
+                "text": "step",
+                "lexemeId": "en:step",
+                "ipa": "/step/",
+                "meaningFa": "قدم",
+                "partFa": "اسم",
+                "segment": "m-002"
+              }
+            ],
+            "cues": [
+              {
+                "song": "line-1",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "t-005"
+              },
+              {
+                "say": "t-006",
+                "board": [
+                  {
+                    "op": "highlight",
+                    "el": "b-1",
+                    "text": "quiet"
+                  },
+                  {
+                    "op": "show",
+                    "el": "b-2"
+                  }
+                ]
+              },
+              {
+                "say": "m-001"
+              },
+              {
+                "pauseFor": "m-001"
+              },
+              {
+                "say": "m-001"
+              },
+              {
+                "pauseFor": "m-001"
+              },
+              {
+                "say": "t-007",
+                "board": [
+                  {
+                    "op": "highlight",
+                    "el": "b-1",
+                    "text": "step"
+                  },
+                  {
+                    "op": "show",
+                    "el": "b-3"
+                  }
+                ]
+              },
+              {
+                "say": "m-002"
+              },
+              {
+                "pauseFor": "m-002"
+              }
+            ]
+          },
+          {
+            "id": "s-004",
+            "kind": "examples",
+            "about": {
+              "lexemeIds": ["en:quiet", "en:step"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "example",
+                "text": "Please be quiet, the baby is sleeping.",
+                "meaningFa": "لطفاً ساکت باش، بچه خوابه.",
+                "segment": "m-003"
+              },
+              {
+                "id": "b-2",
+                "type": "example",
+                "text": "Take one small step forward.",
+                "meaningFa": "یه قدم کوچیک بیا جلو.",
+                "segment": "m-004"
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-008"
+              },
+              {
+                "say": "m-003",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "m-004",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-2"
+                  }
+                ]
+              },
+              {
+                "pauseFor": "m-004"
+              }
+            ]
+          },
+          {
+            "id": "s-005",
+            "kind": "check",
+            "about": {
+              "lexemeIds": ["en:quiet"]
+            },
+            "check": {
+              "type": "choice",
+              "questionFa": "کدوم جمله quiet رو درست به کار برده؟",
+              "prompt": "t-009",
+              "options": [
+                {
+                  "id": "o-1",
+                  "text": "The library is very quiet."
+                },
+                {
+                  "id": "o-2",
+                  "text": "He runs very quiet every day."
+                },
+                {
+                  "id": "o-3",
+                  "text": "I quiet the window."
+                }
+              ],
+              "correctId": "o-1",
+              "explainFa": "quiet صفته و حالت یه چیز رو می‌گه. کتابخونه ساکته."
+            },
+            "replay": [
+              {
+                "step": "s-003",
+                "fromCue": 2,
+                "toCue": 6
+              }
+            ]
+          },
+          {
+            "id": "s-006",
+            "kind": "rewrite",
+            "about": {
+              "lineIds": ["line-1"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "rewrite",
+                "from": [
+                  {
+                    "id": "w-1",
+                    "text": "One"
+                  },
+                  {
+                    "id": "w-2",
+                    "text": "quiet"
+                  },
+                  {
+                    "id": "w-3",
+                    "text": "step."
+                  }
+                ],
+                "to": [
+                  {
+                    "id": "w-4",
+                    "text": "It is",
+                    "mark": "added"
+                  },
+                  {
+                    "id": "w-1",
+                    "text": "one",
+                    "mark": "changed"
+                  },
+                  {
+                    "id": "w-2",
+                    "text": "quiet"
+                  },
+                  {
+                    "id": "w-3",
+                    "text": "step."
+                  }
+                ],
+                "noteFa": "شعر فعل رو انداخته تا خط کوتاه بمونه"
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-010",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "t-011",
+                "board": [
+                  {
+                    "op": "morph",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "m-005"
+              },
+              {
+                "pauseFor": "m-005"
+              }
+            ]
+          },
+          {
+            "id": "s-007",
+            "kind": "check",
+            "about": {
+              "lineIds": ["line-1"]
+            },
+            "check": {
+              "type": "truefalse",
+              "questionFa": "درست یا غلط؟",
+              "prompt": "t-012",
+              "statement": "در «One quiet step.» فعل جمله حذف شده است.",
+              "answer": true,
+              "explainFa": "شکل کامل It is one quiet step است. is حذف شده."
+            },
+            "replay": [
+              {
+                "step": "s-006"
+              }
+            ],
+            "feedback": {
+              "correct": "t-031"
+            }
+          },
+          {
+            "id": "s-008",
+            "kind": "line",
+            "about": {
+              "lineIds": ["line-2"],
+              "lexemeIds": ["en:keep", "en:hope"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "lyric",
+                "lineId": "line-2",
+                "tap": "song"
+              },
+              {
+                "id": "b-2",
+                "type": "word",
+                "text": "keep … alive",
+                "lexemeId": "en:keep",
+                "meaningFa": "زنده نگه داشتن، خاموش نذاشتن",
+                "noteFa": "وسطش هر چیزی می‌تونه بیاد",
+                "segment": "m-006"
+              }
+            ],
+            "cues": [
+              {
+                "song": "line-2",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "t-013"
+              },
+              {
+                "say": "t-014",
+                "board": [
+                  {
+                    "op": "highlight",
+                    "el": "b-1",
+                    "text": "keep hope alive"
+                  },
+                  {
+                    "op": "show",
+                    "el": "b-2"
+                  }
+                ]
+              },
+              {
+                "say": "m-006"
+              },
+              {
+                "pauseFor": "m-006"
+              }
+            ]
+          },
+          {
+            "id": "s-009",
+            "kind": "check",
+            "about": {
+              "lexemeIds": ["en:keep"]
+            },
+            "check": {
+              "type": "listen",
+              "questionFa": "چی شنیدی؟",
+              "prompt": "t-015",
+              "listen": "m-007",
+              "options": [
+                {
+                  "id": "o-1",
+                  "text": "Keep the fire alive."
+                },
+                {
+                  "id": "o-2",
+                  "text": "Keep the fire away."
+                },
+                {
+                  "id": "o-3",
+                  "text": "Kill the fire alive."
+                }
+              ],
+              "correctId": "o-1",
+              "explainFa": "همون الگوی keep … alive بود: آتیش رو روشن نگه دار."
+            },
+            "replay": [
+              {
+                "step": "s-008",
+                "fromCue": 2,
+                "toCue": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch-3",
+        "kind": "grammar",
+        "titleFa": "الگوی keep",
+        "steps": [
+          {
+            "id": "s-010",
+            "kind": "grammar",
+            "about": {
+              "grammarIds": ["keep-object"],
+              "lineIds": ["line-2"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "text",
+                "text": "keep + چیزی + حالت = توی همون حالت نگهش دار",
+                "lang": "fa",
+                "style": "rule"
+              },
+              {
+                "id": "b-2",
+                "type": "table",
+                "titleFa": "چند نمونهٔ تازه",
+                "columns": ["الگو", "جمله"],
+                "rows": [
+                  ["keep + the door + open", "Keep the door open."],
+                  ["keep + your room + clean", "Keep your room clean."]
+                ]
+              },
+              {
+                "id": "b-3",
+                "type": "compare",
+                "items": [
+                  {
+                    "text": "I keep alive hope.",
+                    "correct": false,
+                    "noteFa": "حالت همیشه بعد از اون چیز میاد"
+                  },
+                  {
+                    "text": "I keep hope alive.",
+                    "correct": true
+                  }
+                ]
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-016",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "t-017",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-2"
+                  }
+                ]
+              },
+              {
+                "say": "m-008"
+              },
+              {
+                "pauseFor": "m-008"
+              },
+              {
+                "say": "t-018",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s-011",
+            "kind": "practice",
+            "about": {
+              "grammarIds": ["keep-object"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "text",
+                "text": "حالا تو: «پنجره رو باز نگه دار»",
+                "lang": "fa",
+                "style": "tip"
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-019",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "wait": "tap"
+              },
+              {
+                "say": "m-009"
+              },
+              {
+                "pauseFor": "m-009"
+              }
+            ]
+          },
+          {
+            "id": "s-012",
+            "kind": "check",
+            "about": {
+              "grammarIds": ["keep-object"]
+            },
+            "check": {
+              "type": "blank",
+              "questionFa": "جای خالی رو پر کن",
+              "prompt": "t-020",
+              "text": "Keep the food ___.",
+              "answers": ["warm", "hot"],
+              "options": ["warm", "warmly", "warmth"],
+              "explainFa": "بعد از keep و اون چیز، صفت میاد، نه قید یا اسم."
+            },
+            "replay": [
+              {
+                "step": "s-010",
+                "fromCue": 0,
+                "toCue": 3
+              }
+            ]
+          },
+          {
+            "id": "s-013",
+            "kind": "check",
+            "optional": true,
+            "about": {
+              "grammarIds": ["keep-object"]
+            },
+            "check": {
+              "type": "order",
+              "questionFa": "با این تکه‌ها یه دستور بساز",
+              "prompt": "t-021",
+              "chunks": [
+                {
+                  "id": "c-1",
+                  "text": "Keep"
+                },
+                {
+                  "id": "c-2",
+                  "text": "your room"
+                },
+                {
+                  "id": "c-3",
+                  "text": "clean."
+                }
+              ],
+              "explainFa": "اول keep، بعد اون چیز، آخر حالتش."
+            },
+            "replay": [
+              {
+                "step": "s-010"
+              }
+            ]
+          },
+          {
+            "id": "s-014",
+            "kind": "pronunciation",
+            "about": {
+              "lexemeIds": ["en:keep"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "sound",
+                "written": "keep it",
+                "spoken": "kee-pit",
+                "ipa": "/ˈkiː.pɪt/",
+                "noteFa": "صدای p به کلمهٔ بعدی می‌چسبه"
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-022",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "m-010"
+              },
+              {
+                "pauseFor": "m-010"
+              }
+            ]
+          },
+          {
+            "id": "s-015",
+            "kind": "examples",
+            "about": {
+              "lexemeIds": ["en:keep"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "dialogue",
+                "lines": [
+                  {
+                    "speaker": "a",
+                    "text": "You look tired. Are you okay?",
+                    "meaningFa": "خسته به نظر میای. خوبی؟",
+                    "segment": "m-011"
+                  },
+                  {
+                    "speaker": "b",
+                    "text": "I'm tired, but I keep going.",
+                    "meaningFa": "خسته‌م، ولی ادامه می‌دم.",
+                    "segment": "m-012"
+                  }
+                ]
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-023",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "m-011"
+              },
+              {
+                "say": "m-012"
+              }
+            ]
+          },
+          {
+            "id": "s-016",
+            "kind": "culture",
+            "optional": true,
+            "board": [
+              {
+                "id": "b-1",
+                "type": "text",
+                "text": "keep going جملهٔ رایج تشویق در انگلیسیه",
+                "lang": "fa",
+                "style": "note"
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-024",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch-4",
+        "kind": "review",
+        "titleFa": "مرور",
+        "steps": [
+          {
+            "id": "s-017",
+            "kind": "recap",
+            "about": {
+              "lexemeIds": ["en:quiet", "en:step", "en:keep"]
+            },
+            "board": [
+              {
+                "id": "b-1",
+                "type": "word",
+                "text": "quiet",
+                "lexemeId": "en:quiet",
+                "meaningFa": "بی‌سروصدا",
+                "segment": "m-001"
+              },
+              {
+                "id": "b-2",
+                "type": "word",
+                "text": "step",
+                "lexemeId": "en:step",
+                "meaningFa": "قدم",
+                "segment": "m-002"
+              },
+              {
+                "id": "b-3",
+                "type": "word",
+                "text": "keep … alive",
+                "lexemeId": "en:keep",
+                "meaningFa": "زنده نگه داشتن",
+                "segment": "m-006"
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-025",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  },
+                  {
+                    "op": "show",
+                    "el": "b-2"
+                  },
+                  {
+                    "op": "show",
+                    "el": "b-3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s-018",
+            "kind": "check",
+            "about": {
+              "lexemeIds": ["en:quiet", "en:step", "en:keep"]
+            },
+            "check": {
+              "type": "match",
+              "questionFa": "کلمه‌های امروز رو با معنی‌شون جفت کن",
+              "prompt": "t-026",
+              "pairs": [
+                {
+                  "id": "p-1",
+                  "left": "quiet",
+                  "right": "بی‌سروصدا",
+                  "replay": [
+                    {
+                      "step": "s-003",
+                      "fromCue": 2,
+                      "toCue": 6
+                    }
+                  ]
+                },
+                {
+                  "id": "p-2",
+                  "left": "step",
+                  "right": "قدم",
+                  "replay": [
+                    {
+                      "step": "s-003",
+                      "fromCue": 7,
+                      "toCue": 9
+                    }
+                  ]
+                },
+                {
+                  "id": "p-3",
+                  "left": "keep … alive",
+                  "right": "زنده نگه داشتن",
+                  "replay": [
+                    {
+                      "step": "s-008",
+                      "fromCue": 2,
+                      "toCue": 4
+                    }
+                  ]
+                }
+              ],
+              "explainFa": "این سه تا کلمهٔ اصلی امروز بودن."
+            },
+            "replay": [
+              {
+                "step": "s-017"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch-5",
+        "kind": "outro",
+        "titleFa": "پایان",
+        "steps": [
+          {
+            "id": "s-019",
+            "kind": "outro",
+            "board": [
+              {
+                "id": "b-1",
+                "type": "text",
+                "text": "حالا یه بار دیگه آهنگ رو کامل گوش کن",
+                "lang": "fa",
+                "style": "tip"
+              }
+            ],
+            "cues": [
+              {
+                "say": "t-027",
+                "board": [
+                  {
+                    "op": "show",
+                    "el": "b-1"
+                  }
+                ]
+              },
+              {
+                "say": "t-028"
+              },
+              {
+                "song": "line-1",
+                "songTo": "line-2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

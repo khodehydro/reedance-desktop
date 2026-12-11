@@ -100,6 +100,12 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
 - `highlights` (optional, Studio 1.0.26, `contracts/lesson-highlights.fragment.json`): always
   written by Studio 1.0.31+ when the song has a selection. Key words of
   `highlights.vocabulary` are drawn bold in song-language lyric lines (by token `lexemeId`).
+- `class` + `media.classTeacher` + `media.classModel` (optional, all three or none; Studio 1.0.46,
+  `contracts/lesson-class.fragment.json`): the interactive song class (teacher on an animated
+  whiteboard, two complete voice tracks `class-teacher.(mp3|m4a|wav)` and
+  `class-model.(mp3|m4a|wav)` with per-segment `startMs`/`endMs`, mid-lesson checks). Written into
+  packs only when the Studio setting "publish class" is on. Older apps reject it. Full contract and
+  player behaviour: `docs/interop/SONG_CLASS_FA.md`.
 - `story.pages[].lines[].words[].lexemeId` (optional, Studio 1.0.30,
   `contracts/lesson-story-words.fragment.json`): present only on a story word borrowed from the
   song (the card exists and is linked from a song-language lyric token); always written by

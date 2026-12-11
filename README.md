@@ -164,6 +164,19 @@ checks. Contract: `docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
 its own selection-principles doc) and
 `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
 
+**Song class (contract; Studio support in 1.0.46)** — an optional `class` key in
+the same `*.rddraft.json` / `lesson.json` (one JSON per song, no separate pack): a
+15–20 min lesson where a Persian teacher works through the song on an animated
+whiteboard (line by line, repeat-after-me pauses, rewrites of poetic word order,
+fresh examples, grammar) with mid-lesson checks (choice, listen, true/false, blank,
+match, order; wrong answer → answer shown, related part replayed, never asked again).
+Audio is two complete tracks, `class-teacher.*` and `class-model.*`, Whisper-synced
+per segment; pauses live in the JSON. Class content must be unique (never copies
+the Words/Grammar/Questions tabs). Contract: `docs/interop/SONG_CLASS_FA.md`, schema
+`contracts/lesson-class.fragment.json`, fixtures `contracts/fixtures/class-*.json` /
+`class.lesson.json`, test `tests/class-contract.test.ts`; prompts:
+`docs/prompts/CONTENT_CLASS_PROMPT_FA.md` and `docs/prompts/ANDROID_CLASS_PROMPT_FA.md`.
+
 **Key words are bold in the lyrics (1.0.29)** — no new field: a lyric token
 is drawn **bold** when its `lexemeId` is in `highlights.vocabulary` and its
 line is in the song language (every occurrence, inflected forms included; the
