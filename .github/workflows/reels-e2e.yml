@@ -22,6 +22,8 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[reels-e2e]') }}
     runs-on: windows-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -46,9 +48,11 @@ jobs:
           foreach ($s in $report.steps) {
             if ($s.ok) {
               $detail = ($s.detail | ConvertTo-Json -Compress -Depth 6)
-              Write-Host "::notice title=$($s.name) ($($s.ms) ms)::$detail"
+              $title = ($s.name -replace '[,:]', ' ')
+              Write-Host "::notice title=$title ($($s.ms) ms)::$detail"
             } else {
-              Write-Host "::error title=$($s.name)::$($s.error)"
+              $title = ($s.name -replace '[,:]', ' ')
+              Write-Host "::error title=$title::$($s.error)"
             }
           }
           exit $code
@@ -62,3 +66,15 @@ jobs:
             e2e/reels/report.json
             e2e/reels/out/
           if-no-files-found: warn
+
+      # Frames as a short-lived prerelease too (artifact storage is not reachable
+      # from every review machine). Only for [reels-frames] commits.
+      - name: Publish frames for review
+        if: ${{ always() && contains(github.event.head_commit.message, '[reels-frames]') }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "reels-e2e-${{ github.run_number }}"
+          $files = Get-ChildItem e2e/reels/out -Filter *.png | ForEach-Object { $_.FullName }
+          gh release create $tag @files e2e/reels/report.json --prerelease --title "reels e2e frames (temporary)" --notes "Frames of the reels export e2e; safe to delete." --target "${{ github.sha }}"

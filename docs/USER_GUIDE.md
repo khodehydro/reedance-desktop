@@ -84,6 +84,21 @@
 - در «آمادگی خروجی» ردیف کاور حالا «کاور (اختیاری)» است و جلوی خروجی را نمی‌گیرد.
 - **سازگاری با اندروید:** اپ از نسخهٔ **0.1.5** بستهٔ بدون کاور را نصب می‌کند و تصویر را از لینک کاتالوگ (`coverUrl`) نشان می‌دهد. نسخهٔ 0.1.4 و قبل‌تر هنوز دقیقاً یک کاور داخل بسته می‌خواهند. مشخصات تغییر اندروید: `docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`.
 
+## ریلز و محتوای شبکه‌های اجتماعی (از نسخهٔ 1.0.45)
+
+زبانهٔ تازهٔ **«ریلز و محتوا»** (کنار «خروجی») از همان آهنگ پروژه، ویدیوی کوتاه تبلیغاتی برای اینستاگرام، تیک‌تاک، یوتیوب شورتس و تلگرام می‌سازد. ساخت کاملاً **آفلاین و روی پردازندهٔ همین رایانه** انجام می‌شود و خروجی **MP4 با H.264 و AAC** است. ریلزها هیچ‌وقت وارد پیش‌نویس، `lesson.json` یا بستهٔ `.rdpack` نمی‌شوند؛ جدا در پوشهٔ استودیو (`reels/`) ذخیره می‌شوند.
+
+- **چند ریلز برای هر آهنگ:** «ریلز تازه»، تغییر نام، حذف (تا ۵۰ ریلز). همه‌چیز خودکار ذخیره می‌شود و هر تغییر با **Ctrl+Z / Ctrl+Shift+Z** برمی‌گردد.
+- **قالب‌های آماده:** کارائوکه، واژه‌آموز، سینمایی، مینیمال و قلاب تبلیغاتی. قالب فقط ظاهر را عوض می‌کند و بازهٔ آهنگ و پس‌زمینهٔ شما می‌ماند.
+- **ابعاد:** عمودی ۹:۱۶، پرتره ۴:۵، مربع ۱:۱ و افقی ۱۶:۹؛ وضوح کامل (۱۰۸۰) یا ۷۲۰، ۳۰ یا ۶۰ فریم، کیفیت متوسط تا خیلی بالا. «ناحیهٔ امن» نشان می‌دهد دکمه‌ها و متن اینستاگرام/تیک‌تاک کجا روی ویدیو می‌افتند.
+- **بخشی از آهنگ:** «از سطر … تا سطر …» یا ابتدا/پایان دستی، «پیشنهاد خودکار (~۲۰ ثانیه)»، محوشدن ابتدا و انتها و بلندی آهنگ.
+- **پس‌زمینه:** کاور آهنگ، یک **ویدیو** (mp4، mov، webm؛ با «شروع از ثانیهٔ ویدیو»، تکرار اگر کوتاه باشد و صدای خود ویدیو زیر آهنگ) یا **یک یا چند تصویر** (اسلاید با مدت هر تصویر، محوشدن بین تصاویر و زوم آرام Ken Burns)، یا رنگ ساده؛ همراه تیره‌کردن و محوکردن.
+- **متن، معنی و فونت:** شش فونت (Estedad، Vazirmatn، Lalezar، Montserrat، Playfair Display، Segoe UI)، اندازه، رنگ، دورخط/سایه/کادر، جای متن، حرکت ورود سطر (محو، لغزش، پاپ)، نوار کارائوکه، سطر قبلی و بعدی کم‌رنگ، رنگی‌شدن واژه‌های آموزشی و **معنی سطر** به فارسی، انگلیسی یا هر دو.
+- **کارت واژه:** وقتی واژهٔ آموزشی خوانده می‌شود کارت آن (واژه، معنی، تلفظ IPA، نقش دستوری، جملهٔ نمونه) ظاهر می‌شود؛ از واژه‌های برجسته، همهٔ واژه‌های بازه یا انتخاب دستی (حداکثر ۱۲).
+- **برند و دعوت به نصب:** تیتر جذاب ابتدای ویدیو (قلاب)، نام آهنگ و خواننده، لوگو (PNG شفاف)، واترمارک، نوار پیشرفت و کارت پایانی «برنامه را نصب کنید» با عنوان و متن دلخواه.
+- **خروجی‌ها:** «ساخت و ذخیرهٔ ویدیو MP4» (با درصد پیشرفت و لغو)، «ذخیرهٔ این فریم (کاور)» به PNG برای تصویر کاور پست، و «زیرنویس SRT» همان بازه برای پلتفرم‌هایی که زیرنویس جدا می‌خواهند.
+- هشدارها (مثلاً سطر بدون زمان در بازه، ویدیوی کوتاه‌تر از بازه) فقط راهنمایی‌اند و جلوی خروجی را نمی‌گیرند. ریلز از سطرهای زمان‌دار ساخته می‌شود؛ پس اول سینک را کامل کنید.
+
 ## ویرایشگر سینک خط‌به‌خط در شبیه‌ساز (از نسخهٔ 1.0.43)
 
 در «شبیه‌ساز اندروید»، کنار گوشی، **ویرایشگر سینک خط‌به‌خط** باز است. با دکمهٔ بالای ستون کناری بسته و باز می‌شود و استودیو وضعیتش را به خاطر می‌سپارد. هر تغییری که بدهید همان لحظه در گوشی دیده و شنیده می‌شود. بعد از مکث کوتاهی خودش ذخیره می‌شود («ذخیره شد») و همان زمان‌هایی است که تایم‌لاین و بستهٔ خروجی دارند.
@@ -556,6 +571,21 @@ Install `Reedance-Studio-Setup-1.0.44-x64.exe`, accept the SmartScreen warning (
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
+
+**Reels & social content (1.0.45).** The new **Reels & social** tab (next to Export) turns the project's song into short promo videos for Instagram, TikTok, YouTube Shorts and Telegram. Rendering is fully **offline on this computer's CPU**, and the output is an **H.264 + AAC MP4**. Reels never go into the draft, `lesson.json` or the `.rdpack`; they are stored separately under the studio folder (`reels/`).
+- **Several reels per song:** new, rename and delete (up to 50). Everything autosaves, and every change is undoable (Ctrl+Z / Ctrl+Shift+Z).
+- **Templates:** Karaoke, Word teacher, Cinema, Minimal and Promo hook. A template changes the look only; your clip and background stay.
+- **Sizes:** vertical 9:16, portrait 4:5, square 1:1 and landscape 16:9, at full (1080) or 720 resolution, 30 or 60 fps, medium to very high quality. The safe-zone overlay shows where the Instagram/TikTok buttons and captions will cover the video.
+- **Part of the song:** "from line … to line …" or a manual start/end, an automatic ~20 s suggestion, fade-in/out and song volume.
+- **Background:** the song cover, a **video** (mp4, mov or webm; with a start offset, looping when it is short, and the video's own sound mixed under the song), **one or more images** (a slideshow with per-image duration, crossfades and a slow Ken Burns zoom), or a plain colour, plus dimming and blur.
+- **Text, translations and fonts:** six fonts (Estedad, Vazirmatn, Lalezar, Montserrat, Playfair Display and Segoe UI), plus size, colour, outline/shadow/box, position and a line entrance (fade, slide or pop). Also: a karaoke bar, dimmed previous/next lines, coloured learning words and the **line translation** in Persian, English or both.
+- **Word cards:** when a learning word is sung, its card appears with the word, meaning, IPA, part of speech and an example. Cards come from the highlights, from every word in the clip, or from a manual pick (12 at most).
+- **Brand and install call:** an opening hook headline, the song title and artist, a logo (transparent PNG), a watermark, a progress bar, and an "install the app" end card with your own title and text.
+- **Outputs:**
+  - "Render & save MP4", with progress and cancel;
+  - "Save this frame (cover)" as a PNG for the post cover;
+  - an SRT subtitle file for the same clip.
+- **Warnings** (such as untimed lines in the clip, or a video shorter than the clip) are advice only and never block the export. Reels are built from timed lines, so finish the sync first.
 
 **Line-by-line sync editor in the simulator (1.0.43).** Beside the phone in the Android simulator, a sync editor works on one line (or ReeTalk turn) at a time, and the phone follows every change at once:
 - **The line with its neighbours (1.0.44):** the simulator's timeline always shows the selected line together with the previous and next lines.
