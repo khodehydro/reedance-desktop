@@ -223,6 +223,24 @@ validator check the links. Contract fragment:
 - **Styles:** in `styles/simsync.css`; the phone's Android look
   (`preview.css`) is untouched.
 
+### Reels & social content (1.0.45)
+
+- **Model (`src/shared/reels.ts`):** pure and tested. It covers:
+  - formats 9:16, 4:5, 1:1 and 16:9 with safe zones, and 6 fonts;
+  - 5 templates that change the look only;
+  - clip helpers, caption and word-card scheduling (cards wait for the hook and stop before the end card), SRT and warnings.
+- **Storage (`src/main/reels.ts`):**
+  - Reels live in `<studio>/reels/projects/<projectId>.json`.
+  - Background media are content-hashed copies in `<studio>/reels/assets/`, served as `rdmedia://media/reels/<id>`.
+  - Nothing goes into the draft, `lesson.json` or the pack.
+- **Renderer:**
+  - `reels/compositor.ts` draws a frame on a canvas; the preview, PNG and MP4 share it.
+  - `reels/exportReel.ts` encodes H.264 + AAC with WebCodecs through mediabunny (MPL-2.0). It falls back to the bundled WASM AAC encoder, which is why the CSP allows `wasm-unsafe-eval` and blob workers (`src/shared/csp.ts`).
+  - `components/ReelsTab.tsx` holds the UI, with its own undo history.
+- **E2E:** `.github/workflows/reels-e2e.yml` runs on `[reels-e2e]` commits.
+  - It renders two reels in real Electron on windows-latest under the production CSP, decodes them again and checks codec, size, duration, fps and audio.
+  - `[reels-frames]` also prints frame thumbnails as annotations.
+
 **Sync from LRCLIB (1.0.42)**
 
 - **`src/main/lrclib.ts`:** `searchLrclib` — `/api/get` by signature
@@ -505,10 +523,10 @@ installer icon. The splash screen is signed "HYDRO team".
 
 | file | size | SHA-256 |
 | --- | --- | --- |
-| `Reedance-Studio-Setup-1.0.44-x64.exe` | 153,768,454 bytes | `fa461d0709ff2e17934bcb626b9549b754e949207b6a594ef6f92beaac52bf5f` |
+| `Reedance-Studio-Setup-1.0.45-x64.exe` | 162,202,535 bytes | `a0b1faccc99719995e2635f5a0246bee5173414b0a827bce79b9d1f3cdf21f28` |
 
 Download it from the GitHub release
-[`build-109`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-109).
+[`build-116`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-116).
 It is unsigned, so Windows SmartScreen asks for **More info → Run anyway**.
 See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) for the Persian walkthrough, the
 English summary and the timeline shortcuts.
