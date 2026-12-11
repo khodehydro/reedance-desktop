@@ -144,6 +144,17 @@ function sceneOf(spec: ReelSpec, media: ReelScene["media"]): ReelScene {
   };
 }
 
+/** A small JPEG of a frame (reviewable from CI annotations, where artifacts are out of reach). */
+async function saveThumb(name: string, canvas: HTMLCanvasElement | OffscreenCanvas): Promise<void> {
+  const scale = 400 / Math.max(canvas.width, canvas.height);
+  const thumb = new OffscreenCanvas(Math.round(canvas.width * scale), Math.round(canvas.height * scale));
+  const g = thumb.getContext("2d")!;
+  g.imageSmoothingQuality = "high";
+  g.drawImage(canvas, 0, 0, thumb.width, thumb.height);
+  const blob = await thumb.convertToBlob({ type: "image/jpeg", quality: 0.72 });
+  await window.probe?.save(`thumb-${name}.jpg`, await blob.arrayBuffer());
+}
+
 async function inspect(bytes: ArrayBuffer, prefix: string, stills: number[]): Promise<Record<string, unknown>> {
   const input = new Input({ source: new MbBufferSource(bytes), formats: ALL_FORMATS });
   const video = await input.getPrimaryVideoTrack();
@@ -178,6 +189,7 @@ async function inspect(bytes: ArrayBuffer, prefix: string, stills: number[]): Pr
         ? await canvas.convertToBlob({ type: "image/png" })
         : await new Promise<Blob>((resolve) => (canvas as HTMLCanvasElement).toBlob((b) => resolve(b!), "image/png"));
     await window.probe?.save(`${prefix}-${at.toFixed(1)}s.png`, await blob.arrayBuffer());
+    await saveThumb(`${prefix}-${at.toFixed(1)}s`, canvas);
   }
   result.brightness = brightness;
   input.dispose();
@@ -270,6 +282,10 @@ async function main(): Promise<void> {
       const head = new Uint8Array(png.slice(0, 4));
       if (head[0] !== 0x89 || head[1] !== 0x50) throw new Error("not a PNG");
       await window.probe?.save("still-b.png", png);
+      const bitmap = await createImageBitmap(new Blob([png], { type: "image/png" }));
+      const still = new OffscreenCanvas(bitmap.width, bitmap.height);
+      still.getContext("2d")!.drawImage(bitmap, 0, 0);
+      await saveThumb("still-b", still);
       return { bytes: png.byteLength };
     });
   }
