@@ -146,12 +146,12 @@ function sceneOf(spec: ReelSpec, media: ReelScene["media"]): ReelScene {
 
 /** A small JPEG of a frame (reviewable from CI annotations, where artifacts are out of reach). */
 async function saveThumb(name: string, canvas: HTMLCanvasElement | OffscreenCanvas): Promise<void> {
-  const scale = 400 / Math.max(canvas.width, canvas.height);
+  const scale = 340 / Math.max(canvas.width, canvas.height);
   const thumb = new OffscreenCanvas(Math.round(canvas.width * scale), Math.round(canvas.height * scale));
   const g = thumb.getContext("2d")!;
   g.imageSmoothingQuality = "high";
   g.drawImage(canvas, 0, 0, thumb.width, thumb.height);
-  const blob = await thumb.convertToBlob({ type: "image/jpeg", quality: 0.72 });
+  const blob = await thumb.convertToBlob({ type: "image/jpeg", quality: 0.6 });
   await window.probe?.save(`thumb-${name}.jpg`, await blob.arrayBuffer());
 }
 

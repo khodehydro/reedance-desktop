@@ -65,13 +65,17 @@ jobs:
             e2e/reels/out/
           if-no-files-found: warn
 
-      # Small JPEG thumbnails as annotations (base64), so the look can be reviewed
-      # where artifact storage is out of reach. Only for [reels-frames] commits.
-      - name: Thumbnails for review
+      # Small JPEG thumbnails as base64 annotation chunks, so the look can be
+      # reviewed where artifact storage is out of reach ([reels-frames] commits).
+      - name: Thumbnails for review 1/4
         if: ${{ always() && contains(github.event.head_commit.message, '[reels-frames]') }}
-        shell: pwsh
-        run: |
-          Get-ChildItem e2e/reels/out -Filter thumb-*.jpg | Select-Object -First 9 | ForEach-Object {
-            $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))
-            Write-Host "::notice title=$($_.BaseName)::$b64"
-          }
+        run: node scripts/reels-e2e/thumbs.cjs 0
+      - name: Thumbnails for review 2/4
+        if: ${{ always() && contains(github.event.head_commit.message, '[reels-frames]') }}
+        run: node scripts/reels-e2e/thumbs.cjs 1
+      - name: Thumbnails for review 3/4
+        if: ${{ always() && contains(github.event.head_commit.message, '[reels-frames]') }}
+        run: node scripts/reels-e2e/thumbs.cjs 2
+      - name: Thumbnails for review 4/4
+        if: ${{ always() && contains(github.event.head_commit.message, '[reels-frames]') }}
+        run: node scripts/reels-e2e/thumbs.cjs 3
