@@ -7,11 +7,18 @@ import "@fontsource/estedad/700.css";
 import "@fontsource/vazirmatn/400.css";
 import "@fontsource/vazirmatn/500.css";
 import "@fontsource/vazirmatn/700.css";
+// Reels fonts (1.0.45): drawn on the reel canvas, bundled so rendering stays offline.
+import "@fontsource/lalezar/400.css";
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/800.css";
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/700.css";
 import "./styles/base.css";
 import "./styles/app.css";
 import "./styles/timeline.css";
 import "./styles/preview.css";
 import "./styles/simsync.css";
+import "./styles/reels.css";
 import App from "./App";
 
 const container = document.getElementById("root");

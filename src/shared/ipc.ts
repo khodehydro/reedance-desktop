@@ -94,6 +94,12 @@ export const CH = {
 
   statsGet: "stats:get",
   statsSave: "stats:save",
+
+  reelsLoad: "reels:load",
+  reelsSave: "reels:save",
+  reelsImport: "reels:import",
+  reelsDescribe: "reels:describe",
+  reelsSaveOutput: "reels:save-output",
 } as const;
 
 export type ChannelName = (typeof CH)[keyof typeof CH];

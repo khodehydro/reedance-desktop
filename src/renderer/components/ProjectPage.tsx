@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   AudioWaveform,
   BookOpen,
+  Clapperboard,
   FileAudio,
   FileText,
   GraduationCap,
@@ -29,6 +30,7 @@ import { LearningTab } from "./LearningTab";
 import { QuizTab } from "./QuizTab";
 import { ReviewExportTab } from "./ReviewExportTab";
 import { PreviewTab } from "./PreviewTab";
+import { ReelsTab } from "./ReelsTab";
 import { Badge, Button, Callout, Modal, Spinner, Tabs, useToast } from "./ui";
 import { lyricSyncMessage } from "../lyricSyncText";
 import { changedMediaSlots, contentHistoryTakes, mediaFilesOf, restorableMediaStep, undoKeyOf, UndoHistory, type MediaFiles } from "../undoHistory";
@@ -43,7 +45,7 @@ const STATE_LABEL: Record<string, { fa: string; en: string; tone: "muted" | "inf
   approved: { fa: "آمادهٔ خروجی", en: "ready to export", tone: "ok" },
 };
 
-type TabId = "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "dialogue" | "talk-learning" | "preview" | "review";
+type TabId = "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "dialogue" | "talk-learning" | "preview" | "reels" | "review";
 
 const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   overview: { fa: "نمای کلی", en: "Overview" },
@@ -55,6 +57,7 @@ const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   dialogue: { fa: "گفت‌وگو و نوبت‌ها", en: "Dialogue & turns" },
   "talk-learning": { fa: "آموزش و سؤال", en: "Learning & questions" },
   preview: { fa: "شبیه‌ساز", en: "Simulator" },
+  reels: { fa: "ریلز و محتوا", en: "Reels & social" },
   review: { fa: "خروجی", en: "Export" },
 };
 
@@ -464,6 +467,7 @@ export function ProjectPage({
                   badge: content.learning.words.length + content.learning.grammar.length + content.learning.phrases.length + content.learning.questions.length,
                 },
                 { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator"), icon: Smartphone },
+                { id: "reels", label: t("ریلز و محتوا", "Reels & social"), icon: Clapperboard },
                 { id: "review", label: t("خروجی", "Export"), icon: PackageCheck },
               ]
             : [
@@ -479,6 +483,7 @@ export function ProjectPage({
                 { id: "learning", label: t("آموزش", "Learning"), icon: GraduationCap },
                 { id: "quiz", label: t("آزمون", "Quiz"), badge: isReeTalkContent(content) ? 0 : content.questions.length, icon: ListChecks },
                 { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator"), icon: Smartphone },
+                { id: "reels", label: t("ریلز و محتوا", "Reels & social"), icon: Clapperboard },
                 { id: "review", label: t("خروجی", "Export"), icon: PackageCheck },
               ]
         }
@@ -520,6 +525,8 @@ export function ProjectPage({
         <LearningTab content={content as DraftContent} update={update} />
       ) : tab === "quiz" ? (
         <QuizTab content={content as DraftContent} update={update} />
+      ) : tab === "reels" ? (
+        <ReelsTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} />
       ) : tab === "preview" ? (
         <PreviewTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} onOpenExport={() => setTab("review")} onChanged={reload} />
       ) : (

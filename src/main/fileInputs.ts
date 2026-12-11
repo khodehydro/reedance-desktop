@@ -14,9 +14,9 @@ import path from "node:path";
  * one song usually sit side by side, drafts live in the content repository,
  * output folders and saved reports elsewhere again.
  */
-export type DialogScope = "media" | "draft" | "folder" | "save";
+export type DialogScope = "media" | "draft" | "folder" | "save" | "reels";
 
-const SCOPES: readonly DialogScope[] = ["media", "draft", "folder", "save"];
+const SCOPES: readonly DialogScope[] = ["media", "draft", "folder", "save", "reels"];
 export const DIALOG_DIRS_KEY = "studio.dialogDirs";
 
 export interface SettingsStore {

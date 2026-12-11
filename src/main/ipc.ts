@@ -100,6 +100,8 @@ import { SCENE_MAX_CHARS, isImageModel, isImageSize, type ImageStatus } from "..
 import { applyCover, generateCover, imageModel, imageSize, planCover, saveScene, setImageOptions, writeScene } from "./image";
 import { ensureDirs } from "./paths";
 import { setHostFileName } from "./hostCopy";
+import { describeReelAsset, importReelAsset, readReelsDoc, REEL_OUTPUT_MAX_BYTES, removeReelsDoc, writeReelsDoc } from "./reels";
+import { REEL_IMAGE_EXTENSIONS, REEL_VIDEO_EXTENSIONS } from "../shared/reels";
 
 const DRAFT_MAX = 4 * 1024 * 1024;
 
@@ -181,6 +183,17 @@ async function pickFile(filters: Electron.FileFilter[], title: string, scope: Di
   if (result.canceled || result.filePaths.length === 0) return null;
   rememberDialogPath(dialogStore, scope, result.filePaths[0]);
   return result.filePaths[0];
+}
+
+/** Open dialog for several files (reels images), remembering the folder. */
+async function pickFiles(filters: Electron.FileFilter[], title: string, scope: DialogScope, multiple: boolean): Promise<string[]> {
+  const parent = mainWindow();
+  const properties: Electron.OpenDialogOptions["properties"] = multiple ? ["openFile", "multiSelections"] : ["openFile"];
+  const options: Electron.OpenDialogOptions = { title, filters, properties, defaultPath: lastDialogDir(dialogStore, scope) };
+  const result = parent ? await dialog.showOpenDialog(parent, options) : await dialog.showOpenDialog(options);
+  if (result.canceled || result.filePaths.length === 0) return [];
+  rememberDialogPath(dialogStore, scope, result.filePaths[0]);
+  return result.filePaths;
 }
 
 /** A dropped file (validated for this zone) or, without one, the open dialog. */
@@ -355,7 +368,13 @@ export function registerIpc(): void {
   });
 
   ipcMain.handle(CH.projectRemove, (_event, projectId: unknown) => {
-    removeProject(id(projectId, "projectId"));
+    const project = id(projectId, "projectId");
+    removeProject(project);
+    try {
+      removeReelsDoc(project);
+    } catch {
+      /* reels specs are promotion extras; a leftover file is harmless */
+    }
     notifyChanged();
   });
 
@@ -957,4 +976,59 @@ export function registerIpc(): void {
     });
   });
 
+  /* Reels / social content (1.0.45): specs and copied media live outside the project content. */
+  ipcMain.handle(CH.reelsLoad, (_event, projectId: unknown) => readReelsDoc(id(projectId, "projectId")));
+
+  ipcMain.handle(CH.reelsSave, (_event, projectId: unknown, doc: unknown) => writeReelsDoc(id(projectId, "projectId"), obj(doc, "doc")));
+
+  ipcMain.handle(CH.reelsImport, async (_event, kind: unknown, dropped: unknown) => {
+    if (kind !== "video" && kind !== "image") throw new Error("kind must be video or image");
+    const extensions: readonly string[] = kind === "video" ? REEL_VIDEO_EXTENSIONS : REEL_IMAGE_EXTENSIONS;
+    let files: string[];
+    if (dropped === undefined || dropped === null) {
+      files = await pickFiles(
+        [{ name: kind === "video" ? "Video" : "Images", extensions: [...extensions] }],
+        kind === "video" ? "Background video" : "Background images",
+        "reels",
+        kind === "image",
+      );
+    } else {
+      if (!Array.isArray(dropped) || dropped.length === 0 || dropped.length > 30) throw new Error("dropped files must be a list of 1-30 files");
+      files = dropped.map((entry) => droppedFile(entry, extensions, "dropped file"));
+      rememberDialogPath(dialogStore, "reels", files[0]);
+    }
+    if (kind === "video" && files.length > 1) files = files.slice(0, 1);
+    return files.map((file) => importReelAsset(file, kind));
+  });
+
+  ipcMain.handle(CH.reelsDescribe, (_event, assets: unknown) => {
+    if (!Array.isArray(assets) || assets.length > 200) throw new Error("assets must be a list");
+    return assets
+      .map((entry) => {
+        const value = obj(entry, "asset");
+        return describeReelAsset(str(value.assetId, "assetId", 64), str(value.name ?? "", "name", 200) || undefined);
+      })
+      .filter((entry) => entry !== null);
+  });
+
+  ipcMain.handle(CH.reelsSaveOutput, async (_event, input: unknown) => {
+    const value = obj(input, "input");
+    const kind = value.kind;
+    if (kind !== "mp4" && kind !== "png") throw new Error("kind must be mp4 or png");
+    const bytes = value.bytes;
+    if (!(bytes instanceof ArrayBuffer) && !ArrayBuffer.isView(bytes)) throw new Error("bytes must be binary");
+    const buffer = bytes instanceof ArrayBuffer ? Buffer.from(bytes) : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    if (buffer.length === 0 || buffer.length > REEL_OUTPUT_MAX_BYTES) throw new Error("rendered file is empty or too large");
+    const name = path.basename(str(value.defaultName, "defaultName", 200)).replace(/[\\/:*?"<>|]/g, "-") || `reel.${kind}`;
+    const parent = mainWindow();
+    const options: Electron.SaveDialogOptions = {
+      defaultPath: saveDefaultPath(dialogStore, name.endsWith(`.${kind}`) ? name : `${name}.${kind}`),
+      filters: [{ name: kind === "mp4" ? "MP4 video" : "PNG image", extensions: [kind] }],
+    };
+    const result = parent ? await dialog.showSaveDialog(parent, options) : await dialog.showSaveDialog(options);
+    if (result.canceled || !result.filePath) return null;
+    fs.writeFileSync(result.filePath, buffer);
+    rememberDialogPath(dialogStore, "save", result.filePath);
+    return result.filePath;
+  });
 }

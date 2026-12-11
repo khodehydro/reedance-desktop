@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { Readable } from "node:stream";
 import { protocol } from "electron";
 import { readMedia } from "./projects";
+import { reelAssetMime, reelAssetPath } from "./reels";
 
 /**
  * Local media protocol for audio preview and cover art.
@@ -33,6 +34,15 @@ function mimeFor(kind: "audio" | "cover" | "story-audio", stored: string | undef
   return kind === "audio" ? "audio/mpeg" : kind === "cover" ? "image/jpeg" : "audio/mpeg";
 }
 
+/**
+ * The renderer (file:// origin) reads these responses with fetch and draws
+ * them on the reels canvas, which must stay untainted to be encoded.
+ */
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-expose-headers": "content-length, content-range, accept-ranges",
+};
+
 export function registerMediaProtocol(): void {
   protocol.handle(MEDIA_SCHEME, async (request) => {
     try {
@@ -40,22 +50,32 @@ export function registerMediaProtocol(): void {
       const segments = url.pathname.split("/").filter(Boolean);
       const kind = segments[0];
       const projectId = segments[1];
-      if (!projectId || (kind !== "audio" && kind !== "cover" && kind !== "story-audio")) {
-        return new Response("not found", { status: 404 });
+      let file: string | undefined;
+      let type: string;
+      if (kind === "reels" && projectId) {
+        // Reels store (1.0.45): content-addressed copies; the id is checked against the store pattern.
+        const stored = reelAssetPath(projectId);
+        if (!stored) return new Response("not found", { status: 404 });
+        file = stored;
+        type = reelAssetMime(projectId);
+      } else {
+        if (!projectId || (kind !== "audio" && kind !== "cover" && kind !== "story-audio")) {
+          return new Response("not found", { status: 404 });
+        }
+        const media = readMedia(projectId);
+        if (!media) return new Response("no media for this project", { status: 404 });
+        file =
+          kind === "audio" ? media.media.audioPath
+            : kind === "cover" ? media.media.coverPath
+              : media.media.storyAudioPath;
+        const stored =
+          kind === "audio" ? media.media.mimeType
+            : kind === "cover" ? media.media.coverMimeType
+              : media.media.storyAudioMimeType;
+        type = mimeFor(kind, stored);
       }
-      const media = readMedia(projectId);
-      if (!media) return new Response("no media for this project", { status: 404 });
-      const file =
-        kind === "audio" ? media.media.audioPath
-          : kind === "cover" ? media.media.coverPath
-            : media.media.storyAudioPath;
       if (!file || !fs.existsSync(file)) return new Response("media file missing", { status: 404 });
       const stat = fs.statSync(file);
-      const stored =
-        kind === "audio" ? media.media.mimeType
-          : kind === "cover" ? media.media.coverMimeType
-            : media.media.storyAudioMimeType;
-      const type = mimeFor(kind, stored);
       const range = request.headers.get("range");
       if (range) {
         const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
@@ -77,6 +97,7 @@ export function registerMediaProtocol(): void {
             "content-range": `bytes ${start}-${end}/${stat.size}`,
             "accept-ranges": "bytes",
             "cache-control": "no-store",
+            ...CORS,
           },
         });
       }
@@ -88,6 +109,7 @@ export function registerMediaProtocol(): void {
           "content-length": String(stat.size),
           "accept-ranges": "bytes",
           "cache-control": "no-store",
+          ...CORS,
         },
       });
     } catch (error) {

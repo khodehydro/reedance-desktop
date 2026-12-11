@@ -743,6 +743,66 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(!reviewText.includes("چک‌لیست حقوق"), "the rights checklist page is gone");
   assert.ok(/نام فایل روی هاست دانلود|File name on the download host/.test(reviewText), "the simple host file name section renders (1.0.35)");
 
+  // 1.0.45: Reels / social content builder.
+  const reelsTab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("ریلز و محتوا")) as unknown as HTMLElement;
+  assert.ok(reelsTab, "the Reels tab exists");
+  reelsTab.click();
+  await wait(400);
+  assert.ok(doc.querySelector(".reels-tab"), "the Reels tab mounts");
+  assert.ok(doc.querySelector(".reels-tab[data-native-undo]"), "the content history leaves Ctrl+Z inside the reels tab alone");
+  const reelCanvas = doc.querySelector("canvas.reels-canvas") as unknown as HTMLCanvasElement;
+  assert.ok(reelCanvas, "the reel preview canvas renders");
+  assert.equal(reelCanvas.width, 540, "9:16 preview: 540 px wide");
+  assert.equal(reelCanvas.height, 960, "9:16 preview: 960 px high");
+  assert.equal(doc.querySelectorAll(".reels-template").length, 5, "five templates");
+  assert.equal(doc.querySelectorAll(".reels-format").length, 4, "four video sizes");
+  assert.equal(doc.querySelectorAll(".reels-font").length, 6, "six fonts");
+  assert.ok(drawn.includes("fillText"), "the reel frame draws text");
+  assert.ok(/ساخت و ذخیرهٔ ویدیو MP4/.test(doc.body.textContent ?? ""), "the MP4 export button renders");
+  assert.ok(/زیرنویس SRT/.test(doc.body.textContent ?? ""), "the SRT export renders");
+  // Size: landscape switches the preview canvas.
+  (Array.from(doc.querySelectorAll(".reels-format")).find((element) => /افقی/.test(element.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(120);
+  assert.equal((doc.querySelector("canvas.reels-canvas") as unknown as HTMLCanvasElement).width, 960, "16:9 preview: 960 px wide");
+  // Undo / redo of reel edits (own history, both directions).
+  const reelUndo = Array.from(doc.querySelectorAll(".reels-toolbar button")).find((button) => /واگرد/.test(button.getAttribute("title") ?? "")) as unknown as HTMLButtonElement;
+  assert.ok(reelUndo && !reelUndo.disabled, "the size change can be undone");
+  reelUndo.click();
+  await wait(120);
+  assert.equal((doc.querySelector("canvas.reels-canvas") as unknown as HTMLCanvasElement).width, 540, "undo brings back 9:16");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", code: "KeyZ", ctrlKey: true, shiftKey: true, bubbles: true }));
+  await wait(120);
+  assert.equal((doc.querySelector("canvas.reels-canvas") as unknown as HTMLCanvasElement).width, 960, "Ctrl+Shift+Z redoes the size change");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", code: "KeyZ", ctrlKey: true, bubbles: true }));
+  await wait(120);
+  assert.equal((doc.querySelector("canvas.reels-canvas") as unknown as HTMLCanvasElement).width, 540, "Ctrl+Z undoes it again");
+  // Background: several images instead of a video.
+  (Array.from(doc.querySelectorAll(".reels-seg-btn")).find((button) => /تصویر\(ها\)/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(100);
+  (Array.from(doc.querySelectorAll(".reels-drop button")).find((button) => /افزودن تصویر/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(250);
+  assert.equal(doc.querySelectorAll(".reels-thumb").length, 3, "three images are added to the slideshow");
+  (doc.querySelectorAll(".reels-thumb .reels-icon-btn")[2] as unknown as HTMLElement).click();
+  await wait(100);
+  assert.equal(doc.querySelectorAll(".reels-thumb").length, 2, "an image can be removed");
+  // Video background asks for a file.
+  (Array.from(doc.querySelectorAll(".reels-seg-btn")).find((button) => /^ویدیو$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
+  await wait(100);
+  assert.ok(/ویدیو را اینجا رها کنید/.test(doc.body.textContent ?? ""), "the video background offers drop / choose");
+  // Word cards follow the clip.
+  assert.ok(doc.querySelectorAll(".reels-cardlist li").length >= 1, "word cards are scheduled for the clip");
+  // A second reel, then delete it again.
+  const reelCount = (): number => doc.querySelectorAll(".reels-picker option").length;
+  const reelsBefore = reelCount();
+  (Array.from(doc.querySelectorAll(".reels-toolbar button")).find((button) => /ریلز تازه/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(120);
+  assert.equal(reelCount(), reelsBefore + 1, "a new reel is added");
+  (Array.from(doc.querySelectorAll(".reels-toolbar button")).find((button) => /حذف این ریلز/.test(button.getAttribute("title") ?? "")) as unknown as HTMLElement).click();
+  await wait(120);
+  assert.equal(reelCount(), reelsBefore, "the reel is removed");
+  await wait(700);
+  assert.ok(window.localStorage.getItem("reedance.mock.reels.demo-project") !== null || Object.keys(window.localStorage).some((key) => key.startsWith("reedance.mock.reels.")), "reels are saved (browser preview: localStorage)");
+
   // Light/dark/System theme switch: the resolved theme lands on <html>.
   assert.equal(window.document.documentElement.dataset.theme, "dark");
   const toggle = window.document.querySelector(".theme-toggle");
@@ -1023,7 +1083,7 @@ test("1.0.32: the sidebar groups packages by type and language", async () => {
 });
 
 test("1.0.33: the renderer styles and components contain no gradients", () => {
-  const roots = ["src/renderer/styles", "src/renderer/components", "src/renderer/dev"];
+  const roots = ["src/renderer/styles", "src/renderer/components", "src/renderer/dev", "src/renderer/reels"];
   const offenders: string[] = [];
   for (const root of roots) {
     for (const name of fs.readdirSync(root)) {

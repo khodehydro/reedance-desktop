@@ -21,10 +21,11 @@ import type {
 } from "@shared/types";
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { highlightCount } from "@shared/highlights";
+import { normalizeReelsDoc, REEL_ASSET_ID } from "@shared/reels";
 import { normalizeHostFileName } from "@shared/packNames";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved } from "@shared/vocalSeparator";
-import type { AutoSyncProgressEvent, MediaSlot } from "@shared/types";
+import type { AutoSyncProgressEvent, MediaSlot, ReelAsset } from "@shared/types";
 
 /** Deterministic 64-hex stand-in for a file hash (the preview has no file bytes). */
 function fakeSha(seed: string): string {
@@ -1521,5 +1522,83 @@ export function createMockBridge(): StudioApi {
       }),
       save: async () => null,
     },
+    // Reels (1.0.45): specs in localStorage, media as object URLs of dropped files (or drawn demo images).
+    reels: {
+      load: async (projectId) => {
+        try {
+          return normalizeReelsDoc(JSON.parse(window.localStorage.getItem(`reedance.mock.reels.${projectId}`) ?? "{}"));
+        } catch {
+          return { version: 1, reels: [] };
+        }
+      },
+      save: async (projectId, doc) => {
+        const clean = normalizeReelsDoc(JSON.parse(JSON.stringify(doc)));
+        window.localStorage.setItem(`reedance.mock.reels.${projectId}`, JSON.stringify(clean));
+        return clean;
+      },
+      importMedia: async (kind, files) => {
+        if (files && files.length > 0) {
+          return files.slice(0, kind === "video" ? 1 : 30).map((file) => {
+            const ext = (file.name.split(".").pop() ?? "").toLowerCase();
+            const fallback = kind === "video" ? "mp4" : "png";
+            const assetId = `${mockHex(`${file.name}:${file.size}:${file.lastModified}`)}.${REEL_ASSET_ID.test(`${"0".repeat(24)}.${ext}`) ? ext : fallback}`;
+            const asset: ReelAsset = { assetId, kind, name: file.name, bytes: file.size, url: URL.createObjectURL(file) };
+            mockReelAssets.set(assetId, asset);
+            return asset;
+          });
+        }
+        if (kind === "video") return [];
+        const assets: ReelAsset[] = [];
+        for (let index = 0; index < 3; index += 1) {
+          const seed = mockReelAssets.size + index;
+          const url = mockReelImage(seed);
+          const assetId = `${mockHex(`demo-image-${seed}`)}.png`;
+          const asset: ReelAsset = { assetId, kind: "image", name: `demo-${seed + 1}.svg`, bytes: url.length, url };
+          mockReelAssets.set(assetId, asset);
+          assets.push(asset);
+        }
+        return assets;
+      },
+      describe: async (assets) => assets.map((entry) => mockReelAssets.get(entry.assetId)).filter((entry): entry is ReelAsset => entry !== undefined),
+      saveOutput: async (input) => {
+        const blob = new Blob([input.bytes], { type: input.kind === "mp4" ? "video/mp4" : "image/png" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = input.defaultName;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+        return `browser-download://${input.defaultName}`;
+      },
+    },
   };
+}
+
+const mockReelAssets = new Map<string, ReelAsset>();
+
+function mockHex(seed: string): string {
+  let a = 0x811c9dc5;
+  let b = 0x01000193;
+  let out = "";
+  for (let round = 0; out.length < 24; round += 1) {
+    for (const char of `${seed}:${round}`) {
+      a = Math.imul(a ^ char.charCodeAt(0), 16777619) >>> 0;
+      b = Math.imul(b + char.charCodeAt(0), 2246822519) >>> 0;
+    }
+    out += ((a ^ b) >>> 0).toString(16).padStart(8, "0");
+  }
+  return out.slice(0, 24);
+}
+
+/** Flat-colour demo photo for the browser preview (no network). */
+function mockReelImage(seed: number): string {
+  const hue = (seed * 83 + 200) % 360;
+  const circles = Array.from({ length: 7 }, (_, index) => {
+    const x = 120 + ((index * 173) % 520);
+    const y = 160 + ((index * 241) % 980);
+    const r = 80 + ((index * 37) % 140);
+    return `<circle cx='${x}' cy='${y}' r='${r}' fill='hsl(${(hue + index * 40) % 360},70%,60%)' fill-opacity='0.35'/>`;
+  }).join("");
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='720' height='1280' viewBox='0 0 720 1280'><rect width='720' height='1280' fill='hsl(${hue},45%,28%)'/>${circles}</svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

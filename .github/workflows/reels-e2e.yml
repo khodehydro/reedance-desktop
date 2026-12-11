@@ -1,0 +1,64 @@
+name: reels-e2e
+
+# Real-Electron check of the reels export (Studio 1.0.45): the shipped
+# compositor + exporter render two reels with WebCodecs inside a sandboxed
+# renderer under the production CSP (9:16 1080p over images with word cards,
+# and 16:9 720p over a background video with its sound mixed in). The MP4s are
+# decoded again and checked (codec, size, duration, frame rate, audio), frames
+# are saved as PNG, and the bundled WASM AAC fallback is exercised as well.
+# Runs on demand or for commits whose message contains [reels-e2e].
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+
+concurrency:
+  group: reels-e2e-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[reels-e2e]') }}
+
+jobs:
+  reels:
+    name: Reels export in real Electron (WebCodecs)
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[reels-e2e]') }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # The Electron binary is needed here (unlike the engine e2e runs).
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the probe
+        run: npx tsx scripts/reels-e2e/build.ts
+
+      - name: Render, decode and check reels
+        shell: pwsh
+        run: |
+          npx electron scripts/reels-e2e/main.cjs
+          $code = $LASTEXITCODE
+          $report = Get-Content e2e/reels/report.json -Raw | ConvertFrom-Json
+          foreach ($s in $report.steps) {
+            if ($s.ok) {
+              $detail = ($s.detail | ConvertTo-Json -Compress -Depth 6)
+              Write-Host "::notice title=$($s.name) ($($s.ms) ms)::$detail"
+            } else {
+              Write-Host "::error title=$($s.name)::$($s.error)"
+            }
+          }
+          exit $code
+
+      - name: Upload reels and frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels-e2e
+          path: |
+            e2e/reels/report.json
+            e2e/reels/out/
+          if-no-files-found: warn

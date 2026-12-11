@@ -7,6 +7,7 @@
  */
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
 import type { SeparatorQuality } from "./vocalSeparator";
+import type { ReelAssetKind, ReelsDoc } from "./reels";
 import type { LyricSyncPlan, LyricSyncSkipReason } from "./lyricsync";
 import type { CoverCandidate, CoverPlan, CoverSceneResult, ImageModelId, ImageProgressEvent, ImageSize, ImageStatus } from "./image";
 import type {
@@ -1385,4 +1386,28 @@ export interface StudioApi {
     get(scope: StatsScope): Promise<StatsReport>;
     save(scope: StatsScope, format: "csv" | "json"): Promise<string | null>;
   };
+  /** Reels / social content builder (1.0.45). Never part of a draft or pack. */
+  reels: {
+    load(projectId: string): Promise<ReelsDoc>;
+    save(projectId: string, doc: ReelsDoc): Promise<ReelsDoc>;
+    /**
+     * Copy videos / images into the reels store: the open dialog (several
+     * images at once) or — when `files` is given — files dropped onto the zone.
+     * Empty when cancelled.
+     */
+    importMedia(kind: ReelAssetKind, files?: File[]): Promise<ReelAsset[]>;
+    /** Stored assets by id (missing ones are left out). */
+    describe(assets: { assetId: string; name: string }[]): Promise<ReelAsset[]>;
+    /** Save dialog for a rendered video / frame; returns the path or null. */
+    saveOutput(input: { bytes: ArrayBuffer; defaultName: string; kind: "mp4" | "png" }): Promise<string | null>;
+  };
+}
+
+/** A video or image in the reels store (`url` loads it in the renderer). */
+export interface ReelAsset {
+  assetId: string;
+  kind: ReelAssetKind;
+  name: string;
+  bytes: number;
+  url: string;
 }

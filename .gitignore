@@ -22,3 +22,4 @@ coverage/
 
 # whisper.cpp engine fetched at build time (scripts/fetch-whisper.mjs)
 vendor/
+e2e/reels/

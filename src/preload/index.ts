@@ -151,6 +151,13 @@ const api: StudioApi = {
     get: (scope) => ipcRenderer.invoke(CH.statsGet, scope),
     save: (scope, format) => ipcRenderer.invoke(CH.statsSave, scope, format),
   },
+  reels: {
+    load: (projectId) => ipcRenderer.invoke(CH.reelsLoad, projectId),
+    save: (projectId, doc) => ipcRenderer.invoke(CH.reelsSave, projectId, doc),
+    importMedia: (kind, files) => ipcRenderer.invoke(CH.reelsImport, kind, files ? files.map((file) => droppedPath(file)) : undefined),
+    describe: (assets) => ipcRenderer.invoke(CH.reelsDescribe, assets),
+    saveOutput: (input) => ipcRenderer.invoke(CH.reelsSaveOutput, input),
+  },
 };
 
 contextBridge.exposeInMainWorld("reedance", api);
