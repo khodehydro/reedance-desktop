@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { autoEnd, clearLine, effectiveEnd, moveLine, nextOf, nudge, rippleShift, setEnd, setStart, unconfirmedIds, type EditMap } from "../src/renderer/syncEdit";
+import { autoEnd, clearLine, effectiveEnd, moveBoundary, moveLine, nextOf, nudge, previousTimed, rippleShift, setEnd, setStart, unconfirmedIds, type EditMap } from "../src/renderer/syncEdit";
 
 /** 1.0.43: the simulator's line-by-line sync edits keep the lesson order. */
 
@@ -80,4 +80,26 @@ test("auto end, clear, the review queue and navigation", () => {
   assert.equal(nextOf(ids, ["l2", "l3"], "l3"), "l2", "wraps around");
   assert.equal(nextOf(ids, ["l2", "l3"], "l2", -1), "l3");
   assert.equal(nextOf(ids, [], "l1"), null);
+});
+
+test("boundary: moving where one line ends and the next starts keeps the two together", () => {
+  const touching: EditMap = { ...base(), l1: { startMs: 1000, endMs: 3000 } };
+  const later = moveBoundary(ids, touching, "l2", 3200, D);
+  assert.ok(later.ok);
+  assert.deepEqual(later.marks.l1, { startMs: 1000, endMs: 3200 }, "a touching recorded end follows the boundary");
+  assert.deepEqual(later.marks.l2, { startMs: 3200, endMs: null }, "the right line is hand-made now");
+  const gap = moveBoundary(ids, base(), "l2", 3100, D);
+  assert.ok(gap.ok);
+  assert.deepEqual(gap.marks.l1, base().l1, "a recorded gap stays");
+  const overlap = moveBoundary(ids, base(), "l2", 2000, D);
+  assert.ok(overlap.ok);
+  assert.deepEqual(overlap.marks.l1, { startMs: 1000, endMs: 2000 }, "an end that would overlap is cut to the boundary (not dropped)");
+  const auto = moveBoundary(ids, base(), "l3", 4500, D);
+  assert.ok(auto.ok);
+  assert.deepEqual(auto.marks.l2, base().l2, "an automatic end follows by itself, the label stays");
+  assert.deepEqual(auto.marks.l3, { startMs: 4500, endMs: 6000 });
+  assert.deepEqual(moveBoundary(ids, base(), "l3", 5950, D), { ok: false, error: "after-next", limitMs: 5920 }, "never at / after the right line's own end");
+  assert.deepEqual(moveBoundary(ids, base(), "l2", 1050, D), { ok: false, error: "before-previous", limitMs: 1080 });
+  assert.equal(previousTimed(ids, base(), "l3"), "l2");
+  assert.equal(previousTimed(ids, base(), "l1"), null);
 });

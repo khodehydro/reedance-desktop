@@ -93,10 +93,14 @@
 - سطر کم‌اطمینان زرد و سطر مشکل‌دار قرمز است.
 - با ▶ هر خط در گوشی، یا با کلیک روی «سطر N» در کارت «بررسی زمان‌بندی»، همان سطر در ویرایشگر باز می‌شود. گوشی سطر در حال ویرایش را با خط‌چین نشان می‌دهد.
 
-**موج صدای همین سطر:**
-- نمای نزدیک از موج صدا، با سطر قبلی کم‌رنگ و خط شروع سطر بعد.
-- لبهٔ سبز (شروع) و نارنجی (پایان) را با موس بکشید. هر کشیدن یک قدم برگشت است.
-- جای دیگر موج را کلیک کنید تا پخش از همان‌جا شروع شود. با + و − نزدیک‌تر یا دورتر می‌شود.
+**تایم‌لاین سطر با سطرهای قبل و بعد (1.0.44):** تنظیم یک خط به هماهنگی با خط قبل و بعد نیاز دارد، برای همین تایم‌لاین شبیه‌ساز همیشه سطر انتخاب‌شده را **همراه سطر قبل و بعد** نشان می‌دهد: بالا موج صدا، پایین بلوک سطرها با شماره و متن.
+- **کشیدن لبه‌ها:** لبهٔ هر سطر را بکشید، چه سطر انتخاب‌شده چه سطرهای کناری.
+  - کشیدن شروع یک سطر یعنی جابه‌جا کردن **مرز** آن با سطر قبلی. اگر دو سطر به هم چسبیده‌اند، پایان سطر قبلی هم همراهش می‌آید. اگر روی هم بیفتند، پایان قبلی کوتاه می‌شود. فاصلهٔ سکوت بین دو سطر دست نمی‌خورد.
+  - پایان آزاد (وقتی فاصله هست، یا برای آخرین سطر) جدا کشیده می‌شود.
+  - لبه سر حدی که ترتیب خط‌ها اجازه می‌دهد می‌ایستد. هر کشیدن یک قدم برگشت است.
+- **کلیک:** روی بلوک یک سطر کلیک کنید تا همان سطر ویرایش شود، دوبار کلیک کنید تا پخش شود. روی موج کلیک کنید تا پخش از همان‌جا شروع شود. با − دورتر بروید تا سطرهای بیشتری دیده شوند.
+- **زیر تایم‌لاین:** سطر قبل، این سطر و سطر بعد، هر کدام با زمان و دکمهٔ پخش. بین آن‌ها دو ردیف **«مرز ۳ | ۴»** و **«مرز ۴ | ۵»** هست که مرز را ‎±20‎ یا ‎±100‎ میلی‌ثانیه جابه‌جا می‌کنند.
+- **«قبلی تا بعدی»:** از سطر قبل تا سطر بعد را پشت‌سرهم پخش می‌کند تا هر دو مرز این سطر را یک‌جا بشنوید. Shift+L همین را تکرار می‌کند.
 
 **گوش دادن:**
 - «پخش سطر» (P).
@@ -554,7 +558,11 @@ The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
 
 **Line-by-line sync editor in the simulator (1.0.43).** Beside the phone in the Android simulator, a sync editor works on one line (or ReeTalk turn) at a time, and the phone follows every change at once:
-- **Waveform close-up:** drag the start (green) and end (orange) handles; click elsewhere to seek.
+- **The line with its neighbours (1.0.44):** the simulator's timeline always shows the selected line together with the previous and next lines.
+  - Dragging any start moves its boundary with the line before: a touching end follows, an overlap is cut and a silence gap stays. Free ends can be dragged too.
+  - Click a block to edit that line, double-click to hear it.
+  - Below the timeline, "previous · this · next" rows carry the two boundary nudges (±20/±100 ms).
+  - "Prev → next" plays both boundaries in one go (Shift+L loops it).
 - **Listening:** play the line, play it with a 1.5 s lead-in, loop it, or play it together with the next line; speeds 0.5×, 0.75× and 1×.
 - **Nudges:** ±20 and ±100 ms with buttons or `[` `]` (start) and `,` `.` (end); Shift = 100 ms.
 - **Typed times:** start and end can be typed exactly.

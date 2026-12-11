@@ -137,6 +137,37 @@ export function moveLine(ids: readonly string[], marks: EditMap, id: string, del
   return { ...started, marks: { ...started.marks, [id]: own(Math.max(0, startMs), endMs) } };
 }
 
+/**
+ * The boundary between `rightId` and the timed line before it moves to `ms`:
+ * the right line starts there and the left line ends there when its end
+ * followed that start (automatic, or recorded and touching) or would
+ * overlap it. A recorded gap stays. The right line keeps its length limit:
+ * it may not start at / after its own end. Both lines become hand-made.
+ */
+export function moveBoundary(ids: readonly string[], marks: EditMap, rightId: string, ms: number, durationMs: number): EditResult {
+  const right = marks[rightId];
+  if (right?.startMs == null) return { ok: false, error: "no-start" };
+  const near = around(ids, marks, rightId);
+  if (!near.previousId || !near.previous || near.previous.startMs == null) return setStart(ids, marks, rightId, ms, durationMs);
+  const start = Math.max(0, Math.round(ms));
+  if (durationMs > 0 && start >= durationMs) return { ok: false, error: "past-audio", limitMs: durationMs - 1 };
+  const floor = near.previous.startMs + MIN_LINE_MS;
+  if (start < floor) return { ok: false, error: "before-previous", limitMs: floor };
+  const rightEnd = right.endMs ?? near.nextStart ?? (durationMs > 0 ? durationMs : Number.MAX_SAFE_INTEGER);
+  if (start > rightEnd - MIN_LINE_MS) return { ok: false, error: "after-next", limitMs: rightEnd - MIN_LINE_MS };
+  const left = near.previous;
+  const touching = left.endMs !== null && Math.abs(left.endMs - right.startMs) <= 1;
+  const leftEnd = left.endMs === null ? null : touching || left.endMs > start ? start : left.endMs;
+  const next: EditMap = { ...marks, [rightId]: own(start, right.endMs) };
+  if (leftEnd !== left.endMs) next[near.previousId] = own(left.startMs, leftEnd);
+  return { ok: true, marks: next };
+}
+
+/** The timed line just before `id` (the left side of its start boundary), or null. */
+export function previousTimed(ids: readonly string[], marks: EditMap, id: string): string | null {
+  return around(ids, marks, id).previousId;
+}
+
 /** The line ends where the next one starts again (the recorded end goes). */
 export function autoEnd(marks: EditMap, id: string): EditResult {
   const current = marks[id];

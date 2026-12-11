@@ -211,10 +211,15 @@ validator check the links. Contract fragment:
   - The panel is portalled from the simulator (which owns the player) into
     the side column: a waveform close-up with draggable handles
     (`buildWave`/`drawWave` exported from `AudioTimeline`), transport
-    (play, lead-in, loop via `playRange(..., loop)`, + next, speed), nudges,
+    (play, lead-in, loop via `playRange(..., loop)`, + next, prev → next, speed), nudges,
     typed times, tap sync (M/E), ripple shift, confirm, the line list with
     filters and keyboard shortcuts.
   - Works for song lines and ReeTalk turns; it is hidden on the story page.
+  - **1.0.44:** `SyncScope` draws the selected line *with its neighbours*
+    (waveform plus clip track). Every visible start is draggable through
+    `moveBoundary` (a touching end follows, an overlap is cut, a gap stays),
+    free ends through `setEnd`; handles stop at the order's limit. Below it,
+    previous · this · next rows carry the two boundary nudges.
 - **Styles:** in `styles/simsync.css`; the phone's Android look
   (`preview.css`) is untouched.
 

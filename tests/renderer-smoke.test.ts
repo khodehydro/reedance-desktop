@@ -503,6 +503,28 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", code: "KeyZ", ctrlKey: true, bubbles: true }));
   await wait(40);
   assert.equal(parseClock(startField().value), before, "Ctrl+Z undoes both nudges");
+  // The neighbours are part of the edit: previous · this · next with the two boundaries.
+  const neighbourRows = panel().querySelectorAll(".ss-neighbours .ss-nb-line");
+  assert.equal(neighbourRows.length, 3, "the previous, this and the next line are shown together");
+  assert.match(neighbourRows[0].textContent ?? "", /^1/, "the previous line is line 1");
+  assert.ok(neighbourRows[1].classList.contains("is-current"));
+  const edges = panel().querySelectorAll(".ss-neighbours .ss-nb-edge");
+  assert.equal(edges.length, 2, "both boundaries of the line can be moved");
+  assert.match(edges[0].textContent ?? "", /مرز 1 \| 2/);
+  assert.match(edges[1].textContent ?? "", /مرز 2 \| 3/);
+  (Array.from(edges[0].querySelectorAll("button")).find((button) => (button.textContent ?? "").trim() === "+20") as unknown as HTMLElement).click();
+  await wait(40);
+  assert.equal(parseClock(startField().value), before + 20, "moving the boundary 1|2 moves this line's start");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "z", code: "KeyZ", ctrlKey: true, bubbles: true }));
+  await wait(40);
+  assert.equal(parseClock(startField().value), before, "and Ctrl+Z puts it back");
+  assert.ok(ssButton(/قبلی تا بعدی/), "the line can be heard with both neighbours");
+  (neighbourRows[0].querySelector(".ss-nb-main") as unknown as HTMLElement).click();
+  await wait(40);
+  assert.match(panel().querySelector(".ss-line-n")?.textContent ?? "", /سطر 1/, "clicking a neighbour edits it");
+  assert.match(panel().querySelector(".ss-neighbours .ss-nb-line")?.textContent ?? "", /اولین سطر/, "the first line has no previous one");
+  window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true }));
+  await wait(40);
   // A typed start before the previous line is refused with the reason.
   const inputSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!;
   startField().focus();

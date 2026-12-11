@@ -31,9 +31,11 @@ import {
   autoEnd,
   clearLine,
   effectiveEnd,
+  moveBoundary,
   moveLine,
   nextOf,
   nudge,
+  previousTimed,
   rippleShift,
   setEnd,
   setStart,
@@ -337,44 +339,70 @@ export interface SyncPlayer {
   getTime: () => number;
 }
 
-const SCOPE_H = 92;
+const SCOPE_H = 136;
+const RULER_H = 12;
+const WAVE_TOP = 12;
+const WAVE_H = 60;
+const TRACK_TOP = 78;
+const TRACK_H = 48;
 const HANDLE_PX = 9;
 
+/** A drag on the scope: the start of a line (its boundary with the line before) or a free end. */
+interface ScopeDrag {
+  edge: "start" | "end";
+  id: string;
+}
+
+export type ClipTone = "ok" | "pending" | "low" | "bad";
+
 /**
- * A close-up of the selected line: its waveform with the neighbours around
- * it, a draggable start and end handle and the playhead. Click elsewhere to
- * seek; one drag = one undo step.
+ * The simulator's timeline (1.0.43): the selected line *with the lines
+ * before and after it*, because fixing one line usually means fixing where
+ * its neighbours end and start. Waveform on top, the clips below.
+ *
+ * - Drag a start: the boundary with the previous line moves (a touching end
+ *   follows, an overlap is cut, a gap stays). Drag a free end (a gap or the
+ *   last line) to set it. Neighbours are editable too; a handle stops at the
+ *   limit the order allows. One drag = one undo step.
+ * - Click a clip to edit that line, double-click to hear it; click the
+ *   waveform to seek. + / − zoom out to more lines.
  */
-function LineScope({
+function SyncScope({
   wave,
-  startMs,
-  endMs,
-  endAuto,
-  previous,
-  nextStartMs,
-  playheadMs,
+  ids,
+  lines,
+  marks,
   durationMs,
+  selectedId,
+  toneOf,
+  playheadMs,
   padMs,
+  edit,
+  onCommit,
   onSeek,
-  onEdge,
+  onSelect,
+  onPlay,
 }: {
   wave: WaveData | null;
-  startMs: number | null;
-  endMs: number | null;
-  endAuto: boolean;
-  previous: { startMs: number; endMs: number } | null;
-  nextStartMs: number | null;
-  playheadMs: number;
+  ids: readonly string[];
+  lines: readonly SyncLine[];
+  marks: EditMap;
   durationMs: number;
+  selectedId: string;
+  toneOf: (id: string) => ClipTone;
+  playheadMs: number;
   padMs: number;
+  edit: (drag: ScopeDrag, ms: number) => EditResult;
+  onCommit: (result: EditResult, id: string) => void;
   onSeek: (ms: number) => void;
-  onEdge: (edge: "start" | "end", ms: number) => void;
+  onSelect: (id: string) => void;
+  onPlay: (id: string) => void;
 }): React.ReactElement {
   const { t } = useLang();
   const boxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [width, setWidth] = useState(360);
-  const [drag, setDrag] = useState<{ edge: "start" | "end"; ms: number } | null>(null);
+  const [drag, setDrag] = useState<(ScopeDrag & { ms: number }) | null>(null);
 
   useEffect(() => {
     const box = boxRef.current;
@@ -387,16 +415,53 @@ function LineScope({
     return () => observer.disconnect();
   }, []);
 
-  const shownStart = drag?.edge === "start" ? drag.ms : startMs;
-  const shownEnd = drag?.edge === "end" ? drag.ms : endMs;
-  // The window: the line with some air, or the playhead area for an untimed line.
-  const anchorFrom = shownStart ?? playheadMs;
-  const anchorTo = shownEnd ?? anchorFrom + 2500;
+  /* The window: previous line start → next line end around the selected line (stable while dragging). */
+  const index = ids.indexOf(selectedId);
+  const selectedStart = marks[selectedId]?.startMs ?? null;
+  const previousId = previousTimed(ids, marks, selectedId);
+  let nextId: string | null = null;
+  for (let at = index + 1; at < ids.length; at += 1) {
+    if (marks[ids[at]]?.startMs != null) {
+      nextId = ids[at];
+      break;
+    }
+  }
+  const anchorFrom = (previousId ? marks[previousId].startMs : null) ?? selectedStart ?? playheadMs;
+  const anchorTo =
+    (nextId ? effectiveEnd(ids, marks, nextId, durationMs) : null) ??
+    (selectedStart !== null ? effectiveEnd(ids, marks, selectedId, durationMs) : null) ??
+    anchorFrom + 4000;
   const fromMs = Math.max(0, anchorFrom - padMs);
-  const toMs = Math.max(fromMs + 500, durationMs > 0 ? Math.min(durationMs, anchorTo + padMs) : anchorTo + padMs);
+  const toMs = Math.max(fromMs + 800, durationMs > 0 ? Math.min(durationMs, anchorTo + padMs) : anchorTo + padMs);
   const msPerPx = (toMs - fromMs) / width;
   const x = useCallback((ms: number) => (ms - fromMs) / msPerPx, [fromMs, msPerPx]);
   const msAt = useCallback((px: number) => Math.round(fromMs + px * msPerPx), [fromMs, msPerPx]);
+
+  /** The edit a handle position means; stops at the limit instead of failing. */
+  const attempt = useCallback(
+    (target: ScopeDrag, ms: number): EditResult => {
+      const first = edit(target, ms);
+      if (first.ok || first.limitMs === undefined) return first;
+      return edit(target, first.limitMs);
+    },
+    [edit],
+  );
+  const preview = useMemo(() => (drag ? attempt(drag, drag.ms) : null), [drag, attempt]);
+  const shown = preview?.ok ? preview.marks : marks;
+  const resolved = useMemo(() => resolveTimings(ids, shown, durationMs), [ids, shown, durationMs]);
+
+  /** Draggable handles of the visible lines (a touching end is the next line's start handle). */
+  const handles = useMemo(() => {
+    const list: { edge: "start" | "end"; id: string; ms: number }[] = [];
+    for (const item of resolved) {
+      if (item.startMs === null || item.endMs === null || item.endMs < fromMs || item.startMs > toMs) continue;
+      list.push({ edge: "start", id: item.id, ms: item.startMs });
+      const nextTimed = resolved.slice(item.index + 1).find((candidate) => candidate.startMs !== null);
+      const touching = item.endSource === "next" || (nextTimed?.startMs != null && Math.abs(nextTimed.startMs - item.endMs) <= 1);
+      if (!touching) list.push({ edge: "end", id: item.id, ms: item.endMs });
+    }
+    return list;
+  }, [resolved, fromMs, toMs]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -411,79 +476,155 @@ function LineScope({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#0f1724";
     ctx.fillRect(0, 0, width, SCOPE_H);
-    if (previous) {
-      ctx.fillStyle = "rgba(150, 185, 255, 0.07)";
-      ctx.fillRect(x(previous.startMs), 0, x(previous.endMs) - x(previous.startMs), SCOPE_H);
-    }
-    if (shownStart !== null && shownEnd !== null) {
-      ctx.fillStyle = "rgba(111, 168, 242, 0.20)";
-      ctx.fillRect(x(shownStart), 0, x(shownEnd) - x(shownStart), SCOPE_H);
+    ctx.fillStyle = "#0b121d";
+    ctx.fillRect(0, TRACK_TOP - 4, width, SCOPE_H - TRACK_TOP + 4);
+
+    const selected = resolved.find((item) => item.id === selectedId);
+    if (selected?.startMs != null && selected.endMs != null) {
+      ctx.fillStyle = "rgba(111, 168, 242, 0.16)";
+      ctx.fillRect(x(selected.startMs), WAVE_TOP, x(selected.endMs) - x(selected.startMs), WAVE_H);
     }
     ctx.fillStyle = "rgba(200, 216, 240, 0.55)";
-    if (wave) drawWave(ctx, wave, fromMs, msPerPx, width, 14, SCOPE_H - 18);
-    // Second ticks.
-    ctx.fillStyle = "rgba(200, 216, 240, 0.7)";
+    if (wave) drawWave(ctx, wave, fromMs, msPerPx, width, WAVE_TOP, WAVE_H);
+
+    // Ruler.
+    const span = toMs - fromMs;
+    const stepMs = span > 40_000 ? 5000 : span > 16_000 ? 2000 : span > 3000 ? 1000 : 250;
     ctx.font = "10px ui-monospace, Consolas, monospace";
     ctx.textBaseline = "top";
-    for (let second = Math.ceil(fromMs / 1000); second * 1000 <= toMs; second += 1) {
-      const px = Math.round(x(second * 1000)) + 0.5;
-      ctx.fillRect(px, 0, 1, 5);
-      ctx.fillText(`${second}s`, px + 3, 1);
+    for (let tick = Math.ceil(fromMs / stepMs) * stepMs; tick <= toMs; tick += stepMs) {
+      const px = Math.round(x(tick)) + 0.5;
+      ctx.fillStyle = "rgba(200, 216, 240, 0.35)";
+      ctx.fillRect(px, 0, 1, RULER_H - 6);
+      ctx.fillStyle = "rgba(200, 216, 240, 0.75)";
+      ctx.fillText(stepMs < 1000 ? `${(tick / 1000).toFixed(2)}` : `${Math.round(tick / 1000)}s`, px + 3, 0);
     }
-    if (nextStartMs !== null) {
-      ctx.fillStyle = "rgba(200, 216, 240, 0.45)";
-      ctx.fillRect(Math.round(x(nextStartMs)), 0, 1, SCOPE_H);
+
+    // Clips.
+    ctx.font = "11px Vazirmatn, Estedad, system-ui, sans-serif";
+    ctx.textBaseline = "middle";
+    for (const item of resolved) {
+      if (item.startMs === null || item.endMs === null || item.endMs < fromMs || item.startMs > toMs) continue;
+      const x0 = Math.max(-2, x(item.startMs));
+      const x1 = Math.min(width + 2, x(item.endMs));
+      const isSelected = item.id === selectedId;
+      const tone = toneOf(item.id);
+      ctx.fillStyle = isSelected ? "rgba(111, 168, 242, 0.42)" : "rgba(150, 185, 255, 0.14)";
+      ctx.fillRect(x0 + 1, TRACK_TOP, Math.max(1, x1 - x0 - 2), TRACK_H);
+      ctx.strokeStyle =
+        tone === "bad"
+          ? "#ff8a80"
+          : tone === "low"
+            ? "#f2c27d"
+            : isSelected
+              ? "#9bc4ff"
+              : tone === "pending"
+                ? "rgba(155, 196, 255, 0.75)"
+                : "rgba(150, 185, 255, 0.4)";
+      ctx.lineWidth = isSelected ? 2 : 1;
+      ctx.setLineDash(tone === "pending" && !isSelected ? [4, 3] : []);
+      ctx.strokeRect(x0 + 1.5, TRACK_TOP + 0.5, Math.max(1, x1 - x0 - 3), TRACK_H - 1);
+      ctx.setLineDash([]);
+      const room = x1 - x0 - 10;
+      if (room > 14) {
+        let label = `${item.index + 1}  ${lines[item.index]?.text ?? ""}`;
+        while (label.length > 2 && ctx.measureText(label).width > room) label = `${label.slice(0, -2)}…`;
+        ctx.fillStyle = isSelected ? "#ffffff" : "rgba(220, 230, 245, 0.85)";
+        ctx.fillText(label, x0 + 6, TRACK_TOP + TRACK_H / 2);
+      }
     }
-    const handle = (ms: number, color: string, dashed: boolean): void => {
-      const px = Math.round(x(ms)) + 0.5;
+
+    // Handles: the selected line's in colour over the full height, the neighbours' on the clip track.
+    for (const handle of handles) {
+      const px = Math.round(x(handle.ms)) + 0.5;
+      const own = handle.id === selectedId;
+      const color = own ? (handle.edge === "start" ? "#57d6a4" : "#f2c27d") : "rgba(220, 230, 245, 0.7)";
       ctx.strokeStyle = color;
-      ctx.lineWidth = 2;
-      ctx.setLineDash(dashed ? [4, 3] : []);
+      ctx.lineWidth = own ? 2 : 1.5;
       ctx.beginPath();
-      ctx.moveTo(px, 0);
+      ctx.moveTo(px, own ? WAVE_TOP : TRACK_TOP - 4);
       ctx.lineTo(px, SCOPE_H);
       ctx.stroke();
-      ctx.setLineDash([]);
       ctx.fillStyle = color;
-      ctx.fillRect(px - 4, SCOPE_H - 10, 8, 10);
-    };
-    if (shownStart !== null) handle(shownStart, "#57d6a4", false);
-    if (shownEnd !== null) handle(shownEnd, "#f2c27d", endAuto && drag?.edge !== "end");
+      ctx.fillRect(px - 3, SCOPE_H - 9, 6, 9);
+    }
+    // The selected line's automatic end (it is the next start).
+    if (selected?.startMs != null && selected.endMs != null && selected.endSource !== "recorded") {
+      const px = Math.round(x(selected.endMs)) + 0.5;
+      ctx.strokeStyle = "#f2c27d";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(px, WAVE_TOP);
+      ctx.lineTo(px, TRACK_TOP - 4);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.fillStyle = "#ff8a80";
     ctx.fillRect(Math.round(x(playheadMs)), 0, 1, SCOPE_H);
-  }, [wave, width, fromMs, toMs, msPerPx, x, previous, shownStart, shownEnd, endAuto, nextStartMs, playheadMs, drag]);
+  }, [wave, width, fromMs, toMs, msPerPx, x, resolved, handles, selectedId, toneOf, lines, playheadMs]);
 
-  const pointerX = (event: React.PointerEvent): number => event.clientX - event.currentTarget.getBoundingClientRect().left;
+  const pointer = (event: React.PointerEvent | React.MouseEvent): { px: number; py: number } => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    return { px: event.clientX - rect.left, py: event.clientY - rect.top };
+  };
+  const handleAt = (px: number): (typeof handles)[number] | null => {
+    let best: (typeof handles)[number] | null = null;
+    let distance = HANDLE_PX + 1;
+    for (const handle of handles) {
+      const gap = Math.abs(px - x(handle.ms));
+      // The selected line wins a tie, then a start (the boundary) over an end.
+      const better = gap < distance || (gap === distance && best !== null && (handle.id === selectedId || (best.edge === "end" && handle.edge === "start")));
+      if (gap <= HANDLE_PX && better) {
+        best = handle;
+        distance = gap;
+      }
+    }
+    return best;
+  };
+  const clipAt = (px: number): string | null => {
+    const ms = msAt(px);
+    const hit = resolved.find((item) => item.startMs !== null && item.endMs !== null && ms >= item.startMs && ms < item.endMs);
+    return hit?.id ?? null;
+  };
 
   const onDown = (event: React.PointerEvent<HTMLCanvasElement>): void => {
-    const px = pointerX(event);
-    const nearStart = startMs !== null && Math.abs(px - x(startMs)) <= HANDLE_PX;
-    const nearEnd = endMs !== null && Math.abs(px - x(endMs)) <= HANDLE_PX;
-    if (nearStart || nearEnd) {
-      // The closer handle wins when both are near (a very short line).
-      const edge =
-        nearStart && nearEnd ? (Math.abs(px - x(startMs as number)) <= Math.abs(px - x(endMs as number)) ? "start" : "end") : nearStart ? "start" : "end";
+    const { px, py } = pointer(event);
+    const handle = handleAt(px);
+    if (handle) {
       event.currentTarget.setPointerCapture?.(event.pointerId);
-      setDrag({ edge, ms: msAt(px) });
+      setDrag({ edge: handle.edge, id: handle.id, ms: msAt(px) });
       return;
+    }
+    if (py >= TRACK_TOP - 4) {
+      const id = clipAt(px);
+      if (id && id !== selectedId) {
+        onSelect(id);
+        return;
+      }
     }
     onSeek(msAt(px));
   };
   const onMove = (event: React.PointerEvent<HTMLCanvasElement>): void => {
+    const { px } = pointer(event);
     if (drag) {
-      setDrag({ edge: drag.edge, ms: msAt(pointerX(event)) });
+      setDrag({ ...drag, ms: msAt(px) });
       return;
     }
-    const px = pointerX(event);
-    const near = (startMs !== null && Math.abs(px - x(startMs)) <= HANDLE_PX) || (endMs !== null && Math.abs(px - x(endMs)) <= HANDLE_PX);
-    event.currentTarget.style.cursor = near ? "ew-resize" : "pointer";
+    const handle = handleAt(px);
+    event.currentTarget.style.cursor = handle ? "ew-resize" : "pointer";
   };
   const onUp = (): void => {
     if (!drag) return;
     const done = drag;
     setDrag(null);
-    if (done.edge === "start" ? done.ms !== startMs : done.ms !== endMs) onEdge(done.edge, done.ms);
+    const result = attempt(done, done.ms);
+    const before = done.edge === "start" ? marks[done.id]?.startMs : effectiveEnd(ids, marks, done.id, durationMs);
+    if (result.ok && result.marks[done.id] && (done.edge === "start" ? result.marks[done.id].startMs : result.marks[done.id].endMs) === before) return;
+    onCommit(result, done.id);
   };
+  const dragMs = drag ? (preview?.ok ? ((drag.edge === "start" ? preview.marks[drag.id]?.startMs : preview.marks[drag.id]?.endMs) ?? drag.ms) : drag.ms) : null;
+  const dragLabel = drag ? `${ids.indexOf(drag.id) + 1} · ${drag.edge === "start" ? t("شروع", "start") : t("پایان", "end")} ${formatMs(dragMs)}` : null;
 
   return (
     <div className="ss-scope" ref={boxRef} dir="ltr">
@@ -494,12 +635,17 @@ function LineScope({
         onPointerMove={onMove}
         onPointerUp={onUp}
         onPointerCancel={() => setDrag(null)}
+        onDoubleClick={(event) => {
+          const { py, px } = pointer(event);
+          const id = py >= TRACK_TOP - 4 ? clipAt(px) : null;
+          if (id) onPlay(id);
+        }}
         aria-label={t(
-          "موج صدای این سطر: لبه‌ها را بکشید، جای دیگر کلیک کنید تا پخش از همان‌جا شروع شود",
-          "This line's waveform: drag the edges, click elsewhere to seek",
+          "تایم‌لاین سطر و سطرهای قبل و بعد: لبه‌ها را بکشید، روی سطر کلیک کنید تا انتخاب شود، دوبار کلیک برای پخش",
+          "The line with its neighbours: drag the edges, click a line to edit it, double-click to hear it",
         )}
       />
-      {drag ? <span className="ss-scope-drag">{formatMs(drag.ms)}</span> : null}
+      {dragLabel ? <span className="ss-scope-drag">{dragLabel}</span> : null}
       {!wave ? <span className="ss-scope-wait tiny muted">{t("موج صدا در حال آماده شدن…", "Preparing the waveform…")}</span> : null}
     </div>
   );
@@ -655,21 +801,15 @@ export function SimSyncPanel({
   const low = needsListen && (mark?.confidence ?? 0) < LOW_SYNC_CONFIDENCE;
   const number = (id: string): number => ids.indexOf(id) + 1;
 
-  /* The neighbours drawn in the scope. */
-  const previousTimed = useMemo(() => {
-    for (let at = index - 1; at >= 0; at -= 1) {
-      const item = timings[at];
-      if (item?.startMs != null && item.endMs != null) return { startMs: item.startMs, endMs: item.endMs };
-    }
-    return null;
-  }, [timings, index]);
-  const nextStartMs = useMemo(() => {
-    for (let at = index + 1; at < ids.length; at += 1) {
-      const start = marks[ids[at]]?.startMs;
-      if (start != null) return start;
-    }
-    return null;
-  }, [ids, marks, index]);
+  /** Colour of a line on the scope and in the list. */
+  const toneOf = useCallback(
+    (id: string): ClipTone => {
+      if (problemIds.includes(id)) return "bad";
+      if (!unconfirmed.includes(id)) return "ok";
+      return (marks[id]?.confidence ?? 0) < LOW_SYNC_CONFIDENCE ? "low" : "pending";
+    },
+    [problemIds, unconfirmed, marks],
+  );
 
   const explain = useCallback(
     (error: EditError, limitMs: number | undefined, id: string): string => {
@@ -732,6 +872,32 @@ export function SimSyncPanel({
       player.playRange(preroll ? Math.max(0, timing.startMs - PREROLL_MS) : timing.startMs, timing.endMs, loop);
     },
     [timing, player, toast, t, unit, index],
+  );
+  const playOne = useCallback(
+    (id: string) => {
+      const item = timings[ids.indexOf(id)];
+      if (item?.startMs != null && item.endMs != null) player.playRange(item.startMs, item.endMs);
+    },
+    [timings, ids, player],
+  );
+  /** Previous line → this line → next line: hear both boundaries in one go. */
+  const playAround = useCallback(
+    (loop = false) => {
+      if (!timing || timing.startMs === null || timing.endMs === null) return;
+      const before = timings[index - 1];
+      const after = timings[index + 1];
+      player.playRange(before?.startMs ?? timing.startMs, after?.endMs ?? timing.endMs, loop);
+    },
+    [timings, timing, index, player],
+  );
+  /** Moves the boundary that starts `rightId` (and ends the line before it when they touch). */
+  const nudgeBoundary = useCallback(
+    (rightId: string, delta: number) => {
+      const start = marks[rightId]?.startMs;
+      if (start == null) return;
+      apply(moveBoundary(ids, marks, rightId, start + delta, durationMs), rightId);
+    },
+    [apply, ids, marks, durationMs],
   );
   const playWithNext = useCallback(() => {
     const next = timings[index + 1];
@@ -859,6 +1025,7 @@ export function SimSyncPanel({
           return true;
         case "KeyL":
           if (player.looping) player.pause();
+          else if (event.shiftKey) playAround(true);
           else playLine(true);
           return true;
         case "KeyN":
@@ -1010,18 +1177,21 @@ export function SimSyncPanel({
         ) : null}
       </div>
 
-      <LineScope
+      <SyncScope
         wave={wave}
-        startMs={mark?.startMs ?? null}
-        endMs={shownEnd}
-        endAuto={endAuto}
-        previous={previousTimed}
-        nextStartMs={nextStartMs}
-        playheadMs={player.ms}
+        ids={ids}
+        lines={lines}
+        marks={marks}
         durationMs={durationMs}
+        selectedId={selectedId}
+        toneOf={toneOf}
+        playheadMs={player.ms}
         padMs={padMs}
+        edit={(drag, ms) => (drag.edge === "start" ? moveBoundary(ids, marks, drag.id, ms, durationMs) : setEnd(ids, marks, drag.id, ms, durationMs))}
+        onCommit={(result, id) => apply(result, id)}
         onSeek={player.seek}
-        onEdge={(edge, ms) => apply(edge === "start" ? setStart(ids, marks, selectedId, ms, durationMs) : setEnd(ids, marks, selectedId, ms, durationMs))}
+        onSelect={(id) => goTo(id)}
+        onPlay={playOne}
       />
       <div className="ss-scope-bar tiny muted">
         <span dir="ltr">
@@ -1030,6 +1200,82 @@ export function SimSyncPanel({
         <span className="ss-grow" />
         <IconButton icon={Plus} label={t("نزدیک‌تر", "Zoom in")} onClick={() => setPadMs((value) => Math.max(250, Math.round(value / 1.6)))} />
         <IconButton icon={Minus} label={t("دورتر", "Zoom out")} onClick={() => setPadMs((value) => Math.min(8000, Math.round(value * 1.6)))} />
+      </div>
+
+      {/* ---------------- previous · this · next ---------------- */}
+      <div className="ss-neighbours" aria-label={t("سطر قبل، این سطر و سطر بعد", "Previous, this and next line")}>
+        {[index - 1, index, index + 1].map((at, slot) => {
+          const id = ids[at];
+          const row = id ? (
+            <div
+              key={`line-${slot}`}
+              className={`ss-nb-line is-${toneOf(id)}${slot === 1 ? " is-current" : ""}${timings[at]?.startMs == null ? " is-untimed" : ""}`}
+            >
+              <button
+                type="button"
+                className="ss-nb-main"
+                onClick={() => slot !== 1 && goTo(id)}
+                disabled={slot === 1}
+                title={slot === 1 ? undefined : t("این سطر را ویرایش کن", "Edit this line")}
+              >
+                <span className="ss-nb-n">{at + 1}</span>
+                <span className="ss-nb-text" dir="auto">
+                  {lines[at]?.text ?? id}
+                </span>
+                <span className="ss-nb-time" dir="ltr">
+                  {timings[at]?.startMs == null ? "—" : `${formatMs(timings[at].startMs).slice(3)} → ${formatMs(timings[at].endMs).slice(3)}`}
+                </span>
+              </button>
+              <IconButton
+                icon={Play}
+                label={t(`پخش سطر ${at + 1}`, `Play line ${at + 1}`)}
+                onClick={() => playOne(id)}
+                disabled={timings[at]?.startMs == null}
+              />
+            </div>
+          ) : (
+            <div key={`line-${slot}`} className="ss-nb-line is-none tiny muted">
+              {slot === 0 ? t("— اولین سطر است —", "— this is the first line —") : t("— آخرین سطر است —", "— this is the last line —")}
+            </div>
+          );
+          // The boundary under the previous row (prev | this) and under this row (this | next).
+          const rightId = slot === 0 ? ids[index] : slot === 1 ? ids[index + 1] : undefined;
+          const leftId = rightId ? previousTimed(ids, marks, rightId) : null;
+          const boundary =
+            slot < 2 && rightId ? (
+              <div key={`edge-${slot}`} className="ss-nb-edge">
+                <span
+                  className="ss-nb-edge-label"
+                  title={t(
+                    "مرز دو سطر: شروع سطر پایینی و، اگر به هم چسبیده‌اند، پایان سطر بالایی با هم جابه‌جا می‌شوند",
+                    "The boundary: the lower line's start and — when they touch — the upper line's end move together",
+                  )}
+                >
+                  {t("مرز", "Boundary")} {leftId ? ids.indexOf(leftId) + 1 : "–"} | {ids.indexOf(rightId) + 1}
+                </span>
+                {[-NUDGE_BIG, -NUDGE_SMALL, NUDGE_SMALL, NUDGE_BIG].map((delta) => (
+                  <IconButton
+                    key={delta}
+                    label={t(
+                      `مرز ${Math.abs(delta)} میلی‌ثانیه ${delta > 0 ? "دیرتر" : "زودتر"}`,
+                      `Boundary ${Math.abs(delta)} ms ${delta > 0 ? "later" : "earlier"}`,
+                    )}
+                    onClick={() => nudgeBoundary(rightId, delta)}
+                    disabled={marks[rightId]?.startMs == null || !leftId}
+                  >
+                    {delta > 0 ? "+" : "−"}
+                    {Math.abs(delta)}
+                  </IconButton>
+                ))}
+              </div>
+            ) : null;
+          return (
+            <React.Fragment key={slot}>
+              {row}
+              {boundary}
+            </React.Fragment>
+          );
+        })}
       </div>
 
       {/* ---------------- listen ---------------- */}
@@ -1061,6 +1307,17 @@ export function SimSyncPanel({
           disabled={!timed}
         >
           {t("+ بعدی", "+ next")}
+        </IconButton>
+        <IconButton
+          icon={Repeat}
+          label={t(
+            "از سطر قبل تا سطر بعد پشت‌سرهم: هر دو مرز این سطر را بشنوید (Shift+L تکرار)",
+            "Previous → this → next: hear both boundaries (Shift+L loops)",
+          )}
+          onClick={() => playAround()}
+          disabled={!timed}
+        >
+          {t("قبلی تا بعدی", "Prev → next")}
         </IconButton>
         <span className="ss-grow" />
         <span className="ss-speeds" role="group" aria-label={t("سرعت پخش", "Playback speed")}>
@@ -1334,8 +1591,8 @@ export function SimSyncPanel({
       </div>
       <p className="tiny muted ss-keys">
         {t(
-          "میان‌برها: Space پخش/توقف · M شروع = الان و سطر بعد · E پایان = الان · P پخش سطر · L تکرار · ↑/↓ سطر قبل/بعد · [ ] شروع ∓۲۰ms · , . پایان ∓۲۰ms (با Shift ۱۰۰ms) · N بعدیِ نیازمند توجه · Enter تأیید و بعدی · Ctrl+Z برگشت",
-          "Keys: Space play/pause · M start = now, next line · E end = now · P play line · L loop · ↑/↓ previous/next · [ ] start ∓20 ms · , . end ∓20 ms (Shift = 100 ms) · N next to check · Enter confirm & next · Ctrl+Z undo",
+          "میان‌برها: Space پخش/توقف · M شروع = الان و سطر بعد · E پایان = الان · P پخش سطر · L تکرار (Shift+L از قبلی تا بعدی) · ↑/↓ سطر قبل/بعد · [ ] شروع ∓۲۰ms · , . پایان ∓۲۰ms (با Shift ۱۰۰ms) · N بعدیِ نیازمند توجه · Enter تأیید و بعدی · Ctrl+Z برگشت",
+          "Keys: Space play/pause · M start = now, next line · E end = now · P play line · L loop (Shift+L prev → next) · ↑/↓ previous/next · [ ] start ∓20 ms · , . end ∓20 ms (Shift = 100 ms) · N next to check · Enter confirm & next · Ctrl+Z undo",
         )}
       </p>
     </section>
