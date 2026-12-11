@@ -545,7 +545,7 @@ installer icon. The splash screen is signed "HYDRO team".
 
 | file | size | SHA-256 |
 | --- | --- | --- |
-| `Reedance-Studio-Setup-1.0.45-x64.exe` | 162,202,535 bytes | `a0b1faccc99719995e2635f5a0246bee5173414b0a827bce79b9d1f3cdf21f28` |
+| `Reedance-Studio-Setup-1.0.46-x64.exe` | 162,268,659 bytes | `8636890b67b8b1a4c3c1635e420cf92176f87af80147b0b7134d12923492b09e` |
 
 Download it from the GitHub release
 [`build-116`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-116).
