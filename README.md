@@ -243,6 +243,7 @@ validator check the links. Contract fragment:
 - **TTS (`src/main/tts.ts`):** one MP3 per track (mono 24 kHz 64 kbps), chunked per chapter; first timings from `classSplit.ts`, then Whisper (`autoSync` targets `class-teacher` / `class-model`).
 - **Export:** gated by `Settings.publishClass` (default off) and `classReadiness().complete`; an incomplete class is dropped with `classSkippedReason`, never blocking the song. The pack ZIP may hold up to 6 entries (the two class recordings only together).
 - **UI:** `components/class/*` (editor, audio, review, simulator), styles in `styles/class.css`.
+- **`validate:draft`:** a draft with `class` gets the class schema and S1–S16 as errors and the U/Q rules as quality issues (blocking with `--strict`), plus `class=full/quick classChecks= pauseFor=` in the stats. A draft without a class is only noted; `--require-class` makes that a quality issue.
 - **Tests:** `tests/song-class.test.ts`, `tests/class-contract.test.ts` and the class smoke test in `tests/renderer-smoke.test.ts`.
 
 ### Reels & social content (1.0.45)
@@ -628,6 +629,7 @@ filesystem, SQLite database and crypto only exist in Electron.
 ```bash
 npm run validate:draft -- path/to/drafts --strict   # file or directory, add --json for machine output
 npm run validate:draft -- path/to/new --strict --baseline path/to/old   # migration: songId, line ids and lexemeIds must survive
+npm run validate:draft -- path/to/drafts --strict --require-class   # song class (1.0.46): every draft must carry a valid class
 ```
 
 Runs the exact checks the studio applies when it imports a draft: schema,

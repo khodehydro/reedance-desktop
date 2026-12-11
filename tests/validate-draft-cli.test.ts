@@ -93,3 +93,27 @@ test("validate:draft --strict checks the Android per-line learning sheet", () =>
   fs.writeFileSync(file, JSON.stringify(draft));
   assert.match(run(file).out, /is not linked to any line — it never appears in Android's "Learn this line" sheet/);
 });
+
+test("validate:draft runs the song class rules: S1–S16 block, U/Q are quality, --require-class asks for one", () => {
+  const classFixture = path.join(root, "contracts", "fixtures", "class-quiet-step.rddraft.json");
+  const ok = run(classFixture);
+  assert.equal(ok.code, 0, ok.out);
+  assert.match(ok.out, /class=\d+:\d\d\/\d+:\d\d classChecks=\d+\(quick \d+\) pauseFor=\d+/);
+  assert.match(ok.out, /quality +class: Q2 the full class is about/, "the short fixture class is reported by the Q rules");
+  assert.equal(run(classFixture, "--strict").code, 1, "Q issues block in strict mode");
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rd-class-"));
+  const draft = JSON.parse(fs.readFileSync(classFixture, "utf8"));
+  const teacher = draft.class.segments.find((segment: { id: string }) => segment.id.startsWith("t-"));
+  teacher.track = "model"; // S2: the id prefix must match the track
+  const broken = path.join(dir, "broken.rddraft.json");
+  fs.writeFileSync(broken, JSON.stringify(draft));
+  const bad = run(broken);
+  assert.equal(bad.code, 1, bad.out);
+  assert.match(bad.out, /ERROR +.*S2/);
+
+  const plain = run(fixture);
+  assert.match(plain.out, /note +class: Q1 the song has no class yet/);
+  assert.doesNotMatch(plain.out, /QUALITY +class: Q1/);
+  assert.match(run(fixture, "--strict", "--require-class").out, /QUALITY +class: Q1 the song has no class yet/);
+});

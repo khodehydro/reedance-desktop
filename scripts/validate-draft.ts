@@ -1,7 +1,7 @@
 /**
  * Offline validator for song drafts (`*.rddraft.json`) — for the content agent.
  *
- *   npm run validate:draft -- <file-or-dir> [...more] [--strict] [--json] [--baseline <file-or-dir>]
+ *   npm run validate:draft -- <file-or-dir> [...more] [--strict] [--json] [--require-class] [--baseline <file-or-dir>]
  *
  * Layer 1 (always blocking) runs the exact checks the studio runs on import:
  * UTF-8 without BOM, strict JSON (no duplicate keys), no media/timing keys
@@ -34,11 +34,17 @@
  * idAliases (LessonValidation.kt). Lost ids are quality issues (blocking with
  * --strict); changed line texts are notes (the studio asks to re-check them).
  *
+ * Layer 4 (song class, studio 1.0.46; docs/interop/SONG_CLASS_FA.md §10, §13.3): a draft with a `class` key gets
+ * the class schema and S1–S16 as blocking errors, and the uniqueness (U) and quality (Q) rules as quality issues
+ * (blocking with --strict), with its estimated length in the stats. A draft without a class is only noted, unless
+ * --require-class is given (then it is a quality issue).
+ *
  * Exit code 0 = every file passes (in --strict mode: quality too), 1 otherwise.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { findForbiddenKeys, normalizeKey, parseStrictJson, validateContentSemantics, validateDraftStructure } from "../src/main/validation";
+import { findForbiddenKeys, normalizeKey, parseStrictJson, validateContentSemantics, validateDraftClass, validateDraftStructure } from "../src/main/validation";
+import { estimateClass, validateClassQuality, validateClassUniqueness } from "../src/shared/songClass";
 import type { DraftContent, Issue } from "../src/shared/types";
 import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
 import { draftSyncIssues } from "../src/shared/lyricsync";
@@ -441,7 +447,26 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
   };
 }
 
-function check(file: string, baselines?: Map<string, Baseline>): FileReport {
+/** Layer 4: the song class rules of the studio (the same functions its class tab and export gate use). */
+function checkClass(draft: DraftContent, report: FileReport, requireClass: boolean): void {
+  const cls = draft.class;
+  if (!cls) {
+    const message = "Q1 the song has no class yet (docs/interop/SONG_CLASS_FA.md)";
+    (requireClass ? report.quality : report.notes).push({ path: "class", message, severity: "warning" });
+    return;
+  }
+  const blocking = validateDraftClass(draft);
+  report.errors.push(...blocking);
+  if (blocking.length) return; // U and Q assume a valid class
+  report.quality.push(...validateClassUniqueness(cls, draft, false), ...validateClassQuality(cls, draft, false));
+  const estimate = estimateClass(cls, draft.lyrics);
+  const clock = (ms: number): string => `${Math.floor(ms / 60000)}:${String(Math.round((ms % 60000) / 1000)).padStart(2, "0")}`;
+  report.stats.class = `${clock(estimate.fullMs)}/${clock(estimate.quickMs)}`;
+  report.stats.classChecks = `${estimate.checks}(quick ${estimate.quickChecks})`;
+  report.stats.pauseFor = estimate.pauseFor;
+}
+
+function check(file: string, baselines?: Map<string, Baseline>, requireClass = false): FileReport {
   const report: FileReport = { file, errors: [], warnings: [], quality: [], notes: [], stats: {} };
   const fail = (message: string): FileReport => {
     report.errors.push({ path: "$", message, severity: "error" });
@@ -474,6 +499,7 @@ function check(file: string, baselines?: Map<string, Baseline>): FileReport {
   const result = quality(file, draft);
   report.quality = result.issues;
   report.stats = result.stats;
+  checkClass(draft, report, requireClass);
   const synced = (draft.lyrics as { sync?: unknown }[]).filter((line) => line.sync !== undefined).length;
   if (synced) report.stats.synced = `${synced}/${draft.lyrics.length}`;
   if (baselines) {
@@ -488,6 +514,7 @@ function main(): void {
   const args = process.argv.slice(2);
   const strict = args.includes("--strict");
   const asJson = args.includes("--json");
+  const requireClass = args.includes("--require-class");
   let baselinePath: string | undefined;
   const targets: string[] = [];
   for (let index = 0; index < args.length; index += 1) {
@@ -497,7 +524,7 @@ function main(): void {
     else if (!arg.startsWith("--")) targets.push(arg);
   }
   if (targets.length === 0) {
-    console.error("usage: npm run validate:draft -- <file-or-dir> [...] [--strict] [--json] [--baseline <file-or-dir>]");
+    console.error("usage: npm run validate:draft -- <file-or-dir> [...] [--strict] [--json] [--require-class] [--baseline <file-or-dir>]");
     process.exit(2);
   }
   if (baselinePath !== undefined && !fs.existsSync(baselinePath)) {
@@ -515,7 +542,7 @@ function main(): void {
     collect(path.resolve(target), files);
     if (files.length === before && fs.statSync(target).isFile()) files.push(path.resolve(target));
   }
-  const reports = files.map((file) => check(file, baselines));
+  const reports = files.map((file) => check(file, baselines, requireClass));
   let failed = 0;
   for (const report of reports) {
     const blocking = report.errors.length + (strict ? report.quality.length : 0);
