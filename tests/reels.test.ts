@@ -30,6 +30,7 @@ import {
   suggestClip,
   templateById,
   videoTimeAt,
+  rowWidth,
   wrapSpans,
   wrapText,
   type ReelLine,
@@ -257,6 +258,40 @@ test("reels: highlighted words are segmented and wrapped", () => {
     ["I keep the", "light on"],
   );
   assert.equal(rows[1][0].highlighted, true);
+  // Punctuation after a coloured word stays glued to it (no "shine ," on screen).
+  const glued = wrapSpans(
+    [
+      { text: "Shine", highlighted: true },
+      { text: ", ", highlighted: false },
+      { text: "shine", highlighted: true },
+      { text: ", night", highlighted: false },
+    ],
+    1000,
+    measure,
+  );
+  assert.deepEqual(
+    glued[0].map((word) => [word.text, word.glue === true]),
+    [
+      ["Shine", false],
+      [",", true],
+      ["shine", false],
+      [",", true],
+      ["night", false],
+    ],
+  );
+  assert.equal(rowWidth(glued[0], 10), 170 + 20, "spaces only before words that are not glued");
+  assert.deepEqual(
+    wrapSpans(
+      [
+        { text: "Shine", highlighted: true },
+        { text: ", shine", highlighted: false },
+      ],
+      60,
+      measure,
+    ).map((row) => row.map((word) => word.text)),
+    [["Shine", ","], ["shine"]],
+    "a word and its comma never wrap apart",
+  );
   assert.deepEqual(wrapText("supercalifragilistic word", 50, measure), ["supercalifragilistic", "word"], "a long word keeps its own row");
   const size = fitFontSize("one two three four five six", 100, 20, 300, 2, (px) => (value: string) => value.length * px * 0.5);
   assert.ok(size < 100 && size >= 20);
@@ -268,7 +303,7 @@ test("reels: word cards appear with the first line that sings them, no overlap, 
   const withSource = (source: ReelSpec["cards"]["source"], extra: Partial<ReelSpec["cards"]> = {}): ReelSpec => ({
     ...value,
     cards: { ...value.cards, enabled: true, source, minMs: 2000, maxCards: 6, ...extra },
-    brand: { ...value.brand, ctaEnabled: true, ctaMs: 3000 },
+    brand: { ...value.brand, ctaEnabled: true, ctaMs: 3000, hook: "" },
   });
   const lines = scheduleCards(withSource("lines"), LINES, [], WORDS);
   assert.deepEqual(
@@ -297,6 +332,11 @@ test("reels: word cards appear with the first line that sings them, no overlap, 
   );
   assert.equal(scheduleCards(withSource("lines", { maxCards: 1 }), LINES, [], WORDS).length, 1);
   assert.equal(scheduleCards({ ...withSource("lines"), cards: { ...withSource("lines").cards, enabled: false } }, LINES, [], WORDS).length, 0);
+  // Cards wait for the opening hook headline.
+  const hooked = scheduleCards({ ...withSource("lines"), brand: { ...withSource("lines").brand, hook: "Learn 5 words", hookMs: 2500 } }, LINES, [], WORDS);
+  assert.ok(hooked[0].startMs >= 2500, "the first card starts after the hook");
+  const unhooked = scheduleCards({ ...withSource("lines"), brand: { ...withSource("lines").brand, hook: "", hookMs: 2500 } }, LINES, [], WORDS);
+  assert.equal(unhooked[0].startMs, 500, "without a hook the first card starts with its line (l2 at 4000 in a clip from 3500)");
   const active = cardAt(lines, lines[0].startMs + 130);
   assert.equal(active?.card.word.lexemeId, "keep");
   assert.equal(active?.enter, 0.5);

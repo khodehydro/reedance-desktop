@@ -950,34 +950,51 @@ export interface WrappedWord {
   highlighted: boolean;
   /** Width measured with the current font. */
   width: number;
+  /** Touches the previous word with no space (punctuation after a coloured word, "shine,"). */
+  glue?: boolean;
+}
+
+/** Width of a wrapped row: words plus one space before every word that is not glued. */
+export function rowWidth(row: readonly WrappedWord[], space: number): number {
+  return row.reduce((sum, word, index) => sum + word.width + (index > 0 && !word.glue ? space : 0), 0);
 }
 
 /**
  * Greedy word wrap of spans into lines no wider than `maxWidth`. `measure`
  * returns the width of a string in the current font. A single word wider
- * than the line stays alone on its row (the caller shrinks the font).
+ * than the line stays alone on its row (the caller shrinks the font). Pieces
+ * with no whitespace between them (a coloured word and its comma) stay
+ * together and are drawn without a space.
  */
 export function wrapSpans(spans: readonly { text: string; highlighted: boolean }[], maxWidth: number, measure: (value: string) => number): WrappedWord[][] {
-  const words: { text: string; highlighted: boolean }[] = [];
+  const clusters: WrappedWord[][] = [];
+  let spaceBefore = true;
   for (const span of spans) {
     for (const part of span.text.split(/(\s+)/)) {
-      if (!part || /^\s+$/.test(part)) continue;
-      words.push({ text: part, highlighted: span.highlighted });
+      if (!part) continue;
+      if (/^\s+$/.test(part)) {
+        spaceBefore = true;
+        continue;
+      }
+      const word: WrappedWord = { text: part, highlighted: span.highlighted, width: measure(part) };
+      if (!spaceBefore && clusters.length > 0) clusters[clusters.length - 1].push({ ...word, glue: true });
+      else clusters.push([word]);
+      spaceBefore = false;
     }
   }
   const space = measure(" ");
   const rows: WrappedWord[][] = [];
   let row: WrappedWord[] = [];
   let width = 0;
-  for (const word of words) {
-    const w = measure(word.text);
+  for (const cluster of clusters) {
+    const w = cluster.reduce((sum, word) => sum + word.width, 0);
     const needed = row.length === 0 ? w : width + space + w;
     if (row.length > 0 && needed > maxWidth) {
       rows.push(row);
-      row = [{ ...word, width: w }];
+      row = [...cluster];
       width = w;
     } else {
-      row.push({ ...word, width: w });
+      row.push(...cluster);
       width = needed;
     }
   }
@@ -987,7 +1004,9 @@ export function wrapSpans(spans: readonly { text: string; highlighted: boolean }
 
 /** Plain text wrap (meaning lines, cards). */
 export function wrapText(value: string, maxWidth: number, measure: (value: string) => number): string[] {
-  return wrapSpans([{ text: value, highlighted: false }], maxWidth, measure).map((row) => row.map((word) => word.text).join(" "));
+  return wrapSpans([{ text: value, highlighted: false }], maxWidth, measure).map((row) =>
+    row.map((word, index) => (index > 0 && !word.glue ? " " : "") + word.text).join(""),
+  );
 }
 
 /**
@@ -1073,6 +1092,7 @@ export function scheduleCards(
   const candidates = new Set(cardCandidates(spec, clipLines, highlightIds, words));
   if (candidates.size === 0) return [];
   const ctaStart = spec.brand.ctaEnabled ? Math.max(0, total - spec.brand.ctaMs) : total;
+  const hookEnd = spec.brand.hook.trim() && spec.brand.hookMs > 0 ? spec.brand.hookMs : 0;
   const cards: ScheduledCard[] = [];
   const used = new Set<string>();
   for (const line of clipLines) {
@@ -1081,7 +1101,8 @@ export function scheduleCards(
     if (!token?.lexemeId) continue;
     const word = words.get(token.lexemeId);
     if (!word) continue;
-    const startMs = Math.max(0, line.startMs - spec.clip.startMs);
+    // Cards wait for the opening hook headline (they would cover it).
+    const startMs = Math.max(0, line.startMs - spec.clip.startMs, hookEnd);
     if (startMs >= ctaStart - 600) break;
     const previous = cards[cards.length - 1];
     if (previous && previous.endMs > startMs) {

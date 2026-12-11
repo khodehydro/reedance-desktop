@@ -10,6 +10,7 @@ import {
   kenBurns,
   segmentLine,
   slideAt,
+  rowWidth,
   wrapSpans,
   wrapText,
   type CaptionState,
@@ -239,7 +240,7 @@ function captionLayout(ctx: Ctx, scene: ReelScene, f: Frame, line: ReelLine, max
   const meaningRowHeight = meaningSize * 1.45;
   const gap = rows.length > 0 && meaningRows.length > 0 ? f.u * 1.6 : 0;
   const space = measureWith(ctx, font(f.face, f.face.bold, size))(" ");
-  const maxRowWidth = Math.max(0, ...rows.map((row) => row.reduce((sum, word) => sum + word.width, 0) + space * (row.length - 1)));
+  const maxRowWidth = Math.max(0, ...rows.map((row) => rowWidth(row, space)));
   const layout: CaptionLayout = {
     rows,
     size,
@@ -307,12 +308,13 @@ function drawCaption(ctx: Ctx, scene: ReelScene, f: Frame, state: CaptionState, 
     ctx.textBaseline = "middle";
     const space = ctx.measureText(" ").width;
     for (const row of layout.rows) {
-      const rowWidth = row.reduce((sum, word) => sum + word.width, 0) + space * (row.length - 1);
-      drawRowBox(ctx, scene, cx, y, rowWidth, layout.rowHeight, f.u);
+      const width = rowWidth(row, space);
+      drawRowBox(ctx, scene, cx, y, width, layout.rowHeight, f.u);
       textEffects(ctx, scene, layout.size);
-      let x = cx - rowWidth / 2;
+      let x = cx - width / 2;
       const mid = y + layout.rowHeight / 2;
-      for (const word of row) {
+      for (const [index, word] of row.entries()) {
+        if (index > 0 && !word.glue) x += space;
         if (text.box === "outline") {
           ctx.lineJoin = "round";
           ctx.lineWidth = layout.size * 0.16;
@@ -321,7 +323,7 @@ function drawCaption(ctx: Ctx, scene: ReelScene, f: Frame, state: CaptionState, 
         }
         ctx.fillStyle = word.highlighted ? text.accent : text.color;
         ctx.fillText(word.text, x, mid);
-        x += word.width + space;
+        x += word.width;
       }
       y += layout.rowHeight;
     }
