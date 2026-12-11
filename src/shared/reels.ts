@@ -1104,6 +1104,8 @@ export function scheduleCards(
     // Cards wait for the opening hook headline (they would cover it).
     const startMs = Math.max(0, line.startMs - spec.clip.startMs, hookEnd);
     if (startMs >= ctaStart - 600) break;
+    // A card the hook pushed to the end of its line would show over the next line: let a later line carry the word.
+    if (hookEnd > 0 && line.endMs - spec.clip.startMs - startMs < 700) continue;
     const previous = cards[cards.length - 1];
     if (previous && previous.endMs > startMs) {
       // The earlier card yields, but keeps at least a second on screen.

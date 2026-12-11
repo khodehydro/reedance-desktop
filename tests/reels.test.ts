@@ -335,6 +335,14 @@ test("reels: word cards appear with the first line that sings them, no overlap, 
   // Cards wait for the opening hook headline.
   const hooked = scheduleCards({ ...withSource("lines"), brand: { ...withSource("lines").brand, hook: "Learn 5 words", hookMs: 2500 } }, LINES, [], WORDS);
   assert.ok(hooked[0].startMs >= 2500, "the first card starts after the hook");
+  const lateHook = scheduleCards({ ...withSource("lines"), brand: { ...withSource("lines").brand, hook: "Learn 5 words", hookMs: 4500 } }, LINES, [], WORDS);
+  assert.ok(
+    lateHook.every((card) => {
+      const line = LINES.find((item) => item.id === card.lineId)!;
+      return line.endMs - 3500 - card.startMs >= 700;
+    }),
+    "a card never starts in the last moment of its line because of the hook",
+  );
   const unhooked = scheduleCards({ ...withSource("lines"), brand: { ...withSource("lines").brand, hook: "", hookMs: 2500 } }, LINES, [], WORDS);
   assert.equal(unhooked[0].startMs, 500, "without a hook the first card starts with its line (l2 at 4000 in a clip from 3500)");
   const active = cardAt(lines, lines[0].startMs + 130);
