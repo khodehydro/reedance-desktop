@@ -17,6 +17,7 @@ import { ensureStudioKeys, getAesKey, getSigningPrivateKey, getSigningPublicKey,
 import { assertInside, packageDirFor, writeFileAtomic } from "./paths";
 import {
   buildLessonForExport,
+  classForExport,
   buildReeTalkForExport,
   exportGatesFor,
   exportRow,
@@ -32,7 +33,7 @@ import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
 import { decryptPack, encryptPack, packFileName, parsePackHeader } from "./crypto/pack";
 import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ZipEntryInput, type ZipProfile } from "./crypto/zip";
-import { normalizeKey, validateLessonSemantics, validateLessonStructure } from "./validation";
+import { normalizeKey, validatePublishedClass, validateLessonSemantics, validateLessonStructure } from "./validation";
 import { refreshHostCopy } from "./hostCopy";
 
 const LESSON_MAX_BYTES = 4 * 1024 * 1024;
@@ -151,9 +152,7 @@ export function songArchiveDir(context: ExportContext, targetLanguage: string, s
  */
 export function runExport(projectId: string, options: ExportOptions, context: ExportContext): ExportOutcome {
   const content = readProjectContent(loadProject(projectId));
-  return isReeTalkContent(content)
-    ? runReeTalkExport(projectId, options, context)
-    : runSongExport(projectId, options, context);
+  return isReeTalkContent(content) ? runReeTalkExport(projectId, options, context) : runSongExport(projectId, options, context);
 }
 
 function assertExportLock(report: ReturnType<typeof preflight>, kind: "song" | "reetalk"): void {
@@ -203,15 +202,51 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   const releasedAt = nowIso();
   // 1.0.31: the version always travels inside lesson.json (no setting any more).
   const embedRelease = true;
-  const { lesson, media } = buildLessonForExport(projectId, {
+  const built = buildLessonForExport(projectId, {
     contentVersionCode: versionCode,
     displayVersion: options.displayVersion,
     releasedAt,
   });
+  const media = built.media;
+  let lesson = built.lesson;
+  // Song class (1.0.46): only with the publish switch on and a complete class; never blocks the song.
+  const classPart = classForExport(projectId, stored);
+  let classSkipped = classPart.skippedReason;
+  if (classPart.published) {
+    const { cls, teacher, model } = classPart.published;
+    const candidate: Lesson = {
+      ...lesson,
+      media: {
+        ...lesson.media,
+        classTeacher: {
+          path: `class-teacher.${teacher.audio.extension}` as NonNullable<Lesson["media"]["classTeacher"]>["path"],
+          mimeType: teacher.audio.mimeType,
+          durationMs: teacher.audio.durationMs,
+          sha256: teacher.audio.sha256,
+        },
+        classModel: {
+          path: `class-model.${model.audio.extension}` as NonNullable<Lesson["media"]["classModel"]>["path"],
+          mimeType: model.audio.mimeType,
+          durationMs: model.audio.durationMs,
+          sha256: model.audio.sha256,
+        },
+      },
+      class: cls,
+    };
+    const classProblems = [...validateLessonStructure(candidate), ...validatePublishedClass(candidate).filter((issue) => issue.severity === "error")];
+    if (classProblems.length) classSkipped = `class: ${classProblems[0].path} ${classProblems[0].message}`;
+    else lesson = candidate;
+  }
+  if (classSkipped) audit(projectId, "class-not-published", "system", { reason: classSkipped });
   const semantic = validateLessonSemantics(lesson, media.durationMs, media.audioSha256);
   const blocking = semantic.filter((issue) => issue.severity === "error");
   if (blocking.length) {
-    throw new Error(`lesson validation failed: ${blocking.map((issue) => `${issue.path} ${issue.message}`).slice(0, 6).join("; ")}`);
+    throw new Error(
+      `lesson validation failed: ${blocking
+        .map((issue) => `${issue.path} ${issue.message}`)
+        .slice(0, 6)
+        .join("; ")}`,
+    );
   }
   const lessonBytes = Buffer.from(JSON.stringify(lesson, null, 2), "utf8");
   if (lessonBytes.length > LESSON_MAX_BYTES) throw new Error("lesson.json exceeds the 4 MiB contract limit");
@@ -249,6 +284,12 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       compress: true,
     });
   }
+  if (lesson.class && classPart.published) {
+    entries.push(
+      { name: lesson.media.classTeacher!.path, data: classPart.published.teacher.bytes, compress: true },
+      { name: lesson.media.classModel!.path, data: classPart.published.model.bytes, compress: true },
+    );
+  }
   const zip = buildZip(entries);
   const aesKey = getAesKey(options.encryptionKeyId);
   const pack = encryptPack(zip, options.encryptionKeyId, aesKey);
@@ -257,10 +298,10 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
 
   // Refuse a lexemeId that already means a different word in this language.
   for (const word of lesson.vocabulary) {
-    const existing = get<{ normalized_key: string }>(
-      "SELECT normalized_key FROM lexeme_registry WHERE target_language = ? AND lexeme_id = ?",
-      [lesson.targetLanguage, word.lexemeId],
-    );
+    const existing = get<{ normalized_key: string }>("SELECT normalized_key FROM lexeme_registry WHERE target_language = ? AND lexeme_id = ?", [
+      lesson.targetLanguage,
+      word.lexemeId,
+    ]);
     if (existing && existing.normalized_key !== word.normalizedKey) {
       throw new Error(
         `lexemeId "${word.lexemeId}" already points to "${existing.normalized_key}" but this version uses "${word.normalizedKey}"; keep lexeme ids stable`,
@@ -322,10 +363,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   });
 
   const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-  const revision = get<{ revision_id: string }>(
-    "SELECT revision_id FROM revisions WHERE project_id = ? ORDER BY imported_at DESC LIMIT 1",
-    [projectId],
-  );
+  const revision = get<{ revision_id: string }>("SELECT revision_id FROM revisions WHERE project_id = ? ORDER BY imported_at DESC LIMIT 1", [projectId]);
   transaction(() => {
     run(
       `INSERT INTO exports(export_id, project_id, revision_id, song_id, version_code, display_version, pack_path, pack_sha256, pack_size,
@@ -382,6 +420,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       packOnly: true,
       releaseEmbedded: embedRelease,
       usedTestKeys: false,
+      classPublished: !!lesson.class,
     });
   });
   flushNow();
@@ -400,6 +439,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     ...(coverPath ? { coverPath } : {}),
     ...host,
     releaseEmbedded: embedRelease,
+    ...(stored.class ? { classPublished: !!lesson.class, ...(classSkipped ? { classSkippedReason: classSkipped } : {}) } : {}),
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,
@@ -522,10 +562,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   });
 
   const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-  const revision = get<{ revision_id: string }>(
-    "SELECT revision_id FROM revisions WHERE project_id = ? ORDER BY imported_at DESC LIMIT 1",
-    [projectId],
-  );
+  const revision = get<{ revision_id: string }>("SELECT revision_id FROM revisions WHERE project_id = ? ORDER BY imported_at DESC LIMIT 1", [projectId]);
   transaction(() => {
     run(
       `INSERT INTO exports(export_id, project_id, revision_id, song_id, version_code, display_version, pack_path, pack_sha256, pack_size,
@@ -695,6 +732,14 @@ export function verifyArtifacts(input: VerifyInput) {
       if (sha256Hex(storyBytes) !== lesson.media.storyAudio.sha256) throw new Error("story audio hash mismatch inside the pack");
       detail.push("story audio sha256 ok");
     }
+    for (const classAudio of [lesson.media.classTeacher, lesson.media.classModel]) {
+      if (!classAudio) continue;
+      const bytes = zip.files[classAudio.path];
+      if (!bytes) throw new Error(`pack is missing ${classAudio.path} referenced by lesson.json`);
+      if (sha256Hex(bytes) !== classAudio.sha256) throw new Error(`${classAudio.path} hash mismatch inside the pack`);
+      detail.push(`${classAudio.path} sha256 ok`);
+    }
+    if (!!lesson.class !== !!(lesson.media.classTeacher && lesson.media.classModel)) throw new Error("class and its two recordings must ship together");
     // Handoff: a new song pack without its version inside is an error.
     if (!lesson.release) throw new Error("lesson.json has no release block; every new song pack carries its version inside");
     if (input.versionCode !== undefined && lesson.release.contentVersionCode !== input.versionCode) {

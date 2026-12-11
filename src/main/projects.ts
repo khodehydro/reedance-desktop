@@ -41,7 +41,16 @@ import { getSettings } from "./settings";
 import { compactHighlights } from "../shared/highlights";
 import { matchParked, planSyncCarry, syncExactText, syncTextKey, type CarryUnit, type ParkedTiming } from "../shared/syncCarry";
 import { assembleDialogue, turnIds, validateReeTalkDialogue, validateReeTalkDraft } from "./reetalk";
-import { validateContentSemantics, validateDraftStructure, validateLessonStructure } from "./validation";
+import {
+  validateClassStructure,
+  validateContentSemantics,
+  validateDraftStructure,
+  validateDraftStructureWithoutClass,
+  validateLessonStructure,
+} from "./validation";
+import { classAssetPath, readClassStore } from "./classStore";
+import { classReadiness, plainTimings, resolveClassTimings, type ClassTrackAudio } from "../shared/classStore";
+import { classIssues, publishedClass, type SongClass } from "../shared/songClass";
 
 export interface ProjectRow {
   project_id: string;
@@ -156,9 +165,7 @@ export function contentHash(content: ProjectContent): string {
 }
 
 export function timelineHash(marks: LyricMark[], storyMarks: readonly StoryMark[] = []): string {
-  const lyrics = [...marks]
-    .sort((a, b) => a.lineId.localeCompare(b.lineId))
-    .map((mark) => ({ lineId: mark.lineId, startMs: mark.startMs, endMs: mark.endMs }));
+  const lyrics = [...marks].sort((a, b) => a.lineId.localeCompare(b.lineId)).map((mark) => ({ lineId: mark.lineId, startMs: mark.startMs, endMs: mark.endMs }));
   // Without story timing the hash is exactly the pre-1.0.15 one, so existing
   // approvals stay valid; any story timing change invalidates the approval.
   const story = storyMarks
@@ -249,10 +256,16 @@ function markSource(value: string | null | undefined): MarkSource | null {
 }
 
 function insertLyricMark(projectId: string, row: LyricMarkRow): void {
-  run(
-    `INSERT INTO lyric_marks(project_id, ${LYRIC_MARK_COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    [projectId, row.line_id, row.start_ms, row.end_ms, row.reviewed_audio_sha, row.reviewed_line_sha, row.source ?? null, row.confidence ?? null],
-  );
+  run(`INSERT INTO lyric_marks(project_id, ${LYRIC_MARK_COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [
+    projectId,
+    row.line_id,
+    row.start_ms,
+    row.end_ms,
+    row.reviewed_audio_sha,
+    row.reviewed_line_sha,
+    row.source ?? null,
+    row.confidence ?? null,
+  ]);
 }
 
 /**
@@ -261,16 +274,14 @@ function insertLyricMark(projectId: string, row: LyricMarkRow): void {
  * them when the story audio changes).
  */
 export function readStoryMarks(projectId: string, media?: MediaInfo | null): StoryMark[] {
-  const current = media === undefined ? readMedia(projectId)?.media ?? null : media;
+  const current = media === undefined ? (readMedia(projectId)?.media ?? null) : media;
   const sha = current?.storyAudioSha256 ?? null;
   if (!sha) return [];
   const rows = all<{ line_id: string; start_ms: number | null; end_ms: number | null; audio_sha: string | null }>(
     "SELECT line_id, start_ms, end_ms, audio_sha FROM story_marks WHERE project_id = ?",
     [projectId],
   );
-  return rows
-    .filter((row) => row.audio_sha === sha)
-    .map((row) => ({ lineId: row.line_id, startMs: row.start_ms, endMs: row.end_ms, audioSha: row.audio_sha }));
+  return rows.filter((row) => row.audio_sha === sha).map((row) => ({ lineId: row.line_id, startMs: row.start_ms, endMs: row.end_ms, audioSha: row.audio_sha }));
 }
 
 export function markIsReviewed(mark: LyricMark, lineSha: string, audioSha: string | null): boolean {
@@ -460,7 +471,14 @@ function carryLyricMarks(projectId: string, previous: ProjectContent, next: Proj
     projectId,
     "lyric",
     audioSha,
-    orphans.map((row) => ({ lineId: row.line_id, text: prevText.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms, source: row.source, confidence: row.confidence })),
+    orphans.map((row) => ({
+      lineId: row.line_id,
+      text: prevText.get(row.line_id) ?? "",
+      startMs: row.start_ms,
+      endMs: row.end_ms,
+      source: row.source,
+      confidence: row.confidence,
+    })),
   );
   const timedAfter = new Set(out.filter((row) => row.start_ms !== null).map((row) => row.line_id));
   report.fresh = nextUnits.filter((unit) => !timedAfter.has(unit.id)).length;
@@ -585,7 +603,16 @@ export function exportSummaries(projectId?: string, songId?: string): ExportSumm
     params.push(songId);
   }
   const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";
-  const rows = all<ExportRow & { target_language: TargetLanguage; title: string; published_at: string | null; manifest_url: string | null; verified_at: string | null; remote_pack_sha256: string | null }>(
+  const rows = all<
+    ExportRow & {
+      target_language: TargetLanguage;
+      title: string;
+      published_at: string | null;
+      manifest_url: string | null;
+      verified_at: string | null;
+      remote_pack_sha256: string | null;
+    }
+  >(
     `SELECT e.*, s.target_language, s.title, p.published_at, p.manifest_url, p.verified_at, p.remote_pack_sha256
      FROM exports e
      JOIN songs s ON s.song_id = e.song_id
@@ -680,7 +707,7 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
     return { errors, warnings };
   }
   const song = content;
-  const structural = validateDraftStructure(song);
+  const structural = validateDraftStructureWithoutClass(song);
   const semantic = validateContentSemantics(song);
   const all_ = [...structural, ...semantic];
   const warnings = all_.filter((issue) => issue.severity === "warning");
@@ -700,8 +727,82 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
   }
   const pending = androidLanguageWarning(content.targetLanguage);
   if (pending) warnings.push(pending);
+  // Song class (1.0.46): never blocks the song; one summary line, details in the class tab.
+  if (song.class) {
+    const classStructure = validateClassStructure(song.class, false);
+    const found = classStructure.length ? classStructure : classIssues(song);
+    const classErrors = found.filter((issue) => issue.severity === "error").length;
+    if (classErrors) {
+      warnings.push({
+        path: "class",
+        message: `the class has ${classErrors} error(s); it is not published until they are fixed (Class tab) / کلاس ${classErrors} خطا دارد و تا رفع نشود منتشر نمی‌شود`,
+        severity: "warning",
+      });
+    }
+  }
   void row;
   return { errors, warnings };
+}
+
+/**
+ * Song class gate (1.0.46, guide §11.6): informational only. With the
+ * publish switch on and a complete class, `class` and both recordings go into
+ * the pack; otherwise the song pack is built without the class.
+ */
+function classGate(projectId: string, content: DraftContent): PreflightGate {
+  const doc = readClassStore(projectId);
+  if (!content.class) {
+    return { key: "class", labelFa: "کلاس آهنگ (اختیاری)", labelEn: "Song class (optional)", ok: true, detail: "کلاسی در JSON نیست" };
+  }
+  const publish = getSettings().publishClass;
+  const readiness = classReadiness(content, doc, publish);
+  if (!publish) {
+    return {
+      key: "class",
+      labelFa: "کلاس آهنگ (اختیاری)",
+      labelEn: "Song class (optional)",
+      ok: true,
+      detail: `«انتشار کلاس در بسته» خاموش است · ${readiness.complete ? "کلاس کامل است" : `ناقص: ${readiness.blockersFa.join("، ")}`}`,
+    };
+  }
+  return {
+    key: "class",
+    labelFa: "کلاس آهنگ در بسته",
+    labelEn: "Song class in the pack",
+    ok: readiness.complete,
+    detail: readiness.complete ? "کامل · کلاس و دو صدای آن در بسته می‌روند" : `ناقص (${readiness.blockersFa.join("، ")}) · بستهٔ آهنگ بدون کلاس ساخته می‌شود`,
+  };
+}
+
+/**
+ * The class part of a song export: `class` with timings plus the two
+ * recordings, or nothing (with the reason) when the switch is off or the
+ * class is incomplete. Never throws for an incomplete class.
+ */
+export function classForExport(
+  projectId: string,
+  content: DraftContent,
+): {
+  published: { cls: SongClass; teacher: { audio: ClassTrackAudio; bytes: Buffer }; model: { audio: ClassTrackAudio; bytes: Buffer } } | null;
+  skippedReason: string | null;
+} {
+  if (!content.class) return { published: null, skippedReason: null };
+  const doc = readClassStore(projectId);
+  if (!getSettings().publishClass) return { published: null, skippedReason: null };
+  const readiness = classReadiness(content, doc, true);
+  const structure = validateClassStructure(content.class, false);
+  if (structure.length) return { published: null, skippedReason: `class schema: ${structure[0].path} ${structure[0].message}` };
+  if (!readiness.complete) return { published: null, skippedReason: readiness.blockersEn.join("; ") };
+  const load = (track: "teacher" | "model"): { audio: ClassTrackAudio; bytes: Buffer } => {
+    const audio = doc.tracks[track]!;
+    const file = classAssetPath(audio.assetId);
+    if (!file) throw new Error(`the ${track} class recording is missing from the class store`);
+    const bytes = fs.readFileSync(file);
+    if (sha256Hex(bytes) !== audio.sha256) throw new Error(`the ${track} class recording changed on disk`);
+    return { audio, bytes };
+  };
+  const timings = plainTimings(resolveClassTimings(content.class, doc));
+  return { published: { cls: publishedClass(content.class, timings), teacher: load("teacher"), model: load("model") }, skippedReason: null };
 }
 
 /**
@@ -746,7 +847,7 @@ function reetalkPreflight(
     if (!mark || mark.startMs === null || mark.endMs === null) continue;
     if (mark.endMs <= mark.startMs) endsSane = false;
     const next = content.turns[index + 1];
-    const nextStart = next ? byId.get(next.id)?.startMs ?? null : null;
+    const nextStart = next ? (byId.get(next.id)?.startMs ?? null) : null;
     if (nextStart !== null && mark.endMs > nextStart) endsSane = false;
   }
   const coverReady = !!media?.coverPath && !!media.coverSha256 && !!media.coverMimeType && !!media.coverExtension;
@@ -799,9 +900,7 @@ function reetalkPreflight(
 
   return {
     projectId,
-    canExport: gates
-      .filter((gate) => (EXPORT_GATES_REETALK as readonly string[]).includes(gate.key))
-      .every((gate) => gate.ok),
+    canExport: gates.filter((gate) => (EXPORT_GATES_REETALK as readonly string[]).includes(gate.key)).every((gate) => gate.ok),
     gates,
     issues,
     nextVersionCode: nextVersionCode(row.song_id),
@@ -857,9 +956,7 @@ function highlightsGate(content: DraftContent): PreflightGate {
     labelFa: "«مهم‌ها» (اختیاری)",
     labelEn: "Highlights (optional)",
     ok: true,
-    detail: !highlights
-      ? "تعریف نشده"
-      : `${parts.join(" · ")} · در بسته منتشر می‌شود`,
+    detail: !highlights ? "تعریف نشده" : `${parts.join(" · ")} · در بسته منتشر می‌شود`,
   };
 }
 
@@ -950,6 +1047,7 @@ export function preflight(projectId: string): PreflightReport {
       detail: errors.length ? `${errors.length} خطا` : "بدون خطا",
     },
     highlightsGate(content),
+    classGate(projectId, content),
     {
       key: "rights",
       labelFa: "چک‌لیست حقوق کامل است",
@@ -975,9 +1073,7 @@ export function preflight(projectId: string): PreflightReport {
 
   return {
     projectId,
-    canExport: gates
-      .filter((gate) => (EXPORT_GATES as readonly string[]).includes(gate.key))
-      .every((gate) => gate.ok),
+    canExport: gates.filter((gate) => (EXPORT_GATES as readonly string[]).includes(gate.key)).every((gate) => gate.ok),
     gates,
     issues,
     nextVersionCode: nextVersionCode(row.song_id),
@@ -1004,7 +1100,7 @@ export function projectSummary(row: ProjectRow): ProjectSummary {
     targetLanguage: content.targetLanguage,
     locale: content.locale,
     title: reetalk ? content.title.fa : content.title,
-    artist: reetalk ? "" : content.artist ?? "",
+    artist: reetalk ? "" : (content.artist ?? ""),
     ...(reetalk ? { categoryId: content.categoryId } : {}),
     level: content.level ?? "",
     state: (row.state as ProjectState) ?? "raw-imported",
@@ -1068,7 +1164,7 @@ export function createProject(input: CreateProjectInput): string {
   // (ReeTalk projects): the immutable per-language identity of the project.
   const contentId = isReeTalkContent(draft) ? draft.dialogueId : draft.songId;
   const title = isReeTalkContent(draft) ? draft.title.fa : draft.title;
-  const artist = isReeTalkContent(draft) ? "" : draft.artist ?? "";
+  const artist = isReeTalkContent(draft) ? "" : (draft.artist ?? "");
   // `projects` has no language column: the id is pinned to one language in
   // `songs`, so the duplicate check must join through it.
   const existing = get<{ project_id: string }>(
@@ -1134,8 +1230,7 @@ export function getProjectDetail(projectId: string): ProjectDetail {
   const marks = withReviewState(readMarks(projectId), content, media);
   const rights = readRights(row);
   const { errors, warnings } = projectIssues(row, content, media);
-  const revisionCount =
-    scalar<number>("SELECT COUNT(*) FROM revisions WHERE project_id = ?", [projectId]) ?? 0;
+  const revisionCount = scalar<number>("SELECT COUNT(*) FROM revisions WHERE project_id = ?", [projectId]) ?? 0;
   return {
     summary: projectSummary(row),
     hostFileName: getHostFileName(row.song_id),
@@ -1174,8 +1269,7 @@ interface ContentDiff {
 
 /** Line (song) or turn (ReeTalk) diff by id + timed text (translations/tokens do not count). */
 function diffUnits(previous: ProjectContent, next: ProjectContent): ContentDiff {
-  const units = (content: ProjectContent): Map<string, string> =>
-    new Map(syncUnits(content).map((unit) => [unit.id, syncExactText(unit.text)]));
+  const units = (content: ProjectContent): Map<string, string> => new Map(syncUnits(content).map((unit) => [unit.id, syncExactText(unit.text)]));
   const before = units(previous);
   const after = units(next);
   const added: string[] = [];
@@ -1221,18 +1315,14 @@ function assertSameIdentity(previous: ProjectContent, next: ProjectContent): voi
  * removed ids lose their mark, changed ids keep the timing but need review
  * again, and any real change invalidates the approval.
  */
-function applyContent(
-  projectId: string,
-  next: ProjectContent,
-  raw: { rawPath: string; rawSha256: string } | null,
-): ContentDiff {
+function applyContent(projectId: string, next: ProjectContent, raw: { rawPath: string; rawSha256: string } | null): ContentDiff {
   const row = loadProject(projectId);
   const previous = readProjectContent(row);
   assertSameIdentity(previous, next);
   const diff = diffUnits(previous, next);
   const nextContentHash = contentHash(next);
-  const title = isReeTalkContent(next) ? next.title?.fa ?? "" : next.title;
-  const artist = isReeTalkContent(next) ? "" : next.artist ?? "";
+  const title = isReeTalkContent(next) ? (next.title?.fa ?? "") : next.title;
+  const artist = isReeTalkContent(next) ? "" : (next.artist ?? "");
 
   transaction(() => {
     if (raw) {
@@ -1310,6 +1400,12 @@ export function replaceProjectDraft(
       needTiming: story.fresh,
     },
     nextVersionCode: detail.preflight.nextVersionCode,
+    ...(!isReeTalkContent(draft) && draft.class
+      ? (() => {
+          const kept = resolveClassTimings(draft.class, readClassStore(projectId)).size;
+          return { classSync: { segments: draft.class.segments.length, kept, needTiming: draft.class.segments.length - kept } };
+        })()
+      : {}),
   };
 }
 
@@ -1320,11 +1416,7 @@ export function saveRights(projectId: string, rights: RightsChecklist): ProjectD
   if (JSON.stringify(previous) !== JSON.stringify(merged)) {
     invalidateApproval(projectId, "rights checklist changed");
   }
-  run("UPDATE projects SET rights_json = ?, updated_at = ? WHERE project_id = ?", [
-    JSON.stringify(merged),
-    nowIso(),
-    projectId,
-  ]);
+  run("UPDATE projects SET rights_json = ?, updated_at = ? WHERE project_id = ?", [JSON.stringify(merged), nowIso(), projectId]);
   refreshState(projectId);
   return getProjectDetail(projectId);
 }
@@ -1339,7 +1431,14 @@ function swapAudioMarks(projectId: string, oldSha: string, newSha: string): void
     projectId,
     "lyric",
     oldSha,
-    rows.map((row) => ({ lineId: row.line_id, text: text.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms, source: row.source, confidence: row.confidence })),
+    rows.map((row) => ({
+      lineId: row.line_id,
+      text: text.get(row.line_id) ?? "",
+      startMs: row.start_ms,
+      endMs: row.end_ms,
+      source: row.source,
+      confidence: row.confidence,
+    })),
   );
   run("DELETE FROM lyric_marks WHERE project_id = ?", [projectId]);
   const parked = readParked(projectId, "lyric", newSha);
@@ -1375,7 +1474,9 @@ function swapStoryMarks(projectId: string, newSha: string | null): void {
       projectId,
       "story",
       sha,
-      rows.filter((row) => row.audio_sha === sha).map((row) => ({ lineId: row.line_id, text: text.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms })),
+      rows
+        .filter((row) => row.audio_sha === sha)
+        .map((row) => ({ lineId: row.line_id, text: text.get(row.line_id) ?? "", startMs: row.start_ms, endMs: row.end_ms })),
     );
   }
   run("DELETE FROM story_marks WHERE project_id = ?", [projectId]);
@@ -1385,7 +1486,13 @@ function swapStoryMarks(projectId: string, newSha: string | null): void {
   const restored = matchParked(units, parked);
   for (const [unitId, parkedId] of restored) {
     const entry = byId.get(parkedId)!;
-    run("INSERT INTO story_marks(project_id, line_id, start_ms, end_ms, audio_sha) VALUES (?, ?, ?, ?, ?)", [projectId, unitId, entry.startMs, entry.endMs, newSha]);
+    run("INSERT INTO story_marks(project_id, line_id, start_ms, end_ms, audio_sha) VALUES (?, ?, ?, ?, ?)", [
+      projectId,
+      unitId,
+      entry.startMs,
+      entry.endMs,
+      newSha,
+    ]);
   }
   unpark(projectId, "story", newSha, restored.values());
 }
@@ -1485,19 +1592,12 @@ function clock(ms: number): string {
   return `${minutes}:${String(seconds).padStart(2, "0")}.${String(total % 1000).padStart(3, "0")}`;
 }
 
-export function saveMarks(
-  projectId: string,
-  patch: MarkPatch[],
-  media: MediaInfo | null,
-  content: ProjectContent,
-): void {
+export function saveMarks(projectId: string, patch: MarkPatch[], media: MediaInfo | null, content: ProjectContent): void {
   const validIds = new Set(isReeTalkContent(content) ? turnIds(content) : content.lyrics.map((line) => line.id));
   transaction(() => {
     for (const mark of patch) {
       if (!validIds.has(mark.lineId)) {
-        throw new Error(
-          isReeTalkContent(content) ? `unknown dialogue turn "${mark.lineId}"` : `unknown lyric line "${mark.lineId}"`,
-        );
+        throw new Error(isReeTalkContent(content) ? `unknown dialogue turn "${mark.lineId}"` : `unknown lyric line "${mark.lineId}"`);
       }
       if (mark.startMs !== null && (!Number.isInteger(mark.startMs) || mark.startMs < 0)) {
         throw new Error(`invalid startMs for ${mark.lineId}`);
@@ -1517,7 +1617,7 @@ export function saveMarks(
         throw new Error(`endMs for ${mark.lineId} must be after startMs`);
       }
       // 1.0.40: a timing knows where it came from; absent = the operator's own.
-      const source: MarkSource = mark.startMs === null ? "manual" : mark.source ?? "manual";
+      const source: MarkSource = mark.startMs === null ? "manual" : (mark.source ?? "manual");
       const confidence =
         source !== "manual" && typeof mark.confidence === "number" && Number.isFinite(mark.confidence) ? Math.min(1, Math.max(0, mark.confidence)) : null;
       const existing = get<{ start_ms: number | null; end_ms: number | null; source: string | null; confidence: number | null }>(
@@ -1647,10 +1747,7 @@ export function distributeMarks(projectId: string): ProjectDetail {
  * against the story audio: known published story line, integer ms, start
  * inside the narration, end after start and not past the narration.
  */
-export function saveStoryMarks(
-  projectId: string,
-  patch: { lineId: string; startMs: number | null; endMs: number | null }[],
-): void {
+export function saveStoryMarks(projectId: string, patch: { lineId: string; startMs: number | null; endMs: number | null }[]): void {
   const row = loadProject(projectId);
   const content = readProjectContent(row);
   if (isReeTalkContent(content)) throw new Error("ReeTalk dialogues have no story");
@@ -1739,24 +1836,20 @@ export function setReviewed(projectId: string, lineIds: string[], reviewed: bool
   const lineShas = new Map(syncUnits(content).map((unit) => [unit.id, syncHash(unit.text)]));
   transaction(() => {
     for (const lineId of lineIds) {
-      const mark = get<{ start_ms: number | null }>("SELECT start_ms FROM lyric_marks WHERE project_id = ? AND line_id = ?", [
-        projectId,
-        lineId,
-      ]);
+      const mark = get<{ start_ms: number | null }>("SELECT start_ms FROM lyric_marks WHERE project_id = ? AND line_id = ?", [projectId, lineId]);
       if (!mark || mark.start_ms === null) {
         if (reviewed) throw new Error(`line "${lineId}" has no start time yet`);
         continue;
       }
       if (reviewed && media) {
-        run(
-          "UPDATE lyric_marks SET reviewed_audio_sha = ?, reviewed_line_sha = ? WHERE project_id = ? AND line_id = ?",
-          [media.audioSha256, lineShas.get(lineId) ?? "", projectId, lineId],
-        );
-      } else {
-        run("UPDATE lyric_marks SET reviewed_audio_sha = NULL, reviewed_line_sha = NULL WHERE project_id = ? AND line_id = ?", [
+        run("UPDATE lyric_marks SET reviewed_audio_sha = ?, reviewed_line_sha = ? WHERE project_id = ? AND line_id = ?", [
+          media.audioSha256,
+          lineShas.get(lineId) ?? "",
           projectId,
           lineId,
         ]);
+      } else {
+        run("UPDATE lyric_marks SET reviewed_audio_sha = NULL, reviewed_line_sha = NULL WHERE project_id = ? AND line_id = ?", [projectId, lineId]);
         invalidateApproval(projectId, "timeline review reset");
       }
     }
@@ -1777,9 +1870,7 @@ export const PRE_APPROVAL_GATES = ["audio", "duration", "timed", "timing", "stor
 
 export function approveProject(projectId: string, approver: string, note: string): ProjectDetail {
   const report = preflight(projectId);
-  const blocking = report.gates.filter(
-    (gate) => !gate.ok && (PRE_APPROVAL_GATES as readonly string[]).includes(gate.key),
-  );
+  const blocking = report.gates.filter((gate) => !gate.ok && (PRE_APPROVAL_GATES as readonly string[]).includes(gate.key));
   if (blocking.length) {
     throw new Error(`approval blocked: ${blocking.map((gate) => `${gate.labelEn} (${gate.detail})`).join("; ")}`);
   }
@@ -1829,12 +1920,7 @@ export function approveProject(projectId: string, approver: string, note: string
         rights.evidenceRef,
       ],
     );
-    run("UPDATE projects SET approved_at = ?, approved_by = ?, updated_at = ? WHERE project_id = ?", [
-      timestamp,
-      approver,
-      timestamp,
-      projectId,
-    ]);
+    run("UPDATE projects SET approved_at = ?, approved_by = ?, updated_at = ? WHERE project_id = ?", [timestamp, approver, timestamp, projectId]);
     run("UPDATE projects SET state = 'approved' WHERE project_id = ?", [projectId]);
     audit(projectId, "approved", approver, { revisionId, note, contentHash: report.contentHash, timelineHash: report.timelineHash });
   });
@@ -1884,10 +1970,7 @@ export function latestRevision(projectId: string) {
   );
 }
 
-export function buildLessonForExport(
-  projectId: string,
-  release?: LessonRelease,
-): { lesson: Lesson; media: MediaInfo; content: DraftContent } {
+export function buildLessonForExport(projectId: string, release?: LessonRelease): { lesson: Lesson; media: MediaInfo; content: DraftContent } {
   const row = loadProject(projectId);
   const stored = readProjectContent(row);
   if (isReeTalkContent(stored)) throw new Error("this project is a ReeTalk dialogue: export it as a dialogue pack");
@@ -1920,10 +2003,7 @@ export function buildLessonForExport(
  * Build the published `dialogue.json` for a ReeTalk project. The version code
  * is decided before assembly because it is embedded in the JSON itself.
  */
-export function buildReeTalkForExport(
-  projectId: string,
-  contentVersionCode: number,
-): { dialogue: ReetalkDialogue; media: MediaInfo; draft: ReetalkDraft } {
+export function buildReeTalkForExport(projectId: string, contentVersionCode: number): { dialogue: ReetalkDialogue; media: MediaInfo; draft: ReetalkDraft } {
   const row = loadProject(projectId);
   const content = readProjectContent(row);
   if (!isReeTalkContent(content)) throw new Error("this project is a song lesson, not a ReeTalk dialogue");
@@ -1931,9 +2011,7 @@ export function buildReeTalkForExport(
   if (!media) throw new Error("select the recorded audio from the system before exporting");
   const marks = readMarks(projectId);
   const dialogue = assembleDialogue({ draft: content, marks, media, contentVersionCode });
-  const errors = validateReeTalkDialogue(dialogue, media.durationMs, media.audioSha256).filter(
-    (issue) => issue.severity === "error",
-  );
+  const errors = validateReeTalkDialogue(dialogue, media.durationMs, media.audioSha256).filter((issue) => issue.severity === "error");
   if (errors.length) {
     throw new Error(
       `dialogue.json failed validation: ${errors

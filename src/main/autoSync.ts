@@ -1,13 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type {
-  AutoSyncModelId,
-  AutoSyncProgressEvent,
-  AutoSyncRunResult,
-  AutoSyncSeparateResult,
-  AutoSyncStatus,
-  VocalSeparatorStatus,
-} from "../shared/types";
+import type { AutoSyncModelId, AutoSyncProgressEvent, AutoSyncRunResult, AutoSyncSeparateResult, AutoSyncStatus, VocalSeparatorStatus } from "../shared/types";
 import { isReeTalkContent } from "../shared/types";
 import {
   AUTO_SYNC_MODELS,
@@ -32,6 +25,8 @@ import {
   stemsBinary,
 } from "./separator";
 import { audit } from "./db";
+import { readClassStore } from "./classStore";
+import { classTrackOrder } from "../shared/classStore";
 import { loadProject, readMedia, readProjectContent } from "./projects";
 import {
   WHISPER_BUILD,
@@ -99,13 +94,7 @@ export function autoSyncStatus(): AutoSyncStatus {
         partialBytes: state?.partialBytes ?? 0,
       };
     }),
-    busy: downloadAbort
-      ? "downloading"
-      : separationRunning() || separateAbort
-        ? "separating"
-        : transcriptionRunning() || runAbort
-          ? "transcribing"
-          : "idle",
+    busy: downloadAbort ? "downloading" : separationRunning() || separateAbort ? "separating" : transcriptionRunning() || runAbort ? "transcribing" : "idle",
     threads: whisperThreads(),
     separator: separatorStatus(),
   };
@@ -250,7 +239,7 @@ export async function autoSyncRun(
     sampleRate: number;
     modelId: AutoSyncModelId;
     fresh: boolean;
-    target?: "story" | "lyrics";
+    target?: "story" | "lyrics" | "class-teacher" | "class-model";
     vocals?: boolean;
     vocalSource?: string;
   },
@@ -267,6 +256,7 @@ export async function autoSyncRun(
   let audioSha: string;
   let declaredMs: number | undefined;
   let lines: { id: string; text: string }[];
+  let classLanguage: string | undefined;
   if (isReeTalkContent(content)) {
     mode = "dialogue";
     if (!media?.audioSha256) throw new Error("add the dialogue audio first / اول صوت مکالمه را اضافه کنید");
@@ -274,6 +264,18 @@ export async function autoSyncRun(
     declaredMs = media.durationMs;
     lines = content.turns.filter((turn) => turn.text.trim()).map((turn) => ({ id: turn.id, text: turn.text }));
     if (lines.length === 0) throw new Error("the dialogue has no turns to sync / مکالمه نوبتی برای سینک ندارد");
+  } else if (input.target === "class-teacher" || input.target === "class-model") {
+    // Song class (1.0.46): the recording of one track, in its recording order.
+    mode = "story";
+    const track = input.target === "class-teacher" ? "teacher" : "model";
+    if (!content.class) throw new Error("this project has no class / این پروژه کلاس ندارد");
+    const audio = readClassStore(projectId).tracks[track];
+    if (!audio) throw new Error("add the class audio first / اول صدای کلاس را اضافه کنید");
+    audioSha = audio.sha256;
+    declaredMs = audio.durationMs;
+    lines = classTrackOrder(content.class, track).map((segment) => ({ id: segment.id, text: segment.text }));
+    if (lines.length === 0) throw new Error("the class has no segments for this track / کلاس برای این صدا تکه‌ای ندارد");
+    classLanguage = track === "teacher" ? "fa" : content.targetLanguage;
   } else if (input.target === "lyrics") {
     mode = "lyrics";
     if (!media?.audioSha256) throw new Error("add the song audio first / اول صوت آهنگ را اضافه کنید");
@@ -290,7 +292,7 @@ export async function autoSyncRun(
     lines = storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
     if (lines.length === 0) throw new Error("the story has no lines to sync / داستان سطری برای سینک ندارد");
   }
-  const language = whisperLanguage(content.targetLanguage);
+  const language = whisperLanguage(classLanguage ?? content.targetLanguage);
   const durationMs = declaredMs && declaredMs > 0 ? declaredMs : pcmDurationMs;
   const controller = new AbortController();
   runAbort = controller;
@@ -321,18 +323,24 @@ export async function autoSyncRun(
     const envelope = energyEnvelope(input.pcm, input.sampleRate);
     const proposal = proposeTimings({ lines, words, language, durationMs, envelope, mode });
     const elapsedMs = Date.now() - started;
-    audit(projectId, mode === "dialogue" ? "reetalk-auto-sync" : mode === "lyrics" ? "lyrics-auto-sync" : "story-auto-sync", "operator", {
-      mode,
-      vocals,
-      vocalSource: vocalSource ?? (vocals ? "dsp" : null),
-      model: spec.id,
-      language,
-      cached,
-      lines: proposal.lines.length,
-      flagged: proposal.flaggedCount,
-      matchedRatio: proposal.matchedRatio,
-      elapsedMs,
-    });
+    audit(
+      projectId,
+      classLanguage ? "class-auto-sync" : mode === "dialogue" ? "reetalk-auto-sync" : mode === "lyrics" ? "lyrics-auto-sync" : "story-auto-sync",
+      "operator",
+      {
+        ...(input.target?.startsWith("class-") ? { target: input.target } : {}),
+        mode,
+        vocals,
+        vocalSource: vocalSource ?? (vocals ? "dsp" : null),
+        model: spec.id,
+        language,
+        cached,
+        lines: proposal.lines.length,
+        flagged: proposal.flaggedCount,
+        matchedRatio: proposal.matchedRatio,
+        elapsedMs,
+      },
+    );
     return { ...proposal, mode, modelId: spec.id, language, cached, elapsedMs, durationMs };
   } finally {
     runAbort = null;

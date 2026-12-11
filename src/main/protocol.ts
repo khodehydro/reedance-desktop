@@ -3,6 +3,7 @@ import { Readable } from "node:stream";
 import { protocol } from "electron";
 import { readMedia } from "./projects";
 import { reelAssetMime, reelAssetPath } from "./reels";
+import { classAssetMime, classAssetPath } from "./classStore";
 
 /**
  * Local media protocol for audio preview and cover art.
@@ -58,20 +59,20 @@ export function registerMediaProtocol(): void {
         if (!stored) return new Response("not found", { status: 404 });
         file = stored;
         type = reelAssetMime(projectId);
+      } else if (kind === "class" && projectId) {
+        // Class store (1.0.46): the two class recordings, content-addressed.
+        const stored = classAssetPath(projectId);
+        if (!stored) return new Response("not found", { status: 404 });
+        file = stored;
+        type = classAssetMime(projectId);
       } else {
         if (!projectId || (kind !== "audio" && kind !== "cover" && kind !== "story-audio")) {
           return new Response("not found", { status: 404 });
         }
         const media = readMedia(projectId);
         if (!media) return new Response("no media for this project", { status: 404 });
-        file =
-          kind === "audio" ? media.media.audioPath
-            : kind === "cover" ? media.media.coverPath
-              : media.media.storyAudioPath;
-        const stored =
-          kind === "audio" ? media.media.mimeType
-            : kind === "cover" ? media.media.coverMimeType
-              : media.media.storyAudioMimeType;
+        file = kind === "audio" ? media.media.audioPath : kind === "cover" ? media.media.coverPath : media.media.storyAudioPath;
+        const stored = kind === "audio" ? media.media.mimeType : kind === "cover" ? media.media.coverMimeType : media.media.storyAudioMimeType;
         type = mimeFor(kind, stored);
       }
       if (!file || !fs.existsSync(file)) return new Response("media file missing", { status: 404 });

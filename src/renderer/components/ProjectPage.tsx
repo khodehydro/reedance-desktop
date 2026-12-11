@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { alternateLineLanguage, isReeTalkContent, type DraftContent, type MediaSlot, type ProjectContent, type ProjectDetail, type ReplaceDraftOutcome } from "@shared/types";
+import {
+  alternateLineLanguage,
+  isReeTalkContent,
+  type DraftContent,
+  type MediaSlot,
+  type ProjectContent,
+  type ProjectDetail,
+  type ReplaceDraftOutcome,
+} from "@shared/types";
 import {
   ArrowLeft,
   AudioWaveform,
@@ -11,6 +19,7 @@ import {
   ListChecks,
   MessagesSquare,
   PackageCheck,
+  Presentation,
   Redo2,
   RefreshCcw,
   Smartphone,
@@ -31,6 +40,7 @@ import { QuizTab } from "./QuizTab";
 import { ReviewExportTab } from "./ReviewExportTab";
 import { PreviewTab } from "./PreviewTab";
 import { ReelsTab } from "./ReelsTab";
+import { ClassTab } from "./class/ClassTab";
 import { Badge, Button, Callout, Modal, Spinner, Tabs, useToast } from "./ui";
 import { lyricSyncMessage } from "../lyricSyncText";
 import { changedMediaSlots, contentHistoryTakes, mediaFilesOf, restorableMediaStep, undoKeyOf, UndoHistory, type MediaFiles } from "../undoHistory";
@@ -45,7 +55,7 @@ const STATE_LABEL: Record<string, { fa: string; en: string; tone: "muted" | "inf
   approved: { fa: "آمادهٔ خروجی", en: "ready to export", tone: "ok" },
 };
 
-type TabId = "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "dialogue" | "talk-learning" | "preview" | "reels" | "review";
+type TabId = "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "class" | "dialogue" | "talk-learning" | "preview" | "reels" | "review";
 
 const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   overview: { fa: "نمای کلی", en: "Overview" },
@@ -54,6 +64,7 @@ const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   story: { fa: "داستان", en: "Story" },
   learning: { fa: "آموزش", en: "Learning" },
   quiz: { fa: "آزمون", en: "Quiz" },
+  class: { fa: "کلاس", en: "Class" },
   dialogue: { fa: "گفت‌وگو و نوبت‌ها", en: "Dialogue & turns" },
   "talk-learning": { fa: "آموزش و سؤال", en: "Learning & questions" },
   preview: { fa: "شبیه‌ساز", en: "Simulator" },
@@ -170,11 +181,14 @@ export function ProjectPage({
   }, [content, flush]);
 
   /** A new content state from an edit or from undo/redo: shown at once, saved by the debounce above. */
-  const commit = useCallback((next: ProjectContent) => {
-    dirtyRef.current = true;
-    pendingRef.current = next;
-    showContent(next);
-  }, [showContent]);
+  const commit = useCallback(
+    (next: ProjectContent) => {
+      dirtyRef.current = true;
+      pendingRef.current = next;
+      showContent(next);
+    },
+    [showContent],
+  );
 
   /** Every content edit: one undo step per action (typing is grouped until a pause or a focus change). */
   const edit = useCallback(
@@ -224,7 +238,10 @@ export function ProjectPage({
           if (direction === "undo") history.discardUndo();
           else history.discardRedo();
           const message = err instanceof Error ? err.message : String(err);
-          toast.push(`${t("برگشت فایل انجام نشد", "Could not restore the file")}: ${message.replace(/^Error invoking remote method '[^']+': (Error: )?/, "")}`, "bad");
+          toast.push(
+            `${t("برگشت فایل انجام نشد", "Could not restore the file")}: ${message.replace(/^Error invoking remote method '[^']+': (Error: )?/, "")}`,
+            "bad",
+          );
         } finally {
           await flush();
           await load();
@@ -287,7 +304,12 @@ export function ProjectPage({
     if (!content) return [];
     if (isReeTalkContent(content)) {
       const speakerName = new Map(content.speakers.map((speaker) => [speaker.id, speaker.name]));
-      return content.turns.map((turn, index) => ({ id: turn.id, number: index + 1, text: turn.text, badge: speakerName.get(turn.speakerId) ?? turn.speakerId }));
+      return content.turns.map((turn, index) => ({
+        id: turn.id,
+        number: index + 1,
+        text: turn.text,
+        badge: speakerName.get(turn.speakerId) ?? turn.speakerId,
+      }));
     }
     return content.lyrics.map((line, index) => {
       const foreign = alternateLineLanguage(content.targetLanguage, line);
@@ -442,7 +464,13 @@ export function ProjectPage({
           >
             {t("جایگزینی JSON", "Replace JSON")}
           </Button>
-          <Button variant="ghost" size="sm" icon={Smartphone} onClick={() => setTab("preview")} title={t("پیش‌نمایش شبیه صفحهٔ اندروید، قبل از خروجی", "Android-style preview before exporting")}>
+          <Button
+            variant="ghost"
+            size="sm"
+            icon={Smartphone}
+            onClick={() => setTab("preview")}
+            title={t("پیش‌نمایش شبیه صفحهٔ اندروید، قبل از خروجی", "Android-style preview before exporting")}
+          >
             {t("شبیه‌ساز", "Simulator")}
           </Button>
           <Button variant="primary" size="sm" icon={PackageCheck} onClick={() => setTab("review")}>
@@ -478,10 +506,16 @@ export function ProjectPage({
                   id: "story",
                   icon: BookOpen,
                   label: t("داستان", "Story"),
-                  badge: isReeTalkContent(content) ? 0 : content.story?.pages.reduce((sum, page) => sum + page.lines.length, 0) ?? 0,
+                  badge: isReeTalkContent(content) ? 0 : (content.story?.pages.reduce((sum, page) => sum + page.lines.length, 0) ?? 0),
                 },
                 { id: "learning", label: t("آموزش", "Learning"), icon: GraduationCap },
                 { id: "quiz", label: t("آزمون", "Quiz"), badge: isReeTalkContent(content) ? 0 : content.questions.length, icon: ListChecks },
+                {
+                  id: "class",
+                  label: t("کلاس", "Class"),
+                  icon: Presentation,
+                  badge: isReeTalkContent(content) || !content.class ? undefined : content.class.chapters.length,
+                },
                 { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator"), icon: Smartphone },
                 { id: "reels", label: t("ریلز و محتوا", "Reels & social"), icon: Clapperboard },
                 { id: "review", label: t("خروجی", "Export"), icon: PackageCheck },
@@ -497,46 +531,33 @@ export function ProjectPage({
         hasAudio={!!detail.media}
         audioSha={detail.media?.audioSha256 ?? null}
       >
-      {tab === "dialogue" && reetalk ? (
-        <ReeTalkDialogueTab content={content} update={updateTalk} issues={[...detail.issues, ...detail.warnings]} />
-      ) : tab === "talk-learning" && reetalk ? (
-        <ReeTalkLearningTab content={content} update={updateTalk} issues={[...detail.issues, ...detail.warnings]} />
-      ) : tab === "overview" && reetalk ? (
-        <ReeTalkOverviewTab
-          detail={detail}
-          content={content}
-          reload={reload}
-          onOpenTimeline={() => setTab("timeline")}
-        />
-      ) : tab === "overview" ? (
-        <OverviewTab detail={detail} content={content as DraftContent} update={update} reload={reload} onOpenTimeline={() => setTab("timeline")} />
-      ) : tab === "timeline" ? (
-        <TimelineTab
-          detail={detail}
-          content={reetalk ? null : (content as DraftContent)}
-          lines={reetalk ? turnLines : undefined}
-          onChanged={reload}
-        />
-      ) : tab === "lyrics" ? (
-        <LyricsTab content={content as DraftContent} update={update} />
-      ) : tab === "story" ? (
-        <StoryTab projectId={projectId} content={content as DraftContent} update={update} media={detail.media} detail={detail} onChanged={reload} />
-      ) : tab === "learning" ? (
-        <LearningTab content={content as DraftContent} update={update} />
-      ) : tab === "quiz" ? (
-        <QuizTab content={content as DraftContent} update={update} />
-      ) : tab === "reels" ? (
-        <ReelsTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} />
-      ) : tab === "preview" ? (
-        <PreviewTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} onOpenExport={() => setTab("review")} onChanged={reload} />
-      ) : (
-        <ReviewExportTab
-          detail={detail}
-          onChanged={reload}
-          onOpenTimeline={() => setTab("timeline")}
-          onOpenStats={onOpenStats}
-        />
-      )}
+        {tab === "dialogue" && reetalk ? (
+          <ReeTalkDialogueTab content={content} update={updateTalk} issues={[...detail.issues, ...detail.warnings]} />
+        ) : tab === "talk-learning" && reetalk ? (
+          <ReeTalkLearningTab content={content} update={updateTalk} issues={[...detail.issues, ...detail.warnings]} />
+        ) : tab === "overview" && reetalk ? (
+          <ReeTalkOverviewTab detail={detail} content={content} reload={reload} onOpenTimeline={() => setTab("timeline")} />
+        ) : tab === "overview" ? (
+          <OverviewTab detail={detail} content={content as DraftContent} update={update} reload={reload} onOpenTimeline={() => setTab("timeline")} />
+        ) : tab === "timeline" ? (
+          <TimelineTab detail={detail} content={reetalk ? null : (content as DraftContent)} lines={reetalk ? turnLines : undefined} onChanged={reload} />
+        ) : tab === "lyrics" ? (
+          <LyricsTab content={content as DraftContent} update={update} />
+        ) : tab === "story" ? (
+          <StoryTab projectId={projectId} content={content as DraftContent} update={update} media={detail.media} detail={detail} onChanged={reload} />
+        ) : tab === "learning" ? (
+          <LearningTab content={content as DraftContent} update={update} />
+        ) : tab === "quiz" ? (
+          <QuizTab content={content as DraftContent} update={update} />
+        ) : tab === "class" && !reetalk ? (
+          <ClassTab projectId={projectId} detail={detail} content={content as DraftContent} update={update} flush={flush} />
+        ) : tab === "reels" ? (
+          <ReelsTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} />
+        ) : tab === "preview" ? (
+          <PreviewTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} onOpenExport={() => setTab("review")} onChanged={reload} />
+        ) : (
+          <ReviewExportTab detail={detail} onChanged={reload} onOpenTimeline={() => setTab("timeline")} onOpenStats={onOpenStats} />
+        )}
       </SegmentAudioProvider>
 
       <Modal
@@ -561,24 +582,73 @@ export function ProjectPage({
         {replaced ? (
           <div className="stack">
             <div className="replace-stats">
-              <div><b>{replaced.total}</b><span>{reetalk ? t("نوبت", "turns") : t("سطر", "lines")}</span></div>
-              <div className="is-ok"><b>{replaced.timingsKept}</b><span>{t("زمان حفظ شد", "timings kept")}</span></div>
+              <div>
+                <b>{replaced.total}</b>
+                <span>{reetalk ? t("نوبت", "turns") : t("سطر", "lines")}</span>
+              </div>
+              <div className="is-ok">
+                <b>{replaced.timingsKept}</b>
+                <span>{t("زمان حفظ شد", "timings kept")}</span>
+              </div>
               {replaced.timingsMoved ? (
-                <div className="is-ok"><b>{replaced.timingsMoved}</b><span>{t("با متن به شناسهٔ تازه رفت", "followed their text to a new id")}</span></div>
+                <div className="is-ok">
+                  <b>{replaced.timingsMoved}</b>
+                  <span>{t("با متن به شناسهٔ تازه رفت", "followed their text to a new id")}</span>
+                </div>
               ) : null}
               {replaced.timingsRestored ? (
-                <div className="is-ok"><b>{replaced.timingsRestored}</b><span>{t("از قبل برگشت", "restored from earlier")}</span></div>
+                <div className="is-ok">
+                  <b>{replaced.timingsRestored}</b>
+                  <span>{t("از قبل برگشت", "restored from earlier")}</span>
+                </div>
               ) : null}
-              <div className={replaced.added ? "is-warn" : ""}><b>{replaced.added}</b><span>{t("جدید (نیاز به زمان)", "new (need timing)")}</span></div>
-              <div className={replaced.changed ? "is-warn" : ""}><b>{replaced.changed}</b><span>{t("متن عوض شد (نیاز به بازبینی)", "text changed (need review)")}</span></div>
-              <div><b>{replaced.timingsParked}</b><span>{t("زمان کنار گذاشته شد", "timings parked")}</span></div>
+              <div className={replaced.added ? "is-warn" : ""}>
+                <b>{replaced.added}</b>
+                <span>{t("جدید (نیاز به زمان)", "new (need timing)")}</span>
+              </div>
+              <div className={replaced.changed ? "is-warn" : ""}>
+                <b>{replaced.changed}</b>
+                <span>{t("متن عوض شد (نیاز به بازبینی)", "text changed (need review)")}</span>
+              </div>
+              <div>
+                <b>{replaced.timingsParked}</b>
+                <span>{t("زمان کنار گذاشته شد", "timings parked")}</span>
+              </div>
             </div>
             {replaced.story.total > 0 || replaced.story.parked > 0 ? (
               <div className="replace-stats">
-                <div><b>{replaced.story.total}</b><span>{t("سطر داستان", "story lines")}</span></div>
-                <div className="is-ok"><b>{replaced.story.kept + replaced.story.moved + replaced.story.restored}</b><span>{t("زمان داستان حفظ شد", "story timings kept")}</span></div>
-                <div className={replaced.story.needTiming ? "is-warn" : ""}><b>{replaced.story.needTiming}</b><span>{t("نیاز به زمان", "need timing")}</span></div>
-                <div><b>{replaced.story.parked}</b><span>{t("کنار گذاشته شد", "parked")}</span></div>
+                <div>
+                  <b>{replaced.story.total}</b>
+                  <span>{t("سطر داستان", "story lines")}</span>
+                </div>
+                <div className="is-ok">
+                  <b>{replaced.story.kept + replaced.story.moved + replaced.story.restored}</b>
+                  <span>{t("زمان داستان حفظ شد", "story timings kept")}</span>
+                </div>
+                <div className={replaced.story.needTiming ? "is-warn" : ""}>
+                  <b>{replaced.story.needTiming}</b>
+                  <span>{t("نیاز به زمان", "need timing")}</span>
+                </div>
+                <div>
+                  <b>{replaced.story.parked}</b>
+                  <span>{t("کنار گذاشته شد", "parked")}</span>
+                </div>
+              </div>
+            ) : null}
+            {replaced.classSync ? (
+              <div className="replace-stats">
+                <div>
+                  <b>{replaced.classSync.segments}</b>
+                  <span>{t("تکهٔ صدای کلاس", "class segments")}</span>
+                </div>
+                <div className="is-ok">
+                  <b>{replaced.classSync.kept}</b>
+                  <span>{t("زمان کلاس حفظ شد", "class timings kept")}</span>
+                </div>
+                <div className={replaced.classSync.needTiming ? "is-warn" : ""}>
+                  <b>{replaced.classSync.needTiming}</b>
+                  <span>{t("نیاز به زمان (کلاس)", "need timing (class)")}</span>
+                </div>
               </div>
             ) : null}
             <Callout tone="ok" title={t("سینک‌ها به متن وصل‌اند", "Timings follow the text")}>

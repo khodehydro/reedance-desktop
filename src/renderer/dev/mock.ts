@@ -22,6 +22,17 @@ import type {
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { highlightCount } from "@shared/highlights";
 import { normalizeReelsDoc, REEL_ASSET_ID } from "@shared/reels";
+import {
+  classReadiness,
+  classTrackOrder,
+  emptyClassStore,
+  mergeClassTimings,
+  resolveClassTimings,
+  type ClassState,
+  type ClassStoreDoc,
+} from "@shared/classStore";
+import { classChunks, classSegmentKeys, estimateSegmentMs } from "@shared/songClass";
+import { makeDemoClass } from "./demoClass";
 import { normalizeHostFileName } from "@shared/packNames";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved } from "@shared/vocalSeparator";
@@ -78,12 +89,13 @@ const SETTINGS: Settings = {
   theme: "dark",
   reducedMotion: false,
   allowTestKeys: true,
+  publishClass: false,
   defaultManifestBaseUrl: "https://content.example.com/reedance",
 };
 
 const NOW = new Date().toISOString();
 
-function makeDemoContent(): DraftContent {
+export function makeDemoContent(): DraftContent {
   const lines: DraftContent["lyrics"] = [
     {
       id: "line-1",
@@ -262,7 +274,9 @@ function makeDemoContent(): DraftContent {
         partEn: "adjective",
         tone: "mint",
         example: { text: "A quiet room.", translationFa: "اتاقی آرام.", translationEn: "A calm room." },
-        synonyms: [{ text: "calm", translationFa: "آرام", translationEn: "peaceful", faReading: "کام", noteFa: "بیشتر برای حال و هوا", noteEn: "more about mood" }],
+        synonyms: [
+          { text: "calm", translationFa: "آرام", translationEn: "peaceful", faReading: "کام", noteFa: "بیشتر برای حال و هوا", noteEn: "more about mood" },
+        ],
         antonyms: [{ text: "loud", translationFa: "پرسروصدا", translationEn: "noisy", faReading: "لاود" }],
       },
       {
@@ -616,6 +630,14 @@ export function createMockBridge(): StudioApi {
   const demoReetalk = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("demo") === "reetalk";
   const dialogue = reetalkDemo as unknown as ReetalkDraft;
   const content = makeDemoContent();
+  if (!demoReetalk) content.class = makeDemoClass(content);
+  let classDoc: ClassStoreDoc = emptyClassStore();
+  const mockClassState = (): ClassState => ({
+    doc: classDoc,
+    timings: Object.fromEntries(resolveClassTimings(content.class, classDoc)),
+    readiness: classReadiness(content, classDoc, SETTINGS.publishClass),
+    urls: {},
+  });
   if (demoReetalk) {
     content.songId = dialogue.dialogueId;
     content.title = dialogue.title.fa;
@@ -652,7 +674,13 @@ export function createMockBridge(): StudioApi {
     importedAt: NOW,
     sourceName: "midnight-avenue-demo.wav",
     ...(demoReetalk
-      ? { coverPath: "browser-preview://cover.svg", coverSha256: "c".repeat(64), coverMimeType: "image/png" as const, coverExtension: "png" as const, coverBytes: 2048 }
+      ? {
+          coverPath: "browser-preview://cover.svg",
+          coverSha256: "c".repeat(64),
+          coverMimeType: "image/png" as const,
+          coverExtension: "png" as const,
+          coverBytes: 2048,
+        }
       : {}),
   };
   let marks: LyricMark[] = content.lyrics.map((line, index) => ({
@@ -671,7 +699,8 @@ export function createMockBridge(): StudioApi {
     story: ["storyAudioPath", "storyAudioFileName", "storyAudioSha256", "storyAudioMimeType", "storyAudioExtension", "storyAudioDurationMs", "storyAudioBytes"],
   };
   const keptSlots = new Map<string, Partial<MediaInfo>>();
-  const slotSha = (slot: MediaSlot): string | undefined => (slot === "audio" ? media.audioSha256 : slot === "cover" ? media.coverSha256 : media.storyAudioSha256);
+  const slotSha = (slot: MediaSlot): string | undefined =>
+    slot === "audio" ? media.audioSha256 : slot === "cover" ? media.coverSha256 : media.storyAudioSha256;
   const keepSlot = (slot: MediaSlot): void => {
     const sha = slotSha(slot);
     if (!sha) return;
@@ -715,18 +744,12 @@ export function createMockBridge(): StudioApi {
   let approvedBy: string | null = null;
   let exportsList: ExportSummary[] = [];
   let settings = { ...SETTINGS };
-  const lineHash = (line: DraftContent["lyrics"][number]): string =>
-    JSON.stringify([line.text, line.translationFa, line.translationEn, line.tokens]);
+  const lineHash = (line: DraftContent["lyrics"][number]): string => JSON.stringify([line.text, line.translationFa, line.translationEn, line.tokens]);
 
   const reviewedCount = (): number =>
     marks.filter((mark) => {
       const line = content.lyrics.find((candidate) => candidate.id === mark.lineId);
-      return (
-        mark.startMs !== null &&
-        mark.reviewedAudioSha === media.audioSha256 &&
-        !!line &&
-        mark.reviewedLineSha === lineHash(line)
-      );
+      return mark.startMs !== null && mark.reviewedAudioSha === media.audioSha256 && !!line && mark.reviewedLineSha === lineHash(line);
     }).length;
 
   const gates = (): PreflightGate[] => {
@@ -735,7 +758,13 @@ export function createMockBridge(): StudioApi {
     return [
       { key: "audio", labelFa: "فایل صوتی انتخاب شده است", labelEn: "Audio selected", ok: true, detail: media.audioFileName },
       { key: "duration", labelFa: "مدت صوت اندازه‌گیری شده", labelEn: "Duration measured", ok: true, detail: `${media.durationMs} ms` },
-      { key: "timed", labelFa: "همهٔ سطرها زمان دارند", labelEn: "All lines timed", ok: timed.length === content.lyrics.length, detail: `${timed.length}/${content.lyrics.length}` },
+      {
+        key: "timed",
+        labelFa: "همهٔ سطرها زمان دارند",
+        labelEn: "All lines timed",
+        ok: timed.length === content.lyrics.length,
+        detail: `${timed.length}/${content.lyrics.length}`,
+      },
       { key: "timing", labelFa: "زمان‌ها صعودی‌اند", labelEn: "Timings ascending", ok: ascending, detail: ascending ? "ok" : "out of order" },
       (() => {
         const check = checkStorySync(content, storyMarks, media.storyAudioDurationMs ?? 0);
@@ -749,16 +778,16 @@ export function createMockBridge(): StudioApi {
         labelFa: "«مهم‌ها» (اختیاری)",
         labelEn: "Highlights (optional)",
         ok: true,
-        detail: content.highlights
-          ? `${highlightCount(content)} · در بسته منتشر می‌شود`
-          : "تعریف نشده",
+        detail: content.highlights ? `${highlightCount(content)} · در بسته منتشر می‌شود` : "تعریف نشده",
       },
     ];
   };
 
   const preflight = (): PreflightReport => ({
     projectId: "prj-preview",
-    canExport: gates().filter((gate) => ["audio", "duration", "timed", "timing", "story-timed", "content"].includes(gate.key)).every((gate) => gate.ok),
+    canExport: gates()
+      .filter((gate) => ["audio", "duration", "timed", "timing", "story-timed", "content"].includes(gate.key))
+      .every((gate) => gate.ok),
     gates: gates(),
     issues: [],
     nextVersionCode: exportsList.length + 1,
@@ -884,57 +913,57 @@ export function createMockBridge(): StudioApi {
     manifestBaseUrl: string;
     useTestKeys: boolean;
   }): ExportOutcome => {
-          const versionCode = exportsList.length + 1;
-          const sha = Array.from({ length: 64 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
-          exportsList = [
-            {
-              exportId: `exp-preview-${versionCode}`,
-              projectId: "prj-preview",
-              songId: content.songId,
-              targetLanguage: content.targetLanguage,
-              title: content.title,
-              versionCode,
-              displayVersion: options.displayVersion,
-              packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}-${sha}.rdpack`,
-              packSha256: sha,
-              packSize: 412000,
-              manifestPath: "",
-              manifestSha256: "",
-              encryptionKeyId: options.encryptionKeyId,
-              signatureKeyId: options.signatureKeyId,
-              exportedAt: new Date().toISOString(),
-              usedTestKeys: true,
-              fileState: "present",
-              superseded: false,
-              publication: null,
-            },
-            ...exportsList.map((item) => ({ ...item, superseded: true })),
-          ];
-          return {
-            exportId: `exp-preview-${versionCode}`,
-            versionCode,
-            displayVersion: options.displayVersion,
-            packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}-${sha}.rdpack`,
-            packSha256: sha,
-            packSize: 412000,
-            // Songs ship as the bare .rdpack since 1.0.28 (cover next to it).
-            manifestPath: "",
-            manifestSha256: "",
-            manifestUrlHint: "",
-            coverPath: `(preview)/en/${content.songId}/cover.jpg`,
-            ...(hostCopyNow() ? { hostCopy: hostCopyNow()! } : {}),
-            releaseEmbedded: true,
-            usedTestKeys: true,
-            verification: {
-              packLength: 412000,
-              packSha256: sha,
-              audioSha256: media.audioSha256,
-              lessonSchemaOk: true,
-              signatureVerified: false,
-              zipEntries: ["lesson.json", "audio.wav"],
-              nonceBase64url: "previewnonce",
-            },
-          };
+    const versionCode = exportsList.length + 1;
+    const sha = Array.from({ length: 64 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
+    exportsList = [
+      {
+        exportId: `exp-preview-${versionCode}`,
+        projectId: "prj-preview",
+        songId: content.songId,
+        targetLanguage: content.targetLanguage,
+        title: content.title,
+        versionCode,
+        displayVersion: options.displayVersion,
+        packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}-${sha}.rdpack`,
+        packSha256: sha,
+        packSize: 412000,
+        manifestPath: "",
+        manifestSha256: "",
+        encryptionKeyId: options.encryptionKeyId,
+        signatureKeyId: options.signatureKeyId,
+        exportedAt: new Date().toISOString(),
+        usedTestKeys: true,
+        fileState: "present",
+        superseded: false,
+        publication: null,
+      },
+      ...exportsList.map((item) => ({ ...item, superseded: true })),
+    ];
+    return {
+      exportId: `exp-preview-${versionCode}`,
+      versionCode,
+      displayVersion: options.displayVersion,
+      packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}-${sha}.rdpack`,
+      packSha256: sha,
+      packSize: 412000,
+      // Songs ship as the bare .rdpack since 1.0.28 (cover next to it).
+      manifestPath: "",
+      manifestSha256: "",
+      manifestUrlHint: "",
+      coverPath: `(preview)/en/${content.songId}/cover.jpg`,
+      ...(hostCopyNow() ? { hostCopy: hostCopyNow()! } : {}),
+      releaseEmbedded: true,
+      usedTestKeys: true,
+      verification: {
+        packLength: 412000,
+        packSha256: sha,
+        audioSha256: media.audioSha256,
+        lessonSchemaOk: true,
+        signatureVerified: false,
+        zipEntries: ["lesson.json", "audio.wav"],
+        nonceBase64url: "previewnonce",
+      },
+    };
   };
 
   // Browser preview: keys are kept only in memory, nothing is sent to Google.
@@ -1037,7 +1066,8 @@ export function createMockBridge(): StudioApi {
         await new Promise((resolve) => setTimeout(resolve, 900));
         const [a, b] = dialogue.speakers;
         return {
-          scene: `${a.name} greets ${b.name} with a warm, open smile and a small wave, while ${b.name} leans in, curious and a little shy, answering with a friendly nod. ` +
+          scene:
+            `${a.name} greets ${b.name} with a warm, open smile and a small wave, while ${b.name} leans in, curious and a little shy, answering with a friendly nod. ` +
             "The current venue and contact channel are not established. Use a neutral abstract background, with no identifiable cafe, school, home, park, or institutional room. The two figures represent the speaking roles without asserting a physical meeting.",
           model: "gemini-3.8-flash",
           keySlot: keyListStatus(keyStore.image.keys.size > 0 ? "image" : "tts").activeSlot,
@@ -1048,7 +1078,9 @@ export function createMockBridge(): StudioApi {
       },
       generate: async (projectId, input) => {
         if (keyStore.image.keys.size === 0) {
-          throw new Error("add a Google AI Studio API key for images in Settings first (image models need billing) / اول در تنظیمات یک کلید API برای ساخت تصویر وارد کنید (مدل‌های تصویر به پرداخت نیاز دارند)");
+          throw new Error(
+            "add a Google AI Studio API key for images in Settings first (image models need billing) / اول در تنظیمات یک کلید API برای ساخت تصویر وارد کنید (مدل‌های تصویر به پرداخت نیاز دارند)",
+          );
         }
         scenes.set(projectId, input.scene);
         const slot = keyListStatus("image").activeSlot ?? 0;
@@ -1122,6 +1154,7 @@ export function createMockBridge(): StudioApi {
       get: async () => detail(),
       saveContent: async (_projectId, next) => {
         Object.assign(content, next);
+        if (!("class" in next)) delete content.class;
         return detail();
       },
       saveRights: async (_projectId, next) => {
@@ -1143,7 +1176,14 @@ export function createMockBridge(): StudioApi {
       selectAudio: async (_projectId, file) => {
         if (file) {
           keepSlot("audio");
-          media = { ...media, audioFileName: file.name, sourceName: file.name, bytes: file.size || media.bytes, importedAt: new Date().toISOString(), audioSha256: fakeSha(`audio:${file.name}:${file.size}`) };
+          media = {
+            ...media,
+            audioFileName: file.name,
+            sourceName: file.name,
+            bytes: file.size || media.bytes,
+            importedAt: new Date().toISOString(),
+            audioSha256: fakeSha(`audio:${file.name}:${file.size}`),
+          };
         }
         return { media, warnings: [], durationSource: "container" as const };
       },
@@ -1225,9 +1265,9 @@ export function createMockBridge(): StudioApi {
             existing.reviewedAudioSha = null;
             existing.reviewedLineSha = null;
           }
-          const source = item.startMs === null ? "manual" : item.source ?? "manual";
+          const source = item.startMs === null ? "manual" : (item.source ?? "manual");
           existing.source = source;
-          existing.confidence = source === "manual" ? null : item.confidence ?? null;
+          existing.confidence = source === "manual" ? null : (item.confidence ?? null);
         }
         return detail();
       },
@@ -1238,13 +1278,22 @@ export function createMockBridge(): StudioApi {
           songId: content.songId,
           targetLanguage: content.targetLanguage,
           lyrics: content.lyrics.map((line, index) =>
-            index === 1 ? line : { ...line, sync: { startMs: 400 + index * step, endMs: 400 + index * step + step - 300, confidence: index === 2 ? 0.42 : 0.93, source: "provider-a" } },
+            index === 1
+              ? line
+              : {
+                  ...line,
+                  sync: { startMs: 400 + index * step, endMs: 400 + index * step + step - 300, confidence: index === 2 ? 0.42 : 0.93, source: "provider-a" },
+                },
           ),
         };
         const { sync } = splitDraftSync(synced);
         return {
           fileName: `${content.songId}.rddraft.json`,
-          plan: planLyricSync(sync!, { songId: content.songId, targetLanguage: content.targetLanguage, lines: content.lyrics }, { durationMs: media.durationMs }),
+          plan: planLyricSync(
+            sync!,
+            { songId: content.songId, targetLanguage: content.targetLanguage, lines: content.lyrics },
+            { durationMs: media.durationMs },
+          ),
         };
       },
       // A demo LRCLIB answer: one synced record (lower case, no punctuation, an extra
@@ -1262,8 +1311,26 @@ export function createMockBridge(): StudioApi {
         ].join("\n");
         const seconds = Math.round(media.durationMs / 1000);
         return [
-          { id: 4242, trackName: query.trackName || content.title, artistName: query.artistName || content.artist || "", albumName: "Demo Album", durationSec: seconds, instrumental: false, hasPlainLyrics: true, syncedLyrics: lrc },
-          { id: 4243, trackName: `${query.trackName || content.title} (Live)`, artistName: query.artistName || content.artist || "", albumName: "Live", durationSec: seconds + 14, instrumental: false, hasPlainLyrics: true, syncedLyrics: null },
+          {
+            id: 4242,
+            trackName: query.trackName || content.title,
+            artistName: query.artistName || content.artist || "",
+            albumName: "Demo Album",
+            durationSec: seconds,
+            instrumental: false,
+            hasPlainLyrics: true,
+            syncedLyrics: lrc,
+          },
+          {
+            id: 4243,
+            trackName: `${query.trackName || content.title} (Live)`,
+            artistName: query.artistName || content.artist || "",
+            albumName: "Live",
+            durationSec: seconds + 14,
+            instrumental: false,
+            hasPlainLyrics: true,
+            syncedLyrics: null,
+          },
         ];
       },
       setReviewed: async (_projectId, lineIds, reviewed) => {
@@ -1282,7 +1349,12 @@ export function createMockBridge(): StudioApi {
         const ids = storyIds();
         const duration = media.storyAudioDurationMs ?? 0;
         const step = duration / Math.max(1, ids.length);
-        storyMarks = ids.map((lineId, index) => ({ lineId, startMs: Math.min(duration - 1, Math.round(step * index)), endMs: null, audioSha: media.storyAudioSha256 ?? null }));
+        storyMarks = ids.map((lineId, index) => ({
+          lineId,
+          startMs: Math.min(duration - 1, Math.round(step * index)),
+          endMs: null,
+          audioSha: media.storyAudioSha256 ?? null,
+        }));
         return detail();
       },
       save: async (_projectId, patch) => {
@@ -1318,7 +1390,10 @@ export function createMockBridge(): StudioApi {
             target === "dialogue"
               ? dialogue.speakers.map((speaker) => ({ id: speaker.id, name: speaker.name, gender: speaker.gender }))
               : [{ id: "narrator", name: "Narrator", gender: "woman" as const }];
-          const picks = autoVoices(dialogue.dialogueId, speakers.map((speaker) => speaker.gender));
+          const picks = autoVoices(
+            dialogue.dialogueId,
+            speakers.map((speaker) => speaker.gender),
+          );
           return {
             target,
             speakers,
@@ -1403,7 +1478,9 @@ export function createMockBridge(): StudioApi {
         for (let percent = 0; percent <= 100; percent += 20) {
           await new Promise((resolve) => setTimeout(resolve, 120));
           const received = Math.round((SEPARATOR_MODEL.bytes * percent) / 100);
-          syncListeners.forEach((listener) => listener({ phase: "download", percent, receivedBytes: received, totalBytes: SEPARATOR_MODEL.bytes, bytesPerSecond: 40e6 }));
+          syncListeners.forEach((listener) =>
+            listener({ phase: "download", percent, receivedBytes: received, totalBytes: SEPARATOR_MODEL.bytes, bytesPerSecond: 40e6 }),
+          );
         }
         separatorDownloaded = true;
         return autoSyncStatus();
@@ -1440,7 +1517,8 @@ export function createMockBridge(): StudioApi {
             ? content.lyrics.map((line) => ({ id: line.id, text: line.text }))
             : storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
         const pcm = new Int16Array(input.pcm.buffer.slice(input.pcm.byteOffset, input.pcm.byteOffset + input.pcm.byteLength));
-        const durationMs = (demoReetalk || mode === "lyrics" ? media.durationMs : media.storyAudioDurationMs) ?? Math.round((pcm.length / input.sampleRate) * 1000);
+        const durationMs =
+          (demoReetalk || mode === "lyrics" ? media.durationMs : media.storyAudioDurationMs) ?? Math.round((pcm.length / input.sampleRate) * 1000);
         const words: WhisperWord[] = [];
         const total = lines.reduce((sum, line) => sum + line.text.length + 8, 0);
         let cursor = 0;
@@ -1569,6 +1647,87 @@ export function createMockBridge(): StudioApi {
         link.click();
         window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
         return `browser-download://${input.defaultName}`;
+      },
+    },
+    songClass: {
+      state: async () => mockClassState(),
+      importAudio: async () => mockClassState(),
+      removeAudio: async (_projectId, track) => {
+        delete classDoc.tracks[track];
+        classDoc.timings[track] = {};
+        return mockClassState();
+      },
+      saveTimings: async (_projectId, track, entries, overwrite) => {
+        if (!content.class) throw new Error("no class");
+        const merged = mergeClassTimings(classDoc, content.class, track, entries, overwrite === true);
+        classDoc = merged.doc;
+        return { applied: merged.applied, kept: merged.kept, state: mockClassState() };
+      },
+      clearTimings: async (_projectId, track, segmentIds) => {
+        if (!segmentIds) classDoc.timings[track] = {};
+        else if (content.class) {
+          const keys = classSegmentKeys(content.class);
+          for (const segment of content.class.segments) if (segmentIds.includes(segment.id)) delete classDoc.timings[track][keys.get(segment.id)!];
+        }
+        return mockClassState();
+      },
+      setVoices: async (_projectId, voices) => {
+        classDoc.voices = { ...voices };
+        return mockClassState();
+      },
+      ttsPlan: async (_projectId, track) => {
+        const segments = (content.class?.segments ?? []).filter((segment) => segment.track === track);
+        const characters = segments.reduce((sum, segment) => sum + segment.text.length, 0);
+        return {
+          track,
+          segments: segments.length,
+          characters,
+          requests: content.class ? classChunks(content.class, track).length : 0,
+          cachedRequests: 0,
+          estimatedSeconds: Math.round(characters / 12 + segments.length * 0.7),
+          voices: track === "teacher" ? { teacher: "Kore" } : { modelA: "Puck" },
+          genders: track === "teacher" ? { teacher: "woman" } : { modelA: "man" },
+          twoSpeakers: false,
+          replaces: !!classDoc.tracks[track],
+        };
+      },
+      ttsGenerate: async (_projectId, input) => {
+        // Browser preview: no speech; the "recording" is laid out from the estimates so the simulator has timings.
+        if (!content.class) throw new Error("no class");
+        let cursor = 300;
+        const order = classTrackOrder(content.class, input.track);
+        classDoc.timings[input.track] = {};
+        const keys = classSegmentKeys(content.class);
+        for (const segment of order) {
+          const length = estimateSegmentMs(segment);
+          classDoc.timings[input.track][keys.get(segment.id)!] = { startMs: cursor, endMs: cursor + length, source: "tts", confidence: 0.75 };
+          cursor += length + 700;
+        }
+        classDoc.tracks[input.track] = {
+          assetId: `${mockHex(`class-${input.track}`)}.mp3`,
+          sha256: fakeSha(`class-${input.track}`),
+          extension: "mp3",
+          mimeType: "audio/mpeg",
+          durationMs: cursor,
+          bytes: Math.round(cursor * 8),
+          source: "tts",
+          label: "Gemini TTS (preview)",
+          createdAt: new Date().toISOString(),
+          order: order.map((segment) => keys.get(segment.id)!),
+        };
+        return {
+          track: input.track,
+          model: "gemini-3.8-flash-tts",
+          requests: 0,
+          cached: 0,
+          durationMs: cursor,
+          bytes: Math.round(cursor * 8),
+          timed: order.length,
+          lowConfidence: 0,
+          voices: input.voices,
+          keySlots: [],
+          keySwitches: 0,
+        };
       },
     },
   };

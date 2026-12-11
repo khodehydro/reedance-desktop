@@ -22,11 +22,7 @@ import { validateReeTalkDialogue, validateReeTalkDraft } from "./reetalk";
 import { sha256Hex } from "./util";
 import { validateLessonSemantics, validateLessonStructure } from "./validation";
 
-import {
-  classifyPackName,
-  MAX_CONTENT_VERSION,
-  packageUrlName,
-} from "../shared/packNames";
+import { classifyPackName, MAX_CONTENT_VERSION, packageUrlName } from "../shared/packNames";
 
 export {
   classifyPackName,
@@ -72,11 +68,7 @@ function validVersion(value: unknown): value is number {
  * `requireRelease` (default true): a song pack without `release` is refused —
  * new files must carry their version; pass false only for legacy reporting.
  */
-export function inspectPack(
-  bytes: Buffer,
-  aesKey: Buffer,
-  options: { fileName?: string; requireRelease?: boolean } = {},
-): PackInspection {
+export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?: string; requireRelease?: boolean } = {}): PackInspection {
   const requireRelease = options.requireRelease ?? true;
   const result: PackInspection = {
     ok: false,
@@ -191,6 +183,8 @@ export function inspectPack(
     mediaCheck(lesson.media?.audio, "audio");
     mediaCheck(lesson.media?.cover, "cover");
     mediaCheck(lesson.media?.storyAudio, "story audio");
+    mediaCheck(lesson.media?.classTeacher, "class teacher audio");
+    mediaCheck(lesson.media?.classModel, "class model audio");
   }
 
   if (result.name && result.version !== null && result.name.version !== result.version) {
@@ -229,11 +223,7 @@ export interface InstalledState {
   sha256: string;
 }
 
-export type UpdateDecision =
-  | { action: "download" }
-  | { action: "update" }
-  | { action: "up-to-date" }
-  | { action: "refuse"; reason: string };
+export type UpdateDecision = { action: "download" } | { action: "update" } | { action: "up-to-date" } | { action: "refuse"; reason: string };
 
 /**
  * What the app button should do for a catalog record, before downloading:
@@ -290,7 +280,8 @@ export function checkAgainstCatalog(inspection: PackInspection, entry: CatalogEn
   if (entry.kind === "reetalk" && inspection.categoryId !== entry.categoryId) {
     problems.push(`categoryId "${inspection.categoryId ?? ""}" ≠ catalog "${entry.categoryId ?? ""}"`);
   }
-  if (inspection.version !== entry.packageVersion) problems.push(`pack version ${inspection.version ?? "missing"} ≠ catalog packageVersion ${entry.packageVersion}`);
+  if (inspection.version !== entry.packageVersion)
+    problems.push(`pack version ${inspection.version ?? "missing"} ≠ catalog packageVersion ${entry.packageVersion}`);
   if (entry.packageSha256 !== undefined && entry.packageSha256 !== inspection.sha256) problems.push("sha256 differs from catalog packageSha256");
   if (entry.packageSizeBytes !== undefined && entry.packageSizeBytes !== inspection.sizeBytes) problems.push("size differs from catalog packageSizeBytes");
   return problems;

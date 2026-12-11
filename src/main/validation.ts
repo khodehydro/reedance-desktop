@@ -5,6 +5,16 @@ import addFormats from "ajv-formats";
 import { SUPPORTED_LANGUAGES, type DraftContent, type Issue, type Lesson, type Question } from "../shared/types";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_REF, boldGaps, highlightRef, itemIds, type HighlightEntry } from "../shared/highlights";
 import { songLexemes, storyWordGaps, storyWordProblems } from "../shared/storyWords";
+import {
+  CHECK_TYPES,
+  ELEMENT_TYPES,
+  isCheckStep,
+  ruleContext,
+  stepPath,
+  validateClassSemantics,
+  validateClassTimings,
+  type SongClass,
+} from "../shared/songClass";
 
 /**
  * JSON Schema + semantic validation for the v1 contract.
@@ -192,6 +202,45 @@ export function extendDraftLyricSync(lessonSchema: Record<string, unknown>): Rec
   return lessonSchema;
 }
 
+/**
+ * Song class (1.0.46, contracts/lesson-class.fragment.json): `class` at the
+ * lesson root, `media.classTeacher` / `media.classModel`, and every class
+ * `$defs`. A vendored copy that already defines `class` wins.
+ */
+export function extendClass(lessonSchema: Record<string, unknown>): Record<string, unknown> {
+  const properties = lessonSchema.properties as Record<string, unknown> | undefined;
+  if (!properties || properties.class) return lessonSchema;
+  const file = path.join(contractsDir(), "lesson-class.fragment.json");
+  if (!fs.existsSync(file)) return lessonSchema;
+  const fragment = JSON.parse(fs.readFileSync(file, "utf8")) as {
+    properties: Record<string, unknown>;
+    patchDefs: Record<string, { properties: Record<string, unknown> }>;
+    $defs: Record<string, unknown>;
+  };
+  Object.assign(properties, fragment.properties);
+  const defs = (lessonSchema.$defs ??= {}) as Record<string, { properties?: Record<string, unknown> }>;
+  for (const [key, value] of Object.entries(fragment.$defs)) {
+    if (!(key in defs)) defs[key] = value as { properties?: Record<string, unknown> };
+  }
+  for (const [name, patch] of Object.entries(fragment.patchDefs ?? {})) {
+    const target = defs[name];
+    if (!target) continue;
+    const props = (target.properties ??= {});
+    for (const [key, value] of Object.entries(patch.properties)) if (!(key in props)) props[key] = value;
+  }
+  return lessonSchema;
+}
+
+/** The draft accepts `class` as `$defs/classDraft` (no timings). */
+function extendDraftClass(draftSchema: Record<string, unknown>, draftLesson: Record<string, unknown>): Record<string, unknown> {
+  const properties = draftSchema.properties as Record<string, unknown> | undefined;
+  const lessonDefs = draftLesson.$defs as Record<string, unknown> | undefined;
+  if (properties && !properties.class && lessonDefs?.classDraft) {
+    properties.class = { $ref: "urn:reedance:lesson:v1#/$defs/classDraft" };
+  }
+  return draftSchema;
+}
+
 /** The draft accepts the same `highlights` object as the lesson. */
 function extendDraftHighlights(draftSchema: Record<string, unknown>, draftLesson: Record<string, unknown>): Record<string, unknown> {
   const properties = draftSchema.properties as Record<string, unknown> | undefined;
@@ -206,13 +255,13 @@ function ensureAjv(): void {
   if (ajv) return;
   // Published lesson: the pinned v1 contract plus the optional `highlights`.
   const lessonInstance = newAjv();
-  const lessonSchema = extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json")))));
+  const lessonSchema = extendClass(extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json"))))));
   lessonInstance.addSchema(lessonSchema, "urn:reedance:lesson:v1");
   lessonValidator = lessonInstance.getSchema("urn:reedance:lesson:v1") ?? lessonInstance.compile(lessonSchema);
   // Draft: same definitions, but an emptied grammar link list is tolerated.
   const draftInstance = newAjv();
-  const draftLesson = extendHighlights(extendDraftLyricSync(extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json")))));
-  const draftSchema = extendDraftHighlights(extendContractLanguages(loadSchema("draft.schema.json")), draftLesson);
+  const draftLesson = extendClass(extendHighlights(extendDraftLyricSync(extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json"))))));
+  const draftSchema = extendDraftClass(extendDraftHighlights(extendContractLanguages(loadSchema("draft.schema.json")), draftLesson), draftLesson);
   draftInstance.addSchema(draftLesson, "urn:reedance:lesson:v1");
   draftInstance.addSchema(draftSchema, "urn:reedance:draft:v1");
   draftValidator = draftInstance.getSchema("urn:reedance:draft:v1") ?? draftInstance.compile(draftSchema);
@@ -238,6 +287,89 @@ export function validateDraftStructure(value: unknown): Issue[] {
   const ok = draftValidator!(value);
   if (ok) return [];
   return ajvIssues(draftValidator!.errors, "$");
+}
+
+/**
+ * The draft without its class: a class being edited may be incomplete for a
+ * moment, and it never blocks the song (an incomplete class is simply not
+ * published, see `validateClassStructure`).
+ */
+export function validateDraftStructureWithoutClass(value: DraftContent): Issue[] {
+  const { class: _class, ...rest } = value;
+  void _class;
+  return validateDraftStructure(rest);
+}
+
+/* Class structure, dispatched by kind/type so the oneOf branches give readable messages. */
+type Validator = ValidateFunction;
+let classValidators: {
+  draft: Validator;
+  published: Validator;
+  teach: Validator;
+  check: Validator;
+  elements: Record<string, Validator>;
+  checks: Record<string, Validator>;
+} | null = null;
+
+function ensureClassValidators(): NonNullable<typeof classValidators> {
+  if (classValidators) return classValidators;
+  const lesson = extendClass(extendContractLanguages(loadSchema("lesson.schema.json")));
+  const defs = structuredClone(lesson.$defs) as Record<string, Record<string, unknown>>;
+  // Shell: steps / elements / checks are checked one by one against their own definition.
+  defs.classStep = { type: "object", required: ["id", "kind"] };
+  defs.classElement = { type: "object", required: ["id", "type"] };
+  defs.classCheck = { type: "object", required: ["type"] };
+  const instance = newAjv();
+  instance.addSchema({ $id: "urn:reedance:class:v1", $defs: defs });
+  const ref = (name: string): Validator => instance.compile({ $ref: `urn:reedance:class:v1#/$defs/${name}` });
+  const capital = (text: string): string => text[0].toUpperCase() + text.slice(1);
+  classValidators = {
+    draft: ref("classDraft"),
+    published: ref("class"),
+    teach: ref("classTeachStep"),
+    check: ref("classCheckStep"),
+    elements: Object.fromEntries(ELEMENT_TYPES.map((type) => [type, ref(`class${capital(type)}Element`)])),
+    checks: Object.fromEntries(CHECK_TYPES.map((type) => [type, ref(`class${type === "truefalse" ? "TrueFalse" : capital(type)}Check`)])),
+  };
+  return classValidators;
+}
+
+/** Schema of a class (draft shape, or published with timings), with readable paths. */
+export function validateClassStructure(value: unknown, published = false): Issue[] {
+  const validators = ensureClassValidators();
+  const out: Issue[] = [];
+  const shell = published ? validators.published : validators.draft;
+  if (!shell(value)) out.push(...ajvIssues(shell.errors, "class"));
+  const cls = value as SongClass;
+  if (!cls || typeof cls !== "object" || !Array.isArray(cls.chapters)) return out;
+  for (const chapter of cls.chapters) {
+    for (const step of Array.isArray(chapter?.steps) ? chapter.steps : []) {
+      if (!step || typeof step !== "object") continue;
+      const where = stepPath(String(step.id ?? "?"));
+      const validator = isCheckStep(step) ? validators.check : validators.teach;
+      if (!validator(step)) out.push(...ajvIssues(validator.errors, where));
+      if (isCheckStep(step)) {
+        const check = validators.checks[String(step.check?.type)];
+        if (!check) out.push({ path: `${where}/check/type`, message: `unknown check type ${String(step.check?.type)}`, severity: "error" });
+        else if (!check(step.check)) out.push(...ajvIssues(check.errors, `${where}/check`));
+        continue;
+      }
+      for (const element of Array.isArray(step.board) ? step.board : []) {
+        const validate = validators.elements[String(element?.type)];
+        if (!validate) out.push({ path: `${where}/board`, message: `unknown board element type ${String(element?.type)}`, severity: "error" });
+        else if (!validate(element)) out.push(...ajvIssues(validate.errors, `${where}/board/${String((element as { id?: unknown }).id)}`));
+      }
+    }
+  }
+  return out;
+}
+
+/** Schema + S1–S16 of a draft's class (errors only). */
+export function validateDraftClass(content: DraftContent): Issue[] {
+  if (!content.class) return [];
+  const structure = validateClassStructure(content.class, false);
+  if (structure.length) return structure;
+  return validateClassSemantics(content.class, ruleContext(content));
 }
 
 /** Structural validation of the published `lesson.json`. */
@@ -344,7 +476,10 @@ export function validateContentSemantics(content: DraftContent): Issue[] {
   });
 
   if (content.story) {
-    const draftPages = content.story.pages as { id?: string; lines: { id?: string; text: string; tokens?: { surface: string }[]; words?: { text: string }[] }[] }[];
+    const draftPages = content.story.pages as {
+      id?: string;
+      lines: { id?: string; text: string; tokens?: { surface: string }[]; words?: { text: string }[] }[];
+    }[];
     // Narration sync (1.0.15) keys story timing by line id: an id reused on
     // another page cannot be timed apart (the story-timed gate then blocks).
     const storySeen = new Map<string, number>();
@@ -465,7 +600,11 @@ export function validateContentSemantics(content: DraftContent): Issue[] {
         const key = normalizeKey(related.text ?? "");
         if (!key) return;
         if (key === self) {
-          issues.push({ path: `${path}.text`, message: `"${related.text}" is the word itself; a word is not its own ${kind === "synonyms" ? "synonym" : "antonym"}`, severity: "error" });
+          issues.push({
+            path: `${path}.text`,
+            message: `"${related.text}" is the word itself; a word is not its own ${kind === "synonyms" ? "synonym" : "antonym"}`,
+            severity: "error",
+          });
         }
         const previous = seen.get(key);
         if (previous === kind) {
@@ -480,7 +619,11 @@ export function validateContentSemantics(content: DraftContent): Issue[] {
           } else if (related.lexemeId === word.lexemeId) {
             issues.push({ path: `${path}.lexemeId`, message: "a related word cannot link to the card itself", severity: "error" });
           } else if (!lexemeIds.has(related.lexemeId)) {
-            issues.push({ path: `${path}.lexemeId`, message: `"${related.lexemeId}" is not in vocabulary[]; link only words that have their own card, otherwise omit lexemeId`, severity: "error" });
+            issues.push({
+              path: `${path}.lexemeId`,
+              message: `"${related.lexemeId}" is not in vocabulary[]; link only words that have their own card, otherwise omit lexemeId`,
+              severity: "error",
+            });
           }
         }
       });
@@ -711,7 +854,13 @@ function validateQuestion(question: Question, prefix: string, lineIds: Set<strin
         issues.push({ path: `${prefix}.pairs[${index}].lexemeId`, message: `unknown lexeme "${pair.lexemeId}"`, severity: "error" });
       }
     });
-    if (question.meaningOrder && !isPermutation(question.meaningOrder, question.pairs.map((pair) => pair.id))) {
+    if (
+      question.meaningOrder &&
+      !isPermutation(
+        question.meaningOrder,
+        question.pairs.map((pair) => pair.id),
+      )
+    ) {
       issues.push({ path: `${prefix}.meaningOrder`, message: "meaningOrder must be a permutation of the pair ids", severity: "error" });
     }
   } else if (question.type === "order") {
@@ -721,7 +870,13 @@ function validateQuestion(question: Question, prefix: string, lineIds: Set<strin
     if (!uniqueIds(question.chunks)) {
       issues.push({ path: `${prefix}.chunks`, message: "chunk ids must be unique", severity: "error" });
     }
-    if (question.presentationOrder && !isPermutation(question.presentationOrder, question.chunks.map((chunk) => chunk.id))) {
+    if (
+      question.presentationOrder &&
+      !isPermutation(
+        question.presentationOrder,
+        question.chunks.map((chunk) => chunk.id),
+      )
+    ) {
       issues.push({ path: `${prefix}.presentationOrder`, message: "presentationOrder must be a permutation of the chunk ids", severity: "error" });
     }
   } else if (question.type === "typing") {
@@ -809,8 +964,10 @@ function validatePublishedStoryWords(lesson: Lesson): Issue[] {
       (line.words ?? []).forEach((word, wordIndex) => {
         if (word.lexemeId === undefined) return;
         const at = `story.pages[${pageIndex}].lines[${lineIndex}].words[${wordIndex}].lexemeId`;
-        if (!known.has(word.lexemeId)) issues.push({ path: at, message: `story word links "${word.lexemeId}", which is not in vocabulary[]`, severity: "error" });
-        else if (!heard.has(word.lexemeId)) issues.push({ path: at, message: `story word links "${word.lexemeId}", which is not heard in the song lyrics`, severity: "error" });
+        if (!known.has(word.lexemeId))
+          issues.push({ path: at, message: `story word links "${word.lexemeId}", which is not in vocabulary[]`, severity: "error" });
+        else if (!heard.has(word.lexemeId))
+          issues.push({ path: at, message: `story word links "${word.lexemeId}", which is not heard in the song lyrics`, severity: "error" });
       });
     });
   });
@@ -875,6 +1032,36 @@ export function validateLessonSemantics(lesson: Lesson, mediaDurationMs: number,
     }
   }
   issues.push(...validateStoryTiming(lesson));
+  issues.push(...validatePublishedClass(lesson));
+  return issues;
+}
+
+/** L1 + L2 + S1–S16 of a published class (guide §10). */
+export function validatePublishedClass(lesson: Lesson): Issue[] {
+  const issues: Issue[] = [];
+  const teacher = lesson.media.classTeacher;
+  const model = lesson.media.classModel;
+  if (!lesson.class) {
+    if (teacher || model) issues.push({ path: "media.classTeacher", message: "L1 class audio without a class", severity: "error" });
+    return issues;
+  }
+  if (!teacher || !model) {
+    issues.push({ path: "class", message: "L1 a class needs both media.classTeacher and media.classModel", severity: "error" });
+    return issues;
+  }
+  const pairs: [typeof teacher, string][] = [
+    [teacher, "class-teacher"],
+    [model, "class-model"],
+  ];
+  for (const [audio, name] of pairs) {
+    const match = new RegExp(`^${name}\\.(mp3|m4a|wav)$`).exec(audio.path);
+    const mime = { mp3: "audio/mpeg", m4a: "audio/mp4", wav: "audio/wav" } as const;
+    if (!match) issues.push({ path: `media.${name}`, message: `L3 ${name} path must be ${name}.mp3|m4a|wav`, severity: "error" });
+    else if (mime[match[1] as keyof typeof mime] !== audio.mimeType)
+      issues.push({ path: `media.${name}`, message: `L3 ${audio.path} does not match ${audio.mimeType}`, severity: "error" });
+  }
+  issues.push(...validateClassSemantics(lesson.class, ruleContext(lesson as unknown as DraftContent)));
+  issues.push(...validateClassTimings(lesson.class, { teacher: teacher.durationMs, model: model.durationMs }));
   return issues;
 }
 
@@ -891,7 +1078,11 @@ export function validateStoryTiming(lesson: Lesson): Issue[] {
   pages.forEach((page, pageIndex) => {
     if (typeof page === "string") {
       if (lesson.media.storyAudio) {
-        issues.push({ path: `story.pages[${pageIndex}]`, message: "a story with story audio must use line pages so every line can be timed", severity: "error" });
+        issues.push({
+          path: `story.pages[${pageIndex}]`,
+          message: "a story with story audio must use line pages so every line can be timed",
+          severity: "error",
+        });
       }
       return;
     }

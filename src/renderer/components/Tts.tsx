@@ -42,7 +42,7 @@ function useTtsStatus(): [TtsStatus | null, (status: TtsStatus) => void] {
   return [status, setStatus];
 }
 
-function voiceLabel(name: TtsVoiceName, lang: "fa" | "en"): string {
+export function voiceLabel(name: TtsVoiceName, lang: "fa" | "en"): string {
   const voice = TTS_VOICES.find((entry) => entry.name === name);
   if (!voice) return name;
   const gender = voice.gender === "man" ? (lang === "fa" ? "مرد" : "male") : lang === "fa" ? "زن" : "female";
@@ -53,11 +53,7 @@ function voiceLabel(name: TtsVoiceName, lang: "fa" | "en"): string {
 export function GeminiIcon({ size = 18 }: { size?: number }): React.ReactElement {
   return (
     <svg className="ai-sparkle" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        className="ai-sparkle-main"
-        d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10Z"
-        fill="currentColor"
-      />
+      <path className="ai-sparkle-main" d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10Z" fill="currentColor" />
     </svg>
   );
 }
@@ -97,8 +93,21 @@ function VoicePreview({ voice, disabled }: { voice: TtsVoiceName; disabled?: boo
     }
   };
   return (
-    <Button size="sm" variant="ghost" onClick={() => void play()} disabled={disabled || state === "loading"} title={t("شنیدن نمونه (بار اول یک درخواست)", "Listen to a sample (one request the first time)")}>
-      {state === "loading" ? <span className="spinner tts-spin" aria-hidden="true" /> : state === "playing" ? <Square size={12} fill="currentColor" aria-hidden="true" /> : <Play size={12} fill="currentColor" aria-hidden="true" />} {t("نمونه", "Sample")}
+    <Button
+      size="sm"
+      variant="ghost"
+      onClick={() => void play()}
+      disabled={disabled || state === "loading"}
+      title={t("شنیدن نمونه (بار اول یک درخواست)", "Listen to a sample (one request the first time)")}
+    >
+      {state === "loading" ? (
+        <span className="spinner tts-spin" aria-hidden="true" />
+      ) : state === "playing" ? (
+        <Square size={12} fill="currentColor" aria-hidden="true" />
+      ) : (
+        <Play size={12} fill="currentColor" aria-hidden="true" />
+      )}{" "}
+      {t("نمونه", "Sample")}
     </Button>
   );
 }
@@ -161,7 +170,10 @@ export function TtsSettingsSection(): React.ReactElement {
               {voicesOf(gender).map((voice) => (
                 <div key={voice} className="tts-voice-row">
                   <span>
-                    <strong dir="ltr">{voice}</strong> <span className="tiny muted">{lang === "fa" ? TTS_VOICES.find((entry) => entry.name === voice)?.fa : TTS_VOICES.find((entry) => entry.name === voice)?.en}</span>
+                    <strong dir="ltr">{voice}</strong>{" "}
+                    <span className="tiny muted">
+                      {lang === "fa" ? TTS_VOICES.find((entry) => entry.name === voice)?.fa : TTS_VOICES.find((entry) => entry.name === voice)?.en}
+                    </span>
                   </span>
                   <VoicePreview voice={voice} disabled={!status?.configured} />
                 </div>
@@ -215,7 +227,7 @@ function storedPace(): TtsPace {
   }
 }
 
-function phaseText(event: TtsProgressEvent, t: (fa: string, en: string) => string): string {
+export function phaseText(event: TtsProgressEvent, t: (fa: string, en: string) => string): string {
   switch (event.phase) {
     case "prepare":
       return t("آماده‌سازی…", "Preparing…");
@@ -339,7 +351,10 @@ export function TtsGenerateDialog({
 
   if (!open) return null;
   const estimate = plan ? estimateSeconds(plan.characters, plan.lines, pace) : 0;
-  const title = target === "dialogue" ? t("ساخت صدای مکالمه با Gemini", "Generate the dialogue audio with Gemini") : t("ساخت صدای داستان با Gemini", "Generate the story narration with Gemini");
+  const title =
+    target === "dialogue"
+      ? t("ساخت صدای مکالمه با Gemini", "Generate the dialogue audio with Gemini")
+      : t("ساخت صدای داستان با Gemini", "Generate the story narration with Gemini");
 
   return (
     <Modal
@@ -385,7 +400,12 @@ export function TtsGenerateDialog({
         {!status?.configured ? (
           <Callout tone="warn" title={t("اول کلید API را وارد کنید", "Enter your API key first")}>
             <AddKeysForm kind="tts" compact onStatus={(next) => setStatus({ ...next, model: status?.model ?? TTS_MODELS[0].id })} />
-            <p className="tiny muted">{t("کلیدهای بیشتر (هر تعداد، با جابه‌جایی خودکار) در «تنظیمات»، بخش ساخت صدا با Gemini.", "More keys (any number, with automatic switching) in Settings → Gemini voice generation.")}</p>
+            <p className="tiny muted">
+              {t(
+                "کلیدهای بیشتر (هر تعداد، با جابه‌جایی خودکار) در «تنظیمات»، بخش ساخت صدا با Gemini.",
+                "More keys (any number, with automatic switching) in Settings → Gemini voice generation.",
+              )}
+            </p>
           </Callout>
         ) : null}
 
@@ -422,22 +442,37 @@ export function TtsGenerateDialog({
                   );
                 })}
               </div>
-              {sameVoice ? <p className="tiny autosync-reason">{t("دو گوینده باید دو صدای متفاوت داشته باشند.", "The two speakers need two different voices.")}</p> : null}
+              {sameVoice ? (
+                <p className="tiny autosync-reason">{t("دو گوینده باید دو صدای متفاوت داشته باشند.", "The two speakers need two different voices.")}</p>
+              ) : null}
             </div>
 
             <div className="tts-section">
               <strong>{t("روش ساخت", "How to generate")}</strong>
               <div className="theme-cards tts-mode-cards">
-                <button type="button" disabled={running} className={`theme-card${mode === "together" ? " theme-card-active" : ""}`} onClick={() => setMode("together")}>
+                <button
+                  type="button"
+                  disabled={running}
+                  className={`theme-card${mode === "together" ? " theme-card-active" : ""}`}
+                  onClick={() => setMode("together")}
+                >
                   <strong>{t("یکجا (طبیعی‌تر)", "All at once (most natural)")}</strong>
                   <span className="tiny">
                     {target === "dialogue"
-                      ? t("کل مکالمه در یک اجرا، با لحن و ریتم واقعی گفت‌وگو. بعدش سینک خودکار Whisper.", "The whole dialogue in one take with real conversational flow. Then Whisper auto-sync.")
+                      ? t(
+                          "کل مکالمه در یک اجرا، با لحن و ریتم واقعی گفت‌وگو. بعدش سینک خودکار Whisper.",
+                          "The whole dialogue in one take with real conversational flow. Then Whisper auto-sync.",
+                        )
                       : t("کل داستان با یک صدا و ریتم یکدست. بعدش سینک خودکار Whisper.", "The whole story in one even take. Then Whisper auto-sync.")}
                   </span>
                   <Badge tone="info">{t(`${plan.requests.together} درخواست`, `${plan.requests.together} request(s)`)}</Badge>
                 </button>
-                <button type="button" disabled={running} className={`theme-card${mode === "per-line" ? " theme-card-active" : ""}`} onClick={() => setMode("per-line")}>
+                <button
+                  type="button"
+                  disabled={running}
+                  className={`theme-card${mode === "per-line" ? " theme-card-active" : ""}`}
+                  onClick={() => setMode("per-line")}
+                >
                   <strong>{t("خط به خط (زمان‌بندی دقیق)", "Line by line (exact timings)")}</strong>
                   <span className="tiny">
                     {t(
@@ -495,7 +530,11 @@ export function TtsGenerateDialog({
                 </bdi>
               </span>
             </div>
-            <Progress value={progress.phase === "encode" || progress.phase === "save" ? progress.total : progress.done} max={progress.total} tone={progress.phase === "wait" || progress.phase === "switch" ? "warn" : "info"} />
+            <Progress
+              value={progress.phase === "encode" || progress.phase === "save" ? progress.total : progress.done}
+              max={progress.total}
+              tone={progress.phase === "wait" || progress.phase === "switch" ? "warn" : "info"}
+            />
             <p className="tiny muted">
               {t(
                 "بخش‌های ساخته‌شده روی کامپیوتر ذخیره می‌شوند؛ اگر قطع شد یا سهمیه تمام شد، اجرای دوباره از همان‌جا ادامه می‌دهد و دوباره هزینه ندارد.",
@@ -505,7 +544,11 @@ export function TtsGenerateDialog({
           </div>
         ) : null}
 
-        {error ? <Callout tone="bad" title={t("ساخت صدا ناموفق بود", "Generation failed")}>{error}</Callout> : null}
+        {error ? (
+          <Callout tone="bad" title={t("ساخت صدا ناموفق بود", "Generation failed")}>
+            {error}
+          </Callout>
+        ) : null}
 
         {result ? (
           <Callout tone="ok" title={t("صدا ساخته و روی پروژه قرار گرفت", "Audio generated and added to the project")}>
@@ -525,7 +568,10 @@ export function TtsGenerateDialog({
             ) : null}
             <p className="tiny">
               {result.timed
-                ? t("زمان همهٔ سطرها دقیق ثبت شد. در تایم‌لاین فقط یک بار گوش بدهید و تأیید کنید.", "Every line is already timed exactly. Listen once on the timeline and confirm.")
+                ? t(
+                    "زمان همهٔ سطرها دقیق ثبت شد. در تایم‌لاین فقط یک بار گوش بدهید و تأیید کنید.",
+                    "Every line is already timed exactly. Listen once on the timeline and confirm.",
+                  )
                 : t("حالا با «سینک خودکار با هوش مصنوعی» زمان سطرها را بگیرید.", "Now time the lines with “Auto-sync with AI”.")}
             </p>
           </Callout>
@@ -539,7 +585,15 @@ export function TtsGenerateDialog({
 /* WAV → MP3                                                            */
 /* ------------------------------------------------------------------ */
 
-export function ConvertWavButton({ projectId, kind, onDone }: { projectId: string; kind: "audio" | "story-audio"; onDone: () => Promise<void> | void }): React.ReactElement {
+export function ConvertWavButton({
+  projectId,
+  kind,
+  onDone,
+}: {
+  projectId: string;
+  kind: "audio" | "story-audio";
+  onDone: () => Promise<void> | void;
+}): React.ReactElement {
   const { t } = useLang();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
@@ -562,7 +616,15 @@ export function ConvertWavButton({ projectId, kind, onDone }: { projectId: strin
     }
   };
   return (
-    <Button size="sm" onClick={() => void convert()} disabled={busy} title={t("فایل WAV حجیم را به MP3 با کیفیت ۱۲۸ کیلوبیت تبدیل می‌کند؛ زمان‌بندی‌ها حفظ می‌شوند.", "Re-encodes the large WAV as 128 kbps MP3; timings are kept.")}>
+    <Button
+      size="sm"
+      onClick={() => void convert()}
+      disabled={busy}
+      title={t(
+        "فایل WAV حجیم را به MP3 با کیفیت ۱۲۸ کیلوبیت تبدیل می‌کند؛ زمان‌بندی‌ها حفظ می‌شوند.",
+        "Re-encodes the large WAV as 128 kbps MP3; timings are kept.",
+      )}
+    >
       {busy ? <span className="spinner tts-spin" aria-hidden="true" /> : null} {t("تبدیل WAV به MP3", "Convert WAV to MP3")}
     </Button>
   );

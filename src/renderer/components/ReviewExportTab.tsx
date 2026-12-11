@@ -51,10 +51,7 @@ export function ReviewExportTab({
       setResult(outcome);
       await onChanged();
       toast.push(
-        t(
-          `فایل خروجی ساخته شد: ${outcome.packPath.split(/[\\/]/).pop() ?? ""}`,
-          `Export written: ${outcome.packPath.split(/[\\/]/).pop() ?? ""}`,
-        ),
+        t(`فایل خروجی ساخته شد: ${outcome.packPath.split(/[\\/]/).pop() ?? ""}`, `Export written: ${outcome.packPath.split(/[\\/]/).pop() ?? ""}`),
         "ok",
       );
     } catch (error) {
@@ -112,9 +109,7 @@ export function ReviewExportTab({
         <div className="export-hero">
           <div className="export-hero-text">
             <div className="export-checks">
-              <Badge tone={audioReady ? "ok" : "warn"}>
-                {audioReady ? t("صوت آماده", "audio ready") : t("صوت انتخاب نشده", "no audio yet")}
-              </Badge>
+              <Badge tone={audioReady ? "ok" : "warn"}>{audioReady ? t("صوت آماده", "audio ready") : t("صوت انتخاب نشده", "no audio yet")}</Badge>
               <Badge tone={timedCount === lineCount ? "ok" : "warn"}>
                 {t(`${timedCount}/${lineCount} سطر زمان‌دار`, `${timedCount}/${lineCount} lines timed`)}
               </Badge>
@@ -122,19 +117,10 @@ export function ReviewExportTab({
             </div>
             <p className="muted tiny">
               {ready
-                ? t(
-                    "همه‌چیز آماده است؛ دکمه را بزنید.",
-                    "Everything needed is in place — press the button.",
-                  )
+                ? t("همه‌چیز آماده است؛ دکمه را بزنید.", "Everything needed is in place — press the button.")
                 : audioReady
-                  ? t(
-                      "برای خروجی، همهٔ سطرها باید زمان شروع داشته باشند.",
-                      "Every lyric line needs a start time before exporting.",
-                    )
-                  : t(
-                      "اول فایل صوتی را از سیستم انتخاب کنید.",
-                      "Select the audio file from your system first.",
-                    )}
+                  ? t("برای خروجی، همهٔ سطرها باید زمان شروع داشته باشند.", "Every lyric line needs a start time before exporting.")
+                  : t("اول فایل صوتی را از سیستم انتخاب کنید.", "Select the audio file from your system first.")}
             </p>
           </div>
           <div className="export-hero-actions">
@@ -148,9 +134,7 @@ export function ReviewExportTab({
                   {t("رفتن به تایم‌لاین", "Go to the timeline")}
                 </Button>
                 <Button onClick={() => void fillTimings()} disabled={filling}>
-                  {filling
-                    ? t("در حال پرکردن…", "Filling…")
-                    : t(`پرکردن خودکار ${lineCount - timedCount} سطر`, `Auto-fill ${lineCount - timedCount} lines`)}
+                  {filling ? t("در حال پرکردن…", "Filling…") : t(`پرکردن خودکار ${lineCount - timedCount} سطر`, `Auto-fill ${lineCount - timedCount} lines`)}
                 </Button>
               </>
             ) : null}
@@ -164,9 +148,9 @@ export function ReviewExportTab({
           <div className="export-result">
             <div className="row between wrap gap">
               <h3 className="row gap-sm">
-              <CircleCheck size={18} aria-hidden="true" />
-              {t("آماده است", "Done")}
-            </h3>
+                <CircleCheck size={18} aria-hidden="true" />
+                {t("آماده است", "Done")}
+              </h3>
               <Badge tone={result.usedTestKeys ? "warn" : "ok"}>{result.usedTestKeys ? "test keys" : "studio keys"}</Badge>
             </div>
             <div className="kv">
@@ -219,6 +203,23 @@ export function ReviewExportTab({
                   <dd>{t(`بله (contentVersionCode، نسخهٔ ${result.versionCode})`, `yes (contentVersionCode, v${result.versionCode})`)}</dd>
                 </div>
               )}
+              {result.classPublished !== undefined ? (
+                <div>
+                  <dt>{t("کلاس آهنگ", "song class")}</dt>
+                  <dd>
+                    {result.classPublished ? (
+                      <Badge tone="ok">{t("داخل بسته (با دو فایل صدا)", "in the pack (with both recordings)")}</Badge>
+                    ) : (
+                      <Badge tone="muted">{t("داخل بسته نیست", "not in the pack")}</Badge>
+                    )}
+                    {result.classSkippedReason ? (
+                      <span className="tiny muted"> {result.classSkippedReason}</span>
+                    ) : !result.classPublished ? (
+                      <span className="tiny muted"> {t("انتشار کلاس در تنظیمات خاموش است.", "Class publishing is off in Settings.")}</span>
+                    ) : null}
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt>{t("مسیر", "path")}</dt>
                 <dd className="path-cell">
@@ -244,9 +245,7 @@ export function ReviewExportTab({
             <div className="row gap-sm wrap">
               <Button onClick={() => void openFolder(result.packPath)}>{t("نمایش در پوشه", "Show in folder")}</Button>
               <CopyButton value={result.packPath} label={t("کپی مسیر", "Copy path")} />
-              {result.manifestUrlHint ? (
-                <CopyButton value={result.manifestUrlHint} label={t("کپی نشانی انتشار", "Copy publish URL")} />
-              ) : null}
+              {result.manifestUrlHint ? <CopyButton value={result.manifestUrlHint} label={t("کپی نشانی انتشار", "Copy publish URL")} /> : null}
             </div>
             <div className="key-row">
               <span className="tiny muted">{t("رمز: ندارد — اندروید خودش باز می‌کند", "password: none — Android opens it itself")}</span>
@@ -276,10 +275,7 @@ export function ReviewExportTab({
         {!ready ? (
           <Callout tone="warn" title={t("هنوز آماده نیست", "Not ready yet")}>
             {audioReady
-              ? t(
-                  `${lineCount - timedCount} سطر بدون زمان شروع مانده است.`,
-                  `${lineCount - timedCount} line(s) still have no start time.`,
-                )
+              ? t(`${lineCount - timedCount} سطر بدون زمان شروع مانده است.`, `${lineCount - timedCount} line(s) still have no start time.`)
               : t("هیچ فایل صوتی برای این پروژه کپی نشده است.", "No audio has been copied for this project yet.")}
           </Callout>
         ) : null}
@@ -288,7 +284,7 @@ export function ReviewExportTab({
           <Callout tone="warn" title={t(`${importedPending} سطر با زمان وارداتیِ تأییدنشده`, `${importedPending} line(s) with an unconfirmed imported timing`)}>
             {t(
               "این زمان‌ها از جیسون سینک‌شده (lyrics[].sync) آمده‌اند و هنوز کسی آن‌ها را با فایل صوتی شما گوش نداده است. خروجی ساخته می‌شود، ولی بهتر است اول در تایم‌لاین «درست است» یا «تأیید همه» را بزنید.",
-              "These timings came from a synced JSON (lyrics[].sync) and nobody has listened to them against your audio yet. The export still works, but confirm them on the timeline first (\"OK\" or \"Confirm all\").",
+              'These timings came from a synced JSON (lyrics[].sync) and nobody has listened to them against your audio yet. The export still works, but confirm them on the timeline first ("OK" or "Confirm all").',
             )}
           </Callout>
         ) : null}
@@ -330,9 +326,7 @@ export function ReviewExportTab({
                       <Mono>{shortHash(item.packSha256, 14)}</Mono>
                     </td>
                     <td>
-                      <Badge tone={item.publication ? "ok" : "muted"}>
-                        {item.publication ? t("منتشرشده", "published") : t("فقط ساخته‌شده", "built")}
-                      </Badge>
+                      <Badge tone={item.publication ? "ok" : "muted"}>{item.publication ? t("منتشرشده", "published") : t("فقط ساخته‌شده", "built")}</Badge>
                     </td>
                     <td>
                       <Button size="sm" variant="ghost" onClick={() => void openFolder(item.packPath)}>
@@ -456,7 +450,11 @@ function HostFileNameSection({
                   ? t(`نسخهٔ ${copy.versionCode} · ${shortHash(copy.sha256, 12)}`, `v${copy.versionCode} · ${shortHash(copy.sha256, 12)}`)
                   : t("فایل پیدا نشد؛ دوباره ذخیره کنید یا خروجی بگیرید", "file not found; save again or export")}
               </span>
-              {copy.present ? <Button size="sm" variant="ghost" onClick={() => void onOpenFolder(copy.path)}>{t("نمایش در پوشه", "Show in folder")}</Button> : null}
+              {copy.present ? (
+                <Button size="sm" variant="ghost" onClick={() => void onOpenFolder(copy.path)}>
+                  {t("نمایش در پوشه", "Show in folder")}
+                </Button>
+              ) : null}
               <CopyButton value={copy.sha256} label={t("کپی sha256", "copy sha256")} />
             </dd>
           </div>

@@ -41,14 +41,7 @@ export interface AutoSyncInputLine {
   text: string;
 }
 
-export type AutoSyncReason =
-  | "unmatched"
-  | "low-match"
-  | "edge-guessed"
-  | "no-pause"
-  | "odd-duration"
-  | "off-voice"
-  | "low-probability";
+export type AutoSyncReason = "unmatched" | "low-match" | "edge-guessed" | "no-pause" | "odd-duration" | "off-voice" | "low-probability";
 
 export interface AutoSyncLine {
   lineId: string;
@@ -217,8 +210,13 @@ export function normalizeWord(text: string, language: string): string {
   let value = text.normalize("NFKC");
   value = lowerFor(value, language);
   value = value.replace(/ß/g, "ss").replace(/ё/g, "е");
+  // Persian (class teacher track, 1.0.46): Arabic yeh/kaf and heh variants are the same letter.
+  value = value.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ه").replace(/[أإآ]/g, "ا");
   if (!alignsByCharacter(language)) {
-    value = value.normalize("NFD").replace(/\p{M}+/gu, "").normalize("NFC");
+    value = value
+      .normalize("NFD")
+      .replace(/\p{M}+/gu, "")
+      .normalize("NFC");
   }
   return value.replace(/[^\p{L}\p{N}]+/gu, "");
 }
@@ -519,7 +517,17 @@ export function lineEstimates(lineCount: number, ref: readonly RefToken[], match
       lastTimed = position;
     });
     if (firstTimed < 0) {
-      estimates.push({ startMs: null, endMs: null, coverage: 0, firstMatched: false, lastMatched: false, meanP: 0, chars, firstWordEndMs: null, lastWordStartMs: null });
+      estimates.push({
+        startMs: null,
+        endMs: null,
+        coverage: 0,
+        firstMatched: false,
+        lastMatched: false,
+        meanP: 0,
+        chars,
+        firstWordEndMs: null,
+        lastWordStartMs: null,
+      });
       continue;
     }
     const leadChars = indices.slice(0, firstTimed).reduce((sum, index) => sum + Array.from(ref[index].norm).length, 0);
@@ -635,15 +643,7 @@ function onsetIn(envelope: Float32Array, threshold: number, fromMs: number, toMs
  * well before whisper's guess and followed by silence again (a breath, a lip
  * smack, a page noise) is skipped in favour of the next onset.
  */
-function speechOnset(
-  envelope: Float32Array,
-  threshold: number,
-  speech: number,
-  fromMs: number,
-  toMs: number,
-  guessMs: number,
-  hopMs: number,
-): number | null {
+function speechOnset(envelope: Float32Array, threshold: number, speech: number, fromMs: number, toMs: number, guessMs: number, hopMs: number): number | null {
   let searchFrom = fromMs;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const onset = onsetIn(envelope, threshold, searchFrom, toMs, hopMs, speech);
@@ -902,9 +902,10 @@ export function proposeTimings(input: ProposeTimingsInput): AutoSyncProposal {
   const matchedTokens = matches.filter((match) => match && match.kind !== "weak").length;
   const estimates = lineEstimates(lines.length, ref, matches);
   const filled = fillUnresolved(estimates, durationMs);
-  const refined = input.envelope && input.envelope.length
-    ? refineWithEnvelope(filled, input.envelope, durationMs, input.hopMs ?? ENVELOPE_HOP_MS, holdGapFor(mode))
-    : filled.map((value) => ({ startMs: value.startMs, endMs: value.endMs, pauseFound: false }));
+  const refined =
+    input.envelope && input.envelope.length
+      ? refineWithEnvelope(filled, input.envelope, durationMs, input.hopMs ?? ENVELOPE_HOP_MS, holdGapFor(mode))
+      : filled.map((value) => ({ startMs: value.startMs, endMs: value.endMs, pauseFound: false }));
   const ordered = enforceOrder(refined, durationMs);
   const hasEnvelope = !!(input.envelope && input.envelope.length);
 

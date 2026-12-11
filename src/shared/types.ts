@@ -8,6 +8,8 @@
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
 import type { SeparatorQuality } from "./vocalSeparator";
 import type { ReelAssetKind, ReelsDoc } from "./reels";
+import type { ClassTrack, SongClass } from "./songClass";
+import type { ClassState, ClassTimingSource } from "./classStore";
 import type { LyricSyncPlan, LyricSyncSkipReason } from "./lyricsync";
 import type { CoverCandidate, CoverPlan, CoverSceneResult, ImageModelId, ImageProgressEvent, ImageSize, ImageStatus } from "./image";
 import type {
@@ -15,6 +17,10 @@ import type {
   KeyAddResult,
   KeyListStatus,
   KeyTestResult,
+  ClassTtsInput,
+  ClassTtsPlan,
+  ClassTtsResult,
+  ClassVoiceSlot,
   Mp3ConvertResult,
   TtsGenerateInput,
   TtsGenerateResult,
@@ -404,6 +410,8 @@ export interface DraftContent {
   questions: Question[];
   idAliases?: IdAlias[];
   highlights?: LessonHighlights;
+  /** Song class (1.0.46, docs/interop/SONG_CLASS_FA.md): text only, no timings. */
+  class?: SongClass;
 }
 
 /* ------------------------------------------------------------------ */
@@ -644,7 +652,7 @@ export interface Lesson {
   disclaimerFa?: string;
   disclaimerEn?: string;
   credits: LessonCredits;
-  media: { audio: LessonAudio; cover?: LessonCover; storyAudio?: LessonAudio };
+  media: { audio: LessonAudio; cover?: LessonCover; storyAudio?: LessonAudio; classTeacher?: LessonClassAudio; classModel?: LessonClassAudio };
   lyrics: (Omit<LyricLine, never> & { startMs: number; endMs?: number })[];
   story?: LessonStory;
   vocabulary: Word[];
@@ -657,6 +665,15 @@ export interface Lesson {
   highlights?: LessonHighlights;
   /** Pack version inside the pack (1.0.28, contracts/lesson-release.fragment.json). */
   release?: LessonRelease;
+  /** Song class with per-segment timings (1.0.46, contracts/lesson-class.fragment.json). */
+  class?: SongClass;
+}
+
+export interface LessonClassAudio {
+  path: "class-teacher.mp3" | "class-teacher.m4a" | "class-teacher.wav" | "class-model.mp3" | "class-model.m4a" | "class-model.wav";
+  mimeType: "audio/mpeg" | "audio/mp4" | "audio/wav";
+  durationMs: number;
+  sha256: string;
 }
 
 export interface LessonRelease {
@@ -800,12 +817,7 @@ export interface Issue {
   severity: "error" | "warning";
 }
 
-export type ProjectState =
-  | "raw-imported"
-  | "audio-selected"
-  | "sync-incomplete"
-  | "review-ready"
-  | "approved";
+export type ProjectState = "raw-imported" | "audio-selected" | "sync-incomplete" | "review-ready" | "approved";
 
 export interface ExportSummary {
   exportId: string;
@@ -964,6 +976,8 @@ export interface ReplaceDraftOutcome {
   warnings: number;
   /** Present when the new draft carried timings on its lines (`lyrics[].sync`). */
   lyricSync?: LyricSyncReport;
+  /** Song class (1.0.46): segment timings follow their text (track, speaker, slow, text). */
+  classSync?: { segments: number; kept: number; needTiming: number };
 }
 
 /** One media file of a project, by content (undo / redo of media, 1.0.39). */
@@ -1022,6 +1036,10 @@ export interface ExportOutcome {
   hostCopyError?: string;
   /** Song packs: whether lesson.json carries `release` (Settings). */
   releaseEmbedded?: boolean;
+  /** Song class (1.0.46): set when the draft has a class. */
+  classPublished?: boolean;
+  /** Why the class stayed out of this pack (switch on but incomplete). */
+  classSkippedReason?: string;
   usedTestKeys: boolean;
   verification: {
     packLength: number;
@@ -1114,6 +1132,11 @@ export interface Settings {
   theme: ThemeMode;
   reducedMotion: boolean;
   allowTestKeys: boolean;
+  /**
+   * «انتشار کلاس در بسته» (1.0.46): a complete song class goes into the pack.
+   * Off until most users run the Android build that reads `class`.
+   */
+  publishClass: boolean;
   lastProjectId?: string;
   defaultManifestBaseUrl: string;
   complianceAckAt?: string;
@@ -1181,7 +1204,7 @@ export interface AutoSyncRunInput {
    * Song projects: what to sync. `story` (default) = the story narration,
    * `lyrics` = the sung lyric lines on the song audio (1.0.36). Ignored for ReeTalk.
    */
-  target?: "story" | "lyrics";
+  target?: "story" | "lyrics" | "class-teacher" | "class-model";
   /** The PCM is the isolated vocal of the song (kept apart in the recognition cache). */
   vocals?: boolean;
   /**
@@ -1229,11 +1252,7 @@ export interface StudioApi {
     rescan(): Promise<RescanReport>;
     openExternal(url: string): Promise<void>;
     showItemInFolder(target: string): Promise<void>;
-    saveTextFile(options: {
-      defaultName: string;
-      contents: string;
-      filters?: { name: string; extensions: string[] }[];
-    }): Promise<string | null>;
+    saveTextFile(options: { defaultName: string; contents: string; filters?: { name: string; extensions: string[] }[] }): Promise<string | null>;
     onLibraryChanged(cb: () => void): () => void;
     onCommand(cb: (command: "import-draft" | "new-project" | "open-settings" | "open-stats") => void): () => void;
   };
@@ -1248,14 +1267,7 @@ export interface StudioApi {
   projects: {
     /** Open dialog, or import `file` when a draft was dropped onto the window. */
     importDraft(file?: File): Promise<ImportOutcome | null>;
-    createEmpty(input: {
-      songId: string;
-      title: string;
-      artist: string;
-      targetLanguage: TargetLanguage;
-      locale: string;
-      level: Level;
-    }): Promise<ImportOutcome>;
+    createEmpty(input: { songId: string; title: string; artist: string; targetLanguage: TargetLanguage; locale: string; level: Level }): Promise<ImportOutcome>;
     get(projectId: string): Promise<ProjectDetail>;
     saveContent(projectId: string, content: ProjectContent): Promise<ProjectDetail>;
     /** Pick a new draft file for this project (same id + profile); null when cancelled. */
@@ -1401,6 +1413,34 @@ export interface StudioApi {
     /** Save dialog for a rendered video / frame; returns the path or null. */
     saveOutput(input: { bytes: ArrayBuffer; defaultName: string; kind: "mp4" | "png" }): Promise<string | null>;
   };
+  /** Song class (1.0.46): recordings, segment timings and voices (the class text lives in the content). */
+  songClass: {
+    state(projectId: string): Promise<ClassState>;
+    /** Open dialog (or the dropped file); null when cancelled. */
+    importAudio(projectId: string, track: ClassTrack, file?: File): Promise<ClassState | null>;
+    removeAudio(projectId: string, track: ClassTrack): Promise<ClassState>;
+    /** Manual / Whisper timings; confirmed and manual ones are only replaced with `overwrite`. */
+    saveTimings(
+      projectId: string,
+      track: ClassTrack,
+      entries: ClassTimingInput[],
+      overwrite?: boolean,
+    ): Promise<{ applied: number; kept: number; state: ClassState }>;
+    clearTimings(projectId: string, track: ClassTrack, segmentIds: string[] | null): Promise<ClassState>;
+    setVoices(projectId: string, voices: Partial<Record<ClassVoiceSlot, TtsVoiceName>>): Promise<ClassState>;
+    ttsPlan(projectId: string, track: ClassTrack): Promise<ClassTtsPlan>;
+    /** Progress arrives on `tts.onProgress`; `tts.cancel` stops it. */
+    ttsGenerate(projectId: string, input: ClassTtsInput): Promise<ClassTtsResult>;
+  };
+}
+
+export interface ClassTimingInput {
+  segmentId: string;
+  startMs: number;
+  endMs: number;
+  source: ClassTimingSource;
+  confidence?: number;
+  confirmed?: boolean;
 }
 
 /** A video or image in the reels store (`url` loads it in the renderer). */

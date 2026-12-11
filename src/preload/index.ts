@@ -158,6 +158,16 @@ const api: StudioApi = {
     describe: (assets) => ipcRenderer.invoke(CH.reelsDescribe, assets),
     saveOutput: (input) => ipcRenderer.invoke(CH.reelsSaveOutput, input),
   },
+  songClass: {
+    state: (projectId) => ipcRenderer.invoke(CH.classState, projectId),
+    importAudio: (projectId, track, file) => ipcRenderer.invoke(CH.classImportAudio, projectId, track, file ? droppedPath(file) : undefined),
+    removeAudio: (projectId, track) => ipcRenderer.invoke(CH.classRemoveAudio, projectId, track),
+    saveTimings: (projectId, track, entries, overwrite) => ipcRenderer.invoke(CH.classSaveTimings, projectId, track, entries, overwrite === true),
+    clearTimings: (projectId, track, segmentIds) => ipcRenderer.invoke(CH.classClearTimings, projectId, track, segmentIds),
+    setVoices: (projectId, voices) => ipcRenderer.invoke(CH.classSetVoices, projectId, voices),
+    ttsPlan: (projectId, track) => ipcRenderer.invoke(CH.classTtsPlan, projectId, track),
+    ttsGenerate: (projectId, input) => ipcRenderer.invoke(CH.classTtsGenerate, projectId, input),
+  },
 };
 
 contextBridge.exposeInMainWorld("reedance", api);

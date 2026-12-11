@@ -25,7 +25,9 @@ import {
   formatIssues,
   parseStrictJson,
   validateContentSemantics,
+  validateClassStructure,
   validateDraftStructure,
+  validateDraftStructureWithoutClass,
 } from "./validation";
 
 const DRAFT_MAX_BYTES = 4 * 1024 * 1024;
@@ -98,6 +100,14 @@ export function parseDraftFile(filePath: string): ParsedDraft {
 
   const structural = validateDraftStructure(parsed);
   if (structural.length) {
+    // Song class (1.0.46): name the class problem readably instead of the oneOf noise.
+    const hasClass = !!parsed && typeof parsed === "object" && "class" in (parsed as object);
+    if (hasClass && validateDraftStructureWithoutClass(parsed as DraftContent).length === 0) {
+      const classIssues = validateClassStructure((parsed as DraftContent).class, false);
+      throw new Error(
+        `the class in this draft failed schema validation / ساختار کلاس این پیش‌نویس درست نیست: ${formatIssues((classIssues.length ? classIssues : structural).slice(0, 6))}`,
+      );
+    }
     throw new Error(`draft failed schema validation: ${formatIssues(structural.slice(0, 6))}`);
   }
   // The timings leave the content here: a project never stores lyrics[].sync.

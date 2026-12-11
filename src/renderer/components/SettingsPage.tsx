@@ -4,7 +4,7 @@ import { Heart, Monitor, Moon, Sun } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatDate } from "../format";
-import { Button, Callout, Field, KeyValue, Mono, Section, TextInput, useToast } from "./ui";
+import { Button, Callout, Field, KeyValue, Mono, Section, TextInput, Toggle, useToast } from "./ui";
 import { TtsSettingsSection } from "./Tts";
 import { ImageSettingsSection } from "./CoverImage";
 
@@ -136,6 +136,34 @@ export function SettingsPage({
             "Song packs always carry: highlights (and bold key words in the lyrics), the version inside lesson.json (release) and the song words in the story (lexemeId, bold). The Android build that installs the pack must know this contract.",
           )}
         </p>
+        <div className="settings-class-publish">
+          <Toggle
+            checked={!!settings?.publishClass}
+            disabled={!settings}
+            onChange={(value) =>
+              void api.settings
+                .set({ publishClass: value })
+                .then((next) => {
+                  onSettings(next);
+                  toast.push(
+                    value
+                      ? t(
+                          "انتشار کلاس روشن شد: کلاس‌های کامل در خروجی بعدی داخل بسته می‌روند.",
+                          "Class publishing is on: complete classes go into the next export.",
+                        )
+                      : t("انتشار کلاس خاموش شد: بسته‌ها بدون کلاس ساخته می‌شوند.", "Class publishing is off: packs are built without the class."),
+                    "ok",
+                  );
+                })
+                .catch((error: unknown) => toast.push(error instanceof Error ? error.message : String(error), "bad"))
+            }
+            label={t("انتشار کلاس در بسته", "Publish the class in the pack")}
+            hint={t(
+              "روشن: اگر کلاس آهنگ کامل باشد (بدون خطا، با دو فایل صدا و زمان همهٔ تکه‌ها)، کلاس و دو صدایش داخل بسته می‌روند. کلاس ناقص هیچ‌وقت جلوی خروجی را نمی‌گیرد. فقط وقتی روشن کنید که نسخهٔ اندرویدِ پشتیبان کلاس منتشر شده باشد؛ نسخه‌های قدیمی بستهٔ دارای کلاس را نصب نمی‌کنند.",
+              "On: when a song's class is complete (no errors, both recordings, every segment timed) the class and its two recordings go into the pack. An incomplete class never blocks the export. Turn this on only once the Android build that supports classes is released; older builds refuse packs with a class.",
+            )}
+          />
+        </div>
         <div className="row gap-sm">
           <Button variant="primary" onClick={() => void save()} disabled={busy}>
             {t("ذخیره", "Save")}

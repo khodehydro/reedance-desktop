@@ -3,17 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from "electron";
 import { searchLrclib } from "./lrclib";
-import type {
-  AppInfo,
-  DraftContent,
-  MarkPatch,
-  MediaFileRef,
-  ProjectContent,
-  RightsChecklist,
-  Settings,
-  StatsScope,
-  TargetLanguage,
-} from "../shared/types";
+import type { AppInfo, DraftContent, MarkPatch, MediaFileRef, ProjectContent, RightsChecklist, Settings, StatsScope, TargetLanguage } from "../shared/types";
 import { SUPPORTED_LANGUAGES, isReeTalkContent, isTargetLanguage } from "../shared/types";
 import { CH } from "../shared/ipc";
 import { all, audit, flushNow, getSetting, setSetting } from "./db";
@@ -70,7 +60,9 @@ import { autoSyncModel, type AutoSyncModelId } from "../shared/autoSync";
 import { computeStats, statsJson, statsToCsv } from "./stats";
 import {
   KeyRing,
+  classPlanForProject,
   convertProjectWavToMp3,
+  generateClassForProject,
   dbKeyStateStore,
   dbKeyStateStoreFor,
   generateForProject,
@@ -95,11 +87,22 @@ import {
   type TtsStatus,
   type TtsTestResult,
   type TtsVoiceName,
+  type ClassVoiceSlot,
 } from "../shared/tts";
 import { SCENE_MAX_CHARS, isImageModel, isImageSize, type ImageStatus } from "../shared/image";
 import { applyCover, generateCover, imageModel, imageSize, planCover, saveScene, setImageOptions, writeScene } from "./image";
 import { ensureDirs } from "./paths";
 import { setHostFileName } from "./hostCopy";
+import {
+  classState,
+  clearClassTimings,
+  importClassAudio,
+  readClassStore,
+  removeClassStore,
+  removeClassTrack,
+  saveClassTimings,
+  setClassVoices,
+} from "./classStore";
 import { describeReelAsset, importReelAsset, readReelsDoc, REEL_OUTPUT_MAX_BYTES, removeReelsDoc, writeReelsDoc } from "./reels";
 import { REEL_IMAGE_EXTENSIONS, REEL_VIDEO_EXTENSIONS } from "../shared/reels";
 
@@ -156,9 +159,7 @@ function speak(text: string, lang: string): boolean {
     const wanted = lang.toLowerCase();
     const voices = speechSynthesis.getVoices();
     const match =
-      voices.find((voice) => voice.lang.toLowerCase().startsWith(wanted)) ??
-      voices.find((voice) => wanted.startsWith(voice.lang.toLowerCase())) ??
-      null;
+      voices.find((voice) => voice.lang.toLowerCase().startsWith(wanted)) ?? voices.find((voice) => wanted.startsWith(voice.lang.toLowerCase())) ?? null;
     const utterance = new SpeechSynthesisUtterance(text);
     if (match) utterance.voice = match;
     utterance.lang = lang;
@@ -375,6 +376,11 @@ export function registerIpc(): void {
     } catch {
       /* reels specs are promotion extras; a leftover file is harmless */
     }
+    try {
+      removeClassStore(project);
+    } catch {
+      /* class timings are rebuilt from the audio; a leftover file is harmless */
+    }
     notifyChanged();
   });
 
@@ -532,7 +538,8 @@ export function registerIpc(): void {
       const endMs = value.endMs === null || value.endMs === undefined ? null : num(value.endMs, "endMs", 0);
       // 1.0.40: where the timing came from (absent = the operator's own).
       const source = value.source === undefined || value.source === null ? undefined : str(value.source, "source", 16);
-      if (source !== undefined && source !== "manual" && source !== "imported" && source !== "whisper") throw new Error("source must be manual, imported or whisper");
+      if (source !== undefined && source !== "manual" && source !== "imported" && source !== "whisper")
+        throw new Error("source must be manual, imported or whisper");
       const confidence = value.confidence === undefined || value.confidence === null ? null : num(value.confidence, "confidence", 0);
       if (confidence !== null && confidence > 1) throw new Error("confidence must be between 0 and 1");
       return { lineId: id(value.lineId, "lineId"), startMs, endMs, source, confidence } as MarkPatch;
@@ -545,7 +552,11 @@ export function registerIpc(): void {
 
   ipcMain.handle(CH.marksLoadLyricSync, async (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
-    const file = await pickFile([{ name: "Synced Reedance draft (*.rddraft.json)", extensions: ["json"] }], "Take the timings from a synced draft (lyrics[].sync)", "draft");
+    const file = await pickFile(
+      [{ name: "Synced Reedance draft (*.rddraft.json)", extensions: ["json"] }],
+      "Take the timings from a synced draft (lyrics[].sync)",
+      "draft",
+    );
     if (!file) return null;
     return loadLyricSyncFor(project, file);
   });
@@ -619,8 +630,10 @@ export function registerIpc(): void {
     if (raw.byteLength > sampleRate * 2 * 60 * 30) throw new Error("the recording is longer than 30 minutes");
     const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
     const fresh = value.fresh === undefined ? false : bool(value.fresh, "fresh");
-    if (value.target !== undefined && value.target !== "story" && value.target !== "lyrics") throw new Error("target must be story or lyrics");
-    const target = value.target as "story" | "lyrics" | undefined;
+    if (value.target !== undefined && !["story", "lyrics", "class-teacher", "class-model"].includes(value.target as string)) {
+      throw new Error("target must be story, lyrics, class-teacher or class-model");
+    }
+    const target = value.target as "story" | "lyrics" | "class-teacher" | "class-model" | undefined;
     const vocals = value.vocals === undefined ? false : bool(value.vocals, "vocals");
     let vocalSource: string | undefined;
     if (value.vocalSource !== undefined) {
@@ -677,7 +690,8 @@ export function registerIpc(): void {
     const result = { ...(await testConnection(nodeTransport, key.key, model, family)), slot: index };
     if (result.ok) KeyRing.clearInvalid(dbKeyStateStoreFor(kind), key.fp);
     if (result.ok && kind === "image") {
-      result.message += " — listing the model does not prove billing is on; image models have no free tier / فهرست شدن مدل یعنی دسترسی، نه لزوماً فعال بودن پرداخت؛ مدل‌های تصویر سطح رایگان ندارند.";
+      result.message +=
+        " — listing the model does not prove billing is on; image models have no free tier / فهرست شدن مدل یعنی دسترسی، نه لزوماً فعال بودن پرداخت؛ مدل‌های تصویر سطح رایگان ندارند.";
     }
     return result;
   };
@@ -707,7 +721,16 @@ export function registerIpc(): void {
       try {
         results.push(await testKey(which, entry.slot));
       } catch (error) {
-        results.push({ slot: entry.slot, ok: false, status: 0, model: testedModel(which).model, modelAvailable: false, models: [], latencyMs: 0, message: (error as Error).message });
+        results.push({
+          slot: entry.slot,
+          ok: false,
+          status: 0,
+          model: testedModel(which).model,
+          modelAvailable: false,
+          models: [],
+          latencyMs: 0,
+          message: (error as Error).message,
+        });
       }
     }
     return results;
@@ -864,7 +887,11 @@ export function registerIpc(): void {
   ipcMain.handle(CH.marksSetReviewed, (_event, projectId: unknown, lineIds: unknown, reviewed: unknown) => {
     const project = id(projectId, "projectId");
     if (!Array.isArray(lineIds) || lineIds.length > 500) throw new Error("lineIds must be an array");
-    const detail = setReviewed(project, lineIds.map((value) => id(value, "lineId")), bool(reviewed, "reviewed"));
+    const detail = setReviewed(
+      project,
+      lineIds.map((value) => id(value, "lineId")),
+      bool(reviewed, "reviewed"),
+    );
     notifyChanged();
     return detail;
   });
@@ -936,15 +963,12 @@ export function registerIpc(): void {
   });
 
   ipcMain.handle(CH.exportOpenFolder, (_event, exportId: unknown) => {
-    const rows = all<{ pack_path: string }>("SELECT pack_path FROM exports WHERE export_id = ?", [
-      id(exportId, "exportId"),
-    ]);
+    const rows = all<{ pack_path: string }>("SELECT pack_path FROM exports WHERE export_id = ?", [id(exportId, "exportId")]);
     const packPath = rows[0]?.pack_path;
     if (!packPath) throw new Error("export not found");
     if (fs.existsSync(packPath)) shell.showItemInFolder(packPath);
     else shell.openPath(path.dirname(packPath));
   });
-
 
   ipcMain.handle(CH.statsGet, (_event, scope: unknown) => {
     const value = obj(scope, "scope");
@@ -974,6 +998,124 @@ export function registerIpc(): void {
       contents: kind === "csv" ? statsToCsv(report) : statsJson(report),
       filters: [{ name: kind.toUpperCase(), extensions: [kind] }],
     });
+  });
+
+  /* Song class (1.0.46): recordings, segment timings and voices live in the class store. */
+  const songContent = (project: string): DraftContent => {
+    const content = readProjectContent(loadProject(project));
+    if (isReeTalkContent(content)) throw new Error("a ReeTalk dialogue has no class");
+    return content;
+  };
+  const classTrack = (value: unknown): "teacher" | "model" => {
+    if (value !== "teacher" && value !== "model") throw new Error("track must be teacher or model");
+    return value;
+  };
+  const classVoicePatch = (value: unknown): Partial<Record<ClassVoiceSlot, TtsVoiceName>> => {
+    const raw = obj(value ?? {}, "voices");
+    const out: Partial<Record<ClassVoiceSlot, TtsVoiceName>> = {};
+    for (const slot of ["teacher", "modelA", "modelB"] as const) {
+      if (raw[slot] === undefined || raw[slot] === null) continue;
+      if (!isTtsVoice(raw[slot])) throw new Error(`unknown voice ${String(raw[slot])}`);
+      out[slot] = raw[slot] as TtsVoiceName;
+    }
+    return out;
+  };
+  ipcMain.handle(CH.classState, (_event, projectId: unknown) => {
+    const project = id(projectId, "projectId");
+    return classState(project, songContent(project), getSettings().publishClass);
+  });
+  ipcMain.handle(CH.classImportAudio, async (_event, projectId: unknown, track: unknown, dropped: unknown) => {
+    const project = id(projectId, "projectId");
+    const which = classTrack(track);
+    const content = songContent(project);
+    const file = await fileFromDropOrDialog(
+      dropped,
+      AUDIO_EXTENSIONS,
+      "media",
+      [{ name: "Class audio", extensions: [...AUDIO_EXTENSIONS] }],
+      which === "teacher" ? "Select the class teacher recording" : "Select the class model-voice recording",
+    );
+    if (!file) return null;
+    importClassAudio(project, which, file);
+    audit(project, `class-audio-import-${which}`, "operator", { file: path.basename(file) });
+    flushNow();
+    notifyChanged();
+    return classState(project, content, getSettings().publishClass);
+  });
+  ipcMain.handle(CH.classRemoveAudio, (_event, projectId: unknown, track: unknown) => {
+    const project = id(projectId, "projectId");
+    const which = classTrack(track);
+    removeClassTrack(project, which);
+    audit(project, `class-audio-remove-${which}`, "operator", {});
+    notifyChanged();
+    return classState(project, songContent(project), getSettings().publishClass);
+  });
+  ipcMain.handle(CH.classSaveTimings, (_event, projectId: unknown, track: unknown, entries: unknown, overwrite: unknown) => {
+    const project = id(projectId, "projectId");
+    const which = classTrack(track);
+    if (!Array.isArray(entries) || entries.length > 2000) throw new Error("entries must be a list of at most 2000 timings");
+    const list = entries.map((raw) => {
+      const value = obj(raw, "timing");
+      const source = value.source;
+      if (source !== "whisper" && source !== "manual" && source !== "tts") throw new Error("source must be whisper, manual or tts");
+      return {
+        segmentId: str(value.segmentId, "segmentId", 16),
+        startMs: num(value.startMs, "startMs", 0, 86_400_000),
+        endMs: num(value.endMs, "endMs", 1, 86_400_000),
+        source: source as "whisper" | "manual" | "tts",
+        ...(value.confidence !== undefined ? { confidence: num(value.confidence, "confidence", 0, 1) } : {}),
+        ...(value.confirmed !== undefined ? { confirmed: bool(value.confirmed, "confirmed") } : {}),
+      };
+    });
+    const content = songContent(project);
+    const result = saveClassTimings(project, content, which, list, overwrite === true);
+    return { ...result, state: classState(project, content, getSettings().publishClass) };
+  });
+  ipcMain.handle(CH.classClearTimings, (_event, projectId: unknown, track: unknown, segmentIds: unknown) => {
+    const project = id(projectId, "projectId");
+    const which = classTrack(track);
+    const ids =
+      segmentIds === null || segmentIds === undefined ? null : Array.isArray(segmentIds) ? segmentIds.map((value) => str(value, "segmentId", 16)) : null;
+    const content = songContent(project);
+    clearClassTimings(project, content, which, ids);
+    return classState(project, content, getSettings().publishClass);
+  });
+  ipcMain.handle(CH.classSetVoices, (_event, projectId: unknown, voices: unknown) => {
+    const project = id(projectId, "projectId");
+    setClassVoices(project, classVoicePatch(voices));
+    return classState(project, songContent(project), getSettings().publishClass);
+  });
+  ipcMain.handle(CH.classTtsPlan, (_event, projectId: unknown, track: unknown) => {
+    const project = id(projectId, "projectId");
+    const which = classTrack(track);
+    const doc = readClassStore(project);
+    const plan = classPlanForProject(project, which, doc.voices);
+    return { ...plan, replaces: !!doc.tracks[which] };
+  });
+  ipcMain.handle(CH.classTtsGenerate, async (event, projectId: unknown, input: unknown) => {
+    const project = id(projectId, "projectId");
+    const value = obj(input, "input");
+    const track = classTrack(value.track);
+    const voices = classVoicePatch(value.voices);
+    if (ttsAbort) throw new Error("a speech generation is already running / یک ساخت صدا در حال اجراست");
+    const ring = new KeyRing(loadApiKeys("tts"), dbKeyStateStore);
+    ttsAbort = new AbortController();
+    try {
+      const result = await generateClassForProject(
+        project,
+        { track, voices },
+        ring,
+        nodeTransport,
+        (payload) => {
+          if (!event.sender.isDestroyed()) event.sender.send(CH.ttsProgress, payload);
+        },
+        ttsAbort.signal,
+      );
+      notifyChanged();
+      return result;
+    } finally {
+      ttsAbort = null;
+    }
   });
 
   /* Reels / social content (1.0.45): specs and copied media live outside the project content. */

@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS: Settings = {
   theme: "dark",
   reducedMotion: false,
   allowTestKeys: false,
+  publishClass: false,
   defaultManifestBaseUrl: "",
   complianceAckAt: undefined,
   lastProjectId: undefined,
@@ -41,6 +42,7 @@ export function updateSettings(patch: Partial<Settings>): Settings {
   }
   if (next.lang !== "fa" && next.lang !== "en") next.lang = "fa";
   stripRetired(next);
+  next.publishClass = next.publishClass === true;
   if (next.theme !== "dark" && next.theme !== "light" && next.theme !== "system") next.theme = "dark";
   setSetting("studio.settings", JSON.stringify(next));
   return next;

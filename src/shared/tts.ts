@@ -371,3 +371,49 @@ export interface Mp3ConvertResult {
   /** Timings kept (shifted by the encoder delay). */
   keptMarks: number;
 }
+
+/* ------------------------------------------------------------------ */
+/* Song class (1.0.46): one recording per track                         */
+/* ------------------------------------------------------------------ */
+
+/** Class recordings: mono 24 kHz, 64 kbps (speech only, half the size of the dialogue audio). */
+export const CLASS_MP3_KBPS = 64;
+/** Pause between two class chunks inside one recording. */
+export const CLASS_CHUNK_GAP_MS = 700;
+
+export type ClassVoiceSlot = "teacher" | "modelA" | "modelB";
+
+export interface ClassTtsPlan {
+  track: "teacher" | "model";
+  segments: number;
+  characters: number;
+  requests: number;
+  /** Requests already in the local cache (no quota). */
+  cachedRequests: number;
+  estimatedSeconds: number;
+  /** Automatic voices (stable per song) and the stored choice. */
+  voices: Partial<Record<ClassVoiceSlot, TtsVoiceName>>;
+  genders: Partial<Record<ClassVoiceSlot, TtsGender>>;
+  twoSpeakers: boolean;
+  replaces: boolean;
+}
+
+export interface ClassTtsInput {
+  track: "teacher" | "model";
+  voices: Partial<Record<ClassVoiceSlot, TtsVoiceName>>;
+}
+
+export interface ClassTtsResult {
+  track: "teacher" | "model";
+  model: TtsModelId;
+  requests: number;
+  cached: number;
+  durationMs: number;
+  bytes: number;
+  /** Segments that got a first timing from the pauses (Whisper refines them). */
+  timed: number;
+  lowConfidence: number;
+  voices: Partial<Record<ClassVoiceSlot, TtsVoiceName>>;
+  keySlots: number[];
+  keySwitches: number;
+}

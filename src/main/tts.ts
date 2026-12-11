@@ -30,6 +30,14 @@ import {
   narratorVoice,
   paceStyle,
   ttsText,
+  CLASS_CHUNK_GAP_MS,
+  CLASS_MP3_KBPS,
+  TTS_GAPS,
+  type ClassTtsInput,
+  type ClassTtsPlan,
+  type ClassTtsResult,
+  type ClassVoiceSlot,
+  type TtsGender,
   type Mp3ConvertResult,
   type TtsGenerateInput,
   type TtsGenerateResult,
@@ -45,13 +53,18 @@ import {
   type TtsVoiceName,
 } from "../shared/tts";
 import { storyTimingLines } from "../shared/storyTiming";
-import { isReeTalkContent, type MediaInfo, type ProjectContent, type ReetalkDraft } from "../shared/types";
+import { isReeTalkContent, type DraftContent, type MediaInfo, type ProjectContent, type ReetalkDraft } from "../shared/types";
 import { audit, flushNow, getSetting, setSetting } from "./db";
 import { importAudio, importStoryAudio } from "./media";
 import { studioRoot, writeFileAtomic } from "./paths";
 import { loadProject, readMarks, readMedia, readProjectContent, readStoryMarks, saveMarks, saveMedia, saveStoryMarks } from "./projects";
 import { keyFingerprint } from "./keyList";
 import { sha256Hex } from "./util";
+import { readClassStore, setClassTrack, setClassVoices, storeClassAudio } from "./classStore";
+import { CLASS_LOW_CONFIDENCE, CLASS_TRACK_FILE, type StoredClassTiming } from "../shared/classStore";
+import { classChunks, classSegmentKeys, type ClassChunk, type ClassSegment, type ClassTrack, type SongClass } from "../shared/songClass";
+import { splitBySilence } from "../shared/classSplit";
+import { energyEnvelope } from "../shared/autoSync";
 
 export { keyFingerprint };
 
@@ -320,9 +333,7 @@ export function multiSpeakerRequest(
         })
       : [
           {
-            text:
-              (style ? `Read this conversation ${style}:\n` : "") +
-              turns.map((turn) => `${turn.speaker}: ${turn.text}`).join("\n"),
+            text: (style ? `Read this conversation ${style}:\n` : "") + turns.map((turn) => `${turn.speaker}: ${turn.text}`).join("\n"),
           },
         ];
   return {
@@ -353,11 +364,7 @@ export function audioFromResponse(json: unknown): PcmAudio {
   const candidate = response.candidates?.[0];
   const parts = (candidate?.content?.parts ?? []).filter((part) => typeof part.inlineData?.data === "string");
   if (parts.length === 0) {
-    throw new TtsError(
-      `Gemini returned no audio${candidate?.finishReason ? ` (${candidate.finishReason})` : ""} / جمینی صدایی برنگرداند`,
-      502,
-      true,
-    );
+    throw new TtsError(`Gemini returned no audio${candidate?.finishReason ? ` (${candidate.finishReason})` : ""} / جمینی صدایی برنگرداند`, 502, true);
   }
   const pieces = parts.map((part) => parseGeminiAudio(Buffer.from(part.inlineData!.data!, "base64"), part.inlineData!.mimeType));
   const sampleRate = pieces[0].sampleRate;
@@ -404,11 +411,7 @@ function retryDelaySeconds(body: JsonObject | null): number | undefined {
 
 function isDailyQuota(body: JsonObject | null): boolean {
   const details = ((body?.error as JsonObject | undefined)?.details as JsonObject[] | undefined) ?? [];
-  return details.some((detail) =>
-    ((detail.violations as JsonObject[] | undefined) ?? []).some((violation) =>
-      /PerDay/i.test(String(violation.quotaId ?? "")),
-    ),
-  );
+  return details.some((detail) => ((detail.violations as JsonObject[] | undefined) ?? []).some((violation) => /PerDay/i.test(String(violation.quotaId ?? ""))));
 }
 
 /** Map an HTTP error from the Gemini API to a clear bilingual message. */
@@ -420,10 +423,7 @@ export function errorFromResponse(status: number, body: JsonObject | null): TtsE
     return new TtsError("The API key is not valid / کلید API معتبر نیست — کلید را از aistudio.google.com/api-keys دوباره کپی کنید.", 401);
   }
   if (status === 401 || status === 403) {
-    return new TtsError(
-      `The key has no access to this model (${status}) / این کلید به این مدل دسترسی ندارد — ${raw}`,
-      status,
-    );
+    return new TtsError(`The key has no access to this model (${status}) / این کلید به این مدل دسترسی ندارد — ${raw}`, status);
   }
   if (status === 404) return new TtsError(`Model not found for this key / این مدل برای این کلید پیدا نشد — ${raw}`, 404);
   if (status === 429 && /limit:\s*0\b/i.test(`${raw} ${reason}`)) {
@@ -454,7 +454,10 @@ export function errorFromResponse(status: number, body: JsonObject | null): TtsE
   return new TtsError(`Gemini error ${status}: ${raw}`, status);
 }
 
-export type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body?: string; signal?: AbortSignal }) => Promise<{
+export type FetchLike = (
+  url: string,
+  init: { method: string; headers: Record<string, string>; body?: string; signal?: AbortSignal },
+) => Promise<{
   status: number;
   ok: boolean;
   text(): Promise<string>;
@@ -910,21 +913,17 @@ export async function generateWithRetry(
  * Check the key without spending speech quota: list the models the key can
  * use (models.list is free) and confirm the selected TTS model is among them.
  */
-export async function testConnection(
-  transport: TtsTransport,
-  key: string,
-  model: string,
-  family: RegExp = /tts/i,
-): Promise<TtsTestResult> {
+export async function testConnection(transport: TtsTransport, key: string, model: string, family: RegExp = /tts/i): Promise<TtsTestResult> {
   const started = Date.now();
   const names: string[] = [];
   let pageToken = "";
   try {
     for (let page = 0; page < 10; page += 1) {
-      const response = await transport.fetch(
-        `${GEMINI_BASE}/models?pageSize=1000${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`,
-        { method: "GET", headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(20_000) },
-      );
+      const response = await transport.fetch(`${GEMINI_BASE}/models?pageSize=1000${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`, {
+        method: "GET",
+        headers: { "x-goog-api-key": key },
+        signal: AbortSignal.timeout(20_000),
+      });
       const json = parseJson(await response.text());
       if (!response.ok) {
         const error = errorFromResponse(response.status, json);
@@ -1042,9 +1041,7 @@ export function scriptOf(content: ProjectContent, target: "dialogue" | "story"):
       target,
       seed: dialogue.dialogueId,
       speakers: dialogue.speakers.map((speaker, index) => ({ id: speaker.id, label: labels[index], gender: speaker.gender })),
-      lines: dialogue.turns
-        .filter((turn) => ttsText(turn.text).length > 0)
-        .map((turn) => ({ id: turn.id, text: turn.text, speaker: turn.speakerId })),
+      lines: dialogue.turns.filter((turn) => ttsText(turn.text).length > 0).map((turn) => ({ id: turn.id, text: turn.text, speaker: turn.speakerId })),
     };
   }
   if (isReeTalkContent(content)) throw new Error("ReeTalk dialogues have no story / گفت‌وگوهای ReeTalk داستان ندارند");
@@ -1082,7 +1079,10 @@ export function planForProject(projectId: string, target: "dialogue" | "story"):
 /** Voices the studio would choose for this project (the dialog shows and lets the operator change them). */
 export function defaultVoices(script: TtsScript): Record<string, TtsVoiceName> {
   if (script.target === "story") return { narrator: narratorVoice(script.seed) };
-  const picks = autoVoices(script.seed, script.speakers.map((speaker) => speaker.gender));
+  const picks = autoVoices(
+    script.seed,
+    script.speakers.map((speaker) => speaker.gender),
+  );
   return Object.fromEntries(script.speakers.map((speaker, index) => [speaker.id, picks[index]]));
 }
 
@@ -1385,4 +1385,258 @@ export function convertProjectWavToMp3(projectId: string, kind: "audio" | "story
   audit(projectId, "audio-wav-to-mp3", "operator", { kind, beforeBytes: wav.length, afterBytes: mp3.length, keptMarks: kept });
   flushNow();
   return { kind, beforeBytes: wav.length, afterBytes: mp3.length, durationMs, keptMarks: kept };
+}
+
+/* ------------------------------------------------------------------ */
+/* Song class (1.0.46): one teacher and one model recording             */
+/* ------------------------------------------------------------------ */
+
+const CLASS_STYLE = {
+  teacher: "as a warm, encouraging Persian language teacher speaking clearly at a calm classroom pace, with a clear pause of about 0.7 seconds between lines",
+  model: "with natural, clear native pronunciation, with a clear pause of about 0.7 seconds between lines",
+  slow: "speaking slowly and very clearly for language learners, with a clear pause of about 0.7 seconds between lines",
+} as const;
+
+function classGenders(cls: SongClass): Record<ClassVoiceSlot, TtsGender> {
+  const model = cls.voices?.model === "man" ? "man" : "woman";
+  return { teacher: cls.voices?.teacher === "man" ? "man" : "woman", modelA: model, modelB: model === "man" ? "woman" : "man" };
+}
+
+/** Automatic voices for a class: stable per song, never the same voice twice. */
+export function classAutoVoices(content: DraftContent): Record<ClassVoiceSlot, TtsVoiceName> {
+  const genders = classGenders(content.class!);
+  const [teacher, modelA, modelB] = autoVoices(`class:${content.songId}`, [genders.teacher, genders.modelA, genders.modelB]);
+  return { teacher, modelA, modelB };
+}
+
+function classVoices(content: DraftContent, chosen: Partial<Record<ClassVoiceSlot, TtsVoiceName>>): Record<ClassVoiceSlot, TtsVoiceName> {
+  const auto = classAutoVoices(content);
+  const out = { ...auto };
+  for (const slot of ["teacher", "modelA", "modelB"] as const) {
+    const voice = chosen[slot];
+    if (voice !== undefined) {
+      if (!isTtsVoice(voice)) throw new Error(`unknown voice ${String(voice)}`);
+      out[slot] = voice;
+    }
+  }
+  return out;
+}
+
+interface ClassJob {
+  chunk: ClassChunk;
+  segments: ClassSegment[];
+  build: (options: RequestOptions) => JsonObject;
+}
+
+function classJobs(cls: SongClass, track: ClassTrack, voices: Record<ClassVoiceSlot, TtsVoiceName>): ClassJob[] {
+  const byId = new Map((cls.segments ?? []).map((segment) => [segment.id, segment]));
+  return classChunks(cls, track).map((chunk) => {
+    const segments = chunk.ids.map((id) => byId.get(id)!).filter(Boolean);
+    const style = track === "teacher" ? CLASS_STYLE.teacher : chunk.slow ? CLASS_STYLE.slow : CLASS_STYLE.model;
+    const build = (options: RequestOptions): JsonObject => {
+      if (track === "model" && chunk.twoSpeakers) {
+        return multiSpeakerRequest(
+          segments.map((segment) => ({ speaker: segment.speaker === "b" ? "B" : "A", text: ttsText(segment.text) })),
+          [
+            { speaker: "A", voice: voices.modelA },
+            { speaker: "B", voice: voices.modelB },
+          ],
+          style,
+          options,
+        );
+      }
+      const text = segments.map((segment) => ttsText(segment.text)).join("\n\n");
+      return singleSpeakerRequest(text, track === "teacher" ? voices.teacher : voices.modelA, style, options);
+    };
+    return { chunk, segments, build };
+  });
+}
+
+export function classPlanForProject(
+  projectId: string,
+  track: ClassTrack,
+  stored: Partial<Record<ClassVoiceSlot, TtsVoiceName>> = {},
+  model: TtsModelId = ttsModel(),
+): ClassTtsPlan {
+  const content = readProjectContent(loadProject(projectId));
+  if (isReeTalkContent(content) || !content.class) throw new Error("this project has no class / این پروژه کلاس ندارد");
+  const voices = classVoices(content, stored);
+  const jobs = classJobs(content.class, track, voices);
+  const characters = jobs.reduce((sum, job) => sum + job.chunk.chars, 0);
+  const cachedRequests = jobs.filter((job) => readCache(cacheKey(model, job.build(DEFAULT_REQUEST_OPTIONS))) !== null).length;
+  const segments = jobs.reduce((sum, job) => sum + job.segments.length, 0);
+  const genders = classGenders(content.class);
+  const twoSpeakers = jobs.some((job) => job.chunk.twoSpeakers);
+  return {
+    track,
+    segments,
+    characters,
+    requests: jobs.length,
+    cachedRequests,
+    estimatedSeconds: Math.round(characters / (track === "teacher" ? 13 : 10) + segments * 0.7),
+    voices: track === "teacher" ? { teacher: voices.teacher } : twoSpeakers ? { modelA: voices.modelA, modelB: voices.modelB } : { modelA: voices.modelA },
+    genders: track === "teacher" ? { teacher: genders.teacher } : twoSpeakers ? { modelA: genders.modelA, modelB: genders.modelB } : { modelA: genders.modelA },
+    twoSpeakers,
+    replaces: false,
+  };
+}
+
+export interface GeneratedClassTrack {
+  mp3: Buffer;
+  durationMs: number;
+  /** First timings from the pauses, by segment id (relative to the final MP3). */
+  pieces: Map<string, { startMs: number; endMs: number; confidence: number }>;
+  order: string[];
+  requests: number;
+  cached: number;
+  keySlots: number[];
+  keySwitches: number;
+}
+
+/** Generate one class track: chunk requests (cached), joined with 0.7 s, first timings from the pauses. */
+export async function synthesizeClassTrack(
+  cls: SongClass,
+  track: ClassTrack,
+  voices: Record<ClassVoiceSlot, TtsVoiceName>,
+  keys: KeyRing | string,
+  model: TtsModelId,
+  transport: TtsTransport,
+  onProgress: (event: TtsProgressEvent) => void,
+  signal?: AbortSignal,
+): Promise<GeneratedClassTrack> {
+  const jobs = classJobs(cls, track, voices);
+  if (jobs.length === 0) throw new Error(`the class has no ${track} segments / کلاس تکه‌ای برای این صدا ندارد`);
+  const ring = typeof keys === "string" ? KeyRing.single(keys) : keys;
+  const state = { options: { ...DEFAULT_REQUEST_OPTIONS } };
+  let keySlot: number | undefined;
+  let cached = 0;
+  const clips: { job: ClassJob; audio: PcmAudio }[] = [];
+  onProgress({ phase: "prepare", done: 0, total: jobs.length });
+  for (const [index, job] of jobs.entries()) {
+    if (signal?.aborted) throw new Error("cancelled / لغو شد");
+    const key0 = cacheKey(model, job.build(DEFAULT_REQUEST_OPTIONS));
+    let audio = readCache(key0);
+    if (audio) cached += 1;
+    else {
+      onProgress({ phase: "request", done: index, total: jobs.length, lineId: job.segments[0]?.id, keySlot });
+      audio = await generateWithRetry(
+        transport,
+        ring,
+        model,
+        job.build,
+        state,
+        {
+          onKey: (slot) => {
+            keySlot = slot;
+          },
+          onWait: (seconds) => onProgress({ phase: "wait", done: index, total: jobs.length, waitSeconds: seconds, lineId: job.segments[0]?.id, keySlot }),
+          onSwitch: (fromSlot, toSlot, reason) => {
+            if (toSlot !== null) keySlot = toSlot;
+            onProgress({ phase: "switch", done: index, total: jobs.length, lineId: job.segments[0]?.id, fromSlot, keySlot: toSlot ?? undefined, reason });
+          },
+        },
+        signal,
+      );
+      if (audio.samples.length === 0) throw new TtsError("Gemini returned empty audio / جمینی صدای خالی برگرداند", 502);
+      writeCache(key0, audio);
+    }
+    clips.push({ job, audio });
+    onProgress({ phase: "request", done: index + 1, total: jobs.length, lineId: job.segments[0]?.id, keySlot });
+  }
+  onProgress({ phase: "encode", done: jobs.length, total: jobs.length });
+  const sampleRate = clips[0].audio.sampleRate;
+  if (clips.some((clip) => clip.audio.sampleRate !== sampleRate)) throw new Error("Gemini returned mixed sample rates");
+  const gap = Math.round((sampleRate * CLASS_CHUNK_GAP_MS) / 1000);
+  const lead = Math.round((sampleRate * TTS_GAPS.leadIn) / 1000);
+  let offset = lead;
+  const placed: { offset: number; samples: Int16Array }[] = [];
+  const pieces = new Map<string, { startMs: number; endMs: number; confidence: number }>();
+  const delayMs = (MP3_ENCODER_DELAY * 1000) / sampleRate;
+  for (const [index, clip] of clips.entries()) {
+    if (index > 0) offset += gap;
+    const samples = trimSilence(clip.audio.samples, sampleRate);
+    placed.push({ offset, samples });
+    const baseMs = (offset * 1000) / sampleRate + delayMs;
+    const split = splitBySilence(
+      energyEnvelope(samples, sampleRate),
+      clip.job.segments.map((segment) => [...segment.text.trim()].length),
+    );
+    split.forEach((piece, pieceIndex) => {
+      const segment = clip.job.segments[pieceIndex];
+      if (segment)
+        pieces.set(segment.id, { startMs: Math.round(baseMs + piece.startMs), endMs: Math.round(baseMs + piece.endMs), confidence: piece.confidence });
+    });
+    offset += samples.length;
+  }
+  const total = offset + Math.round((sampleRate * TTS_GAPS.tail) / 1000);
+  const pcm = joinClips(placed, total);
+  const mp3 = encodeMp3({ samples: pcm, sampleRate, channels: 1 }, CLASS_MP3_KBPS);
+  const durationMs = Math.round(((pcm.length + MP3_ENCODER_DELAY) * 1000) / sampleRate);
+  const storeKeys = classSegmentKeys(cls);
+  const order = jobs.flatMap((job) => job.segments.map((segment) => storeKeys.get(segment.id)!));
+  return { mp3, durationMs, pieces, order, requests: jobs.length - cached, cached, keySlots: [...ring.used].sort((a, b) => a - b), keySwitches: ring.switches };
+}
+
+/** Full flow: generate, store in the class store, write the first timings (manual/confirmed ones are kept). */
+export async function generateClassForProject(
+  projectId: string,
+  input: ClassTtsInput,
+  keys: KeyRing | string,
+  transport: TtsTransport,
+  onProgress: (event: TtsProgressEvent) => void,
+  signal?: AbortSignal,
+  model: TtsModelId = ttsModel(),
+): Promise<ClassTtsResult> {
+  const content = readProjectContent(loadProject(projectId));
+  if (isReeTalkContent(content) || !content.class) throw new Error("this project has no class / این پروژه کلاس ندارد");
+  const cls = content.class;
+  pruneTtsCache();
+  const voices = classVoices(content, input.voices);
+  const generated = await synthesizeClassTrack(cls, input.track, voices, keys, model, transport, onProgress, signal);
+  if (signal?.aborted) throw new Error("cancelled / لغو شد");
+  onProgress({ phase: "save", done: 1, total: 1 });
+  const usedVoices: Partial<Record<ClassVoiceSlot, TtsVoiceName>> =
+    input.track === "teacher" ? { teacher: voices.teacher } : { modelA: voices.modelA, modelB: voices.modelB };
+  const entry = storeClassAudio(generated.mp3, `${CLASS_TRACK_FILE[input.track]}.mp3`, "tts", {
+    durationMs: generated.durationMs,
+    order: generated.order,
+    voices: usedVoices,
+  });
+  const byId = new Map(cls.segments.map((segment) => [segment.id, segment]));
+  const storeKeys = classSegmentKeys(cls);
+  const timings: Record<string, StoredClassTiming> = {};
+  let low = 0;
+  for (const [segmentId, piece] of generated.pieces) {
+    const segment = byId.get(segmentId);
+    if (!segment) continue;
+    timings[storeKeys.get(segment.id)!] = { startMs: piece.startMs, endMs: piece.endMs, source: "tts", confidence: piece.confidence };
+    if (piece.confidence < CLASS_LOW_CONFIDENCE) low += 1;
+  }
+  setClassTrack(projectId, input.track, entry, timings);
+  // A new recording replaces every old timing of the track, also manual ones: they were measured on other audio.
+  setClassVoices(projectId, { ...readClassStore(projectId).voices, ...input.voices });
+  audit(projectId, `tts-class-${input.track}`, "operator", {
+    model,
+    voices: usedVoices,
+    requests: generated.requests,
+    cached: generated.cached,
+    durationMs: generated.durationMs,
+    bytes: generated.mp3.length,
+    keySlots: generated.keySlots.map((slot) => slot + 1),
+    keySwitches: generated.keySwitches,
+  });
+  flushNow();
+  return {
+    track: input.track,
+    model,
+    requests: generated.requests,
+    cached: generated.cached,
+    durationMs: generated.durationMs,
+    bytes: generated.mp3.length,
+    timed: generated.pieces.size,
+    lowConfidence: low,
+    voices: usedVoices,
+    keySlots: generated.keySlots,
+    keySwitches: generated.keySwitches,
+  };
 }

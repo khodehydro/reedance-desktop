@@ -14,7 +14,8 @@ import { unzipSync, zipSync, type Zippable } from "fflate";
  * dramatically, and already-compressed containers (MP3/M4A/JPEG) still go
  * through the strongest deflate available.
  */
-export const ZIP_MAX_ENTRIES = 4;
+/** lesson + audio + cover + story audio + the two class recordings (1.0.46). */
+export const ZIP_MAX_ENTRIES = 6;
 export const ZIP_MAX_TOTAL = 252 * 1024 * 1024;
 export const ZIP_MAX_PLAINTEXT = 256 * 1024 * 1024;
 
@@ -33,9 +34,21 @@ export interface ZipEntryInput {
   name:
     | "lesson.json"
     | "dialogue.json"
-    | "audio.mp3" | "audio.m4a" | "audio.wav"
-    | "cover.jpg" | "cover.png" | "cover.webp"
-    | "story.mp3" | "story.m4a" | "story.wav";
+    | "audio.mp3"
+    | "audio.m4a"
+    | "audio.wav"
+    | "cover.jpg"
+    | "cover.png"
+    | "cover.webp"
+    | "story.mp3"
+    | "story.m4a"
+    | "story.wav"
+    | "class-teacher.mp3"
+    | "class-teacher.m4a"
+    | "class-teacher.wav"
+    | "class-model.mp3"
+    | "class-model.m4a"
+    | "class-model.wav";
   data: Buffer;
   /** Pack the entry with maximum DEFLATE; STORE (false) is only used by tests. */
   compress: boolean;
@@ -59,9 +72,18 @@ function validateProfile(entries: ZipEntryInput[], profile: ZipProfile): void {
     return;
   }
   if (entries.length < 2 || entries.length > ZIP_MAX_ENTRIES) {
-    throw new Error(`ZIP must contain 2..${ZIP_MAX_ENTRIES} entries (lesson + audio + optional cover + optional story audio)`);
+    throw new Error(`ZIP must contain 2..${ZIP_MAX_ENTRIES} entries (lesson + audio + optional cover + optional story audio + optional class recordings)`);
   }
   if (!names.includes("lesson.json")) throw new Error("ZIP has no lesson.json");
+  // One file per kind: the song audio (required), cover, story audio and each class recording.
+  for (const kind of ["audio.", "cover.", "story.", "class-teacher.", "class-model."]) {
+    const count = names.filter((name) => name.startsWith(kind)).length;
+    if (count > 1) throw new Error(`ZIP has ${count} ${kind}* entries; at most one is allowed`);
+    if (kind === "audio." && count === 0) throw new Error("ZIP has no song audio");
+  }
+  const teacher = names.some((name) => name.startsWith("class-teacher."));
+  const model = names.some((name) => name.startsWith("class-model."));
+  if (teacher !== model) throw new Error("the two class recordings ship together");
 }
 
 export function buildZip(entries: ZipEntryInput[], profile: ZipProfile = "lesson"): Buffer {

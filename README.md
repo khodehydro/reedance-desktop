@@ -236,6 +236,15 @@ validator check the links. Contract fragment:
 - **Styles:** in `styles/simsync.css`; the phone's Android look
   (`preview.css`) is untouched.
 
+### Song class (1.0.46)
+
+- **Model (`src/shared/songClass.ts`):** types, labels, ids, board ops, the S/U/Q validation of guide §9, estimates, TTS chunking, `publishedClass` and `newClassSkeleton`. The engine (`classRunner.ts`) and answer rules (`classAnswer.ts`) are shared by the simulator and the tests.
+- **Store (`src/shared/classStore.ts`, `src/main/classStore.ts`):** the two recordings and every timing live in `<studio>/class/projects/<projectId>.json` (audio content-addressed in `<studio>/class/audio/`), never in the draft. Timings are keyed by the segment's recording identity (`classSegmentKeys`: track, speaker, slow, text, plus `#n` for repeats), so a replaced JSON keeps them.
+- **TTS (`src/main/tts.ts`):** one MP3 per track (mono 24 kHz 64 kbps), chunked per chapter; first timings from `classSplit.ts`, then Whisper (`autoSync` targets `class-teacher` / `class-model`).
+- **Export:** gated by `Settings.publishClass` (default off) and `classReadiness().complete`; an incomplete class is dropped with `classSkippedReason`, never blocking the song. The pack ZIP may hold up to 6 entries (the two class recordings only together).
+- **UI:** `components/class/*` (editor, audio, review, simulator), styles in `styles/class.css`.
+- **Tests:** `tests/song-class.test.ts`, `tests/class-contract.test.ts` and the class smoke test in `tests/renderer-smoke.test.ts`.
+
 ### Reels & social content (1.0.45)
 
 - **Model (`src/shared/reels.ts`):** pure and tested. It covers:

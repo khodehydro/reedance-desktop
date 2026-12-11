@@ -91,7 +91,6 @@ export const CH = {
   exportPublish: "export:publish",
   exportOpenFolder: "export:open-folder",
 
-
   statsGet: "stats:get",
   statsSave: "stats:save",
 
@@ -100,6 +99,15 @@ export const CH = {
   reelsImport: "reels:import",
   reelsDescribe: "reels:describe",
   reelsSaveOutput: "reels:save-output",
+
+  classState: "class:state",
+  classImportAudio: "class:import-audio",
+  classRemoveAudio: "class:remove-audio",
+  classSaveTimings: "class:save-timings",
+  classClearTimings: "class:clear-timings",
+  classSetVoices: "class:set-voices",
+  classTtsPlan: "class:tts-plan",
+  classTtsGenerate: "class:tts-generate",
 } as const;
 
 export type ChannelName = (typeof CH)[keyof typeof CH];

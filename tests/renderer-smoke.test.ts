@@ -1085,14 +1085,64 @@ test("1.0.32: the sidebar groups packages by type and language", async () => {
 test("1.0.33: the renderer styles and components contain no gradients", () => {
   const roots = ["src/renderer/styles", "src/renderer/components", "src/renderer/dev", "src/renderer/reels"];
   const offenders: string[] = [];
-  for (const root of roots) {
-    for (const name of fs.readdirSync(root)) {
-      const file = path.join(root, name);
+  // 1.0.46: walk sub-folders too (components/class).
+  const walk = (dir: string): void => {
+    for (const name of fs.readdirSync(dir)) {
+      const file = path.join(dir, name);
+      if (fs.statSync(file).isDirectory()) {
+        walk(file);
+        continue;
+      }
       const text = fs.readFileSync(file, "utf8");
       if (/gradient/i.test(text)) offenders.push(file);
     }
-  }
+  };
+  for (const root of roots) walk(root);
   const html = fs.readFileSync("src/renderer/index.html", "utf8");
   if (/gradient/i.test(html)) offenders.push("src/renderer/index.html");
   assert.deepEqual(offenders, [], `gradients found in: ${offenders.join(", ")}`);
+});
+
+test("1.0.46: the class tab edits, reviews and plays the song class", async () => {
+  const { window, errors } = await boot("http://localhost/");
+  const doc = window.document;
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  const card = doc.querySelector(".project-card");
+  assert.ok(card, "a demo song is listed");
+  const openButton = Array.from(card!.querySelectorAll("button")).find((button) => /بازکردن|باز کردن|Open/i.test(button.textContent ?? ""));
+  (openButton as unknown as HTMLElement).click();
+  await wait(200);
+  const tab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("کلاس"));
+  assert.ok(tab, "song projects get the class tab");
+  (tab as unknown as HTMLElement).click();
+  await wait(250);
+
+  // Edit view: the outline lists every chapter and step; selecting a step opens its editor.
+  assert.ok(doc.querySelector(".ce-outline"), "the class outline renders");
+  assert.ok(doc.querySelectorAll(".ce-chapter").length >= 3, "the demo class has at least three chapters");
+  const step = doc.querySelector(".ce-step") as unknown as HTMLElement;
+  assert.ok(step, "steps are listed");
+  step.click();
+  await wait(120);
+  assert.ok(doc.querySelector(".ce-editor"), "a step editor opens");
+
+  const view = (label: string): HTMLElement => {
+    const button = Array.from(doc.querySelectorAll(".ct-view")).find((element) => (element.textContent ?? "").includes(label));
+    assert.ok(button, `class view ${label}`);
+    return button as unknown as HTMLElement;
+  };
+  for (const label of ["معنی", "صدا", "بررسی"]) {
+    view(label).click();
+    await wait(150);
+  }
+  view("شبیه‌ساز").click();
+  await wait(200);
+  const start = doc.querySelector(".cs-start") as unknown as HTMLElement;
+  assert.ok(start, "the simulator shows the class home with a start button");
+  start.click();
+  await wait(1600);
+  assert.ok(doc.querySelector(".cs-board-wrap"), "the board is drawn after the chapter card");
+  (doc.querySelector(".cs-appbar .cs-icon") as unknown as HTMLElement)?.click();
+  await wait(100);
+  assert.deepEqual(errors, [], errors.join("; "));
 });
