@@ -33,7 +33,7 @@ import { importDraftFile } from "../src/main/import";
 import { importAudio } from "../src/main/media";
 import { EXPORT_GATES, getProjectDetail, replaceProjectDraft, saveMarks, saveMedia, saveRights } from "../src/main/projects";
 import { classState, readClassStore, removeClassTrack, saveClassTimings } from "../src/main/classStore";
-import { classPlanForProject, generateClassForProject, type FetchLike, type TtsTransport } from "../src/main/tts";
+import { classModelRequest, classPlanForProject, DEFAULT_REQUEST_OPTIONS, generateClassForProject, type FetchLike, type TtsTransport } from "../src/main/tts";
 import { updateSettings } from "../src/main/settings";
 import { runExport } from "../src/main/exporter";
 import { decryptPack } from "../src/main/crypto/pack";
@@ -348,7 +348,7 @@ function fakeTransport(): { transport: TtsTransport; calls: number } {
     const silence = new Int16Array(Math.round(0.7 * rate));
     for (const [index, line] of lines.entries()) {
       if (index) chunks.push(silence);
-      chunks.push(tone(300 + Math.min(line.length, 200) * 8));
+      chunks.push(tone(300 + line.length * 60)); // ~16 chars/s, like real speech
     }
     const total = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
     const pcm = new Int16Array(total);
@@ -409,7 +409,8 @@ test("a draft with a class imports; the class store starts empty and the readine
 test("class TTS makes one teacher and one model recording and times every segment", async () => {
   const content = getProjectDetail(projectId).content as DraftContent;
   const plan = classPlanForProject(projectId, "teacher");
-  assert.ok(plan.requests >= 1);
+  assert.equal(plan.requests, 1, "the whole teacher text is one Gemini request");
+  assert.equal(classPlanForProject(projectId, "model").requests, 1, "the whole model text is one Gemini request");
   const teacherFake = fakeTransport();
   const teacher = await generateClassForProject(
     projectId,
@@ -423,6 +424,9 @@ test("class TTS makes one teacher and one model recording and times every segmen
   assert.equal(teacher.track, "teacher");
   assert.equal(teacher.timed, cls.segments.filter((segment) => segment.track === "teacher").length);
   assert.ok(teacher.durationMs > 0);
+  assert.equal(teacherFake.calls, 1);
+  assert.equal(teacher.requests, 1);
+  assert.equal(teacher.suspectShort, false);
   const modelFake = fakeTransport();
   const model = await generateClassForProject(
     projectId,
@@ -434,6 +438,7 @@ test("class TTS makes one teacher and one model recording and times every segmen
     "gemini-3.8-flash-tts",
   );
   assert.equal(model.timed, cls.segments.filter((segment) => segment.track === "model").length);
+  assert.equal(modelFake.calls, 1);
   const doc = readClassStore(projectId);
   assert.ok(doc.tracks.teacher && doc.tracks.model, "two recordings, not one per step");
   assert.notEqual(doc.tracks.teacher.sha256, doc.tracks.model.sha256);
@@ -446,6 +451,26 @@ test("class TTS makes one teacher and one model recording and times every segmen
   const again = fakeTransport();
   await generateClassForProject(projectId, { track: "teacher", voices: {} }, "test-key", again.transport, () => undefined, undefined, "gemini-3.8-flash-tts");
   assert.equal(again.calls, 0);
+});
+
+test("the model request keeps writing order and gives slow repeat items the slow style per part", () => {
+  const model = cls.segments.filter((segment) => segment.track === "model");
+  const segments = [
+    { ...model[0], slow: true },
+    { ...model[0], id: `${model[0].id}-x`, slow: false },
+  ];
+  const voices = { teacher: "Kore", modelA: "Puck", modelB: "Charon" } as const;
+  const body = classModelRequest(segments, voices, false) as { contents: { parts: { text: string; speech_metadata?: unknown }[] }[] };
+  const parts = body.contents[0].parts;
+  assert.equal(parts.length, 2);
+  assert.match(JSON.stringify(parts[0].speech_metadata), /slow/i);
+  assert.doesNotMatch(JSON.stringify(parts[1].speech_metadata), /slow/i);
+  const fallback = classModelRequest(segments, voices, false, { ...DEFAULT_REQUEST_OPTIONS, turnForm: "transcript" }) as {
+    contents: { parts: { text: string }[] }[];
+  };
+  const text = fallback.contents[0].parts[0].text;
+  assert.match(text, /never say the tag \[slow\]/);
+  assert.equal(text.split("\n").filter((line) => line.startsWith("[slow] ")).length, 1, "only the slow line is tagged");
 });
 
 test("a manual nudge is kept over a later Whisper result", () => {

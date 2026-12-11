@@ -122,8 +122,8 @@ function TtsDialog({
       const result = await api.songClass.ttsGenerate(projectId, { track, voices });
       setDone(
         t(
-          `ساخته شد: ${formatMs(result.durationMs)}، ${formatBytes(result.bytes)}، ${result.requests} درخواست (${result.cached} از حافظه). ${result.timed} تکه زمان اولیه گرفت${result.lowConfidence ? `؛ ${result.lowConfidence} تکه اطمینان کم دارد` : ""}.`,
-          `Done: ${formatMs(result.durationMs)}, ${formatBytes(result.bytes)}, ${result.requests} request(s) (${result.cached} cached). ${result.timed} segment(s) got a first timing${result.lowConfidence ? `; ${result.lowConfidence} with low confidence` : ""}.`,
+          `ساخته شد: ${formatMs(result.durationMs)}، ${formatBytes(result.bytes)}، ${result.requests} درخواست (${result.cached} از حافظه). ${result.timed} تکه زمان اولیه گرفت${result.lowConfidence ? `؛ ${result.lowConfidence} تکه اطمینان کم دارد` : ""}.${result.suspectShort ? " هشدار: صدا خیلی کوتاه‌تر از متن است؛ احتمالاً جمینی وسط کار قطع کرده. پیش از سینک، تکه‌های آخر را گوش کنید." : ""}`,
+          `Done: ${formatMs(result.durationMs)}, ${formatBytes(result.bytes)}, ${result.requests} request(s) (${result.cached} cached). ${result.timed} segment(s) got a first timing${result.lowConfidence ? `; ${result.lowConfidence} with low confidence` : ""}.${result.suspectShort ? " Warning: the audio is far shorter than the text; Gemini probably stopped early. Listen to the last segments before syncing." : ""}`,
         ),
       );
       await onDone();
@@ -183,8 +183,8 @@ function TtsDialog({
             </div>
             <p className="muted tiny">
               {t(
-                "همهٔ تکه‌های این صدا به‌ترتیب در یک فایل MP3 (تک‌کاناله، ۶۴ کیلوبیت) ساخته می‌شوند. فاصلهٔ بین تکه‌ها زمان اولیه را می‌دهد؛ بعد Whisper دقیقش می‌کند. مکث‌های «تکرار کن» در فایل نیستند؛ اپ خودش مکث می‌کند.",
-                "All segments of this track are generated in order into one MP3 (mono, 64 kbps). The gaps between them give a first timing; Whisper then refines it. Repeat-after-me pauses are not in the file; the app pauses by itself.",
+                "کل متن این صدا در یک درخواست به Gemini فرستاده می‌شود و یک فایل MP3 (تک‌کاناله، ۶۴ کیلوبیت) برمی‌گردد. فاصلهٔ بین تکه‌ها زمان اولیه را می‌دهد؛ بعد Whisper دقیقش می‌کند. مکث‌های «تکرار کن» در فایل نیستند؛ اپ خودش مکث می‌کند.",
+                "The whole text of this track goes to Gemini in one request and comes back as one MP3 (mono, 64 kbps). The gaps between segments give a first timing; Whisper then refines it. Repeat-after-me pauses are not in the file; the app pauses by itself.",
               )}
             </p>
             {slots.map((slot) => (

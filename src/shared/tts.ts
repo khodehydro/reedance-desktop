@@ -416,4 +416,6 @@ export interface ClassTtsResult {
   voices: Partial<Record<ClassVoiceSlot, TtsVoiceName>>;
   keySlots: number[];
   keySwitches: number;
+  /** Far shorter than the text needs: Gemini probably stopped early; check the last segments before syncing. */
+  suspectShort: boolean;
 }

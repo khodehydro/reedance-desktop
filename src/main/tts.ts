@@ -517,8 +517,15 @@ export async function postJson(
   return json;
 }
 
-async function postGenerate(transport: TtsTransport, key: string, model: TtsModelId, body: JsonObject, signal?: AbortSignal): Promise<PcmAudio> {
-  return audioFromResponse(await postJson(transport, key, model, body, signal));
+async function postGenerate(
+  transport: TtsTransport,
+  key: string,
+  model: TtsModelId,
+  body: JsonObject,
+  signal?: AbortSignal,
+  timeoutMs?: number,
+): Promise<PcmAudio> {
+  return audioFromResponse(await postJson(transport, key, model, body, signal, timeoutMs));
 }
 
 /** A 400 caused by one of the newer request fields — retried once with the older form. */
@@ -878,6 +885,7 @@ export async function generateWithRetry(
   state: { options: RequestOptions },
   events: RetryEvents | ((seconds: number) => void) = {},
   signal?: AbortSignal,
+  timeoutMs?: number,
 ): Promise<PcmAudio> {
   const ring = typeof keys === "string" ? KeyRing.single(keys) : keys;
   const on: RetryEvents = typeof events === "function" ? { onWait: (seconds) => events(seconds) } : events;
@@ -887,7 +895,7 @@ export async function generateWithRetry(
     async (key) => {
       for (let fallback = 0; ; fallback += 1) {
         try {
-          return await postGenerate(transport, key.key, model, build(state.options), signal);
+          return await postGenerate(transport, key.key, model, build(state.options), signal, timeoutMs);
         } catch (error) {
           const field = fallback < 3 ? unknownField(error) : null;
           if (!field) throw error;
@@ -1428,26 +1436,59 @@ interface ClassJob {
   build: (options: RequestOptions) => JsonObject;
 }
 
+/**
+ * The model track in one request. Every segment is its own part with its own
+ * style (slow repeat items slowly, the rest at a natural pace) and, with a
+ * second speaker, its speaker label. Fallback (an API that rejects per-part
+ * metadata): one transcript whose slow lines carry a [slow] tag the prompt
+ * explains and forbids reading aloud.
+ */
+export function classModelRequest(
+  segments: readonly ClassSegment[],
+  voices: Record<ClassVoiceSlot, TtsVoiceName>,
+  twoSpeakers: boolean,
+  options: RequestOptions = DEFAULT_REQUEST_OPTIONS,
+): JsonObject {
+  const label = (segment: ClassSegment): string => (segment.speaker === "b" ? "B" : "A");
+  const speechConfig: JsonObject = twoSpeakers
+    ? {
+        multiSpeakerVoiceConfig: {
+          speakerVoiceConfigs: [
+            { speaker: "A", voiceConfig: { prebuiltVoiceConfig: { voiceName: voices.modelA } } },
+            { speaker: "B", voiceConfig: { prebuiltVoiceConfig: { voiceName: voices.modelB } } },
+          ],
+        },
+      }
+    : { voiceConfig: options.singleVoiceForm === "voice" ? { voice: voices.modelA } : { prebuiltVoiceConfig: { voiceName: voices.modelA } } };
+  const parts: JsonObject[] =
+    options.turnForm === "parts"
+      ? segments.map((segment) => {
+          const part: JsonObject = { text: ttsText(segment.text) };
+          part.speech_metadata = metadata(segment.slow ? CLASS_STYLE.slow : CLASS_STYLE.model, twoSpeakers ? label(segment) : undefined);
+          return part;
+        })
+      : [
+          {
+            text:
+              `Read the following lines one by one ${CLASS_STYLE.model}. ` +
+              "Lines that start with [slow] are spoken slowly and very clearly for language learners; never say the tag [slow] itself." +
+              (twoSpeakers ? " A and B are the two speakers." : "") +
+              "\n" +
+              segments.map((segment) => `${twoSpeakers ? `${label(segment)}: ` : ""}${segment.slow ? "[slow] " : ""}${ttsText(segment.text)}`).join("\n"),
+          },
+        ];
+  return { contents: [{ role: "user", parts }], generationConfig: generationConfig(speechConfig, options) };
+}
+
+/** One job per track (classChunks gives exactly one chunk): the whole track is one Gemini request. */
 function classJobs(cls: SongClass, track: ClassTrack, voices: Record<ClassVoiceSlot, TtsVoiceName>): ClassJob[] {
   const byId = new Map((cls.segments ?? []).map((segment) => [segment.id, segment]));
   return classChunks(cls, track).map((chunk) => {
     const segments = chunk.ids.map((id) => byId.get(id)!).filter(Boolean);
-    const style = track === "teacher" ? CLASS_STYLE.teacher : chunk.slow ? CLASS_STYLE.slow : CLASS_STYLE.model;
-    const build = (options: RequestOptions): JsonObject => {
-      if (track === "model" && chunk.twoSpeakers) {
-        return multiSpeakerRequest(
-          segments.map((segment) => ({ speaker: segment.speaker === "b" ? "B" : "A", text: ttsText(segment.text) })),
-          [
-            { speaker: "A", voice: voices.modelA },
-            { speaker: "B", voice: voices.modelB },
-          ],
-          style,
-          options,
-        );
-      }
-      const text = segments.map((segment) => ttsText(segment.text)).join("\n\n");
-      return singleSpeakerRequest(text, track === "teacher" ? voices.teacher : voices.modelA, style, options);
-    };
+    const build = (options: RequestOptions): JsonObject =>
+      track === "teacher"
+        ? singleSpeakerRequest(segments.map((segment) => ttsText(segment.text)).join("\n\n"), voices.teacher, CLASS_STYLE.teacher, options)
+        : classModelRequest(segments, voices, chunk.twoSpeakers, options);
     return { chunk, segments, build };
   });
 }
@@ -1473,13 +1514,24 @@ export function classPlanForProject(
     characters,
     requests: jobs.length,
     cachedRequests,
-    estimatedSeconds: Math.round(characters / (track === "teacher" ? 13 : 10) + segments * 0.7),
+    estimatedSeconds: classExpectedSeconds(track, characters, segments),
     voices: track === "teacher" ? { teacher: voices.teacher } : twoSpeakers ? { modelA: voices.modelA, modelB: voices.modelB } : { modelA: voices.modelA },
     genders: track === "teacher" ? { teacher: genders.teacher } : twoSpeakers ? { modelA: genders.modelA, modelB: genders.modelB } : { modelA: genders.modelA },
     twoSpeakers,
     replaces: false,
   };
 }
+
+/** Rough spoken length of a track: what the plan shows and what a cut-short reply is measured against. */
+export function classExpectedSeconds(track: ClassTrack, characters: number, segments: number): number {
+  return Math.round(characters / (track === "teacher" ? 13 : 10) + segments * 0.7);
+}
+
+/** One request carries a whole track (10+ minutes of speech), so it may take far longer than a line. */
+export const CLASS_REQUEST_TIMEOUT_MS = 900_000;
+
+/** A reply under this share of the expected length most likely stopped early (Gemini's output cap). */
+export const CLASS_SHORT_RATIO = 0.5;
 
 export interface GeneratedClassTrack {
   mp3: Buffer;
@@ -1491,9 +1543,11 @@ export interface GeneratedClassTrack {
   cached: number;
   keySlots: number[];
   keySwitches: number;
+  /** The reply is far shorter than the text needs: probably cut off; the last segments may be missing. */
+  suspectShort: boolean;
 }
 
-/** Generate one class track: chunk requests (cached), joined with 0.7 s, first timings from the pauses. */
+/** Generate one class track: a single request (cached), first timings from the pauses; Whisper refines them. */
 export async function synthesizeClassTrack(
   cls: SongClass,
   track: ClassTrack,
@@ -1536,6 +1590,7 @@ export async function synthesizeClassTrack(
           },
         },
         signal,
+        CLASS_REQUEST_TIMEOUT_MS,
       );
       if (audio.samples.length === 0) throw new TtsError("Gemini returned empty audio / جمینی صدای خالی برگرداند", 502);
       writeCache(key0, audio);
@@ -1574,7 +1629,20 @@ export async function synthesizeClassTrack(
   const durationMs = Math.round(((pcm.length + MP3_ENCODER_DELAY) * 1000) / sampleRate);
   const storeKeys = classSegmentKeys(cls);
   const order = jobs.flatMap((job) => job.segments.map((segment) => storeKeys.get(segment.id)!));
-  return { mp3, durationMs, pieces, order, requests: jobs.length - cached, cached, keySlots: [...ring.used].sort((a, b) => a - b), keySwitches: ring.switches };
+  const voicedMs = placed.reduce((sum, clip) => sum + (clip.samples.length * 1000) / sampleRate, 0);
+  const expected = jobs.reduce((sum, job) => sum + classExpectedSeconds(track, job.chunk.chars, job.segments.length), 0);
+  const suspectShort = voicedMs < expected * 1000 * CLASS_SHORT_RATIO;
+  return {
+    mp3,
+    durationMs,
+    pieces,
+    order,
+    requests: jobs.length - cached,
+    cached,
+    keySlots: [...ring.used].sort((a, b) => a - b),
+    keySwitches: ring.switches,
+    suspectShort,
+  };
 }
 
 /** Full flow: generate, store in the class store, write the first timings (manual/confirmed ones are kept). */
@@ -1624,6 +1692,7 @@ export async function generateClassForProject(
     bytes: generated.mp3.length,
     keySlots: generated.keySlots.map((slot) => slot + 1),
     keySwitches: generated.keySwitches,
+    suspectShort: generated.suspectShort,
   });
   flushNow();
   return {
@@ -1638,5 +1707,6 @@ export async function generateClassForProject(
     voices: usedVoices,
     keySlots: generated.keySlots,
     keySwitches: generated.keySwitches,
+    suspectShort: generated.suspectShort,
   };
 }

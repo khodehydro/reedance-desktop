@@ -1493,18 +1493,14 @@ export function classIssues(content: DraftContent, strict = false): Issue[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* TTS plan: one file per track, chunked per chapter                    */
+/* TTS plan: one file per track, ONE request per track                  */
 /* ------------------------------------------------------------------ */
-
-export const CLASS_CHUNK_CHARS = 2400;
 
 export interface ClassChunk {
   track: ClassTrack;
-  /** Chapter id of the first use ("bank" for bank-only phrases). */
-  group: string;
-  slow: boolean;
   /** Needs the two-speaker request (a speaker "b" segment inside). */
   twoSpeakers: boolean;
+  /** Every segment of the track, in recording order. */
   ids: string[];
   chars: number;
 }
@@ -1537,39 +1533,31 @@ export function segmentGroups(cls: SongClass): Map<string, string> {
 }
 
 /**
- * Requests of one track. Teacher: consecutive segments of one chapter, at
- * most `maxChars` each. Model: per chapter first the slow repeat items, then
- * the rest (each pass in writing order), so one style fits a whole request.
- * A text change only changes the requests of its own chapter.
+ * The request of one track: the whole track in a single Gemini request (guide
+ * §11.3), so a class costs two requests, not one per chapter. Order: the
+ * segments array (writing order) grouped by the chapter of their first use,
+ * bank-only phrases last. Slow model segments keep their place and get the
+ * slow style per part. Returns [] for a track without text.
  */
-export function classChunks(cls: SongClass, track: ClassTrack, maxChars = CLASS_CHUNK_CHARS): ClassChunk[] {
+export function classChunks(cls: SongClass, track: ClassTrack): ClassChunk[] {
   const groups = segmentGroups(cls);
   const list = (cls.segments ?? []).filter((segment) => segment.track === track && segment.text.trim());
+  if (list.length === 0) return [];
   const groupOrder: string[] = [];
   for (const segment of list) {
     const group = groups.get(segment.id) ?? "bank";
     if (!groupOrder.includes(group)) groupOrder.push(group);
   }
   groupOrder.sort((a, b) => (a === "bank" ? 1 : b === "bank" ? -1 : 0));
-  const out: ClassChunk[] = [];
-  for (const group of groupOrder) {
-    const inGroup = list.filter((segment) => (groups.get(segment.id) ?? "bank") === group);
-    const passes = track === "model" ? [inGroup.filter((segment) => segment.slow), inGroup.filter((segment) => !segment.slow)] : [inGroup];
-    passes.forEach((pass, passIndex) => {
-      let current: ClassChunk | null = null;
-      for (const segment of pass) {
-        const length = [...segment.text.trim()].length + 1;
-        if (!current || current.chars + length > maxChars) {
-          current = { track, group, slow: track === "model" && passIndex === 0, twoSpeakers: false, ids: [], chars: 0 };
-          out.push(current);
-        }
-        current.ids.push(segment.id);
-        current.chars += length;
-        if (segment.speaker === "b") current.twoSpeakers = true;
-      }
-    });
-  }
-  return out;
+  const ordered = groupOrder.flatMap((group) => list.filter((segment) => (groups.get(segment.id) ?? "bank") === group));
+  return [
+    {
+      track,
+      twoSpeakers: ordered.some((segment) => segment.speaker === "b"),
+      ids: ordered.map((segment) => segment.id),
+      chars: ordered.reduce((sum, segment) => sum + [...segment.text.trim()].length + 1, 0),
+    },
+  ];
 }
 
 /* ------------------------------------------------------------------ */

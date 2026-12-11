@@ -1727,6 +1727,7 @@ export function createMockBridge(): StudioApi {
           voices: input.voices,
           keySlots: [],
           keySwitches: 0,
+          suspectShort: false,
         };
       },
     },
