@@ -44,7 +44,8 @@ export interface VoiceAsset {
 }
 
 export interface VoiceSourceAudio extends VoiceAsset {
-  origin: "tts" | "import";
+  /** tts = Gemini, import = a file, record = recorded in the Studio (1.0.49). */
+  origin: "tts" | "import" | "record";
   /** Gemini voice (tts only). */
   voice?: TtsVoiceName;
   /** Box ids in recording order and their script fingerprints at generation time (tts). */
@@ -55,7 +56,8 @@ export interface VoiceSourceAudio extends VoiceAsset {
 }
 
 export interface VoiceBoxFile extends VoiceAsset {
-  origin: "upload" | "cut";
+  /** upload = a file, cut = from the single recording, record = recorded in the Studio (1.0.49). */
+  origin: "upload" | "cut" | "record";
   /** cut: the source and the range it came from (a later change of bounds asks for a new cut). */
   cutFrom?: { sourceSha: string; startMs: number; endMs: number };
   /** Script fingerprint the audio was made from (tts cut). */
@@ -130,7 +132,7 @@ export function normalizeVoicesStore(value: unknown): VoicesStoreDoc {
     const src = raw.source as Record<string, unknown>;
     out.source = {
       ...source,
-      origin: src.origin === "tts" ? "tts" : "import",
+      origin: src.origin === "tts" ? "tts" : src.origin === "record" ? "record" : "import",
       ...(typeof src.voice === "string" ? { voice: src.voice as TtsVoiceName } : {}),
       ...(Array.isArray(src.order) ? { order: src.order.filter((id): id is string => typeof id === "string" && BOX_ID.test(id)) } : {}),
       ...(stringRecord(src.scriptKeys) ? { scriptKeys: stringRecord(src.scriptKeys) } : {}),
@@ -151,7 +153,7 @@ export function normalizeVoicesStore(value: unknown): VoicesStoreDoc {
       const cut = file.cutFrom as Record<string, unknown> | undefined;
       out.files[id] = {
         ...asset,
-        origin: file.origin === "cut" ? "cut" : "upload",
+        origin: file.origin === "cut" ? "cut" : file.origin === "record" ? "record" : "upload",
         ...(cut && typeof cut.sourceSha === "string" && Number.isFinite(Number(cut.startMs)) && Number.isFinite(Number(cut.endMs))
           ? { cutFrom: { sourceSha: cut.sourceSha, startMs: Math.round(Number(cut.startMs)), endMs: Math.round(Number(cut.endMs)) } }
           : {}),

@@ -646,3 +646,136 @@
   padding-top: 8px;
   border-top: 1px dashed var(--cb-line, var(--line));
 }
+
+/* ---------------------------------------------------------------- */
+/* Recorder (1.0.49): record a box voice or the single recording     */
+/* ---------------------------------------------------------------- */
+
+.va-drop {
+  position: relative;
+  border-radius: 10px;
+}
+
+.vr {
+  gap: 12px;
+}
+
+.vr-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.vr-settings,
+.vr-live {
+  display: grid;
+  gap: 8px;
+}
+
+.vr-meter {
+  position: relative;
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-low);
+}
+
+.vr-meter-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--ok);
+  transition: width 60ms linear;
+}
+
+.vr-meter.is-hot .vr-meter-fill {
+  background: var(--danger);
+}
+
+/* The good speech zone (about −30 to −8 dBFS). */
+.vr-meter-zone {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: 37%;
+  border-inline: 1px dashed var(--ok-line);
+}
+
+.vr-clock {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vr-clock strong {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.vr-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+  align-self: center;
+}
+
+.vr-dot.is-on {
+  background: var(--danger);
+  animation: vr-blink 1s steps(2, start) infinite;
+}
+
+@keyframes vr-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.vr-prompter {
+  max-height: 38vh;
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+  color: var(--text);
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.vr-prompter.is-live {
+  border-color: var(--accent-line);
+}
+
+.vr-audio {
+  width: 100%;
+}
+
+.vr-warnings {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vr-warnings li {
+  padding: 8px 10px;
+  border: 1px solid var(--warn-line);
+  border-radius: 10px;
+  background: var(--warn-soft);
+}
+
+.vr-warnings li.is-bad {
+  border-color: var(--bad-line);
+  background: var(--bad-soft);
+}
+
+@media (max-width: 760px) {
+  .vr-controls {
+    grid-template-columns: 1fr;
+  }
+}

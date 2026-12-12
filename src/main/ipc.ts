@@ -115,7 +115,7 @@ import {
   setVoicesVoice,
   voicesState,
 } from "./voicesStore";
-import { storeVoiceCuts } from "./voices";
+import { storeVoiceCuts, storeVoiceRecording } from "./voices";
 import { recordingSheet } from "../shared/songVoices";
 import { describeReelAsset, importReelAsset, readReelsDoc, REEL_OUTPUT_MAX_BYTES, removeReelsDoc, writeReelsDoc } from "./reels";
 import { REEL_IMAGE_EXTENSIONS, REEL_VIDEO_EXTENSIONS } from "../shared/reels";
@@ -1236,6 +1236,21 @@ export function registerIpc(): void {
       return { boxId: boxIdOf(slice.boxId), pcm: new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)) };
     });
     storeVoiceCuts(project, sampleRate, slices);
+    flushNow();
+    notifyChanged();
+    return voicesState(project, content, publishVoices());
+  });
+  ipcMain.handle(CH.voicesRecord, (_event, projectId: unknown, input: unknown) => {
+    const project = id(projectId, "projectId");
+    const content = voicesContent(project);
+    const value = obj(input, "input");
+    const sampleRate = num(value.sampleRate, "sampleRate", 8000, 48000);
+    if (!Number.isInteger(sampleRate)) throw new Error("sampleRate must be an integer");
+    const raw = value.pcm;
+    if (!(raw instanceof Uint8Array) || raw.byteLength % 2 !== 0 || raw.byteLength === 0) throw new Error("pcm must be 16-bit bytes");
+    const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
+    const target = value.target === "source" ? ({ kind: "source" } as const) : ({ kind: "box", boxId: boxIdOf(value.target) } as const);
+    storeVoiceRecording(project, content.voices!, target, sampleRate, pcm);
     flushNow();
     notifyChanged();
     return voicesState(project, content, publishVoices());

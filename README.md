@@ -171,12 +171,15 @@ with 1–6 boxes (usually 3–5), each a teaching point the other tabs do not gi
 common mistake of Persian speakers) with lines, a key point, examples, a 1.5–3 min
 teacher voice and 1–3 in-box checks (choice, true/false, blank, order, match,
 listen; wrong → answer + "listen again", never asked twice). The first box is free.
-Audio is **one file per box** (`voice-v-N.mp3`); the studio can cut them from one
-recording (one Gemini request or a teacher recording, pause/Whisper boundaries).
+Audio is **one file per box** (`voice-v-N.mp3`): recorded with the microphone in
+the Studio (1.0.49), uploaded or dropped on the box row, or cut from one recording
+(one Gemini request, a take recorded in the Studio or an imported teacher
+recording; pause/Whisper boundaries).
 Contract and full guide: `docs/interop/SONG_VOICES_FA.md`, schema
 `contracts/lesson-voices.fragment.json`, fixtures
 `contracts/fixtures/voices-quiet-step.rddraft.json` / `voices.lesson.json`, tests
-`tests/voices-contract.test.ts` and `tests/song-voices.test.ts`. The song class
+`tests/voices-contract.test.ts`, `tests/song-voices.test.ts` and
+`tests/voice-recording.test.ts`. The song class
 below is shelved (code kept, `publishClass` off).
 
 **Song class (contract; Studio support in 1.0.46)** — an optional `class` key in
@@ -257,9 +260,10 @@ validator check the links. Contract fragment:
 - **Store (`src/shared/voicesStore.ts`, `src/main/voicesStore.ts`):** per-box files, the optional single recording and its per-box boundaries live in `<studio>/voices/projects/<projectId>.json` (audio content-addressed in `<studio>/voices/audio/`), never in the draft. Boundaries are confirmed/manual-safe: pause split and Whisper never replace them without `overwrite`.
 - **Audio (`src/main/voices.ts`, `src/main/tts.ts`):** upload per box, or one recording from **one Gemini request** (gender + voice picked first; `suspectShort` when the reply is far too short) or an imported teacher take; boundaries from pauses or Whisper (`autoSync` target `voices`); the renderer decodes and cuts mono 24 kHz slices and the main process encodes MP3 64 kbps per box.
 - **Export:** gated by `Settings.publishVoices` (default off) and `voicesReadiness().complete`; each box file's SHA-256 is re-checked before writing; incomplete voices are dropped with `voicesSkippedReason`, never blocking the song. The pack ZIP may hold up to 12 entries.
-- **UI:** `components/voices/*` (editor, audio, simulator, tab), styles in `styles/voices.css`; the export tab and Settings carry the publish switch.
+- **Recording (1.0.49, `components/voices/VoiceRecorder.tsx`, `src/shared/voiceRecording.ts`):** a **Record** button on every box and **Record in one take** for the single recording. MediaRecorder (mono, optional noise suppression / auto gain, no echo cancellation), live level meter, teleprompter of `scriptFa`, 3 s count-in, pause/resume, max 15 min per box / 40 min in one take; review with playback, silence trim (300 ms pad) and level/clipping/length warnings (silent or <1 s blocks saving). The renderer decodes to mono 24 kHz PCM and `voices:record` encodes MP3 64 kbps (`storeVoiceRecording`, origin `record`, script fingerprint kept; a one-take recording replaces the source and its bounds). Per-row and single-recording drag & drop reuse `importBox` / `importSource`. `src/main/permissions.ts`: the session grants **only** `media` with audio, **only** to the Studio page (file:// or the dev server); everything else stays refused.
+- **UI:** `components/voices/*` (editor, audio, recorder, simulator, tab), styles in `styles/voices.css`; the export tab and Settings carry the publish switch.
 - **`validate:draft`:** a draft with `voices` gets the voices schema and V rules as errors and W rules as quality issues (blocking with `--strict`), plus `voices= voiceChecks=` in the stats; `--require-voices` makes a missing `voices` a quality issue.
-- **Tests:** `tests/song-voices.test.ts`, `tests/voices-contract.test.ts` and the voices smoke test in `tests/renderer-smoke.test.ts`.
+- **Tests:** `tests/song-voices.test.ts`, `tests/voices-contract.test.ts`, `tests/voice-recording.test.ts` and the voices and recorder smoke tests in `tests/renderer-smoke.test.ts`.
 
 ### Song class (1.0.46)
 

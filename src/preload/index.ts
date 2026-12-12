@@ -176,6 +176,7 @@ const api: StudioApi = {
     removeSource: (projectId) => ipcRenderer.invoke(CH.voicesRemoveSource, projectId),
     saveBounds: (projectId, entries, overwrite) => ipcRenderer.invoke(CH.voicesSaveBounds, projectId, entries, overwrite === true),
     cut: (projectId, input) => ipcRenderer.invoke(CH.voicesCut, projectId, input),
+    record: (projectId, input) => ipcRenderer.invoke(CH.voicesRecord, projectId, input),
     setVoice: (projectId, voice) => ipcRenderer.invoke(CH.voicesSetVoice, projectId, voice),
     ttsPlan: (projectId, voice) => ipcRenderer.invoke(CH.voicesTtsPlan, projectId, voice ?? null),
     ttsGenerate: (projectId, input) => ipcRenderer.invoke(CH.voicesTtsGenerate, projectId, input),

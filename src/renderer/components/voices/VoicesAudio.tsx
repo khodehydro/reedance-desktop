@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, FileAudio, FileText, Minus, Play, Plus, Scissors, Square, Trash2, Upload, Wand2, Waves } from "lucide-react";
+import { Check, FileAudio, FileText, Mic, Minus, Play, Plus, Scissors, Square, Trash2, Upload, Wand2, Waves } from "lucide-react";
 import { energyEnvelope } from "@shared/autoSync";
 import { estimateBoxMs, formatDuration, type SongVoices } from "@shared/songVoices";
 import { voiceGender, voicesOf, type TtsProgressEvent, type TtsVoiceName, type VoicesTtsPlan } from "@shared/tts";
@@ -11,12 +11,15 @@ import { formatBytes, formatMs } from "../../format";
 import { useLang } from "../../i18n";
 import { errorText } from "../ApiKeys";
 import { phaseText, voiceLabel, VoicePreview } from "../Tts";
+import type { RecordTarget } from "@shared/voiceRecording";
+import { DropZone } from "../DropZone";
 import { Badge, Button, Callout, Modal, Progress, useToast } from "../ui";
+import { VoiceRecorder } from "./VoiceRecorder";
 
 /**
  * Voices audio (voices guide §8). The pack always gets one file per box.
  * Two ways in:
- *  (a) upload a recording for each box;
+ *  (a) upload, drop or record (1.0.49) a voice for each box;
  *  (b) one recording of all boxes (one Gemini request or one teacher
  *      recording read with a two-second pause between boxes), whose box
  *      boundaries come from the pauses or Whisper and are adjusted by hand,
@@ -298,6 +301,7 @@ export function VoicesAudioPanel({
   const player = useRangePlayer();
   const [busy, setBusy] = useState<string | null>(null);
   const [ttsOpen, setTtsOpen] = useState(false);
+  const [recording, setRecording] = useState<RecordTarget | null>(null);
   const [syncStatus, setSyncStatus] = useState<AutoSyncStatus | null>(null);
   const [syncProgress, setSyncProgress] = useState<AutoSyncProgressEvent | null>(null);
 
@@ -312,8 +316,8 @@ export function VoicesAudioPanel({
   const doc = state.doc;
   const source = doc.source;
   const ids = useMemo(() => voices.boxes.map((box) => box.id), [voices.boxes]);
-  // Boxes with their own uploaded file are left alone by the cut unless the operator says otherwise.
-  const uploaded = ids.filter((id) => doc.files[id]?.origin === "upload");
+  // Boxes with their own uploaded or recorded file are left alone by the cut unless the operator says otherwise.
+  const uploaded = ids.filter((id) => doc.files[id]?.origin === "upload" || doc.files[id]?.origin === "record");
   const cutIds = uploaded.length === ids.length ? ids : ids.filter((id) => !uploaded.includes(id));
   const problems = source ? boundProblems(cutIds, doc.bounds, source.durationMs) : [];
   const statusById = useMemo(() => new Map(state.readiness.boxes.map((box) => [box.id, box])), [state.readiness.boxes]);
@@ -467,19 +471,23 @@ export function VoicesAudioPanel({
       toast.push(t(`${slices.length} باکس فایل جدای خودش را گرفت.`, `${slices.length} box(es) got their own file.`), "ok");
     });
 
-  const uploadBox = (boxId: string): Promise<void> =>
+  const uploadBox = (boxId: string, dropped?: File): Promise<void> =>
     act(`upload-${boxId}`, async () => {
-      const next = await api.voices.importBox(projectId, boxId);
+      const next = await api.voices.importBox(projectId, boxId, dropped);
       if (next) setState(next);
     });
+  const recordFor = (target: RecordTarget): void => {
+    player.stop();
+    setRecording(target);
+  };
   const removeBox = (boxId: string): Promise<void> =>
     act(`remove-${boxId}`, async () => {
       if (!window.confirm(t(`صدای ${boxId} حذف شود؟`, `Remove the voice of ${boxId}?`))) return;
       setState(await api.voices.removeBox(projectId, boxId));
     });
-  const importSource = (): Promise<void> =>
+  const importSource = (dropped?: File): Promise<void> =>
     act("source", async () => {
-      const next = await api.voices.importSource(projectId);
+      const next = await api.voices.importSource(projectId, dropped);
       if (next) setState(next);
     });
   const removeSource = (): Promise<void> =>
@@ -510,8 +518,8 @@ export function VoicesAudioPanel({
           </div>
           <p className="tiny muted">
             {t(
-              "راه الف: برای هر باکس فایل جدا بارگذاری کنید (mp3، m4a یا wav). راه ب: پایین‌تر یک فایل یکجا بسازید یا وارد کنید و ببُرید. هر دو راه آخرش همین فهرست را پر می‌کنند.",
-              "Way A: upload a separate file for each box (mp3, m4a or wav). Way B: generate or import one recording below and cut it. Both end up filling this list.",
+              "راه الف: برای هر باکس همین‌جا با میکروفون ضبط کنید، یا فایلش (mp3، m4a یا wav) را بارگذاری کنید یا روی ردیف باکس بکشید و رها کنید. راه ب: پایین‌تر یک فایل یکجا بسازید، ضبط یا وارد کنید و ببُرید. هر دو راه آخرش همین فهرست را پر می‌کنند.",
+              "Way A: record each box right here with the microphone, or upload its file (mp3, m4a or wav) or drop it on the box row. Way B: generate, record or import one recording below and cut it. Both end up filling this list.",
             )}
           </p>
           <div className="va-list">
@@ -522,244 +530,299 @@ export function VoicesAudioPanel({
               const key = `file-${box.id}`;
               const ms = file?.durationMs ?? 0;
               return (
-                <div key={box.id} className={`va-row${file ? " has-file" : ""}`}>
-                  <span className="ve-num">{index + 1}</span>
-                  <div className="va-main">
-                    <strong dir="rtl">{box.titleFa || box.id}</strong>
-                    <span className="tiny">
-                      {file ? (
-                        <>
-                          {formatDuration(ms)} · {formatBytes(file.bytes)} ·{" "}
-                          {file.origin === "cut" ? t("بریده از فایل یکجا", "cut from the recording") : file.label}
-                        </>
-                      ) : (
-                        t(`صدا ندارد · متن ≈ ${formatDuration(estimateBoxMs(box))}`, `no voice · script ≈ ${formatDuration(estimateBoxMs(box))}`)
-                      )}
-                    </span>
-                    <span className="row gap-sm wrap">
-                      {file && (ms < 60_000 || ms > 240_000) ? <Badge tone="warn">{t("طول خارج از ۱ تا ۴ دقیقه", "outside 1–4 min")}</Badge> : null}
-                      {status?.stale ? <Badge tone="warn">{t("متن بعد از ساخت صدا عوض شده", "script changed after the voice")}</Badge> : null}
-                      {status?.recut ? <Badge tone="warn">{t("مرز عوض شده؛ دوباره ببُرید", "boundary changed; cut again")}</Badge> : null}
-                    </span>
-                  </div>
-                  <div className="row gap-sm">
-                    {url ? (
+                <DropZone
+                  key={box.id}
+                  kind="audio"
+                  disabled={!!busy}
+                  onFile={(dropped) => void uploadBox(box.id, dropped)}
+                  label={
+                    file
+                      ? t(`رها کنید تا صدای ${box.id} جایگزین شود`, `Drop to replace the voice of ${box.id}`)
+                      : t(`رها کنید تا صدای ${box.id} شود`, `Drop to use as the voice of ${box.id}`)
+                  }
+                  className="va-drop"
+                >
+                  <div className={`va-row${file ? " has-file" : ""}`}>
+                    <span className="ve-num">{index + 1}</span>
+                    <div className="va-main">
+                      <strong dir="rtl">{box.titleFa || box.id}</strong>
+                      <span className="tiny">
+                        {file ? (
+                          <>
+                            {formatDuration(ms)} · {formatBytes(file.bytes)} ·{" "}
+                            {file.origin === "cut"
+                              ? t("بریده از فایل یکجا", "cut from the recording")
+                              : file.origin === "record"
+                                ? t("ضبط در استودیو", "recorded in the Studio")
+                                : file.label}
+                          </>
+                        ) : (
+                          t(`صدا ندارد · متن ≈ ${formatDuration(estimateBoxMs(box))}`, `no voice · script ≈ ${formatDuration(estimateBoxMs(box))}`)
+                        )}
+                      </span>
+                      <span className="row gap-sm wrap">
+                        {file && (ms < 60_000 || ms > 240_000) ? <Badge tone="warn">{t("طول خارج از ۱ تا ۴ دقیقه", "outside 1–4 min")}</Badge> : null}
+                        {status?.stale ? <Badge tone="warn">{t("متن بعد از ساخت صدا عوض شده", "script changed after the voice")}</Badge> : null}
+                        {status?.recut ? <Badge tone="warn">{t("مرز عوض شده؛ دوباره ببُرید", "boundary changed; cut again")}</Badge> : null}
+                      </span>
+                    </div>
+                    <div className="row gap-sm">
+                      {url ? (
+                        <Button
+                          size="sm"
+                          icon={player.playing === key ? Square : Play}
+                          onClick={() => (player.playing === key ? player.stop() : player.play(key, url))}
+                        >
+                          {player.playing === key ? t("توقف", "Stop") : t("پخش", "Play")}
+                        </Button>
+                      ) : null}
                       <Button
                         size="sm"
-                        icon={player.playing === key ? Square : Play}
-                        onClick={() => (player.playing === key ? player.stop() : player.play(key, url))}
-                      >
-                        {player.playing === key ? t("توقف", "Stop") : t("پخش", "Play")}
-                      </Button>
-                    ) : null}
-                    <Button size="sm" icon={Upload} disabled={!!busy} onClick={() => void uploadBox(box.id)}>
-                      {file ? t("جایگزینی", "Replace") : t("بارگذاری", "Upload")}
-                    </Button>
-                    {file ? (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        icon={Trash2}
+                        icon={Mic}
                         disabled={!!busy}
-                        onClick={() => void removeBox(box.id)}
-                        title={t("حذف صدا", "Remove voice")}
-                      />
-                    ) : null}
+                        onClick={() => recordFor({ kind: "box", boxId: box.id })}
+                        title={file ? t("ضبط دوباره با میکروفون", "Record again with the microphone") : t("ضبط با میکروفون", "Record with the microphone")}
+                      >
+                        {file ? t("ضبط دوباره", "Re-record") : t("ضبط", "Record")}
+                      </Button>
+                      <Button size="sm" icon={Upload} disabled={!!busy} onClick={() => void uploadBox(box.id)}>
+                        {file ? t("جایگزینی", "Replace") : t("بارگذاری", "Upload")}
+                      </Button>
+                      {file ? (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          icon={Trash2}
+                          disabled={!!busy}
+                          onClick={() => void removeBox(box.id)}
+                          title={t("حذف صدا", "Remove voice")}
+                        />
+                      ) : null}
+                    </div>
                   </div>
-                </div>
+                </DropZone>
               );
             })}
           </div>
         </div>
       </section>
 
-      <section className="panel">
-        <div className="panel-body stack">
-          <div className="row between wrap gap-sm">
-            <h3 className="ve-title">{t("راه ب: یک فایل یکجا برای همهٔ باکس‌ها", "Way B: one recording for every box")}</h3>
-            <div className="row gap-sm wrap">
-              <Button size="sm" variant="primary" icon={Wand2} disabled={!!busy} onClick={() => setTtsOpen(true)}>
-                {t("ساخت با Gemini (یک درخواست)", "Generate with Gemini (one request)")}
-              </Button>
-              <Button size="sm" icon={FileAudio} disabled={!!busy} onClick={() => void importSource()}>
-                {source ? t("جایگزینی با ضبط مدرس", "Replace with a teacher recording") : t("وارد کردن ضبط مدرس", "Import a teacher recording")}
-              </Button>
-              <Button size="sm" icon={FileText} disabled={!!busy} onClick={() => void saveSheet()}>
-                {t("برگهٔ ضبط (.txt)", "Recording sheet (.txt)")}
-              </Button>
+      <DropZone
+        kind="audio"
+        disabled={!!busy}
+        onFile={(dropped) => void importSource(dropped)}
+        label={
+          source
+            ? t("رها کنید تا فایل یکجا جایگزین شود", "Drop to replace the single recording")
+            : t("رها کنید تا فایل یکجای همهٔ باکس‌ها شود", "Drop to use as the recording of every box")
+        }
+      >
+        <section className="panel">
+          <div className="panel-body stack">
+            <div className="row between wrap gap-sm">
+              <h3 className="ve-title">{t("راه ب: یک فایل یکجا برای همهٔ باکس‌ها", "Way B: one recording for every box")}</h3>
+              <div className="row gap-sm wrap">
+                <Button size="sm" variant="primary" icon={Wand2} disabled={!!busy} onClick={() => setTtsOpen(true)}>
+                  {t("ساخت با Gemini (یک درخواست)", "Generate with Gemini (one request)")}
+                </Button>
+                <Button size="sm" icon={Mic} disabled={!!busy} onClick={() => recordFor({ kind: "source" })}>
+                  {source ? t("ضبط دوباره یکجا", "Record again in one take") : t("ضبط یکجا با میکروفون", "Record in one take")}
+                </Button>
+                <Button size="sm" icon={FileAudio} disabled={!!busy} onClick={() => void importSource()}>
+                  {source ? t("جایگزینی با ضبط مدرس", "Replace with a teacher recording") : t("وارد کردن ضبط مدرس", "Import a teacher recording")}
+                </Button>
+                <Button size="sm" icon={FileText} disabled={!!busy} onClick={() => void saveSheet()}>
+                  {t("برگهٔ ضبط (.txt)", "Recording sheet (.txt)")}
+                </Button>
+              </div>
             </div>
-          </div>
-          <p className="tiny muted">
-            {t(
-              "مدرس متن باکس‌ها را به ترتیب از روی برگهٔ ضبط می‌خواند و بین هر دو باکس حدود دو ثانیه مکث می‌کند. برای مرزها فقط شروع و پایان هر باکس لازم است: «از مکث‌ها» سریع است؛ Whisper با متن باکس‌ها دقیق‌تر است؛ بعد گوش کنید، اگر لازم بود جابه‌جا کنید و «برش» بزنید.",
-              "The teacher reads the box scripts in order from the recording sheet with about two seconds of pause between boxes. Only each box's start and end are needed: “From pauses” is quick; Whisper with the scripts is more precise; then listen, adjust if needed and cut.",
-            )}
-          </p>
-          {source ? (
-            <>
-              <div className="row between wrap gap-sm va-source">
-                <span>
-                  <b>{source.origin === "tts" ? `Gemini · ${source.voice ? voiceLabel(source.voice, "fa") : ""}` : source.label}</b>{" "}
-                  <span className="tiny">
-                    {formatDuration(source.durationMs)} · {formatBytes(source.bytes)}
+            <p className="tiny muted">
+              {t(
+                "مدرس متن باکس‌ها را به ترتیب از روی برگهٔ ضبط می‌خواند و بین هر دو باکس حدود دو ثانیه مکث می‌کند. برای مرزها فقط شروع و پایان هر باکس لازم است: «از مکث‌ها» سریع است؛ Whisper با متن باکس‌ها دقیق‌تر است؛ بعد گوش کنید، اگر لازم بود جابه‌جا کنید و «برش» بزنید.",
+                "The teacher reads the box scripts in order from the recording sheet with about two seconds of pause between boxes. Only each box's start and end are needed: “From pauses” is quick; Whisper with the scripts is more precise; then listen, adjust if needed and cut.",
+              )}
+            </p>
+            {source ? (
+              <>
+                <div className="row between wrap gap-sm va-source">
+                  <span>
+                    <b>
+                      {source.origin === "tts"
+                        ? `Gemini · ${source.voice ? voiceLabel(source.voice, "fa") : ""}`
+                        : source.origin === "record"
+                          ? t("ضبط در استودیو", "Recorded in the Studio")
+                          : source.label}
+                    </b>{" "}
+                    <span className="tiny">
+                      {formatDuration(source.durationMs)} · {formatBytes(source.bytes)}
+                    </span>
                   </span>
-                </span>
-                <div className="row gap-sm">
-                  {state.urls.source ? (
+                  <div className="row gap-sm">
+                    {state.urls.source ? (
+                      <Button
+                        size="sm"
+                        icon={player.playing === "source" ? Square : Play}
+                        onClick={() => (player.playing === "source" ? player.stop() : player.play("source", state.urls.source!))}
+                      >
+                        {t("پخش کل", "Play all")}
+                      </Button>
+                    ) : null}
                     <Button
                       size="sm"
-                      icon={player.playing === "source" ? Square : Play}
-                      onClick={() => (player.playing === "source" ? player.stop() : player.play("source", state.urls.source!))}
-                    >
-                      {t("پخش کل", "Play all")}
-                    </Button>
-                  ) : null}
+                      variant="ghost"
+                      icon={Trash2}
+                      disabled={!!busy}
+                      onClick={() => void removeSource()}
+                      title={t("حذف فایل یکجا", "Remove the recording")}
+                    />
+                  </div>
+                </div>
+                {source.suspectShort ? (
+                  <Callout tone="warn">
+                    {t(
+                      "پاسخ Gemini خیلی کوتاه‌تر از متن بود؛ احتمالاً آخر صدا بریده شده. باکس آخر را تا انتها گوش کنید و اگر ناقص بود دوباره بسازید.",
+                      "The Gemini reply was far shorter than the text; the end is probably cut off. Listen to the last box to the end and generate again if it is incomplete.",
+                    )}
+                  </Callout>
+                ) : null}
+                <div className="row gap-sm wrap">
+                  <Button size="sm" icon={Waves} disabled={!!busy} onClick={() => void silence()}>
+                    {t("مرز از مکث‌ها", "Boundaries from pauses")}
+                  </Button>
                   <Button
                     size="sm"
-                    variant="ghost"
-                    icon={Trash2}
-                    disabled={!!busy}
-                    onClick={() => void removeSource()}
-                    title={t("حذف فایل یکجا", "Remove the recording")}
-                  />
+                    icon={Wand2}
+                    disabled={!!busy || !model}
+                    onClick={() => void whisper()}
+                    title={model ? undefined : t("مدل Whisper دانلود نشده", "No Whisper model downloaded")}
+                  >
+                    {t("مرز با Whisper", "Boundaries with Whisper")}
+                  </Button>
+                  <Button size="sm" icon={Check} disabled={!!busy || !Object.keys(doc.bounds).length} onClick={() => void confirmAll()}>
+                    {t("تأیید همه", "Confirm all")}
+                  </Button>
+                  <Button size="sm" variant="primary" icon={Scissors} disabled={!!busy || problems.length > 0} onClick={() => void cut()}>
+                    {t("برش به فایل باکس‌ها", "Cut into box files")}
+                  </Button>
                 </div>
-              </div>
-              {source.suspectShort ? (
-                <Callout tone="warn">
-                  {t(
-                    "پاسخ Gemini خیلی کوتاه‌تر از متن بود؛ احتمالاً آخر صدا بریده شده. باکس آخر را تا انتها گوش کنید و اگر ناقص بود دوباره بسازید.",
-                    "The Gemini reply was far shorter than the text; the end is probably cut off. Listen to the last box to the end and generate again if it is incomplete.",
-                  )}
-                </Callout>
-              ) : null}
-              <div className="row gap-sm wrap">
-                <Button size="sm" icon={Waves} disabled={!!busy} onClick={() => void silence()}>
-                  {t("مرز از مکث‌ها", "Boundaries from pauses")}
-                </Button>
-                <Button
-                  size="sm"
-                  icon={Wand2}
-                  disabled={!!busy || !model}
-                  onClick={() => void whisper()}
-                  title={model ? undefined : t("مدل Whisper دانلود نشده", "No Whisper model downloaded")}
-                >
-                  {t("مرز با Whisper", "Boundaries with Whisper")}
-                </Button>
-                <Button size="sm" icon={Check} disabled={!!busy || !Object.keys(doc.bounds).length} onClick={() => void confirmAll()}>
-                  {t("تأیید همه", "Confirm all")}
-                </Button>
-                <Button size="sm" variant="primary" icon={Scissors} disabled={!!busy || problems.length > 0} onClick={() => void cut()}>
-                  {t("برش به فایل باکس‌ها", "Cut into box files")}
-                </Button>
-              </div>
-              {busy === "whisper" && syncProgress ? (
-                <div className="stack">
-                  <Progress value={syncProgress.percent ?? 0} max={100} />
-                  <span className="tiny">Whisper · {syncProgress.phase}</span>
-                </div>
-              ) : null}
-              <table className="va-bounds">
-                <thead>
-                  <tr>
-                    <th>{t("باکس", "Box")}</th>
-                    <th>{t("شروع (ثانیه)", "Start (s)")}</th>
-                    <th>{t("پایان (ثانیه)", "End (s)")}</th>
-                    <th>{t("طول", "Length")}</th>
-                    <th>{t("منبع", "Source")}</th>
-                    <th />
-                  </tr>
-                </thead>
-                <tbody>
-                  {voices.boxes.map((box, index) => {
-                    const bound = doc.bounds[box.id];
-                    const low = !!bound && !bound.confirmed && bound.source !== "manual" && (bound.confidence ?? 1) < VOICE_LOW_CONFIDENCE;
-                    const key = `range-${box.id}`;
-                    return (
-                      <tr key={box.id} className={low ? "is-low" : bound?.confirmed ? "is-ok" : ""}>
-                        <td>
-                          <span className="ve-num">{index + 1}</span> <span dir="rtl">{box.titleFa || box.id}</span>
-                        </td>
-                        {(["startMs", "endMs"] as const).map((edge) => (
-                          <td key={edge}>
-                            <div className="row gap-sm va-edge">
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                icon={Minus}
-                                disabled={!bound || !!busy}
-                                onClick={() => void nudge(box.id, edge, -250)}
-                                title="−0.25 s"
-                              />
-                              <input
-                                className="input mono"
-                                key={`${box.id}-${edge}-${bound?.[edge] ?? "none"}`}
-                                defaultValue={bound ? (bound[edge] / 1000).toFixed(2) : ""}
-                                onBlur={(event) => {
-                                  const text = event.target.value.trim();
-                                  if (text && (!bound || Math.abs(Number(text) * 1000 - bound[edge]) > 5)) void setEdge(box.id, edge, text);
-                                }}
-                                aria-label={edge === "startMs" ? t("شروع", "Start") : t("پایان", "End")}
-                              />
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                icon={Plus}
-                                disabled={!bound || !!busy}
-                                onClick={() => void nudge(box.id, edge, 250)}
-                                title="+0.25 s"
-                              />
-                            </div>
+                {busy === "whisper" && syncProgress ? (
+                  <div className="stack">
+                    <Progress value={syncProgress.percent ?? 0} max={100} />
+                    <span className="tiny">Whisper · {syncProgress.phase}</span>
+                  </div>
+                ) : null}
+                <table className="va-bounds">
+                  <thead>
+                    <tr>
+                      <th>{t("باکس", "Box")}</th>
+                      <th>{t("شروع (ثانیه)", "Start (s)")}</th>
+                      <th>{t("پایان (ثانیه)", "End (s)")}</th>
+                      <th>{t("طول", "Length")}</th>
+                      <th>{t("منبع", "Source")}</th>
+                      <th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {voices.boxes.map((box, index) => {
+                      const bound = doc.bounds[box.id];
+                      const low = !!bound && !bound.confirmed && bound.source !== "manual" && (bound.confidence ?? 1) < VOICE_LOW_CONFIDENCE;
+                      const key = `range-${box.id}`;
+                      return (
+                        <tr key={box.id} className={low ? "is-low" : bound?.confirmed ? "is-ok" : ""}>
+                          <td>
+                            <span className="ve-num">{index + 1}</span> <span dir="rtl">{box.titleFa || box.id}</span>
                           </td>
-                        ))}
-                        <td className="mono">{bound ? formatDuration(bound.endMs - bound.startMs) : "—"}</td>
-                        <td>
-                          {bound ? (
-                            <span className="tiny">
-                              {sourceLabel(bound.source, t)}
-                              {bound.confidence !== undefined && bound.source !== "manual" ? ` ${Math.round(bound.confidence * 100)}%` : ""}
-                              {bound.confirmed ? ` · ${t("تأیید", "ok")}` : ""}
-                            </span>
-                          ) : (
-                            <span className="tiny">—</span>
-                          )}
-                        </td>
-                        <td>
-                          {bound && state.urls.source ? (
-                            <div className="row gap-sm">
-                              <Button
-                                size="sm"
-                                icon={player.playing === key ? Square : Play}
-                                onClick={() => (player.playing === key ? player.stop() : player.play(key, state.urls.source!, bound.startMs, bound.endMs))}
-                                title={t("پخش این باکس", "Play this box")}
-                              />
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                onClick={() => player.play(`${key}-end`, state.urls.source!, Math.max(bound.startMs, bound.endMs - 4000), bound.endMs)}
-                                title={t("۴ ثانیهٔ آخر", "Last 4 seconds")}
-                              >
-                                {t("انتها", "End")}
-                              </Button>
-                            </div>
-                          ) : null}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-              {problems.length ? (
-                <Callout tone="warn">
-                  {t("پیش از برش درست کنید:", "Fix before cutting:")} <span dir="ltr">{problems.join(" · ")}</span>
-                </Callout>
-              ) : null}
-            </>
-          ) : (
-            <p className="muted">{t("هنوز فایل یکجا نیست.", "No single recording yet.")}</p>
-          )}
-        </div>
-      </section>
+                          {(["startMs", "endMs"] as const).map((edge) => (
+                            <td key={edge}>
+                              <div className="row gap-sm va-edge">
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  icon={Minus}
+                                  disabled={!bound || !!busy}
+                                  onClick={() => void nudge(box.id, edge, -250)}
+                                  title="−0.25 s"
+                                />
+                                <input
+                                  className="input mono"
+                                  key={`${box.id}-${edge}-${bound?.[edge] ?? "none"}`}
+                                  defaultValue={bound ? (bound[edge] / 1000).toFixed(2) : ""}
+                                  onBlur={(event) => {
+                                    const text = event.target.value.trim();
+                                    if (text && (!bound || Math.abs(Number(text) * 1000 - bound[edge]) > 5)) void setEdge(box.id, edge, text);
+                                  }}
+                                  aria-label={edge === "startMs" ? t("شروع", "Start") : t("پایان", "End")}
+                                />
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  icon={Plus}
+                                  disabled={!bound || !!busy}
+                                  onClick={() => void nudge(box.id, edge, 250)}
+                                  title="+0.25 s"
+                                />
+                              </div>
+                            </td>
+                          ))}
+                          <td className="mono">{bound ? formatDuration(bound.endMs - bound.startMs) : "—"}</td>
+                          <td>
+                            {bound ? (
+                              <span className="tiny">
+                                {sourceLabel(bound.source, t)}
+                                {bound.confidence !== undefined && bound.source !== "manual" ? ` ${Math.round(bound.confidence * 100)}%` : ""}
+                                {bound.confirmed ? ` · ${t("تأیید", "ok")}` : ""}
+                              </span>
+                            ) : (
+                              <span className="tiny">—</span>
+                            )}
+                          </td>
+                          <td>
+                            {bound && state.urls.source ? (
+                              <div className="row gap-sm">
+                                <Button
+                                  size="sm"
+                                  icon={player.playing === key ? Square : Play}
+                                  onClick={() => (player.playing === key ? player.stop() : player.play(key, state.urls.source!, bound.startMs, bound.endMs))}
+                                  title={t("پخش این باکس", "Play this box")}
+                                />
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => player.play(`${key}-end`, state.urls.source!, Math.max(bound.startMs, bound.endMs - 4000), bound.endMs)}
+                                  title={t("۴ ثانیهٔ آخر", "Last 4 seconds")}
+                                >
+                                  {t("انتها", "End")}
+                                </Button>
+                              </div>
+                            ) : null}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+                {problems.length ? (
+                  <Callout tone="warn">
+                    {t("پیش از برش درست کنید:", "Fix before cutting:")} <span dir="ltr">{problems.join(" · ")}</span>
+                  </Callout>
+                ) : null}
+              </>
+            ) : (
+              <p className="muted">{t("هنوز فایل یکجا نیست.", "No single recording yet.")}</p>
+            )}
+          </div>
+        </section>
+      </DropZone>
 
+      <VoiceRecorder
+        projectId={projectId}
+        voices={voices}
+        target={recording}
+        replaces={recording ? (recording.kind === "source" ? !!source : !!doc.files[recording.boxId]) : false}
+        onClose={() => setRecording(null)}
+        onSaved={setState}
+        beforeServer={beforeServer}
+      />
       <VoicesTtsDialog open={ttsOpen} onClose={() => setTtsOpen(false)} projectId={projectId} voices={voices} setState={setState} beforeServer={beforeServer} />
     </div>
   );

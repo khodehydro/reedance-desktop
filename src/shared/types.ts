@@ -1466,6 +1466,8 @@ export interface StudioApi {
     saveBounds(projectId: string, entries: VoiceBoundInput[], overwrite?: boolean): Promise<{ applied: number; kept: number; state: VoicesState }>;
     /** Box slices of the single recording (16-bit mono PCM), each stored as the box's own MP3. */
     cut(projectId: string, input: { sampleRate: number; slices: { boxId: string; pcm: Uint8Array }[] }): Promise<VoicesState>;
+    /** A take recorded in the Studio (16-bit mono PCM): one box's voice, or the single recording of every box (1.0.49). */
+    record(projectId: string, input: { target: "source" | string; sampleRate: number; pcm: Uint8Array }): Promise<VoicesState>;
     setVoice(projectId: string, voice: TtsVoiceName | null): Promise<VoicesState>;
     ttsPlan(projectId: string, voice?: TtsVoiceName): Promise<VoicesTtsPlan>;
     /** One Gemini request for every box; progress on `tts.onProgress`, `tts.cancel` stops it. */

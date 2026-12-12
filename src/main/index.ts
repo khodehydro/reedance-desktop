@@ -1,6 +1,7 @@
 import path from "node:path";
 import { BrowserWindow, Menu, app, dialog, nativeImage, session, shell } from "electron";
 import { CH } from "../shared/ipc";
+import { allowPermissionCheck, allowPermissionRequest } from "./permissions";
 import { closeDatabase, flushNow, openDatabase } from "./db";
 import { purgePackManifests } from "./songPacks";
 import { getSettings } from "./settings";
@@ -203,8 +204,14 @@ app.whenReady().then(async () => {
     } catch (error) {
       console.error("could not remove old pack manifests", error);
     }
-    session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
-    session.defaultSession.setPermissionCheckHandler(() => false);
+    // Everything is refused except the microphone for the Studio page itself (voices recorder, 1.0.49).
+    const permissionDevUrl = isDev ? process.env.REEDANCE_DEV_URL : undefined;
+    session.defaultSession.setPermissionRequestHandler((_contents, permission, callback, details) =>
+      callback(allowPermissionRequest(permission, details as { mediaTypes?: string[]; requestingUrl?: string }, permissionDevUrl)),
+    );
+    session.defaultSession.setPermissionCheckHandler((_contents, permission, requestingOrigin, details) =>
+      allowPermissionCheck(permission, requestingOrigin, details as { mediaType?: string; requestingUrl?: string }, permissionDevUrl),
+    );
     registerMediaProtocol();
     registerIpc();
     buildMenu();

@@ -1798,6 +1798,12 @@ export function createMockBridge(): StudioApi {
         }
         return mockVoicesState();
       },
+      record: async (_projectId, input) => {
+        const ms = Math.round((input.pcm.byteLength / 2 / input.sampleRate) * 1000);
+        if (input.target === "source") voicesDoc = { ...voicesDoc, source: { ...mockAsset("voices-recorded", ms), origin: "record" }, bounds: {} };
+        else voicesDoc.files[input.target] = { ...mockAsset(`record-${input.target}`, ms), origin: "record" };
+        return mockVoicesState();
+      },
       setVoice: async (_projectId, voice) => {
         if (voice) voicesDoc.voice = voice;
         else delete voicesDoc.voice;

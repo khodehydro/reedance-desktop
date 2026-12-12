@@ -116,6 +116,7 @@ export const CH = {
   voicesRemoveSource: "voices:remove-source",
   voicesSaveBounds: "voices:save-bounds",
   voicesCut: "voices:cut",
+  voicesRecord: "voices:record",
   voicesSetVoice: "voices:set-voice",
   voicesTtsPlan: "voices:tts-plan",
   voicesTtsGenerate: "voices:tts-generate",

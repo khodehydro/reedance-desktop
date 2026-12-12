@@ -1190,3 +1190,46 @@ test("1.0.48: the voices tab edits, cuts, reviews and plays the teacher boxes", 
   assert.ok((doc.querySelector(".vs-check-count")?.textContent ?? "").includes("سؤال 1"), "the first check is shown");
   assert.deepEqual(errors, [], errors.join("; "));
 });
+
+test("1.0.49: every voice box can be recorded in the Studio, besides upload and drag & drop", async () => {
+  const { window, errors } = await boot("http://localhost/");
+  const doc = window.document;
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  const card = doc.querySelector(".project-card");
+  const openButton = Array.from(card!.querySelectorAll("button")).find((button) => /بازکردن|باز کردن|Open/i.test(button.textContent ?? ""));
+  (openButton as unknown as HTMLElement).click();
+  await wait(200);
+  const tab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("ویس‌ها"));
+  (tab as unknown as HTMLElement).click();
+  await wait(250);
+  const audioView = Array.from(doc.querySelectorAll(".voices-tab .ct-view")).find((element) => (element.textContent ?? "").includes("صدا"));
+  (audioView as unknown as HTMLElement).click();
+  await wait(200);
+
+  const rows = Array.from(doc.querySelectorAll(".va-list .va-row"));
+  assert.ok(rows.length >= 3, "every box has a row");
+  assert.equal(doc.querySelectorAll(".va-list .va-drop.dropzone-audio").length, rows.length, "every box row is a drop target");
+  for (const row of rows) {
+    const labels = Array.from(row.querySelectorAll("button")).map((button) => button.textContent ?? "");
+    assert.ok(labels.some((label) => /^(ضبط|ضبط دوباره)$/.test(label.trim())), `record button in ${row.textContent}`);
+    assert.ok(labels.some((label) => /بارگذاری|جایگزینی/.test(label)), "upload stays");
+  }
+  assert.ok(
+    Array.from(doc.querySelectorAll(".voices-audio button")).some((button) => /ضبط یکجا|ضبط دوباره یکجا/.test(button.textContent ?? "")),
+    "the single recording can be recorded too",
+  );
+
+  // jsdom has no microphone: the recorder opens and says so instead of failing.
+  const record = Array.from(rows[0].querySelectorAll("button")).find((button) => /^(ضبط|ضبط دوباره)$/.test((button.textContent ?? "").trim()));
+  (record as unknown as HTMLElement).click();
+  await wait(150);
+  assert.ok(doc.querySelector(".modal .vr"), "the recorder opens");
+  assert.ok(doc.querySelector(".modal .vr-prompter"), "the box script is shown while recording");
+  assert.match(doc.querySelector(".modal .callout")?.textContent ?? "", /در دسترس نیست|جایگزین می‌شود/);
+  const start = Array.from(doc.querySelectorAll(".modal button")).find((button) => (button.textContent ?? "").includes("شروع ضبط")) as unknown as HTMLButtonElement;
+  assert.ok(start?.disabled, "recording cannot start without a microphone");
+  (doc.querySelector(".modal-close") as unknown as HTMLElement).click();
+  await wait(100);
+  assert.equal(doc.querySelector(".modal .vr"), null, "the recorder closes");
+  assert.deepEqual(errors, [], errors.join("; "));
+});

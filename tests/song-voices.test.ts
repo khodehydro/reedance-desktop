@@ -35,7 +35,7 @@ import { importAudio } from "../src/main/media";
 import { getProjectDetail, saveMarks, saveMedia, saveRights } from "../src/main/projects";
 import { readVoicesStore, removeVoiceBoxFile, saveVoiceBounds, voicesState } from "../src/main/voicesStore";
 import { generateVoicesForProject, voicesPlanForProject, type FetchLike, type TtsTransport } from "../src/main/tts";
-import { storeVoiceCuts } from "../src/main/voices";
+import { storeVoiceCuts, storeVoiceRecording } from "../src/main/voices";
 import { updateSettings } from "../src/main/settings";
 import { runExport } from "../src/main/exporter";
 import { decryptPack } from "../src/main/crypto/pack";
@@ -586,4 +586,46 @@ test("the pack ZIP takes up to six box voices, each at most once, and no unknown
   assert.equal(readZipStrict(buildZip([...base, ...all])).entries.length, 12);
   assert.throws(() => buildZip([...base.slice(0, 2), all[0], { ...all[0], name: "voice-v-1.wav" }]), /at most one/);
   assert.throws(() => buildZip([...base.slice(0, 2), { ...all[0], name: "voice-v-7.mp3" as ZipEntryInput["name"] }]), /unknown voice entry/);
+});
+
+test("recording in the Studio (1.0.49): a box take becomes that box's MP3; a take of every box becomes the single recording", () => {
+  const content = getProjectDetail(projectId).content as DraftContent;
+  const voices = content.voices!;
+  // One box: stored as the box's own file, marked as recorded, with the script fingerprint, and kept out of the cut.
+  storeVoiceRecording(projectId, voices, { kind: "box", boxId: "v-1" }, 24_000, tone(4000));
+  let doc = readVoicesStore(projectId);
+  const v1 = doc.files["v-1"];
+  assert.equal(v1.origin, "record");
+  assert.equal(v1.extension, "mp3");
+  assert.ok(Math.abs(v1.durationMs - 4000) < 100, String(v1.durationMs));
+  assert.equal(v1.scriptKey, scriptKey(voices.boxes[0].scriptFa));
+  assert.equal(normalizeVoicesStore(JSON.parse(JSON.stringify(doc))).files["v-1"].origin, "record", "the origin survives a reload");
+  let readiness = voicesState(projectId, content, true).readiness;
+  const status = readiness.boxes.find((box) => box.id === "v-1")!;
+  assert.equal(status.stale, false);
+  assert.equal(status.recut, false);
+  // Guards: unknown box, too short, too long.
+  assert.throws(() => storeVoiceRecording(projectId, voices, { kind: "box", boxId: "v-9" }, 24_000, tone(2000)), /unknown box/);
+  assert.throws(() => storeVoiceRecording(projectId, voices, { kind: "box", boxId: "v-1" }, 24_000, tone(500)), /shorter than one second/);
+  assert.throws(() => storeVoiceRecording(projectId, voices, { kind: "box", boxId: "v-1" }, 8000, new Int16Array(8000 * 60 * 16)), /longer than 15 minutes/);
+  // Every box in one take: the new single recording with the box order and fingerprints; the old bounds go.
+  storeVoiceRecording(projectId, voices, { kind: "source" }, 24_000, tone(6000));
+  doc = readVoicesStore(projectId);
+  assert.equal(doc.source?.origin, "record");
+  assert.deepEqual(doc.source?.order, ["v-1", "v-2", "v-3"]);
+  assert.equal(doc.source?.scriptKeys?.["v-2"], scriptKey(voices.boxes[1].scriptFa));
+  assert.deepEqual(doc.bounds, {});
+  assert.equal(normalizeVoicesStore(JSON.parse(JSON.stringify(doc))).source?.origin, "record");
+  // Box files cut from the old recording now ask for a new cut (a notice); the recorded box is untouched.
+  readiness = voicesState(projectId, content, true).readiness;
+  assert.ok(readiness.boxes.find((box) => box.id === "v-2")?.recut, "v-2 was cut from the old recording");
+  assert.equal(readiness.boxes.find((box) => box.id === "v-1")?.recut, false);
+  // A cut of the recorded source carries its fingerprints like a Gemini one (v-3 was removed by the export test).
+  saveVoiceBounds(projectId, [{ boxId: "v-3", startMs: 3000, endMs: 6000, source: "manual", confirmed: true }], false);
+  storeVoiceCuts(projectId, 24_000, [{ boxId: "v-3", pcm: tone(3000) }]);
+  doc = readVoicesStore(projectId);
+  assert.equal(doc.files["v-3"].scriptKey, scriptKey(voices.boxes[2].scriptFa));
+  assert.equal(doc.files["v-3"].cutFrom?.sourceSha, doc.source?.sha256);
+  readiness = voicesState(projectId, content, true).readiness;
+  assert.equal(readiness.complete, true, readiness.blockersEn.join("; "));
 });
