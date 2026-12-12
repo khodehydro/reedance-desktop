@@ -556,7 +556,13 @@ export function ProjectPage({
         ) : tab === "preview" ? (
           <PreviewTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} onOpenExport={() => setTab("review")} onChanged={reload} />
         ) : (
-          <ReviewExportTab detail={detail} onChanged={reload} onOpenTimeline={() => setTab("timeline")} onOpenStats={onOpenStats} />
+          <ReviewExportTab
+            detail={detail}
+            onChanged={reload}
+            onOpenTimeline={() => setTab("timeline")}
+            onOpenStats={onOpenStats}
+            onOpenClass={() => setTab("class")}
+          />
         )}
       </SegmentAudioProvider>
 

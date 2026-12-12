@@ -1040,6 +1040,8 @@ export interface ExportOutcome {
   classPublished?: boolean;
   /** Why the class stayed out of this pack (switch on but incomplete). */
   classSkippedReason?: string;
+  /** The same reason in Persian (what the export tab shows). */
+  classSkippedReasonFa?: string;
   usedTestKeys: boolean;
   verification: {
     packLength: number;

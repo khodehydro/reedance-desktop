@@ -582,6 +582,7 @@ test("export: an incomplete class never blocks the song; the reason is reported"
   const { outcome, lesson, names } = exportPack("1.0.2");
   assert.equal(outcome.classPublished, false);
   assert.match(outcome.classSkippedReason ?? "", /model audio is missing/);
+  assert.match(outcome.classSkippedReasonFa ?? "", /صدای گویندهٔ نمونه ساخته نشده/, "the export tab shows the reason in Persian");
   assert.equal(lesson.class, undefined);
   assert.ok(!names.some((name) => name.startsWith("class-")));
   updateSettings({ publishClass: false });

@@ -785,14 +785,18 @@ export function classForExport(
 ): {
   published: { cls: SongClass; teacher: { audio: ClassTrackAudio; bytes: Buffer }; model: { audio: ClassTrackAudio; bytes: Buffer } } | null;
   skippedReason: string | null;
+  skippedReasonFa: string | null;
 } {
-  if (!content.class) return { published: null, skippedReason: null };
+  if (!content.class) return { published: null, skippedReason: null, skippedReasonFa: null };
   const doc = readClassStore(projectId);
-  if (!getSettings().publishClass) return { published: null, skippedReason: null };
+  if (!getSettings().publishClass) return { published: null, skippedReason: null, skippedReasonFa: null };
   const readiness = classReadiness(content, doc, true);
   const structure = validateClassStructure(content.class, false);
-  if (structure.length) return { published: null, skippedReason: `class schema: ${structure[0].path} ${structure[0].message}` };
-  if (!readiness.complete) return { published: null, skippedReason: readiness.blockersEn.join("; ") };
+  if (structure.length) {
+    const where = `${structure[0].path} ${structure[0].message}`;
+    return { published: null, skippedReason: `class schema: ${where}`, skippedReasonFa: `ساختار کلاس با قرارداد نمی‌خواند: ${where}` };
+  }
+  if (!readiness.complete) return { published: null, skippedReason: readiness.blockersEn.join("; "), skippedReasonFa: readiness.blockersFa.join("، ") };
   const load = (track: "teacher" | "model"): { audio: ClassTrackAudio; bytes: Buffer } => {
     const audio = doc.tracks[track]!;
     const file = classAssetPath(audio.assetId);
@@ -802,7 +806,11 @@ export function classForExport(
     return { audio, bytes };
   };
   const timings = plainTimings(resolveClassTimings(content.class, doc));
-  return { published: { cls: publishedClass(content.class, timings), teacher: load("teacher"), model: load("model") }, skippedReason: null };
+  return {
+    published: { cls: publishedClass(content.class, timings), teacher: load("teacher"), model: load("model") },
+    skippedReason: null,
+    skippedReasonFa: null,
+  };
 }
 
 /**

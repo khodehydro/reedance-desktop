@@ -212,6 +212,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   // Song class (1.0.46): only with the publish switch on and a complete class; never blocks the song.
   const classPart = classForExport(projectId, stored);
   let classSkipped = classPart.skippedReason;
+  let classSkippedFa = classPart.skippedReasonFa;
   if (classPart.published) {
     const { cls, teacher, model } = classPart.published;
     const candidate: Lesson = {
@@ -234,8 +235,10 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       class: cls,
     };
     const classProblems = [...validateLessonStructure(candidate), ...validatePublishedClass(candidate).filter((issue) => issue.severity === "error")];
-    if (classProblems.length) classSkipped = `class: ${classProblems[0].path} ${classProblems[0].message}`;
-    else lesson = candidate;
+    if (classProblems.length) {
+      classSkipped = `class: ${classProblems[0].path} ${classProblems[0].message}`;
+      classSkippedFa = `کلاس با قرارداد lesson.json نمی‌خواند: ${classProblems[0].path} ${classProblems[0].message}`;
+    } else lesson = candidate;
   }
   if (classSkipped) audit(projectId, "class-not-published", "system", { reason: classSkipped });
   const semantic = validateLessonSemantics(lesson, media.durationMs, media.audioSha256);
@@ -439,7 +442,12 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     ...(coverPath ? { coverPath } : {}),
     ...host,
     releaseEmbedded: embedRelease,
-    ...(stored.class ? { classPublished: !!lesson.class, ...(classSkipped ? { classSkippedReason: classSkipped } : {}) } : {}),
+    ...(stored.class
+      ? {
+          classPublished: !!lesson.class,
+          ...(classSkipped ? { classSkippedReason: classSkipped, classSkippedReasonFa: classSkippedFa ?? classSkipped } : {}),
+        }
+      : {}),
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,
