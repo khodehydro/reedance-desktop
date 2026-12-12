@@ -2,13 +2,13 @@
 
 ## نصب
 
-1. فایل `Reedance-Studio-Setup-1.0.52-x64.exe` را اجرا کنید.
+1. فایل `Reedance-Studio-Setup-1.0.53-x64.exe` را اجرا کنید.
 2. چون فایل با گواهی تجاری امضا نشده است، ویندوز SmartScreen هشدار می‌دهد: **More info → Run anyway**.
 3. مسیر نصب را انتخاب کنید (نصب برای کاربر جاری، بدون نیاز به دسترسی مدیر).
 4. میان‌بر روی دسکتاپ و منوی استارت ساخته می‌شود.
 
-نسخهٔ فایل: `1.0.52` — SHA-256:
-`b19213d3ad9f0dd1e549decaaca1c89f24956d364a8eb45c654dbcc0a8187268`
+نسخهٔ فایل: `1.0.53` — SHA-256:
+`c31424f20e06465f6c58b91a6cdc747370053b694fc6c0ba98d7ec81ed3241a9`
 
 ## زبان‌ها
 
@@ -602,7 +602,7 @@
 
 # Reedance Studio — user guide (English)
 
-Install `Reedance-Studio-Setup-1.0.52-x64.exe`, accept the SmartScreen warning (**More info → Run anyway**) because the build is not code-signed, and launch *Reedance Studio*.
+Install `Reedance-Studio-Setup-1.0.53-x64.exe`, accept the SmartScreen warning (**More info → Run anyway**) because the build is not code-signed, and launch *Reedance Studio*.
 
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
