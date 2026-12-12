@@ -1,0 +1,562 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  buildPublishedReeview,
+  clipFileName,
+  clipStatus,
+  reeviewReadiness,
+  IDENTITY_MAP,
+  isReeviewDraft,
+  originalTimesOf,
+  rekeyIds,
+  summaryOf,
+  type ReeviewClip,
+  type ReeviewDraft,
+  type ReeviewProjectDoc,
+  type ReeviewState,
+  type ReeviewSummary,
+  type ReeviewVideo,
+  type TimeMap,
+} from "../shared/reeview";
+import type { Issue } from "../shared/types";
+import { assertInside, studioRoot, writeFileAtomic } from "./paths";
+import { validatePublishedReeview, validateReeviewDraft, validateReeviewStructure } from "./reeviewValidation";
+import { decryptPack, encryptPack, packFileName } from "./crypto/pack";
+import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ClipEntryName, type ZipEntryInput } from "./crypto/zip";
+import { ensureStudioKeys, getAesKey } from "./keys";
+import { packageDirFor } from "./paths";
+import { parseStrictJson } from "./validation";
+
+/**
+ * ReeView store (Studio 1.0.50). Kept apart from the song/ReeTalk project
+ * database: a ReeView project is one film JSON, a link to the operator's video
+ * and the clips cut from it.
+ *
+ *   <studio>/reeview/projects/<movieId>.json   project doc (draft, times, video link, clips)
+ *   <studio>/reeview/clips/<sha24>.mp4          cut clips, content-addressed, read-only
+ *
+ * The film itself is referenced, never copied (it can be several GB). If it is
+ * moved the operator links it again; clips already cut keep working.
+ */
+
+export const REEVIEW_DRAFT_MAX_BYTES = 20 * 1024 * 1024;
+export const REEVIEW_CLIP_MAX_BYTES = 400 * 1024 * 1024;
+export const REEVIEW_VIDEO_EXTENSIONS = ["mp4", "m4v", "mov", "mkv", "webm"] as const;
+const PROJECT_ID = /^[a-z]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const CLIP_ASSET = /^[0-9a-f]{24}\.mp4$/;
+
+export function reeviewRoot(): string {
+  return path.join(studioRoot(), "reeview");
+}
+
+function projectsDir(): string {
+  return path.join(reeviewRoot(), "projects");
+}
+
+function clipsDir(): string {
+  return path.join(reeviewRoot(), "clips");
+}
+
+function docFile(projectId: string): string {
+  if (!PROJECT_ID.test(projectId) || projectId.length > 80) throw new Error("invalid ReeView project id");
+  return assertInside(projectsDir(), path.join(projectsDir(), `${projectId}.json`));
+}
+
+function now(): string {
+  return new Date().toISOString();
+}
+
+/* ------------------------------------------------------------------------ */
+/* Docs                                                                      */
+/* ------------------------------------------------------------------------ */
+
+function normalizeDoc(raw: unknown, projectId: string): ReeviewProjectDoc {
+  const src = (raw && typeof raw === "object" ? raw : {}) as Partial<ReeviewProjectDoc>;
+  if (!isReeviewDraft(src.draft)) throw new Error(`ReeView project ${projectId} is damaged (no draft)`);
+  const draft = src.draft;
+  const cardIds = new Set(draft.cards.map((card) => card.id));
+  const clips: Record<string, ReeviewClip> = {};
+  for (const [cardId, clip] of Object.entries(src.clips ?? {})) {
+    if (!clip || typeof clip !== "object" || !CLIP_ASSET.test(String(clip.assetId))) continue;
+    if (cardIds.has(cardId)) clips[cardId] = clip;
+  }
+  const map =
+    src.map && Number.isFinite(src.map.rate) && Number.isFinite(src.map.offsetMs)
+      ? { rate: src.map.rate, offsetMs: Math.round(src.map.offsetMs) }
+      : IDENTITY_MAP;
+  return {
+    version: 1,
+    id: projectId,
+    createdAt: typeof src.createdAt === "string" ? src.createdAt : now(),
+    updatedAt: typeof src.updatedAt === "string" ? src.updatedAt : now(),
+    sourceName: typeof src.sourceName === "string" ? src.sourceName : "",
+    sourceSha256: typeof src.sourceSha256 === "string" ? src.sourceSha256 : "",
+    draft,
+    original: src.original && typeof src.original === "object" && src.original.cards ? src.original : originalTimesOf(draft),
+    confirmed: Array.isArray(src.confirmed) ? [...new Set(src.confirmed.filter((id) => typeof id === "string" && cardIds.has(id)))] : [],
+    map,
+    ...(src.video && typeof src.video === "object" && typeof src.video.path === "string" ? { video: src.video } : {}),
+    clips,
+    contentVersionCode: Number.isInteger(src.contentVersionCode) && (src.contentVersionCode as number) > 0 ? (src.contentVersionCode as number) : 1,
+    exports: Array.isArray(src.exports) ? src.exports : [],
+  };
+}
+
+export function readReeviewDoc(projectId: string): ReeviewProjectDoc {
+  const file = docFile(projectId);
+  if (!fs.existsSync(file)) throw new Error(`no ReeView project ${projectId} / پروژهٔ ReeView «${projectId}» پیدا نشد`);
+  return normalizeDoc(JSON.parse(fs.readFileSync(file, "utf8")), projectId);
+}
+
+export function writeReeviewDoc(doc: ReeviewProjectDoc): ReeviewProjectDoc {
+  const next = normalizeDoc({ ...doc, updatedAt: now() }, doc.id);
+  writeFileAtomic(docFile(doc.id), JSON.stringify(next, null, 2));
+  return next;
+}
+
+export function reeviewProjectExists(projectId: string): boolean {
+  try {
+    return fs.existsSync(docFile(projectId));
+  } catch {
+    return false;
+  }
+}
+
+export function listReeviewProjects(): ReeviewSummary[] {
+  const dir = projectsDir();
+  if (!fs.existsSync(dir)) return [];
+  const out: ReeviewSummary[] = [];
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.endsWith(".json")) continue;
+    try {
+      const doc = readReeviewDoc(name.slice(0, -5));
+      out.push(summaryOf(doc, validateReeviewDraft(doc.draft, doc.video?.durationMs)));
+    } catch {
+      /* a damaged doc is skipped, not fatal for the library */
+    }
+  }
+  return out.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+export function deleteReeviewProject(projectId: string): void {
+  const file = docFile(projectId);
+  if (fs.existsSync(file)) fs.rmSync(file);
+}
+
+/* ------------------------------------------------------------------------ */
+/* Import                                                                    */
+/* ------------------------------------------------------------------------ */
+
+export interface ReeviewImportOutcome {
+  projectId: string;
+  title: string;
+  replaced: boolean;
+  cards: number;
+  warnings: number;
+  /** Cards whose clip and confirmation were kept on a re-import (same id, same times). */
+  kept: string[];
+}
+
+/** True when the bytes look like a ReeView JSON (cheap sniff before the full parse). */
+export function looksLikeReeview(bytes: Buffer): boolean {
+  const head = bytes.subarray(0, Math.min(bytes.length, 4096)).toString("utf8");
+  return /"contentType"\s*:\s*"reeview"/.test(head) || /"contentType"\s*:\s*"reeview"/.test(bytes.toString("utf8"));
+}
+
+function formatList(issues: readonly Issue[]): string {
+  const shown = issues.slice(0, 12).map((item) => `• ${item.path}: ${item.message}`);
+  return shown.join("\n") + (issues.length > 12 ? `\n… +${issues.length - 12}` : "");
+}
+
+/**
+ * Imports the content agent's JSON. A film already in the studio (same
+ * movieId) gets the new content; its video link stays, and the clip and
+ * confirmation of every card whose id and times did not change are kept.
+ */
+export function importReeviewDraft(filePath: string): ReeviewImportOutcome {
+  const stat = fs.statSync(filePath);
+  if (stat.size > REEVIEW_DRAFT_MAX_BYTES) throw new Error("the ReeView JSON is larger than 20 MB");
+  const bytes = fs.readFileSync(filePath);
+  return importReeviewBytes(bytes, path.basename(filePath));
+}
+
+export function importReeviewBytes(bytes: Buffer, sourceName: string): ReeviewImportOutcome {
+  let parsed: unknown;
+  try {
+    parsed = parseStrictJson(bytes.toString("utf8").replace(/^\uFEFF/, ""));
+  } catch (error) {
+    throw new Error(`the JSON cannot be read / جیسون خوانده نشد: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  const structure = validateReeviewStructure(parsed);
+  if (structure.length) throw new Error(`the ReeView JSON does not match the contract / جیسون با قرارداد ReeView نمی‌خواند:\n${formatList(structure)}`);
+  const draft = parsed as ReeviewDraft;
+  const issues = validateReeviewDraft(draft);
+  const errors = issues.filter((item) => item.severity === "error");
+  if (errors.length) throw new Error(`the ReeView JSON has errors / جیسون خطا دارد:\n${formatList(errors)}`);
+  const projectId = draft.movieId;
+  const sha = crypto.createHash("sha256").update(bytes).digest("hex");
+  const original = originalTimesOf(draft);
+  if (!reeviewProjectExists(projectId)) {
+    const doc: ReeviewProjectDoc = {
+      version: 1,
+      id: projectId,
+      createdAt: now(),
+      updatedAt: now(),
+      sourceName,
+      sourceSha256: sha,
+      draft,
+      original,
+      confirmed: [],
+      map: IDENTITY_MAP,
+      clips: {},
+      contentVersionCode: 1,
+      exports: [],
+    };
+    writeReeviewDoc(doc);
+    return { projectId, title: draft.title.fa, replaced: false, cards: draft.cards.length, warnings: issues.length, kept: [] };
+  }
+  const previous = readReeviewDoc(projectId);
+  const kept: string[] = [];
+  const clips: Record<string, ReeviewClip> = {};
+  const confirmed: string[] = [];
+  for (const card of draft.cards) {
+    const old = previous.draft.cards.find((item) => item.id === card.id);
+    const oldOriginal = previous.original.cards[card.id];
+    // Same subtitle times as before: the operator's corrected times, clip and confirmation still apply.
+    if (old && oldOriginal && oldOriginal[0] === card.startMs && oldOriginal[1] === card.endMs) {
+      card.startMs = old.startMs;
+      card.endMs = old.endMs;
+      for (const line of card.lines) {
+        const oldLine = old.lines.find((item) => item.id === line.id);
+        const oldLineOriginal = previous.original.lines[line.id];
+        if (oldLine && oldLineOriginal && oldLineOriginal[0] === line.startMs && oldLineOriginal[1] === line.endMs) {
+          line.startMs = oldLine.startMs;
+          line.endMs = oldLine.endMs;
+        }
+      }
+      if (previous.clips[card.id]) clips[card.id] = previous.clips[card.id];
+      if (previous.confirmed.includes(card.id)) confirmed.push(card.id);
+      kept.push(card.id);
+    }
+  }
+  writeReeviewDoc({ ...previous, sourceName, sourceSha256: sha, draft, original, clips, confirmed });
+  return { projectId, title: draft.title.fa, replaced: true, cards: draft.cards.length, warnings: issues.length, kept };
+}
+
+/* ------------------------------------------------------------------------ */
+/* Editing                                                                   */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * Saves the edited draft (editor, timeline). Incomplete content is allowed
+ * while editing (the issues are reported); the shape and the movie id are not.
+ */
+export function saveReeviewDraft(projectId: string, draft: unknown, renamed: Record<string, string> = {}): ReeviewProjectDoc {
+  let doc = readReeviewDoc(projectId);
+  if (Object.keys(renamed).length && isReeviewDraft(draft) && Array.isArray(draft.cards)) {
+    // Cards added or removed in the studio: subtitle times, clips and confirmations follow their card.
+    const cardIds = draft.cards.map((card) => card.id);
+    const lineIds = draft.cards.flatMap((card) => (Array.isArray(card.lines) ? card.lines.map((line) => line.id) : []));
+    const confirmed = rekeyIds(Object.fromEntries(doc.confirmed.map((id) => [id, true])), renamed, cardIds);
+    doc = {
+      ...doc,
+      original: { cards: rekeyIds(doc.original.cards, renamed, cardIds), lines: rekeyIds(doc.original.lines, renamed, lineIds) },
+      clips: rekeyIds(doc.clips, renamed, cardIds),
+      confirmed: Object.keys(confirmed),
+    };
+  }
+  if (!isReeviewDraft(draft) || !Array.isArray(draft.cards) || draft.cards.length === 0) throw new Error("not a ReeView draft");
+  if (draft.movieId !== doc.draft.movieId) throw new Error("movieId cannot change (it is the project id); import a new JSON instead");
+  if (JSON.stringify(draft).length > REEVIEW_DRAFT_MAX_BYTES) throw new Error("the draft is larger than 20 MB");
+  const ids = new Set(draft.cards.map((card) => card.id));
+  // Original times of cards added in the studio are their current times.
+  const original = structuredClone(doc.original);
+  for (const card of draft.cards) {
+    original.cards[card.id] ??= [card.startMs, card.endMs];
+    for (const line of card.lines) original.lines[line.id] ??= [line.startMs, line.endMs];
+  }
+  return writeReeviewDoc({ ...doc, draft, original, confirmed: doc.confirmed.filter((id) => ids.has(id)) });
+}
+
+export function setReeviewTiming(projectId: string, input: { confirmed?: string[]; map?: TimeMap }): ReeviewProjectDoc {
+  const doc = readReeviewDoc(projectId);
+  const next = { ...doc };
+  if (input.confirmed) next.confirmed = input.confirmed;
+  if (input.map) {
+    if (!Number.isFinite(input.map.rate) || input.map.rate < 0.9 || input.map.rate > 1.1) throw new Error("rate must be between 0.9 and 1.1");
+    if (!Number.isFinite(input.map.offsetMs) || Math.abs(input.map.offsetMs) > 3_600_000) throw new Error("offset must be within one hour");
+    next.map = { rate: input.map.rate, offsetMs: Math.round(input.map.offsetMs) };
+  }
+  return writeReeviewDoc(next);
+}
+
+/* ------------------------------------------------------------------------ */
+/* Video                                                                     */
+/* ------------------------------------------------------------------------ */
+
+const KEY_CHUNK = 4 * 1024 * 1024;
+
+/** sha256 over the size and the first and last 4 MiB: identifies a multi-GB file in milliseconds. */
+export function videoKeyOf(file: string): { key: string; bytes: number; mtimeMs: number } {
+  const stat = fs.statSync(file);
+  const hash = crypto.createHash("sha256").update(String(stat.size));
+  const fd = fs.openSync(file, "r");
+  try {
+    const head = Buffer.alloc(Math.min(KEY_CHUNK, stat.size));
+    fs.readSync(fd, head, 0, head.length, 0);
+    hash.update(head);
+    if (stat.size > KEY_CHUNK) {
+      const tail = Buffer.alloc(Math.min(KEY_CHUNK, stat.size - head.length));
+      fs.readSync(fd, tail, 0, tail.length, stat.size - tail.length);
+      hash.update(tail);
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  return { key: hash.digest("hex"), bytes: stat.size, mtimeMs: stat.mtimeMs };
+}
+
+export function linkReeviewVideo(projectId: string, file: string): ReeviewProjectDoc {
+  const extension = path.extname(file).slice(1).toLowerCase();
+  if (!(REEVIEW_VIDEO_EXTENSIONS as readonly string[]).includes(extension)) throw new Error(`video must be ${REEVIEW_VIDEO_EXTENSIONS.join(", ")}`);
+  const doc = readReeviewDoc(projectId);
+  const { key, bytes, mtimeMs } = videoKeyOf(file);
+  if (bytes < 1024) throw new Error("the video file is empty");
+  const same = doc.video?.key === key;
+  const video: ReeviewVideo = {
+    ...(same ? doc.video : {}),
+    path: path.resolve(file),
+    fileName: path.basename(file),
+    bytes,
+    mtimeMs,
+    key,
+    linkedAt: now(),
+  };
+  return writeReeviewDoc({ ...doc, video });
+}
+
+/** What the renderer found when it opened the video (mediabunny). */
+export function saveReeviewVideoProbe(
+  projectId: string,
+  probe: Partial<Pick<ReeviewVideo, "durationMs" | "width" | "height" | "videoCodec" | "audioCodec" | "canDecodeVideo" | "canDecodeAudio" | "audioTracks">> & {
+    audioTrackId?: number | null;
+  },
+): ReeviewProjectDoc {
+  const doc = readReeviewDoc(projectId);
+  if (!doc.video) throw new Error("no video linked");
+  const clean: Partial<ReeviewVideo> = {};
+  if (Number.isFinite(probe.durationMs) && (probe.durationMs as number) > 0) clean.durationMs = Math.round(probe.durationMs as number);
+  if (Number.isInteger(probe.width)) clean.width = probe.width;
+  if (Number.isInteger(probe.height)) clean.height = probe.height;
+  if (typeof probe.videoCodec === "string") clean.videoCodec = probe.videoCodec.slice(0, 40);
+  if (typeof probe.audioCodec === "string") clean.audioCodec = probe.audioCodec.slice(0, 40);
+  if (typeof probe.canDecodeVideo === "boolean") clean.canDecodeVideo = probe.canDecodeVideo;
+  if (typeof probe.canDecodeAudio === "boolean") clean.canDecodeAudio = probe.canDecodeAudio;
+  if (Array.isArray(probe.audioTracks)) {
+    clean.audioTracks = probe.audioTracks.slice(0, 32).flatMap((track) =>
+      track && Number.isInteger(track.id)
+        ? [
+            {
+              id: track.id,
+              language: String(track.language ?? "und").slice(0, 8),
+              ...(track.name ? { name: String(track.name).slice(0, 80) } : {}),
+              ...(track.codec ? { codec: String(track.codec).slice(0, 40) } : {}),
+              ...(Number.isInteger(track.channels) ? { channels: track.channels } : {}),
+              decodable: track.decodable === true,
+            },
+          ]
+        : [],
+    );
+  }
+  if (probe.audioTrackId === null) delete doc.video.audioTrackId;
+  else if (Number.isInteger(probe.audioTrackId)) clean.audioTrackId = probe.audioTrackId as number;
+  return writeReeviewDoc({ ...doc, video: { ...doc.video, ...clean } });
+}
+
+/** The linked film, when it is still where it was (same size). */
+export function reeviewVideoPath(projectId: string): string | null {
+  try {
+    const doc = readReeviewDoc(projectId);
+    if (!doc.video) return null;
+    const stat = fs.statSync(doc.video.path);
+    return stat.isFile() && stat.size === doc.video.bytes ? doc.video.path : null;
+  } catch {
+    return null;
+  }
+}
+
+export function reeviewVideoMime(file: string): string {
+  const extension = path.extname(file).slice(1).toLowerCase();
+  if (extension === "mkv") return "video/x-matroska";
+  if (extension === "webm") return "video/webm";
+  if (extension === "mov") return "video/quicktime";
+  return "video/mp4";
+}
+
+/* ------------------------------------------------------------------------ */
+/* Clips                                                                     */
+/* ------------------------------------------------------------------------ */
+
+export function reeviewClipPath(assetId: string): string | null {
+  if (!CLIP_ASSET.test(assetId)) return null;
+  const file = assertInside(clipsDir(), path.join(clipsDir(), assetId));
+  return fs.existsSync(file) ? file : null;
+}
+
+export interface ClipInput {
+  startMs: number;
+  endMs: number;
+  videoKey: string;
+  durationMs: number;
+  width: number;
+  height: number;
+  videoCodec?: string;
+  audioCodec?: string;
+}
+
+/** An MP4 cut in the renderer (mediabunny) for one card. */
+export function storeReeviewClip(projectId: string, cardId: string, bytes: Buffer, input: ClipInput): ReeviewProjectDoc {
+  const doc = readReeviewDoc(projectId);
+  const card = doc.draft.cards.find((item) => item.id === cardId);
+  if (!card) throw new Error(`unknown card ${cardId}`);
+  if (bytes.length < 1024 || bytes.length > REEVIEW_CLIP_MAX_BYTES) throw new Error("the clip size is out of range");
+  if (bytes.subarray(4, 8).toString("ascii") !== "ftyp") throw new Error("the clip is not an MP4 file");
+  if (!doc.video || input.videoKey !== doc.video.key) throw new Error("the clip was cut from another video");
+  if (input.startMs !== card.startMs || input.endMs !== card.endMs) throw new Error(`${cardId}: the card times changed during the cut; cut again`);
+  if (!(input.durationMs > 500) || Math.abs(input.durationMs - (card.endMs - card.startMs)) > 1500)
+    throw new Error(`${cardId}: the clip is ${Math.round(input.durationMs)} ms, the card ${card.endMs - card.startMs} ms`);
+  const sha = crypto.createHash("sha256").update(bytes).digest("hex");
+  const assetId = `${sha.slice(0, 24)}.mp4`;
+  const file = assertInside(clipsDir(), path.join(clipsDir(), assetId));
+  if (!fs.existsSync(file)) writeFileAtomic(file, bytes, 0o444);
+  const clip: ReeviewClip = {
+    assetId,
+    sha256: sha,
+    bytes: bytes.length,
+    durationMs: Math.round(input.durationMs),
+    width: Math.round(input.width),
+    height: Math.round(input.height),
+    startMs: card.startMs,
+    endMs: card.endMs,
+    videoKey: input.videoKey,
+    ...(input.videoCodec ? { videoCodec: String(input.videoCodec).slice(0, 40) } : {}),
+    ...(input.audioCodec ? { audioCodec: String(input.audioCodec).slice(0, 40) } : {}),
+    cutAt: now(),
+  };
+  return writeReeviewDoc({ ...doc, clips: { ...doc.clips, [cardId]: clip } });
+}
+
+/* ------------------------------------------------------------------------ */
+/* State for the renderer                                                    */
+/* ------------------------------------------------------------------------ */
+
+export function reeviewState(projectId: string, doc = readReeviewDoc(projectId)): ReeviewState {
+  const videoPath = reeviewVideoPath(projectId);
+  const clips: Record<string, string> = {};
+  for (const [cardId, clip] of Object.entries(doc.clips)) if (reeviewClipPath(clip.assetId)) clips[cardId] = `rdmedia://media/reeview-clip/${clip.assetId}`;
+  return {
+    doc,
+    issues: validateReeviewDraft(doc.draft, doc.video?.durationMs),
+    urls: { video: videoPath ? `rdmedia://media/reeview-video/${projectId}?k=${doc.video!.key.slice(0, 12)}` : null, clips },
+    videoMissing: !!doc.video && !videoPath,
+  };
+}
+
+export function staleClips(doc: ReeviewProjectDoc): string[] {
+  return doc.draft.cards.filter((card) => clipStatus(card, doc.clips[card.id], doc.video?.key) === "stale").map((card) => card.id);
+}
+
+/* ------------------------------------------------------------------------ */
+/* Export                                                                    */
+/* ------------------------------------------------------------------------ */
+
+const PACK_MAX_BYTES = 256 * 1024 * 1024;
+const REEVIEW_JSON_MAX_BYTES = 4 * 1024 * 1024;
+
+export interface ReeviewExportOutcome {
+  packPath: string;
+  fileName: string;
+  sha256: string;
+  bytes: number;
+  versionCode: number;
+  clips: number;
+  clipBytes: number;
+}
+
+function nextReeviewVersion(doc: ReeviewProjectDoc, dir: string): number {
+  let best = Math.max(0, ...doc.exports.map((record) => record.contentVersionCode));
+  try {
+    for (const file of fs.readdirSync(dir)) {
+      const match = /^v(\d{6,10})-[a-f0-9]{64}\.rdpack$/.exec(file);
+      if (match) best = Math.max(best, Number(match[1]));
+    }
+  } catch {
+    /* no folder yet */
+  }
+  return best + 1;
+}
+
+/**
+ * `reeview.json` + `clip-c-N.mp4` sealed in the same `.rdpack` container as a
+ * song (AES-GCM, embedded key), written as `<archive>/<lang>/<movieId>/v<code>-<sha>.rdpack`.
+ * The film itself never ships. The pack is reopened and checked before it counts.
+ */
+export function exportReeviewPack(projectId: string, archiveRoot: string): ReeviewExportOutcome {
+  if (!archiveRoot) throw new Error("choose the archive folder in Settings first / اول پوشهٔ آرشیو را در تنظیمات انتخاب کنید");
+  const doc = readReeviewDoc(projectId);
+  const issues = validateReeviewDraft(doc.draft, doc.video?.durationMs);
+  const state = reeviewState(projectId, doc);
+  const readiness = reeviewReadiness(
+    doc,
+    issues,
+    state.videoMissing && !doc.draft.cards.every((card) => clipStatus(card, doc.clips[card.id], doc.video?.key) === "ok"),
+  );
+  if (!readiness.ready) throw new Error(`${readiness.blockersEn.join("; ")} / ${readiness.blockersFa.join("؛ ")}`);
+
+  const dir = packageDirFor(archiveRoot, doc.draft.targetLanguage, doc.draft.movieId);
+  fs.mkdirSync(dir, { recursive: true });
+  const versionCode = nextReeviewVersion(doc, dir);
+  const published = buildPublishedReeview(doc.draft, doc.clips, versionCode);
+  const problems = validatePublishedReeview(published).filter((item) => item.severity === "error");
+  if (problems.length) throw new Error(`reeview.json is not valid:\n${formatList(problems)}`);
+  const json = Buffer.from(JSON.stringify(published, null, 2), "utf8");
+  if (json.length > REEVIEW_JSON_MAX_BYTES) throw new Error("reeview.json exceeds 4 MiB");
+
+  const entries: ZipEntryInput[] = [{ name: "reeview.json", data: json, compress: true }];
+  let clipBytes = 0;
+  for (const card of doc.draft.cards) {
+    const clip = doc.clips[card.id];
+    const file = clip && reeviewClipPath(clip.assetId);
+    if (!clip || !file) throw new Error(`${card.id}: the clip file is missing; cut it again`);
+    const data = fs.readFileSync(file);
+    if (crypto.createHash("sha256").update(data).digest("hex") !== clip.sha256) throw new Error(`${card.id}: the clip file changed on disk; cut it again`);
+    clipBytes += data.length;
+    // MP4 is already compressed: STORE keeps the export fast and the pack the same size.
+    entries.push({ name: clipFileName(card.id) as ClipEntryName, data, compress: false });
+  }
+  const zip = buildZip(entries, "reeview");
+  const { encryptionKeyId } = ensureStudioKeys();
+  const aesKey = getAesKey(encryptionKeyId);
+  const pack = encryptPack(zip, encryptionKeyId, aesKey);
+  if (pack.length > PACK_MAX_BYTES) throw new Error(`the pack is ${Math.round(pack.length / 1048576)} MiB; the limit is 256 MiB (cut the clips smaller)`);
+
+  // Reopen what will be written: decrypt, strict unzip, every clip hash.
+  const reopened = readZipStrict(decryptPack(pack, aesKey).plaintext, ZIP_MAX_TOTAL, "reeview");
+  const film = JSON.parse(reopened.files["reeview.json"].toString("utf8")) as typeof published;
+  for (const card of film.cards) {
+    const bytes = reopened.files[card.clip.path];
+    if (!bytes || crypto.createHash("sha256").update(bytes).digest("hex") !== card.clip.sha256) throw new Error(`verification failed for ${card.clip.path}`);
+  }
+
+  const sha = crypto.createHash("sha256").update(pack).digest("hex");
+  const fileName = packFileName(versionCode, sha);
+  const packPath = assertInside(dir, path.join(dir, fileName));
+  if (!fs.existsSync(packPath)) writeFileAtomic(packPath, pack, 0o444);
+  writeReeviewDoc({
+    ...doc,
+    contentVersionCode: versionCode,
+    exports: [...doc.exports, { at: now(), fileName, path: packPath, bytes: pack.length, sha256: sha, contentVersionCode: versionCode }].slice(-50),
+  });
+  return { packPath, fileName, sha256: sha, bytes: pack.length, versionCode, clips: doc.draft.cards.length, clipBytes };
+}

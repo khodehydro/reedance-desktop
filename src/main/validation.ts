@@ -29,13 +29,13 @@ let ajv: Ajv2020 | null = null;
 let draftValidator: ValidateFunction | null = null;
 let lessonValidator: ValidateFunction | null = null;
 
-function contractsDir(): string {
+export function contractsDir(): string {
   const override = process.env.REEDANCE_CONTRACTS_DIR;
   if (override) return override;
   return path.join(__dirname, "..", "..", "contracts");
 }
 
-function loadSchema(name: string): Record<string, unknown> {
+export function loadSchema(name: string): Record<string, unknown> {
   const file = path.join(contractsDir(), name);
   return JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
 }
@@ -53,7 +53,7 @@ const LANGUAGE_ALTERNATION = /\^\(\?:en\|es\|ko(?:\|[a-z]{2,3})*\)/g;
  * copy's list is applied in memory instead, next to the validation code that owns it. Without this every
  * field of a `tr` draft fails with "must be equal to one of the allowed values".
  */
-function extendContractLanguages(schema: Record<string, unknown>): Record<string, unknown> {
+export function extendContractLanguages(schema: Record<string, unknown>): Record<string, unknown> {
   const visit = (node: unknown): void => {
     if (Array.isArray(node)) {
       node.forEach(visit);
@@ -81,7 +81,7 @@ function extendContractLanguages(schema: Record<string, unknown>): Record<string
   return schema;
 }
 
-function newAjv(): Ajv2020 {
+export function newAjv(): Ajv2020 {
   const instance = new Ajv2020({
     allErrors: true,
     strict: false,

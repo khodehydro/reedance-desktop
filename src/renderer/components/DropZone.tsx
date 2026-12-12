@@ -12,7 +12,7 @@ import { useToast } from "./ui";
  * main process validates it again. Zones can be nested (the cover inside the
  * audio section): the innermost zone under the pointer wins.
  */
-export type DropKind = "audio" | "image" | "draft";
+export type DropKind = "audio" | "image" | "draft" | "video";
 
 const SPECS: Record<DropKind, { extensions: readonly string[]; mime: (type: string) => boolean }> = {
   audio: {
@@ -26,6 +26,11 @@ const SPECS: Record<DropKind, { extensions: readonly string[]; mime: (type: stri
   draft: {
     extensions: ["json"],
     mime: (type) => type === "application/json",
+  },
+  // ReeView film (1.0.50): MP4 is the safe choice; MKV/WebM open when their codecs decode.
+  video: {
+    extensions: ["mp4", "m4v", "mov", "mkv", "webm"],
+    mime: (type) => /^video\//.test(type),
   },
 };
 
@@ -47,6 +52,14 @@ function DropIcon({ kind }: { kind: DropKind | "reject" }): React.ReactElement {
         <rect x="3" y="3" width="18" height="18" rx="3" />
         <circle cx="9" cy="9" r="2" />
         <path d="m21 15-5-5L5 21" />
+      </svg>
+    );
+  }
+  if (kind === "video") {
+    return (
+      <svg {...common}>
+        <rect x="2" y="5" width="15" height="14" rx="2" />
+        <path d="m17 10 5-3v10l-5-3z" />
       </svg>
     );
   }

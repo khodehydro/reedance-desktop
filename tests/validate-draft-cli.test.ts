@@ -117,3 +117,24 @@ test("validate:draft runs the song class rules: S1–S16 block, U/Q are quality,
   assert.doesNotMatch(plain.out, /QUALITY +class: Q1/);
   assert.match(run(fixture, "--strict", "--require-class").out, /QUALITY +class: Q1 the song has no class yet/);
 });
+
+test("1.0.50: validate:draft recognises a ReeView film JSON (R rules block, W rules are quality)", () => {
+  const film = path.join(root, "contracts", "fixtures", "reeview-lighthouse.reeview.json");
+  const ok = run(film);
+  assert.equal(ok.code, 0, ok.out);
+  assert.match(ok.out, /contentType=reeview cards=3 lines=10/);
+  assert.match(ok.out, /quality\s+cards: W1/);
+  assert.doesNotMatch(ok.out, /not allowed in a content-only draft/, "a ReeView JSON carries its times");
+  assert.equal(run(film, "--strict").code, 1, "W1 blocks with --strict");
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rv-cli-"));
+  const broken = JSON.parse(fs.readFileSync(film, "utf8"));
+  broken.cards[0].lines[1].startMs = broken.cards[0].endMs + 1000; // R9 (and R10)
+  broken.cards[0].lines[1].endMs = broken.cards[0].endMs + 3000;
+  const file = path.join(dir, "en-broken.reeview.json");
+  fs.writeFileSync(file, JSON.stringify(broken));
+  const bad = run(file);
+  assert.equal(bad.code, 1);
+  assert.match(bad.out, /ERROR\s+cards\.c-1\.lines\.c-1-l-2: R9/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

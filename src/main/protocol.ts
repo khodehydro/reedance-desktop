@@ -5,6 +5,7 @@ import { readMedia } from "./projects";
 import { reelAssetMime, reelAssetPath } from "./reels";
 import { classAssetMime, classAssetPath } from "./classStore";
 import { voiceAssetMime, voiceAssetPath } from "./voicesStore";
+import { reeviewClipPath, reeviewVideoMime, reeviewVideoPath } from "./reeview";
 
 /**
  * Local media protocol for audio preview and cover art.
@@ -72,6 +73,18 @@ export function registerMediaProtocol(): void {
         if (!stored) return new Response("not found", { status: 404 });
         file = stored;
         type = voiceAssetMime(projectId);
+      } else if (kind === "reeview-video" && projectId) {
+        // ReeView (1.0.50): the operator's film, referenced where it is (never copied).
+        const stored = reeviewVideoPath(projectId);
+        if (!stored) return new Response("not found", { status: 404 });
+        file = stored;
+        type = reeviewVideoMime(stored);
+      } else if (kind === "reeview-clip" && projectId) {
+        // ReeView clips, content-addressed.
+        const stored = reeviewClipPath(projectId);
+        if (!stored) return new Response("not found", { status: 404 });
+        file = stored;
+        type = "video/mp4";
       } else {
         if (!projectId || (kind !== "audio" && kind !== "cover" && kind !== "story-audio")) {
           return new Response("not found", { status: 404 });

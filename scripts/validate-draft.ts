@@ -3,6 +3,10 @@
  *
  *   npm run validate:draft -- <file-or-dir> [...more] [--strict] [--json] [--require-class] [--require-voices] [--baseline <file-or-dir>]
  *
+ * ReeView film JSONs (`contentType: "reeview"`, `*.reeview.json`, Studio 1.0.50,
+ * docs/interop/REEVIEW_FA.md) are recognised automatically: the ReeView schema
+ * and rules R1–R16 are blocking, W1–W11 are quality issues (blocking with --strict).
+ *
  * Layer 1 (always blocking) runs the exact checks the studio runs on import:
  * UTF-8 without BOM, strict JSON (no duplicate keys), no media/timing keys
  * (except the suggested line timings in lyrics[].sync, whose order and ends
@@ -56,6 +60,8 @@ import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
 import { draftSyncIssues } from "../src/shared/lyricsync";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_LIMITS, boldGaps, highlightRef, type HighlightEntry } from "../src/shared/highlights";
 import { storyWordGaps, storyWordMisses, storyWordProblems, storyWordStats } from "../src/shared/storyWords";
+import { validateReeviewDraft } from "../src/main/reeviewValidation";
+import { formatTimecode, ruleCode, type ReeviewDraft } from "../src/shared/reeview";
 
 process.env.REEDANCE_CONTRACTS_DIR ??= path.join(__dirname, "..", "contracts");
 
@@ -174,7 +180,7 @@ function collect(target: string, out: string[]): void {
       if (name === "node_modules" || name.startsWith(".")) continue;
       collect(path.join(target, name), out);
     }
-  } else if (/\.rddraft\.json$/i.test(target) || (out.length === 0 && /\.json$/i.test(target))) {
+  } else if (/\.(rddraft|reeview)\.json$/i.test(target) || (out.length === 0 && /\.json$/i.test(target))) {
     out.push(target);
   }
 }
@@ -489,6 +495,35 @@ function checkVoices(draft: DraftContent, report: FileReport, requireVoices: boo
   report.stats.voiceChecks = voices.boxes.reduce((sum, box) => sum + box.checks.length, 0);
 }
 
+const REEVIEW_MAX_BYTES = 20 * 1024 * 1024;
+
+/** ReeView film JSON: the same schema and rules the studio applies on import. */
+function checkReeview(parsed: unknown, report: FileReport): FileReport {
+  // Unlike a song draft, a ReeView JSON carries its times (from the subtitle); its schema is closed, so no key scan.
+  for (const issue of validateReeviewDraft(parsed)) {
+    if (issue.severity === "error") report.errors.push(issue);
+    else report.quality.push(issue);
+  }
+  const film = parsed as ReeviewDraft;
+  if (Array.isArray(film.cards)) {
+    const seconds = film.cards.reduce((sum, card) => sum + Math.max(0, (card.endMs ?? 0) - (card.startMs ?? 0)) / 1000, 0);
+    report.stats = {
+      contentType: "reeview",
+      cards: film.cards.length,
+      lines: film.cards.reduce((sum, card) => sum + (card.lines?.length ?? 0), 0),
+      clipTime: `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`,
+      // About 1.6 Mbit/s for a 720p clip with AAC.
+      estPack: `~${Math.round((seconds * 1.6) / 8)} MB`,
+      span: film.cards.length ? `${formatTimecode(film.cards[0].startMs)}–${formatTimecode(film.cards[film.cards.length - 1].endMs)}` : "—",
+      words: film.cards.reduce((sum, card) => sum + (card.vocabulary?.length ?? 0), 0),
+      questions: film.cards.reduce((sum, card) => sum + (card.questions?.length ?? 0), 0),
+    };
+    const warned = new Set(report.quality.map(ruleCode));
+    if (warned.size) report.stats.warnings = [...warned].sort().join(",");
+  }
+  return report;
+}
+
 function check(file: string, baselines?: Map<string, Baseline>, requireClass = false, requireVoices = false): FileReport {
   const report: FileReport = { file, errors: [], warnings: [], quality: [], notes: [], stats: {} };
   const fail = (message: string): FileReport => {
@@ -496,7 +531,8 @@ function check(file: string, baselines?: Map<string, Baseline>, requireClass = f
     return report;
   };
   const bytes = fs.readFileSync(file);
-  if (bytes.length > DRAFT_MAX_BYTES) return fail(`file is ${bytes.length} bytes; the limit is 4 MiB`);
+  const isReeview = /"contentType"\s*:\s*"reeview"/.test(bytes.subarray(0, 8192).toString("utf8"));
+  if (bytes.length > (isReeview ? REEVIEW_MAX_BYTES : DRAFT_MAX_BYTES)) return fail(`file is ${bytes.length} bytes; the limit is ${isReeview ? "20" : "4"} MiB`);
   if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) return fail("starts with a UTF-8 BOM; save as UTF-8 without BOM");
   let text: string;
   try {
@@ -510,6 +546,7 @@ function check(file: string, baselines?: Map<string, Baseline>, requireClass = f
   } catch (error) {
     return fail(`not valid JSON: ${error instanceof Error ? error.message : String(error)}`);
   }
+  if ((parsed as { contentType?: unknown })?.contentType === "reeview") return checkReeview(parsed, report);
   report.errors.push(...findForbiddenKeys(parsed));
   const structural = validateDraftStructure(parsed);
   report.errors.push(...structural);

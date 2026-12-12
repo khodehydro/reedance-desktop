@@ -182,6 +182,19 @@ const api: StudioApi = {
     ttsGenerate: (projectId, input) => ipcRenderer.invoke(CH.voicesTtsGenerate, projectId, input),
     saveSheet: (projectId) => ipcRenderer.invoke(CH.voicesSaveSheet, projectId),
   },
+  reeview: {
+    list: () => ipcRenderer.invoke(CH.reeviewList),
+    state: (projectId) => ipcRenderer.invoke(CH.reeviewState, projectId),
+    importDraft: (file) => ipcRenderer.invoke(CH.reeviewImport, file ? droppedPath(file) : undefined),
+    remove: (projectId) => ipcRenderer.invoke(CH.reeviewDelete, projectId),
+    saveDraft: (projectId, draft, renamed) => ipcRenderer.invoke(CH.reeviewSaveDraft, projectId, draft, renamed ?? null),
+    timing: (projectId, input) => ipcRenderer.invoke(CH.reeviewTiming, projectId, input),
+    linkVideo: (projectId, file) => ipcRenderer.invoke(CH.reeviewLinkVideo, projectId, file ? droppedPath(file) : undefined),
+    videoProbe: (projectId, probe) => ipcRenderer.invoke(CH.reeviewVideoProbe, projectId, probe),
+    storeClip: (projectId, cardId, bytes, meta) => ipcRenderer.invoke(CH.reeviewStoreClip, projectId, cardId, bytes, meta),
+    saveJson: (projectId) => ipcRenderer.invoke(CH.reeviewSaveJson, projectId),
+    exportPack: (projectId) => ipcRenderer.invoke(CH.reeviewExport, projectId),
+  },
 };
 
 contextBridge.exposeInMainWorld("reedance", api);

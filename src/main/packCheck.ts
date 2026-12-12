@@ -21,6 +21,8 @@ import { readZipStrict, ZIP_MAX_TOTAL, type ZipProfile } from "./crypto/zip";
 import { validateReeTalkDialogue, validateReeTalkDraft } from "./reetalk";
 import { sha256Hex } from "./util";
 import { validateLessonSemantics, validateLessonStructure } from "./validation";
+import { validatePublishedReeview } from "./reeviewValidation";
+import type { PublishedReeview } from "../shared/reeview";
 
 import { classifyPackName, MAX_CONTENT_VERSION, packageUrlName } from "../shared/packNames";
 
@@ -43,7 +45,8 @@ export interface PackInspection {
   ok: boolean;
   /** Every reason the pack itself is not installable (empty when ok). */
   problems: string[];
-  kind: PackKind | null;
+  /** `reeview` (1.0.50) packs are checked here but are not in the panel catalog yet. */
+  kind: PackKind | "reeview" | null;
   /** songId or dialogueId inside the pack. */
   contentId: string;
   language: string;
@@ -115,7 +118,12 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
       zip = readZipStrict(plaintext, ZIP_MAX_TOTAL, "reetalk");
       profile = "reetalk";
     } catch (error) {
-      return fail(`invalid ZIP: ${(error as Error).message}`);
+      try {
+        zip = readZipStrict(plaintext, ZIP_MAX_TOTAL, "reeview");
+        profile = "reeview";
+      } catch {
+        return fail(`invalid ZIP: ${(error as Error).message}`);
+      }
     }
   }
   result.entries = zip.entries.map((entry) => entry.name);
@@ -128,7 +136,24 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     else if (sha256Hex(file) !== declared.sha256) result.problems.push(`${label} bytes do not match the sha256 declared in the content file`);
   };
 
-  if (profile === "reetalk" || zip.files["dialogue.json"]) {
+  if (profile === "reeview") {
+    result.kind = "reeview";
+    let film: PublishedReeview;
+    try {
+      film = JSON.parse(zip.files["reeview.json"].toString("utf8")) as PublishedReeview;
+    } catch {
+      return fail("reeview.json is not valid JSON");
+    }
+    result.contentId = String(film.movieId ?? "");
+    result.language = String(film.targetLanguage ?? "");
+    result.version = validVersion(film.contentVersionCode) ? film.contentVersionCode : null;
+    if (result.version === null) result.problems.push("reeview.json contentVersionCode must be an integer 1…2147483647");
+    for (const issue of validatePublishedReeview(film)) if (issue.severity === "error") result.problems.push(`${issue.path} ${issue.message}`);
+    const cards = Array.isArray(film.cards) ? film.cards : [];
+    for (const card of cards) mediaCheck(card.clip, `clip of ${card.id}`);
+    const declared = new Set(cards.map((card) => card.clip?.path));
+    for (const name of result.entries) if (name !== "reeview.json" && !declared.has(name)) result.problems.push(`the pack holds ${name} that reeview.json does not declare`);
+  } else if (profile === "reetalk" || zip.files["dialogue.json"]) {
     result.kind = "reetalk";
     let dialogue: ReetalkDialogue;
     try {

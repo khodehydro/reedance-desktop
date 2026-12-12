@@ -1083,7 +1083,7 @@ test("1.0.32: the sidebar groups packages by type and language", async () => {
 });
 
 test("1.0.33: the renderer styles and components contain no gradients", () => {
-  const roots = ["src/renderer/styles", "src/renderer/components", "src/renderer/dev", "src/renderer/reels"];
+  const roots = ["src/renderer/styles", "src/renderer/components", "src/renderer/dev", "src/renderer/reels", "src/renderer/reeview"];
   const offenders: string[] = [];
   // 1.0.46: walk sub-folders too (components/class).
   const walk = (dir: string): void => {
@@ -1231,5 +1231,86 @@ test("1.0.49: every voice box can be recorded in the Studio, besides upload and 
   (doc.querySelector(".modal-close") as unknown as HTMLElement).click();
   await wait(100);
   assert.equal(doc.querySelector(".modal .vr"), null, "the recorder closes");
+  assert.deepEqual(errors, [], errors.join("; "));
+});
+
+test("1.0.50: ReeView lists the film, syncs it on the timeline, edits, previews and gates the cut", async () => {
+  const { window, errors } = await boot("http://localhost/");
+  const doc = window.document;
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  const nav = Array.from(doc.querySelectorAll(".nav-item")).find((element) => (element.textContent ?? "").includes("ReeView"));
+  assert.ok(nav, "the sidebar has the ReeView section");
+  (nav as unknown as HTMLElement).click();
+  await wait(200);
+  const film = doc.querySelector(".rv-film");
+  assert.ok(film, "the demo film is listed");
+  assert.match(film!.textContent ?? "", /0\/3/, "no clips yet");
+  (film as unknown as HTMLElement).click();
+  await wait(250);
+
+  // Steps and the film drop zone.
+  assert.equal(doc.querySelectorAll(".rv-steps .rv-step").length, 5, "five steps: JSON, film, sync, cut, pack");
+  assert.ok(doc.querySelector(".rv-video-zone.dropzone-video"), "the film can be dropped");
+
+  // Timeline: the overview has every card, the lane draws the card range and its sentences.
+  assert.equal(doc.querySelectorAll(".rv-overview .rv-ov-card").length, 3);
+  assert.ok(doc.querySelector(".rv-lane .rv-range"), "the card range is drawn");
+  const bars = doc.querySelectorAll(".rv-lane .rv-line-bar");
+  assert.ok(bars.length >= 2, "every sentence has a bar");
+  const startField = doc.querySelector(".rv-bounds .rv-time") as unknown as HTMLInputElement;
+  const before = startField.value;
+  const plus = Array.from(doc.querySelectorAll(".rv-nudges .rv-nudge")).find((button) => (button.textContent ?? "") === "+1s") as unknown as HTMLElement;
+  plus.click();
+  await wait(80);
+  assert.notEqual((doc.querySelector(".rv-bounds .rv-time") as unknown as HTMLInputElement).value, before, "+1 s moves the card");
+  const confirm = Array.from(doc.querySelectorAll(".rv-transport button")).find((button) => (button.textContent ?? "").includes("زمان این کارت درست است")) as unknown as HTMLElement;
+  confirm.click();
+  await wait(150);
+  assert.match(doc.querySelector(".rv-sync .badge")?.textContent ?? "", /1/, "the confirmed card becomes an anchor");
+  const fit = Array.from(doc.querySelectorAll(".rv-sync button")).find((button) => (button.textContent ?? "").includes("محاسبه از کارت")) as unknown as HTMLElement;
+  fit.click();
+  await wait(50);
+  assert.equal((doc.querySelector(".rv-sync .rv-num") as unknown as HTMLInputElement).value, "1.000", "one anchor fits a 1 s offset");
+
+  const tab = (label: string): void => {
+    const element = Array.from(doc.querySelectorAll(".tab")).find((item) => (item.textContent ?? "").includes(label));
+    assert.ok(element, `tab ${label}`);
+    (element as unknown as HTMLElement).click();
+  };
+
+  // Content: every part of a card opens; the word-by-word editor is there.
+  tab("محتوا");
+  await wait(150);
+  assert.ok(doc.querySelector(".rv-editor .rv-tokens"), "sentences show their word-by-word tokens");
+  for (const label of ["واژگان", "گرامر", "اصطلاحات", "نکته‌ها", "تمرین"]) {
+    const sub = Array.from(doc.querySelectorAll(".rv-edit-body .tab")).find((item) => (item.textContent ?? "").includes(label));
+    assert.ok(sub, `content part ${label}`);
+    (sub as unknown as HTMLElement).click();
+    await wait(60);
+    assert.ok(doc.querySelector(".rv-edit-body .rv-items"), `${label} lists its items`);
+  }
+
+  // Preview: the phone shows the sentences; without a film or clip they cannot play.
+  tab("پیش‌نمایش");
+  await wait(150);
+  assert.ok(doc.querySelectorAll(".rv-phone .rv-sim-line").length >= 2, "the phone lists the sentences");
+  assert.ok((doc.querySelector(".rv-phone .rv-sim-line") as unknown as HTMLButtonElement).disabled, "no sound source yet");
+  for (const label of ["کلمه‌به‌کلمه", "واژگان", "گرامر", "نکته‌ها", "تمرین"]) {
+    const sub = Array.from(doc.querySelectorAll(".rv-sim-tabs button")).find((item) => (item.textContent ?? "") === label);
+    (sub as unknown as HTMLElement).click();
+    await wait(40);
+  }
+  assert.ok(doc.querySelector(".rv-phone .rv-q"), "practice renders the questions");
+
+  // Cut and pack: blocked until a readable film is linked.
+  tab("برش و بسته");
+  await wait(150);
+  const cut = Array.from(doc.querySelectorAll(".rv-cut button")).find((button) => /برش \d+ کارت/.test(button.textContent ?? "")) as unknown as HTMLButtonElement;
+  assert.ok(cut?.disabled, "the one-click cut waits for the film");
+  const pack = Array.from(doc.querySelectorAll(".rv-cut button")).find((button) => (button.textContent ?? "").includes("ساخت بسته")) as unknown as HTMLButtonElement;
+  assert.ok(pack?.disabled, "the pack waits for the clips");
+  tab("بررسی");
+  await wait(100);
+  assert.ok(doc.querySelector(".rv-checks .rv-issues"), "the checks list the warnings");
   assert.deepEqual(errors, [], errors.join("; "));
 });

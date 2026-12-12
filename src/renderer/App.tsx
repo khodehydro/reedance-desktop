@@ -15,6 +15,7 @@ import { LibraryPage } from "./components/LibraryPage";
 import { SidebarNav } from "./components/Sidebar";
 import { HOME_SCOPE, groupOf, scopeTitle, type LibraryScope } from "./libraryScope";
 import { ProjectPage } from "./components/ProjectPage";
+import { ReeviewHome } from "./reeview/ReeviewHome";
 import { Splash } from "./components/Splash";
 import { StatsPage } from "./components/StatsPage";
 import { SettingsPage } from "./components/SettingsPage";
@@ -37,7 +38,9 @@ type View =
   | ({ name: "library" } & LibraryScope)
   | { name: "project"; projectId: string }
   | { name: "stats" }
-  | { name: "settings" };
+  | { name: "settings" }
+  /** ReeView (1.0.50): the film list, or one film. */
+  | { name: "reeview"; projectId?: string };
 
 const EMPTY_LIBRARY: LibraryData = {
   projects: [],
@@ -150,6 +153,12 @@ function AppInner(): React.ReactElement {
     try {
       const outcome = await api.projects.importDraft(file);
       if (!outcome) return;
+      if (outcome.kind === "reeview") {
+        // A film JSON dropped on the general import opens in the ReeView section.
+        setView({ name: "reeview", projectId: outcome.projectId });
+        toast.push(lang === "fa" ? `فیلم «${outcome.title}» در بخش ReeView وارد شد. حالا فیلم را وصل کنید.` : `Film "${outcome.title}" imported into ReeView. Now link the video.`, "ok");
+        return;
+      }
       await refreshLibrary();
       setView({ name: "project", projectId: outcome.projectId });
       toast.push(
@@ -248,6 +257,7 @@ function AppInner(): React.ReactElement {
             onScope={openScope}
             onStats={() => setView({ name: "stats" })}
             onSettings={() => setView({ name: "settings" })}
+            onReeview={() => setView({ name: "reeview" })}
           />
 
           <div className="sidebar-foot">
@@ -291,6 +301,22 @@ function AppInner(): React.ReactElement {
                 </>
               ) : view.name === "library" ? (
                 <span className="crumb-current">{scopeTitle(view, lang)}</span>
+              ) : view.name === "reeview" ? (
+                <>
+                  {view.projectId ? (
+                    <button className="crumb-back" onClick={() => setView({ name: "reeview" })}>
+                      ReeView
+                    </button>
+                  ) : (
+                    <span className="crumb-current">ReeView · {t("فیلم و انیمیشن", "films & animation")}</span>
+                  )}
+                  {view.projectId ? (
+                    <>
+                      <span className="crumb-sep">/</span>
+                      <span className="crumb-current mono">{view.projectId}</span>
+                    </>
+                  ) : null}
+                </>
               ) : (
                 <>
                   <span className="crumb-current">{view.name === "stats" ? t("آمار و گزارش", "Statistics") : t("تنظیمات", "Settings")}</span>
@@ -356,6 +382,8 @@ function AppInner(): React.ReactElement {
                 onRefreshLibrary={refreshLibrary}
                 onOpenStats={() => setView({ name: "stats" })}
               />
+            ) : view.name === "reeview" ? (
+              <ReeviewHome projectId={view.projectId} onOpen={(projectId) => setView({ name: "reeview", projectId })} />
             ) : view.name === "stats" ? (
               <StatsPage />
             ) : (

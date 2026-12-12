@@ -961,6 +961,51 @@ export interface ImportOutcome {
   warnings: Issue[];
   /** Present when the draft carried timings on its lines (`lyrics[].sync`). */
   lyricSync?: LyricSyncReport;
+  /** A ReeView film JSON was dropped on the general import (1.0.50): open it in the ReeView section. */
+  kind?: "reeview";
+}
+
+export interface ReeviewImportResult {
+  projectId: string;
+  title: string;
+  replaced: boolean;
+  cards: number;
+  warnings: number;
+  kept: string[];
+}
+
+export interface ReeviewExportResult {
+  packPath: string;
+  fileName: string;
+  sha256: string;
+  bytes: number;
+  versionCode: number;
+  clips: number;
+  clipBytes: number;
+}
+
+export interface ReeviewVideoProbe {
+  durationMs?: number;
+  width?: number;
+  height?: number;
+  videoCodec?: string;
+  audioCodec?: string;
+  canDecodeVideo?: boolean;
+  canDecodeAudio?: boolean;
+  audioTracks?: import("./reeview").ReeviewAudioTrack[];
+  /** The original-language track to cut from; null clears the choice. */
+  audioTrackId?: number | null;
+}
+
+export interface ReeviewClipInput {
+  startMs: number;
+  endMs: number;
+  videoKey: string;
+  durationMs: number;
+  width: number;
+  height: number;
+  videoCodec?: string;
+  audioCodec?: string;
 }
 
 /** Result of replacing a project's JSON with a new draft file. */
@@ -1474,6 +1519,23 @@ export interface StudioApi {
     ttsGenerate(projectId: string, input: VoicesTtsInput): Promise<VoicesTtsResult>;
     /** Save the teacher's recording sheet (.txt); the path or null. */
     saveSheet(projectId: string): Promise<string | null>;
+  }
+  /** ReeView: films and animations (1.0.50, docs/interop/REEVIEW_FA.md). */
+  reeview: {
+    list(): Promise<import("./reeview").ReeviewSummary[]>;
+    state(projectId: string): Promise<import("./reeview").ReeviewState>;
+    importDraft(file?: File): Promise<ReeviewImportResult | null>;
+    remove(projectId: string): Promise<void>;
+    /** `renamed`: id changes from `renumberDraft` (cards added or removed), so times, clips and confirmations follow. */
+    saveDraft(projectId: string, draft: import("./reeview").ReeviewDraft, renamed?: Record<string, string>): Promise<import("./reeview").ReeviewState>;
+    timing(projectId: string, input: { confirmed?: string[]; map?: import("./reeview").TimeMap }): Promise<import("./reeview").ReeviewState>;
+    linkVideo(projectId: string, file?: File): Promise<import("./reeview").ReeviewState | null>;
+    videoProbe(projectId: string, probe: ReeviewVideoProbe): Promise<import("./reeview").ReeviewState>;
+    storeClip(projectId: string, cardId: string, bytes: Uint8Array, meta: ReeviewClipInput): Promise<import("./reeview").ReeviewState>;
+    /** Saves the edited film JSON (with the synced times) where the operator chooses. */
+    saveJson(projectId: string): Promise<string | null>;
+    /** Seals reeview.json + the clips into `<archive>/<lang>/<movieId>/v<code>-<sha>.rdpack`. */
+    exportPack(projectId: string): Promise<ReeviewExportResult>;
   };
 }
 

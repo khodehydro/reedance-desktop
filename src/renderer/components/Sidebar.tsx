@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { LANGUAGE_META, SUPPORTED_LANGUAGES, type ContentKind, type LibraryData } from "@shared/types";
-import { BarChart3, ChevronDown, LayoutDashboard, Settings as SettingsIcon } from "lucide-react";
+import { BarChart3, ChevronDown, Clapperboard, LayoutDashboard, Settings as SettingsIcon } from "lucide-react";
 import { useLang } from "../i18n";
 import { PACKAGE_GROUPS, countByKindAndLanguage, type LibraryScope } from "../libraryScope";
 import { KindIcon } from "./KindIcon";
@@ -29,15 +29,18 @@ export function SidebarNav({
   onScope,
   onStats,
   onSettings,
+  onReeview,
 }: {
   library: LibraryData;
   /** Which top-level page is shown. */
-  page: "library" | "project" | "stats" | "settings";
+  page: "library" | "project" | "stats" | "settings" | "reeview";
   /** The library scope being shown, or the scope of the open project. */
   scope: LibraryScope | null;
   onScope: (scope: LibraryScope) => void;
   onStats: () => void;
   onSettings: () => void;
+  /** ReeView (1.0.50): films and animations, outside the song/ReeTalk library. */
+  onReeview?: () => void;
 }): React.ReactElement {
   const { t } = useLang();
   const [open, setOpen] = useState<Record<ContentKind, boolean>>(readOpen);
@@ -134,6 +137,15 @@ export function SidebarNav({
           </div>
         );
       })}
+
+      {onReeview ? (
+        <button className={`nav-item${page === "reeview" ? " nav-active" : ""}`} onClick={onReeview} title={t("ReeView: فیلم و انیمیشن", "ReeView: films and animation")}>
+          <span className="nav-icon">
+            <Clapperboard size={18} strokeWidth={2} aria-hidden="true" />
+          </span>
+          <span className="nav-label-text">{t("ReeView (فیلم)", "ReeView (films)")}</span>
+        </button>
+      ) : null}
 
       <div className="nav-section-label">{t("ابزارها", "Tools")}</div>
 

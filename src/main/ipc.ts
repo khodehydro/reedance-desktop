@@ -116,6 +116,23 @@ import {
   voicesState,
 } from "./voicesStore";
 import { storeVoiceCuts, storeVoiceRecording } from "./voices";
+import {
+  deleteReeviewProject,
+  importReeviewBytes,
+  importReeviewDraft,
+  linkReeviewVideo,
+  listReeviewProjects,
+  looksLikeReeview,
+  readReeviewDoc,
+  reeviewState,
+  REEVIEW_DRAFT_MAX_BYTES,
+  REEVIEW_VIDEO_EXTENSIONS,
+  exportReeviewPack,
+  saveReeviewDraft,
+  saveReeviewVideoProbe,
+  setReeviewTiming,
+  storeReeviewClip,
+} from "./reeview";
 import { recordingSheet } from "../shared/songVoices";
 import { describeReelAsset, importReelAsset, readReelsDoc, REEL_OUTPUT_MAX_BYTES, removeReelsDoc, writeReelsDoc } from "./reels";
 import { REEL_IMAGE_EXTENSIONS, REEL_VIDEO_EXTENSIONS } from "../shared/reels";
@@ -310,6 +327,12 @@ export function registerIpc(): void {
     return (async () => {
       const file = await fileFromDropOrDialog(dropped, DRAFT_EXTENSIONS, "draft", [{ name: "Reedance draft", extensions: ["json"] }], "Import *.rddraft.json");
       if (!file) return null;
+      // A ReeView film JSON (1.0.50) goes to the ReeView section, whatever its name.
+      if (fs.statSync(file).size <= REEVIEW_DRAFT_MAX_BYTES && looksLikeReeview(fs.readFileSync(file))) {
+        const outcome = importReeviewDraft(file);
+        notifyChanged();
+        return { projectId: outcome.projectId, songId: outcome.projectId, title: outcome.title, issues: [], warnings: [], kind: "reeview" as const };
+      }
       const stat = fs.statSync(file);
       if (stat.size > DRAFT_MAX) throw new Error("draft is larger than 4 MiB");
       const outcome = importDraftFile(file);
@@ -1254,6 +1277,84 @@ export function registerIpc(): void {
     flushNow();
     notifyChanged();
     return voicesState(project, content, publishVoices());
+  });
+  /* ReeView (1.0.50): films and animations, kept apart from the song/ReeTalk projects. */
+  const reeviewId = (value: unknown): string => {
+    const text = id(value, "projectId");
+    if (!/^[a-z]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(text)) throw new Error("invalid ReeView project id");
+    return text;
+  };
+  ipcMain.handle(CH.reeviewList, () => listReeviewProjects());
+  ipcMain.handle(CH.reeviewState, (_event, projectId: unknown) => reeviewState(reeviewId(projectId)));
+  ipcMain.handle(CH.reeviewImport, (_event, dropped: unknown) => {
+    return (async () => {
+      const file = await fileFromDropOrDialog(dropped, DRAFT_EXTENSIONS, "draft", [{ name: "ReeView JSON", extensions: ["json"] }], "Import a ReeView film JSON");
+      if (!file) return null;
+      if (fs.statSync(file).size > REEVIEW_DRAFT_MAX_BYTES) throw new Error("the ReeView JSON is larger than 20 MB");
+      const bytes = fs.readFileSync(file);
+      if (!looksLikeReeview(bytes)) throw new Error('this is not a ReeView JSON (contentType "reeview") / این جیسون ReeView نیست');
+      const outcome = importReeviewBytes(bytes, path.basename(file));
+      notifyChanged();
+      return outcome;
+    })();
+  });
+  ipcMain.handle(CH.reeviewDelete, (_event, projectId: unknown) => {
+    deleteReeviewProject(reeviewId(projectId));
+    notifyChanged();
+  });
+  ipcMain.handle(CH.reeviewSaveDraft, (_event, projectId: unknown, draft: unknown, renamed: unknown) => {
+    const project = reeviewId(projectId);
+    const map: Record<string, string> = {};
+    if (renamed !== undefined && renamed !== null)
+      for (const [from, to] of Object.entries(obj(renamed, "renamed"))) map[str(from, "renamed id", 16)] = str(to, "renamed id", 16);
+    return reeviewState(project, saveReeviewDraft(project, draft, map));
+  });
+  ipcMain.handle(CH.reeviewTiming, (_event, projectId: unknown, input: unknown) => {
+    const project = reeviewId(projectId);
+    const value = obj(input, "input");
+    const confirmed = value.confirmed === undefined ? undefined : Array.isArray(value.confirmed) ? value.confirmed.map((item) => str(item, "cardId", 8)) : [];
+    const map =
+      value.map === undefined ? undefined : { rate: num(obj(value.map, "map").rate, "rate", 0.9, 1.1), offsetMs: num(obj(value.map, "map").offsetMs, "offsetMs", -3_600_000, 3_600_000) };
+    return reeviewState(project, setReeviewTiming(project, { ...(confirmed ? { confirmed } : {}), ...(map ? { map } : {}) }));
+  });
+  ipcMain.handle(CH.reeviewLinkVideo, (_event, projectId: unknown, dropped: unknown) => {
+    return (async () => {
+      const project = reeviewId(projectId);
+      const file = await fileFromDropOrDialog(dropped, REEVIEW_VIDEO_EXTENSIONS, "media", [{ name: "Video", extensions: [...REEVIEW_VIDEO_EXTENSIONS] }], "Select the film video");
+      if (!file) return null;
+      return reeviewState(project, linkReeviewVideo(project, file));
+    })();
+  });
+  ipcMain.handle(CH.reeviewVideoProbe, (_event, projectId: unknown, probe: unknown) => {
+    const project = reeviewId(projectId);
+    return reeviewState(project, saveReeviewVideoProbe(project, obj(probe, "probe")));
+  });
+  ipcMain.handle(CH.reeviewStoreClip, (_event, projectId: unknown, cardId: unknown, bytes: unknown, meta: unknown) => {
+    const project = reeviewId(projectId);
+    const card = str(cardId, "cardId", 8);
+    if (!(bytes instanceof Uint8Array)) throw new Error("bytes must be a Uint8Array");
+    const value = obj(meta, "meta");
+    const doc = storeReeviewClip(project, card, Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength), {
+      startMs: num(value.startMs, "startMs", 0),
+      endMs: num(value.endMs, "endMs", 0),
+      videoKey: str(value.videoKey, "videoKey", 64),
+      durationMs: num(value.durationMs, "durationMs", 0, 600_000),
+      width: num(value.width, "width", 1, 8192),
+      height: num(value.height, "height", 1, 8192),
+      ...(typeof value.videoCodec === "string" ? { videoCodec: value.videoCodec } : {}),
+      ...(typeof value.audioCodec === "string" ? { audioCodec: value.audioCodec } : {}),
+    });
+    notifyChanged();
+    return reeviewState(project, doc);
+  });
+  ipcMain.handle(CH.reeviewExport, (_event, projectId: unknown) => {
+    const outcome = exportReeviewPack(reeviewId(projectId), getSettings().archiveDir);
+    notifyChanged();
+    return outcome;
+  });
+  ipcMain.handle(CH.reeviewSaveJson, (_event, projectId: unknown) => {
+    const doc = readReeviewDoc(reeviewId(projectId));
+    return saveTextFile({ defaultName: `${doc.id}.reeview.json`, contents: `${JSON.stringify(doc.draft, null, 2)}\n`, filters: [{ name: "ReeView JSON", extensions: ["json"] }] });
   });
   ipcMain.handle(CH.voicesSetVoice, (_event, projectId: unknown, voice: unknown) => {
     const project = id(projectId, "projectId");

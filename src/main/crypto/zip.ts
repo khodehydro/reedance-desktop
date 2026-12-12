@@ -26,7 +26,12 @@ export const ZIP_MAX_PLAINTEXT = 256 * 1024 * 1024;
  * - `lesson`  — song pack: `lesson.json` + one audio + optional cover + optional story (2..4 entries).
  * - `reetalk` — dialogue pack: `dialogue.json` + one audio + optional cover (2..3 entries).
  */
-export type ZipProfile = "lesson" | "reetalk";
+export type ZipProfile = "lesson" | "reetalk" | "reeview";
+
+/** ReeView (1.0.50): `reeview.json` + one MP4 per card, `clip-c-1.mp4` … `clip-c-40.mp4`. */
+export type ClipEntryName = `clip-c-${number}.mp4`;
+export const CLIP_ENTRY = /^clip-c-[1-9][0-9]?\.mp4$/;
+export const REEVIEW_ZIP_MAX_CLIPS = 40;
 
 /** Maximum DEFLATE level — the pack must beat a standard ZIP, not match it. */
 export const MAX_DEFLATE_LEVEL = 9;
@@ -54,7 +59,9 @@ export interface ZipEntryInput {
     | "class-model.mp3"
     | "class-model.m4a"
     | "class-model.wav"
-    | VoiceEntryName;
+    | VoiceEntryName
+    | "reeview.json"
+    | ClipEntryName;
   data: Buffer;
   /** Pack the entry with maximum DEFLATE; STORE (false) is only used by tests. */
   compress: boolean;
@@ -62,8 +69,24 @@ export interface ZipEntryInput {
 
 const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/;
 
+/** ReeView: reeview.json + 1..40 clips, nothing else (the film itself never ships). */
+function validateReeviewNames(names: readonly string[]): void {
+  if (names.length < 2 || names.length > REEVIEW_ZIP_MAX_CLIPS + 1) {
+    throw new Error(`a ReeView ZIP must contain reeview.json + 1..${REEVIEW_ZIP_MAX_CLIPS} clips, found ${names.length} entries`);
+  }
+  if (!names.includes("reeview.json")) throw new Error("ReeView ZIP has no reeview.json");
+  for (const name of names) {
+    if (name !== "reeview.json" && !CLIP_ENTRY.test(name)) throw new Error(`unexpected ReeView ZIP entry ${name}`);
+  }
+}
+
 function validateProfile(entries: ZipEntryInput[], profile: ZipProfile): void {
   const names = entries.map((entry) => entry.name);
+  if (profile === "reeview") {
+    validateReeviewNames(names);
+    return;
+  }
+  if (names.some((name) => name === "reeview.json" || CLIP_ENTRY.test(name))) throw new Error("ReeView entries belong only in a ReeView ZIP");
   if (profile === "reetalk") {
     if (entries.length < 2 || entries.length > 3) {
       throw new Error(`a ReeTalk ZIP must contain 2..3 entries (dialogue.json + audio + optional cover), found ${entries.length}`);
@@ -170,6 +193,10 @@ export function readZipStrict(data: Buffer, maxTotal = ZIP_MAX_TOTAL, profile: Z
     if (total > maxTotal) throw new Error("extracted ZIP content exceeds the contract limit");
     files[name] = Buffer.from(bytes);
     entries.push({ name, size: bytes.length });
+  }
+  if (profile === "reeview") {
+    validateReeviewNames(entries.map((entry) => entry.name));
+    return { entries, files };
   }
   if (profile === "reetalk") {
     if (entries.length < 2 || entries.length > 3) {

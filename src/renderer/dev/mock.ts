@@ -77,6 +77,17 @@ import {
   type ImageSize,
 } from "@shared/image";
 import reetalkDemo from "../../../tests/fixtures/reetalk-en-t01-s01.json";
+import reeviewDemo from "../../../contracts/fixtures/reeview-lighthouse.reeview.json";
+import {
+  IDENTITY_MAP,
+  isReeviewDraft,
+  originalTimesOf,
+  reeviewRules,
+  summaryOf,
+  type ReeviewDraft,
+  type ReeviewProjectDoc,
+  type ReeviewState,
+} from "@shared/reeview";
 
 /**
  * Browser-only preview bridge.
@@ -1033,7 +1044,95 @@ export function createMockBridge(): StudioApi {
   let imageCount = 0;
   const imageStatus = () => ({ keys: keyStore.image.keys.size, ttsKeys: keyStore.tts.keys.size, model: imageOptions.model, size: imageOptions.size });
 
+  // ReeView (1.0.50): one demo film; no real video in the browser preview.
+  const reeviewDocs = new Map<string, ReeviewProjectDoc>();
+  const addReeview = (draft: ReeviewDraft): ReeviewProjectDoc => {
+    const stamp = new Date().toISOString();
+    const doc: ReeviewProjectDoc = {
+      version: 1,
+      id: draft.movieId,
+      createdAt: stamp,
+      updatedAt: stamp,
+      sourceName: `${draft.movieId}.reeview.json`,
+      sourceSha256: "0".repeat(64),
+      draft: structuredClone(draft),
+      original: originalTimesOf(draft),
+      confirmed: [],
+      map: IDENTITY_MAP,
+      clips: {},
+      contentVersionCode: 1,
+      exports: [],
+    };
+    reeviewDocs.set(doc.id, doc);
+    return doc;
+  };
+  addReeview(reeviewDemo as unknown as ReeviewDraft);
+  const reeviewDoc = (projectId: string): ReeviewProjectDoc => {
+    const doc = reeviewDocs.get(projectId);
+    if (!doc) throw new Error(`no ReeView project ${projectId}`);
+    return doc;
+  };
+  const reeviewStateOf = (doc: ReeviewProjectDoc): ReeviewState => ({
+    doc: structuredClone(doc),
+    issues: reeviewRules(doc.draft, doc.video?.durationMs),
+    urls: { video: null, clips: {} },
+    videoMissing: false,
+  });
+
   return {
+    reeview: {
+      list: async () => [...reeviewDocs.values()].map((doc) => summaryOf(doc, reeviewRules(doc.draft))),
+      state: async (projectId) => reeviewStateOf(reeviewDoc(projectId)),
+      importDraft: async () => {
+        const doc = reeviewDoc((reeviewDemo as unknown as ReeviewDraft).movieId);
+        return { projectId: doc.id, title: doc.draft.title.fa, replaced: true, cards: doc.draft.cards.length, warnings: reeviewRules(doc.draft).length, kept: [] };
+      },
+      remove: async (projectId) => {
+        reeviewDocs.delete(projectId);
+      },
+      saveDraft: async (projectId, draft) => {
+        if (!isReeviewDraft(draft)) throw new Error("not a ReeView draft");
+        const doc = reeviewDoc(projectId);
+        doc.draft = structuredClone(draft);
+        for (const card of draft.cards) {
+          doc.original.cards[card.id] ??= [card.startMs, card.endMs];
+          for (const line of card.lines) doc.original.lines[line.id] ??= [line.startMs, line.endMs];
+        }
+        doc.updatedAt = new Date().toISOString();
+        return reeviewStateOf(doc);
+      },
+      timing: async (projectId, input) => {
+        const doc = reeviewDoc(projectId);
+        if (input.confirmed) doc.confirmed = [...input.confirmed];
+        if (input.map) doc.map = { ...input.map };
+        return reeviewStateOf(doc);
+      },
+      linkVideo: async (projectId) => {
+        const doc = reeviewDoc(projectId);
+        doc.video = { path: "C:/Films/demo.mp4", fileName: "demo.mp4", bytes: 1_500_000_000, mtimeMs: 0, key: "f".repeat(64), linkedAt: new Date().toISOString() };
+        return reeviewStateOf(doc);
+      },
+      videoProbe: async (projectId, probe) => {
+        const doc = reeviewDoc(projectId);
+        const { audioTrackId, ...rest } = probe;
+        if (doc.video) doc.video = { ...doc.video, ...rest, ...(typeof audioTrackId === "number" ? { audioTrackId } : {}) };
+        return reeviewStateOf(doc);
+      },
+      storeClip: async (projectId, cardId, bytes, meta) => {
+        const doc = reeviewDoc(projectId);
+        doc.clips[cardId] = { assetId: `${"a".repeat(24)}.mp4`, sha256: "a".repeat(64), bytes: bytes.byteLength, cutAt: new Date().toISOString(), ...meta };
+        return reeviewStateOf(doc);
+      },
+      saveJson: async (projectId) => `C:/Films/${projectId}.reeview.json`,
+      exportPack: async (projectId) => {
+        const doc = reeviewDoc(projectId);
+        const missing = doc.draft.cards.filter((card) => !doc.clips[card.id]).map((card) => card.id);
+        if (missing.length) throw new Error(`clip of ${missing.join(", ")} is missing`);
+        doc.contentVersionCode += 1;
+        const fileName = `v${String(doc.contentVersionCode).padStart(6, "0")}-${"b".repeat(64)}.rdpack`;
+        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000 };
+      },
+    },
     keys: {
       status: async (kind) => keyListStatus(kind),
       add: async (kind, text) => {
