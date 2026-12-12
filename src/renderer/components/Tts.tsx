@@ -58,7 +58,7 @@ export function GeminiIcon({ size = 18 }: { size?: number }): React.ReactElement
   );
 }
 
-function VoicePreview({ voice, disabled }: { voice: TtsVoiceName; disabled?: boolean }): React.ReactElement {
+export function VoicePreview({ voice, disabled }: { voice: TtsVoiceName; disabled?: boolean }): React.ReactElement {
   const { t } = useLang();
   const toast = useToast();
   const [state, setState] = useState<"idle" | "loading" | "playing">("idle");

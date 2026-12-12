@@ -383,6 +383,19 @@ export const CLASS_CHUNK_GAP_MS = 700;
 
 export type ClassVoiceSlot = "teacher" | "modelA" | "modelB";
 
+/** A voice of `gender` for `slot`: keeps the current one if it fits, never the voice of another slot of the same request. */
+export function classVoiceForGender(gender: TtsGender, slot: ClassVoiceSlot, chosen: Partial<Record<ClassVoiceSlot, TtsVoiceName>>): TtsVoiceName {
+  const current = chosen[slot];
+  if (current && voiceGender(current) === gender) return current;
+  const taken = new Set(
+    Object.entries(chosen)
+      .filter(([other]) => other !== slot)
+      .map(([, voice]) => voice),
+  );
+  const options = voicesOf(gender);
+  return options.find((voice) => !taken.has(voice)) ?? options[0];
+}
+
 export interface ClassTtsPlan {
   track: "teacher" | "model";
   segments: number;

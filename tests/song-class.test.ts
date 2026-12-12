@@ -25,6 +25,7 @@ import {
 } from "../src/shared/songClass";
 import { classReadiness, emptyClassStore, mergeClassTimings, resolveClassTimings } from "../src/shared/classStore";
 import { splitBySilence } from "../src/shared/classSplit";
+import { classVoiceForGender, voiceGender } from "../src/shared/tts";
 import { ENVELOPE_HOP_MS } from "../src/shared/autoSync";
 import { evaluateClassAnswer, type ClassAnswer } from "../src/shared/classAnswer";
 import { ClassRunner, type ClassRunnerView } from "../src/shared/classRunner";
@@ -471,6 +472,13 @@ test("the model request keeps writing order and gives slow repeat items the slow
   const text = fallback.contents[0].parts[0].text;
   assert.match(text, /never say the tag \[slow\]/);
   assert.equal(text.split("\n").filter((line) => line.startsWith("[slow] ")).length, 1, "only the slow line is tagged");
+});
+
+test("choosing a gender in the TTS dialog picks a voice of that gender, never one another slot uses", () => {
+  assert.equal(classVoiceForGender("woman", "teacher", { teacher: "Puck" }), "Kore");
+  assert.equal(classVoiceForGender("woman", "teacher", { teacher: "Aoede" }), "Aoede", "a fitting voice is kept");
+  assert.equal(voiceGender(classVoiceForGender("man", "modelB", { modelA: "Puck", modelB: "Kore" })), "man");
+  assert.notEqual(classVoiceForGender("man", "modelB", { modelA: "Puck", modelB: "Kore" }), "Puck");
 });
 
 test("a manual nudge is kept over a later Whisper result", () => {

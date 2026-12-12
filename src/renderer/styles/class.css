@@ -1858,3 +1858,27 @@ button.cb-el:not(:disabled) {
 .cs-layout {
   align-items: start;
 }
+
+/* TTS dialog: gender and voice of each role, chosen before the request */
+.ca-voices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.ca-voice-row {
+  display: grid;
+  grid-template-columns: 90px auto minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.ca-voice-role {
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .ca-voice-row {
+    grid-template-columns: 1fr;
+  }
+}

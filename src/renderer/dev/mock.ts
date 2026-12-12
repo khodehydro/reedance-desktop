@@ -1685,8 +1685,8 @@ export function createMockBridge(): StudioApi {
           requests: content.class ? classChunks(content.class, track).length : 0,
           cachedRequests: 0,
           estimatedSeconds: Math.round(characters / 12 + segments.length * 0.7),
-          voices: track === "teacher" ? { teacher: "Kore" } : { modelA: "Puck" },
-          genders: track === "teacher" ? { teacher: "woman" } : { modelA: "man" },
+          voices: track === "teacher" ? { teacher: classDoc.voices.teacher ?? "Kore" } : { modelA: classDoc.voices.modelA ?? "Puck" },
+          genders: track === "teacher" ? { teacher: content.class?.voices.teacher ?? "woman" } : { modelA: content.class?.voices.model ?? "man" },
           twoSpeakers: false,
           replaces: !!classDoc.tracks[track],
         };

@@ -2,14 +2,23 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Check, FileAudio, Minus, Play, Plus, RefreshCcw, Square, Trash2, Wand2 } from "lucide-react";
 import { CLASS_LOW_CONFIDENCE, classTrackOrder, type ClassState, type StoredClassTiming } from "@shared/classStore";
 import type { ClassTrack, SongClass } from "@shared/songClass";
-import { TTS_VOICES, type ClassTtsPlan, type ClassVoiceSlot, type TtsProgressEvent, type TtsVoiceName } from "@shared/tts";
+import {
+  classVoiceForGender,
+  TTS_VOICES,
+  voiceGender,
+  voicesOf,
+  type ClassTtsPlan,
+  type ClassVoiceSlot,
+  type TtsProgressEvent,
+  type TtsVoiceName,
+} from "@shared/tts";
 import type { AutoSyncModelId, AutoSyncProgressEvent, AutoSyncStatus } from "@shared/types";
 import { api } from "../../api";
 import { decodeForWhisper, WHISPER_SAMPLE_RATE } from "../../autoSyncAudio";
 import { formatBytes, formatMs } from "../../format";
 import { useLang } from "../../i18n";
 import { errorText } from "../ApiKeys";
-import { phaseText, voiceLabel } from "../Tts";
+import { phaseText, voiceLabel, VoicePreview } from "../Tts";
 import { Badge, Button, Callout, Modal, Progress, useToast } from "../ui";
 import { TimingDot, shortText } from "./ClassFields";
 
@@ -26,6 +35,12 @@ const TRACK_NAME: Record<ClassTrack, { fa: string; en: string }> = {
 };
 
 const AUTO = "";
+
+const SLOT_NAME: Record<ClassVoiceSlot, { fa: string; en: string }> = {
+  teacher: { fa: "معلم", en: "Teacher" },
+  modelA: { fa: "گوینده A", en: "Speaker A" },
+  modelB: { fa: "گوینده B", en: "Speaker B" },
+};
 
 /** Plays one range of a class recording; one at a time. */
 export function useClassPlayer(urls: { teacher?: string; model?: string }): {
@@ -78,6 +93,7 @@ function TtsDialog({
   projectId,
   track,
   state,
+  setState,
   beforeServer,
   onDone,
 }: {
@@ -86,6 +102,7 @@ function TtsDialog({
   projectId: string;
   track: ClassTrack;
   state: ClassState;
+  setState: (state: ClassState) => void;
   beforeServer: () => Promise<unknown>;
   onDone: () => Promise<void>;
 }): React.ReactElement | null {
@@ -95,6 +112,8 @@ function TtsDialog({
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState<TtsProgressEvent | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  /** The voices this request will use, chosen in the dialog (gender first, then the voice). */
+  const [chosen, setChosen] = useState<Partial<Record<ClassVoiceSlot, TtsVoiceName>>>({});
   useEffect(() => {
     if (!open) return undefined;
     let active = true;
@@ -104,7 +123,11 @@ function TtsDialog({
     setProgress(null);
     void beforeServer()
       .then(() => api.songClass.ttsPlan(projectId, track))
-      .then((value) => active && setPlan(value))
+      .then((value) => {
+        if (!active) return;
+        setPlan(value);
+        setChosen({ ...value.voices });
+      })
       .catch((reason) => active && setError(errorText(reason)));
     return () => {
       active = false;
@@ -113,12 +136,25 @@ function TtsDialog({
   useEffect(() => (open ? api.tts.onProgress((event) => setProgress(event)) : undefined), [open]);
   if (!open) return null;
   const slots: ClassVoiceSlot[] = track === "teacher" ? ["teacher"] : plan?.twoSpeakers ? ["modelA", "modelB"] : ["modelA"];
+  const ready = slots.every((slot) => !!chosen[slot]);
+  /** Saved at once (so the panel and the next class use it too); the plan is re-read for the cache count. */
+  const choose = async (slot: ClassVoiceSlot, voice: TtsVoiceName): Promise<void> => {
+    const next = { ...chosen, [slot]: voice };
+    setChosen(next);
+    try {
+      setState(await api.songClass.setVoices(projectId, { ...state.doc.voices, ...next }));
+      const fresh = await api.songClass.ttsPlan(projectId, track);
+      setPlan(fresh);
+    } catch (reason) {
+      setError(errorText(reason));
+    }
+  };
   const run = async (): Promise<void> => {
-    if (!plan) return;
+    if (!plan || !ready) return;
     setRunning(true);
     setError(null);
     try {
-      const voices = Object.fromEntries(slots.map((slot) => [slot, state.doc.voices[slot] ?? plan.voices[slot]]).filter(([, voice]) => !!voice));
+      const voices = Object.fromEntries(slots.map((slot) => [slot, chosen[slot]]).filter(([, voice]) => !!voice));
       const result = await api.songClass.ttsGenerate(projectId, { track, voices });
       setDone(
         t(
@@ -148,7 +184,7 @@ function TtsDialog({
             <Button onClick={onClose}>{done ? t("بستن", "Close") : t("انصراف", "Cancel")}</Button>
           )}
           {!done ? (
-            <Button variant="primary" disabled={!plan || running || plan.segments === 0} onClick={() => void run()}>
+            <Button variant="primary" disabled={!plan || !ready || running || plan.segments === 0} onClick={() => void run()}>
               {plan?.replaces ? t("ساخت دوباره", "Generate again") : t("ساخت صدا", "Generate audio")}
             </Button>
           ) : null}
@@ -187,12 +223,55 @@ function TtsDialog({
                 "The whole text of this track goes to Gemini in one request and comes back as one MP3 (mono, 64 kbps). The gaps between segments give a first timing; Whisper then refines it. Repeat-after-me pauses are not in the file; the app pauses by itself.",
               )}
             </p>
-            {slots.map((slot) => (
-              <p key={slot} className="tiny">
-                {slot === "teacher" ? t("معلم", "Teacher") : slot === "modelA" ? t("گوینده A", "Speaker A") : t("گوینده B", "Speaker B")}:{" "}
-                <b>{voiceLabel((state.doc.voices[slot] ?? plan.voices[slot]) as TtsVoiceName, lang)}</b>
+            <div className="ca-voices" role="group" aria-label={t("جنس و صدای هر نقش", "Gender and voice of each role")}>
+              <p className="tiny muted">
+                {t(
+                  "پیش از فرستادن درخواست، جنس صدای هر نقش را انتخاب کنید. پیشنهاد جیسون (voices) از قبل انتخاب شده؛ با «نمونه» صدا را بشنوید (بار اول یک درخواست کوچک، بعد از حافظه).",
+                  "Before the request is sent, choose the gender of each role. The JSON suggestion (voices) is preselected; use Sample to hear a voice (one small request the first time, then cached).",
+                )}
               </p>
-            ))}
+              {slots.map((slot) => {
+                const voice = chosen[slot];
+                const gender = voice ? voiceGender(voice) : undefined;
+                const suggested = plan.genders[slot];
+                return (
+                  <div key={slot} className="ca-voice-row">
+                    <b className="ca-voice-role">{lang === "fa" ? SLOT_NAME[slot].fa : SLOT_NAME[slot].en}</b>
+                    <div className="row gap-sm" role="radiogroup" aria-label={t("جنس صدا", "Voice gender")}>
+                      {(["woman", "man"] as const).map((option) => (
+                        <Button
+                          key={option}
+                          size="sm"
+                          variant={gender === option ? "primary" : "default"}
+                          disabled={running}
+                          aria-pressed={gender === option}
+                          onClick={() => void choose(slot, classVoiceForGender(option, slot, chosen))}
+                        >
+                          {option === "woman" ? t("زن", "Woman") : t("مرد", "Man")}
+                          {suggested === option ? ` · ${t("پیشنهاد جیسون", "JSON")}` : ""}
+                        </Button>
+                      ))}
+                    </div>
+                    {gender ? (
+                      <select
+                        className="input select"
+                        value={voice}
+                        disabled={running}
+                        aria-label={t("صدا", "Voice")}
+                        onChange={(event) => void choose(slot, event.target.value as TtsVoiceName)}
+                      >
+                        {voicesOf(gender).map((name) => (
+                          <option key={name} value={name} disabled={slots.some((other) => other !== slot && chosen[other] === name)}>
+                            {voiceLabel(name, lang)}
+                          </option>
+                        ))}
+                      </select>
+                    ) : null}
+                    {voice ? <VoicePreview voice={voice} disabled={running} /> : null}
+                  </div>
+                );
+              })}
+            </div>
             {plan.replaces ? (
               <Callout tone="warn">
                 {t(
@@ -633,6 +712,7 @@ export function ClassAudioPanel({
         projectId={projectId}
         track={track}
         state={state}
+        setState={setState}
         beforeServer={beforeServer}
         onDone={reload}
       />
