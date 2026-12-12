@@ -1244,7 +1244,7 @@ test("1.0.50: ReeView lists the film, syncs it on the timeline, edits, previews 
   await wait(200);
   const film = doc.querySelector(".rv-film");
   assert.ok(film, "the demo film is listed");
-  assert.match(film!.textContent ?? "", /0\/3/, "no clips yet");
+  assert.match(film!.textContent ?? "", /0\/5/, "no clips yet");
   (film as unknown as HTMLElement).click();
   await wait(250);
 
@@ -1253,7 +1253,7 @@ test("1.0.50: ReeView lists the film, syncs it on the timeline, edits, previews 
   assert.ok(doc.querySelector(".rv-video-zone.dropzone-video"), "the film can be dropped");
 
   // Timeline: the overview has every card, the lane draws the card range and its sentences.
-  assert.equal(doc.querySelectorAll(".rv-overview .rv-ov-card").length, 3);
+  assert.equal(doc.querySelectorAll(".rv-overview .rv-ov-card").length, 5);
   assert.ok(doc.querySelector(".rv-lane .rv-range"), "the card range is drawn");
   const bars = doc.querySelectorAll(".rv-lane .rv-line-bar");
   assert.ok(bars.length >= 2, "every sentence has a bar");

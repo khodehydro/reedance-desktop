@@ -4,8 +4,8 @@
  *   npm run validate:draft -- <file-or-dir> [...more] [--strict] [--json] [--require-class] [--require-voices] [--baseline <file-or-dir>]
  *
  * ReeView film JSONs (`contentType: "reeview"`, `*.reeview.json`, Studio 1.0.50,
- * docs/interop/REEVIEW_FA.md) are recognised automatically: the ReeView schema
- * and rules R1–R16 are blocking, W1–W11 are quality issues (blocking with --strict).
+ * docs/interop/REEVIEW_CONTENT_AGENT_FA.md) are recognised automatically: the ReeView schema
+ * and rules R1–R18 are blocking, W1–W11 are quality issues (blocking with --strict).
  *
  * Layer 1 (always blocking) runs the exact checks the studio runs on import:
  * UTF-8 without BOM, strict JSON (no duplicate keys), no media/timing keys

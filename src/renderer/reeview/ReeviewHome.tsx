@@ -74,8 +74,8 @@ export function ReeviewHome({ projectId, onOpen }: { projectId?: string; onOpen:
             </h2>
             <p>
               {t(
-                "یادگیری زبان با فیلم و انیمیشن: از کل فیلم حدود ۲۰ صحنهٔ کوتاه، هر کدام با جمله‌ها، کلمه‌به‌کلمه، واژگان، گرامر، نکته و تمرین.",
-                "Language learning with films and animation: about 20 short scenes from a whole film, each with its sentences, word-by-word, vocabulary, grammar, notes and practice.",
+                "یادگیری زبان با فیلم و انیمیشن: از کل فیلم ۵ تا ۳۵ صحنهٔ کوتاه (بسته به مدت فیلم)، هر کدام ۲ تا ۵ جمله با کلمه‌به‌کلمه، واژگان، گرامر، نکته و تمرین.",
+                "Language learning with films and animation: 5–35 short scenes from a whole film (by its length), each with 2–5 sentences, word-by-word, vocabulary, grammar, notes and practice.",
               )}
             </p>
             <ol className="rv-how">
@@ -106,8 +106,8 @@ export function ReeviewHome({ projectId, onOpen }: { projectId?: string; onOpen:
           icon={Clapperboard}
           title={t("هنوز فیلمی نیست", "No films yet")}
           body={t(
-            "جیسون ReeView را اینجا رها کنید. راهنمای عامل محتوا: docs/interop/REEVIEW_FA.md",
-            "Drop a ReeView JSON here. Content agent guide: docs/interop/REEVIEW_FA.md",
+            "جیسون ReeView را اینجا رها کنید. راهنمای عامل محتوا: docs/interop/REEVIEW_CONTENT_AGENT_FA.md",
+            "Drop a ReeView JSON here. Content agent guide: docs/interop/REEVIEW_CONTENT_AGENT_FA.md",
           )}
         />
       ) : (

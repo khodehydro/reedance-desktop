@@ -1,5 +1,5 @@
 /**
- * ReeView (1.0.50): the contract and rules R1–R16 / W1–W11, the timing model
+ * ReeView (1.0.50): the contract and rules R1–R18 / W1–W11, the timing model
  * (offset, frame-rate drift, anchors), id renumbering, the publish builder,
  * and the main-process store: import / re-import, video link, clip storage,
  * the pack export and its inspection.
@@ -28,6 +28,8 @@ import {
   ruleCode,
   shiftCard,
   tokensFollowText,
+  reeviewCardTarget,
+  sentenceCount,
   type ReeviewClip,
   type ReeviewDraft,
 } from "../src/shared/reeview";
@@ -113,6 +115,40 @@ test("film-level rules: movieId prefix, card order, video end, unknown speaker",
   const speaker = draft();
   speaker.cards[0].lines[0].speakerId = "nobody";
   assert.ok(codes(speaker).includes("R7"));
+});
+
+test("5–35 cards (R17), 2–5 sentences per card (R18), one sentence per line (W3), count follows the film length (W1)", () => {
+  assert.equal(reeviewCardTarget(12 * 60_000), 5);
+  assert.equal(reeviewCardTarget(22 * 60_000), 9);
+  assert.equal(reeviewCardTarget(3_654_642), 24, "Iyanu: The War of the Twin Princes, 61 min");
+  assert.equal(reeviewCardTarget(150 * 60_000), 35);
+
+  const few = draft();
+  few.cards = few.cards.slice(0, 4);
+  assert.ok(codes(few).includes("R17"));
+
+  const many = draft();
+  many.cards[0].lines = [...many.cards[0].lines, { ...many.cards[0].lines[3], id: "c-1-l-5", startMs: 329_000, endMs: 329_400 }];
+  assert.ok(!codes(many).includes("R18"), "5 sentences are fine");
+  many.cards[0].lines.push({ ...many.cards[0].lines[3], id: "c-1-l-6", startMs: 329_500, endMs: 330_000 });
+  assert.ok(codes(many).includes("R18"), "6 sentences are not");
+  const one = draft();
+  one.cards[1].lines = one.cards[1].lines.slice(0, 1);
+  assert.ok(codes(one).includes("R18"), "1 sentence is not a card");
+
+  assert.equal(sentenceCount("Wrong. The Deep does."), 2);
+  assert.equal(sentenceCount("What... What's this?"), 2);
+  assert.equal(sentenceCount("Um, perhaps we're not quite there yet."), 1);
+  assert.equal(sentenceCount("Mr. Smith is here."), 1);
+  const long = draft();
+  long.cards[0].lines[0].text = "Well, look who finally made it! You are late. We waited.";
+  assert.ok(codes(long).includes("W3"));
+
+  const near = draft();
+  near.subtitle.lastCueEndMs = 13 * 60_000; // target 5
+  assert.ok(!codes(near).includes("W1"));
+  near.subtitle.lastCueEndMs = 61 * 60_000; // target 24, 5 cards are far too few
+  assert.ok(codes(near).includes("W1"));
 });
 
 /* ------------------------------------------------------------------ */
@@ -215,7 +251,7 @@ test("a clip goes stale when its card moves or the video changes", () => {
 
 test("the ReeView ZIP profile accepts only reeview.json and clips", () => {
   const data = Buffer.from("x");
-  assert.throws(() => buildZip([{ name: "reeview.json", data, compress: true }], "reeview"), /1\.\.40 clips/);
+  assert.throws(() => buildZip([{ name: "reeview.json", data, compress: true }], "reeview"), /1\.\.35 clips/);
   assert.throws(
     () =>
       buildZip(
@@ -314,11 +350,11 @@ test("store: import, link video, cut clips, re-import keeps untouched cards, exp
   assert.deepEqual(store.staleClips(doc), ["c-2"]);
   assert.throws(() => store.saveReeviewDraft(imported.projectId, { ...edited, movieId: "en-other" }), /movieId cannot change/);
 
-  // Re-import of the same JSON: c-1 and c-3 keep clips; c-2 keeps the operator's time (its subtitle times did not change).
+  // Re-import of the same JSON: every other card keeps its clip; c-2 keeps the operator's time (its subtitle times did not change).
   doc = store.setReeviewTiming(imported.projectId, { confirmed: ["c-1"], map: { rate: 1, offsetMs: 0 } });
   const again = store.importReeviewDraft(fixtureFile);
   assert.equal(again.replaced, true);
-  assert.deepEqual(again.kept, ["c-1", "c-2", "c-3"]);
+  assert.deepEqual(again.kept, ["c-1", "c-2", "c-3", "c-4", "c-5"]);
   doc = store.readReeviewDoc(imported.projectId);
   assert.equal(doc.draft.cards[1].startMs, edited.cards[1].startMs);
   assert.deepEqual(doc.confirmed, ["c-1"]);
@@ -338,13 +374,13 @@ test("store: import, link video, cut clips, re-import keeps untouched cards, exp
   });
   const outcome = store.exportReeviewPack(imported.projectId, archive);
   assert.equal(outcome.versionCode, 1);
-  assert.equal(outcome.clips, 3);
+  assert.equal(outcome.clips, 5);
   assert.ok(outcome.packPath.startsWith(path.join(archive, "en", fixture.movieId)));
   const inspection = inspectPack(fs.readFileSync(outcome.packPath), getAesKey(PACK_KEY_ID), { fileName: outcome.fileName });
   assert.deepEqual(inspection.problems, []);
   assert.equal(inspection.kind, "reeview");
   assert.equal(inspection.version, 1);
-  assert.deepEqual(inspection.entries.sort(), ["clip-c-1.mp4", "clip-c-2.mp4", "clip-c-3.mp4", "reeview.json"]);
+  assert.deepEqual(inspection.entries.sort(), ["clip-c-1.mp4", "clip-c-2.mp4", "clip-c-3.mp4", "clip-c-4.mp4", "clip-c-5.mp4", "reeview.json"]);
   assert.equal(store.exportReeviewPack(imported.projectId, archive).versionCode, 2);
 
   // A moved film: the clips still export, the timeline needs the file linked again.

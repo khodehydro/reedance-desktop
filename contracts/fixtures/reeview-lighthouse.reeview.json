@@ -331,6 +331,156 @@
     },
     {
       "id": "c-2",
+      "titleFa": "شام در فانوس",
+      "titleEn": "Dinner in the lighthouse",
+      "contextFa": "شب اول است. پدربزرگ سوپ ماهی پخته و مایا با شک به کاسه نگاه می‌کند.",
+      "startMs": 905200,
+      "endMs": 916400,
+      "lines": [
+        {
+          "id": "c-2-l-1",
+          "speakerId": "grandpa",
+          "startMs": 905900,
+          "endMs": 908300,
+          "text": "Go on, give it a try.",
+          "translationFa": "بخور دیگه، امتحانش کن.",
+          "translationEn": "Go ahead, try it.",
+          "tokens": [
+            {
+              "surface": "Go on",
+              "translationFa": "بفرما / ادامه بده",
+              "translationEn": "go ahead",
+              "lexemeId": "en:go-on"
+            },
+            {
+              "surface": "give it a try",
+              "translationFa": "امتحانش کن",
+              "translationEn": "try it",
+              "lexemeId": "en:give-it-a-try"
+            }
+          ]
+        },
+        {
+          "id": "c-2-l-2",
+          "speakerId": "maya",
+          "startMs": 909100,
+          "endMs": 911600,
+          "text": "It's actually not bad.",
+          "translationFa": "راستش بد نیست.",
+          "translationEn": "To be honest, it is not bad.",
+          "tokens": [
+            {
+              "surface": "It's",
+              "translationFa": "این ... است",
+              "translationEn": "it is"
+            },
+            {
+              "surface": "actually",
+              "translationFa": "راستش / در واقع",
+              "translationEn": "actually",
+              "lexemeId": "en:actually"
+            },
+            {
+              "surface": "not bad",
+              "translationFa": "بد نیست",
+              "translationEn": "not bad",
+              "lexemeId": "en:not-bad"
+            }
+          ]
+        },
+        {
+          "id": "c-2-l-3",
+          "speakerId": "grandpa",
+          "startMs": 912300,
+          "endMs": 915700,
+          "text": "Told you. Your grandma's recipe never fails.",
+          "translationFa": "گفتم که. دستور پخت مادربزرگت هیچ‌وقت خراب نمی‌شه.",
+          "translationEn": "I told you. Your grandmother's recipe always works.",
+          "tokens": [
+            {
+              "surface": "Told you",
+              "translationFa": "گفتم که",
+              "translationEn": "I told you",
+              "lexemeId": "en:told-you"
+            },
+            {
+              "surface": "Your grandma's",
+              "translationFa": "مادربزرگت",
+              "translationEn": "your grandmother's"
+            },
+            {
+              "surface": "recipe",
+              "translationFa": "دستور پخت",
+              "translationEn": "recipe",
+              "lexemeId": "en:recipe"
+            },
+            {
+              "surface": "never fails",
+              "translationFa": "هیچ‌وقت خراب نمی‌شه",
+              "translationEn": "always works",
+              "lexemeId": "en:never-fail"
+            }
+          ]
+        }
+      ],
+      "vocabulary": [
+        {
+          "lexemeId": "en:give-it-a-try",
+          "lemma": "give it a try",
+          "normalizedKey": "give it a try",
+          "translationFa": "امتحانش کردن",
+          "translationEn": "try something",
+          "partFa": "عبارت",
+          "partEn": "phrase",
+          "example": {
+            "text": "I've never skated, but I'll give it a try.",
+            "translationFa": "هیچ‌وقت اسکیت نکرده‌ام، ولی امتحانش می‌کنم.",
+            "translationEn": "I have never skated, but I will try."
+          }
+        }
+      ],
+      "grammar": [],
+      "idioms": [],
+      "notes": [
+        {
+          "id": "c-2-n-1",
+          "kind": "colloquial",
+          "titleFa": "Told you بدون I",
+          "bodyFa": "در گفتار، فاعل I را می‌اندازند: Told you = I told you «گفتم که».",
+          "lineIds": [
+            "c-2-l-3"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "c-2-q-1",
+          "type": "choice",
+          "lineId": "c-2-l-2",
+          "skillFa": "فهم",
+          "skillEn": "Meaning",
+          "promptFa": "نظر مایا دربارهٔ سوپ چیست؟",
+          "promptEn": "What does Maya think of the soup?",
+          "explanationFa": "actually not bad یعنی برخلاف انتظارش خوب است.",
+          "explanationEn": "actually not bad = better than she expected.",
+          "options": [
+            {
+              "id": "a",
+              "fa": "بهتر از انتظارش است",
+              "en": "Better than she expected"
+            },
+            {
+              "id": "b",
+              "fa": "خیلی بد است",
+              "en": "Very bad"
+            }
+          ],
+          "correctId": "a"
+        }
+      ]
+    },
+    {
+      "id": "c-3",
       "titleFa": "نور خاموش شد",
       "titleEn": "The light goes out",
       "contextFa": "شب طوفانی است. چراغ بالای فانوس ناگهان خاموش می‌شود و پدربزرگ نگران است.",
@@ -338,7 +488,7 @@
       "endMs": 1835000,
       "lines": [
         {
-          "id": "c-2-l-1",
+          "id": "c-3-l-1",
           "speakerId": "grandpa",
           "startMs": 1821300,
           "endMs": 1824000,
@@ -370,7 +520,7 @@
           ]
         },
         {
-          "id": "c-2-l-2",
+          "id": "c-3-l-2",
           "speakerId": "maya",
           "startMs": 1824900,
           "endMs": 1827600,
@@ -407,7 +557,7 @@
           ]
         },
         {
-          "id": "c-2-l-3",
+          "id": "c-3-l-3",
           "speakerId": "grandpa",
           "startMs": 1828400,
           "endMs": 1832900,
@@ -485,9 +635,9 @@
       ],
       "grammar": [
         {
-          "id": "c-2-g-1",
+          "id": "c-3-g-1",
           "lineIds": [
-            "c-2-l-3"
+            "c-3-l-3"
           ],
           "tagFa": "توصیه",
           "tagEn": "Advice",
@@ -505,20 +655,20 @@
       "idioms": [],
       "notes": [
         {
-          "id": "c-2-n-1",
+          "id": "c-3-n-1",
           "kind": "mistake",
           "titleFa": "نگویید had better to fix",
           "bodyFa": "فارسی‌زبان‌ها معمولاً بعد از had better «to» می‌گذارند. درست: we'd better fix.",
           "lineIds": [
-            "c-2-l-3"
+            "c-3-l-3"
           ]
         }
       ],
       "questions": [
         {
-          "id": "c-2-q-1",
+          "id": "c-3-q-1",
           "type": "order",
-          "lineId": "c-2-l-3",
+          "lineId": "c-3-l-3",
           "skillFa": "ساختار جمله",
           "skillEn": "Word order",
           "promptFa": "جمله را مرتب کن.",
@@ -547,7 +697,139 @@
       ]
     },
     {
-      "id": "c-3",
+      "id": "c-4",
+      "titleFa": "نامهٔ مادر",
+      "titleEn": "A letter from Mom",
+      "contextFa": "قایق پست رسیده و مایا نامه‌ای از مادرش را بلند می‌خواند.",
+      "startMs": 3302400,
+      "endMs": 3313100,
+      "lines": [
+        {
+          "id": "c-4-l-1",
+          "speakerId": "maya",
+          "startMs": 3303000,
+          "endMs": 3306200,
+          "text": "Mom says she misses me a lot.",
+          "translationFa": "مامان می‌گه خیلی دلش برام تنگ شده.",
+          "translationEn": "Mom says she misses me very much.",
+          "tokens": [
+            {
+              "surface": "Mom",
+              "translationFa": "مامان",
+              "translationEn": "mom"
+            },
+            {
+              "surface": "says",
+              "translationFa": "می‌گه",
+              "translationEn": "says"
+            },
+            {
+              "surface": "she",
+              "translationFa": "او",
+              "translationEn": "she"
+            },
+            {
+              "surface": "misses me",
+              "translationFa": "دلش برام تنگ شده",
+              "translationEn": "misses me",
+              "lexemeId": "en:miss"
+            },
+            {
+              "surface": "a lot",
+              "translationFa": "خیلی",
+              "translationEn": "very much",
+              "lexemeId": "en:a-lot"
+            }
+          ]
+        },
+        {
+          "id": "c-4-l-2",
+          "speakerId": "grandpa",
+          "startMs": 3307000,
+          "endMs": 3312400,
+          "text": "Well, write her back before the boat leaves.",
+          "translationFa": "خب، قبل از اینکه قایق بره جوابش رو بنویس.",
+          "translationEn": "Well, answer her letter before the boat goes.",
+          "tokens": [
+            {
+              "surface": "Well",
+              "translationFa": "خب",
+              "translationEn": "well"
+            },
+            {
+              "surface": "write her back",
+              "translationFa": "جوابش رو بنویس",
+              "translationEn": "answer her",
+              "lexemeId": "en:write-back"
+            },
+            {
+              "surface": "before",
+              "translationFa": "قبل از اینکه",
+              "translationEn": "before"
+            },
+            {
+              "surface": "the boat",
+              "translationFa": "قایق",
+              "translationEn": "the boat"
+            },
+            {
+              "surface": "leaves",
+              "translationFa": "بره",
+              "translationEn": "leaves",
+              "lexemeId": "en:leave"
+            }
+          ]
+        }
+      ],
+      "vocabulary": [
+        {
+          "lexemeId": "en:write-back",
+          "lemma": "write back",
+          "normalizedKey": "write back",
+          "translationFa": "جواب نامه را دادن",
+          "translationEn": "answer a letter or message",
+          "partFa": "فعل عبارتی",
+          "partEn": "phrasal verb",
+          "example": {
+            "text": "She wrote back the same day.",
+            "translationFa": "همان روز جواب داد.",
+            "translationEn": "She answered on the same day."
+          }
+        }
+      ],
+      "grammar": [],
+      "idioms": [],
+      "notes": [
+        {
+          "id": "c-4-n-1",
+          "kind": "usage",
+          "titleFa": "miss یعنی دلتنگ بودن",
+          "bodyFa": "I miss you یعنی «دلم برات تنگ شده»؛ ترتیب برعکس فارسی است: کسی که دلتنگ است فاعل است.",
+          "lineIds": [
+            "c-4-l-1"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "c-4-q-1",
+          "type": "typing",
+          "lineId": "c-4-l-2",
+          "skillFa": "شنیدن",
+          "skillEn": "Listening",
+          "promptFa": "جای خالی را پر کنید.",
+          "promptEn": "Fill in the gap.",
+          "context": "Well, write her ___ before the boat leaves.",
+          "accepted": [
+            "back"
+          ],
+          "explanationFa": "write back یعنی جواب نامه را دادن.",
+          "explanationEn": "write back = answer a letter."
+        }
+      ]
+    },
+    {
+      "id": "c-5",
       "titleFa": "صبح بعد از طوفان",
       "titleEn": "The morning after the storm",
       "contextFa": "طوفان تمام شده. مایا و پدربزرگ خسته روی بالکن فانوس نشسته‌اند و دریا آرام است.",
@@ -555,7 +837,7 @@
       "endMs": 4225000,
       "lines": [
         {
-          "id": "c-3-l-1",
+          "id": "c-5-l-1",
           "speakerId": "maya",
           "startMs": 4210700,
           "endMs": 4213900,
@@ -592,7 +874,7 @@
           ]
         },
         {
-          "id": "c-3-l-2",
+          "id": "c-5-l-2",
           "speakerId": "grandpa",
           "startMs": 4214800,
           "endMs": 4218600,
@@ -625,7 +907,7 @@
           ]
         },
         {
-          "id": "c-3-l-3",
+          "id": "c-5-l-3",
           "speakerId": "maya",
           "startMs": 4219500,
           "endMs": 4223400,
@@ -694,9 +976,9 @@
       ],
       "grammar": [
         {
-          "id": "c-3-g-1",
+          "id": "c-5-g-1",
           "lineIds": [
-            "c-3-l-3"
+            "c-5-l-3"
           ],
           "tagFa": "اجازه و فرصت",
           "tagEn": "Permission",
@@ -713,8 +995,8 @@
       ],
       "idioms": [
         {
-          "id": "c-3-i-1",
-          "lineId": "c-3-l-1",
+          "id": "c-5-i-1",
+          "lineId": "c-5-l-1",
           "text": "pull (something) off",
           "translationFa": "از پس کاری برآمدن",
           "translationEn": "manage something difficult"
@@ -722,20 +1004,20 @@
       ],
       "notes": [
         {
-          "id": "c-3-n-1",
+          "id": "c-5-n-1",
           "kind": "culture",
           "titleFa": "kiddo",
           "bodyFa": "kiddo خطاب صمیمی بزرگ‌ترها به بچه یا جوان‌تر است؛ مثل «بچه‌جون». به همسن یا غریبه نگویید.",
           "lineIds": [
-            "c-3-l-2"
+            "c-5-l-2"
           ]
         }
       ],
       "questions": [
         {
-          "id": "c-3-q-1",
+          "id": "c-5-q-1",
           "type": "typing",
-          "lineId": "c-3-l-1",
+          "lineId": "c-5-l-1",
           "skillFa": "شنیدن",
           "skillEn": "Listening",
           "promptFa": "جای خالی را بنویس.",

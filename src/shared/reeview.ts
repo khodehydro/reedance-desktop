@@ -5,7 +5,8 @@ import type { GrammarItem, Issue, Level, Phrase, Question, TargetLanguage, Token
  * docs/interop/REEVIEW_FA.md, contracts/reeview.schema.json).
  *
  * One JSON per film or episode. The content agent reads the original-language
- * subtitle, picks about 20 self-contained scenes (cards) and writes every card
+ * subtitle, picks 5–35 self-contained scenes (cards, the count follows the
+ * film length: reeviewCardTarget) of 2–5 sentences each and writes every card
  * and line time from the subtitle into the JSON. The studio imports that JSON
  * and the video, lets the operator fix the times on a timeline (the subtitle
  * may belong to another release), cuts one MP4 per card and publishes
@@ -145,17 +146,21 @@ export function isReeviewDraft(value: unknown): value is ReeviewDraft {
 /* ------------------------------------------------------------------------ */
 
 export const REEVIEW_TARGET = {
-  /** About 20 cards per film. */
-  cardsLow: 12,
-  cardsHigh: 30,
-  cardsMax: 40,
-  /** A card is one scene of 15–45 s (hard limits 5–120 s). */
-  cardLowMs: 15_000,
-  cardHighMs: 45_000,
-  cardMinMs: 5_000,
-  cardMaxMs: 120_000,
-  linesLow: 2,
-  linesHigh: 8,
+  /** 5–35 cards per film (R17); the expected count follows the film length (reeviewCardTarget, W1). */
+  cardsMin: 5,
+  cardsMax: 35,
+  /** One card per this much film, e.g. 61 min → 24 cards. */
+  msPerCard: 150_000,
+  /** A card is a short exchange of 6–35 s (hard limits 3–60 s). */
+  cardLowMs: 6_000,
+  cardHighMs: 35_000,
+  cardMinMs: 3_000,
+  cardMaxMs: 60_000,
+  /** Every card has 2–5 sentences (R18). */
+  linesMin: 2,
+  linesMax: 5,
+  /** One line is one sentence; two short ones of the same speaker at most (W3). */
+  lineSentencesMax: 2,
   lineMinMs: 300,
   lineMaxMs: 20_000,
   /** Room left in the clip before the first and after the last line. */
@@ -164,6 +169,25 @@ export const REEVIEW_TARGET = {
   /** A pause inside a card longer than this is flagged. */
   gapHighMs: 5_000,
 } as const;
+
+/**
+ * The card count the content agent aims for: one card per 2.5 minutes of film,
+ * never below 5 or above 35 (12 min → 5, 22 min → 9, 61 min → 24, 90 min → 35).
+ */
+export function reeviewCardTarget(filmMs: number): number {
+  if (!(filmMs > 0)) return REEVIEW_TARGET.cardsMin;
+  return Math.min(REEVIEW_TARGET.cardsMax, Math.max(REEVIEW_TARGET.cardsMin, Math.round(filmMs / REEVIEW_TARGET.msPerCard)));
+}
+
+/** Sentences in a line: runs of text closed by . ! ? or … (a trailing fragment counts as one). */
+export function sentenceCount(text: string): number {
+  const parts = text
+    .replace(/\b(?:Mr|Mrs|Ms|Dr|St|Sr|Jr|vs|etc)\./gi, (match) => match.slice(0, -1))
+    .split(/(?<=[.!?…])\s+(?=["“'‘(¿¡]?[\p{Lu}\p{Lo}])/u)
+    .map((part) => part.trim())
+    .filter((part) => /[\p{L}\p{N}]/u.test(part));
+  return Math.max(1, parts.length);
+}
 
 /* ------------------------------------------------------------------------ */
 /* Time                                                                      */
@@ -426,7 +450,9 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
     if (!(card.endMs > card.startMs)) out.push(issue(where, "R4", "card endMs must be after startMs", "error"));
     const cardMs = card.endMs - card.startMs;
     if (cardMs > 0 && (cardMs < REEVIEW_TARGET.cardMinMs || cardMs > REEVIEW_TARGET.cardMaxMs))
-      out.push(issue(where, "R4", `card length ${Math.round(cardMs / 1000)} s is outside 5–120 s`, "error"));
+      out.push(issue(where, "R4", `card length ${Math.round(cardMs / 1000)} s is outside 3–60 s`, "error"));
+    if (Array.isArray(card.lines) && (card.lines.length < REEVIEW_TARGET.linesMin || card.lines.length > REEVIEW_TARGET.linesMax))
+      out.push(issue(where, "R18", `${card.lines.length} sentence(s); a card has 2–5`, "error"));
     if (videoDurationMs && card.endMs > videoDurationMs)
       out.push(issue(where, "R5", `card ends at ${formatTimecode(card.endMs)}, after the video (${formatTimecode(videoDurationMs)})`, "error"));
     const lineIds = new Set<string>();
@@ -457,6 +483,8 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
       for (const token of line.tokens ?? [])
         if (token.lexemeId && !token.lexemeId.startsWith(`${language}:`))
           out.push(issue(at, "R12", `token lexemeId ${token.lexemeId} is not ${language}:`, "error"));
+      if (typeof line.text === "string" && sentenceCount(line.text) > REEVIEW_TARGET.lineSentencesMax)
+        out.push(issue(at, "W3", `${sentenceCount(line.text)} sentences in one line; one line is one sentence (two short ones at most)`, "warning"));
       if (line.subtitleText && fold(line.subtitleText).trim() === fold(line.text).trim())
         out.push(issue(at, "W9", "subtitleText equals text; leave it out", "warning"));
     });
@@ -488,9 +516,7 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
 
     // Quality.
     if (cardMs >= REEVIEW_TARGET.cardMinMs && (cardMs < REEVIEW_TARGET.cardLowMs || cardMs > REEVIEW_TARGET.cardHighMs))
-      out.push(issue(where, "W2", `card is ${Math.round(cardMs / 1000)} s (target 15–45 s)`, "warning"));
-    if (card.lines.length < REEVIEW_TARGET.linesLow || card.lines.length > REEVIEW_TARGET.linesHigh)
-      out.push(issue(where, "W3", `${card.lines.length} lines (target 2–8)`, "warning"));
+      out.push(issue(where, "W2", `card is ${Math.round(cardMs / 1000)} s (target 6–35 s)`, "warning"));
     if (card.lines.length) {
       const lead = card.lines[0].startMs - card.startMs;
       const tail = card.endMs - Math.max(...card.lines.map((line) => line.endMs));
@@ -512,7 +538,21 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
   });
 
   const count = draft.cards.length;
-  if (count < REEVIEW_TARGET.cardsLow || count > REEVIEW_TARGET.cardsHigh) out.push(issue("cards", "W1", `${count} cards (target about 20)`, "warning"));
+  const lengthMs = videoDurationMs ?? draft.subtitle?.lastCueEndMs ?? 0;
+  if (count < REEVIEW_TARGET.cardsMin || count > REEVIEW_TARGET.cardsMax) out.push(issue("cards", "R17", `${count} cards; a film has 5–35`, "error"));
+  else if (lengthMs > 0) {
+    const target = reeviewCardTarget(lengthMs);
+    const slack = Math.max(2, Math.round(target * 0.2));
+    if (Math.abs(count - target) > slack)
+      out.push(
+        issue(
+          "cards",
+          "W1",
+          `${count} cards for ${Math.round(lengthMs / 60000)} min of film (target ${target}, ${Math.max(5, target - slack)}–${Math.min(35, target + slack)})`,
+          "warning",
+        ),
+      );
+  }
   for (let index = 1; index < count; index += 1) {
     const previous = draft.cards[index - 1];
     const card = draft.cards[index];

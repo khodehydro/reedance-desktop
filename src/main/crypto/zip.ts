@@ -28,10 +28,10 @@ export const ZIP_MAX_PLAINTEXT = 256 * 1024 * 1024;
  */
 export type ZipProfile = "lesson" | "reetalk" | "reeview";
 
-/** ReeView (1.0.50): `reeview.json` + one MP4 per card, `clip-c-1.mp4` … `clip-c-40.mp4`. */
+/** ReeView (1.0.50): `reeview.json` + one MP4 per card, `clip-c-1.mp4` … `clip-c-35.mp4`. */
 export type ClipEntryName = `clip-c-${number}.mp4`;
 export const CLIP_ENTRY = /^clip-c-[1-9][0-9]?\.mp4$/;
-export const REEVIEW_ZIP_MAX_CLIPS = 40;
+export const REEVIEW_ZIP_MAX_CLIPS = 35;
 
 /** Maximum DEFLATE level — the pack must beat a standard ZIP, not match it. */
 export const MAX_DEFLATE_LEVEL = 9;
@@ -69,7 +69,7 @@ export interface ZipEntryInput {
 
 const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/;
 
-/** ReeView: reeview.json + 1..40 clips, nothing else (the film itself never ships). */
+/** ReeView: reeview.json + 1..35 clips, nothing else (the film itself never ships). */
 function validateReeviewNames(names: readonly string[]): void {
   if (names.length < 2 || names.length > REEVIEW_ZIP_MAX_CLIPS + 1) {
     throw new Error(`a ReeView ZIP must contain reeview.json + 1..${REEVIEW_ZIP_MAX_CLIPS} clips, found ${names.length} entries`);

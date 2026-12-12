@@ -122,7 +122,7 @@ test("1.0.50: validate:draft recognises a ReeView film JSON (R rules block, W ru
   const film = path.join(root, "contracts", "fixtures", "reeview-lighthouse.reeview.json");
   const ok = run(film);
   assert.equal(ok.code, 0, ok.out);
-  assert.match(ok.out, /contentType=reeview cards=3 lines=10/);
+  assert.match(ok.out, /contentType=reeview cards=5 lines=15/);
   assert.match(ok.out, /quality\s+cards: W1/);
   assert.doesNotMatch(ok.out, /not allowed in a content-only draft/, "a ReeView JSON carries its times");
   assert.equal(run(film, "--strict").code, 1, "W1 blocks with --strict");
