@@ -66,11 +66,26 @@ jobs:
       - name: Smoke-test ffmpeg (version, then AVI/WMV/TS/MKV-AC3/HEVC films through the ReeView cut)
         shell: pwsh
         run: |
-          & vendor/ffmpeg/ffmpeg.exe -hide_banner -version | Select-Object -First 1
-          if ($LASTEXITCODE -ne 0) { throw "ffmpeg -version failed ($LASTEXITCODE)" }
+          $v = & vendor/ffmpeg/ffmpeg.exe -hide_banner -version
+          if ($LASTEXITCODE -ne 0) { Write-Host "::error::ffmpeg -version failed ($LASTEXITCODE)"; exit 1 }
+          Write-Host ($v | Select-Object -First 1)
           $env:REEDANCE_FFMPEG = (Resolve-Path vendor/ffmpeg/ffmpeg.exe).Path
-          node --import tsx --test tests/reeview-ffmpeg.test.ts
-          if ($LASTEXITCODE -ne 0) { throw "ReeView ffmpeg test failed ($LASTEXITCODE)" }
+          $out = node --import tsx --test tests/reeview-ffmpeg.test.ts 2>&1 | Out-String
+          $code = $LASTEXITCODE
+          Write-Host $out
+          if ($code -ne 0) {
+            # The job log is not always reachable; failures also go to the check annotations.
+            $keep = ($out -split "`r?`n") | Where-Object { $_ -match 'not ok|rror|expected|actual|message|location|#' } | Select-Object -First 60
+            $chunks = [System.Collections.Generic.List[string]]::new()
+            $current = ""
+            foreach ($line in $keep) {
+              if (($current.Length + $line.Length) -gt 3000) { $chunks.Add($current); $current = "" }
+              $current += $line.Trim() + " || "
+            }
+            if ($current) { $chunks.Add($current) }
+            foreach ($chunk in ($chunks | Select-Object -First 9)) { Write-Host "::error::$chunk" }
+            exit 1
+          }
 
       - name: Package installer
         run: npx electron-builder --win nsis --x64 --publish never --config electron-builder.yml
