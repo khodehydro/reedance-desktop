@@ -93,9 +93,10 @@ test("the valid packs hold real MP4 clips and the published reeview.json of the 
     ZIP_MAX_TOTAL,
     "reeview",
   );
+  // Parsed, not bytes: a Windows checkout (core.autocrlf) turns the committed copy's LF into CRLF.
   assert.deepEqual(
-    zip.files["reeview.json"],
-    fs.readFileSync(path.join(dir, "reeview.v1.json")),
+    JSON.parse(zip.files["reeview.json"].toString("utf8")),
+    JSON.parse(fs.readFileSync(path.join(dir, "reeview.v1.json"), "utf8")),
   );
   const film = JSON.parse(
     zip.files["reeview.json"].toString("utf8"),
