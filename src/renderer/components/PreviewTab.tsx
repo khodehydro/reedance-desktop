@@ -80,7 +80,7 @@ function wallpaper(accent: string): string {
   return `url("data:image/svg+xml,${svg.replace(/#/g, "%23").replace(/</g, "%3C").replace(/>/g, "%3E").replace(/"/g, "'")}")`;
 }
 
-function paletteStyle(paperIndex: number, dark: boolean): React.CSSProperties {
+export function paletteStyle(paperIndex: number, dark: boolean): React.CSSProperties {
   const [paper, ink, accent, onAccent, alt] = PAPERS[paperIndex][dark ? "dark" : "light"];
   const neutral = (amount: number) => mix(paper, ink, amount);
   return {
@@ -304,7 +304,7 @@ function HearButton({ range, label, onPlay }: { range: { startMs: number; endMs:
   );
 }
 
-function PhoneFrame({ children, style, dark }: { children: React.ReactNode; style?: React.CSSProperties; dark: boolean }): React.ReactElement {
+export function PhoneFrame({ children, style, dark }: { children: React.ReactNode; style?: React.CSSProperties; dark: boolean }): React.ReactElement {
   return (
     <div className={`phone${dark ? " phone-dark" : ""}`} style={style}>
       <div className="phone-notch" />
@@ -841,7 +841,7 @@ function ListeningWave({ listening, compact = false }: { listening: boolean; com
   );
 }
 
-function Example({ text, fa }: { text: string; fa: string }): React.ReactElement {
+export function Example({ text, fa }: { text: string; fa: string }): React.ReactElement {
   return (
     <div className="ph-example">
       <div dir="ltr">{text}</div>
@@ -851,7 +851,7 @@ function Example({ text, fa }: { text: string; fa: string }): React.ReactElement
 }
 
 /** Synonym/antonym chips as Android 0.1.2 shows them under the meaning. */
-function RelatedChips({ label, kind, items }: { label: string; kind: "synonyms" | "antonyms"; items?: RelatedWord[] }): React.ReactElement | null {
+export function RelatedChips({ label, kind, items }: { label: string; kind: "synonyms" | "antonyms"; items?: RelatedWord[] }): React.ReactElement | null {
   if (!items?.length) return null;
   return (
     <div className={`ph-related ph-related-${kind}`}>
@@ -870,7 +870,7 @@ function RelatedChips({ label, kind, items }: { label: string; kind: "synonyms" 
 }
 
 /** A song table (word or vocabulary table): plain strings are song-language text, {fa,en} cells are localized. */
-function SongPhoneTable({ table }: { table: LearningTable }): React.ReactElement {
+export function SongPhoneTable({ table }: { table: LearningTable }): React.ReactElement {
   const cell = (value: LearningTable["rows"][number][number]): { text: string; ltr: boolean } =>
     typeof value === "string" ? { text: value, ltr: true } : { text: value.fa, ltr: false };
   return (

@@ -6,6 +6,7 @@ import {
   clipFileName,
   clipStatus,
   reeviewReadiness,
+  applyTimeMap,
   IDENTITY_MAP,
   isReeviewDraft,
   originalTimesOf,
@@ -17,8 +18,10 @@ import {
   type ReeviewDraft,
   type ReeviewMediaState,
   type ReeviewProjectDoc,
+  type ReeviewOriginalTimes,
   type ReeviewState,
   type ReeviewSummary,
+  type ReeviewTiming,
   type ReeviewVideo,
   type TimeMap,
 } from "../shared/reeview";
@@ -90,6 +93,11 @@ function now(): string {
 /* Docs                                                                      */
 /* ------------------------------------------------------------------------ */
 
+/** Unique card ids of `value` that exist in the draft, in their stored order. */
+function idList(value: unknown, cardIds: ReadonlySet<string>): string[] {
+  return Array.isArray(value) ? [...new Set(value.filter((id): id is string => typeof id === "string" && cardIds.has(id)))] : [];
+}
+
 function normalizeDoc(raw: unknown, projectId: string): ReeviewProjectDoc {
   const src = (raw && typeof raw === "object" ? raw : {}) as Partial<ReeviewProjectDoc>;
   if (!isReeviewDraft(src.draft)) throw new Error(`ReeView project ${projectId} is damaged (no draft)`);
@@ -113,7 +121,9 @@ function normalizeDoc(raw: unknown, projectId: string): ReeviewProjectDoc {
     sourceSha256: typeof src.sourceSha256 === "string" ? src.sourceSha256 : "",
     draft,
     original: src.original && typeof src.original === "object" && src.original.cards ? src.original : originalTimesOf(draft),
-    confirmed: Array.isArray(src.confirmed) ? [...new Set(src.confirmed.filter((id) => typeof id === "string" && cardIds.has(id)))] : [],
+    // Before 1.0.53 the hand-placed cards were stored as `confirmed`.
+    pinned: idList(src.pinned ?? (src as { confirmed?: unknown }).confirmed, cardIds),
+    needsFix: idList(src.needsFix, cardIds),
     map,
     ...(src.video && typeof src.video === "object" && typeof src.video.path === "string" ? { video: src.video } : {}),
     clips,
@@ -227,7 +237,8 @@ export function importReeviewBytes(bytes: Buffer, sourceName: string): ReeviewIm
       sourceSha256: sha,
       draft,
       original,
-      confirmed: [],
+      pinned: [],
+      needsFix: [],
       map: IDENTITY_MAP,
       clips: {},
       contentVersionCode: 1,
@@ -239,11 +250,13 @@ export function importReeviewBytes(bytes: Buffer, sourceName: string): ReeviewIm
   const previous = readReeviewDoc(projectId);
   const kept: string[] = [];
   const clips: Record<string, ReeviewClip> = {};
-  const confirmed: string[] = [];
+  const pinned: string[] = [];
+  const needsFix: string[] = [];
+  const shift = (ms: number): number => applyTimeMap(ms, previous.map);
   for (const card of draft.cards) {
     const old = previous.draft.cards.find((item) => item.id === card.id);
     const oldOriginal = previous.original.cards[card.id];
-    // Same subtitle times as before: the operator's corrected times, clip and confirmation still apply.
+    // Same subtitle times as before: the operator's corrected times, clip and marks still apply.
     if (old && oldOriginal && oldOriginal[0] === card.startMs && oldOriginal[1] === card.endMs) {
       card.startMs = old.startMs;
       card.endMs = old.endMs;
@@ -253,14 +266,27 @@ export function importReeviewBytes(bytes: Buffer, sourceName: string): ReeviewIm
         if (oldLine && oldLineOriginal && oldLineOriginal[0] === line.startMs && oldLineOriginal[1] === line.endMs) {
           line.startMs = oldLine.startMs;
           line.endMs = oldLine.endMs;
+        } else {
+          // A new sentence in a kept card: on the film's clock like the rest (1.0.53).
+          line.startMs = shift(line.startMs);
+          line.endMs = shift(line.endMs);
         }
       }
       if (previous.clips[card.id]) clips[card.id] = previous.clips[card.id];
-      if (previous.confirmed.includes(card.id)) confirmed.push(card.id);
+      if (previous.pinned.includes(card.id)) pinned.push(card.id);
+      if (previous.needsFix.includes(card.id)) needsFix.push(card.id);
       kept.push(card.id);
+    } else {
+      // New subtitle times: the film's offset and speed already found apply to them too (1.0.53).
+      card.startMs = shift(card.startMs);
+      card.endMs = shift(card.endMs);
+      for (const line of card.lines) {
+        line.startMs = shift(line.startMs);
+        line.endMs = shift(line.endMs);
+      }
     }
   }
-  writeReeviewDoc({ ...previous, sourceName, sourceSha256: sha, draft, original, clips, confirmed });
+  writeReeviewDoc({ ...previous, sourceName, sourceSha256: sha, draft, original, clips, pinned, needsFix });
   return { projectId, title: draft.title.fa, replaced: true, cards: draft.cards.length, warnings: issues.length, kept };
 }
 
@@ -272,43 +298,111 @@ export function importReeviewBytes(bytes: Buffer, sourceName: string): ReeviewIm
  * Saves the edited draft (editor, timeline). Incomplete content is allowed
  * while editing (the issues are reported); the shape and the movie id are not.
  */
-export function saveReeviewDraft(projectId: string, draft: unknown, renamed: Record<string, string> = {}): ReeviewProjectDoc {
+export function saveReeviewDraft(projectId: string, draft: unknown, renamed: Record<string, string> = {}, timing?: Partial<ReeviewTiming>): ReeviewProjectDoc {
   let doc = readReeviewDoc(projectId);
   if (Object.keys(renamed).length && isReeviewDraft(draft) && Array.isArray(draft.cards)) {
-    // Cards added or removed in the studio: subtitle times, clips and confirmations follow their card.
+    // Cards added or removed in the studio: subtitle times, clips and marks follow their card.
     const cardIds = draft.cards.map((card) => card.id);
     const lineIds = draft.cards.flatMap((card) => (Array.isArray(card.lines) ? card.lines.map((line) => line.id) : []));
-    const confirmed = rekeyIds(Object.fromEntries(doc.confirmed.map((id) => [id, true])), renamed, cardIds);
+    const rekey = (ids: readonly string[]): string[] => Object.keys(rekeyIds(Object.fromEntries(ids.map((id) => [id, true])), renamed, cardIds));
     doc = {
       ...doc,
       original: { cards: rekeyIds(doc.original.cards, renamed, cardIds), lines: rekeyIds(doc.original.lines, renamed, lineIds) },
       clips: rekeyIds(doc.clips, renamed, cardIds),
-      confirmed: Object.keys(confirmed),
+      pinned: rekey(doc.pinned),
+      needsFix: rekey(doc.needsFix),
     };
   }
-  if (!isReeviewDraft(draft) || !Array.isArray(draft.cards) || draft.cards.length === 0) throw new Error("not a ReeView draft");
-  if (draft.movieId !== doc.draft.movieId) throw new Error("movieId cannot change (it is the project id); import a new JSON instead");
-  if (JSON.stringify(draft).length > REEVIEW_DRAFT_MAX_BYTES) throw new Error("the draft is larger than 20 MB");
-  const ids = new Set(draft.cards.map((card) => card.id));
+  checkDraft(doc, draft);
   // Original times of cards added in the studio are their current times.
   const original = structuredClone(doc.original);
   for (const card of draft.cards) {
     original.cards[card.id] ??= [card.startMs, card.endMs];
     for (const line of card.lines) original.lines[line.id] ??= [line.startMs, line.endMs];
   }
-  return writeReeviewDoc({ ...doc, draft, original, confirmed: doc.confirmed.filter((id) => ids.has(id)) });
+  return writeReeviewDoc(withTiming({ ...doc, draft, original }, timing));
 }
 
-export function setReeviewTiming(projectId: string, input: { confirmed?: string[]; map?: TimeMap }): ReeviewProjectDoc {
+function checkDraft(doc: ReeviewProjectDoc, draft: unknown): asserts draft is ReeviewDraft {
+  if (!isReeviewDraft(draft) || !Array.isArray(draft.cards) || draft.cards.length === 0) throw new Error("not a ReeView draft");
+  if (draft.movieId !== doc.draft.movieId) throw new Error("movieId cannot change (it is the project id); import a new JSON instead");
+  if (JSON.stringify(draft).length > REEVIEW_DRAFT_MAX_BYTES) throw new Error("the draft is larger than 20 MB");
+}
+
+function checkMap(map: TimeMap): TimeMap {
+  if (!Number.isFinite(map.rate) || map.rate < 0.9 || map.rate > 1.1) throw new Error("rate must be between 0.9 and 1.1");
+  if (!Number.isFinite(map.offsetMs) || Math.abs(map.offsetMs) > 3_600_000) throw new Error("offset must be within one hour");
+  return { rate: map.rate, offsetMs: Math.round(map.offsetMs) };
+}
+
+/** Applies the given timing lists and map; the lists keep only cards of the doc's draft. */
+function withTiming(doc: ReeviewProjectDoc, timing: Partial<ReeviewTiming> | undefined): ReeviewProjectDoc {
+  const ids = new Set(doc.draft.cards.map((card) => card.id));
+  return {
+    ...doc,
+    pinned: idList(timing?.pinned ?? doc.pinned, ids),
+    needsFix: idList(timing?.needsFix ?? doc.needsFix, ids),
+    map: timing?.map ? checkMap(timing.map) : doc.map,
+  };
+}
+
+export function setReeviewTiming(projectId: string, input: Partial<ReeviewTiming>): ReeviewProjectDoc {
+  return writeReeviewDoc(withTiming(readReeviewDoc(projectId), input));
+}
+
+export interface ReeviewRestoreInput extends ReeviewTiming {
+  draft: unknown;
+  original: ReeviewOriginalTimes;
+  /** Clips the restored state had; used for cards that have none now (a removed card coming back). */
+  clips: Record<string, ReeviewClip>;
+  /** Id changes from the current draft to the restored one (the reverse of an added or removed card). */
+  renamed: Record<string, string>;
+}
+
+function validClip(value: unknown): value is ReeviewClip {
+  if (!value || typeof value !== "object") return false;
+  const clip = value as Record<string, unknown>;
+  const numbers = ["bytes", "durationMs", "width", "height", "startMs", "endMs"].every((key) => typeof clip[key] === "number" && Number.isFinite(clip[key]));
+  return (
+    numbers &&
+    typeof clip.assetId === "string" &&
+    CLIP_ASSET.test(clip.assetId) &&
+    typeof clip.sha256 === "string" &&
+    /^[0-9a-f]{64}$/.test(clip.sha256) &&
+    typeof clip.videoKey === "string" &&
+    typeof clip.cutAt === "string" &&
+    reeviewClipPath(clip.assetId) !== null
+  );
+}
+
+function validPair(value: unknown): value is [number, number] {
+  return Array.isArray(value) && value.length === 2 && value.every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0);
+}
+
+/**
+ * Undo / redo of the studio (1.0.53): puts back an earlier draft with its
+ * subtitle times, marks and map. Clips cut since then stay (they follow their
+ * card through `renamed`); a card that comes back gets its old clip again
+ * when the file is still there. A clip whose times no longer match shows as
+ * stale, like after any edit.
+ */
+export function restoreReeview(projectId: string, input: ReeviewRestoreInput): ReeviewProjectDoc {
   const doc = readReeviewDoc(projectId);
-  const next = { ...doc };
-  if (input.confirmed) next.confirmed = input.confirmed;
-  if (input.map) {
-    if (!Number.isFinite(input.map.rate) || input.map.rate < 0.9 || input.map.rate > 1.1) throw new Error("rate must be between 0.9 and 1.1");
-    if (!Number.isFinite(input.map.offsetMs) || Math.abs(input.map.offsetMs) > 3_600_000) throw new Error("offset must be within one hour");
-    next.map = { rate: input.map.rate, offsetMs: Math.round(input.map.offsetMs) };
+  const draft = input.draft;
+  checkDraft(doc, draft);
+  const cardIds = draft.cards.map((card) => card.id);
+  const clips = rekeyIds(doc.clips, input.renamed ?? {}, cardIds);
+  for (const id of cardIds) if (!clips[id] && validClip(input.clips?.[id])) clips[id] = input.clips[id];
+  const original: ReeviewOriginalTimes = { cards: {}, lines: {} };
+  for (const card of draft.cards) {
+    const cardTimes = input.original?.cards?.[card.id];
+    original.cards[card.id] = validPair(cardTimes) ? [cardTimes[0], cardTimes[1]] : (doc.original.cards[card.id] ?? [card.startMs, card.endMs]);
+    for (const line of card.lines) {
+      const lineTimes = input.original?.lines?.[line.id];
+      original.lines[line.id] = validPair(lineTimes) ? [lineTimes[0], lineTimes[1]] : (doc.original.lines[line.id] ?? [line.startMs, line.endMs]);
+    }
   }
-  return writeReeviewDoc(next);
+  return writeReeviewDoc(withTiming({ ...doc, draft, original, clips }, input));
 }
 
 /* ------------------------------------------------------------------------ */

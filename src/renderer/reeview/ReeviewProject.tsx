@@ -1,6 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, Eye, FileJson, Film, FileText, ListChecks, Package, Scissors, SlidersHorizontal, TriangleAlert } from "lucide-react";
-import { clipStatus, pickAudioTrack, reeviewReadiness, REEVIEW_TRACK_LANGUAGES, ruleCode, type ReeviewCard } from "@shared/reeview";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  FileJson,
+  Film,
+  FileText,
+  ListChecks,
+  Package,
+  Redo2,
+  Scissors,
+  SlidersHorizontal,
+  TriangleAlert,
+  Undo2,
+} from "lucide-react";
+import { cardsNeedingFix, clipStatus, pickAudioTrack, reeviewReadiness, REEVIEW_TRACK_LANGUAGES, ruleCode, type ReeviewCard } from "@shared/reeview";
 import type { ReeviewExportResult, ReeviewFfProgress } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -130,7 +144,9 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
 
   const issues = rv.issues;
   const errors = issues.filter((item) => item.severity === "error");
-  const readiness = doc ? reeviewReadiness({ ...doc, draft: draft ?? doc.draft }, issues, state?.videoMissing ?? false) : null;
+  const readiness = doc ? reeviewReadiness({ ...doc, ...rv.timing, draft: draft ?? doc.draft }, issues, state?.videoMissing ?? false) : null;
+  // 1.0.53: every card is confirmed unless marked «نیاز به اصلاح» or its times break a rule.
+  const needFix = draft ? cardsNeedingFix(draft, rv.timing.needsFix, issues) : [];
   const clipsOk = draft && doc ? draft.cards.filter((card) => clipStatus(card, doc.clips[card.id], video?.key) === "ok").length : 0;
   const track = video?.audioTracks && draft ? pickAudioTrack(video.audioTracks, draft.targetLanguage, video.audioTrackId) : null;
 
@@ -301,12 +317,28 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
             <span className="mono">{draft.movieId}</span>
           </span>
         </div>
-        <span className="tiny muted">
-          {rv.saving === "pending" || rv.saving === "saving"
-            ? t("در حال ذخیره…", "saving…")
-            : rv.saving === "error"
-              ? t("ذخیره نشد", "not saved")
-              : t("ذخیره شد", "saved")}
+        <span className="rv-head-tools">
+          <span className="history-group">
+            <button type="button" className="rv-icon" onClick={rv.undo} disabled={!rv.canUndo} title={t("واگرد (Ctrl+Z)", "Undo (Ctrl+Z)")}>
+              <Undo2 size={15} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="rv-icon"
+              onClick={rv.redo}
+              disabled={!rv.canRedo}
+              title={t("ازنو (Ctrl+Shift+Z یا Ctrl+Y)", "Redo (Ctrl+Shift+Z or Ctrl+Y)")}
+            >
+              <Redo2 size={15} aria-hidden="true" />
+            </button>
+          </span>
+          <span className="tiny muted">
+            {rv.saving === "pending" || rv.saving === "saving"
+              ? t("در حال ذخیره…", "saving…")
+              : rv.saving === "error"
+                ? t("ذخیره نشد", "not saved")
+                : t("ذخیره شد", "saved")}
+          </span>
         </span>
       </header>
 
@@ -326,10 +358,12 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
           <Film size={16} />,
         )}
         {step(
-          doc.confirmed.length >= 2,
-          false,
+          needFix.length === 0,
+          needFix.length > 0,
           t("۳. همگام‌سازی", "3. Sync"),
-          t(`${doc.confirmed.length} کارت تأییدشده`, `${doc.confirmed.length} confirmed`),
+          needFix.length
+            ? t(`${needFix.length} کارت نیاز به اصلاح`, `${needFix.length} need a fix`)
+            : t(`همهٔ ${draft.cards.length} کارت تأییدشده`, `all ${draft.cards.length} confirmed`),
           <SlidersHorizontal size={16} />,
         )}
         {step(
@@ -525,11 +559,11 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                   : t("اول یک فیلم قابل‌خواندن وصل کنید.", "Link a readable film first.")}
               </p>
             ) : null}
-            {doc.confirmed.length < 2 && !cut ? (
+            {needFix.length > 0 && !cut ? (
               <p className="tiny warn-text">
                 {t(
-                  "پیشنهاد: قبل از برش زمان‌ها را در تب همگام‌سازی بررسی کنید (حداقل دو کارت تأییدشده).",
-                  "Tip: check the times in the sync tab first (at least two confirmed cards).",
+                  `پیشنهاد: قبل از برش، ${needFix.length} کارت «نیاز به اصلاح» (${needFix.join("، ")}) را در تب همگام‌سازی جا بیندازید.`,
+                  `Tip: before cutting, fix the ${needFix.length} card(s) marked «needs a fix» (${needFix.join(", ")}) in the sync tab.`,
                 )}
               </p>
             ) : null}
@@ -658,7 +692,7 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                         className="rv-link"
                         onClick={() => {
                           setSelected(cardId);
-                          setTab(["R4", "R5", "R8", "R9", "R10", "W2", "W6", "W7", "W10"].includes(ruleCode(item)) ? "sync" : "content");
+                          setTab(["R4", "R5", "R8", "R9", "R10", "R16", "W2", "W6", "W7", "W10"].includes(ruleCode(item)) ? "sync" : "content");
                         }}
                       >
                         {t("باز کردن", "Open")}

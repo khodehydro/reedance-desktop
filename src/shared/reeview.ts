@@ -280,7 +280,7 @@ export function originalTimesOf(draft: ReeviewDraft): ReeviewOriginalTimes {
 
 /**
  * Applies `map` to the original (subtitle) times of every card not in `keep`
- * and its lines. Cards the operator confirmed by hand are left alone.
+ * and its lines. Cards the operator placed by hand (pinned) are left alone.
  */
 export function remapDraft(draft: ReeviewDraft, original: ReeviewOriginalTimes, map: TimeMap, keep: ReadonlySet<string> = new Set()): ReeviewDraft {
   const next = structuredClone(draft);
@@ -301,10 +301,10 @@ export function remapDraft(draft: ReeviewDraft, original: ReeviewOriginalTimes, 
   return next;
 }
 
-/** Anchors for `fitTimeMap`: the start of each confirmed card, original → current. */
-export function anchorsOf(draft: ReeviewDraft, original: ReeviewOriginalTimes, confirmed: ReadonlySet<string>): { sourceMs: number; targetMs: number }[] {
+/** Anchors for `fitTimeMap`: the start of each pinned (hand-placed) card, original → current. */
+export function anchorsOf(draft: ReeviewDraft, original: ReeviewOriginalTimes, pinned: ReadonlySet<string>): { sourceMs: number; targetMs: number }[] {
   return draft.cards
-    .filter((card) => confirmed.has(card.id) && original.cards[card.id])
+    .filter((card) => pinned.has(card.id) && original.cards[card.id])
     .map((card) => {
       // The first line is the most precise anchor (a voice onset); the card start is padding.
       const line = card.lines[0];
@@ -330,6 +330,97 @@ export function fitCardToLines(card: ReeviewCard, padMs = 600): ReeviewCard {
   const first = Math.min(...card.lines.map((line) => line.startMs));
   const last = Math.max(...card.lines.map((line) => line.endMs));
   return { ...card, startMs: Math.max(0, first - padMs), endMs: last + padMs };
+}
+
+/** The sync state a timeline edit changes besides the draft (1.0.53). */
+export interface ReeviewTiming {
+  pinned: string[];
+  needsFix: string[];
+  map: TimeMap;
+}
+
+/** What undo / redo sends back to the main process (1.0.53). */
+export interface ReeviewRestoreRequest extends ReeviewTiming {
+  draft: ReeviewDraft;
+  original: ReeviewOriginalTimes;
+  clips: Record<string, ReeviewClip>;
+  renamed: Record<string, string>;
+}
+
+/** Rule codes about times: a card breaking one of them needs a hand fix on the timeline. */
+export const TIMING_RULES: ReadonlySet<string> = new Set(["R4", "R5", "R8", "R9", "R10", "R16"]);
+
+/**
+ * Cards that are not confirmed (1.0.53), in film order: the ones the operator
+ * marked «نیاز به اصلاح» and the ones whose times break a timing rule. Every
+ * other card counts as confirmed — the JSON's subtitle times are trusted by
+ * default.
+ */
+export function cardsNeedingFix(draft: Pick<ReeviewDraft, "cards">, needsFix: readonly string[], issues: readonly Issue[]): string[] {
+  const marked = new Set(needsFix);
+  const broken = new Set<string>();
+  for (const item of issues) {
+    if (item.severity !== "error" || !TIMING_RULES.has(ruleCode(item))) continue;
+    const match = /^cards\.(c-\d+)(?:\.|$)/.exec(item.path);
+    if (match) broken.add(match[1]);
+  }
+  return draft.cards.filter((card) => marked.has(card.id) || broken.has(card.id)).map((card) => card.id);
+}
+
+/** Timing ids after `renumberDraft`: each list follows its cards; removed cards drop out. */
+export function rekeyTiming(timing: ReeviewTiming, renamed: Readonly<Record<string, string>>, cardIds: readonly string[]): ReeviewTiming {
+  const rekey = (ids: readonly string[]): string[] => Object.keys(rekeyIds(Object.fromEntries(ids.map((id) => [id, true])), renamed, cardIds));
+  return { ...timing, pinned: rekey(timing.pinned), needsFix: rekey(timing.needsFix) };
+}
+
+/** The reverse of a `renumberDraft` id map (undo of an added or removed card). */
+export function invertRenamed(renamed: Readonly<Record<string, string>>): Record<string, string> {
+  return Object.fromEntries(Object.entries(renamed).map(([from, to]) => [to, from]));
+}
+
+/** Shortest card a drag or a typed time can make. */
+export const CARD_MIN_EDIT_MS = 1_000;
+
+/**
+ * New card bounds from the timeline (a drag, a typed time, «= جای پخش»): the
+ * card never cuts through its sentences (R9), never gets shorter than 1 s and
+ * never starts before 0. Returns the card unchanged when nothing moves.
+ */
+export function setCardBounds(card: ReeviewCard, startMs: number, endMs: number): ReeviewCard {
+  const first = card.lines.length ? Math.min(...card.lines.map((line) => line.startMs)) : Number.POSITIVE_INFINITY;
+  const last = card.lines.length ? Math.max(...card.lines.map((line) => line.endMs)) : Number.NEGATIVE_INFINITY;
+  let start = Math.max(0, Math.round(Math.min(startMs, first)));
+  let end = Math.round(Math.max(endMs, last));
+  if (end - start < CARD_MIN_EDIT_MS) {
+    if (endMs !== card.endMs) end = start + CARD_MIN_EDIT_MS;
+    else start = Math.max(0, end - CARD_MIN_EDIT_MS);
+  }
+  return start === card.startMs && end === card.endMs ? card : { ...card, startMs: start, endMs: end };
+}
+
+/**
+ * New sentence times from the timeline: at least 0.3 s long (R8), never
+ * before 0; a sentence moved past its card's edge takes the card with it
+ * (with `padMs` of room) instead of breaking R9.
+ */
+export function setLineTimes(card: ReeviewCard, lineId: string, startMs: number, endMs: number, padMs = 500): ReeviewCard {
+  const line = card.lines.find((item) => item.id === lineId);
+  if (!line) return card;
+  let start = Math.max(0, Math.round(startMs));
+  let end = Math.round(endMs);
+  if (end - start < REEVIEW_TARGET.lineMinMs) {
+    if (endMs !== line.endMs) end = start + REEVIEW_TARGET.lineMinMs;
+    else start = Math.max(0, end - REEVIEW_TARGET.lineMinMs);
+    end = Math.max(end, start + REEVIEW_TARGET.lineMinMs);
+  }
+  if (start === line.startMs && end === line.endMs) return card;
+  const lines = card.lines.map((item) => (item.id === lineId ? { ...item, startMs: start, endMs: end } : item));
+  return {
+    ...card,
+    startMs: start < card.startMs ? Math.max(0, start - padMs) : card.startMs,
+    endMs: end > card.endMs ? end + padMs : card.endMs,
+    lines,
+  };
 }
 
 /* ------------------------------------------------------------------------ */
@@ -770,8 +861,19 @@ export interface ReeviewProjectDoc {
   sourceSha256: string;
   draft: ReeviewDraft;
   original: ReeviewOriginalTimes;
-  /** Cards whose times the operator checked by hand (anchors; never remapped). */
-  confirmed: string[];
+  /**
+   * Cards the operator placed by hand on the timeline (1.0.53: a drag, a nudge
+   * or a typed time pins the card). They are the anchors of the offset/speed
+   * fit and a later "apply" never moves them. Stored as `confirmed` before 1.0.53.
+   */
+  pinned: string[];
+  /**
+   * Cards the operator marked «نیاز به اصلاح» (1.0.53). Every card counts as
+   * confirmed by default; a card is unconfirmed only while it is marked here
+   * or its times break a timing rule (`cardsNeedingFix`). Moving it by hand
+   * clears the mark.
+   */
+  needsFix: string[];
   map: TimeMap;
   video?: ReeviewVideo;
   clips: Record<string, ReeviewClip>;
@@ -789,7 +891,10 @@ export interface ReeviewSummary {
   kind: ReeviewWorkKind;
   cards: number;
   clipsOk: number;
+  /** Cards whose times count as right (all but `needsFix`). */
   confirmed: number;
+  /** Cards that still need a hand fix on the timeline. */
+  needsFix: number;
   errors: number;
   hasVideo: boolean;
   updatedAt: string;
@@ -817,7 +922,10 @@ export function summaryOf(doc: ReeviewProjectDoc, issues: readonly Issue[]): Ree
     kind: doc.draft.work?.kind ?? "movie",
     cards: doc.draft.cards.length,
     clipsOk: doc.draft.cards.filter((card) => clipStatus(card, doc.clips[card.id], videoKey) === "ok").length,
-    confirmed: doc.confirmed.length,
+    ...(() => {
+      const open = cardsNeedingFix(doc.draft, doc.needsFix, issues).length;
+      return { confirmed: doc.draft.cards.length - open, needsFix: open };
+    })(),
     errors: issues.filter((item) => item.severity === "error").length,
     hasVideo: !!doc.video,
     updatedAt: doc.updatedAt,
@@ -844,6 +952,11 @@ export function reeviewReadiness(
   } else if (videoMissing) {
     fa.push("فایل ویدیو سر جایش نیست؛ دوباره انتخابش کنید");
     en.push("the video file is gone; link it again");
+  }
+  const marked = doc.draft.cards.filter((card) => doc.needsFix.includes(card.id)).map((card) => card.id);
+  if (marked.length) {
+    fa.push(`کارت ${marked.join("، ")} هنوز «نیاز به اصلاح زمان» دارد`);
+    en.push(`card ${marked.join(", ")} is still marked as needing a timing fix`);
   }
   const missing = doc.draft.cards.filter((card) => clipStatus(card, doc.clips[card.id], doc.video?.key) !== "ok").map((card) => card.id);
   if (missing.length) {

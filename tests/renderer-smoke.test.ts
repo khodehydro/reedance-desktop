@@ -1263,10 +1263,30 @@ test("1.0.50: ReeView lists the film, syncs it on the timeline, edits, previews 
   plus.click();
   await wait(80);
   assert.notEqual((doc.querySelector(".rv-bounds .rv-time") as unknown as HTMLInputElement).value, before, "+1 s moves the card");
-  const confirm = Array.from(doc.querySelectorAll(".rv-transport button")).find((button) => (button.textContent ?? "").includes("زمان این کارت درست است")) as unknown as HTMLElement;
-  confirm.click();
+  // 1.0.53: every card starts confirmed; a nudge is saved at once and pins the card as an anchor.
+  await wait(100);
+  const badges = (): string[] => Array.from(doc.querySelectorAll(".rv-sync .badge")).map((item) => item.textContent ?? "");
+  assert.match(badges()[0], /همهٔ کارت‌ها تأییدشده/, "cards are confirmed by default");
+  assert.match(badges()[1], /^1 کارت دستی/, "the moved card becomes an anchor without a confirm click");
+  const transport = (label: string): HTMLElement =>
+    Array.from(doc.querySelectorAll(".rv-transport button")).find((button) => (button.textContent ?? "").includes(label)) as unknown as HTMLElement;
+  transport("نیاز به اصلاح دارد").click();
   await wait(150);
-  assert.match(doc.querySelector(".rv-sync .badge")?.textContent ?? "", /1/, "the confirmed card becomes an anchor");
+  assert.match(badges()[0], /^1 کارت نیاز به اصلاح/, "a marked card needs a fix");
+  assert.match(doc.querySelector(".rv-steps")?.textContent ?? "", /1 کارت نیاز به اصلاح/, "the sync step shows the open card");
+  transport("زمان این کارت درست است").click();
+  await wait(150);
+  assert.match(badges()[0], /همهٔ کارت‌ها تأییدشده/, "clearing the mark confirms the card again");
+  // Undo / redo of the mark from the header.
+  const history = (key: string): HTMLButtonElement =>
+    Array.from(doc.querySelectorAll(".rv-head-tools button")).find((button) => (button.getAttribute("title") ?? "").includes(key)) as unknown as HTMLButtonElement;
+  assert.equal(history("Ctrl+Z").disabled, false, "undo is on after an edit");
+  history("Ctrl+Z").click();
+  await wait(200);
+  assert.match(badges()[0], /^1 کارت نیاز به اصلاح/, "undo puts the mark back");
+  history("Ctrl+Shift+Z").click();
+  await wait(200);
+  assert.match(badges()[0], /همهٔ کارت‌ها تأییدشده/, "redo clears it again");
   const fit = Array.from(doc.querySelectorAll(".rv-sync button")).find((button) => (button.textContent ?? "").includes("محاسبه از کارت")) as unknown as HTMLElement;
   fit.click();
   await wait(50);
@@ -1295,12 +1315,19 @@ test("1.0.50: ReeView lists the film, syncs it on the timeline, edits, previews 
   await wait(150);
   assert.ok(doc.querySelectorAll(".rv-phone .rv-sim-line").length >= 2, "the phone lists the sentences");
   assert.ok((doc.querySelector(".rv-phone .rv-sim-line") as unknown as HTMLButtonElement).disabled, "no sound source yet");
-  for (const label of ["کلمه‌به‌کلمه", "واژگان", "گرامر", "نکته‌ها", "تمرین"]) {
+  // The tabs of the Android scene page: grammar, idioms and notes share one tab like in the app.
+  for (const label of ["کلمه‌به‌کلمه", "واژگان", "گرامر و نکته‌ها", "تمرین"]) {
     const sub = Array.from(doc.querySelectorAll(".rv-sim-tabs button")).find((item) => (item.textContent ?? "") === label);
+    assert.ok(sub, `phone tab ${label}`);
     (sub as unknown as HTMLElement).click();
     await wait(40);
   }
   assert.ok(doc.querySelector(".rv-phone .rv-q"), "practice renders the questions");
+  assert.equal(doc.querySelector(".rv-phone .rvp-video"), null, "practice hides the video like the app");
+  const back = doc.querySelector(".rv-phone .rvp-topbar .rvp-icon") as unknown as HTMLElement;
+  back.click();
+  await wait(60);
+  assert.equal(doc.querySelectorAll(".rv-phone .rvp-scene").length, 5, "the film page lists every scene");
 
   // Cut and pack: blocked until a readable film is linked.
   tab("برش و بسته");

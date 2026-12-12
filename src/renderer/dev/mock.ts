@@ -83,6 +83,8 @@ import {
   isReeviewDraft,
   originalTimesOf,
   reeviewRules,
+  rekeyIds,
+  rekeyTiming,
   summaryOf,
   type ReeviewDraft,
   type ReeviewProjectDoc,
@@ -1057,7 +1059,8 @@ export function createMockBridge(): StudioApi {
       sourceSha256: "0".repeat(64),
       draft: structuredClone(draft),
       original: originalTimesOf(draft),
-      confirmed: [],
+      pinned: [],
+      needsFix: [],
       map: IDENTITY_MAP,
       clips: {},
       contentVersionCode: 1,
@@ -1091,9 +1094,19 @@ export function createMockBridge(): StudioApi {
       remove: async (projectId) => {
         reeviewDocs.delete(projectId);
       },
-      saveDraft: async (projectId, draft) => {
+      saveDraft: async (projectId, draft, renamed, timing) => {
         if (!isReeviewDraft(draft)) throw new Error("not a ReeView draft");
         const doc = reeviewDoc(projectId);
+        const cardIds = draft.cards.map((card) => card.id);
+        if (renamed && Object.keys(renamed).length) {
+          const lineIds = draft.cards.flatMap((card) => card.lines.map((line) => line.id));
+          doc.original = { cards: rekeyIds(doc.original.cards, renamed, cardIds), lines: rekeyIds(doc.original.lines, renamed, lineIds) };
+          doc.clips = rekeyIds(doc.clips, renamed, cardIds);
+          Object.assign(doc, rekeyTiming(doc, renamed, cardIds));
+        }
+        if (timing?.pinned) doc.pinned = timing.pinned.filter((id) => cardIds.includes(id));
+        if (timing?.needsFix) doc.needsFix = timing.needsFix.filter((id) => cardIds.includes(id));
+        if (timing?.map) doc.map = { ...timing.map };
         doc.draft = structuredClone(draft);
         for (const card of draft.cards) {
           doc.original.cards[card.id] ??= [card.startMs, card.endMs];
@@ -1104,8 +1117,24 @@ export function createMockBridge(): StudioApi {
       },
       timing: async (projectId, input) => {
         const doc = reeviewDoc(projectId);
-        if (input.confirmed) doc.confirmed = [...input.confirmed];
+        if (input.pinned) doc.pinned = [...input.pinned];
+        if (input.needsFix) doc.needsFix = [...input.needsFix];
         if (input.map) doc.map = { ...input.map };
+        return reeviewStateOf(doc);
+      },
+      restore: async (projectId, input) => {
+        const doc = reeviewDoc(projectId);
+        const cardIds = input.draft.cards.map((card) => card.id);
+        const clips = rekeyIds(doc.clips, input.renamed, cardIds);
+        for (const id of cardIds) if (!clips[id] && input.clips[id]) clips[id] = input.clips[id];
+        Object.assign(doc, {
+          draft: structuredClone(input.draft),
+          original: structuredClone(input.original),
+          clips,
+          pinned: [...input.pinned],
+          needsFix: [...input.needsFix],
+          map: { ...input.map },
+        });
         return reeviewStateOf(doc);
       },
       linkVideo: async (projectId) => {

@@ -123,6 +123,7 @@ export const CH = {
   reeviewDelete: "reeview:delete",
   reeviewSaveDraft: "reeview:save-draft",
   reeviewTiming: "reeview:timing",
+  reeviewRestore: "reeview:restore",
   reeviewLinkVideo: "reeview:link-video",
   reeviewVideoProbe: "reeview:video-probe",
   reeviewStoreClip: "reeview:store-clip",

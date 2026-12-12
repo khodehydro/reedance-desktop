@@ -135,6 +135,7 @@ import {
   saveReeviewDraft,
   saveReeviewVideoProbe,
   setReeviewTiming,
+  restoreReeview,
   storeReeviewClip,
 } from "./reeview";
 import { recordingSheet } from "../shared/songVoices";
@@ -170,6 +171,25 @@ function bool(value: unknown, name: string): boolean {
 function obj(value: unknown, name: string): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`${name} must be an object`);
   return value as Record<string, unknown>;
+}
+
+/** `renamed` of a ReeView save or restore: card and line id changes. */
+function reeviewRenamed(value: unknown): Record<string, string> {
+  const map: Record<string, string> = {};
+  if (value !== undefined && value !== null) for (const [from, to] of Object.entries(obj(value, "renamed"))) map[str(from, "renamed id", 16)] = str(to, "renamed id", 16);
+  return map;
+}
+
+/** ReeView timing lists and map (1.0.53); a missing field keeps the stored one. */
+function reeviewTimingInput(input: unknown): { pinned?: string[]; needsFix?: string[]; map?: { rate: number; offsetMs: number } } {
+  const value = obj(input, "timing");
+  const ids = (list: unknown, name: string): string[] | undefined =>
+    list === undefined ? undefined : Array.isArray(list) ? list.slice(0, 100).map((item) => str(item, name, 8)) : [];
+  const pinned = ids(value.pinned, "cardId");
+  const needsFix = ids(value.needsFix, "cardId");
+  const map =
+    value.map === undefined ? undefined : { rate: num(obj(value.map, "map").rate, "rate", 0.9, 1.1), offsetMs: num(obj(value.map, "map").offsetMs, "offsetMs", -3_600_000, 3_600_000) };
+  return { ...(pinned ? { pinned } : {}), ...(needsFix ? { needsFix } : {}), ...(map ? { map } : {}) };
 }
 
 function notifyChanged(): void {
@@ -1306,20 +1326,32 @@ export function registerIpc(): void {
     deleteReeviewProject(reeviewId(projectId));
     notifyChanged();
   });
-  ipcMain.handle(CH.reeviewSaveDraft, (_event, projectId: unknown, draft: unknown, renamed: unknown) => {
+  ipcMain.handle(CH.reeviewSaveDraft, (_event, projectId: unknown, draft: unknown, renamed: unknown, timing: unknown) => {
     const project = reeviewId(projectId);
-    const map: Record<string, string> = {};
-    if (renamed !== undefined && renamed !== null)
-      for (const [from, to] of Object.entries(obj(renamed, "renamed"))) map[str(from, "renamed id", 16)] = str(to, "renamed id", 16);
-    return reeviewState(project, saveReeviewDraft(project, draft, map));
+    const map = reeviewRenamed(renamed);
+    return reeviewState(project, saveReeviewDraft(project, draft, map, timing === undefined || timing === null ? undefined : reeviewTimingInput(timing)));
   });
   ipcMain.handle(CH.reeviewTiming, (_event, projectId: unknown, input: unknown) => {
     const project = reeviewId(projectId);
+    return reeviewState(project, setReeviewTiming(project, reeviewTimingInput(input)));
+  });
+  ipcMain.handle(CH.reeviewRestore, (_event, projectId: unknown, input: unknown) => {
+    const project = reeviewId(projectId);
     const value = obj(input, "input");
-    const confirmed = value.confirmed === undefined ? undefined : Array.isArray(value.confirmed) ? value.confirmed.map((item) => str(item, "cardId", 8)) : [];
-    const map =
-      value.map === undefined ? undefined : { rate: num(obj(value.map, "map").rate, "rate", 0.9, 1.1), offsetMs: num(obj(value.map, "map").offsetMs, "offsetMs", -3_600_000, 3_600_000) };
-    return reeviewState(project, setReeviewTiming(project, { ...(confirmed ? { confirmed } : {}), ...(map ? { map } : {}) }));
+    const timing = reeviewTimingInput(value);
+    const original = obj(value.original, "original");
+    return reeviewState(
+      project,
+      restoreReeview(project, {
+        draft: value.draft,
+        original: { cards: obj(original.cards, "original.cards") as never, lines: obj(original.lines, "original.lines") as never },
+        clips: obj(value.clips ?? {}, "clips") as never,
+        renamed: reeviewRenamed(value.renamed),
+        pinned: timing.pinned ?? [],
+        needsFix: timing.needsFix ?? [],
+        map: timing.map ?? { rate: 1, offsetMs: 0 },
+      }),
+    );
   });
   ipcMain.handle(CH.reeviewLinkVideo, (_event, projectId: unknown, dropped: unknown) => {
     return (async () => {

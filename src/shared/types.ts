@@ -1543,9 +1543,19 @@ export interface StudioApi {
     state(projectId: string): Promise<import("./reeview").ReeviewState>;
     importDraft(file?: File): Promise<ReeviewImportResult | null>;
     remove(projectId: string): Promise<void>;
-    /** `renamed`: id changes from `renumberDraft` (cards added or removed), so times, clips and confirmations follow. */
-    saveDraft(projectId: string, draft: import("./reeview").ReeviewDraft, renamed?: Record<string, string>): Promise<import("./reeview").ReeviewState>;
-    timing(projectId: string, input: { confirmed?: string[]; map?: import("./reeview").TimeMap }): Promise<import("./reeview").ReeviewState>;
+    /**
+     * `renamed`: id changes from `renumberDraft` (cards added or removed), so times, clips and marks follow.
+     * `timing` (1.0.53): the pinned / needs-fix lists and the map saved with the draft.
+     */
+    saveDraft(
+      projectId: string,
+      draft: import("./reeview").ReeviewDraft,
+      renamed?: Record<string, string>,
+      timing?: Partial<import("./reeview").ReeviewTiming>,
+    ): Promise<import("./reeview").ReeviewState>;
+    timing(projectId: string, input: Partial<import("./reeview").ReeviewTiming>): Promise<import("./reeview").ReeviewState>;
+    /** Undo / redo (1.0.53): an earlier draft with its subtitle times, marks, map and the clips of returning cards. */
+    restore(projectId: string, input: import("./reeview").ReeviewRestoreRequest): Promise<import("./reeview").ReeviewState>;
     linkVideo(projectId: string, file?: File): Promise<import("./reeview").ReeviewState | null>;
     videoProbe(projectId: string, probe: ReeviewVideoProbe): Promise<import("./reeview").ReeviewState>;
     storeClip(projectId: string, cardId: string, bytes: Uint8Array, meta: ReeviewClipInput): Promise<import("./reeview").ReeviewState>;

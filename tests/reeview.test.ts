@@ -21,6 +21,12 @@ import {
   originalTimesOf,
   parseTimecode,
   rekeyIds,
+  rekeyTiming,
+  invertRenamed,
+  cardsNeedingFix,
+  setCardBounds,
+  setLineTimes,
+  CARD_MIN_EDIT_MS,
   reeviewReadiness,
   reeviewRules,
   remapDraft,
@@ -183,17 +189,17 @@ test("one anchor is an offset; spread anchors find and snap the PAL rate", () =>
   assert.equal(applyTimeMap(-5000, { rate: 1, offsetMs: 0 }), 0);
 });
 
-test("remap moves every unconfirmed card from the subtitle clock; anchors use the first line", () => {
+test("remap moves every card not placed by hand from the subtitle clock; anchors use the first line", () => {
   const value = draft();
   const original = originalTimesOf(value);
   const moved = shiftCard(value.cards[0], 1500);
   value.cards[0] = moved;
-  const confirmed = new Set(["c-1"]);
-  const anchors = anchorsOf(value, original, confirmed);
+  const pinned = new Set(["c-1"]);
+  const anchors = anchorsOf(value, original, pinned);
   assert.equal(anchors.length, 1);
   assert.equal(anchors[0].targetMs - anchors[0].sourceMs, 1500);
   const map = fitTimeMap(anchors);
-  const next = remapDraft(value, original, map, confirmed);
+  const next = remapDraft(value, original, map, pinned);
   assert.equal(next.cards[0].startMs, moved.startMs);
   assert.equal(next.cards[1].startMs, original.cards["c-2"][0] + 1500);
   assert.equal(next.cards[1].lines[0].startMs, original.lines["c-2-l-1"][0] + 1500);
@@ -351,13 +357,16 @@ test("store: import, link video, cut clips, re-import keeps untouched cards, exp
   assert.throws(() => store.saveReeviewDraft(imported.projectId, { ...edited, movieId: "en-other" }), /movieId cannot change/);
 
   // Re-import of the same JSON: every other card keeps its clip; c-2 keeps the operator's time (its subtitle times did not change).
-  doc = store.setReeviewTiming(imported.projectId, { confirmed: ["c-1"], map: { rate: 1, offsetMs: 0 } });
+  doc = store.setReeviewTiming(imported.projectId, { pinned: ["c-1"], needsFix: ["c-3"], map: { rate: 1, offsetMs: 0 } });
   const again = store.importReeviewDraft(fixtureFile);
   assert.equal(again.replaced, true);
   assert.deepEqual(again.kept, ["c-1", "c-2", "c-3", "c-4", "c-5"]);
   doc = store.readReeviewDoc(imported.projectId);
   assert.equal(doc.draft.cards[1].startMs, edited.cards[1].startMs);
-  assert.deepEqual(doc.confirmed, ["c-1"]);
+  assert.deepEqual(doc.pinned, ["c-1"]);
+  assert.deepEqual(doc.needsFix, ["c-3"], "the «needs a fix» mark survives a re-import");
+  assert.match(reeviewReadiness(doc, [], false).blockersEn.join(" "), /c-3 is still marked/);
+  doc = store.setReeviewTiming(imported.projectId, { needsFix: [] });
   assert.equal(doc.video?.key, key);
 
   // Export blocks on the stale clip, then succeeds after recutting it.
@@ -400,4 +409,155 @@ test("rekeyIds: removing a card moves the stored times of the cards after it", (
   assert.deepEqual(rekeyIds(original, { "c-3": "c-2" }, ["c-1", "c-2"]), { "c-1": [1, 2], "c-2": [5, 6] });
   // A card inserted at c-2: old c-2 → c-3, old c-3 → c-4, the new c-2 has nothing.
   assert.deepEqual(rekeyIds(original, { "c-2": "c-3", "c-3": "c-4" }, ["c-1", "c-2", "c-3", "c-4"]), { "c-1": [1, 2], "c-3": [3, 4], "c-4": [5, 6] });
+});
+
+/* ------------------------------------------------------------------ */
+/* 1.0.53: confirmed by default, hand-placed cards, undo / redo         */
+/* ------------------------------------------------------------------ */
+
+test("cards are confirmed by default: only marked cards and broken times need a fix", () => {
+  const value = draft();
+  assert.deepEqual(cardsNeedingFix(value, [], reeviewRules(value)), [], "a clean JSON needs nothing");
+  assert.deepEqual(cardsNeedingFix(value, ["c-4", "c-2", "c-9"], []), ["c-2", "c-4"], "marks in film order, unknown ids dropped");
+  value.cards[2].lines[0].startMs = value.cards[2].startMs - 4000;
+  assert.deepEqual(cardsNeedingFix(value, [], reeviewRules(value)), ["c-3"], "a sentence outside its card (R9) needs a fix");
+  // Content errors are not timing problems.
+  const content = draft();
+  content.cards[0].lines[0].speakerId = "nobody";
+  assert.deepEqual(cardsNeedingFix(content, [], reeviewRules(content)), []);
+});
+
+test("timeline edits keep the card around its sentences and the sentences valid", () => {
+  const card = draft().cards[0];
+  const first = Math.min(...card.lines.map((line) => line.startMs));
+  const last = Math.max(...card.lines.map((line) => line.endMs));
+  // The start cannot cut through the first sentence, the end not through the last.
+  const tight = setCardBounds(card, first + 5000, last - 5000);
+  assert.equal(tight.startMs, first);
+  assert.equal(tight.endMs, last);
+  assert.equal(setCardBounds(card, card.startMs, card.endMs), card, "no move, same object");
+  assert.equal(setCardBounds(card, -5000, card.endMs).startMs, 0);
+  const empty = { ...card, lines: [] };
+  const short = setCardBounds(empty, card.startMs, card.startMs + 100);
+  assert.equal(short.endMs - short.startMs, CARD_MIN_EDIT_MS);
+
+  // A sentence is at least 0.3 s; moved past the card edge it takes the card along.
+  const line = card.lines[0];
+  const squeezed = setLineTimes(card, line.id, line.startMs, line.startMs + 50);
+  const squeezedLine = squeezed.lines.find((item) => item.id === line.id)!;
+  assert.equal(squeezedLine.endMs - squeezedLine.startMs, 300);
+  const early = setLineTimes(card, line.id, card.startMs - 2000, line.endMs);
+  assert.equal(early.startMs, card.startMs - 2500);
+  const late = card.lines[card.lines.length - 1];
+  const after = setLineTimes(card, late.id, late.startMs, card.endMs + 1000);
+  assert.equal(after.endMs, card.endMs + 1500);
+  assert.equal(setLineTimes(card, "nope", 0, 1), card);
+  assert.deepEqual(
+    reeviewRules({ ...draft(), cards: [early, ...draft().cards.slice(1)] }).filter((item) => ruleCode(item) === "R9"),
+    [],
+  );
+});
+
+test("marks follow renumbered cards, and the inverted id map undoes an add or a remove", () => {
+  const timing = { pinned: ["c-1", "c-3"], needsFix: ["c-2", "c-3"], map: { rate: 1, offsetMs: 0 } };
+  // c-2 removed: c-3 → c-2.
+  const removed = { "c-3": "c-2" };
+  const after = rekeyTiming(timing, removed, ["c-1", "c-2"]);
+  assert.deepEqual(after.pinned, ["c-1", "c-2"]);
+  assert.deepEqual(after.needsFix, ["c-2"]);
+  assert.deepEqual(invertRenamed(removed), { "c-2": "c-3" });
+  const back = rekeyIds({ "c-1": 1, "c-2": 3 }, invertRenamed(removed), ["c-1", "c-2", "c-3"]);
+  assert.deepEqual(back, { "c-1": 1, "c-3": 3 }, "the restored c-2 gets its data from the snapshot, not from a neighbour");
+  // A card inserted at c-2, then undone.
+  const inserted = { "c-2": "c-3", "c-3": "c-4" };
+  const forward = rekeyIds({ "c-1": 1, "c-2": 2, "c-3": 3 }, inserted, ["c-1", "c-2", "c-3", "c-4"]);
+  assert.deepEqual(forward, { "c-1": 1, "c-3": 2, "c-4": 3 });
+  assert.deepEqual(rekeyIds(forward, invertRenamed(inserted), ["c-1", "c-2", "c-3"]), { "c-1": 1, "c-2": 2, "c-3": 3 });
+});
+
+test("store: legacy «confirmed» becomes pinned, restore puts back draft, marks, original times and clips", () => {
+  const imported = store.importReeviewDraft(fixtureFile);
+  const id = imported.projectId;
+  const file = (function find(dir: string): string {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        const hit = find(full);
+        if (hit) return hit;
+      } else if (entry.name === `${id}.json` && full.includes("projects")) return full;
+    }
+    return "";
+  })(workspace);
+  assert.ok(file, "the project file is on disk");
+  const raw = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
+  delete raw.pinned;
+  delete raw.needsFix;
+  raw.confirmed = ["c-2", "c-9"];
+  fs.writeFileSync(file, JSON.stringify(raw));
+  let doc = store.readReeviewDoc(id);
+  assert.deepEqual(doc.pinned, ["c-2"], "a pre-1.0.53 confirmed card is a hand-placed anchor");
+  assert.deepEqual(doc.needsFix, []);
+
+  // An edit with marks, saved together.
+  const before = structuredClone(doc);
+  const edited = structuredClone(doc.draft);
+  edited.cards[0] = shiftCard(edited.cards[0], 700);
+  doc = store.saveReeviewDraft(id, edited, {}, { pinned: ["c-1", "c-2"], needsFix: ["c-4"] });
+  assert.deepEqual(doc.pinned, ["c-1", "c-2"]);
+  assert.deepEqual(doc.needsFix, ["c-4"]);
+  assert.equal(doc.draft.cards[0].startMs, before.draft.cards[0].startMs + 700);
+
+  // Undo: the earlier state comes back in one call.
+  doc = store.restoreReeview(id, {
+    draft: before.draft,
+    original: before.original,
+    clips: {},
+    renamed: {},
+    pinned: before.pinned,
+    needsFix: before.needsFix,
+    map: before.map,
+  });
+  assert.deepEqual(doc.draft, before.draft);
+  assert.deepEqual(doc.pinned, ["c-2"]);
+  assert.deepEqual(doc.needsFix, []);
+  assert.deepEqual(doc.original, before.original);
+
+  // A removed card coming back: the other ids move back and the original times return.
+  const fewer = structuredClone(before.draft);
+  fewer.cards.splice(1, 1);
+  const renamed: Record<string, string> = {};
+  fewer.cards.forEach((card, index) => {
+    const next = `c-${index + 1}`;
+    if (card.id !== next) {
+      renamed[card.id] = next;
+      card.lines.forEach((line) => (line.id = line.id.replace(card.id, next)));
+      card.id = next;
+    }
+  });
+  doc = store.saveReeviewDraft(id, fewer, renamed);
+  assert.equal(doc.draft.cards.length, before.draft.cards.length - 1);
+  assert.deepEqual(doc.pinned, [], "the pinned c-2 was removed");
+  doc = store.restoreReeview(id, { ...before, clips: {}, renamed: invertRenamed(renamed) });
+  assert.equal(doc.draft.cards.length, before.draft.cards.length);
+  assert.deepEqual(doc.pinned, ["c-2"]);
+  assert.deepEqual(doc.original, before.original);
+
+  // Garbage is refused like any draft.
+  assert.throws(
+    () => store.restoreReeview(id, { ...before, draft: { ...before.draft, movieId: "en-other" }, clips: {}, renamed: {} }),
+    /movieId cannot change/,
+  );
+
+  // Re-import after the film's offset is known: changed cards land on the film's clock.
+  doc = store.setReeviewTiming(id, { map: { rate: 1, offsetMs: 2000 } });
+  const changed = draft();
+  changed.cards[4] = shiftCard(changed.cards[4], 300);
+  const source = path.join(workspace, "changed.reeview.json");
+  fs.writeFileSync(source, JSON.stringify(changed));
+  store.importReeviewDraft(source);
+  doc = store.readReeviewDoc(id);
+  assert.equal(doc.draft.cards[4].startMs, changed.cards[4].startMs + 2000, "the found offset applies to the new subtitle times");
+  assert.equal(doc.draft.cards[4].lines[0].startMs, changed.cards[4].lines[0].startMs + 2000);
+  assert.equal(doc.draft.cards[0].startMs, fixture.cards[0].startMs, "an untouched card keeps its time");
+  store.deleteReeviewProject(id);
 });

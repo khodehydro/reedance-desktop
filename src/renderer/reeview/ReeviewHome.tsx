@@ -162,7 +162,11 @@ export function ReeviewHome({ projectId, onOpen }: { projectId?: string; onOpen:
                   {t("کلیپ‌ها", "Clips")} {item.clipsOk}/{item.cards}
                 </span>
                 <Progress value={item.clipsOk} max={item.cards} tone={item.clipsOk === item.cards ? "ok" : "info"} />
-                <span className="tiny muted">{t(`${item.confirmed} کارت تأییدشده`, `${item.confirmed} confirmed`)}</span>
+                <span className={`tiny ${item.needsFix ? "warn-text" : "muted"}`}>
+                  {item.needsFix
+                    ? t(`${item.needsFix} کارت نیاز به اصلاح`, `${item.needsFix} need a fix`)
+                    : t(`${item.confirmed}/${item.cards} تأییدشده`, `${item.confirmed}/${item.cards} confirmed`)}
+                </span>
               </div>
             </div>
           ))}

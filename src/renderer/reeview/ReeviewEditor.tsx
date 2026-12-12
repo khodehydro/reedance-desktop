@@ -341,9 +341,15 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
   const issues = cardIssues(rv.issues, card.id);
   const speakerOptions = draft.speakers.map((speaker) => ({ value: speaker.id, label: speaker.nameFa ? `${speaker.name} (${speaker.nameFa})` : speaker.name }));
 
-  const restructure = (next: ReeviewDraft, selectAfter: number): void => {
+  /** `flagIndex`: a card made in the studio has guessed times, so it starts as «نیاز به اصلاح» (1.0.53). */
+  const restructure = (next: ReeviewDraft, selectAfter: number, flagIndex?: number): void => {
     const { draft: renumbered, renamed } = renumberDraft(next);
-    rv.update(() => renumbered, renamed);
+    const flagged = flagIndex === undefined ? undefined : renumbered.cards[flagIndex]?.id;
+    rv.update(() => renumbered, {
+      renamed,
+      history: "step",
+      ...(flagged ? { timing: (value) => ({ ...value, needsFix: [...value.needsFix.filter((id) => id !== flagged), flagged] }) } : {}),
+    });
     onSelect(renumbered.cards[Math.max(0, Math.min(renumbered.cards.length - 1, selectAfter))]?.id ?? "c-1");
   };
 
@@ -373,7 +379,7 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
     blank.lines = [emptyLine(blank, draft.speakers[0]?.id ?? "s-1", startMs + 600)];
     const cards = draft.cards.slice();
     cards.splice(index + 1, 0, blank);
-    restructure({ ...draft, cards }, index + 1);
+    restructure({ ...draft, cards }, index + 1, index + 1);
   };
 
   const removeCard = (): void => {
