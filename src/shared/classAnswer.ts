@@ -1,9 +1,23 @@
-import { normalizeClassAnswer, type ClassCheck } from "./songClass";
+import { normalizeClassAnswer } from "./songClass";
 
 /**
- * One answer to a class check (guide §5.4) and its evaluation. Shared by the
- * Studio simulator and the tests; Android implements the same rules.
+ * One answer to a class check (guide §5.4) or a voice-box check (voices guide
+ * §6) and its evaluation. Shared by the Studio simulators and the tests;
+ * Android implements the same rules.
  */
+
+interface CheckOption {
+  id: string;
+  text: string;
+}
+/** What every class check and voice check has in common (they differ only in their audio references). */
+export type AnswerableCheck = { questionFa: string; explainFa: string } & (
+  | { type: "choice" | "listen"; options: CheckOption[]; correctId: string }
+  | { type: "truefalse"; statement: string; answer: boolean }
+  | { type: "blank"; text: string; answers: string[]; options?: string[] }
+  | { type: "match"; pairs: { id: string; left: string; right: string }[] }
+  | { type: "order"; chunks: CheckOption[] }
+);
 export type ClassAnswer =
   | { type: "choice" | "listen"; optionId: string }
   | { type: "truefalse"; value: boolean }
@@ -22,7 +36,7 @@ export interface ClassAnswerResult {
   correctText: string;
 }
 
-export function correctAnswerText(check: ClassCheck): string {
+export function correctAnswerText(check: AnswerableCheck): string {
   switch (check.type) {
     case "choice":
     case "listen":
@@ -38,7 +52,7 @@ export function correctAnswerText(check: ClassCheck): string {
   }
 }
 
-export function evaluateClassAnswer(check: ClassCheck, answer: ClassAnswer | null, locale = "en-GB"): ClassAnswerResult {
+export function evaluateClassAnswer(check: AnswerableCheck, answer: ClassAnswer | null, locale = "en-GB"): ClassAnswerResult {
   const correctText = correctAnswerText(check);
   if (!answer) return { correct: false, wrongPairIds: [], answerText: "نمی‌دونم", correctText };
   switch (check.type) {

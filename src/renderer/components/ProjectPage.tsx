@@ -19,6 +19,7 @@ import {
   ListChecks,
   MessagesSquare,
   PackageCheck,
+  Mic,
   Presentation,
   Redo2,
   RefreshCcw,
@@ -41,6 +42,7 @@ import { ReviewExportTab } from "./ReviewExportTab";
 import { PreviewTab } from "./PreviewTab";
 import { ReelsTab } from "./ReelsTab";
 import { ClassTab } from "./class/ClassTab";
+import { VoicesTab } from "./voices/VoicesTab";
 import { Badge, Button, Callout, Modal, Spinner, Tabs, useToast } from "./ui";
 import { lyricSyncMessage } from "../lyricSyncText";
 import { changedMediaSlots, contentHistoryTakes, mediaFilesOf, restorableMediaStep, undoKeyOf, UndoHistory, type MediaFiles } from "../undoHistory";
@@ -55,7 +57,8 @@ const STATE_LABEL: Record<string, { fa: string; en: string; tone: "muted" | "inf
   approved: { fa: "آمادهٔ خروجی", en: "ready to export", tone: "ok" },
 };
 
-type TabId = "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "class" | "dialogue" | "talk-learning" | "preview" | "reels" | "review";
+type TabId =
+  "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "class" | "voices" | "dialogue" | "talk-learning" | "preview" | "reels" | "review";
 
 const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   overview: { fa: "نمای کلی", en: "Overview" },
@@ -65,6 +68,7 @@ const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   learning: { fa: "آموزش", en: "Learning" },
   quiz: { fa: "آزمون", en: "Quiz" },
   class: { fa: "کلاس", en: "Class" },
+  voices: { fa: "ویس‌ها", en: "Voices" },
   dialogue: { fa: "گفت‌وگو و نوبت‌ها", en: "Dialogue & turns" },
   "talk-learning": { fa: "آموزش و سؤال", en: "Learning & questions" },
   preview: { fa: "شبیه‌ساز", en: "Simulator" },
@@ -516,6 +520,12 @@ export function ProjectPage({
                   icon: Presentation,
                   badge: isReeTalkContent(content) || !content.class ? undefined : content.class.chapters.length,
                 },
+                {
+                  id: "voices",
+                  label: t("ویس‌ها", "Voices"),
+                  icon: Mic,
+                  badge: isReeTalkContent(content) || !content.voices ? undefined : content.voices.boxes.length,
+                },
                 { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator"), icon: Smartphone },
                 { id: "reels", label: t("ریلز و محتوا", "Reels & social"), icon: Clapperboard },
                 { id: "review", label: t("خروجی", "Export"), icon: PackageCheck },
@@ -551,6 +561,8 @@ export function ProjectPage({
           <QuizTab content={content as DraftContent} update={update} />
         ) : tab === "class" && !reetalk ? (
           <ClassTab projectId={projectId} detail={detail} content={content as DraftContent} update={update} flush={flush} />
+        ) : tab === "voices" && !reetalk ? (
+          <VoicesTab projectId={projectId} content={content as DraftContent} update={update} flush={flush} />
         ) : tab === "reels" ? (
           <ReelsTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} />
         ) : tab === "preview" ? (
@@ -562,6 +574,7 @@ export function ProjectPage({
             onOpenTimeline={() => setTab("timeline")}
             onOpenStats={onOpenStats}
             onOpenClass={() => setTab("class")}
+            onOpenVoices={() => setTab("voices")}
           />
         )}
       </SegmentAudioProvider>

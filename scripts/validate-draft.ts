@@ -1,7 +1,7 @@
 /**
  * Offline validator for song drafts (`*.rddraft.json`) — for the content agent.
  *
- *   npm run validate:draft -- <file-or-dir> [...more] [--strict] [--json] [--require-class] [--baseline <file-or-dir>]
+ *   npm run validate:draft -- <file-or-dir> [...more] [--strict] [--json] [--require-class] [--require-voices] [--baseline <file-or-dir>]
  *
  * Layer 1 (always blocking) runs the exact checks the studio runs on import:
  * UTF-8 without BOM, strict JSON (no duplicate keys), no media/timing keys
@@ -39,11 +39,17 @@
  * (blocking with --strict), with its estimated length in the stats. A draft without a class is only noted, unless
  * --require-class is given (then it is a quality issue).
  *
+ * Layer 5 (teacher voices, studio 1.0.48; docs/interop/SONG_VOICES_FA.md §7): a draft with a `voices` key gets the
+ * voices schema and V1–V12 as blocking errors, and W1–W8 as quality issues (blocking with --strict), with the box
+ * count and the estimated length (from scriptFa) in the stats. A draft without voices is only noted, unless
+ * --require-voices is given (then it is a quality issue).
+ *
  * Exit code 0 = every file passes (in --strict mode: quality too), 1 otherwise.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { findForbiddenKeys, normalizeKey, parseStrictJson, validateContentSemantics, validateDraftClass, validateDraftStructure } from "../src/main/validation";
+import { findForbiddenKeys, normalizeKey, parseStrictJson, validateContentSemantics, validateDraftClass, validateDraftStructure, validateDraftVoices } from "../src/main/validation";
+import { estimateBoxMs, voicesWarnings } from "../src/shared/songVoices";
 import { estimateClass, validateClassQuality, validateClassUniqueness } from "../src/shared/songClass";
 import type { DraftContent, Issue } from "../src/shared/types";
 import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
@@ -466,7 +472,24 @@ function checkClass(draft: DraftContent, report: FileReport, requireClass: boole
   report.stats.pauseFor = estimate.pauseFor;
 }
 
-function check(file: string, baselines?: Map<string, Baseline>, requireClass = false): FileReport {
+/** Layer 5: the teacher voices rules of the studio (the same functions its voices tab and export use). */
+function checkVoices(draft: DraftContent, report: FileReport, requireVoices: boolean): void {
+  const voices = draft.voices;
+  if (!voices) {
+    const message = "W0 the song has no teacher voices yet (docs/interop/SONG_VOICES_FA.md)";
+    (requireVoices ? report.quality : report.notes).push({ path: "voices", message, severity: "warning" });
+    return;
+  }
+  const blocking = validateDraftVoices(draft);
+  report.errors.push(...blocking);
+  if (blocking.length) return; // W assumes valid voices
+  report.quality.push(...voicesWarnings(draft));
+  const totalMs = voices.boxes.reduce((sum, box) => sum + estimateBoxMs(box), 0);
+  report.stats.voices = `${voices.boxes.length} box(es) ~${Math.floor(totalMs / 60000)}:${String(Math.round((totalMs % 60000) / 1000)).padStart(2, "0")}`;
+  report.stats.voiceChecks = voices.boxes.reduce((sum, box) => sum + box.checks.length, 0);
+}
+
+function check(file: string, baselines?: Map<string, Baseline>, requireClass = false, requireVoices = false): FileReport {
   const report: FileReport = { file, errors: [], warnings: [], quality: [], notes: [], stats: {} };
   const fail = (message: string): FileReport => {
     report.errors.push({ path: "$", message, severity: "error" });
@@ -500,6 +523,7 @@ function check(file: string, baselines?: Map<string, Baseline>, requireClass = f
   report.quality = result.issues;
   report.stats = result.stats;
   checkClass(draft, report, requireClass);
+  checkVoices(draft, report, requireVoices);
   const synced = (draft.lyrics as { sync?: unknown }[]).filter((line) => line.sync !== undefined).length;
   if (synced) report.stats.synced = `${synced}/${draft.lyrics.length}`;
   if (baselines) {
@@ -515,6 +539,7 @@ function main(): void {
   const strict = args.includes("--strict");
   const asJson = args.includes("--json");
   const requireClass = args.includes("--require-class");
+  const requireVoices = args.includes("--require-voices");
   let baselinePath: string | undefined;
   const targets: string[] = [];
   for (let index = 0; index < args.length; index += 1) {
@@ -524,7 +549,7 @@ function main(): void {
     else if (!arg.startsWith("--")) targets.push(arg);
   }
   if (targets.length === 0) {
-    console.error("usage: npm run validate:draft -- <file-or-dir> [...] [--strict] [--json] [--require-class] [--baseline <file-or-dir>]");
+    console.error("usage: npm run validate:draft -- <file-or-dir> [...] [--strict] [--json] [--require-class] [--require-voices] [--baseline <file-or-dir>]");
     process.exit(2);
   }
   if (baselinePath !== undefined && !fs.existsSync(baselinePath)) {
@@ -542,7 +567,7 @@ function main(): void {
     collect(path.resolve(target), files);
     if (files.length === before && fs.statSync(target).isFile()) files.push(path.resolve(target));
   }
-  const reports = files.map((file) => check(file, baselines, requireClass));
+  const reports = files.map((file) => check(file, baselines, requireClass, requireVoices));
   let failed = 0;
   for (const report of reports) {
     const blocking = report.errors.length + (strict ? report.quality.length : 0);

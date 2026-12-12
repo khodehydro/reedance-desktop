@@ -1,25 +1,31 @@
 import React, { useMemo, useState } from "react";
 import { Check, Volume2, X } from "lucide-react";
-import { shuffleNotIdentity, type ClassCheckStep } from "@shared/songClass";
-import type { ClassAnswer, ClassAnswerResult } from "@shared/classAnswer";
+import { shuffleNotIdentity } from "@shared/songClass";
+import type { AnswerableCheck, ClassAnswer, ClassAnswerResult } from "@shared/classAnswer";
 import { useLang } from "../../i18n";
 
-/** Question card on the board (guide §6.1-4). Locked once answered; shows the result. */
+/**
+ * Question card (class guide §6.1-4, voices guide §6). Locked once answered;
+ * shows the result. Used by the class simulator and the voices simulator.
+ */
 export function ClassCheckCard({
-  step,
+  check,
   result,
   review,
   onAnswer,
   onListen,
+  footer,
 }: {
-  step: ClassCheckStep;
+  check: AnswerableCheck;
   result: (ClassAnswerResult & { dontKnow: boolean }) | null;
   review: boolean;
   onAnswer: (answer: ClassAnswer | null) => void;
-  onListen: (segmentId: string) => void;
+  /** listen checks: play the sound again. */
+  onListen: () => void;
+  /** Extra controls under the result (e.g. «دوباره گوش بده»). */
+  footer?: React.ReactNode;
 }): React.ReactElement {
   const { t } = useLang();
-  const check = step.check;
   const locked = !!result;
   const [typed, setTyped] = useState("");
   const [left, setLeft] = useState<string | null>(null);
@@ -35,7 +41,7 @@ export function ClassCheckCard({
         return (
           <>
             {check.type === "listen" ? (
-              <button type="button" className="cc-listen" onClick={() => onListen(check.listen)}>
+              <button type="button" className="cc-listen" onClick={() => onListen()}>
                 <Volume2 size={16} aria-hidden="true" /> {t("دوباره بشنو", "Listen again")}
               </button>
             ) : null}
@@ -248,6 +254,7 @@ export function ClassCheckCard({
           </div>
         </div>
       ) : null}
+      {result && footer ? <div className="cc-footer">{footer}</div> : null}
     </div>
   );
 }

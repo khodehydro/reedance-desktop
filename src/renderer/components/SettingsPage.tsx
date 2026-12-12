@@ -164,6 +164,34 @@ export function SettingsPage({
             )}
           />
         </div>
+        <div className="settings-class-publish">
+          <Toggle
+            checked={!!settings?.publishVoices}
+            disabled={!settings}
+            onChange={(value) =>
+              void api.settings
+                .set({ publishVoices: value })
+                .then((next) => {
+                  onSettings(next);
+                  toast.push(
+                    value
+                      ? t(
+                          "انتشار ویس‌ها روشن شد: ویس‌های کامل در خروجی بعدی داخل بسته می‌روند.",
+                          "Voices publishing is on: complete voices go into the next export.",
+                        )
+                      : t("انتشار ویس‌ها خاموش شد: بسته‌ها بدون ویس ساخته می‌شوند.", "Voices publishing is off: packs are built without the voices."),
+                    "ok",
+                  );
+                })
+                .catch((error: unknown) => toast.push(error instanceof Error ? error.message : String(error), "bad"))
+            }
+            label={t("انتشار ویس‌ها در بسته", "Publish the teacher voices in the pack")}
+            hint={t(
+              "روشن: اگر ویس‌های آهنگ کامل باشند (بدون خطا، نام و جنسیت مدرس، و صدای همهٔ باکس‌ها)، بخش voices و یک فایل صدا برای هر باکس (voice-v-N.mp3) داخل بسته می‌روند. ویس ناقص هیچ‌وقت جلوی خروجی را نمی‌گیرد. فقط وقتی روشن کنید که نسخهٔ اندرویدِ پشتیبان ویس‌ها منتشر شده باشد؛ نسخه‌های قدیمی بستهٔ دارای ویس را نصب نمی‌کنند.",
+              "On: when a song's voices are complete (no errors, teacher name and gender, audio for every box) the voices section and one audio file per box (voice-v-N.mp3) go into the pack. Incomplete voices never block the export. Turn this on only once the Android build that supports voices is released; older builds refuse packs with voices.",
+            )}
+          />
+        </div>
         <div className="row gap-sm">
           <Button variant="primary" onClick={() => void save()} disabled={busy}>
             {t("ذخیره", "Save")}

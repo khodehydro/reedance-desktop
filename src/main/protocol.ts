@@ -4,6 +4,7 @@ import { protocol } from "electron";
 import { readMedia } from "./projects";
 import { reelAssetMime, reelAssetPath } from "./reels";
 import { classAssetMime, classAssetPath } from "./classStore";
+import { voiceAssetMime, voiceAssetPath } from "./voicesStore";
 
 /**
  * Local media protocol for audio preview and cover art.
@@ -65,6 +66,12 @@ export function registerMediaProtocol(): void {
         if (!stored) return new Response("not found", { status: 404 });
         file = stored;
         type = classAssetMime(projectId);
+      } else if (kind === "voices" && projectId) {
+        // Voices store (1.0.48): box recordings and the single recording, content-addressed.
+        const stored = voiceAssetPath(projectId);
+        if (!stored) return new Response("not found", { status: 404 });
+        file = stored;
+        type = voiceAssetMime(projectId);
       } else {
         if (!projectId || (kind !== "audio" && kind !== "cover" && kind !== "story-audio")) {
           return new Response("not found", { status: 404 });

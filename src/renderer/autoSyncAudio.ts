@@ -8,6 +8,11 @@
 export const WHISPER_SAMPLE_RATE = 16000;
 
 export async function decodeForWhisper(bytes: ArrayBuffer): Promise<{ pcm: Int16Array; durationMs: number }> {
+  return decodeMono(bytes, WHISPER_SAMPLE_RATE);
+}
+
+/** Any recording → mono 16-bit PCM at `sampleRate` (voices cut: 24 kHz, the Studio's speech MP3 rate). */
+export async function decodeMono(bytes: ArrayBuffer, sampleRate: number): Promise<{ pcm: Int16Array; durationMs: number }> {
   const context = new AudioContext();
   let decoded: AudioBuffer;
   try {
@@ -15,8 +20,8 @@ export async function decodeForWhisper(bytes: ArrayBuffer): Promise<{ pcm: Int16
   } finally {
     void context.close();
   }
-  const length = Math.max(1, Math.ceil(decoded.duration * WHISPER_SAMPLE_RATE));
-  const offline = new OfflineAudioContext(1, length, WHISPER_SAMPLE_RATE);
+  const length = Math.max(1, Math.ceil(decoded.duration * sampleRate));
+  const offline = new OfflineAudioContext(1, length, sampleRate);
   const source = offline.createBufferSource();
   source.buffer = decoded;
   // Stereo → mono is the standard speaker down-mix ((L + R) / 2).

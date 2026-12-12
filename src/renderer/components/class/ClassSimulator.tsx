@@ -396,11 +396,14 @@ export function ClassSimulator({
             <div className="cs-check-layer">
               <ClassCheckCard
                 key={view.check.step.id + (view.check.review ? "-r" : "")}
-                step={view.check.step}
+                check={view.check.step.check}
                 result={view.check.result}
                 review={view.check.review}
                 onAnswer={(answer) => runner?.answer(answer)}
-                onListen={(id) => void runner?.tapSegment(id)}
+                onListen={() => {
+                  const check = view.check?.step.check;
+                  if (check?.type === "listen") void runner?.tapSegment(check.listen);
+                }}
               />
             </div>
           ) : null}

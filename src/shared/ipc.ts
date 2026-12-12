@@ -108,6 +108,18 @@ export const CH = {
   classSetVoices: "class:set-voices",
   classTtsPlan: "class:tts-plan",
   classTtsGenerate: "class:tts-generate",
+
+  voicesState: "voices:state",
+  voicesImportBox: "voices:import-box",
+  voicesRemoveBox: "voices:remove-box",
+  voicesImportSource: "voices:import-source",
+  voicesRemoveSource: "voices:remove-source",
+  voicesSaveBounds: "voices:save-bounds",
+  voicesCut: "voices:cut",
+  voicesSetVoice: "voices:set-voice",
+  voicesTtsPlan: "voices:tts-plan",
+  voicesTtsGenerate: "voices:tts-generate",
+  voicesSaveSheet: "voices:save-sheet",
 } as const;
 
 export type ChannelName = (typeof CH)[keyof typeof CH];

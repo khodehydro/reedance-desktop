@@ -43,12 +43,15 @@ import { matchParked, planSyncCarry, syncExactText, syncTextKey, type CarryUnit,
 import { assembleDialogue, turnIds, validateReeTalkDialogue, validateReeTalkDraft } from "./reetalk";
 import {
   validateClassStructure,
+  validateDraftVoices,
   validateContentSemantics,
   validateDraftStructure,
   validateDraftStructureWithoutClass,
   validateLessonStructure,
 } from "./validation";
 import { classAssetPath, readClassStore } from "./classStore";
+import { readVoicesStore } from "./voicesStore";
+import { voicesReadiness } from "../shared/voicesStore";
 import { classReadiness, plainTimings, resolveClassTimings, type ClassTrackAudio } from "../shared/classStore";
 import { classIssues, publishedClass, type SongClass } from "../shared/songClass";
 
@@ -740,6 +743,17 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
       });
     }
   }
+  // Teacher voices (1.0.48): never block the song either.
+  if (song.voices) {
+    const voiceErrors = validateDraftVoices(song).length;
+    if (voiceErrors) {
+      warnings.push({
+        path: "voices",
+        message: `the voices have ${voiceErrors} error(s); they are not published until they are fixed (Voices tab) / ویس‌ها ${voiceErrors} خطا دارند و تا رفع نشود منتشر نمی‌شوند`,
+        severity: "warning",
+      });
+    }
+  }
   void row;
   return { errors, warnings };
 }
@@ -771,6 +785,37 @@ function classGate(projectId: string, content: DraftContent): PreflightGate {
     labelEn: "Song class in the pack",
     ok: readiness.complete,
     detail: readiness.complete ? "کامل · کلاس و دو صدای آن در بسته می‌روند" : `ناقص (${readiness.blockersFa.join("، ")}) · بستهٔ آهنگ بدون کلاس ساخته می‌شود`,
+  };
+}
+
+/**
+ * Teacher voices gate (1.0.48): informational only, like the class. With the
+ * publish switch on and complete voices, `voices` and one file per box go
+ * into the pack; otherwise the song pack is built without them.
+ */
+function voicesGate(projectId: string, content: DraftContent): PreflightGate {
+  if (!content.voices) {
+    return { key: "voices", labelFa: "ویس‌های مدرس (اختیاری)", labelEn: "Teacher voices (optional)", ok: true, detail: "ویسی در JSON نیست" };
+  }
+  const publish = getSettings().publishVoices;
+  const readiness = voicesReadiness(content, readVoicesStore(projectId), validateDraftVoices(content), publish);
+  if (!publish) {
+    return {
+      key: "voices",
+      labelFa: "ویس‌های مدرس (اختیاری)",
+      labelEn: "Teacher voices (optional)",
+      ok: true,
+      detail: `«انتشار ویس‌ها در بسته» خاموش است · ${readiness.complete ? "ویس‌ها کامل‌اند" : `ناقص: ${readiness.blockersFa.join("، ")}`}`,
+    };
+  }
+  return {
+    key: "voices",
+    labelFa: "ویس‌های مدرس در بسته",
+    labelEn: "Teacher voices in the pack",
+    ok: readiness.complete,
+    detail: readiness.complete
+      ? `کامل · ${readiness.boxes.length} باکس و ${readiness.boxes.length} فایل صدا در بسته می‌روند`
+      : `ناقص (${readiness.blockersFa.join("، ")}) · بستهٔ آهنگ بدون ویس‌ها ساخته می‌شود`,
   };
 }
 
@@ -1056,6 +1101,7 @@ export function preflight(projectId: string): PreflightReport {
     },
     highlightsGate(content),
     classGate(projectId, content),
+    voicesGate(projectId, content),
     {
       key: "rights",
       labelFa: "چک‌لیست حقوق کامل است",

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { CircleCheck } from "lucide-react";
 import { isReeTalkContent, type DraftContent, type ExportOutcome, type ExportSummary, type ProjectDetail } from "@shared/types";
 import type { ClassState } from "@shared/classStore";
+import type { VoicesState } from "@shared/voicesStore";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate, shortHash } from "../format";
@@ -22,12 +23,14 @@ export function ReviewExportTab({
   onChanged,
   onOpenTimeline,
   onOpenClass,
+  onOpenVoices,
 }: {
   detail: ProjectDetail;
   onChanged: () => Promise<void>;
   onOpenTimeline: () => void;
   onOpenStats?: () => void;
   onOpenClass?: () => void;
+  onOpenVoices?: () => void;
 }): React.ReactElement {
   const { t, lang } = useLang();
   const toast = useToast();
@@ -69,6 +72,37 @@ export function ReviewExportTab({
       toast.push(error instanceof Error ? error.message : String(error), "bad");
     }
   };
+  // Teacher voices (1.0.48): the same visibility as the class.
+  const hasVoices = !isTalk && !!(detail.content as DraftContent).voices;
+  const [voicesState, setVoicesState] = useState<VoicesState | null>(null);
+  useEffect(() => {
+    if (!hasVoices) {
+      setVoicesState(null);
+      return undefined;
+    }
+    let active = true;
+    void api.voices
+      .state(projectId)
+      .then((value) => active && setVoicesState(value))
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [hasVoices, projectId, detail]);
+  const voicesPublish = !!voicesState?.readiness.publish;
+  const voicesComplete = !!voicesState?.readiness.complete;
+  const voicesGoIn = hasVoices && voicesPublish && voicesComplete;
+  const voicesBlockers = voicesState ? (lang === "fa" ? voicesState.readiness.blockersFa : voicesState.readiness.blockersEn) : [];
+  const setVoicesPublish = async (value: boolean): Promise<void> => {
+    try {
+      await api.settings.set({ publishVoices: value });
+      setVoicesState(await api.voices.state(projectId));
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    }
+  };
+  const classMissing = hasClass && !!classState && !classGoesIn;
+  const voicesMissing = hasVoices && !!voicesState && !voicesGoIn;
   const lineCount = isReeTalkContent(detail.content) ? detail.content.turns.length : detail.content.lyrics.length;
   const timedCount = detail.marks.filter((mark) => mark.startMs !== null).length;
   const audioReady = !!detail.media && detail.media.durationMs > 0;
@@ -77,7 +111,7 @@ export function ReviewExportTab({
   const importedPending = detail.marks.filter((mark) => mark.source === "imported" && mark.startMs !== null && !mark.reviewed).length;
 
   const askExport = (): void => {
-    if (hasClass && classState && !classGoesIn) setClassAsk(true);
+    if (classMissing || voicesMissing) setClassAsk(true);
     else void runExport();
   };
 
@@ -223,14 +257,59 @@ export function ReviewExportTab({
           </Callout>
         ) : null}
 
+        {hasVoices && voicesState ? (
+          <Callout tone={voicesGoIn ? "ok" : "warn"} title={t("ویس‌ها در این بسته", "Teacher voices in this pack")}>
+            <div className="stack">
+              <span>
+                {voicesGoIn
+                  ? t(
+                      `ویس‌ها کامل‌اند و با ${voicesState.readiness.boxes.length} فایل صدا (یکی برای هر باکس) داخل بسته می‌روند.`,
+                      `The voices are complete and go into the pack with ${voicesState.readiness.boxes.length} audio file(s), one per box.`,
+                    )
+                  : !voicesPublish
+                    ? t(
+                        "«انتشار ویس‌ها در بسته» خاموش است، پس بسته بدون ویس ساخته می‌شود. برای فرستادن ویس‌ها، آن را روشن کنید.",
+                        "Publish the voices in the pack is off, so the pack is built without them. Turn it on to ship the voices.",
+                      )
+                    : t("ویس‌ها هنوز کامل نیستند، پس بسته بدون ویس ساخته می‌شود:", "The voices are not complete yet, so the pack is built without them:")}
+              </span>
+              {!voicesComplete ? (
+                <ul className="tiny">
+                  {voicesBlockers.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              ) : null}
+              <div className="row gap-sm wrap">
+                <Toggle
+                  checked={voicesPublish}
+                  onChange={(value) => void setVoicesPublish(value)}
+                  label={t("انتشار ویس‌ها در بسته", "Publish the voices in the pack")}
+                />
+                {!voicesComplete && onOpenVoices ? (
+                  <Button size="sm" variant="ghost" onClick={onOpenVoices}>
+                    {t("رفتن به زبانهٔ ویس‌ها", "Go to the Voices tab")}
+                  </Button>
+                ) : null}
+              </div>
+            </div>
+          </Callout>
+        ) : null}
+
         <Modal
           open={classAsk}
-          title={t("کلاس داخل این بسته نمی‌رود", "The class will not be in this pack")}
+          title={
+            classMissing && voicesMissing
+              ? t("کلاس و ویس‌ها داخل این بسته نمی‌روند", "The class and the voices will not be in this pack")
+              : voicesMissing
+                ? t("ویس‌ها داخل این بسته نمی‌روند", "The voices will not be in this pack")
+                : t("کلاس داخل این بسته نمی‌رود", "The class will not be in this pack")
+          }
           onClose={() => setClassAsk(false)}
           footer={
             <>
               <Button onClick={() => setClassAsk(false)}>{t("انصراف", "Cancel")}</Button>
-              {!classComplete && onOpenClass ? (
+              {classMissing && !classComplete && onOpenClass ? (
                 <Button
                   onClick={() => {
                     setClassAsk(false);
@@ -240,10 +319,41 @@ export function ReviewExportTab({
                   {t("رفتن به زبانهٔ کلاس", "Go to the Class tab")}
                 </Button>
               ) : null}
-              <Button variant={classComplete ? "default" : "primary"} onClick={() => void runExport()}>
-                {t("خروجی بدون کلاس", "Export without the class")}
+              {voicesMissing && !voicesComplete && onOpenVoices ? (
+                <Button
+                  onClick={() => {
+                    setClassAsk(false);
+                    onOpenVoices();
+                  }}
+                >
+                  {t("رفتن به زبانهٔ ویس‌ها", "Go to the Voices tab")}
+                </Button>
+              ) : null}
+              <Button variant={(classMissing && classComplete) || (voicesMissing && voicesComplete) ? "default" : "primary"} onClick={() => void runExport()}>
+                {classMissing && voicesMissing
+                  ? t("خروجی بدون آن‌ها", "Export without them")
+                  : voicesMissing
+                    ? t("خروجی بدون ویس‌ها", "Export without the voices")
+                    : t("خروجی بدون کلاس", "Export without the class")}
               </Button>
-              {!classPublish && classComplete ? (
+              {voicesMissing && !voicesPublish && voicesComplete && !(classMissing && !classPublish && classComplete) ? (
+                <Button variant="primary" onClick={() => void setVoicesPublish(true).then(() => runExport())}>
+                  {t("روشن کردن انتشار و خروجی با ویس‌ها", "Turn publishing on and export with the voices")}
+                </Button>
+              ) : null}
+              {classMissing && voicesMissing && !classPublish && classComplete && !voicesPublish && voicesComplete ? (
+                <Button
+                  variant="primary"
+                  onClick={() =>
+                    void setClassPublish(true)
+                      .then(() => setVoicesPublish(true))
+                      .then(() => runExport())
+                  }
+                >
+                  {t("روشن کردن هر دو و خروجی", "Turn both on and export")}
+                </Button>
+              ) : null}
+              {classMissing && !classPublish && classComplete && !(voicesMissing && !voicesPublish && voicesComplete) ? (
                 <Button variant="primary" onClick={() => void setClassPublish(true).then(() => runExport())}>
                   {t("روشن کردن انتشار و خروجی با کلاس", "Turn publishing on and export with the class")}
                 </Button>
@@ -252,12 +362,23 @@ export function ReviewExportTab({
           }
         >
           <div className="stack">
-            {!classPublish ? <p>{t("«انتشار کلاس در بسته» خاموش است.", "Publish the class in the pack is off.")}</p> : null}
-            {!classComplete ? (
+            {classMissing && !classPublish ? <p>{t("«انتشار کلاس در بسته» خاموش است.", "Publish the class in the pack is off.")}</p> : null}
+            {classMissing && !classComplete ? (
               <>
                 <p>{t("کلاس هنوز کامل نیست:", "The class is not complete yet:")}</p>
                 <ul>
                   {classBlockers.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+            {voicesMissing && !voicesPublish ? <p>{t("«انتشار ویس‌ها در بسته» خاموش است.", "Publish the voices in the pack is off.")}</p> : null}
+            {voicesMissing && !voicesComplete ? (
+              <>
+                <p>{t("ویس‌ها هنوز کامل نیستند:", "The voices are not complete yet:")}</p>
+                <ul>
+                  {voicesBlockers.map((line) => (
                     <li key={line}>{line}</li>
                   ))}
                 </ul>
@@ -341,6 +462,26 @@ export function ReviewExportTab({
                       </span>
                     ) : !result.classPublished ? (
                       <span className="tiny muted"> {t("انتشار کلاس در تنظیمات خاموش است.", "Class publishing is off in Settings.")}</span>
+                    ) : null}
+                  </dd>
+                </div>
+              ) : null}
+              {result.voicesPublished !== undefined ? (
+                <div>
+                  <dt>{t("ویس‌ها", "teacher voices")}</dt>
+                  <dd>
+                    {result.voicesPublished ? (
+                      <Badge tone="ok">{t("داخل بسته (یک فایل صدا برای هر باکس)", "in the pack (one audio file per box)")}</Badge>
+                    ) : (
+                      <Badge tone="muted">{t("داخل بسته نیست", "not in the pack")}</Badge>
+                    )}
+                    {result.voicesSkippedReason ? (
+                      <span className="tiny muted">
+                        {" "}
+                        {lang === "fa" ? (result.voicesSkippedReasonFa ?? result.voicesSkippedReason) : result.voicesSkippedReason}
+                      </span>
+                    ) : !result.voicesPublished ? (
+                      <span className="tiny muted"> {t("انتشار ویس‌ها در تنظیمات خاموش است.", "Voices publishing is off in Settings.")}</span>
                     ) : null}
                   </dd>
                 </div>

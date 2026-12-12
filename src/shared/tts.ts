@@ -432,3 +432,42 @@ export interface ClassTtsResult {
   /** Far shorter than the text needs: Gemini probably stopped early; check the last segments before syncing. */
   suspectShort: boolean;
 }
+
+/* ---- Teacher voices (1.0.48): every box script in ONE Gemini request ---- */
+
+export interface VoicesTtsPlan {
+  boxes: number;
+  characters: number;
+  /** Always 1: the whole text is one request. */
+  requests: number;
+  cachedRequests: number;
+  estimatedSeconds: number;
+  gender: TtsGender;
+  /** Automatic voice for the teacher gender (stable per song) or the stored choice. */
+  voice: TtsVoiceName;
+  /** Boxes without scriptFa: generation needs a script for every box. */
+  missingScripts: string[];
+  /** A recording already exists (generation replaces it and every cut box file). */
+  replaces: boolean;
+}
+
+export interface VoicesTtsInput {
+  voice?: TtsVoiceName;
+}
+
+export interface VoicesTtsResult {
+  model: TtsModelId;
+  requests: number;
+  cached: number;
+  durationMs: number;
+  bytes: number;
+  voice: TtsVoiceName;
+  /** Boxes cut into their own file. */
+  boxes: number;
+  /** Boxes whose boundary was a guess (no clear two-second pause). */
+  lowConfidence: number;
+  keySlots: number[];
+  keySwitches: number;
+  /** Far shorter than the text needs: Gemini probably stopped early; listen to the last box. */
+  suspectShort: boolean;
+}

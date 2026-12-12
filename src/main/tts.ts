@@ -37,6 +37,9 @@ import {
   type ClassTtsPlan,
   type ClassTtsResult,
   type ClassVoiceSlot,
+  type VoicesTtsInput,
+  type VoicesTtsPlan,
+  type VoicesTtsResult,
   type TtsGender,
   type Mp3ConvertResult,
   type TtsGenerateInput,
@@ -65,6 +68,9 @@ import { CLASS_LOW_CONFIDENCE, CLASS_TRACK_FILE, type StoredClassTiming } from "
 import { classChunks, classSegmentKeys, type ClassChunk, type ClassSegment, type ClassTrack, type SongClass } from "../shared/songClass";
 import { splitBySilence } from "../shared/classSplit";
 import { energyEnvelope } from "../shared/autoSync";
+import { scriptKey, voiceScriptBoxes } from "../shared/songVoices";
+import { VOICE_LOW_CONFIDENCE, voiceBoundsFromEnvelope, type VoiceBound } from "../shared/voicesStore";
+import { readVoicesStore, saveVoiceBounds, setVoiceBoxFile, setVoiceSource, setVoicesVoice, storeVoiceAsset } from "./voicesStore";
 
 export { keyFingerprint };
 
@@ -1705,6 +1711,240 @@ export async function generateClassForProject(
     timed: generated.pieces.size,
     lowConfidence: low,
     voices: usedVoices,
+    keySlots: generated.keySlots,
+    keySwitches: generated.keySwitches,
+    suspectShort: generated.suspectShort,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Teacher voices (1.0.48): every box script in ONE request             */
+/* ------------------------------------------------------------------ */
+
+const VOICES_STYLE =
+  "as a warm, friendly Persian language teacher explaining one point at a time at a calm, clear pace; English words and examples are pronounced naturally. " +
+  "The text has several sections separated by blank lines: leave a clear silence of about two seconds between two sections";
+
+function voicesGender(content: DraftContent): TtsGender {
+  return content.voices?.teacher?.gender === "man" ? "man" : "woman";
+}
+
+/** Automatic teacher voice: stable per song and gender. */
+export function voicesAutoVoice(content: DraftContent): TtsVoiceName {
+  return autoVoices(`voices:${content.songId}`, [voicesGender(content)])[0];
+}
+
+function voicesVoice(content: DraftContent, chosen: TtsVoiceName | undefined): TtsVoiceName {
+  if (chosen === undefined) return voicesAutoVoice(content);
+  if (!isTtsVoice(chosen)) throw new Error(`unknown voice ${String(chosen)}`);
+  return chosen;
+}
+
+/** The single request: all scripts in box order, a blank line between boxes. */
+export function voicesRequest(scripts: readonly string[], voice: TtsVoiceName, options: RequestOptions = DEFAULT_REQUEST_OPTIONS): JsonObject {
+  return singleSpeakerRequest(scripts.map((text) => ttsText(text)).join("\n\n"), voice, VOICES_STYLE, options);
+}
+
+/** Rough spoken length: 13 Persian characters a second plus the two-second pauses. */
+export function voicesExpectedSeconds(characters: number, boxes: number): number {
+  return Math.round(characters / 13 + Math.max(0, boxes - 1) * 2);
+}
+
+function voicesScripts(content: DraftContent): { ids: string[]; scripts: string[]; missing: string[] } {
+  const boxes = voiceScriptBoxes(content.voices);
+  return { ids: boxes.map((box) => box.id), scripts: boxes.map((box) => box.text), missing: boxes.filter((box) => !box.text).map((box) => box.id) };
+}
+
+export function voicesPlanForProject(projectId: string, chosen?: TtsVoiceName, model: TtsModelId = ttsModel()): VoicesTtsPlan {
+  const content = readProjectContent(loadProject(projectId));
+  if (isReeTalkContent(content) || !content.voices) throw new Error("this project has no voices / این پروژه ویس ندارد");
+  const voice = voicesVoice(content, chosen ?? readVoicesStore(projectId).voice);
+  const { ids, scripts, missing } = voicesScripts(content);
+  const characters = scripts.reduce((sum, text) => sum + [...text].length + 2, 0);
+  const cached = missing.length === 0 && readCache(cacheKey(model, voicesRequest(scripts, voice))) !== null;
+  const doc = readVoicesStore(projectId);
+  return {
+    boxes: ids.length,
+    characters,
+    requests: 1,
+    cachedRequests: cached ? 1 : 0,
+    estimatedSeconds: voicesExpectedSeconds(characters, ids.length),
+    gender: voicesGender(content),
+    voice,
+    missingScripts: missing,
+    replaces: !!doc.source || Object.keys(doc.files).length > 0,
+  };
+}
+
+export interface GeneratedVoices {
+  /** The whole recording (lead-in + every box + tail), MP3. */
+  mp3: Buffer;
+  durationMs: number;
+  /** Per box: its own MP3, cut at the pauses, and where it sits in the whole recording. */
+  boxes: { boxId: string; mp3: Buffer; durationMs: number; startMs: number; endMs: number; confidence: number }[];
+  cached: boolean;
+  keySlots: number[];
+  keySwitches: number;
+  suspectShort: boolean;
+}
+
+/** One box slice → its own MP3 (mono, 64 kbps; the source sample rate). */
+export function encodeVoiceSlice(samples: Int16Array, sampleRate: number): { mp3: Buffer; durationMs: number } {
+  const mp3 = encodeMp3({ samples, sampleRate, channels: 1 }, CLASS_MP3_KBPS);
+  return { mp3, durationMs: Math.max(1, Math.round(((samples.length + MP3_ENCODER_DELAY) * 1000) / sampleRate)) };
+}
+
+/** Generate every box voice with a single request (cached), cut at the two-second pauses. */
+export async function synthesizeVoices(
+  ids: readonly string[],
+  scripts: readonly string[],
+  voice: TtsVoiceName,
+  keys: KeyRing | string,
+  model: TtsModelId,
+  transport: TtsTransport,
+  onProgress: (event: TtsProgressEvent) => void,
+  signal?: AbortSignal,
+): Promise<GeneratedVoices> {
+  if (ids.length === 0) throw new Error("the voices have no boxes / ویس‌ها باکسی ندارند");
+  const empty = ids.filter((_, index) => !scripts[index]?.trim());
+  if (empty.length) throw new Error(`write scriptFa for ${empty.join(", ")} first / اول متن معلم (scriptFa) را برای ${empty.join("، ")} بنویسید`);
+  const ring = typeof keys === "string" ? KeyRing.single(keys) : keys;
+  const state = { options: { ...DEFAULT_REQUEST_OPTIONS } };
+  const build = (options: RequestOptions): JsonObject => voicesRequest(scripts, voice, options);
+  const key0 = cacheKey(model, build(DEFAULT_REQUEST_OPTIONS));
+  onProgress({ phase: "prepare", done: 0, total: 1 });
+  let keySlot: number | undefined;
+  let audio = readCache(key0);
+  const cached = audio !== null;
+  if (!audio) {
+    onProgress({ phase: "request", done: 0, total: 1, lineId: ids[0], keySlot });
+    audio = await generateWithRetry(
+      transport,
+      ring,
+      model,
+      build,
+      state,
+      {
+        onKey: (slot) => {
+          keySlot = slot;
+        },
+        onWait: (seconds) => onProgress({ phase: "wait", done: 0, total: 1, waitSeconds: seconds, lineId: ids[0], keySlot }),
+        onSwitch: (fromSlot, toSlot, reason) => {
+          if (toSlot !== null) keySlot = toSlot;
+          onProgress({ phase: "switch", done: 0, total: 1, lineId: ids[0], fromSlot, keySlot: toSlot ?? undefined, reason });
+        },
+      },
+      signal,
+      CLASS_REQUEST_TIMEOUT_MS,
+    );
+    if (audio.samples.length === 0) throw new TtsError("Gemini returned empty audio / جمینی صدای خالی برگرداند", 502);
+    writeCache(key0, audio);
+  }
+  if (signal?.aborted) throw new Error("cancelled / لغو شد");
+  onProgress({ phase: "request", done: 1, total: 1, lineId: ids[0], keySlot });
+  onProgress({ phase: "encode", done: 1, total: 1 });
+  const sampleRate = audio.sampleRate;
+  const samples = trimSilence(audio.samples, sampleRate);
+  const lead = Math.round((sampleRate * TTS_GAPS.leadIn) / 1000);
+  const tail = Math.round((sampleRate * TTS_GAPS.tail) / 1000);
+  const pcm = joinClips([{ offset: lead, samples }], lead + samples.length + tail);
+  const mp3 = encodeMp3({ samples: pcm, sampleRate, channels: 1 }, CLASS_MP3_KBPS);
+  const durationMs = Math.round(((pcm.length + MP3_ENCODER_DELAY) * 1000) / sampleRate);
+  // Bounds on the whole recording's timeline (the MP3 shifts everything by the encoder delay).
+  const delayMs = Math.round((MP3_ENCODER_DELAY * 1000) / sampleRate);
+  const bounds = voiceBoundsFromEnvelope(
+    ids,
+    energyEnvelope(pcm, sampleRate),
+    scripts.map((text) => [...text.trim()].length),
+    durationMs,
+    undefined,
+    delayMs,
+  );
+  const boxes = bounds.map((bound) => {
+    const from = Math.max(0, Math.round(((bound.startMs - delayMs) * sampleRate) / 1000));
+    const to = Math.min(pcm.length, Math.round(((bound.endMs - delayMs) * sampleRate) / 1000));
+    const slice = encodeVoiceSlice(pcm.subarray(from, Math.max(from + 1, to)), sampleRate);
+    return {
+      boxId: bound.boxId,
+      mp3: slice.mp3,
+      durationMs: slice.durationMs,
+      startMs: bound.startMs,
+      endMs: bound.endMs,
+      confidence: bound.confidence ?? 0.4,
+    };
+  });
+  const characters = scripts.reduce((sum, text) => sum + [...text.trim()].length, 0);
+  const suspectShort = (samples.length * 1000) / sampleRate < voicesExpectedSeconds(characters, ids.length) * 1000 * CLASS_SHORT_RATIO;
+  return { mp3, durationMs, boxes, cached, keySlots: [...ring.used].sort((a, b) => a - b), keySwitches: ring.switches, suspectShort };
+}
+
+/** Full flow: generate, keep the whole recording and its bounds, store one file per box. */
+export async function generateVoicesForProject(
+  projectId: string,
+  input: VoicesTtsInput,
+  keys: KeyRing | string,
+  transport: TtsTransport,
+  onProgress: (event: TtsProgressEvent) => void,
+  signal?: AbortSignal,
+  model: TtsModelId = ttsModel(),
+): Promise<VoicesTtsResult> {
+  const content = readProjectContent(loadProject(projectId));
+  if (isReeTalkContent(content) || !content.voices) throw new Error("this project has no voices / این پروژه ویس ندارد");
+  pruneTtsCache();
+  const voice = voicesVoice(content, input.voice);
+  const { ids, scripts } = voicesScripts(content);
+  const generated = await synthesizeVoices(ids, scripts, voice, keys, model, transport, onProgress, signal);
+  if (signal?.aborted) throw new Error("cancelled / لغو شد");
+  onProgress({ phase: "save", done: 1, total: 1 });
+  const keysByBox = Object.fromEntries((content.voices.boxes ?? []).map((box) => [box.id, scriptKey(box.scriptFa)]));
+  const source = storeVoiceAsset(generated.mp3, "Gemini TTS · voices.mp3", generated.durationMs);
+  const bounds: Record<string, VoiceBound> = {};
+  for (const box of generated.boxes) bounds[box.boxId] = { startMs: box.startMs, endMs: box.endMs, source: "tts", confidence: box.confidence };
+  // A new recording replaces every old bound, also confirmed ones: they were measured on other audio.
+  setVoiceSource(
+    projectId,
+    { ...source, origin: "tts", voice, order: ids, scriptKeys: keysByBox, ...(generated.suspectShort ? { suspectShort: true } : {}) },
+    {},
+  );
+  saveVoiceBounds(
+    projectId,
+    generated.boxes.map((box) => ({ boxId: box.boxId, ...bounds[box.boxId] })),
+    true,
+  );
+  for (const box of generated.boxes) {
+    const asset = storeVoiceAsset(box.mp3, `voice-${box.boxId}.mp3`, box.durationMs);
+    setVoiceBoxFile(projectId, box.boxId, {
+      ...asset,
+      origin: "cut",
+      cutFrom: { sourceSha: source.sha256, startMs: box.startMs, endMs: box.endMs },
+      scriptKey: keysByBox[box.boxId],
+    });
+  }
+  setVoicesVoice(projectId, input.voice ?? readVoicesStore(projectId).voice ?? null);
+  const low = generated.boxes.filter((box) => box.confidence < VOICE_LOW_CONFIDENCE).length;
+  audit(projectId, "tts-voices", "operator", {
+    model,
+    voice,
+    requests: generated.cached ? 0 : 1,
+    cached: generated.cached,
+    durationMs: generated.durationMs,
+    bytes: generated.mp3.length,
+    boxes: generated.boxes.length,
+    lowConfidence: low,
+    keySlots: generated.keySlots.map((slot) => slot + 1),
+    keySwitches: generated.keySwitches,
+    suspectShort: generated.suspectShort,
+  });
+  flushNow();
+  return {
+    model,
+    requests: generated.cached ? 0 : 1,
+    cached: generated.cached ? 1 : 0,
+    durationMs: generated.durationMs,
+    bytes: generated.mp3.length,
+    voice,
+    boxes: generated.boxes.length,
+    lowConfidence: low,
     keySlots: generated.keySlots,
     keySwitches: generated.keySwitches,
     suspectShort: generated.suspectShort,

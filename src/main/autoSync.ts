@@ -26,6 +26,7 @@ import {
 } from "./separator";
 import { audit } from "./db";
 import { readClassStore } from "./classStore";
+import { readVoicesStore } from "./voicesStore";
 import { classTrackOrder } from "../shared/classStore";
 import { loadProject, readMedia, readProjectContent } from "./projects";
 import {
@@ -239,7 +240,7 @@ export async function autoSyncRun(
     sampleRate: number;
     modelId: AutoSyncModelId;
     fresh: boolean;
-    target?: "story" | "lyrics" | "class-teacher" | "class-model";
+    target?: "story" | "lyrics" | "class-teacher" | "class-model" | "voices";
     vocals?: boolean;
     vocalSource?: string;
   },
@@ -276,6 +277,19 @@ export async function autoSyncRun(
     lines = classTrackOrder(content.class, track).map((segment) => ({ id: segment.id, text: segment.text }));
     if (lines.length === 0) throw new Error("the class has no segments for this track / کلاس برای این صدا تکه‌ای ندارد");
     classLanguage = track === "teacher" ? "fa" : content.targetLanguage;
+  } else if (input.target === "voices") {
+    // Teacher voices (1.0.48): the single recording; every box script is one "line" (only box start/end are used).
+    mode = "story";
+    if (!content.voices) throw new Error("this project has no voices / این پروژه ویس ندارد");
+    const source = readVoicesStore(projectId).source;
+    if (!source) throw new Error("add the single recording first / اول فایل یکجای صدا را اضافه کنید");
+    audioSha = source.sha256;
+    declaredMs = source.durationMs;
+    const missing = content.voices.boxes.filter((box) => !box.scriptFa?.trim()).map((box) => box.id);
+    if (missing.length)
+      throw new Error(`Whisper needs the teacher text of every box; missing: ${missing.join(", ")} / Whisper متن معلم همهٔ باکس‌ها را لازم دارد`);
+    lines = content.voices.boxes.map((box) => ({ id: box.id, text: box.scriptFa!.trim() }));
+    classLanguage = "fa";
   } else if (input.target === "lyrics") {
     mode = "lyrics";
     if (!media?.audioSha256) throw new Error("add the song audio first / اول صوت آهنگ را اضافه کنید");
@@ -325,10 +339,18 @@ export async function autoSyncRun(
     const elapsedMs = Date.now() - started;
     audit(
       projectId,
-      classLanguage ? "class-auto-sync" : mode === "dialogue" ? "reetalk-auto-sync" : mode === "lyrics" ? "lyrics-auto-sync" : "story-auto-sync",
+      input.target === "voices"
+        ? "voices-auto-sync"
+        : classLanguage
+          ? "class-auto-sync"
+          : mode === "dialogue"
+            ? "reetalk-auto-sync"
+            : mode === "lyrics"
+              ? "lyrics-auto-sync"
+              : "story-auto-sync",
       "operator",
       {
-        ...(input.target?.startsWith("class-") ? { target: input.target } : {}),
+        ...(input.target?.startsWith("class-") || input.target === "voices" ? { target: input.target } : {}),
         mode,
         vocals,
         vocalSource: vocalSource ?? (vocals ? "dsp" : null),

@@ -164,6 +164,21 @@ checks. Contract: `docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
 its own selection-principles doc) and
 `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
 
+**Teacher voices (1.0.48)** — an optional `voices` key in the same
+`*.rddraft.json` / `lesson.json` (one JSON per song): a separate **Voices** tab
+with 1–6 boxes (usually 3–5), each a teaching point the other tabs do not give
+(colloquial forms, pronunciation/listening, meaning behind a line, real use, a
+common mistake of Persian speakers) with lines, a key point, examples, a 1.5–3 min
+teacher voice and 1–3 in-box checks (choice, true/false, blank, order, match,
+listen; wrong → answer + "listen again", never asked twice). The first box is free.
+Audio is **one file per box** (`voice-v-N.mp3`); the studio can cut them from one
+recording (one Gemini request or a teacher recording, pause/Whisper boundaries).
+Contract and full guide: `docs/interop/SONG_VOICES_FA.md`, schema
+`contracts/lesson-voices.fragment.json`, fixtures
+`contracts/fixtures/voices-quiet-step.rddraft.json` / `voices.lesson.json`, tests
+`tests/voices-contract.test.ts` and `tests/song-voices.test.ts`. The song class
+below is shelved (code kept, `publishClass` off).
+
 **Song class (contract; Studio support in 1.0.46)** — an optional `class` key in
 the same `*.rddraft.json` / `lesson.json` (one JSON per song, no separate pack): a
 15–20 min lesson where a Persian teacher works through the song on an animated
@@ -235,6 +250,16 @@ validator check the links. Contract fragment:
     previous · this · next rows carry the two boundary nudges.
 - **Styles:** in `styles/simsync.css`; the phone's Android look
   (`preview.css`) is untouched.
+
+### Teacher voices (1.0.48)
+
+- **Model (`src/shared/songVoices.ts`):** types, focus labels, ids, the V1–V12 errors and W1–W8 quality warnings of guide §7, length estimates (13 chars/s), `publishedVoices` and the single-request TTS plan. Check answers reuse `classAnswer.ts`; the check card is shared with the class (`ClassCheckCard`).
+- **Store (`src/shared/voicesStore.ts`, `src/main/voicesStore.ts`):** per-box files, the optional single recording and its per-box boundaries live in `<studio>/voices/projects/<projectId>.json` (audio content-addressed in `<studio>/voices/audio/`), never in the draft. Boundaries are confirmed/manual-safe: pause split and Whisper never replace them without `overwrite`.
+- **Audio (`src/main/voices.ts`, `src/main/tts.ts`):** upload per box, or one recording from **one Gemini request** (gender + voice picked first; `suspectShort` when the reply is far too short) or an imported teacher take; boundaries from pauses or Whisper (`autoSync` target `voices`); the renderer decodes and cuts mono 24 kHz slices and the main process encodes MP3 64 kbps per box.
+- **Export:** gated by `Settings.publishVoices` (default off) and `voicesReadiness().complete`; each box file's SHA-256 is re-checked before writing; incomplete voices are dropped with `voicesSkippedReason`, never blocking the song. The pack ZIP may hold up to 12 entries.
+- **UI:** `components/voices/*` (editor, audio, simulator, tab), styles in `styles/voices.css`; the export tab and Settings carry the publish switch.
+- **`validate:draft`:** a draft with `voices` gets the voices schema and V rules as errors and W rules as quality issues (blocking with `--strict`), plus `voices= voiceChecks=` in the stats; `--require-voices` makes a missing `voices` a quality issue.
+- **Tests:** `tests/song-voices.test.ts`, `tests/voices-contract.test.ts` and the voices smoke test in `tests/renderer-smoke.test.ts`.
 
 ### Song class (1.0.46)
 
@@ -630,6 +655,7 @@ filesystem, SQLite database and crypto only exist in Electron.
 npm run validate:draft -- path/to/drafts --strict   # file or directory, add --json for machine output
 npm run validate:draft -- path/to/new --strict --baseline path/to/old   # migration: songId, line ids and lexemeIds must survive
 npm run validate:draft -- path/to/drafts --strict --require-class   # song class (1.0.46): every draft must carry a valid class
+npm run validate:draft -- path/to/drafts --strict --require-voices  # teacher voices (1.0.48): every draft must carry valid voices
 ```
 
 Runs the exact checks the studio applies when it imports a draft: schema,

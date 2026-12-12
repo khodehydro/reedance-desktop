@@ -168,6 +168,19 @@ const api: StudioApi = {
     ttsPlan: (projectId, track) => ipcRenderer.invoke(CH.classTtsPlan, projectId, track),
     ttsGenerate: (projectId, input) => ipcRenderer.invoke(CH.classTtsGenerate, projectId, input),
   },
+  voices: {
+    state: (projectId) => ipcRenderer.invoke(CH.voicesState, projectId),
+    importBox: (projectId, boxId, file) => ipcRenderer.invoke(CH.voicesImportBox, projectId, boxId, file ? droppedPath(file) : undefined),
+    removeBox: (projectId, boxId) => ipcRenderer.invoke(CH.voicesRemoveBox, projectId, boxId),
+    importSource: (projectId, file) => ipcRenderer.invoke(CH.voicesImportSource, projectId, file ? droppedPath(file) : undefined),
+    removeSource: (projectId) => ipcRenderer.invoke(CH.voicesRemoveSource, projectId),
+    saveBounds: (projectId, entries, overwrite) => ipcRenderer.invoke(CH.voicesSaveBounds, projectId, entries, overwrite === true),
+    cut: (projectId, input) => ipcRenderer.invoke(CH.voicesCut, projectId, input),
+    setVoice: (projectId, voice) => ipcRenderer.invoke(CH.voicesSetVoice, projectId, voice),
+    ttsPlan: (projectId, voice) => ipcRenderer.invoke(CH.voicesTtsPlan, projectId, voice ?? null),
+    ttsGenerate: (projectId, input) => ipcRenderer.invoke(CH.voicesTtsGenerate, projectId, input),
+    saveSheet: (projectId) => ipcRenderer.invoke(CH.voicesSaveSheet, projectId),
+  },
 };
 
 contextBridge.exposeInMainWorld("reedance", api);

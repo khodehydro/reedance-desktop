@@ -33,6 +33,10 @@ import {
 } from "@shared/classStore";
 import { classChunks, classSegmentKeys, estimateSegmentMs } from "@shared/songClass";
 import { makeDemoClass } from "./demoClass";
+import { makeDemoVoices } from "./demoVoices";
+import { emptyVoicesStore, voicesReadiness, type VoicesState, type VoicesStoreDoc } from "@shared/voicesStore";
+import { estimateBoxMs, validateVoicesSemantics, voiceScriptBoxes } from "@shared/songVoices";
+import { ruleContext } from "@shared/songClass";
 import { normalizeHostFileName } from "@shared/packNames";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved } from "@shared/vocalSeparator";
@@ -90,6 +94,7 @@ const SETTINGS: Settings = {
   reducedMotion: false,
   allowTestKeys: true,
   publishClass: false,
+  publishVoices: false,
   defaultManifestBaseUrl: "https://content.example.com/reedance",
 };
 
@@ -631,6 +636,23 @@ export function createMockBridge(): StudioApi {
   const dialogue = reetalkDemo as unknown as ReetalkDraft;
   const content = makeDemoContent();
   if (!demoReetalk) content.class = makeDemoClass(content);
+  if (!demoReetalk) content.voices = makeDemoVoices(content);
+  let voicesDoc: VoicesStoreDoc = emptyVoicesStore();
+  const mockVoicesState = (): VoicesState => ({
+    doc: voicesDoc,
+    readiness: voicesReadiness(content, voicesDoc, content.voices ? validateVoicesSemantics(content.voices, ruleContext(content)) : [], SETTINGS.publishVoices),
+    urls: { files: {} },
+  });
+  const mockAsset = (seed: string, durationMs: number) => ({
+    assetId: `${mockHex(seed)}.mp3`,
+    sha256: fakeSha(seed),
+    extension: "mp3" as const,
+    mimeType: "audio/mpeg" as const,
+    durationMs,
+    bytes: Math.round(durationMs * 8),
+    label: seed,
+    createdAt: new Date().toISOString(),
+  });
   let classDoc: ClassStoreDoc = emptyClassStore();
   const mockClassState = (): ClassState => ({
     doc: classDoc,
@@ -1730,6 +1752,104 @@ export function createMockBridge(): StudioApi {
           suspectShort: false,
         };
       },
+    },
+    voices: {
+      state: async () => mockVoicesState(),
+      importBox: async (_projectId, boxId) => {
+        voicesDoc.files[boxId] = { ...mockAsset(`voice-${boxId}`, 120_000), origin: "upload" };
+        return mockVoicesState();
+      },
+      removeBox: async (_projectId, boxId) => {
+        delete voicesDoc.files[boxId];
+        return mockVoicesState();
+      },
+      importSource: async () => {
+        const total = (content.voices?.boxes ?? []).reduce((sum, box) => sum + estimateBoxMs(box) + 2000, 500);
+        voicesDoc = { ...voicesDoc, source: { ...mockAsset("voices-source", total), origin: "import" }, bounds: {} };
+        return mockVoicesState();
+      },
+      removeSource: async () => {
+        delete voicesDoc.source;
+        voicesDoc.bounds = {};
+        return mockVoicesState();
+      },
+      saveBounds: async (_projectId, entries, overwrite) => {
+        let applied = 0;
+        let kept = 0;
+        for (const entry of entries) {
+          const existing = voicesDoc.bounds[entry.boxId];
+          if (existing && (existing.confirmed || existing.source === "manual") && !overwrite && entry.source !== "manual") {
+            kept += 1;
+            continue;
+          }
+          voicesDoc.bounds[entry.boxId] = { ...entry };
+          applied += 1;
+        }
+        return { applied, kept, state: mockVoicesState() };
+      },
+      cut: async (_projectId, input) => {
+        for (const slice of input.slices) {
+          const bound = voicesDoc.bounds[slice.boxId];
+          voicesDoc.files[slice.boxId] = {
+            ...mockAsset(`cut-${slice.boxId}`, Math.round((slice.pcm.byteLength / 2 / input.sampleRate) * 1000)),
+            origin: "cut",
+            ...(bound && voicesDoc.source ? { cutFrom: { sourceSha: voicesDoc.source.sha256, startMs: bound.startMs, endMs: bound.endMs } } : {}),
+          };
+        }
+        return mockVoicesState();
+      },
+      setVoice: async (_projectId, voice) => {
+        if (voice) voicesDoc.voice = voice;
+        else delete voicesDoc.voice;
+        return mockVoicesState();
+      },
+      ttsPlan: async () => {
+        const boxes = voiceScriptBoxes(content.voices);
+        const characters = boxes.reduce((sum, box) => sum + box.text.length + 2, 0);
+        return {
+          boxes: boxes.length,
+          characters,
+          requests: 1,
+          cachedRequests: 0,
+          estimatedSeconds: Math.round(characters / 13 + Math.max(0, boxes.length - 1) * 2),
+          gender: content.voices?.teacher?.gender === "man" ? "man" : "woman",
+          voice: voicesDoc.voice ?? (content.voices?.teacher?.gender === "man" ? "Puck" : "Kore"),
+          missingScripts: boxes.filter((box) => !box.text).map((box) => box.id),
+          replaces: !!voicesDoc.source,
+        };
+      },
+      ttsGenerate: async (_projectId, input) => {
+        // Browser preview: no speech; the "recording" and its box files are laid out from the script estimates.
+        const boxes = content.voices?.boxes ?? [];
+        let cursor = 300;
+        const bounds: VoicesStoreDoc["bounds"] = {};
+        const files: VoicesStoreDoc["files"] = {};
+        for (const box of boxes) {
+          const length = Math.max(4000, estimateBoxMs(box));
+          bounds[box.id] = { startMs: cursor, endMs: cursor + length, source: "tts", confidence: 0.8 };
+          files[box.id] = {
+            ...mockAsset(`tts-${box.id}`, length),
+            origin: "cut",
+            cutFrom: { sourceSha: fakeSha("voices-tts"), startMs: cursor, endMs: cursor + length },
+          };
+          cursor += length + 2000;
+        }
+        voicesDoc = { ...voicesDoc, source: { ...mockAsset("voices-tts", cursor), sha256: fakeSha("voices-tts"), origin: "tts" }, bounds, files };
+        return {
+          model: "gemini-3.8-flash-tts",
+          requests: 0,
+          cached: 0,
+          durationMs: cursor,
+          bytes: Math.round(cursor * 8),
+          voice: input.voice ?? "Kore",
+          boxes: boxes.length,
+          lowConfidence: 0,
+          keySlots: [],
+          keySwitches: 0,
+          suspectShort: false,
+        };
+      },
+      saveSheet: async () => null,
     },
   };
 }

@@ -33,7 +33,8 @@ import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
 import { decryptPack, encryptPack, packFileName, parsePackHeader } from "./crypto/pack";
 import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ZipEntryInput, type ZipProfile } from "./crypto/zip";
-import { normalizeKey, validatePublishedClass, validateLessonSemantics, validateLessonStructure } from "./validation";
+import { normalizeKey, validatePublishedClass, validatePublishedVoices, validateLessonSemantics, validateLessonStructure } from "./validation";
+import { voicesForExport } from "./voices";
 import { refreshHostCopy } from "./hostCopy";
 
 const LESSON_MAX_BYTES = 4 * 1024 * 1024;
@@ -241,6 +242,19 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     } else lesson = candidate;
   }
   if (classSkipped) audit(projectId, "class-not-published", "system", { reason: classSkipped });
+  // Teacher voices (1.0.48): the same rule — only with the switch on and complete voices; never blocks the song.
+  const voicesPart = voicesForExport(projectId, stored);
+  let voicesSkipped = voicesPart.skippedReason;
+  let voicesSkippedFa = voicesPart.skippedReasonFa;
+  if (voicesPart.published) {
+    const candidate: Lesson = { ...lesson, voices: voicesPart.published.voices };
+    const problems = [...validateLessonStructure(candidate), ...validatePublishedVoices(candidate).filter((issue) => issue.severity === "error")];
+    if (problems.length) {
+      voicesSkipped = `voices: ${problems[0].path} ${problems[0].message}`;
+      voicesSkippedFa = `ویس‌ها با قرارداد lesson.json نمی‌خوانند: ${problems[0].path} ${problems[0].message}`;
+    } else lesson = candidate;
+  }
+  if (voicesSkipped) audit(projectId, "voices-not-published", "system", { reason: voicesSkipped });
   const semantic = validateLessonSemantics(lesson, media.durationMs, media.audioSha256);
   const blocking = semantic.filter((issue) => issue.severity === "error");
   if (blocking.length) {
@@ -292,6 +306,9 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       { name: lesson.media.classTeacher!.path, data: classPart.published.teacher.bytes, compress: true },
       { name: lesson.media.classModel!.path, data: classPart.published.model.bytes, compress: true },
     );
+  }
+  if (lesson.voices && voicesPart.published) {
+    for (const file of voicesPart.published.files) entries.push({ name: file.name as ZipEntryInput["name"], data: file.bytes, compress: true });
   }
   const zip = buildZip(entries);
   const aesKey = getAesKey(options.encryptionKeyId);
@@ -424,6 +441,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       releaseEmbedded: embedRelease,
       usedTestKeys: false,
       classPublished: !!lesson.class,
+      voicesPublished: !!lesson.voices,
     });
   });
   flushNow();
@@ -446,6 +464,12 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       ? {
           classPublished: !!lesson.class,
           ...(classSkipped ? { classSkippedReason: classSkipped, classSkippedReasonFa: classSkippedFa ?? classSkipped } : {}),
+        }
+      : {}),
+    ...(stored.voices
+      ? {
+          voicesPublished: !!lesson.voices,
+          ...(voicesSkipped ? { voicesSkippedReason: voicesSkipped, voicesSkippedReasonFa: voicesSkippedFa ?? voicesSkipped } : {}),
         }
       : {}),
     usedTestKeys: false,
@@ -748,6 +772,17 @@ export function verifyArtifacts(input: VerifyInput) {
       detail.push(`${classAudio.path} sha256 ok`);
     }
     if (!!lesson.class !== !!(lesson.media.classTeacher && lesson.media.classModel)) throw new Error("class and its two recordings must ship together");
+    const declaredVoices = new Set<string>();
+    for (const box of lesson.voices?.boxes ?? []) {
+      if (!box.audio) throw new Error(`voice box ${box.id} has no audio in lesson.json`);
+      const bytes = zip.files[box.audio.path];
+      if (!bytes) throw new Error(`pack is missing ${box.audio.path} referenced by lesson.json`);
+      if (sha256Hex(bytes) !== box.audio.sha256) throw new Error(`${box.audio.path} hash mismatch inside the pack`);
+      declaredVoices.add(box.audio.path);
+      detail.push(`${box.audio.path} sha256 ok`);
+    }
+    const strayVoice = zip.entries.find((entry) => entry.name.startsWith("voice-") && !declaredVoices.has(entry.name));
+    if (strayVoice) throw new Error(`pack holds ${strayVoice.name} that lesson.json does not declare`);
     // Handoff: a new song pack without its version inside is an error.
     if (!lesson.release) throw new Error("lesson.json has no release block; every new song pack carries its version inside");
     if (input.versionCode !== undefined && lesson.release.contentVersionCode !== input.versionCode) {

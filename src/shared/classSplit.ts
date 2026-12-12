@@ -39,7 +39,24 @@ function runsOf(envelope: Float32Array, threshold: number, hopMs: number): Run[]
   return runs;
 }
 
-export function splitBySilence(envelope: Float32Array, weights: readonly number[], hopMs = ENVELOPE_HOP_MS): SplitPiece[] {
+export interface SplitOptions {
+  /**
+   * What counts as a sure boundary: 450 ms between class segments, about
+   * 1.2 s between the boxes of a voices recording (read with a two-second
+   * pause; sentence pauses inside a box are shorter).
+   */
+  clearPauseMs?: number;
+  /**
+   * Fallback pick: score = pause length − distance from the expected place ×
+   * this. 0.35 for short class segments; far lower for minutes-long voice
+   * boxes, whose expected places are only rough.
+   */
+  distanceWeight?: number;
+}
+
+export function splitBySilence(envelope: Float32Array, weights: readonly number[], hopMs = ENVELOPE_HOP_MS, options: SplitOptions = {}): SplitPiece[] {
+  const clearPauseMs = options.clearPauseMs ?? CLEAR_PAUSE_MS;
+  const distanceWeight = options.distanceWeight ?? 0.35;
   const count = weights.length;
   const totalMs = envelope.length * hopMs;
   if (count === 0) return [];
@@ -64,7 +81,7 @@ export function splitBySilence(envelope: Float32Array, weights: readonly number[
     acc += Math.max(1, weights[index]);
     expected.push(lead + (span * acc) / sum);
   }
-  const clear = inner.filter((run) => run.to - run.from >= CLEAR_PAUSE_MS);
+  const clear = inner.filter((run) => run.to - run.from >= clearPauseMs);
   let chosen: Run[];
   if (clear.length === count - 1) {
     chosen = clear;
@@ -81,7 +98,7 @@ export function splitBySilence(envelope: Float32Array, weights: readonly number[
       let bestScore = -Infinity;
       for (const run of usable) {
         const center = (run.from + run.to) / 2;
-        const score = run.to - run.from - Math.abs(center - expected[k]) * 0.35;
+        const score = run.to - run.from - Math.abs(center - expected[k]) * distanceWeight;
         if (score > bestScore) {
           bestScore = score;
           best = run;

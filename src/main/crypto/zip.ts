@@ -5,8 +5,9 @@ import { unzipSync, zipSync, type Zippable } from "fflate";
  *
  * Contract v1 restricts the archive to flat ASCII entry names at the root,
  * STORE or DEFLATE only, no extra fields, no data descriptors, no encryption,
- * no ZIP64 and no duplicate entries. A song pack has at most four entries
- * (lesson.json + one audio + optional cover + optional story audio); a ReeTalk
+ * no ZIP64 and no duplicate entries. A song pack has lesson.json + one audio
+ * + optional cover + optional story audio + optional class recordings (two)
+ * + optional box voices (one per box, at most six); a ReeTalk
  * pack has dialogue.json + one audio + an optional cover (1.0.24: the cover is no longer mandatory).
  *
  * Every entry is packed at the maximum DEFLATE level so the pack is tighter
@@ -14,8 +15,8 @@ import { unzipSync, zipSync, type Zippable } from "fflate";
  * dramatically, and already-compressed containers (MP3/M4A/JPEG) still go
  * through the strongest deflate available.
  */
-/** lesson + audio + cover + story audio + the two class recordings (1.0.46). */
-export const ZIP_MAX_ENTRIES = 6;
+/** lesson + audio + cover + story audio + the two class recordings (1.0.46) + up to six box voices (1.0.48). */
+export const ZIP_MAX_ENTRIES = 12;
 export const ZIP_MAX_TOTAL = 252 * 1024 * 1024;
 export const ZIP_MAX_PLAINTEXT = 256 * 1024 * 1024;
 
@@ -29,6 +30,10 @@ export type ZipProfile = "lesson" | "reetalk";
 
 /** Maximum DEFLATE level — the pack must beat a standard ZIP, not match it. */
 export const MAX_DEFLATE_LEVEL = 9;
+
+/** Teacher voices (1.0.48): one file per box, `voice-v-1.mp3` … `voice-v-6.wav`. */
+export type VoiceEntryName = `voice-v-${1 | 2 | 3 | 4 | 5 | 6}.${"mp3" | "m4a" | "wav"}`;
+export const VOICE_ENTRY = /^voice-v-[1-6]\.(mp3|m4a|wav)$/;
 
 export interface ZipEntryInput {
   name:
@@ -48,7 +53,8 @@ export interface ZipEntryInput {
     | "class-teacher.wav"
     | "class-model.mp3"
     | "class-model.m4a"
-    | "class-model.wav";
+    | "class-model.wav"
+    | VoiceEntryName;
   data: Buffer;
   /** Pack the entry with maximum DEFLATE; STORE (false) is only used by tests. */
   compress: boolean;
@@ -72,11 +78,28 @@ function validateProfile(entries: ZipEntryInput[], profile: ZipProfile): void {
     return;
   }
   if (entries.length < 2 || entries.length > ZIP_MAX_ENTRIES) {
-    throw new Error(`ZIP must contain 2..${ZIP_MAX_ENTRIES} entries (lesson + audio + optional cover + optional story audio + optional class recordings)`);
+    throw new Error(
+      `ZIP must contain 2..${ZIP_MAX_ENTRIES} entries (lesson + audio + optional cover + optional story audio + optional class recordings + optional box voices)`,
+    );
+  }
+  for (const name of names) {
+    if (name.startsWith("voice-") && !VOICE_ENTRY.test(name)) throw new Error(`unknown voice entry ${name}`);
   }
   if (!names.includes("lesson.json")) throw new Error("ZIP has no lesson.json");
   // One file per kind: the song audio (required), cover, story audio and each class recording.
-  for (const kind of ["audio.", "cover.", "story.", "class-teacher.", "class-model."]) {
+  for (const kind of [
+    "audio.",
+    "cover.",
+    "story.",
+    "class-teacher.",
+    "class-model.",
+    "voice-v-1.",
+    "voice-v-2.",
+    "voice-v-3.",
+    "voice-v-4.",
+    "voice-v-5.",
+    "voice-v-6.",
+  ]) {
     const count = names.filter((name) => name.startsWith(kind)).length;
     if (count > 1) throw new Error(`ZIP has ${count} ${kind}* entries; at most one is allowed`);
     if (kind === "audio." && count === 0) throw new Error("ZIP has no song audio");

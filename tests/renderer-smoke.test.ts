@@ -1146,3 +1146,47 @@ test("1.0.46: the class tab edits, reviews and plays the song class", async () =
   await wait(100);
   assert.deepEqual(errors, [], errors.join("; "));
 });
+
+test("1.0.48: the voices tab edits, cuts, reviews and plays the teacher boxes", async () => {
+  const { window, errors } = await boot("http://localhost/");
+  const doc = window.document;
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  const card = doc.querySelector(".project-card");
+  assert.ok(card, "a demo song is listed");
+  const openButton = Array.from(card!.querySelectorAll("button")).find((button) => /بازکردن|باز کردن|Open/i.test(button.textContent ?? ""));
+  (openButton as unknown as HTMLElement).click();
+  await wait(200);
+  const tab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("ویس‌ها"));
+  assert.ok(tab, "song projects get the voices tab");
+  (tab as unknown as HTMLElement).click();
+  await wait(250);
+
+  // Edit view: the outline lists the teacher and every box; selecting a box opens its editor.
+  assert.ok(doc.querySelector(".voices-tab .ve-outline"), "the voices outline renders");
+  const items = doc.querySelectorAll(".ve-outline .ve-item");
+  assert.ok(items.length >= 4, "the teacher and at least three demo boxes are listed");
+  (items[1] as unknown as HTMLElement).click();
+  await wait(120);
+  assert.ok(doc.querySelector(".voices-tab .ce-editor"), "a box editor opens");
+
+  const view = (label: string): HTMLElement => {
+    const button = Array.from(doc.querySelectorAll(".voices-tab .ct-view")).find((element) => (element.textContent ?? "").includes(label));
+    assert.ok(button, `voices view ${label}`);
+    return button as unknown as HTMLElement;
+  };
+  for (const label of ["صدا", "بررسی"]) {
+    view(label).click();
+    await wait(150);
+  }
+  view("شبیه‌ساز").click();
+  await wait(200);
+  assert.ok(doc.querySelector(".vs-head"), "the simulator shows the teacher header");
+  assert.ok(doc.querySelectorAll(".vs-box-head").length >= 3, "every box is drawn");
+  const got = doc.querySelector(".vs-got") as unknown as HTMLElement;
+  assert.ok(got, "the open box offers «متوجه شدم» from the start");
+  got.click();
+  await wait(150);
+  assert.ok(doc.querySelector(".vs-checks"), "the box's checks open after «متوجه شدم»");
+  assert.ok((doc.querySelector(".vs-check-count")?.textContent ?? "").includes("سؤال 1"), "the first check is shown");
+  assert.deepEqual(errors, [], errors.join("; "));
+});

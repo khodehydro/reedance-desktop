@@ -63,6 +63,8 @@ import {
   classPlanForProject,
   convertProjectWavToMp3,
   generateClassForProject,
+  generateVoicesForProject,
+  voicesPlanForProject,
   dbKeyStateStore,
   dbKeyStateStoreFor,
   generateForProject,
@@ -103,6 +105,18 @@ import {
   saveClassTimings,
   setClassVoices,
 } from "./classStore";
+import {
+  importVoiceBoxFile,
+  importVoiceSource,
+  removeVoiceBoxFile,
+  removeVoiceSource,
+  removeVoicesStore,
+  saveVoiceBounds,
+  setVoicesVoice,
+  voicesState,
+} from "./voicesStore";
+import { storeVoiceCuts } from "./voices";
+import { recordingSheet } from "../shared/songVoices";
 import { describeReelAsset, importReelAsset, readReelsDoc, REEL_OUTPUT_MAX_BYTES, removeReelsDoc, writeReelsDoc } from "./reels";
 import { REEL_IMAGE_EXTENSIONS, REEL_VIDEO_EXTENSIONS } from "../shared/reels";
 
@@ -381,6 +395,11 @@ export function registerIpc(): void {
     } catch {
       /* class timings are rebuilt from the audio; a leftover file is harmless */
     }
+    try {
+      removeVoicesStore(project);
+    } catch {
+      /* the voices store only holds recordings; a leftover file is harmless */
+    }
     notifyChanged();
   });
 
@@ -630,10 +649,10 @@ export function registerIpc(): void {
     if (raw.byteLength > sampleRate * 2 * 60 * 30) throw new Error("the recording is longer than 30 minutes");
     const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
     const fresh = value.fresh === undefined ? false : bool(value.fresh, "fresh");
-    if (value.target !== undefined && !["story", "lyrics", "class-teacher", "class-model"].includes(value.target as string)) {
-      throw new Error("target must be story, lyrics, class-teacher or class-model");
+    if (value.target !== undefined && !["story", "lyrics", "class-teacher", "class-model", "voices"].includes(value.target as string)) {
+      throw new Error("target must be story, lyrics, class-teacher, class-model or voices");
     }
-    const target = value.target as "story" | "lyrics" | "class-teacher" | "class-model" | undefined;
+    const target = value.target as "story" | "lyrics" | "class-teacher" | "class-model" | "voices" | undefined;
     const vocals = value.vocals === undefined ? false : bool(value.vocals, "vocals");
     let vocalSource: string | undefined;
     if (value.vocalSource !== undefined) {
@@ -1116,6 +1135,154 @@ export function registerIpc(): void {
     } finally {
       ttsAbort = null;
     }
+  });
+
+  /* Teacher voices (1.0.48): box recordings, the single recording and its bounds live in the voices store. */
+  const boxIdOf = (value: unknown): string => {
+    const box = str(value, "boxId", 8);
+    if (!/^v-[1-6]$/.test(box)) throw new Error("boxId must be v-1 … v-6");
+    return box;
+  };
+  const publishVoices = (): boolean => getSettings().publishVoices;
+  const voicesContent = (project: string): DraftContent => {
+    const content = songContent(project);
+    if (!content.voices) throw new Error("this project has no voices / این پروژه ویس ندارد");
+    return content;
+  };
+  ipcMain.handle(CH.voicesState, (_event, projectId: unknown) => {
+    const project = id(projectId, "projectId");
+    return voicesState(project, songContent(project), publishVoices());
+  });
+  ipcMain.handle(CH.voicesImportBox, async (_event, projectId: unknown, box: unknown, dropped: unknown) => {
+    const project = id(projectId, "projectId");
+    const which = boxIdOf(box);
+    const content = voicesContent(project);
+    const file = await fileFromDropOrDialog(
+      dropped,
+      AUDIO_EXTENSIONS,
+      "media",
+      [{ name: "Voice", extensions: [...AUDIO_EXTENSIONS] }],
+      `Select the voice of ${which}`,
+    );
+    if (!file) return null;
+    importVoiceBoxFile(project, which, file);
+    audit(project, "voices-import-box", "operator", { box: which, file: path.basename(file) });
+    flushNow();
+    notifyChanged();
+    return voicesState(project, content, publishVoices());
+  });
+  ipcMain.handle(CH.voicesRemoveBox, (_event, projectId: unknown, box: unknown) => {
+    const project = id(projectId, "projectId");
+    const which = boxIdOf(box);
+    removeVoiceBoxFile(project, which);
+    audit(project, "voices-remove-box", "operator", { box: which });
+    return voicesState(project, songContent(project), publishVoices());
+  });
+  ipcMain.handle(CH.voicesImportSource, async (_event, projectId: unknown, dropped: unknown) => {
+    const project = id(projectId, "projectId");
+    const content = voicesContent(project);
+    const file = await fileFromDropOrDialog(
+      dropped,
+      AUDIO_EXTENSIONS,
+      "media",
+      [{ name: "Recording", extensions: [...AUDIO_EXTENSIONS] }],
+      "Select the single recording of all boxes",
+    );
+    if (!file) return null;
+    importVoiceSource(project, file);
+    audit(project, "voices-import-source", "operator", { file: path.basename(file) });
+    flushNow();
+    notifyChanged();
+    return voicesState(project, content, publishVoices());
+  });
+  ipcMain.handle(CH.voicesRemoveSource, (_event, projectId: unknown) => {
+    const project = id(projectId, "projectId");
+    removeVoiceSource(project);
+    audit(project, "voices-remove-source", "operator", {});
+    return voicesState(project, songContent(project), publishVoices());
+  });
+  ipcMain.handle(CH.voicesSaveBounds, (_event, projectId: unknown, entries: unknown, overwrite: unknown) => {
+    const project = id(projectId, "projectId");
+    const content = voicesContent(project);
+    if (!Array.isArray(entries) || entries.length > 6) throw new Error("entries must be a list of at most 6 bounds");
+    const sources = ["tts", "silence", "whisper", "manual"] as const;
+    const parsed = entries.map((entry) => {
+      const value = obj(entry, "bound");
+      const source = value.source;
+      if (!sources.includes(source as (typeof sources)[number])) throw new Error("source must be tts, silence, whisper or manual");
+      return {
+        boxId: boxIdOf(value.boxId),
+        startMs: num(value.startMs, "startMs", 0, 86_400_000),
+        endMs: num(value.endMs, "endMs", 1, 86_400_000),
+        source: source as (typeof sources)[number],
+        ...(value.confidence !== undefined ? { confidence: num(value.confidence, "confidence", 0, 1) } : {}),
+        ...(value.confirmed === true ? { confirmed: true } : {}),
+      };
+    });
+    const result = saveVoiceBounds(project, parsed, overwrite === true);
+    return { applied: result.applied, kept: result.kept, state: voicesState(project, content, publishVoices()) };
+  });
+  ipcMain.handle(CH.voicesCut, (_event, projectId: unknown, input: unknown) => {
+    const project = id(projectId, "projectId");
+    const content = voicesContent(project);
+    const value = obj(input, "input");
+    const sampleRate = num(value.sampleRate, "sampleRate", 8000, 48000);
+    if (!Number.isInteger(sampleRate)) throw new Error("sampleRate must be an integer");
+    if (!Array.isArray(value.slices) || value.slices.length === 0 || value.slices.length > 6) throw new Error("slices must be a list of 1-6 boxes");
+    const slices = value.slices.map((entry) => {
+      const slice = obj(entry, "slice");
+      const raw = slice.pcm;
+      if (!(raw instanceof Uint8Array) || raw.byteLength % 2 !== 0 || raw.byteLength === 0) throw new Error("pcm must be 16-bit bytes");
+      return { boxId: boxIdOf(slice.boxId), pcm: new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)) };
+    });
+    storeVoiceCuts(project, sampleRate, slices);
+    flushNow();
+    notifyChanged();
+    return voicesState(project, content, publishVoices());
+  });
+  ipcMain.handle(CH.voicesSetVoice, (_event, projectId: unknown, voice: unknown) => {
+    const project = id(projectId, "projectId");
+    if (voice !== null && voice !== undefined && !isTtsVoice(voice)) throw new Error(`unknown voice ${String(voice)}`);
+    setVoicesVoice(project, (voice as TtsVoiceName | null | undefined) ?? null);
+    return voicesState(project, songContent(project), publishVoices());
+  });
+  ipcMain.handle(CH.voicesTtsPlan, (_event, projectId: unknown, voice: unknown) => {
+    const project = id(projectId, "projectId");
+    if (voice !== null && voice !== undefined && !isTtsVoice(voice)) throw new Error(`unknown voice ${String(voice)}`);
+    return voicesPlanForProject(project, (voice as TtsVoiceName | null | undefined) ?? undefined);
+  });
+  ipcMain.handle(CH.voicesTtsGenerate, async (event, projectId: unknown, input: unknown) => {
+    const project = id(projectId, "projectId");
+    const value = obj(input ?? {}, "input");
+    if (value.voice !== undefined && value.voice !== null && !isTtsVoice(value.voice)) throw new Error(`unknown voice ${String(value.voice)}`);
+    if (ttsAbort) throw new Error("a speech generation is already running / یک ساخت صدا در حال اجراست");
+    const ring = new KeyRing(loadApiKeys("tts"), dbKeyStateStore);
+    ttsAbort = new AbortController();
+    try {
+      const result = await generateVoicesForProject(
+        project,
+        { ...(value.voice ? { voice: value.voice as TtsVoiceName } : {}) },
+        ring,
+        nodeTransport,
+        (payload) => {
+          if (!event.sender.isDestroyed()) event.sender.send(CH.ttsProgress, payload);
+        },
+        ttsAbort.signal,
+      );
+      notifyChanged();
+      return result;
+    } finally {
+      ttsAbort = null;
+    }
+  });
+  ipcMain.handle(CH.voicesSaveSheet, (_event, projectId: unknown) => {
+    const project = id(projectId, "projectId");
+    const content = voicesContent(project);
+    return saveTextFile({
+      defaultName: `${content.songId}-voices-script.txt`,
+      contents: recordingSheet(content),
+      filters: [{ name: "Text", extensions: ["txt"] }],
+    });
   });
 
   /* Reels / social content (1.0.45): specs and copied media live outside the project content. */

@@ -9,6 +9,8 @@ import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync
 import type { SeparatorQuality } from "./vocalSeparator";
 import type { ReelAssetKind, ReelsDoc } from "./reels";
 import type { ClassTrack, SongClass } from "./songClass";
+import type { SongVoices } from "./songVoices";
+import type { VoiceBoundSource, VoicesState } from "./voicesStore";
 import type { ClassState, ClassTimingSource } from "./classStore";
 import type { LyricSyncPlan, LyricSyncSkipReason } from "./lyricsync";
 import type { CoverCandidate, CoverPlan, CoverSceneResult, ImageModelId, ImageProgressEvent, ImageSize, ImageStatus } from "./image";
@@ -20,6 +22,9 @@ import type {
   ClassTtsInput,
   ClassTtsPlan,
   ClassTtsResult,
+  VoicesTtsInput,
+  VoicesTtsPlan,
+  VoicesTtsResult,
   ClassVoiceSlot,
   Mp3ConvertResult,
   TtsGenerateInput,
@@ -412,6 +417,8 @@ export interface DraftContent {
   highlights?: LessonHighlights;
   /** Song class (1.0.46, docs/interop/SONG_CLASS_FA.md): text only, no timings. */
   class?: SongClass;
+  /** Teacher voices tab (1.0.48, docs/interop/SONG_VOICES_FA.md): text and scripts only, no audio. */
+  voices?: SongVoices;
 }
 
 /* ------------------------------------------------------------------ */
@@ -667,6 +674,8 @@ export interface Lesson {
   release?: LessonRelease;
   /** Song class with per-segment timings (1.0.46, contracts/lesson-class.fragment.json). */
   class?: SongClass;
+  /** Teacher voices, one audio file per box (1.0.48, contracts/lesson-voices.fragment.json). */
+  voices?: SongVoices;
 }
 
 export interface LessonClassAudio {
@@ -1042,6 +1051,10 @@ export interface ExportOutcome {
   classSkippedReason?: string;
   /** The same reason in Persian (what the export tab shows). */
   classSkippedReasonFa?: string;
+  /** Teacher voices (1.0.48): set when the draft has voices. */
+  voicesPublished?: boolean;
+  voicesSkippedReason?: string;
+  voicesSkippedReasonFa?: string;
   usedTestKeys: boolean;
   verification: {
     packLength: number;
@@ -1139,6 +1152,12 @@ export interface Settings {
    * Off until most users run the Android build that reads `class`.
    */
   publishClass: boolean;
+  /**
+   * «انتشار ویس‌ها در بسته» (1.0.48): complete teacher voices go into the
+   * pack. Off until most users run the Android build that reads `voices`
+   * (an older app rejects a lesson.json with an unknown root field).
+   */
+  publishVoices: boolean;
   lastProjectId?: string;
   defaultManifestBaseUrl: string;
   complianceAckAt?: string;
@@ -1206,7 +1225,7 @@ export interface AutoSyncRunInput {
    * Song projects: what to sync. `story` (default) = the story narration,
    * `lyrics` = the sung lyric lines on the song audio (1.0.36). Ignored for ReeTalk.
    */
-  target?: "story" | "lyrics" | "class-teacher" | "class-model";
+  target?: "story" | "lyrics" | "class-teacher" | "class-model" | "voices";
   /** The PCM is the isolated vocal of the song (kept apart in the recognition cache). */
   vocals?: boolean;
   /**
@@ -1434,6 +1453,35 @@ export interface StudioApi {
     /** Progress arrives on `tts.onProgress`; `tts.cancel` stops it. */
     ttsGenerate(projectId: string, input: ClassTtsInput): Promise<ClassTtsResult>;
   };
+  /** Teacher voices (1.0.48): box recordings, the single recording and its bounds (the box texts live in the content). */
+  voices: {
+    state(projectId: string): Promise<VoicesState>;
+    /** A separate recording for one box: open dialog (or the dropped file); null when cancelled. */
+    importBox(projectId: string, boxId: string, file?: File): Promise<VoicesState | null>;
+    removeBox(projectId: string, boxId: string): Promise<VoicesState>;
+    /** The single recording of all boxes; null when cancelled. */
+    importSource(projectId: string, file?: File): Promise<VoicesState | null>;
+    removeSource(projectId: string): Promise<VoicesState>;
+    /** Box boundaries in the single recording; confirmed and manual ones are only replaced with `overwrite`. */
+    saveBounds(projectId: string, entries: VoiceBoundInput[], overwrite?: boolean): Promise<{ applied: number; kept: number; state: VoicesState }>;
+    /** Box slices of the single recording (16-bit mono PCM), each stored as the box's own MP3. */
+    cut(projectId: string, input: { sampleRate: number; slices: { boxId: string; pcm: Uint8Array }[] }): Promise<VoicesState>;
+    setVoice(projectId: string, voice: TtsVoiceName | null): Promise<VoicesState>;
+    ttsPlan(projectId: string, voice?: TtsVoiceName): Promise<VoicesTtsPlan>;
+    /** One Gemini request for every box; progress on `tts.onProgress`, `tts.cancel` stops it. */
+    ttsGenerate(projectId: string, input: VoicesTtsInput): Promise<VoicesTtsResult>;
+    /** Save the teacher's recording sheet (.txt); the path or null. */
+    saveSheet(projectId: string): Promise<string | null>;
+  };
+}
+
+export interface VoiceBoundInput {
+  boxId: string;
+  startMs: number;
+  endMs: number;
+  source: VoiceBoundSource;
+  confidence?: number;
+  confirmed?: boolean;
 }
 
 export interface ClassTimingInput {

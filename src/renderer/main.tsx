@@ -20,6 +20,7 @@ import "./styles/preview.css";
 import "./styles/simsync.css";
 import "./styles/reels.css";
 import "./styles/class.css";
+import "./styles/voices.css";
 import App from "./App";
 
 const container = document.getElementById("root");
