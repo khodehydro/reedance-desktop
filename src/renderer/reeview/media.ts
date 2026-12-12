@@ -16,24 +16,22 @@ import {
 } from "mediabunny";
 import { pickAudioTrack, type ReeviewAudioTrack, type ReeviewCard } from "@shared/reeview";
 import type { ReeviewVideoProbe, TargetLanguage } from "@shared/types";
+import { CLIP_AUDIO_BITRATE, CLIP_AUDIO_RATE, CLIP_SIZES, clipDimensions, type ClipSize } from "@shared/reeviewMedia";
+
+export { CLIP_SIZES, clipDimensions, type ClipSize };
 
 /**
  * ReeView media in the renderer (1.0.50), all through mediabunny/WebCodecs
  * (no ffmpeg): open the operator's film over rdmedia:// with range requests
  * (a 2-hour film is never loaded whole), list its audio tracks, decode a
  * window of the original-language audio for the timeline waveform, and cut
- * one MP4 (H.264 + AAC) per card.
+ * one MP4 (H.264 + AAC) per card. Films whose format or codecs Chromium
+ * cannot read go through the bundled ffmpeg in the main process instead
+ * (1.0.52, src/shared/reeviewMedia.ts).
  */
 
-export type ClipSize = "720" | "540";
-
-export const CLIP_SIZES: Record<ClipSize, { height: number; videoBitrate: number; fa: string; en: string }> = {
-  "720": { height: 720, videoBitrate: 1_500_000, fa: "۷۲۰p (حدود ۵ مگ برای ۳۰ ثانیه)", en: "720p (about 5 MB per 30 s)" },
-  "540": { height: 540, videoBitrate: 950_000, fa: "۵۴۰p (حدود ۳٫۵ مگ برای ۳۰ ثانیه)", en: "540p (about 3.5 MB per 30 s)" },
-};
-
-const AUDIO_BITRATE = 112_000;
-const AUDIO_RATE = 48_000;
+const AUDIO_BITRATE = CLIP_AUDIO_BITRATE;
+const AUDIO_RATE = CLIP_AUDIO_RATE;
 
 function openUrl(url: string): Input {
   return new Input({ source: new UrlSource(url, { parallelism: 2, maxCacheSize: 48 * 1024 * 1024 }), formats: ALL_FORMATS });
@@ -153,13 +151,6 @@ async function pickClipAudioCodec(): Promise<AudioCodec | null> {
     .catch(() => false);
   if ((await aacFallback) && (await canEncodeAudio("aac", options))) return "aac";
   return null;
-}
-
-export function clipDimensions(sourceWidth: number, sourceHeight: number, size: ClipSize): { width: number; height: number } {
-  const height = Math.min(CLIP_SIZES[size].height, sourceHeight || CLIP_SIZES[size].height);
-  const even = (value: number): number => Math.max(2, Math.round(value / 2) * 2);
-  const width = sourceWidth && sourceHeight ? even((sourceWidth / sourceHeight) * height) : even((16 / 9) * height);
-  return { width, height: even(height) };
 }
 
 export interface CutProgress {

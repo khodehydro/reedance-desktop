@@ -194,6 +194,15 @@ const api: StudioApi = {
     storeClip: (projectId, cardId, bytes, meta) => ipcRenderer.invoke(CH.reeviewStoreClip, projectId, cardId, bytes, meta),
     saveJson: (projectId) => ipcRenderer.invoke(CH.reeviewSaveJson, projectId),
     exportPack: (projectId) => ipcRenderer.invoke(CH.reeviewExport, projectId),
+    useFfmpeg: (projectId) => ipcRenderer.invoke(CH.reeviewUseFfmpeg, projectId),
+    buildPreview: (projectId) => ipcRenderer.invoke(CH.reeviewPreview, projectId),
+    cutWithFfmpeg: (projectId, cardIds, size) => ipcRenderer.invoke(CH.reeviewCutFfmpeg, projectId, cardIds, size),
+    cancelFfmpeg: () => ipcRenderer.invoke(CH.reeviewCancelFfmpeg),
+    onProgress: (callback) => {
+      const listener = (_event: unknown, payload: unknown): void => callback(payload as Parameters<typeof callback>[0]);
+      ipcRenderer.on(CH.reeviewProgress, listener);
+      return () => ipcRenderer.removeListener(CH.reeviewProgress, listener);
+    },
   },
 };
 

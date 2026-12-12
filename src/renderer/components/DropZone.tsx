@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useLang } from "../i18n";
 import { useToast } from "./ui";
+import { REEVIEW_VIDEO_EXTENSIONS } from "@shared/reeviewMedia";
 
 /**
  * Drag & drop of files from the computer onto a designated area (1.0.19).
@@ -27,10 +28,11 @@ const SPECS: Record<DropKind, { extensions: readonly string[]; mime: (type: stri
     extensions: ["json"],
     mime: (type) => type === "application/json",
   },
-  // ReeView film (1.0.50): MP4 is the safe choice; MKV/WebM open when their codecs decode.
+  // ReeView film: every common format (1.0.52); the bundled ffmpeg reads what Chromium cannot.
   video: {
-    extensions: ["mp4", "m4v", "mov", "mkv", "webm"],
-    mime: (type) => /^video\//.test(type),
+    extensions: [...REEVIEW_VIDEO_EXTENSIONS],
+    // .ts/.rmvb/.mxf often come without a video/ MIME type; the extension decides on drop.
+    mime: (type) => !/^(image|audio|text\/plain$)/.test(type) && type !== "application/json",
   },
 };
 

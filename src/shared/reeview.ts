@@ -1,4 +1,5 @@
 import type { GrammarItem, Issue, Level, Phrase, Question, TargetLanguage, Token, Word } from "./types";
+import type { ReeviewEngine } from "./reeviewMedia";
 
 /**
  * ReeView: language learning with films and animations (Studio 1.0.50,
@@ -687,6 +688,38 @@ export interface ReeviewVideo {
   audioTracks?: ReeviewAudioTrack[];
   audioTrackId?: number;
   linkedAt: string;
+  /**
+   * Who reads the film (1.0.52): "browser" (mediabunny/WebCodecs, the 1.0.50
+   * path) or "ffmpeg" (any other format: the bundled ffmpeg cuts from the
+   * original and a preview MP4 feeds the timeline). Absent = browser.
+   * With "ffmpeg", audio track ids are ffmpeg stream indexes.
+   */
+  engine?: ReeviewEngine;
+  /** ffmpeg demuxer name, when ffmpeg inspected the file. */
+  container?: string;
+  /** Why the film needs ffmpeg ("audio ac3", "container avi", …). */
+  engineReasons?: string[];
+  /** The timeline preview made by ffmpeg (studio cache, never packed). */
+  preview?: ReeviewPreview;
+}
+
+export interface ReeviewPreview {
+  fileName: string;
+  /** Audio stream the preview carries; a different choice needs a new preview. */
+  audioTrackId: number;
+  bytes: number;
+  copiedVideo: boolean;
+  builtAt: string;
+}
+
+/** What the studio can do with the linked film right now. */
+export interface ReeviewMediaState {
+  engine: ReeviewEngine;
+  /** ffmpeg is installed with the studio. */
+  ffmpeg: boolean;
+  /** The film needs a preview for the timeline (engine "ffmpeg"). */
+  previewNeeded: boolean;
+  previewReady: boolean;
 }
 
 export interface ReeviewAudioTrack {
@@ -769,6 +802,7 @@ export interface ReeviewState {
   /** rdmedia URLs: the film (when linked and present) and each clip. */
   urls: { video: string | null; clips: Record<string, string> };
   videoMissing: boolean;
+  media: ReeviewMediaState;
 }
 
 export function summaryOf(doc: ReeviewProjectDoc, issues: readonly Issue[]): ReeviewSummary {

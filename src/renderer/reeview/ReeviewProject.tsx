@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, Eye, FileJson, Film, FileText, ListChecks, Package, Scissors, SlidersHorizontal, TriangleAlert } from "lucide-react";
 import { clipStatus, pickAudioTrack, reeviewReadiness, REEVIEW_TRACK_LANGUAGES, ruleCode, type ReeviewCard } from "@shared/reeview";
-import type { ReeviewExportResult } from "@shared/types";
+import type { ReeviewExportResult, ReeviewFfProgress } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { DropZone } from "../components/DropZone";
@@ -32,14 +32,63 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
   const job = useRef<CutJob | null>(null);
   const [exporting, setExporting] = useState(false);
   const [exported, setExported] = useState<ReeviewExportResult | null>(null);
+  /** ffmpeg work in the main process (preview or cut), 1.0.52. */
+  const [ff, setFf] = useState<ReeviewFfProgress | null>(null);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const [converting, setConverting] = useState(false);
 
   const doc = state?.doc;
   const video = doc?.video;
+  const media = state?.media;
+  const viaFfmpeg = video?.engine === "ffmpeg";
 
-  // Probe the film once after linking (duration, codecs, audio tracks).
+  useEffect(
+    () =>
+      api.reeview.onProgress((progress) => {
+        if (progress.projectId !== projectId) return;
+        setFf(progress);
+        if (progress.phase === "cut" && progress.cardId !== undefined)
+          setCut({ cardId: progress.cardId, index: progress.index ?? 0, total: progress.total ?? 1, fraction: progress.fraction });
+        if (progress.stored) void rv.reload();
+      }),
+    [projectId], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+
+  // A film only ffmpeg reads gets a light preview MP4 for the timeline (studio cache, never packed).
+  const previewKey = media?.previewNeeded && !media.previewReady ? `${video?.key}:${video?.audioTrackId ?? ""}` : null;
+  useEffect(() => {
+    if (!previewKey || ff || previewError) return;
+    setFf({ projectId, phase: "preview", fraction: 0 });
+    void (async () => {
+      try {
+        rv.accept(await api.reeview.buildPreview(projectId));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        setPreviewError(/cancelled/i.test(message) ? t("ساخت پیش‌نمایش متوقف شد.", "The preview was stopped.") : message);
+      } finally {
+        setFf(null);
+      }
+    })();
+  }, [previewKey, previewError]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const readWithFfmpeg = async (): Promise<void> => {
+    setConverting(true);
+    try {
+      const next = await api.reeview.useFfmpeg(projectId);
+      setProbeProblems([]);
+      setPreviewError(null);
+      rv.accept(next);
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    } finally {
+      setConverting(false);
+    }
+  };
+
+  // Probe the film once after linking (duration, codecs, audio tracks); ffmpeg already did it for its films.
   useEffect(() => {
     const url = state?.urls.video;
-    if (!url || !video || (video.durationMs && video.audioTracks)) return;
+    if (!url || !video || viaFfmpeg || (video.durationMs && video.audioTracks)) return;
     let live = true;
     setProbing(true);
     probeFilm(url)
@@ -63,11 +112,12 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
         const next = await api.reeview.linkVideo(projectId, file);
         if (!next) return;
         setProbeProblems([]);
+        setPreviewError(null);
         rv.accept(next);
         toast.push(
           t(
-            "فیلم وصل شد. فایل کپی نمی‌شود؛ جابه‌جایش نکنید تا کلیپ‌ها بریده شوند.",
-            "Film linked. It is not copied; keep it in place until the clips are cut.",
+            "فیلم وصل شد. فایل کپی نمی‌شود و داخل بسته نمی‌رود؛ فقط کلیپ کارت‌ها بریده و بسته‌بندی می‌شوند. تا پایان برش جابه‌جایش نکنید.",
+            "Film linked. It is not copied and never goes into the pack; only the card clips are cut and packed. Keep it in place until the cut is done.",
           ),
           "ok",
         );
@@ -94,9 +144,43 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
     });
   }, [draft, doc, video?.key, video?.durationMs, recutAll]);
 
-  const blockedCut = !state?.urls.video || !video?.canDecodeVideo || !video?.canDecodeAudio || probing;
+  const blockedCut = viaFfmpeg ? !video || !!state?.videoMissing || !!ff : !state?.urls.video || !video?.canDecodeVideo || !video?.canDecodeAudio || probing;
+
+  const runFfmpegCut = async (): Promise<void> => {
+    if (!video || !draft) return;
+    await rv.flush();
+    setCutErrors([]);
+    window.localStorage.setItem(SIZE_KEY, size);
+    const started = performance.now();
+    setCut({ cardId: cuttable[0]?.id ?? "", index: 0, total: cuttable.length, fraction: 0 });
+    try {
+      const outcome = await api.reeview.cutWithFfmpeg(
+        projectId,
+        cuttable.map((card) => card.id),
+        size,
+      );
+      rv.accept(outcome.state);
+      setCutErrors(outcome.errors);
+      const seconds = Math.round((performance.now() - started) / 1000);
+      if (outcome.cancelled)
+        toast.push(t(`برش متوقف شد؛ ${outcome.made} کلیپ ساخته‌شده نگه داشته شد.`, `Cut stopped; the ${outcome.made} clips made are kept.`), "warn");
+      else
+        toast.push(
+          t(`${outcome.made} کلیپ در ${seconds} ثانیه بریده شد.`, `${outcome.made} clips cut in ${seconds} s.`),
+          outcome.errors.length ? "warn" : "ok",
+        );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setCutErrors((list) => [...list, message]);
+      toast.push(message, "bad");
+    } finally {
+      setCut(null);
+      setFf(null);
+    }
+  };
 
   const runCut = async (): Promise<void> => {
+    if (viaFfmpeg) return runFfmpegCut();
     if (!state?.urls.video || !video || !draft) return;
     await rv.flush();
     setCutErrors([]);
@@ -151,7 +235,17 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
     }
   };
 
-  useEffect(() => () => job.current?.cancel(), []);
+  useEffect(
+    () => () => {
+      job.current?.cancel();
+    },
+    [],
+  );
+
+  const stopCut = (): void => {
+    if (viaFfmpeg) void api.reeview.cancelFfmpeg();
+    else job.current?.cancel();
+  };
 
   const runExport = async (): Promise<void> => {
     setExporting(true);
@@ -270,10 +364,20 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
           ) : (
             <span className="rv-video-info">
               <strong>{t("فیلم را اینجا رها کنید یا انتخاب کنید", "Drop the film here or choose it")}</strong>
-              <small>{t("MP4 با H.264 و صدای AAC بهترین است. فایل کپی نمی‌شود.", "MP4 with H.264 and AAC works best. The file is not copied.")}</small>
+              <small>
+                {t(
+                  "هر فرمتی: MP4، MKV، AVI، MOV، WMV، WebM، TS/M2TS، MPG/VOB، FLV، 3GP، OGV و… فایل کپی نمی‌شود و داخل بسته نمی‌رود.",
+                  "Any format: MP4, MKV, AVI, MOV, WMV, WebM, TS/M2TS, MPG/VOB, FLV, 3GP, OGV… The file is not copied and never goes into the pack.",
+                )}
+              </small>
             </span>
           )}
           {probing ? <Badge tone="info">{t("در حال بررسی فایل…", "checking the file…")}</Badge> : null}
+          {viaFfmpeg ? (
+            <Badge tone="info">
+              <span title={video?.engineReasons?.join(", ")}>{t("خوانده با ffmpeg", "read by ffmpeg")}</span>
+            </Badge>
+          ) : null}
           {video?.audioTracks && video.audioTracks.length > 1 ? (
             <label className="rv-inline">
               <span className="tiny">{t("صدای زبان اصلی", "Original audio")}</span>
@@ -300,13 +404,47 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
           )}
         </Callout>
       ) : null}
-      {probeProblems.length ? (
-        <Callout tone="bad" title={t("این فیلم برای برش قابل استفاده نیست", "This film cannot be used for cutting")}>
+      {probeProblems.length && !viaFfmpeg ? (
+        <Callout tone="bad" title={t("برنامه خودش این فیلم را نمی‌خواند", "The studio cannot read this film by itself")}>
           <ul className="rv-plain">
             {probeProblems.map((problem) => (
               <li key={problem}>{problem}</li>
             ))}
           </ul>
+          {media?.ffmpeg ? (
+            <Button size="sm" variant="primary" disabled={converting} onClick={() => void readWithFfmpeg()}>
+              {converting ? t("در حال بررسی…", "Checking…") : t("خواندن با ffmpeg (هر فرمتی)", "Read it with ffmpeg (any format)")}
+            </Button>
+          ) : (
+            <p className="tiny">
+              {t("ffmpeg در این نصب نیست؛ نصب‌کنندهٔ تازهٔ استودیو را نصب کنید.", "ffmpeg is missing from this installation; install the latest studio.")}
+            </p>
+          )}
+        </Callout>
+      ) : null}
+      {viaFfmpeg && ff?.phase === "preview" ? (
+        <Callout tone="info" title={t("ساخت پیش‌نمایش تایم‌لاین", "Building the timeline preview")}>
+          <p className="small">
+            {t(
+              "این فرمت را ffmpeg می‌خواند. یک نسخهٔ سبک برای دیدن و شنیدن در تایم‌لاین ساخته می‌شود (فقط داخل استودیو، نه در بسته). برش از خود فایل اصلی انجام می‌شود.",
+              "ffmpeg reads this format. A light copy is made to watch and hear in the timeline (studio only, never packed). Clips are cut from the original file.",
+            )}
+          </p>
+          <Progress value={Math.round(ff.fraction * 100)} max={100} />
+          <Button size="sm" variant="danger" onClick={() => void api.reeview.cancelFfmpeg()}>
+            {t("توقف", "Stop")}
+          </Button>
+        </Callout>
+      ) : null}
+      {viaFfmpeg && previewError ? (
+        <Callout tone="bad" title={t("پیش‌نمایش ساخته نشد", "The preview was not built")}>
+          <p className="small mono" dir="ltr">
+            {previewError}
+          </p>
+          <p className="small">{t("برش کارت‌ها همچنان کار می‌کند؛ فقط تایم‌لاین بدون تصویر است.", "Cutting still works; only the timeline has no picture.")}</p>
+          <Button size="sm" onClick={() => setPreviewError(null)}>
+            {t("دوباره", "Retry")}
+          </Button>
         </Callout>
       ) : null}
       {track &&
@@ -346,8 +484,8 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
             <h3>{t("برش همهٔ کارت‌ها با یک کلیک", "Cut every card in one click")}</h3>
             <p className="small muted">
               {t(
-                "هر کارت یک فایل MP4 جدا می‌شود (H.264 + AAC، فقط صدای زبان اصلی). برش دقیق روی فریم شروع کارت است. کلیپ‌هایی که آماده‌اند دوباره بریده نمی‌شوند مگر زمان کارت عوض شده باشد.",
-                "Each card becomes its own MP4 (H.264 + AAC, original audio only), cut frame-exact at the card start. Ready clips are skipped unless the card time changed.",
+                "هر کارت یک فایل MP4 جدا می‌شود (H.264 + AAC، فقط صدای زبان اصلی). برش دقیق روی فریم شروع کارت است. کلیپ‌هایی که آماده‌اند دوباره بریده نمی‌شوند مگر زمان کارت عوض شده باشد. فقط همین کلیپ‌ها داخل بسته می‌روند، نه کل فیلم.",
+                "Each card becomes its own MP4 (H.264 + AAC, original audio only), cut frame-exact at the card start. Ready clips are skipped unless the card time changed. Only these clips go into the pack, never the whole film.",
               )}
             </p>
             <div className="rv-sync-row">
@@ -371,7 +509,7 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                 )}
               </span>
               {cut ? (
-                <Button variant="danger" onClick={() => job.current?.cancel()}>
+                <Button variant="danger" onClick={stopCut}>
                   {t("توقف", "Stop")}
                 </Button>
               ) : (
@@ -380,7 +518,13 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                 </Button>
               )}
             </div>
-            {blockedCut && !probing ? <p className="tiny warn-text">{t("اول یک فیلم قابل‌خواندن وصل کنید.", "Link a readable film first.")}</p> : null}
+            {blockedCut && !probing ? (
+              <p className="tiny warn-text">
+                {viaFfmpeg && ff?.phase === "preview"
+                  ? t("صبر کنید تا پیش‌نمایش ساخته شود (یا آن را متوقف کنید).", "Wait for the preview to finish (or stop it).")
+                  : t("اول یک فیلم قابل‌خواندن وصل کنید.", "Link a readable film first.")}
+              </p>
+            ) : null}
             {doc.confirmed.length < 2 && !cut ? (
               <p className="tiny warn-text">
                 {t(

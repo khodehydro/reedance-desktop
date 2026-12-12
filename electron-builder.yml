@@ -34,6 +34,12 @@ extraResources:
     to: stems
     filter:
       - "**/*"
+  # ffmpeg 9.1 essentials (pinned, scripts/fetch-ffmpeg.mjs): ReeView reads
+  # films in any format and cuts the card clips with it (1.0.52).
+  - from: vendor/ffmpeg
+    to: ffmpeg
+    filter:
+      - "**/*"
 
 asar: true
 asarUnpack:

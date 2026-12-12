@@ -984,6 +984,23 @@ export interface ReeviewExportResult {
   clipBytes: number;
 }
 
+export interface ReeviewFfProgress {
+  projectId: string;
+  phase: "preview" | "cut";
+  fraction: number;
+  cardId?: string;
+  index?: number;
+  total?: number;
+  stored?: string;
+}
+
+export interface ReeviewFfCutResult {
+  made: number;
+  errors: string[];
+  cancelled: boolean;
+  state: import("./reeview").ReeviewState;
+}
+
 export interface ReeviewVideoProbe {
   durationMs?: number;
   width?: number;
@@ -1536,6 +1553,14 @@ export interface StudioApi {
     saveJson(projectId: string): Promise<string | null>;
     /** Seals reeview.json + the clips into `<archive>/<lang>/<movieId>/v<code>-<sha>.rdpack`. */
     exportPack(projectId: string): Promise<ReeviewExportResult>;
+    /** The renderer could not decode the film: let ffmpeg read it instead (1.0.52). */
+    useFfmpeg(projectId: string): Promise<import("./reeview").ReeviewState>;
+    /** Builds the timeline preview of a film only ffmpeg reads. */
+    buildPreview(projectId: string): Promise<import("./reeview").ReeviewState>;
+    /** Cuts the cards from the original film with ffmpeg (main process). */
+    cutWithFfmpeg(projectId: string, cardIds: string[], size: "720" | "540"): Promise<ReeviewFfCutResult>;
+    cancelFfmpeg(): Promise<void>;
+    onProgress(callback: (progress: ReeviewFfProgress) => void): () => void;
   };
 }
 

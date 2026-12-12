@@ -312,7 +312,7 @@ test("store: import, link video, cut clips, re-import keeps untouched cards, exp
   assert.equal(linked.video?.key, store.videoKeyOf(videoFile).key);
   assert.equal(store.reeviewVideoPath(imported.projectId), path.resolve(videoFile));
   const key = linked.video!.key;
-  assert.throws(() => store.linkReeviewVideo(imported.projectId, path.join(workspace, "film.avi")), /video must be/);
+  assert.throws(() => store.linkReeviewVideo(imported.projectId, path.join(workspace, "film.xyz")), /video must be/);
 
   let readiness = reeviewReadiness(linked, [], false);
   assert.equal(readiness.ready, false);

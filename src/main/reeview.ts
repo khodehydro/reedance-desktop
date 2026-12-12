@@ -9,10 +9,13 @@ import {
   IDENTITY_MAP,
   isReeviewDraft,
   originalTimesOf,
+  pickAudioTrack,
   rekeyIds,
+  REEVIEW_TRACK_LANGUAGES,
   summaryOf,
   type ReeviewClip,
   type ReeviewDraft,
+  type ReeviewMediaState,
   type ReeviewProjectDoc,
   type ReeviewState,
   type ReeviewSummary,
@@ -27,6 +30,17 @@ import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ClipEntryName, type ZipEnt
 import { ensureStudioKeys, getAesKey } from "./keys";
 import { packageDirFor } from "./paths";
 import { parseStrictJson } from "./validation";
+import { ffmpegBinary, FfmpegCancelled, inspectMedia, runFfmpeg } from "./ffmpeg";
+import {
+  chooseEngine,
+  clipArgs,
+  previewArgs,
+  previewCopiesVideo,
+  REEVIEW_BROWSER_EXTENSIONS,
+  REEVIEW_VIDEO_EXTENSIONS,
+  type ClipSize,
+  type FfMedia,
+} from "../shared/reeviewMedia";
 
 /**
  * ReeView store (Studio 1.0.50). Kept apart from the song/ReeTalk project
@@ -35,6 +49,7 @@ import { parseStrictJson } from "./validation";
  *
  *   <studio>/reeview/projects/<movieId>.json   project doc (draft, times, video link, clips)
  *   <studio>/reeview/clips/<sha24>.mp4          cut clips, content-addressed, read-only
+ *   <studio>/reeview/previews/<id>-<key>-a<n>.mp4  timeline preview of a film only ffmpeg reads (1.0.52)
  *
  * The film itself is referenced, never copied (it can be several GB). If it is
  * moved the operator links it again; clips already cut keep working.
@@ -42,7 +57,7 @@ import { parseStrictJson } from "./validation";
 
 export const REEVIEW_DRAFT_MAX_BYTES = 20 * 1024 * 1024;
 export const REEVIEW_CLIP_MAX_BYTES = 400 * 1024 * 1024;
-export const REEVIEW_VIDEO_EXTENSIONS = ["mp4", "m4v", "mov", "mkv", "webm"] as const;
+export { REEVIEW_VIDEO_EXTENSIONS };
 const PROJECT_ID = /^[a-z]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CLIP_ASSET = /^[0-9a-f]{24}\.mp4$/;
 
@@ -56,6 +71,10 @@ function projectsDir(): string {
 
 function clipsDir(): string {
   return path.join(reeviewRoot(), "clips");
+}
+
+function previewsDir(): string {
+  return path.join(reeviewRoot(), "previews");
 }
 
 function docFile(projectId: string): string {
@@ -142,6 +161,7 @@ export function listReeviewProjects(): ReeviewSummary[] {
 export function deleteReeviewProject(projectId: string): void {
   const file = docFile(projectId);
   if (fs.existsSync(file)) fs.rmSync(file);
+  removePreviews(projectId);
 }
 
 /* ------------------------------------------------------------------------ */
@@ -320,10 +340,13 @@ export function videoKeyOf(file: string): { key: string; bytes: number; mtimeMs:
 export function linkReeviewVideo(projectId: string, file: string): ReeviewProjectDoc {
   const extension = path.extname(file).slice(1).toLowerCase();
   if (!(REEVIEW_VIDEO_EXTENSIONS as readonly string[]).includes(extension)) throw new Error(`video must be ${REEVIEW_VIDEO_EXTENSIONS.join(", ")}`);
+  if (!(REEVIEW_BROWSER_EXTENSIONS as readonly string[]).includes(extension) && !ffmpegBinary())
+    throw new Error(`.${extension} needs ffmpeg, which is missing from this installation / فرمت ‎.${extension}‎ به ffmpeg نیاز دارد که در این نصب نیست`);
   const doc = readReeviewDoc(projectId);
   const { key, bytes, mtimeMs } = videoKeyOf(file);
   if (bytes < 1024) throw new Error("the video file is empty");
   const same = doc.video?.key === key;
+  if (!same) removePreviews(projectId);
   const video: ReeviewVideo = {
     ...(same ? doc.video : {}),
     path: path.resolve(file),
@@ -395,6 +418,264 @@ export function reeviewVideoMime(file: string): string {
 }
 
 /* ------------------------------------------------------------------------ */
+/* Any format through ffmpeg (1.0.52)                                        */
+/* ------------------------------------------------------------------------ */
+
+function removePreviews(projectId: string): void {
+  // "<id>-<key12>-a<n>.mp4": exact pattern, so "en-a" never touches "en-a-b".
+  const own = (name: string): boolean => name.startsWith(`${projectId}-`) && /^[0-9a-f]{12}-a\d+\.mp4(\.part)?$/.test(name.slice(projectId.length + 1));
+  try {
+    for (const name of fs.readdirSync(previewsDir())) if (own(name)) fs.rmSync(path.join(previewsDir(), name), { force: true });
+  } catch {
+    /* no previews yet */
+  }
+}
+
+/** The audio stream the clips (and the preview) use, as an ffmpeg stream index. */
+function chosenFfAudio(doc: ReeviewProjectDoc): number | null {
+  const tracks = doc.video?.audioTracks ?? [];
+  return pickAudioTrack(tracks, doc.draft.targetLanguage, doc.video?.audioTrackId)?.id ?? null;
+}
+
+function previewFileName(doc: ReeviewProjectDoc, audioIndex: number): string {
+  return `${doc.id}-${doc.video!.key.slice(0, 12)}-a${audioIndex}.mp4`;
+}
+
+/** The ffmpeg preview of the film, when it exists and carries the chosen audio. */
+export function reeviewPreviewPath(projectId: string, doc = readReeviewDoc(projectId)): string | null {
+  const preview = doc.video?.preview;
+  const audio = chosenFfAudio(doc);
+  if (!doc.video || doc.video.engine !== "ffmpeg" || !preview || audio === null || preview.audioTrackId !== audio) return null;
+  if (preview.fileName !== previewFileName(doc, audio)) return null;
+  const file = assertInside(previewsDir(), path.join(previewsDir(), preview.fileName));
+  try {
+    return fs.statSync(file).size === preview.bytes ? file : null;
+  } catch {
+    return null;
+  }
+}
+
+/** What the renderer plays: the film itself, or its ffmpeg preview. */
+export function reeviewPlayablePath(projectId: string): string | null {
+  try {
+    const doc = readReeviewDoc(projectId);
+    if (doc.video?.engine === "ffmpeg") return reeviewVideoPath(projectId) ? reeviewPreviewPath(projectId, doc) : null;
+    return reeviewVideoPath(projectId);
+  } catch {
+    return null;
+  }
+}
+
+export function reeviewPlayableMime(file: string): string {
+  return path.dirname(file) === previewsDir() ? "video/mp4" : reeviewVideoMime(file);
+}
+
+/** Opens the film with ffmpeg; `ffmpeg` engine fills every probe field, `browser` leaves the probe to the renderer. */
+async function ffInspect(doc: ReeviewProjectDoc): Promise<{ media: FfMedia; engine: "browser" | "ffmpeg"; reasons: string[] }> {
+  const media = await inspectMedia(doc.video!.path);
+  const { engine, reasons } = chooseEngine(media, path.extname(doc.video!.path), REEVIEW_TRACK_LANGUAGES[doc.draft.targetLanguage] ?? []);
+  return { media, engine, reasons };
+}
+
+/**
+ * Decides who reads the linked film. Called after linking (and again with
+ * `force` when the renderer could not decode a film it was given). Without
+ * ffmpeg (a development checkout) the renderer probe decides, as in 1.0.50.
+ */
+export async function inspectReeviewVideo(projectId: string, force = false): Promise<ReeviewProjectDoc> {
+  let doc = readReeviewDoc(projectId);
+  if (!doc.video) throw new Error("no video linked");
+  if (!ffmpegBinary()) {
+    if (force) throw new Error("ffmpeg is missing from this installation / ffmpeg در نصب پیدا نشد");
+    return doc;
+  }
+  if (!force && doc.video.engine) return doc;
+  const { media, engine: decided, reasons } = await ffInspect(doc);
+  if (!media.video) throw new Error("the file has no video track / فایل تصویر ندارد");
+  if (media.audio.length === 0) throw new Error("the file has no audio track / فایل صدا ندارد");
+  const engine = force ? "ffmpeg" : decided;
+  doc = readReeviewDoc(projectId);
+  if (!doc.video) throw new Error("no video linked");
+  const base = { ...doc.video, engine, container: media.container, engineReasons: force ? [...reasons, "browser decode failed"] : reasons };
+  if (engine === "browser") return writeReeviewDoc({ ...doc, video: base });
+  const audioTracks = media.audio.map((item) => ({
+    id: item.index,
+    language: item.language,
+    ...(item.title ? { name: item.title } : {}),
+    codec: item.codec,
+    ...(item.channels ? { channels: item.channels } : {}),
+    decodable: true,
+  }));
+  const keepChoice = doc.video.engine === "ffmpeg" && base.audioTrackId !== undefined && audioTracks.some((item) => item.id === base.audioTrackId);
+  const video: ReeviewVideo = {
+    ...base,
+    ...(media.durationMs ? { durationMs: media.durationMs } : {}),
+    width: media.video.displayWidth,
+    height: media.video.displayHeight,
+    videoCodec: media.video.codec,
+    audioCodec: audioTracks[0].codec,
+    canDecodeVideo: true,
+    canDecodeAudio: true,
+    audioTracks,
+  };
+  if (!keepChoice) delete video.audioTrackId;
+  return writeReeviewDoc({ ...doc, video });
+}
+
+export interface FfProgress {
+  projectId: string;
+  phase: "preview" | "cut";
+  /** 0..1 of the current step. */
+  fraction: number;
+  cardId?: string;
+  index?: number;
+  total?: number;
+  /** Set once a clip is stored (the renderer reloads the state). */
+  stored?: string;
+}
+
+let ffJob: { projectId: string; controller: AbortController } | null = null;
+
+function startJob(projectId: string): AbortController {
+  if (ffJob) throw new Error("ffmpeg is already working on a film / ffmpeg مشغول کار دیگری است");
+  const controller = new AbortController();
+  ffJob = { projectId, controller };
+  return controller;
+}
+
+export function cancelReeviewFfmpeg(): void {
+  ffJob?.controller.abort();
+}
+
+/**
+ * Builds the timeline preview for a film only ffmpeg reads. H.264 video is
+ * copied (a minute or two for a feature film), other codecs become a light
+ * 540p. It stays in the studio cache and is never packed.
+ */
+export async function buildReeviewPreview(projectId: string, onProgress: (progress: FfProgress) => void): Promise<ReeviewProjectDoc> {
+  let doc = readReeviewDoc(projectId);
+  if (!doc.video || doc.video.engine !== "ffmpeg") throw new Error("this film plays without a preview");
+  if (!reeviewVideoPath(projectId)) throw new Error("the film file was not found; link it again / فایل فیلم پیدا نشد");
+  if (reeviewPreviewPath(projectId, doc)) return doc;
+  const audio = chosenFfAudio(doc);
+  if (audio === null) throw new Error("the film has no audio track");
+  const controller = startJob(projectId);
+  try {
+    const media = await inspectMedia(doc.video.path);
+    if (!media.video) throw new Error("the film has no video stream");
+    const fileName = previewFileName(doc, audio);
+    fs.mkdirSync(previewsDir(), { recursive: true });
+    const target = assertInside(previewsDir(), path.join(previewsDir(), fileName));
+    const part = `${target}.part`;
+    const total = media.durationMs ?? doc.video.durationMs ?? 0;
+    onProgress({ projectId, phase: "preview", fraction: 0 });
+    // One preview per film: the one for another audio track goes first (it can be GBs).
+    removePreviews(projectId);
+    try {
+      await runFfmpeg(previewArgs(doc.video.path, media, audio, part), {
+        signal: controller.signal,
+        onTime: (ms) => total > 0 && onProgress({ projectId, phase: "preview", fraction: Math.min(1, ms / total) }),
+      });
+      fs.renameSync(part, target);
+    } finally {
+      fs.rmSync(part, { force: true });
+    }
+    const bytes = fs.statSync(target).size;
+    const check = await inspectMedia(target);
+    doc = readReeviewDoc(projectId);
+    if (!doc.video) throw new Error("no video linked");
+    onProgress({ projectId, phase: "preview", fraction: 1 });
+    return writeReeviewDoc({
+      ...doc,
+      video: {
+        ...doc.video,
+        ...(check.durationMs && !doc.video.durationMs ? { durationMs: check.durationMs } : {}),
+        preview: { fileName, audioTrackId: audio, bytes, copiedVideo: previewCopiesVideo(media.video), builtAt: now() },
+      },
+    });
+  } finally {
+    ffJob = null;
+  }
+}
+
+export interface FfCutOutcome {
+  made: number;
+  errors: string[];
+  cancelled: boolean;
+  doc: ReeviewProjectDoc;
+}
+
+/**
+ * Cuts the given cards from the original film with ffmpeg, one after
+ * another; each clip is stored (same checks as a mediabunny clip) before the
+ * next starts, so a failure or a cancel keeps what was made.
+ */
+export async function cutReeviewClipsWithFfmpeg(
+  projectId: string,
+  cardIds: readonly string[],
+  size: ClipSize,
+  onProgress: (progress: FfProgress) => void,
+): Promise<FfCutOutcome> {
+  const doc = readReeviewDoc(projectId);
+  if (!doc.video) throw new Error("no video linked");
+  const film = reeviewVideoPath(projectId);
+  if (!film) throw new Error("the film file was not found; link it again / فایل فیلم پیدا نشد");
+  const audio = chosenFfAudio(doc);
+  if (audio === null) throw new Error("the film has no audio track");
+  const videoKey = doc.video.key;
+  const controller = startJob(projectId);
+  const errors: string[] = [];
+  let made = 0;
+  let cancelled = false;
+  const work = path.join(reeviewRoot(), "work");
+  try {
+    const media = await inspectMedia(film);
+    fs.mkdirSync(work, { recursive: true });
+    const cards = cardIds.map((id) => doc.draft.cards.find((card) => card.id === id)).filter((card): card is NonNullable<typeof card> => !!card);
+    for (const [index, card] of cards.entries()) {
+      if (controller.signal.aborted) {
+        cancelled = true;
+        break;
+      }
+      const length = card.endMs - card.startMs;
+      onProgress({ projectId, phase: "cut", cardId: card.id, index, total: cards.length, fraction: 0 });
+      const output = path.join(work, `${projectId}-${card.id}-${crypto.randomBytes(3).toString("hex")}.mp4`);
+      try {
+        const { args, width, height } = clipArgs({ input: film, media, audioIndex: audio, startMs: card.startMs, endMs: card.endMs, size, output });
+        await runFfmpeg(args, {
+          signal: controller.signal,
+          onTime: (ms) => onProgress({ projectId, phase: "cut", cardId: card.id, index, total: cards.length, fraction: Math.min(1, ms / length) }),
+        });
+        const check = await inspectMedia(output);
+        storeReeviewClip(projectId, card.id, fs.readFileSync(output), {
+          startMs: card.startMs,
+          endMs: card.endMs,
+          videoKey,
+          durationMs: check.durationMs ?? 0,
+          width,
+          height,
+          videoCodec: "avc",
+          audioCodec: "aac",
+        });
+        made += 1;
+        onProgress({ projectId, phase: "cut", cardId: card.id, index, total: cards.length, fraction: 1, stored: card.id });
+      } catch (error) {
+        if (error instanceof FfmpegCancelled) {
+          cancelled = true;
+          break;
+        }
+        errors.push(`${card.id}: ${error instanceof Error ? error.message : String(error)}`);
+      } finally {
+        fs.rmSync(output, { force: true });
+      }
+    }
+  } finally {
+    ffJob = null;
+  }
+  return { made, errors, cancelled, doc: readReeviewDoc(projectId) };
+}
+
+/* ------------------------------------------------------------------------ */
 /* Clips                                                                     */
 /* ------------------------------------------------------------------------ */
 
@@ -415,7 +696,7 @@ export interface ClipInput {
   audioCodec?: string;
 }
 
-/** An MP4 cut in the renderer (mediabunny) for one card. */
+/** An MP4 cut for one card (renderer mediabunny, or ffmpeg in the main process). */
 export function storeReeviewClip(projectId: string, cardId: string, bytes: Buffer, input: ClipInput): ReeviewProjectDoc {
   const doc = readReeviewDoc(projectId);
   const card = doc.draft.cards.find((item) => item.id === cardId);
@@ -455,11 +736,23 @@ export function reeviewState(projectId: string, doc = readReeviewDoc(projectId))
   const videoPath = reeviewVideoPath(projectId);
   const clips: Record<string, string> = {};
   for (const [cardId, clip] of Object.entries(doc.clips)) if (reeviewClipPath(clip.assetId)) clips[cardId] = `rdmedia://media/reeview-clip/${clip.assetId}`;
+  const engine = doc.video?.engine ?? "browser";
+  const preview = engine === "ffmpeg" && videoPath ? reeviewPreviewPath(projectId, doc) : null;
+  const playable = engine === "ffmpeg" ? preview : videoPath;
+  const media: ReeviewMediaState = {
+    engine,
+    ffmpeg: !!ffmpegBinary(),
+    previewNeeded: engine === "ffmpeg" && !!videoPath,
+    previewReady: !!preview,
+  };
+  const tag =
+    engine === "ffmpeg" && doc.video?.preview ? `${doc.video.key.slice(0, 12)}-a${doc.video.preview.audioTrackId}` : (doc.video?.key.slice(0, 12) ?? "");
   return {
     doc,
     issues: validateReeviewDraft(doc.draft, doc.video?.durationMs),
-    urls: { video: videoPath ? `rdmedia://media/reeview-video/${projectId}?k=${doc.video!.key.slice(0, 12)}` : null, clips },
+    urls: { video: playable ? `rdmedia://media/reeview-video/${projectId}?k=${tag}` : null, clips },
     videoMissing: !!doc.video && !videoPath,
+    media,
   };
 }
 

@@ -121,6 +121,10 @@ import {
   importReeviewBytes,
   importReeviewDraft,
   linkReeviewVideo,
+  inspectReeviewVideo,
+  buildReeviewPreview,
+  cutReeviewClipsWithFfmpeg,
+  cancelReeviewFfmpeg,
   listReeviewProjects,
   looksLikeReeview,
   readReeviewDoc,
@@ -1322,7 +1326,9 @@ export function registerIpc(): void {
       const project = reeviewId(projectId);
       const file = await fileFromDropOrDialog(dropped, REEVIEW_VIDEO_EXTENSIONS, "media", [{ name: "Video", extensions: [...REEVIEW_VIDEO_EXTENSIONS] }], "Select the film video");
       if (!file) return null;
-      return reeviewState(project, linkReeviewVideo(project, file));
+      linkReeviewVideo(project, file);
+      // 1.0.52: ffmpeg decides whether the renderer can read the film or ffmpeg must.
+      return reeviewState(project, await inspectReeviewVideo(project));
     })();
   });
   ipcMain.handle(CH.reeviewVideoProbe, (_event, projectId: unknown, probe: unknown) => {
@@ -1352,6 +1358,30 @@ export function registerIpc(): void {
     notifyChanged();
     return outcome;
   });
+  ipcMain.handle(CH.reeviewUseFfmpeg, async (_event, projectId: unknown) => {
+    const project = reeviewId(projectId);
+    return reeviewState(project, await inspectReeviewVideo(project, true));
+  });
+  ipcMain.handle(CH.reeviewPreview, async (event, projectId: unknown) => {
+    const project = reeviewId(projectId);
+    const doc = await buildReeviewPreview(project, (payload) => {
+      if (!event.sender.isDestroyed()) event.sender.send(CH.reeviewProgress, payload);
+    });
+    return reeviewState(project, doc);
+  });
+  ipcMain.handle(CH.reeviewCutFfmpeg, async (event, projectId: unknown, cardIds: unknown, size: unknown) => {
+    const project = reeviewId(projectId);
+    if (!Array.isArray(cardIds) || cardIds.length > 64) throw new Error("cardIds must be a list");
+    const cards = cardIds.map((item) => str(item, "cardId", 8));
+    if (size !== "720" && size !== "540") throw new Error("size must be 720 or 540");
+    const outcome = await cutReeviewClipsWithFfmpeg(project, cards, size, (payload) => {
+      if (payload.stored) notifyChanged();
+      if (!event.sender.isDestroyed()) event.sender.send(CH.reeviewProgress, payload);
+    });
+    notifyChanged();
+    return { made: outcome.made, errors: outcome.errors, cancelled: outcome.cancelled, state: reeviewState(project, outcome.doc) };
+  });
+  ipcMain.handle(CH.reeviewCancelFfmpeg, () => cancelReeviewFfmpeg());
   ipcMain.handle(CH.reeviewSaveJson, (_event, projectId: unknown) => {
     const doc = readReeviewDoc(reeviewId(projectId));
     return saveTextFile({ defaultName: `${doc.id}.reeview.json`, contents: `${JSON.stringify(doc.draft, null, 2)}\n`, filters: [{ name: "ReeView JSON", extensions: ["json"] }] });

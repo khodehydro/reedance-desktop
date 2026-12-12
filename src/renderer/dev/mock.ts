@@ -1077,6 +1077,7 @@ export function createMockBridge(): StudioApi {
     issues: reeviewRules(doc.draft, doc.video?.durationMs),
     urls: { video: null, clips: {} },
     videoMissing: false,
+    media: { engine: doc.video?.engine ?? "browser", ffmpeg: true, previewNeeded: doc.video?.engine === "ffmpeg", previewReady: false },
   });
 
   return {
@@ -1132,6 +1133,36 @@ export function createMockBridge(): StudioApi {
         const fileName = `v${String(doc.contentVersionCode).padStart(6, "0")}-${"b".repeat(64)}.rdpack`;
         return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000 };
       },
+      useFfmpeg: async (projectId) => {
+        const doc = reeviewDoc(projectId);
+        if (doc.video) doc.video = { ...doc.video, engine: "ffmpeg", canDecodeVideo: true, canDecodeAudio: true };
+        return reeviewStateOf(doc);
+      },
+      buildPreview: async (projectId) => reeviewStateOf(reeviewDoc(projectId)),
+      cutWithFfmpeg: async (projectId, cardIds) => {
+        const doc = reeviewDoc(projectId);
+        for (const cardId of cardIds) {
+          const card = doc.draft.cards.find((item) => item.id === cardId);
+          if (!card) continue;
+          doc.clips[cardId] = {
+            assetId: `${"c".repeat(24)}.mp4`,
+            sha256: "c".repeat(64),
+            bytes: 4_000_000,
+            durationMs: card.endMs - card.startMs,
+            width: 1280,
+            height: 720,
+            startMs: card.startMs,
+            endMs: card.endMs,
+            videoKey: doc.video?.key ?? "",
+            videoCodec: "avc",
+            audioCodec: "aac",
+            cutAt: new Date().toISOString(),
+          };
+        }
+        return { made: cardIds.length, errors: [], cancelled: false, state: reeviewStateOf(doc) };
+      },
+      cancelFfmpeg: async () => undefined,
+      onProgress: () => () => undefined,
     },
     keys: {
       status: async (kind) => keyListStatus(kind),
