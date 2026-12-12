@@ -225,9 +225,11 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
  * `songId`, ReeTalk `dialogueId` + `categoryId`; `language` is shared.
  */
 export interface CatalogEntry {
-  kind: PackKind;
+  kind: PackKind | "reeview";
   songId?: string;
   dialogueId?: string;
+  /** ReeView (docs/interop/REEVIEW_ANDROID_FA.md): the film identity. */
+  movieId?: string;
   categoryId?: string;
   language: string;
   packageVersion: number;
@@ -261,6 +263,10 @@ export function decideUpdate(entry: CatalogEntry, installed: InstalledState | nu
   if (!validVersion(entry.packageVersion)) return { action: "refuse", reason: "catalog has no verified packageVersion" };
   if (entry.packageSha256 !== undefined && !/^[a-f0-9]{64}$/.test(entry.packageSha256)) {
     return { action: "refuse", reason: "catalog packageSha256 is not 64 lowercase hex" };
+  }
+  if (entry.kind === "reeview" && (!entry.packageSha256 || entry.packageSizeBytes === undefined)) {
+    // A ReeView pack is up to 256 MiB of video: the record must pin hash and size before anything is downloaded.
+    return { action: "refuse", reason: "a ReeView catalog record must carry packageSha256 and packageSizeBytes" };
   }
   if (entry.packageUrl === null) return { action: "refuse", reason: "no public package link (premium item)" };
   if (entry.packageUrl !== undefined) {
@@ -298,7 +304,7 @@ export function checkAgainstCatalog(inspection: PackInspection, entry: CatalogEn
     }
   }
   if (inspection.kind !== entry.kind) problems.push(`catalog expects a ${entry.kind} pack, the file is ${inspection.kind ?? "unreadable"}`);
-  const expectedId = entry.kind === "song" ? entry.songId : entry.dialogueId;
+  const expectedId = entry.kind === "song" ? entry.songId : entry.kind === "reeview" ? entry.movieId : entry.dialogueId;
   if (!expectedId) problems.push("catalog record has no package identity");
   else if (inspection.contentId !== expectedId) problems.push(`identity "${inspection.contentId}" ≠ catalog "${expectedId}"`);
   if (inspection.language !== entry.language) problems.push(`language "${inspection.language}" ≠ catalog "${entry.language}"`);

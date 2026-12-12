@@ -1,0 +1,1076 @@
+{
+  "contentType": "reeview",
+  "schemaVersion": 1,
+  "contentVersionCode": 1,
+  "movieId": "en-the-lighthouse-keeper",
+  "targetLanguage": "en",
+  "locale": "en-US",
+  "level": "B1",
+  "title": {
+    "fa": "نگهبان فانوس دریایی",
+    "en": "The Lighthouse Keeper"
+  },
+  "work": {
+    "kind": "animation",
+    "originalTitle": "The Lighthouse Keeper",
+    "year": 2024,
+    "studio": "Reedance sample (fictional)"
+  },
+  "summaryFa": "مایا، دختری کنجکاو، تابستان را پیش پدربزرگش که نگهبان یک فانوس دریایی قدیمی است می‌گذراند.",
+  "summaryEn": "Maya, a curious girl, spends the summer with her grandfather, the keeper of an old lighthouse.",
+  "speakers": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "nameFa": "مایا",
+      "gender": "female"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa Joe",
+      "nameFa": "پدربزرگ جو",
+      "gender": "male"
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-1",
+      "titleFa": "رسیدن به فانوس",
+      "titleEn": "Arriving at the lighthouse",
+      "contextFa": "مایا تازه با قایق رسیده و چمدانش را از پله‌ها بالا می‌کشد. پدربزرگ دم در منتظر است.",
+      "contextEn": "Maya has just arrived by boat and drags her suitcase up the steps. Grandpa waits at the door.",
+      "startMs": 312400,
+      "endMs": 330500,
+      "lines": [
+        {
+          "id": "c-1-l-1",
+          "speakerId": "grandpa",
+          "startMs": 700,
+          "endMs": 3200,
+          "text": "Well, look who finally made it!",
+          "translationFa": "ببین کی بالاخره رسید!",
+          "translationEn": "Look who finally arrived!",
+          "tokens": [
+            {
+              "surface": "Well",
+              "translationFa": "خب",
+              "translationEn": "well"
+            },
+            {
+              "surface": "look",
+              "translationFa": "ببین",
+              "translationEn": "look",
+              "lexemeId": "en:look"
+            },
+            {
+              "surface": "who",
+              "translationFa": "کی",
+              "translationEn": "who"
+            },
+            {
+              "surface": "finally",
+              "translationFa": "بالاخره",
+              "translationEn": "finally",
+              "lexemeId": "en:finally"
+            },
+            {
+              "surface": "made it",
+              "translationFa": "رسید",
+              "translationEn": "arrived",
+              "lexemeId": "en:make-it"
+            }
+          ],
+          "noteFa": "Well اول جمله یعنی «خب» و فقط حالت تعجب و شوق می‌دهد."
+        },
+        {
+          "id": "c-1-l-2",
+          "speakerId": "maya",
+          "startMs": 3800,
+          "endMs": 7500,
+          "text": "Grandpa! I'm gonna need, like, a hundred more stairs.",
+          "subtitleText": "Grandpa! I'll need a hundred more stairs.",
+          "translationFa": "پدربزرگ! فکر کنم صدتا پلهٔ دیگه هم لازم دارم.",
+          "translationEn": "Grandpa! I think I need a hundred more stairs.",
+          "tokens": [
+            {
+              "surface": "Grandpa",
+              "translationFa": "پدربزرگ",
+              "translationEn": "grandpa"
+            },
+            {
+              "surface": "I'm gonna",
+              "translationFa": "می‌خوام / قراره",
+              "translationEn": "I'm going to",
+              "lexemeId": "en:gonna"
+            },
+            {
+              "surface": "need",
+              "translationFa": "لازم داشتن",
+              "translationEn": "need"
+            },
+            {
+              "surface": "like",
+              "translationFa": "مثلاً (پرکنندهٔ کلام)",
+              "translationEn": "like (filler)",
+              "lexemeId": "en:like-filler"
+            },
+            {
+              "surface": "a hundred",
+              "translationFa": "صدتا",
+              "translationEn": "a hundred"
+            },
+            {
+              "surface": "more",
+              "translationFa": "دیگه",
+              "translationEn": "more"
+            },
+            {
+              "surface": "stairs",
+              "translationFa": "پله‌ها",
+              "translationEn": "stairs",
+              "lexemeId": "en:stairs"
+            }
+          ]
+        },
+        {
+          "id": "c-1-l-3",
+          "speakerId": "grandpa",
+          "startMs": 8400,
+          "endMs": 11900,
+          "text": "Ninety-seven, to be exact. You'll get used to it.",
+          "translationFa": "دقیقاً نود و هفت تا. عادت می‌کنی.",
+          "translationEn": "Ninety-seven exactly. You will get used to it.",
+          "tokens": [
+            {
+              "surface": "Ninety-seven",
+              "translationFa": "نود و هفت",
+              "translationEn": "ninety-seven"
+            },
+            {
+              "surface": "to be exact",
+              "translationFa": "دقیقاً",
+              "translationEn": "to be exact",
+              "lexemeId": "en:to-be-exact"
+            },
+            {
+              "surface": "You'll",
+              "translationFa": "تو ... خواهی",
+              "translationEn": "you will"
+            },
+            {
+              "surface": "get used to",
+              "translationFa": "عادت کردن به",
+              "translationEn": "get used to",
+              "lexemeId": "en:get-used-to"
+            },
+            {
+              "surface": "it",
+              "translationFa": "آن",
+              "translationEn": "it"
+            }
+          ]
+        },
+        {
+          "id": "c-1-l-4",
+          "speakerId": "maya",
+          "startMs": 12800,
+          "endMs": 16400,
+          "text": "Do you seriously climb these every single day?",
+          "translationFa": "جدی هر روز این‌ها رو بالا می‌ری؟",
+          "translationEn": "Do you really climb these every day?",
+          "tokens": [
+            {
+              "surface": "Do you",
+              "translationFa": "آیا تو",
+              "translationEn": "do you"
+            },
+            {
+              "surface": "seriously",
+              "translationFa": "جدی",
+              "translationEn": "seriously",
+              "lexemeId": "en:seriously"
+            },
+            {
+              "surface": "climb",
+              "translationFa": "بالا رفتن",
+              "translationEn": "climb",
+              "lexemeId": "en:climb"
+            },
+            {
+              "surface": "these",
+              "translationFa": "این‌ها",
+              "translationEn": "these"
+            },
+            {
+              "surface": "every single day",
+              "translationFa": "هر روز بی‌استثنا",
+              "translationEn": "every single day",
+              "lexemeId": "en:every-single-day"
+            }
+          ]
+        }
+      ],
+      "vocabulary": [
+        {
+          "lexemeId": "en:get-used-to",
+          "lemma": "get used to",
+          "normalizedKey": "get used to",
+          "translationFa": "عادت کردن به",
+          "translationEn": "become accustomed to",
+          "partFa": "فعل عبارتی",
+          "partEn": "phrasal verb",
+          "example": {
+            "text": "I got used to the cold after a week.",
+            "translationFa": "بعد از یک هفته به سرما عادت کردم.",
+            "translationEn": "After a week the cold was normal for me."
+          }
+        },
+        {
+          "lexemeId": "en:make-it",
+          "lemma": "make it",
+          "normalizedKey": "make it",
+          "translationFa": "رسیدن (به‌موقع یا بالاخره)",
+          "translationEn": "arrive, manage to get somewhere",
+          "partFa": "عبارت",
+          "partEn": "phrase",
+          "example": {
+            "text": "We made it just before the rain.",
+            "translationFa": "درست قبل از باران رسیدیم.",
+            "translationEn": "We arrived just before the rain."
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "c-1-g-1",
+          "lineIds": [
+            "c-1-l-2"
+          ],
+          "tagFa": "محاوره",
+          "tagEn": "Spoken",
+          "titleFa": "gonna = going to",
+          "titleEn": "gonna = going to",
+          "bodyFa": "در گفتار سریع going to به gonna تبدیل می‌شود. در نوشتهٔ رسمی ننویسید.",
+          "bodyEn": "In fast speech going to becomes gonna. Do not write it formally.",
+          "example": {
+            "text": "I'm gonna call you later.",
+            "translationFa": "بعداً بهت زنگ می‌زنم.",
+            "translationEn": "I'll call you later."
+          }
+        }
+      ],
+      "idioms": [
+        {
+          "id": "c-1-i-1",
+          "lineId": "c-1-l-3",
+          "text": "to be exact",
+          "translationFa": "دقیقش را بخواهی",
+          "translationEn": "precisely"
+        }
+      ],
+      "notes": [
+        {
+          "id": "c-1-n-1",
+          "kind": "colloquial",
+          "titleFa": "like به‌عنوان پرکنندهٔ کلام",
+          "bodyFa": "like این‌جا معنی «دوست داشتن» یا «مثل» ندارد؛ مثل «مثلاً» یا «یعنی» در فارسی، فقط برای مکث و اغراق است.",
+          "lineIds": [
+            "c-1-l-2"
+          ]
+        },
+        {
+          "id": "c-1-n-2",
+          "kind": "listening",
+          "titleFa": "made it شنیده می‌شود «مِیدیت»",
+          "bodyFa": "t آخر made به حرف بعدی وصل می‌شود و دو کلمه یکی شنیده می‌شوند.",
+          "lineIds": [
+            "c-1-l-1"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "c-1-q-1",
+          "type": "choice",
+          "lineId": "c-1-l-3",
+          "skillFa": "فهم",
+          "skillEn": "Meaning",
+          "promptFa": "منظور پدربزرگ از You'll get used to it چیست؟",
+          "promptEn": "What does Grandpa mean by “You'll get used to it”?",
+          "explanationFa": "get used to یعنی کم‌کم عادی شدن چیزی برای کسی.",
+          "explanationEn": "get used to = something slowly becomes normal for you.",
+          "options": [
+            {
+              "id": "a",
+              "fa": "کم‌کم برایت عادی می‌شود",
+              "en": "It will become normal for you"
+            },
+            {
+              "id": "b",
+              "fa": "قبلاً این کار را می‌کردی",
+              "en": "You used to do it"
+            },
+            {
+              "id": "c",
+              "fa": "از آن استفاده خواهی کرد",
+              "en": "You will use it"
+            }
+          ],
+          "correctId": "a"
+        }
+      ],
+      "clip": {
+        "path": "clip-c-1.mp4",
+        "mimeType": "video/mp4",
+        "durationMs": 18100,
+        "sha256": "4a943b9a0947b18c576bd494bedffabd352892dba1b1a02ce8fab2529d21ac91",
+        "width": 160,
+        "height": 90,
+        "sourceStartMs": 312400,
+        "sourceEndMs": 330500
+      }
+    },
+    {
+      "id": "c-2",
+      "titleFa": "شام در فانوس",
+      "titleEn": "Dinner in the lighthouse",
+      "contextFa": "شب اول است. پدربزرگ سوپ ماهی پخته و مایا با شک به کاسه نگاه می‌کند.",
+      "startMs": 905200,
+      "endMs": 916400,
+      "lines": [
+        {
+          "id": "c-2-l-1",
+          "speakerId": "grandpa",
+          "startMs": 700,
+          "endMs": 3100,
+          "text": "Go on, give it a try.",
+          "translationFa": "بخور دیگه، امتحانش کن.",
+          "translationEn": "Go ahead, try it.",
+          "tokens": [
+            {
+              "surface": "Go on",
+              "translationFa": "بفرما / ادامه بده",
+              "translationEn": "go ahead",
+              "lexemeId": "en:go-on"
+            },
+            {
+              "surface": "give it a try",
+              "translationFa": "امتحانش کن",
+              "translationEn": "try it",
+              "lexemeId": "en:give-it-a-try"
+            }
+          ]
+        },
+        {
+          "id": "c-2-l-2",
+          "speakerId": "maya",
+          "startMs": 3900,
+          "endMs": 6400,
+          "text": "It's actually not bad.",
+          "translationFa": "راستش بد نیست.",
+          "translationEn": "To be honest, it is not bad.",
+          "tokens": [
+            {
+              "surface": "It's",
+              "translationFa": "این ... است",
+              "translationEn": "it is"
+            },
+            {
+              "surface": "actually",
+              "translationFa": "راستش / در واقع",
+              "translationEn": "actually",
+              "lexemeId": "en:actually"
+            },
+            {
+              "surface": "not bad",
+              "translationFa": "بد نیست",
+              "translationEn": "not bad",
+              "lexemeId": "en:not-bad"
+            }
+          ]
+        },
+        {
+          "id": "c-2-l-3",
+          "speakerId": "grandpa",
+          "startMs": 7100,
+          "endMs": 10500,
+          "text": "Told you. Your grandma's recipe never fails.",
+          "translationFa": "گفتم که. دستور پخت مادربزرگت هیچ‌وقت خراب نمی‌شه.",
+          "translationEn": "I told you. Your grandmother's recipe always works.",
+          "tokens": [
+            {
+              "surface": "Told you",
+              "translationFa": "گفتم که",
+              "translationEn": "I told you",
+              "lexemeId": "en:told-you"
+            },
+            {
+              "surface": "Your grandma's",
+              "translationFa": "مادربزرگت",
+              "translationEn": "your grandmother's"
+            },
+            {
+              "surface": "recipe",
+              "translationFa": "دستور پخت",
+              "translationEn": "recipe",
+              "lexemeId": "en:recipe"
+            },
+            {
+              "surface": "never fails",
+              "translationFa": "هیچ‌وقت خراب نمی‌شه",
+              "translationEn": "always works",
+              "lexemeId": "en:never-fail"
+            }
+          ]
+        }
+      ],
+      "vocabulary": [
+        {
+          "lexemeId": "en:give-it-a-try",
+          "lemma": "give it a try",
+          "normalizedKey": "give it a try",
+          "translationFa": "امتحانش کردن",
+          "translationEn": "try something",
+          "partFa": "عبارت",
+          "partEn": "phrase",
+          "example": {
+            "text": "I've never skated, but I'll give it a try.",
+            "translationFa": "هیچ‌وقت اسکیت نکرده‌ام، ولی امتحانش می‌کنم.",
+            "translationEn": "I have never skated, but I will try."
+          }
+        }
+      ],
+      "grammar": [],
+      "idioms": [],
+      "notes": [
+        {
+          "id": "c-2-n-1",
+          "kind": "colloquial",
+          "titleFa": "Told you بدون I",
+          "bodyFa": "در گفتار، فاعل I را می‌اندازند: Told you = I told you «گفتم که».",
+          "lineIds": [
+            "c-2-l-3"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "c-2-q-1",
+          "type": "choice",
+          "lineId": "c-2-l-2",
+          "skillFa": "فهم",
+          "skillEn": "Meaning",
+          "promptFa": "نظر مایا دربارهٔ سوپ چیست؟",
+          "promptEn": "What does Maya think of the soup?",
+          "explanationFa": "actually not bad یعنی برخلاف انتظارش خوب است.",
+          "explanationEn": "actually not bad = better than she expected.",
+          "options": [
+            {
+              "id": "a",
+              "fa": "بهتر از انتظارش است",
+              "en": "Better than she expected"
+            },
+            {
+              "id": "b",
+              "fa": "خیلی بد است",
+              "en": "Very bad"
+            }
+          ],
+          "correctId": "a"
+        }
+      ],
+      "clip": {
+        "path": "clip-c-2.mp4",
+        "mimeType": "video/mp4",
+        "durationMs": 11200,
+        "sha256": "91244845e331b5827daf2693907307848e0b227d9d30a094444669ea79c6388f",
+        "width": 160,
+        "height": 90,
+        "sourceStartMs": 905200,
+        "sourceEndMs": 916400
+      }
+    },
+    {
+      "id": "c-3",
+      "titleFa": "نور خاموش شد",
+      "titleEn": "The light goes out",
+      "contextFa": "شب طوفانی است. چراغ بالای فانوس ناگهان خاموش می‌شود و پدربزرگ نگران است.",
+      "startMs": 1819900,
+      "endMs": 1835000,
+      "lines": [
+        {
+          "id": "c-3-l-1",
+          "speakerId": "grandpa",
+          "startMs": 1400,
+          "endMs": 4100,
+          "text": "That's not good. That's not good at all.",
+          "translationFa": "این خوب نیست. اصلاً خوب نیست.",
+          "translationEn": "This is bad. This is very bad.",
+          "tokens": [
+            {
+              "surface": "That's",
+              "translationFa": "این ... است",
+              "translationEn": "that is"
+            },
+            {
+              "surface": "not good",
+              "translationFa": "خوب نیست",
+              "translationEn": "not good"
+            },
+            {
+              "surface": "That's",
+              "translationFa": "این ... است",
+              "translationEn": "that is"
+            },
+            {
+              "surface": "not good at all",
+              "translationFa": "اصلاً خوب نیست",
+              "translationEn": "not good at all",
+              "lexemeId": "en:at-all"
+            }
+          ]
+        },
+        {
+          "id": "c-3-l-2",
+          "speakerId": "maya",
+          "startMs": 5000,
+          "endMs": 7700,
+          "text": "What happens if the ships can't see it?",
+          "translationFa": "اگه کشتی‌ها نبیننش چی می‌شه؟",
+          "translationEn": "What happens if the ships cannot see it?",
+          "tokens": [
+            {
+              "surface": "What happens",
+              "translationFa": "چی می‌شه",
+              "translationEn": "what happens"
+            },
+            {
+              "surface": "if",
+              "translationFa": "اگه",
+              "translationEn": "if"
+            },
+            {
+              "surface": "the ships",
+              "translationFa": "کشتی‌ها",
+              "translationEn": "the ships",
+              "lexemeId": "en:ship"
+            },
+            {
+              "surface": "can't see",
+              "translationFa": "نمی‌تونن ببینن",
+              "translationEn": "cannot see"
+            },
+            {
+              "surface": "it",
+              "translationFa": "آن را",
+              "translationEn": "it"
+            }
+          ]
+        },
+        {
+          "id": "c-3-l-3",
+          "speakerId": "grandpa",
+          "startMs": 8500,
+          "endMs": 13000,
+          "text": "Then we'd better fix it before they get here. Grab the toolbox!",
+          "translationFa": "پس بهتره قبل از اینکه برسن درستش کنیم. جعبه‌ابزار رو بردار!",
+          "translationEn": "Then we should fix it before they arrive. Take the toolbox!",
+          "tokens": [
+            {
+              "surface": "Then",
+              "translationFa": "پس",
+              "translationEn": "then"
+            },
+            {
+              "surface": "we'd better",
+              "translationFa": "بهتره",
+              "translationEn": "we had better",
+              "lexemeId": "en:had-better"
+            },
+            {
+              "surface": "fix",
+              "translationFa": "درست کردن",
+              "translationEn": "fix",
+              "lexemeId": "en:fix"
+            },
+            {
+              "surface": "it",
+              "translationFa": "آن را",
+              "translationEn": "it"
+            },
+            {
+              "surface": "before",
+              "translationFa": "قبل از اینکه",
+              "translationEn": "before"
+            },
+            {
+              "surface": "they",
+              "translationFa": "آن‌ها",
+              "translationEn": "they"
+            },
+            {
+              "surface": "get here",
+              "translationFa": "برسن این‌جا",
+              "translationEn": "arrive here"
+            },
+            {
+              "surface": "Grab",
+              "translationFa": "بردار / بقاپ",
+              "translationEn": "grab",
+              "lexemeId": "en:grab"
+            },
+            {
+              "surface": "the toolbox",
+              "translationFa": "جعبه‌ابزار",
+              "translationEn": "the toolbox",
+              "lexemeId": "en:toolbox"
+            }
+          ]
+        }
+      ],
+      "vocabulary": [
+        {
+          "lexemeId": "en:grab",
+          "lemma": "grab",
+          "normalizedKey": "grab",
+          "translationFa": "سریع برداشتن، قاپیدن",
+          "translationEn": "take quickly",
+          "partFa": "فعل",
+          "partEn": "verb",
+          "example": {
+            "text": "Grab a coffee and sit down.",
+            "translationFa": "یک قهوه بردار و بنشین.",
+            "translationEn": "Take a coffee and sit down."
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "c-3-g-1",
+          "lineIds": [
+            "c-3-l-3"
+          ],
+          "tagFa": "توصیه",
+          "tagEn": "Advice",
+          "titleFa": "had better (’d better) + فعل ساده",
+          "titleEn": "had better + base verb",
+          "bodyFa": "برای توصیهٔ فوری و جدی؛ یعنی «بهتر است ... وگرنه ...». بعدش to نمی‌آید.",
+          "bodyEn": "Strong, urgent advice: or else something bad happens. No to after it.",
+          "example": {
+            "text": "You'd better leave now.",
+            "translationFa": "بهتره همین الان بری.",
+            "translationEn": "You should leave now."
+          }
+        }
+      ],
+      "idioms": [],
+      "notes": [
+        {
+          "id": "c-3-n-1",
+          "kind": "mistake",
+          "titleFa": "نگویید had better to fix",
+          "bodyFa": "فارسی‌زبان‌ها معمولاً بعد از had better «to» می‌گذارند. درست: we'd better fix.",
+          "lineIds": [
+            "c-3-l-3"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "c-3-q-1",
+          "type": "order",
+          "lineId": "c-3-l-3",
+          "skillFa": "ساختار جمله",
+          "skillEn": "Word order",
+          "promptFa": "جمله را مرتب کن.",
+          "promptEn": "Put the sentence in order.",
+          "explanationFa": "had better بلافاصله فعل ساده می‌گیرد.",
+          "explanationEn": "had better is followed directly by the base verb.",
+          "chunks": [
+            {
+              "id": "a",
+              "text": "we'd"
+            },
+            {
+              "id": "b",
+              "text": "better"
+            },
+            {
+              "id": "c",
+              "text": "fix"
+            },
+            {
+              "id": "d",
+              "text": "it"
+            }
+          ]
+        }
+      ],
+      "clip": {
+        "path": "clip-c-3.mp4",
+        "mimeType": "video/mp4",
+        "durationMs": 15100,
+        "sha256": "5aa1163521754adb2039ced39697e50b86b416adb14063fbc27e547d889dea47",
+        "width": 160,
+        "height": 90,
+        "sourceStartMs": 1819900,
+        "sourceEndMs": 1835000
+      }
+    },
+    {
+      "id": "c-4",
+      "titleFa": "نامهٔ مادر",
+      "titleEn": "A letter from Mom",
+      "contextFa": "قایق پست رسیده و مایا نامه‌ای از مادرش را بلند می‌خواند.",
+      "startMs": 3302400,
+      "endMs": 3313100,
+      "lines": [
+        {
+          "id": "c-4-l-1",
+          "speakerId": "maya",
+          "startMs": 600,
+          "endMs": 3800,
+          "text": "Mom says she misses me a lot.",
+          "translationFa": "مامان می‌گه خیلی دلش برام تنگ شده.",
+          "translationEn": "Mom says she misses me very much.",
+          "tokens": [
+            {
+              "surface": "Mom",
+              "translationFa": "مامان",
+              "translationEn": "mom"
+            },
+            {
+              "surface": "says",
+              "translationFa": "می‌گه",
+              "translationEn": "says"
+            },
+            {
+              "surface": "she",
+              "translationFa": "او",
+              "translationEn": "she"
+            },
+            {
+              "surface": "misses me",
+              "translationFa": "دلش برام تنگ شده",
+              "translationEn": "misses me",
+              "lexemeId": "en:miss"
+            },
+            {
+              "surface": "a lot",
+              "translationFa": "خیلی",
+              "translationEn": "very much",
+              "lexemeId": "en:a-lot"
+            }
+          ]
+        },
+        {
+          "id": "c-4-l-2",
+          "speakerId": "grandpa",
+          "startMs": 4600,
+          "endMs": 10000,
+          "text": "Well, write her back before the boat leaves.",
+          "translationFa": "خب، قبل از اینکه قایق بره جوابش رو بنویس.",
+          "translationEn": "Well, answer her letter before the boat goes.",
+          "tokens": [
+            {
+              "surface": "Well",
+              "translationFa": "خب",
+              "translationEn": "well"
+            },
+            {
+              "surface": "write her back",
+              "translationFa": "جوابش رو بنویس",
+              "translationEn": "answer her",
+              "lexemeId": "en:write-back"
+            },
+            {
+              "surface": "before",
+              "translationFa": "قبل از اینکه",
+              "translationEn": "before"
+            },
+            {
+              "surface": "the boat",
+              "translationFa": "قایق",
+              "translationEn": "the boat"
+            },
+            {
+              "surface": "leaves",
+              "translationFa": "بره",
+              "translationEn": "leaves",
+              "lexemeId": "en:leave"
+            }
+          ]
+        }
+      ],
+      "vocabulary": [
+        {
+          "lexemeId": "en:write-back",
+          "lemma": "write back",
+          "normalizedKey": "write back",
+          "translationFa": "جواب نامه را دادن",
+          "translationEn": "answer a letter or message",
+          "partFa": "فعل عبارتی",
+          "partEn": "phrasal verb",
+          "example": {
+            "text": "She wrote back the same day.",
+            "translationFa": "همان روز جواب داد.",
+            "translationEn": "She answered on the same day."
+          }
+        }
+      ],
+      "grammar": [],
+      "idioms": [],
+      "notes": [
+        {
+          "id": "c-4-n-1",
+          "kind": "usage",
+          "titleFa": "miss یعنی دلتنگ بودن",
+          "bodyFa": "I miss you یعنی «دلم برات تنگ شده»؛ ترتیب برعکس فارسی است: کسی که دلتنگ است فاعل است.",
+          "lineIds": [
+            "c-4-l-1"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "c-4-q-1",
+          "type": "typing",
+          "lineId": "c-4-l-2",
+          "skillFa": "شنیدن",
+          "skillEn": "Listening",
+          "promptFa": "جای خالی را پر کنید.",
+          "promptEn": "Fill in the gap.",
+          "context": "Well, write her ___ before the boat leaves.",
+          "accepted": [
+            "back"
+          ],
+          "explanationFa": "write back یعنی جواب نامه را دادن.",
+          "explanationEn": "write back = answer a letter."
+        }
+      ],
+      "clip": {
+        "path": "clip-c-4.mp4",
+        "mimeType": "video/mp4",
+        "durationMs": 10700,
+        "sha256": "544e61fb961b71f3f5e6010f9f89880df365c558c0a88c50396a4bb2cd3698c2",
+        "width": 160,
+        "height": 90,
+        "sourceStartMs": 3302400,
+        "sourceEndMs": 3313100
+      }
+    },
+    {
+      "id": "c-5",
+      "titleFa": "صبح بعد از طوفان",
+      "titleEn": "The morning after the storm",
+      "contextFa": "طوفان تمام شده. مایا و پدربزرگ خسته روی بالکن فانوس نشسته‌اند و دریا آرام است.",
+      "startMs": 4210000,
+      "endMs": 4225000,
+      "lines": [
+        {
+          "id": "c-5-l-1",
+          "speakerId": "maya",
+          "startMs": 700,
+          "endMs": 3900,
+          "text": "I can't believe we pulled that off.",
+          "translationFa": "باورم نمی‌شه از پسش براومدیم.",
+          "translationEn": "I can't believe we managed to do that.",
+          "tokens": [
+            {
+              "surface": "I can't believe",
+              "translationFa": "باورم نمی‌شه",
+              "translationEn": "I can't believe"
+            },
+            {
+              "surface": "we",
+              "translationFa": "ما",
+              "translationEn": "we"
+            },
+            {
+              "surface": "pulled",
+              "translationFa": "از پس ... براومدیم",
+              "translationEn": "managed",
+              "lexemeId": "en:pull-off"
+            },
+            {
+              "surface": "that",
+              "translationFa": "آن را",
+              "translationEn": "that"
+            },
+            {
+              "surface": "off",
+              "translationFa": "(بخش دوم فعل)",
+              "translationEn": "(particle)"
+            }
+          ]
+        },
+        {
+          "id": "c-5-l-2",
+          "speakerId": "grandpa",
+          "startMs": 4800,
+          "endMs": 8600,
+          "text": "You were a natural up there, kiddo.",
+          "translationFa": "اون بالا انگار مادرزادی بلد بودی، بچه‌جون.",
+          "translationEn": "You were naturally good at it up there, kid.",
+          "tokens": [
+            {
+              "surface": "You were",
+              "translationFa": "تو بودی",
+              "translationEn": "you were"
+            },
+            {
+              "surface": "a natural",
+              "translationFa": "کسی که ذاتاً بلد است",
+              "translationEn": "a natural",
+              "lexemeId": "en:a-natural"
+            },
+            {
+              "surface": "up there",
+              "translationFa": "اون بالا",
+              "translationEn": "up there"
+            },
+            {
+              "surface": "kiddo",
+              "translationFa": "بچه‌جون",
+              "translationEn": "kid (affectionate)",
+              "lexemeId": "en:kiddo"
+            }
+          ]
+        },
+        {
+          "id": "c-5-l-3",
+          "speakerId": "maya",
+          "startMs": 9500,
+          "endMs": 13400,
+          "text": "Does that mean I get to stay next summer too?",
+          "translationFa": "یعنی تابستون بعد هم می‌تونم بمونم؟",
+          "translationEn": "Does that mean I can stay next summer too?",
+          "tokens": [
+            {
+              "surface": "Does that mean",
+              "translationFa": "یعنی",
+              "translationEn": "does that mean"
+            },
+            {
+              "surface": "I get to",
+              "translationFa": "اجازه دارم / فرصتش رو دارم",
+              "translationEn": "I am allowed to",
+              "lexemeId": "en:get-to"
+            },
+            {
+              "surface": "stay",
+              "translationFa": "ماندن",
+              "translationEn": "stay"
+            },
+            {
+              "surface": "next summer",
+              "translationFa": "تابستان بعد",
+              "translationEn": "next summer"
+            },
+            {
+              "surface": "too",
+              "translationFa": "هم",
+              "translationEn": "too"
+            }
+          ]
+        }
+      ],
+      "vocabulary": [
+        {
+          "lexemeId": "en:pull-off",
+          "lemma": "pull off",
+          "normalizedKey": "pull off",
+          "translationFa": "از پس کار سختی برآمدن",
+          "translationEn": "succeed at something difficult",
+          "partFa": "فعل عبارتی",
+          "partEn": "phrasal verb",
+          "example": {
+            "text": "Nobody thought she could pull it off.",
+            "translationFa": "هیچ‌کس فکر نمی‌کرد از پسش بربیاید.",
+            "translationEn": "Nobody thought she could do it."
+          }
+        },
+        {
+          "lexemeId": "en:a-natural",
+          "lemma": "a natural",
+          "normalizedKey": "a natural",
+          "translationFa": "آدمی که ذاتاً در کاری خوب است",
+          "translationEn": "someone naturally good at something",
+          "partFa": "اسم",
+          "partEn": "noun",
+          "example": {
+            "text": "He's a natural on the piano.",
+            "translationFa": "او ذاتاً پیانو را خوب می‌زند.",
+            "translationEn": "He is naturally good at the piano."
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "c-5-g-1",
+          "lineIds": [
+            "c-5-l-3"
+          ],
+          "tagFa": "اجازه و فرصت",
+          "tagEn": "Permission",
+          "titleFa": "get to + فعل",
+          "titleEn": "get to + verb",
+          "bodyFa": "get to یعنی «اجازه یا فرصت کاری را داشتن» و حس خوش‌شانسی دارد؛ با have to (مجبور بودن) فرق دارد.",
+          "bodyEn": "get to = be allowed or have the chance; it feels lucky, unlike have to.",
+          "example": {
+            "text": "We got to meet the actors!",
+            "translationFa": "فرصت کردیم بازیگرها را ببینیم!",
+            "translationEn": "We had the chance to meet the actors!"
+          }
+        }
+      ],
+      "idioms": [
+        {
+          "id": "c-5-i-1",
+          "lineId": "c-5-l-1",
+          "text": "pull (something) off",
+          "translationFa": "از پس کاری برآمدن",
+          "translationEn": "manage something difficult"
+        }
+      ],
+      "notes": [
+        {
+          "id": "c-5-n-1",
+          "kind": "culture",
+          "titleFa": "kiddo",
+          "bodyFa": "kiddo خطاب صمیمی بزرگ‌ترها به بچه یا جوان‌تر است؛ مثل «بچه‌جون». به همسن یا غریبه نگویید.",
+          "lineIds": [
+            "c-5-l-2"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "c-5-q-1",
+          "type": "typing",
+          "lineId": "c-5-l-1",
+          "skillFa": "شنیدن",
+          "skillEn": "Listening",
+          "promptFa": "جای خالی را بنویس.",
+          "promptEn": "Fill the gap.",
+          "context": "I can't believe we pulled that ___.",
+          "accepted": [
+            "off"
+          ],
+          "explanationFa": "pull off فعل دوبخشی است و off آخر جمله می‌آید.",
+          "explanationEn": "pull off is a phrasal verb; off goes at the end."
+        }
+      ],
+      "clip": {
+        "path": "clip-c-5.mp4",
+        "mimeType": "video/mp4",
+        "durationMs": 15000,
+        "sha256": "2a74e4465022fa35d88333b91c58b5417f1f90fc576d232300946b9eab241645",
+        "width": 160,
+        "height": 90,
+        "sourceStartMs": 4210000,
+        "sourceEndMs": 4225000
+      }
+    }
+  ]
+}

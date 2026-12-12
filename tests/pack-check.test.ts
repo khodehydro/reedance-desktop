@@ -204,7 +204,10 @@ test("contracts/fixtures/android-packs: every pack matches index.json", () => {
   const walk = (dir: string): void => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
+      // reeview/ has its own index.json (tests/reeview-fixtures.test.ts).
+      if (entry.isDirectory()) {
+        if (path.relative(androidPacks, full) !== "reeview") walk(full);
+      }
       else if (entry.name.endsWith(".rdpack")) onDisk.add(path.relative(androidPacks, full).split(path.sep).join("/"));
     }
   };

@@ -83,7 +83,7 @@
 
 ## ۳. قرارداد اندروید
 
-این بخش را به عامل اندروید بدهید.
+> **راهنمای کامل و قطعی ایجنت اندروید فایل جداست: [`REEVIEW_ANDROID_FA.md`](REEVIEW_ANDROID_FA.md).** نصب‌کننده، ZIP، شمای خودبسندهٔ `contracts/reeview.android.schema.json`، قاعده‌های RV1 تا RV12، کاتالوگ، لایتنر، صفحه‌ها، فیکسچرهای واقعی `contracts/fixtures/android-packs/reeview/` و فهرست تست‌ها همه در آن فایل است. متن پایین خلاصهٔ قدیمی است. هر جا این دو فرق داشتند، آن فایل معتبر است.
 
 ```text
 ReeView نوع سوم محتوای Reedance است، کنار song و reetalk: یادگیری زبان با صحنه‌های کوتاه فیلم و انیمیشن.
@@ -124,8 +124,8 @@ ReeView نوع سوم محتوای Reedance است، کنار song و reetalk: �
 3. lexemeIdها را با واژه‌های آهنگ‌ها یکی کن تا مرور واژگان مشترک باشد.
 
 == ملاحظات ==
-- ReeView در CatalogEntry فعلی (song/reetalk) نیست. تحویل بسته فعلاً از همان مسیر آرشیو است.
-  برای افزودن kind: "reeview" به کاتالوگ، اول با استودیو هماهنگ کن.
+- کاتالوگ: CatalogEntry استودیو حالا kind: "reeview" با movieId دارد (packageUrl، packageVersion، packageSha256،
+  packageSizeBytes؛ sha256 و حجم اجباری‌اند). در اپ: assets/reeview_catalog.json (REEVIEW_ANDROID_FA.md §8).
 - بسته کلیپ‌ها را بدون فشرده‌سازی دارد. می‌شود کلیپ‌ها را مستقیم از ZIP خواند یا یک‌بار در حافظهٔ داخلی استخراج کرد.
 - محتوا به ۷ زبان است (en، es، ko، tr، de، fr، ru) و rtl فقط برای متن‌های فارسی است.
 ```

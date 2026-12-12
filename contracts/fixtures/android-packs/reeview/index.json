@@ -1,0 +1,465 @@
+{
+  "description": "Real Reedance Studio ReeView packs for the Android app (docs/interop/REEVIEW_ANDROID_FA.md). Every pack is encrypted with the embedded enc-main key. Plaintext ZIP: reeview.json (deflate) + clip-c-N.mp4 (STORE), nothing else. Clips are 160x90 H.264 Main + AAC-LC stereo 48 kHz; each line's time holds one tone (line 1 = 440 Hz, line 2 = 550 Hz, line 3 = 660 Hz, +110 Hz per line) and silence elsewhere, so playing one sentence must give exactly one tone. `cases`: given the installed state and the catalog record, `button` is what the app shows before downloading and `expect` is the outcome after downloading `file` (install = activate; reject = keep the previous install untouched; refuse = never download; no-action = up to date).",
+  "generatedBy": "Reedance Studio 1.0.51",
+  "generatedAt": "2026-12-12T19:34:21.413Z",
+  "encryptionKeyId": "enc-main",
+  "source": "contracts/fixtures/reeview-lighthouse.reeview.json",
+  "lineTonesHz": [
+    440,
+    550,
+    660,
+    770,
+    880
+  ],
+  "versionRule": "reeview.json contentVersionCode, integer 1…2147483647; movieId and targetLanguage fixed across versions; a versioned file name repeats it.",
+  "packs": [
+    {
+      "file": "v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack",
+      "kind": "reeview",
+      "movieId": "en-the-lighthouse-keeper",
+      "language": "en",
+      "version": 1,
+      "sha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+      "sizeBytes": 212360,
+      "entries": [
+        "reeview.json",
+        "clip-c-1.mp4",
+        "clip-c-2.mp4",
+        "clip-c-3.mp4",
+        "clip-c-4.mp4",
+        "clip-c-5.mp4"
+      ],
+      "installable": true
+    },
+    {
+      "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+      "kind": "reeview",
+      "movieId": "en-the-lighthouse-keeper",
+      "language": "en",
+      "version": 2,
+      "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d",
+      "sizeBytes": 212377,
+      "entries": [
+        "reeview.json",
+        "clip-c-1.mp4",
+        "clip-c-2.mp4",
+        "clip-c-3.mp4",
+        "clip-c-4.mp4",
+        "clip-c-5.mp4"
+      ],
+      "installable": true
+    },
+    {
+      "file": "invalid/reeview-version-3-named-4/v000004-e057b0ada053616d27fb84cfcb2edc4a48721fe0f6008c6bc9fb336201288fe2.rdpack",
+      "kind": "reeview",
+      "movieId": "en-the-lighthouse-keeper",
+      "language": "en",
+      "version": 3,
+      "sha256": "e057b0ada053616d27fb84cfcb2edc4a48721fe0f6008c6bc9fb336201288fe2",
+      "sizeBytes": 212377,
+      "entries": [
+        "reeview.json",
+        "clip-c-1.mp4",
+        "clip-c-2.mp4",
+        "clip-c-3.mp4",
+        "clip-c-4.mp4",
+        "clip-c-5.mp4"
+      ],
+      "installable": false,
+      "problems": [
+        "file name says v4 but the pack says v3"
+      ]
+    },
+    {
+      "file": "invalid/reeview-broken-clip/v000003-97914dc6ad84047f9668b2a5397afa7eac8764277c7427b2113e55018091d509.rdpack",
+      "kind": "reeview",
+      "movieId": "en-the-lighthouse-keeper",
+      "language": "en",
+      "version": 3,
+      "sha256": "97914dc6ad84047f9668b2a5397afa7eac8764277c7427b2113e55018091d509",
+      "sizeBytes": 212377,
+      "entries": [
+        "reeview.json",
+        "clip-c-1.mp4",
+        "clip-c-2.mp4",
+        "clip-c-3.mp4",
+        "clip-c-4.mp4",
+        "clip-c-5.mp4"
+      ],
+      "installable": false,
+      "problems": [
+        "clip of c-2 bytes do not match the sha256 declared in the content file"
+      ]
+    },
+    {
+      "file": "invalid/reeview-line-outside-clip/v000003-3954cf6cf2ef152198f7065d60bc3b0d66b25b2739733acd5e7cc56f8ced4229.rdpack",
+      "kind": "reeview",
+      "movieId": "en-the-lighthouse-keeper",
+      "language": "en",
+      "version": 3,
+      "sha256": "3954cf6cf2ef152198f7065d60bc3b0d66b25b2739733acd5e7cc56f8ced4229",
+      "sizeBytes": 212377,
+      "entries": [
+        "reeview.json",
+        "clip-c-1.mp4",
+        "clip-c-2.mp4",
+        "clip-c-3.mp4",
+        "clip-c-4.mp4",
+        "clip-c-5.mp4"
+      ],
+      "installable": false,
+      "problems": [
+        "cards.c-1.lines.c-1-l-4 line time is outside its clip"
+      ]
+    },
+    {
+      "file": "invalid/reeview-undeclared-clip/v000003-a48cb9e4e9aad01529aa693e8e2476260377e22e5a400087b54c196dde71e6e0.rdpack",
+      "kind": "reeview",
+      "movieId": "en-the-lighthouse-keeper",
+      "language": "en",
+      "version": 3,
+      "sha256": "a48cb9e4e9aad01529aa693e8e2476260377e22e5a400087b54c196dde71e6e0",
+      "sizeBytes": 255957,
+      "entries": [
+        "reeview.json",
+        "clip-c-1.mp4",
+        "clip-c-2.mp4",
+        "clip-c-3.mp4",
+        "clip-c-4.mp4",
+        "clip-c-5.mp4",
+        "clip-c-6.mp4"
+      ],
+      "installable": false,
+      "problems": [
+        "the pack holds clip-c-6.mp4 that reeview.json does not declare"
+      ]
+    },
+    {
+      "file": "invalid/reeview-missing-clip/v000003-0dc267532b6bc940a69a52de3263ae3d6cc34cbda0434a0d5be331bd07560626.rdpack",
+      "kind": "reeview",
+      "movieId": "en-the-lighthouse-keeper",
+      "language": "en",
+      "version": 3,
+      "sha256": "0dc267532b6bc940a69a52de3263ae3d6cc34cbda0434a0d5be331bd07560626",
+      "sizeBytes": 168797,
+      "entries": [
+        "reeview.json",
+        "clip-c-1.mp4",
+        "clip-c-2.mp4",
+        "clip-c-3.mp4",
+        "clip-c-4.mp4"
+      ],
+      "installable": false,
+      "problems": [
+        "clip of c-5 clip-c-5.mp4 is missing from the pack"
+      ]
+    },
+    {
+      "file": "invalid/reeview-tampered/v000002-358f7973df65a872c55d15ef5e2894c848ce6d757cea4c024d560e3613baa1db.rdpack",
+      "kind": null,
+      "movieId": "",
+      "language": "",
+      "version": null,
+      "sha256": "358f7973df65a872c55d15ef5e2894c848ce6d757cea4c024d560e3613baa1db",
+      "sizeBytes": 212377,
+      "entries": [],
+      "installable": false,
+      "problems": [
+        "cannot open the pack (header/AES-GCM): Unsupported state or unable to authenticate data"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "reeview-install-v1",
+      "installed": null,
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+        "packageSizeBytes": 212360,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack"
+      },
+      "file": "v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack",
+      "expect": "install",
+      "button": "download"
+    },
+    {
+      "id": "reeview-update-v2",
+      "installed": {
+        "file": "v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack",
+        "version": 1,
+        "sha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack"
+      },
+      "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+      "expect": "install",
+      "button": "update"
+    },
+    {
+      "id": "reeview-up-to-date",
+      "installed": {
+        "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+        "version": 2,
+        "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack"
+      },
+      "file": null,
+      "expect": "no-action",
+      "button": "none"
+    },
+    {
+      "id": "reeview-rollback-v1-after-v2",
+      "installed": {
+        "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+        "version": 2,
+        "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+        "packageSizeBytes": 212360,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack"
+      },
+      "file": null,
+      "expect": "refuse",
+      "button": "none",
+      "reason": "older than the installed version"
+    },
+    {
+      "id": "reeview-same-version-other-hash",
+      "installed": {
+        "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+        "version": 2,
+        "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack"
+      },
+      "file": null,
+      "expect": "refuse",
+      "button": "none",
+      "reason": "same version with a different sha256"
+    },
+    {
+      "id": "reeview-wrong-movie-id",
+      "installed": null,
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-another-film",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack"
+      },
+      "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+      "expect": "reject",
+      "button": "download",
+      "reason": "identity"
+    },
+    {
+      "id": "reeview-wrong-language",
+      "installed": null,
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "es",
+        "packageVersion": 2,
+        "packageSha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack"
+      },
+      "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+      "expect": "reject",
+      "button": "download",
+      "reason": "language"
+    },
+    {
+      "id": "reeview-version-differs-from-name",
+      "installed": {
+        "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+        "version": 2,
+        "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 4,
+        "packageSha256": "e057b0ada053616d27fb84cfcb2edc4a48721fe0f6008c6bc9fb336201288fe2",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000004-e057b0ada053616d27fb84cfcb2edc4a48721fe0f6008c6bc9fb336201288fe2.rdpack"
+      },
+      "file": "invalid/reeview-version-3-named-4/v000004-e057b0ada053616d27fb84cfcb2edc4a48721fe0f6008c6bc9fb336201288fe2.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "file name says v4 but reeview.json says v3"
+    },
+    {
+      "id": "reeview-broken-clip",
+      "installed": {
+        "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+        "version": 2,
+        "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 3,
+        "packageSha256": "97914dc6ad84047f9668b2a5397afa7eac8764277c7427b2113e55018091d509",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000003-97914dc6ad84047f9668b2a5397afa7eac8764277c7427b2113e55018091d509.rdpack"
+      },
+      "file": "invalid/reeview-broken-clip/v000003-97914dc6ad84047f9668b2a5397afa7eac8764277c7427b2113e55018091d509.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "clip-c-2.mp4 bytes do not match clip.sha256"
+    },
+    {
+      "id": "reeview-line-outside-clip",
+      "installed": {
+        "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+        "version": 2,
+        "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 3,
+        "packageSha256": "3954cf6cf2ef152198f7065d60bc3b0d66b25b2739733acd5e7cc56f8ced4229",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000003-3954cf6cf2ef152198f7065d60bc3b0d66b25b2739733acd5e7cc56f8ced4229.rdpack"
+      },
+      "file": "invalid/reeview-line-outside-clip/v000003-3954cf6cf2ef152198f7065d60bc3b0d66b25b2739733acd5e7cc56f8ced4229.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "a line ends after its clip"
+    },
+    {
+      "id": "reeview-undeclared-clip",
+      "installed": {
+        "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+        "version": 2,
+        "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 3,
+        "packageSha256": "a48cb9e4e9aad01529aa693e8e2476260377e22e5a400087b54c196dde71e6e0",
+        "packageSizeBytes": 255957,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000003-a48cb9e4e9aad01529aa693e8e2476260377e22e5a400087b54c196dde71e6e0.rdpack"
+      },
+      "file": "invalid/reeview-undeclared-clip/v000003-a48cb9e4e9aad01529aa693e8e2476260377e22e5a400087b54c196dde71e6e0.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "clip-c-6.mp4 is in the ZIP but no card declares it"
+    },
+    {
+      "id": "reeview-missing-clip",
+      "installed": {
+        "file": "v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+        "version": 2,
+        "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 3,
+        "packageSha256": "0dc267532b6bc940a69a52de3263ae3d6cc34cbda0434a0d5be331bd07560626",
+        "packageSizeBytes": 168797,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000003-0dc267532b6bc940a69a52de3263ae3d6cc34cbda0434a0d5be331bd07560626.rdpack"
+      },
+      "file": "invalid/reeview-missing-clip/v000003-0dc267532b6bc940a69a52de3263ae3d6cc34cbda0434a0d5be331bd07560626.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "c-5 declares clip-c-5.mp4 but the ZIP does not hold it"
+    },
+    {
+      "id": "reeview-tampered-ciphertext",
+      "installed": {
+        "file": "v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack",
+        "version": 1,
+        "sha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab"
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "358f7973df65a872c55d15ef5e2894c848ce6d757cea4c024d560e3613baa1db",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000002-358f7973df65a872c55d15ef5e2894c848ce6d757cea4c024d560e3613baa1db.rdpack"
+      },
+      "file": "invalid/reeview-tampered/v000002-358f7973df65a872c55d15ef5e2894c848ce6d757cea4c024d560e3613baa1db.rdpack",
+      "expect": "reject",
+      "button": "update",
+      "reason": "AES-GCM"
+    },
+    {
+      "id": "reeview-catalog-without-hash",
+      "installed": null,
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSizeBytes": 212360,
+        "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack"
+      },
+      "file": null,
+      "expect": "refuse",
+      "button": "none",
+      "reason": "a ReeView catalog record must pin packageSha256, packageSizeBytes and packageVersion"
+    },
+    {
+      "id": "reeview-premium-no-public-link",
+      "installed": null,
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+        "packageSizeBytes": 212360,
+        "packageUrl": null
+      },
+      "file": null,
+      "expect": "refuse",
+      "button": "none",
+      "reason": "premium items have packageUrl null in the public catalog"
+    }
+  ]
+}

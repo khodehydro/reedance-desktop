@@ -21,7 +21,9 @@
     "dist:win": "npm run build && electron-builder --win nsis --x64 --publish never",
     "dist:linux": "npm run build && electron-builder --linux dir --publish never",
     "validate:draft": "node --import tsx scripts/validate-draft.ts",
-    "fixture:android": "tsx scripts/make-android-fixtures.ts"
+    "fixture:android": "tsx scripts/make-android-fixtures.ts",
+    "fixture:reeview": "tsx scripts/make-reeview-fixtures.ts",
+    "schema:reeview-android": "tsx scripts/make-reeview-android-schema.ts"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",

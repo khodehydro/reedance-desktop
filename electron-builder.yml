@@ -13,6 +13,9 @@ directories:
 files:
   - dist/**/*
   - contracts/**/*
+  # Real encrypted test packs for the Android app (incl. ReeView MP4 clips):
+  # repository-only, never read by the studio.
+  - "!contracts/fixtures/android-packs/**"
   - package.json
   - "!**/*.map"
   - "!**/*.ts"
