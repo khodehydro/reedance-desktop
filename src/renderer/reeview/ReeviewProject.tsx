@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowRight,
   CheckCircle2,
+  Clapperboard,
   Eye,
   FileJson,
   Film,
@@ -22,11 +23,12 @@ import { DropZone } from "../components/DropZone";
 import { Badge, Button, Callout, Progress, Select, Spinner, Tabs, useToast } from "../components/ui";
 import { CLIP_SIZES, CutCancelled, cutClips, estimateClipBytes, probeFilm, type ClipSize, type CutJob, type CutProgress } from "./media";
 import { ReeviewEditor } from "./ReeviewEditor";
+import { ReeviewReels } from "./ReeviewReels";
 import { ReeviewSimulator } from "./ReeviewSimulator";
 import { ReeviewTimeline } from "./ReeviewTimeline";
 import { formatBytes, useReeview } from "./useReeview";
 
-type Tab = "sync" | "content" | "preview" | "cut" | "issues";
+type Tab = "sync" | "content" | "preview" | "reels" | "cut" | "issues";
 
 const SIZE_KEY = "reedance.reeview.clipSize";
 
@@ -501,6 +503,7 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
           { id: "sync", label: t("همگام‌سازی و تایم‌لاین", "Sync & timeline"), icon: SlidersHorizontal },
           { id: "content", label: t("محتوا", "Content"), icon: FileText },
           { id: "preview", label: t("پیش‌نمایش", "Preview"), icon: Eye },
+          { id: "reels", label: t("ریلز و شبکه‌های اجتماعی", "Reels & social"), icon: Clapperboard },
           { id: "cut", label: t("برش و بسته", "Cut & pack"), icon: Scissors, badge: `${clipsOk}/${draft.cards.length}` },
           { id: "issues", label: t("بررسی", "Checks"), icon: ListChecks, badge: issues.length || undefined },
         ]}
@@ -512,6 +515,8 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
         <ReeviewEditor rv={rv} selected={selected} onSelect={setSelected} />
       ) : tab === "preview" ? (
         <ReeviewSimulator rv={rv} selected={selected} onSelect={setSelected} />
+      ) : tab === "reels" ? (
+        <ReeviewReels rv={rv} projectId={projectId} selected={selected} onSelect={setSelected} />
       ) : tab === "cut" ? (
         <div className="rv-cut">
           <section className="panel rv-cut-panel">

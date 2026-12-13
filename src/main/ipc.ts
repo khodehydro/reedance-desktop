@@ -139,7 +139,7 @@ import {
   storeReeviewClip,
 } from "./reeview";
 import { recordingSheet } from "../shared/songVoices";
-import { describeReelAsset, importReelAsset, readReelsDoc, REEL_OUTPUT_MAX_BYTES, removeReelsDoc, writeReelsDoc } from "./reels";
+import { describeReelAsset, importReelAsset, readReelsDoc, readRvReelsDoc, REEL_OUTPUT_MAX_BYTES, removeReelsDoc, removeRvReelsDoc, writeReelsDoc, writeRvReelsDoc } from "./reels";
 import { REEL_IMAGE_EXTENSIONS, REEL_VIDEO_EXTENSIONS } from "../shared/reels";
 
 const DRAFT_MAX = 4 * 1024 * 1024;
@@ -1324,6 +1324,7 @@ export function registerIpc(): void {
   });
   ipcMain.handle(CH.reeviewDelete, (_event, projectId: unknown) => {
     deleteReeviewProject(reeviewId(projectId));
+    removeRvReelsDoc(reeviewId(projectId));
     notifyChanged();
   });
   ipcMain.handle(CH.reeviewSaveDraft, (_event, projectId: unknown, draft: unknown, renamed: unknown, timing: unknown) => {
@@ -1414,6 +1415,8 @@ export function registerIpc(): void {
     return { made: outcome.made, errors: outcome.errors, cancelled: outcome.cancelled, state: reeviewState(project, outcome.doc) };
   });
   ipcMain.handle(CH.reeviewCancelFfmpeg, () => cancelReeviewFfmpeg());
+  ipcMain.handle(CH.reeviewReelsLoad, (_event, projectId: unknown) => readRvReelsDoc(reeviewId(projectId)));
+  ipcMain.handle(CH.reeviewReelsSave, (_event, projectId: unknown, doc: unknown) => writeRvReelsDoc(reeviewId(projectId), obj(doc, "doc")));
   ipcMain.handle(CH.reeviewSaveJson, (_event, projectId: unknown) => {
     const doc = readReeviewDoc(reeviewId(projectId));
     return saveTextFile({ defaultName: `${doc.id}.reeview.json`, contents: `${JSON.stringify(doc.draft, null, 2)}\n`, filters: [{ name: "ReeView JSON", extensions: ["json"] }] });

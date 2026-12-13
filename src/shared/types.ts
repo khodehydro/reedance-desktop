@@ -8,6 +8,7 @@
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
 import type { SeparatorQuality } from "./vocalSeparator";
 import type { ReelAssetKind, ReelsDoc } from "./reels";
+import type { RvReelsDoc } from "./reeviewReels";
 import type { ClassTrack, SongClass } from "./songClass";
 import type { SongVoices } from "./songVoices";
 import type { VoiceBoundSource, VoicesState } from "./voicesStore";
@@ -1570,6 +1571,9 @@ export interface StudioApi {
     /** Cuts the cards from the original film with ffmpeg (main process). */
     cutWithFfmpeg(projectId: string, cardIds: string[], size: "720" | "540"): Promise<ReeviewFfCutResult>;
     cancelFfmpeg(): Promise<void>;
+    /** Social reels made from this film's cards (1.0.54); never part of the JSON or the pack. */
+    loadReels(projectId: string): Promise<RvReelsDoc>;
+    saveReels(projectId: string, doc: RvReelsDoc): Promise<RvReelsDoc>;
     onProgress(callback: (progress: ReeviewFfProgress) => void): () => void;
   };
 }

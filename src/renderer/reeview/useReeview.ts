@@ -14,7 +14,7 @@ import {
 } from "@shared/reeview";
 import type { Issue } from "@shared/types";
 import { api } from "../api";
-import { undoKeyOf, UndoHistory } from "../undoHistory";
+import { timelineOwnsUndo, undoKeyOf, UndoHistory } from "../undoHistory";
 
 /**
  * One ReeView project in the renderer: the server state, a local working copy
@@ -277,6 +277,8 @@ export function useReeview(projectId: string) {
     const onKey = (event: KeyboardEvent): void => {
       const kind = undoKeyOf(event);
       if (!kind) return;
+      // The reels tab (1.0.54) owns Ctrl+Z for its own designs while it is on screen.
+      if (timelineOwnsUndo()) return;
       const target = event.target as HTMLElement | null;
       if (target?.closest?.("[data-native-undo], .modal-backdrop")) return;
       event.preventDefault();

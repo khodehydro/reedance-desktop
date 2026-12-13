@@ -600,3 +600,101 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* ReeView reels (1.0.54): the share-card palettes and the words of the part. */
+.rv-palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.rv-palette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rv-palette span {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.rv-palette span i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+.rv-palette span i:first-child {
+  inset-inline-start: 8px;
+  bottom: 6px;
+}
+
+.rv-palette span i:last-child {
+  inset-inline-end: 8px;
+  bottom: 6px;
+}
+
+.rv-palette b {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.rv-palette:hover {
+  border-color: var(--accent);
+}
+
+.rv-palette.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent) inset;
+}
+
+.rv-reel-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 180px;
+  overflow: auto;
+  padding: 2px;
+  direction: ltr;
+}
+
+.rv-reel-word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  line-height: 1.35;
+}
+
+.rv-reel-word b {
+  font-size: 13px;
+}
+
+.rv-reel-word i {
+  font-size: 11.5px;
+  font-style: normal;
+  opacity: 0.75;
+  direction: rtl;
+}
+
+.rv-reel-word.is-missing {
+  border-style: dashed;
+  border-color: var(--warn-line);
+}

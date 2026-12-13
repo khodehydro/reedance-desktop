@@ -22,6 +22,7 @@ import type {
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { highlightCount } from "@shared/highlights";
 import { normalizeReelsDoc, REEL_ASSET_ID } from "@shared/reels";
+import { normalizeRvReelsDoc } from "@shared/reeviewReels";
 import {
   classReadiness,
   classTrackOrder,
@@ -1191,6 +1192,18 @@ export function createMockBridge(): StudioApi {
         return { made: cardIds.length, errors: [], cancelled: false, state: reeviewStateOf(doc) };
       },
       cancelFfmpeg: async () => undefined,
+      loadReels: async (projectId) => {
+        try {
+          return normalizeRvReelsDoc(JSON.parse(window.localStorage.getItem(`reedance.mock.rvreels.${projectId}`) ?? "{}"));
+        } catch {
+          return { version: 1, reels: [] };
+        }
+      },
+      saveReels: async (projectId, doc) => {
+        const clean = normalizeRvReelsDoc(doc);
+        window.localStorage.setItem(`reedance.mock.rvreels.${projectId}`, JSON.stringify(clean));
+        return clean;
+      },
       onProgress: () => () => undefined,
     },
     keys: {

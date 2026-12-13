@@ -199,6 +199,8 @@ const api: StudioApi = {
     buildPreview: (projectId) => ipcRenderer.invoke(CH.reeviewPreview, projectId),
     cutWithFfmpeg: (projectId, cardIds, size) => ipcRenderer.invoke(CH.reeviewCutFfmpeg, projectId, cardIds, size),
     cancelFfmpeg: () => ipcRenderer.invoke(CH.reeviewCancelFfmpeg),
+    loadReels: (projectId) => ipcRenderer.invoke(CH.reeviewReelsLoad, projectId),
+    saveReels: (projectId, doc) => ipcRenderer.invoke(CH.reeviewReelsSave, projectId, doc),
     onProgress: (callback) => {
       const listener = (_event: unknown, payload: unknown): void => callback(payload as Parameters<typeof callback>[0]);
       ipcRenderer.on(CH.reeviewProgress, listener);

@@ -10,6 +10,7 @@ import {
   type ReelAssetKind,
   type ReelsDoc,
 } from "../shared/reels";
+import { normalizeRvReelsDoc, type RvReelsDoc } from "../shared/reeviewReels";
 import type { ReelAsset } from "../shared/types";
 import { assertInside, studioRoot, writeFileAtomic } from "./paths";
 
@@ -91,6 +92,40 @@ export function writeReelsDoc(projectId: string, raw: unknown): ReelsDoc {
 
 export function removeReelsDoc(projectId: string): void {
   const file = docFile(projectId);
+  if (fs.existsSync(file)) fs.rmSync(file, { force: true });
+}
+
+/* ReeView reels (1.0.54): one spec file per ReeView project, beside the song reels. */
+
+function reeviewDocFile(projectId: string): string {
+  if (!/^[A-Za-z0-9._-]{1,128}$/.test(projectId)) throw new Error("invalid project id");
+  const dir = path.join(reelsRoot(), "reeview");
+  return assertInside(dir, path.join(dir, `${projectId}.json`));
+}
+
+export function readRvReelsDoc(projectId: string): RvReelsDoc {
+  const file = reeviewDocFile(projectId);
+  if (!fs.existsSync(file)) return { version: 1, reels: [] };
+  try {
+    return normalizeRvReelsDoc(JSON.parse(fs.readFileSync(file, "utf8")));
+  } catch {
+    try {
+      fs.renameSync(file, `${file}.damaged-${Date.now()}`);
+    } catch {
+      /* ignore */
+    }
+    return { version: 1, reels: [] };
+  }
+}
+
+export function writeRvReelsDoc(projectId: string, raw: unknown): RvReelsDoc {
+  const doc = normalizeRvReelsDoc(raw);
+  writeFileAtomic(reeviewDocFile(projectId), `${JSON.stringify(doc, null, 2)}\n`);
+  return doc;
+}
+
+export function removeRvReelsDoc(projectId: string): void {
+  const file = reeviewDocFile(projectId);
   if (fs.existsSync(file)) fs.rmSync(file, { force: true });
 }
 

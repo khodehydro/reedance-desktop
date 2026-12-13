@@ -134,6 +134,8 @@ export const CH = {
   reeviewCutFfmpeg: "reeview:cut-ffmpeg",
   reeviewCancelFfmpeg: "reeview:cancel-ffmpeg",
   reeviewProgress: "reeview:progress",
+  reeviewReelsLoad: "reeview:reels-load",
+  reeviewReelsSave: "reeview:reels-save",
   voicesSetVoice: "voices:set-voice",
   voicesTtsPlan: "voices:tts-plan",
   voicesTtsGenerate: "voices:tts-generate",

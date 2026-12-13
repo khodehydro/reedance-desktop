@@ -104,7 +104,7 @@ function lineLabel(index: number, text: string): string {
 }
 
 /** Fraction slider with a % read-out. */
-function Range({
+export function Range({
   label,
   value,
   min,
@@ -132,7 +132,7 @@ function Range({
   );
 }
 
-function Segmented<T extends string>({
+export function Segmented<T extends string>({
   value,
   options,
   onChange,
@@ -161,7 +161,7 @@ function Segmented<T extends string>({
   );
 }
 
-function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }): React.ReactElement {
+export function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }): React.ReactElement {
   return (
     <div className="reels-color">
       <span className="field-label">{label}</span>
@@ -183,7 +183,7 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
   );
 }
 
-function Group({
+export function Group({
   title,
   icon: Icon,
   children,

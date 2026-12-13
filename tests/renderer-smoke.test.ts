@@ -1341,3 +1341,58 @@ test("1.0.50: ReeView lists the film, syncs it on the timeline, edits, previews 
   assert.ok(doc.querySelector(".rv-checks .rv-issues"), "the checks list the warnings");
   assert.deepEqual(errors, [], errors.join("; "));
 });
+
+test("1.0.54: ReeView reels — share-card templates, words one by one, palettes, undo and one reel per card", async () => {
+  const { window, errors } = await boot("http://localhost/");
+  const doc = window.document;
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  (Array.from(doc.querySelectorAll(".nav-item")).find((element) => (element.textContent ?? "").includes("ReeView")) as unknown as HTMLElement).click();
+  await wait(200);
+  (doc.querySelector(".rv-film") as unknown as HTMLElement).click();
+  await wait(250);
+  const reelsTab = Array.from(doc.querySelectorAll(".tab")).find((item) => (item.textContent ?? "").includes("ریلز و شبکه‌های اجتماعی")) as unknown as HTMLElement;
+  assert.ok(reelsTab, "the project has a reels tab");
+  reelsTab.click();
+  await wait(300);
+  assert.ok(doc.querySelector(".rv-reels[data-native-undo]"), "the reels studio mounts and keeps Ctrl+Z for itself");
+  const canvas = doc.querySelector("canvas.rv-reels-canvas") as unknown as HTMLCanvasElement;
+  assert.ok(canvas, "the preview canvas is there");
+  assert.equal(canvas.width, 540, "9:16 preview, 540 px wide");
+  assert.equal(doc.querySelectorAll(".rv-reel-template").length, 5, "five templates");
+  assert.equal(doc.querySelectorAll(".rv-reel-format").length, 4, "four sizes");
+  assert.equal(doc.querySelectorAll(".rv-palette").length, 7, "the seven share-card palettes");
+  assert.equal(doc.querySelectorAll(".rv-reel-font").length, 6, "six fonts for the sentence");
+  assert.ok(doc.querySelectorAll(".rv-reel-words .rv-reel-word").length >= 3, "the words of the part are listed with their meaning");
+  assert.match(doc.querySelector(".rv-reel-template.is-on")?.textContent ?? "", /پوستر/, "the poster (share card) is the default");
+  const render = Array.from(doc.querySelectorAll(".rv-reels .reels-export button")).find((button) => (button.textContent ?? "").includes("MP4")) as unknown as HTMLButtonElement;
+  assert.ok(render.disabled, "no clip and no film: the MP4 waits");
+  assert.match(doc.querySelector(".rv-reels .reels-issues")?.textContent ?? "", /کلیپ|فیلم/, "the reason is listed");
+
+  // Template, then undo / redo from the toolbar.
+  (Array.from(doc.querySelectorAll(".rv-reel-template")).find((element) => /سینمایی/.test(element.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(80);
+  assert.match(doc.querySelector(".rv-reel-template.is-on")?.textContent ?? "", /سینمایی/);
+  const tool = (key: string): HTMLButtonElement =>
+    Array.from(doc.querySelectorAll(".rv-reels .reels-toolbar button")).find((button) => (button.getAttribute("title") ?? "").includes(key)) as unknown as HTMLButtonElement;
+  tool("Ctrl+Z").click();
+  await wait(80);
+  assert.match(doc.querySelector(".rv-reel-template.is-on")?.textContent ?? "", /پوستر/, "undo brings the poster back");
+  tool("Ctrl+Shift+Z").click();
+  await wait(80);
+  assert.match(doc.querySelector(".rv-reel-template.is-on")?.textContent ?? "", /سینمایی/, "redo");
+
+  // Palette and size.
+  (Array.from(doc.querySelectorAll(".rv-palette")).find((element) => /نعنایی/.test(element.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(60);
+  assert.equal(doc.querySelector(".rv-palette.is-on")?.getAttribute("title"), "نعنایی");
+  (Array.from(doc.querySelectorAll(".rv-reel-format")).find((element) => /افقی/.test(element.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(80);
+  assert.equal((doc.querySelector("canvas.rv-reels-canvas") as unknown as HTMLCanvasElement).width, 960, "16:9 preview");
+
+  // One reel per card with the same design.
+  (Array.from(doc.querySelectorAll(".rv-reels .reels-toolbar button")).find((button) => (button.textContent ?? "").includes("برای همهٔ کارت‌ها")) as unknown as HTMLElement).click();
+  await wait(80);
+  assert.equal(doc.querySelectorAll(".rv-reels .reels-picker option").length, 5, "one reel for each of the five cards");
+  await wait(700);
+  assert.deepEqual(errors, [], errors.join("; "));
+});
