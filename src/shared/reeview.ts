@@ -1,5 +1,6 @@
 import type { GrammarItem, Issue, Level, Phrase, Question, TargetLanguage, Token, Word } from "./types";
 import type { ReeviewEngine } from "./reeviewMedia";
+import type { ContentAccess, ContentAccessTier } from "./access";
 import { censorKey, censoredTexts, isCensored, keptDurationMs, linesInCuts, quotesSentence, remapCensor, shiftCensor, toClipMs } from "./reeviewCensor";
 
 /**
@@ -169,6 +170,8 @@ export interface PublishedReeview extends ReeviewCommon {
   contentType: "reeview";
   schemaVersion: 1;
   contentVersionCode: number;
+  /** Free / premium (1.0.59), same block as lesson.json; absent with the Settings switch off. */
+  access?: ContentAccess;
   cards: PublishedReeviewCard[];
 }
 
@@ -911,7 +914,12 @@ export function clipFileName(cardId: string): string {
  * `reeview.json`: the draft without its authoring fields, each card with its
  * clip and line times relative to the clip start (clamped inside the clip).
  */
-export function buildPublishedReeview(draft: ReeviewDraft, clips: Record<string, ReeviewClip>, contentVersionCode: number): PublishedReeview {
+export function buildPublishedReeview(
+  draft: ReeviewDraft,
+  clips: Record<string, ReeviewClip>,
+  contentVersionCode: number,
+  access?: ContentAccessTier,
+): PublishedReeview {
   const {
     draftSchemaVersion: _version,
     contentType: _type,
@@ -933,6 +941,7 @@ export function buildPublishedReeview(draft: ReeviewDraft, clips: Record<string,
     schemaVersion: 1,
     contentVersionCode,
     ...common,
+    ...(access ? { access: { tier: access } } : {}),
     cards: cards.map((full) => {
       const clip = clips[full.id];
       if (!clip) throw new Error(`${full.id} has no clip`);
@@ -1053,6 +1062,9 @@ export interface ReeviewExportRecord {
   bytes: number;
   sha256: string;
   contentVersionCode: number;
+  /** Tier of this pack (1.0.59); `accessEmbedded` = written into reeview.json. */
+  access?: ContentAccessTier;
+  accessEmbedded?: boolean;
 }
 
 export interface ReeviewProjectDoc {
@@ -1088,6 +1100,8 @@ export interface ReeviewProjectDoc {
    * uses the card sentences.
    */
   syncSubtitle?: ReeviewSyncSubtitle;
+  /** Free / premium chosen for this film (1.0.59); absent = not chosen yet. */
+  access?: ContentAccessTier;
 }
 
 export interface ReeviewSyncSubtitle {

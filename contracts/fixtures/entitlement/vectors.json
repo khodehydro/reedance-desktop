@@ -1,0 +1,855 @@
+{
+  "comment": "Reedance offline subscription vectors (Studio 1.0.59, src/shared/entitlement.ts, docs/interop/PREMIUM_ACCESS_ANDROID_FA.md). The key is public TEST material: never trust ent-test-1 in a release build. Times are UTC milliseconds.",
+  "domain": "reedance-entitlement-v1\n",
+  "keys": {
+    "ent-test-1": "vZcwKZAedr9yZObU1w3cmbS7Wb95QBpcmsnWGedz0Xw"
+  },
+  "clockToleranceMs": 300000,
+  "evaluate": [
+    {
+      "name": "active-same-boot",
+      "note": "an hour after the sync, clocks agree",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": true,
+        "reason": "active",
+        "trustedNowMs": 1795604400000,
+        "remainingMs": 1724400000,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795604400000
+      }
+    },
+    {
+      "name": "active-offline-after-reboot",
+      "note": "ten days later, offline, rebooted: the wall clock decides",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1796464800000,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "active": true,
+        "reason": "active",
+        "trustedNowMs": 1796464800000,
+        "remainingMs": 864000000,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1796464800000
+      }
+    },
+    {
+      "name": "expired-offline",
+      "note": "offline past the stored expiry: premium locks without any network",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1797415200000,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "active": false,
+        "reason": "expired",
+        "trustedNowMs": 1797415200000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1797415200000
+      }
+    },
+    {
+      "name": "expiry-instant-is-expired",
+      "note": "trusted time equal to expiresAtMs is already expired",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1797328800000,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "active": false,
+        "reason": "expired",
+        "trustedNowMs": 1797328800000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1797328800000
+      }
+    },
+    {
+      "name": "one-ms-before-expiry",
+      "note": "1 ms left",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1797328799999,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "active": true,
+        "reason": "active",
+        "trustedNowMs": 1797328799999,
+        "remainingMs": 1,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1797328799999
+      }
+    },
+    {
+      "name": "clock-back-same-boot",
+      "note": "25 days of real time passed (monotonic) but the clock was set back 24 days",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795687200000,
+        "elapsedMs": 2161000000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": false,
+        "reason": "expired",
+        "trustedNowMs": 1797760800000,
+        "remainingMs": 0,
+        "clockMovedBack": true,
+        "nextHighWaterMs": 1797760800000
+      }
+    },
+    {
+      "name": "clock-back-after-reboot",
+      "note": "the app already saw day 22 (high-water), then reboot with the clock at day 3",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1797501600000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795860000000,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "active": false,
+        "reason": "expired",
+        "trustedNowMs": 1797501600000,
+        "remainingMs": 0,
+        "clockMovedBack": true,
+        "nextHighWaterMs": 1797501600000
+      }
+    },
+    {
+      "name": "clock-back-still-active",
+      "note": "clock set back 2 days on day 5: still active, remaining counts from the trusted time",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1796032800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795860000000,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "active": true,
+        "reason": "active",
+        "trustedNowMs": 1796032800000,
+        "remainingMs": 1296000000,
+        "clockMovedBack": true,
+        "nextHighWaterMs": 1796032800000
+      }
+    },
+    {
+      "name": "clock-back-within-tolerance",
+      "note": "wall clock 2 minutes behind the high-water mark: not reported",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795687200000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795687080000,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "active": true,
+        "reason": "active",
+        "trustedNowMs": 1795687200000,
+        "remainingMs": 1641600000,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795687200000
+      }
+    },
+    {
+      "name": "other-device",
+      "note": "an envelope copied from another install",
+      "deviceId": "d-other-install",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": false,
+        "reason": "other-device",
+        "trustedNowMs": 1795604400000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795604400000
+      }
+    },
+    {
+      "name": "bad-signature",
+      "note": "expiresAtMs edited after signing",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTgzMDE2MDgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": false,
+        "reason": "bad-signature",
+        "trustedNowMs": 1795604400000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795604400000
+      }
+    },
+    {
+      "name": "unknown-key",
+      "note": "signed with a key id the app does not know",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-unknown",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": false,
+        "reason": "unknown-key",
+        "trustedNowMs": 1795604400000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795604400000
+      }
+    },
+    {
+      "name": "malformed-base64",
+      "note": "payload is not base64url",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "**",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": false,
+        "reason": "malformed",
+        "trustedNowMs": 1795604400000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795604400000
+      }
+    },
+    {
+      "name": "older-seq",
+      "note": "the stored envelope is older than one already accepted here",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 9
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": false,
+        "reason": "older",
+        "trustedNowMs": 1795604400000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795604400000
+      }
+    },
+    {
+      "name": "revoked",
+      "note": "refund / chargeback: the server signed status revoked",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6Niwic3RhdHVzIjoicmV2b2tlZCIsInBsYW4iOiJtb250aGx5Iiwic3Vic2NyaXB0aW9uQ291bnQiOjIsInRvdGFsRGF5cyI6NjAsImFjdGl2ZUZyb21NcyI6MTc5MjE0NDgwMDAwMCwiZXhwaXJlc0F0TXMiOjE3OTczMjg4MDAwMDAsInNlcnZlclRpbWVNcyI6MTc5NTYwMDgwMDAwMCwibWF4T2ZmbGluZU1zIjpudWxsLCJwZXJpb2RzIjpbeyJpZCI6InBheS0xIiwic3RhcnRzQXRNcyI6MTc5MjE0NDgwMDAwMCwiZW5kc0F0TXMiOjE3OTQ3MzY4MDAwMDAsImRheXMiOjMwfSx7ImlkIjoicGF5LTIiLCJzdGFydHNBdE1zIjoxNzk0NzM2ODAwMDAwLCJlbmRzQXRNcyI6MTc5NzMyODgwMDAwMCwiZGF5cyI6MzB9XX0",
+          "signature": "fWHLZx0W7cgjMu710fPBnLeut6fnxhOT9VNTuETaJbUGb8air76k6b1G5O_YuHksW8Qmj_WBRw3fmYPNWol6CQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 6
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": false,
+        "reason": "not-active",
+        "trustedNowMs": 1795604400000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795604400000
+      }
+    },
+    {
+      "name": "never-subscribed",
+      "note": "a logged-in user without any purchase",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoibm9uZSIsInBsYW4iOiJtb250aGx5Iiwic3Vic2NyaXB0aW9uQ291bnQiOjAsInRvdGFsRGF5cyI6MCwiYWN0aXZlRnJvbU1zIjowLCJleHBpcmVzQXRNcyI6MCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOltdfQ",
+          "signature": "CtBwbRArM1iWnfCdBJ44rOGh2aviGEGYRUs5JBkgYquBhSk6Ytg9BRrja2VF2I1t_Ho_pzqekMwZW-0-9dWoCA"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": false,
+        "reason": "not-active",
+        "trustedNowMs": 1795604400000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795604400000
+      }
+    },
+    {
+      "name": "not-started",
+      "note": "a period that starts tomorrow",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzk1Njg3MjAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "ZYHAwmHaJc3nbd0zfNsl5rDw_zQ0I9PS74LHzR7OpwaDNZAb9pk3Z5UNJicqZt9iGz1B3XxL8Dt4KRcw3dFzCg"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "active": false,
+        "reason": "not-started",
+        "trustedNowMs": 1795604400000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795604400000
+      }
+    },
+    {
+      "name": "max-offline",
+      "note": "server asked for a refresh every 7 days; 8 days offline",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOjYwNDgwMDAwMCwicGVyaW9kcyI6W3siaWQiOiJwYXktMSIsInN0YXJ0c0F0TXMiOjE3OTIxNDQ4MDAwMDAsImVuZHNBdE1zIjoxNzk0NzM2ODAwMDAwLCJkYXlzIjozMH0seyJpZCI6InBheS0yIiwic3RhcnRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZW5kc0F0TXMiOjE3OTczMjg4MDAwMDAsImRheXMiOjMwfV19",
+          "signature": "gv7EG7tEwHNGBr3jBfcxF2IdNDyVg1IO03bzWS57FaAp-o1hBU9d8888isni3C1jEKmex2lOlgL-M9s0S0TsDA"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "clock": {
+        "wallMs": 1796292000000,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "active": false,
+        "reason": "offline-too-long",
+        "trustedNowMs": 1796292000000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1796292000000
+      }
+    },
+    {
+      "name": "no-entitlement",
+      "note": "nothing stored on the device",
+      "deviceId": "d-7f3a9c2e1b",
+      "stored": null,
+      "clock": {
+        "wallMs": 1795600800000,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "active": false,
+        "reason": "no-entitlement",
+        "trustedNowMs": 1795600800000,
+        "remainingMs": 0,
+        "clockMovedBack": false,
+        "nextHighWaterMs": 1795600800000
+      }
+    }
+  ],
+  "accept": [
+    {
+      "name": "renewal-online",
+      "note": "a 90-day renewal stacks after the current end",
+      "deviceId": "d-7f3a9c2e1b",
+      "previous": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 5
+      },
+      "envelope": {
+        "keyId": "ent-test-1",
+        "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6Niwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MywidG90YWxEYXlzIjoxNTAsImFjdGl2ZUZyb21NcyI6MTc5MjE0NDgwMDAwMCwiZXhwaXJlc0F0TXMiOjE4MDUxMDQ4MDAwMDAsInNlcnZlclRpbWVNcyI6MTc5NTc3MzYwMDAwMCwibWF4T2ZmbGluZU1zIjpudWxsLCJwZXJpb2RzIjpbeyJpZCI6InBheS0xIiwic3RhcnRzQXRNcyI6MTc5MjE0NDgwMDAwMCwiZW5kc0F0TXMiOjE3OTQ3MzY4MDAwMDAsImRheXMiOjMwfSx7ImlkIjoicGF5LTIiLCJzdGFydHNBdE1zIjoxNzk0NzM2ODAwMDAwLCJlbmRzQXRNcyI6MTc5NzMyODgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMyIsInN0YXJ0c0F0TXMiOjE3OTczMjg4MDAwMDAsImVuZHNBdE1zIjoxODA1MTA0ODAwMDAwLCJkYXlzIjo5MH1dfQ",
+        "signature": "LbqgEUruBMeaaR3q1hQgkPlSQeLL0VGbvAfppzmG62OBWIAfeLAQGwFfoVqcHoWHiuYwXRpr4s7GwCovhw1fDA"
+      },
+      "clock": {
+        "wallMs": 1795773600000,
+        "elapsedMs": 173800000,
+        "bootCount": 12
+      },
+      "expect": {
+        "ok": true,
+        "stored": {
+          "envelope": {
+            "keyId": "ent-test-1",
+            "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6Niwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MywidG90YWxEYXlzIjoxNTAsImFjdGl2ZUZyb21NcyI6MTc5MjE0NDgwMDAwMCwiZXhwaXJlc0F0TXMiOjE4MDUxMDQ4MDAwMDAsInNlcnZlclRpbWVNcyI6MTc5NTc3MzYwMDAwMCwibWF4T2ZmbGluZU1zIjpudWxsLCJwZXJpb2RzIjpbeyJpZCI6InBheS0xIiwic3RhcnRzQXRNcyI6MTc5MjE0NDgwMDAwMCwiZW5kc0F0TXMiOjE3OTQ3MzY4MDAwMDAsImRheXMiOjMwfSx7ImlkIjoicGF5LTIiLCJzdGFydHNBdE1zIjoxNzk0NzM2ODAwMDAwLCJlbmRzQXRNcyI6MTc5NzMyODgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMyIsInN0YXJ0c0F0TXMiOjE3OTczMjg4MDAwMDAsImVuZHNBdE1zIjoxODA1MTA0ODAwMDAwLCJkYXlzIjo5MH1dfQ",
+            "signature": "LbqgEUruBMeaaR3q1hQgkPlSQeLL0VGbvAfppzmG62OBWIAfeLAQGwFfoVqcHoWHiuYwXRpr4s7GwCovhw1fDA"
+          },
+          "anchor": {
+            "serverTimeMs": 1795773600000,
+            "elapsedMs": 173800000,
+            "bootCount": 12
+          },
+          "highWaterMs": 1795773600000,
+          "highestSeq": 6
+        }
+      }
+    },
+    {
+      "name": "sync-repairs-forward-clock",
+      "note": "the phone clock ran a year ahead; one sync resets the high-water mark to server time",
+      "deviceId": "d-7f3a9c2e1b",
+      "previous": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+          "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1827136800000,
+        "highestSeq": 5
+      },
+      "envelope": {
+        "keyId": "ent-test-1",
+        "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6Niwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MywidG90YWxEYXlzIjoxNTAsImFjdGl2ZUZyb21NcyI6MTc5MjE0NDgwMDAwMCwiZXhwaXJlc0F0TXMiOjE4MDUxMDQ4MDAwMDAsInNlcnZlclRpbWVNcyI6MTc5NTc3MzYwMDAwMCwibWF4T2ZmbGluZU1zIjpudWxsLCJwZXJpb2RzIjpbeyJpZCI6InBheS0xIiwic3RhcnRzQXRNcyI6MTc5MjE0NDgwMDAwMCwiZW5kc0F0TXMiOjE3OTQ3MzY4MDAwMDAsImRheXMiOjMwfSx7ImlkIjoicGF5LTIiLCJzdGFydHNBdE1zIjoxNzk0NzM2ODAwMDAwLCJlbmRzQXRNcyI6MTc5NzMyODgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMyIsInN0YXJ0c0F0TXMiOjE3OTczMjg4MDAwMDAsImVuZHNBdE1zIjoxODA1MTA0ODAwMDAwLCJkYXlzIjo5MH1dfQ",
+        "signature": "LbqgEUruBMeaaR3q1hQgkPlSQeLL0VGbvAfppzmG62OBWIAfeLAQGwFfoVqcHoWHiuYwXRpr4s7GwCovhw1fDA"
+      },
+      "clock": {
+        "wallMs": 1827136800000,
+        "elapsedMs": 50000,
+        "bootCount": 13
+      },
+      "expect": {
+        "ok": true,
+        "stored": {
+          "envelope": {
+            "keyId": "ent-test-1",
+            "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6Niwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MywidG90YWxEYXlzIjoxNTAsImFjdGl2ZUZyb21NcyI6MTc5MjE0NDgwMDAwMCwiZXhwaXJlc0F0TXMiOjE4MDUxMDQ4MDAwMDAsInNlcnZlclRpbWVNcyI6MTc5NTc3MzYwMDAwMCwibWF4T2ZmbGluZU1zIjpudWxsLCJwZXJpb2RzIjpbeyJpZCI6InBheS0xIiwic3RhcnRzQXRNcyI6MTc5MjE0NDgwMDAwMCwiZW5kc0F0TXMiOjE3OTQ3MzY4MDAwMDAsImRheXMiOjMwfSx7ImlkIjoicGF5LTIiLCJzdGFydHNBdE1zIjoxNzk0NzM2ODAwMDAwLCJlbmRzQXRNcyI6MTc5NzMyODgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMyIsInN0YXJ0c0F0TXMiOjE3OTczMjg4MDAwMDAsImVuZHNBdE1zIjoxODA1MTA0ODAwMDAwLCJkYXlzIjo5MH1dfQ",
+            "signature": "LbqgEUruBMeaaR3q1hQgkPlSQeLL0VGbvAfppzmG62OBWIAfeLAQGwFfoVqcHoWHiuYwXRpr4s7GwCovhw1fDA"
+          },
+          "anchor": {
+            "serverTimeMs": 1795773600000,
+            "elapsedMs": 50000,
+            "bootCount": 13
+          },
+          "highWaterMs": 1795773600000,
+          "highestSeq": 6
+        }
+      }
+    },
+    {
+      "name": "first-sync",
+      "note": "first login on this install",
+      "deviceId": "d-7f3a9c2e1b",
+      "previous": null,
+      "envelope": {
+        "keyId": "ent-test-1",
+        "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+        "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+      },
+      "clock": {
+        "wallMs": 1795600800000,
+        "elapsedMs": 1000000,
+        "bootCount": 12
+      },
+      "expect": {
+        "ok": true,
+        "stored": {
+          "envelope": {
+            "keyId": "ent-test-1",
+            "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+            "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+          },
+          "anchor": {
+            "serverTimeMs": 1795600800000,
+            "elapsedMs": 1000000,
+            "bootCount": 12
+          },
+          "highWaterMs": 1795600800000,
+          "highestSeq": 5
+        }
+      }
+    },
+    {
+      "name": "reject-older",
+      "note": "a delayed response older than the stored envelope",
+      "deviceId": "d-7f3a9c2e1b",
+      "previous": {
+        "envelope": {
+          "keyId": "ent-test-1",
+          "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6Niwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MywidG90YWxEYXlzIjoxNTAsImFjdGl2ZUZyb21NcyI6MTc5MjE0NDgwMDAwMCwiZXhwaXJlc0F0TXMiOjE4MDUxMDQ4MDAwMDAsInNlcnZlclRpbWVNcyI6MTc5NTc3MzYwMDAwMCwibWF4T2ZmbGluZU1zIjpudWxsLCJwZXJpb2RzIjpbeyJpZCI6InBheS0xIiwic3RhcnRzQXRNcyI6MTc5MjE0NDgwMDAwMCwiZW5kc0F0TXMiOjE3OTQ3MzY4MDAwMDAsImRheXMiOjMwfSx7ImlkIjoicGF5LTIiLCJzdGFydHNBdE1zIjoxNzk0NzM2ODAwMDAwLCJlbmRzQXRNcyI6MTc5NzMyODgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMyIsInN0YXJ0c0F0TXMiOjE3OTczMjg4MDAwMDAsImVuZHNBdE1zIjoxODA1MTA0ODAwMDAwLCJkYXlzIjo5MH1dfQ",
+          "signature": "LbqgEUruBMeaaR3q1hQgkPlSQeLL0VGbvAfppzmG62OBWIAfeLAQGwFfoVqcHoWHiuYwXRpr4s7GwCovhw1fDA"
+        },
+        "anchor": {
+          "serverTimeMs": 1795600800000,
+          "elapsedMs": 1000000,
+          "bootCount": 12
+        },
+        "highWaterMs": 1795600800000,
+        "highestSeq": 6
+      },
+      "envelope": {
+        "keyId": "ent-test-1",
+        "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+        "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+      },
+      "clock": {
+        "wallMs": 1795604400000,
+        "elapsedMs": 4600000,
+        "bootCount": 12
+      },
+      "expect": {
+        "ok": false,
+        "reason": "older"
+      }
+    },
+    {
+      "name": "reject-other-device",
+      "note": "an envelope for another install",
+      "deviceId": "d-other-install",
+      "previous": null,
+      "envelope": {
+        "keyId": "ent-test-1",
+        "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+        "signature": "eFtmXphNr8UGJELZqeue0uroH0qR9wq3JWAZb_Q76pEj9hCnnq2eaHCPwKXEFVi37DHRo5xzu3-x31KjpZB7DQ"
+      },
+      "clock": {
+        "wallMs": 1795600800000,
+        "elapsedMs": 1000000,
+        "bootCount": 12
+      },
+      "expect": {
+        "ok": false,
+        "reason": "other-device"
+      }
+    },
+    {
+      "name": "reject-bad-signature",
+      "note": "a forged envelope",
+      "deviceId": "d-7f3a9c2e1b",
+      "previous": null,
+      "envelope": {
+        "keyId": "ent-test-1",
+        "payload": "eyJ2IjoxLCJ1c2VySWQiOiJ1LTEwMDEiLCJkZXZpY2VJZCI6ImQtN2YzYTljMmUxYiIsInNlcSI6NSwic3RhdHVzIjoiYWN0aXZlIiwicGxhbiI6Im1vbnRobHkiLCJzdWJzY3JpcHRpb25Db3VudCI6MiwidG90YWxEYXlzIjo2MCwiYWN0aXZlRnJvbU1zIjoxNzkyMTQ0ODAwMDAwLCJleHBpcmVzQXRNcyI6MTc5NzMyODgwMDAwMCwic2VydmVyVGltZU1zIjoxNzk1NjAwODAwMDAwLCJtYXhPZmZsaW5lTXMiOm51bGwsInBlcmlvZHMiOlt7ImlkIjoicGF5LTEiLCJzdGFydHNBdE1zIjoxNzkyMTQ0ODAwMDAwLCJlbmRzQXRNcyI6MTc5NDczNjgwMDAwMCwiZGF5cyI6MzB9LHsiaWQiOiJwYXktMiIsInN0YXJ0c0F0TXMiOjE3OTQ3MzY4MDAwMDAsImVuZHNBdE1zIjoxNzk3MzI4ODAwMDAwLCJkYXlzIjozMH1dfQ",
+        "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "clock": {
+        "wallMs": 1795600800000,
+        "elapsedMs": 1000000,
+        "bootCount": 12
+      },
+      "expect": {
+        "ok": false,
+        "reason": "bad-signature"
+      }
+    }
+  ],
+  "locks": [
+    {
+      "name": "free-pack-no-subscription",
+      "sourceTiers": [
+        "free"
+      ],
+      "entitlementActive": false,
+      "expectOpen": true
+    },
+    {
+      "name": "premium-pack-subscribed",
+      "sourceTiers": [
+        "premium"
+      ],
+      "entitlementActive": true,
+      "expectOpen": true
+    },
+    {
+      "name": "premium-pack-expired",
+      "sourceTiers": [
+        "premium"
+      ],
+      "entitlementActive": false,
+      "expectOpen": false
+    },
+    {
+      "name": "word-in-premium-and-free",
+      "sourceTiers": [
+        "premium",
+        "free"
+      ],
+      "entitlementActive": false,
+      "expectOpen": true
+    },
+    {
+      "name": "word-only-in-premium-packs",
+      "sourceTiers": [
+        "premium",
+        "premium"
+      ],
+      "entitlementActive": false,
+      "expectOpen": false
+    },
+    {
+      "name": "item-without-source",
+      "sourceTiers": [],
+      "entitlementActive": false,
+      "expectOpen": true
+    }
+  ]
+}

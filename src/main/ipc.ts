@@ -104,6 +104,8 @@ import { SCENE_MAX_CHARS, isImageModel, isImageSize, type ImageStatus } from "..
 import { applyCover, generateCover, imageModel, imageSize, planCover, saveScene, setImageOptions, writeScene } from "./image";
 import { ensureDirs, readFileLimited } from "./paths";
 import { setHostFileName } from "./hostCopy";
+import { setContentAccess } from "./contentAccess";
+import { cleanAccessTier, type ContentAccessTier } from "../shared/access";
 import {
   classState,
   clearClassTimings,
@@ -145,6 +147,7 @@ import {
   autoSyncReeview,
   SUBTITLE_EXTENSIONS,
   exportReeviewPack,
+  setReeviewAccess,
   saveReeviewDraft,
   saveReeviewVideoProbe,
   setReeviewTiming,
@@ -191,6 +194,16 @@ function num(value: unknown, name: string, min = -1, max = 86_400_000): number {
 function bool(value: unknown, name: string): boolean {
   if (typeof value !== "boolean") throw new Error(`${name} must be a boolean`);
   return value;
+}
+
+/** Access tier from the renderer (1.0.59): "free" | "premium"; undefined / null = not given. */
+function accessArg(value: unknown, optional: boolean): ContentAccessTier | undefined {
+  if (value === undefined || value === null) {
+    if (optional || value === null) return undefined;
+  }
+  const tier = cleanAccessTier(value);
+  if (!tier) throw new Error('access must be "free" or "premium"');
+  return tier;
 }
 
 function obj(value: unknown, name: string): Record<string, unknown> {
@@ -555,6 +568,13 @@ export function registerIpc(): void {
     const project = id(projectId, "projectId");
     const value = fileName === null || fileName === undefined ? null : str(fileName, "fileName", 80);
     setHostFileName(getProjectDetail(project).summary.songId, value);
+    notifyChanged();
+    return getProjectDetail(project);
+  });
+
+  handle(CH.projectSetAccess, (_event, projectId: unknown, tier: unknown) => {
+    const project = id(projectId, "projectId");
+    setContentAccess(getProjectDetail(project).summary.songId, accessArg(tier, false) ?? null, project);
     notifyChanged();
     return getProjectDetail(project);
   });
@@ -1127,6 +1147,7 @@ export function registerIpc(): void {
       {
         displayVersion: raw.displayVersion === undefined ? undefined : str(raw.displayVersion, "displayVersion", 32),
         manifestBaseUrl: raw.manifestBaseUrl === undefined ? undefined : str(raw.manifestBaseUrl, "manifestBaseUrl", 300),
+        access: accessArg(raw.access, true),
       },
       { archiveRoot: getSettings().archiveDir },
     );
@@ -1144,6 +1165,7 @@ export function registerIpc(): void {
         signatureKeyId: str(value.signatureKeyId, "signatureKeyId", 32),
         displayVersion: str(value.displayVersion, "displayVersion", 32),
         manifestBaseUrl: str(value.manifestBaseUrl, "manifestBaseUrl", 300),
+        access: accessArg(value.access, true),
       },
       { archiveRoot: getSettings().archiveDir },
     );
@@ -1529,10 +1551,18 @@ export function registerIpc(): void {
     notifyChanged();
     return reeviewState(project, doc);
   });
-  handle(CH.reeviewExport, (_event, projectId: unknown) => {
-    const outcome = exportReeviewPack(reeviewId(projectId), getSettings().archiveDir);
+  handle(CH.reeviewExport, (_event, projectId: unknown, access: unknown) => {
+    const tier = accessArg(access, true);
+    const outcome = exportReeviewPack(reeviewId(projectId), getSettings().archiveDir, {
+      ...(tier ? { access: tier } : {}),
+      embedAccess: getSettings().publishAccess === true,
+    });
     notifyChanged();
     return outcome;
+  });
+  handle(CH.reeviewSetAccess, (_event, projectId: unknown, access: unknown) => {
+    const project = reeviewId(projectId);
+    return reeviewState(project, setReeviewAccess(project, accessArg(access, false) ?? null));
   });
   handle(CH.reeviewUseFfmpeg, async (_event, projectId: unknown) => {
     const project = reeviewId(projectId);

@@ -33,6 +33,7 @@ export const CH = {
   projectReplaceDraft: "project:replace-draft",
   projectSaveRights: "project:save-rights",
   projectSetHostFileName: "project:set-host-file-name",
+  projectSetAccess: "project:set-access",
   projectRemove: "project:remove",
   projectOpenFolder: "project:open-folder",
   mediaRestore: "media:restore",
@@ -141,6 +142,7 @@ export const CH = {
   reeviewStoreClip: "reeview:store-clip",
   reeviewSaveJson: "reeview:save-json",
   reeviewExport: "reeview:export",
+  reeviewSetAccess: "reeview:set-access",
   reeviewUseFfmpeg: "reeview:use-ffmpeg",
   reeviewPreview: "reeview:preview",
   reeviewCutFfmpeg: "reeview:cut-ffmpeg",
@@ -166,6 +168,7 @@ export type ChannelName = (typeof CH)[keyof typeof CH];
 export const STUDIO_ONLY_CHANNELS: ReadonlySet<string> = new Set<string>([
   CH.appRescan,
   CH.projectSetHostFileName,
+  CH.projectSetAccess,
   CH.reviewApprove,
   CH.reviewRevoke,
   CH.workOperators,

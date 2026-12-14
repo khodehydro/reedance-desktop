@@ -28,6 +28,7 @@ import {
   validateReeTalkDialogue,
 } from "../src/main/reetalk";
 import { computeStats } from "../src/main/stats";
+import { updateSettings } from "../src/main/settings";
 
 const repo = path.join(__dirname, "..");
 const fixtures = path.join(repo, "contracts", "fixtures");
@@ -439,6 +440,33 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
   assert.equal(fs.existsSync(path.join(folder, "manifests")), false, "no manifests/ for ReeTalk any more");
   assert.equal(path.basename(outcome.packPath), `v000002-${outcome.packSha256}.rdpack`);
   void signatureKeyId;
+});
+
+test("1.0.59: dialogue.json carries the chosen access tier when the switch is on", () => {
+  updateSettings({ publishAccess: true });
+  try {
+    assert.throws(() => runQuickExport(projectId, {}, { archiveRoot }), /free or premium/, "the switch on requires a choice");
+    const outcome = runQuickExport(projectId, { access: "premium" }, { archiveRoot });
+    assert.deepEqual(outcome.access, { tier: "premium", embedded: true });
+    const { plaintext } = decryptPack(fs.readFileSync(outcome.packPath), getAesKey(ensureStudioKeys().encryptionKeyId));
+    const dialogue = JSON.parse(readZipStrict(plaintext, ZIP_MAX_TOTAL, "reetalk").files["dialogue.json"].toString("utf8")) as ReetalkDialogue;
+    assert.deepEqual(dialogue.access, { tier: "premium" });
+    assert.ok(verifyExport(outcome.exportId).verified);
+    assert.equal(getProjectDetail(projectId).accessTier, "premium");
+    const history = getProjectDetail(projectId).exports.find((item) => item.exportId === outcome.exportId);
+    assert.equal(history?.accessTier, "premium");
+    assert.equal(history?.accessEmbedded, true);
+    const media = getProjectDetail(projectId).media!;
+    const broken = { ...dialogue, access: { tier: "gold" } } as unknown as ReetalkDialogue;
+    assert.match(
+      validateReeTalkDialogue(broken, media.durationMs, media.audioSha256)
+        .map((issue) => issue.path)
+        .join(" "),
+      /\$\.access/,
+    );
+  } finally {
+    updateSettings({ publishAccess: false });
+  }
 });
 
 test("a recorded end that overlaps the next turn locks the export", () => {

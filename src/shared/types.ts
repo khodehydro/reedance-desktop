@@ -24,6 +24,7 @@ import type { SongVoices } from "./songVoices";
 import type { VoiceBoundSource, VoicesState } from "./voicesStore";
 import type { ClassState, ClassTimingSource } from "./classStore";
 import type { LyricSyncPlan, LyricSyncSkipReason } from "./lyricsync";
+import type { ContentAccess, ContentAccessTier } from "./access";
 import type { CoverCandidate, CoverPlan, CoverSceneResult, ImageModelId, ImageProgressEvent, ImageSize, ImageStatus } from "./image";
 import type {
   ApiKeyKind,
@@ -577,6 +578,8 @@ export interface ReetalkDialogue {
   learning: ReetalkLearning;
   /** `cover` is optional since Studio 1.0.24: the app can show a catalog image link instead. */
   media: { audio: ReetalkMediaAudio; cover?: ReetalkMediaCover };
+  /** Free / premium (1.0.59), same block as lesson.json. */
+  access?: ContentAccess;
 }
 
 /** Signed `latest.json` payload for ReeTalk (manifestVersion 2). */
@@ -683,6 +686,8 @@ export interface Lesson {
   highlights?: LessonHighlights;
   /** Pack version inside the pack (1.0.28, contracts/lesson-release.fragment.json). */
   release?: LessonRelease;
+  /** Free / premium, chosen at the final export (1.0.59, contracts/lesson-access.fragment.json). */
+  access?: ContentAccess;
   /** Song class with per-segment timings (1.0.46, contracts/lesson-class.fragment.json). */
   class?: SongClass;
   /** Teacher voices, one audio file per box (1.0.48, contracts/lesson-voices.fragment.json). */
@@ -856,6 +861,10 @@ export interface ExportSummary {
   signatureKeyId: string;
   exportedAt: string;
   usedTestKeys: boolean;
+  /** Tier this export was made with (1.0.59); null = before 1.0.59 or never chosen. */
+  accessTier: ContentAccessTier | null;
+  /** Whether that tier is written inside the pack. */
+  accessEmbedded: boolean;
   fileState: "present" | "missing";
   superseded: boolean;
   publication: {
@@ -939,6 +948,8 @@ export interface ProjectDetail {
   /** Simple host file name chosen for this content id (null = versioned name only). */
   hostFileName: string | null;
   hostCopy: HostCopyInfo | null;
+  /** Free / premium chosen for this content id (1.0.59); null = not chosen yet. */
+  accessTier: ContentAccessTier | null;
   /** The stored draft: a song lesson or a ReeTalk dialogue (see `summary.kind`). */
   content: ProjectContent;
   marks: LyricMark[];
@@ -993,6 +1004,8 @@ export interface ReeviewExportResult {
   versionCode: number;
   clips: number;
   clipBytes: number;
+  /** Access tier of this pack (1.0.59): `embedded` = written into reeview.json. */
+  access: { tier: ContentAccessTier | null; embedded: boolean };
 }
 
 export interface ReeviewFfProgress {
@@ -1130,6 +1143,8 @@ export interface ExportOutcome {
   voicesPublished?: boolean;
   voicesSkippedReason?: string;
   voicesSkippedReasonFa?: string;
+  /** Access tier of this export (1.0.59): `embedded` = written inside the pack. */
+  access?: { tier: ContentAccessTier | null; embedded: boolean };
   usedTestKeys: boolean;
   verification: {
     packLength: number;
@@ -1233,6 +1248,13 @@ export interface Settings {
    * (an older app rejects a lesson.json with an unknown root field).
    */
   publishVoices: boolean;
+  /**
+   * «نوشتن نوع دسترسی در بسته» (1.0.59): lesson.json / dialogue.json /
+   * reeview.json get `access: {tier}` (free / premium). Off until most users
+   * run the Android build that reads `access` (an older app rejects an
+   * unknown root field). The tier is chosen and remembered either way.
+   */
+  publishAccess?: boolean;
   /**
    * «نام اپراتور» (1.0.55): who made a work package (.rdwork). Written with the
    * date into every package and shown in the studio when it is imported.
@@ -1408,6 +1430,8 @@ export interface StudioApi {
     saveRights(projectId: string, rights: RightsChecklist): Promise<ProjectDetail>;
     /** Simple file name for the download host (e.g. "01" → 01.rdpack); null/"" turns it off. */
     setHostFileName(projectId: string, fileName: string | null): Promise<ProjectDetail>;
+    /** Free / premium for the next exports (1.0.59); null clears the choice. */
+    setAccess(projectId: string, tier: ContentAccessTier | null): Promise<ProjectDetail>;
     /** Open the package folder (`<archive>/<lang>/<id>/`, created if missing) in the file manager; returns its path. */
     openFolder(projectId: string): Promise<string>;
     remove(projectId: string): Promise<void>;
@@ -1510,7 +1534,7 @@ export interface StudioApi {
   };
   exports: {
     /** One-click export: keys, version and manifest URL are resolved by the app. */
-    quick(projectId: string, input?: { displayVersion?: string; manifestBaseUrl?: string }): Promise<ExportOutcome>;
+    quick(projectId: string, input?: { displayVersion?: string; manifestBaseUrl?: string; access?: ContentAccessTier }): Promise<ExportOutcome>;
     preflight(projectId: string): Promise<PreflightReport>;
     run(
       projectId: string,
@@ -1612,7 +1636,9 @@ export interface StudioApi {
     /** Saves the edited film JSON (with the synced times) where the operator chooses. */
     saveJson(projectId: string): Promise<string | null>;
     /** Seals reeview.json + the clips into `<archive>/<lang>/<movieId>/v<code>-<sha>.rdpack`. */
-    exportPack(projectId: string): Promise<ReeviewExportResult>;
+    exportPack(projectId: string, access?: ContentAccessTier): Promise<ReeviewExportResult>;
+    /** Free / premium for this film's next packs (1.0.59); null clears it. */
+    setAccess(projectId: string, tier: ContentAccessTier | null): Promise<import("./reeview").ReeviewState>;
     /** The renderer could not decode the film: let ffmpeg read it instead (1.0.52). */
     useFfmpeg(projectId: string): Promise<import("./reeview").ReeviewState>;
     /** Builds the timeline preview of a film only ffmpeg reads. */

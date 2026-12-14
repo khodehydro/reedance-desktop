@@ -398,6 +398,22 @@ test("store: import, link video, cut clips, re-import keeps untouched cards, exp
   assert.equal(missing.videoMissing, true);
   assert.equal(missing.urls.video, null);
   assert.equal(store.exportReeviewPack(imported.projectId, archive).versionCode, 3);
+  assert.deepEqual(inspection.access, { tier: "free", declared: false }, "no access block without the switch");
+
+  // 1.0.59: free / premium inside reeview.json.
+  assert.throws(() => store.exportReeviewPack(imported.projectId, archive, { embedAccess: true }), /free or premium/);
+  const premium = store.exportReeviewPack(imported.projectId, archive, { access: "premium", embedAccess: true });
+  assert.deepEqual(premium.access, { tier: "premium", embedded: true });
+  const premiumInspection = inspectPack(fs.readFileSync(premium.packPath), getAesKey(PACK_KEY_ID), { fileName: premium.fileName });
+  assert.deepEqual(premiumInspection.problems, []);
+  assert.deepEqual(premiumInspection.access, { tier: "premium", declared: true });
+  assert.equal(store.readReeviewDoc(imported.projectId).access, "premium", "the choice is remembered");
+  assert.equal(store.readReeviewDoc(imported.projectId).exports.at(-1)?.access, "premium");
+  const remembered = store.exportReeviewPack(imported.projectId, archive, { embedAccess: true });
+  assert.deepEqual(remembered.access, { tier: "premium", embedded: true });
+  const notWritten = store.exportReeviewPack(imported.projectId, archive, { access: "free" });
+  assert.deepEqual(notWritten.access, { tier: "free", embedded: false }, "switch off: chosen but not written");
+  assert.equal(store.setReeviewAccess(imported.projectId, null).access, undefined);
 
   store.deleteReeviewProject(imported.projectId);
   assert.equal(store.listReeviewProjects().length, 0);

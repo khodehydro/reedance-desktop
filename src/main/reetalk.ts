@@ -8,6 +8,7 @@ import type {
   ReetalkTurn,
 } from "../shared/types";
 import { SUPPORTED_LANGUAGES } from "../shared/types";
+import { readPackAccess } from "../shared/access";
 
 /**
  * ReeTalk profile: validation and draft → dialogue.json assembly.
@@ -541,6 +542,9 @@ export function validateReeTalkDialogue(
   if (dialogue.schemaVersion !== 1) {
     issues.push({ path: "$.schemaVersion", message: "schemaVersion must be 1", severity: "error" });
   }
+  // 1.0.59: optional `access` = { tier: "free" | "premium" } (contracts/lesson-access.fragment.json).
+  const access = readPackAccess(dialogue);
+  if ("error" in access) issues.push({ path: "$.access", message: access.error, severity: "error" });
   if (!Number.isInteger(dialogue.contentVersionCode) || dialogue.contentVersionCode < 1 || dialogue.contentVersionCode > 2147483647) {
     issues.push({ path: "$.contentVersionCode", message: "contentVersionCode must be an integer 1…2147483647", severity: "error" });
   }

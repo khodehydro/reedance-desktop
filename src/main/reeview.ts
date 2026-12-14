@@ -29,6 +29,7 @@ import {
   type TimeMap,
 } from "../shared/reeview";
 import type { Issue } from "../shared/types";
+import { cleanAccessTier, type ContentAccessTier } from "../shared/access";
 import { assertInside, studioRoot, writeFileAtomic } from "./paths";
 import { validatePublishedReeview, validateReeviewDraft, validateReeviewStructure } from "./reeviewValidation";
 import { decryptPack, encryptPack, packFileName } from "./crypto/pack";
@@ -145,6 +146,7 @@ function normalizeDoc(raw: unknown, projectId: string): ReeviewProjectDoc {
     contentVersionCode: Number.isInteger(src.contentVersionCode) && (src.contentVersionCode as number) > 0 ? (src.contentVersionCode as number) : 1,
     exports: Array.isArray(src.exports) ? src.exports : [],
     ...(validSyncSubtitle(src.syncSubtitle) ? { syncSubtitle: src.syncSubtitle } : {}),
+    ...(cleanAccessTier(src.access) ? { access: cleanAccessTier(src.access)! } : {}),
   };
 }
 
@@ -1027,6 +1029,8 @@ export interface ReeviewExportOutcome {
   versionCode: number;
   clips: number;
   clipBytes: number;
+  /** Access tier of this pack (1.0.59): `embedded` = written into reeview.json. */
+  access: { tier: ContentAccessTier | null; embedded: boolean };
 }
 
 function nextReeviewVersion(doc: ReeviewProjectDoc, dir: string): number {
@@ -1047,9 +1051,21 @@ function nextReeviewVersion(doc: ReeviewProjectDoc, dir: string): number {
  * song (AES-GCM, embedded key), written as `<archive>/<lang>/<movieId>/v<code>-<sha>.rdpack`.
  * The film itself never ships. The pack is reopened and checked before it counts.
  */
-export function exportReeviewPack(projectId: string, archiveRoot: string): ReeviewExportOutcome {
+export function exportReeviewPack(
+  projectId: string,
+  archiveRoot: string,
+  options: { access?: ContentAccessTier; embedAccess?: boolean } = {},
+): ReeviewExportOutcome {
   if (!archiveRoot) throw new Error("choose the archive folder in Settings first / اول پوشهٔ آرشیو را در تنظیمات انتخاب کنید");
-  const doc = readReeviewDoc(projectId);
+  if (options.access !== undefined && !cleanAccessTier(options.access)) throw new Error('access must be "free" or "premium"');
+  let doc = readReeviewDoc(projectId);
+  // Access tier (1.0.59): the one chosen with this export is remembered for the next.
+  if (options.access && doc.access !== options.access) doc = writeReeviewDoc({ ...doc, access: options.access });
+  const tier = doc.access ?? null;
+  if (options.embedAccess && !tier) {
+    throw new Error("choose the access of this pack first: free or premium / اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
+  }
+  const embed = !!options.embedAccess && !!tier;
   const issues = validateReeviewDraft(doc.draft, doc.video?.durationMs);
   const state = reeviewState(projectId, doc);
   const readiness = reeviewReadiness(
@@ -1062,7 +1078,7 @@ export function exportReeviewPack(projectId: string, archiveRoot: string): Reevi
   const dir = packageDirFor(archiveRoot, doc.draft.targetLanguage, doc.draft.movieId);
   fs.mkdirSync(dir, { recursive: true });
   const versionCode = nextReeviewVersion(doc, dir);
-  const published = buildPublishedReeview(doc.draft, doc.clips, versionCode);
+  const published = buildPublishedReeview(doc.draft, doc.clips, versionCode, embed && tier ? tier : undefined);
   const problems = validatePublishedReeview(published).filter((item) => item.severity === "error");
   if (problems.length) throw new Error(`reeview.json is not valid:\n${formatList(problems)}`);
   const json = Buffer.from(JSON.stringify(published, null, 2), "utf8");
@@ -1093,6 +1109,7 @@ export function exportReeviewPack(projectId: string, archiveRoot: string): Reevi
     const bytes = reopened.files[card.clip.path];
     if (!bytes || crypto.createHash("sha256").update(bytes).digest("hex") !== card.clip.sha256) throw new Error(`verification failed for ${card.clip.path}`);
   }
+  if ((film.access?.tier ?? null) !== (embed ? tier : null)) throw new Error("verification failed: reeview.json does not carry the chosen access");
 
   const sha = crypto.createHash("sha256").update(pack).digest("hex");
   const fileName = packFileName(versionCode, sha);
@@ -1101,7 +1118,35 @@ export function exportReeviewPack(projectId: string, archiveRoot: string): Reevi
   writeReeviewDoc({
     ...doc,
     contentVersionCode: versionCode,
-    exports: [...doc.exports, { at: now(), fileName, path: packPath, bytes: pack.length, sha256: sha, contentVersionCode: versionCode }].slice(-50),
+    exports: [
+      ...doc.exports,
+      {
+        at: now(),
+        fileName,
+        path: packPath,
+        bytes: pack.length,
+        sha256: sha,
+        contentVersionCode: versionCode,
+        ...(tier ? { access: tier, accessEmbedded: embed } : {}),
+      },
+    ].slice(-50),
   });
-  return { packPath, fileName, sha256: sha, bytes: pack.length, versionCode, clips: doc.draft.cards.length, clipBytes };
+  return {
+    packPath,
+    fileName,
+    sha256: sha,
+    bytes: pack.length,
+    versionCode,
+    clips: doc.draft.cards.length,
+    clipBytes,
+    access: { tier, embedded: embed },
+  };
+}
+
+/** Free / premium for the next exports of this film (1.0.59); null clears the choice. */
+export function setReeviewAccess(projectId: string, tier: ContentAccessTier | null): ReeviewProjectDoc {
+  const doc = readReeviewDoc(projectId);
+  const { access: _previous, ...rest } = doc;
+  void _previous;
+  return writeReeviewDoc(tier ? { ...rest, access: tier } : rest);
 }

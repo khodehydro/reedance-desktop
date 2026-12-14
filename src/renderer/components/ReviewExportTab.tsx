@@ -8,6 +8,8 @@ import { useLang } from "../i18n";
 import { formatBytes, formatDate, shortHash } from "../format";
 import { normalizeHostFileName } from "@shared/packNames";
 import { Badge, Button, Callout, CopyButton, Field, Modal, Mono, Section, TextInput, Toggle, useToast } from "./ui";
+import { ACCESS_LABELS, type ContentAccessTier } from "@shared/access";
+import { AccessTierPicker, usePublishAccess } from "./AccessTierPicker";
 
 /**
  * Export is one button.
@@ -41,6 +43,22 @@ export function ReviewExportTab({
   const [filling, setFilling] = useState(false);
 
   const isTalk = isReeTalkContent(detail.content);
+  // Access tier (1.0.59): chosen per content id before the export button unlocks.
+  const [publishAccess, setPublishAccess] = usePublishAccess((message) => toast.push(message, "bad"));
+  const [accessSaving, setAccessSaving] = useState(false);
+  const accessTier = detail.accessTier;
+  const chooseAccess = async (tier: ContentAccessTier): Promise<void> => {
+    if (tier === accessTier) return;
+    setAccessSaving(true);
+    try {
+      await api.projects.setAccess(detail.summary.projectId, tier);
+      await onChanged();
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    } finally {
+      setAccessSaving(false);
+    }
+  };
   // Song class: shown before the export, so a pack never leaves without the class unnoticed.
   const hasClass = !isTalk && !!(detail.content as DraftContent).class;
   const [classState, setClassState] = useState<ClassState | null>(null);
@@ -111,6 +129,10 @@ export function ReviewExportTab({
   const importedPending = detail.marks.filter((mark) => mark.source === "imported" && mark.startMs !== null && !mark.reviewed).length;
 
   const askExport = (): void => {
+    if (!accessTier) {
+      toast.push(t("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم.", "Choose the pack access first: free or premium."), "bad");
+      return;
+    }
     if (classMissing || voicesMissing) setClassAsk(true);
     else void runExport();
   };
@@ -121,6 +143,7 @@ export function ReviewExportTab({
     try {
       const outcome = await api.exports.quick(detail.summary.projectId, {
         displayVersion: advanced ? displayVersion.trim() || undefined : undefined,
+        ...(accessTier ? { access: accessTier } : {}),
       });
       setResult(outcome);
       await onChanged();
@@ -188,6 +211,9 @@ export function ReviewExportTab({
                 {t(`${timedCount}/${lineCount} سطر زمان‌دار`, `${timedCount}/${lineCount} lines timed`)}
               </Badge>
               <Badge tone="info">{t(`نسخهٔ بعدی: ${detail.preflight.nextVersionCode}`, `next version: ${detail.preflight.nextVersionCode}`)}</Badge>
+              <Badge tone={accessTier ? (accessTier === "premium" ? "warn" : "ok") : "bad"}>
+                {accessTier ? t(ACCESS_LABELS[accessTier].fa, ACCESS_LABELS[accessTier].en) : t("دسترسی انتخاب نشده", "access not chosen")}
+              </Badge>
             </div>
             <p className="muted tiny">
               {ready
@@ -212,11 +238,20 @@ export function ReviewExportTab({
                 </Button>
               </>
             ) : null}
-            <Button variant="primary" onClick={askExport} disabled={busy}>
+            <Button variant="primary" onClick={askExport} disabled={busy || !accessTier} title={accessTier ? undefined : t("اول رایگان یا پریمیوم را انتخاب کنید", "Choose free or premium first")}>
               {busy ? t("در حال ساخت…", "Building…") : t("دریافت فایل خروجی", "Get the output file")}
             </Button>
           </div>
         </div>
+
+        <AccessTierPicker
+          tier={accessTier}
+          onChange={(tier) => void chooseAccess(tier)}
+          publish={publishAccess}
+          onPublishChange={(value) => void setPublishAccess(value)}
+          contentFile={isTalk ? "dialogue.json" : "lesson.json"}
+          disabled={busy || accessSaving}
+        />
 
         {hasClass && classState ? (
           <Callout tone={classGoesIn ? "ok" : "warn"} title={t("کلاس آموزش در این بسته", "Song class in this pack")}>
@@ -446,6 +481,24 @@ export function ReviewExportTab({
                   <dd>{t(`بله (contentVersionCode، نسخهٔ ${result.versionCode})`, `yes (contentVersionCode, v${result.versionCode})`)}</dd>
                 </div>
               )}
+              {result.access ? (
+                <div>
+                  <dt>{t("نوع دسترسی", "access")}</dt>
+                  <dd>
+                    {result.access.tier ? (
+                      <Badge tone={result.access.tier === "premium" ? "warn" : "ok"}>{t(ACCESS_LABELS[result.access.tier].fa, ACCESS_LABELS[result.access.tier].en)}</Badge>
+                    ) : (
+                      <Badge tone="muted">{t("انتخاب نشده", "not chosen")}</Badge>
+                    )}
+                    <span className="tiny muted">
+                      {" "}
+                      {result.access.embedded
+                        ? t(`داخل ${isTalk ? "dialogue.json" : "lesson.json"} (access)`, `inside ${isTalk ? "dialogue.json" : "lesson.json"} (access)`)
+                        : t("فقط در استودیو ثبت شد؛ داخل بسته نیست (کلید «نوشتن نوع دسترسی داخل بسته» خاموش است).", "recorded in the studio only; not in the pack (the write-into-pack switch is off).")}
+                    </span>
+                  </dd>
+                </div>
+              ) : null}
               {result.classPublished !== undefined ? (
                 <div>
                   <dt>{t("کلاس آهنگ", "song class")}</dt>
@@ -576,6 +629,7 @@ export function ReviewExportTab({
                   <th>{t("تاریخ", "date")}</th>
                   <th>{t("حجم", "size")}</th>
                   <th>sha256</th>
+                  <th>{t("دسترسی", "access")}</th>
                   <th>{t("وضعیت", "state")}</th>
                   <th />
                 </tr>
@@ -590,6 +644,16 @@ export function ReviewExportTab({
                     <td>{formatBytes(item.packSize)}</td>
                     <td className="tiny">
                       <Mono>{shortHash(item.packSha256, 14)}</Mono>
+                    </td>
+                    <td>
+                      {item.accessTier ? (
+                        <Badge tone={item.accessEmbedded ? (item.accessTier === "premium" ? "warn" : "ok") : "muted"}>
+                          {t(ACCESS_LABELS[item.accessTier].fa, ACCESS_LABELS[item.accessTier].en)}
+                          {item.accessEmbedded ? "" : t(" (بیرون بسته)", " (not in pack)")}
+                        </Badge>
+                      ) : (
+                        <span className="tiny muted">—</span>
+                      )}
                     </td>
                     <td>
                       <Badge tone={item.publication ? "ok" : "muted"}>{item.publication ? t("منتشرشده", "published") : t("فقط ساخته‌شده", "built")}</Badge>

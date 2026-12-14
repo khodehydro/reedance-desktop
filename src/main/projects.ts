@@ -37,6 +37,8 @@ import { packageDirFor, projectDir, rawDraftPath, revisionsDir, writeFileAtomic 
 import { hashJson, nowIso, sha256Hex } from "./util";
 import { assembleLesson } from "./lesson";
 import { getHostFileName, hostCopyInfo } from "./hostCopy";
+import { getContentAccess } from "./contentAccess";
+import { cleanAccessTier } from "../shared/access";
 import { getSettings } from "./settings";
 import { compactHighlights } from "../shared/highlights";
 import { matchParked, planSyncCarry, syncExactText, syncTextKey, type CarryUnit, type ParkedTiming } from "../shared/syncCarry";
@@ -112,6 +114,9 @@ interface ExportRow {
   used_test_keys: number;
   exported_at: string;
   file_state: string;
+  /** 1.0.59; NULL for older rows. */
+  access_tier?: string | null;
+  access_embedded?: number | null;
 }
 
 export const EMPTY_RIGHTS: RightsChecklist = {
@@ -654,6 +659,8 @@ export function exportSummaries(projectId?: string, songId?: string): ExportSumm
       signatureKeyId: row.signature_key_id,
       exportedAt: row.exported_at,
       usedTestKeys: row.used_test_keys === 1,
+      accessTier: cleanAccessTier(row.access_tier),
+      accessEmbedded: row.access_embedded === 1,
       fileState: present ? "present" : "missing",
       superseded: row.version_code < maxVersion,
       publication:
@@ -1289,6 +1296,7 @@ export function getProjectDetail(projectId: string): ProjectDetail {
     summary: projectSummary(row),
     hostFileName: getHostFileName(row.song_id),
     hostCopy: hostCopyInfo(row.song_id),
+    accessTier: getContentAccess(row.song_id),
     content,
     marks,
     storyMarks: isReeTalkContent(content) ? [] : readStoryMarks(projectId, media),

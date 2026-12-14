@@ -43,6 +43,7 @@ import { emptyVoicesStore, voicesReadiness, type VoicesState, type VoicesStoreDo
 import { estimateBoxMs, validateVoicesSemantics, voiceScriptBoxes } from "@shared/songVoices";
 import { ruleContext } from "@shared/songClass";
 import { normalizeHostFileName } from "@shared/packNames";
+import type { ContentAccessTier } from "@shared/access";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved } from "@shared/vocalSeparator";
 import type { AutoSyncProgressEvent, MediaSlot, ReelAsset } from "@shared/types";
@@ -114,6 +115,7 @@ const SETTINGS: Settings = {
   allowTestKeys: true,
   publishClass: false,
   publishVoices: false,
+  publishAccess: false,
   operatorName: "",
   defaultManifestBaseUrl: "https://content.example.com/reedance",
 };
@@ -694,6 +696,7 @@ export function createMockBridge(): StudioApi {
   const audioBlob = makeDemoAudio();
   const audioUrl = URL.createObjectURL(audioBlob);
   let hostFileName: string | null = null;
+  let accessTier: ContentAccessTier | null = null;
   let rights: RightsChecklist = {
     audioRights: false,
     lyricsRights: true,
@@ -884,6 +887,7 @@ export function createMockBridge(): StudioApi {
     summary: summary(),
     hostFileName,
     hostCopy: hostCopyNow(),
+    accessTier,
     content: demoReetalk ? (JSON.parse(JSON.stringify(dialogue)) as ReetalkDraft) : (JSON.parse(JSON.stringify(content)) as DraftContent),
     marks: marks.map((mark) => ({ ...mark })),
     storyMarks: media.storyAudioPath ? storyMarks.map((mark) => ({ ...mark })) : [],
@@ -954,7 +958,11 @@ export function createMockBridge(): StudioApi {
     displayVersion: string;
     manifestBaseUrl: string;
     useTestKeys: boolean;
+    access?: ContentAccessTier;
   }): ExportOutcome => {
+    if (options.access) accessTier = options.access;
+    const embedAccess = settings.publishAccess === true && accessTier !== null;
+    if (settings.publishAccess && !accessTier) throw new Error("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
     const versionCode = exportsList.length + 1;
     const sha = Array.from({ length: 64 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
     exportsList = [
@@ -975,6 +983,8 @@ export function createMockBridge(): StudioApi {
         signatureKeyId: options.signatureKeyId,
         exportedAt: new Date().toISOString(),
         usedTestKeys: true,
+        accessTier,
+        accessEmbedded: embedAccess,
         fileState: "present",
         superseded: false,
         publication: null,
@@ -995,6 +1005,7 @@ export function createMockBridge(): StudioApi {
       coverPath: `(preview)/en/${content.songId}/cover.jpg`,
       ...(hostCopyNow() ? { hostCopy: hostCopyNow()! } : {}),
       releaseEmbedded: true,
+      access: { tier: accessTier, embedded: embedAccess },
       usedTestKeys: true,
       verification: {
         packLength: 412000,
@@ -1207,13 +1218,23 @@ export function createMockBridge(): StudioApi {
           at: new Date().toISOString(),
         };
       },
-      exportPack: async (projectId) => {
+      exportPack: async (projectId, access) => {
         const doc = reeviewDoc(projectId);
+        if (access) doc.access = access;
+        const tier = doc.access ?? null;
+        const embedded = settings.publishAccess === true && tier !== null;
+        if (settings.publishAccess && !tier) throw new Error("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
         const missing = doc.draft.cards.filter((card) => !doc.clips[card.id]).map((card) => card.id);
         if (missing.length) throw new Error(`clip of ${missing.join(", ")} is missing`);
         doc.contentVersionCode += 1;
         const fileName = `v${String(doc.contentVersionCode).padStart(6, "0")}-${"b".repeat(64)}.rdpack`;
-        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000 };
+        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000, access: { tier, embedded } };
+      },
+      setAccess: async (projectId, tier) => {
+        const doc = reeviewDoc(projectId);
+        if (tier) doc.access = tier;
+        else delete doc.access;
+        return reeviewStateOf(doc);
       },
       useFfmpeg: async (projectId) => {
         const doc = reeviewDoc(projectId);
@@ -1450,6 +1471,10 @@ export function createMockBridge(): StudioApi {
       },
       setHostFileName: async (_projectId, next) => {
         hostFileName = next === null || next.trim() === "" ? null : normalizeHostFileName(next);
+        return detail();
+      },
+      setAccess: async (_projectId, tier) => {
+        accessTier = tier;
         return detail();
       },
       // No file picker in the browser preview.
@@ -1845,6 +1870,7 @@ export function createMockBridge(): StudioApi {
           displayVersion: input?.displayVersion ?? "1.0.0",
           manifestBaseUrl: input?.manifestBaseUrl ?? "",
           useTestKeys: true,
+          ...(input?.access ? { access: input.access } : {}),
         }),
       verify: async () => ({ ...preflight(), verified: true, detail: ["Browser preview: nothing is written to disk."] }),
       stage: async () => null,

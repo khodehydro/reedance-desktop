@@ -36,6 +36,8 @@ import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ZipEntryInput, type ZipPro
 import { normalizeKey, validatePublishedClass, validatePublishedVoices, validateLessonSemantics, validateLessonStructure } from "./validation";
 import { voicesForExport } from "./voices";
 import { refreshHostCopy } from "./hostCopy";
+import { resolveExportAccess, type AccessDecision } from "./contentAccess";
+import { readPackAccess, type ContentAccessTier } from "../shared/access";
 
 const LESSON_MAX_BYTES = 4 * 1024 * 1024;
 const PACK_MAX_BYTES = 256 * 1024 * 1024;
@@ -45,6 +47,12 @@ export interface ExportOptions {
   signatureKeyId: string;
   displayVersion: string;
   manifestBaseUrl: string;
+  /**
+   * Free / premium for this export (1.0.59). Omitted = the tier stored for the
+   * content id. Written into the pack only with Settings → publishAccess on,
+   * and then a tier is required.
+   */
+  access?: ContentAccessTier;
 }
 
 export interface ExportContext {
@@ -108,6 +116,7 @@ function writeHostCopy(contentId: string): { hostCopy?: HostCopyInfo; hostCopyEr
 export interface QuickExportInput {
   displayVersion?: string;
   manifestBaseUrl?: string;
+  access?: ContentAccessTier;
 }
 
 /**
@@ -127,6 +136,7 @@ export function runQuickExport(projectId: string, input: QuickExportInput, conte
       signatureKeyId,
       displayVersion: /^\d+\.\d+\.\d+$/.test(requested) ? requested : "1.0.0",
       manifestBaseUrl: (input.manifestBaseUrl ?? "").trim(),
+      ...(input.access !== undefined ? { access: input.access } : {}),
     },
     context,
   );
@@ -198,6 +208,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   const stored = readProjectContent(loadProject(projectId));
   if (isReeTalkContent(stored)) throw new Error("this project is a ReeTalk dialogue: export it as a dialogue pack");
   assertStableIdentity(stored.songId, stored.targetLanguage);
+  const access = resolveExportAccess(stored.songId, options.access, projectId);
   const songDir = songArchiveDir(context, stored.targetLanguage, stored.songId, false);
   const versionCode = nextFreeVersion(stored.songId, songDir);
   const releasedAt = nowIso();
@@ -255,6 +266,12 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     } else lesson = candidate;
   }
   if (voicesSkipped) audit(projectId, "voices-not-published", "system", { reason: voicesSkipped });
+  // Access tier (1.0.59): last root field, authenticated with the rest of lesson.json by the pack's AES-GCM tag.
+  if (access.embed && access.tier) {
+    lesson = { ...lesson, access: { tier: access.tier } };
+    const problems = validateLessonStructure(lesson);
+    if (problems.length) throw new Error(`access: ${problems[0].path} ${problems[0].message}`);
+  }
   const semantic = validateLessonSemantics(lesson, media.durationMs, media.audioSha256);
   const blocking = semantic.filter((issue) => issue.severity === "error");
   if (blocking.length) {
@@ -380,6 +397,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     expectedSha: packSha,
     profile: "lesson",
     versionCode,
+    access: access.embed ? access.tier : null,
   });
 
   const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -387,8 +405,9 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   transaction(() => {
     run(
       `INSERT INTO exports(export_id, project_id, revision_id, song_id, version_code, display_version, pack_path, pack_sha256, pack_size,
-        manifest_path, manifest_sha256, payload_json, encryption_key_id, signature_key_id, used_test_keys, exported_at, file_state)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, 'present')`,
+        manifest_path, manifest_sha256, payload_json, encryption_key_id, signature_key_id, used_test_keys, exported_at, file_state,
+        access_tier, access_embedded)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, 'present', ?, ?)`,
       [
         exportId,
         projectId,
@@ -404,6 +423,8 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
         options.signatureKeyId,
         0,
         releasedAt,
+        access.tier,
+        access.embed ? 1 : 0,
       ],
     );
     for (const word of lesson.vocabulary) {
@@ -442,6 +463,8 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       usedTestKeys: false,
       classPublished: !!lesson.class,
       voicesPublished: !!lesson.voices,
+      accessTier: access.tier,
+      accessEmbedded: access.embed,
     });
   });
   flushNow();
@@ -472,6 +495,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
           ...(voicesSkipped ? { voicesSkippedReason: voicesSkipped, voicesSkippedReasonFa: voicesSkippedFa ?? voicesSkipped } : {}),
         }
       : {}),
+    access: accessOutcome(access),
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,
@@ -500,9 +524,13 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   const stored = readProjectContent(loadProject(projectId));
   if (!isReeTalkContent(stored)) throw new Error("this project is not a ReeTalk dialogue");
   assertStableIdentity(stored.dialogueId, stored.targetLanguage, stored.categoryId);
+  const access = resolveExportAccess(stored.dialogueId, options.access, projectId);
   const songDir = songArchiveDir(context, stored.targetLanguage, stored.dialogueId, false);
   const versionCode = nextFreeVersion(stored.dialogueId, songDir);
-  const { dialogue, media } = buildReeTalkForExport(projectId, versionCode);
+  const built = buildReeTalkForExport(projectId, versionCode);
+  const media = built.media;
+  // Access tier (1.0.59): the same block as lesson.json, the last root field.
+  const dialogue: ReetalkDialogue = access.embed && access.tier ? { ...built.dialogue, access: { tier: access.tier } } : built.dialogue;
 
   const dialogueBytes = Buffer.from(JSON.stringify(dialogue, null, 2), "utf8");
   if (dialogueBytes.length > LESSON_MAX_BYTES) throw new Error("dialogue.json exceeds the 4 MiB contract limit");
@@ -591,6 +619,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     expectedSha: packSha,
     profile: "reetalk",
     versionCode,
+    access: access.embed ? access.tier : null,
   });
 
   const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -598,8 +627,9 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   transaction(() => {
     run(
       `INSERT INTO exports(export_id, project_id, revision_id, song_id, version_code, display_version, pack_path, pack_sha256, pack_size,
-        manifest_path, manifest_sha256, payload_json, encryption_key_id, signature_key_id, used_test_keys, exported_at, file_state)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'present')`,
+        manifest_path, manifest_sha256, payload_json, encryption_key_id, signature_key_id, used_test_keys, exported_at, file_state,
+        access_tier, access_embedded)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'present', ?, ?)`,
       [
         exportId,
         projectId,
@@ -617,6 +647,8 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
         options.signatureKeyId,
         0,
         nowIso(),
+        access.tier,
+        access.embed ? 1 : 0,
       ],
     );
     const grammarTables = dialogue.learning.grammar.reduce((total, card) => total + card.tables.length, 0);
@@ -642,6 +674,8 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
       encryptionKeyId: options.encryptionKeyId,
       packOnly: true,
       usedTestKeys: false,
+      accessTier: access.tier,
+      accessEmbedded: access.embed,
     });
   });
   flushNow();
@@ -659,6 +693,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     manifestUrlHint: "",
     ...(coverPath ? { coverPath } : {}),
     ...host,
+    access: accessOutcome(access),
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,
@@ -684,6 +719,23 @@ interface VerifyInput {
   profile: ZipProfile;
   /** Song packs: the version code of the file name; `release` in lesson.json must agree. */
   versionCode?: number;
+  /** The tier the content JSON must carry (1.0.59); null / omitted = no `access` block. */
+  access?: ContentAccessTier | null;
+}
+
+function accessOutcome(access: AccessDecision): { tier: ContentAccessTier | null; embedded: boolean } {
+  return { tier: access.tier, embedded: access.embed };
+}
+
+/** The reopened content JSON must carry exactly the tier that was chosen (or none). */
+function assertPackAccess(content: unknown, expected: ContentAccessTier | null | undefined, label: string): string {
+  const read = readPackAccess(content);
+  if ("error" in read) throw new Error(`${label}: ${read.error}`);
+  if (expected === undefined) return read.declared ? `access ${read.tier} (not checked)` : "no access block";
+  const want = expected;
+  const got = read.declared ? read.tier : null;
+  if (got !== want) throw new Error(`${label} carries access ${got ?? "none"}, the export chose ${want ?? "none"}`);
+  return got ? `access ${got} ok` : "no access block (free unless the catalog says paid)";
 }
 
 export function verifyArtifacts(input: VerifyInput) {
@@ -712,6 +764,7 @@ export function verifyArtifacts(input: VerifyInput) {
       throw new Error("contentVersionCode in dialogue.json does not match the pack version");
     }
     const contentIssues = validateReeTalkDialogue(dialogue, input.mediaDurationMs, input.audioSha256);
+    detail.push(assertPackAccess(dialogue, input.access, "dialogue.json"));
     if (contentIssues.length) {
       throw new Error(`packed dialogue failed validation: ${contentIssues[0].path} ${contentIssues[0].message}`);
     }
@@ -744,6 +797,7 @@ export function verifyArtifacts(input: VerifyInput) {
     if (schemaIssues.length) {
       throw new Error(`packed lesson failed schema validation: ${schemaIssues[0].path} ${schemaIssues[0].message}`);
     }
+    detail.push(assertPackAccess(lesson, input.access, "lesson.json"));
     const audioName = lesson.media.audio.path;
     const audioBytes = zip.files[audioName];
     if (!audioBytes) throw new Error(`pack is missing ${audioName}`);

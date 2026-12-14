@@ -110,6 +110,18 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
   `contracts/lesson-story-words.fragment.json`): present only on a story word borrowed from the
   song (the card exists and is linked from a song-language lyric token); always written by
   Studio 1.0.31+. The app draws such words bold. Android ≤ 0.1.6 rejects it.
+- `access` (optional, Studio 1.0.59, `contracts/lesson-access.fragment.json`): exactly
+  `{ "tier": "free" | "premium" }`, no other keys, at the root of `lesson.json` (and of ReeTalk
+  `dialogue.json` and ReeView `reeview.json`). Chosen by the owner at the final export and written
+  only when the Studio setting "write the access tier into packs" is on; older apps reject it.
+  `premium` equals catalog `access: "paid"`. A pack without the block falls back to the catalog
+  value at install time (`paid` or unknown = premium, `free` = free, none = free). A premium pack
+  locks completely (lesson, audio, story, class, voices, words, review cards, bookmarks) while
+  the user's subscription is not active, offline too, judged from a server-signed entitlement
+  stored on the device. Full contract, Kotlin port and server side:
+  `docs/interop/PREMIUM_ACCESS_ANDROID_FA.md`; reference `src/shared/access.ts`,
+  `src/shared/entitlement.ts`; fixtures `contracts/fixtures/access-packs/`,
+  `contracts/fixtures/entitlement/vectors.json`.
 - Golden sample of a Studio 1.0.31 lesson: `contracts/fixtures/android-0.1.7-sample.lesson.json`.
 
 ## 5. `latest.json` manifest — legacy only (songs ≤ 1.0.27, ReeTalk ≤ 1.0.33)
@@ -125,6 +137,13 @@ same version and hash → up to date; same version with another hash → error; 
 rollback); after download, every identity field, the version, sha256 and size must equal the
 catalog record, otherwise keep the previous install. Real packs and 23 expected outcomes:
 `contracts/fixtures/android-packs/index.json`.
+
+**Access (Studio 1.0.59):** when the pack carries `access` and the catalog record carries `access`,
+they must agree (`premium` = `paid`), otherwise the install is refused with
+`access in the pack is premium (paid) but the catalog says free`. After install only the tier
+recorded at install time counts (a later catalog change does not unlock or lock an installed pack;
+a changed tier ships as a new version). Real packs and 12 catalog cases:
+`contracts/fixtures/access-packs/index.json`.
 
 
 **Songs (Studio 1.0.28+) have no manifest:** the release is the `.rdpack` alone (plus a readable

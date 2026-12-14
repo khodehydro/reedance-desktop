@@ -277,6 +277,18 @@ const MIGRATIONS: Migration[] = [
     addColumns("lyric_marks", [["source", "TEXT"], ["confidence", "REAL"]])(database);
     addColumns("parked_marks", [["source", "TEXT"], ["confidence", "REAL"]])(database);
   },
+  /* v9 — access tier (1.0.59): free / premium per content id (song, ReeTalk
+     dialogue or ReeView film), chosen at the final export and written into the
+     pack (src/shared/access.ts). Every export remembers the tier it carried;
+     NULL = an export made before 1.0.59 (no tier in the pack). */
+  (database) => {
+    database.exec(`CREATE TABLE IF NOT EXISTS content_access(
+      content_id TEXT PRIMARY KEY,
+      tier TEXT NOT NULL CHECK(tier IN ('free','premium')),
+      updated_at TEXT NOT NULL
+    );`);
+    addColumns("exports", [["access_tier", "TEXT"], ["access_embedded", "INTEGER"]])(database);
+  },
 ];
 
 export async function openDatabase(): Promise<void> {

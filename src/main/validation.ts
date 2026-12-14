@@ -142,6 +142,14 @@ export function extendRelease(lessonSchema: Record<string, unknown>): Record<str
 }
 
 /**
+ * `access` (1.0.59): free or premium, chosen at the final export
+ * (src/shared/access.ts). Same merge rules as `release`.
+ */
+export function extendAccess(lessonSchema: Record<string, unknown>): Record<string, unknown> {
+  return mergeFragment(lessonSchema, "access", "lesson-access.fragment.json");
+}
+
+/**
  * Song words in the story (1.0.30): optional `lexemeId` on a published story
  * word (`$defs/storyGloss`). A vendored copy that already has it wins.
  */
@@ -285,7 +293,7 @@ function ensureAjv(): void {
   if (ajv) return;
   // Published lesson: the pinned v1 contract plus the optional `highlights`.
   const lessonInstance = newAjv();
-  const lessonSchema = extendVoices(extendClass(extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json")))))));
+  const lessonSchema = extendAccess(extendVoices(extendClass(extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json"))))))));
   lessonInstance.addSchema(lessonSchema, "urn:reedance:lesson:v1");
   lessonValidator = lessonInstance.getSchema("urn:reedance:lesson:v1") ?? lessonInstance.compile(lessonSchema);
   // Draft: same definitions, but an emptied grammar link list is tolerated.

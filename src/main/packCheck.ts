@@ -25,6 +25,7 @@ import { validatePublishedReeview } from "./reeviewValidation";
 import type { PublishedReeview } from "../shared/reeview";
 
 import { classifyPackName, MAX_CONTENT_VERSION, packageUrlName } from "../shared/packNames";
+import { catalogAccessOf, readPackAccess, type ContentAccessTier } from "../shared/access";
 
 export {
   classifyPackName,
@@ -58,6 +59,11 @@ export interface PackInspection {
   sizeBytes: number;
   entries: string[];
   hasCover: boolean;
+  /**
+   * Access tier inside the content JSON (1.0.59). `declared: false` = no
+   * `access` block (older pack): the app keeps the catalog record's value.
+   */
+  access: { tier: ContentAccessTier; declared: boolean };
   /** Version and hash carried by a `v<code>-<sha256>.rdpack` file name, when the name has that shape. */
   name?: { version: number; sha256: string };
 }
@@ -84,6 +90,7 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     sizeBytes: bytes.length,
     entries: [],
     hasCover: false,
+    access: { tier: "free", declared: false },
   };
   const fail = (message: string): PackInspection => {
     result.problems.push(message);
@@ -136,11 +143,13 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     else if (sha256Hex(file) !== declared.sha256) result.problems.push(`${label} bytes do not match the sha256 declared in the content file`);
   };
 
+  let content: unknown;
   if (profile === "reeview") {
     result.kind = "reeview";
     let film: PublishedReeview;
     try {
       film = JSON.parse(zip.files["reeview.json"].toString("utf8")) as PublishedReeview;
+      content = film;
     } catch {
       return fail("reeview.json is not valid JSON");
     }
@@ -158,6 +167,7 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     let dialogue: ReetalkDialogue;
     try {
       dialogue = JSON.parse(zip.files["dialogue.json"].toString("utf8")) as ReetalkDialogue;
+      content = dialogue;
     } catch {
       return fail("dialogue.json is not valid JSON");
     }
@@ -185,6 +195,7 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     let lesson: Lesson;
     try {
       lesson = JSON.parse(zip.files["lesson.json"].toString("utf8")) as Lesson;
+      content = lesson;
     } catch {
       return fail("lesson.json is missing or not valid JSON");
     }
@@ -210,6 +221,12 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     mediaCheck(lesson.media?.storyAudio, "story audio");
     mediaCheck(lesson.media?.classTeacher, "class teacher audio");
     mediaCheck(lesson.media?.classModel, "class model audio");
+  }
+
+  if (content !== undefined) {
+    const access = readPackAccess(content);
+    if ("error" in access) result.problems.push(`access: ${access.error}`);
+    else result.access = access;
   }
 
   if (result.name && result.version !== null && result.name.version !== result.version) {
@@ -242,6 +259,12 @@ export interface CatalogEntry {
    * information, so the catalog must then provide `packageSha256`.
    */
   packageUrl?: string | null;
+  /**
+   * `free` | `paid` (1.0.59 for songs; ReeTalk and ReeView already had it).
+   * Before download it decides whether a subscription is needed; after
+   * download the pack's own `access` must agree with it (`premium` = `paid`).
+   */
+  access?: string;
 }
 
 /** Installed state on the device for one content identity. */
@@ -315,5 +338,11 @@ export function checkAgainstCatalog(inspection: PackInspection, entry: CatalogEn
     problems.push(`pack version ${inspection.version ?? "missing"} ≠ catalog packageVersion ${entry.packageVersion}`);
   if (entry.packageSha256 !== undefined && entry.packageSha256 !== inspection.sha256) problems.push("sha256 differs from catalog packageSha256");
   if (entry.packageSizeBytes !== undefined && entry.packageSizeBytes !== inspection.sizeBytes) problems.push("size differs from catalog packageSizeBytes");
+  // 1.0.59: a pack that declares its tier must agree with the catalog (unknown catalog values count as paid).
+  if (entry.access !== undefined && inspection.access.declared) {
+    const catalog = entry.access === "free" ? "free" : "paid";
+    const pack = catalogAccessOf(inspection.access.tier);
+    if (catalog !== pack) problems.push(`access in the pack is ${inspection.access.tier} (${pack}) but the catalog says ${entry.access}`);
+  }
   return problems;
 }

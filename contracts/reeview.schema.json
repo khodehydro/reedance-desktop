@@ -159,6 +159,15 @@
       ],
       "unevaluatedProperties": false
     },
+    "contentAccess": {
+      "description": "Studio 1.0.59, same block as lesson.json access (contracts/lesson-access.fragment.json): free = everyone; premium = only with an active subscription (catalog \"paid\"). Optional: absent = the catalog record decides, else free.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier"],
+      "properties": {
+        "tier": { "enum": ["free", "premium"] }
+      }
+    },
     "clip": {
       "type": "object",
       "additionalProperties": false,
@@ -227,6 +236,7 @@
             "contentType": { "const": "reeview" },
             "schemaVersion": { "const": 1 },
             "contentVersionCode": { "type": "integer", "minimum": 1 },
+            "access": { "$ref": "#/$defs/contentAccess" },
             "cards": { "type": "array", "minItems": 1, "maxItems": 35, "items": { "$ref": "#/$defs/card" } }
           }
         }

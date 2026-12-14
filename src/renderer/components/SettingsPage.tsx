@@ -229,6 +229,34 @@ export function SettingsPage({
             )}
           />
         </div>
+        <div className="settings-class-publish">
+          <Toggle
+            checked={!!settings?.publishAccess}
+            disabled={!settings}
+            onChange={(value) =>
+              void api.settings
+                .set({ publishAccess: value })
+                .then((next) => {
+                  onSettings(next);
+                  toast.push(
+                    value
+                      ? t(
+                          "نوشتن نوع دسترسی روشن شد: خروجی بعدی رایگان یا پریمیوم بودن را داخل بسته می‌نویسد.",
+                          "Writing the access tier is on: the next export writes free / premium into the pack.",
+                        )
+                      : t("نوشتن نوع دسترسی خاموش شد: انتخاب فقط در استودیو ثبت می‌شود.", "Writing the access tier is off: the choice is kept in the studio only."),
+                    "ok",
+                  );
+                })
+                .catch((error: unknown) => toast.push(error instanceof Error ? error.message : String(error), "bad"))
+            }
+            label={t("نوشتن نوع دسترسی (رایگان / پریمیوم) داخل بسته", "Write the access tier (free / premium) into the pack")}
+            hint={t(
+              "روشن: lesson.json، dialogue.json و reeview.json یک بلوک access با tier برابر free یا premium می‌گیرند و انتخاب نوع دسترسی پیش از هر خروجی لازم است. اپ اندروید با آن، بستهٔ پریمیوم و همهٔ واژه‌ها و کارت‌هایش را وقتی اشتراک تمام شود، حتی آفلاین، قفل می‌کند. فقط وقتی روشن کنید که نسخهٔ اندرویدی که access را می‌خواند منتشر شده باشد؛ نسخه‌های قدیمی بستهٔ دارای access را نصب نمی‌کنند.",
+              "On: lesson.json, dialogue.json and reeview.json get an access block with tier free or premium, and a choice is required before every export. With it the Android app locks a premium pack — and all of its words and cards — when the subscription ends, even offline. Turn this on only once the Android build that reads access is released; older builds refuse packs with access.",
+            )}
+          />
+        </div>
         <div className="row gap-sm">
           <Button variant="primary" onClick={() => void save()} disabled={busy}>
             {t("ذخیره", "Save")}

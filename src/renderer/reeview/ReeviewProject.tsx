@@ -22,6 +22,8 @@ import type { ReeviewExportResult, ReeviewFfProgress } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { DropZone } from "../components/DropZone";
+import { AccessTierPicker, usePublishAccess } from "../components/AccessTierPicker";
+import { ACCESS_LABELS, type ContentAccessTier } from "@shared/access";
 import { Badge, Button, Callout, Progress, Select, Spinner, Tabs, useToast } from "../components/ui";
 import { CLIP_SIZES, CutCancelled, cutClips, estimateClipBytes, probeFilm, type ClipSize, type CutJob, type CutProgress } from "./media";
 import { ReeviewCensor } from "./ReeviewCensor";
@@ -271,11 +273,27 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
     else job.current?.cancel();
   };
 
+  // Access tier (1.0.59): free / premium, stored in the project and sent with the export.
+  const [publishAccess, setPublishAccess] = usePublishAccess((message) => toast.push(message, "bad"));
+  const [accessSaving, setAccessSaving] = useState(false);
+  const chooseAccess = async (tier: ContentAccessTier): Promise<void> => {
+    setAccessSaving(true);
+    try {
+      await rv.flush();
+      await api.reeview.setAccess(projectId, tier);
+      await rv.reload();
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    } finally {
+      setAccessSaving(false);
+    }
+  };
+
   const runExport = async (): Promise<void> => {
     setExporting(true);
     try {
       await rv.flush();
-      const outcome = await api.reeview.exportPack(projectId);
+      const outcome = await api.reeview.exportPack(projectId, state?.doc.access);
       setExported(outcome);
       await rv.reload();
       toast.push(
@@ -652,7 +670,15 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                 </ul>
               </Callout>
             ) : null}
-            <Button variant="primary" icon={Package} disabled={!readiness?.ready || exporting || !!cut} onClick={() => void runExport()}>
+            <AccessTierPicker
+              tier={doc.access ?? null}
+              onChange={(tier) => void chooseAccess(tier)}
+              publish={publishAccess}
+              onPublishChange={(value) => void setPublishAccess(value)}
+              contentFile="reeview.json"
+              disabled={exporting || accessSaving}
+            />
+            <Button variant="primary" icon={Package} disabled={!readiness?.ready || exporting || !!cut || !doc.access} onClick={() => void runExport()}>
               {exporting ? t("در حال ساخت…", "Building…") : t("ساخت بسته", "Build pack")}
             </Button>
             {exported ? (
@@ -662,6 +688,13 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                   <br />
                   {formatBytes(exported.bytes)} · {exported.clips} clips · sha256 {exported.sha256.slice(0, 16)}…
                 </div>
+                {exported.access.tier ? (
+                  <div className="tiny">
+                    {t(ACCESS_LABELS[exported.access.tier].fa, ACCESS_LABELS[exported.access.tier].en)}
+                    {" · "}
+                    {exported.access.embedded ? t("داخل reeview.json", "inside reeview.json") : t("فقط در استودیو (داخل بسته نیست)", "studio only (not in the pack)")}
+                  </div>
+                ) : null}
               </Callout>
             ) : null}
             {doc.exports.length ? (
@@ -673,6 +706,7 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                   .map((record) => (
                     <li key={record.fileName}>
                       v{record.contentVersionCode} · {formatBytes(record.bytes)} · {record.at.slice(0, 16).replace("T", " ")}
+                      {record.access ? ` · ${record.access}${record.accessEmbedded ? "" : " (studio only)"}` : ""}
                     </li>
                   ))}
               </ul>

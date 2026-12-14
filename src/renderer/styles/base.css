@@ -1704,3 +1704,53 @@ h3 svg {
   color: var(--bad);
   vertical-align: -1px;
 }
+
+/* Access tier of a pack (1.0.59): two radio cards above the export button. */
+.access-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.access-option {
+  display: grid;
+  gap: 4px;
+  text-align: start;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.access-option:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+.access-option:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.access-option-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.access-option.is-on.access-free {
+  border-color: var(--ok-line);
+  background: var(--ok-soft);
+}
+
+.access-option.is-on.access-premium {
+  border-color: var(--warn-line);
+  background: var(--warn-soft);
+}
+
+.access-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
