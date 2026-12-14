@@ -19,6 +19,8 @@ function nodeModulesExternal() {
     name: "node-modules-external",
     setup(build) {
       build.onResolve({ filter: /^[^./]/ }, (args) => {
+        // Entry points and absolute paths (Windows: "D:\\…" also starts with a letter) are not packages.
+        if (args.kind === "entry-point" || path.isAbsolute(args.path)) return undefined;
         if (args.path.startsWith("@noble/")) return undefined;
         return { path: args.path, external: true };
       });
