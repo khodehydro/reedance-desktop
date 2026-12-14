@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { PackageOpen, Send, UserRound } from "lucide-react";
-import type { WorkExportOutcome, WorkImportConfirm, WorkImportOutcome, WorkManifest, WorkPreview, WorkSummary } from "@shared/work";
+import { WORK_SECTION_INFO, type WorkExportOutcome, type WorkImportConfirm, type WorkImportOutcome, type WorkManifest, type WorkPreview, type WorkSummary } from "@shared/work";
 import { IS_OPERATOR } from "@shared/edition";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -253,6 +253,10 @@ export function WorkImportModal({
         <WorkSecurityPanel security={security} operatorName={manifest.operator.name} confirm={confirm} onConfirm={setConfirm} />
         <KeyValue
           items={[
+            {
+              label: t("نوع بسته", "Package type"),
+              value: `${t(WORK_SECTION_INFO[manifest.content.section].fa, WORK_SECTION_INFO[manifest.content.section].en)} · ${manifest.content.type}`,
+            },
             { label: t("آهنگ", "Song"), value: `${manifest.project.title}${manifest.project.artist ? ` · ${manifest.project.artist}` : ""}` },
             { label: t("شناسه و زبان", "Id and language"), value: `${manifest.project.songId} · ${manifest.project.targetLanguage.toUpperCase()}`, mono: true },
             { label: t("فایل", "File"), value: preview.fileName, mono: true },

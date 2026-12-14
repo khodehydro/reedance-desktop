@@ -453,6 +453,123 @@
   width: 96px;
 }
 
+/* Automatic sync from the film's audio (1.0.58) */
+.rv-sync-sub {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+
+.rv-auto {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-wash);
+}
+
+.rv-auto.is-drop {
+  border-style: dashed;
+  border-color: var(--accent);
+}
+
+.rv-auto-head h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+}
+
+.rv-auto-head p {
+  margin: 0;
+  max-width: 100ch;
+}
+
+.rv-auto-spacer {
+  flex: 1;
+}
+
+.rv-auto-progress {
+  display: grid;
+  gap: 4px;
+}
+
+.rv-auto-result {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.rv-auto-chip {
+  padding: 2px 8px;
+  border: 1px solid var(--warn-line);
+  border-radius: 999px;
+  background: var(--warn-soft);
+  color: var(--text);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.rv-drift {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.rv-drift svg {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-low);
+}
+
+.rv-drift-zero {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.rv-drift-grid {
+  stroke: var(--line);
+  stroke-width: 0.6;
+}
+
+.rv-drift-label {
+  fill: var(--muted);
+  font-size: 10px;
+  font-family: var(--mono);
+}
+
+.rv-drift-map {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+
+.rv-drift-now {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+.rv-drift-dot {
+  fill: var(--ok);
+}
+
+.rv-drift-dot.is-off {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.rv-drift-anchor {
+  fill: var(--amber);
+}
+
 .rv-time {
   width: 104px;
   padding: 4px 6px;

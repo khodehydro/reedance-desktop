@@ -26,6 +26,7 @@ import { EDITION } from "@shared/edition";
 import { normalizeReelsDoc, REEL_ASSET_ID } from "@shared/reels";
 import { normalizeRvReelsDoc, rekeyRvReels } from "@shared/reeviewReels";
 import { censorKey, keptDurationMs } from "@shared/reeviewCensor";
+import { alignSubtitles, draftCues, quantizeDb, speechActivity, SPEECH_FRAME_MS } from "@shared/reeviewSync";
 import {
   classReadiness,
   classTrackOrder,
@@ -83,6 +84,7 @@ import {
 import reetalkDemo from "../../../tests/fixtures/reetalk-en-t01-s01.json";
 import reeviewDemo from "../../../contracts/fixtures/reeview-lighthouse.reeview.json";
 import {
+  anchorsOf,
   IDENTITY_MAP,
   isReeviewDraft,
   originalTimesOf,
@@ -1169,6 +1171,42 @@ export function createMockBridge(): StudioApi {
         return reeviewStateOf(doc);
       },
       saveJson: async (projectId) => `C:/Films/${projectId}.reeview.json`,
+      syncSubtitle: async (projectId, action) => {
+        const doc = reeviewDoc(projectId);
+        if (action === "forget") delete doc.syncSubtitle;
+        else {
+          const cues = Object.values(doc.original.lines).sort((a, b) => a[0] - b[0]);
+          doc.syncSubtitle = { fileName: `${projectId}.en.srt`, sha256: "c".repeat(64), cues, match: 1, addedAt: new Date().toISOString() };
+        }
+        return reeviewStateOf(doc);
+      },
+      autoSync: async (projectId) => {
+        // The browser preview has no film: a made-up audio track where the subtitle slips 4.3 % (23.976 → 25 fps) after 1.2 s.
+        const doc = reeviewDoc(projectId);
+        const truth = (ms: number): number => ms * (25 / 23.976) + 1200;
+        const lines = Object.values(doc.original.lines);
+        const filmMs = Math.max(120_000, ...lines.map((pair) => truth(pair[1]) + 30_000));
+        const loudness = new Uint8Array(Math.ceil(filmMs / SPEECH_FRAME_MS)).fill(quantizeDb(-48));
+        for (const [start, end] of lines) for (let at = Math.round(truth(start) / SPEECH_FRAME_MS); at < truth(end) / SPEECH_FRAME_MS; at += 1) loudness[at] = quantizeDb(-18);
+        const result = alignSubtitles({
+          activity: speechActivity(loudness),
+          cues: draftCues(doc.original.lines),
+          cards: doc.draft.cards.map((card) => ({ id: card.id, lines: card.lines.map((line) => doc.original.lines[line.id]).filter(Boolean) })),
+          fixed: anchorsOf(doc.draft, doc.original, new Set(doc.pinned)),
+        });
+        return {
+          ...result,
+          source: doc.syncSubtitle ? "subtitle" : "draft",
+          subtitleName: doc.syncSubtitle?.fileName ?? null,
+          subtitleMatch: doc.syncSubtitle?.match ?? null,
+          cueCount: lines.length,
+          filmMs,
+          audioTrack: { id: 1, language: "eng", channels: 6 },
+          cached: false,
+          anchors: doc.pinned.length,
+          at: new Date().toISOString(),
+        };
+      },
       exportPack: async (projectId) => {
         const doc = reeviewDoc(projectId);
         const missing = doc.draft.cards.filter((card) => !doc.clips[card.id]).map((card) => card.id);
@@ -1370,6 +1408,7 @@ export function createMockBridge(): StudioApi {
             format: "reedance-work",
             formatVersion: 2,
             createdAt: new Date().toISOString(),
+            content: { section: "song", type: "song-project", schema: 1 },
             app: { edition: EDITION, version: "preview" },
             operator: { name },
             note,

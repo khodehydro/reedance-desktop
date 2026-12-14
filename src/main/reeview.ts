@@ -6,7 +6,9 @@ import {
   clipFileName,
   clipStatus,
   reeviewReadiness,
+  anchorsOf,
   applyTimeMap,
+  cleanTimeMap,
   IDENTITY_MAP,
   isReeviewDraft,
   originalTimesOf,
@@ -21,6 +23,7 @@ import {
   type ReeviewOriginalTimes,
   type ReeviewState,
   type ReeviewSummary,
+  type ReeviewSyncSubtitle,
   type ReeviewTiming,
   type ReeviewVideo,
   type TimeMap,
@@ -33,15 +36,29 @@ import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ClipEntryName, type ZipEnt
 import { ensureStudioKeys, getAesKey } from "./keys";
 import { packageDirFor } from "./paths";
 import { parseStrictJson } from "./validation";
-import { ffmpegBinary, FfmpegCancelled, inspectMedia, runFfmpeg } from "./ffmpeg";
+import { ffmpegBinary, FfmpegCancelled, inspectMedia, readAudioLoudness, runFfmpeg } from "./ffmpeg";
+import {
+  alignSubtitles,
+  decodeSubtitleBytes,
+  draftCues,
+  parseSubtitleText,
+  speechActivity,
+  SPEECH_FRAME_MS,
+  SUBTITLE_MAX_BYTES,
+  SUBTITLE_MAX_CUES,
+  subtitleMatch,
+  type ReeviewSyncSuggestion,
+} from "../shared/reeviewSync";
 import { censorKey, clipCensorPlan, keptDurationMs, planIsPlain } from "../shared/reeviewCensor";
 import {
   chooseEngine,
   clipArgs,
+  pickFfAudio,
   previewArgs,
   previewCopiesVideo,
   REEVIEW_BROWSER_EXTENSIONS,
   REEVIEW_VIDEO_EXTENSIONS,
+  SUBTITLE_EXTENSIONS,
   type ClipSize,
   type FfMedia,
 } from "../shared/reeviewMedia";
@@ -61,7 +78,7 @@ import {
 
 export const REEVIEW_DRAFT_MAX_BYTES = 20 * 1024 * 1024;
 export const REEVIEW_CLIP_MAX_BYTES = 400 * 1024 * 1024;
-export { REEVIEW_VIDEO_EXTENSIONS };
+export { REEVIEW_VIDEO_EXTENSIONS, SUBTITLE_EXTENSIONS };
 const PROJECT_ID = /^[a-z]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CLIP_ASSET = /^[0-9a-f]{24}\.mp4$/;
 
@@ -109,10 +126,7 @@ function normalizeDoc(raw: unknown, projectId: string): ReeviewProjectDoc {
     if (!clip || typeof clip !== "object" || !CLIP_ASSET.test(String(clip.assetId))) continue;
     if (cardIds.has(cardId)) clips[cardId] = clip;
   }
-  const map =
-    src.map && Number.isFinite(src.map.rate) && Number.isFinite(src.map.offsetMs)
-      ? { rate: src.map.rate, offsetMs: Math.round(src.map.offsetMs) }
-      : IDENTITY_MAP;
+  const map = cleanTimeMap(src.map) ?? IDENTITY_MAP;
   return {
     version: 1,
     id: projectId,
@@ -130,7 +144,22 @@ function normalizeDoc(raw: unknown, projectId: string): ReeviewProjectDoc {
     clips,
     contentVersionCode: Number.isInteger(src.contentVersionCode) && (src.contentVersionCode as number) > 0 ? (src.contentVersionCode as number) : 1,
     exports: Array.isArray(src.exports) ? src.exports : [],
+    ...(validSyncSubtitle(src.syncSubtitle) ? { syncSubtitle: src.syncSubtitle } : {}),
   };
+}
+
+function validSyncSubtitle(value: unknown): value is ReeviewSyncSubtitle {
+  if (!value || typeof value !== "object") return false;
+  const item = value as Partial<ReeviewSyncSubtitle>;
+  return (
+    typeof item.fileName === "string" &&
+    typeof item.sha256 === "string" &&
+    typeof item.match === "number" &&
+    typeof item.addedAt === "string" &&
+    Array.isArray(item.cues) &&
+    item.cues.length <= SUBTITLE_MAX_CUES &&
+    item.cues.every((cue) => Array.isArray(cue) && cue.length === 2 && Number.isFinite(cue[0]) && Number.isFinite(cue[1]) && cue[1] > cue[0])
+  );
 }
 
 export function readReeviewDoc(projectId: string): ReeviewProjectDoc {
@@ -333,7 +362,9 @@ function checkDraft(doc: ReeviewProjectDoc, draft: unknown): asserts draft is Re
 function checkMap(map: TimeMap): TimeMap {
   if (!Number.isFinite(map.rate) || map.rate < 0.9 || map.rate > 1.1) throw new Error("rate must be between 0.9 and 1.1");
   if (!Number.isFinite(map.offsetMs) || Math.abs(map.offsetMs) > 3_600_000) throw new Error("offset must be within one hour");
-  return { rate: map.rate, offsetMs: Math.round(map.offsetMs) };
+  const clean = cleanTimeMap(map);
+  if (!clean) throw new Error("the time map points are invalid (out of order, too close or running backwards)");
+  return clean;
 }
 
 /** Applies the given timing lists and map; the lists keep only cards of the doc's draft. */
@@ -516,9 +547,10 @@ export function reeviewVideoMime(file: string): string {
 /* Any format through ffmpeg (1.0.52)                                        */
 /* ------------------------------------------------------------------------ */
 
-function removePreviews(projectId: string): void {
-  // "<id>-<key12>-a<n>.mp4": exact pattern, so "en-a" never touches "en-a-b".
-  const own = (name: string): boolean => name.startsWith(`${projectId}-`) && /^[0-9a-f]{12}-a\d+\.mp4(\.part)?$/.test(name.slice(projectId.length + 1));
+function removePreviews(projectId: string, withSpeech = true): void {
+  // "<id>-<key12>-a<n>.mp4" (and the sync loudness "….speech1"): exact pattern, so "en-a" never touches "en-a-b".
+  const pattern = withSpeech ? /^[0-9a-f]{12}-a\d+\.(mp4|speech1)(\.part)?$/ : /^[0-9a-f]{12}-a\d+\.mp4(\.part)?$/;
+  const own = (name: string): boolean => name.startsWith(`${projectId}-`) && pattern.test(name.slice(projectId.length + 1));
   try {
     for (const name of fs.readdirSync(previewsDir())) if (own(name)) fs.rmSync(path.join(previewsDir(), name), { force: true });
   } catch {
@@ -619,7 +651,8 @@ export async function inspectReeviewVideo(projectId: string, force = false): Pro
 
 export interface FfProgress {
   projectId: string;
-  phase: "preview" | "cut";
+  /** "sync" (1.0.58): listening to the film for the automatic sync. */
+  phase: "preview" | "cut" | "sync";
   /** 0..1 of the current step. */
   fraction: number;
   cardId?: string;
@@ -664,8 +697,8 @@ export async function buildReeviewPreview(projectId: string, onProgress: (progre
     const part = `${target}.part`;
     const total = media.durationMs ?? doc.video.durationMs ?? 0;
     onProgress({ projectId, phase: "preview", fraction: 0 });
-    // One preview per film: the one for another audio track goes first (it can be GBs).
-    removePreviews(projectId);
+    // One preview per film: the one for another audio track goes first (it can be GBs). The sync loudness stays.
+    removePreviews(projectId, false);
     try {
       await runFfmpeg(previewArgs(doc.video.path, media, audio, part), {
         signal: controller.signal,
@@ -688,6 +721,112 @@ export async function buildReeviewPreview(projectId: string, onProgress: (progre
         preview: { fileName, audioTrackId: audio, bytes, copiedVideo: previewCopiesVideo(media.video), builtAt: now() },
       },
     });
+  } finally {
+    ffJob = null;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Automatic sync from the film's audio (1.0.58)                             */
+/* ------------------------------------------------------------------------ */
+
+/** Reads a subtitle file (SRT, ASS/SSA, WebVTT) for the sync; only its cue times are kept. */
+export function readSyncSubtitle(projectId: string, file: string): ReeviewSyncSubtitle {
+  const doc = readReeviewDoc(projectId);
+  const extension = path.extname(file).slice(1).toLowerCase();
+  if (!(SUBTITLE_EXTENSIONS as readonly string[]).includes(extension))
+    throw new Error("the subtitle must be .srt, .ass, .ssa or .vtt / زیرنویس باید srt، ass، ssa یا vtt باشد");
+  const bytes = fs.readFileSync(file);
+  if (bytes.length > SUBTITLE_MAX_BYTES) throw new Error("the subtitle file is larger than 8 MB");
+  const cues = parseSubtitleText(decodeSubtitleBytes(bytes));
+  if (cues.length < 20) throw new Error(`only ${cues.length} lines were found in the subtitle / در این زیرنویس فقط ${cues.length} خط پیدا شد`);
+  const times = cues.map((cue): [number, number] => [cue.startMs, cue.endMs]);
+  return {
+    fileName: path.basename(file),
+    sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
+    cues: times,
+    match: subtitleMatch(times, doc.original.lines),
+    addedAt: now(),
+  };
+}
+
+/** Keeps (or with null forgets) the subtitle file the sync listens with. */
+export function setSyncSubtitle(projectId: string, subtitle: ReeviewSyncSubtitle | null): ReeviewProjectDoc {
+  const doc = readReeviewDoc(projectId);
+  const { syncSubtitle: _old, ...rest } = doc;
+  return writeReeviewDoc(subtitle ? { ...rest, syncSubtitle: subtitle } : rest);
+}
+
+function speechFileName(doc: ReeviewProjectDoc, stream: number): string {
+  return `${doc.id}-${doc.video!.key.slice(0, 12)}-a${stream}.speech1`;
+}
+
+/**
+ * Listens to the film and proposes a map from the subtitle clock to the film
+ * (nothing is changed: the operator sees the drift and applies it, undoable).
+ * The loudness of the chosen audio track is cached next to the previews, so a
+ * second run (another subtitle, more hand-placed cards) takes a second.
+ */
+export async function autoSyncReeview(projectId: string, onProgress: (progress: FfProgress) => void): Promise<ReeviewSyncSuggestion> {
+  const doc = readReeviewDoc(projectId);
+  if (!doc.video) throw new Error("link the film first / اول فیلم را وصل کنید");
+  const film = reeviewVideoPath(projectId);
+  if (!film) throw new Error("the film file was not found; link it again / فایل فیلم پیدا نشد");
+  if (!ffmpegBinary()) throw new Error("ffmpeg is missing from this installation / ffmpeg در نصب پیدا نشد");
+  const controller = startJob(projectId);
+  try {
+    onProgress({ projectId, phase: "sync", fraction: 0 });
+    const media = await inspectMedia(film);
+    // The track the clips use (ffmpeg films), else the original-language one (browser films keep other track ids).
+    const chosen = doc.video.engine === "ffmpeg" ? (chosenFfAudio(doc) ?? undefined) : undefined;
+    const track = pickFfAudio(media.audio, REEVIEW_TRACK_LANGUAGES[doc.draft.targetLanguage] ?? [], chosen);
+    if (!track) throw new Error("the film has no audio track / فیلم صدا ندارد");
+    fs.mkdirSync(previewsDir(), { recursive: true });
+    const cache = assertInside(previewsDir(), path.join(previewsDir(), speechFileName(doc, track.index)));
+    let loudness: Uint8Array | null = null;
+    let cached = false;
+    try {
+      const stored = fs.readFileSync(cache);
+      if (stored.length > 0) {
+        loudness = new Uint8Array(stored.buffer, stored.byteOffset, stored.length);
+        cached = true;
+      }
+    } catch {
+      /* not read yet */
+    }
+    if (!loudness) {
+      const total = media.durationMs ?? doc.video.durationMs ?? 0;
+      loudness = await readAudioLoudness(film, track.index, {
+        channels: track.channels,
+        signal: controller.signal,
+        onTime: (ms) => total > 0 && onProgress({ projectId, phase: "sync", fraction: Math.min(0.95, (ms / total) * 0.95) }),
+      });
+      if (loudness.length === 0) throw new Error("no audio could be read from the film / صدای فیلم خوانده نشد");
+      writeFileAtomic(cache, Buffer.from(loudness.buffer, loudness.byteOffset, loudness.length));
+    }
+    onProgress({ projectId, phase: "sync", fraction: 0.97 });
+    const current = readReeviewDoc(projectId);
+    const subtitle = current.syncSubtitle;
+    const cues = subtitle ? subtitle.cues.map(([startMs, endMs]) => ({ startMs, endMs })) : draftCues(current.original.lines);
+    const fixed = anchorsOf(current.draft, current.original, new Set(current.pinned));
+    const cards = current.draft.cards.map((card) => ({
+      id: card.id,
+      lines: card.lines.map((line) => current.original.lines[line.id]).filter((pair): pair is [number, number] => Array.isArray(pair)),
+    }));
+    const result = alignSubtitles({ activity: speechActivity(loudness), frameMs: SPEECH_FRAME_MS, cues, cards, fixed });
+    onProgress({ projectId, phase: "sync", fraction: 1 });
+    return {
+      ...result,
+      source: subtitle ? "subtitle" : "draft",
+      subtitleName: subtitle?.fileName ?? null,
+      subtitleMatch: subtitle ? subtitle.match : null,
+      cueCount: cues.length,
+      filmMs: loudness.length * SPEECH_FRAME_MS,
+      audioTrack: { id: track.index, language: track.language, channels: track.channels },
+      cached,
+      anchors: fixed.length,
+      at: now(),
+    };
   } finally {
     ffJob = null;
   }

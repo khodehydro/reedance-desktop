@@ -140,6 +140,10 @@ import {
   reeviewState,
   REEVIEW_DRAFT_MAX_BYTES,
   REEVIEW_VIDEO_EXTENSIONS,
+  readSyncSubtitle,
+  setSyncSubtitle,
+  autoSyncReeview,
+  SUBTITLE_EXTENSIONS,
   exportReeviewPack,
   saveReeviewDraft,
   saveReeviewVideoProbe,
@@ -207,7 +211,7 @@ function reeviewRenamed(value: unknown): Record<string, string> {
 }
 
 /** ReeView timing lists and map (1.0.53); a missing field keeps the stored one. */
-function reeviewTimingInput(input: unknown): { pinned?: string[]; needsFix?: string[]; map?: { rate: number; offsetMs: number } } {
+function reeviewTimingInput(input: unknown): { pinned?: string[]; needsFix?: string[]; map?: { rate: number; offsetMs: number; points?: [number, number][] } } {
   const value = obj(input, "timing");
   const ids = (list: unknown, name: string): string[] | undefined =>
     list === undefined ? undefined : Array.isArray(list) ? list.slice(0, 100).map((item) => str(item, name, 8)) : [];
@@ -215,7 +219,11 @@ function reeviewTimingInput(input: unknown): { pinned?: string[]; needsFix?: str
   const needsFix = ids(value.needsFix, "cardId");
   const map =
     value.map === undefined ? undefined : { rate: num(obj(value.map, "map").rate, "rate", 0.9, 1.1), offsetMs: num(obj(value.map, "map").offsetMs, "offsetMs", -3_600_000, 3_600_000) };
-  return { ...(pinned ? { pinned } : {}), ...(needsFix ? { needsFix } : {}), ...(map ? { map } : {}) };
+  // 1.0.58: a piecewise map; the main process checks the points (order, spacing, never backwards).
+  const points = value.map === undefined ? undefined : obj(value.map, "map").points;
+  if (points !== undefined && points !== null && (!Array.isArray(points) || points.length > 400)) throw new Error("map.points must be a list of at most 400 points");
+  const withPoints = map && Array.isArray(points) ? { ...map, points: points as [number, number][] } : map;
+  return { ...(pinned ? { pinned } : {}), ...(needsFix ? { needsFix } : {}), ...(withPoints ? { map: withPoints } : {}) };
 }
 
 function notifyChanged(): void {
@@ -1550,6 +1558,20 @@ export function registerIpc(): void {
     return { made: outcome.made, errors: outcome.errors, cancelled: outcome.cancelled, state: reeviewState(project, outcome.doc) };
   });
   handle(CH.reeviewCancelFfmpeg, () => cancelReeviewFfmpeg());
+  handle(CH.reeviewSyncSubtitle, async (_event, projectId: unknown, action: unknown, dropped: unknown) => {
+    const project = reeviewId(projectId);
+    if (action === "forget") return reeviewState(project, setSyncSubtitle(project, null));
+    if (action !== "pick") throw new Error("action must be pick or forget");
+    const file = await fileFromDropOrDialog(dropped, SUBTITLE_EXTENSIONS, "draft", [{ name: "Subtitle", extensions: [...SUBTITLE_EXTENSIONS] }], "Select the subtitle the film JSON was made from");
+    if (!file) return null;
+    return reeviewState(project, setSyncSubtitle(project, readSyncSubtitle(project, file)));
+  });
+  handle(CH.reeviewAutoSync, async (event, projectId: unknown) => {
+    const project = reeviewId(projectId);
+    return autoSyncReeview(project, (payload) => {
+      if (!event.sender.isDestroyed()) event.sender.send(CH.reeviewProgress, payload);
+    });
+  });
   handle(CH.reeviewReelsLoad, (_event, projectId: unknown) => readRvReelsDoc(reeviewId(projectId)));
   handle(CH.reeviewReelsSave, (_event, projectId: unknown, doc: unknown) => writeRvReelsDoc(reeviewId(projectId), obj(doc, "doc")));
   handle(CH.reeviewSaveJson, (_event, projectId: unknown) => {

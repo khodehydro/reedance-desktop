@@ -71,6 +71,12 @@ export interface WorkEnvelopeHeader {
   noncePrefix: string;
   signer: { kind: WorkSignerKind; signPub: string; boxPub: string };
   recipients: { kid: string; enc: string; wrap: string }[];
+  /**
+   * 1.0.58: which part of Reedance the package is for (`section` song /
+   * reeview / reetalk, `type` of payload), signed with the rest of the header
+   * and readable before decryption. Absent in older packages (songs).
+   */
+  content?: { section: string; type: string };
 }
 
 /** What a verified (not yet decrypted) package says about itself. */
@@ -161,6 +167,8 @@ export interface SealInput {
   createdAt?: string;
   /** Test hook: smaller segments. */
   segment?: number;
+  /** Section and payload type for the header (1.0.58). */
+  content?: { section: string; type: string };
 }
 
 /** Encrypt `plain` to every reader and sign the result. */
@@ -198,6 +206,7 @@ export function sealWork2(input: SealInput): Buffer {
     noncePrefix: noncePrefix.toString("hex"),
     signer: { kind: input.signer.kind, signPub: input.signer.signPub.toString("base64"), boxPub: input.signer.boxPub.toString("base64") },
     recipients,
+    ...(input.content ? { content: { section: input.content.section, type: input.content.type } } : {}),
   };
   const headerBytes = Buffer.from(JSON.stringify(header), "utf8");
   if (headerBytes.length > HEADER_MAX) fail("work package header is too large");
@@ -274,6 +283,15 @@ function parseHeader(bytes: Buffer): WorkEnvelopeHeader {
     b64(entry.wrap, `recipients[${index}].wrap`, 48);
     return { kid, enc: entry.enc as string, wrap: entry.wrap as string };
   });
+  // 1.0.58: section / type; only the shape is checked here (the app decides what it opens).
+  let content: { section: string; type: string } | undefined;
+  if (raw.content !== undefined) {
+    const value = raw.content as Record<string, unknown>;
+    if (!value || typeof value !== "object" || Array.isArray(value)) fail("work package header: content is invalid");
+    if (typeof value.section !== "string" || !/^[a-z][a-z0-9-]{0,31}$/.test(value.section)) fail("work package header: content.section is invalid");
+    if (typeof value.type !== "string" || !/^[a-z][a-z0-9-]{0,39}$/.test(value.type)) fail("work package header: content.type is invalid");
+    content = { section: value.section, type: value.type };
+  }
   return {
     v: 2,
     suite: WORK2_SUITE,
@@ -284,6 +302,7 @@ function parseHeader(bytes: Buffer): WorkEnvelopeHeader {
     noncePrefix,
     signer: { kind: signer.kind, signPub: signer.signPub as string, boxPub: signer.boxPub as string },
     recipients,
+    ...(content ? { content } : {}),
   };
 }
 

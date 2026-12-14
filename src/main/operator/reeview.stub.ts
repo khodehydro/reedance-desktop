@@ -3,7 +3,7 @@ import { studioOnly } from "./studioOnly";
 
 type Real = typeof import("../reeview");
 
-export { REEVIEW_VIDEO_EXTENSIONS } from "../../shared/reeviewMedia";
+export { REEVIEW_VIDEO_EXTENSIONS, SUBTITLE_EXTENSIONS } from "../../shared/reeviewMedia";
 export const REEVIEW_DRAFT_MAX_BYTES: Real["REEVIEW_DRAFT_MAX_BYTES"] = 0;
 export const REEVIEW_CLIP_MAX_BYTES: Real["REEVIEW_CLIP_MAX_BYTES"] = 0;
 export const reeviewRoot = studioOnly<Real["reeviewRoot"]>("reeviewRoot");
@@ -31,6 +31,9 @@ export const inspectReeviewVideo = studioOnly<Real["inspectReeviewVideo"]>("insp
 export const cancelReeviewFfmpeg: Real["cancelReeviewFfmpeg"] = () => undefined;
 export const buildReeviewPreview = studioOnly<Real["buildReeviewPreview"]>("buildReeviewPreview");
 export const cutReeviewClipsWithFfmpeg = studioOnly<Real["cutReeviewClipsWithFfmpeg"]>("cutReeviewClipsWithFfmpeg");
+export const readSyncSubtitle = studioOnly<Real["readSyncSubtitle"]>("readSyncSubtitle");
+export const setSyncSubtitle = studioOnly<Real["setSyncSubtitle"]>("setSyncSubtitle");
+export const autoSyncReeview = studioOnly<Real["autoSyncReeview"]>("autoSyncReeview");
 export const reeviewClipPath: Real["reeviewClipPath"] = () => null;
 export const storeReeviewClip = studioOnly<Real["storeReeviewClip"]>("storeReeviewClip");
 export const reeviewState = studioOnly<Real["reeviewState"]>("reeviewState");

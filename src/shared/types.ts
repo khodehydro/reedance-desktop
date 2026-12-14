@@ -997,7 +997,7 @@ export interface ReeviewExportResult {
 
 export interface ReeviewFfProgress {
   projectId: string;
-  phase: "preview" | "cut";
+  phase: "preview" | "cut" | "sync";
   fraction: number;
   cardId?: string;
   index?: number;
@@ -1620,6 +1620,13 @@ export interface StudioApi {
     /** Cuts the cards from the original film with ffmpeg (main process). */
     cutWithFfmpeg(projectId: string, cardIds: string[], size: "720" | "540"): Promise<ReeviewFfCutResult>;
     cancelFfmpeg(): Promise<void>;
+    /**
+     * 1.0.58: the whole subtitle file the JSON came from, for the automatic sync ("pick" opens a dialog
+     * unless a file is dropped; "forget" goes back to the card sentences). Null when the dialog was closed.
+     */
+    syncSubtitle(projectId: string, action: "pick" | "forget", file?: File): Promise<import("./reeview").ReeviewState | null>;
+    /** 1.0.58: listens to the film and proposes a map (nothing changes until the renderer applies it). */
+    autoSync(projectId: string): Promise<import("./reeviewSync").ReeviewSyncSuggestion>;
     /** Social reels made from this film's cards (1.0.54); never part of the JSON or the pack. */
     loadReels(projectId: string): Promise<RvReelsDoc>;
     saveReels(projectId: string, doc: RvReelsDoc): Promise<RvReelsDoc>;

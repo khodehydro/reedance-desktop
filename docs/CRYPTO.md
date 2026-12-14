@@ -75,7 +75,7 @@ const SIGNING_SEED = Buffer.from(
 | --- | --- | --- |
 | magic | ۸ | `RDWORK2\0` |
 | headerLen | ۴ | uint32 BE، حداکثر ۶۴ KiB |
-| header | headerLen | JSON: `v`، `suite`، `packageId` (۳۲ hex)، `createdAt`، `segment`، `plainBytes`، `noncePrefix` (۷ بایت)، `signer {kind, signPub, boxPub}`، `recipients[] {kid, enc, wrap}` (حداکثر ۸) |
+| header | headerLen | JSON: `v`، `suite`، `packageId` (۳۲ hex)، `createdAt`، `segment`، `plainBytes`، `noncePrefix` (۷ بایت)، `signer {kind, signPub, boxPub}`، `recipients[] {kid, enc, wrap}` (حداکثر ۸)، از 1.0.58 `content {section, type}` |
 | payload | plain + ۱۶×تعداد قطعه | ZIP در قطعه‌های ۱ MiB؛ هر قطعه جداگانه AES-256-GCM |
 | signature | ۶۴ | Ed25519 با `signer.signPub` روی `SHA-256("reedance-work/2/sig\0" ‖ همهٔ بایت‌های قبل)` |
 
@@ -94,6 +94,7 @@ const SIGNING_SEED = Buffer.from(
 - بسته‌ای که `signer.kind = studio` دارد باید دقیقاً با کلید عمومی تعبیه‌شدهٔ استودیو امضا شده باشد.
 - برنامهٔ اپراتور فقط بستهٔ امضاشده با کلید استودیو یا کلید خودش را می‌پذیرد.
 - `work.json` (قالب ۲) شامل `packageId` و `operator.fingerprint` است و باید با هدر امضاشده در شناسه، کلید سازنده، نوع برنامه و زمان یکی باشد. مانیفست قالب ۲ داخل ظرف قالب ۱ رد می‌شود؛ این جلوی حملهٔ پایین‌آوردن نسخه را می‌گیرد.
+- **بخش و نوع (1.0.58):** `content.section` (`song` / `reeview` / `reetalk`) و `content.type` در هدر امضاشده (پیش از رمزگشایی خوانده و چک می‌شود) و `content {section, type, schema}` در `work.json`؛ این دو باید یکی باشند و `project.kind` هم باید با بخش بخواند. برنامه فقط بخش‌هایی را باز می‌کند که پشتیبانی می‌کند (فعلاً `song`)؛ بستهٔ بخش دیگر پیش از رمزگشایی با نام برنامه‌اش رد می‌شود. بستهٔ بدون بخش (پیش از 1.0.58) آهنگ است. چون بخش جزو هدر امضاشده و AAD همهٔ قطعه‌هاست، عوض کردنش فایل را می‌شکند.
 - محتوای ZIP مثل قبل سخت‌گیر است: فهرست سفید `work.json`، `draft.json`، `timing.json`، `media/(audio|story).(mp3|m4a|wav)`، `media/cover.(jpg|png|webp)`، `voices/store.json` و `voices/<24 hex>.(mp3|m4a|wav)`؛ حداکثر ۶۴ فایل و SHA-256 برای هر فایل.
 
 ### اعتماد در استودیو (`src/main/workTrust.ts`)

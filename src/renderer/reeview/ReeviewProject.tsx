@@ -64,7 +64,8 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
   useEffect(
     () =>
       api.reeview.onProgress((progress) => {
-        if (progress.projectId !== projectId) return;
+        // The automatic sync (1.0.58) shows its own progress on the timeline.
+        if (progress.projectId !== projectId || progress.phase === "sync") return;
         setFf(progress);
         if (progress.phase === "cut" && progress.cardId !== undefined)
           setCut({ cardId: progress.cardId, index: progress.index ?? 0, total: progress.total ?? 1, fraction: progress.fraction });

@@ -5,12 +5,14 @@ import {
   Flag,
   Magnet,
   Maximize2,
+  MoveHorizontal,
   Pause,
   Pin,
   Play,
   RotateCcw,
   Shrink,
   SkipForward,
+  Spline,
   TriangleAlert,
   Wand2,
   ZoomIn,
@@ -32,6 +34,7 @@ import {
   setCardBounds,
   setLineTimes,
   shiftCard,
+  warpFromAnchors,
   type ReeviewCard,
   type ReeviewTiming,
   type TimeMap,
@@ -41,6 +44,7 @@ import type { Issue } from "@shared/types";
 import { useLang } from "../i18n";
 import { Badge, Button, Callout, Select, useToast } from "../components/ui";
 import { audioPeaks, type Peaks } from "./media";
+import { ReeviewAutoSync } from "./ReeviewAutoSync";
 import type { ReeviewApi } from "./useReeview";
 
 /** Short names of the censor modes on the lane (1.0.56). */
@@ -534,12 +538,38 @@ export function ReeviewTimeline({
     const moved = draft.cards.filter((item) => !pinned.has(item.id)).length;
     rv.update((current) => remapDraft(current, doc.original, map, pinned), { timing: (value) => ({ ...value, map }), history: "step", now: true });
     toast.push(
-      t(
-        `${moved} کارت با آفست ${(map.offsetMs / 1000).toFixed(3)} ث و ضریب ${map.rate.toFixed(5)} جابه‌جا شد. کارت‌هایی که دستی جا انداخته بودید دست نخوردند. (Ctrl+Z برمی‌گرداند)`,
-        `${moved} cards moved (offset ${(map.offsetMs / 1000).toFixed(3)} s, rate ${map.rate.toFixed(5)}). Cards placed by hand were kept. (Ctrl+Z undoes it)`,
-      ),
+      map.points
+        ? t(
+            `${moved} کارت با نگاشت چندتکه (${map.points.length} نقطه) جابه‌جا شد. کارت‌هایی که دستی جا انداخته بودید دست نخوردند. (Ctrl+Z برمی‌گرداند)`,
+            `${moved} cards moved with a piecewise map (${map.points.length} points). Cards placed by hand were kept. (Ctrl+Z undoes it)`,
+          )
+        : t(
+            `${moved} کارت با آفست ${(map.offsetMs / 1000).toFixed(3)} ث و ضریب ${map.rate.toFixed(5)} جابه‌جا شد. کارت‌هایی که دستی جا انداخته بودید دست نخوردند. (Ctrl+Z برمی‌گرداند)`,
+            `${moved} cards moved (offset ${(map.offsetMs / 1000).toFixed(3)} s, rate ${map.rate.toFixed(5)}). Cards placed by hand were kept. (Ctrl+Z undoes it)`,
+          ),
       "ok",
     );
+  };
+
+  /** 1.0.58: every stretch between two hand-placed cards gets its own offset and speed. */
+  const applyWarp = (): void => {
+    const { map, dropped } = warpFromAnchors(anchors);
+    applyMap(map);
+    if (dropped.length)
+      toast.push(
+        t(
+          `${dropped.length} کارت دستی با بقیه نمی‌خواند (فیلم را به عقب می‌برد) و کنار گذاشته شد؛ جای آن را چک کنید.`,
+          `${dropped.length} hand-placed card(s) disagree with the others (they would run the film backwards) and were left out; check them.`,
+        ),
+        "warn",
+      );
+  };
+
+  /** 1.0.58: the selected card's first sentence starts at the playhead — the whole card moves there (a quick anchor while watching). */
+  const firstLineHere = (): void => {
+    const first = card.lines[0];
+    if (!first) return;
+    editCard((current) => shiftCard(current, Math.round(playhead) - first.startMs));
   };
 
   /** Back to the subtitle times (through the current map); the card is no longer pinned. */
@@ -610,8 +640,8 @@ export function ReeviewTimeline({
             <h3>{t("همگام‌سازی کل فیلم", "Sync the whole film")}</h3>
             <p className="muted small">
               {t(
-                "همهٔ کارت‌ها به‌طور پیش‌فرض تأییدشده‌اند و فقط کارت‌های «نیاز به اصلاح» باید دستی جابه‌جا شوند. هر کارتی را که روی خط زمان بکشید یا جابه‌جا کنید همان لحظه ثبت و «دستی» (📌) می‌شود. اگر کل فیلم جلو/عقب است: یک کارت اول و یک کارت آخر فیلم را جا بیندازید، «محاسبه» و «اعمال» بزنید تا بقیه خودشان جابه‌جا شوند. هر قدم با Ctrl+Z برمی‌گردد.",
-                "Every card is confirmed by default; only cards marked «needs a fix» need a hand move. A card you drag or nudge is committed at once and pinned (📌). If the whole film is off: place one early and one late card, then fit and apply — the rest follow. Ctrl+Z undoes any step.",
+                "همهٔ کارت‌ها به‌طور پیش‌فرض تأییدشده‌اند و فقط کارت‌های «نیاز به اصلاح» باید دستی جابه‌جا شوند. هر کارتی را که روی خط زمان بکشید یا جابه‌جا کنید همان لحظه ثبت و «دستی» (📌) می‌شود. اگر زیرنویس کم‌کم عقب می‌افتد، اول «گوش دادن به فیلم» را بزنید؛ یا دستی: یک کارت اول و یک کارت آخر فیلم را جا بیندازید، «محاسبه» و «اعمال» بزنید تا بقیه خودشان جابه‌جا شوند. هر قدم با Ctrl+Z برمی‌گردد.",
+                "Every card is confirmed by default; only cards marked «needs a fix» need a hand move. A card you drag or nudge is committed at once and pinned (📌). If the subtitle slips more and more, start with «listen to the film»; or by hand: place one early and one late card, then fit and apply — the rest follow. Ctrl+Z undoes any step.",
               )}
             </p>
           </div>
@@ -624,6 +654,16 @@ export function ReeviewTimeline({
             </Badge>
           </div>
         </div>
+        <ReeviewAutoSync rv={rv} onSelect={onSelect} />
+        <h4 className="rv-sync-sub">{t("دستی: آفست و سرعت، یا چندتکه از کارت‌های دستی", "By hand: offset and speed, or piecewise from hand-placed cards")}</h4>
+        {timing.map.points ? (
+          <p className="tiny muted" dir="auto">
+            {t(
+              `نگاشت فعلی چندتکه است (${timing.map.points.length} نقطه). «اعمال» آفست و سرعت آن را با یک خط صاف عوض می‌کند.`,
+              `The current map is piecewise (${timing.map.points.length} points). «Apply» replaces it with one straight offset and speed.`,
+            )}
+          </p>
+        ) : null}
         <div className="rv-sync-row">
           <label className="rv-inline">
             <span>{t("آفست (ثانیه)", "Offset (s)")}</span>
@@ -666,6 +706,17 @@ export function ReeviewTimeline({
             }}
           >
             {t("اعمال روی بقیهٔ کارت‌ها", "Apply to the other cards")}
+          </Button>
+          <Button
+            icon={Spline}
+            disabled={anchors.length < 2}
+            onClick={applyWarp}
+            title={t(
+              "هر فاصلهٔ بین دو کارت دستی آفست و سرعت خودش را می‌گیرد؛ برای زیرنویسی که جاهای مختلف فیلم مقدار متفاوتی عقب است (برش، نسخهٔ دیگر). دست‌کم دو کارت دستی لازم است.",
+              "Each stretch between two hand-placed cards gets its own offset and speed — for a subtitle that is off by different amounts in different parts (a cut, another edit). Needs two hand-placed cards.",
+            )}
+          >
+            {t("چندتکه از کارت‌های دستی", "Piecewise from hand-placed cards")}
           </Button>
         </div>
         {suggestion ? (
@@ -802,6 +853,18 @@ export function ReeviewTimeline({
                 </Button>
                 <Button size="sm" disabled={!videoUrl} onClick={() => playRange(card.startMs, card.endMs)}>
                   {t("پخش کل کارت", "Play card")}
+                </Button>
+                <Button
+                  size="sm"
+                  icon={MoveHorizontal}
+                  disabled={!videoUrl || card.lines.length === 0}
+                  onClick={firstLineHere}
+                  title={t(
+                    "وقتی جملهٔ اول این کارت در فیلم شروع شد بزنید: کل کارت با جمله‌هایش همان‌جا می‌رود و «دستی» 📌 می‌شود (لنگر سریع برای همگام‌سازی)",
+                    "Press when this card's first sentence starts in the film: the whole card moves there and is pinned 📌 (a quick anchor for the sync)",
+                  )}
+                >
+                  {t("جملهٔ اول همین‌جا شروع شد", "First sentence starts here")}
                 </Button>
                 <span className="mono rv-clock" dir="ltr">
                   {formatTimecode(playhead)}

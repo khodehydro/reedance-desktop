@@ -12,7 +12,7 @@ import path from "node:path";
 import test, { after, before } from "node:test";
 import { zipSync } from "fflate";
 import type { DraftContent } from "../src/shared/types";
-import { parseWorkManifest, workFileName, WORK_FORMAT } from "../src/shared/work";
+import { checkWorkContent, parseWorkManifest, workFileName, WORK_FORMAT, WORK_SECTION_INFO, WORK_SECTIONS } from "../src/shared/work";
 import { importDraftFile } from "../src/main/import";
 import { importAudio, importCover, importStoryAudio } from "../src/main/media";
 import { getProjectDetail, readMedia, removeProject, saveMarks, saveMedia, saveStoryMarks, setReviewed } from "../src/main/projects";
@@ -23,6 +23,7 @@ import {
   buildWorkPackage,
   importWorkPackage,
   openWork,
+  peekWorkContent,
   previewWorkFile,
   readWorkPackage,
   sealWork,
@@ -272,7 +273,7 @@ test("a 1.0.55 package still opens in the studio after an explicit confirmation"
   const legacyFile = path.join(workspace, "old.rdwork");
   const files = entriesOf(fs.readFileSync(workFile));
   const zip = withManifest(files, (m) => {
-    const { packageId: _packageId, ...rest } = m;
+    const { packageId: _packageId, content: _content, ...rest } = m;
     return { ...rest, formatVersion: 1, operator: { name: "Sara Ahmadi" } };
   });
   fs.writeFileSync(legacyFile, sealWorkLegacy(zip));
@@ -291,9 +292,65 @@ test("the manifest parser rejects a newer format, a non-song and unknown languag
   assert.throws(() => parseWorkManifest({ ...manifest, formatVersion: 3 }, ["en"]), /newer than this app/);
   assert.throws(() => parseWorkManifest({ ...manifest, packageId: "x" }, ["en"]), /packageId/);
   assert.throws(() => parseWorkManifest({ ...manifest, operator: { name: "Ali" } }, ["en"]), /operator\.fingerprint/);
-  assert.throws(() => parseWorkManifest({ ...manifest, project: { ...manifest.project, kind: "reetalk" } }, ["en"]), /only songs/);
+  assert.throws(() => parseWorkManifest({ ...manifest, project: { ...manifest.project, kind: "reetalk" } }, ["en"]), /does not match the section/);
   assert.throws(() => parseWorkManifest(manifest, ["de"]), /not supported/);
   assert.throws(() => parseWorkManifest({ ...manifest, operator: { name: "   ", fingerprint: sara.fingerprint } }, ["en"]), /operator\.name/);
   assert.throws(() => buildWorkPackage(projectId, { operatorName: " ", appVersion: "1.0.57" }), /Settings/);
   assert.equal(parseWorkManifest(JSON.parse(JSON.stringify(manifest)), ["en"]).operator.name, "Ali");
+});
+
+test("every package says it is a song package, in work.json and in the signed header", () => {
+  const { bytes, manifest } = buildWorkPackage(projectId, { operatorName: "Ali", appVersion: "1.0.58", signer: sara });
+  assert.deepEqual(manifest.content, { section: "song", type: "song-project", schema: 1 });
+  const opened = readWorkPackage(bytes);
+  assert.deepEqual(opened.manifest.content, manifest.content);
+  assert.deepEqual(opened.envelope?.header.content, { section: "song", type: "song-project" });
+  assert.deepEqual(peekWorkContent(bytes), { section: "song", type: "song-project", declared: true });
+  assert.equal(peekWorkContent(Buffer.from("not a package")), null);
+  // Every section has its own payload type; only songs open in this version.
+  assert.deepEqual([...WORK_SECTIONS], ["song", "reeview", "reetalk"]);
+  assert.equal(new Set(WORK_SECTIONS.map((section) => WORK_SECTION_INFO[section].type)).size, 3);
+  assert.deepEqual(
+    WORK_SECTIONS.filter((section) => WORK_SECTION_INFO[section].supported),
+    ["song"],
+  );
+});
+
+test("a package made before 1.0.58 (no section anywhere) is a song package", () => {
+  const files = entriesOf(fs.readFileSync(workFile));
+  const zip = withManifest(files, (m) => {
+    const { content: _content, ...rest } = m;
+    return rest;
+  });
+  const { packageId, createdAt } = readWorkPackage(fs.readFileSync(workFile)).manifest;
+  const old = sealWork(zip, { signer: sara, packageId, createdAt });
+  assert.equal(readWorkPackage(old).envelope?.header.content, undefined);
+  assert.deepEqual(readWorkPackage(old).manifest.content, { section: "song", type: "song-project", schema: 1 });
+  assert.deepEqual(peekWorkContent(old), { section: "song", type: "song-project", declared: false });
+});
+
+test("a ReeView or ReeTalk package names its app before decryption; unknown sections ask for an update", () => {
+  const files = entriesOf(fs.readFileSync(workFile));
+  const zip = Buffer.from(zipSync(files));
+  const film = sealWork(zip, { signer: sara, content: { section: "reeview", type: "reeview-film", schema: 1 } });
+  assert.deepEqual(peekWorkContent(film), { section: "reeview", type: "reeview-film", declared: true });
+  assert.throws(() => readWorkPackage(film), /belongs to ReeView \(films and animations\); open it with ReeView operator/);
+  const talk = sealWork(zip, { signer: sara, content: { section: "reetalk", type: "reetalk-dialogue", schema: 1 } });
+  assert.throws(() => readWorkPackage(talk), /belongs to ReeTalk/);
+  const future = sealWork(zip, { signer: sara, content: { section: "reecomic" as "song", type: "comic", schema: 1 } });
+  assert.throws(() => readWorkPackage(future), /does not know; update the app/);
+  const wrongType = sealWork(zip, { signer: sara, content: { section: "song", type: "reeview-film", schema: 1 } });
+  assert.throws(() => readWorkPackage(wrongType), /does not belong to the Songs/);
+  const broken = sealWork(zip, { signer: sara, content: { section: "Song!" as "song", type: "x", schema: 1 } });
+  assert.throws(() => readWorkPackage(broken), /header: content\.section is invalid/);
+  assert.equal(peekWorkContent(broken), null);
+});
+
+test("work.json says the section too: it must be known, match the project and not be newer", () => {
+  const { manifest } = buildWorkPackage(projectId, { operatorName: "Ali", appVersion: "1.0.58", signer: sara });
+  assert.throws(() => parseWorkManifest({ ...manifest, content: { section: "reeview", type: "reeview-film", schema: 1 } }, ["en"]), /open it with ReeView operator/);
+  assert.throws(() => parseWorkManifest({ ...manifest, content: { ...manifest.content, schema: 2 } }, ["en"]), /content schema 2 is newer/);
+  assert.throws(() => parseWorkManifest({ ...manifest, content: "song" }, ["en"]), /content must be an object/);
+  assert.throws(() => parseWorkManifest({ ...manifest, content: { section: "song", type: "song project" } }, ["en"]), /content\.type is invalid/);
+  assert.deepEqual(checkWorkContent({ section: "song", type: "song-project" }, "x"), { section: "song", type: "song-project", schema: 1 });
 });

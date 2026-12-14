@@ -13,8 +13,12 @@ import {
   WORK_FORMAT_VERSION,
   WORK_MAX_BYTES,
   WORK_NOTE_MAX,
+  LEGACY_WORK_CONTENT,
+  checkWorkContent,
   cleanOperatorName,
   parseWorkManifest,
+  workContentFor,
+  type WorkContent,
   parseWorkTiming,
   type WorkExportOutcome,
   type WorkFileRef,
@@ -116,6 +120,8 @@ export interface SealOptions {
   packageId?: string;
   createdAt?: string;
   segment?: number;
+  /** Section and type, written into the signed header too (1.0.58). */
+  content?: WorkContent;
 }
 
 /** Who can open a package: always the studio and the maker, plus `extra`. */
@@ -134,6 +140,7 @@ export function sealWork(zip: Buffer, options: SealOptions = {}): Buffer {
     packageId: options.packageId,
     createdAt: options.createdAt,
     segment: options.segment,
+    ...(options.content ? { content: { section: options.content.section, type: options.content.type } } : {}),
   });
 }
 
@@ -154,6 +161,8 @@ export function openWork(file: Buffer, keys: WorkKeyPair[] = [myKeyPair()]): Ope
     notAWorkPackage(file);
   }
   const envelope = inspectWork2(file, PLAIN_MAX);
+  // 1.0.58: a package for another section (ReeView, ReeTalk) names its app before anything is decrypted.
+  if (envelope.header.content) checkWorkContent(envelope.header.content, "header");
   const { signer } = envelope;
   if (signer.kind === "studio" && !signer.signPub.equals(studioSignPublic())) {
     throw new Error("this work package says it comes from Reedance Studio but is not signed by it / امضای این بسته مال استودیو نیست");
@@ -305,6 +314,7 @@ export function buildWorkPackage(projectId: string, input: BuildWorkInput): { by
     formatVersion: WORK_FORMAT_VERSION,
     packageId,
     createdAt,
+    content: workContentFor("song"),
     app: { edition: signer.kind, version: input.appVersion.slice(0, 40) },
     operator: { name: operator, fingerprint: signer.fingerprint },
     note: (input.note ?? "").trim().slice(0, WORK_NOTE_MAX),
@@ -332,7 +342,7 @@ export function buildWorkPackage(projectId: string, input: BuildWorkInput): { by
   };
   zip["work.json"] = [new Uint8Array(Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8")), { level: 6 }];
   const plain = Buffer.from(zipSync(zip, { mtime: new Date("2020-01-01T00:00:00Z") }));
-  return { bytes: sealWork(plain, { signer, readers: input.readers, packageId, createdAt }), manifest };
+  return { bytes: sealWork(plain, { signer, readers: input.readers, packageId, createdAt, content: manifest.content }), manifest };
 }
 
 export function writeWorkPackage(projectId: string, target: string, input: BuildWorkInput): WorkExportOutcome {
@@ -354,6 +364,21 @@ export interface OpenedWork {
   envelope: WorkEnvelope | null;
 }
 
+/**
+ * What a package says it is, without decrypting it (1.0.58): the section and
+ * type from the signed header, the songs default for packages made before,
+ * null when the file is not a work package at all. The signature is checked.
+ */
+export function peekWorkContent(file: Buffer): { section: string; type: string; declared: boolean } | null {
+  try {
+    if (!isWork2(file)) return file.subarray(0, WORK_MAGIC.length).equals(WORK_MAGIC) ? { ...LEGACY_WORK_CONTENT, declared: false } : null;
+    const header = inspectWork2(file, PLAIN_MAX).header;
+    return header.content ? { ...header.content, declared: true } : { section: LEGACY_WORK_CONTENT.section, type: LEGACY_WORK_CONTENT.type, declared: false };
+  } catch {
+    return null;
+  }
+}
+
 /** Decrypt, unzip and check every entry against the manifest (and the manifest against the signed header). */
 export function readWorkPackage(file: Buffer, keys?: WorkKeyPair[]): OpenedWork {
   if (file.length > WORK_FILE_MAX) throw new Error("work package is larger than 1 GiB");
@@ -369,6 +394,8 @@ export function readWorkPackage(file: Buffer, keys?: WorkKeyPair[]): OpenedWork 
     if (manifest.operator.fingerprint !== envelope.signer.fingerprint) mismatch("the maker's key");
     if (manifest.app.edition !== envelope.signer.kind) mismatch("the app");
     if (manifest.createdAt !== envelope.header.createdAt) mismatch("the time");
+    const declared = envelope.header.content;
+    if (declared && (declared.section !== manifest.content.section || declared.type !== manifest.content.type)) mismatch("the section");
   } else if (manifest.formatVersion !== 1) {
     throw new Error("work package: a format-2 manifest in an unsigned container / بستهٔ کار دست‌کاری شده است");
   }

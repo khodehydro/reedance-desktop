@@ -39,6 +39,20 @@ import type { TargetLanguage } from "./types";
  *   media/story.<ext>    the story narration audio (optional)
  *   voices/store.json    the teacher-voices store  (optional)
  *   voices/<asset>       each recording it points at
+ *
+ * Section and type (1.0.58). One `.rdwork` format will carry the work of
+ * several operator apps: the songs operator today, a ReeView (films) and a
+ * ReeTalk (dialogues) operator later. Every package says which part of
+ * Reedance it belongs to, twice: in the signed container header (readable
+ * before decryption, so any app can say "this package is for the ReeView
+ * operator" without the key) and in `work.json` (`content`). Both must agree.
+ *
+ *   content.section   "song" | "reeview" | "reetalk"      (WORK_SECTIONS)
+ *   content.type      what the payload is, per section      (WORK_SECTION_INFO)
+ *   content.schema    version of that section's entries (1)
+ *
+ * Packages made before 1.0.58 have neither and are songs. An app opens only
+ * the sections it supports and names the right app for the others.
  */
 export const WORK_EXTENSION = "rdwork";
 export const WORK_FORMAT = "reedance-work";
@@ -49,6 +63,105 @@ export const WORK_FORMAT_VERSIONS = [1, 2] as const;
 export const WORK_MAX_BYTES = 1024 * 1024 * 1024;
 export const WORK_NOTE_MAX = 2000;
 export const OPERATOR_NAME_MAX = 80;
+
+/** The parts of Reedance a work package can belong to (1.0.58). */
+export const WORK_SECTIONS = ["song", "reeview", "reetalk"] as const;
+export type WorkSection = (typeof WORK_SECTIONS)[number];
+
+export interface WorkSectionInfo {
+  /** `content.type` of this section's packages. */
+  type: string;
+  /** Newest `content.schema` this app reads for the section. */
+  schema: number;
+  fa: string;
+  en: string;
+  /** The operator app that makes these packages. */
+  appFa: string;
+  appEn: string;
+  /** This version of the apps can build and open the section's packages. */
+  supported: boolean;
+}
+
+export const WORK_SECTION_INFO: Record<WorkSection, WorkSectionInfo> = {
+  song: {
+    type: "song-project",
+    schema: 1,
+    fa: "آهنگ‌ها",
+    en: "Songs",
+    appFa: "Reedance Operator (آهنگ‌ها)",
+    appEn: "Reedance Operator (songs)",
+    supported: true,
+  },
+  reeview: {
+    type: "reeview-film",
+    schema: 1,
+    fa: "ReeView (فیلم و انیمیشن)",
+    en: "ReeView (films and animations)",
+    appFa: "اپراتور ReeView (در راه)",
+    appEn: "ReeView operator (planned)",
+    supported: false,
+  },
+  reetalk: {
+    type: "reetalk-dialogue",
+    schema: 1,
+    fa: "ReeTalk (گفت‌وگو)",
+    en: "ReeTalk (dialogues)",
+    appFa: "اپراتور ReeTalk (در راه)",
+    appEn: "ReeTalk operator (planned)",
+    supported: false,
+  },
+};
+
+export interface WorkContent {
+  section: WorkSection;
+  type: string;
+  schema: number;
+}
+
+/** What a package without `content` (made before 1.0.58) is. */
+export const LEGACY_WORK_CONTENT: WorkContent = { section: "song", type: WORK_SECTION_INFO.song.type, schema: 1 };
+
+export function workContentFor(section: WorkSection): WorkContent {
+  return { section, type: WORK_SECTION_INFO[section].type, schema: WORK_SECTION_INFO[section].schema };
+}
+
+function sectionName(section: string): string {
+  const info = (WORK_SECTION_INFO as Record<string, WorkSectionInfo | undefined>)[section];
+  return info ? `${info.en} / ${info.fa}` : section;
+}
+
+/**
+ * Checks a section / type pair from a header or a manifest: an unknown
+ * section or a newer schema asks for an update, a known section this app
+ * does not open names the app that does. Returns the clean content.
+ */
+export function checkWorkContent(raw: unknown, where: string): WorkContent {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) fail(`${where}.content must be an object`);
+  const value = raw as Record<string, unknown>;
+  const section = value.section;
+  const type = value.type;
+  if (typeof section !== "string" || !/^[a-z][a-z0-9-]{0,31}$/.test(section)) fail(`${where}.content.section is invalid`);
+  if (typeof type !== "string" || !/^[a-z][a-z0-9-]{0,39}$/.test(type)) fail(`${where}.content.type is invalid`);
+  if (!(WORK_SECTIONS as readonly string[]).includes(section)) {
+    throw new Error(
+      `work package: this package is for the "${section}" section, which this app does not know; update the app / این بستهٔ کار مال بخش «${section}» است که این نسخه نمی‌شناسد؛ برنامه را به‌روز کنید`,
+    );
+  }
+  const info = WORK_SECTION_INFO[section as WorkSection];
+  if (!info.supported) {
+    throw new Error(
+      `work package: this package belongs to ${info.en}; open it with ${info.appEn} / این بستهٔ کار مال بخش ${info.fa} است و با ${info.appFa} باز می‌شود، نه این برنامه`,
+    );
+  }
+  if (type !== info.type) fail(`${where}.content.type "${type}" does not belong to the ${sectionName(section)} section`);
+  let schema = info.schema;
+  if (value.schema !== undefined) {
+    if (typeof value.schema !== "number" || !Number.isInteger(value.schema) || value.schema < 1) fail(`${where}.content.schema is invalid`);
+    if (value.schema > info.schema) throw new Error(`work package: content schema ${value.schema} is newer than this app; update the app / نسخهٔ برنامه را به‌روز کنید`);
+    schema = value.schema;
+  }
+  return { section: section as WorkSection, type, schema };
+}
 
 export const WORK_ENTRY = /^(work\.json|draft\.json|timing\.json|media\/(audio|story)\.(mp3|m4a|wav)|media\/cover\.(jpg|png|webp)|voices\/store\.json|voices\/[a-f0-9]{24}\.(mp3|m4a|wav))$/;
 
@@ -84,6 +197,8 @@ export interface WorkManifest {
   /** Format 2: the same id as the container header (32 hex). */
   packageId?: string;
   createdAt: string;
+  /** Which part of Reedance this package is for (1.0.58; older packages: songs). */
+  content: WorkContent;
   app: { edition: Edition; version: string };
   /**
    * Who made it: the operator name from Settings and (format 2) the
@@ -316,7 +431,10 @@ export function parseWorkManifest(value: unknown, languages: readonly string[]):
   const app = record(raw.app, "app");
   if (app.edition !== "studio" && app.edition !== "operator") fail("app.edition is invalid");
   const operator = record(raw.operator, "operator");
+  // 1.0.58: the section first, so a ReeView or ReeTalk package names its own app instead of failing on song fields.
+  const content = raw.content === undefined ? LEGACY_WORK_CONTENT : checkWorkContent(raw.content, "work.json");
   const project = record(raw.project, "project");
+  if (project.kind !== content.section) fail(`project.kind "${String(project.kind)}" does not match the section "${content.section}"`);
   if (project.kind !== "song") fail("only songs travel in a work package");
   const targetLanguage = text(project.targetLanguage, "project.targetLanguage", 8);
   if (!languages.includes(targetLanguage)) fail(`language "${targetLanguage}" is not supported`);
@@ -348,6 +466,7 @@ export function parseWorkManifest(value: unknown, languages: readonly string[]):
     formatVersion,
     ...(packageId ? { packageId } : {}),
     createdAt,
+    content,
     app: { edition: app.edition, version: text(app.version, "app.version", 40) },
     operator: {
       name: cleanOperatorName(text(operator.name, "operator.name", OPERATOR_NAME_MAX * 2)) || fail("operator.name is empty"),

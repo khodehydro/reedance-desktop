@@ -258,7 +258,22 @@ export interface TimeMap {
   /** video = rate × subtitle + offset. */
   rate: number;
   offsetMs: number;
+  /**
+   * 1.0.58: a drift that is not one straight line (a subtitle that slips a
+   * little more after every scene, a cut, a different edit). Subtitle → video
+   * points sorted by subtitle time; between two points the map is a straight
+   * line, before the first and after the last it goes on with `rate`.
+   * Absent = `rate × t + offset` as before.
+   */
+  points?: [number, number][];
 }
+
+/** Most points a map keeps (one per minute of a three-hour film, with room for cards). */
+export const TIME_MAP_MAX_POINTS = 400;
+/** Nearest two points of a map may be (subtitle clock). */
+export const TIME_MAP_MIN_GAP_MS = 50;
+/** Steepness allowed between two points (video ms per subtitle ms). */
+export const TIME_MAP_SLOPE: readonly [number, number] = [0.05, 20];
 
 export const IDENTITY_MAP: TimeMap = { rate: 1, offsetMs: 0 };
 
@@ -272,7 +287,104 @@ export const KNOWN_RATES = [
 ] as const;
 
 export function applyTimeMap(ms: number, map: TimeMap): number {
-  return Math.max(0, Math.round(ms * map.rate + map.offsetMs));
+  const points = map.points;
+  if (!points || points.length < 2) return Math.max(0, Math.round(ms * map.rate + map.offsetMs));
+  const first = points[0];
+  const last = points[points.length - 1];
+  let value: number;
+  if (ms <= first[0]) value = first[1] + (ms - first[0]) * map.rate;
+  else if (ms >= last[0]) value = last[1] + (ms - last[0]) * map.rate;
+  else {
+    let low = 0;
+    let high = points.length - 1;
+    while (high - low > 1) {
+      const middle = (low + high) >> 1;
+      if (points[middle][0] <= ms) low = middle;
+      else high = middle;
+    }
+    const [x0, y0] = points[low];
+    const [x1, y1] = points[high];
+    value = y0 + ((ms - x0) * (y1 - y0)) / (x1 - x0);
+  }
+  return Math.max(0, Math.round(value));
+}
+
+/** How far the map moves the subtitle at `ms` (video − subtitle). */
+export function timeMapDrift(ms: number, map: TimeMap): number {
+  return applyTimeMap(ms, map) - ms;
+}
+
+export function isPiecewise(map: TimeMap): boolean {
+  return !!map.points && map.points.length >= 2;
+}
+
+/**
+ * A checked copy of a stored or received map, or null when it is not one:
+ * rate 0.9–1.1, offset within an hour, points (when present) sorted, at least
+ * `TIME_MAP_MIN_GAP_MS` apart, never going back in time and within an hour
+ * of the subtitle.
+ */
+export function cleanTimeMap(value: unknown): TimeMap | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+  const rate = raw.rate;
+  const offsetMs = raw.offsetMs;
+  if (typeof rate !== "number" || !Number.isFinite(rate) || rate < 0.9 || rate > 1.1) return null;
+  if (typeof offsetMs !== "number" || !Number.isFinite(offsetMs) || Math.abs(offsetMs) > 3_600_000) return null;
+  const map: TimeMap = { rate, offsetMs: Math.round(offsetMs) };
+  if (raw.points === undefined || raw.points === null) return map;
+  if (!Array.isArray(raw.points) || raw.points.length > TIME_MAP_MAX_POINTS) return null;
+  if (raw.points.length < 2) return map;
+  const points: [number, number][] = [];
+  for (const item of raw.points as unknown[]) {
+    if (!Array.isArray(item) || item.length !== 2) return null;
+    const [source, target] = item as unknown[];
+    if (typeof source !== "number" || typeof target !== "number" || !Number.isFinite(source) || !Number.isFinite(target)) return null;
+    const point: [number, number] = [Math.round(source), Math.round(target)];
+    if (point[0] < 0 || point[0] > 86_400_000 || Math.abs(point[1] - point[0]) > 3_600_000) return null;
+    const previous = points[points.length - 1];
+    if (previous) {
+      const gap = point[0] - previous[0];
+      if (gap < TIME_MAP_MIN_GAP_MS) return null;
+      const slope = (point[1] - previous[1]) / gap;
+      if (slope < TIME_MAP_SLOPE[0] || slope > TIME_MAP_SLOPE[1]) return null;
+    }
+    points.push(point);
+  }
+  return { ...map, points };
+}
+
+/**
+ * A map through every anchor (1.0.58, «چندتکه»): each stretch between two
+ * hand-placed cards gets its own offset and speed, so a drift that changes
+ * along the film (or a cut) follows the anchors exactly. Outside the first
+ * and last anchor the overall fit's rate goes on. Anchors that would make
+ * the film run backwards (a card placed on the wrong scene) are dropped and
+ * returned so the operator can look at them.
+ */
+export function warpFromAnchors(pairs: readonly { sourceMs: number; targetMs: number }[]): { map: TimeMap; dropped: { sourceMs: number; targetMs: number }[] } {
+  const sorted = [...pairs].sort((a, b) => a.sourceMs - b.sourceMs);
+  const dropped: { sourceMs: number; targetMs: number }[] = [];
+  const kept: { sourceMs: number; targetMs: number }[] = [];
+  for (const pair of sorted) {
+    const previous = kept[kept.length - 1];
+    if (previous && pair.sourceMs - previous.sourceMs < TIME_MAP_MIN_GAP_MS) {
+      dropped.push(pair);
+      continue;
+    }
+    if (previous) {
+      const slope = (pair.targetMs - previous.targetMs) / (pair.sourceMs - previous.sourceMs);
+      if (slope < TIME_MAP_SLOPE[0] || slope > TIME_MAP_SLOPE[1]) {
+        dropped.push(pair);
+        continue;
+      }
+    }
+    kept.push(pair);
+  }
+  const line = fitTimeMap(kept);
+  if (kept.length < 2) return { map: line, dropped };
+  const points = kept.slice(0, TIME_MAP_MAX_POINTS).map((pair): [number, number] => [Math.round(pair.sourceMs), Math.round(pair.targetMs)]);
+  return { map: cleanTimeMap({ ...line, points }) ?? line, dropped };
 }
 
 /**
@@ -970,6 +1082,22 @@ export interface ReeviewProjectDoc {
   clips: Record<string, ReeviewClip>;
   contentVersionCode: number;
   exports: ReeviewExportRecord[];
+  /**
+   * The whole subtitle file the JSON was made from (1.0.58), kept for the
+   * automatic sync: only the cue times, never the text. Absent = the sync
+   * uses the card sentences.
+   */
+  syncSubtitle?: ReeviewSyncSubtitle;
+}
+
+export interface ReeviewSyncSubtitle {
+  fileName: string;
+  sha256: string;
+  /** [start, end] of every cue on the subtitle clock. */
+  cues: [number, number][];
+  /** Share of the JSON's sentences that start on a cue of this file (1 = the same subtitle). */
+  match: number;
+  addedAt: string;
 }
 
 export interface ReeviewSummary {

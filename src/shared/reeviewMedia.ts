@@ -19,6 +19,9 @@
 import type { ClipCensorPlan } from "./reeviewCensor";
 
 /** Extensions the film picker accepts. */
+/** Subtitle files the automatic sync reads (1.0.58). */
+export const SUBTITLE_EXTENSIONS = ["srt", "ass", "ssa", "vtt"] as const;
+
 export const REEVIEW_VIDEO_EXTENSIONS = [
   "mp4",
   "m4v",
