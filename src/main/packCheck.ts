@@ -271,14 +271,27 @@ export interface CatalogEntry {
 export interface InstalledState {
   version: number;
   sha256: string;
+  /**
+   * 1.0.60: the user deleted media of this pack to free storage (the lesson
+   * stays). The same version and hash is then "restore-media" instead of
+   * "up-to-date": the button downloads the same pack and puts back only the
+   * removed files (src/shared/packMedia.ts planMediaRestore).
+   */
+  mediaRemoved?: boolean;
 }
 
-export type UpdateDecision = { action: "download" } | { action: "update" } | { action: "up-to-date" } | { action: "refuse"; reason: string };
+export type UpdateDecision =
+  | { action: "download" }
+  | { action: "update" }
+  | { action: "up-to-date" }
+  | { action: "restore-media" }
+  | { action: "refuse"; reason: string };
 
 /**
  * What the app button should do for a catalog record, before downloading:
  * nothing installed → download; higher version → update; the same version and
- * hash → up to date; the same version with another hash → refuse (mismatch,
+ * hash → up to date (restore-media when the user removed its media, 1.0.60);
+ * the same version with another hash → refuse (mismatch,
  * never a silent update); a lower version → refuse (no rollback). A record
  * without a valid version is unknown, never an update.
  */
@@ -312,7 +325,7 @@ export function decideUpdate(entry: CatalogEntry, installed: InstalledState | nu
   if (entry.packageSha256 && entry.packageSha256 !== installed.sha256) {
     return { action: "refuse", reason: "same version with a different sha256 (mismatch)" };
   }
-  return { action: "up-to-date" };
+  return installed.mediaRemoved ? { action: "restore-media" } : { action: "up-to-date" };
 }
 
 /** Every reason a downloaded pack must not be activated for this catalog record. */

@@ -10,6 +10,7 @@ import { normalizeHostFileName } from "@shared/packNames";
 import { Badge, Button, Callout, CopyButton, Field, Modal, Mono, Section, TextInput, Toggle, useToast } from "./ui";
 import { ACCESS_LABELS, type ContentAccessTier } from "@shared/access";
 import { AccessTierPicker, usePublishAccess } from "./AccessTierPicker";
+import { PackStorageNote } from "./PackStorageNote";
 
 /**
  * Export is one button.
@@ -496,6 +497,14 @@ export function ReviewExportTab({
                         ? t(`داخل ${isTalk ? "dialogue.json" : "lesson.json"} (access)`, `inside ${isTalk ? "dialogue.json" : "lesson.json"} (access)`)
                         : t("فقط در استودیو ثبت شد؛ داخل بسته نیست (کلید «نوشتن نوع دسترسی داخل بسته» خاموش است).", "recorded in the studio only; not in the pack (the write-into-pack switch is off).")}
                     </span>
+                  </dd>
+                </div>
+              ) : null}
+              {result.storage ? (
+                <div>
+                  <dt>{t("حجم در گوشی", "size on the phone")}</dt>
+                  <dd>
+                    <PackStorageNote storage={result.storage} />
                   </dd>
                 </div>
               ) : null}

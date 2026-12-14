@@ -23,6 +23,7 @@ import { api } from "../api";
 import { useLang } from "../i18n";
 import { DropZone } from "../components/DropZone";
 import { AccessTierPicker, usePublishAccess } from "../components/AccessTierPicker";
+import { PackStorageNote } from "../components/PackStorageNote";
 import { ACCESS_LABELS, type ContentAccessTier } from "@shared/access";
 import { Badge, Button, Callout, Progress, Select, Spinner, Tabs, useToast } from "../components/ui";
 import { CLIP_SIZES, CutCancelled, cutClips, estimateClipBytes, probeFilm, type ClipSize, type CutJob, type CutProgress } from "./media";
@@ -693,6 +694,11 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                     {t(ACCESS_LABELS[exported.access.tier].fa, ACCESS_LABELS[exported.access.tier].en)}
                     {" · "}
                     {exported.access.embedded ? t("داخل reeview.json", "inside reeview.json") : t("فقط در استودیو (داخل بسته نیست)", "studio only (not in the pack)")}
+                  </div>
+                ) : null}
+                {exported.storage ? (
+                  <div>
+                    <PackStorageNote storage={exported.storage} />
                   </div>
                 ) : null}
               </Callout>

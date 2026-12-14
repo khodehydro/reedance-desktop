@@ -25,6 +25,7 @@ import type { VoiceBoundSource, VoicesState } from "./voicesStore";
 import type { ClassState, ClassTimingSource } from "./classStore";
 import type { LyricSyncPlan, LyricSyncSkipReason } from "./lyricsync";
 import type { ContentAccess, ContentAccessTier } from "./access";
+import type { PackStorage } from "./packMedia";
 import type { CoverCandidate, CoverPlan, CoverSceneResult, ImageModelId, ImageProgressEvent, ImageSize, ImageStatus } from "./image";
 import type {
   ApiKeyKind,
@@ -1006,6 +1007,8 @@ export interface ReeviewExportResult {
   clipBytes: number;
   /** Access tier of this pack (1.0.59): `embedded` = written into reeview.json. */
   access: { tier: ContentAccessTier | null; embedded: boolean };
+  /** Installed size on the phone: reeview.json stays, the clips can be removed (1.0.60). */
+  storage?: PackStorage;
 }
 
 export interface ReeviewFfProgress {
@@ -1145,6 +1148,8 @@ export interface ExportOutcome {
   voicesSkippedReasonFa?: string;
   /** Access tier of this export (1.0.59): `embedded` = written inside the pack. */
   access?: { tier: ContentAccessTier | null; embedded: boolean };
+  /** Installed size on the phone, split into the lesson that stays and the media the user can remove (1.0.60). */
+  storage?: PackStorage;
   usedTestKeys: boolean;
   verification: {
     packLength: number;

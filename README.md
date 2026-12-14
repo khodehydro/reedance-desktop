@@ -254,6 +254,14 @@ validator check the links. Contract fragment:
 - **Styles:** in `styles/simsync.css`; the phone's Android look
   (`preview.css`) is untouched.
 
+### Remove a pack's audio on the phone, keep the lesson (1.0.60)
+
+- **What:** packs are downloaded and stay on the phone, and the media is almost all of their size. The Android app lets the user delete the media of one pack (song audio, story, class, teacher voices; ReeTalk audio; ReeView clips) to free storage. The content JSON and cover stay, so every word, mark, review card, result and progress keyed by it is untouched. Downloading the *same* pack again (same version and sha256) puts back only the deleted files, each checked against the sha256 the installed JSON declares; a newer version in the catalog is a normal update. No pack format change.
+- **Reference (`src/shared/packMedia.ts`):** `removableMedia` / `mediaGroupsOf` (groups `song`, `story`, `class`, `voices`, `dialogue`, `clips`), `offlineFeatures` (what still works: text always; the class needs its tracks and the song; voice `listen` checks need the song), `planMediaRestore` (restore-media / update / nothing-removed / refuse), `packStorage`. `decideUpdate` in `src/main/packCheck.ts` returns `restore-media` for the same version and hash when `installed.mediaRemoved`.
+- **Studio:** every export outcome carries `storage {keptBytes, removableBytes, groups}`, shown as "size on the phone" in the song/ReeTalk export result and the ReeView build result (`PackStorageNote`). The song simulator has a "Simulate: audio removed from the phone" switch (no player, no line ▶ or card «hear», plain story reader, a «Get audio» bar).
+- **Fixtures:** `npm run fixture:media` → `contracts/fixtures/media-offload/index.json`, computed from the committed `android-packs` (song, ReeTalk, ReeView) and the class/voices lessons: kept vs removable entries with sizes, 9 `decideUpdate`, 8 restore and 8 feature cases. Deterministic; `tests/media-offload.test.ts` recomputes and compares.
+- **Android guide:** `docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md` (decisions, `MediaOffloadStore` and start-up reconcile, remove and restore algorithms with crash order, loaders with missing media, every screen without audio, storage screen, premium rules, edge cases, tests, file list, checklist, ready prompt).
+
 ### Free or premium: access tier inside the pack, offline subscription lock (1.0.59)
 
 - **What:** every song, ReeTalk dialogue and ReeView film is exported as **free** or **premium**. A premium pack opens in the Android app only while the user's subscription is active; when it ends, *everything* of that pack (lesson, audio, story, class, voices, words, review cards, bookmarks) locks — offline too — until renewal, with all progress kept.

@@ -183,6 +183,17 @@ Payload fields the app may consume: `manifestVersion: 1`, `songId`, `targetLangu
 `releasedAt`, and `package: { fileName, sizeBytes, sha256, encryptionKeyId }`. The
 `package.sha256` must match the hash of the whole `.rdpack` file bytes.
 
+**Removable media (Studio 1.0.60):** the app may delete the media files of an installed pack
+(song `audio.*`, `story.*`, `class-*.*`, `voice-v-*.*`; ReeTalk `audio.*`; ReeView `clip-c-*.mp4`)
+to free storage while the content JSON and cover stay, and every word, mark, review card and
+result keyed by it is untouched. No format change: each media file is a separate entry with its
+`sha256` in the content JSON. With media removed, the same version and hash in the catalog is
+`restore-media` (not up to date): the same pack is downloaded, its sha256 must equal the
+installed one, and only the removed files are put back, each checked against the installed JSON;
+a higher version is a normal update. Reference `src/shared/packMedia.ts`, `decideUpdate` in
+`src/main/packCheck.ts`; cases `contracts/fixtures/media-offload/index.json`; Android guide
+`docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md`.
+
 ## 6. File naming
 
 Packs are named `v<versionCode padded to 6 digits>-<sha256 hex of the whole pack bytes>.rdpack`,

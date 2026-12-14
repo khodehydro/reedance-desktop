@@ -104,6 +104,13 @@ test("switch off (default): the tier is remembered but lesson.json stays as befo
   const outcome = runQuickExport(projectId, { access: "premium" }, { archiveRoot });
   assert.deepEqual(outcome.access, { tier: "premium", embedded: false });
   assert.equal(packLesson(outcome.packPath).access, undefined, "older apps keep installing it");
+  // 1.0.60: the export reports what stays on the phone and what the user can remove.
+  assert.ok(outcome.storage && outcome.storage.keptBytes > 0, "lesson.json is kept");
+  assert.deepEqual(
+    outcome.storage.groups.map((item) => item.group),
+    ["song"],
+  );
+  assert.equal(outcome.storage.removableBytes, outcome.storage.groups[0].bytes);
   assert.equal(getContentAccess("quiet-step"), "premium");
   const detail = getProjectDetail(projectId);
   assert.equal(detail.accessTier, "premium");

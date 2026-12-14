@@ -1,0 +1,750 @@
+{
+  "description": "Removable media of installed packs (Studio 1.0.60, docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md): what the user can delete while the lesson stays, and how downloading the same pack again restores only the deleted files.",
+  "generatedBy": "npm run fixture:media (scripts/make-media-offload-fixtures.ts, src/main/mediaOffloadFixtures.ts)",
+  "rule": "same version + same sha256 + media removed = restore-media (only the removed files, each checked against the installed JSON); higher version = normal update; lower or other hash = refuse",
+  "packs": [
+    {
+      "key": "songV1",
+      "file": "android-packs/song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+      "kind": "song",
+      "contentId": "quiet-step",
+      "language": "en",
+      "version": 1,
+      "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+      "sizeBytes": 4033,
+      "contentEntry": "lesson.json",
+      "contentSha256": "dd8da297fc66050691a594f4606a90301fecf5a85378af33d7f308297143089e",
+      "kept": [
+        {
+          "path": "cover.png",
+          "bytes": 654
+        },
+        {
+          "path": "lesson.json",
+          "bytes": 14125
+        }
+      ],
+      "removable": [
+        {
+          "group": "song",
+          "path": "audio.wav",
+          "sha256": "bff9ae2d1c0defb0f2b9070f43439fcb723621dbeb1cca5e2dbadcd9bfb13c68",
+          "bytes": 64044
+        }
+      ],
+      "groups": [
+        "song"
+      ],
+      "keptBytes": 14779,
+      "removableBytes": 64044
+    },
+    {
+      "key": "songV2",
+      "file": "android-packs/song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+      "kind": "song",
+      "contentId": "quiet-step",
+      "language": "en",
+      "version": 2,
+      "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
+      "sizeBytes": 4049,
+      "contentEntry": "lesson.json",
+      "contentSha256": "13ba16ffbbc0c8b0cf0aaabe7c2579f14a34e6a0247e48397a2f6d3ff04e436a",
+      "kept": [
+        {
+          "path": "cover.png",
+          "bytes": 654
+        },
+        {
+          "path": "lesson.json",
+          "bytes": 14143
+        }
+      ],
+      "removable": [
+        {
+          "group": "song",
+          "path": "audio.wav",
+          "sha256": "bff9ae2d1c0defb0f2b9070f43439fcb723621dbeb1cca5e2dbadcd9bfb13c68",
+          "bytes": 64044
+        }
+      ],
+      "groups": [
+        "song"
+      ],
+      "keptBytes": 14797,
+      "removableBytes": 64044
+    },
+    {
+      "key": "talkV1",
+      "file": "android-packs/reetalk/v000001-c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9.rdpack",
+      "kind": "reetalk",
+      "contentId": "en-t01-s01",
+      "language": "en",
+      "version": 1,
+      "sha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9",
+      "sizeBytes": 7508,
+      "contentEntry": "dialogue.json",
+      "contentSha256": "fed01e67272e716acec2402969c73f5fef4c5e8179a1373a05f784eea1144595",
+      "kept": [
+        {
+          "path": "dialogue.json",
+          "bytes": 45319
+        }
+      ],
+      "removable": [
+        {
+          "group": "dialogue",
+          "path": "audio.wav",
+          "sha256": "bff9ae2d1c0defb0f2b9070f43439fcb723621dbeb1cca5e2dbadcd9bfb13c68",
+          "bytes": 64044
+        }
+      ],
+      "groups": [
+        "dialogue"
+      ],
+      "keptBytes": 45319,
+      "removableBytes": 64044
+    },
+    {
+      "key": "talkV2",
+      "file": "android-packs/reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+      "kind": "reetalk",
+      "contentId": "en-t01-s01",
+      "language": "en",
+      "version": 2,
+      "sha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
+      "sizeBytes": 7814,
+      "contentEntry": "dialogue.json",
+      "contentSha256": "5c192aea8c4bb0cd24ebd3a1a45600d5909d97b876b9a7ac81ffa2987dc22378",
+      "kept": [
+        {
+          "path": "cover.png",
+          "bytes": 1151
+        },
+        {
+          "path": "dialogue.json",
+          "bytes": 45482
+        }
+      ],
+      "removable": [
+        {
+          "group": "dialogue",
+          "path": "audio.wav",
+          "sha256": "bff9ae2d1c0defb0f2b9070f43439fcb723621dbeb1cca5e2dbadcd9bfb13c68",
+          "bytes": 64044
+        }
+      ],
+      "groups": [
+        "dialogue"
+      ],
+      "keptBytes": 46633,
+      "removableBytes": 64044
+    },
+    {
+      "key": "filmV1",
+      "file": "android-packs/reeview/v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack",
+      "kind": "reeview",
+      "contentId": "en-the-lighthouse-keeper",
+      "language": "en",
+      "version": 1,
+      "sha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+      "sizeBytes": 212360,
+      "contentEntry": "reeview.json",
+      "contentSha256": "09bec85064ddd2296cdecc8967aed167392ad4ceef7c6d202d4268a0675e0631",
+      "kept": [
+        {
+          "path": "reeview.json",
+          "bytes": 36475
+        }
+      ],
+      "removable": [
+        {
+          "group": "clips",
+          "path": "clip-c-1.mp4",
+          "sha256": "4a943b9a0947b18c576bd494bedffabd352892dba1b1a02ce8fab2529d21ac91",
+          "bytes": 52761
+        },
+        {
+          "group": "clips",
+          "path": "clip-c-2.mp4",
+          "sha256": "91244845e331b5827daf2693907307848e0b227d9d30a094444669ea79c6388f",
+          "bytes": 33687
+        },
+        {
+          "group": "clips",
+          "path": "clip-c-3.mp4",
+          "sha256": "5aa1163521754adb2039ced39697e50b86b416adb14063fbc27e547d889dea47",
+          "bytes": 41323
+        },
+        {
+          "group": "clips",
+          "path": "clip-c-4.mp4",
+          "sha256": "544e61fb961b71f3f5e6010f9f89880df365c558c0a88c50396a4bb2cd3698c2",
+          "bytes": 33070
+        },
+        {
+          "group": "clips",
+          "path": "clip-c-5.mp4",
+          "sha256": "2a74e4465022fa35d88333b91c58b5417f1f90fc576d232300946b9eab241645",
+          "bytes": 43480
+        }
+      ],
+      "groups": [
+        "clips"
+      ],
+      "keptBytes": 36475,
+      "removableBytes": 204321
+    },
+    {
+      "key": "filmV2",
+      "file": "android-packs/reeview/v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack",
+      "kind": "reeview",
+      "contentId": "en-the-lighthouse-keeper",
+      "language": "en",
+      "version": 2,
+      "sha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d",
+      "sizeBytes": 212377,
+      "contentEntry": "reeview.json",
+      "contentSha256": "5e064d81e22d34b7020922232f2594241faa2514d02fc52e1312853f642c277c",
+      "kept": [
+        {
+          "path": "reeview.json",
+          "bytes": 36493
+        }
+      ],
+      "removable": [
+        {
+          "group": "clips",
+          "path": "clip-c-1.mp4",
+          "sha256": "4a943b9a0947b18c576bd494bedffabd352892dba1b1a02ce8fab2529d21ac91",
+          "bytes": 52761
+        },
+        {
+          "group": "clips",
+          "path": "clip-c-2.mp4",
+          "sha256": "91244845e331b5827daf2693907307848e0b227d9d30a094444669ea79c6388f",
+          "bytes": 33687
+        },
+        {
+          "group": "clips",
+          "path": "clip-c-3.mp4",
+          "sha256": "5aa1163521754adb2039ced39697e50b86b416adb14063fbc27e547d889dea47",
+          "bytes": 41323
+        },
+        {
+          "group": "clips",
+          "path": "clip-c-4.mp4",
+          "sha256": "544e61fb961b71f3f5e6010f9f89880df365c558c0a88c50396a4bb2cd3698c2",
+          "bytes": 33070
+        },
+        {
+          "group": "clips",
+          "path": "clip-c-5.mp4",
+          "sha256": "2a74e4465022fa35d88333b91c58b5417f1f90fc576d232300946b9eab241645",
+          "bytes": 43480
+        }
+      ],
+      "groups": [
+        "clips"
+      ],
+      "keptBytes": 36493,
+      "removableBytes": 204321
+    }
+  ],
+  "lessons": [
+    {
+      "file": "class.lesson.json",
+      "kind": "song",
+      "groups": [
+        "song",
+        "class"
+      ],
+      "removable": [
+        {
+          "group": "song",
+          "path": "audio.wav",
+          "sha256": "bff9ae2d1c0defb0f2b9070f43439fcb723621dbeb1cca5e2dbadcd9bfb13c68"
+        },
+        {
+          "group": "class",
+          "path": "class-teacher.mp3",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "group": "class",
+          "path": "class-model.mp3",
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ]
+    },
+    {
+      "file": "voices.lesson.json",
+      "kind": "song",
+      "groups": [
+        "song",
+        "voices"
+      ],
+      "removable": [
+        {
+          "group": "song",
+          "path": "audio.wav",
+          "sha256": "bff9ae2d1c0defb0f2b9070f43439fcb723621dbeb1cca5e2dbadcd9bfb13c68"
+        },
+        {
+          "group": "voices",
+          "path": "voice-v-1.mp3",
+          "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        {
+          "group": "voices",
+          "path": "voice-v-2.mp3",
+          "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        {
+          "group": "voices",
+          "path": "voice-v-3.mp3",
+          "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+        }
+      ]
+    }
+  ],
+  "update": [
+    {
+      "name": "song-same-pack-media-removed",
+      "installed": {
+        "pack": "songV1",
+        "version": 1,
+        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+        "mediaRemoved": true
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+        "packageSizeBytes": 4033,
+        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack"
+      },
+      "expect": "restore-media"
+    },
+    {
+      "name": "song-same-pack-complete",
+      "installed": {
+        "pack": "songV1",
+        "version": 1,
+        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a"
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+        "packageSizeBytes": 4033,
+        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack"
+      },
+      "expect": "up-to-date"
+    },
+    {
+      "name": "song-newer-while-media-removed",
+      "installed": {
+        "pack": "songV1",
+        "version": 1,
+        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+        "mediaRemoved": true
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
+        "packageSizeBytes": 4049,
+        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack"
+      },
+      "expect": "update"
+    },
+    {
+      "name": "song-older-while-media-removed",
+      "installed": {
+        "pack": "songV2",
+        "version": 2,
+        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
+        "mediaRemoved": true
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+        "packageSizeBytes": 4033,
+        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack"
+      },
+      "expect": "refuse"
+    },
+    {
+      "name": "song-same-version-other-hash-media-removed",
+      "installed": {
+        "pack": "songV1",
+        "version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "mediaRemoved": true
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+        "packageSizeBytes": 4033,
+        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack"
+      },
+      "expect": "refuse"
+    },
+    {
+      "name": "song-simple-name-media-removed",
+      "installed": {
+        "pack": "songV2",
+        "version": 2,
+        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
+        "mediaRemoved": true
+      },
+      "catalog": {
+        "kind": "song",
+        "songId": "quiet-step",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
+        "packageSizeBytes": 4049,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack"
+      },
+      "expect": "restore-media"
+    },
+    {
+      "name": "reetalk-same-pack-media-removed",
+      "installed": {
+        "pack": "talkV2",
+        "version": 2,
+        "sha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
+        "mediaRemoved": true
+      },
+      "catalog": {
+        "kind": "reetalk",
+        "dialogueId": "en-t01-s01",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
+        "packageSizeBytes": 7814,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en-t01-s01/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack"
+      },
+      "expect": "restore-media"
+    },
+    {
+      "name": "reeview-same-pack-media-removed",
+      "installed": {
+        "pack": "filmV1",
+        "version": 1,
+        "sha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+        "mediaRemoved": true
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 1,
+        "packageSha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+        "packageSizeBytes": 212360,
+        "packageUrl": "https://dl.reedance.ir/reeview/en-the-lighthouse-keeper/v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack"
+      },
+      "expect": "restore-media"
+    },
+    {
+      "name": "reeview-newer-while-media-removed",
+      "installed": {
+        "pack": "filmV1",
+        "version": 1,
+        "sha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+        "mediaRemoved": true
+      },
+      "catalog": {
+        "kind": "reeview",
+        "movieId": "en-the-lighthouse-keeper",
+        "language": "en",
+        "packageVersion": 2,
+        "packageSha256": "a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d",
+        "packageSizeBytes": 212377,
+        "packageUrl": "https://dl.reedance.ir/reeview/en-the-lighthouse-keeper/v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack"
+      },
+      "expect": "update"
+    }
+  ],
+  "restore": [
+    {
+      "name": "song-restore-song-audio",
+      "installed": {
+        "pack": "songV1",
+        "version": 1,
+        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+        "removed": [
+          "song"
+        ]
+      },
+      "downloaded": "songV1",
+      "expect": "restore-media",
+      "files": [
+        "audio.wav"
+      ]
+    },
+    {
+      "name": "song-nothing-removed",
+      "installed": {
+        "pack": "songV1",
+        "version": 1,
+        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+        "removed": []
+      },
+      "downloaded": "songV1",
+      "expect": "nothing-removed",
+      "files": []
+    },
+    {
+      "name": "song-newer-is-update",
+      "installed": {
+        "pack": "songV1",
+        "version": 1,
+        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
+        "removed": [
+          "song"
+        ]
+      },
+      "downloaded": "songV2",
+      "expect": "update",
+      "files": []
+    },
+    {
+      "name": "song-older-refused",
+      "installed": {
+        "pack": "songV2",
+        "version": 2,
+        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
+        "removed": [
+          "song"
+        ]
+      },
+      "downloaded": "songV1",
+      "expect": "refuse",
+      "files": [],
+      "reason": "older than the installed version (no rollback)"
+    },
+    {
+      "name": "song-other-hash-refused",
+      "installed": {
+        "pack": "songV1",
+        "version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "removed": [
+          "song"
+        ]
+      },
+      "downloaded": "songV1",
+      "expect": "refuse",
+      "files": [],
+      "reason": "same version with a different sha256 (mismatch)"
+    },
+    {
+      "name": "reetalk-restore-dialogue-audio",
+      "installed": {
+        "pack": "talkV2",
+        "version": 2,
+        "sha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
+        "removed": [
+          "dialogue"
+        ]
+      },
+      "downloaded": "talkV2",
+      "expect": "restore-media",
+      "files": [
+        "audio.wav"
+      ]
+    },
+    {
+      "name": "reeview-restore-all-clips",
+      "installed": {
+        "pack": "filmV1",
+        "version": 1,
+        "sha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+        "removed": [
+          "clips"
+        ]
+      },
+      "downloaded": "filmV1",
+      "expect": "restore-media",
+      "files": [
+        "clip-c-1.mp4",
+        "clip-c-2.mp4",
+        "clip-c-3.mp4",
+        "clip-c-4.mp4",
+        "clip-c-5.mp4"
+      ]
+    },
+    {
+      "name": "reeview-newer-is-update",
+      "installed": {
+        "pack": "filmV1",
+        "version": 1,
+        "sha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
+        "removed": [
+          "clips"
+        ]
+      },
+      "downloaded": "filmV2",
+      "expect": "update",
+      "files": []
+    }
+  ],
+  "features": [
+    {
+      "name": "song-complete",
+      "source": "songV1",
+      "kind": "song",
+      "removed": [],
+      "expect": {
+        "songAudio": true,
+        "storyNarration": false,
+        "classLesson": false,
+        "voicesAudio": false,
+        "voicesListenChecks": false,
+        "dialogueAudio": false,
+        "clipVideo": false,
+        "text": true
+      }
+    },
+    {
+      "name": "song-audio-removed",
+      "source": "songV1",
+      "kind": "song",
+      "removed": [
+        "song"
+      ],
+      "expect": {
+        "songAudio": false,
+        "storyNarration": false,
+        "classLesson": false,
+        "voicesAudio": false,
+        "voicesListenChecks": false,
+        "dialogueAudio": false,
+        "clipVideo": false,
+        "text": true
+      }
+    },
+    {
+      "name": "class-lesson-song-removed",
+      "source": "class.lesson.json",
+      "kind": "song",
+      "removed": [
+        "song"
+      ],
+      "expect": {
+        "songAudio": false,
+        "storyNarration": false,
+        "classLesson": false,
+        "voicesAudio": false,
+        "voicesListenChecks": false,
+        "dialogueAudio": false,
+        "clipVideo": false,
+        "text": true
+      }
+    },
+    {
+      "name": "class-lesson-class-removed",
+      "source": "class.lesson.json",
+      "kind": "song",
+      "removed": [
+        "class"
+      ],
+      "expect": {
+        "songAudio": true,
+        "storyNarration": false,
+        "classLesson": false,
+        "voicesAudio": false,
+        "voicesListenChecks": false,
+        "dialogueAudio": false,
+        "clipVideo": false,
+        "text": true
+      }
+    },
+    {
+      "name": "voices-lesson-voices-removed",
+      "source": "voices.lesson.json",
+      "kind": "song",
+      "removed": [
+        "voices"
+      ],
+      "expect": {
+        "songAudio": true,
+        "storyNarration": false,
+        "classLesson": false,
+        "voicesAudio": false,
+        "voicesListenChecks": true,
+        "dialogueAudio": false,
+        "clipVideo": false,
+        "text": true
+      }
+    },
+    {
+      "name": "voices-lesson-song-removed",
+      "source": "voices.lesson.json",
+      "kind": "song",
+      "removed": [
+        "song"
+      ],
+      "expect": {
+        "songAudio": false,
+        "storyNarration": false,
+        "classLesson": false,
+        "voicesAudio": true,
+        "voicesListenChecks": false,
+        "dialogueAudio": false,
+        "clipVideo": false,
+        "text": true
+      }
+    },
+    {
+      "name": "reetalk-dialogue-removed",
+      "source": "talkV2",
+      "kind": "reetalk",
+      "removed": [
+        "dialogue"
+      ],
+      "expect": {
+        "songAudio": false,
+        "storyNarration": false,
+        "classLesson": false,
+        "voicesAudio": false,
+        "voicesListenChecks": false,
+        "dialogueAudio": false,
+        "clipVideo": false,
+        "text": true
+      }
+    },
+    {
+      "name": "reeview-clips-removed",
+      "source": "filmV1",
+      "kind": "reeview",
+      "removed": [
+        "clips"
+      ],
+      "expect": {
+        "songAudio": false,
+        "storyNarration": false,
+        "classLesson": false,
+        "voicesAudio": false,
+        "voicesListenChecks": false,
+        "dialogueAudio": false,
+        "clipVideo": false,
+        "text": true
+      }
+    }
+  ]
+}

@@ -38,6 +38,7 @@ import { voicesForExport } from "./voices";
 import { refreshHostCopy } from "./hostCopy";
 import { resolveExportAccess, type AccessDecision } from "./contentAccess";
 import { readPackAccess, type ContentAccessTier } from "../shared/access";
+import { packStorage } from "../shared/packMedia";
 
 const LESSON_MAX_BYTES = 4 * 1024 * 1024;
 const PACK_MAX_BYTES = 256 * 1024 * 1024;
@@ -327,6 +328,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   if (lesson.voices && voicesPart.published) {
     for (const file of voicesPart.published.files) entries.push({ name: file.name as ZipEntryInput["name"], data: file.bytes, compress: true });
   }
+  const storage = packStorage("song", lesson, Object.fromEntries(entries.map((entry) => [entry.name, entry.data.length])));
   const zip = buildZip(entries);
   const aesKey = getAesKey(options.encryptionKeyId);
   const pack = encryptPack(zip, options.encryptionKeyId, aesKey);
@@ -496,6 +498,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
         }
       : {}),
     access: accessOutcome(access),
+    storage,
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,
@@ -561,6 +564,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   if (coverBytes && coverExtension) {
     entries.push({ name: `cover.${coverExtension}`, data: coverBytes, compress: true });
   }
+  const storage = packStorage("reetalk", dialogue, Object.fromEntries(entries.map((entry) => [entry.name, entry.data.length])));
   const zip = buildZip(entries, "reetalk");
   const aesKey = getAesKey(options.encryptionKeyId);
   const pack = encryptPack(zip, options.encryptionKeyId, aesKey);
@@ -694,6 +698,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     ...(coverPath ? { coverPath } : {}),
     ...host,
     access: accessOutcome(access),
+    storage,
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,

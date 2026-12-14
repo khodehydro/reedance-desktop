@@ -30,6 +30,7 @@ import {
 } from "../shared/reeview";
 import type { Issue } from "../shared/types";
 import { cleanAccessTier, type ContentAccessTier } from "../shared/access";
+import { packStorage, type PackStorage } from "../shared/packMedia";
 import { assertInside, studioRoot, writeFileAtomic } from "./paths";
 import { validatePublishedReeview, validateReeviewDraft, validateReeviewStructure } from "./reeviewValidation";
 import { decryptPack, encryptPack, packFileName } from "./crypto/pack";
@@ -1031,6 +1032,8 @@ export interface ReeviewExportOutcome {
   clipBytes: number;
   /** Access tier of this pack (1.0.59): `embedded` = written into reeview.json. */
   access: { tier: ContentAccessTier | null; embedded: boolean };
+  /** Installed size on the phone: reeview.json stays, the clips can be removed (1.0.60). */
+  storage?: PackStorage;
 }
 
 function nextReeviewVersion(doc: ReeviewProjectDoc, dir: string): number {
@@ -1097,6 +1100,7 @@ export function exportReeviewPack(
     entries.push({ name: clipFileName(card.id) as ClipEntryName, data, compress: false });
   }
   const zip = buildZip(entries, "reeview");
+  const storage = packStorage("reeview", published, Object.fromEntries(entries.map((entry) => [entry.name, entry.data.length])));
   const { encryptionKeyId } = ensureStudioKeys();
   const aesKey = getAesKey(encryptionKeyId);
   const pack = encryptPack(zip, encryptionKeyId, aesKey);
@@ -1140,6 +1144,7 @@ export function exportReeviewPack(
     clips: doc.draft.cards.length,
     clipBytes,
     access: { tier, embedded: embed },
+    storage,
   };
 }
 

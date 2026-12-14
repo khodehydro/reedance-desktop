@@ -384,6 +384,9 @@ test("store: import, link video, cut clips, re-import keeps untouched cards, exp
   const outcome = store.exportReeviewPack(imported.projectId, archive);
   assert.equal(outcome.versionCode, 1);
   assert.equal(outcome.clips, 5);
+  // 1.0.60: reeview.json stays on the phone, the clips are what the user can remove.
+  assert.deepEqual(outcome.storage?.groups.map((item) => item.group), ["clips"]);
+  assert.equal(outcome.storage?.removableBytes, outcome.clipBytes);
   assert.ok(outcome.packPath.startsWith(path.join(archive, "en", fixture.movieId)));
   const inspection = inspectPack(fs.readFileSync(outcome.packPath), getAesKey(PACK_KEY_ID), { fileName: outcome.fileName });
   assert.deepEqual(inspection.problems, []);

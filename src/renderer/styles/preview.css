@@ -1175,3 +1175,19 @@
 .story-view-switch {
   margin: 4px 0 10px;
 }
+
+/* 1.0.60: the phone after the user removed the pack audio (PreviewTab "Simulate: audio removed"). */
+.ph-mini.ph-offloaded {
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.ph-mini.ph-offloaded > span {
+  flex: 1;
+  min-width: 0;
+}
+.preview-offload {
+  margin-top: 10px;
+  max-width: 420px;
+}

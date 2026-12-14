@@ -27,7 +27,7 @@ import { boldLexemes, isBoldToken } from "@shared/highlights";
 import { resolveStoryTimings, storyTimingLines } from "@shared/storyTiming";
 import { songLexemes, storySegments } from "@shared/storyWords";
 import { formatMs } from "../format";
-import { Badge, Button } from "./ui";
+import { Badge, Button, Toggle } from "./ui";
 import { SimSyncPanel, useSimSync, type SimSync, type SyncLine } from "./SimSyncPanel";
 
 /** The sync editor beside the phone (1.0.43): the live timings plus where to draw the panel. */
@@ -993,10 +993,13 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
   const [mode, setMode] = useState(0);
   const [dark, setDark] = useState(true);
   const [sheetLineId, setSheetLineId] = useState<string | null>(null);
+  // 1.0.60: the phone after the user deleted this pack's audio to free storage (the lesson stays).
+  const [audioRemoved, setAudioRemoved] = useState(false);
+  const soundTimings = useMemo(() => (audioRemoved ? timings.map((timing) => ({ ...timing, startMs: null, endMs: null })) : timings), [audioRemoved, timings]);
   const listRef = useRef<HTMLDivElement | null>(null);
   // 1.0.29: highlighted vocabulary is drawn bold wherever its tokens occur.
   const bold = useMemo(() => boldLexemes(draft), [draft]);
-  const active = activeIndexAt(timings, player.ms);
+  const active = audioRemoved ? -1 : activeIndexAt(timings, player.ms);
   const sheetLine = sheetLineId ? draft.lyrics.find((line) => line.id === sheetLineId) ?? null : null;
   const hasStory = storyTimingLines(draft).length > 0 && !!draft.story?.title?.trim();
   const pills = [t("متن اصلی", "Original"), t("ترجمهٔ جمله", "Sentence"), t("کلمه‌به‌کلمه", "Word by word"), t("کارت‌ها", "Cards"), ...(hasStory ? [t("داستان", "Story")] : [])];
@@ -1014,7 +1017,7 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
   return (
     <div className="preview-phone-wrap">
       <PhoneFrame style={paletteStyle(0, dark)} dark={dark}>
-        {player.audio}
+        {audioRemoved ? null : player.audio}
         <div className="ph-song-head">
           {coverUrl ? <img src={coverUrl} alt="" /> : <div className="ph-song-cover-missing">♪</div>}
           <div>
@@ -1039,20 +1042,21 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
           ))}
         </div>
         {mode === 4 && hasStory ? (
-          <StoryReaderSim detail={detail} draft={draft} />
+          <StoryReaderSim detail={detail} draft={draft} audioRemoved={audioRemoved} />
         ) : mode === 3 ? (
-          <SongCards draft={draft} timings={timings} onPlay={player.playRange} />
+          <SongCards draft={draft} timings={soundTimings} onPlay={player.playRange} />
         ) : (
         <div className="ph-lyrics" ref={listRef}>
           {draft.lyrics.map((line, index) => {
             const timing = timings[index];
-            const playable = timing?.startMs !== null && timing?.endMs !== null;
+            const timed = timing?.startMs !== null && timing?.endMs !== null;
+            const playable = timed && !audioRemoved;
             const foreign = alternateLineLanguage(draft.targetLanguage, line);
             return (
               <div
                 key={line.id}
                 data-index={index}
-                className={`ph-lyric${index === active ? " is-active" : ""}${playable ? "" : " is-untimed"}${editing && line.id === editor.sync.selectedId ? " is-sync-selected" : ""}`}
+                className={`ph-lyric${index === active ? " is-active" : ""}${timed ? "" : " is-untimed"}${editing && line.id === editor.sync.selectedId ? " is-sync-selected" : ""}`}
                 dir="ltr"
               >
                 <button
@@ -1063,7 +1067,7 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
                     if (editing) editor.sync.select(line.id);
                     if (playable) player.playRange(timing.startMs as number, timing.endMs as number);
                   }}
-                  title={playable ? `${formatMs(timing.startMs)} → ${formatMs(timing.endMs)}` : t("زمان ندارد", "untimed")}
+                  title={playable ? `${formatMs(timing.startMs)} → ${formatMs(timing.endMs)}` : audioRemoved ? t("صوت حذف شده", "audio removed") : t("زمان ندارد", "untimed")}
                 >
                   ▶
                 </button>
@@ -1109,7 +1113,14 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
           })}
         </div>
         )}
-        {mode === 4 && hasStory ? null : (
+        {mode === 4 && hasStory ? null : audioRemoved ? (
+          <div className="ph-mini ph-offloaded">
+            <span>{t("صوت این آهنگ از گوشی حذف شده؛ متن و درس‌ها سر جایشان است.", "This song's audio was removed; the text and lessons are all here.")}</span>
+            <button type="button" className="ph-control" onClick={() => setAudioRemoved(false)} title={t("دانلود دوبارهٔ همین بسته؛ فقط صوت برمی‌گردد", "Download the same pack again; only the audio comes back")}>
+              {t("⤓ دانلود صوت", "⤓ Get audio")}
+            </button>
+          </div>
+        ) : (
         <div className="ph-mini" dir="ltr">
           <button type="button" className="ph-play small" onClick={player.toggle} aria-label={player.playing ? "pause" : "play"}>
             {player.playing ? "❚❚" : "▶"}
@@ -1133,15 +1144,29 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
         </div>
         )}
         {sheetLine ? (
-          <LineLearningSheet key={sheetLine.id} draft={draft} line={sheetLine} timings={timings} onPlay={player.playRange} onClose={() => setSheetLineId(null)} />
+          <LineLearningSheet key={sheetLine.id} draft={draft} line={sheetLine} timings={soundTimings} onPlay={player.playRange} onClose={() => setSheetLineId(null)} />
         ) : null}
       </PhoneFrame>
-      {editor.host && !(mode === 4 && hasStory)
+      {editor.host && !audioRemoved && !(mode === 4 && hasStory)
         ? createPortal(
             <SimSyncPanel sync={editor.sync} player={player} lines={syncLines} kind="song" projectId={detail.summary.projectId} audioSha={detail.media?.audioSha256} />,
             editor.host,
           )
         : null}
+      <div className="preview-offload">
+        <Toggle
+          checked={audioRemoved}
+          onChange={(value) => {
+            if (value) player.pause();
+            setAudioRemoved(value);
+          }}
+          label={t("شبیه‌سازی: صوت از گوشی حذف شده", "Simulate: audio removed from the phone")}
+          hint={t(
+            "کاربر می‌تواند صوت بسته را برای آزاد کردن حافظه پاک کند. متن، ترجمه، واژه‌ها، کارت‌ها، سؤال‌ها و داستان می‌مانند؛ پخش، ▶ سطرها و «شنیدن» کارت‌ها نیست. با دانلود دوبارهٔ همین بسته فقط صوت برمی‌گردد.",
+            "The user can delete the pack's audio to free storage. Text, translations, words, cards, questions and the story stay; playback, line ▶ and card «hear» buttons are gone. Downloading the same pack again brings back only the audio.",
+          )}
+        />
+      </div>
       <div className="preview-caption tiny muted">
         {t(
           "سطر فعال با زمان‌بندی خروجی جلو می‌رود؛ «▶» هر سطر فقط همان بازه را پخش می‌کند؛ با کلیک روی متن سطر، برگهٔ «یادگیری این خط» مثل اندروید باز می‌شود.",
@@ -1161,9 +1186,10 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
  * narration plays, and tapping a timed line seeks there. Without a story audio
  * it is the plain reader (text + meanings), like old packs on the phone.
  */
-function StoryReaderSim({ detail, draft }: { detail: ProjectDetail; draft: DraftContent }): React.ReactElement {
+function StoryReaderSim({ detail, draft, audioRemoved = false }: { detail: ProjectDetail; draft: DraftContent; audioRemoved?: boolean }): React.ReactElement {
   const { t } = useLang();
-  const hasAudio = !!detail.media?.storyAudioFileName;
+  // 1.0.60: with the pack's audio removed the phone shows the plain reader (no narration).
+  const hasAudio = !!detail.media?.storyAudioFileName && !audioRemoved;
   const storyDuration = detail.media?.storyAudioDurationMs ?? 0;
   const player = usePlayer(detail.summary.projectId, storyDuration, undefined, "story-audio");
   const lines = useMemo(() => storyTimingLines(draft), [draft]);

@@ -1006,6 +1006,7 @@ export function createMockBridge(): StudioApi {
       ...(hostCopyNow() ? { hostCopy: hostCopyNow()! } : {}),
       releaseEmbedded: true,
       access: { tier: accessTier, embedded: embedAccess },
+      storage: { keptBytes: 96_000, removableBytes: 6_100_000, groups: [{ group: "song", bytes: 5_200_000 }, { group: "story", bytes: 900_000 }] },
       usedTestKeys: true,
       verification: {
         packLength: 412000,
@@ -1228,7 +1229,7 @@ export function createMockBridge(): StudioApi {
         if (missing.length) throw new Error(`clip of ${missing.join(", ")} is missing`);
         doc.contentVersionCode += 1;
         const fileName = `v${String(doc.contentVersionCode).padStart(6, "0")}-${"b".repeat(64)}.rdpack`;
-        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000, access: { tier, embedded } };
+        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000, access: { tier, embedded }, storage: { keptBytes: 900_000, removableBytes: 63_000_000, groups: [{ group: "clips", bytes: 63_000_000 }] } };
       },
       setAccess: async (projectId, tier) => {
         const doc = reeviewDoc(projectId);
