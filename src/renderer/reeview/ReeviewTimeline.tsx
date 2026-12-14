@@ -36,11 +36,19 @@ import {
   type ReeviewTiming,
   type TimeMap,
 } from "@shared/reeview";
+import { CENSOR_MODE_LABELS } from "@shared/reeviewCensor";
 import type { Issue } from "@shared/types";
 import { useLang } from "../i18n";
 import { Badge, Button, Callout, Select, useToast } from "../components/ui";
 import { audioPeaks, type Peaks } from "./media";
 import type { ReeviewApi } from "./useReeview";
+
+/** Short names of the censor modes on the lane (1.0.56). */
+const CENSOR_TAGS = {
+  cut: { fa: "سانسور: حذف", en: "censor: cut" },
+  blur: { fa: "سانسور: تار", en: "censor: blur" },
+  black: { fa: "سانسور: سیاه", en: "censor: black" },
+} as const;
 
 /**
  * Timeline «همگام‌سازی» (1.0.50, reworked in 1.0.53). The JSON's times come
@@ -84,7 +92,7 @@ export function pinCard(cardId: string) {
       : { ...value, pinned: value.pinned.includes(cardId) ? value.pinned : [...value.pinned, cardId], needsFix: value.needsFix.filter((id) => id !== cardId) };
 }
 
-function TimeField({ value, onCommit, title }: { value: number; onCommit: (ms: number) => void; title?: string }): React.ReactElement {
+export function TimeField({ value, onCommit, title }: { value: number; onCommit: (ms: number) => void; title?: string }): React.ReactElement {
   const [text, setText] = useState(formatTimecode(value));
   useEffect(() => setText(formatTimecode(value)), [value]);
   const commit = (): void => {
@@ -948,6 +956,18 @@ export function ReeviewTimeline({
               <span className="rv-handle rv-handle-start" onPointerDown={(event) => startDrag(event, "card-start")} />
               <span className="rv-handle rv-handle-end" onPointerDown={(event) => startDrag(event, "card-end")} />
             </div>
+            {(card.censor ?? []).map((part) =>
+              part.endMs > view.fromMs && part.startMs < view.toMs ? (
+                <span
+                  key={part.id}
+                  className={`rv-censor-span is-${part.mode}`}
+                  style={{ left: pct(part.startMs), width: width(part.startMs, part.endMs) }}
+                  title={`${t(CENSOR_MODE_LABELS[part.mode].fa, CENSOR_MODE_LABELS[part.mode].en)} · ${formatTimecode(part.startMs)} – ${formatTimecode(part.endMs)}${part.reasonFa ? `\n${part.reasonFa}` : ""}`}
+                >
+                  <span className="rv-censor-tag">{t(CENSOR_TAGS[part.mode].fa, CENSOR_TAGS[part.mode].en)}</span>
+                </span>
+              ) : null,
+            )}
             <div className="rv-lines-lane">
               {card.lines.map((line, index) => (
                 <div

@@ -144,8 +144,20 @@ import {
   storeReeviewClip,
 } from "./reeview";
 import { recordingSheet } from "../shared/songVoices";
-import { describeReelAsset, importReelAsset, readReelsDoc, readRvReelsDoc, REEL_OUTPUT_MAX_BYTES, removeReelsDoc, removeRvReelsDoc, writeReelsDoc, writeRvReelsDoc } from "./reels";
+import {
+  describeReelAsset,
+  followRvReels,
+  importReelAsset,
+  readReelsDoc,
+  readRvReelsDoc,
+  REEL_OUTPUT_MAX_BYTES,
+  removeReelsDoc,
+  removeRvReelsDoc,
+  writeReelsDoc,
+  writeRvReelsDoc,
+} from "./reels";
 import { REEL_IMAGE_EXTENSIONS, REEL_VIDEO_EXTENSIONS } from "../shared/reels";
+import type { ReeviewProjectDoc, ReeviewState } from "../shared/reeview";
 
 const DRAFT_MAX = 4 * 1024 * 1024;
 
@@ -179,6 +191,11 @@ function obj(value: unknown, name: string): Record<string, unknown> {
 }
 
 /** `renamed` of a ReeView save or restore: card and line id changes. */
+function reeviewRestored(projectId: string, renamed: Record<string, string>, doc: ReeviewProjectDoc): ReeviewState {
+  followRvReels(projectId, renamed, doc.draft.cards);
+  return reeviewState(projectId, doc);
+}
+
 function reeviewRenamed(value: unknown): Record<string, string> {
   const map: Record<string, string> = {};
   if (value !== undefined && value !== null) for (const [from, to] of Object.entries(obj(value, "renamed"))) map[str(from, "renamed id", 16)] = str(to, "renamed id", 16);
@@ -1392,7 +1409,9 @@ export function registerIpc(): void {
   handle(CH.reeviewSaveDraft, (_event, projectId: unknown, draft: unknown, renamed: unknown, timing: unknown) => {
     const project = reeviewId(projectId);
     const map = reeviewRenamed(renamed);
-    return reeviewState(project, saveReeviewDraft(project, draft, map, timing === undefined || timing === null ? undefined : reeviewTimingInput(timing)));
+    const doc = saveReeviewDraft(project, draft, map, timing === undefined || timing === null ? undefined : reeviewTimingInput(timing));
+    followRvReels(project, map, doc.draft.cards);
+    return reeviewState(project, doc);
   });
   handle(CH.reeviewTiming, (_event, projectId: unknown, input: unknown) => {
     const project = reeviewId(projectId);
@@ -1403,8 +1422,9 @@ export function registerIpc(): void {
     const value = obj(input, "input");
     const timing = reeviewTimingInput(value);
     const original = obj(value.original, "original");
-    return reeviewState(
+    return reeviewRestored(
       project,
+      reeviewRenamed(value.renamed),
       restoreReeview(project, {
         draft: value.draft,
         original: { cards: obj(original.cards, "original.cards") as never, lines: obj(original.lines, "original.lines") as never },
@@ -1444,6 +1464,7 @@ export function registerIpc(): void {
       height: num(value.height, "height", 1, 8192),
       ...(typeof value.videoCodec === "string" ? { videoCodec: value.videoCodec } : {}),
       ...(typeof value.audioCodec === "string" ? { audioCodec: value.audioCodec } : {}),
+      ...(typeof value.censorKey === "string" ? { censorKey: str(value.censorKey, "censorKey", 4000) } : {}),
     });
     notifyChanged();
     return reeviewState(project, doc);

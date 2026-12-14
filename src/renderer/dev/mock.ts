@@ -24,7 +24,8 @@ import { highlightCount } from "@shared/highlights";
 import { workFileName } from "@shared/work";
 import { EDITION } from "@shared/edition";
 import { normalizeReelsDoc, REEL_ASSET_ID } from "@shared/reels";
-import { normalizeRvReelsDoc } from "@shared/reeviewReels";
+import { normalizeRvReelsDoc, rekeyRvReels } from "@shared/reeviewReels";
+import { censorKey, keptDurationMs } from "@shared/reeviewCensor";
 import {
   classReadiness,
   classTrackOrder,
@@ -1112,6 +1113,16 @@ export function createMockBridge(): StudioApi {
         if (timing?.needsFix) doc.needsFix = timing.needsFix.filter((id) => cardIds.includes(id));
         if (timing?.map) doc.map = { ...timing.map };
         doc.draft = structuredClone(draft);
+        try {
+          const key = `reedance.mock.rvreels.${projectId}`;
+          const stored = window.localStorage.getItem(key);
+          if (stored) {
+            const next = rekeyRvReels(normalizeRvReelsDoc(JSON.parse(stored)), renamed ?? {}, draft.cards);
+            if (next.changed) window.localStorage.setItem(key, JSON.stringify(next.doc));
+          }
+        } catch {
+          /* the mock's reels are a convenience */
+        }
         for (const card of draft.cards) {
           doc.original.cards[card.id] ??= [card.startMs, card.endMs];
           for (const line of card.lines) doc.original.lines[line.id] ??= [line.startMs, line.endMs];
@@ -1181,7 +1192,7 @@ export function createMockBridge(): StudioApi {
             assetId: `${"c".repeat(24)}.mp4`,
             sha256: "c".repeat(64),
             bytes: 4_000_000,
-            durationMs: card.endMs - card.startMs,
+            durationMs: keptDurationMs(card),
             width: 1280,
             height: 720,
             startMs: card.startMs,
@@ -1190,6 +1201,7 @@ export function createMockBridge(): StudioApi {
             videoCodec: "avc",
             audioCodec: "aac",
             cutAt: new Date().toISOString(),
+            ...(censorKey(card) ? { censorKey: censorKey(card) } : {}),
           };
         }
         return { made: cardIds.length, errors: [], cancelled: false, state: reeviewStateOf(doc) };

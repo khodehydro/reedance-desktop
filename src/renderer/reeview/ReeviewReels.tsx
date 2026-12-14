@@ -24,6 +24,7 @@ import {
   Undo2,
 } from "lucide-react";
 import { clipStatus, pickAudioTrack, type ReeviewCard } from "@shared/reeview";
+import { clipViewCard, isCensored } from "@shared/reeviewCensor";
 import { outputSize, REEL_FONTS, REEL_FORMATS, type ReelQuality, type ReelResolution } from "@shared/reels";
 import {
   defaultRvReel,
@@ -91,6 +92,9 @@ function mediaSource(spec: RvReelSpec, card: ReeviewCard | undefined, state: Ree
   const clip = state.doc.clips[card.id];
   const clipUrl = state.urls.clips[card.id];
   const clipOk = !!clipUrl && !!clip && clipStatus(card, clip, state.doc.video?.key) === "ok";
+  // 1.0.56: a censored card is made only from its cut clip (the film still has the censored scene), and the reel
+  // works in clip time (see the view card in ReeviewReels), so the clip starts at 0.
+  if (isCensored(card)) return clipOk && clip ? { url: clipUrl, offsetMs: 0, kind: "clip" } : null;
   const film = state.urls.video;
   const video = state.doc.video;
   const fromFilm = (): RvMediaSource | null =>
@@ -264,8 +268,11 @@ export function ReeviewReels({
     };
   }, []);
 
-  const card = spec && draft ? draft.cards.find((item) => item.id === spec.cardId) : undefined;
-  const source = useMemo(() => (spec ? mediaSource(spec, card, state) : null), [spec, card, state]);
+  const filmCard = spec && draft ? draft.cards.find((item) => item.id === spec.cardId) : undefined;
+  const censored = filmCard ? isCensored(filmCard) : false;
+  // A censored card is shown in its clip's time: the cuts are out, the sentences sit where the clip has them.
+  const card = useMemo(() => (filmCard && censored ? clipViewCard(filmCard) : filmCard), [filmCard, censored]);
+  const source = useMemo(() => (spec ? mediaSource(spec, filmCard, state) : null), [spec, filmCard, state]);
   const sourceRef = useRef(source);
   sourceRef.current = source;
 
@@ -578,8 +585,17 @@ export function ReeviewReels({
 
   const timeline = card ? rvTimeline(spec, card) : null;
   const partLines = card && timeline ? rvLinesInRange(card, timeline) : [];
-  const clipOk = card ? clipStatus(card, state.doc.clips[card.id], state.doc.video?.key) === "ok" && !!state.urls.clips[card.id] : false;
-  const issues = rvReelIssues(spec, card, { clipOk, filmUrl: !!state.urls.video });
+  const clipOk = filmCard ? clipStatus(filmCard, state.doc.clips[filmCard.id], state.doc.video?.key) === "ok" && !!state.urls.clips[filmCard.id] : false;
+  const issues = rvReelIssues(spec, card, { clipOk, filmUrl: !!state.urls.video && !censored }).filter(
+    // The censored message below says it better than "no clip and no film".
+    (issue) => !(censored && !clipOk && issue.en.startsWith("This card has no cut clip")),
+  );
+  if (censored && !clipOk)
+    issues.unshift({
+      level: "bad",
+      fa: "این کارت سانسور دارد؛ ریلزش فقط از کلیپ بریده‌شده ساخته می‌شود. اول «برش همهٔ کارت‌ها» را بزنید.",
+      en: "This card is censored; its reel is made only from the cut clip. Run «Cut all cards» first.",
+    });
   const blocked = issues.some((issue) => issue.level === "bad");
   const out = outputSize(spec.formatId, spec.output.resolution);
   const bitsPerSecond =

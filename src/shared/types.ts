@@ -1025,6 +1025,8 @@ export interface ReeviewClipInput {
   height: number;
   videoCodec?: string;
   audioCodec?: string;
+  /** The card's censor key the clip was cut with (1.0.56). */
+  censorKey?: string;
 }
 
 /** Result of replacing a project's JSON with a new draft file. */

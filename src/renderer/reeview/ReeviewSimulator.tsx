@@ -17,6 +17,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { clipStatus, formatTimecode, REEVIEW_NOTE_LABELS, type ReeviewCard, type ReeviewDraft, type ReeviewLine, type ReeviewSpeaker } from "@shared/reeview";
+import { clipViewCard, isCensored } from "@shared/reeviewCensor";
 import type { Question, Word } from "@shared/types";
 import { useLang } from "../i18n";
 import { Callout, Toggle } from "../components/ui";
@@ -107,12 +108,16 @@ export function ReeviewSimulator({
   const locked = (cardIndex: number): boolean => freeUser && cardIndex > 0;
   const clipOk = card ? clipStatus(card, state.doc.clips[card.id], state.doc.video?.key) === "ok" : false;
   const clipUrl = card ? (state.urls.clips[card.id] ?? null) : null;
+  // 1.0.56: a censored card never plays from the film — the film still has the censored scene. Only its cut clip
+  // plays, and the scene is shown in clip time (the cuts are out).
+  const censored = card ? isCensored(card) : false;
   const source: Source =
     card && clipOk && clipUrl
       ? { url: clipUrl, kind: "clip", baseMs: 0 }
-      : card && state.urls.video
+      : card && state.urls.video && !censored
         ? { url: state.urls.video, kind: "film", baseMs: card.startMs }
         : { url: null, kind: null, baseMs: 0 };
+  const sceneCard = card && censored && source.kind === "clip" ? clipViewCard(card) : card;
   const go = (cardId: string | null): void => {
     setOpen(cardId);
     if (cardId) onSelect(cardId);
@@ -138,7 +143,7 @@ export function ReeviewSimulator({
             <SceneScreen
               key={`${card.id}:${source.url ?? ""}`}
               draft={draft}
-              card={card}
+              card={sceneCard ?? card}
               number={index + 1}
               total={draft.cards.length}
               source={source}
@@ -190,7 +195,12 @@ export function ReeviewSimulator({
                 ? t("پخش از کلیپ بریده‌شده (همان چیزی که در بسته می‌رود)", "Playing the cut clip (what goes into the pack)")
                 : source.kind === "film"
                   ? t("کلیپ این کارت هنوز بریده نشده یا قدیمی است؛ از خود فیلم پخش می‌شود", "This card's clip is not cut or out of date; playing from the film")
-                  : t("نه کلیپ و نه فیلم؛ فقط متن دیده می‌شود", "No clip or film; text only")}
+                  : censored
+                    ? t(
+                        "این کارت سانسور دارد؛ تا کلیپش دوباره بریده نشود پخش نمی‌شود (از خود فیلم پخش نمی‌کنیم چون صحنهٔ سانسورشده در آن هست). «برش همهٔ کارت‌ها» را بزنید.",
+                        "This card is censored; it does not play until its clip is cut again (the film itself still has the censored scene). Run «Cut all cards».",
+                      )
+                    : t("نه کلیپ و نه فیلم؛ فقط متن دیده می‌شود", "No clip or film; text only")}
             </div>
             {hiddenTabs.length ? (
               <div className="muted">

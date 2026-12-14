@@ -796,6 +796,36 @@
   white-space: nowrap;
 }
 
+/* 1.0.56: censored parts of the card on the lane — the clip drops a cut, covers a blur / black part. */
+.rv-censor-span {
+  position: absolute;
+  top: 0;
+  bottom: 64px;
+  pointer-events: none;
+  z-index: 1;
+  border-inline: 1px solid var(--bad-line);
+}
+
+.rv-censor-span.is-cut {
+  background: var(--bad-soft);
+  border-inline-style: dashed;
+}
+
+.rv-censor-span.is-blur,
+.rv-censor-span.is-black {
+  background: rgba(20, 20, 24, 0.28);
+}
+
+.rv-censor-tag {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--danger);
+}
+
 .rv-snap {
   position: absolute;
   top: 0;
@@ -2008,5 +2038,109 @@
   .rv-card-list {
     position: static;
     max-height: 220px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Censorship tab (1.0.56)                                             */
+/* ------------------------------------------------------------------ */
+
+.rv-censor {
+  display: grid;
+  gap: 12px;
+}
+
+.rv-censor-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.rv-censor-main {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rv-censor-panel {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.rv-censor-panel h3,
+.rv-censor-panel h4,
+.rv-censor-panel p {
+  margin: 0;
+}
+
+.rv-censor-panel h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rv-censor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rv-censor-player {
+  display: grid;
+  gap: 8px;
+}
+
+.rv-censor-frame {
+  max-width: 640px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.rv-censor-frame .rv-video {
+  display: block;
+  transition: filter 0.12s;
+}
+
+.rv-censor-lines tr.is-picked td {
+  background: var(--bad-soft);
+}
+
+.rv-censor-reason {
+  display: grid;
+  gap: 4px;
+}
+
+.rv-censor-log {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 4px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.rv-censor-report {
+  display: grid;
+  gap: 8px;
+}
+
+.rv-censor-report h4,
+.rv-censor-report p {
+  margin: 0;
+}
+
+.rv-censor-items {
+  max-height: 200px;
+  overflow: auto;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .rv-censor-grid {
+    grid-template-columns: 1fr;
   }
 }

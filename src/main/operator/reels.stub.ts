@@ -16,6 +16,7 @@ export const removeReelsDoc: Real["removeReelsDoc"] = () => undefined;
 export const readRvReelsDoc = studioOnly<Real["readRvReelsDoc"]>("readRvReelsDoc");
 export const writeRvReelsDoc = studioOnly<Real["writeRvReelsDoc"]>("writeRvReelsDoc");
 export const removeRvReelsDoc: Real["removeRvReelsDoc"] = () => undefined;
+export const followRvReels: Real["followRvReels"] = () => 0;
 export const sniffReelMedia: Real["sniffReelMedia"] = () => null;
 export const importReelAsset = studioOnly<Real["importReelAsset"]>("importReelAsset");
 export const describeReelAsset: Real["describeReelAsset"] = () => null;

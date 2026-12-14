@@ -11,9 +11,12 @@ import {
   canEncodeAudio,
   getFirstEncodableVideoCodec,
   type AudioCodec,
+  type AudioSample,
   type InputAudioTrack,
   type VideoCodec,
+  type VideoSample,
 } from "mediabunny";
+import { clipCensorPlan, planCoverAt, planIsPlain, planPieces, planTime, type ClipCensorPlan } from "@shared/reeviewCensor";
 import { pickAudioTrack, type ReeviewAudioTrack, type ReeviewCard } from "@shared/reeview";
 import type { ReeviewVideoProbe, TargetLanguage } from "@shared/types";
 import { CLIP_AUDIO_BITRATE, CLIP_AUDIO_RATE, CLIP_SIZES, clipDimensions, type ClipSize } from "@shared/reeviewMedia";
@@ -171,6 +174,69 @@ export interface CutClip {
   height: number;
   videoCodec: VideoCodec;
   audioCodec: AudioCodec;
+  /** The card's censor key the clip was cut with ("" = uncensored). */
+  censorKey: string;
+}
+
+/**
+ * Frames of a censored card (timestamps are clip time from the card start):
+ * a frame in a cut part is dropped, later frames move up by what was cut, and
+ * a frame in a covered part is redrawn blurred (shrunk to 1/24 and stretched
+ * back, so nothing can be made out) or black.
+ */
+function censorVideo(plan: ClipCensorPlan): (sample: VideoSample) => VideoSample | OffscreenCanvas | null {
+  let canvas: OffscreenCanvas | null = null;
+  let small: OffscreenCanvas | null = null;
+  return (sample) => {
+    const ms = sample.timestamp * 1000;
+    const out = planTime(plan, ms);
+    if (out === null) return null;
+    sample.setTimestamp(out / 1000);
+    const cover = planCoverAt(plan, ms);
+    if (!cover) return sample;
+    const width = sample.displayWidth;
+    const height = sample.displayHeight;
+    if (!canvas || canvas.width !== width || canvas.height !== height) canvas = new OffscreenCanvas(width, height);
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("no 2D canvas for the censor cover");
+    context.fillStyle = "#000";
+    context.fillRect(0, 0, width, height);
+    if (cover === "blur") {
+      const sw = Math.max(4, Math.round(width / 24));
+      const sh = Math.max(4, Math.round(height / 24));
+      if (!small || small.width !== sw || small.height !== sh) small = new OffscreenCanvas(sw, sh);
+      const tiny = small.getContext("2d");
+      if (!tiny) throw new Error("no 2D canvas for the censor cover");
+      tiny.imageSmoothingEnabled = true;
+      tiny.imageSmoothingQuality = "high";
+      sample.draw(tiny, 0, 0, sw, sh);
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = "high";
+      context.drawImage(small, 0, 0, width, height);
+    }
+    return canvas;
+  };
+}
+
+/** Sound of a censored card: the parts inside a cut are trimmed away to the frame, later sound moves up. */
+function censorAudio(plan: ClipCensorPlan): (sample: AudioSample) => AudioSample | AudioSample[] | null {
+  return (sample) => {
+    const startMs = sample.timestamp * 1000;
+    const endMs = startMs + sample.duration * 1000;
+    const pieces = planPieces(plan, startMs, endMs);
+    if (pieces.length === 0) return null;
+    const frames = sample.numberOfFrames;
+    const out: AudioSample[] = [];
+    for (const piece of pieces) {
+      const from = Math.max(0, Math.min(frames, Math.round(((piece.fromMs - startMs) / 1000) * sample.sampleRate)));
+      const to = Math.max(from, Math.min(frames, Math.round(((piece.toMs - startMs) / 1000) * sample.sampleRate)));
+      if (to <= from) continue;
+      const part = from === 0 && to === frames ? sample : sample.trim(from, to);
+      part.setTimestamp(piece.outMs / 1000);
+      out.push(part);
+    }
+    return out.length ? out : null;
+  };
 }
 
 export class CutCancelled extends Error {
@@ -193,7 +259,7 @@ export interface CutJob {
  */
 export function cutClips(options: {
   url: string;
-  cards: readonly Pick<ReeviewCard, "id" | "startMs" | "endMs">[];
+  cards: readonly Pick<ReeviewCard, "id" | "startMs" | "endMs" | "censor">[];
   sourceWidth: number;
   sourceHeight: number;
   audioTracks: readonly ReeviewAudioTrack[];
@@ -218,6 +284,9 @@ export function cutClips(options: {
       const input = openUrl(options.url);
       const target = new BufferTarget();
       const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target });
+      // 1.0.56: censored parts leave the clip (frames and sound dropped, later ones moved up) or have their picture covered.
+      const plan = clipCensorPlan(card);
+      const censored = !planIsPlain(plan, card.endMs - card.startMs);
       try {
         const conversion = await Conversion.init({
           input,
@@ -225,10 +294,26 @@ export function cutClips(options: {
           trim: { start: card.startMs / 1000, end: card.endMs / 1000 },
           video: (_track, n) =>
             n === 1
-              ? { width, height, fit: "contain", codec: videoCodec, bitrate: CLIP_SIZES[options.size].videoBitrate, keyFrameInterval: 2 }
+              ? {
+                  width,
+                  height,
+                  fit: "contain",
+                  codec: videoCodec,
+                  bitrate: CLIP_SIZES[options.size].videoBitrate,
+                  keyFrameInterval: 2,
+                  ...(censored ? { forceTranscode: true, process: censorVideo(plan) } : {}),
+                }
               : { discard: true },
           audio: (track) =>
-            !chosen || track.id === chosen.id ? { codec: audioCodec, numberOfChannels: 2, sampleRate: AUDIO_RATE, bitrate: AUDIO_BITRATE } : { discard: true },
+            !chosen || track.id === chosen.id
+              ? {
+                  codec: audioCodec,
+                  numberOfChannels: 2,
+                  sampleRate: AUDIO_RATE,
+                  bitrate: AUDIO_BITRATE,
+                  ...(censored ? { forceTranscode: true, process: censorAudio(plan) } : {}),
+                }
+              : { discard: true },
           tags: {},
           showWarnings: false,
         });
@@ -250,7 +335,18 @@ export function cutClips(options: {
         const check = new Input({ source: new BlobSource(new Blob([bytes])), formats: ALL_FORMATS });
         const durationMs = Math.round((await check.computeDuration()) * 1000);
         check.dispose();
-        await options.onClip({ cardId: card.id, bytes, startMs: card.startMs, endMs: card.endMs, durationMs, width, height, videoCodec, audioCodec });
+        await options.onClip({
+          cardId: card.id,
+          bytes,
+          startMs: card.startMs,
+          endMs: card.endMs,
+          durationMs,
+          width,
+          height,
+          videoCodec,
+          audioCodec,
+          censorKey: plan.key,
+        });
         options.onProgress({ cardId: card.id, index, total: options.cards.length, fraction: 1 });
       } catch (error) {
         if (cancelled || (error instanceof Error && error.name === "ConversionCanceledError")) throw new CutCancelled();

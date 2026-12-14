@@ -34,6 +34,7 @@ import { ensureStudioKeys, getAesKey } from "./keys";
 import { packageDirFor } from "./paths";
 import { parseStrictJson } from "./validation";
 import { ffmpegBinary, FfmpegCancelled, inspectMedia, runFfmpeg } from "./ffmpeg";
+import { censorKey, clipCensorPlan, keptDurationMs, planIsPlain } from "../shared/reeviewCensor";
 import {
   chooseEngine,
   clipArgs,
@@ -731,14 +732,25 @@ export async function cutReeviewClipsWithFfmpeg(
         cancelled = true;
         break;
       }
+      const plan = clipCensorPlan(card);
       const length = card.endMs - card.startMs;
       onProgress({ projectId, phase: "cut", cardId: card.id, index, total: cards.length, fraction: 0 });
       const output = path.join(work, `${projectId}-${card.id}-${crypto.randomBytes(3).toString("hex")}.mp4`);
       try {
-        const { args, width, height } = clipArgs({ input: film, media, audioIndex: audio, startMs: card.startMs, endMs: card.endMs, size, output });
+        const { args, width, height } = clipArgs({
+          input: film,
+          media,
+          audioIndex: audio,
+          startMs: card.startMs,
+          endMs: card.endMs,
+          size,
+          output,
+          ...(planIsPlain(plan, length) ? {} : { censor: plan }),
+        });
         await runFfmpeg(args, {
           signal: controller.signal,
-          onTime: (ms) => onProgress({ projectId, phase: "cut", cardId: card.id, index, total: cards.length, fraction: Math.min(1, ms / length) }),
+          onTime: (ms) =>
+            onProgress({ projectId, phase: "cut", cardId: card.id, index, total: cards.length, fraction: Math.min(1, ms / Math.max(1, keptDurationMs(card))) }),
         });
         const check = await inspectMedia(output);
         storeReeviewClip(projectId, card.id, fs.readFileSync(output), {
@@ -750,6 +762,7 @@ export async function cutReeviewClipsWithFfmpeg(
           height,
           videoCodec: "avc",
           audioCodec: "aac",
+          censorKey: plan.key,
         });
         made += 1;
         onProgress({ projectId, phase: "cut", cardId: card.id, index, total: cards.length, fraction: 1, stored: card.id });
@@ -788,6 +801,8 @@ export interface ClipInput {
   height: number;
   videoCodec?: string;
   audioCodec?: string;
+  /** The card's censor key the clip was cut with (1.0.56); "" or absent = uncensored. */
+  censorKey?: string;
 }
 
 /** An MP4 cut for one card (renderer mediabunny, or ffmpeg in the main process). */
@@ -799,8 +814,11 @@ export function storeReeviewClip(projectId: string, cardId: string, bytes: Buffe
   if (bytes.subarray(4, 8).toString("ascii") !== "ftyp") throw new Error("the clip is not an MP4 file");
   if (!doc.video || input.videoKey !== doc.video.key) throw new Error("the clip was cut from another video");
   if (input.startMs !== card.startMs || input.endMs !== card.endMs) throw new Error(`${cardId}: the card times changed during the cut; cut again`);
-  if (!(input.durationMs > 500) || Math.abs(input.durationMs - (card.endMs - card.startMs)) > 1500)
-    throw new Error(`${cardId}: the clip is ${Math.round(input.durationMs)} ms, the card ${card.endMs - card.startMs} ms`);
+  const key = censorKey(card);
+  if ((input.censorKey ?? "") !== key) throw new Error(`${cardId}: the censored parts changed during the cut; cut again / بخش‌های سانسور عوض شد؛ دوباره ببرید`);
+  const expected = keptDurationMs(card);
+  if (!(input.durationMs > 500) || Math.abs(input.durationMs - expected) > 1500)
+    throw new Error(`${cardId}: the clip is ${Math.round(input.durationMs)} ms, the card ${expected} ms${key ? " after censorship" : ""}`);
   const sha = crypto.createHash("sha256").update(bytes).digest("hex");
   const assetId = `${sha.slice(0, 24)}.mp4`;
   const file = assertInside(clipsDir(), path.join(clipsDir(), assetId));
@@ -818,6 +836,7 @@ export function storeReeviewClip(projectId: string, cardId: string, bytes: Buffe
     ...(input.videoCodec ? { videoCodec: String(input.videoCodec).slice(0, 40) } : {}),
     ...(input.audioCodec ? { audioCodec: String(input.audioCodec).slice(0, 40) } : {}),
     cutAt: now(),
+    ...(key ? { censorKey: key } : {}),
   };
   return writeReeviewDoc({ ...doc, clips: { ...doc.clips, [cardId]: clip } });
 }

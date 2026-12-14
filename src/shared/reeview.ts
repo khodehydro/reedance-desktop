@@ -1,5 +1,6 @@
 import type { GrammarItem, Issue, Level, Phrase, Question, TargetLanguage, Token, Word } from "./types";
 import type { ReeviewEngine } from "./reeviewMedia";
+import { censorKey, censoredTexts, isCensored, keptDurationMs, linesInCuts, quotesSentence, remapCensor, shiftCensor, toClipMs } from "./reeviewCensor";
 
 /**
  * ReeView: language learning with films and animations (Studio 1.0.50,
@@ -61,6 +62,35 @@ export interface ReeviewNote {
   lineIds: string[];
 }
 
+/**
+ * A censored part of a card (Studio 1.0.56, src/shared/reeviewCensor.ts), in
+ * film time. `cut` leaves the clip; `blur` / `black` cover the picture while
+ * the sound stays. Studio only: never published (the clip is cut with it).
+ */
+export type ReeviewCensorMode = "cut" | "blur" | "black";
+
+export interface ReeviewCensor {
+  id: string;
+  mode: ReeviewCensorMode;
+  startMs: number;
+  endMs: number;
+  reasonFa?: string;
+}
+
+/** One censor step (card, sentence or scene), kept in the draft so later checks find text quoting what went. */
+export interface ReeviewCensorLogEntry {
+  at: string;
+  kind: "card" | "line" | "scene";
+  mode?: ReeviewCensorMode;
+  cardTitleFa: string;
+  startMs: number;
+  endMs: number;
+  /** The removed sentences (target language). */
+  texts: string[];
+  reasonFa?: string;
+  removed: { lines: number; vocabulary: number; grammar: number; idioms: number; notes: number; questions: number; speakers: number };
+}
+
 export interface ReeviewCard {
   id: string;
   titleFa: string;
@@ -75,6 +105,8 @@ export interface ReeviewCard {
   idioms: Phrase[];
   notes: ReeviewNote[];
   questions: Question[];
+  /** Censored parts (studio only, 1.0.56). */
+  censor?: ReeviewCensor[];
 }
 
 export interface ReeviewSubtitle {
@@ -115,6 +147,8 @@ export interface ReeviewDraft extends ReeviewCommon {
   createdAt?: string;
   generator?: string;
   cards: ReeviewCard[];
+  /** What was censored, step by step (studio only, 1.0.56). */
+  censorLog?: ReeviewCensorLogEntry[];
 }
 
 export interface ReeviewClipMeta {
@@ -128,7 +162,7 @@ export interface ReeviewClipMeta {
   sourceEndMs: number;
 }
 
-export type PublishedReeviewCard = ReeviewCard & { clip: ReeviewClipMeta };
+export type PublishedReeviewCard = Omit<ReeviewCard, "censor"> & { clip: ReeviewClipMeta };
 
 /** `reeview.json` in the pack. Line times are relative to the start of the card's clip. */
 export interface PublishedReeview extends ReeviewCommon {
@@ -288,8 +322,10 @@ export function remapDraft(draft: ReeviewDraft, original: ReeviewOriginalTimes, 
     if (keep.has(card.id)) continue;
     const source = original.cards[card.id];
     if (source) {
+      const before = { startMs: card.startMs, endMs: card.endMs };
       card.startMs = applyTimeMap(source[0], map);
       card.endMs = applyTimeMap(source[1], map);
+      if (card.censor) card.censor = remapCensor(card.censor, before, { startMs: card.startMs, endMs: card.endMs });
     }
     for (const line of card.lines) {
       const times = original.lines[line.id];
@@ -321,6 +357,7 @@ export function shiftCard(card: ReeviewCard, deltaMs: number): ReeviewCard {
     startMs: shift(card.startMs),
     endMs: shift(card.endMs),
     lines: card.lines.map((line) => ({ ...line, startMs: shift(line.startMs), endMs: shift(line.endMs) })),
+    ...(card.censor ? { censor: shiftCensor(card.censor, deltaMs) } : {}),
   };
 }
 
@@ -348,7 +385,7 @@ export interface ReeviewRestoreRequest extends ReeviewTiming {
 }
 
 /** Rule codes about times: a card breaking one of them needs a hand fix on the timeline. */
-export const TIMING_RULES: ReadonlySet<string> = new Set(["R4", "R5", "R8", "R9", "R10", "R16"]);
+export const TIMING_RULES: ReadonlySet<string> = new Set(["R4", "R5", "R8", "R9", "R10", "R16", "R19"]);
 
 /**
  * Cards that are not confirmed (1.0.53), in film order: the ones the operator
@@ -534,17 +571,44 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
   const speakerIds = new Set((draft.speakers ?? []).map((speaker) => speaker.id));
   if (speakerIds.size !== (draft.speakers ?? []).length) out.push(issue("speakers", "R2", "duplicate speaker id", "error"));
   const usedSpeakers = new Set<string>();
+  const removedTexts = censoredTexts(draft);
 
   draft.cards.forEach((card, cardIndex) => {
     const where = `cards.${card.id ?? cardIndex}`;
     const expected = `c-${cardIndex + 1}`;
     if (card.id !== expected) out.push(issue(where, "R3", `card ${cardIndex + 1} must have id ${expected} (cards are numbered in order)`, "error"));
     if (!(card.endMs > card.startMs)) out.push(issue(where, "R4", "card endMs must be after startMs", "error"));
-    const cardMs = card.endMs - card.startMs;
-    if (cardMs > 0 && (cardMs < REEVIEW_TARGET.cardMinMs || cardMs > REEVIEW_TARGET.cardMaxMs))
-      out.push(issue(where, "R4", `card length ${Math.round(cardMs / 1000)} s is outside 3–60 s`, "error"));
-    if (Array.isArray(card.lines) && (card.lines.length < REEVIEW_TARGET.linesMin || card.lines.length > REEVIEW_TARGET.linesMax))
+    // 1.0.56: a censored card is judged by its clip (the cut parts are not in it).
+    const censored = Array.isArray(card.lines) && card.endMs > card.startMs && isCensored(card);
+    const cardMs = censored ? keptDurationMs(card) : card.endMs - card.startMs;
+    if (card.endMs > card.startMs && (cardMs < REEVIEW_TARGET.cardMinMs || cardMs > REEVIEW_TARGET.cardMaxMs))
+      out.push(issue(where, "R4", `${censored ? "clip length after censorship" : "card length"} ${Math.round(cardMs / 1000)} s is outside 3–60 s`, "error"));
+    if (Array.isArray(card.lines) && card.lines.length > REEVIEW_TARGET.linesMax)
       out.push(issue(where, "R18", `${card.lines.length} sentence(s); a card has 2–5`, "error"));
+    else if (Array.isArray(card.lines) && card.lines.length < REEVIEW_TARGET.linesMin) {
+      if (censored && card.lines.length >= 1)
+        out.push(issue(where, "W12", `${card.lines.length} sentence left after censorship (a card usually has 2–5)`, "warning"));
+      else out.push(issue(where, "R18", `${card.lines.length} sentence(s); a card has 2–5`, "error"));
+    }
+    if (Array.isArray(card.censor) && Array.isArray(card.lines)) {
+      for (const part of card.censor) {
+        const at = `${where}.censor.${part.id}`;
+        if (!(part.endMs > part.startMs)) out.push(issue(at, "R19", "censored part: endMs must be after startMs", "error"));
+        else if (part.endMs <= card.startMs || part.startMs >= card.endMs)
+          out.push(issue(at, "W14", "censored part is outside the card and does nothing", "warning"));
+        else if (part.startMs < card.startMs || part.endMs > card.endMs)
+          out.push(issue(at, "W14", "censored part reaches outside the card; only the part inside counts", "warning"));
+      }
+      for (const item of linesInCuts(card))
+        out.push(
+          issue(
+            `${where}.lines.${item.lineId}`,
+            "R19",
+            `sentence runs ${(item.overlapMs / 1000).toFixed(1)} s into a part cut out of the clip; move it out or remove it too`,
+            "error",
+          ),
+        );
+    }
     if (videoDurationMs && card.endMs > videoDurationMs)
       out.push(issue(where, "R5", `card ends at ${formatTimecode(card.endMs)}, after the video (${formatTimecode(videoDurationMs)})`, "error"));
     const lineIds = new Set<string>();
@@ -610,13 +674,15 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
     if (cardMs >= REEVIEW_TARGET.cardMinMs && (cardMs < REEVIEW_TARGET.cardLowMs || cardMs > REEVIEW_TARGET.cardHighMs))
       out.push(issue(where, "W2", `card is ${Math.round(cardMs / 1000)} s (target 6–35 s)`, "warning"));
     if (card.lines.length) {
-      const lead = card.lines[0].startMs - card.startMs;
-      const tail = card.endMs - Math.max(...card.lines.map((line) => line.endMs));
+      // Clip time: a censored card is measured without its cut parts.
+      const clipAt = (ms: number): number => (censored ? toClipMs(card, ms) : ms - card.startMs);
+      const lead = clipAt(card.lines[0].startMs);
+      const tail = cardMs - clipAt(Math.max(...card.lines.map((line) => line.endMs)));
       if (lead > REEVIEW_TARGET.padHighMs || tail > REEVIEW_TARGET.padHighMs)
         out.push(issue(where, "W6", "more than 3 s of clip before the first or after the last line", "warning"));
       if (lead < REEVIEW_TARGET.padLowMs && lead >= 0) out.push(issue(where, "W6", "the clip starts right on the first word (leave about 0.5 s)", "warning"));
       for (let index = 1; index < card.lines.length; index += 1) {
-        const gap = card.lines[index].startMs - card.lines[index - 1].endMs;
+        const gap = clipAt(card.lines[index].startMs) - clipAt(card.lines[index - 1].endMs);
         if (gap > REEVIEW_TARGET.gapHighMs) {
           out.push(issue(`${where}.lines.${card.lines[index].id}`, "W6", `${Math.round(gap / 1000)} s of silence before this line`, "warning"));
           break;
@@ -627,12 +693,28 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
     if ((card.grammar ?? []).length + (card.idioms ?? []).length + (card.notes ?? []).length === 0)
       out.push(issue(where, "W4", "card has no grammar, idiom or note", "warning"));
     if ((card.questions ?? []).length === 0) out.push(issue(where, "W8", "card has no questions", "warning"));
+    if (removedTexts.length) {
+      const quoting = (text: string | undefined): boolean => removedTexts.some((sentence) => quotesSentence(text, sentence));
+      const found: string[] = [];
+      if (quoting(card.contextEn) || quoting(card.titleEn)) found.push("context");
+      for (const word of card.vocabulary ?? []) if (quoting(word.example?.text)) found.push(`vocabulary ${word.lemma}`);
+      for (const item of card.grammar ?? []) if (quoting(item.example?.text)) found.push(`grammar ${item.id}`);
+      for (const item of card.idioms ?? []) if (quoting(item.text) || quoting(item.contextEn)) found.push(`idiom ${item.id}`);
+      for (const note of card.notes ?? []) if (quoting(note.bodyEn) || quoting(note.bodyFa)) found.push(`note ${note.id}`);
+      for (const question of card.questions ?? [])
+        if ([question.context, question.speech, question.promptEn, ...(question.type === "typing" ? question.accepted : [])].some(quoting))
+          found.push(`question ${question.id}`);
+      if (found.length) out.push(issue(where, "W13", `still quotes a censored sentence: ${found.join(", ")}`, "warning"));
+    }
   });
 
   const count = draft.cards.length;
   const lengthMs = videoDurationMs ?? draft.subtitle?.lastCueEndMs ?? 0;
-  if (count < REEVIEW_TARGET.cardsMin || count > REEVIEW_TARGET.cardsMax) out.push(issue("cards", "R17", `${count} cards; a film has 5–35`, "error"));
-  else if (lengthMs > 0) {
+  const cardsCensored = (draft.censorLog ?? []).some((entry) => entry.kind === "card" || entry.removed?.lines > 0);
+  if (count < REEVIEW_TARGET.cardsMin && count >= 1 && cardsCensored)
+    out.push(issue("cards", "W12", `${count} card(s) left after censorship (a film usually has at least 5)`, "warning"));
+  else if (count < REEVIEW_TARGET.cardsMin || count > REEVIEW_TARGET.cardsMax) out.push(issue("cards", "R17", `${count} cards; a film has 5–35`, "error"));
+  else if (lengthMs > 0 && !cardsCensored) {
     const target = reeviewCardTarget(lengthMs);
     const slack = Math.max(2, Math.round(target * 0.2));
     if (Math.abs(count - target) > slack)
@@ -693,14 +775,18 @@ export interface ReeviewClip {
   videoCodec?: string;
   audioCodec?: string;
   cutAt: string;
+  /** The card's censor key when it was cut (1.0.56); absent = cut uncensored. */
+  censorKey?: string;
 }
 
 export type ClipStatus = "none" | "ok" | "stale";
 
 /** A clip is stale when the card range or the video changed after the cut. */
-export function clipStatus(card: Pick<ReeviewCard, "startMs" | "endMs">, clip: ReeviewClip | undefined, videoKey: string | undefined): ClipStatus {
+export function clipStatus(card: Pick<ReeviewCard, "startMs" | "endMs" | "censor">, clip: ReeviewClip | undefined, videoKey: string | undefined): ClipStatus {
   if (!clip) return "none";
   if (clip.startMs !== card.startMs || clip.endMs !== card.endMs) return "stale";
+  // A clip cut before a censor change still shows (or hides) the wrong parts.
+  if ((clip.censorKey ?? "") !== censorKey(card)) return "stale";
   if (videoKey && clip.videoKey !== videoKey) return "stale";
   return "ok";
 }
@@ -720,6 +806,7 @@ export function buildPublishedReeview(draft: ReeviewDraft, clips: Record<string,
     subtitle: _subtitle,
     createdAt: _created,
     generator: _generator,
+    censorLog: _censorLog,
     cards,
     ...common
   } = structuredClone(draft);
@@ -728,15 +815,19 @@ export function buildPublishedReeview(draft: ReeviewDraft, clips: Record<string,
   void _subtitle;
   void _created;
   void _generator;
+  void _censorLog;
   return {
     contentType: "reeview",
     schemaVersion: 1,
     contentVersionCode,
     ...common,
-    cards: cards.map((card) => {
-      const clip = clips[card.id];
-      if (!clip) throw new Error(`${card.id} has no clip`);
-      const relative = (ms: number): number => Math.max(0, Math.min(clip.durationMs, ms - card.startMs));
+    cards: cards.map((full) => {
+      const clip = clips[full.id];
+      if (!clip) throw new Error(`${full.id} has no clip`);
+      // Line times are clip times: the censored parts cut out of the clip are not counted (1.0.56).
+      const relative = (ms: number): number => Math.max(0, Math.min(clip.durationMs, toClipMs(full, ms)));
+      const { censor: _censor, ...card } = full;
+      void _censor;
       return {
         ...card,
         lines: card.lines.map((line) => ({ ...line, startMs: relative(line.startMs), endMs: Math.max(relative(line.startMs) + 1, relative(line.endMs)) })),

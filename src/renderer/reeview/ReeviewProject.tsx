@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Clapperboard,
   Eye,
+  EyeOff,
   FileJson,
   Film,
   FileText,
@@ -16,19 +17,21 @@ import {
   Undo2,
 } from "lucide-react";
 import { cardsNeedingFix, clipStatus, pickAudioTrack, reeviewReadiness, REEVIEW_TRACK_LANGUAGES, ruleCode, type ReeviewCard } from "@shared/reeview";
+import { isCensored } from "@shared/reeviewCensor";
 import type { ReeviewExportResult, ReeviewFfProgress } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { DropZone } from "../components/DropZone";
 import { Badge, Button, Callout, Progress, Select, Spinner, Tabs, useToast } from "../components/ui";
 import { CLIP_SIZES, CutCancelled, cutClips, estimateClipBytes, probeFilm, type ClipSize, type CutJob, type CutProgress } from "./media";
+import { ReeviewCensor } from "./ReeviewCensor";
 import { ReeviewEditor } from "./ReeviewEditor";
 import { ReeviewReels } from "./ReeviewReels";
 import { ReeviewSimulator } from "./ReeviewSimulator";
 import { ReeviewTimeline } from "./ReeviewTimeline";
 import { formatBytes, useReeview } from "./useReeview";
 
-type Tab = "sync" | "content" | "preview" | "reels" | "cut" | "issues";
+type Tab = "sync" | "content" | "censor" | "preview" | "reels" | "cut" | "issues";
 
 const SIZE_KEY = "reedance.reeview.clipSize";
 
@@ -149,6 +152,7 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
   const readiness = doc ? reeviewReadiness({ ...doc, ...rv.timing, draft: draft ?? doc.draft }, issues, state?.videoMissing ?? false) : null;
   // 1.0.53: every card is confirmed unless marked «نیاز به اصلاح» or its times break a rule.
   const needFix = draft ? cardsNeedingFix(draft, rv.timing.needsFix, issues) : [];
+  const censoredCards = draft ? draft.cards.filter((card) => isCensored(card)).length : 0;
   const clipsOk = draft && doc ? draft.cards.filter((card) => clipStatus(card, doc.clips[card.id], video?.key) === "ok").length : 0;
   const track = video?.audioTracks && draft ? pickAudioTrack(video.audioTracks, draft.targetLanguage, video.audioTrackId) : null;
 
@@ -207,7 +211,7 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
     let made = 0;
     const current = cutClips({
       url: state.urls.video,
-      cards: cuttable.map((card) => ({ id: card.id, startMs: card.startMs, endMs: card.endMs })),
+      cards: cuttable.map((card) => ({ id: card.id, startMs: card.startMs, endMs: card.endMs, ...(card.censor ? { censor: card.censor } : {}) })),
       sourceWidth: video.width ?? 1920,
       sourceHeight: video.height ?? 1080,
       audioTracks: video.audioTracks ?? [],
@@ -226,6 +230,7 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
             height: clip.height,
             videoCodec: clip.videoCodec,
             audioCodec: clip.audioCodec,
+            censorKey: clip.censorKey,
           });
           rv.accept(next);
           made += 1;
@@ -502,6 +507,7 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
         tabs={[
           { id: "sync", label: t("همگام‌سازی و تایم‌لاین", "Sync & timeline"), icon: SlidersHorizontal },
           { id: "content", label: t("محتوا", "Content"), icon: FileText },
+          { id: "censor", label: t("سانسور", "Censorship"), icon: EyeOff, badge: censoredCards || undefined },
           { id: "preview", label: t("پیش‌نمایش", "Preview"), icon: Eye },
           { id: "reels", label: t("ریلز و شبکه‌های اجتماعی", "Reels & social"), icon: Clapperboard },
           { id: "cut", label: t("برش و بسته", "Cut & pack"), icon: Scissors, badge: `${clipsOk}/${draft.cards.length}` },
@@ -513,6 +519,8 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
         <ReeviewTimeline rv={rv} selected={selected} onSelect={setSelected} />
       ) : tab === "content" ? (
         <ReeviewEditor rv={rv} selected={selected} onSelect={setSelected} />
+      ) : tab === "censor" ? (
+        <ReeviewCensor rv={rv} selected={selected} onSelect={setSelected} />
       ) : tab === "preview" ? (
         <ReeviewSimulator rv={rv} selected={selected} onSelect={setSelected} />
       ) : tab === "reels" ? (

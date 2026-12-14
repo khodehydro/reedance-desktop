@@ -16,6 +16,8 @@
  * process, the renderer and the tests.
  */
 
+import type { ClipCensorPlan } from "./reeviewCensor";
+
 /** Extensions the film picker accepts. */
 export const REEVIEW_VIDEO_EXTENSIONS = [
   "mp4",
@@ -300,7 +302,17 @@ export function previewArgs(input: string, media: FfMedia, audioIndex: number, o
  * re-encode), H.264 High + AAC stereo, the same size and bitrate as the
  * mediabunny cut, a key frame every 2 s, interlaced sources deinterlaced.
  */
-export function clipArgs(options: { input: string; media: FfMedia; audioIndex: number; startMs: number; endMs: number; size: ClipSize; output: string }): {
+export function clipArgs(options: {
+  input: string;
+  media: FfMedia;
+  audioIndex: number;
+  startMs: number;
+  endMs: number;
+  size: ClipSize;
+  output: string;
+  /** 1.0.56: parts cut out and pictures covered (times relative to the card start). */
+  censor?: Pick<ClipCensorPlan, "keep" | "covers">;
+}): {
   args: string[];
   width: number;
   height: number;
@@ -309,6 +321,7 @@ export function clipArgs(options: { input: string; media: FfMedia; audioIndex: n
   if (!video) throw new Error("the film has no video stream");
   const { width, height } = clipDimensions(video.displayWidth, video.displayHeight, options.size);
   const bitrate = CLIP_SIZES[options.size].videoBitrate;
+  if (options.censor) return { args: censoredClipArgs(options, video.index, width, height, bitrate, options.censor), width, height };
   const args = [
     ...COMMON_HEAD,
     "-fflags",
@@ -355,6 +368,91 @@ export function clipArgs(options: { input: string; media: FfMedia; audioIndex: n
     options.output,
   ];
   return { args, width, height };
+}
+
+/**
+ * The censored cut (1.0.56): the same encode as `clipArgs`, through one
+ * filter graph. Covered parts are blurred (a heavy box blur) or blacked out
+ * on the picture only; then each kept segment is trimmed from the picture and
+ * the sound and the segments are joined, so a cut part leaves both.
+ */
+function censoredClipArgs(
+  options: { input: string; audioIndex: number; startMs: number; endMs: number; output: string },
+  videoIndex: number,
+  width: number,
+  height: number,
+  bitrate: number,
+  censor: Pick<ClipCensorPlan, "keep" | "covers">,
+): string[] {
+  const keep = censor.keep.filter((span) => span.endMs - span.startMs >= 40);
+  if (keep.length === 0) throw new Error("nothing of the card is left after censorship");
+  const between = (startMs: number, endMs: number): string => `enable='between(t,${seconds(startMs)},${seconds(endMs)})'`;
+  // Luma radius limited by the chroma plane (half size): at most a quarter of the short side.
+  const radius = Math.max(8, Math.min(Math.round(Math.min(width, height) / 14), Math.floor(Math.min(width, height) / 4) - 1));
+  const covers = censor.covers.map((span) =>
+    span.mode === "black"
+      ? `drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:${between(span.startMs, span.endMs)}`
+      : `boxblur=luma_radius=${radius}:luma_power=3:${between(span.startMs, span.endMs)}`,
+  );
+  const picture = [`yadif=deint=interlaced`, `scale=${width}:${height}:flags=bicubic`, `setsar=1`, `format=yuv420p`, ...covers].join(",");
+  const graph: string[] = [];
+  const n = keep.length;
+  if (n === 1) {
+    const [span] = keep;
+    graph.push(`[0:${videoIndex}]${picture},trim=start=${seconds(span.startMs)}:end=${seconds(span.endMs)},setpts=PTS-STARTPTS[vout]`);
+    graph.push(`[0:${options.audioIndex}]atrim=start=${seconds(span.startMs)}:end=${seconds(span.endMs)},asetpts=PTS-STARTPTS[aout]`);
+  } else {
+    graph.push(`[0:${videoIndex}]${picture},split=${n}${keep.map((_, index) => `[vs${index}]`).join("")}`);
+    graph.push(`[0:${options.audioIndex}]asplit=${n}${keep.map((_, index) => `[as${index}]`).join("")}`);
+    keep.forEach((span, index) => {
+      graph.push(`[vs${index}]trim=start=${seconds(span.startMs)}:end=${seconds(span.endMs)},setpts=PTS-STARTPTS[v${index}]`);
+      graph.push(`[as${index}]atrim=start=${seconds(span.startMs)}:end=${seconds(span.endMs)},asetpts=PTS-STARTPTS[a${index}]`);
+    });
+    graph.push(`${keep.map((_, index) => `[v${index}][a${index}]`).join("")}concat=n=${n}:v=1:a=1[vout][aout]`);
+  }
+  return [
+    ...COMMON_HEAD,
+    "-fflags",
+    "+genpts",
+    "-ss",
+    seconds(options.startMs),
+    "-t",
+    seconds(options.endMs - options.startMs),
+    "-i",
+    options.input,
+    "-filter_complex",
+    graph.join(";"),
+    "-map",
+    "[vout]",
+    "-map",
+    "[aout]",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "faster",
+    "-profile:v",
+    "high",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    String(bitrate),
+    "-maxrate",
+    String(Math.round(bitrate * 1.5)),
+    "-bufsize",
+    String(bitrate * 2),
+    "-force_key_frames",
+    "expr:gte(t,n_forced*2)",
+    "-c:a",
+    "aac",
+    "-b:a",
+    String(CLIP_AUDIO_BITRATE),
+    "-ac",
+    "2",
+    "-ar",
+    String(CLIP_AUDIO_RATE),
+    ...COMMON_TAIL,
+    options.output,
+  ];
 }
 
 /** `out_time_us=` / `out_time_ms=` lines of `-progress pipe:1`, in milliseconds. */

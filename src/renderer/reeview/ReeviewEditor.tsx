@@ -14,6 +14,7 @@ import {
   type ReeviewLine,
   type ReeviewNote,
 } from "@shared/reeview";
+import { pruneCardLines, pruneLines, pruneSpeakers } from "@shared/reeviewCensor";
 import type { GrammarItem, Phrase, Question, Token, Word } from "@shared/types";
 import { useLang } from "../i18n";
 import { Badge, Button, Select, Tabs, useToast } from "../components/ui";
@@ -394,7 +395,8 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
     )
       return;
     const index = draft.cards.findIndex((item) => item.id === card.id);
-    restructure({ ...draft, cards: draft.cards.filter((item) => item.id !== card.id) }, index);
+    // 1.0.56: a speaker left with no sentence goes too (R-checks stay clean); renumbering moves clips, marks and reels.
+    restructure(pruneSpeakers({ ...draft, cards: draft.cards.filter((item) => item.id !== card.id) }).draft, index);
   };
 
   const updateLine = (lineId: string, change: (line: ReeviewLine) => ReeviewLine): void =>
@@ -402,10 +404,21 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
       "lines",
       card.lines.map((line) => (line.id === lineId ? change(line) : line)),
     );
+  /** 1.0.56: the same cascade as censorship (vocabulary, grammar, notes, questions… of the sentence go too), without cutting the clip. */
   const removeLine = (lineId: string): void => {
+    const { items } = pruneCardLines(card, new Set([lineId]));
+    if (
+      items.length > 0 &&
+      !window.confirm(
+        t(
+          `با این جمله این‌ها هم حذف می‌شوند:\n${items.map((item) => `• ${item.fa}`).join("\n")}\nادامه؟ (واگرد برمی‌گرداند)`,
+          `These go with the sentence:\n${items.map((item) => `• ${item.en}`).join("\n")}\nContinue? (undo brings them back)`,
+        ),
+      )
+    )
+      return;
     const index = draft.cards.findIndex((item) => item.id === card.id);
-    const cards = draft.cards.map((item) => (item.id === card.id ? { ...item, lines: item.lines.filter((line) => line.id !== lineId) } : item));
-    restructure({ ...draft, cards }, index);
+    restructure(pruneLines(draft, card.id, [lineId]), index);
   };
   const addLine = (): void => {
     const last = card.lines[card.lines.length - 1];

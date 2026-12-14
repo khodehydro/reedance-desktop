@@ -10,7 +10,8 @@ import {
   type ReelAssetKind,
   type ReelsDoc,
 } from "../shared/reels";
-import { normalizeRvReelsDoc, type RvReelsDoc } from "../shared/reeviewReels";
+import { normalizeRvReelsDoc, rekeyRvReels, type RvReelsDoc } from "../shared/reeviewReels";
+import type { ReeviewCard } from "../shared/reeview";
 import type { ReelAsset } from "../shared/types";
 import { assertInside, studioRoot, writeFileAtomic } from "./paths";
 
@@ -122,6 +123,16 @@ export function writeRvReelsDoc(projectId: string, raw: unknown): RvReelsDoc {
   const doc = normalizeRvReelsDoc(raw);
   writeFileAtomic(reeviewDocFile(projectId), `${JSON.stringify(doc, null, 2)}\n`);
   return doc;
+}
+
+/** 1.0.56: the film's reels follow renumbered cards and sentences (a censor step); reels of removed cards go. */
+export function followRvReels(projectId: string, renamed: Readonly<Record<string, string>>, cards: readonly Pick<ReeviewCard, "id" | "lines">[]): number {
+  // Not skipped when nothing was renumbered: the last card removed renames nothing, yet its reels must go.
+  const file = reeviewDocFile(projectId);
+  if (!fs.existsSync(file)) return 0;
+  const next = rekeyRvReels(readRvReelsDoc(projectId), renamed, cards);
+  if (next.changed) writeRvReelsDoc(projectId, next.doc);
+  return next.removed;
 }
 
 export function removeRvReelsDoc(projectId: string): void {

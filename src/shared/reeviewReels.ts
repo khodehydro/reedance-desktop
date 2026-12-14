@@ -761,3 +761,50 @@ export function rvReelFileName(movieId: string, spec: RvReelSpec, extension: "mp
       .slice(0, 40);
   return `${[safe(movieId) || "reeview", spec.cardId, safe(spec.name), spec.formatId].filter(Boolean).join("-")}.${extension}`;
 }
+
+/* ------------------------------------------------------------------ */
+/* Cards renumbered (1.0.56)                                           */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The film's reels after cards or sentences were added or removed (a censor
+ * step, the editor): each reel follows its card and its sentence range to
+ * their new ids. A reel whose card was removed is dropped, because it would
+ * show the next card or a scene that was censored. A range whose sentence
+ * went becomes the whole card. `renamed` is renumberDraft's id map (old → new).
+ */
+export function rekeyRvReels(
+  doc: RvReelsDoc,
+  renamed: Readonly<Record<string, string>>,
+  cards: readonly Pick<ReeviewCard, "id" | "lines">[],
+): { doc: RvReelsDoc; removed: number; changed: boolean } {
+  const targets = new Set(Object.values(renamed));
+  const cardIds = new Set(cards.map((card) => card.id));
+  const lineIds = new Set(cards.flatMap((card) => card.lines.map((line) => line.id)));
+  // Old id → new id, or null when the thing it named is gone (its id now belongs to another one, or does not exist).
+  const follow = (id: string, live: ReadonlySet<string>): string | null => {
+    if (Object.prototype.hasOwnProperty.call(renamed, id)) return renamed[id];
+    if (targets.has(id)) return null;
+    return live.has(id) ? id : null;
+  };
+  let removed = 0;
+  let changed = false;
+  const reels: RvReelSpec[] = [];
+  for (const reel of doc.reels) {
+    const cardId = follow(reel.cardId, cardIds);
+    if (!cardId) {
+      removed += 1;
+      changed = true;
+      continue;
+    }
+    let lines = reel.lines;
+    if (lines) {
+      const from = follow(lines.from, lineIds);
+      const to = follow(lines.to, lineIds);
+      lines = from && to ? { from, to } : null;
+    }
+    if (cardId !== reel.cardId || JSON.stringify(lines) !== JSON.stringify(reel.lines)) changed = true;
+    reels.push(cardId === reel.cardId && lines === reel.lines ? reel : { ...reel, cardId, lines });
+  }
+  return { doc: changed ? { ...doc, reels } : doc, removed, changed };
+}
