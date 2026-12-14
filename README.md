@@ -603,10 +603,12 @@ How the operator build works:
 
 | file | size | SHA-256 |
 | --- | --- | --- |
-| `Reedance-Studio-Setup-1.0.54-x64.exe` | 192,966,680 bytes | `1950f2aa8cb9458f44091ba3485ad3dd1378020f5cdd629af84665cc674344cc` |
+| `Reedance-Studio-Setup-1.0.55-x64.exe` (owner only) | 191,237,657 bytes | `6581cf921156165336927f17eca15e86c968049db0f8bac4e5eb4873d89f26ca` |
+| `Reedance-Operator-Setup-1.0.55-x64.exe` (song operators) | 160,245,152 bytes | `25a24cf3d0816c2536101643caa9fb95982948f2feabdf15b276912cad2c4384` |
 
-Download it from the GitHub release
-[`build-132`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-132).
+Download them from the GitHub release
+[`build-133`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-133).
+Give team members only the Operator installer.
 It is unsigned, so Windows SmartScreen asks for **More info → Run anyway**.
 See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) for the Persian walkthrough, the
 English summary and the timeline shortcuts.
