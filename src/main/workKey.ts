@@ -1,9 +1,9 @@
 /**
- * Work-package key (1.0.55, `.rdwork`): embedded in Reedance Studio and in
- * Reedance Operator. It is NOT the `.rdpack` key: the operator app can read
- * and write work packages, never a pack for the Android app. Its job is to
- * keep the package closed to random tools and to detect any change to it
- * (AES-256-GCM), not to hide the work from the operator who made it.
+ * Work-package key of format 1 (1.0.55, `.rdwork` "RDWORK1"). It was embedded
+ * in both apps, so it proves nothing about who made a package. From 1.0.57 it
+ * is STUDIO ONLY (the operator build stubs it) and is used only to open old
+ * packages, which the studio shows as «قدیمی، بدون امضا». New packages use
+ * format 2 (src/main/workSeal.ts).
  */
 export const WORK_KEY_ID = "work-1";
 

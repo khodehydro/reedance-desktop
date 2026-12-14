@@ -5,7 +5,16 @@
  *
  * The content shapes mirror `contracts/v1/*.schema.json` (Reedance v1).
  */
-import type { WorkExportOutcome, WorkImportOutcome, WorkOrigin, WorkPreview } from "./work";
+import type {
+  WorkExportOutcome,
+  WorkIdentityInfo,
+  WorkImportConfirm,
+  WorkImportOutcome,
+  WorkOperatorRecord,
+  WorkOperatorStatus,
+  WorkOrigin,
+  WorkPreview,
+} from "./work";
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
 import type { SeparatorQuality } from "./vocalSeparator";
 import type { ReelAssetKind, ReelsDoc } from "./reels";
@@ -1363,14 +1372,30 @@ export interface StudioApi {
   };
   /** Work package `.rdwork` (1.0.55): the operator's hand-off to the studio, both editions. */
   work: {
-    /** Save dialog, then the encrypted package of this song; null when cancelled. */
-    export(projectId: string, note: string): Promise<WorkExportOutcome | null>;
+    /**
+     * Save dialog, then the sealed, signed package of this song; null when
+     * cancelled. The studio names the operator fingerprints it goes to
+     * (1.0.57); an operator package always goes to the studio.
+     */
+    export(projectId: string, note: string, recipients?: string[]): Promise<WorkExportOutcome | null>;
     /** Open (or take the dropped) package and show who made it; nothing changes yet. */
     preview(file?: File): Promise<WorkPreview | null>;
     /** Import the previewed package (creates the project or updates the same song). */
-    import(ticket: string): Promise<WorkImportOutcome>;
+    import(ticket: string, confirm?: WorkImportConfirm): Promise<WorkImportOutcome>;
     /** The last package this project came from. */
     origin(projectId: string): Promise<WorkOrigin | null>;
+    /** This app's work-package key (fingerprint only; 1.0.57). */
+    identity(): Promise<WorkIdentityInfo>;
+    /** Operator: replace the key pair (the studio then sees a new fingerprint). */
+    resetIdentity(): Promise<WorkIdentityInfo>;
+    /** Operator: save the public identity card (.rdid) for the studio; null when cancelled. */
+    saveIdentityCard(): Promise<string | null>;
+    /** Studio: the operator keys it knows. */
+    operators(): Promise<WorkOperatorRecord[]>;
+    /** Studio: add an operator from an identity card (dialog or dropped file); null when cancelled. */
+    addOperatorCard(file?: File): Promise<WorkOperatorRecord | null>;
+    setOperatorStatus(fingerprint: string, status: WorkOperatorStatus): Promise<WorkOperatorRecord[]>;
+    removeOperator(fingerprint: string): Promise<WorkOperatorRecord[]>;
   };
   projects: {
     /** Open dialog, or import `file` when a draft was dropped onto the window. */

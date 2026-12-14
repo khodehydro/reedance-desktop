@@ -1368,7 +1368,7 @@ export function createMockBridge(): StudioApi {
           bytes: 0,
           manifest: {
             format: "reedance-work",
-            formatVersion: 1,
+            formatVersion: 2,
             createdAt: new Date().toISOString(),
             app: { edition: EDITION, version: "preview" },
             operator: { name },
@@ -1385,6 +1385,16 @@ export function createMockBridge(): StudioApi {
         throw new Error("Browser preview: work packages are opened in the desktop app");
       },
       origin: async () => null,
+      // Browser preview: a fixed demo fingerprint; keys live only in the desktop app.
+      identity: async () => ({ kind: EDITION, fingerprint: "7f3a91c20b5ed4a8".repeat(4), createdAt: "2026-11-25T09:00:00.000Z", protected: true }),
+      resetIdentity: async () => {
+        throw new Error("Browser preview: the identity lives in the desktop app");
+      },
+      saveIdentityCard: async () => null,
+      operators: async () => [],
+      addOperatorCard: async () => null,
+      setOperatorStatus: async () => [],
+      removeOperator: async () => [],
     },
     projects: {
       importDraft: async () => null,

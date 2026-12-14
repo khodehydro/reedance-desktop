@@ -87,6 +87,8 @@ export const IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"] as const;
 export const DRAFT_EXTENSIONS = ["json"] as const;
 /** Work package (1.0.55). */
 export const WORK_EXTENSIONS = ["rdwork"] as const;
+/** Operator identity card (1.0.57). */
+export const WORK_ID_EXTENSIONS = ["rdid"] as const;
 
 /**
  * A file dropped onto the window. The renderer never builds paths itself: the

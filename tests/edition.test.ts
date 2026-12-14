@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import test from "node:test";
+import test, { after, before } from "node:test";
 import { build } from "esbuild";
 import ts from "typescript";
 import {
@@ -17,7 +17,23 @@ import {
 } from "../scripts/edition.mjs";
 import { STUDIO_ONLY_CHANNELS, CH } from "../src/shared/ipc";
 import { EDITION, IS_OPERATOR, APP_NAME } from "../src/shared/edition";
-import { readWorkPackage } from "../src/main/workPack";
+import { assessWork, buildWorkPackage, readWorkPackage, sealWorkLegacy } from "../src/main/workPack";
+import { generateKeyPair } from "../src/main/workSeal";
+import { importDraftFile } from "../src/main/import";
+import { closeDatabase, openDatabase } from "../src/main/db";
+
+// The studio side of the operator round trip (1.0.57) needs a database.
+const studioRoot = fs.mkdtempSync(path.join(os.tmpdir(), "reedance-edition-studio-"));
+process.env.REEDANCE_STUDIO_ROOT = studioRoot;
+process.env.REEDANCE_SQL_WASM_DIR = path.join(__dirname, "..", "node_modules", "sql.js", "dist");
+process.env.REEDANCE_CONTRACTS_DIR = path.join(__dirname, "..", "contracts");
+before(async () => {
+  await openDatabase();
+});
+after(() => {
+  closeDatabase();
+  fs.rmSync(studioRoot, { recursive: true, force: true });
+});
 
 /**
  * Editions (1.0.55): the operator build swaps studio-only modules for stubs.
@@ -103,12 +119,13 @@ test("the operator main process runs a song to a work package that the studio op
           import { importDraftFile } from "./src/main/import";
           import { importAudio } from "./src/main/media";
           import { getProjectDetail, saveMarks, saveMedia } from "./src/main/projects";
-          import { writeWorkPackage } from "./src/main/workPack";
+          import { readWorkPackage, writeWorkPackage } from "./src/main/workPack";
+          import { identityInfo } from "./src/main/workIdentity";
           import { IS_OPERATOR } from "./src/shared/edition";
           import { STUDIO_ONLY_CHANNELS } from "./src/shared/ipc";
           import { runExport } from "./src/main/exporter";
           import { ensureStudioKeys } from "./src/main/keys";
-          export async function run(fixtures, out) {
+          export async function run(fixtures, out, foreign) {
             const report = { operator: IS_OPERATOR, studioOnly: STUDIO_ONLY_CHANNELS.size };
             await openDatabase();
             try {
@@ -119,6 +136,12 @@ test("the operator main process runs a song to a work package that the studio op
               saveMarks(draft.projectId, [{ lineId: "line-1", startMs: 0, endMs: 1500 }, { lineId: "line-2", startMs: 1800, endMs: null }], media, getProjectDetail(draft.projectId).content);
               const exported = writeWorkPackage(draft.projectId, out, { operatorName: "Sara", note: "done", appVersion: "1.0.55" });
               report.work = { edition: exported.manifest.app.edition, timed: exported.manifest.summary.timed };
+              report.identity = identityInfo();
+              report.reopened = readWorkPackage(fs.readFileSync(out)).manifest.packageId === exported.manifest.packageId;
+              report.foreign = {};
+              for (const [name, file] of Object.entries(foreign)) {
+                try { const opened = readWorkPackage(fs.readFileSync(file)); report.foreign[name] = "opened by " + opened.manifest.operator.name; } catch (error) { report.foreign[name] = String(error.message); }
+              }
               try { importDraftFile(path.join(fixtures, "..", "..", "tests", "fixtures", "reetalk-en-t01-s01.json")); report.reetalk = "imported"; } catch (error) { report.reetalk = String(error.message); }
               try { await runExport(draft.projectId, {}); report.rdpack = "built"; } catch (error) { report.rdpack = String(error.message); }
               try { ensureStudioKeys(); report.keys = "provisioned"; } catch (error) { report.keys = String(error.message); }
@@ -149,9 +172,21 @@ test("the operator main process runs a song to a work package that the studio op
     assert.deepEqual(leaked, [], "no studio-only module in the operator main graph");
     fs.writeFileSync(harness, result.outputFiles[0].text);
     const out = path.join(work, "song.rdwork");
+    // Packages the operator app must refuse or accept, made here by the studio (this process).
+    const { projectId: studioProject } = importDraftFile(path.join(repo, "contracts", "fixtures", "voices-quiet-step.rddraft.json"));
+    const stranger = generateKeyPair("operator");
+    const strangerReader = { boxPub: stranger.boxPub, fingerprint: stranger.fingerprint };
+    const foreign = {
+      otherOperator: path.join(work, "other-operator.rdwork"),
+      studioForOther: path.join(work, "studio-for-other.rdwork"),
+      legacy: path.join(work, "legacy.rdwork"),
+    };
+    fs.writeFileSync(foreign.otherOperator, buildWorkPackage(studioProject, { operatorName: "Mallory", appVersion: "1.0.57", signer: stranger }).bytes);
+    fs.writeFileSync(foreign.studioForOther, buildWorkPackage(studioProject, { operatorName: "Owner", appVersion: "1.0.57", readers: [strangerReader] }).bytes);
+    fs.writeFileSync(foreign.legacy, sealWorkLegacy(Buffer.from("legacy")));
     const child = spawnSync(
       process.execPath,
-      ["-e", `require(${JSON.stringify(harness)}).run(${JSON.stringify(path.join(repo, "contracts", "fixtures"))}, ${JSON.stringify(out)}).then((r) => console.log("REPORT" + JSON.stringify(r)), (e) => { console.error(e); process.exit(1); })`],
+      ["-e", `require(${JSON.stringify(harness)}).run(${JSON.stringify(path.join(repo, "contracts", "fixtures"))}, ${JSON.stringify(out)}, ${JSON.stringify(foreign)}).then((r) => console.log("REPORT" + JSON.stringify(r)), (e) => { console.error(e); process.exit(1); })`],
       {
         cwd: repo,
         encoding: "utf8",
@@ -169,6 +204,14 @@ test("the operator main process runs a song to a work package that the studio op
     assert.equal(report.operator, true);
     assert.ok(report.studioOnly > 20);
     assert.deepEqual(report.work, { edition: "operator", timed: 2 });
+    // 1.0.57: the operator app made its own key on first use and can reopen its own package…
+    assert.equal(report.identity.kind, "operator");
+    assert.match(report.identity.fingerprint, /^[a-f0-9]{64}$/);
+    assert.equal(report.reopened, true);
+    // …but not another operator's package, a studio package for someone else, or a 1.0.55 package.
+    assert.match(report.foreign.otherOperator, /another operator/);
+    assert.match(report.foreign.studioForOther, /not addressed/);
+    assert.match(report.foreign.legacy, /old 1\.0\.55 format/);
     assert.match(report.reetalk, /songs only|فقط برای آهنگ/);
     assert.match(report.rdpack, /only in Reedance Studio/);
     assert.match(report.keys, /only in Reedance Studio/);
@@ -176,8 +219,31 @@ test("the operator main process runs a song to a work package that the studio op
     const opened = readWorkPackage(fs.readFileSync(out));
     assert.equal(opened.manifest.operator.name, "Sara");
     assert.equal(opened.manifest.app.edition, "operator");
+    assert.equal(opened.envelope?.signer.fingerprint, report.identity.fingerprint, "signed with the operator's own key");
+    assert.equal(assessWork(opened).verdict, "new", "the studio has not trusted this key yet");
     assert.ok(opened.entries.has("media/audio.wav"));
   } finally {
     fs.rmSync(work, { recursive: true, force: true });
+  }
+});
+
+test("1.0.57: the edition check catches the studio's work-package secret and the old work key in dist/", async () => {
+  const { checkOperatorDist } = await import("../scripts/check-edition.mjs");
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), "reedance-dist-"));
+  try {
+    fs.mkdirSync(path.join(dist, "edition"));
+    for (const name of ["main", "renderer"]) fs.writeFileSync(path.join(dist, "edition", `${name}-inputs.json`), JSON.stringify({ edition: "operator", inputs: [] }));
+    fs.writeFileSync(path.join(dist, "clean.js"), "module.exports = 1;");
+    assert.deepEqual(checkOperatorDist(dist).problems, []);
+    const secretFile = fs.readFileSync(path.join(__dirname, "..", "src/main/workStudioKey.ts"), "utf8");
+    const seed = (secretFile.match(/[0-9a-f]{64}/) as RegExpMatchArray)[0];
+    fs.writeFileSync(path.join(dist, "leak.js"), Buffer.concat([Buffer.from("x"), Buffer.from(seed, "hex")]));
+    const oldKey = (fs.readFileSync(path.join(__dirname, "..", "src/main/workKey.ts"), "utf8").match(/[0-9a-f]{64}/) as RegExpMatchArray)[0];
+    fs.writeFileSync(path.join(dist, "leak2.js"), `const k = "${oldKey}";`);
+    const problems = checkOperatorDist(dist).problems.join("\n");
+    assert.match(problems, /leak\.js contains studio key material/);
+    assert.match(problems, /leak2\.js contains studio key material/);
+  } finally {
+    fs.rmSync(dist, { recursive: true, force: true });
   }
 });

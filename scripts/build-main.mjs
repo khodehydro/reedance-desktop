@@ -10,7 +10,21 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
  * Main + preload are bundled to CommonJS and keep Node dependencies external so
  * electron-builder ships them from `node_modules`. `sql.js` needs its wasm
  * beside the bundle, so it is copied into dist/main.
+ *
+ * Exception (1.0.57): `@noble/*` (the post-quantum work-package crypto) is
+ * ESM-only, so it is bundled into the CommonJS main instead of required.
  */
+function nodeModulesExternal() {
+  return {
+    name: "node-modules-external",
+    setup(build) {
+      build.onResolve({ filter: /^[^./]/ }, (args) => {
+        if (args.path.startsWith("@noble/")) return undefined;
+        return { path: args.path, external: true };
+      });
+    },
+  };
+}
 const which = edition();
 if (which === "operator") assertStubsExist();
 console.log(`edition: ${which}`);
@@ -23,7 +37,6 @@ const result = await build({
   platform: "node",
   format: "cjs",
   target: "node22",
-  packages: "external",
   external: ["electron"],
   sourcemap: false,
   logLevel: "info",
@@ -32,7 +45,7 @@ const result = await build({
     ...editionDefine(which),
   },
   // Operator (1.0.55): studio-only modules are replaced by their stubs.
-  plugins: which === "operator" ? [operatorStubsEsbuild()] : [],
+  plugins: [...(which === "operator" ? [operatorStubsEsbuild()] : []), nodeModulesExternal()],
   metafile: true,
 });
 

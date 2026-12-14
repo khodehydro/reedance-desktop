@@ -45,6 +45,7 @@
 3. جیسون آهنگ (`.rddraft.json`) را رها کنید. اپراتور فقط آهنگ را می‌پذیرد و پیش‌نویس ری‌تاک یا ReeView را با پیام روشن رد می‌کند. بعد صوت و کاور را اضافه کنید، خطوط را سینک و بازبینی کنید، داستان و ویس‌ها را بسازید و در شبیه‌ساز ببینید. همهٔ این کارها مثل استودیوست.
 4. در سربرگ پروژه **«خروجی بستهٔ کار»** را بزنید. یک یادداشت اختیاری برای بازبین بنویسید (مثلاً «کورس دوم را دو بار چک کردم») و **«ذخیرهٔ بستهٔ کار…»** را بزنید.
 5. فایل `‎<شناسهٔ آهنگ>-<زبان>-YYYY-MM-DD-HHMM.rdwork` را برای صاحب کار بفرستید (تلگرام، درایو، فلش و…).
+6. **اولین بار (از 1.0.57):** در **تنظیمات ← هویت بستهٔ کار** اثر انگشت خود را می‌بینید، مثل `7F3A-91C2-0B5E-…`. وقتی صاحب کار پرسید، آن را **تلفنی یا حضوری** برایش بخوانید. اگر می‌خواهید استودیو بتواند پیش از اولین بستهٔ شما برایتان بسته بفرستد، **«ذخیرهٔ کارت هویت (.rdid)…»** را بزنید و فایل را برایش بفرستید.
 
 ### داخل بستهٔ کار
 
@@ -57,7 +58,12 @@
 - ویس‌های معلم با همهٔ فایل‌هایشان؛
 - نام اپراتور، تاریخ، یادداشت و نسخهٔ برنامه.
 
-فایل با AES-256-GCM و کلید جداگانهٔ `work-1` رمز شده است، که با کلید بستهٔ اندروید فرق دارد. هر تغییر یا خرابی، حتی یک بایت، باعث می‌شود بسته باز نشود. هیچ برنامهٔ عمومی (ZIP، 7-Zip و…) آن را باز نمی‌کند. بستهٔ کار هرگز به اپ اندروید نمی‌رسد.
+### امنیت بستهٔ کار (از 1.0.57)
+
+- **قفل برای گیرنده:** بستهٔ اپراتور فقط برای Reedance Studio و خود همان اپراتور قفل می‌شود. اپراتور دیگر، حتی اگر فایل به دستش برسد و همین نرم‌افزار را داشته باشد، نمی‌تواند آن را باز کند. رمزنگاری ترکیبی پساکوانتومی است (X-Wing: ML-KEM-768 + X25519) و محتوا در قطعه‌های ۱ مگابایتی با AES-256-GCM رمز می‌شود.
+- **امضای سازنده:** هر نرم‌افزار اپراتور در اولین اجرا کلید خصوصی خودش را می‌سازد. این کلید با حساب ویندوز همان کاربر قفل است و از کامپیوتر بیرون نمی‌رود. هر بسته با آن امضا می‌شود، پس هیچ‌کس نمی‌تواند به نام دیگری بسته بسازد. هر تغییری در فایل، حتی یک بایت، باعث می‌شود بسته باز نشود.
+- **کلیدها جدا:** کلید خصوصی استودیو و کلید قدیمی `work-1` در نصب‌کنندهٔ اپراتور نیستند و `check-edition` این را در هر ساخت چک می‌کند. بستهٔ کار هرگز به اپ اندروید نمی‌رسد و هیچ برنامهٔ عمومی (ZIP، 7-Zip و…) آن را باز نمی‌کند.
+- **هویت تازه:** اگر کامپیوتر اپراتور عوض شد یا فکر می‌کنید کلیدش لو رفته، در **تنظیمات ← هویت بستهٔ کار** دکمهٔ **«ساخت هویت تازه…»** را بزنید. صاحب کار باید اثر انگشت تازه را دوباره تأیید کند.
 
 ### کار صاحب کار در استودیو
 
@@ -67,14 +73,25 @@
    - تعداد خطوط تایم‌شده و بازبینی‌شده؛
    - صوت، کاور، داستان و ویس‌ها؛
    - خطاها و هشدارهای محتوا.
-3. **«ساخت پروژه»** (آهنگ تازه) یا **«به‌روزرسانی پروژه»** (آهنگ موجود) را بزنید. در به‌روزرسانی:
+3. **امضا را ببینید (از 1.0.57).** بالای پیش‌نمایش یکی از این برچسب‌ها می‌آید:
+   - **«اپراتور مورد اعتماد»** (سبز): همان کلیدی است که قبلاً تأیید کرده‌اید.
+   - **«اپراتور ناشناس»** (زرد): اولین بستهٔ این کلید است. اثر انگشتی را که نشان داده می‌شود با اپراتور مقایسه کنید. این کار را **تلفنی یا حضوری** انجام دهید، نه از همان راهی که فایل آمده. اگر یکی بود، گزینهٔ «مقایسه کردم و یکی است» را بزنید. از آن به بعد بسته‌های این کلید بی‌سؤال باز می‌شوند.
+   - **«اپراتور مسدود»** (قرمز): بسته وارد نمی‌شود.
+   - **«قالب قدیمی بدون امضا»** (قرمز): بسته از نسخهٔ 1.0.55 است. فقط با تأیید صریح وارد می‌شود. از اپراتور بخواهید برنامه‌اش را به‌روز کند.
+
+   دو هشدار دیگر هم ممکن است بیاید:
+   - **«نام تکراری با کلید دیگر»:** کسی با نام یک اپراتور مورد اعتماد ولی با کلید دیگری بسته فرستاده است.
+   - **«این بسته قبلاً وارد شده»:** همین بسته پیش‌تر وارد شده است.
+4. **«ساخت پروژه»** (آهنگ تازه) یا **«به‌روزرسانی پروژه»** (آهنگ موجود) را بزنید. در به‌روزرسانی:
    - جیسون جایگزین می‌شود.
    - فقط رسانه‌ای که فرق دارد عوض می‌شود.
    - زمان‌ها و بازبینی‌ها همان بسته می‌شوند.
    - ویس‌ها با ویس‌های بسته جایگزین می‌شوند.
-4. سربرگ پروژه برچسب **«از بستهٔ کار: نام اپراتور · تاریخ»** دارد. همه‌چیز را چک کنید و از **«بازبینی و خروجی»** بستهٔ نهایی `.rdpack` را بگیرید. خروجی نهایی فقط در استودیو ساخته می‌شود.
+5. سربرگ پروژه برچسب **«از بستهٔ کار: نام اپراتور · تاریخ»** دارد. همه‌چیز را چک کنید و از **«بازبینی و خروجی»** بستهٔ نهایی `.rdpack` را بگیرید. خروجی نهایی فقط در استودیو ساخته می‌شود.
 
-استودیو هم می‌تواند از هر آهنگ بستهٔ کار بسازد تا آن را برای اصلاح به اپراتور برگرداند. اپراتور آن را در Reedance Operator باز می‌کند، اصلاح می‌کند و دوباره بستهٔ کار می‌فرستد.
+استودیو هم می‌تواند از هر آهنگ بستهٔ کار بسازد تا آن را برای اصلاح به اپراتور برگرداند. از 1.0.57 در پنجرهٔ خروجی باید **گیرنده** را انتخاب کنید. فقط همان اپراتور (و خود استودیو) بسته را باز می‌کند و اپراتور امضای استودیو را می‌بیند. اپراتور آن را در Reedance Operator باز می‌کند، اصلاح می‌کند و دوباره بستهٔ کار می‌فرستد.
+
+**تنظیمات ← اپراتورها (فقط استودیو):** فهرست کلیدهایی است که می‌شناسید. برای هر کلید نام، اثر انگشت، تعداد بسته‌ها و آخرین بار دیده می‌شود. دکمه‌های **مسدود کن / رفع انسداد** و **حذف** را دارد. با **«افزودن از کارت هویت…»** می‌توانید اپراتوری را پیش از اولین بسته‌اش اضافه کنید (فایل `.rdid` که خودش از تنظیماتش ذخیره کرده است).
 
 ## ساخت صدا با Gemini (از نسخهٔ 1.0.20)
 
@@ -698,9 +715,15 @@ There is no password to create or copy: the studio seals packs with the fixed `e
 - **Why it is safe:** the operator build swaps every studio-only module for a stub. `scripts/check-edition.mjs` then fails the build if any studio source file, the pack key or the signing key is inside. The main process refuses every studio-only IPC channel as well.
 - **Side by side:** the two apps install next to each other, each with its own appId, shortcut and data folder.
 
-The operator sets their name once in **Settings → Operator**, does the song, and presses **Export work package** in the project header (an optional note goes to the reviewer). The result is one `<songId>-<lang>-YYYY-MM-DD-HHMM.rdwork` file. It holds the full JSON, every lyric timing and review mark, the story timings, the song audio, the cover, the story audio, the teacher voices with their recordings, and the operator name, date, note and app version. The file is sealed with AES-256-GCM under the separate `work-1` key, and any changed byte makes it refuse to open.
+The operator sets their name once in **Settings → Operator**, does the song, and presses **Export work package** in the project header (an optional note goes to the reviewer). The result is one `<songId>-<lang>-YYYY-MM-DD-HHMM.rdwork` file. It holds the full JSON, every lyric timing and review mark, the story timings, the song audio, the cover, the story audio, the teacher voices with their recordings, and the operator name, date, note and app version. From 1.0.57 the package is sealed for the Studio and the operator who made it only, with post-quantum hybrid encryption (X-Wing: ML-KEM-768 + X25519, AES-256-GCM in 1 MiB segments). It is also signed with the operator's own private key, which is made on first start, locked to their Windows account, and shown in Settings as a fingerprint. Another operator cannot open it, nobody can make a package in someone else's name, and any changed byte makes it refuse to open.
 
-In the Studio, drop the `.rdwork` on the window, or use **Work package** in the sidebar. A preview shows the song, operator, date, note, timed and reviewed lines, media, voices and content issues. Then press **Create project** or **Update project**. An update replaces the JSON, changes only the media that differs, and takes the package's timings, reviews and voices. The project header then shows **"From work package: operator · date"**. Review it and make the final `.rdpack` with **Review & export**, which exists only in the Studio. The Studio can also export a work package to send a song back to an operator for fixes.
+In the Studio, drop the `.rdwork` on the window, or use **Work package** in the sidebar. A preview shows the song, operator, date, note, timed and reviewed lines, media, voices and content issues. Then press **Create project** or **Update project**. An update replaces the JSON, changes only the media that differs, and takes the package's timings, reviews and voices. The project header then shows **"From work package: operator · date"**. Review it and make the final `.rdpack` with **Review & export**, which exists only in the Studio. The preview first shows who signed the package: **Trusted operator**, **Unknown operator**, **Blocked operator** or **Old format, unsigned** (1.0.55).
+- For an unknown key, compare the fingerprint with the operator by phone or in person, then tick "I compared it and it matches". The key is trusted from then on.
+- It also warns when another key uses a trusted operator's name, and when the same package was already imported.
+
+**Settings → Operators** (Studio only) lists the known keys and has Block, Unblock and Remove buttons. **Add from identity card…** takes the `.rdid` file an operator saves in their Settings.
+
+The Studio can also export a work package to send a song back to an operator for fixes. You choose the operator it is sealed to; it is signed by the Studio.
 
 **Teacher voices (1.0.48).** The new **Voices** tab (after Class) holds a few short teaching boxes per song (usually 3–5, at most 6). Each box is one point the other tabs do not give, or one of theirs explained more clearly: colloquial forms, pronunciation and listening, the meaning behind a line, real-conversation use, or a common mistake of Persian speakers. The teacher talks 1.5–3 minutes per box, then 1–3 checks open inside the same box. The voices live in the same song JSON (`voices` in the rddraft and lesson.json). Full guide, contract, app behaviour and ready prompts: `docs/interop/SONG_VOICES_FA.md`.
 - **Boxes & editing:** the teacher and every box with length, check count and "free" on the first box; add, move, delete; title, focus, song lines (play the snippet), key point, examples, links to this lesson's words/grammar/idioms, the full teacher script (character count and estimated length) and checks of six types (choice, true/false, blank, order, match, listen). Undo with Ctrl+Z.

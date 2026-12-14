@@ -7,6 +7,7 @@ import { formatDate } from "../format";
 import { Button, Callout, Field, KeyValue, Mono, Section, TextInput, Toggle, useToast } from "./ui";
 import { TtsSettingsSection } from "./Tts";
 import { ImageSettingsSection } from "./CoverImage";
+import { WorkIdentitySection } from "./WorkSecurity";
 import { APP_NAME, IS_OPERATOR } from "@shared/edition";
 
 /**
@@ -112,6 +113,8 @@ export function SettingsPage({
           </Button>
         </div>
       </Section>
+
+      <WorkIdentitySection />
 
       <Section title={t("ظاهر", "Appearance")}>
         <div className="theme-cards">

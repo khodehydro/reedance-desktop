@@ -32,6 +32,9 @@ export const OPERATOR_STUBS = {
   "src/main/songPacks": "src/main/operator/songPacks.stub.ts",
   "src/main/ffmpeg": "src/main/operator/ffmpeg.stub.ts",
   "src/main/reetalk": "src/main/operator/reetalk.stub.ts",
+  // 1.0.57: the studio's work-package secret and the old shared work key
+  "src/main/workStudioKey": "src/main/operator/workStudioKey.stub.ts",
+  "src/main/workKey": "src/main/operator/workKey.stub.ts",
   // renderer
   "src/renderer/reeview/ReeviewHome": "src/renderer/operator/ReeviewHome.stub.tsx",
   "src/renderer/components/ReelsTab": "src/renderer/operator/ReelsTab.stub.tsx",

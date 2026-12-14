@@ -156,6 +156,7 @@ test("1.0.55: Reedance Operator — songs only, no studio pages, and the song en
   const done = modal().textContent ?? "";
   assert.ok(/بستهٔ کار آماده است/.test(done), done.slice(0, 300));
   assert.ok(/Sara/.test(done), "the operator name is in the package");
-  assert.ok(/فقط Reedance Studio/.test(done), "the operator is told only the studio opens it");
+  assert.ok(/فقط برای Reedance Studio/.test(done), "the operator is told only the studio opens it");
+  assert.ok(/امضا/.test(done), "and that it is signed with their key (1.0.57)");
   assert.deepEqual(errors, []);
 });

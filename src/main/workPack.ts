@@ -18,11 +18,13 @@ import {
   parseWorkTiming,
   type WorkExportOutcome,
   type WorkFileRef,
+  type WorkImportConfirm,
   type WorkImportOutcome,
   type WorkManifest,
   type WorkMediaRef,
   type WorkOrigin,
   type WorkPreview,
+  type WorkSecurity,
   type WorkTiming,
 } from "../shared/work";
 import { all, audit, flushNow, get } from "./db";
@@ -45,14 +47,19 @@ import {
 } from "./projects";
 import { readVoiceAsset, readVoicesStore, storeVoiceAsset, writeVoicesStore } from "./voicesStore";
 import { WORK_KEY_ID, workKey } from "./workKey";
+import { myKeyPair, studioReader, studioSignPublic } from "./workIdentity";
+import { inspectWork2, isWork2, openWork2, sealWork2, type WorkEnvelope, type WorkKeyPair, type WorkReader } from "./workSeal";
+import { findOperator, markPackageSeen, nameClash, rememberOperator, seenPackage } from "./workTrust";
 
-/** See src/shared/work.ts for the format. */
+/** Format 1 (1.0.55): read by the studio only. Format 2 is in ./workSeal. */
 export const WORK_MAGIC = Buffer.from("RDWORK1\0", "ascii");
 const NONCE_BYTES = 12;
 const TAG_BYTES = 16;
 const HEADER_BYTES = WORK_MAGIC.length + NONCE_BYTES + 8;
 /** ZIP plaintext cap (the whole package, audio included). */
 const PLAIN_MAX = WORK_MAX_BYTES;
+/** Whole file: the ZIP plus header, segment tags and signature. */
+export const WORK_FILE_MAX = WORK_MAX_BYTES + 1024 * 1024;
 const JSON_MAX = 8 * 1024 * 1024;
 /** First bytes of a finished .rdpack, to name the mistake (kept as bytes: the pack code is not in the operator app). */
 const PACK_MAGIC_BYTES = Buffer.from([0x52, 0x44, 0x50, 0x41, 0x43, 0x4b, 0x31]);
@@ -61,7 +68,8 @@ function sha256(data: Buffer | Uint8Array): string {
   return crypto.createHash("sha256").update(data).digest("hex");
 }
 
-export function sealWork(zip: Buffer, key: Buffer = workKey(), nonce: Buffer = crypto.randomBytes(NONCE_BYTES)): Buffer {
+/** Format 1, kept so tests can make a 1.0.55 package. Never used to write a real one. */
+export function sealWorkLegacy(zip: Buffer, key: Buffer = workKey(), nonce: Buffer = crypto.randomBytes(NONCE_BYTES)): Buffer {
   if (zip.length > PLAIN_MAX) throw new Error("work package is larger than 1 GiB / بستهٔ کار از ۱ گیگابایت بزرگ‌تر است");
   const header = Buffer.alloc(HEADER_BYTES);
   WORK_MAGIC.copy(header, 0);
@@ -73,13 +81,19 @@ export function sealWork(zip: Buffer, key: Buffer = workKey(), nonce: Buffer = c
   return Buffer.concat([header, body, cipher.getAuthTag()]);
 }
 
-export function openWork(file: Buffer, key: Buffer = workKey()): Buffer {
-  if (file.length < HEADER_BYTES + TAG_BYTES || !file.subarray(0, WORK_MAGIC.length).equals(WORK_MAGIC)) {
-    if (file.subarray(0, PACK_MAGIC_BYTES.length).equals(PACK_MAGIC_BYTES)) {
-      throw new Error("this is a finished .rdpack for the Android app, not a work package / این فایل بستهٔ نهایی .rdpack است، نه بستهٔ کار");
-    }
-    throw new Error("not a Reedance work package (.rdwork) / این فایل بستهٔ کار ری‌دنس نیست");
+function notAWorkPackage(file: Buffer): never {
+  if (file.subarray(0, PACK_MAGIC_BYTES.length).equals(PACK_MAGIC_BYTES)) {
+    throw new Error("this is a finished .rdpack for the Android app, not a work package / این فایل بستهٔ نهایی .rdpack است، نه بستهٔ کار");
   }
+  throw new Error("not a Reedance work package (.rdwork) / این فایل بستهٔ کار ری‌دنس نیست");
+}
+
+export function openWorkLegacy(file: Buffer, key?: Buffer): Buffer {
+  if (file.length < HEADER_BYTES + TAG_BYTES || !file.subarray(0, WORK_MAGIC.length).equals(WORK_MAGIC)) notAWorkPackage(file);
+  if (!key && EDITION === "operator") {
+    throw new Error("this work package is in the old 1.0.55 format; ask for a new one / این بستهٔ کار با قالب قدیمی 1.0.55 است؛ بستهٔ تازه بخواهید");
+  }
+  key = key ?? workKey();
   const header = file.subarray(0, HEADER_BYTES);
   const nonce = header.subarray(WORK_MAGIC.length, WORK_MAGIC.length + NONCE_BYTES);
   const length = header.readBigUInt64BE(WORK_MAGIC.length + NONCE_BYTES);
@@ -93,6 +107,62 @@ export function openWork(file: Buffer, key: Buffer = workKey()): Buffer {
   } catch {
     throw new Error("work package was changed or damaged after it was made / بستهٔ کار بعد از ساخته شدن تغییر کرده یا خراب شده است");
   }
+}
+
+export interface SealOptions {
+  signer?: WorkKeyPair;
+  /** Extra readers besides the studio and the signer (the operators a studio package goes to). */
+  readers?: WorkReader[];
+  packageId?: string;
+  createdAt?: string;
+  segment?: number;
+}
+
+/** Who can open a package: always the studio and the maker, plus `extra`. */
+export function packageReaders(signer: WorkKeyPair, extra: WorkReader[] = []): WorkReader[] {
+  return [studioReader(), { boxPub: signer.boxPub, fingerprint: signer.fingerprint }, ...extra];
+}
+
+/** Format 2: seal a ZIP for the studio, the maker and any extra readers, signed by the maker. */
+export function sealWork(zip: Buffer, options: SealOptions = {}): Buffer {
+  if (zip.length > PLAIN_MAX) throw new Error("work package is larger than 1 GiB / بستهٔ کار از ۱ گیگابایت بزرگ‌تر است");
+  const signer = options.signer ?? myKeyPair();
+  return sealWork2({
+    plain: zip,
+    signer,
+    readers: packageReaders(signer, options.readers),
+    packageId: options.packageId,
+    createdAt: options.createdAt,
+    segment: options.segment,
+  });
+}
+
+export interface OpenedContainer {
+  plain: Buffer;
+  /** null = format 1 (no signature). */
+  envelope: WorkEnvelope | null;
+}
+
+/**
+ * Check, then decrypt. Format 2: the signature first, then who signed it (a
+ * package that says "studio" must carry the studio's signature; an operator
+ * app accepts only the studio's or its own), then the reader stanza.
+ */
+export function openWork(file: Buffer, keys: WorkKeyPair[] = [myKeyPair()]): OpenedContainer {
+  if (!isWork2(file)) {
+    if (file.subarray(0, WORK_MAGIC.length).equals(WORK_MAGIC)) return { plain: openWorkLegacy(file), envelope: null };
+    notAWorkPackage(file);
+  }
+  const envelope = inspectWork2(file, PLAIN_MAX);
+  const { signer } = envelope;
+  if (signer.kind === "studio" && !signer.signPub.equals(studioSignPublic())) {
+    throw new Error("this work package says it comes from Reedance Studio but is not signed by it / امضای این بسته مال استودیو نیست");
+  }
+  const self = keys.some((key) => key.fingerprint === signer.fingerprint);
+  if (EDITION === "operator" && signer.kind !== "studio" && !self) {
+    throw new Error("this work package was made by another operator; only Reedance Studio opens it / این بسته را اپراتور دیگری ساخته؛ فقط استودیو بازش می‌کند");
+  }
+  return { plain: openWork2(file, envelope, keys), envelope };
 }
 
 function readEntries(zip: Buffer): Map<string, Buffer> {
@@ -144,6 +214,10 @@ export interface BuildWorkInput {
   note?: string;
   appVersion: string;
   now?: Date;
+  /** Signing key (default: this app's). */
+  signer?: WorkKeyPair;
+  /** Extra readers (a studio package: the operators it goes to). */
+  readers?: WorkReader[];
 }
 
 /** Build the encrypted package of one song project (both editions). */
@@ -223,12 +297,16 @@ export function buildWorkPackage(projectId: string, input: BuildWorkInput): { by
   }
 
   const storyLines = storyTimingLines(content).length;
+  const signer = input.signer ?? myKeyPair();
+  const packageId = crypto.randomBytes(16).toString("hex");
+  const createdAt = (input.now ?? new Date()).toISOString();
   const manifest: WorkManifest = {
     format: WORK_FORMAT,
     formatVersion: WORK_FORMAT_VERSION,
-    createdAt: (input.now ?? new Date()).toISOString(),
-    app: { edition: EDITION, version: input.appVersion.slice(0, 40) },
-    operator: { name: operator },
+    packageId,
+    createdAt,
+    app: { edition: signer.kind, version: input.appVersion.slice(0, 40) },
+    operator: { name: operator, fingerprint: signer.fingerprint },
     note: (input.note ?? "").trim().slice(0, WORK_NOTE_MAX),
     project: {
       kind: "song",
@@ -254,7 +332,7 @@ export function buildWorkPackage(projectId: string, input: BuildWorkInput): { by
   };
   zip["work.json"] = [new Uint8Array(Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8")), { level: 6 }];
   const plain = Buffer.from(zipSync(zip, { mtime: new Date("2020-01-01T00:00:00Z") }));
-  return { bytes: sealWork(plain), manifest };
+  return { bytes: sealWork(plain, { signer, readers: input.readers, packageId, createdAt }), manifest };
 }
 
 export function writeWorkPackage(projectId: string, target: string, input: BuildWorkInput): WorkExportOutcome {
@@ -272,13 +350,28 @@ export function writeWorkPackage(projectId: string, target: string, input: Build
 export interface OpenedWork {
   manifest: WorkManifest;
   entries: Map<string, Buffer>;
+  /** null = format 1 (1.0.55, unsigned). */
+  envelope: WorkEnvelope | null;
 }
 
-/** Decrypt, unzip and check every entry against the manifest. */
-export function readWorkPackage(file: Buffer): OpenedWork {
-  if (file.length > WORK_MAX_BYTES + HEADER_BYTES + TAG_BYTES) throw new Error("work package is larger than 1 GiB");
-  const entries = readEntries(openWork(file));
+/** Decrypt, unzip and check every entry against the manifest (and the manifest against the signed header). */
+export function readWorkPackage(file: Buffer, keys?: WorkKeyPair[]): OpenedWork {
+  if (file.length > WORK_FILE_MAX) throw new Error("work package is larger than 1 GiB");
+  const { plain, envelope } = openWork(file, keys);
+  const entries = readEntries(plain);
   const manifest = parseWorkManifest(jsonEntry(entries, "work.json"), SUPPORTED_LANGUAGES);
+  if (envelope) {
+    const mismatch = (what: string): never => {
+      throw new Error(`work package: work.json and the signed header disagree on ${what} / بستهٔ کار دست‌کاری شده است`);
+    };
+    if (manifest.formatVersion < 2) mismatch("the format");
+    if (manifest.packageId !== envelope.header.packageId) mismatch("the package id");
+    if (manifest.operator.fingerprint !== envelope.signer.fingerprint) mismatch("the maker's key");
+    if (manifest.app.edition !== envelope.signer.kind) mismatch("the app");
+    if (manifest.createdAt !== envelope.header.createdAt) mismatch("the time");
+  } else if (manifest.formatVersion !== 1) {
+    throw new Error("work package: a format-2 manifest in an unsigned container / بستهٔ کار دست‌کاری شده است");
+  }
   for (const [name, bytes] of entries) {
     if (name === "work.json") continue;
     const ref = manifest.files[name];
@@ -286,7 +379,37 @@ export function readWorkPackage(file: Buffer): OpenedWork {
     if (ref.bytes !== bytes.length || ref.sha256 !== sha256(bytes)) throw new Error(`work package: ${name} does not match work.json`);
   }
   for (const name of Object.keys(manifest.files)) if (!entries.has(name)) throw new Error(`work package: ${name} is missing`);
-  return { manifest, entries };
+  return { manifest, entries, envelope };
+}
+
+/** How far to trust the package, from this app's point of view (see WorkVerdict). */
+export function assessWork(opened: OpenedWork, keys: WorkKeyPair[] = [myKeyPair()]): WorkSecurity {
+  const { manifest, envelope } = opened;
+  if (!envelope) {
+    return { container: 1, verdict: "legacy", packageId: null, signer: null, knownAs: null, nameClash: null, readers: 1, duplicate: null, confirm: ["legacy"] };
+  }
+  const { signer, header } = envelope;
+  const base = {
+    container: 2 as const,
+    packageId: header.packageId,
+    signer: { kind: signer.kind, fingerprint: signer.fingerprint },
+    readers: header.recipients.length,
+    duplicate: seenPackage(header.packageId),
+    knownAs: null,
+    nameClash: null,
+    confirm: [] as WorkSecurity["confirm"],
+  };
+  if (signer.kind === "studio") return { ...base, verdict: "studio" };
+  if (keys.some((key) => key.fingerprint === signer.fingerprint)) return { ...base, verdict: "self" };
+  const known = findOperator(signer.fingerprint);
+  const clash = nameClash(manifest.operator.name, signer.fingerprint);
+  const extra = {
+    knownAs: known && known.name !== manifest.operator.name ? known.name : null,
+    nameClash: clash ? { name: clash.name, fingerprint: clash.fingerprint } : null,
+  };
+  if (known?.status === "blocked") return { ...base, ...extra, verdict: "blocked" };
+  if (known) return { ...base, ...extra, verdict: "trusted" };
+  return { ...base, ...extra, verdict: "new", confirm: ["trust-new"] };
 }
 
 function existingProject(songId: string, language: string): { projectId: string; title: string; updatedAt: string } | null {
@@ -303,8 +426,9 @@ const tickets = new Map<string, string>();
 
 /** First step of the studio import: open the file and show who made it before anything changes. */
 export function previewWorkFile(filePath: string): WorkPreview {
-  const bytes = readFileLimited(filePath, WORK_MAX_BYTES + HEADER_BYTES + TAG_BYTES);
-  const { manifest } = readWorkPackage(bytes);
+  const bytes = readFileLimited(filePath, WORK_FILE_MAX);
+  const opened = readWorkPackage(bytes);
+  const { manifest } = opened;
   const ticket = crypto.randomBytes(12).toString("hex");
   tickets.set(ticket, filePath);
   if (tickets.size > 20) tickets.delete(tickets.keys().next().value as string);
@@ -314,6 +438,7 @@ export function previewWorkFile(filePath: string): WorkPreview {
     bytes: bytes.length,
     manifest,
     existing: existingProject(manifest.project.songId, manifest.project.targetLanguage),
+    security: assessWork(opened),
   };
 }
 
@@ -341,8 +466,19 @@ function withTemp<T>(ref: WorkMediaRef, bytes: Buffer, run: (file: string) => T)
 }
 
 /** Import a work package: create the project or update the one with the same song id and language. */
-export function importWorkPackage(filePath: string): WorkImportOutcome {
-  const { manifest, entries } = readWorkPackage(readFileLimited(filePath, WORK_MAX_BYTES + HEADER_BYTES + TAG_BYTES));
+export function importWorkPackage(filePath: string, confirm: WorkImportConfirm = {}): WorkImportOutcome {
+  const opened = readWorkPackage(readFileLimited(filePath, WORK_FILE_MAX));
+  const { manifest, entries, envelope } = opened;
+  const security = assessWork(opened);
+  if (security.verdict === "blocked") {
+    throw new Error("this operator is blocked in Settings; the package was not imported / این اپراتور در تنظیمات مسدود است");
+  }
+  if (security.confirm.includes("trust-new") && !confirm.trustNew) {
+    throw new Error("compare the operator's fingerprint and confirm it first / اول اثر انگشت اپراتور را مقایسه و تأیید کنید");
+  }
+  if (security.confirm.includes("legacy") && !confirm.acceptLegacy) {
+    throw new Error("confirm that you accept an unsigned 1.0.55 package first / اول پذیرش بستهٔ قدیمی بدون امضا را تأیید کنید");
+  }
   const draftBytes = entries.get("draft.json") as Buffer;
   const parsed = parseDraftBytes(draftBytes, "draft.json");
   if (parsed.kind !== "song") throw new Error("work package: draft.json is not a song");
@@ -458,8 +594,27 @@ export function importWorkPackage(filePath: string): WorkImportOutcome {
     applied.voices = Object.keys(doc.files).length;
   }
 
+  if (envelope && envelope.signer.kind === "operator" && EDITION === "studio" && security.verdict !== "self") {
+    rememberOperator(
+      {
+        fingerprint: envelope.signer.fingerprint,
+        name: manifest.operator.name,
+        signPub: envelope.signer.signPub.toString("base64"),
+        boxPub: envelope.signer.boxPub.toString("base64"),
+        source: "package",
+      },
+      new Date(),
+      true,
+    );
+  }
+  if (envelope) markPackageSeen(envelope.header.packageId, projectId);
+
   audit(projectId, "work-imported", manifest.operator.name, {
     operator: manifest.operator.name,
+    fingerprint: envelope?.signer.fingerprint ?? null,
+    verdict: security.verdict,
+    packageId: envelope?.header.packageId ?? null,
+    container: security.container,
     createdAt: manifest.createdAt,
     note: manifest.note,
     edition: manifest.app.edition,
@@ -491,13 +646,17 @@ export function workOrigin(projectId: string): WorkOrigin | null {
   )[0];
   if (!row) return null;
   try {
-    const detail = JSON.parse(row.detail) as { operator?: unknown; createdAt?: unknown; note?: unknown; edition?: unknown };
+    const detail = JSON.parse(row.detail) as { operator?: unknown; createdAt?: unknown; note?: unknown; edition?: unknown; fingerprint?: unknown; verdict?: unknown };
+    const verdicts = ["studio", "self", "trusted", "new", "blocked", "legacy"] as const;
+    const verdict = verdicts.find((value) => value === detail.verdict) ?? (typeof detail.fingerprint === "string" ? undefined : "legacy");
     return {
       operator: cleanOperatorName(detail.operator) || "?",
       createdAt: typeof detail.createdAt === "string" ? detail.createdAt : row.at,
       importedAt: row.at,
       note: typeof detail.note === "string" ? detail.note.slice(0, WORK_NOTE_MAX) : "",
       edition: detail.edition === "studio" ? "studio" : "operator",
+      ...(typeof detail.fingerprint === "string" && /^[a-f0-9]{64}$/.test(detail.fingerprint) ? { fingerprint: detail.fingerprint } : {}),
+      ...(verdict ? { verdict } : {}),
     };
   } catch {
     return null;

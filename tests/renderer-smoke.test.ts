@@ -172,7 +172,8 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(settings.includes("HYDRO team"), "the about section keeps the HYDRO team credit");
   assert.ok(!settings.includes("کلید رمزنگاری فایل‌ها"), "no key section is shown: keys are embedded, not operator-managed");
   assert.ok(!settings.includes("رمز فایل‌ها"), "no file-password field is left in Settings");
-  assert.ok(!settings.includes("اثر انگشت"), "no key fingerprint is exposed");
+  assert.ok(!settings.includes("هویت بستهٔ کار"), "no studio key fingerprint is exposed (the studio work key is fixed)");
+  assert.ok(settings.includes("اپراتورها"), "1.0.57: the studio lists the operator keys it knows");
   // 1.0.20: Gemini TTS key, connection test, model choice and the six voices.
   assert.ok(settings.includes("ساخت صدا با Gemini"), "the Gemini TTS section is in Settings");
   assert.ok(settings.includes("تست همهٔ کلیدها"), "with a connection test button");

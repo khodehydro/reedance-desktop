@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { PackageOpen, Send, UserRound } from "lucide-react";
-import type { WorkExportOutcome, WorkImportOutcome, WorkManifest, WorkPreview, WorkSummary } from "@shared/work";
+import type { WorkExportOutcome, WorkImportConfirm, WorkImportOutcome, WorkManifest, WorkPreview, WorkSummary } from "@shared/work";
 import { IS_OPERATOR } from "@shared/edition";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate } from "../format";
 import { Badge, Button, Callout, Field, KeyValue, Modal, TextArea, TextInput, useToast } from "./ui";
+import { FingerprintText, RecipientPicker, WorkSecurityPanel, securityReady } from "./WorkSecurity";
 
 /**
  * Work package UI (1.0.55): «خروجی بستهٔ کار» from a song project, and the
  * preview + import of a package someone sent. Both apps have both: the
  * operator hands a song to the studio, the studio can hand one back.
+ * 1.0.57: sealed to its readers and signed (see WorkSecurity.tsx).
  */
 
 function cleanError(error: unknown): string {
@@ -64,10 +66,12 @@ export function WorkExportModal({
   const [nameDraft, setNameDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<WorkExportOutcome | null>(null);
+  const [recipients, setRecipients] = useState<string[]>([]);
 
   useEffect(() => {
     if (!open) return;
     setDone(null);
+    setRecipients([]);
     void api.settings.get().then((settings) => {
       setOperator(settings.operatorName);
       setNameDraft(settings.operatorName);
@@ -83,7 +87,7 @@ export function WorkExportModal({
     setBusy(true);
     try {
       if (!operator && nameDraft.trim()) await saveName();
-      const outcome = await api.work.export(projectId, note);
+      const outcome = await api.work.export(projectId, note, IS_OPERATOR ? undefined : recipients);
       if (!outcome) return;
       setDone(outcome);
       toast.push(t(`بستهٔ کار «${title}» ذخیره شد.`, `Work package for "${title}" saved.`), "ok");
@@ -114,7 +118,7 @@ export function WorkExportModal({
             <Button variant="ghost" onClick={onClose}>
               {t("انصراف", "Cancel")}
             </Button>
-            <Button variant="primary" icon={Send} onClick={() => void run()} disabled={busy || (!operator && !nameDraft.trim())}>
+            <Button variant="primary" icon={Send} onClick={() => void run()} disabled={busy || (!operator && !nameDraft.trim()) || (!IS_OPERATOR && recipients.length === 0)}>
               {busy ? t("در حال ساخت…", "Building…") : t("ذخیرهٔ بستهٔ کار…", "Save work package…")}
             </Button>
           </div>
@@ -126,16 +130,21 @@ export function WorkExportModal({
           <Callout tone="ok" title={t("بستهٔ کار آماده است", "The work package is ready")}>
             {IS_OPERATOR
               ? t(
-                  "همین یک فایل را برای مدیر بفرستید. فقط Reedance Studio آن را باز می‌کند؛ هر تغییری در فایل باعث رد شدنش می‌شود.",
-                  "Send this one file to the owner. Only Reedance Studio opens it; any change to the file makes it fail.",
+                  "همین یک فایل را برای مدیر بفرستید. با رمز پساکوانتومی فقط برای Reedance Studio (و خود شما) قفل و با کلید شما امضا شده است؛ اپراتور دیگری بازش نمی‌کند و هر تغییری در فایل باعث رد شدنش می‌شود.",
+                  "Send this one file to the owner. It is sealed with post-quantum encryption for Reedance Studio (and you) only and signed with your key; no other operator can open it, and any change to the file makes it fail.",
                 )
-              : t("این فایل را به اپراتور بدهید تا در Reedance Operator باز کند.", "Give this file to the operator to open in Reedance Operator.")}
+              : t(
+                  "این فایل را به اپراتور گیرنده بدهید. فقط او (و همین استودیو) می‌تواند در Reedance Operator بازش کند و امضای استودیو را می‌بیند.",
+                  "Give this file to the chosen operator. Only they (and this studio) can open it in Reedance Operator, and they see the studio's signature.",
+                )}
           </Callout>
           <KeyValue
             items={[
               { label: t("فایل", "File"), value: done.path, mono: true },
               { label: t("حجم", "Size"), value: formatBytes(done.bytes) },
               { label: t("اپراتور", "Operator"), value: done.manifest.operator.name },
+              ...(done.manifest.operator.fingerprint ? [{ label: t("امضا با کلید", "Signed with key"), value: <FingerprintText value={done.manifest.operator.fingerprint} /> }] : []),
+              ...(done.manifest.packageId ? [{ label: t("شناسهٔ بسته", "Package id"), value: done.manifest.packageId, mono: true }] : []),
             ]}
           />
           <SummaryList summary={done.manifest.summary} manifest={done.manifest} />
@@ -144,10 +153,11 @@ export function WorkExportModal({
         <div className="stack gap">
           <p className="muted">
             {t(
-              "محتوای آهنگ، صوت، کاور، صوت داستان، همهٔ زمان‌بندی‌ها و بازبینی‌ها و ویس‌های معلم در یک فایل رمزگذاری‌شده ذخیره می‌شوند، با نام شما و تاریخ امروز.",
-              "The song content, audio, cover, story audio, every timing and review and the teacher voices are saved in one encrypted file, with your name and today's date.",
+              "محتوای آهنگ، صوت، کاور، صوت داستان، همهٔ زمان‌بندی‌ها و بازبینی‌ها و ویس‌های معلم در یک فایل رمزگذاری‌شده ذخیره می‌شوند، با نام شما و تاریخ امروز، و با کلید خصوصی این برنامه امضا می‌شوند.",
+              "The song content, audio, cover, story audio, every timing and review and the teacher voices are saved in one encrypted file, with your name and today's date, signed with this app's private key.",
             )}
           </p>
+          {IS_OPERATOR ? null : <RecipientPicker selected={recipients} onChange={setRecipients} />}
           {operator ? (
             <div className="row gap">
               <UserRound size={15} aria-hidden="true" />
@@ -193,13 +203,17 @@ export function WorkImportModal({
   const { t } = useLang();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState<WorkImportConfirm>({});
+  const ticket = preview?.ticket;
+  useEffect(() => setConfirm({}), [ticket]);
   if (!preview) return null;
-  const { manifest, existing } = preview;
+  const { manifest, existing, security } = preview;
+  const ready = securityReady(security, confirm);
 
   const run = async (): Promise<void> => {
     setBusy(true);
     try {
-      const outcome = await api.work.import(preview.ticket);
+      const outcome = await api.work.import(preview.ticket, confirm);
       onImported(outcome);
     } catch (error) {
       toast.push(cleanError(error), "bad");
@@ -219,7 +233,7 @@ export function WorkImportModal({
           <Button variant="ghost" onClick={onClose}>
             {t("انصراف", "Cancel")}
           </Button>
-          <Button variant="primary" icon={PackageOpen} onClick={() => void run()} disabled={busy}>
+          <Button variant="primary" icon={PackageOpen} onClick={() => void run()} disabled={busy || !ready}>
             {busy ? "…" : existing ? t("به‌روزرسانی پروژه", "Update the project") : t("ساخت پروژه", "Create the project")}
           </Button>
         </div>
@@ -236,6 +250,7 @@ export function WorkImportModal({
           </Badge>
           <Badge tone="muted">{formatBytes(preview.bytes)}</Badge>
         </div>
+        <WorkSecurityPanel security={security} operatorName={manifest.operator.name} confirm={confirm} onConfirm={setConfirm} />
         <KeyValue
           items={[
             { label: t("آهنگ", "Song"), value: `${manifest.project.title}${manifest.project.artist ? ` · ${manifest.project.artist}` : ""}` },

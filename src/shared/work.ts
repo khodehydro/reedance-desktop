@@ -11,15 +11,23 @@ import type { TargetLanguage } from "./types";
  * studio can send a song back the same way. A work package is never read by
  * the Android app and never holds pack keys, approval or the rights checklist.
  *
- * Container (src/main/workPack.ts):
+ * Container, format 2 (1.0.57, src/main/workSeal.ts): "RDWORK2\0", a JSON
+ * header, the ZIP in 1 MiB AES-256-GCM segments and an Ed25519 signature.
  *
- *   0..8    magic "RDWORK1\0"
- *   8..20   nonce (12 bytes, fresh for every file)
- *   20..28  plaintext ZIP length (uint64 big-endian)
- *   28..    AES-256-GCM ciphertext of the ZIP, then the 16-byte tag
+ *  - Sealed to its readers: the content key is wrapped for each reader with
+ *    X-Wing (ML-KEM-768 + X25519, a post-quantum hybrid KEM) and HKDF-SHA256.
+ *    An operator package is readable by Reedance Studio and by the operator
+ *    who made it, never by another operator. A studio package is addressed to
+ *    the chosen operator(s) and to the studio.
+ *  - Signed by its maker: every operator app has its own key pair (made on the
+ *    first start, kept with Windows DPAPI). The studio shows the maker's
+ *    fingerprint, remembers operators it trusts and refuses blocked ones; the
+ *    operator app accepts only the studio's own signature.
+ *  - One id per package: the studio sees when a package was already imported.
  *
- * The 28-byte header is the AAD. The key is the work key (src/main/workKey.ts),
- * a different key from the .rdpack key, embedded in both apps.
+ * Format 1 (1.0.55, "RDWORK1\0", one AES-256-GCM key in both apps, no
+ * signature) is still opened by the studio, with a warning; the operator app
+ * no longer holds that key.
  *
  * ZIP entries (nothing else is accepted):
  *
@@ -34,7 +42,9 @@ import type { TargetLanguage } from "./types";
  */
 export const WORK_EXTENSION = "rdwork";
 export const WORK_FORMAT = "reedance-work";
-export const WORK_FORMAT_VERSION = 1;
+export const WORK_FORMAT_VERSION = 2;
+/** Manifest versions this app reads (1 = 1.0.55 packages). */
+export const WORK_FORMAT_VERSIONS = [1, 2] as const;
 /** Whole file. Audio is capped at 240 MiB per file; a song with story and voices stays far below. */
 export const WORK_MAX_BYTES = 1024 * 1024 * 1024;
 export const WORK_NOTE_MAX = 2000;
@@ -70,11 +80,16 @@ export interface WorkSummary {
 
 export interface WorkManifest {
   format: typeof WORK_FORMAT;
-  formatVersion: typeof WORK_FORMAT_VERSION;
+  formatVersion: (typeof WORK_FORMAT_VERSIONS)[number];
+  /** Format 2: the same id as the container header (32 hex). */
+  packageId?: string;
   createdAt: string;
   app: { edition: Edition; version: string };
-  /** Who made it: the operator name from Settings. */
-  operator: { name: string };
+  /**
+   * Who made it: the operator name from Settings and (format 2) the
+   * fingerprint of the key that signed the package (must match the header).
+   */
+  operator: { name: string; fingerprint?: string };
   note: string;
   project: {
     kind: "song";
@@ -122,6 +137,89 @@ export interface WorkPreview {
   manifest: WorkManifest;
   /** The project this package updates, if one exists for the same song and language. */
   existing: { projectId: string; title: string; updatedAt: string } | null;
+  security: WorkSecurity;
+}
+
+/**
+ * Who stands behind a package, as the receiving app judged it:
+ *
+ *   studio   signed by Reedance Studio's own key
+ *   self     signed by this operator app's key (a package it made itself)
+ *   trusted  signed by an operator the studio already trusts
+ *   new      signed by an operator key the studio has never seen
+ *   blocked  signed by an operator the studio blocked (import refused)
+ *   legacy   format 1 (1.0.55): no signature, one shared key
+ */
+export type WorkVerdict = "studio" | "self" | "trusted" | "new" | "blocked" | "legacy";
+
+export interface WorkSecurity {
+  container: 1 | 2;
+  verdict: WorkVerdict;
+  packageId: string | null;
+  /** The signing key (format 2). */
+  signer: { kind: "studio" | "operator"; fingerprint: string } | null;
+  /** The name the studio knows this key by, when it differs from the manifest. */
+  knownAs: string | null;
+  /** Another trusted key already uses this operator name (possible impersonation). */
+  nameClash: { name: string; fingerprint: string } | null;
+  /** How many keys can open the package. */
+  readers: number;
+  /** This exact package was imported before. */
+  duplicate: { importedAt: string; projectId: string } | null;
+  /** What the user must confirm before the import (empty = nothing). */
+  confirm: ("trust-new" | "legacy")[];
+}
+
+/** What the user confirmed in the import dialog. */
+export interface WorkImportConfirm {
+  trustNew?: boolean;
+  acceptLegacy?: boolean;
+}
+
+/** This app's own work-package key, as the renderer may see it (never the secret). */
+export interface WorkIdentityInfo {
+  kind: "studio" | "operator";
+  fingerprint: string;
+  createdAt: string;
+  /** Secret kept with the OS key store (Windows DPAPI); false = plain file fallback. */
+  protected: boolean;
+}
+
+export type WorkOperatorStatus = "trusted" | "blocked";
+
+/** An operator key the studio knows (Settings → «اپراتورها»). */
+export interface WorkOperatorRecord {
+  fingerprint: string;
+  name: string;
+  status: WorkOperatorStatus;
+  /** base64 public keys: sign (Ed25519, 32 bytes), box (X-Wing, 1216 bytes). */
+  signPub: string;
+  boxPub: string;
+  firstSeen: string;
+  lastSeen: string;
+  packages: number;
+  source: "package" | "card";
+}
+
+/** `.rdid`: an operator's public identity card (to send packages to them). */
+export const WORK_ID_EXTENSION = "rdid";
+export const WORK_ID_FORMAT = "reedance-identity" as const;
+export interface WorkIdentityCard {
+  format: typeof WORK_ID_FORMAT;
+  version: 1;
+  kind: "operator";
+  name: string;
+  createdAt: string;
+  signPub: string;
+  boxPub: string;
+  fingerprint: string;
+  /** Ed25519 by signPub over the canonical card text (see workIdentity.ts). */
+  signature: string;
+}
+
+/** `7F3A-91C2-0B5E-D4A8-…`: 128 bits of the fingerprint, for reading aloud. */
+export function formatFingerprint(fingerprint: string): string {
+  return (fingerprint.slice(0, 32).toUpperCase().match(/.{1,4}/g) ?? []).join("-");
 }
 
 export interface WorkImportOutcome {
@@ -151,6 +249,9 @@ export interface WorkOrigin {
   importedAt: string;
   note: string;
   edition: Edition;
+  /** Format 2: the signing key and how it was judged at import. */
+  fingerprint?: string;
+  verdict?: WorkVerdict;
 }
 
 /** `my-song-en-2026-12-14-0930.rdwork` */
@@ -208,7 +309,8 @@ function mediaRef(value: unknown, name: string, entry: RegExp): WorkMediaRef | u
 export function parseWorkManifest(value: unknown, languages: readonly string[]): WorkManifest {
   const raw = record(value, "work.json");
   if (raw.format !== WORK_FORMAT) fail("this is not a Reedance work package");
-  if (raw.formatVersion !== WORK_FORMAT_VERSION) fail(`format version ${String(raw.formatVersion)} is newer than this app; update the app`);
+  const formatVersion = WORK_FORMAT_VERSIONS.find((version) => version === raw.formatVersion);
+  if (formatVersion === undefined) fail(`format version ${String(raw.formatVersion)} is newer than this app; update the app`);
   const createdAt = text(raw.createdAt, "createdAt", 40);
   if (!ISO.test(createdAt)) fail("createdAt is not an ISO time");
   const app = record(raw.app, "app");
@@ -235,12 +337,22 @@ export function parseWorkManifest(value: unknown, languages: readonly string[]):
   if (!cleanFiles["draft.json"]) fail("draft.json is missing");
   if (!cleanFiles["timing.json"]) fail("timing.json is missing");
   const summary = record(raw.summary, "summary");
+  let packageId: string | undefined;
+  let fingerprint: string | undefined;
+  if (formatVersion >= 2) {
+    packageId = typeof raw.packageId === "string" && /^[a-f0-9]{32}$/.test(raw.packageId) ? raw.packageId : fail("packageId is invalid");
+    fingerprint = typeof operator.fingerprint === "string" && SHA.test(operator.fingerprint) ? operator.fingerprint : fail("operator.fingerprint is invalid");
+  }
   const manifest: WorkManifest = {
     format: WORK_FORMAT,
-    formatVersion: WORK_FORMAT_VERSION,
+    formatVersion,
+    ...(packageId ? { packageId } : {}),
     createdAt,
     app: { edition: app.edition, version: text(app.version, "app.version", 40) },
-    operator: { name: cleanOperatorName(text(operator.name, "operator.name", OPERATOR_NAME_MAX * 2)) || fail("operator.name is empty") },
+    operator: {
+      name: cleanOperatorName(text(operator.name, "operator.name", OPERATOR_NAME_MAX * 2)) || fail("operator.name is empty"),
+      ...(fingerprint ? { fingerprint } : {}),
+    },
     note: text(raw.note ?? "", "note", WORK_NOTE_MAX, true),
     project: {
       kind: "song",

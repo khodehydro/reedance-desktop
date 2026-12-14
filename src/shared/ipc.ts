@@ -18,6 +18,13 @@ export const CH = {
   workPreview: "work:preview",
   workImport: "work:import",
   workOrigin: "work:origin",
+  workIdentity: "work:identity",
+  workResetIdentity: "work:reset-identity",
+  workSaveIdentityCard: "work:save-identity-card",
+  workOperators: "work:operators",
+  workAddOperatorCard: "work:add-operator-card",
+  workSetOperatorStatus: "work:set-operator-status",
+  workRemoveOperator: "work:remove-operator",
 
   projectImport: "project:import",
   projectCreate: "project:create",
@@ -159,5 +166,9 @@ export const STUDIO_ONLY_CHANNELS: ReadonlySet<string> = new Set<string>([
   CH.projectSetHostFileName,
   CH.reviewApprove,
   CH.reviewRevoke,
+  CH.workOperators,
+  CH.workAddOperatorCard,
+  CH.workSetOperatorStatus,
+  CH.workRemoveOperator,
   ...Object.values(CH).filter((channel) => /^(export|stats|reels|class|reeview):/.test(channel)),
 ]);

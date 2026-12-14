@@ -8,14 +8,18 @@ import { SUPPORTED_LANGUAGES, isReeTalkContent, isTargetLanguage } from "../shar
 import { CH, STUDIO_ONLY_CHANNELS } from "../shared/ipc";
 import { IS_OPERATOR } from "../shared/edition";
 import { studioOnlyError } from "./operator/studioOnly";
-import { WORK_EXTENSION, workFileName } from "../shared/work";
+import { WORK_EXTENSION, WORK_ID_EXTENSION, workFileName, type WorkImportConfirm } from "../shared/work";
 import { importWorkPackage, previewWorkFile, ticketPath, workOrigin, writeWorkPackage } from "./workPack";
+import { buildIdentityCard, identityInfo, parseIdentityCard, resetOperatorIdentity } from "./workIdentity";
+import { findOperator, listOperators, rememberOperator, removeOperator, setOperatorStatus } from "./workTrust";
+import type { WorkReader } from "./workSeal";
 import { all, audit, flushNow, getSetting, setSetting } from "./db";
 import { removeCoverKept, removeStoryAudioKept, restoreMedia } from "./mediaRestore";
 import {
   AUDIO_EXTENSIONS,
   DRAFT_EXTENSIONS,
   WORK_EXTENSIONS,
+  WORK_ID_EXTENSIONS,
   IMAGE_EXTENSIONS,
   droppedFile,
   lastDialogDir,
@@ -98,7 +102,7 @@ import {
 } from "../shared/tts";
 import { SCENE_MAX_CHARS, isImageModel, isImageSize, type ImageStatus } from "../shared/image";
 import { applyCover, generateCover, imageModel, imageSize, planCover, saveScene, setImageOptions, writeScene } from "./image";
-import { ensureDirs } from "./paths";
+import { ensureDirs, readFileLimited } from "./paths";
 import { setHostFileName } from "./hostCopy";
 import {
   classState,
@@ -383,12 +387,23 @@ export function registerIpc(): void {
     return listLibrary(settings.archiveDir, app.getPath("userData"));
   });
 
-  handle(CH.workExport, async (_event, projectId: unknown, note: unknown) => {
+  handle(CH.workExport, async (_event, projectId: unknown, note: unknown, recipients: unknown) => {
     const project = id(projectId, "projectId");
     const settings = getSettings();
     if (!settings.operatorName.trim()) throw new Error("enter your name in Settings first: it goes into every work package / اول نام خود را در تنظیمات بنویسید");
     const content = readProjectContent(loadProject(project));
     if (isReeTalkContent(content)) throw new Error("only songs travel in a work package / فقط آهنگ در بستهٔ کار می‌رود");
+    // 1.0.57: the studio seals a package to the operators it names; an operator package always goes to the studio.
+    const readers: WorkReader[] = [];
+    if (!IS_OPERATOR) {
+      const wanted = Array.isArray(recipients) ? recipients.slice(0, 6).map((item) => str(item, "recipient", 64)) : [];
+      if (wanted.length === 0) throw new Error("choose the operator this package goes to / اپراتور گیرنده را انتخاب کنید");
+      for (const fingerprint of wanted) {
+        const known = findOperator(fingerprint);
+        if (!known || known.status !== "trusted") throw new Error("the chosen operator is not trusted in Settings / اپراتور انتخاب‌شده در تنظیمات مورد اعتماد نیست");
+        readers.push({ fingerprint: known.fingerprint, boxPub: Buffer.from(known.boxPub, "base64") });
+      }
+    }
     const name = workFileName(content.songId, content.targetLanguage, new Date());
     const dir = settings.workDir && fs.existsSync(settings.workDir) ? settings.workDir : lastDialogDir(dialogStore, "work");
     const parent = mainWindow();
@@ -405,6 +420,7 @@ export function registerIpc(): void {
       operatorName: settings.operatorName,
       note: note === undefined || note === null ? "" : str(note, "note", 4000),
       appVersion: app.getVersion(),
+      readers,
     });
     updateSettings({ workDir: path.dirname(target) });
     notifyChanged();
@@ -417,13 +433,49 @@ export function registerIpc(): void {
     return previewWorkFile(file);
   });
 
-  handle(CH.workImport, (_event, ticket: unknown) => {
-    const outcome = importWorkPackage(ticketPath(str(ticket, "ticket", 64)));
+  handle(CH.workImport, (_event, ticket: unknown, confirm: unknown) => {
+    const raw = confirm && typeof confirm === "object" ? (confirm as Record<string, unknown>) : {};
+    const accepted: WorkImportConfirm = { trustNew: raw.trustNew === true, acceptLegacy: raw.acceptLegacy === true };
+    const outcome = importWorkPackage(ticketPath(str(ticket, "ticket", 64)), accepted);
     notifyChanged();
     return outcome;
   });
 
   handle(CH.workOrigin, (_event, projectId: unknown) => workOrigin(id(projectId, "projectId")));
+
+  // Work-package identity and the studio's operator list (1.0.57).
+  handle(CH.workIdentity, () => identityInfo());
+  handle(CH.workResetIdentity, () => resetOperatorIdentity());
+  handle(CH.workSaveIdentityCard, async () => {
+    const settings = getSettings();
+    const card = buildIdentityCard(settings.operatorName);
+    const slug = card.name.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "operator";
+    return saveTextFile({
+      defaultName: `${slug}.${WORK_ID_EXTENSION}`,
+      contents: `${JSON.stringify(card, null, 2)}\n`,
+      filters: [{ name: "Reedance identity card", extensions: [WORK_ID_EXTENSION] }],
+    });
+  });
+  handle(CH.workOperators, () => listOperators());
+  handle(CH.workAddOperatorCard, async (_event, dropped: unknown) => {
+    const file = await fileFromDropOrDialog(dropped, WORK_ID_EXTENSIONS, "work", [{ name: "Reedance identity card", extensions: [...WORK_ID_EXTENSIONS] }], "Add an operator (*.rdid)");
+    if (!file) return null;
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(readFileLimited(file, 64 * 1024).toString("utf8"));
+    } catch {
+      throw new Error("not a Reedance identity card / این فایل کارت هویت نیست");
+    }
+    const card = parseIdentityCard(parsed);
+    const known = findOperator(card.fingerprint);
+    if (known?.status === "blocked") throw new Error("this operator is blocked; unblock it in the list first / این اپراتور مسدود است");
+    return rememberOperator({ fingerprint: card.fingerprint, name: card.name, signPub: card.signPub, boxPub: card.boxPub, source: "card" });
+  });
+  handle(CH.workSetOperatorStatus, (_event, fingerprint: unknown, status: unknown) => {
+    if (status !== "trusted" && status !== "blocked") throw new Error("status must be trusted or blocked");
+    return setOperatorStatus(str(fingerprint, "fingerprint", 64), status);
+  });
+  handle(CH.workRemoveOperator, (_event, fingerprint: unknown) => removeOperator(str(fingerprint, "fingerprint", 64)));
 
   handle(CH.projectImport, (_event, dropped: unknown) => {
     return (async () => {

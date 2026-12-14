@@ -598,7 +598,17 @@ How the operator build works:
 - The main process also refuses every studio-only IPC channel (`STUDIO_ONLY_CHANNELS`).
 - `tests/edition.test.ts` checks two things. First, every stub exports exactly the values of its real module. Second, the operator main process takes a song all the way to a work package that the Studio opens.
 
-`.rdwork` is `RDWORK1\0` + 12-byte nonce + uint64 BE length + AES-256-GCM ciphertext + 16-byte tag. The 28-byte header is the AAD, under the `work-1` key (`src/main/workKey.ts`, which is not the pack key). The ciphertext is a strict ZIP with a whitelist of entries: `work.json` (operator, date, note, app, sha256 of every file, summary), `draft.json`, `timing.json`, `media/*`, `voices/*`. See `docs/CRYPTO.md` and `src/shared/work.ts`.
+`.rdwork` format 2 (1.0.57, `src/main/workSeal.ts`) is sealed to its readers and signed by its maker:
+
+- **Layout:** `RDWORK2\0`, then a JSON header, then the ZIP in 1 MiB AES-256-GCM segments (STREAM nonces, the header hash as AAD), then an Ed25519 signature over everything before it.
+- **Readers:** the content key is wrapped for each reader with **X-Wing**, a hybrid of post-quantum ML-KEM-768 and X25519 (`@noble/post-quantum`), plus HKDF-SHA256.
+- **Who can open what:** an operator package opens only in the Studio and for the operator who made it. A Studio package opens only for the operators chosen in the export dialog.
+- **Keys:** every operator app makes its own key pair on first start and protects it with Windows DPAPI. The Studio's private key (`src/main/workStudioKey.ts`) is stubbed out of the operator build, and `check-edition.mjs` fails the build if its bytes leak into it.
+- **Trust:** the Studio checks the signature first. It asks you to compare the fingerprint of an unknown operator key, remembers trusted keys, refuses blocked ones, flags a second key that uses a trusted name, and recognises a package it has already imported.
+- **Old packages:** format 1 (`RDWORK1`, the shared `work-1` key, now Studio-only) still opens after an explicit confirmation.
+- **Contents:** the ZIP is the same strict whitelist as before: `work.json` (now with `packageId` and the signer fingerprint, which must match the header), `draft.json`, `timing.json`, `media/*`, `voices/*`.
+
+See `docs/CRYPTO.md` and `src/shared/work.ts`.
 
 ## Download the installer
 
