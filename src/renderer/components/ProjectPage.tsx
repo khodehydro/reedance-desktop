@@ -19,6 +19,7 @@ import {
   ListChecks,
   MessagesSquare,
   PackageCheck,
+  Send,
   Mic,
   Presentation,
   Redo2,
@@ -43,6 +44,10 @@ import { PreviewTab } from "./PreviewTab";
 import { ReelsTab } from "./ReelsTab";
 import { ClassTab } from "./class/ClassTab";
 import { VoicesTab } from "./voices/VoicesTab";
+import { WorkExportModal } from "./WorkPackage";
+import { IS_OPERATOR } from "@shared/edition";
+import type { WorkOrigin } from "@shared/work";
+import { formatDate } from "../format";
 import { Badge, Button, Callout, Modal, Spinner, Tabs, useToast } from "./ui";
 import { lyricSyncMessage } from "../lyricSyncText";
 import { changedMediaSlots, contentHistoryTakes, mediaFilesOf, restorableMediaStep, undoKeyOf, UndoHistory, type MediaFiles } from "../undoHistory";
@@ -76,6 +81,13 @@ const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   review: { fa: "خروجی", en: "Export" },
 };
 
+/** Song tabs that are not in Reedance Operator (1.0.55). */
+const OPERATOR_HIDDEN_TABS: ReadonlySet<TabId> = new Set<TabId>(["class", "reels", "review"]);
+
+function operatorTab(id: string): boolean {
+  return !IS_OPERATOR || !OPERATOR_HIDDEN_TABS.has(id as TabId);
+}
+
 /** One undo step: the content before an edit, or the media files before a file change (1.0.39). */
 type HistoryStep = { kind: "content"; content: ProjectContent } | { kind: "media"; files: MediaFiles };
 
@@ -90,11 +102,13 @@ export function ProjectPage({
   onBack,
   onRefreshLibrary,
   onOpenStats,
+  onOpenSettings,
 }: {
   projectId: string;
   onBack: () => void;
   onRefreshLibrary: () => Promise<void>;
   onOpenStats: () => void;
+  onOpenSettings?: () => void;
 }): React.ReactElement {
   const { t, lang } = useLang();
   const toast = useToast();
@@ -103,6 +117,9 @@ export function ProjectPage({
   const [detail, setDetail] = useState<ProjectDetail | null>(null);
   const [content, setContent] = useState<ProjectContent | null>(null);
   const [tab, setTab] = useState<TabId>("overview");
+  /** «خروجی بستهٔ کار» (1.0.55) and the package this project last came from. */
+  const [workOpen, setWorkOpen] = useState(false);
+  const [origin, setOrigin] = useState<WorkOrigin | null>(null);
   const [saveState, setSaveState] = useState<"idle" | "dirty" | "saving" | "saved" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const dirtyRef = useRef(false);
@@ -118,6 +135,19 @@ export function ProjectPage({
   const tabRef = useRef<TabId>(tab);
   tabRef.current = tab;
   const [, setHistoryTick] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    void api.work
+      .origin(projectId)
+      .then((value) => {
+        if (alive) setOrigin(value);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [projectId, detail?.summary.updatedAt]);
 
   const showContent = useCallback((next: ProjectContent) => {
     contentRef.current = next;
@@ -406,7 +436,15 @@ export function ProjectPage({
           </div>
         </div>
         <div className="project-head-actions">
-          <Badge tone={state.tone}>{t(state.fa, state.en)}</Badge>
+          {origin ? (
+            <Badge
+              tone="info"
+              title={`${t("از بستهٔ کار", "From the work package of")} ${origin.operator} · ${t("ساخت", "made")} ${formatDate(origin.createdAt)} · ${t("ورود", "imported")} ${formatDate(origin.importedAt)}${origin.note ? ` · ${origin.note}` : ""}`}
+            >
+              {t("اپراتور", "operator")}: {origin.operator} · {formatDate(origin.createdAt)}
+            </Badge>
+          ) : null}
+          {IS_OPERATOR ? null : <Badge tone={state.tone}>{t(state.fa, state.en)}</Badge>}
           <Badge tone={summary.reviewedCount === summary.lineCount ? "ok" : "muted"}>
             {reetalk
               ? t(`زمان‌گذاری ${summary.timedCount}/${summary.lineCount}`, `timed ${summary.timedCount}/${summary.lineCount}`)
@@ -477,15 +515,32 @@ export function ProjectPage({
           >
             {t("شبیه‌ساز", "Simulator")}
           </Button>
-          <Button variant="primary" size="sm" icon={PackageCheck} onClick={() => setTab("review")}>
-            {t("بازبینی و خروجی", "Review & export")}
-          </Button>
+          {!reetalk ? (
+            <Button
+              variant={IS_OPERATOR ? "primary" : "ghost"}
+              size="sm"
+              icon={Send}
+              onClick={() => setWorkOpen(true)}
+              title={
+                IS_OPERATOR
+                  ? t("همهٔ کار این آهنگ در یک فایل رمزگذاری‌شده برای استودیو", "All the work on this song in one encrypted file for the studio")
+                  : t("فرستادن این آهنگ به اپراتور در یک بستهٔ کار", "Send this song to an operator as a work package")
+              }
+            >
+              {t("خروجی بستهٔ کار", "Export work package")}
+            </Button>
+          ) : null}
+          {IS_OPERATOR ? null : (
+            <Button variant="primary" size="sm" icon={PackageCheck} onClick={() => setTab("review")}>
+              {t("بازبینی و خروجی", "Review & export")}
+            </Button>
+          )}
         </div>
       </div>
 
       <Tabs
         active={tab}
-        onChange={setTab}
+        onChange={(id) => setTab(id as TabId)}
         tabs={
           reetalk
             ? [
@@ -529,7 +584,7 @@ export function ProjectPage({
                 { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator"), icon: Smartphone },
                 { id: "reels", label: t("ریلز و محتوا", "Reels & social"), icon: Clapperboard },
                 { id: "review", label: t("خروجی", "Export"), icon: PackageCheck },
-              ]
+              ].filter((item) => operatorTab(item.id))
         }
       />
 
@@ -566,7 +621,7 @@ export function ProjectPage({
         ) : tab === "reels" ? (
           <ReelsTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} />
         ) : tab === "preview" ? (
-          <PreviewTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} onOpenExport={() => setTab("review")} onChanged={reload} />
+          <PreviewTab detail={detail} content={content} onOpenTimeline={() => setTab("timeline")} onOpenExport={() => (IS_OPERATOR ? setWorkOpen(true) : setTab("review"))} onChanged={reload} />
         ) : (
           <ReviewExportTab
             detail={detail}
@@ -578,6 +633,23 @@ export function ProjectPage({
           />
         )}
       </SegmentAudioProvider>
+
+      {!reetalk ? (
+        <WorkExportModal
+          open={workOpen}
+          projectId={projectId}
+          title={(content as DraftContent).title || (content as DraftContent).songId}
+          onClose={() => setWorkOpen(false)}
+          onOpenSettings={
+            onOpenSettings
+              ? () => {
+                  setWorkOpen(false);
+                  onOpenSettings();
+                }
+              : undefined
+          }
+        />
+      ) : null}
 
       <Modal
         open={!!replaced}

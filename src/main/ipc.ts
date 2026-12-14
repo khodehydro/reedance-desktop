@@ -5,12 +5,17 @@ import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from "electro
 import { searchLrclib } from "./lrclib";
 import type { AppInfo, DraftContent, MarkPatch, MediaFileRef, ProjectContent, RightsChecklist, Settings, StatsScope, TargetLanguage } from "../shared/types";
 import { SUPPORTED_LANGUAGES, isReeTalkContent, isTargetLanguage } from "../shared/types";
-import { CH } from "../shared/ipc";
+import { CH, STUDIO_ONLY_CHANNELS } from "../shared/ipc";
+import { IS_OPERATOR } from "../shared/edition";
+import { studioOnlyError } from "./operator/studioOnly";
+import { WORK_EXTENSION, workFileName } from "../shared/work";
+import { importWorkPackage, previewWorkFile, ticketPath, workOrigin, writeWorkPackage } from "./workPack";
 import { all, audit, flushNow, getSetting, setSetting } from "./db";
 import { removeCoverKept, removeStoryAudioKept, restoreMedia } from "./mediaRestore";
 import {
   AUDIO_EXTENSIONS,
   DRAFT_EXTENSIONS,
+  WORK_EXTENSIONS,
   IMAGE_EXTENSIONS,
   droppedFile,
   lastDialogDir,
@@ -289,10 +294,24 @@ async function saveTextFile(options: { defaultName: string; contents: string; fi
   return result.filePath;
 }
 
+/**
+ * `ipcMain.handle`, except that the operator app (1.0.55) refuses every
+ * studio-only channel (STUDIO_ONLY_CHANNELS) instead of running it.
+ */
+function handle(channel: string, listener: (event: Electron.IpcMainInvokeEvent, ...args: any[]) => unknown): void {
+  if (IS_OPERATOR && STUDIO_ONLY_CHANNELS.has(channel)) {
+    ipcMain.handle(channel, () => {
+      throw studioOnlyError(channel);
+    });
+    return;
+  }
+  ipcMain.handle(channel, listener);
+}
+
 export function registerIpc(): void {
   ensureDirs();
 
-  ipcMain.handle(CH.appInfo, (): AppInfo => {
+  handle(CH.appInfo, (): AppInfo => {
     const settings = getSettings();
     return {
       version: app.getVersion(),
@@ -306,25 +325,25 @@ export function registerIpc(): void {
     };
   });
 
-  ipcMain.handle(CH.appRescan, (): ReturnType<typeof rescanArchive> => {
+  handle(CH.appRescan, (): ReturnType<typeof rescanArchive> => {
     const report = rescanArchive(getSettings().archiveDir);
     notifyChanged();
     return report;
   });
 
-  ipcMain.handle(CH.appOpenExternal, async (_event, url: unknown) => {
+  handle(CH.appOpenExternal, async (_event, url: unknown) => {
     const target = str(url, "url", 2000);
     if (!/^https?:\/\//.test(target)) throw new Error("only http(s) links can be opened externally");
     await shell.openExternal(target);
   });
 
-  ipcMain.handle(CH.appShowItem, (_event, target: unknown) => {
+  handle(CH.appShowItem, (_event, target: unknown) => {
     const file = str(target, "path", 4000);
     if (fs.existsSync(file)) shell.showItemInFolder(file);
     else shell.openPath(path.dirname(file));
   });
 
-  ipcMain.handle(CH.appSaveText, (_event, options: unknown) => {
+  handle(CH.appSaveText, (_event, options: unknown) => {
     const value = obj(options, "options");
     return saveTextFile({
       defaultName: str(value.defaultName, "defaultName", 300),
@@ -333,26 +352,69 @@ export function registerIpc(): void {
     });
   });
 
-  ipcMain.handle(CH.settingsGet, (): Settings => getSettings());
-  ipcMain.handle(CH.settingsSet, (_event, patch: unknown): Settings => {
+  handle(CH.settingsGet, (): Settings => getSettings());
+  handle(CH.settingsSet, (_event, patch: unknown): Settings => {
     const next = updateSettings(obj(patch, "settings") as Partial<Settings>);
     notifyChanged();
     return next;
   });
 
-  ipcMain.handle(CH.settingsPickFolder, async (_event, title: unknown) => pickFolder(str(title, "title", 200)));
+  handle(CH.settingsPickFolder, async (_event, title: unknown) => pickFolder(str(title, "title", 200)));
 
-  ipcMain.handle(CH.libraryList, () => {
+  handle(CH.libraryList, () => {
     const settings = getSettings();
     return listLibrary(settings.archiveDir, app.getPath("userData"));
   });
 
-  ipcMain.handle(CH.projectImport, (_event, dropped: unknown) => {
+  handle(CH.workExport, async (_event, projectId: unknown, note: unknown) => {
+    const project = id(projectId, "projectId");
+    const settings = getSettings();
+    if (!settings.operatorName.trim()) throw new Error("enter your name in Settings first: it goes into every work package / اول نام خود را در تنظیمات بنویسید");
+    const content = readProjectContent(loadProject(project));
+    if (isReeTalkContent(content)) throw new Error("only songs travel in a work package / فقط آهنگ در بستهٔ کار می‌رود");
+    const name = workFileName(content.songId, content.targetLanguage, new Date());
+    const dir = settings.workDir && fs.existsSync(settings.workDir) ? settings.workDir : lastDialogDir(dialogStore, "work");
+    const parent = mainWindow();
+    const options: Electron.SaveDialogOptions = {
+      title: "Save the work package / ذخیرهٔ بستهٔ کار",
+      defaultPath: dir ? path.join(dir, name) : name,
+      filters: [{ name: "Reedance work package", extensions: [WORK_EXTENSION] }],
+    };
+    const result = parent ? await dialog.showSaveDialog(parent, options) : await dialog.showSaveDialog(options);
+    if (result.canceled || !result.filePath) return null;
+    const target = result.filePath.toLowerCase().endsWith(`.${WORK_EXTENSION}`) ? result.filePath : `${result.filePath}.${WORK_EXTENSION}`;
+    rememberDialogPath(dialogStore, "work", target);
+    const outcome = writeWorkPackage(project, target, {
+      operatorName: settings.operatorName,
+      note: note === undefined || note === null ? "" : str(note, "note", 4000),
+      appVersion: app.getVersion(),
+    });
+    updateSettings({ workDir: path.dirname(target) });
+    notifyChanged();
+    return outcome;
+  });
+
+  handle(CH.workPreview, async (_event, dropped: unknown) => {
+    const file = await fileFromDropOrDialog(dropped, WORK_EXTENSIONS, "work", [{ name: "Reedance work package", extensions: [...WORK_EXTENSIONS] }], "Open a work package (*.rdwork)");
+    if (!file) return null;
+    return previewWorkFile(file);
+  });
+
+  handle(CH.workImport, (_event, ticket: unknown) => {
+    const outcome = importWorkPackage(ticketPath(str(ticket, "ticket", 64)));
+    notifyChanged();
+    return outcome;
+  });
+
+  handle(CH.workOrigin, (_event, projectId: unknown) => workOrigin(id(projectId, "projectId")));
+
+  handle(CH.projectImport, (_event, dropped: unknown) => {
     return (async () => {
       const file = await fileFromDropOrDialog(dropped, DRAFT_EXTENSIONS, "draft", [{ name: "Reedance draft", extensions: ["json"] }], "Import *.rddraft.json");
       if (!file) return null;
       // A ReeView film JSON (1.0.50) goes to the ReeView section, whatever its name.
       if (fs.statSync(file).size <= REEVIEW_DRAFT_MAX_BYTES && looksLikeReeview(fs.readFileSync(file))) {
+        if (IS_OPERATOR) throw new Error("this is a ReeView film JSON; ReeView is only in Reedance Studio / این JSON فیلم ری‌ویو است و فقط در استودیو باز می‌شود");
         const outcome = importReeviewDraft(file);
         notifyChanged();
         return { projectId: outcome.projectId, songId: outcome.projectId, title: outcome.title, issues: [], warnings: [], kind: "reeview" as const };
@@ -365,7 +427,7 @@ export function registerIpc(): void {
     })();
   });
 
-  ipcMain.handle(CH.projectCreate, (_event, input: unknown) => {
+  handle(CH.projectCreate, (_event, input: unknown) => {
     const value = obj(input, "input");
     const language = str(value.targetLanguage, "targetLanguage", 2);
     if (!isTargetLanguage(language)) throw new Error(`targetLanguage must be one of: ${SUPPORTED_LANGUAGES.join(", ")}`);
@@ -384,15 +446,15 @@ export function registerIpc(): void {
     return outcome;
   });
 
-  ipcMain.handle(CH.projectGet, (_event, projectId: unknown) => getProjectDetail(id(projectId, "projectId")));
+  handle(CH.projectGet, (_event, projectId: unknown) => getProjectDetail(id(projectId, "projectId")));
 
-  ipcMain.handle(CH.projectSaveContent, (_event, projectId: unknown, content: unknown) => {
+  handle(CH.projectSaveContent, (_event, projectId: unknown, content: unknown) => {
     const detail = saveContent(id(projectId, "projectId"), obj(content, "content") as unknown as ProjectContent);
     notifyChanged();
     return detail;
   });
 
-  ipcMain.handle(CH.projectReplaceDraft, async (_event, projectId: unknown) => {
+  handle(CH.projectReplaceDraft, async (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     const file = await pickFile(
       [{ name: "Reedance / ReeTalk draft", extensions: ["json"] }],
@@ -406,13 +468,13 @@ export function registerIpc(): void {
     return outcome;
   });
 
-  ipcMain.handle(CH.projectSaveRights, (_event, projectId: unknown, rights: unknown) => {
+  handle(CH.projectSaveRights, (_event, projectId: unknown, rights: unknown) => {
     const detail = saveRights(id(projectId, "projectId"), obj(rights, "rights") as unknown as RightsChecklist);
     notifyChanged();
     return detail;
   });
 
-  ipcMain.handle(CH.projectSetHostFileName, (_event, projectId: unknown, fileName: unknown) => {
+  handle(CH.projectSetHostFileName, (_event, projectId: unknown, fileName: unknown) => {
     const project = id(projectId, "projectId");
     const value = fileName === null || fileName === undefined ? null : str(fileName, "fileName", 80);
     setHostFileName(getProjectDetail(project).summary.songId, value);
@@ -421,7 +483,7 @@ export function registerIpc(): void {
   });
 
   // Library card "folder" button: the package folder, created when nothing was exported yet.
-  ipcMain.handle(CH.projectOpenFolder, async (_event, projectId: unknown) => {
+  handle(CH.projectOpenFolder, async (_event, projectId: unknown) => {
     const dir = projectPackageDir(id(projectId, "projectId"), getSettings().archiveDir);
     fs.mkdirSync(dir, { recursive: true });
     const failure = await shell.openPath(dir);
@@ -429,7 +491,7 @@ export function registerIpc(): void {
     return dir;
   });
 
-  ipcMain.handle(CH.projectRemove, (_event, projectId: unknown) => {
+  handle(CH.projectRemove, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     removeProject(project);
     try {
@@ -450,7 +512,7 @@ export function registerIpc(): void {
     notifyChanged();
   });
 
-  ipcMain.handle(CH.mediaSelectAudio, async (_event, projectId: unknown, dropped: unknown) => {
+  handle(CH.mediaSelectAudio, async (_event, projectId: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
     const file = await fileFromDropOrDialog(
       dropped,
@@ -470,7 +532,7 @@ export function registerIpc(): void {
     return outcome;
   });
 
-  ipcMain.handle(CH.mediaSelectCover, async (_event, projectId: unknown, dropped: unknown) => {
+  handle(CH.mediaSelectCover, async (_event, projectId: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
     const file = await fileFromDropOrDialog(
       dropped,
@@ -491,7 +553,7 @@ export function registerIpc(): void {
     return { media: updated, warnings: [], durationSource: "container" as const };
   });
 
-  ipcMain.handle(CH.mediaSelectStoryAudio, async (_event, projectId: unknown, dropped: unknown) => {
+  handle(CH.mediaSelectStoryAudio, async (_event, projectId: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
     const media = readMedia(project)?.media;
     if (!media) throw new Error("select the song audio before the story audio");
@@ -512,7 +574,7 @@ export function registerIpc(): void {
     return { media: updated, warnings: [], durationSource: "container" as const };
   });
 
-  ipcMain.handle(CH.mediaRemoveCover, (_event, projectId: unknown) => {
+  handle(CH.mediaRemoveCover, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     // Kept in media-history first: the removal can be undone.
     const updated = removeCoverKept(project);
@@ -520,7 +582,7 @@ export function registerIpc(): void {
     return { media: updated, warnings: [], durationSource: "container" as const };
   });
 
-  ipcMain.handle(CH.mediaRemoveStoryAudio, (_event, projectId: unknown) => {
+  handle(CH.mediaRemoveStoryAudio, (_event, projectId: unknown) => {
     // Kept in media-history first: the removal (and the story timings) can be undone.
     const updated = removeStoryAudioKept(id(projectId, "projectId"));
     notifyChanged();
@@ -528,7 +590,7 @@ export function registerIpc(): void {
   });
 
   // Undo / redo of a media change (1.0.39).
-  ipcMain.handle(CH.mediaRestore, (_event, projectId: unknown, slot: unknown, target: unknown) => {
+  handle(CH.mediaRestore, (_event, projectId: unknown, slot: unknown, target: unknown) => {
     const project = id(projectId, "projectId");
     if (slot !== "audio" && slot !== "cover" && slot !== "story") throw new Error("slot must be audio, cover or story");
     let ref: MediaFileRef | null = null;
@@ -541,7 +603,7 @@ export function registerIpc(): void {
     return { media: updated, warnings: [], durationSource: "container" as const };
   });
 
-  ipcMain.handle(CH.mediaReportDuration, (_event, projectId: unknown, durationMs: unknown, kind: unknown) => {
+  handle(CH.mediaReportDuration, (_event, projectId: unknown, durationMs: unknown, kind: unknown) => {
     const project = id(projectId, "projectId");
     const media = readMedia(project)?.media;
     if (!media) throw new Error("no audio selected");
@@ -555,7 +617,7 @@ export function registerIpc(): void {
     return { media: updated, warnings: [], durationSource: "decoder" as const };
   });
 
-  ipcMain.handle(CH.mediaPlayUrl, (_event, projectId: unknown, kind: unknown) => {
+  handle(CH.mediaPlayUrl, (_event, projectId: unknown, kind: unknown) => {
     const project = id(projectId, "projectId");
     const media = readMedia(project)?.media;
     if (!media) return null;
@@ -564,7 +626,7 @@ export function registerIpc(): void {
     return `rdmedia://media/audio/${project}`;
   });
 
-  ipcMain.handle(CH.mediaBytes, (_event, projectId: unknown, kind: unknown) => {
+  handle(CH.mediaBytes, (_event, projectId: unknown, kind: unknown) => {
     const project = id(projectId, "projectId");
     const media = readMedia(project)?.media;
     if (!media) return null;
@@ -586,7 +648,7 @@ export function registerIpc(): void {
     return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
   });
 
-  ipcMain.handle(CH.mediaSpeak, (_event, input: unknown): boolean => {
+  handle(CH.mediaSpeak, (_event, input: unknown): boolean => {
     const value = obj(input, "input");
     const text = str(value.text, "text", 20_000);
     const lang = str(value.lang, "lang", 32);
@@ -594,7 +656,7 @@ export function registerIpc(): void {
     return speak(text, lang);
   });
 
-  ipcMain.handle(CH.marksSave, (_event, projectId: unknown, marks: unknown) => {
+  handle(CH.marksSave, (_event, projectId: unknown, marks: unknown) => {
     const project = id(projectId, "projectId");
     if (!Array.isArray(marks)) throw new Error("marks must be an array");
     if (marks.length > 500) throw new Error("too many marks in one call");
@@ -616,7 +678,7 @@ export function registerIpc(): void {
     return getProjectDetail(project);
   });
 
-  ipcMain.handle(CH.marksLoadLyricSync, async (_event, projectId: unknown) => {
+  handle(CH.marksLoadLyricSync, async (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     const file = await pickFile(
       [{ name: "Synced Reedance draft (*.rddraft.json)", extensions: ["json"] }],
@@ -627,7 +689,7 @@ export function registerIpc(): void {
     return loadLyricSyncFor(project, file);
   });
 
-  ipcMain.handle(CH.marksSearchLrclib, async (_event, query: unknown) => {
+  handle(CH.marksSearchLrclib, async (_event, query: unknown) => {
     const value = obj(query, "query") as Record<string, unknown>;
     return searchLrclib(
       {
@@ -640,13 +702,13 @@ export function registerIpc(): void {
     );
   });
 
-  ipcMain.handle(CH.marksDistribute, (_event, projectId: unknown) => {
+  handle(CH.marksDistribute, (_event, projectId: unknown) => {
     const detail = distributeMarks(id(projectId, "projectId"));
     notifyChanged();
     return detail;
   });
 
-  ipcMain.handle(CH.storyMarksSave, (_event, projectId: unknown, marks: unknown) => {
+  handle(CH.storyMarksSave, (_event, projectId: unknown, marks: unknown) => {
     const project = id(projectId, "projectId");
     if (!Array.isArray(marks)) throw new Error("marks must be an array");
     if (marks.length > 1500) throw new Error("too many marks in one call");
@@ -661,7 +723,7 @@ export function registerIpc(): void {
     return getProjectDetail(project);
   });
 
-  ipcMain.handle(CH.storyMarksDistribute, (_event, projectId: unknown) => {
+  handle(CH.storyMarksDistribute, (_event, projectId: unknown) => {
     const detail = distributeStoryMarks(id(projectId, "projectId"));
     notifyChanged();
     return detail;
@@ -674,19 +736,19 @@ export function registerIpc(): void {
     return text as AutoSyncModelId;
   };
 
-  ipcMain.handle(CH.autoSyncStatus, () => autoSyncStatus());
+  handle(CH.autoSyncStatus, () => autoSyncStatus());
 
-  ipcMain.handle(CH.autoSyncDownload, (event, model: unknown) =>
+  handle(CH.autoSyncDownload, (event, model: unknown) =>
     autoSyncDownload(modelId(model), (payload) => {
       if (!event.sender.isDestroyed()) event.sender.send(CH.autoSyncProgress, payload);
     }),
   );
 
-  ipcMain.handle(CH.autoSyncDelete, (_event, model: unknown) => autoSyncDelete(modelId(model)));
+  handle(CH.autoSyncDelete, (_event, model: unknown) => autoSyncDelete(modelId(model)));
 
-  ipcMain.handle(CH.autoSyncCancel, () => autoSyncCancel());
+  handle(CH.autoSyncCancel, () => autoSyncCancel());
 
-  ipcMain.handle(CH.autoSyncRun, (event, projectId: unknown, input: unknown) => {
+  handle(CH.autoSyncRun, (event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const value = obj(input, "input");
     const raw = value.pcm;
@@ -712,15 +774,15 @@ export function registerIpc(): void {
   });
 
   /* ---- Neural vocal separator for the lyric sync (1.0.37) ---- */
-  ipcMain.handle(CH.autoSyncSeparatorDownload, (event) =>
+  handle(CH.autoSyncSeparatorDownload, (event) =>
     autoSyncSeparatorDownload((payload) => {
       if (!event.sender.isDestroyed()) event.sender.send(CH.autoSyncProgress, payload);
     }),
   );
 
-  ipcMain.handle(CH.autoSyncSeparatorDelete, () => autoSyncSeparatorDelete());
+  handle(CH.autoSyncSeparatorDelete, () => autoSyncSeparatorDelete());
 
-  ipcMain.handle(CH.autoSyncSeparate, (event, projectId: unknown, input: unknown) => {
+  handle(CH.autoSyncSeparate, (event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const value = obj(input, "input");
     const raw = value.pcm;
@@ -762,25 +824,25 @@ export function registerIpc(): void {
     return result;
   };
 
-  ipcMain.handle(CH.keysStatus, (_event, kind: unknown) => listStatus(kindOf(kind)));
-  ipcMain.handle(CH.keysAdd, (_event, kind: unknown, keys: unknown): KeyAddResult => {
+  handle(CH.keysStatus, (_event, kind: unknown) => listStatus(kindOf(kind)));
+  handle(CH.keysAdd, (_event, kind: unknown, keys: unknown): KeyAddResult => {
     const which = kindOf(kind);
     const outcome = keyList(which).add(str(keys, "keys", 200_000));
     return { status: listStatus(which), added: outcome.added, duplicates: outcome.duplicates, invalid: outcome.invalid };
   });
-  ipcMain.handle(CH.keysRemove, (_event, kind: unknown, index: unknown) => {
+  handle(CH.keysRemove, (_event, kind: unknown, index: unknown) => {
     const which = kindOf(kind);
     keyList(which).remove(slot(index));
     return listStatus(which);
   });
-  ipcMain.handle(CH.keysReset, (_event, kind: unknown, index: unknown) => {
+  handle(CH.keysReset, (_event, kind: unknown, index: unknown) => {
     const which = kindOf(kind);
     const entry = storedKeyInfo(which).find((key) => key.slot === slot(index));
     if (entry) KeyRing.reset(dbKeyStateStoreFor(which), entry.fp);
     return listStatus(which);
   });
-  ipcMain.handle(CH.keysTest, (_event, kind: unknown, index: unknown) => testKey(kindOf(kind), slot(index)));
-  ipcMain.handle(CH.keysTestAll, async (_event, kind: unknown) => {
+  handle(CH.keysTest, (_event, kind: unknown, index: unknown) => testKey(kindOf(kind), slot(index)));
+  handle(CH.keysTestAll, async (_event, kind: unknown) => {
     const which = kindOf(kind);
     const results: TtsTestResult[] = [];
     for (const entry of storedKeyInfo(which)) {
@@ -805,17 +867,17 @@ export function registerIpc(): void {
   /* ---- Gemini speech generation (1.0.20) ---- */
   let ttsAbort: AbortController | null = null;
 
-  ipcMain.handle(CH.ttsStatus, () => ttsStatus());
-  ipcMain.handle(CH.ttsSetModel, (_event, model: unknown) => {
+  handle(CH.ttsStatus, () => ttsStatus());
+  handle(CH.ttsSetModel, (_event, model: unknown) => {
     if (!isTtsModel(model)) throw new Error("unknown TTS model");
     setTtsModel(model);
     return ttsStatus();
   });
-  ipcMain.handle(CH.ttsPlan, (_event, projectId: unknown, target: unknown) => {
+  handle(CH.ttsPlan, (_event, projectId: unknown, target: unknown) => {
     if (target !== "dialogue" && target !== "story") throw new Error("target must be dialogue or story");
     return planForProject(id(projectId, "projectId"), target);
   });
-  ipcMain.handle(CH.ttsGenerate, async (event, projectId: unknown, input: unknown) => {
+  handle(CH.ttsGenerate, async (event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const value = obj(input, "input");
     const target = value.target;
@@ -850,15 +912,15 @@ export function registerIpc(): void {
       ttsAbort = null;
     }
   });
-  ipcMain.handle(CH.ttsCancel, () => {
+  handle(CH.ttsCancel, () => {
     ttsAbort?.abort();
   });
-  ipcMain.handle(CH.ttsVoiceSample, async (_event, voice: unknown) => {
+  handle(CH.ttsVoiceSample, async (_event, voice: unknown) => {
     if (!isTtsVoice(voice)) throw new Error("unknown voice");
     const mp3 = await voiceSample(voice, new KeyRing(loadApiKeys("tts"), dbKeyStateStore), ttsModel(), nodeTransport);
     return mp3.buffer.slice(mp3.byteOffset, mp3.byteOffset + mp3.byteLength);
   });
-  ipcMain.handle(CH.ttsConvertWav, (_event, projectId: unknown, kind: unknown) => {
+  handle(CH.ttsConvertWav, (_event, projectId: unknown, kind: unknown) => {
     if (kind !== "audio" && kind !== "story-audio") throw new Error("kind must be audio or story-audio");
     const result = convertProjectWavToMp3(id(projectId, "projectId"), kind);
     notifyChanged();
@@ -884,21 +946,21 @@ export function registerIpc(): void {
     }
   };
 
-  ipcMain.handle(CH.imageStatus, () => imageStatus());
-  ipcMain.handle(CH.imageSetOptions, (_event, input: unknown) => {
+  handle(CH.imageStatus, () => imageStatus());
+  handle(CH.imageSetOptions, (_event, input: unknown) => {
     const value = obj(input, "options");
     if (value.model !== undefined && !isImageModel(value.model)) throw new Error("unknown image model");
     if (value.size !== undefined && !isImageSize(value.size)) throw new Error("size must be 1K or 2K");
     setImageOptions({ model: isImageModel(value.model) ? value.model : undefined, size: isImageSize(value.size) ? value.size : undefined });
     return imageStatus();
   });
-  ipcMain.handle(CH.imagePlan, (_event, projectId: unknown) => planCover(id(projectId, "projectId")));
-  ipcMain.handle(CH.imageSaveScene, (_event, projectId: unknown, scene: unknown) => {
+  handle(CH.imagePlan, (_event, projectId: unknown) => planCover(id(projectId, "projectId")));
+  handle(CH.imageSaveScene, (_event, projectId: unknown, scene: unknown) => {
     const project = id(projectId, "projectId");
     loadProject(project);
     saveScene(project, str(scene, "scene", SCENE_MAX_CHARS * 2));
   });
-  ipcMain.handle(CH.imageWriteScene, (event, projectId: unknown) => {
+  handle(CH.imageWriteScene, (event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     const content = readProjectContent(loadProject(project));
     if (!isReeTalkContent(content)) throw new Error("cover images are made for ReeTalk dialogues");
@@ -920,7 +982,7 @@ export function registerIpc(): void {
       ),
     );
   });
-  ipcMain.handle(CH.imageGenerate, (event, projectId: unknown, input: unknown) => {
+  handle(CH.imageGenerate, (event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const value = obj(input, "input");
     const scene = str(value.scene, "scene", SCENE_MAX_CHARS * 2);
@@ -940,17 +1002,17 @@ export function registerIpc(): void {
       ),
     );
   });
-  ipcMain.handle(CH.imageApply, (_event, projectId: unknown, token: unknown) => {
+  handle(CH.imageApply, (_event, projectId: unknown, token: unknown) => {
     const project = id(projectId, "projectId");
     const media = applyCover(project, str(token, "token", 64));
     notifyChanged();
     return { media, warnings: [], durationSource: "container" as const };
   });
-  ipcMain.handle(CH.imageCancel, () => {
+  handle(CH.imageCancel, () => {
     imageAbort?.abort();
   });
 
-  ipcMain.handle(CH.marksSetReviewed, (_event, projectId: unknown, lineIds: unknown, reviewed: unknown) => {
+  handle(CH.marksSetReviewed, (_event, projectId: unknown, lineIds: unknown, reviewed: unknown) => {
     const project = id(projectId, "projectId");
     if (!Array.isArray(lineIds) || lineIds.length > 500) throw new Error("lineIds must be an array");
     const detail = setReviewed(
@@ -962,7 +1024,7 @@ export function registerIpc(): void {
     return detail;
   });
 
-  ipcMain.handle(CH.reviewApprove, (_event, projectId: unknown, input: unknown) => {
+  handle(CH.reviewApprove, (_event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const value = obj(input, "approval");
     const detail = approveProject(project, str(value.approver, "approver", 120), str(value.note, "note", 2000));
@@ -970,17 +1032,17 @@ export function registerIpc(): void {
     return detail;
   });
 
-  ipcMain.handle(CH.reviewRevoke, (_event, projectId: unknown) => {
+  handle(CH.reviewRevoke, (_event, projectId: unknown) => {
     const detail = revokeApproval(id(projectId, "projectId"), "operator");
     notifyChanged();
     return detail;
   });
 
-  ipcMain.handle(CH.exportPreflight, (_event, projectId: unknown) => {
+  handle(CH.exportPreflight, (_event, projectId: unknown) => {
     return getProjectDetail(id(projectId, "projectId")).preflight;
   });
 
-  ipcMain.handle(CH.exportQuick, (_event, projectId: unknown, input: unknown) => {
+  handle(CH.exportQuick, (_event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const raw = input === undefined || input === null ? {} : obj(input, "input");
     const outcome = runQuickExport(
@@ -995,7 +1057,7 @@ export function registerIpc(): void {
     return outcome;
   });
 
-  ipcMain.handle(CH.exportRun, (_event, projectId: unknown, options: unknown) => {
+  handle(CH.exportRun, (_event, projectId: unknown, options: unknown) => {
     const project = id(projectId, "projectId");
     const value = obj(options, "options");
     const outcome = runExport(
@@ -1012,9 +1074,9 @@ export function registerIpc(): void {
     return outcome;
   });
 
-  ipcMain.handle(CH.exportVerify, (_event, exportId: unknown) => verifyExportReport(id(exportId, "exportId")));
+  handle(CH.exportVerify, (_event, exportId: unknown) => verifyExportReport(id(exportId, "exportId")));
 
-  ipcMain.handle(CH.exportStage, async (_event, exportId: unknown) => {
+  handle(CH.exportStage, async (_event, exportId: unknown) => {
     const target = await pickFolder("Choose a folder that will host the pack");
     if (!target) return null;
     const bundle = stageExport(id(exportId, "exportId"), target);
@@ -1022,13 +1084,13 @@ export function registerIpc(): void {
     return bundle;
   });
 
-  ipcMain.handle(CH.exportPublish, async (_event, exportId: unknown, manifestUrl: unknown) => {
+  handle(CH.exportPublish, async (_event, exportId: unknown, manifestUrl: unknown) => {
     const outcome = await publishExport(id(exportId, "exportId"), str(manifestUrl, "manifestUrl", 2000));
     notifyChanged();
     return outcome;
   });
 
-  ipcMain.handle(CH.exportOpenFolder, (_event, exportId: unknown) => {
+  handle(CH.exportOpenFolder, (_event, exportId: unknown) => {
     const rows = all<{ pack_path: string }>("SELECT pack_path FROM exports WHERE export_id = ?", [id(exportId, "exportId")]);
     const packPath = rows[0]?.pack_path;
     if (!packPath) throw new Error("export not found");
@@ -1036,7 +1098,7 @@ export function registerIpc(): void {
     else shell.openPath(path.dirname(packPath));
   });
 
-  ipcMain.handle(CH.statsGet, (_event, scope: unknown) => {
+  handle(CH.statsGet, (_event, scope: unknown) => {
     const value = obj(scope, "scope");
     const allowed = ["latest-published", "latest-exported", "drafts", "all-versions"];
     if (!allowed.includes(str(value.scope, "scope", 32))) throw new Error("unknown stats scope");
@@ -1051,7 +1113,7 @@ export function registerIpc(): void {
     });
   });
 
-  ipcMain.handle(CH.statsSave, async (_event, scope: unknown, format: unknown) => {
+  handle(CH.statsSave, async (_event, scope: unknown, format: unknown) => {
     const value = obj(scope, "scope");
     const report = computeStats({
       scope: str(value.scope, "scope", 32) as StatsScope["scope"],
@@ -1086,11 +1148,11 @@ export function registerIpc(): void {
     }
     return out;
   };
-  ipcMain.handle(CH.classState, (_event, projectId: unknown) => {
+  handle(CH.classState, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     return classState(project, songContent(project), getSettings().publishClass);
   });
-  ipcMain.handle(CH.classImportAudio, async (_event, projectId: unknown, track: unknown, dropped: unknown) => {
+  handle(CH.classImportAudio, async (_event, projectId: unknown, track: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
     const which = classTrack(track);
     const content = songContent(project);
@@ -1108,7 +1170,7 @@ export function registerIpc(): void {
     notifyChanged();
     return classState(project, content, getSettings().publishClass);
   });
-  ipcMain.handle(CH.classRemoveAudio, (_event, projectId: unknown, track: unknown) => {
+  handle(CH.classRemoveAudio, (_event, projectId: unknown, track: unknown) => {
     const project = id(projectId, "projectId");
     const which = classTrack(track);
     removeClassTrack(project, which);
@@ -1116,7 +1178,7 @@ export function registerIpc(): void {
     notifyChanged();
     return classState(project, songContent(project), getSettings().publishClass);
   });
-  ipcMain.handle(CH.classSaveTimings, (_event, projectId: unknown, track: unknown, entries: unknown, overwrite: unknown) => {
+  handle(CH.classSaveTimings, (_event, projectId: unknown, track: unknown, entries: unknown, overwrite: unknown) => {
     const project = id(projectId, "projectId");
     const which = classTrack(track);
     if (!Array.isArray(entries) || entries.length > 2000) throw new Error("entries must be a list of at most 2000 timings");
@@ -1137,7 +1199,7 @@ export function registerIpc(): void {
     const result = saveClassTimings(project, content, which, list, overwrite === true);
     return { ...result, state: classState(project, content, getSettings().publishClass) };
   });
-  ipcMain.handle(CH.classClearTimings, (_event, projectId: unknown, track: unknown, segmentIds: unknown) => {
+  handle(CH.classClearTimings, (_event, projectId: unknown, track: unknown, segmentIds: unknown) => {
     const project = id(projectId, "projectId");
     const which = classTrack(track);
     const ids =
@@ -1146,19 +1208,19 @@ export function registerIpc(): void {
     clearClassTimings(project, content, which, ids);
     return classState(project, content, getSettings().publishClass);
   });
-  ipcMain.handle(CH.classSetVoices, (_event, projectId: unknown, voices: unknown) => {
+  handle(CH.classSetVoices, (_event, projectId: unknown, voices: unknown) => {
     const project = id(projectId, "projectId");
     setClassVoices(project, classVoicePatch(voices));
     return classState(project, songContent(project), getSettings().publishClass);
   });
-  ipcMain.handle(CH.classTtsPlan, (_event, projectId: unknown, track: unknown) => {
+  handle(CH.classTtsPlan, (_event, projectId: unknown, track: unknown) => {
     const project = id(projectId, "projectId");
     const which = classTrack(track);
     const doc = readClassStore(project);
     const plan = classPlanForProject(project, which, doc.voices);
     return { ...plan, replaces: !!doc.tracks[which] };
   });
-  ipcMain.handle(CH.classTtsGenerate, async (event, projectId: unknown, input: unknown) => {
+  handle(CH.classTtsGenerate, async (event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const value = obj(input, "input");
     const track = classTrack(value.track);
@@ -1196,11 +1258,11 @@ export function registerIpc(): void {
     if (!content.voices) throw new Error("this project has no voices / این پروژه ویس ندارد");
     return content;
   };
-  ipcMain.handle(CH.voicesState, (_event, projectId: unknown) => {
+  handle(CH.voicesState, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     return voicesState(project, songContent(project), publishVoices());
   });
-  ipcMain.handle(CH.voicesImportBox, async (_event, projectId: unknown, box: unknown, dropped: unknown) => {
+  handle(CH.voicesImportBox, async (_event, projectId: unknown, box: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
     const which = boxIdOf(box);
     const content = voicesContent(project);
@@ -1218,14 +1280,14 @@ export function registerIpc(): void {
     notifyChanged();
     return voicesState(project, content, publishVoices());
   });
-  ipcMain.handle(CH.voicesRemoveBox, (_event, projectId: unknown, box: unknown) => {
+  handle(CH.voicesRemoveBox, (_event, projectId: unknown, box: unknown) => {
     const project = id(projectId, "projectId");
     const which = boxIdOf(box);
     removeVoiceBoxFile(project, which);
     audit(project, "voices-remove-box", "operator", { box: which });
     return voicesState(project, songContent(project), publishVoices());
   });
-  ipcMain.handle(CH.voicesImportSource, async (_event, projectId: unknown, dropped: unknown) => {
+  handle(CH.voicesImportSource, async (_event, projectId: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
     const content = voicesContent(project);
     const file = await fileFromDropOrDialog(
@@ -1242,13 +1304,13 @@ export function registerIpc(): void {
     notifyChanged();
     return voicesState(project, content, publishVoices());
   });
-  ipcMain.handle(CH.voicesRemoveSource, (_event, projectId: unknown) => {
+  handle(CH.voicesRemoveSource, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     removeVoiceSource(project);
     audit(project, "voices-remove-source", "operator", {});
     return voicesState(project, songContent(project), publishVoices());
   });
-  ipcMain.handle(CH.voicesSaveBounds, (_event, projectId: unknown, entries: unknown, overwrite: unknown) => {
+  handle(CH.voicesSaveBounds, (_event, projectId: unknown, entries: unknown, overwrite: unknown) => {
     const project = id(projectId, "projectId");
     const content = voicesContent(project);
     if (!Array.isArray(entries) || entries.length > 6) throw new Error("entries must be a list of at most 6 bounds");
@@ -1269,7 +1331,7 @@ export function registerIpc(): void {
     const result = saveVoiceBounds(project, parsed, overwrite === true);
     return { applied: result.applied, kept: result.kept, state: voicesState(project, content, publishVoices()) };
   });
-  ipcMain.handle(CH.voicesCut, (_event, projectId: unknown, input: unknown) => {
+  handle(CH.voicesCut, (_event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const content = voicesContent(project);
     const value = obj(input, "input");
@@ -1287,7 +1349,7 @@ export function registerIpc(): void {
     notifyChanged();
     return voicesState(project, content, publishVoices());
   });
-  ipcMain.handle(CH.voicesRecord, (_event, projectId: unknown, input: unknown) => {
+  handle(CH.voicesRecord, (_event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const content = voicesContent(project);
     const value = obj(input, "input");
@@ -1308,9 +1370,9 @@ export function registerIpc(): void {
     if (!/^[a-z]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(text)) throw new Error("invalid ReeView project id");
     return text;
   };
-  ipcMain.handle(CH.reeviewList, () => listReeviewProjects());
-  ipcMain.handle(CH.reeviewState, (_event, projectId: unknown) => reeviewState(reeviewId(projectId)));
-  ipcMain.handle(CH.reeviewImport, (_event, dropped: unknown) => {
+  handle(CH.reeviewList, () => listReeviewProjects());
+  handle(CH.reeviewState, (_event, projectId: unknown) => reeviewState(reeviewId(projectId)));
+  handle(CH.reeviewImport, (_event, dropped: unknown) => {
     return (async () => {
       const file = await fileFromDropOrDialog(dropped, DRAFT_EXTENSIONS, "draft", [{ name: "ReeView JSON", extensions: ["json"] }], "Import a ReeView film JSON");
       if (!file) return null;
@@ -1322,21 +1384,21 @@ export function registerIpc(): void {
       return outcome;
     })();
   });
-  ipcMain.handle(CH.reeviewDelete, (_event, projectId: unknown) => {
+  handle(CH.reeviewDelete, (_event, projectId: unknown) => {
     deleteReeviewProject(reeviewId(projectId));
     removeRvReelsDoc(reeviewId(projectId));
     notifyChanged();
   });
-  ipcMain.handle(CH.reeviewSaveDraft, (_event, projectId: unknown, draft: unknown, renamed: unknown, timing: unknown) => {
+  handle(CH.reeviewSaveDraft, (_event, projectId: unknown, draft: unknown, renamed: unknown, timing: unknown) => {
     const project = reeviewId(projectId);
     const map = reeviewRenamed(renamed);
     return reeviewState(project, saveReeviewDraft(project, draft, map, timing === undefined || timing === null ? undefined : reeviewTimingInput(timing)));
   });
-  ipcMain.handle(CH.reeviewTiming, (_event, projectId: unknown, input: unknown) => {
+  handle(CH.reeviewTiming, (_event, projectId: unknown, input: unknown) => {
     const project = reeviewId(projectId);
     return reeviewState(project, setReeviewTiming(project, reeviewTimingInput(input)));
   });
-  ipcMain.handle(CH.reeviewRestore, (_event, projectId: unknown, input: unknown) => {
+  handle(CH.reeviewRestore, (_event, projectId: unknown, input: unknown) => {
     const project = reeviewId(projectId);
     const value = obj(input, "input");
     const timing = reeviewTimingInput(value);
@@ -1354,7 +1416,7 @@ export function registerIpc(): void {
       }),
     );
   });
-  ipcMain.handle(CH.reeviewLinkVideo, (_event, projectId: unknown, dropped: unknown) => {
+  handle(CH.reeviewLinkVideo, (_event, projectId: unknown, dropped: unknown) => {
     return (async () => {
       const project = reeviewId(projectId);
       const file = await fileFromDropOrDialog(dropped, REEVIEW_VIDEO_EXTENSIONS, "media", [{ name: "Video", extensions: [...REEVIEW_VIDEO_EXTENSIONS] }], "Select the film video");
@@ -1364,11 +1426,11 @@ export function registerIpc(): void {
       return reeviewState(project, await inspectReeviewVideo(project));
     })();
   });
-  ipcMain.handle(CH.reeviewVideoProbe, (_event, projectId: unknown, probe: unknown) => {
+  handle(CH.reeviewVideoProbe, (_event, projectId: unknown, probe: unknown) => {
     const project = reeviewId(projectId);
     return reeviewState(project, saveReeviewVideoProbe(project, obj(probe, "probe")));
   });
-  ipcMain.handle(CH.reeviewStoreClip, (_event, projectId: unknown, cardId: unknown, bytes: unknown, meta: unknown) => {
+  handle(CH.reeviewStoreClip, (_event, projectId: unknown, cardId: unknown, bytes: unknown, meta: unknown) => {
     const project = reeviewId(projectId);
     const card = str(cardId, "cardId", 8);
     if (!(bytes instanceof Uint8Array)) throw new Error("bytes must be a Uint8Array");
@@ -1386,23 +1448,23 @@ export function registerIpc(): void {
     notifyChanged();
     return reeviewState(project, doc);
   });
-  ipcMain.handle(CH.reeviewExport, (_event, projectId: unknown) => {
+  handle(CH.reeviewExport, (_event, projectId: unknown) => {
     const outcome = exportReeviewPack(reeviewId(projectId), getSettings().archiveDir);
     notifyChanged();
     return outcome;
   });
-  ipcMain.handle(CH.reeviewUseFfmpeg, async (_event, projectId: unknown) => {
+  handle(CH.reeviewUseFfmpeg, async (_event, projectId: unknown) => {
     const project = reeviewId(projectId);
     return reeviewState(project, await inspectReeviewVideo(project, true));
   });
-  ipcMain.handle(CH.reeviewPreview, async (event, projectId: unknown) => {
+  handle(CH.reeviewPreview, async (event, projectId: unknown) => {
     const project = reeviewId(projectId);
     const doc = await buildReeviewPreview(project, (payload) => {
       if (!event.sender.isDestroyed()) event.sender.send(CH.reeviewProgress, payload);
     });
     return reeviewState(project, doc);
   });
-  ipcMain.handle(CH.reeviewCutFfmpeg, async (event, projectId: unknown, cardIds: unknown, size: unknown) => {
+  handle(CH.reeviewCutFfmpeg, async (event, projectId: unknown, cardIds: unknown, size: unknown) => {
     const project = reeviewId(projectId);
     if (!Array.isArray(cardIds) || cardIds.length > 64) throw new Error("cardIds must be a list");
     const cards = cardIds.map((item) => str(item, "cardId", 8));
@@ -1414,25 +1476,25 @@ export function registerIpc(): void {
     notifyChanged();
     return { made: outcome.made, errors: outcome.errors, cancelled: outcome.cancelled, state: reeviewState(project, outcome.doc) };
   });
-  ipcMain.handle(CH.reeviewCancelFfmpeg, () => cancelReeviewFfmpeg());
-  ipcMain.handle(CH.reeviewReelsLoad, (_event, projectId: unknown) => readRvReelsDoc(reeviewId(projectId)));
-  ipcMain.handle(CH.reeviewReelsSave, (_event, projectId: unknown, doc: unknown) => writeRvReelsDoc(reeviewId(projectId), obj(doc, "doc")));
-  ipcMain.handle(CH.reeviewSaveJson, (_event, projectId: unknown) => {
+  handle(CH.reeviewCancelFfmpeg, () => cancelReeviewFfmpeg());
+  handle(CH.reeviewReelsLoad, (_event, projectId: unknown) => readRvReelsDoc(reeviewId(projectId)));
+  handle(CH.reeviewReelsSave, (_event, projectId: unknown, doc: unknown) => writeRvReelsDoc(reeviewId(projectId), obj(doc, "doc")));
+  handle(CH.reeviewSaveJson, (_event, projectId: unknown) => {
     const doc = readReeviewDoc(reeviewId(projectId));
     return saveTextFile({ defaultName: `${doc.id}.reeview.json`, contents: `${JSON.stringify(doc.draft, null, 2)}\n`, filters: [{ name: "ReeView JSON", extensions: ["json"] }] });
   });
-  ipcMain.handle(CH.voicesSetVoice, (_event, projectId: unknown, voice: unknown) => {
+  handle(CH.voicesSetVoice, (_event, projectId: unknown, voice: unknown) => {
     const project = id(projectId, "projectId");
     if (voice !== null && voice !== undefined && !isTtsVoice(voice)) throw new Error(`unknown voice ${String(voice)}`);
     setVoicesVoice(project, (voice as TtsVoiceName | null | undefined) ?? null);
     return voicesState(project, songContent(project), publishVoices());
   });
-  ipcMain.handle(CH.voicesTtsPlan, (_event, projectId: unknown, voice: unknown) => {
+  handle(CH.voicesTtsPlan, (_event, projectId: unknown, voice: unknown) => {
     const project = id(projectId, "projectId");
     if (voice !== null && voice !== undefined && !isTtsVoice(voice)) throw new Error(`unknown voice ${String(voice)}`);
     return voicesPlanForProject(project, (voice as TtsVoiceName | null | undefined) ?? undefined);
   });
-  ipcMain.handle(CH.voicesTtsGenerate, async (event, projectId: unknown, input: unknown) => {
+  handle(CH.voicesTtsGenerate, async (event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
     const value = obj(input ?? {}, "input");
     if (value.voice !== undefined && value.voice !== null && !isTtsVoice(value.voice)) throw new Error(`unknown voice ${String(value.voice)}`);
@@ -1456,7 +1518,7 @@ export function registerIpc(): void {
       ttsAbort = null;
     }
   });
-  ipcMain.handle(CH.voicesSaveSheet, (_event, projectId: unknown) => {
+  handle(CH.voicesSaveSheet, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     const content = voicesContent(project);
     return saveTextFile({
@@ -1467,11 +1529,11 @@ export function registerIpc(): void {
   });
 
   /* Reels / social content (1.0.45): specs and copied media live outside the project content. */
-  ipcMain.handle(CH.reelsLoad, (_event, projectId: unknown) => readReelsDoc(id(projectId, "projectId")));
+  handle(CH.reelsLoad, (_event, projectId: unknown) => readReelsDoc(id(projectId, "projectId")));
 
-  ipcMain.handle(CH.reelsSave, (_event, projectId: unknown, doc: unknown) => writeReelsDoc(id(projectId, "projectId"), obj(doc, "doc")));
+  handle(CH.reelsSave, (_event, projectId: unknown, doc: unknown) => writeReelsDoc(id(projectId, "projectId"), obj(doc, "doc")));
 
-  ipcMain.handle(CH.reelsImport, async (_event, kind: unknown, dropped: unknown) => {
+  handle(CH.reelsImport, async (_event, kind: unknown, dropped: unknown) => {
     if (kind !== "video" && kind !== "image") throw new Error("kind must be video or image");
     const extensions: readonly string[] = kind === "video" ? REEL_VIDEO_EXTENSIONS : REEL_IMAGE_EXTENSIONS;
     let files: string[];
@@ -1491,7 +1553,7 @@ export function registerIpc(): void {
     return files.map((file) => importReelAsset(file, kind));
   });
 
-  ipcMain.handle(CH.reelsDescribe, (_event, assets: unknown) => {
+  handle(CH.reelsDescribe, (_event, assets: unknown) => {
     if (!Array.isArray(assets) || assets.length > 200) throw new Error("assets must be a list");
     return assets
       .map((entry) => {
@@ -1501,7 +1563,7 @@ export function registerIpc(): void {
       .filter((entry) => entry !== null);
   });
 
-  ipcMain.handle(CH.reelsSaveOutput, async (_event, input: unknown) => {
+  handle(CH.reelsSaveOutput, async (_event, input: unknown) => {
     const value = obj(input, "input");
     const kind = value.kind;
     if (kind !== "mp4" && kind !== "png") throw new Error("kind must be mp4 or png");

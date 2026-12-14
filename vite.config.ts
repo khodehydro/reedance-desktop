@@ -1,7 +1,13 @@
+import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { RENDERER_CSP as CSP } from "./src/shared/csp";
+import { assertStubsExist, edition, editionDefine, operatorStubsVite } from "./scripts/edition.mjs";
+
+/** Studio or operator (1.0.55, scripts/edition.mjs). */
+const which = edition();
+if (which === "operator") assertStubsExist();
 
 /**
  * The production renderer is loaded from `file://` inside Electron, so the CSP
@@ -22,10 +28,42 @@ function cspPlugin(): Plugin {
   };
 }
 
+/** The static boot splash and the window title name the operator app in its build. */
+function editionHtmlPlugin(): Plugin {
+  return {
+    name: "reedance-edition-html",
+    transformIndexHtml(html) {
+      return which === "operator" ? html.replaceAll("Reedance Studio", "Reedance Operator") : html;
+    },
+  };
+}
+
+/** Which source files ended up in the renderer bundle (scripts/check-edition.mjs reads it). */
+function editionModulesPlugin(): Plugin {
+  return {
+    name: "reedance-edition-modules",
+    apply: "build",
+    generateBundle(_options, bundle) {
+      const inputs = new Set<string>();
+      for (const item of Object.values(bundle)) {
+        if (item.type !== "chunk") continue;
+        for (const id of item.moduleIds) {
+          const relative = path.relative(__dirname, id.split("?")[0]).split(path.sep).join("/");
+          if (!relative.startsWith("..") && !relative.startsWith("\0")) inputs.add(relative);
+        }
+      }
+      const dir = path.resolve(__dirname, "dist/edition");
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, "renderer-inputs.json"), `${JSON.stringify({ edition: which, inputs: [...inputs].sort() }, null, 2)}\n`);
+    },
+  };
+}
+
 export default defineConfig({
   root: "src/renderer",
   base: "./",
-  plugins: [react(), cspPlugin()],
+  plugins: which === "operator" ? [operatorStubsVite(), react(), cspPlugin(), editionHtmlPlugin(), editionModulesPlugin()] : [react(), cspPlugin(), editionModulesPlugin()],
+  define: editionDefine(which),
   resolve: {
     alias: {
       "@shared": path.resolve(__dirname, "src/shared"),

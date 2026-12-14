@@ -18,6 +18,61 @@
 - `lexemeId` در همهٔ زبان‌ها اسلاگ لاتین است (روسی با آوانویسی، مثل `ru:lyubov`؛ آلمانی `ä→ae`؛ فرانسوی بدون اعراب). قواعد کامل در پرامپت ایجنت محتوا آمده است.
 - اگر پیش‌نویس فیلد `level` نداشته باشد، در تب «نمای کلی» سطح A1–C2 را انتخاب کنید؛ تا آن زمان خروجی قفل است.
 
+## نرم‌افزار اپراتور (Reedance Operator) و «بستهٔ کار» (از نسخهٔ 1.0.55)
+
+از این نسخه دو نرم‌افزار جدا از همین کد ساخته می‌شود:
+
+| | **Reedance Studio** (فقط صاحب کار) | **Reedance Operator** (اپراتورهای بخش آهنگ) |
+| --- | --- | --- |
+| نصب‌کننده | `Reedance-Studio-Setup-…exe` | `Reedance-Operator-Setup-…exe` |
+| آهنگ: تایم‌لاین، متن و واژه، داستان، آموزش، آزمون، ویس‌ها، شبیه‌ساز اندروید | ✓ | ✓ |
+| سینک خودکار Whisper، LRCLIB، جداکنندهٔ صدا، Gemini (صدا و تصویر) | ✓ | ✓ (هر اپراتور کلید Gemini خودش را می‌گذارد) |
+| ری‌تاک، ReeView، ریلز، کلاس، آمار | ✓ | — |
+| بازبینی و خروجی `.rdpack`، انتشار، کلیدهای بسته | ✓ | — |
+| خروجی «بستهٔ کار» (`.rdwork`) | ✓ | ✓ |
+
+**چرا امن است:** در نصب‌کنندهٔ اپراتور کد بخش‌های استودیو اصلاً نیست؛ نه کلید `.rdpack`، نه کلید امضا، نه ffmpeg و نه صفحه‌های ری‌تاک، ReeView، ریلز، کلاس، آمار و خروجی. ساخت اپراتور همیشه با `scripts/check-edition.mjs` بررسی می‌شود. اگر حتی یک فایل از بخش‌های استودیو یا یکی از کلیدها داخل ساخت باشد، CI متوقف می‌شود و نصب‌کننده‌ای ساخته نمی‌شود. اپراتور با هیچ ترفندی در رابط کاربری هم نمی‌تواند خروجی اندروید بگیرد، چون پردازش اصلی برنامه همهٔ کانال‌های مخصوص استودیو را رد می‌کند.
+
+دو برنامه کنار هم نصب می‌شوند. شناسه، میان‌بر و پوشهٔ داده‌شان (`%APPDATA%\Reedance Operator`) جداست.
+
+### کار اپراتور
+
+1. **تنظیمات ← اپراتور:** نام خود را یک بار وارد کنید. این نام با تاریخ و ساعت در هر بستهٔ کار ثبت می‌شود. اگر خالی باشد، اولین خروجی آن را می‌پرسد.
+2. **تنظیمات ← ساخت صدا با Gemini TTS:** کلیدهای Gemini خودتان را بگذارید. کلیدها فقط روی کامپیوتر خودتان و رمزگذاری‌شده با ویندوز می‌مانند و داخل بستهٔ کار نمی‌روند.
+3. جیسون آهنگ (`.rddraft.json`) را رها کنید. اپراتور فقط آهنگ را می‌پذیرد و پیش‌نویس ری‌تاک یا ReeView را با پیام روشن رد می‌کند. بعد صوت و کاور را اضافه کنید، خطوط را سینک و بازبینی کنید، داستان و ویس‌ها را بسازید و در شبیه‌ساز ببینید. همهٔ این کارها مثل استودیوست.
+4. در سربرگ پروژه **«خروجی بستهٔ کار»** را بزنید. یک یادداشت اختیاری برای بازبین بنویسید (مثلاً «کورس دوم را دو بار چک کردم») و **«ذخیرهٔ بستهٔ کار…»** را بزنید.
+5. فایل `‎<شناسهٔ آهنگ>-<زبان>-YYYY-MM-DD-HHMM.rdwork` را برای صاحب کار بفرستید (تلگرام، درایو، فلش و…).
+
+### داخل بستهٔ کار
+
+یک فایل است و همهٔ کار همان آهنگ در آن است:
+
+- جیسون کامل؛
+- زمان همهٔ خطوط و وضعیت بازبینی‌شان؛
+- سینک داستان؛
+- صوت آهنگ، کاور و صوت داستان؛
+- ویس‌های معلم با همهٔ فایل‌هایشان؛
+- نام اپراتور، تاریخ، یادداشت و نسخهٔ برنامه.
+
+فایل با AES-256-GCM و کلید جداگانهٔ `work-1` رمز شده است، که با کلید بستهٔ اندروید فرق دارد. هر تغییر یا خرابی، حتی یک بایت، باعث می‌شود بسته باز نشود. هیچ برنامهٔ عمومی (ZIP، 7-Zip و…) آن را باز نمی‌کند. بستهٔ کار هرگز به اپ اندروید نمی‌رسد.
+
+### کار صاحب کار در استودیو
+
+1. فایل `.rdwork` را روی پنجرهٔ استودیو رها کنید، یا از نوار کناری **«بستهٔ کار»** / دکمهٔ **«باز کردن بستهٔ کار»** را بزنید.
+2. پیش از هر تغییری، پیش‌نمایش نشان می‌دهد این موارد چه هستند:
+   - آهنگ، زبان، اپراتور، تاریخ و یادداشت؛
+   - تعداد خطوط تایم‌شده و بازبینی‌شده؛
+   - صوت، کاور، داستان و ویس‌ها؛
+   - خطاها و هشدارهای محتوا.
+3. **«ساخت پروژه»** (آهنگ تازه) یا **«به‌روزرسانی پروژه»** (آهنگ موجود) را بزنید. در به‌روزرسانی:
+   - جیسون جایگزین می‌شود.
+   - فقط رسانه‌ای که فرق دارد عوض می‌شود.
+   - زمان‌ها و بازبینی‌ها همان بسته می‌شوند.
+   - ویس‌ها با ویس‌های بسته جایگزین می‌شوند.
+4. سربرگ پروژه برچسب **«از بستهٔ کار: نام اپراتور · تاریخ»** دارد. همه‌چیز را چک کنید و از **«بازبینی و خروجی»** بستهٔ نهایی `.rdpack` را بگیرید. خروجی نهایی فقط در استودیو ساخته می‌شود.
+
+استودیو هم می‌تواند از هر آهنگ بستهٔ کار بسازد تا آن را برای اصلاح به اپراتور برگرداند. اپراتور آن را در Reedance Operator باز می‌کند، اصلاح می‌کند و دوباره بستهٔ کار می‌فرستد.
+
 ## ساخت صدا با Gemini (از نسخهٔ 1.0.20)
 
 ۱. کلید API را از [aistudio.google.com/api-keys](https://aistudio.google.com/api-keys) بسازید و در **تنظیمات ← ساخت صدا با Gemini TTS** بچسبانید و «ذخیره کلید» را بزنید. کلید فقط روی همین کامپیوتر و رمزگذاری‌شده با ویندوز ذخیره می‌شود.
@@ -620,6 +675,17 @@ Install `Reedance-Studio-Setup-1.0.54-x64.exe`, accept the SmartScreen warning (
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
+
+**Reedance Operator and work packages (1.0.55).** The same code now builds two apps. **Reedance Studio** stays with the owner. **Reedance Operator** (`Reedance-Operator-Setup-…exe`) is for the song operators.
+
+- **What the operator app has:** songs only. That covers the timeline, text and words, story, learning, quiz, teacher voices, the Android simulator, Whisper sync, LRCLIB, the voice separator and Gemini voice and image. Each operator enters their own Gemini keys.
+- **What it leaves out:** ReeTalk, ReeView, reels, class, statistics, review and export, `.rdpack`, publishing and the pack keys.
+- **Why it is safe:** the operator build swaps every studio-only module for a stub. `scripts/check-edition.mjs` then fails the build if any studio source file, the pack key or the signing key is inside. The main process refuses every studio-only IPC channel as well.
+- **Side by side:** the two apps install next to each other, each with its own appId, shortcut and data folder.
+
+The operator sets their name once in **Settings → Operator**, does the song, and presses **Export work package** in the project header (an optional note goes to the reviewer). The result is one `<songId>-<lang>-YYYY-MM-DD-HHMM.rdwork` file. It holds the full JSON, every lyric timing and review mark, the story timings, the song audio, the cover, the story audio, the teacher voices with their recordings, and the operator name, date, note and app version. The file is sealed with AES-256-GCM under the separate `work-1` key, and any changed byte makes it refuse to open.
+
+In the Studio, drop the `.rdwork` on the window, or use **Work package** in the sidebar. A preview shows the song, operator, date, note, timed and reviewed lines, media, voices and content issues. Then press **Create project** or **Update project**. An update replaces the JSON, changes only the media that differs, and takes the package's timings, reviews and voices. The project header then shows **"From work package: operator · date"**. Review it and make the final `.rdpack` with **Review & export**, which exists only in the Studio. The Studio can also export a work package to send a song back to an operator for fixes.
 
 **Teacher voices (1.0.48).** The new **Voices** tab (after Class) holds a few short teaching boxes per song (usually 3–5, at most 6). Each box is one point the other tabs do not give, or one of theirs explained more clearly: colloquial forms, pronunciation and listening, the meaning behind a line, real-conversation use, or a common mistake of Persian speakers. The teacher talks 1.5–3 minutes per box, then 1–3 checks open inside the same box. The voices live in the same song JSON (`voices` in the rddraft and lesson.json). Full guide, contract, app behaviour and ready prompts: `docs/interop/SONG_VOICES_FA.md`.
 - **Boxes & editing:** the teacher and every box with length, check count and "free" on the first box; add, move, delete; title, focus, song lines (play the snippet), key point, examples, links to this lesson's words/grammar/idioms, the full teacher script (character count and estimated length) and checks of six types (choice, true/false, blank, order, match, listen). Undo with Ctrl+Z.

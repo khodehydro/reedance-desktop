@@ -1,0 +1,77 @@
+# Reedance Operator (1.0.55): the song operator's app, built from the same
+# repository with REEDANCE_EDITION=operator (scripts/edition.mjs). Its own
+# appId, name and data folder, so it installs next to Reedance Studio.
+# Build: REEDANCE_EDITION=operator npm run build   (also runs check-edition)
+#        npx electron-builder --win nsis --x64 --publish never --config electron-builder.operator.yml
+appId: com.hydroteam.reedance.operator
+productName: Reedance Operator
+copyright: Copyright © 2026 HYDRO team
+
+directories:
+  buildResources: build
+  output: release-operator
+
+# Only the JSON Schemas the main process validates drafts with; none of the
+# fixtures (test packs, test keys) and none of the studio-only build info.
+files:
+  - dist/**/*
+  - "!dist/edition/**"
+  - contracts/*.json
+  - package.json
+  - "!**/*.map"
+  - "!**/*.ts"
+
+# whisper.cpp (automatic sync) and stems.cpp (vocal separator). No ffmpeg:
+# it is only for ReeView, which is not in this app.
+extraResources:
+  - from: vendor/whisper
+    to: whisper
+    filter:
+      - "**/*"
+  - from: vendor/stems
+    to: stems
+    filter:
+      - "**/*"
+
+asar: true
+asarUnpack:
+  - dist/main/sql-wasm.wasm
+
+extraMetadata:
+  name: reedance-operator
+  productName: Reedance Operator
+  main: dist/main/index.js
+  description: Reedance Operator — the song operator's app. Sync, story, voices and simulators for one song, handed to Reedance Studio as an encrypted work package (.rdwork).
+  homepage: https://github.com/khodehydro/reedance
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Reedance-Operator-Setup-${version}-${arch}.${ext}
+  legalTrademarks: HYDRO team
+  verifyUpdateCodeSignature: false
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Reedance Operator
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  menuCategory: false
+  artifactName: Reedance-Operator-Setup-${version}-${arch}.${ext}
+
+linux:
+  icon: build/icon.png
+  category: AudioVideo
+
+publish: null

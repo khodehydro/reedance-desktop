@@ -18,4 +18,8 @@ step("building renderer (vite)", process.execPath, [
   "build",
 ]);
 step("building main + preload (esbuild)", process.execPath, [path.join(root, "scripts/build-main.mjs")]);
-console.log("\n✓ build complete → dist/");
+// Operator (1.0.55): prove that no studio code or key reached the bundles.
+if ((process.env.REEDANCE_EDITION ?? "studio").trim().toLowerCase() === "operator") {
+  step("checking the operator edition", process.execPath, [path.join(root, "scripts/check-edition.mjs")]);
+}
+console.log(`\n✓ build complete (${process.env.REEDANCE_EDITION || "studio"}) → dist/`);

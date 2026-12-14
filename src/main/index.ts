@@ -11,6 +11,8 @@ import { ensureStudioKeys } from "./keys";
 import { ensureDirs } from "./paths";
 import { registerMediaProtocol, registerMediaScheme } from "./protocol";
 import { nextZoomLevel, zoomKeyAction, type ZoomAction } from "./zoom";
+import { APP_NAME, IS_OPERATOR } from "../shared/edition";
+import type { AppCommand } from "../shared/types";
 
 const isDev = process.env.REEDANCE_DEV === "1";
 const isSmokeTest = process.argv.includes("--smoke-test");
@@ -22,7 +24,7 @@ if (!app.requestSingleInstanceLock()) {
 
 registerMediaScheme();
 
-function sendCommand(command: "import-draft" | "new-project" | "open-settings" | "open-stats"): void {
+function sendCommand(command: AppCommand): void {
   for (const window of BrowserWindow.getAllWindows()) {
     window.webContents.send(CH.appCommand, command);
   }
@@ -42,8 +44,11 @@ function buildMenu(): void {
       submenu: [
         { label: "Import draft…", accelerator: "CmdOrCtrl+O", click: () => sendCommand("import-draft") },
         { label: "New project…", accelerator: "CmdOrCtrl+N", click: () => sendCommand("new-project") },
+        { label: "Open work package (.rdwork)…", accelerator: "CmdOrCtrl+Shift+O", click: () => sendCommand("import-work") },
         { type: "separator" },
-        { label: "Statistics", accelerator: "CmdOrCtrl+Shift+S", click: () => sendCommand("open-stats") },
+        ...(IS_OPERATOR
+          ? []
+          : ([{ label: "Statistics", accelerator: "CmdOrCtrl+Shift+S", click: () => sendCommand("open-stats") }] as Electron.MenuItemConstructorOptions[])),
         { label: "Settings…", accelerator: "CmdOrCtrl+,", click: () => sendCommand("open-settings") },
         { type: "separator" },
         isMac ? { role: "close" } : { role: "quit" },
@@ -74,14 +79,15 @@ function buildMenu(): void {
           },
         },
         {
-          label: "About Reedance Studio",
+          label: `About ${APP_NAME}`,
           click: () => {
             void dialog.showMessageBox({
               type: "info",
-              title: "Reedance Studio",
-              message: `Reedance Studio ${app.getVersion()}`,
-              detail:
-                "Content studio for the Reedance learning platform.\nImport an AI-authored .rddraft.json, select the song audio from this computer, sync every lyric line on the waveform timeline, review, and export an encrypted .rdpack (the pack alone plus a cover next to it; the version is inside the pack, and an optional simple file name such as 01.rdpack for the download host).\n\nDeveloped with ❤️ by HYDRO team",
+              title: APP_NAME,
+              message: `${APP_NAME} ${app.getVersion()}`,
+              detail: IS_OPERATOR
+                ? "The song operator's app of the Reedance learning platform.\nImport the song draft, add the audio, cover and story audio, sync every line (Whisper or by hand), write with Gemini, record the teacher voices and check everything in the simulators. When the song is ready, save one encrypted work package (.rdwork) with your name and hand it to the studio.\n\nDeveloped with ❤️ by HYDRO team"
+                : "Content studio for the Reedance learning platform.\nImport an AI-authored .rddraft.json, select the song audio from this computer, sync every lyric line on the waveform timeline, review, and export an encrypted .rdpack (the pack alone plus a cover next to it; the version is inside the pack, and an optional simple file name such as 01.rdpack for the download host).\n\nDeveloped with ❤️ by HYDRO team",
               buttons: ["OK"],
             });
           },
@@ -101,7 +107,7 @@ function createWindow(): BrowserWindow {
     minHeight: 720,
     show: false,
     backgroundColor: "#08111f",
-    title: "Reedance Studio",
+    title: APP_NAME,
     icon: nativeImage.createFromPath(iconPath),
     titleBarStyle: process.platform === "darwin" ? "hiddenInset" : "default",
     webPreferences: {
@@ -193,16 +199,19 @@ app.whenReady().then(async () => {
     await openDatabase();
     // Keys are provisioned by the app itself: exporting must never ask the
     // operator to create or pick key material.
-    try {
-      ensureStudioKeys();
-    } catch (error) {
-      console.error("could not provision the studio keys", error);
-    }
-    // Songs (1.0.28) and ReeTalk (1.0.34) ship as a bare .rdpack: drop the old latest.json/manifests/.
-    try {
-      purgePackManifests(getSettings().archiveDir);
-    } catch (error) {
-      console.error("could not remove old pack manifests", error);
+    // The operator app (1.0.55) has no pack keys and writes no packs.
+    if (!IS_OPERATOR) {
+      try {
+        ensureStudioKeys();
+      } catch (error) {
+        console.error("could not provision the studio keys", error);
+      }
+      // Songs (1.0.28) and ReeTalk (1.0.34) ship as a bare .rdpack: drop the old latest.json/manifests/.
+      try {
+        purgePackManifests(getSettings().archiveDir);
+      } catch (error) {
+        console.error("could not remove old pack manifests", error);
+      }
     }
     // Everything is refused except the microphone for the Studio page itself (voices recorder, 1.0.49).
     const permissionDevUrl = isDev ? process.env.REEDANCE_DEV_URL : undefined;
@@ -222,7 +231,7 @@ app.whenReady().then(async () => {
   } catch (error) {
     console.error("failed to start the studio", error);
     dialog.showErrorBox(
-      "Reedance Studio could not start",
+      `${APP_NAME} could not start`,
       `${error instanceof Error ? error.message : String(error)}\n\nThe local studio database could not be opened.`,
     );
     app.exit(1);

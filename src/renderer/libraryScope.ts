@@ -1,3 +1,4 @@
+import { IS_OPERATOR } from "@shared/edition";
 import { LANGUAGE_META, SUPPORTED_LANGUAGES, type ContentKind, type ProjectSummary, type TargetLanguage } from "@shared/types";
 
 /**
@@ -11,10 +12,13 @@ export interface LibraryScope {
 
 export const HOME_SCOPE: LibraryScope = { kind: "all", language: "all" };
 
-export const PACKAGE_GROUPS: { kind: ContentKind; fa: string; en: string; itemFa: string; itemEn: string }[] = [
+const ALL_PACKAGE_GROUPS: { kind: ContentKind; fa: string; en: string; itemFa: string; itemEn: string }[] = [
   { kind: "song", fa: "پکیج آهنگ‌ها", en: "Song packs", itemFa: "آهنگ", itemEn: "song" },
   { kind: "reetalk", fa: "پکیج ری‌تاک", en: "ReeTalk packs", itemFa: "ری‌تاک", itemEn: "ReeTalk" },
 ];
+
+/** Reedance Operator (1.0.55) works on songs only. */
+export const PACKAGE_GROUPS = IS_OPERATOR ? ALL_PACKAGE_GROUPS.filter((group) => group.kind === "song") : ALL_PACKAGE_GROUPS;
 
 export function groupOf(kind: ContentKind): (typeof PACKAGE_GROUPS)[number] {
   return PACKAGE_GROUPS.find((group) => group.kind === kind) ?? PACKAGE_GROUPS[0];

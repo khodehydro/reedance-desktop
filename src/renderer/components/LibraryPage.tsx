@@ -9,7 +9,7 @@ import {
   type ProjectSummary,
   type TargetLanguage,
 } from "@shared/types";
-import { Archive, BarChart3, CircleAlert, Clock3, Disc3, FileUp, FolderOpen, FolderSearch, History, Layers, MessagesSquare, Music, PackageCheck, Plus, RefreshCw, ScanSearch, Search, Send, ShieldCheck, Sparkles, Zap, type LucideIcon } from "lucide-react";
+import { Archive, BarChart3, CircleAlert, Clock3, Disc3, FileUp, FolderOpen, FolderSearch, History, Layers, MessagesSquare, Music, PackageCheck, PackageOpen, Plus, RefreshCw, ScanSearch, Search, Send, ShieldCheck, Sparkles, Zap, type LucideIcon } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate, formatSeconds, shortHash, versionLabel } from "../format";
@@ -26,7 +26,8 @@ import {
   type LibraryScope,
 } from "../libraryScope";
 import { Badge, Button, Callout, Empty, Mono, Progress, Section, StatCard, useToast } from "./ui";
-import { DropZone } from "./DropZone";
+import { DropZone, extensionOf } from "./DropZone";
+import { IS_OPERATOR } from "@shared/edition";
 import { KindIcon } from "./KindIcon";
 
 const STATE_LABEL: Record<ProjectSummary["state"], { fa: string; en: string; tone: "muted" | "info" | "warn" | "ok" }> = {
@@ -54,6 +55,7 @@ export function LibraryPage({
   onNewProject,
   onOpenProject,
   onStats,
+  onOpenWork,
 }: {
   library: LibraryData;
   info: AppInfo | null;
@@ -69,6 +71,8 @@ export function LibraryPage({
   onNewProject: (language?: TargetLanguage) => void;
   onOpenProject: (projectId: string) => void;
   onStats: () => void;
+  /** Open dialog, or open a work package (.rdwork) dropped onto the library page (1.0.55). */
+  onOpenWork: (file?: File) => void;
 }): React.ReactElement {
   const { t, lang } = useLang();
   const toast = useToast();
@@ -188,8 +192,8 @@ export function LibraryPage({
       onOpen={onOpenProject}
       exporting={exporting === project.projectId}
       exportLocked={exporting !== null && exporting !== project.projectId}
-      onQuickExport={(item) => void quickExport(item)}
-      onOpenFolder={(item) => void openFolder(item)}
+      onQuickExport={IS_OPERATOR ? undefined : (item) => void quickExport(item)}
+      onOpenFolder={IS_OPERATOR ? undefined : (item) => void openFolder(item)}
     />
   );
 
@@ -211,10 +215,10 @@ export function LibraryPage({
 
   return (
     <DropZone
-      kind="draft"
+      kind="intake"
       disabled={busy === "import"}
-      onFile={(file) => void onImport(file)}
-      label={t("رها کنید تا پیش‌نویس وارد شود (.rddraft.json)", "Drop to import the draft (.rddraft.json)")}
+      onFile={(file) => (extensionOf(file.name) === "rdwork" ? onOpenWork(file) : void onImport(file))}
+      label={t("رها کنید: پیش‌نویس (.rddraft.json) یا بستهٔ کار (.rdwork)", "Drop a draft (.rddraft.json) or a work package (.rdwork)")}
       className="dropzone-page"
     >
       <div className="page">
@@ -254,7 +258,12 @@ export function LibraryPage({
               <h1>{scopeTitle(scope, lang)}</h1>
             </div>
             <p className="muted">
-              {isHome
+              {IS_OPERATOR
+                ? t(
+                    "پیش‌نویس آهنگ را وارد کنید، صوت و کاور را بگذارید، لیریک و داستان را سینک کنید، ویس‌ها را ضبط کنید و در پایان «بستهٔ کار» را برای استودیو بفرستید.",
+                    "Import the song draft, add the audio and cover, sync the lyrics and the story, record the voices, then send the work package to the studio.",
+                  )
+                : isHome
                 ? t(
                     "خلاصهٔ پکیج‌های آهنگ و ری‌تاک به تفکیک زبان. از نوار کناری یک نوع پکیج یا یک زبان را باز کنید تا فقط همان‌ها را ببینید.",
                     "Song and ReeTalk packages by language. Open a package type or a language in the sidebar to see only those.",
@@ -279,6 +288,9 @@ export function LibraryPage({
                 {t("آهنگ خالی", "Blank song")}
               </Button>
             ) : null}
+            <Button icon={PackageOpen} onClick={() => onOpenWork()} disabled={busy === "import"}>
+              {t("باز کردن بستهٔ کار", "Open work package")}
+            </Button>
             <Button variant="primary" icon={FileUp} onClick={() => void onImport()} disabled={busy === "import"}>
               {busy === "import" ? "…" : t("ورود پیش‌نویس", "Import draft")}
             </Button>
@@ -292,9 +304,13 @@ export function LibraryPage({
             value={stats.songs}
           />
           <StatCard icon={Layers} label={t("پروژه‌ها", "Projects")} value={stats.projects} />
-          <StatCard icon={PackageCheck} label={t("نسخه‌های صادرشده", "Exported versions")} value={stats.exports} />
-          <StatCard icon={Send} label={t("منتشرشده", "Published")} value={stats.published} tone={stats.published ? "ok" : "muted"} />
-          <StatCard icon={CircleAlert} label={t("فایل گم‌شده", "Missing files")} value={stats.missing} tone={stats.missing ? "bad" : "muted"} />
+          {IS_OPERATOR ? null : (
+            <>
+              <StatCard icon={PackageCheck} label={t("نسخه‌های صادرشده", "Exported versions")} value={stats.exports} />
+              <StatCard icon={Send} label={t("منتشرشده", "Published")} value={stats.published} tone={stats.published ? "ok" : "muted"} />
+              <StatCard icon={CircleAlert} label={t("فایل گم‌شده", "Missing files")} value={stats.missing} tone={stats.missing ? "bad" : "muted"} />
+            </>
+          )}
         </div>
 
         <div className="toolbar">
@@ -333,7 +349,7 @@ export function LibraryPage({
               ))}
             </div>
           ) : null}
-          <div className="toolbar-right">
+          {IS_OPERATOR ? null : <div className="toolbar-right">
             <span className="archive-path" title={library.archiveDir}>
               <Archive size={13} aria-hidden="true" />
               {t("پوشهٔ بایگانی", "Archive")}: <Mono>{library.archiveDir || "—"}</Mono>
@@ -344,7 +360,7 @@ export function LibraryPage({
             <Button variant="ghost" size="sm" icon={BarChart3} onClick={onStats}>
               {t("آمار", "Statistics")}
             </Button>
-          </div>
+          </div>}
         </div>
 
         {group && facets.length > 1 ? (
@@ -388,7 +404,10 @@ export function LibraryPage({
         {library.projects.length === 0 ? (
           <Empty
             title={t("هنوز پروژه‌ای نیست", "No projects yet")}
-            body={t(
+            body={IS_OPERATOR ? t(
+              "فایل .rddraft.json آهنگ را وارد کنید (یا همین‌جا بکشید و رها کنید)، یک آهنگ خالی بسازید، یا بستهٔ کاری را که از استودیو گرفته‌اید باز کنید.",
+              "Import the song's .rddraft.json (or drag & drop it here), start a blank song, or open a work package you received from the studio.",
+            ) : t(
               "فایل .rddraft.json ساختهٔ ایجنت را وارد کنید (یا همین‌جا بکشید و رها کنید) یا یک آهنگ خالی بسازید. نوع پکیج (آهنگ یا ری‌تاک) خودکار تشخیص داده می‌شود. ورود پیش‌نویس مجوز انتشار نیست.",
               "Import the agent's .rddraft.json (or drag & drop it here) or start a blank song. The package type (song or ReeTalk) is detected automatically. Importing a draft is not a publishing licence.",
             )}
@@ -426,7 +445,7 @@ export function LibraryPage({
               </div>
             </Section>
 
-            <Section
+            {IS_OPERATOR ? null : <Section
               icon={History}
               title={t("آخرین خروجی‌ها", "Latest exports")}
               description={t(
@@ -439,7 +458,7 @@ export function LibraryPage({
               ) : (
                 exportsTable(library.exports.slice(0, RECENT_EXPORTS))
               )}
-            </Section>
+            </Section>}
           </>
         ) : (
           <>
@@ -497,7 +516,7 @@ export function LibraryPage({
               </div>
             )}
 
-            <Section
+            {IS_OPERATOR ? null : <Section
               icon={PackageCheck}
               title={t(`نسخه‌ها و فایل‌های خروجی · ${scopeTitle(scope, "fa")}`, `Versions and output files · ${scopeTitle(scope, "en")}`)}
               description={t(
@@ -520,7 +539,7 @@ export function LibraryPage({
               ) : (
                 exportsTable(exports)
               )}
-            </Section>
+            </Section>}
           </>
         )}
 

@@ -14,6 +14,11 @@ export const CH = {
 
   libraryList: "library:list",
 
+  workExport: "work:export",
+  workPreview: "work:preview",
+  workImport: "work:import",
+  workOrigin: "work:origin",
+
   projectImport: "project:import",
   projectCreate: "project:create",
   projectGet: "project:get",
@@ -143,3 +148,16 @@ export const CH = {
 } as const;
 
 export type ChannelName = (typeof CH)[keyof typeof CH];
+
+/**
+ * Channels the operator app (1.0.55) answers with "only in Reedance Studio":
+ * approval, the .rdpack export and publication, statistics, reels, the song
+ * class and ReeView. Its UI never calls them; the main process refuses them anyway.
+ */
+export const STUDIO_ONLY_CHANNELS: ReadonlySet<string> = new Set<string>([
+  CH.appRescan,
+  CH.projectSetHostFileName,
+  CH.reviewApprove,
+  CH.reviewRevoke,
+  ...Object.values(CH).filter((channel) => /^(export|stats|reels|class|reeview):/.test(channel)),
+]);

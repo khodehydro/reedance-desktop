@@ -90,11 +90,23 @@ jobs:
       - name: Package installer
         run: npx electron-builder --win nsis --x64 --publish never --config electron-builder.yml
 
+      # Reedance Operator (1.0.55): the song operator's app from the same code.
+      # The build swaps every studio-only module for its stub and then proves,
+      # with scripts/check-edition.mjs, that no studio code or key is inside.
+      - name: Build Reedance Operator (renderer, main, preload + edition check)
+        shell: bash
+        env:
+          REEDANCE_EDITION: operator
+        run: npm run build
+
+      - name: Package the Reedance Operator installer
+        run: npx electron-builder --win nsis --x64 --publish never --config electron-builder.operator.yml
+
       - name: List artifacts
         shell: pwsh
         run: |
-          Get-ChildItem -Path release -File | Select-Object Name, Length | Format-Table -AutoSize
-          Get-FileHash -Path release/*.exe -Algorithm SHA256 | Format-List
+          Get-ChildItem -Path release, release-operator -File | Select-Object Name, Length | Format-Table -AutoSize
+          Get-FileHash -Path release/*.exe, release-operator/*.exe -Algorithm SHA256 | Format-List
 
       - name: Publish release with the installer
         continue-on-error: true
@@ -103,8 +115,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           tag="build-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" release/*.exe --title "Reedance Studio ${tag}" \
-            --notes "Unsigned NSIS installer built from ${GITHUB_SHA}. Windows SmartScreen will warn; verify the SHA-256 next to the file."
+          gh release create "$tag" release/*.exe release-operator/*.exe --title "Reedance Studio ${tag}" \
+            --notes "Unsigned NSIS installers built from ${GITHUB_SHA}: Reedance Studio (owner only) and Reedance Operator (song operators). Windows SmartScreen will warn; verify the SHA-256 next to each file."
 
       # Optional escape hatch: the sandbox that built this branch cannot reach
       # action artifacts or release assets, so it can ask CI to commit the
@@ -129,6 +141,7 @@ jobs:
             release/*.exe
             release/*.exe.blockmap
             release/latest.yml
+            release-operator/*.exe
           if-no-files-found: error
           retention-days: 14
           compression-level: 0

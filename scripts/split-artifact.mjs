@@ -13,13 +13,14 @@ import path from "node:path";
  */
 const CHUNK = 45_000_000;
 const releaseDir = path.resolve("release");
+// 1.0.55: the Reedance Operator installer is built next to the studio one.
+const operatorDir = path.resolve("release-operator");
 const outDir = path.resolve(".transport");
 
-const installers = fs.existsSync(releaseDir)
-  ? fs.readdirSync(releaseDir).filter((file) => file.endsWith(".exe"))
-  : [];
+const exesIn = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((file) => file.endsWith(".exe")).map((file) => path.join(dir, file)) : []);
+const installers = [...exesIn(releaseDir), ...exesIn(operatorDir)];
 
-if (installers.length === 0) {
+if (exesIn(releaseDir).length === 0) {
   console.error("no installer found in release/");
   process.exit(1);
 }
@@ -28,8 +29,8 @@ fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
 const manifest = [];
-for (const file of installers) {
-  const full = path.join(releaseDir, file);
+for (const full of installers) {
+  const file = path.basename(full);
   const bytes = fs.readFileSync(full);
   const sha = createHash("sha256").update(bytes).digest("hex");
   const parts = Math.ceil(bytes.length / CHUNK) || 1;

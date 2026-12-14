@@ -21,6 +21,9 @@ import { StatsPage } from "./components/StatsPage";
 import { SettingsPage } from "./components/SettingsPage";
 import { useFileDragHint } from "./components/DropZone";
 import { lyricSyncMessage } from "./lyricSyncText";
+import { WorkImportModal, workImportedMessage } from "./components/WorkPackage";
+import { APP_NAME, APP_TAGLINE, IS_OPERATOR } from "@shared/edition";
+import type { WorkPreview } from "@shared/work";
 import {
   Badge,
   Button,
@@ -54,6 +57,11 @@ const LOCALES: Record<TargetLanguage, string> = Object.fromEntries(
   SUPPORTED_LANGUAGES.map((language) => [language, LANGUAGE_META[language].locale]),
 ) as Record<TargetLanguage, string>;
 
+/** Reedance Operator (1.0.55) shows songs only. */
+function editionLibrary(data: LibraryData): LibraryData {
+  return IS_OPERATOR ? { ...data, projects: data.projects.filter((project) => project.kind === "song") } : data;
+}
+
 function AppInner(): React.ReactElement {
   useFileDragHint();
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -68,6 +76,8 @@ function AppInner(): React.ReactElement {
   const [fatal, setFatal] = useState<string | null>(null);
   const [newProjectOpen, setNewProjectOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  /** A work package opened for import (1.0.55): shown before anything changes. */
+  const [workPreview, setWorkPreview] = useState<WorkPreview | null>(null);
   const toast = useToast();
   const bootStarted = useRef(Date.now());
 
@@ -106,7 +116,7 @@ function AppInner(): React.ReactElement {
   const refreshLibrary = useCallback(async () => {
     try {
       const data = await api.library.list();
-      setLibrary(data);
+      setLibrary(editionLibrary(data));
     } catch (error) {
       toast.push(error instanceof Error ? error.message : String(error), "bad");
     }
@@ -121,7 +131,7 @@ function AppInner(): React.ReactElement {
       ]);
       setInfo(nextInfo);
       setSettings(nextSettings);
-      setLibrary(nextLibrary);
+      setLibrary(editionLibrary(nextLibrary));
       setBooted(true);
     } catch (error) {
       setFatal(error instanceof Error ? error.message : String(error));
@@ -153,7 +163,7 @@ function AppInner(): React.ReactElement {
     try {
       const outcome = await api.projects.importDraft(file);
       if (!outcome) return;
-      if (outcome.kind === "reeview") {
+      if (outcome.kind === "reeview" && !IS_OPERATOR) {
         // A film JSON dropped on the general import opens in the ReeView section.
         setView({ name: "reeview", projectId: outcome.projectId });
         toast.push(lang === "fa" ? `فیلم «${outcome.title}» در بخش ReeView وارد شد. حالا فیلم را وصل کنید.` : `Film "${outcome.title}" imported into ReeView. Now link the video.`, "ok");
@@ -186,6 +196,18 @@ function AppInner(): React.ReactElement {
     }
   }, [lang, refreshLibrary, toast]);
 
+  const openWork = useCallback(
+    async (file?: File) => {
+      try {
+        const preview = await api.work.preview(file);
+        if (preview) setWorkPreview(preview);
+      } catch (error) {
+        toast.push((error instanceof Error ? error.message : String(error)).replace(/^Error invoking remote method '[^']+': (Error: )?/, ""), "bad");
+      }
+    },
+    [toast],
+  );
+
   const changeLang = useCallback(
     async (next: Lang) => {
       const updated = await api.settings.set({ lang: next });
@@ -197,12 +219,13 @@ function AppInner(): React.ReactElement {
   useEffect(() => {
     const off = api.app.onCommand((command) => {
       if (command === "import-draft") void runImport();
+      else if (command === "import-work") void openWork();
       else if (command === "new-project") setNewProjectOpen(true);
       else if (command === "open-settings") setView({ name: "settings" });
-      else if (command === "open-stats") setView({ name: "stats" });
+      else if (command === "open-stats" && !IS_OPERATOR) setView({ name: "stats" });
     });
     return off;
-  }, [runImport]);
+  }, [runImport, openWork]);
 
   const ctxValue = useMemo(
     () => ({ lang, setLang: (next: Lang) => void changeLang(next), t: (fa: string, en: string) => (lang === "fa" ? fa : en) }),
@@ -243,11 +266,11 @@ function AppInner(): React.ReactElement {
       <div className="app" dir={lang === "fa" ? "rtl" : "ltr"}>
         {showSplash || !booted ? <Splash fading={booted && !showSplash} /> : null}
         <aside className="sidebar">
-          <button className="brand" onClick={() => openScope(HOME_SCOPE)} title="Reedance Studio">
+          <button className="brand" onClick={() => openScope(HOME_SCOPE)} title={APP_NAME}>
             <img src="./logo.png" alt="" />
             <span>
               <strong>reedance</strong>
-              <small>Content Studio</small>
+              <small>{APP_TAGLINE}</small>
             </span>
           </button>
           <SidebarNav
@@ -255,9 +278,10 @@ function AppInner(): React.ReactElement {
             page={view.name}
             scope={currentScope}
             onScope={openScope}
-            onStats={() => setView({ name: "stats" })}
+            onStats={IS_OPERATOR ? undefined : () => setView({ name: "stats" })}
             onSettings={() => setView({ name: "settings" })}
-            onReeview={() => setView({ name: "reeview" })}
+            onReeview={IS_OPERATOR ? undefined : () => setView({ name: "reeview" })}
+            onOpenWork={() => void openWork()}
           />
 
           <div className="sidebar-foot">
@@ -301,7 +325,7 @@ function AppInner(): React.ReactElement {
                 </>
               ) : view.name === "library" ? (
                 <span className="crumb-current">{scopeTitle(view, lang)}</span>
-              ) : view.name === "reeview" ? (
+              ) : view.name === "reeview" && !IS_OPERATOR ? (
                 <>
                   {view.projectId ? (
                     <button className="crumb-back" onClick={() => setView({ name: "reeview" })}>
@@ -373,6 +397,7 @@ function AppInner(): React.ReactElement {
                 }}
                 onOpenProject={(projectId) => setView({ name: "project", projectId })}
                 onStats={() => setView({ name: "stats" })}
+                onOpenWork={(file) => void openWork(file)}
               />
             ) : view.name === "project" ? (
               <ProjectPage
@@ -381,10 +406,11 @@ function AppInner(): React.ReactElement {
                 onBack={backToLibrary}
                 onRefreshLibrary={refreshLibrary}
                 onOpenStats={() => setView({ name: "stats" })}
+                onOpenSettings={() => setView({ name: "settings" })}
               />
-            ) : view.name === "reeview" ? (
+            ) : view.name === "reeview" && !IS_OPERATOR ? (
               <ReeviewHome projectId={view.projectId} onOpen={(projectId) => setView({ name: "reeview", projectId })} />
-            ) : view.name === "stats" ? (
+            ) : view.name === "stats" && !IS_OPERATOR ? (
               <StatsPage />
             ) : (
               <SettingsPage
@@ -397,6 +423,18 @@ function AppInner(): React.ReactElement {
             )}
           </div>
         </main>
+
+        <WorkImportModal
+          preview={workPreview}
+          onClose={() => setWorkPreview(null)}
+          onImported={async (outcome) => {
+            setWorkPreview(null);
+            await refreshLibrary();
+            setView({ name: "project", projectId: outcome.projectId });
+            toast.push(workImportedMessage(outcome, t), "ok");
+            for (const warning of outcome.warnings.slice(0, 3)) toast.push(warning, "warn");
+          }}
+        />
 
         <NewProjectModal
           open={newProjectOpen}

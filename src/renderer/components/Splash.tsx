@@ -1,4 +1,5 @@
 import React from "react";
+import { APP_NAME, IS_OPERATOR } from "@shared/edition";
 
 /**
  * Brand splash: the repository logo centred with "HYDRO team" underneath.
@@ -10,8 +11,8 @@ export function Splash({ fading }: { fading: boolean }): React.ReactElement {
     <div className={`splash${fading ? " splash-fading" : ""}`} aria-hidden={fading}>
       <div className="splash-inner">
         <img src="./logo.png" alt="" className="splash-logo" />
-        <div className="splash-title">Reedance Studio</div>
-        <div className="splash-sub">Reedance content studio · استودیوی محتوا</div>
+        <div className="splash-title">{APP_NAME}</div>
+        <div className="splash-sub">{IS_OPERATOR ? "Song operator · اپراتور آهنگ" : "Reedance content studio · استودیوی محتوا"}</div>
         <div className="splash-team">HYDRO team</div>
       </div>
     </div>

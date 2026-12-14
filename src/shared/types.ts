@@ -5,6 +5,7 @@
  *
  * The content shapes mirror `contracts/v1/*.schema.json` (Reedance v1).
  */
+import type { WorkExportOutcome, WorkImportOutcome, WorkOrigin, WorkPreview } from "./work";
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
 import type { SeparatorQuality } from "./vocalSeparator";
 import type { ReelAssetKind, ReelsDoc } from "./reels";
@@ -1221,6 +1222,13 @@ export interface Settings {
    * (an older app rejects a lesson.json with an unknown root field).
    */
   publishVoices: boolean;
+  /**
+   * «نام اپراتور» (1.0.55): who made a work package (.rdwork). Written with the
+   * date into every package and shown in the studio when it is imported.
+   */
+  operatorName: string;
+  /** Folder of the last saved work package (the save dialog opens there). */
+  workDir?: string;
   lastProjectId?: string;
   defaultManifestBaseUrl: string;
   complianceAckAt?: string;
@@ -1330,6 +1338,9 @@ export interface AutoSyncRunResult extends AutoSyncProposal {
   durationMs: number;
 }
 
+/** Menu commands sent to the renderer. */
+export type AppCommand = "import-draft" | "import-work" | "new-project" | "open-settings" | "open-stats";
+
 export interface StudioApi {
   app: {
     info(): Promise<AppInfo>;
@@ -1338,7 +1349,7 @@ export interface StudioApi {
     showItemInFolder(target: string): Promise<void>;
     saveTextFile(options: { defaultName: string; contents: string; filters?: { name: string; extensions: string[] }[] }): Promise<string | null>;
     onLibraryChanged(cb: () => void): () => void;
-    onCommand(cb: (command: "import-draft" | "new-project" | "open-settings" | "open-stats") => void): () => void;
+    onCommand(cb: (command: AppCommand) => void): () => void;
   };
   settings: {
     get(): Promise<Settings>;
@@ -1347,6 +1358,17 @@ export interface StudioApi {
   };
   library: {
     list(): Promise<LibraryData>;
+  };
+  /** Work package `.rdwork` (1.0.55): the operator's hand-off to the studio, both editions. */
+  work: {
+    /** Save dialog, then the encrypted package of this song; null when cancelled. */
+    export(projectId: string, note: string): Promise<WorkExportOutcome | null>;
+    /** Open (or take the dropped) package and show who made it; nothing changes yet. */
+    preview(file?: File): Promise<WorkPreview | null>;
+    /** Import the previewed package (creates the project or updates the same song). */
+    import(ticket: string): Promise<WorkImportOutcome>;
+    /** The last package this project came from. */
+    origin(projectId: string): Promise<WorkOrigin | null>;
   };
   projects: {
     /** Open dialog, or import `file` when a draft was dropped onto the window. */

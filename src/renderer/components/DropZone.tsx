@@ -13,7 +13,7 @@ import { REEVIEW_VIDEO_EXTENSIONS } from "@shared/reeviewMedia";
  * main process validates it again. Zones can be nested (the cover inside the
  * audio section): the innermost zone under the pointer wins.
  */
-export type DropKind = "audio" | "image" | "draft" | "video";
+export type DropKind = "audio" | "image" | "draft" | "video" | "intake";
 
 const SPECS: Record<DropKind, { extensions: readonly string[]; mime: (type: string) => boolean }> = {
   audio: {
@@ -27,6 +27,11 @@ const SPECS: Record<DropKind, { extensions: readonly string[]; mime: (type: stri
   draft: {
     extensions: ["json"],
     mime: (type) => type === "application/json",
+  },
+  // Library page (1.0.55): a draft, or a work package (.rdwork, no registered MIME type).
+  intake: {
+    extensions: ["json", "rdwork"],
+    mime: (type) => type === "application/json" || type === "application/octet-stream",
   },
   // ReeView film: every common format (1.0.52); the bundled ffmpeg reads what Chromium cannot.
   video: {
@@ -65,7 +70,7 @@ function DropIcon({ kind }: { kind: DropKind | "reject" }): React.ReactElement {
       </svg>
     );
   }
-  if (kind === "draft") {
+  if (kind === "draft" || kind === "intake") {
     return (
       <svg {...common}>
         <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />

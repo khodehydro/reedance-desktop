@@ -583,6 +583,22 @@ The UI is Persian-first with a full English switch, RTL, blue/white, ships
 the repository `logo.png` as window icon, sidebar mark, splash logo and
 installer icon. The splash screen is signed "HYDRO team".
 
+## Two apps: Reedance Studio and Reedance Operator (1.0.55)
+
+One codebase builds two Windows apps:
+
+- **Reedance Studio** (`electron-builder.yml`, `com.hydroteam.reedance.studio`) is the owner's app. It is the only one that reviews, exports `.rdpack` files and publishes, and it is the only one that carries the pack and signing keys.
+- **Reedance Operator** (`electron-builder.operator.yml`, `com.hydroteam.reedance.operator`) is the song operator's app. It does songs only: timeline, text and words, story, learning, quiz, teacher voices, the Android simulator, Whisper sync, LRCLIB, stems and Gemini. Each operator uses their own Gemini keys. It hands the song over as an encrypted **work package** (`.rdwork`), and the Studio imports, reviews and finally exports that package.
+
+How the operator build works:
+
+- `REEDANCE_EDITION=operator npm run build` sets `__REEDANCE_EDITION__` and swaps every studio-only module for a stub (`scripts/edition.mjs`, `src/main/operator/`, `src/renderer/operator/`). The studio-only modules are ReeTalk, ReeView, reels, class, stats, the exporter, the pack keys, publication, archive and ffmpeg.
+- The build then runs `scripts/check-edition.mjs` on the esbuild/Vite module graphs and on every file in `dist/`. Any studio source, any pack or signing key (hex, raw or base64) or any `RDPACK1` code fails the build.
+- The main process also refuses every studio-only IPC channel (`STUDIO_ONLY_CHANNELS`).
+- `tests/edition.test.ts` checks two things. First, every stub exports exactly the values of its real module. Second, the operator main process takes a song all the way to a work package that the Studio opens.
+
+`.rdwork` is `RDWORK1\0` + 12-byte nonce + uint64 BE length + AES-256-GCM ciphertext + 16-byte tag. The 28-byte header is the AAD, under the `work-1` key (`src/main/workKey.ts`, which is not the pack key). The ciphertext is a strict ZIP with a whitelist of entries: `work.json` (operator, date, note, app, sha256 of every file, summary), `draft.json`, `timing.json`, `media/*`, `voices/*`. See `docs/CRYPTO.md` and `src/shared/work.ts`.
+
 ## Download the installer
 
 | file | size | SHA-256 |
@@ -644,6 +660,8 @@ contracts/            copy of the v1 JSON Schemas + TEST fixtures (no secrets)
 src/shared/           domain types and the IPC channel names
 src/main/             Electron main process (SQLite via sql.js, crypto, exports)
 src/main/crypto/      pack (AES-GCM), sign (Ed25519), zip (fflate, strict)
+src/main/operator/    stubs that replace studio-only main modules in Reedance Operator
+src/renderer/operator/ stubs that replace studio-only pages in Reedance Operator
 src/preload/          contextBridge API — the renderer has no Node access
 src/renderer/         React UI (Persian/English, RTL, waveform editor)
 tests/                contract, crypto, validation and end-to-end tests
@@ -686,7 +704,14 @@ with the content-agent prompt in
 
 ```bash
 npm run dist:win     # electron-builder --win nsis --x64 → release/
+
+# Reedance Operator (1.0.55) → release-operator/
+REEDANCE_EDITION=operator npm run build      # also runs scripts/check-edition.mjs
+npx electron-builder --win nsis --x64 --publish never --config electron-builder.operator.yml
 ```
+
+CI builds both installers in one run and attaches both to the release. The
+operator step fails if the edition check finds any studio code or key.
 
 The CI workflow `.github/workflows/build-windows.yml` runs the type-check, the
 tests and the NSIS build on `windows-latest` for every push and uploads

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import type { Settings } from "../shared/types";
 import { getSetting, setSetting } from "./db";
 import { defaultArchiveDir } from "./paths";
+import { cleanOperatorName } from "../shared/work";
 
 const DEFAULT_SETTINGS: Settings = {
   archiveDir: "",
@@ -11,6 +12,7 @@ const DEFAULT_SETTINGS: Settings = {
   allowTestKeys: false,
   publishClass: false,
   publishVoices: false,
+  operatorName: "",
   defaultManifestBaseUrl: "",
   complianceAckAt: undefined,
   lastProjectId: undefined,
@@ -45,6 +47,8 @@ export function updateSettings(patch: Partial<Settings>): Settings {
   stripRetired(next);
   next.publishClass = next.publishClass === true;
   next.publishVoices = next.publishVoices === true;
+  next.operatorName = cleanOperatorName(next.operatorName);
+  if (typeof next.workDir !== "string" || !next.workDir) delete next.workDir;
   if (next.theme !== "dark" && next.theme !== "light" && next.theme !== "system") next.theme = "dark";
   setSetting("studio.settings", JSON.stringify(next));
   return next;

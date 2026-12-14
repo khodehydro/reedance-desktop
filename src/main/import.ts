@@ -20,6 +20,7 @@ import { readFileLimited } from "./paths";
 import { applyLyricSync, createProject, getProjectDetail, loadProject, readMedia, readProjectContent, replaceProjectDraft, saveRawSnapshot } from "./projects";
 import { isReeTalkDraft, validateReeTalkDraft } from "./reetalk";
 import { sha256Hex } from "./util";
+import { IS_OPERATOR } from "../shared/edition";
 import {
   findForbiddenKeys,
   formatIssues,
@@ -62,13 +63,24 @@ export type ParsedDraft =
  * the first import and by "replace JSON" on an existing project.
  */
 export function parseDraftFile(filePath: string): ParsedDraft {
-  if (/\.lyricsync\.json$/i.test(path.basename(filePath))) {
+  // The name is refused before the file is read: a .lyricsync.json is never a draft, wherever it is.
+  refuseLyricSyncName(path.basename(filePath));
+  return parseDraftBytes(readFileLimited(filePath, DRAFT_MAX_BYTES), path.basename(filePath));
+}
+
+function refuseLyricSyncName(fileName: string): void {
+  if (/\.lyricsync\.json$/i.test(fileName)) {
     throw new Error(
       "separate .lyricsync.json files are not used: the timings go into the draft itself, as lyrics[].sync on each line. " +
         "فایل جداگانهٔ سینک استفاده نمی‌شود: زمان هر سطر داخل خود پیش‌نویس، در lyrics[].sync همان سطر، می‌آید.",
     );
   }
-  const bytes = readFileLimited(filePath, DRAFT_MAX_BYTES);
+}
+
+/** The same checks on bytes already in memory (1.0.55: the draft inside a work package). */
+export function parseDraftBytes(bytes: Buffer, fileName: string): ParsedDraft {
+  if (bytes.length > DRAFT_MAX_BYTES) throw new Error("draft is larger than 4 MiB");
+  refuseLyricSyncName(fileName);
   if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
     throw new Error("draft starts with a UTF-8 BOM; save it as UTF-8 without BOM");
   }
@@ -91,6 +103,11 @@ export function parseDraftFile(filePath: string): ParsedDraft {
   const sha = sha256Hex(bytes);
 
   if (isReeTalkDraft(parsed) || (parsed && typeof parsed === "object" && (parsed as { contentType?: unknown }).contentType === "reetalk")) {
+    if (IS_OPERATOR) {
+      throw new Error(
+        "this is a ReeTalk draft; Reedance Operator works on songs only. / این پیش‌نویس ری‌تاک است؛ نرم‌افزار اپراتور فقط برای آهنگ‌هاست.",
+      );
+    }
     const issues = validateReeTalkDraft(parsed);
     const errors = issues.filter((issue) => issue.severity === "error");
     if (errors.length) {

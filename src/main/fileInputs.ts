@@ -14,9 +14,9 @@ import path from "node:path";
  * one song usually sit side by side, drafts live in the content repository,
  * output folders and saved reports elsewhere again.
  */
-export type DialogScope = "media" | "draft" | "folder" | "save" | "reels";
+export type DialogScope = "media" | "draft" | "folder" | "save" | "reels" | "work";
 
-const SCOPES: readonly DialogScope[] = ["media", "draft", "folder", "save", "reels"];
+const SCOPES: readonly DialogScope[] = ["media", "draft", "folder", "save", "reels", "work"];
 export const DIALOG_DIRS_KEY = "studio.dialogDirs";
 
 export interface SettingsStore {
@@ -85,6 +85,8 @@ export function saveDefaultPath(store: SettingsStore, defaultName: string): stri
 export const AUDIO_EXTENSIONS = ["mp3", "m4a", "wav"] as const;
 export const IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"] as const;
 export const DRAFT_EXTENSIONS = ["json"] as const;
+/** Work package (1.0.55). */
+export const WORK_EXTENSIONS = ["rdwork"] as const;
 
 /**
  * A file dropped onto the window. The renderer never builds paths itself: the

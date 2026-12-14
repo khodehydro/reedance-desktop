@@ -48,6 +48,12 @@ const api: StudioApi = {
   library: {
     list: () => ipcRenderer.invoke(CH.libraryList),
   },
+  work: {
+    export: (projectId, note) => ipcRenderer.invoke(CH.workExport, projectId, note),
+    preview: (file) => ipcRenderer.invoke(CH.workPreview, droppedPath(file)),
+    import: (ticket) => ipcRenderer.invoke(CH.workImport, ticket),
+    origin: (projectId) => ipcRenderer.invoke(CH.workOrigin, projectId),
+  },
   projects: {
     importDraft: (file) => ipcRenderer.invoke(CH.projectImport, droppedPath(file)),
     createEmpty: (input) => ipcRenderer.invoke(CH.projectCreate, input),

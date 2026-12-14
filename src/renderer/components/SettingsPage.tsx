@@ -7,6 +7,7 @@ import { formatDate } from "../format";
 import { Button, Callout, Field, KeyValue, Mono, Section, TextInput, Toggle, useToast } from "./ui";
 import { TtsSettingsSection } from "./Tts";
 import { ImageSettingsSection } from "./CoverImage";
+import { APP_NAME, IS_OPERATOR } from "@shared/edition";
 
 /**
  * Settings stays small on purpose: language, appearance, where exports go and
@@ -29,13 +30,26 @@ export function SettingsPage({
   const { t, lang, setLang } = useLang();
   const toast = useToast();
   const [archiveDir, setArchiveDir] = useState(settings?.archiveDir ?? "");
+  const [operatorName, setOperatorName] = useState(settings?.operatorName ?? "");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (settings) {
       setArchiveDir(settings.archiveDir);
+      setOperatorName(settings.operatorName);
     }
   }, [settings]);
+
+  const saveName = async (): Promise<void> => {
+    try {
+      const next = await api.settings.set({ operatorName });
+      onSettings(next);
+      setOperatorName(next.operatorName);
+      toast.push(t("نام ذخیره شد.", "Name saved."), "ok");
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    }
+  };
 
   const save = async (patch: Partial<Settings> = {}): Promise<void> => {
     setBusy(true);
@@ -71,13 +85,33 @@ export function SettingsPage({
         <div>
           <h1>{t("تنظیمات", "Settings")}</h1>
           <p className="muted">
-            {t(
-              "چند تنظیم ساده: ظاهر، زبان، ساخت صدا با Gemini و محل ذخیرهٔ فایل‌های خروجی.",
-              "A few simple settings: appearance, language, Gemini voice generation and where output files are stored.",
-            )}
+            {IS_OPERATOR
+              ? t(
+                  "چند تنظیم ساده: نام شما، ظاهر، زبان و کلیدهای Gemini خودتان.",
+                  "A few simple settings: your name, appearance, language and your own Gemini keys.",
+                )
+              : t(
+                  "چند تنظیم ساده: ظاهر، زبان، ساخت صدا با Gemini و محل ذخیرهٔ فایل‌های خروجی.",
+                  "A few simple settings: appearance, language, Gemini voice generation and where output files are stored.",
+                )}
           </p>
         </div>
       </div>
+
+      <Section
+        title={IS_OPERATOR ? t("نام اپراتور", "Operator name") : t("نام شما در بستهٔ کار", "Your name in work packages")}
+        description={t(
+          "این نام با تاریخ در هر «بستهٔ کار» (.rdwork) نوشته می‌شود و موقع ورود بسته در استودیو دیده می‌شود.",
+          "This name is written with the date into every work package (.rdwork) and shown when the package is imported in the studio.",
+        )}
+      >
+        <div className="row gap-sm">
+          <TextInput value={operatorName} onChange={setOperatorName} dir="auto" placeholder={t("مثلاً سارا احمدی", "e.g. Sara Ahmadi")} />
+          <Button size="sm" variant="primary" onClick={() => void saveName()} disabled={!settings || operatorName.trim() === (settings?.operatorName ?? "")}>
+            {t("ذخیرهٔ نام", "Save name")}
+          </Button>
+        </div>
+      </Section>
 
       <Section title={t("ظاهر", "Appearance")}>
         <div className="theme-cards">
@@ -113,7 +147,7 @@ export function SettingsPage({
       <TtsSettingsSection />
       <ImageSettingsSection />
 
-      <Section
+      {IS_OPERATOR ? null : <Section
         title={t("خروجی", "Output")}
         description={t(
           "فایل‌های ساخته‌شده در این پوشه نگه داشته می‌شوند تا نسخه‌های قبلی از دست نروند.",
@@ -197,15 +231,18 @@ export function SettingsPage({
             {t("ذخیره", "Save")}
           </Button>
         </div>
-      </Section>
+      </Section>}
 
       <Section title={t("دربارهٔ برنامه", "About")}>
         <div className="about">
           <img src="./logo.png" alt="Reedance" className="about-logo" />
           <div>
-            <h3>Reedance Studio</h3>
+            <h3>{APP_NAME}</h3>
             <p className="muted tiny">
-              {t(
+              {IS_OPERATOR ? t(
+                "ورود پیش‌نویس آهنگ، صوت و کاور، سینک لیریک و داستان، Gemini و Whisper، ویس‌ها و شبیه‌ساز؛ و در پایان یک «بستهٔ کار» برای استودیو.",
+                "Import the song draft, audio and cover, sync lyrics and story, Gemini and Whisper, voices and simulators; and finally one work package for the studio.",
+              ) : t(
                 "ورود پیش‌نویس، انتخاب صوت، سینک لیریک و ساخت بستهٔ .rdpack با یک دکمه.",
                 "Import a draft, choose audio, sync lyrics and build a .rdpack with one button.",
               )}
@@ -217,7 +254,7 @@ export function SettingsPage({
             { label: t("نسخه", "version"), value: `v${info?.version ?? "—"}` },
             { label: "Electron", value: info?.electron ?? "—", mono: true },
             { label: t("دادهٔ محلی", "local data"), value: <Mono>{info?.dataDir ?? "—"}</Mono> },
-            { label: t("پوشهٔ خروجی", "output"), value: <Mono>{info?.archiveDir ?? "—"}</Mono> },
+            ...(IS_OPERATOR ? [] : [{ label: t("پوشهٔ خروجی", "output"), value: <Mono>{info?.archiveDir ?? "—"}</Mono> }]),
             { label: t("ساخته", "built"), value: info ? formatDate(new Date().toISOString()) : "—" },
           ]}
         />

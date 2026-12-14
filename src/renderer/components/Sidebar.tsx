@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { LANGUAGE_META, SUPPORTED_LANGUAGES, type ContentKind, type LibraryData } from "@shared/types";
-import { BarChart3, ChevronDown, Clapperboard, LayoutDashboard, Settings as SettingsIcon } from "lucide-react";
+import { BarChart3, ChevronDown, Clapperboard, LayoutDashboard, PackageOpen, Settings as SettingsIcon } from "lucide-react";
 import { useLang } from "../i18n";
 import { PACKAGE_GROUPS, countByKindAndLanguage, type LibraryScope } from "../libraryScope";
 import { KindIcon } from "./KindIcon";
@@ -30,6 +30,7 @@ export function SidebarNav({
   onStats,
   onSettings,
   onReeview,
+  onOpenWork,
 }: {
   library: LibraryData;
   /** Which top-level page is shown. */
@@ -37,8 +38,11 @@ export function SidebarNav({
   /** The library scope being shown, or the scope of the open project. */
   scope: LibraryScope | null;
   onScope: (scope: LibraryScope) => void;
-  onStats: () => void;
+  /** Absent in Reedance Operator (1.0.55). */
+  onStats?: () => void;
   onSettings: () => void;
+  /** Open a work package (.rdwork, 1.0.55). */
+  onOpenWork?: () => void;
   /** ReeView (1.0.50): films and animations, outside the song/ReeTalk library. */
   onReeview?: () => void;
 }): React.ReactElement {
@@ -149,12 +153,22 @@ export function SidebarNav({
 
       <div className="nav-section-label">{t("ابزارها", "Tools")}</div>
 
-      <button className={`nav-item${page === "stats" ? " nav-active" : ""}`} onClick={onStats} title={t("آمار", "Statistics")}>
-        <span className="nav-icon">
-          <BarChart3 size={18} strokeWidth={2} aria-hidden="true" />
-        </span>
-        <span className="nav-label-text">{t("آمار", "Statistics")}</span>
-      </button>
+      {onOpenWork ? (
+        <button className="nav-item" onClick={onOpenWork} title={t("باز کردن بستهٔ کار (.rdwork)", "Open a work package (.rdwork)")}>
+          <span className="nav-icon">
+            <PackageOpen size={18} strokeWidth={2} aria-hidden="true" />
+          </span>
+          <span className="nav-label-text">{t("بستهٔ کار", "Work package")}</span>
+        </button>
+      ) : null}
+      {onStats ? (
+        <button className={`nav-item${page === "stats" ? " nav-active" : ""}`} onClick={onStats} title={t("آمار", "Statistics")}>
+          <span className="nav-icon">
+            <BarChart3 size={18} strokeWidth={2} aria-hidden="true" />
+          </span>
+          <span className="nav-label-text">{t("آمار", "Statistics")}</span>
+        </button>
+      ) : null}
       <button className={`nav-item${page === "settings" ? " nav-active" : ""}`} onClick={onSettings} title={t("تنظیمات", "Settings")}>
         <span className="nav-icon">
           <SettingsIcon size={18} strokeWidth={2} aria-hidden="true" />

@@ -55,6 +55,22 @@ const SIGNING_SEED = Buffer.from(
 
 فرایند بسته: ZIP plaintext → `AES-256-GCM` با `enc-main` → هدر `RDPACK1` به‌عنوان AAD → بیت‌نیا `.rdpack`. `latest.json`: Ed25519 با کلید خصوصی بالا روی bytes `REEDANCE-MANIFEST-V1\n` + `signatureKeyId` + `\n` + payload.
 
+## بستهٔ کار اپراتور (`.rdwork`، از نسخهٔ 1.0.55)
+
+بستهٔ کار فایل تحویل کار از **Reedance Operator** به **Reedance Studio** است و هرگز به اپ اندروید نمی‌رسد. قالب و کلیدش کاملاً از `.rdpack` جداست:
+
+| مورد | مقدار |
+| --- | --- |
+| قالب | `reedance-work` نسخهٔ 1، پسوند `.rdwork` |
+| هدر (۲۸ بایت، همان AAD) | `RDWORK1\0` (۸) + nonce تصادفی (۱۲) + طول ciphertext به‌صورت uint64 BE (۸) |
+| بدنه | ciphertext با AES-256-GCM + تگ ۱۶ بایتی |
+| کلید | `work-1` در `src/main/workKey.ts`، جدا از `enc-main`. در هر دو برنامه هست. |
+| محتوای رمزگشایی‌شده | ZIP سخت‌گیر با فهرست سفید: `work.json`، `draft.json`، `timing.json`، `media/(audio|story).(mp3|m4a|wav)`، `media/cover.(jpg|png|webp)`، `voices/store.json`، `voices/<24 hex>.(mp3|m4a|wav)`. حداکثر ۶۴ فایل. |
+| یکپارچگی | تگ GCM کل فایل را می‌پوشاند. افزون بر آن، `work.json` برای هر فایل SHA-256 دارد و استودیو پیش از ورود همه را چک می‌کند. |
+
+- **نصب‌کنندهٔ اپراتور کلیدهای `.rdpack` را ندارد.** `enc-main`، تلهٔ امضا و کلید عمومی در آن نیستند و کد `crypto/pack`، `sign`، `zip`، `appkey` و `keys` هم در آن نیست. `scripts/check-edition.mjs` این را در هر ساخت ثابت می‌کند: کلیدها را به سه شکل hex، بایت خام و base64 و همچنین `RDPACK1` در همهٔ فایل‌های `dist/` می‌جوید. یافتن هر کدام ساخت را متوقف می‌کند. بنابراین با نرم‌افزار اپراتور هیچ بسته‌ای برای اندروید ساخته یا خوانده نمی‌شود.
+- `work-1` متقارن است: هر دو برنامه آن را دارند. کارش این است که بسته از دسترس ابزارهای عمومی دور بماند و هر تغییری در آن آشکار شود. پنهان کردن کار از اپراتوری که خودش آن را ساخته، هدفش نیست. اگر لازم شود که فقط استودیو بتواند بسته را باز کند، راهش رمزنگاری ترکیبی X25519 است: کلید عمومی استودیو در اپراتور و کلید خصوصی فقط در استودیو.
+
 ## مرجع
 
 - `src/main/crypto/appkey.ts` — مقدارهای ثابت embed.
@@ -62,4 +78,6 @@ const SIGNING_SEED = Buffer.from(
 - `src/main/crypto/sign.ts` — احاطه‌ی `latest.json` و امضا/ورود Ed25519.
 - `src/main/crypto/zip.ts` — محدودیت‌های ZIP داخل بسته.
 - `src/main/keys.ts` — APIهای همگام با کلیدهای embed و تضمین عدم وجود surface کاربر.
+- `src/main/workKey.ts`، `src/main/workPack.ts`، `src/shared/work.ts` — بستهٔ کار `.rdwork` (1.0.55).
+- `scripts/check-edition.mjs` — بررسی اینکه کلیدها و کد بسته در نرم‌افزار اپراتور نیستند.
 - `docs/ANDROID_PACK_SPEC.md` — سند دقیق برای پیاده‌سازی‌کنندهٔ اپ اندروید.

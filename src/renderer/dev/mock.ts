@@ -21,6 +21,8 @@ import type {
 } from "@shared/types";
 import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { highlightCount } from "@shared/highlights";
+import { workFileName } from "@shared/work";
+import { EDITION } from "@shared/edition";
 import { normalizeReelsDoc, REEL_ASSET_ID } from "@shared/reels";
 import { normalizeRvReelsDoc } from "@shared/reeviewReels";
 import {
@@ -109,6 +111,7 @@ const SETTINGS: Settings = {
   allowTestKeys: true,
   publishClass: false,
   publishVoices: false,
+  operatorName: "",
   defaultManifestBaseUrl: "https://content.example.com/reedance",
 };
 
@@ -1342,6 +1345,35 @@ export function createMockBridge(): StudioApi {
       pickFolder: async () => "(browser preview) memory only",
     },
     library: { list: async () => library() },
+    work: {
+      // Browser preview: the package is described, never written.
+      export: async (_projectId, note) => {
+        const name = settings.operatorName.trim();
+        if (!name) throw new Error("enter your name in Settings first: it goes into every work package / اول نام خود را در تنظیمات بنویسید");
+        const timed = marks.filter((mark) => mark.startMs !== null).length;
+        return {
+          path: `(browser preview) ${workFileName(content.songId, content.targetLanguage, new Date())}`,
+          bytes: 0,
+          manifest: {
+            format: "reedance-work",
+            formatVersion: 1,
+            createdAt: new Date().toISOString(),
+            app: { edition: EDITION, version: "preview" },
+            operator: { name },
+            note,
+            project: { kind: "song", songId: content.songId, targetLanguage: content.targetLanguage, title: content.title, artist: content.artist ?? "", level: content.level ?? "" },
+            media: {},
+            files: {},
+            summary: { lines: content.lyrics.length, timed, reviewed: 0, storyLines: storyTimingLines(content).length, storyTimed: 0, voiceBoxes: content.voices?.boxes.length ?? 0, voiceFiles: 0, errors: 0, warnings: 0 },
+          },
+        };
+      },
+      preview: async () => null,
+      import: async () => {
+        throw new Error("Browser preview: work packages are opened in the desktop app");
+      },
+      origin: async () => null,
+    },
     projects: {
       importDraft: async () => null,
       createEmpty: async () => ({ projectId: "prj-preview", songId: content.songId, title: content.title, issues: [], warnings: [] }),
