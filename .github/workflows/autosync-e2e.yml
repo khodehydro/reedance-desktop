@@ -121,7 +121,7 @@ jobs:
             e2e/*.json
             e2e/narration.wav
             e2e/dialogue.wav
-          retention-days: 7
+          retention-days: 2
 
   separator:
     # Studio 1.0.37: the shipped stems.cpp build + Kim's Mel-Band RoFormer on a
@@ -210,4 +210,4 @@ jobs:
             e2e/song-mix16k.wav
             e2e/song-dsp16k.wav
             e2e/song-ai16k.wav
-          retention-days: 7
+          retention-days: 2

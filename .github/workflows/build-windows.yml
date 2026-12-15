@@ -3,6 +3,7 @@ name: build-windows
 on:
   push:
     branches: ["**"]
+    paths-ignore: [".github/workflows/cleanup-storage.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -143,5 +144,7 @@ jobs:
             release/latest.yml
             release-operator/*.exe
           if-no-files-found: error
-          retention-days: 14
+          # The installers are published in the release; the artifact is only a
+          # short-lived copy (artifacts count against the storage quota).
+          retention-days: 1
           compression-level: 0

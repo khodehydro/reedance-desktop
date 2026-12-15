@@ -64,6 +64,7 @@ jobs:
             e2e/reels/report.json
             e2e/reels/out/
           if-no-files-found: warn
+          retention-days: 2
 
       # Small JPEG thumbnails as base64 annotation chunks, so the look can be
       # reviewed where artifact storage is out of reach ([reels-frames] commits).
