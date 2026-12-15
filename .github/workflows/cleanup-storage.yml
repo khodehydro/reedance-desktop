@@ -1,0 +1,50 @@
+name: cleanup-storage
+
+# Keeps the account's GitHub storage small. Action artifacts count against the
+# free storage quota; the installers already live in the releases, so every
+# artifact is deleted. Releases: only the three newest build-N releases (and
+# their tags) are kept. Runs when this file changes, weekly, or on demand.
+on:
+  push:
+    branches: ["**"]
+    paths: [".github/workflows/cleanup-storage.yml"]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: cleanup-storage
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete action artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          ids=$(gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" -q '.artifacts[].id')
+          n=0
+          for id in $ids; do
+            gh api -X DELETE "repos/$REPO/actions/artifacts/$id" && n=$((n+1))
+          done
+          echo "deleted $n artifacts"
+          gh api "repos/$REPO/actions/artifacts" -q '"left: \(.total_count)"'
+
+      - name: Keep only the three newest build releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          tags=$(gh api --paginate "repos/$REPO/releases?per_page=100" -q '.[].tag_name' | grep -E '^build-[0-9]+$' | sort -t- -k2 -n -r | tail -n +4)
+          for tag in $tags; do
+            echo "deleting $tag"
+            gh release delete "$tag" --cleanup-tag -y -R "$REPO"
+          done
+          gh api "repos/$REPO/releases?per_page=100" -q '.[].tag_name'
