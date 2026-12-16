@@ -19,6 +19,8 @@ export interface ReelSource {
   /** Highlighted (bold) words in the lesson — the default card set. */
   highlightIds: string[];
   targetLanguage: string;
+  /** CEFR level of the lesson ({level} in reel texts). */
+  level?: string;
 }
 
 function timedLines(detail: ProjectDetail, ids: string[]): Map<string, { startMs: number; endMs: number }> {
@@ -78,6 +80,7 @@ export function reelSource(detail: ProjectDetail, content: ProjectContent): Reel
     words,
     highlightIds: [...boldLexemes(draft)],
     targetLanguage: draft.targetLanguage,
+    ...(draft.level ? { level: draft.level } : {}),
   };
 }
 
@@ -123,5 +126,6 @@ function reetalkSource(detail: ProjectDetail, draft: ReetalkDraft, durationMs: n
     words,
     highlightIds: [],
     targetLanguage: draft.targetLanguage,
+    ...(draft.level ? { level: draft.level } : {}),
   };
 }

@@ -71,7 +71,7 @@ export function reelAssetMime(assetId: string): string {
 
 export function readReelsDoc(projectId: string): ReelsDoc {
   const file = docFile(projectId);
-  if (!fs.existsSync(file)) return { version: 1, reels: [] };
+  if (!fs.existsSync(file)) return { version: 1, reels: [], styles: [] };
   try {
     return normalizeReelsDoc(JSON.parse(fs.readFileSync(file, "utf8")));
   } catch {
@@ -81,7 +81,7 @@ export function readReelsDoc(projectId: string): ReelsDoc {
     } catch {
       /* ignore */
     }
-    return { version: 1, reels: [] };
+    return { version: 1, reels: [], styles: [] };
   }
 }
 

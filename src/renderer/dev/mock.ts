@@ -1908,7 +1908,7 @@ export function createMockBridge(): StudioApi {
         try {
           return normalizeReelsDoc(JSON.parse(window.localStorage.getItem(`reedance.mock.reels.${projectId}`) ?? "{}"));
         } catch {
-          return { version: 1, reels: [] };
+          return { version: 1, reels: [], styles: [] };
         }
       },
       save: async (projectId, doc) => {

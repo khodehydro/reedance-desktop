@@ -33,6 +33,23 @@ import {
   rowWidth,
   wrapSpans,
   wrapText,
+  applyCase,
+  applyPalette,
+  clipSnapPoints,
+  dragClip,
+  fillReelText,
+  levelAt,
+  levelPeaks,
+  loudnessEnvelope,
+  normalizeReelStyle,
+  reelLook,
+  withLook,
+  wordIndexAt,
+  wordTimings,
+  REEL_LIMITS,
+  REEL_PALETTES,
+  REEL_TEMPLATE_CATEGORIES,
+  REEL_TEMPLATE_IDS,
   type ReelLine,
   type ReelSpec,
   type ReelWord,
@@ -134,7 +151,7 @@ test("reels: normalisation clamps values, drops unknown fields and foreign asset
   assert.equal(value.background.dim, 0.85);
   assert.equal(value.text.font, fallback.text.font);
   assert.equal(value.text.color, fallback.text.color);
-  assert.equal(value.text.sizePct, 12);
+  assert.equal(value.text.sizePct, 14);
   assert.deepEqual(value.output, fallback.output);
   // Clip beyond the song end.
   const late = normalizeReelSpec({ ...fallback, clip: { ...fallback.clip, startMs: 59_500, endMs: 90_000 } }, fallback, 60_000);
@@ -160,7 +177,7 @@ test("reels: documents dedupe ids and list the assets in use", () => {
   assert.equal(reelAssetKind("aaaaaaaaaaaaaaaaaaaaaaaa.mov"), "video");
   assert.equal(reelAssetKind("aaaaaaaaaaaaaaaaaaaaaaaa.webp"), "image");
   assert.equal(reelAssetKind("aaaa.webp"), null);
-  assert.deepEqual(normalizeReelsDoc(null), { version: 1, reels: [] });
+  assert.deepEqual(normalizeReelsDoc(null), { version: 1, reels: [], styles: [] });
   assert.equal(blankReelSpec().id, "reel-blank");
 });
 
@@ -241,7 +258,7 @@ test("reels: highlighted words are segmented and wrapped", () => {
   const spans = segmentLine(LINES[1], new Set(["light"]));
   assert.deepEqual(spans, [
     { text: "I keep the ", highlighted: false },
-    { text: "light", highlighted: true },
+    { text: "light", highlighted: true, lexemeId: "light" },
     { text: " on", highlighted: false },
   ]);
   assert.deepEqual(
@@ -421,13 +438,13 @@ test("reels store: assets are sniffed, copied once by content and served only by
     const written = store.writeReelsDoc("p1", { version: 1, reels: [spec(), { junk: true }] });
     assert.equal(written.reels.length, 2);
     assert.equal(store.readReelsDoc("p1").reels[0].id, "reel-test");
-    assert.deepEqual(store.readReelsDoc("p2"), { version: 1, reels: [] });
+    assert.deepEqual(store.readReelsDoc("p2"), { version: 1, reels: [], styles: [] });
     fs.writeFileSync(path.join(root, "reels", "projects", "p3.json"), "{broken");
-    assert.deepEqual(store.readReelsDoc("p3"), { version: 1, reels: [] });
+    assert.deepEqual(store.readReelsDoc("p3"), { version: 1, reels: [], styles: [] });
     assert.ok(fs.readdirSync(path.join(root, "reels", "projects")).some((name) => name.startsWith("p3.json.damaged-")));
     assert.throws(() => store.writeReelsDoc("../evil", { reels: [] }), /invalid project id/);
     store.removeReelsDoc("p1");
-    assert.deepEqual(store.readReelsDoc("p1"), { version: 1, reels: [] });
+    assert.deepEqual(store.readReelsDoc("p1"), { version: 1, reels: [], styles: [] });
     assert.equal(store.describeReelAsset(asset.assetId, "x.png")?.bytes, 72);
     assert.equal(store.describeReelAsset("ffffffffffffffffffffffff.png"), null);
   } finally {
@@ -435,4 +452,109 @@ test("reels store: assets are sniffed, copied once by content and served only by
     else process.env.REEDANCE_STUDIO_ROOT = previous;
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("reels 1.0.68: word timings share a line by letters and find the sung word", () => {
+  const timings = wordTimings("I keep the light", 1000, 3000);
+  assert.deepEqual(
+    timings.map((entry) => entry.text),
+    ["I", "keep", "the", "light"],
+  );
+  assert.equal(timings[0].startMs, 1000);
+  assert.equal(timings.at(-1)?.endMs, 3000);
+  for (let index = 1; index < timings.length; index += 1) assert.equal(timings[index].startMs, timings[index - 1].endMs, "no gaps between words");
+  assert.ok(timings[3].endMs - timings[3].startMs > timings[0].endMs - timings[0].startMs, "longer words get more time");
+  assert.equal(wordIndexAt(timings, 900), -1);
+  assert.equal(wordIndexAt(timings, 1001), 0);
+  assert.equal(wordIndexAt(timings, 2999), 3);
+  assert.equal(wordIndexAt(timings, 9999), 3);
+  assert.deepEqual(wordTimings("   ", 0, 100), []);
+});
+
+test("reels 1.0.68: text case and variables", () => {
+  assert.equal(applyCase("hello world", "upper"), "HELLO WORLD");
+  assert.equal(applyCase("Hello World", "lower"), "hello world");
+  assert.equal(applyCase("hello «world» again", "title"), "Hello «World» Again");
+  assert.equal(applyCase("Mixed Case", "none"), "Mixed Case");
+  const vars = { title: "Halo", artist: "Beyoncé", level: "B1", language: "انگلیسی", words: 5, lines: 7, seconds: 21 };
+  assert.equal(fillReelText("Learn {words} words with {title}", vars), "Learn 5 words with Halo");
+  assert.equal(fillReelText("با «{title}» {words} واژه یاد بگیر", vars), "با «Halo» ۵ واژه یاد بگیر", "Persian text gets Persian digits");
+  assert.equal(fillReelText("{unknown} stays", vars), "{unknown} stays");
+});
+
+test("reels 1.0.68: loudness envelope, level lookup and range-bar peaks", () => {
+  const sampleRate = 1000;
+  const channel = new Float32Array(2000);
+  for (let index = 1000; index < 2000; index += 1) channel[index] = index % 2 ? 0.5 : -0.5;
+  const levels = loudnessEnvelope([channel], sampleRate, 10);
+  assert.equal(levels.rate, 10);
+  assert.equal(levels.values.length, 20);
+  assert.equal(levelAt(levels, 200), 0, "the silent half is 0");
+  assert.equal(levelAt(levels, 1500), 1, "the loud half is scaled to 1");
+  assert.equal(levelAt(levels, 99_999), 0);
+  assert.equal(levelAt(null, 100), 0);
+  const peaks = levelPeaks(levels, 0, 2000, 4);
+  assert.deepEqual(peaks, [0, 0, 1, 1]);
+  assert.deepEqual(levelPeaks(null, 0, 1000, 3), [0, 0, 0]);
+});
+
+test("reels 1.0.68: dragging the range handles, the clip and a new range", () => {
+  const origin = { startMs: 10_000, endMs: 20_000 };
+  const total = 60_000;
+  assert.deepEqual(dragClip(origin, "start", 10_000, 12_345, total), { startMs: 12_345, endMs: 20_000 });
+  assert.deepEqual(dragClip(origin, "end", 20_000, 31_000, total), { startMs: 10_000, endMs: 31_000 });
+  // The start never crosses the end (minimum length kept).
+  const tight = dragClip(origin, "start", 10_000, 25_000, total);
+  assert.equal(tight.endMs, 20_000);
+  assert.equal(tight.endMs - tight.startMs, REEL_LIMITS.minClipMs);
+  // Moving keeps the length and stays inside the song.
+  assert.deepEqual(dragClip(origin, "move", 15_000, 18_000, total), { startMs: 13_000, endMs: 23_000 });
+  assert.deepEqual(dragClip(origin, "move", 15_000, 90_000, total), { startMs: 50_000, endMs: 60_000 });
+  assert.deepEqual(dragClip(origin, "move", 15_000, -9_000, total), { startMs: 0, endMs: 10_000 });
+  // A new range, drawn right to left.
+  assert.deepEqual(dragClip(origin, "new", 40_000, 30_000, total), { startMs: 30_000, endMs: 40_000 });
+  // Edges stick to line starts / ends.
+  const snap = clipSnapPoints(LINES);
+  assert.ok(snap.includes(4000) && snap.includes(8000));
+  assert.deepEqual([...snap].sort((a, b) => a - b), snap, "sorted");
+  assert.equal(new Set(snap).size, snap.length, "deduplicated");
+  assert.equal(dragClip({ startMs: 1000, endMs: 20_000 }, "start", 1000, 4200, total, { snap, snapMs: 300 }).startMs, 4000);
+  assert.equal(dragClip({ startMs: 1000, endMs: 20_000 }, "start", 1000, 4600, total, { snap, snapMs: 300 }).startMs, 4600, "outside the snap distance it stays free");
+  // Never longer than the maximum.
+  const long = dragClip({ startMs: 0, endMs: 10_000 }, "end", 10_000, 99 * 60_000, 99 * 60_000);
+  assert.equal(long.endMs - long.startMs, REEL_LIMITS.maxClipMs);
+});
+
+test("reels 1.0.68: template gallery, palettes and saved styles", () => {
+  assert.equal(REEL_TEMPLATES.length, 30);
+  assert.deepEqual(
+    REEL_TEMPLATES.map((template) => template.id),
+    [...REEL_TEMPLATE_IDS],
+  );
+  const categories = new Set(REEL_TEMPLATE_CATEGORIES.map((category) => category.id));
+  for (const template of REEL_TEMPLATES) {
+    assert.ok(categories.has(template.category), `${template.id} has a known category`);
+    assert.ok(template.labelFa && template.labelEn && template.descriptionFa && template.descriptionEn, `${template.id} is labelled`);
+    const value = template.apply(spec());
+    assert.deepEqual(normalizeReelSpec(value, value, 60_000), value, `${template.id} survives normalisation unchanged`);
+  }
+  for (const category of REEL_TEMPLATE_CATEGORIES) assert.ok(REEL_TEMPLATES.some((template) => template.category === category.id), `${category.id} is not empty`);
+  assert.ok(REEL_PALETTES.length >= 10);
+  const painted = applyPalette(spec(), REEL_PALETTES[1]);
+  assert.equal(painted.text.accent, REEL_PALETTES[1].accent);
+  assert.equal(painted.background.color, REEL_PALETTES[1].background);
+  assert.deepEqual(painted.clip, spec().clip, "a palette never moves the clip");
+  // A saved style is the look only and puts it back exactly.
+  const styled = templateById("neon").apply(spec());
+  const style = normalizeReelStyle({ id: "style-abc", name: "  Main  ", look: reelLook(styled), junk: 1 });
+  assert.ok(style);
+  assert.equal(style.name, "Main");
+  const back = withLook(spec({ clip: { startMs: 2000, endMs: 9000, fadeInMs: 0, fadeOutMs: 0, songVolume: 1 } }), style.look, "custom");
+  assert.equal(back.templateId, "custom");
+  assert.deepEqual(back.clip, { startMs: 2000, endMs: 9000, fadeInMs: 0, fadeOutMs: 0, songVolume: 1 });
+  assert.deepEqual(reelLook(back), reelLook(styled));
+  assert.equal(normalizeReelStyle({ id: "BAD ID", look: {} }), null);
+  assert.equal(normalizeReelStyle(null), null);
+  const doc = normalizeReelsDoc({ version: 1, reels: [], styles: [style, { id: "x" }, style] });
+  assert.equal(doc.styles.length, 1, "invalid and duplicate styles are dropped");
 });

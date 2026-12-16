@@ -265,6 +265,10 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(projectText.includes("midnight-avenue"), "the project workspace opens");
   assert.ok(/نمای کلی|Overview/.test(projectText), "the overview tab is the default");
   assert.ok(projectText.includes("تایم‌لاین"), "the timeline tab is present");
+  // 1.0.68: exact song statistics with copy (row, group, all).
+  assert.equal(window.document.querySelectorAll(".stats-group").length, 8, "eight statistic groups");
+  assert.ok(window.document.querySelectorAll(".stats-row").length >= 40, "every number has its own row");
+  assert.ok(/آمار دقیق آهنگ/.test(projectText) && /کپی همهٔ آمار/.test(projectText), "the stats panel and copy-all render");
 
   // 1.0.38: undo / redo for content edits (buttons + Ctrl+Z / Ctrl+Y, also inside the field).
   const historyButton = (label: string): HTMLButtonElement =>
@@ -755,9 +759,27 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(reelCanvas, "the reel preview canvas renders");
   assert.equal(reelCanvas.width, 540, "9:16 preview: 540 px wide");
   assert.equal(reelCanvas.height, 960, "9:16 preview: 960 px high");
-  assert.equal(doc.querySelectorAll(".reels-template").length, 5, "five templates");
+  assert.equal(doc.querySelectorAll(".reels-template").length, 30, "thirty templates (1.0.68)");
   assert.equal(doc.querySelectorAll(".reels-format").length, 4, "four video sizes");
-  assert.equal(doc.querySelectorAll(".reels-font").length, 6, "six fonts");
+  assert.equal(doc.querySelectorAll(".reels-font").length, 15, "fifteen fonts");
+  // 1.0.68: template categories filter the gallery.
+  (Array.from(doc.querySelectorAll(".reels-cat")).find((button) => /رترو/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
+  await wait(80);
+  assert.ok(doc.querySelectorAll(".reels-template").length > 0 && doc.querySelectorAll(".reels-template").length < 30, "a category shows only its templates");
+  (Array.from(doc.querySelectorAll(".reels-cat")).find((button) => /^همه$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
+  await wait(80);
+  assert.ok(doc.querySelectorAll(".reels-palette").length >= 10, "colour sets render");
+  // 1.0.68: the clip is set by dragging handles (whole-song bar + close-up), keyboard too.
+  const handles = doc.querySelectorAll(".reels-rangebar-handle.is-start");
+  assert.equal(handles.length, 2, "start handles on the overview and the close-up bar");
+  assert.equal(doc.querySelectorAll(".reels-rangebar-handle.is-end").length, 2, "end handles");
+  const rangeStartBefore = Number(handles[0].getAttribute("aria-valuenow"));
+  handles[0].dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowRight", shiftKey: true, bubbles: true }));
+  await wait(80);
+  assert.equal(Number(doc.querySelectorAll(".reels-rangebar-handle.is-start")[0].getAttribute("aria-valuenow")), rangeStartBefore + 1000, "Shift+→ moves the start by one second");
+  (Array.from(doc.querySelectorAll(".reels-toolbar button")).find((button) => /واگرد/.test(button.getAttribute("title") ?? "")) as unknown as HTMLElement).click();
+  await wait(80);
+  assert.equal(Number(doc.querySelectorAll(".reels-rangebar-handle.is-start")[0].getAttribute("aria-valuenow")), rangeStartBefore, "the range move can be undone");
   assert.ok(drawn.includes("fillText"), "the reel frame draws text");
   assert.ok(/ساخت و ذخیرهٔ ویدیو MP4/.test(doc.body.textContent ?? ""), "the MP4 export button renders");
   assert.ok(/زیرنویس SRT/.test(doc.body.textContent ?? ""), "the SRT export renders");
@@ -1333,7 +1355,7 @@ test("1.0.54: ReeView reels — share-card templates, words one by one, palettes
   assert.equal(doc.querySelectorAll(".rv-reel-template").length, 5, "five templates");
   assert.equal(doc.querySelectorAll(".rv-reel-format").length, 4, "four sizes");
   assert.equal(doc.querySelectorAll(".rv-palette").length, 7, "the seven share-card palettes");
-  assert.equal(doc.querySelectorAll(".rv-reel-font").length, 6, "six fonts for the sentence");
+  assert.equal(doc.querySelectorAll(".rv-reel-font").length, 15, "fifteen fonts for the sentence");
   assert.ok(doc.querySelectorAll(".rv-reel-words .rv-reel-word").length >= 3, "the words of the part are listed with their meaning");
   assert.match(doc.querySelector(".rv-reel-template.is-on")?.textContent ?? "", /پوستر/, "the poster (share card) is the default");
   const render = Array.from(doc.querySelectorAll(".rv-reels .reels-export button")).find((button) => (button.textContent ?? "").includes("MP4")) as unknown as HTMLButtonElement;

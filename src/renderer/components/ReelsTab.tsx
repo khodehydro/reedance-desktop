@@ -13,6 +13,9 @@ import {
   Images,
   LayoutTemplate,
   Megaphone,
+  Palette,
+  Save,
+  Sparkles,
   Music,
   Pause,
   Play,
@@ -24,32 +27,45 @@ import {
   Trash2,
   Type,
   Undo2,
+  Wand2,
   WandSparkles,
   X,
 } from "lucide-react";
 import {
+  applyPalette,
   buildSrt,
   clipDuration,
   clipFromLines,
+  clipSnapPoints,
   defaultReelSpec,
   linesInClip,
+  loudnessEnvelope,
   newReelId,
   normalizeReelSpec,
+  normalizeReelStyle,
   outputSize,
   reelFileName,
   reelIssues,
+  reelLook,
+  withLook,
   REEL_FONTS,
   REEL_FORMATS,
+  REEL_LANGUAGE_FA,
   REEL_LIMITS,
+  REEL_PALETTES,
+  REEL_TEMPLATE_CATEGORIES,
   REEL_TEMPLATES,
+  REEL_TEXT_VARIABLES,
   scheduleCards,
   songGainAt,
   suggestClip,
   templateById,
   videoTimeAt,
   type ReelAssetRef,
+  type ReelLevels,
   type ReelSpec,
   type ReelsDoc,
+  type ReelTemplateCategory,
 } from "@shared/reels";
 import type { ProjectContent, ProjectDetail, ReelAsset } from "@shared/types";
 import { api, isMock } from "../api";
@@ -59,6 +75,8 @@ import { claimTimelineUndo, undoKeyOf, UndoHistory } from "../undoHistory";
 import { drawReelFrame, drawSafeZones, loadReelFonts, type ReelScene, type Sized } from "../reels/compositor";
 import { exportReel, ReelExportCancelled, renderReelPng, videoFrameAt, type ReelExportProgress } from "../reels/exportReel";
 import { reelSource, type ReelSource } from "../reels/reelData";
+import { ClipRangeBar } from "../reels/ClipRangeBar";
+import { TemplateThumb } from "../reels/TemplateThumb";
 import { Badge, Button, Callout, Field, Modal, Select, Spinner, TextInput, Toggle, useToast } from "./ui";
 
 /**
@@ -102,6 +120,92 @@ function lineLabel(index: number, text: string): string {
   const short = text.length > 42 ? `${text.slice(0, 40)}…` : text;
   return `${String(index + 1).padStart(2, "0")} · ${short}`;
 }
+
+type Opt<T extends string> = { value: T; fa: string; en: string };
+const o = <T extends string>(value: T, fa: string, en: string): Opt<T> => ({ value, fa, en });
+
+const LAYOUTS = [o("line", "یک سطر کامل", "Whole line"), o("chunks", "کلمه‌به‌کلمه", "Word groups"), o("stack", "ورق متن", "Lyric sheet"), o("poster", "پوستر", "Poster")];
+const BOXES = [
+  o("none", "بدون کادر", "None"),
+  o("rows", "کادر هر ردیف", "Box per row"),
+  o("card", "کارت یکپارچه", "One card"),
+  o("band", "نوار تمام‌عرض", "Full-width band"),
+  o("marker", "ماژیک پشت سطر", "Marker strip"),
+  o("sticker", "استیکر", "Sticker"),
+];
+const EFFECTS = [o("none", "بدون", "None"), o("shadow", "سایه", "Shadow"), o("outline", "دورخط", "Outline"), o("glow", "درخشش", "Glow"), o("neon", "نئون", "Neon"), o("extrude", "سه‌بعدی", "Extrude")];
+const ENTRANCES = [
+  o("none", "بدون", "None"),
+  o("fade", "محو", "Fade"),
+  o("pop", "پاپ", "Pop"),
+  o("slide", "لغزش از کنار", "Slide"),
+  o("rise", "بالا آمدن", "Rise"),
+  o("drop", "افتادن با جهش", "Drop"),
+  o("zoom", "زوم", "Zoom"),
+  o("blur", "از محو به واضح", "Blur in"),
+  o("wipe", "کشیده‌شدن", "Wipe"),
+  o("typewriter", "ماشین تحریر", "Typewriter"),
+  o("bounce", "فنری", "Bounce"),
+];
+const EXITS = [o("cut", "قطع", "Cut"), o("fade", "محو", "Fade"), o("rise", "بالا رفتن", "Rise"), o("fall", "پایین رفتن", "Fall"), o("zoom", "زوم", "Zoom"), o("blur", "محو شدن", "Blur out")];
+const WORD_MOTIONS = [
+  o("none", "بدون", "None"),
+  o("color", "رنگ واژهٔ در حال خواندن", "Colour the sung word"),
+  o("fill", "پرشدن کارائوکه", "Karaoke fill"),
+  o("pop", "پاپ واژه", "Word pop"),
+  o("bounce", "جهش واژه", "Word bounce"),
+  o("glow", "درخشش واژه", "Word glow"),
+  o("underline", "زیرخط", "Underline"),
+  o("marker", "ماژیک روی واژه", "Highlighter"),
+  o("pill", "کپسول لغزان", "Gliding pill"),
+  o("reveal", "ظاهرشدن واژه‌به‌واژه", "Word-by-word reveal"),
+];
+const BLOCK_MOTIONS = [o("none", "ثابت", "Still"), o("breathe", "نفس", "Breathe"), o("float", "شناور", "Float"), o("drift", "رانش", "Drift"), o("sway", "تاب", "Sway"), o("pulse", "تپش با صدا", "Pulse")];
+const BLANKS = [o("off", "خاموش", "Off"), o("highlights", "واژه‌های مهم خالی", "Key words blank"), o("last", "واژهٔ آخر خالی", "Last word blank")];
+const CASES = [o("none", "همان‌طور", "As is"), o("upper", "حروف بزرگ", "UPPER"), o("lower", "حروف کوچک", "lower"), o("title", "اول بزرگ", "Title")];
+const ALIGNS = [o("left", "چپ", "Left"), o("center", "وسط", "Centre"), o("right", "راست", "Right")];
+const FRAMES = [
+  o("none", "بدون", "None"),
+  o("player", "پلیر موسیقی", "Music player"),
+  o("vinyl", "صفحهٔ گرامافون", "Vinyl"),
+  o("cassette", "نوار کاست", "Cassette"),
+  o("polaroid", "پولاروید", "Polaroid"),
+  o("notes", "یادداشت گوشی", "Phone notes"),
+  o("chat", "گفت‌وگوی پیام‌رسان", "Chat"),
+  o("notify", "اعلان صفحهٔ قفل", "Lock-screen notification"),
+  o("window", "پنجرهٔ رترو", "Retro window"),
+  o("paper", "کاغذ دفتر", "Notebook paper"),
+  o("film", "نوار فیلم", "Film strip"),
+  o("tv", "تلویزیون قدیمی", "Old TV"),
+  o("magazine", "جلد مجله", "Magazine cover"),
+];
+const PARTICLES = [o("none", "بدون", "None"), o("dust", "غبار نور", "Light dust"), o("notes", "نت موسیقی", "Music notes"), o("stars", "ستاره", "Stars"), o("hearts", "قلب", "Hearts"), o("bubbles", "حباب", "Bubbles")];
+const VISUALIZERS = [o("none", "بدون", "None"), o("bars", "میله‌ای", "Bars"), o("wave", "موج", "Wave"), o("ring", "حلقه دور کاور", "Ring"), o("dots", "نقطه‌ها", "Dots")];
+const FILTERS = [
+  o("none", "بدون", "None"),
+  o("mono", "سیاه‌وسفید", "Mono"),
+  o("noir", "نوآر", "Noir"),
+  o("warm", "گرم", "Warm"),
+  o("cool", "سرد", "Cool"),
+  o("vintage", "قدیمی", "Vintage"),
+  o("vivid", "پررنگ", "Vivid"),
+  o("fade", "مات", "Faded"),
+];
+const BLENDS = [o("normal", "معمولی", "Normal"), o("color", "رنگ (دوتون)", "Colour (duotone)"), o("multiply", "ضرب", "Multiply"), o("screen", "روشن‌کننده", "Screen")];
+const HOOK_STYLES = [o("box", "کادر رنگی", "Colour box"), o("plain", "ساده و درشت", "Plain"), o("sticker", "استیکر", "Sticker"), o("banner", "نوار تمام‌عرض", "Banner"), o("outline", "دورخط", "Outline")];
+const TITLE_STYLES = [o("chip", "کپسول", "Chip"), o("plain", "ساده", "Plain"), o("corner", "گوشه", "Corner")];
+const CTA_STYLES = [o("full", "تمام‌صفحه", "Full screen"), o("card", "کارت", "Card"), o("pill", "نوار پایین", "Bottom bar")];
+const CARD_STYLES = [
+  o("accent", "رنگ تأکید", "Accent"),
+  o("light", "روشن", "Light"),
+  o("dark", "تیره", "Dark"),
+  o("glass", "شیشه‌ای", "Glass"),
+  o("outline", "دورخط", "Outline"),
+  o("sticker", "استیکر", "Sticker"),
+  o("paper", "کاغذی", "Paper"),
+];
+const CARD_REVEALS = [o("together", "همه با هم", "Together"), o("flip", "برگشتن (حدس بزن)", "Flip (guess it)"), o("typing", "تایپ معنی", "Type the meaning")];
+const CARD_POSITIONS = [o("auto", "خودکار", "Auto"), o("top", "بالا", "Top"), o("center", "وسط", "Centre"), o("bottom", "پایین", "Bottom")];
 
 /** Fraction slider with a % read-out. */
 export function Range({
@@ -252,6 +356,9 @@ export function ReelsTab({
   const saveTimer = useRef<number | null>(null);
   const history = useRef(new UndoHistory<ReelsDoc, string>(200, 800));
   const [, setHistoryTick] = useState(0);
+  const [category, setCategory] = useState<ReelTemplateCategory | "all" | "mine">("all");
+  const [styleName, setStyleName] = useState("");
+  const [levels, setLevels] = useState<ReelLevels | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -260,7 +367,7 @@ export function ReelsTab({
       .then((loaded) => {
         if (!alive) return;
         let next = loaded;
-        if (next.reels.length === 0) next = { version: 1, reels: [defaultReelSpec(songContext, { name: t("ریلز ۱", "Reel 1") })] };
+        if (next.reels.length === 0) next = { ...next, reels: [defaultReelSpec(songContext, { name: t("ریلز ۱", "Reel 1") })] };
         docRef.current = next;
         setDoc(next);
         setCurrentId(next.reels[0].id);
@@ -481,9 +588,37 @@ export function ReelsTab({
             highlight,
             song: { title: source.title, artist: source.artist },
             media,
+            levels,
+            words: source.words,
+            vars: { level: source.level ?? "", language: REEL_LANGUAGE_FA[source.targetLanguage] ?? source.targetLanguage },
+            songDurationMs: source.durationMs,
           }
         : null,
-    [cards, highlight, media, source, spec],
+    [cards, highlight, levels, media, source, spec],
+  );
+
+  // Gallery miniatures: redrawn only when what they show changes (not on every slider move).
+  const thumbKey = spec
+    ? [spec.formatId, spec.clip.startMs, spec.clip.endMs, spec.background.mode, spec.background.images.map((image) => image.assetId).join(","), spec.cards.label].join("|")
+    : "";
+  const thumbScene = useMemo<ReelScene | null>(
+    () =>
+      spec
+        ? {
+            spec,
+            width: previewSize(spec).width,
+            height: previewSize(spec).height,
+            lines: source.lines,
+            cards: [],
+            highlight: new Set(source.highlightIds),
+            song: { title: source.title, artist: source.artist },
+            media,
+            levels: null,
+            words: source.words,
+            songDurationMs: source.durationMs,
+          }
+        : null,
+    [thumbKey, media, source], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const preview = spec ? previewSize(spec) : { width: 304, height: 540 };
@@ -663,6 +798,22 @@ export function ReelsTab({
     return buffer;
   }, [detail.media?.audioSha256, projectId, t]);
 
+  // Song loudness for the visualiser, the beat pulse and the range bar's wave.
+  useEffect(() => {
+    if (!detail.media || typeof OfflineAudioContext === "undefined") return;
+    let alive = true;
+    void decodeSong()
+      .then((buffer) => {
+        if (!alive) return;
+        const channels = Array.from({ length: buffer.numberOfChannels }, (_, index) => buffer.getChannelData(index));
+        setLevels(loudnessEnvelope(channels, buffer.sampleRate));
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [decodeSong, detail.media]);
+
   const runExport = useCallback(async () => {
     if (!spec) return;
     stop();
@@ -810,6 +961,44 @@ export function ReelsTab({
   const lineOptions = source.lines.map((line, index) => ({ value: line.id, label: lineLabel(index, line.text) }));
   const songTotal = Math.max(1, source.durationMs);
   const exportFraction = exporting?.progress.fraction ?? 0;
+  const snapPoints = clipSnapPoints(source.lines);
+  const detailPad = Math.max(3000, total * 0.35);
+  const playheadSongMs = spec.clip.startMs + Math.min(timeMs, total);
+
+  const saveStyle = (): void => {
+    const current = docRef.current;
+    if (!current) return;
+    if (current.styles.length >= REEL_LIMITS.maxStyles) {
+      toast.push(t("حداکثر ۳۰ سبک ذخیره می‌شود؛ یکی را حذف کنید.", "At most 30 saved styles; delete one first."), "warn");
+      return;
+    }
+    const style = normalizeReelStyle({
+      id: newReelId().replace(/^reel-/, "style-"),
+      name: styleName.trim() || `${t("سبک", "Style")} ${current.styles.length + 1}`,
+      look: reelLook(spec),
+    });
+    if (!style) return;
+    commitDoc({ ...current, styles: [...current.styles, style] }, `${spec.id}:style-save`, false);
+    setStyleName("");
+    toast.push(t("سبک ذخیره شد؛ در «سبک‌های من» است.", "Style saved under “My styles”."), "ok");
+  };
+  const removeStyle = (id: string): void => {
+    const current = docRef.current;
+    if (!current) return;
+    commitDoc({ ...current, styles: current.styles.filter((style) => style.id !== id) }, `${spec.id}:style-remove`, false);
+  };
+  const setText = <K extends keyof ReelSpec["text"]>(key: K, value: ReelSpec["text"][K], merge = true): void =>
+    change((current) => ({ ...current, text: { ...current.text, [key]: value } }), `text-${String(key)}`, merge);
+  const setDecor = <K extends keyof ReelSpec["decor"]>(key: K, value: ReelSpec["decor"][K], merge = true): void =>
+    change((current) => ({ ...current, decor: { ...current.decor, [key]: value } }), `decor-${String(key)}`, merge);
+  const setBg = <K extends keyof ReelSpec["background"]>(key: K, value: ReelSpec["background"][K], merge = true): void =>
+    change((current) => ({ ...current, background: { ...current.background, [key]: value } }), `bg-${String(key)}`, merge);
+  const setCards = <K extends keyof ReelSpec["cards"]>(key: K, value: ReelSpec["cards"][K], merge = true): void =>
+    change((current) => ({ ...current, cards: { ...current.cards, [key]: value } }), `cards-${String(key)}`, merge);
+  const setBrand = <K extends keyof ReelSpec["brand"]>(key: K, value: ReelSpec["brand"][K], merge = true): void =>
+    change((current) => ({ ...current, brand: { ...current.brand, [key]: value } }), `brand-${String(key)}`, merge);
+  const opts = <T extends string>(list: Opt<T>[]): { value: T; label: string }[] => list.map((entry) => ({ value: entry.value, label: lang === "fa" ? entry.fa : entry.en }));
+  const pct = (value: number): string => `${Math.round(value * 100)}%`;
 
   return (
     <div className="tab-body reels-tab" data-native-undo>
@@ -955,19 +1144,99 @@ export function ReelsTab({
 
         {/* ----------------------------- controls ---------------------------- */}
         <div className="reels-controls">
-          <Group title={t("قالب و ابعاد", "Template & size")} icon={LayoutTemplate}>
-            <div className="reels-templates">
-              {REEL_TEMPLATES.map((template) => (
+          <Group title={t("قالب‌ها، رنگ‌ها و ابعاد", "Templates, colours & size")} icon={LayoutTemplate}>
+            <div className="reels-cats" role="tablist" aria-label={t("دسته‌های قالب", "Template categories")}>
+              {[
+                { id: "all" as const, fa: "همه", en: "All" },
+                ...REEL_TEMPLATE_CATEGORIES,
+                { id: "mine" as const, fa: "سبک‌های من", en: "My styles" },
+              ].map((entry) => (
                 <button
-                  key={template.id}
+                  key={entry.id}
                   type="button"
-                  className={`reels-template${spec.templateId === template.id ? " is-on" : ""}`}
-                  onClick={() => change((current) => templateById(template.id).apply(current), "template", false)}
+                  role="tab"
+                  aria-selected={category === entry.id}
+                  className={`reels-cat${category === entry.id ? " is-on" : ""}`}
+                  onClick={() => setCategory(entry.id)}
                 >
-                  <b>{lang === "fa" ? template.labelFa : template.labelEn}</b>
-                  <span>{lang === "fa" ? template.descriptionFa : template.descriptionEn}</span>
+                  {lang === "fa" ? entry.fa : entry.en}
+                  {entry.id === "mine" && doc.styles.length > 0 ? <span className="reels-cat-count">{doc.styles.length}</span> : null}
                 </button>
               ))}
+            </div>
+            {category === "mine" ? (
+              <div className="reels-styles">
+                <div className="reels-style-save">
+                  <TextInput value={styleName} onChange={setStyleName} placeholder={t("نام سبک (مثلاً: کانال اصلی)", "Style name (e.g. main channel)")} dir="auto" />
+                  <Button size="sm" icon={Save} onClick={saveStyle}>
+                    {t("ذخیرهٔ ظاهر این ریلز", "Save this look")}
+                  </Button>
+                </div>
+                {doc.styles.length === 0 ? (
+                  <p className="field-hint">
+                    {t(
+                      "ظاهر دلخواهتان (فونت، رنگ، حرکت، صحنه، کارت و کارت پایانی) را ذخیره کنید تا با یک کلیک روی ریلزهای دیگر هم بنشیند. متن‌ها، بازه و فایل‌ها عوض نمی‌شوند.",
+                      "Save a look (fonts, colours, motion, scene, cards, end card) and put it on other reels with one click. Texts, the clip and files stay.",
+                    )}
+                  </p>
+                ) : null}
+                <div className="reels-templates">
+                  {doc.styles.map((style) => (
+                    <div key={style.id} className={`reels-template${spec.templateId === "custom" && JSON.stringify(reelLook(spec)) === JSON.stringify(style.look) ? " is-on" : ""}`}>
+                      {thumbScene ? <TemplateThumb scene={thumbScene} spec={withLook(thumbScene.spec, style.look, "custom")} ready={fontsReady} /> : null}
+                      <button type="button" className="reels-template-hit" onClick={() => change((current) => withLook(current, style.look, "custom"), "style-apply", false)}>
+                        <b>{style.name}</b>
+                      </button>
+                      <button
+                        type="button"
+                        className="reels-icon-btn reels-template-del"
+                        aria-label={t("حذف سبک", "Delete style")}
+                        title={t("حذف سبک", "Delete style")}
+                        onClick={() => removeStyle(style.id)}
+                      >
+                        <X size={12} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="reels-templates">
+                {REEL_TEMPLATES.filter((template) => category === "all" || template.category === category).map((template) => (
+                  <button
+                    key={template.id}
+                    type="button"
+                    className={`reels-template${spec.templateId === template.id ? " is-on" : ""}`}
+                    onClick={() => change((current) => templateById(template.id).apply(current), "template", false)}
+                    title={lang === "fa" ? template.descriptionFa : template.descriptionEn}
+                  >
+                    {thumbScene ? <TemplateThumb scene={thumbScene} spec={template.apply(thumbScene.spec)} ready={fontsReady} /> : null}
+                    <b>{lang === "fa" ? template.labelFa : template.labelEn}</b>
+                    <span>{lang === "fa" ? template.descriptionFa : template.descriptionEn}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="reels-palettes" aria-label={t("رنگ‌بندی آماده", "Colour sets")}>
+              <span className="field-label">
+                <Palette size={13} /> {t("رنگ‌بندی آماده (روی قالب فعلی)", "Colour set (on the current look)")}
+              </span>
+              <div className="reels-palette-row">
+                {REEL_PALETTES.map((palette) => (
+                  <button
+                    key={palette.id}
+                    type="button"
+                    className={`reels-palette${spec.text.accent === palette.accent && spec.text.color === palette.text ? " is-on" : ""}`}
+                    title={lang === "fa" ? palette.fa : palette.en}
+                    aria-label={lang === "fa" ? palette.fa : palette.en}
+                    onClick={() => change((current) => applyPalette(current, palette), "palette", false)}
+                  >
+                    <span style={{ background: palette.background }} />
+                    <span style={{ background: palette.accent }} />
+                    <span style={{ background: palette.text }} />
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="reels-formats">
               {REEL_FORMATS.map((format) => (
@@ -987,16 +1256,57 @@ export function ReelsTab({
           </Group>
 
           <Group title={t("بخش آهنگ", "Song part")} icon={Music}>
-            <div className="reels-songbar" aria-hidden="true">
-              {source.lines.map((line) => (
-                <span
-                  key={line.id}
-                  className="reels-songbar-line"
-                  style={{ left: `${(line.startMs / songTotal) * 100}%`, width: `${Math.max(0.3, ((line.endMs - line.startMs) / songTotal) * 100)}%` }}
-                />
-              ))}
-              <span className="reels-songbar-clip" style={{ left: `${(spec.clip.startMs / songTotal) * 100}%`, width: `${(total / songTotal) * 100}%` }} />
-            </div>
+            <p className="field-hint reels-range-help">
+              {t(
+                "ابتدا و انتهای ویدیو را با کشیدن دستگیره‌ها تعیین کنید؛ خود بازه را هم می‌شود جابه‌جا کرد. روی آهنگ بکشید تا بازهٔ تازه بسازید. لبه‌ها به شروع و پایان سطرها می‌چسبند (Alt = آزاد). کلید جهت: ۰٫۱ ثانیه، با Shift: ۱ ثانیه.",
+                "Drag the handles to set where the video starts and ends; drag the clip to move it. Drag on the song to draw a new range. Edges stick to line starts and ends (Alt = free). Arrow keys: 0.1 s, with Shift: 1 s.",
+              )}
+            </p>
+            {(() => {
+              const labels = {
+                start: t("ابتدای ویدیو", "Video start"),
+                end: t("انتهای ویدیو", "Video end"),
+                clip: t("بازهٔ ویدیو", "Video range"),
+                hint: t("بکشید تا بازه جابه‌جا شود", "Drag to move the range"),
+              };
+              // One drag = one undo step (the moves merge under one label).
+              const onClip = (clip: { startMs: number; endMs: number }): void => change((current) => ({ ...current, clip: { ...current.clip, ...clip } }), "clip-drag", true);
+              const onSeekSong = (songMs: number): void => seek(songMs - spec.clip.startMs);
+              return (
+                <>
+                  <ClipRangeBar
+                    durationMs={songTotal}
+                    viewFrom={0}
+                    viewTo={songTotal}
+                    clip={spec.clip}
+                    lines={source.lines}
+                    levels={levels}
+                    playheadMs={playheadSongMs}
+                    snapPoints={snapPoints}
+                    onChange={onClip}
+                    onSeek={onSeekSong}
+                    label={t("کل آهنگ", "Whole song")}
+                    labels={labels}
+                    className="is-overview"
+                  />
+                  <ClipRangeBar
+                    durationMs={songTotal}
+                    viewFrom={Math.max(0, spec.clip.startMs - detailPad)}
+                    viewTo={Math.min(songTotal, spec.clip.endMs + detailPad)}
+                    clip={spec.clip}
+                    lines={source.lines}
+                    levels={levels}
+                    playheadMs={playheadSongMs}
+                    snapPoints={snapPoints}
+                    onChange={onClip}
+                    onSeek={onSeekSong}
+                    label={t("نمای نزدیک بازه", "Close-up of the range")}
+                    labels={labels}
+                    className="is-detail"
+                  />
+                </>
+              );
+            })()}
             <div className="reels-grid2">
               <Field label={t("از سطر", "From line")}>
                 <Select
@@ -1302,9 +1612,32 @@ export function ReelsTab({
               format={(value) => `${value}px`}
               onChange={(value) => change((current) => ({ ...current, background: { ...current.background, blur: value } }), "blur")}
             />
+            <div className="reels-grid2">
+              <Field label={t("فیلتر رنگ", "Colour filter")}>
+                <Select value={spec.background.filter} onChange={(value) => setBg("filter", value, false)} options={opts(FILTERS)} />
+              </Field>
+              <Field label={t("ترکیب رنگ روکش", "Tint blend")}>
+                <Select value={spec.background.tintBlend} onChange={(value) => setBg("tintBlend", value, false)} options={opts(BLENDS)} />
+              </Field>
+            </div>
+            <ColorField label={t("رنگ روکش (دوتون)", "Tint colour (duotone)")} value={spec.background.tint} onChange={(value) => setBg("tint", value)} />
+            <Range label={t("شدت روکش", "Tint amount")} value={spec.background.tintAmount} min={0} max={1} step={0.05} format={pct} onChange={(value) => setBg("tintAmount", value)} />
+            {spec.background.mode !== "color" ? (
+              <>
+                <Range label={t("بزرگ‌نمایی تصویر", "Picture zoom")} value={spec.background.zoom} min={1} max={2} step={0.02} format={(value) => `${value.toFixed(2)}×`} onChange={(value) => setBg("zoom", value)} />
+                {spec.background.zoom > 1.001 ? (
+                  <div className="reels-grid2">
+                    <Range label={t("جابه‌جایی افقی", "Pan left / right")} value={spec.background.cropX} min={-1} max={1} step={0.05} format={(value) => value.toFixed(2)} onChange={(value) => setBg("cropX", value)} />
+                    <Range label={t("جابه‌جایی عمودی", "Pan up / down")} value={spec.background.cropY} min={-1} max={1} step={0.05} format={(value) => value.toFixed(2)} onChange={(value) => setBg("cropY", value)} />
+                  </div>
+                ) : null}
+                <Toggle checked={spec.background.mirror} onChange={(value) => setBg("mirror", value, false)} label={t("آینه‌ای (برعکس افقی)", "Mirror horizontally")} />
+              </>
+            ) : null}
           </Group>
 
           <Group title={t("متن، معنی و فونت", "Text, meaning & font")} icon={Type}>
+            <span className="field-label">{t("فونت سطر آهنگ", "Font of the sung line")}</span>
             <div className="reels-fonts">
               {REEL_FONTS.map((face) => (
                 <button
@@ -1312,24 +1645,43 @@ export function ReelsTab({
                   type="button"
                   className={`reels-font${spec.text.font === face.id ? " is-on" : ""}`}
                   style={{ fontFamily: face.family, fontWeight: face.bold }}
-                  onClick={() => change((current) => ({ ...current, text: { ...current.text, font: face.id } }), "font", false)}
+                  onClick={() => setText("font", face.id, false)}
                   title={lang === "fa" ? face.noteFa : face.noteEn}
                 >
-                  <b>Aa اب</b>
+                  <b>{face.script === "fa" ? "Aa اب" : "Aa"}</b>
                   <span>{face.label}</span>
                 </button>
               ))}
             </div>
-            <Toggle
-              checked={spec.text.showOriginal}
-              onChange={(value) => change((current) => ({ ...current, text: { ...current.text, showOriginal: value } }), "show-original", false)}
-              label={t("نمایش متن اصلی سطر", "Show the sung line")}
-            />
+            <Field label={t("فونت معنی", "Font of the meaning")}>
+              <Select
+                value={spec.text.translationFont}
+                onChange={(value) => setText("translationFont", value, false)}
+                options={REEL_FONTS.map((face) => ({ value: face.id, label: `${face.label}${face.script === "fa" ? t(" · فارسی", " · Persian") : ""}` }))}
+              />
+            </Field>
+            <Field label={t("چیدمان متن", "Text layout")}>
+              <Segmented label={t("چیدمان متن", "Text layout")} value={spec.text.layout} onChange={(value) => setText("layout", value, false)} options={opts(LAYOUTS)} />
+            </Field>
+            {spec.text.layout === "chunks" || spec.text.layout === "poster" ? (
+              <Range
+                label={spec.text.layout === "chunks" ? t("واژه در هر لحظه", "Words at a time") : t("اندازهٔ هر صفحهٔ پوستر", "Words per poster page")}
+                value={spec.text.chunkWords}
+                min={1}
+                max={6}
+                step={1}
+                onChange={(value) => setText("chunkWords", value)}
+              />
+            ) : null}
+            {spec.text.layout === "stack" ? (
+              <Range label={t("سطرهای قبل و بعد", "Lines before / after")} value={spec.text.stackLines} min={0} max={3} step={1} onChange={(value) => setText("stackLines", value)} />
+            ) : null}
+            <Toggle checked={spec.text.showOriginal} onChange={(value) => setText("showOriginal", value, false)} label={t("نمایش متن اصلی سطر", "Show the sung line")} />
             <Field label={t("معنی سطر", "Line meaning")}>
               <Segmented
                 label={t("معنی سطر", "Line meaning")}
                 value={spec.text.translation}
-                onChange={(value) => change((current) => ({ ...current, text: { ...current.text, translation: value } }), "translation", false)}
+                onChange={(value) => setText("translation", value, false)}
                 options={[
                   { value: "fa", label: t("فارسی", "Persian") },
                   { value: "en", label: t("انگلیسی", "English") },
@@ -1337,87 +1689,134 @@ export function ReelsTab({
                 ]}
               />
             </Field>
-            <Field label={t("جای متن", "Text position")}>
-              <Segmented
-                label={t("جای متن", "Text position")}
-                value={spec.text.position}
-                onChange={(value) => change((current) => ({ ...current, text: { ...current.text, position: value } }), "position", false)}
-                options={[
-                  { value: "top", label: t("بالا", "Top") },
-                  { value: "center", label: t("وسط", "Centre") },
-                  { value: "bottom", label: t("پایین", "Bottom") },
-                ]}
-              />
-            </Field>
-            <Range
-              label={t("اندازهٔ سطر", "Line size")}
-              value={spec.text.sizePct}
-              min={3}
-              max={11}
-              step={0.1}
-              format={(value) => value.toFixed(1)}
-              onChange={(value) => change((current) => ({ ...current, text: { ...current.text, sizePct: value } }), "size")}
-            />
-            <Range
-              label={t("اندازهٔ معنی", "Meaning size")}
-              value={spec.text.translationSizePct}
-              min={2.5}
-              max={9}
-              step={0.1}
-              format={(value) => value.toFixed(1)}
-              onChange={(value) => change((current) => ({ ...current, text: { ...current.text, translationSizePct: value } }), "tsize")}
-            />
-            <ColorField
-              label={t("رنگ متن", "Text colour")}
-              value={spec.text.color}
-              onChange={(value) => change((current) => ({ ...current, text: { ...current.text, color: value } }), "color")}
-            />
-            <ColorField
-              label={t("رنگ تأکید (واژه‌ها، تیتر، نوار)", "Accent (words, title, bars)")}
-              value={spec.text.accent}
-              onChange={(value) => change((current) => ({ ...current, text: { ...current.text, accent: value } }), "accent")}
-            />
+            <Toggle checked={spec.text.translationFirst} onChange={(value) => setText("translationFirst", value, false)} label={t("معنی بالای سطر", "Meaning above the line")} />
             <div className="reels-grid2">
-              <Field label={t("کادر متن", "Text style")}>
-                <Select
-                  value={spec.text.box}
-                  onChange={(value) => change((current) => ({ ...current, text: { ...current.text, box: value } }), "box", false)}
+              <Field label={t("جای متن", "Text position")}>
+                <Segmented
+                  label={t("جای متن", "Text position")}
+                  value={spec.text.position}
+                  onChange={(value) => setText("position", value, false)}
                   options={[
-                    { value: "box", label: t("کادر تیره", "Dark box") },
-                    { value: "shadow", label: t("سایه", "Shadow") },
-                    { value: "outline", label: t("دورخط", "Outline") },
-                    { value: "none", label: t("ساده", "Plain") },
+                    { value: "top", label: t("بالا", "Top") },
+                    { value: "center", label: t("وسط", "Centre") },
+                    { value: "bottom", label: t("پایین", "Bottom") },
                   ]}
                 />
               </Field>
-              <Field label={t("حرکت ورود سطر", "Line animation")}>
-                <Select
-                  value={spec.text.animation}
-                  onChange={(value) => change((current) => ({ ...current, text: { ...current.text, animation: value } }), "animation", false)}
-                  options={[
-                    { value: "pop", label: t("پاپ", "Pop") },
-                    { value: "slide", label: t("لغزش", "Slide up") },
-                    { value: "fade", label: t("محو", "Fade") },
-                    { value: "none", label: t("بدون", "None") },
-                  ]}
-                />
+              <Field label={t("تراز", "Alignment")}>
+                <Segmented label={t("تراز", "Alignment")} value={spec.text.align} onChange={(value) => setText("align", value, false)} options={opts(ALIGNS)} />
               </Field>
             </div>
-            <Toggle
-              checked={spec.text.highlightWords}
-              onChange={(value) => change((current) => ({ ...current, text: { ...current.text, highlightWords: value } }), "highlight", false)}
-              label={t("رنگی‌کردن واژه‌های آموزشی در سطر", "Colour the lesson words in the line")}
-            />
-            <Toggle
-              checked={spec.text.karaokeBar}
-              onChange={(value) => change((current) => ({ ...current, text: { ...current.text, karaokeBar: value } }), "karaoke", false)}
-              label={t("نوار کارائوکه زیر سطر", "Karaoke bar under the line")}
-            />
-            <Toggle
-              checked={spec.text.showNeighbours}
-              onChange={(value) => change((current) => ({ ...current, text: { ...current.text, showNeighbours: value } }), "neighbours", false)}
-              label={t("سطر قبلی و بعدی کم‌رنگ", "Dimmed previous / next line")}
-            />
+            <Range label={t("جابه‌جایی عمودی", "Vertical shift")} value={spec.text.offsetY} min={-30} max={30} step={0.5} format={(value) => `${value > 0 ? "+" : ""}${value}%`} onChange={(value) => setText("offsetY", value)} />
+            <Range label={t("پهنای متن", "Text width")} value={spec.text.widthPct} min={50} max={100} step={1} format={(value) => `${value}%`} onChange={(value) => setText("widthPct", value)} />
+            <Range label={t("اندازهٔ سطر", "Line size")} value={spec.text.sizePct} min={2.5} max={14} step={0.1} format={(value) => value.toFixed(1)} onChange={(value) => setText("sizePct", value)} />
+            <Range label={t("اندازهٔ معنی", "Meaning size")} value={spec.text.translationSizePct} min={2.5} max={9} step={0.1} format={(value) => value.toFixed(1)} onChange={(value) => setText("translationSizePct", value)} />
+            <div className="reels-grid2">
+              <Range label={t("فاصلهٔ خطوط", "Line height")} value={spec.text.lineHeight} min={0.9} max={2} step={0.05} format={(value) => value.toFixed(2)} onChange={(value) => setText("lineHeight", value)} />
+              <Range label={t("فاصلهٔ حروف", "Letter spacing")} value={spec.text.letterSpacing} min={-0.05} max={0.3} step={0.01} format={(value) => value.toFixed(2)} onChange={(value) => setText("letterSpacing", value)} />
+            </div>
+            <Field label={t("حروف", "Letter case")}>
+              <Segmented label={t("حروف", "Letter case")} value={spec.text.case} onChange={(value) => setText("case", value, false)} options={opts(CASES)} />
+            </Field>
+            <ColorField label={t("رنگ متن", "Text colour")} value={spec.text.color} onChange={(value) => setText("color", value)} />
+            <ColorField label={t("رنگ تأکید (واژه‌ها، تیتر، نوار)", "Accent (words, title, bars)")} value={spec.text.accent} onChange={(value) => setText("accent", value)} />
+            <ColorField label={t("رنگ معنی", "Meaning colour")} value={spec.text.translationColor} onChange={(value) => setText("translationColor", value)} />
+            <Toggle checked={spec.text.highlightWords} onChange={(value) => setText("highlightWords", value, false)} label={t("رنگی‌کردن واژه‌های آموزشی در سطر", "Colour the lesson words in the line")} />
+            {spec.text.highlightWords ? (
+              <>
+                <Range label={t("درشتی واژه‌های آموزشی", "Size of lesson words")} value={spec.text.emphasis} min={1} max={2} step={0.05} format={(value) => `${value.toFixed(2)}×`} onChange={(value) => setText("emphasis", value)} />
+                <Toggle checked={spec.text.wordGloss} onChange={(value) => setText("wordGloss", value, false)} label={t("معنی کوچک زیر واژه‌های آموزشی", "Small meaning under lesson words")} />
+              </>
+            ) : null}
+            <Field label={t("چالش «کامل کن» (جای خالی)", "“Finish the lyrics” blanks")} hint={t("واژه تا لحظهٔ خوانده‌شدن خالی می‌ماند", "The word stays blank until it is sung")}>
+              <Segmented label={t("جای خالی", "Blanks")} value={spec.text.blanks} onChange={(value) => setText("blanks", value, false)} options={opts(BLANKS)} />
+            </Field>
+            <Toggle checked={spec.text.karaokeBar} onChange={(value) => setText("karaokeBar", value, false)} label={t("نوار کارائوکه زیر سطر", "Karaoke bar under the line")} />
+          </Group>
+
+          <Group title={t("جلوه، کادر و حرکت", "Effects, boxes & motion")} icon={Sparkles}>
+            <div className="reels-grid2">
+              <Field label={t("جلوهٔ حروف", "Letter effect")}>
+                <Select value={spec.text.effect} onChange={(value) => setText("effect", value, false)} options={opts(EFFECTS)} />
+              </Field>
+              <Field label={t("کادر پشت متن", "Box behind the text")}>
+                <Select value={spec.text.box} onChange={(value) => setText("box", value, false)} options={opts(BOXES)} />
+              </Field>
+            </div>
+            {spec.text.effect !== "none" ? (
+              <>
+                <ColorField label={t("رنگ جلوه (سایه، دورخط، نور)", "Effect colour (shadow, outline, light)")} value={spec.text.effectColor} onChange={(value) => setText("effectColor", value)} />
+                <Range label={t("شدت جلوه", "Effect strength")} value={spec.text.effectStrength} min={0} max={1} step={0.05} format={pct} onChange={(value) => setText("effectStrength", value)} />
+              </>
+            ) : null}
+            {spec.text.box !== "none" ? (
+              <>
+                <ColorField label={t("رنگ کادر", "Box colour")} value={spec.text.boxColor} onChange={(value) => setText("boxColor", value)} />
+                <div className="reels-grid2">
+                  <Range label={t("پررنگی کادر", "Box opacity")} value={spec.text.boxOpacity} min={0.1} max={1} step={0.05} format={pct} onChange={(value) => setText("boxOpacity", value)} />
+                  <Range label={t("گردی گوشه‌ها", "Corner roundness")} value={spec.text.boxRadius} min={0} max={1} step={0.05} format={pct} onChange={(value) => setText("boxRadius", value)} />
+                </div>
+              </>
+            ) : null}
+            <div className="reels-grid2">
+              <Field label={t("ورود سطر", "Line entrance")}>
+                <Select value={spec.text.entrance} onChange={(value) => setText("entrance", value, false)} options={opts(ENTRANCES)} />
+              </Field>
+              <Field label={t("خروج سطر", "Line exit")}>
+                <Select value={spec.text.exit} onChange={(value) => setText("exit", value, false)} options={opts(EXITS)} />
+              </Field>
+              <Field label={t("حرکت واژهٔ در حال خواندن", "Motion of the sung word")}>
+                <Select value={spec.text.wordMotion} onChange={(value) => setText("wordMotion", value, false)} options={opts(WORD_MOTIONS)} />
+              </Field>
+              <Field label={t("حرکت کل متن", "Motion of the whole text")}>
+                <Select value={spec.text.motion} onChange={(value) => setText("motion", value, false)} options={opts(BLOCK_MOTIONS)} />
+              </Field>
+            </div>
+            <Range label={t("سرعت حرکت‌ها", "Animation speed")} value={spec.text.speed} min={0.5} max={2} step={0.05} format={(value) => `${value.toFixed(2)}×`} onChange={(value) => setText("speed", value)} />
+            <p className="field-hint">
+              {t(
+                "زمان هر واژه از زمان سطر و طول واژه تخمین زده می‌شود؛ هرچه سطرها در تایم‌لاین دقیق‌تر باشند، حرکت واژه‌ها دقیق‌تر است. قاعدهٔ طلایی: واژه‌ها شلوغ‌تر، حرکت کل متن آرام‌تر.",
+                "Word times are estimated from the line time and the word length; the more precise the timeline, the more precise the word motion. Rule of thumb: busier words, calmer block.",
+              )}
+            </p>
+          </Group>
+
+          <Group title={t("صحنه، تزئین و صدا", "Scene, decor & audio-reactive")} icon={Wand2}>
+            <Field label={t("صحنهٔ دور متن", "Scene around the text")}>
+              <Select value={spec.decor.frame} onChange={(value) => setDecor("frame", value, false)} options={opts(FRAMES)} />
+            </Field>
+            {spec.decor.frame !== "none" ? (
+              <div className="reels-grid2">
+                <ColorField label={t("رنگ صحنه", "Scene colour")} value={spec.decor.frameColor} onChange={(value) => setDecor("frameColor", value)} />
+                <ColorField label={t("رنگ نوشته روی صحنه", "Ink on the scene")} value={spec.decor.frameInk} onChange={(value) => setDecor("frameInk", value)} />
+              </div>
+            ) : null}
+            <div className="reels-grid2">
+              <Field label={t("ذرات معلق", "Particles")}>
+                <Select value={spec.decor.particles} onChange={(value) => setDecor("particles", value, false)} options={opts(PARTICLES)} />
+              </Field>
+              <Field label={t("اکولایزر (واکنش به صدا)", "Visualiser (reacts to sound)")}>
+                <Select value={spec.decor.visualizer} onChange={(value) => setDecor("visualizer", value, false)} options={opts(VISUALIZERS)} />
+              </Field>
+            </div>
+            {spec.decor.particles !== "none" ? (
+              <>
+                <Range label={t("مقدار ذرات", "Particle amount")} value={spec.decor.particleAmount} min={0.05} max={1} step={0.05} format={pct} onChange={(value) => setDecor("particleAmount", value)} />
+                <ColorField label={t("رنگ ذرات", "Particle colour")} value={spec.decor.particleColor} onChange={(value) => setDecor("particleColor", value)} />
+              </>
+            ) : null}
+            {spec.decor.visualizer !== "none" ? (
+              <ColorField label={t("رنگ اکولایزر", "Visualiser colour")} value={spec.decor.visualizerColor} onChange={(value) => setDecor("visualizerColor", value)} />
+            ) : null}
+            <Range label={t("تپش با ضرب آهنگ", "Pulse with the beat")} value={spec.decor.beatPulse} min={0} max={1} step={0.05} format={pct} onChange={(value) => setDecor("beatPulse", value)} />
+            <div className="reels-grid2">
+              <Range label={t("دانهٔ فیلم", "Film grain")} value={spec.decor.grain} min={0} max={1} step={0.05} format={pct} onChange={(value) => setDecor("grain", value)} />
+              <Range label={t("تیرگی لبه‌ها", "Vignette")} value={spec.decor.vignette} min={0} max={1} step={0.05} format={pct} onChange={(value) => setDecor("vignette", value)} />
+              <Range label={t("نوار سینمایی", "Cinema bars")} value={spec.decor.letterbox} min={0} max={0.2} step={0.01} format={pct} onChange={(value) => setDecor("letterbox", value)} />
+              <Range label={t("قاب دور تصویر", "Border")} value={spec.decor.border} min={0} max={0.03} step={0.002} format={(value) => (value === 0 ? t("خاموش", "off") : `${(value * 100).toFixed(1)}%`)} onChange={(value) => setDecor("border", value)} />
+            </div>
+            {spec.decor.border > 0 ? <ColorField label={t("رنگ قاب", "Border colour")} value={spec.decor.borderColor} onChange={(value) => setDecor("borderColor", value)} /> : null}
+            <Toggle checked={spec.decor.scanlines} onChange={(value) => setDecor("scanlines", value, false)} label={t("خطوط اسکن تلویزیون قدیمی", "Old-TV scan lines")} />
           </Group>
 
           <Group title={t("کارت واژه", "Word cards")} icon={BookA}>
@@ -1488,14 +1887,20 @@ export function ReelsTab({
                     <Select
                       value={spec.cards.style}
                       onChange={(value) => change((current) => ({ ...current, cards: { ...current.cards, style: value } }), "cards-style", false)}
-                      options={[
-                        { value: "accent", label: t("رنگ تأکید", "Accent") },
-                        { value: "light", label: t("روشن", "Light") },
-                        { value: "dark", label: t("تیره", "Dark") },
-                      ]}
+                      options={opts(CARD_STYLES)}
                     />
                   </Field>
+                  <Field label={t("نحوهٔ نمایش", "Reveal")}>
+                    <Select value={spec.cards.reveal} onChange={(value) => setCards("reveal", value, false)} options={opts(CARD_REVEALS)} />
+                  </Field>
+                  <Field label={t("جای کارت", "Card position")}>
+                    <Select value={spec.cards.position} onChange={(value) => setCards("position", value, false)} options={opts(CARD_POSITIONS)} />
+                  </Field>
                 </div>
+                <Range label={t("اندازهٔ کارت", "Card size")} value={spec.cards.scale} min={0.6} max={1.5} step={0.05} format={(value) => `${value.toFixed(2)}×`} onChange={(value) => setCards("scale", value)} />
+                <Field label={t("برچسب بالای کارت", "Chip above the card")} hint={t("خالی = بدون برچسب", "Empty = no chip")}>
+                  <TextInput value={spec.cards.label} onChange={(value) => setCards("label", value)} dir="auto" />
+                </Field>
                 <Toggle
                   checked={spec.cards.showIpa}
                   onChange={(value) => change((current) => ({ ...current, cards: { ...current.cards, showIpa: value } }), "cards-ipa", false)}
@@ -1569,16 +1974,80 @@ export function ReelsTab({
               format={(value) => (value === 0 ? t("خاموش", "off") : `${(value / 1000).toFixed(1)}s`)}
               onChange={(value) => change((current) => ({ ...current, brand: { ...current.brand, hookMs: value } }), "hook-ms")}
             />
+            <div className="reels-grid2">
+              <Field label={t("ظاهر تیتر", "Hook style")}>
+                <Select value={spec.brand.hookStyle} onChange={(value) => setBrand("hookStyle", value, false)} options={opts(HOOK_STYLES)} />
+              </Field>
+              <Field label={t("جای تیتر", "Hook position")}>
+                <Segmented
+                  label={t("جای تیتر", "Hook position")}
+                  value={spec.brand.hookPosition}
+                  onChange={(value) => setBrand("hookPosition", value, false)}
+                  options={[
+                    { value: "top", label: t("بالا", "Top") },
+                    { value: "center", label: t("وسط", "Centre") },
+                  ]}
+                />
+              </Field>
+            </div>
+            <div className="reels-vars" aria-label={t("متغیرها", "Variables")}>
+              <span className="field-hint">{t("متغیرها (در تیتر، برچسب و متن‌ها):", "Variables (hook, chips, texts):")}</span>
+              {REEL_TEXT_VARIABLES.map((entry) => (
+                <button
+                  key={entry.key}
+                  type="button"
+                  className="reels-var mono"
+                  title={lang === "fa" ? entry.fa : entry.en}
+                  onClick={() => setBrand("hook", `${spec.brand.hook}${spec.brand.hook && !spec.brand.hook.endsWith(" ") ? " " : ""}{${entry.key}}`, false)}
+                >
+                  {`{${entry.key}}`}
+                </button>
+              ))}
+            </div>
             <Toggle
               checked={spec.brand.showSongTitle}
               onChange={(value) => change((current) => ({ ...current, brand: { ...current.brand, showSongTitle: value } }), "song-title", false)}
               label={t("نام آهنگ و خواننده بالای تصویر", "Song title and artist on top")}
             />
+            {spec.brand.showSongTitle ? (
+              <Field label={t("ظاهر نام آهنگ", "Title style")}>
+                <Segmented label={t("ظاهر نام آهنگ", "Title style")} value={spec.brand.titleStyle} onChange={(value) => setBrand("titleStyle", value, false)} options={opts(TITLE_STYLES)} />
+              </Field>
+            ) : null}
             <Toggle
               checked={spec.brand.progressBar}
               onChange={(value) => change((current) => ({ ...current, brand: { ...current.brand, progressBar: value } }), "progress", false)}
               label={t("نوار پیشرفت ویدیو", "Video progress bar")}
             />
+            {spec.brand.progressBar ? (
+              <Field label={t("جای نوار پیشرفت", "Progress bar position")}>
+                <Segmented
+                  label={t("جای نوار پیشرفت", "Progress bar position")}
+                  value={spec.brand.progressPosition}
+                  onChange={(value) => setBrand("progressPosition", value, false)}
+                  options={[
+                    { value: "top", label: t("بالا", "Top") },
+                    { value: "bottom", label: t("پایین", "Bottom") },
+                  ]}
+                />
+              </Field>
+            ) : null}
+            <div className="reels-grid2">
+              <Field label={t("برچسب گوشه (مثلاً «قسمت ۱» یا «B1»)", "Corner label (e.g. “Part 1”, “B1”)")}>
+                <TextInput value={spec.brand.badge} onChange={(value) => setBrand("badge", value)} dir="auto" />
+              </Field>
+              <Field label={t("گوشهٔ برچسب", "Label corner")}>
+                <Segmented
+                  label={t("گوشهٔ برچسب", "Label corner")}
+                  value={spec.brand.badgeCorner}
+                  onChange={(value) => setBrand("badgeCorner", value, false)}
+                  options={[
+                    { value: "top-left", label: t("بالا چپ", "Top left") },
+                    { value: "top-right", label: t("بالا راست", "Top right") },
+                  ]}
+                />
+              </Field>
+            </div>
             <Field label={t("واترمارک (نام برند)", "Watermark (brand name)")}>
               <TextInput
                 value={spec.brand.watermark}
@@ -1621,12 +2090,18 @@ export function ReelsTab({
                     dir="auto"
                   />
                 </Field>
+                <Field label={t("ظاهر کارت پایانی", "End card style")}>
+                  <Segmented label={t("ظاهر کارت پایانی", "End card style")} value={spec.brand.ctaStyle} onChange={(value) => setBrand("ctaStyle", value, false)} options={opts(CTA_STYLES)} />
+                </Field>
                 <Field label={t("متن کارت پایانی", "End card text")}>
                   <TextInput
                     value={spec.brand.ctaSubtitle}
                     onChange={(value) => change((current) => ({ ...current, brand: { ...current.brand, ctaSubtitle: value } }), "cta-sub")}
                     dir="auto"
                   />
+                </Field>
+                <Field label={t("متن دکمه (خالی = بدون دکمه)", "Button text (empty = no button)")}>
+                  <TextInput value={spec.brand.ctaButton} onChange={(value) => setBrand("ctaButton", value)} dir="auto" />
                 </Field>
                 <Range
                   label={t("مدت کارت پایانی", "End card duration")}

@@ -4,6 +4,7 @@ import type { DraftContent, EmbeddedCoverReport, ProjectDetail } from "@shared/t
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { CoverBox } from "./CoverBox";
+import { SongStatsPanel } from "./SongStatsPanel";
 import { DropZone } from "./DropZone";
 import { formatBytes, formatDate, formatSeconds, shortHash } from "../format";
 import { Button, Callout, Field, KeyValue, Mono, Section, Select, TextArea, TextInput, useToast } from "./ui";
@@ -165,6 +166,8 @@ export function OverviewTab({
           )}
         </Section>
       </DropZone>
+
+      <SongStatsPanel detail={detail} content={content} />
 
       <Section
         title={t("شناسنامه و اعتبارها", "Identity and credits")}

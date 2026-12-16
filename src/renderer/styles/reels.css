@@ -439,6 +439,332 @@
   background: rgba(111, 168, 242, 0.18);
 }
 
+/* Song range bar (1.0.68): drag the start / end handles or the clip itself. */
+.reels-range-help {
+  margin: 0;
+}
+
+.reels-rangebar {
+  display: grid;
+  gap: 3px;
+  direction: ltr;
+  user-select: none;
+}
+
+.reels-rangebar-track {
+  position: relative;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.reels-rangebar.is-overview .reels-rangebar-track {
+  height: 30px;
+}
+
+.reels-rangebar-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.reels-rangebar-line {
+  position: absolute;
+  bottom: 4px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  pointer-events: none;
+}
+
+.reels-rangebar-line.is-in {
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.reels-rangebar-shade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+
+.reels-rangebar-clip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  background: rgba(111, 168, 242, 0.14);
+  cursor: grab;
+  outline: none;
+}
+
+.reels-rangebar.is-dragging .reels-rangebar-clip {
+  cursor: grabbing;
+}
+
+.reels-rangebar-clip:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent-line);
+}
+
+.reels-rangebar-len {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 10.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.reels-rangebar.is-overview .reels-rangebar-len {
+  display: none;
+}
+
+.reels-rangebar-handle {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 14px;
+  margin-left: -7px;
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  outline: none;
+  z-index: 2;
+}
+
+.reels-rangebar-grip {
+  width: 8px;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.reels-rangebar-grip::after {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 40%;
+  margin: 30% auto 0;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.reels-rangebar-handle:hover .reels-rangebar-grip,
+.reels-rangebar-handle.is-active .reels-rangebar-grip,
+.reels-rangebar-handle:focus-visible .reels-rangebar-grip {
+  width: 10px;
+  background: var(--accent);
+}
+
+.reels-rangebar-tip {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-high);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 10.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+
+.reels-rangebar-handle:hover .reels-rangebar-tip,
+.reels-rangebar-handle.is-active .reels-rangebar-tip,
+.reels-rangebar-handle:focus-visible .reels-rangebar-tip {
+  opacity: 1;
+}
+
+.reels-rangebar-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.reels-rangebar-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.reels-rangebar.is-overview .reels-rangebar-scale {
+  display: none;
+}
+
+/* Template gallery (1.0.68): categories, live miniatures, palettes, saved styles. */
+.reels-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reels-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.reels-cat:hover {
+  background: var(--surface-high);
+}
+
+.reels-cat.is-on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.reels-cat-count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.reels-template {
+  position: relative;
+  align-content: start;
+}
+
+.reels-thumbcanvas {
+  display: block;
+  justify-self: center;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  background: #111;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.reels-template-hit {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.reels-template-hit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.reels-template-del {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  z-index: 1;
+}
+
+.reels-styles {
+  display: grid;
+  gap: 10px;
+}
+
+.reels-style-save {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.reels-palettes {
+  display: grid;
+  gap: 6px;
+}
+
+.reels-palette-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reels-palette {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  cursor: pointer;
+}
+
+.reels-palette span {
+  width: 14px;
+  height: 22px;
+}
+
+.reels-palette span:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.reels-palette span:last-child {
+  border-radius: 0 5px 5px 0;
+}
+
+.reels-palette:hover {
+  background: var(--surface-high);
+}
+
+.reels-palette.is-on {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 1px var(--accent-line);
+}
+
+.reels-vars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.reels-var {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.reels-var:hover {
+  background: var(--surface-high);
+}
+
 .reels-drop {
   display: grid;
   gap: 10px;

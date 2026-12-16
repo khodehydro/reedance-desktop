@@ -499,7 +499,10 @@ export function normalizeRvReelsDoc(raw: unknown): RvReelsDoc {
   const seen = new Set<string>();
   const reels: RvReelSpec[] = [];
   for (const entry of list.slice(0, RV_REEL_LIMITS.maxReels)) {
-    const spec = normalizeRvReel(entry, { ...blankRvReel(), id: newRvReelId() });
+    // A fresh id never collides with one already kept (two made in the same ms could).
+    let freshId = newRvReelId();
+    while (seen.has(freshId)) freshId = newRvReelId();
+    const spec = normalizeRvReel(entry, { ...blankRvReel(), id: freshId });
     if (seen.has(spec.id)) continue;
     seen.add(spec.id);
     reels.push(spec);

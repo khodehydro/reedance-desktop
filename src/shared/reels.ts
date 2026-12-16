@@ -100,7 +100,24 @@ export function outputSize(formatId: string, resolution: ReelResolution): { widt
 /* Fonts                                                               */
 /* ------------------------------------------------------------------ */
 
-export type ReelFontId = "estedad" | "vazirmatn" | "lalezar" | "montserrat" | "playfair" | "system";
+export const REEL_FONT_IDS = [
+  "estedad",
+  "vazirmatn",
+  "lalezar",
+  "nastaliq",
+  "montserrat",
+  "poppins",
+  "anton",
+  "bebas",
+  "playfair",
+  "marker",
+  "typewriter",
+  "pacifico",
+  "sticker",
+  "pixel",
+  "system",
+] as const;
+export type ReelFontId = (typeof REEL_FONT_IDS)[number];
 
 export interface ReelFont {
   id: ReelFontId;
@@ -110,6 +127,10 @@ export interface ReelFont {
   /** Weight used for the lyric line and titles. */
   bold: number;
   regular: number;
+  /** `fa` = draws Persian itself; `latin` = Persian falls back to Vazirmatn. */
+  script: "fa" | "latin";
+  /** Row height factor (Nastaliq needs much more room than a Latin face). */
+  lineScale: number;
   noteFa: string;
   noteEn: string;
 }
@@ -123,18 +144,43 @@ export const REEL_FONTS: readonly ReelFont[] = [
     family: `"Estedad", ${FALLBACK}`,
     bold: 700,
     regular: 500,
+    script: "fa",
+    lineScale: 1,
     noteFa: "فارسی و لاتین، فونت خود استودیو",
     noteEn: "Persian + Latin, the studio font",
   },
-  { id: "vazirmatn", label: "Vazirmatn", family: FALLBACK, bold: 700, regular: 500, noteFa: "فارسی و لاتین، خوانا", noteEn: "Persian + Latin, very legible" },
+  {
+    id: "vazirmatn",
+    label: "Vazirmatn",
+    family: FALLBACK,
+    bold: 700,
+    regular: 500,
+    script: "fa",
+    lineScale: 1,
+    noteFa: "فارسی و لاتین، خوانا",
+    noteEn: "Persian + Latin, very legible",
+  },
   {
     id: "lalezar",
     label: "Lalezar",
     family: `"Lalezar", ${FALLBACK}`,
     bold: 400,
     regular: 400,
+    script: "fa",
+    lineScale: 1.05,
     noteFa: "تیتر فارسی پررنگ و نمایشی",
     noteEn: "Bold Persian display face",
+  },
+  {
+    id: "nastaliq",
+    label: "Nastaliq",
+    family: `"Noto Nastaliq Urdu", ${FALLBACK}`,
+    bold: 700,
+    regular: 400,
+    script: "fa",
+    lineScale: 1.75,
+    noteFa: "نستعلیق شاعرانه برای معنی فارسی",
+    noteEn: "Poetic Nastaliq for the Persian meaning",
   },
   {
     id: "montserrat",
@@ -142,8 +188,43 @@ export const REEL_FONTS: readonly ReelFont[] = [
     family: `"Montserrat", ${FALLBACK}`,
     bold: 800,
     regular: 500,
-    noteFa: "لاتین و سیریلیک مدرن",
-    noteEn: "Modern Latin + Cyrillic",
+    script: "latin",
+    lineScale: 1,
+    noteFa: "لاتین مدرن؛ بهترین فونت زیرنویس ریلز",
+    noteEn: "Modern Latin; the classic caption face",
+  },
+  {
+    id: "poppins",
+    label: "Poppins",
+    family: `"Poppins", ${FALLBACK}`,
+    bold: 800,
+    regular: 500,
+    script: "latin",
+    lineScale: 1.05,
+    noteFa: "هندسی و گرد، حس خود اینستاگرام",
+    noteEn: "Geometric, the native Instagram feel",
+  },
+  {
+    id: "anton",
+    label: "Anton",
+    family: `"Anton", ${FALLBACK}`,
+    bold: 400,
+    regular: 400,
+    script: "latin",
+    lineScale: 1.05,
+    noteFa: "فشرده و پرقدرت؛ زیرنویس کلمه‌به‌کلمه",
+    noteEn: "Condensed and loud; word-by-word captions",
+  },
+  {
+    id: "bebas",
+    label: "Bebas Neue",
+    family: `"Bebas Neue", ${FALLBACK}`,
+    bold: 400,
+    regular: 400,
+    script: "latin",
+    lineScale: 1,
+    noteFa: "پوستر و تایپوگرافی حرکتی",
+    noteEn: "Posters and kinetic type",
   },
   {
     id: "playfair",
@@ -151,8 +232,65 @@ export const REEL_FONTS: readonly ReelFont[] = [
     family: `"Playfair Display", ${FALLBACK}`,
     bold: 700,
     regular: 400,
-    noteFa: "لاتین کلاسیک و ادبی",
-    noteEn: "Classic serif Latin",
+    script: "latin",
+    lineScale: 1.05,
+    noteFa: "لاتین کلاسیک، مجله‌ای و ادبی",
+    noteEn: "Classic editorial serif",
+  },
+  {
+    id: "marker",
+    label: "Permanent Marker",
+    family: `"Permanent Marker", ${FALLBACK}`,
+    bold: 400,
+    regular: 400,
+    script: "latin",
+    lineScale: 1.1,
+    noteFa: "دست‌نویس با ماژیک",
+    noteEn: "Hand-written marker",
+  },
+  {
+    id: "typewriter",
+    label: "Courier Prime",
+    family: `"Courier Prime", ${FALLBACK}`,
+    bold: 700,
+    regular: 400,
+    script: "latin",
+    lineScale: 1.05,
+    noteFa: "ماشین تحریر و یادداشت",
+    noteEn: "Typewriter and notes",
+  },
+  {
+    id: "pacifico",
+    label: "Pacifico",
+    family: `"Pacifico", ${FALLBACK}`,
+    bold: 400,
+    regular: 400,
+    script: "latin",
+    lineScale: 1.3,
+    noteFa: "خط شکسته و عاشقانه",
+    noteEn: "Romantic script",
+  },
+  {
+    id: "sticker",
+    label: "Luckiest Guy",
+    family: `"Luckiest Guy", ${FALLBACK}`,
+    bold: 400,
+    regular: 400,
+    script: "latin",
+    lineScale: 1.05,
+    noteFa: "استیکری و شاد",
+    noteEn: "Playful sticker face",
+  },
+  {
+    id: "pixel",
+    label: "Press Start 2P",
+    family: `"Press Start 2P", ${FALLBACK}`,
+    bold: 400,
+    regular: 400,
+    script: "latin",
+    lineScale: 1.25,
+    noteFa: "پیکسلی، بازی‌های ۸ بیتی",
+    noteEn: "Pixel, 8-bit arcade",
   },
   {
     id: "system",
@@ -160,6 +298,8 @@ export const REEL_FONTS: readonly ReelFont[] = [
     family: `"Segoe UI", ${FALLBACK}`,
     bold: 700,
     regular: 400,
+    script: "latin",
+    lineScale: 1,
     noteFa: "فونت سیستم",
     noteEn: "Operating system font",
   },
@@ -173,16 +313,101 @@ export function fontById(id: string): ReelFont {
 /* The spec                                                            */
 /* ------------------------------------------------------------------ */
 
-export type ReelBackgroundMode = "video" | "images" | "cover" | "color";
-export type ReelTextPosition = "top" | "center" | "bottom";
-export type ReelTextBox = "none" | "box" | "shadow" | "outline";
-export type ReelAnimation = "fade" | "pop" | "slide" | "none";
-export type ReelTranslation = "fa" | "en" | "none";
-export type ReelCardSource = "highlights" | "lines" | "manual";
-export type ReelCardMeaning = "fa" | "en" | "both";
-export type ReelCardStyle = "light" | "dark" | "accent";
+export const REEL_BACKGROUND_MODES = ["video", "images", "cover", "color"] as const;
+export const REEL_POSITIONS = ["top", "center", "bottom"] as const;
+export const REEL_ALIGNS = ["center", "left", "right"] as const;
+export const REEL_CASES = ["none", "upper", "lower", "title"] as const;
+/** line = the sung line; chunks = 1–5 big words at a time; stack = lyric sheet; poster = stacked words, key words big. */
+export const REEL_LAYOUTS = ["line", "chunks", "stack", "poster"] as const;
+export const REEL_BOXES = ["none", "rows", "card", "band", "marker", "sticker"] as const;
+export const REEL_EFFECTS = ["none", "shadow", "outline", "glow", "neon", "extrude"] as const;
+export const REEL_ENTRANCES = ["none", "fade", "pop", "slide", "rise", "drop", "zoom", "blur", "wipe", "typewriter", "bounce"] as const;
+export const REEL_EXITS = ["cut", "fade", "rise", "fall", "zoom", "blur"] as const;
+export const REEL_WORD_MOTIONS = ["none", "color", "fill", "pop", "bounce", "glow", "underline", "marker", "pill", "reveal"] as const;
+export const REEL_BLOCK_MOTIONS = ["none", "breathe", "float", "drift", "sway", "pulse"] as const;
+export const REEL_BLANKS = ["off", "highlights", "last"] as const;
+export const REEL_TRANSLATIONS = ["fa", "en", "none"] as const;
+export const REEL_CARD_SOURCES = ["highlights", "lines", "manual"] as const;
+export const REEL_CARD_MEANINGS = ["fa", "en", "both"] as const;
+export const REEL_CARD_STYLES = ["light", "dark", "accent", "glass", "outline", "sticker", "paper"] as const;
+export const REEL_CARD_REVEALS = ["together", "flip", "typing"] as const;
+export const REEL_CARD_POSITIONS = ["auto", "top", "center", "bottom"] as const;
+export const REEL_FRAMES = ["none", "player", "vinyl", "cassette", "polaroid", "notes", "chat", "notify", "window", "paper", "film", "tv", "magazine"] as const;
+export const REEL_PARTICLES = ["none", "dust", "notes", "stars", "hearts", "bubbles"] as const;
+export const REEL_VISUALIZERS = ["none", "bars", "wave", "ring", "dots"] as const;
+export const REEL_FILTERS = ["none", "mono", "noir", "warm", "cool", "vintage", "vivid", "fade"] as const;
+export const REEL_BLENDS = ["normal", "color", "multiply", "screen"] as const;
+export const REEL_HOOK_STYLES = ["box", "plain", "sticker", "banner", "outline"] as const;
+export const REEL_HOOK_POSITIONS = ["top", "center"] as const;
+export const REEL_TITLE_STYLES = ["chip", "plain", "corner"] as const;
+export const REEL_CORNERS = ["top-left", "top-right"] as const;
+export const REEL_PROGRESS_POSITIONS = ["top", "bottom"] as const;
+export const REEL_CTA_STYLES = ["full", "card", "pill"] as const;
+
+export type ReelBackgroundMode = (typeof REEL_BACKGROUND_MODES)[number];
+export type ReelTextPosition = (typeof REEL_POSITIONS)[number];
+export type ReelTextAlign = (typeof REEL_ALIGNS)[number];
+export type ReelTextCase = (typeof REEL_CASES)[number];
+export type ReelLayout = (typeof REEL_LAYOUTS)[number];
+export type ReelTextBox = (typeof REEL_BOXES)[number];
+export type ReelTextEffect = (typeof REEL_EFFECTS)[number];
+export type ReelEntrance = (typeof REEL_ENTRANCES)[number];
+export type ReelExit = (typeof REEL_EXITS)[number];
+export type ReelWordMotion = (typeof REEL_WORD_MOTIONS)[number];
+export type ReelBlockMotion = (typeof REEL_BLOCK_MOTIONS)[number];
+export type ReelBlanks = (typeof REEL_BLANKS)[number];
+export type ReelTranslation = (typeof REEL_TRANSLATIONS)[number];
+export type ReelCardSource = (typeof REEL_CARD_SOURCES)[number];
+export type ReelCardMeaning = (typeof REEL_CARD_MEANINGS)[number];
+export type ReelCardStyle = (typeof REEL_CARD_STYLES)[number];
+export type ReelCardReveal = (typeof REEL_CARD_REVEALS)[number];
+export type ReelCardPosition = (typeof REEL_CARD_POSITIONS)[number];
+export type ReelFrame = (typeof REEL_FRAMES)[number];
+export type ReelParticles = (typeof REEL_PARTICLES)[number];
+export type ReelVisualizer = (typeof REEL_VISUALIZERS)[number];
+export type ReelFilter = (typeof REEL_FILTERS)[number];
+export type ReelBlend = (typeof REEL_BLENDS)[number];
+export type ReelHookStyle = (typeof REEL_HOOK_STYLES)[number];
+export type ReelHookPosition = (typeof REEL_HOOK_POSITIONS)[number];
+export type ReelTitleStyle = (typeof REEL_TITLE_STYLES)[number];
+export type ReelCorner = (typeof REEL_CORNERS)[number];
+export type ReelProgressPosition = (typeof REEL_PROGRESS_POSITIONS)[number];
+export type ReelCtaStyle = (typeof REEL_CTA_STYLES)[number];
 export type ReelQuality = "medium" | "high" | "very-high";
-export type ReelTemplateId = "karaoke" | "word" | "cinema" | "minimal" | "hook";
+
+export const REEL_TEMPLATE_IDS = [
+  "karaoke",
+  "hook",
+  "word",
+  "flashcard",
+  "quiz",
+  "gloss",
+  "bilingual",
+  "tiktok",
+  "sheet",
+  "poster",
+  "cinema",
+  "minimal",
+  "neon",
+  "marker",
+  "player",
+  "vinyl",
+  "polaroid",
+  "dreamy",
+  "nastaliq",
+  "cassette",
+  "vhs",
+  "arcade",
+  "typewriter",
+  "chat",
+  "notify",
+  "notes",
+  "window",
+  "sticker",
+  "magazine",
+  "visualizer",
+] as const;
+export type ReelTemplateId = (typeof REEL_TEMPLATE_IDS)[number] | "custom";
 
 /** A file copied into the studio's reels store. */
 export interface ReelAssetRef {
@@ -194,6 +419,7 @@ export interface ReelSpec {
   id: string;
   name: string;
   updatedAt: string;
+  /** The template the look started from (`custom` = a saved style). */
   templateId: ReelTemplateId;
   formatId: ReelFormatId;
   clip: {
@@ -224,26 +450,75 @@ export interface ReelSpec {
     dim: number;
     /** Blur radius at 1080 px, 0..40. */
     blur: number;
+    /** Colour grade of the picture. */
+    filter: ReelFilter;
+    /** Flat colour wash over the picture (duotone with `color`). */
+    tint: string;
+    tintAmount: number;
+    tintBlend: ReelBlend;
+    /** Extra zoom of the picture, 1..2, and where the crop sits (-1..1). */
+    zoom: number;
+    cropX: number;
+    cropY: number;
+    mirror: boolean;
   };
   text: {
+    /** Face of the sung line. */
     font: ReelFontId;
+    /** Face of the meaning (Persian faces make sense here). */
+    translationFont: ReelFontId;
     /** Lyric size in % of the frame width. */
     sizePct: number;
     /** Meaning size in % of the frame width. */
     translationSizePct: number;
     showOriginal: boolean;
     translation: ReelTranslation;
+    /** Meaning above the sung line. */
+    translationFirst: boolean;
     position: ReelTextPosition;
+    /** Fine vertical shift in % of the frame height. */
+    offsetY: number;
+    /** Text width in % of the safe width. */
+    widthPct: number;
+    align: ReelTextAlign;
+    case: ReelTextCase;
+    lineHeight: number;
+    /** Letter spacing in em. */
+    letterSpacing: number;
     color: string;
     accent: string;
+    translationColor: string;
+    layout: ReelLayout;
+    /** Words on screen in the chunks layout. */
+    chunkWords: number;
+    /** Lines before/after the sung one in the stack layout. */
+    stackLines: number;
     box: ReelTextBox;
-    animation: ReelAnimation;
+    boxColor: string;
+    boxOpacity: number;
+    /** Corner radius as a fraction of the row height (0 = square, 1 = pill). */
+    boxRadius: number;
+    effect: ReelTextEffect;
+    effectColor: string;
+    effectStrength: number;
+    entrance: ReelEntrance;
+    exit: ReelExit;
+    /** What the sung word does. */
+    wordMotion: ReelWordMotion;
+    /** Motion of the whole text block. */
+    motion: ReelBlockMotion;
+    /** Animation speed factor. */
+    speed: number;
+    /** Size of highlighted words against the rest (1 = same). */
+    emphasis: number;
     /** Colour the words of the line that have a card / are highlighted. */
     highlightWords: boolean;
+    /** Tiny meaning under each highlighted word. */
+    wordGloss: boolean;
+    /** «Finish the lyrics»: hide words until they are sung. */
+    blanks: ReelBlanks;
     /** Fill bar under the line that follows the singing. */
     karaokeBar: boolean;
-    /** Show the previous/next line dimmed above/below. */
-    showNeighbours: boolean;
   };
   cards: {
     enabled: boolean;
@@ -258,22 +533,61 @@ export interface ReelSpec {
     style: ReelCardStyle;
     /** Minimum time on screen. */
     minMs: number;
+    /** flip = the word first, the meaning after a flip (guess the meaning). */
+    reveal: ReelCardReveal;
+    position: ReelCardPosition;
+    scale: number;
+    /** Chip over the word ("a word from this song"); empty = no chip. */
+    label: string;
   };
   brand: {
-    /** Big title over the first seconds ("This song teaches you 5 words"). */
+    /** Big title over the first seconds (\"This song teaches you 5 words\"). Supports {title} {artist} {words} … */
     hook: string;
     hookMs: number;
-    /** Song title + artist chip at the top. */
+    hookStyle: ReelHookStyle;
+    hookPosition: ReelHookPosition;
+    /** Song title + artist at the top. */
     showSongTitle: boolean;
+    titleStyle: ReelTitleStyle;
     /** Small text in a corner for the whole reel (empty = none). */
     watermark: string;
     logo: ReelAssetRef | null;
+    /** Corner label ("Part 1", "B1", "#Spanish"); empty = none. */
+    badge: string;
+    badgeCorner: ReelCorner;
     progressBar: boolean;
+    progressPosition: ReelProgressPosition;
     ctaEnabled: boolean;
+    ctaStyle: ReelCtaStyle;
     ctaTitle: string;
     ctaSubtitle: string;
+    /** Button text on the end card (empty = no button). */
+    ctaButton: string;
     /** End card over the last ms of the clip. */
     ctaMs: number;
+  };
+  decor: {
+    /** A designed scene around the text (music player, vinyl, chat, notes…). */
+    frame: ReelFrame;
+    /** Panel colour of the frame (card, paper, bubble) and the ink on it. */
+    frameColor: string;
+    frameInk: string;
+    grain: number;
+    vignette: number;
+    scanlines: boolean;
+    /** Cinema bars, fraction of the frame height each. */
+    letterbox: number;
+    /** Inner border width, fraction of the short side. */
+    border: number;
+    borderColor: string;
+    particles: ReelParticles;
+    particleAmount: number;
+    particleColor: string;
+    /** Audio-reactive shapes driven by the song's loudness. */
+    visualizer: ReelVisualizer;
+    visualizerColor: string;
+    /** The block and the picture bump with the beat, 0..1. */
+    beatPulse: number;
   };
   output: {
     fps: 30 | 60;
@@ -282,21 +596,33 @@ export interface ReelSpec {
   };
 }
 
+/** A look saved by the operator ("my styles"): everything but the clip, the media and the typed texts. */
+export interface ReelStyle {
+  id: string;
+  name: string;
+  look: ReelLook;
+}
+
 export interface ReelsDoc {
   version: 1;
   reels: ReelSpec[];
+  /** Saved looks, shared by every reel of the project. */
+  styles: ReelStyle[];
 }
 
 export const REEL_LIMITS = {
   minClipMs: 2000,
   maxClipMs: 10 * 60 * 1000,
   maxReels: 50,
+  maxStyles: 30,
   maxImages: 30,
   maxCards: 12,
   nameLength: 80,
   hookLength: 140,
   ctaLength: 120,
   watermarkLength: 60,
+  badgeLength: 40,
+  labelLength: 40,
 };
 
 /** Asset ids are content hashes with the original extension (`reels/assets/<id>`). */
@@ -312,185 +638,770 @@ export function reelAssetKind(assetId: string): ReelAssetKind | null {
 }
 
 /* ------------------------------------------------------------------ */
+/* Looks                                                               */
+/* ------------------------------------------------------------------ */
+
+type CardLookKey = "enabled" | "style" | "reveal" | "position" | "scale" | "showIpa" | "showPart" | "showExample" | "meaning";
+type BrandLookKey =
+  | "hookMs"
+  | "hookStyle"
+  | "hookPosition"
+  | "showSongTitle"
+  | "titleStyle"
+  | "badgeCorner"
+  | "progressBar"
+  | "progressPosition"
+  | "ctaEnabled"
+  | "ctaStyle";
+type BackgroundLookKey = "color" | "dim" | "blur" | "filter" | "tint" | "tintAmount" | "tintBlend" | "kenBurns";
+
+/** The design part of a reel: what templates, palettes and saved styles change. */
+export interface ReelLook {
+  text: ReelSpec["text"];
+  decor: ReelSpec["decor"];
+  cards: Pick<ReelSpec["cards"], CardLookKey>;
+  brand: Pick<ReelSpec["brand"], BrandLookKey>;
+  background: Pick<ReelSpec["background"], BackgroundLookKey>;
+}
+
+export interface ReelLookPatch {
+  text?: Partial<ReelLook["text"]>;
+  decor?: Partial<ReelLook["decor"]>;
+  cards?: Partial<ReelLook["cards"]>;
+  brand?: Partial<ReelLook["brand"]>;
+  background?: Partial<ReelLook["background"]>;
+}
+
+const CARD_LOOK_KEYS: readonly CardLookKey[] = ["enabled", "style", "reveal", "position", "scale", "showIpa", "showPart", "showExample", "meaning"];
+const BRAND_LOOK_KEYS: readonly BrandLookKey[] = [
+  "hookMs",
+  "hookStyle",
+  "hookPosition",
+  "showSongTitle",
+  "titleStyle",
+  "badgeCorner",
+  "progressBar",
+  "progressPosition",
+  "ctaEnabled",
+  "ctaStyle",
+];
+const BACKGROUND_LOOK_KEYS: readonly BackgroundLookKey[] = ["color", "dim", "blur", "filter", "tint", "tintAmount", "tintBlend", "kenBurns"];
+
+function pickKeys<T extends object, K extends keyof T>(value: T, keys: readonly K[]): Pick<T, K> {
+  const out = {} as Pick<T, K>;
+  for (const key of keys) out[key] = value[key];
+  return out;
+}
+
+/** The neutral look every template starts from (so nothing of the previous template lingers). */
+export function baseLook(): ReelLook {
+  return {
+    text: {
+      font: "estedad",
+      translationFont: "estedad",
+      sizePct: 6.2,
+      translationSizePct: 4.4,
+      showOriginal: true,
+      translation: "fa",
+      translationFirst: false,
+      position: "center",
+      offsetY: 0,
+      widthPct: 94,
+      align: "center",
+      case: "none",
+      lineHeight: 1.3,
+      letterSpacing: 0,
+      color: "#ffffff",
+      accent: "#f5c518",
+      translationColor: "#ffffff",
+      layout: "line",
+      chunkWords: 3,
+      stackLines: 1,
+      box: "none",
+      boxColor: "#000000",
+      boxOpacity: 0.62,
+      boxRadius: 0.3,
+      effect: "shadow",
+      effectColor: "#000000",
+      effectStrength: 0.6,
+      entrance: "fade",
+      exit: "fade",
+      wordMotion: "none",
+      motion: "none",
+      speed: 1,
+      emphasis: 1,
+      highlightWords: true,
+      wordGloss: false,
+      blanks: "off",
+      karaokeBar: false,
+    },
+    decor: {
+      frame: "none",
+      frameColor: "#ffffff",
+      frameInk: "#141414",
+      grain: 0,
+      vignette: 0,
+      scanlines: false,
+      letterbox: 0,
+      border: 0,
+      borderColor: "#ffffff",
+      particles: "none",
+      particleAmount: 0.4,
+      particleColor: "#ffffff",
+      visualizer: "none",
+      visualizerColor: "#ffffff",
+      beatPulse: 0,
+    },
+    cards: { enabled: false, style: "accent", reveal: "together", position: "auto", scale: 1, showIpa: true, showPart: false, showExample: false, meaning: "fa" },
+    brand: {
+      hookMs: 4000,
+      hookStyle: "box",
+      hookPosition: "top",
+      showSongTitle: true,
+      titleStyle: "chip",
+      badgeCorner: "top-right",
+      progressBar: true,
+      progressPosition: "top",
+      ctaEnabled: true,
+      ctaStyle: "full",
+    },
+    background: { color: "#151515", dim: 0.4, blur: 0, filter: "none", tint: "#000000", tintAmount: 0, tintBlend: "normal", kenBurns: true },
+  };
+}
+
+export function reelLook(spec: ReelSpec): ReelLook {
+  return {
+    text: { ...spec.text },
+    decor: { ...spec.decor },
+    cards: pickKeys(spec.cards, CARD_LOOK_KEYS),
+    brand: pickKeys(spec.brand, BRAND_LOOK_KEYS),
+    background: pickKeys(spec.background, BACKGROUND_LOOK_KEYS),
+  };
+}
+
+export function mergeLook(look: ReelLook, patch: ReelLookPatch): ReelLook {
+  return {
+    text: { ...look.text, ...patch.text },
+    decor: { ...look.decor, ...patch.decor },
+    cards: { ...look.cards, ...patch.cards },
+    brand: { ...look.brand, ...patch.brand },
+    background: { ...look.background, ...patch.background },
+  };
+}
+
+/** Put a look on a reel: the clip, the media, the typed texts and the output stay. */
+export function withLook(spec: ReelSpec, look: ReelLook, templateId: ReelTemplateId): ReelSpec {
+  return {
+    ...spec,
+    templateId,
+    text: { ...look.text },
+    decor: { ...look.decor },
+    cards: { ...spec.cards, ...pickKeys(look.cards, CARD_LOOK_KEYS) },
+    brand: { ...spec.brand, ...pickKeys(look.brand, BRAND_LOOK_KEYS) },
+    background: { ...spec.background, ...pickKeys(look.background, BACKGROUND_LOOK_KEYS) },
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Templates                                                           */
 /* ------------------------------------------------------------------ */
 
+export type ReelTemplateCategory = "learn" | "lyrics" | "aesthetic" | "retro" | "social" | "promo";
+
+export const REEL_TEMPLATE_CATEGORIES: readonly { id: ReelTemplateCategory; fa: string; en: string }[] = [
+  { id: "learn", fa: "آموزشی", en: "Learning" },
+  { id: "lyrics", fa: "متن آهنگ", en: "Lyrics" },
+  { id: "aesthetic", fa: "زیبا و آرام", en: "Aesthetic" },
+  { id: "retro", fa: "رترو", en: "Retro" },
+  { id: "social", fa: "رابط گوشی", en: "Phone UI" },
+  { id: "promo", fa: "تبلیغاتی", en: "Promo" },
+];
+
 export interface ReelTemplate {
-  id: ReelTemplateId;
+  id: Exclude<ReelTemplateId, "custom">;
+  category: ReelTemplateCategory;
   labelFa: string;
   labelEn: string;
   descriptionFa: string;
   descriptionEn: string;
+  /** Applied on top of `baseLook()`. */
+  patch: ReelLookPatch;
   apply(spec: ReelSpec): ReelSpec;
 }
 
-function withStyle(
-  spec: ReelSpec,
-  patch: {
-    text?: Partial<ReelSpec["text"]>;
-    cards?: Partial<ReelSpec["cards"]>;
-    brand?: Partial<ReelSpec["brand"]>;
-    background?: Partial<ReelSpec["background"]>;
-  },
-  id: ReelTemplateId,
-): ReelSpec {
-  return {
-    ...spec,
-    templateId: id,
-    text: { ...spec.text, ...patch.text },
-    cards: { ...spec.cards, ...patch.cards },
-    brand: { ...spec.brand, ...patch.brand },
-    background: { ...spec.background, ...patch.background },
-  };
+function template(entry: Omit<ReelTemplate, "apply">): ReelTemplate {
+  return { ...entry, apply: (spec) => withLook(spec, mergeLook(baseLook(), entry.patch), entry.id) };
 }
 
 /** Templates change the look only — never the clip, the media or the texts the operator typed. */
 export const REEL_TEMPLATES: readonly ReelTemplate[] = [
-  {
+  template({
     id: "karaoke",
+    category: "lyrics",
     labelFa: "کارائوکه",
     labelEn: "Karaoke",
-    descriptionFa: "سطر بزرگ وسط تصویر، معنی زیرش و نوار پیشرفت خواندن",
-    descriptionEn: "Big centred line, meaning below, a fill bar following the singing",
-    apply: (spec) =>
-      withStyle(
-        spec,
-        {
-          text: {
-            position: "center",
-            sizePct: 7,
-            translationSizePct: 4.6,
-            box: "shadow",
-            animation: "pop",
-            karaokeBar: true,
-            highlightWords: true,
-            showNeighbours: true,
-            showOriginal: true,
-          },
-          cards: { enabled: false },
-          brand: { progressBar: true },
-          background: { dim: 0.45, blur: 0 },
-        },
-        "karaoke",
-      ),
-  },
-  {
-    id: "word",
-    labelFa: "واژه‌آموز",
-    labelEn: "Word teacher",
-    descriptionFa: "کارت واژه بزرگ در میانه، سطر و معنی پایین تصویر",
-    descriptionEn: "A large word card in the middle, the line and meaning below",
-    apply: (spec) =>
-      withStyle(
-        spec,
-        {
-          text: {
-            position: "bottom",
-            sizePct: 5.6,
-            translationSizePct: 4,
-            box: "box",
-            animation: "slide",
-            karaokeBar: false,
-            highlightWords: true,
-            showNeighbours: false,
-            showOriginal: true,
-          },
-          cards: { enabled: true, style: "light", showIpa: true, showPart: true, showExample: false },
-          brand: { progressBar: true },
-          background: { dim: 0.35, blur: 6 },
-        },
-        "word",
-      ),
-  },
-  {
-    id: "cinema",
-    labelFa: "سینمایی",
-    labelEn: "Cinema",
-    descriptionFa: "زیرنویس دوزبانه پایین، بدون کادر، فضای فیلم‌گونه",
-    descriptionEn: "Bilingual subtitles at the bottom, no boxes, a film look",
-    apply: (spec) =>
-      withStyle(
-        spec,
-        {
-          text: {
-            position: "bottom",
-            sizePct: 5,
-            translationSizePct: 4.2,
-            box: "outline",
-            animation: "fade",
-            karaokeBar: false,
-            highlightWords: false,
-            showNeighbours: false,
-            showOriginal: true,
-          },
-          cards: { enabled: false },
-          brand: { progressBar: false },
-          background: { dim: 0.2, blur: 0 },
-        },
-        "cinema",
-      ),
-  },
-  {
-    id: "minimal",
-    labelFa: "مینیمال",
-    labelEn: "Minimal",
-    descriptionFa: "متن کوچک و تمیز، فقط معنی؛ تصویر پس‌زمینه دیده می‌شود",
-    descriptionEn: "Small clean text, meaning only; lets the background breathe",
-    apply: (spec) =>
-      withStyle(
-        spec,
-        {
-          text: {
-            position: "bottom",
-            sizePct: 4.4,
-            translationSizePct: 4.4,
-            box: "none",
-            animation: "fade",
-            karaokeBar: false,
-            highlightWords: false,
-            showNeighbours: false,
-            showOriginal: false,
-            translation: "fa",
-          },
-          cards: { enabled: false },
-          brand: { progressBar: false },
-          background: { dim: 0.25, blur: 0 },
-        },
-        "minimal",
-      ),
-  },
-  {
+    descriptionFa: "رنگ روی واژه‌ها همراه خواندن پر می‌شود؛ سطر قبل و بعد کم‌رنگ",
+    descriptionEn: "Colour fills the words as they are sung; neighbour lines dimmed",
+    patch: {
+      text: { layout: "stack", sizePct: 7, translationSizePct: 4.4, effect: "shadow", entrance: "pop", wordMotion: "fill", karaokeBar: true, stackLines: 1 },
+      background: { dim: 0.45 },
+      brand: { ctaEnabled: false },
+    },
+  }),
+  template({
     id: "hook",
+    category: "promo",
     labelFa: "قلاب تبلیغاتی",
     labelEn: "Promo hook",
     descriptionFa: "تیتر جذاب بالا، کارت واژه، نوار پیشرفت و کارت دعوت پایانی",
     descriptionEn: "Catchy title on top, word cards, progress bar and an end card",
-    apply: (spec) =>
-      withStyle(
-        spec,
-        {
-          text: {
-            position: "center",
-            sizePct: 6.2,
-            translationSizePct: 4.4,
-            box: "box",
-            animation: "pop",
-            karaokeBar: false,
-            highlightWords: true,
-            showNeighbours: false,
-            showOriginal: true,
-          },
-          cards: { enabled: true, style: "accent", showIpa: true, showPart: false, showExample: false },
-          brand: { progressBar: true, ctaEnabled: true, hookMs: 4000 },
-          background: { dim: 0.5, blur: 10 },
-        },
-        "hook",
-      ),
-  },
+    patch: {
+      text: { sizePct: 6.2, box: "rows", effect: "none", entrance: "pop", wordMotion: "color" },
+      cards: { enabled: true, style: "accent", showIpa: true },
+      background: { dim: 0.5, blur: 10 },
+    },
+  }),
+  template({
+    id: "word",
+    category: "learn",
+    labelFa: "واژه‌آموز",
+    labelEn: "Word teacher",
+    descriptionFa: "کارت واژه بزرگ در میانه، سطر و معنی پایین تصویر",
+    descriptionEn: "A large word card in the middle, the line and meaning below",
+    patch: {
+      text: { position: "bottom", sizePct: 5.6, translationSizePct: 4, box: "rows", effect: "none", entrance: "slide" },
+      cards: { enabled: true, style: "light", showIpa: true, showPart: true, position: "center" },
+      background: { dim: 0.35, blur: 6 },
+    },
+  }),
+  template({
+    id: "flashcard",
+    category: "learn",
+    labelFa: "فلش‌کارت",
+    labelEn: "Flashcard",
+    descriptionFa: "اول خود واژه، بعد کارت برمی‌گردد و معنی را نشان می‌دهد (حدس بزن!)",
+    descriptionEn: "The word first, then the card flips to its meaning (guess it!)",
+    patch: {
+      text: { position: "bottom", sizePct: 5, translationSizePct: 3.8, box: "card", boxOpacity: 0.7, effect: "none", entrance: "rise", wordMotion: "underline" },
+      cards: { enabled: true, style: "paper", reveal: "flip", showIpa: true, showPart: true, showExample: true, position: "center", scale: 1.15 },
+      background: { dim: 0.55, blur: 14, filter: "mono" },
+      brand: { hookStyle: "sticker" },
+    },
+  }),
+  template({
+    id: "quiz",
+    category: "learn",
+    labelFa: "جای خالی (کامل کن)",
+    labelEn: "Finish the lyrics",
+    descriptionFa: "واژه‌های مهم تا لحظهٔ خوانده‌شدن خالی می‌مانند؛ چالش کامنت‌خور",
+    descriptionEn: "Key words stay blank until they are sung — a comment magnet",
+    patch: {
+      text: { sizePct: 7, box: "rows", boxRadius: 0.5, effect: "none", entrance: "pop", wordMotion: "pop", blanks: "highlights", emphasis: 1.15 },
+      brand: { hookStyle: "banner", hookMs: 3500 },
+      background: { dim: 0.55, blur: 8 },
+    },
+  }),
+  template({
+    id: "gloss",
+    category: "learn",
+    labelFa: "معنی زیر واژه",
+    labelEn: "Word glosses",
+    descriptionFa: "معنی فارسی کوچک زیر هر واژهٔ مهم، همان لحظه که خوانده می‌شود",
+    descriptionEn: "A small Persian meaning under every key word as it is sung",
+    patch: {
+      text: { sizePct: 6.6, translationSizePct: 3.8, wordGloss: true, wordMotion: "glow", effect: "shadow", entrance: "fade", emphasis: 1.1 },
+      background: { dim: 0.55, blur: 4 },
+    },
+  }),
+  template({
+    id: "bilingual",
+    category: "learn",
+    labelFa: "دوزبانه در کارت",
+    labelEn: "Bilingual card",
+    descriptionFa: "سطر و معنی در یک کارت شیشه‌ای، معنی با رنگ تأکید",
+    descriptionEn: "Line and meaning in one glass card, the meaning in the accent colour",
+    patch: {
+      text: {
+        sizePct: 5.8,
+        translationSizePct: 4.6,
+        box: "card",
+        boxOpacity: 0.55,
+        boxRadius: 0.35,
+        effect: "none",
+        entrance: "rise",
+        exit: "rise",
+        wordMotion: "color",
+        translationColor: "#f5c518",
+      },
+      background: { dim: 0.3, blur: 18 },
+    },
+  }),
+  template({
+    id: "tiktok",
+    category: "lyrics",
+    labelFa: "کلمه‌به‌کلمه (تیک‌تاکی)",
+    labelEn: "Word by word",
+    descriptionFa: "۲ واژه در هر لحظه، درشت و پررنگ با خط دور؛ سبک زیرنویس پربازدید",
+    descriptionEn: "Two big outlined words at a time — the viral caption look",
+    patch: {
+      text: {
+        font: "anton",
+        layout: "chunks",
+        chunkWords: 2,
+        case: "upper",
+        sizePct: 11,
+        translationSizePct: 4.2,
+        effect: "outline",
+        effectStrength: 0.9,
+        entrance: "pop",
+        exit: "cut",
+        wordMotion: "pop",
+        accent: "#ffd300",
+        offsetY: 4,
+      },
+      brand: { showSongTitle: false, hookStyle: "outline" },
+      background: { dim: 0.2 },
+    },
+  }),
+  template({
+    id: "sheet",
+    category: "lyrics",
+    labelFa: "ورق متن (اپل‌موزیکی)",
+    labelEn: "Lyric sheet",
+    descriptionFa: "سطرها مثل صفحهٔ متن آهنگ بالا می‌روند؛ سطر خوانده‌شده روشن، بقیه محو",
+    descriptionEn: "Lines scroll like a lyrics screen; the sung one bright, the rest faded",
+    patch: {
+      text: { font: "poppins", layout: "stack", stackLines: 2, align: "left", sizePct: 6.4, translationSizePct: 3.8, effect: "none", entrance: "rise", wordMotion: "color" },
+      background: { dim: 0.45, blur: 34, tint: "#1c2b4a", tintAmount: 0.35, tintBlend: "color" },
+      brand: { titleStyle: "plain" },
+    },
+  }),
+  template({
+    id: "poster",
+    category: "lyrics",
+    labelFa: "پوستر تایپوگرافی",
+    labelEn: "Type poster",
+    descriptionFa: "هر واژه یک ردیف، واژه‌های مهم خیلی درشت؛ با خوانده‌شدن ظاهر می‌شوند",
+    descriptionEn: "One word per row, key words huge, appearing as they are sung",
+    patch: {
+      text: { font: "bebas", layout: "poster", case: "upper", sizePct: 12, emphasis: 1.6, effect: "none", entrance: "none", wordMotion: "reveal", lineHeight: 1 },
+      background: { dim: 0.6, filter: "noir" },
+      decor: { grain: 0.35 },
+    },
+  }),
+  template({
+    id: "cinema",
+    category: "aesthetic",
+    labelFa: "سینمایی",
+    labelEn: "Cinema",
+    descriptionFa: "نوار سیاه بالا و پایین، زیرنویس دوزبانه، دانهٔ فیلم",
+    descriptionEn: "Letterbox bars, bilingual subtitles, film grain",
+    patch: {
+      text: { position: "bottom", sizePct: 4.8, translationSizePct: 4, font: "playfair", effect: "outline", effectStrength: 0.5, entrance: "fade", highlightWords: false },
+      decor: { letterbox: 0.12, grain: 0.25, vignette: 0.5 },
+      brand: { progressBar: false, showSongTitle: false, ctaStyle: "card" },
+      background: { dim: 0.15, filter: "vintage" },
+    },
+  }),
+  template({
+    id: "minimal",
+    category: "aesthetic",
+    labelFa: "مینیمال",
+    labelEn: "Minimal",
+    descriptionFa: "متن کوچک و تمیز، فقط معنی؛ تصویر پس‌زمینه دیده می‌شود",
+    descriptionEn: "Small clean text, meaning only; lets the background breathe",
+    patch: {
+      text: { position: "bottom", sizePct: 4.4, translationSizePct: 4.4, showOriginal: false, translation: "fa", effect: "shadow", effectStrength: 0.4, highlightWords: false },
+      brand: { progressBar: false, ctaStyle: "pill" },
+      background: { dim: 0.25 },
+    },
+  }),
+  template({
+    id: "neon",
+    category: "lyrics",
+    labelFa: "نئون شب",
+    labelEn: "Neon night",
+    descriptionFa: "حروف نئونی درخشان روی زمینهٔ تیره، تپش با ضرب آهنگ",
+    descriptionEn: "Glowing neon letters on a dark scene, pulsing with the beat",
+    patch: {
+      text: {
+        font: "montserrat",
+        sizePct: 7.4,
+        case: "upper",
+        color: "#ffffff",
+        accent: "#ff3d8b",
+        effect: "neon",
+        effectColor: "#ff3d8b",
+        effectStrength: 0.9,
+        entrance: "blur",
+        wordMotion: "glow",
+        motion: "pulse",
+        translationColor: "#7cf5ff",
+      },
+      decor: { beatPulse: 0.5, scanlines: true },
+      background: { dim: 0.7, blur: 6, color: "#07020c" },
+    },
+  }),
+  template({
+    id: "marker",
+    category: "lyrics",
+    labelFa: "ماژیک هایلایت",
+    labelEn: "Highlighter",
+    descriptionFa: "ماژیک رنگی پشت سطر کشیده می‌شود؛ سبک کارت‌های متن آهنگ",
+    descriptionEn: "A marker strip swipes behind the line — lyric-card style",
+    patch: {
+      text: {
+        font: "marker",
+        sizePct: 6.8,
+        box: "marker",
+        boxColor: "#ffe14d",
+        boxOpacity: 1,
+        color: "#111111",
+        accent: "#e4002b",
+        translationColor: "#ffffff",
+        effect: "none",
+        entrance: "wipe",
+        wordMotion: "underline",
+      },
+      background: { dim: 0.5 },
+    },
+  }),
+  template({
+    id: "player",
+    category: "aesthetic",
+    labelFa: "کارت پلیر موسیقی",
+    labelEn: "Music player card",
+    descriptionFa: "کارت پخش‌کننده با کاور، نوار زمان و دکمه‌ها؛ متن داخل کارت",
+    descriptionEn: "A player card with cover, scrubber and buttons; lyrics inside",
+    patch: {
+      text: { font: "poppins", sizePct: 5.4, translationSizePct: 3.8, align: "left", effect: "none", entrance: "rise", wordMotion: "color" },
+      decor: { frame: "player", frameColor: "#121212", frameInk: "#ffffff" },
+      background: { dim: 0.35, blur: 30 },
+      brand: { showSongTitle: false, progressBar: false },
+    },
+  }),
+  template({
+    id: "vinyl",
+    category: "aesthetic",
+    labelFa: "صفحهٔ گرامافون",
+    labelEn: "Vinyl record",
+    descriptionFa: "صفحهٔ گردان با کاور روی برچسب و بازوی سوزن",
+    descriptionEn: "A spinning record with the cover on its label and a tonearm",
+    patch: {
+      text: { font: "playfair", sizePct: 6, translationSizePct: 4, effect: "shadow", entrance: "fade", wordMotion: "color" },
+      decor: { frame: "vinyl", frameColor: "#111111", frameInk: "#ffffff", grain: 0.2 },
+      background: { dim: 0.55, blur: 24, tint: "#5b2a86", tintAmount: 0.35, tintBlend: "color" },
+      brand: { showSongTitle: false },
+    },
+  }),
+  template({
+    id: "polaroid",
+    category: "aesthetic",
+    labelFa: "پولاروید",
+    labelEn: "Polaroid",
+    descriptionFa: "عکس فوری کج با نام آهنگ دست‌نویس؛ حال‌وهوای نوستالژیک",
+    descriptionEn: "A tilted instant photo with the title hand-written — nostalgic",
+    patch: {
+      text: { font: "pacifico", sizePct: 6, translationSizePct: 4.2, effect: "shadow", entrance: "rise", wordMotion: "color" },
+      decor: { frame: "polaroid", frameColor: "#fbf8f1", frameInk: "#2a2a2a", grain: 0.3 },
+      background: { dim: 0.45, blur: 20, filter: "warm" },
+      brand: { showSongTitle: false },
+    },
+  }),
+  template({
+    id: "dreamy",
+    category: "aesthetic",
+    labelFa: "رویایی",
+    labelEn: "Dreamy",
+    descriptionFa: "یک واژهٔ بزرگ در هر لحظه، پس‌زمینهٔ محو و ذرات معلق",
+    descriptionEn: "One big word at a time over a soft blur with floating dust",
+    patch: {
+      text: {
+        font: "playfair",
+        layout: "chunks",
+        chunkWords: 1,
+        sizePct: 12,
+        translationSizePct: 4.4,
+        effect: "glow",
+        effectColor: "#ffffff",
+        effectStrength: 0.4,
+        entrance: "blur",
+        exit: "blur",
+        motion: "float",
+        speed: 0.8,
+      },
+      decor: { particles: "dust", particleAmount: 0.6 },
+      background: { dim: 0.35, blur: 26, filter: "fade" },
+    },
+  }),
+  template({
+    id: "nastaliq",
+    category: "aesthetic",
+    labelFa: "شعر نستعلیق",
+    labelEn: "Nastaliq poem",
+    descriptionFa: "معنی فارسی بزرگ با خط نستعلیق، متن اصلی کوچک بالای آن",
+    descriptionEn: "The Persian meaning large in Nastaliq, the sung line small above",
+    patch: {
+      text: {
+        translationFont: "nastaliq",
+        sizePct: 4.2,
+        translationSizePct: 6.8,
+        color: "#f3e9d2",
+        translationColor: "#ffffff",
+        accent: "#e0b354",
+        effect: "shadow",
+        entrance: "fade",
+        exit: "fade",
+        speed: 0.7,
+        highlightWords: false,
+      },
+      decor: { vignette: 0.6, grain: 0.15, border: 0.012, borderColor: "#e0b354" },
+      background: { dim: 0.6, blur: 12, filter: "warm" },
+    },
+  }),
+  template({
+    id: "cassette",
+    category: "retro",
+    labelFa: "نوار کاست",
+    labelEn: "Cassette",
+    descriptionFa: "کاست با قرقره‌های چرخان و برچسب دست‌نویس",
+    descriptionEn: "A cassette with spinning reels and a hand-written label",
+    patch: {
+      text: { font: "typewriter", sizePct: 5.6, translationSizePct: 4, effect: "shadow", entrance: "typewriter", wordMotion: "color" },
+      decor: { frame: "cassette", frameColor: "#f2e6cf", frameInk: "#2b1d0e", grain: 0.35 },
+      background: { dim: 0.55, blur: 16, filter: "vintage", color: "#2b1d0e" },
+      brand: { showSongTitle: false },
+    },
+  }),
+  template({
+    id: "vhs",
+    category: "retro",
+    labelFa: "تلویزیون قدیمی (VHS)",
+    labelEn: "Old TV (VHS)",
+    descriptionFa: "صفحهٔ تلویزیون لامپی، خطوط اسکن و دانه؛ زیرنویس زرد",
+    descriptionEn: "A CRT screen with scanlines and grain; yellow subtitles",
+    patch: {
+      text: { font: "typewriter", position: "bottom", sizePct: 5.2, translationSizePct: 4.2, color: "#fff36b", accent: "#ffffff", effect: "outline", entrance: "none", exit: "cut" },
+      decor: { frame: "tv", frameColor: "#1d1b19", scanlines: true, grain: 0.45, vignette: 0.5 },
+      background: { dim: 0.2, filter: "vintage" },
+    },
+  }),
+  template({
+    id: "arcade",
+    category: "retro",
+    labelFa: "آرکید ۸ بیتی",
+    labelEn: "8-bit arcade",
+    descriptionFa: "فونت پیکسلی، رنگ سبز فسفری و اکولایزر",
+    descriptionEn: "Pixel font, phosphor green and an equaliser",
+    patch: {
+      text: {
+        font: "pixel",
+        sizePct: 4.6,
+        translationSizePct: 4,
+        case: "upper",
+        color: "#ffffff",
+        accent: "#39ff14",
+        effect: "extrude",
+        effectColor: "#ff2a6d",
+        effectStrength: 0.7,
+        entrance: "typewriter",
+        wordMotion: "color",
+        lineHeight: 1.6,
+      },
+      decor: { visualizer: "bars", visualizerColor: "#39ff14", scanlines: true },
+      background: { dim: 0.75, color: "#050510", filter: "vivid" },
+    },
+  }),
+  template({
+    id: "typewriter",
+    category: "retro",
+    labelFa: "ماشین تحریر",
+    labelEn: "Typewriter",
+    descriptionFa: "کاغذ خط‌دار، حروف ماشین تحریر که تایپ می‌شوند",
+    descriptionEn: "Ruled paper with typewriter letters typing themselves",
+    patch: {
+      text: {
+        font: "typewriter",
+        translationFont: "vazirmatn",
+        sizePct: 5.6,
+        translationSizePct: 4.2,
+        align: "left",
+        effect: "none",
+        entrance: "typewriter",
+        color: "#1d2a4d",
+        accent: "#c0392b",
+        translationColor: "#3c3c3c",
+      },
+      decor: { frame: "paper", frameColor: "#fbf7ec", frameInk: "#1d2a4d", grain: 0.2 },
+      brand: { showSongTitle: false },
+    },
+  }),
+  template({
+    id: "chat",
+    category: "social",
+    labelFa: "گفت‌وگوی پیام‌رسان",
+    labelEn: "Chat",
+    descriptionFa: "هر سطر یک پیام دریافتی، معنی فارسی جواب ارسالی",
+    descriptionEn: "Each line arrives as a message; the Persian meaning is the reply",
+    patch: {
+      text: { font: "poppins", sizePct: 4.6, translationSizePct: 4.2, effect: "none", entrance: "rise", wordMotion: "color", accent: "#2e70df" },
+      decor: { frame: "chat", frameColor: "#ffffff", frameInk: "#111111" },
+      background: { dim: 0.2, blur: 20, color: "#e9edf2" },
+      brand: { showSongTitle: false, progressBar: false },
+    },
+  }),
+  template({
+    id: "notify",
+    category: "social",
+    labelFa: "اعلان صفحهٔ قفل",
+    labelEn: "Lock-screen alerts",
+    descriptionFa: "سطرها مثل اعلان روی صفحهٔ قفل گوشی می‌رسند",
+    descriptionEn: "Lines arrive as notifications on a phone lock screen",
+    patch: {
+      text: { font: "poppins", sizePct: 4.2, translationSizePct: 3.8, effect: "none", entrance: "drop" },
+      decor: { frame: "notify", frameColor: "#ffffff", frameInk: "#111111" },
+      background: { dim: 0.25, blur: 14 },
+      brand: { showSongTitle: false, progressBar: false },
+    },
+  }),
+  template({
+    id: "notes",
+    category: "social",
+    labelFa: "یادداشت گوشی",
+    labelEn: "Phone notes",
+    descriptionFa: "متن آهنگ در برنامهٔ یادداشت تایپ می‌شود",
+    descriptionEn: "The lyrics are typed into a notes app",
+    patch: {
+      text: { font: "system", sizePct: 4.8, translationSizePct: 3.8, align: "left", effect: "none", entrance: "typewriter", accent: "#e8a400", color: "#1c1c1e" },
+      decor: { frame: "notes", frameColor: "#fffdf6", frameInk: "#1c1c1e" },
+      brand: { showSongTitle: false, progressBar: false },
+    },
+  }),
+  template({
+    id: "window",
+    category: "social",
+    labelFa: "پنجرهٔ رترو",
+    labelEn: "Retro window",
+    descriptionFa: "پنجرهٔ دسکتاپ قدیمی با نوار عنوان؛ حس اینترنت دههٔ ۲۰۰۰",
+    descriptionEn: "An old desktop window with a title bar — 2000s internet",
+    patch: {
+      text: { font: "typewriter", sizePct: 5.2, translationSizePct: 4, effect: "none", entrance: "typewriter", color: "#111111", accent: "#0050ef" },
+      decor: { frame: "window", frameColor: "#c0c0c0", frameInk: "#111111" },
+      background: { dim: 0.3, color: "#008080" },
+      brand: { showSongTitle: false },
+    },
+  }),
+  template({
+    id: "sticker",
+    category: "promo",
+    labelFa: "استیکری شاد",
+    labelEn: "Sticker pop",
+    descriptionFa: "واژه‌ها مثل استیکر روی تصویر می‌چسبند، قلب‌های معلق",
+    descriptionEn: "Words slap on like stickers, floating hearts",
+    patch: {
+      text: {
+        font: "sticker",
+        layout: "chunks",
+        chunkWords: 3,
+        case: "upper",
+        sizePct: 8.4,
+        box: "sticker",
+        boxColor: "#ffffff",
+        boxOpacity: 1,
+        color: "#111111",
+        accent: "#ff3d8b",
+        effect: "none",
+        entrance: "bounce",
+        wordMotion: "bounce",
+        translationColor: "#ffffff",
+      },
+      decor: { particles: "hearts", particleAmount: 0.35, particleColor: "#ff3d8b" },
+      cards: { enabled: true, style: "sticker" },
+      brand: { hookStyle: "sticker" },
+      background: { dim: 0.25 },
+    },
+  }),
+  template({
+    id: "magazine",
+    category: "promo",
+    labelFa: "جلد مجله",
+    labelEn: "Magazine cover",
+    descriptionFa: "نام برند بزرگ بالای جلد، سطر آهنگ تیتر اصلی",
+    descriptionEn: "A big masthead, the lyric as the cover headline",
+    patch: {
+      text: { font: "playfair", sizePct: 6.6, translationSizePct: 4, position: "bottom", effect: "shadow", entrance: "rise", wordMotion: "color", accent: "#e63946" },
+      decor: { frame: "magazine", frameColor: "#e63946", frameInk: "#ffffff" },
+      background: { dim: 0.15 },
+      brand: { showSongTitle: false, progressBar: false },
+    },
+  }),
+  template({
+    id: "visualizer",
+    category: "promo",
+    labelFa: "اکولایزر صوتی",
+    labelEn: "Audio visualiser",
+    descriptionFa: "حلقهٔ واکنش‌گر به صدای آهنگ دور کاور و تپش با ضرب",
+    descriptionEn: "A sound-reactive ring around the cover, pulsing with the beat",
+    patch: {
+      text: { font: "montserrat", position: "bottom", sizePct: 6, effect: "glow", effectColor: "#5aa9ff", effectStrength: 0.5, entrance: "zoom", wordMotion: "color", accent: "#5aa9ff" },
+      decor: { visualizer: "ring", visualizerColor: "#5aa9ff", beatPulse: 0.6 },
+      background: { dim: 0.6, blur: 22 },
+    },
+  }),
 ];
 
 export function templateById(id: string): ReelTemplate {
-  return REEL_TEMPLATES.find((template) => template.id === id) ?? REEL_TEMPLATES[0];
+  return REEL_TEMPLATES.find((entry) => entry.id === id) ?? REEL_TEMPLATES[0];
+}
+
+/* ------------------------------------------------------------------ */
+/* Palettes                                                            */
+/* ------------------------------------------------------------------ */
+
+export interface ReelPalette {
+  id: string;
+  fa: string;
+  en: string;
+  text: string;
+  accent: string;
+  translation: string;
+  background: string;
+  box: string;
+  effect: string;
+  frame: string;
+  frameInk: string;
+}
+
+/** Colour sets: one base, one accent (applied to text, boxes, frame, particles and the visualiser). */
+export const REEL_PALETTES: readonly ReelPalette[] = [
+  { id: "sun", fa: "آفتابی", en: "Sunshine", text: "#ffffff", accent: "#ffd300", translation: "#ffffff", background: "#111111", box: "#000000", effect: "#000000", frame: "#121212", frameInk: "#ffffff" },
+  { id: "mint", fa: "نعنایی", en: "Mint", text: "#ffffff", accent: "#7cf5c4", translation: "#e6fff6", background: "#0f1f1a", box: "#06140f", effect: "#000000", frame: "#0f1f1a", frameInk: "#ffffff" },
+  { id: "pink", fa: "صورتی تند", en: "Hot pink", text: "#ffffff", accent: "#ff3d8b", translation: "#ffe3ef", background: "#1a0d14", box: "#000000", effect: "#ff3d8b", frame: "#1a0d14", frameInk: "#ffffff" },
+  { id: "sky", fa: "آسمانی", en: "Sky", text: "#ffffff", accent: "#5aa9ff", translation: "#dcecff", background: "#0b1626", box: "#000000", effect: "#0b1626", frame: "#ffffff", frameInk: "#0b1626" },
+  { id: "sunset", fa: "غروب", en: "Sunset", text: "#fff4e6", accent: "#ff8a3d", translation: "#ffe0c7", background: "#2b1308", box: "#2b1308", effect: "#000000", frame: "#fff4e6", frameInk: "#2b1308" },
+  { id: "lilac", fa: "یاسی", en: "Lilac", text: "#ffffff", accent: "#c084fc", translation: "#f1e4ff", background: "#1b1029", box: "#120a1d", effect: "#000000", frame: "#f5edff", frameInk: "#2a1745" },
+  { id: "cherry", fa: "آلبالویی", en: "Cherry", text: "#ffffff", accent: "#e63946", translation: "#ffe1e3", background: "#1d0b0d", box: "#000000", effect: "#000000", frame: "#e63946", frameInk: "#ffffff" },
+  { id: "neon", fa: "سبز فسفری", en: "Phosphor", text: "#ffffff", accent: "#39ff14", translation: "#d8ffd0", background: "#050510", box: "#000000", effect: "#39ff14", frame: "#0a0a0a", frameInk: "#39ff14" },
+  { id: "paper", fa: "کاغذی", en: "Paper", text: "#1d1d1f", accent: "#e4572e", translation: "#3a3a3a", background: "#f4efe6", box: "#fffdf6", effect: "#ffffff", frame: "#fffdf6", frameInk: "#1d1d1f" },
+  { id: "gold", fa: "طلایی", en: "Gold", text: "#f3e9d2", accent: "#e0b354", translation: "#ffffff", background: "#14110b", box: "#000000", effect: "#000000", frame: "#14110b", frameInk: "#f3e9d2" },
+  { id: "reedance", fa: "آبی ری‌دنس", en: "Reedance blue", text: "#ffffff", accent: "#2e70df", translation: "#ffffff", background: "#0d1b33", box: "#0d1b33", effect: "#000000", frame: "#ffffff", frameInk: "#0d1b33" },
+  { id: "mono", fa: "سیاه و سفید", en: "Mono", text: "#ffffff", accent: "#ffffff", translation: "#d9d9d9", background: "#000000", box: "#000000", effect: "#000000", frame: "#ffffff", frameInk: "#000000" },
+];
+
+export function applyPalette(spec: ReelSpec, palette: ReelPalette): ReelSpec {
+  return {
+    ...spec,
+    text: { ...spec.text, color: palette.text, accent: palette.accent, translationColor: palette.translation, boxColor: palette.box, effectColor: palette.effect },
+    background: { ...spec.background, color: palette.background },
+    decor: {
+      ...spec.decor,
+      frameColor: palette.frame,
+      frameInk: palette.frameInk,
+      particleColor: palette.accent,
+      visualizerColor: palette.accent,
+      borderColor: palette.accent,
+    },
+  };
 }
 
 /* ------------------------------------------------------------------ */
@@ -547,6 +1458,7 @@ export function suggestClip(lines: readonly ReelLine[], durationMs: number, targ
 export function defaultReelSpec(song: ReelSongContext, options: { now?: number; id?: string; name?: string } = {}): ReelSpec {
   const now = options.now ?? Date.now();
   const clip = suggestClip(song.lines, song.durationMs);
+  const look = baseLook();
   const base: ReelSpec = {
     id: options.id ?? newReelId(now),
     name: options.name ?? "Reel 1",
@@ -555,57 +1467,33 @@ export function defaultReelSpec(song: ReelSongContext, options: { now?: number; 
     formatId: "9x16",
     clip: { ...clip, fadeInMs: 600, fadeOutMs: 1200, songVolume: 1 },
     background: {
+      ...look.background,
       mode: "cover",
       video: null,
       videoOffsetMs: 0,
       videoVolume: 0,
       images: [],
       slideMs: 4000,
-      kenBurns: true,
       transitionMs: 600,
-      color: "#151515",
-      dim: 0.5,
-      blur: 10,
+      zoom: 1,
+      cropX: 0,
+      cropY: 0,
+      mirror: false,
     },
-    text: {
-      font: "estedad",
-      sizePct: 6.2,
-      translationSizePct: 4.4,
-      showOriginal: true,
-      translation: "fa",
-      position: "center",
-      color: "#ffffff",
-      accent: "#f5c518",
-      box: "box",
-      animation: "pop",
-      highlightWords: true,
-      karaokeBar: false,
-      showNeighbours: false,
-    },
-    cards: {
-      enabled: true,
-      source: "highlights",
-      lexemeIds: [],
-      maxCards: 4,
-      meaning: "fa",
-      showIpa: true,
-      showPart: false,
-      showExample: false,
-      style: "accent",
-      minMs: 2200,
-    },
+    text: look.text,
+    cards: { ...look.cards, source: "highlights", lexemeIds: [], maxCards: 4, minMs: 2200, label: "واژهٔ این آهنگ" },
     brand: {
-      hook: song.title ? `با «${song.title}» زبان یاد بگیر` : "با آهنگ زبان یاد بگیر",
-      hookMs: 4000,
-      showSongTitle: true,
+      ...look.brand,
+      hook: song.title ? "با «{title}» زبان یاد بگیر" : "با آهنگ زبان یاد بگیر",
       watermark: "Reedance",
       logo: null,
-      progressBar: true,
-      ctaEnabled: true,
+      badge: "",
       ctaTitle: "Reedance",
       ctaSubtitle: "یادگیری زبان با آهنگ — همین حالا نصب کن",
+      ctaButton: "دانلود رایگان",
       ctaMs: 3000,
     },
+    decor: look.decor,
     output: { fps: 30, quality: "high", resolution: "full" },
   };
   return templateById("hook").apply(base);
@@ -645,6 +1533,7 @@ export function normalizeReelSpec(raw: unknown, fallback: ReelSpec, durationMs?:
   const tx = isObj(value.text) ? value.text : {};
   const cd = isObj(value.cards) ? value.cards : {};
   const br = isObj(value.brand) ? value.brand : {};
+  const dc = isObj(value.decor) ? value.decor : {};
   const out = isObj(value.output) ? value.output : {};
   const limit = durationMs && durationMs > 0 ? durationMs : Number.MAX_SAFE_INTEGER;
   let startMs = Math.round(num(clipIn.startMs, fallback.clip.startMs, 0, limit));
@@ -661,89 +1550,163 @@ export function normalizeReelSpec(raw: unknown, fallback: ReelSpec, durationMs?:
   const lexemeIds = Array.isArray(cd.lexemeIds)
     ? [...new Set(cd.lexemeIds.filter((entry): entry is string => typeof entry === "string" && entry.length > 0 && entry.length < 200))].slice(0, 200)
     : fallback.cards.lexemeIds;
+  const f = fallback;
   return {
-    id: typeof value.id === "string" && /^[a-z0-9-]{3,64}$/.test(value.id) ? value.id : fallback.id,
-    name: text(value.name, fallback.name, REEL_LIMITS.nameLength).trim() || fallback.name,
-    updatedAt: typeof value.updatedAt === "string" && !Number.isNaN(Date.parse(value.updatedAt)) ? value.updatedAt : fallback.updatedAt,
-    templateId: pick(
-      value.templateId,
-      REEL_TEMPLATES.map((template) => template.id),
-      fallback.templateId,
-    ),
+    id: typeof value.id === "string" && /^[a-z0-9-]{3,64}$/.test(value.id) ? value.id : f.id,
+    name: text(value.name, f.name, REEL_LIMITS.nameLength).trim() || f.name,
+    updatedAt: typeof value.updatedAt === "string" && !Number.isNaN(Date.parse(value.updatedAt)) ? value.updatedAt : f.updatedAt,
+    templateId: pick<ReelTemplateId>(value.templateId, [...REEL_TEMPLATE_IDS, "custom"], f.templateId),
     formatId: pick(
       value.formatId,
       REEL_FORMATS.map((format) => format.id),
-      fallback.formatId,
+      f.formatId,
     ),
     clip: {
       startMs,
       endMs,
-      fadeInMs: Math.round(num(clipIn.fadeInMs, fallback.clip.fadeInMs, 0, Math.min(5000, clipMs / 2))),
-      fadeOutMs: Math.round(num(clipIn.fadeOutMs, fallback.clip.fadeOutMs, 0, Math.min(8000, clipMs / 2))),
-      songVolume: num(clipIn.songVolume, fallback.clip.songVolume, 0, 1),
+      fadeInMs: Math.round(num(clipIn.fadeInMs, f.clip.fadeInMs, 0, Math.min(5000, clipMs / 2))),
+      fadeOutMs: Math.round(num(clipIn.fadeOutMs, f.clip.fadeOutMs, 0, Math.min(8000, clipMs / 2))),
+      songVolume: num(clipIn.songVolume, f.clip.songVolume, 0, 1),
     },
     background: {
-      mode: pick(bg.mode, ["video", "images", "cover", "color"] as const, fallback.background.mode),
-      video: bg.video === null ? null : (asset(bg.video, "video") ?? fallback.background.video),
-      videoOffsetMs: Math.round(num(bg.videoOffsetMs, fallback.background.videoOffsetMs, 0, 24 * 3600_000)),
-      videoVolume: num(bg.videoVolume, fallback.background.videoVolume, 0, 1),
+      mode: pick(bg.mode, REEL_BACKGROUND_MODES, f.background.mode),
+      video: bg.video === null ? null : (asset(bg.video, "video") ?? f.background.video),
+      videoOffsetMs: Math.round(num(bg.videoOffsetMs, f.background.videoOffsetMs, 0, 24 * 3600_000)),
+      videoVolume: num(bg.videoVolume, f.background.videoVolume, 0, 1),
       images: images.slice(0, REEL_LIMITS.maxImages),
-      slideMs: Math.round(num(bg.slideMs, fallback.background.slideMs, 800, 60_000)),
-      kenBurns: bool(bg.kenBurns, fallback.background.kenBurns),
-      transitionMs: Math.round(num(bg.transitionMs, fallback.background.transitionMs, 0, 3000)),
-      color: color(bg.color, fallback.background.color),
-      dim: num(bg.dim, fallback.background.dim, 0, 0.85),
-      blur: num(bg.blur, fallback.background.blur, 0, 40),
+      slideMs: Math.round(num(bg.slideMs, f.background.slideMs, 800, 60_000)),
+      kenBurns: bool(bg.kenBurns, f.background.kenBurns),
+      transitionMs: Math.round(num(bg.transitionMs, f.background.transitionMs, 0, 3000)),
+      color: color(bg.color, f.background.color),
+      dim: num(bg.dim, f.background.dim, 0, 0.85),
+      blur: num(bg.blur, f.background.blur, 0, 40),
+      filter: pick(bg.filter, REEL_FILTERS, f.background.filter),
+      tint: color(bg.tint, f.background.tint),
+      tintAmount: num(bg.tintAmount, f.background.tintAmount, 0, 0.9),
+      tintBlend: pick(bg.tintBlend, REEL_BLENDS, f.background.tintBlend),
+      zoom: num(bg.zoom, f.background.zoom, 1, 2),
+      cropX: num(bg.cropX, f.background.cropX, -1, 1),
+      cropY: num(bg.cropY, f.background.cropY, -1, 1),
+      mirror: bool(bg.mirror, f.background.mirror),
     },
     text: {
-      font: pick(
-        tx.font,
-        REEL_FONTS.map((font) => font.id),
-        fallback.text.font,
-      ),
-      sizePct: num(tx.sizePct, fallback.text.sizePct, 2.5, 12),
-      translationSizePct: num(tx.translationSizePct, fallback.text.translationSizePct, 2, 10),
-      showOriginal: bool(tx.showOriginal, fallback.text.showOriginal),
-      translation: pick(tx.translation, ["fa", "en", "none"] as const, fallback.text.translation),
-      position: pick(tx.position, ["top", "center", "bottom"] as const, fallback.text.position),
-      color: color(tx.color, fallback.text.color),
-      accent: color(tx.accent, fallback.text.accent),
-      box: pick(tx.box, ["none", "box", "shadow", "outline"] as const, fallback.text.box),
-      animation: pick(tx.animation, ["fade", "pop", "slide", "none"] as const, fallback.text.animation),
-      highlightWords: bool(tx.highlightWords, fallback.text.highlightWords),
-      karaokeBar: bool(tx.karaokeBar, fallback.text.karaokeBar),
-      showNeighbours: bool(tx.showNeighbours, fallback.text.showNeighbours),
+      font: pick(tx.font, REEL_FONT_IDS, f.text.font),
+      translationFont: pick(tx.translationFont, REEL_FONT_IDS, f.text.translationFont),
+      sizePct: num(tx.sizePct, f.text.sizePct, 2.5, 14),
+      translationSizePct: num(tx.translationSizePct, f.text.translationSizePct, 2, 10),
+      showOriginal: bool(tx.showOriginal, f.text.showOriginal),
+      translation: pick(tx.translation, REEL_TRANSLATIONS, f.text.translation),
+      translationFirst: bool(tx.translationFirst, f.text.translationFirst),
+      position: pick(tx.position, REEL_POSITIONS, f.text.position),
+      offsetY: num(tx.offsetY, f.text.offsetY, -30, 30),
+      widthPct: num(tx.widthPct, f.text.widthPct, 40, 100),
+      align: pick(tx.align, REEL_ALIGNS, f.text.align),
+      case: pick(tx.case, REEL_CASES, f.text.case),
+      lineHeight: num(tx.lineHeight, f.text.lineHeight, 0.9, 2),
+      letterSpacing: num(tx.letterSpacing, f.text.letterSpacing, -0.05, 0.4),
+      color: color(tx.color, f.text.color),
+      accent: color(tx.accent, f.text.accent),
+      translationColor: color(tx.translationColor, f.text.translationColor),
+      layout: pick(tx.layout, REEL_LAYOUTS, f.text.layout),
+      chunkWords: Math.round(num(tx.chunkWords, f.text.chunkWords, 1, 5)),
+      stackLines: Math.round(num(tx.stackLines, f.text.stackLines, 1, 3)),
+      box: pick(tx.box, REEL_BOXES, f.text.box),
+      boxColor: color(tx.boxColor, f.text.boxColor),
+      boxOpacity: num(tx.boxOpacity, f.text.boxOpacity, 0, 1),
+      boxRadius: num(tx.boxRadius, f.text.boxRadius, 0, 1),
+      effect: pick(tx.effect, REEL_EFFECTS, f.text.effect),
+      effectColor: color(tx.effectColor, f.text.effectColor),
+      effectStrength: num(tx.effectStrength, f.text.effectStrength, 0, 1),
+      entrance: pick(tx.entrance, REEL_ENTRANCES, f.text.entrance),
+      exit: pick(tx.exit, REEL_EXITS, f.text.exit),
+      wordMotion: pick(tx.wordMotion, REEL_WORD_MOTIONS, f.text.wordMotion),
+      motion: pick(tx.motion, REEL_BLOCK_MOTIONS, f.text.motion),
+      speed: num(tx.speed, f.text.speed, 0.5, 2),
+      emphasis: num(tx.emphasis, f.text.emphasis, 1, 1.8),
+      highlightWords: bool(tx.highlightWords, f.text.highlightWords),
+      wordGloss: bool(tx.wordGloss, f.text.wordGloss),
+      blanks: pick(tx.blanks, REEL_BLANKS, f.text.blanks),
+      karaokeBar: bool(tx.karaokeBar, f.text.karaokeBar),
     },
     cards: {
-      enabled: bool(cd.enabled, fallback.cards.enabled),
-      source: pick(cd.source, ["highlights", "lines", "manual"] as const, fallback.cards.source),
+      enabled: bool(cd.enabled, f.cards.enabled),
+      source: pick(cd.source, REEL_CARD_SOURCES, f.cards.source),
       lexemeIds,
-      maxCards: Math.round(num(cd.maxCards, fallback.cards.maxCards, 1, REEL_LIMITS.maxCards)),
-      meaning: pick(cd.meaning, ["fa", "en", "both"] as const, fallback.cards.meaning),
-      showIpa: bool(cd.showIpa, fallback.cards.showIpa),
-      showPart: bool(cd.showPart, fallback.cards.showPart),
-      showExample: bool(cd.showExample, fallback.cards.showExample),
-      style: pick(cd.style, ["light", "dark", "accent"] as const, fallback.cards.style),
-      minMs: Math.round(num(cd.minMs, fallback.cards.minMs, 800, 10_000)),
+      maxCards: Math.round(num(cd.maxCards, f.cards.maxCards, 1, REEL_LIMITS.maxCards)),
+      meaning: pick(cd.meaning, REEL_CARD_MEANINGS, f.cards.meaning),
+      showIpa: bool(cd.showIpa, f.cards.showIpa),
+      showPart: bool(cd.showPart, f.cards.showPart),
+      showExample: bool(cd.showExample, f.cards.showExample),
+      style: pick(cd.style, REEL_CARD_STYLES, f.cards.style),
+      minMs: Math.round(num(cd.minMs, f.cards.minMs, 800, 10_000)),
+      reveal: pick(cd.reveal, REEL_CARD_REVEALS, f.cards.reveal),
+      position: pick(cd.position, REEL_CARD_POSITIONS, f.cards.position),
+      scale: num(cd.scale, f.cards.scale, 0.7, 1.4),
+      label: text(cd.label, f.cards.label, REEL_LIMITS.labelLength),
     },
     brand: {
-      hook: text(br.hook, fallback.brand.hook, REEL_LIMITS.hookLength),
-      hookMs: Math.round(num(br.hookMs, fallback.brand.hookMs, 0, 15_000)),
-      showSongTitle: bool(br.showSongTitle, fallback.brand.showSongTitle),
-      watermark: text(br.watermark, fallback.brand.watermark, REEL_LIMITS.watermarkLength),
-      logo: br.logo === null ? null : (asset(br.logo, "image") ?? fallback.brand.logo),
-      progressBar: bool(br.progressBar, fallback.brand.progressBar),
-      ctaEnabled: bool(br.ctaEnabled, fallback.brand.ctaEnabled),
-      ctaTitle: text(br.ctaTitle, fallback.brand.ctaTitle, REEL_LIMITS.ctaLength),
-      ctaSubtitle: text(br.ctaSubtitle, fallback.brand.ctaSubtitle, REEL_LIMITS.ctaLength),
-      ctaMs: Math.round(num(br.ctaMs, fallback.brand.ctaMs, 1000, 10_000)),
+      hook: text(br.hook, f.brand.hook, REEL_LIMITS.hookLength),
+      hookMs: Math.round(num(br.hookMs, f.brand.hookMs, 0, 15_000)),
+      hookStyle: pick(br.hookStyle, REEL_HOOK_STYLES, f.brand.hookStyle),
+      hookPosition: pick(br.hookPosition, REEL_HOOK_POSITIONS, f.brand.hookPosition),
+      showSongTitle: bool(br.showSongTitle, f.brand.showSongTitle),
+      titleStyle: pick(br.titleStyle, REEL_TITLE_STYLES, f.brand.titleStyle),
+      watermark: text(br.watermark, f.brand.watermark, REEL_LIMITS.watermarkLength),
+      logo: br.logo === null ? null : (asset(br.logo, "image") ?? f.brand.logo),
+      badge: text(br.badge, f.brand.badge, REEL_LIMITS.badgeLength),
+      badgeCorner: pick(br.badgeCorner, REEL_CORNERS, f.brand.badgeCorner),
+      progressBar: bool(br.progressBar, f.brand.progressBar),
+      progressPosition: pick(br.progressPosition, REEL_PROGRESS_POSITIONS, f.brand.progressPosition),
+      ctaEnabled: bool(br.ctaEnabled, f.brand.ctaEnabled),
+      ctaStyle: pick(br.ctaStyle, REEL_CTA_STYLES, f.brand.ctaStyle),
+      ctaTitle: text(br.ctaTitle, f.brand.ctaTitle, REEL_LIMITS.ctaLength),
+      ctaSubtitle: text(br.ctaSubtitle, f.brand.ctaSubtitle, REEL_LIMITS.ctaLength),
+      ctaButton: text(br.ctaButton, f.brand.ctaButton, REEL_LIMITS.badgeLength),
+      ctaMs: Math.round(num(br.ctaMs, f.brand.ctaMs, 1000, 10_000)),
+    },
+    decor: {
+      frame: pick(dc.frame, REEL_FRAMES, f.decor.frame),
+      frameColor: color(dc.frameColor, f.decor.frameColor),
+      frameInk: color(dc.frameInk, f.decor.frameInk),
+      grain: num(dc.grain, f.decor.grain, 0, 1),
+      vignette: num(dc.vignette, f.decor.vignette, 0, 1),
+      scanlines: bool(dc.scanlines, f.decor.scanlines),
+      letterbox: num(dc.letterbox, f.decor.letterbox, 0, 0.25),
+      border: num(dc.border, f.decor.border, 0, 0.06),
+      borderColor: color(dc.borderColor, f.decor.borderColor),
+      particles: pick(dc.particles, REEL_PARTICLES, f.decor.particles),
+      particleAmount: num(dc.particleAmount, f.decor.particleAmount, 0, 1),
+      particleColor: color(dc.particleColor, f.decor.particleColor),
+      visualizer: pick(dc.visualizer, REEL_VISUALIZERS, f.decor.visualizer),
+      visualizerColor: color(dc.visualizerColor, f.decor.visualizerColor),
+      beatPulse: num(dc.beatPulse, f.decor.beatPulse, 0, 1),
     },
     output: {
-      fps: out.fps === 60 ? 60 : out.fps === 30 ? 30 : fallback.output.fps,
-      quality: pick(out.quality, ["medium", "high", "very-high"] as const, fallback.output.quality),
-      resolution: pick(out.resolution, ["full", "720"] as const, fallback.output.resolution),
+      fps: out.fps === 60 ? 60 : out.fps === 30 ? 30 : f.output.fps,
+      quality: pick(out.quality, ["medium", "high", "very-high"] as const, f.output.quality),
+      resolution: pick(out.resolution, ["full", "720"] as const, f.output.resolution),
     },
   };
+}
+
+/** A saved style, clamped like a reel (unknown fields dropped). */
+export function normalizeReelStyle(raw: unknown): ReelStyle | null {
+  if (!isObj(raw) || typeof raw.id !== "string" || !/^[a-z0-9-]{3,64}$/.test(raw.id)) return null;
+  const blank = blankReelSpec();
+  const look = isObj(raw.look) ? raw.look : {};
+  const merged = normalizeReelSpec(
+    {
+      ...blank,
+      text: { ...blank.text, ...(isObj(look.text) ? look.text : {}) },
+      decor: { ...blank.decor, ...(isObj(look.decor) ? look.decor : {}) },
+      cards: { ...blank.cards, ...(isObj(look.cards) ? look.cards : {}) },
+      brand: { ...blank.brand, ...(isObj(look.brand) ? look.brand : {}) },
+      background: { ...blank.background, ...(isObj(look.background) ? look.background : {}) },
+    },
+    blank,
+  );
+  const name = text(raw.name, "", REEL_LIMITS.nameLength).trim();
+  return { id: raw.id, name: name || "Style", look: reelLook(merged) };
 }
 
 /** A neutral fallback used when nothing about the song is known (main process validation). */
@@ -758,12 +1721,23 @@ export function normalizeReelsDoc(raw: unknown): ReelsDoc {
   const reels: ReelSpec[] = [];
   for (const entry of list.slice(0, REEL_LIMITS.maxReels)) {
     const fallback = blankReelSpec();
-    const spec = normalizeReelSpec(entry, { ...fallback, id: newReelId() });
+    // A fresh id never collides with one already kept (two made in the same ms could).
+    let freshId = newReelId();
+    while (seen.has(freshId)) freshId = newReelId();
+    const spec = normalizeReelSpec(entry, { ...fallback, id: freshId });
     if (seen.has(spec.id)) continue;
     seen.add(spec.id);
     reels.push(spec);
   }
-  return { version: 1, reels };
+  const styles: ReelStyle[] = [];
+  const styleIds = new Set<string>();
+  for (const entry of Array.isArray(value.styles) ? value.styles.slice(0, REEL_LIMITS.maxStyles) : []) {
+    const style = normalizeReelStyle(entry);
+    if (!style || styleIds.has(style.id)) continue;
+    styleIds.add(style.id);
+    styles.push(style);
+  }
+  return { version: 1, reels, styles };
 }
 
 /** Every asset a document still uses (the store keeps these). */
@@ -880,6 +1854,8 @@ export const CAPTION_MIN_MS = 900;
 /** The line on screen at reel time `tMs`, with its animation phases. */
 export function captionAt(lines: readonly ReelLine[], spec: ReelSpec, tMs: number): CaptionState | null {
   const songMs = spec.clip.startMs + tMs;
+  const inMs = CAPTION_IN_MS / spec.text.speed;
+  const outMs = spec.text.exit === "cut" ? 1 : CAPTION_OUT_MS / spec.text.speed;
   if (tMs < 0 || tMs > clipDuration(spec)) return null;
   let found = -1;
   for (let index = 0; index < lines.length; index += 1) {
@@ -897,10 +1873,10 @@ export function captionAt(lines: readonly ReelLine[], spec: ReelSpec, tMs: numbe
   const shownEnd = Math.min(Math.max(line.endMs, line.startMs + CAPTION_MIN_MS), nextStart);
   // A line already running when the clip starts is simply there (no entrance).
   const visibleFrom = Math.max(line.startMs, spec.clip.startMs);
-  const enter = line.startMs < spec.clip.startMs ? 1 : clamp((songMs - visibleFrom) / CAPTION_IN_MS, 0, 1);
+  const enter = line.startMs < spec.clip.startMs ? 1 : clamp((songMs - visibleFrom) / inMs, 0, 1);
   const gapAfter = nextStart - shownEnd;
   // Back-to-back lines swap without an exit fade; a gap (or the clip end) fades out.
-  const exit = gapAfter < 60 && Number.isFinite(nextStart) ? 0 : clamp((songMs - (shownEnd - CAPTION_OUT_MS)) / CAPTION_OUT_MS, 0, 1);
+  const exit = gapAfter < 60 && Number.isFinite(nextStart) ? 0 : clamp((songMs - (shownEnd - outMs)) / outMs, 0, 1);
   const sungEnd = Math.max(line.startMs + 1, line.endMs);
   return {
     line,
@@ -914,8 +1890,15 @@ export function captionAt(lines: readonly ReelLine[], spec: ReelSpec, tMs: numbe
 }
 
 /** Split a line into spans, marking the token surfaces of `highlight` lexemes (case/punctuation kept). */
-export function segmentLine(line: Pick<ReelLine, "text" | "tokens">, highlight: ReadonlySet<string>): { text: string; highlighted: boolean }[] {
-  const spans: { text: string; highlighted: boolean }[] = [];
+export interface ReelSpan {
+  text: string;
+  highlighted: boolean;
+  /** The lexeme of a highlighted span. */
+  lexemeId?: string;
+}
+
+export function segmentLine(line: Pick<ReelLine, "text" | "tokens">, highlight: ReadonlySet<string>): ReelSpan[] {
+  const spans: ReelSpan[] = [];
   const lower = line.text.toLocaleLowerCase();
   let cursor = 0;
   for (const token of line.tokens) {
@@ -927,15 +1910,15 @@ export function segmentLine(line: Pick<ReelLine, "text" | "tokens">, highlight: 
       continue;
     }
     if (at > cursor) spans.push({ text: line.text.slice(cursor, at), highlighted: false });
-    spans.push({ text: line.text.slice(at, at + surface.length), highlighted: true });
+    spans.push({ text: line.text.slice(at, at + surface.length), highlighted: true, lexemeId: token.lexemeId });
     cursor = at + surface.length;
   }
   if (cursor < line.text.length) spans.push({ text: line.text.slice(cursor), highlighted: false });
   return mergeSpans(spans);
 }
 
-function mergeSpans(spans: { text: string; highlighted: boolean }[]): { text: string; highlighted: boolean }[] {
-  const merged: { text: string; highlighted: boolean }[] = [];
+function mergeSpans(spans: ReelSpan[]): ReelSpan[] {
+  const merged: ReelSpan[] = [];
   for (const span of spans) {
     if (!span.text) continue;
     const last = merged[merged.length - 1];
@@ -952,6 +1935,7 @@ export interface WrappedWord {
   width: number;
   /** Touches the previous word with no space (punctuation after a coloured word, "shine,"). */
   glue?: boolean;
+  lexemeId?: string;
 }
 
 /** Width of a wrapped row: words plus one space before every word that is not glued. */
@@ -966,7 +1950,7 @@ export function rowWidth(row: readonly WrappedWord[], space: number): number {
  * with no whitespace between them (a coloured word and its comma) stay
  * together and are drawn without a space.
  */
-export function wrapSpans(spans: readonly { text: string; highlighted: boolean }[], maxWidth: number, measure: (value: string) => number): WrappedWord[][] {
+export function wrapSpans(spans: readonly ReelSpan[], maxWidth: number, measure: (value: string) => number): WrappedWord[][] {
   const clusters: WrappedWord[][] = [];
   let spaceBefore = true;
   for (const span of spans) {
@@ -977,6 +1961,7 @@ export function wrapSpans(spans: readonly { text: string; highlighted: boolean }
         continue;
       }
       const word: WrappedWord = { text: part, highlighted: span.highlighted, width: measure(part) };
+      if (span.lexemeId) word.lexemeId = span.lexemeId;
       if (!spaceBefore && clusters.length > 0) clusters[clusters.length - 1].push({ ...word, glue: true });
       else clusters.push([word]);
       spaceBefore = false;
@@ -1190,6 +2175,14 @@ export function reelIssues(spec: ReelSpec, lines: readonly ReelLine[], context: 
     issues.push({ level: "info", fa: "در این بازه واژه‌ای برای کارت پیدا نشد.", en: "No word for a card was found in this range." });
   if (spec.text.translation === "none" && !spec.text.showOriginal)
     issues.push({ level: "warn", fa: "نه متن اصلی نمایش داده می‌شود نه معنی.", en: "Neither the line nor its meaning is shown." });
+  if (spec.text.blanks === "highlights" && !spec.text.highlightWords)
+    issues.push({
+      level: "info",
+      fa: "جای خالی روی واژه‌های رنگی است؛ «رنگ‌کردن واژه‌های کارت‌دار» را روشن کنید.",
+      en: "Blanks hide the coloured words; turn on word colouring.",
+    });
+  if (["player", "vinyl", "polaroid", "magazine"].includes(spec.decor.frame) && !context.hasCover && spec.background.images.length === 0)
+    issues.push({ level: "info", fa: "این قاب جای کاور دارد ولی پروژه کاور ندارد.", en: "This frame shows the cover, but the project has none." });
   if (spec.brand.ctaEnabled && spec.brand.ctaMs > total / 2)
     issues.push({ level: "info", fa: "کارت پایانی بیش از نیمی از ویدیو را می‌پوشاند.", en: "The end card covers more than half of the video." });
   return issues;
@@ -1241,4 +2234,248 @@ export function reelFileName(songId: string, spec: ReelSpec, extension: "mp4" | 
       .slice(0, 40);
   const parts = [safe(songId) || "reel", safe(spec.name), spec.formatId].filter(Boolean);
   return `${parts.join("-")}.${extension}`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Word timing (1.0.68)                                                */
+/* ------------------------------------------------------------------ */
+
+export interface WordTiming {
+  text: string;
+  /** Absolute song ms. */
+  startMs: number;
+  endMs: number;
+}
+
+/**
+ * Estimated time of each whitespace-separated word of a line. Lines are timed
+ * as a whole, so the sung span is shared out by the letters of each word (a
+ * word counts at least two letters: short words still get a beat).
+ */
+export function wordTimings(text: string, startMs: number, endMs: number): WordTiming[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+  const weights = words.map((word) => Math.max(2, (word.match(/[\p{L}\p{N}]/gu) ?? []).length));
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const span = Math.max(1, endMs - startMs);
+  const out: WordTiming[] = [];
+  let at = startMs;
+  words.forEach((word, index) => {
+    const length = (span * weights[index]) / total;
+    out.push({ text: word, startMs: Math.round(at), endMs: Math.round(index === words.length - 1 ? endMs : at + length) });
+    at += length;
+  });
+  return out;
+}
+
+/** Index of the word being sung at `songMs` (-1 before the first, last index after the end). */
+export function wordIndexAt(timings: readonly WordTiming[], songMs: number): number {
+  if (timings.length === 0 || songMs < timings[0].startMs) return -1;
+  for (let index = 0; index < timings.length; index += 1) if (songMs < timings[index].endMs) return index;
+  return timings.length - 1;
+}
+
+/** Text case for display. */
+export function applyCase(value: string, mode: ReelTextCase): string {
+  switch (mode) {
+    case "upper":
+      return value.toLocaleUpperCase();
+    case "lower":
+      return value.toLocaleLowerCase();
+    case "title":
+      return value.replace(/(^|[\s"'«(¿¡-])(\p{L})/gu, (_, before: string, letter: string) => before + letter.toLocaleUpperCase());
+    default:
+      return value;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Loudness (visualiser, beat pulse, waveform)                         */
+/* ------------------------------------------------------------------ */
+
+export interface ReelLevels {
+  /** Values per second. */
+  rate: number;
+  /** 0..1 loudness per step of the whole song. */
+  values: Float32Array;
+}
+
+/**
+ * Loudness envelope of decoded audio: RMS per 1/`rate` s, mixed over the
+ * channels, scaled so the loud parts (98th percentile) reach 1.
+ */
+export function loudnessEnvelope(channels: readonly Float32Array[], sampleRate: number, rate = 50): ReelLevels {
+  const length = channels[0]?.length ?? 0;
+  const window = Math.max(1, Math.round(sampleRate / rate));
+  const steps = Math.ceil(length / window);
+  const values = new Float32Array(steps);
+  for (let step = 0; step < steps; step += 1) {
+    const from = step * window;
+    const to = Math.min(length, from + window);
+    let sum = 0;
+    for (const channel of channels) for (let index = from; index < to; index += 1) sum += channel[index] * channel[index];
+    values[step] = Math.sqrt(sum / Math.max(1, (to - from) * channels.length));
+  }
+  const sorted = Array.from(values).sort((a, b) => a - b);
+  const top = sorted[Math.floor(sorted.length * 0.98)] ?? 0;
+  if (top > 0) for (let step = 0; step < steps; step += 1) values[step] = Math.min(1, values[step] / top);
+  return { rate, values };
+}
+
+/** Loudness at song time `songMs` (0 when unknown). */
+export function levelAt(levels: ReelLevels | null | undefined, songMs: number): number {
+  if (!levels || levels.values.length === 0 || songMs < 0) return 0;
+  const index = Math.floor((songMs / 1000) * levels.rate);
+  return index < levels.values.length ? levels.values[index] : 0;
+}
+
+/** Peaks of `buckets` equal slices of [fromMs, toMs) (the range bar's waveform). */
+export function levelPeaks(levels: ReelLevels | null | undefined, fromMs: number, toMs: number, buckets: number): number[] {
+  const out = new Array<number>(Math.max(0, buckets)).fill(0);
+  if (!levels || levels.values.length === 0 || toMs <= fromMs) return out;
+  const span = (toMs - fromMs) / buckets;
+  for (let bucket = 0; bucket < buckets; bucket += 1) {
+    const a = Math.max(0, Math.floor(((fromMs + bucket * span) / 1000) * levels.rate));
+    const b = Math.min(levels.values.length, Math.max(a + 1, Math.ceil(((fromMs + (bucket + 1) * span) / 1000) * levels.rate)));
+    let peak = 0;
+    for (let index = a; index < b; index += 1) peak = Math.max(peak, levels.values[index]);
+    out[bucket] = peak;
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Range dragging (1.0.68)                                             */
+/* ------------------------------------------------------------------ */
+
+export type ClipDragKind = "start" | "end" | "move" | "new";
+
+/** Where a dragged edge may stick: every line start and end. */
+export function clipSnapPoints(lines: readonly ReelLine[]): number[] {
+  return [...new Set(lines.flatMap((line) => [line.startMs, line.endMs]))].sort((a, b) => a - b);
+}
+
+function snapTo(value: number, points: readonly number[], within: number): number {
+  let best = value;
+  let distance = within;
+  for (const point of points) {
+    const gap = Math.abs(point - value);
+    if (gap <= distance) {
+      best = point;
+      distance = gap;
+    }
+  }
+  return best;
+}
+
+/**
+ * The clip after a drag on the range bar. `anchorMs` = song time under the
+ * pointer when the drag began, `pointerMs` = now. Edges stick to `snap`
+ * points within `snapMs`; the clip keeps the minimum / maximum length and
+ * stays inside the song.
+ */
+export function dragClip(
+  origin: { startMs: number; endMs: number },
+  kind: ClipDragKind,
+  anchorMs: number,
+  pointerMs: number,
+  durationMs: number,
+  options: { snap?: readonly number[]; snapMs?: number } = {},
+): { startMs: number; endMs: number } {
+  const total = Math.max(REEL_LIMITS.minClipMs, durationMs);
+  const minMs = Math.min(REEL_LIMITS.minClipMs, total);
+  const maxMs = REEL_LIMITS.maxClipMs;
+  const points = options.snap ?? [];
+  const within = options.snapMs ?? 0;
+  const snap = (value: number): number => (within > 0 ? snapTo(value, points, within) : value);
+  const pointer = clamp(pointerMs, 0, total);
+  let startMs = origin.startMs;
+  let endMs = origin.endMs;
+  if (kind === "start") {
+    startMs = clamp(snap(pointer), Math.max(0, endMs - maxMs), endMs - minMs);
+  } else if (kind === "end") {
+    endMs = clamp(snap(pointer), startMs + minMs, Math.min(total, startMs + maxMs));
+  } else if (kind === "move") {
+    const length = origin.endMs - origin.startMs;
+    let next = clamp(origin.startMs + (pointerMs - anchorMs), 0, total - length);
+    const snappedStart = snap(next);
+    if (snappedStart !== next) next = snappedStart;
+    else {
+      const snappedEnd = snap(next + length);
+      if (snappedEnd !== next + length) next = snappedEnd - length;
+    }
+    startMs = clamp(next, 0, total - length);
+    endMs = startMs + length;
+  } else {
+    const a = snap(clamp(anchorMs, 0, total));
+    const b = snap(pointer);
+    startMs = Math.min(a, b);
+    endMs = Math.max(a, b);
+    if (endMs - startMs < minMs) {
+      if (b >= a) endMs = Math.min(total, startMs + minMs);
+      else startMs = Math.max(0, endMs - minMs);
+      if (endMs - startMs < minMs) {
+        if (startMs === 0) endMs = minMs;
+        else startMs = endMs - minMs;
+      }
+    }
+    if (endMs - startMs > maxMs) {
+      if (b >= a) endMs = startMs + maxMs;
+      else startMs = endMs - maxMs;
+    }
+  }
+  return { startMs: Math.round(startMs), endMs: Math.round(endMs) };
+}
+
+/* ------------------------------------------------------------------ */
+/* Text variables (1.0.68)                                             */
+/* ------------------------------------------------------------------ */
+
+export const REEL_LANGUAGE_FA: Readonly<Record<string, string>> = {
+  en: "انگلیسی",
+  es: "اسپانیایی",
+  ko: "کره‌ای",
+  tr: "ترکی",
+  de: "آلمانی",
+  fr: "فرانسوی",
+  ru: "روسی",
+};
+
+export interface ReelTextVars {
+  title: string;
+  artist: string;
+  level: string;
+  language: string;
+  /** Word cards in this reel. */
+  words: number;
+  /** Lines heard in the clip. */
+  lines: number;
+  seconds: number;
+}
+
+/** The variables the operator can type in titles: {title} {artist} {level} {language} {words} {lines} {seconds}. */
+export const REEL_TEXT_VARIABLES: readonly { key: keyof ReelTextVars; fa: string; en: string }[] = [
+  { key: "title", fa: "نام آهنگ", en: "song title" },
+  { key: "artist", fa: "خواننده", en: "artist" },
+  { key: "level", fa: "سطح", en: "level" },
+  { key: "language", fa: "زبان", en: "language" },
+  { key: "words", fa: "تعداد کارت واژه", en: "word cards" },
+  { key: "lines", fa: "تعداد سطر", en: "lines" },
+  { key: "seconds", fa: "ثانیه", en: "seconds" },
+];
+
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+/** Fill `{title}`-style variables; numbers use Persian digits inside Persian text. Unknown names stay. */
+export function fillReelText(value: string, vars: ReelTextVars): string {
+  const persian = /[\u0600-\u06ff]/.test(value);
+  return value.replace(/\{(\w+)\}/g, (whole, name: string) => {
+    if (!(name in vars)) return whole;
+    const raw = vars[name as keyof ReelTextVars];
+    if (typeof raw === "number") {
+      const digits = String(Math.round(raw));
+      return persian ? digits.replace(/\d/g, (digit) => FA_DIGITS[Number(digit)]) : digits;
+    }
+    return raw;
+  });
 }
