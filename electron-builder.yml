@@ -40,7 +40,7 @@ extraResources:
     to: ffmpeg
     filter:
       - "**/*"
-  # spotDL 4.6.0 + Deno 2.9.9 (pinned, scripts/fetch-spotdl.mjs): «دانلود آهنگ»
+  # yt-dlp 2026.12.12 + spotDL 4.6.0 + Deno 2.9.9 (pinned, scripts/fetch-spotdl.mjs): «دانلود آهنگ»
   # from a Spotify / YouTube link, with the bundled ffmpeg (1.0.64).
   - from: vendor/spotdl
     to: spotdl

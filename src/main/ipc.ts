@@ -659,7 +659,7 @@ export function registerIpc(): void {
     return { media: updated, warnings: [], durationSource: "container" as const, cover: report };
   });
 
-  /* ---- «دانلود آهنگ از لینک» (1.0.64): spotDL, in both apps ---- */
+  /* ---- «دانلود آهنگ از لینک» (1.0.64): spotDL finds, yt-dlp downloads (1.0.65), in both apps ---- */
 
   const downloadProgress = (event: Electron.IpcMainInvokeEvent) => (payload: DownloadProgress): void => {
     if (!event.sender.isDestroyed()) event.sender.send(CH.downloadProgress, payload);

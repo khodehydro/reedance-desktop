@@ -1,7 +1,8 @@
 /**
  * The song downloader against the real internet (CI, after scripts/fetch-spotdl.mjs and fetch-ffmpeg.mjs):
- * the app's own runDownload with the bundled spotdl.exe + deno.exe + ffmpeg.exe, for a YouTube link and
- * a Spotify link, then each file through the song importer's checks (audio sniff, embedded album art).
+ * the app's own runDownload with the bundled yt-dlp.exe + spotdl.exe + deno.exe + ffmpeg.exe, for a YouTube
+ * link, a Spotify link and a Persian search, then each file through the song importer's checks (audio
+ * sniff, embedded album art). The top download speed is reported: a throttled YouTube shows up there.
  *
  *   node --import tsx scripts/spotdl-live.ts
  *
@@ -49,11 +50,15 @@ async function main(): Promise<number> {
   for (const link of LINKS) {
     const started = Date.now();
     const received = new Set<string>();
+    let topSpeed = 0;
     const result = await runDownload([parseDownloadLink(link)], {
       folder: path.join(root, "songs"),
       onProgress: (progress) => {
         if (progress.message) received.add(progress.message);
-        for (const song of progress.songs) received.add(song.name);
+        for (const song of progress.songs) {
+          received.add(song.name);
+          topSpeed = Math.max(topSpeed, song.speed ?? 0);
+        }
       },
     });
     for (const failure of result.failures) received.add(failure.detail);
@@ -86,11 +91,12 @@ async function main(): Promise<number> {
         console.log(`importer refused ${file.name}: ${(error as Error).message}`);
       }
       const cover = sniffed ? findEmbeddedCover(bytes, sniffed) : null;
-      const line = `live download OK in ${seconds}s: ${link} -> "${file.name}" ${file.bytes} bytes, importer sees ${sniffed ?? "NOT AUDIO"}, album art ${cover ? `${cover.declaredMime} ${cover.data.length} bytes` : "none"}`;
+      const line = `live download OK in ${seconds}s (top speed ${(topSpeed / 1024 / 1024).toFixed(2)} MB/s): ${escaped(link)} -> "${escaped(file.name)}" ${file.bytes} bytes, tags ${file.tagged ? "written" : "NOT written"}, importer sees ${sniffed ?? "NOT AUDIO"}, album art ${cover ? `${cover.declaredMime} ${cover.data.length} bytes` : "none"}`;
       if (!sniffed) {
         note("error", line);
         broken += 1;
-      } else note("notice", line);
+      } else if (!file.tagged || !cover) note("warning", line);
+      else note("notice", line);
     }
     for (const failure of result.failures) {
       const line = `live download of ${link} failed (${failure.code}) after ${seconds}s: ${failure.messageEn} — ${failure.detail}`;

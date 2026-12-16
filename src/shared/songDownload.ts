@@ -1,12 +1,15 @@
 /**
- * «دانلود آهنگ از لینک» (1.0.64): spotDL (https://github.com/spotDL/spotify-downloader, MIT) ships with
- * Reedance Studio and Reedance Operator. A Spotify / YouTube Music / YouTube link (or "artist - title")
- * goes in; the song comes out with its metadata and album cover embedded — which the song import
- * (1.0.63) then turns into the project cover.
+ * «دانلود آهنگ از لینک» (1.0.64): a Spotify / YouTube Music / YouTube link (or "artist - title") goes in;
+ * the song comes out with its title, artist, album and cover written into the file — which the song
+ * import (1.0.63) then turns into the project cover. Shipped with Reedance Studio and Reedance Operator:
+ *  - spotDL (https://github.com/spotDL/spotify-downloader, MIT) finds the song of a Spotify link or a search
+ *    and its YouTube Music address (`save --preload`) — it does not download;
+ *  - yt-dlp (https://github.com/yt-dlp/yt-dlp, Unlicense), the current release, downloads the audio, with
+ *    Deno for YouTube's player challenges; YouTube links go to it directly;
+ *  - ffmpeg writes the tags and the cover without re-encoding.
  *
- * Everything here is pure (no Node, no Electron): link recognition, the spotDL command line, the
- * reading of spotDL's log and the plain-language explanation of its failures. The main process
- * (`src/main/songDownload.ts`) runs the engine.
+ * Everything here is pure (no Node, no Electron): links, command lines, reading the engines' output, song
+ * data, tags, progress and the plain-language explanation of failures. `src/main/songDownload.ts` runs it.
  */
 
 /* ---------------------------------------------------------------- */
@@ -98,7 +101,7 @@ export type DownloadLinkKind =
 
 export interface DownloadLink {
   kind: DownloadLinkKind;
-  /** What spotDL is given: a canonical URL, or the search text. */
+  /** A canonical URL, or the search text. Spotify links and searches go to spotDL, YouTube links straight to yt-dlp. */
   query: string;
   /** One song (a track, a video or a search) — the only kind a project accepts. */
   single: boolean;
@@ -108,9 +111,9 @@ const SPOTIFY_ID = "[A-Za-z0-9]{22}";
 
 /**
  * Recognise one line typed or pasted by the user. Spotify links lose the `/intl-xx/` part and the
- * tracking `?si=`; every YouTube watch link (www, m., youtu.be, shorts, music.) becomes a
- * music.youtube.com link — spotDL reads the song from YouTube Music, and treats a plain
- * youtube.com/watch link as search text. Anything that is not a link is a search ("artist - title").
+ * tracking `?si=`; every YouTube watch link (www, m., youtu.be, shorts, music.) becomes one
+ * music.youtube.com/watch?v= link of that one video (no radio / mix list). Anything that is not a link is
+ * a search ("artist - title").
  */
 export function parseDownloadLink(input: string): DownloadLink {
   const text = input.trim().replace(/^<|>$/g, "");
@@ -220,70 +223,60 @@ export function projectSearchQuery(title: string | undefined, artist: string | u
 }
 
 /* ---------------------------------------------------------------- */
-/* The spotDL command line                                           */
+/* The engines' command lines                                        */
 /* ---------------------------------------------------------------- */
 
-/** spotDL log lines carry this prefix (`--log-format`), so they are told apart from tracebacks. */
+/** Log lines carry this prefix (`--log-format`, `--progress-template`), so they are told apart from anything else. */
 export const LOG_PREFIX = "@@";
 
-export interface SpotdlArgsInput {
+/** spotDL's own --proxy accepts only http(s)://IPv4:port; any other proxy goes through the environment only. */
+const SPOTDL_PROXY_RE = /^(http|https):\/\/(?:(\w+)(?::(\w+))?@)?((?:\d{1,3})(?:\.\d{1,3}){3})(?::(\d{1,5}))?$/;
+
+export interface SpotdlSaveInput {
   queries: string[];
-  /** Folder the job writes into (empty, per job). */
-  outputDir: string;
-  /** Path separator of the platform the engine runs on. */
-  sep: "/" | "\\";
-  format: DownloadFormat;
+  /** The UTF-8 JSON spotDL writes: one entry per song (null for a song it could not match). */
+  saveFile: string;
   ffmpeg: string;
-  errorsFile: string;
   cookieFile?: string;
   proxy?: string;
   spotify?: { clientId: string; clientSecret: string };
   threads?: number;
 }
 
-/** spotDL's own --proxy accepts only http(s)://IPv4:port; any other proxy goes through the environment only. */
-const SPOTDL_PROXY_RE = /^(http|https):\/\/(?:(\w+)(?::(\w+))?@)?((?:\d{1,3})(?:\.\d{1,3}){3})(?::(\d{1,5}))?$/;
-
-export function spotdlArgs(input: SpotdlArgsInput): string[] {
+/**
+ * spotDL only finds the songs — `save --preload`: each song's Spotify data plus its YouTube Music address.
+ * It downloads nothing. Its executable carries the yt-dlp of its release day, and YouTube changes faster
+ * than that: an old yt-dlp cannot solve YouTube's player challenges, and YouTube then slows the download
+ * to a crawl or refuses it. The download is done by the current yt-dlp (ytdlpArgs), updated on its own.
+ */
+export function spotdlSaveArgs(input: SpotdlSaveInput): string[] {
   if (!input.queries.length) throw new Error("nothing to download");
-  const output = `${input.outputDir.replace(/[\\/]+$/, "")}${input.sep}{artists} - {title}.{output-ext}`;
   const args = [
-    "download",
+    "save",
     ...input.queries,
-    "--output",
-    output,
-    "--format",
-    input.format,
-    // m4a: the stream is kept as it is (no re-encode); mp3: the best MP3.
-    "--bitrate",
-    input.format === "m4a" ? "disable" : "320k",
-    "--ffmpeg",
-    input.ffmpeg,
-    // YouTube Music first (the official audio), YouTube when it has nothing.
+    "--save-file",
+    input.saveFile,
+    // The YouTube Music address of each song, found now (spotDL's matching by title, artist and duration).
+    "--preload",
     "--audio",
     "youtube-music",
     "youtube",
     // The draft has the lyrics: no lyric lookups (faster, one network failure less).
     "--lyrics",
-    "--overwrite",
-    "force",
+    "--ffmpeg",
+    input.ffmpeg,
     "--max-retries",
     "3",
     "--threads",
-    String(Math.max(1, Math.min(8, Math.round(input.threads ?? 3)))),
+    String(Math.max(1, Math.min(8, Math.round(input.threads ?? 4)))),
     "--simple-tui",
-    // DEBUG: spotDL logs the real yt-dlp error only there ("YT-DLP download error" hides it); the app
-    // keeps those lines apart and uses them to explain a failure (debugCause), never as progress.
     "--log-level",
-    "DEBUG",
+    "INFO",
     "--log-format",
     // `%(message)a` = Python's ascii(message): spotDL's Windows executable writes in the ANSI code page
     // (PyInstaller ignores PYTHONIOENCODING / PYTHONUTF8), where Persian cannot be written at all; as an
     // ASCII literal every message arrives whole and decodePythonAscii gives the exact text back.
     `${LOG_PREFIX}%(levelname)s${LOG_PREFIX}%(message)a`,
-    "--print-errors",
-    "--save-errors",
-    input.errorsFile,
   ];
   if (input.cookieFile) args.push("--cookie-file", input.cookieFile);
   if (input.proxy && SPOTDL_PROXY_RE.test(input.proxy)) args.push("--proxy", input.proxy);
@@ -293,7 +286,83 @@ export function spotdlArgs(input: SpotdlArgsInput): string[] {
   return args;
 }
 
-/** Environment for the engine: UTF-8 everywhere (song names in any script), no colours, no line wrapping, the proxy. */
+export interface YtdlpArgsInput {
+  url: string;
+  /** e.g. `C:\…\job\dl\3.%(ext)s` — the job's own folder; the audio, `3.info.json` and `3.jpg` land there. */
+  outputTemplate: string;
+  format: DownloadFormat;
+  /** The folder of the bundled ffmpeg (yt-dlp repairs YouTube's DASH audio and converts with it). */
+  ffmpegDir: string;
+  /** The bundled Deno: yt-dlp solves YouTube's player challenges with it (without them YouTube throttles). */
+  deno?: string;
+  cookieFile?: string;
+  proxy?: string;
+}
+
+/**
+ * One song with the current yt-dlp. M4A: YouTube's AAC stream as it is (no re-encode); MP3: 320 kbit/s.
+ * Four fragments at a time, generous retries, the progress as machine-readable lines, the video's data
+ * (title, artist, album) and thumbnail next to it for YouTube links and as the cover fallback.
+ */
+export function ytdlpArgs(input: YtdlpArgsInput): string[] {
+  const args = [
+    input.url,
+    "--no-playlist",
+    "-f",
+    input.format === "m4a" ? "bestaudio[ext=m4a]/bestaudio/best" : "bestaudio/best",
+    "-x",
+    "--audio-format",
+    input.format,
+    "--audio-quality",
+    input.format === "m4a" ? "0" : "320K",
+    "-o",
+    input.outputTemplate,
+    "--write-info-json",
+    "--write-thumbnail",
+    "--convert-thumbnails",
+    "jpg",
+    "--ffmpeg-location",
+    input.ffmpegDir,
+    "--concurrent-fragments",
+    "4",
+    "--retries",
+    "10",
+    "--fragment-retries",
+    "10",
+    "--extractor-retries",
+    "3",
+    "--socket-timeout",
+    "30",
+    "--no-mtime",
+    "--no-overwrites",
+    "--encoding",
+    "utf-8",
+    "--color",
+    "never",
+    "--newline",
+    "--progress",
+    "--progress-template",
+    `download:${LOG_PREFIX}DL${LOG_PREFIX}%(progress.downloaded_bytes)s${LOG_PREFIX}%(progress.total_bytes)s${LOG_PREFIX}%(progress.total_bytes_estimate)s${LOG_PREFIX}%(progress.speed)s`,
+    "--progress-template",
+    `postprocess:${LOG_PREFIX}PP${LOG_PREFIX}%(progress.postprocessor)s${LOG_PREFIX}%(progress.status)s`,
+  ];
+  if (input.deno) args.push("--js-runtimes", `deno:${input.deno}`);
+  if (input.cookieFile) args.push("--cookies", input.cookieFile);
+  // yt-dlp takes any proxy itself (http, https, socks4, socks5).
+  if (input.proxy) args.push("--proxy", input.proxy);
+  return args;
+}
+
+/** The video ids of a YouTube playlist (ASCII only, one per line). */
+export function ytdlpPlaylistArgs(input: { url: string; cookieFile?: string; proxy?: string; deno?: string }): string[] {
+  const args = [input.url, "--flat-playlist", "--print", "id", "--encoding", "utf-8", "--color", "never", "--socket-timeout", "30", "--extractor-retries", "3"];
+  if (input.deno) args.push("--js-runtimes", `deno:${input.deno}`);
+  if (input.cookieFile) args.push("--cookies", input.cookieFile);
+  if (input.proxy) args.push("--proxy", input.proxy);
+  return args;
+}
+
+/** Environment for the engines: UTF-8 everywhere (song names in any script), no colours, no line wrapping, the proxy. */
 export function spotdlEnv(base: Record<string, string | undefined>, extraPath: string[], pathSep: ";" | ":", proxy?: string): Record<string, string> {
   const env: Record<string, string> = {};
   for (const [key, value] of Object.entries(base)) if (typeof value === "string") env[key] = value;
@@ -306,48 +375,20 @@ export function spotdlEnv(base: Record<string, string | undefined>, extraPath: s
 }
 
 /* ---------------------------------------------------------------- */
-/* Reading the log                                                   */
+/* Reading the engines' output                                       */
 /* ---------------------------------------------------------------- */
-
-export type SongStage = "searching" | "meta" | "downloading" | "converting" | "embedding" | "done" | "skipped" | "error";
-
-const STAGES: Record<string, SongStage> = {
-  "Searching for song": "searching",
-  "Getting audio meta": "meta",
-  Downloading: "downloading",
-  Converting: "converting",
-  "Embedding metadata": "embedding",
-  Done: "done",
-  Skipped: "skipped",
-  Error: "error",
-};
-
-/** spotDL's own percentages for each stage (download/progress_handler.py). */
-export const STAGE_PERCENT: Record<SongStage, number> = {
-  searching: 25,
-  meta: 40,
-  downloading: 70,
-  converting: 80,
-  embedding: 95,
-  done: 100,
-  skipped: 100,
-  error: 100,
-};
 
 export type SpotdlEvent =
   | { type: "query"; query: string }
   | { type: "found"; count: number; list: string }
-  | { type: "song"; name: string; stage: SongStage }
-  | { type: "overall"; completed: number; total: number }
-  | { type: "downloaded"; name: string; url: string }
+  | { type: "matched"; name: string; url: string }
   | { type: "error"; message: string }
   | { type: "warning"; message: string }
   | { type: "info"; message: string }
-  | { type: "debug"; message: string }
   | { type: "raw"; line: string };
 
 /**
- * The text of a Python `ascii()` literal (`'...'` or `"..."` with \\xNN, \\uNNNN, \\UNNNNNNNN, \\n …);
+ * The text of a Python `ascii()` literal (`'...'` or `"..."` with \xNN, \uNNNN, \UNNNNNNNN, \n …);
  * anything that is not such a literal is returned as it is.
  */
 export function decodePythonAscii(text: string): string {
@@ -364,42 +405,242 @@ export function decodePythonAscii(text: string): string {
 export function parseSpotdlLine(raw: string): SpotdlEvent | null {
   const line = raw.replace(/\u001b\[[0-9;]*[A-Za-z]/g, "").replace(/\s+$/, "");
   if (!line.trim()) return null;
-  // At DEBUG, rich puts a time and a level column before the message and the source ("downloader.py:412")
-  // right-aligned after it.
+  // Rich may put a time and a level column before the message and the source ("save.py:61") after it.
   const prefixed = new RegExp(`${LOG_PREFIX}([A-Z]+)${LOG_PREFIX}(.*)$`).exec(line);
   if (!prefixed) return { type: "raw", line: line.trim() };
   const level = prefixed[1];
-  const message = decodePythonAscii(prefixed[2].replace(/\s{2,}\S+:\d+$/, "").trim());
-  if (level === "DEBUG") return { type: "debug", message };
-  if (level === "ERROR" || level === "CRITICAL") return { type: "error", message: message.trim() };
-  if (level === "WARNING") return { type: "warning", message: message.trim() };
+  const message = decodePythonAscii(prefixed[2].replace(/\s{2,}\S+:\d+$/, "").trim()).trim();
+  if (level === "ERROR" || level === "CRITICAL") return { type: "error", message };
+  if (level === "WARNING") return { type: "warning", message };
   let match = /^Processing query: (.+)$/.exec(message);
   if (match) return { type: "query", query: match[1].trim() };
   match = /^Found (\d+) songs in (.+?)(?: \((?:Playlist|Album|Artist|Saved|YTMusic\w*|\w+)\))?$/.exec(message);
   if (match) return { type: "found", count: Number(match[1]), list: match[2] };
-  match = /^(\d+)\/(\d+) complete$/.exec(message);
-  if (match) return { type: "overall", completed: Number(match[1]), total: Number(match[2]) };
-  match = /^Downloaded "(.+)": (\S*)$/.exec(message);
-  if (match) return { type: "downloaded", name: match[1], url: match[2] };
-  match = /^(.+): (Searching for song|Getting audio meta|Downloading|Converting|Embedding metadata|Done|Skipped|Error)$/.exec(message);
-  if (match) return { type: "song", name: match[1], stage: STAGES[match[2]] };
-  return { type: "info", message: message.trim() };
+  match = /^Found url for (.+): (https?:\/\/\S+)$/.exec(message);
+  if (match) return { type: "matched", name: match[1], url: match[2] };
+  return { type: "info", message };
+}
+
+/** The song spotDL could not match, from "Could not find a match for <name>". */
+export function unmatchedSong(message: string): string | null {
+  return /^Could not find a match for (.+)$/.exec(message)?.[1] ?? /^(.+) generated an exception: /.exec(message)?.[1] ?? null;
+}
+
+export type YtdlpEvent =
+  | { type: "progress"; downloaded: number; total: number | null; speed: number | null }
+  | { type: "postprocess"; name: string; status: string }
+  | { type: "error"; message: string }
+  | { type: "warning"; message: string }
+  | { type: "raw"; line: string };
+
+export function parseYtdlpLine(raw: string): YtdlpEvent | null {
+  const line = raw.replace(/\u001b\[[0-9;]*[A-Za-z]/g, "").trim();
+  if (!line) return null;
+  const number = (value: string | undefined): number | null => {
+    const parsed = Number(value);
+    return value && value !== "NA" && value !== "None" && Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+  };
+  let match = new RegExp(`^${LOG_PREFIX}DL${LOG_PREFIX}([^@]*)${LOG_PREFIX}([^@]*)${LOG_PREFIX}([^@]*)${LOG_PREFIX}([^@]*)$`).exec(line);
+  if (match) return { type: "progress", downloaded: number(match[1]) ?? 0, total: number(match[2]) ?? number(match[3]), speed: number(match[4]) };
+  match = new RegExp(`^${LOG_PREFIX}PP${LOG_PREFIX}([^@]*)${LOG_PREFIX}([^@]*)$`).exec(line);
+  if (match) return { type: "postprocess", name: match[1], status: match[2] };
+  match = /^ERROR:\s*(.*)$/.exec(line);
+  if (match) return { type: "error", message: `ERROR: ${match[1]}` };
+  match = /^WARNING:\s*(.*)$/.exec(line);
+  if (match) return { type: "warning", message: match[1] };
+  return { type: "raw", line };
+}
+
+/* ---------------------------------------------------------------- */
+/* Song data, file names, tags                                       */
+/* ---------------------------------------------------------------- */
+
+export interface SongMeta {
+  title: string;
+  artists: string[];
+  album?: string;
+  albumArtist?: string;
+  /** "2009", "2009-10-25". */
+  date?: string;
+  trackNumber?: number;
+  trackCount?: number;
+  discNumber?: number;
+  discCount?: number;
+  genre?: string;
+  isrc?: string;
+  /** Spotify's album art (640×640 JPEG). */
+  coverUrl?: string;
+  durationS?: number;
+  publisher?: string;
+  copyright?: string;
+  /** Where the data came from (the Spotify or YouTube page). */
+  source?: string;
+}
+
+export interface FoundSong {
+  meta: SongMeta;
+  /** The YouTube Music / YouTube address yt-dlp downloads. */
+  downloadUrl: string;
+}
+
+const text = (value: unknown, max = 300): string | undefined => (typeof value === "string" && value.trim() ? value.trim().slice(0, max) : undefined);
+const positive = (value: unknown): number | undefined => (typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.round(value) : undefined);
+const httpsUrl = (value: unknown): string | undefined => (typeof value === "string" && /^https:\/\/[^\s]+$/.test(value) ? value : undefined);
+
+/** spotDL's save file (`save --preload`): the songs it matched. Entries without a YouTube address are skipped. */
+export function songsFromSaveFile(json: string): FoundSong[] {
+  const parsed: unknown = JSON.parse(json);
+  if (!Array.isArray(parsed)) throw new Error("spotDL's song list is not a list");
+  const out: FoundSong[] = [];
+  for (const entry of parsed) {
+    if (!entry || typeof entry !== "object") continue;
+    const song = entry as Record<string, unknown>;
+    const downloadUrl = httpsUrl(song.download_url);
+    const title = text(song.name);
+    if (!downloadUrl || !/^https:\/\/(?:music\.|www\.|m\.)?youtube\.com\/|^https:\/\/youtu\.be\//.test(downloadUrl) || !title) continue;
+    const artists = Array.isArray(song.artists) ? song.artists.map((artist) => text(artist, 120)).filter((artist): artist is string => !!artist) : [];
+    const genres = Array.isArray(song.genres) ? song.genres.map((genre) => text(genre, 60)).filter((genre): genre is string => !!genre) : [];
+    const meta: SongMeta = { title, artists: artists.length ? artists : [text(song.artist, 120) ?? ""].filter(Boolean) };
+    const album = text(song.album_name);
+    const albumArtist = text(song.album_artist, 120);
+    const date = text(song.date, 10) ?? (positive(song.year) ? String(song.year) : undefined);
+    const optional: Partial<SongMeta> = {
+      album,
+      albumArtist,
+      date: date && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(date) ? date : undefined,
+      trackNumber: positive(song.track_number),
+      trackCount: positive(song.tracks_count),
+      discNumber: positive(song.disc_number),
+      discCount: positive(song.disc_count),
+      genre: genres[0],
+      isrc: text(song.isrc, 20),
+      coverUrl: httpsUrl(song.cover_url),
+      durationS: positive(song.duration),
+      publisher: text(song.publisher, 120),
+      copyright: text(song.copyright_text),
+      source: httpsUrl(song.url),
+    };
+    for (const [key, value] of Object.entries(optional)) if (value !== undefined) (meta as unknown as Record<string, unknown>)[key] = value;
+    out.push({ meta, downloadUrl });
+  }
+  return out;
+}
+
+const NOISE =
+  /\s*[([](?:official\s*(?:music\s*|lyric\s*|audio\s*|hd\s*)?(?:video|audio|visualizer)?|lyrics?(?:\s*video)?|audio|hd|hq|4k|music\s*video|video\s*clip|visualizer|موزیک\s*ویدیو|متن\s*آهنگ)[)\]]\s*/giu;
+
+/**
+ * The song data of a YouTube video from yt-dlp's `.info.json`: YouTube Music's own track / artist / album
+ * when it has them, else "Artist - Title" read from the video title, else the channel as the artist.
+ */
+export function songFromYtInfo(info: unknown, fallbackUrl: string): SongMeta {
+  const value = info && typeof info === "object" ? (info as Record<string, unknown>) : {};
+  const channel = (text(value.uploader, 120) ?? text(value.channel, 120) ?? "").replace(/\s+-\s+Topic$/i, "");
+  const listed = Array.isArray(value.artists) ? value.artists.map((artist) => text(artist, 120)).filter((artist): artist is string => !!artist) : [];
+  const artistField = text(value.artist, 200) ?? text(value.creator, 200);
+  let title = text(value.track) ?? "";
+  let artists = listed.length ? listed : artistField ? artistField.split(/\s*,\s*/).filter(Boolean) : [];
+  if (!title) {
+    const videoTitle = (text(value.title) ?? "")
+      .replace(NOISE, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    const split = /^(.+?)\s+[-–—]\s+(.+)$/.exec(videoTitle);
+    if (split && !artists.length) {
+      artists = [split[1].trim()];
+      title = split[2].trim();
+    } else title = videoTitle;
+  }
+  if (!artists.length && channel) artists = [channel];
+  const meta: SongMeta = { title: title || "Unknown", artists };
+  const album = text(value.album);
+  if (album) meta.album = album;
+  const releaseDate = text(value.release_date, 8);
+  const year = positive(value.release_year);
+  if (releaseDate && /^\d{8}$/.test(releaseDate)) meta.date = `${releaseDate.slice(0, 4)}-${releaseDate.slice(4, 6)}-${releaseDate.slice(6, 8)}`;
+  else if (year) meta.date = String(year);
+  const duration = positive(value.duration);
+  if (duration) meta.durationS = duration;
+  meta.source = httpsUrl(value.webpage_url) ?? fallbackUrl;
+  return meta;
+}
+
+export function displayName(meta: SongMeta): string {
+  return meta.artists.length ? `${meta.artists.join(", ")} - ${meta.title}` : meta.title;
+}
+
+/** A Windows-safe file name (no \ / : * ? " < > |, no control characters, no reserved names), at most 150 characters. */
+export function safeFileBase(name: string): string {
+  let base = name
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/[\\/:*?"<>|]/g, "_")
+    .replace(/\s{2,}/g, " ")
+    .trim()
+    .replace(/[. ]+$/, "");
+  if (/^(con|prn|aux|nul|com\d|lpt\d)(\..*)?$/i.test(base)) base = `_${base}`;
+  if (base.length > 150)
+    base = base
+      .slice(0, 150)
+      .trim()
+      .replace(/[. ]+$/, "");
+  return base || "song";
+}
+
+/** ffmpeg: the downloaded audio stream as it is (no re-encode) + the cover + the song's tags. */
+export function ffmpegTagArgs(input: { audio: string; cover?: string; output: string; meta: SongMeta; format: DownloadFormat }): string[] {
+  const { meta } = input;
+  const args = ["-hide_banner", "-loglevel", "error", "-y", "-i", input.audio];
+  if (input.cover) args.push("-i", input.cover);
+  args.push("-map", "0:a:0");
+  if (input.cover) args.push("-map", "1:v:0");
+  args.push("-c", "copy", "-map_metadata", "-1");
+  if (input.format === "mp3") args.push("-id3v2_version", "3");
+  if (input.cover) {
+    if (input.format === "m4a") args.push("-disposition:v:0", "attached_pic");
+    else args.push("-metadata:s:v", "title=Album cover", "-metadata:s:v", "comment=Cover (front)");
+  }
+  const tags: [string, string | undefined][] = [
+    ["title", meta.title],
+    ["artist", meta.artists.join(", ") || undefined],
+    ["album", meta.album],
+    ["album_artist", meta.albumArtist],
+    ["date", meta.date],
+    ["track", meta.trackNumber ? (meta.trackCount ? `${meta.trackNumber}/${meta.trackCount}` : String(meta.trackNumber)) : undefined],
+    ["disc", meta.discNumber ? (meta.discCount ? `${meta.discNumber}/${meta.discCount}` : String(meta.discNumber)) : undefined],
+    ["genre", meta.genre],
+    ["copyright", meta.copyright],
+    ["publisher", input.format === "mp3" ? meta.publisher : undefined],
+    ["comment", meta.source],
+  ];
+  for (const [key, value] of tags) if (value) args.push("-metadata", `${key}=${value}`);
+  if (input.format === "m4a") args.push("-movflags", "+faststart");
+  args.push(input.output);
+  return args;
+}
+
+/** ffmpeg: a YouTube thumbnail (16:9 around the album art) cut to its centre square, as JPEG. */
+export function ffmpegSquareCoverArgs(input: string, output: string): string[] {
+  return ["-hide_banner", "-loglevel", "error", "-y", "-i", input, "-vf", "crop='min(iw,ih)':'min(iw,ih)'", "-frames:v", "1", "-q:v", "2", output];
 }
 
 /* ---------------------------------------------------------------- */
 /* Progress shown to the user                                        */
 /* ---------------------------------------------------------------- */
 
+export type SongStage = "searching" | "queued" | "downloading" | "converting" | "embedding" | "done" | "error";
+
 export interface DownloadSongProgress {
   name: string;
   stage: SongStage;
   percent: number;
+  /** Bytes per second while downloading. */
+  speed?: number;
 }
 
 export interface DownloadProgress {
   /** `engine`: an engine update is being downloaded. */
   phase: "starting" | "reading" | "downloading" | "finishing" | "engine";
-  /** Songs in the job, once spotDL knows (null before). */
+  /** Songs in the job, once known (null before). */
   total: number | null;
   completed: number;
   songs: DownloadSongProgress[];
@@ -408,11 +649,12 @@ export interface DownloadProgress {
   message?: string;
 }
 
-/** Folds spotDL events into the progress snapshot the renderer shows. */
+const STAGE_FLOOR: Record<SongStage, number> = { searching: 3, queued: 8, downloading: 10, converting: 88, embedding: 95, done: 100, error: 100 };
+
+/** Folds the engines' events into the progress snapshot the renderer shows. */
 export class ProgressBoard {
   private songs = new Map<string, DownloadSongProgress>();
   private total: number | null = null;
-  private completed = 0;
   private phase: DownloadProgress["phase"] = "starting";
   private found = 0;
   private singles = 0;
@@ -423,41 +665,34 @@ export class ProgressBoard {
     if (queries.every((link) => link.single)) this.total = queries.length;
   }
 
-  apply(event: SpotdlEvent): void {
-    switch (event.type) {
-      case "query":
-        this.phase = "reading";
-        this.message = event.query;
-        break;
-      case "found":
-        this.found += event.count;
-        this.total = this.found + this.singles;
-        break;
-      case "overall":
-        this.total = event.total;
-        this.completed = event.completed;
-        this.phase = "downloading";
-        break;
-      case "song": {
-        this.phase = "downloading";
-        const known = this.songs.get(event.name);
-        const percent = Math.max(known?.percent ?? 0, STAGE_PERCENT[event.stage]);
-        this.songs.set(event.name, { name: event.name, stage: event.stage, percent: event.stage === "error" ? 100 : percent });
-        break;
-      }
-      case "downloaded": {
-        const known = this.songs.get(event.name);
-        this.songs.set(event.name, { name: event.name, stage: "done", percent: 100 });
-        if (!known || known.stage !== "done")
-          this.completed = Math.max(
-            this.completed,
-            [...this.songs.values()].filter((song) => song.stage === "done" || song.stage === "skipped" || song.stage === "error").length,
-          );
-        break;
-      }
-      default:
-        break;
-    }
+  reading(message?: string): void {
+    this.phase = "reading";
+    if (message) this.message = message;
+  }
+
+  /** A list (album, playlist) of `count` songs replaces its one link in the total. */
+  foundList(count: number): void {
+    this.found += count;
+    this.total = this.found + this.singles;
+  }
+
+  setTotal(total: number): void {
+    this.total = total;
+  }
+
+  /** `fraction` (0..1) moves a downloading song inside its stage; the bar never goes back. */
+  song(key: string, name: string, stage: SongStage, fraction?: number, speed?: number): void {
+    if (stage === "downloading" || stage === "converting" || stage === "embedding") this.phase = "downloading";
+    const known = this.songs.get(key);
+    const floor = STAGE_FLOOR[stage];
+    const inside = stage === "downloading" && fraction !== undefined ? 10 + Math.round(Math.min(1, Math.max(0, fraction)) * 75) : floor;
+    const percent = stage === "error" || stage === "done" ? 100 : Math.max(known?.percent ?? 0, floor, inside);
+    this.songs.set(key, { name, stage, percent, ...(stage === "downloading" && speed ? { speed } : {}) });
+  }
+
+  rename(key: string, name: string): void {
+    const known = this.songs.get(key);
+    if (known) this.songs.set(key, { ...known, name });
   }
 
   finishing(): void {
@@ -465,11 +700,12 @@ export class ProgressBoard {
   }
 
   snapshot(): DownloadProgress {
+    const songs = [...this.songs.values()];
     return {
       phase: this.phase,
       total: this.total,
-      completed: this.completed,
-      songs: [...this.songs.values()].slice(-200),
+      completed: songs.filter((song) => song.stage === "done" || song.stage === "error").length,
+      songs: songs.slice(-200),
       ...(this.message ? { message: this.message } : {}),
     };
   }
@@ -488,6 +724,8 @@ export interface DownloadedFile {
   name: string;
   bytes: number;
   extension: string;
+  /** Title, artist, album and cover written into the file (false: ffmpeg could not, the audio is as downloaded). */
+  tagged: boolean;
 }
 
 export type DownloadFailureCode =
@@ -499,7 +737,7 @@ export interface DownloadFailure {
   subject?: string;
   messageFa: string;
   messageEn: string;
-  /** spotDL's own words (last lines), for support. */
+  /** The engine's own words (last lines), for support. */
   detail: string;
 }
 
@@ -517,7 +755,7 @@ interface Explanation {
 }
 
 /**
- * Plain-language reason for a failure from spotDL's words. The first matching rule wins, so the
+ * Plain-language reason for a failure from the engines' words (spotDL, yt-dlp). The first matching rule wins, so the
  * rules go from the most specific to the most general.
  */
 export function explainFailure(text: string): Explanation {
@@ -574,8 +812,8 @@ export function explainFailure(text: string): Explanation {
   if (/Deno|JavaScript runtime|js[_-]?runtime|n challenge|nsig|signature (?:extraction|function)|Requested format is not available/i.test(text)) {
     return {
       code: "js-runtime",
-      fa: "یوتیوب روش پخشش را عوض کرده و موتور فعلی نتوانست صوت را باز کند. در «تنظیمات دانلود» دکمهٔ «بررسی نسخهٔ تازهٔ موتور» را بزنید.",
-      en: 'YouTube changed how it serves audio and the current engine could not open it. Use "check for a new engine" in the download settings.',
+      fa: "یوتیوب روش پخشش را عوض کرده و yt-dlp فعلی نتوانست صوت را باز کند. برنامه روزی یک‌بار نسخهٔ تازه را خودش می‌گیرد؛ برای همین حالا در «تنظیمات دانلود» دکمهٔ «بررسی نسخهٔ تازه» را بزنید.",
+      en: 'YouTube changed how it serves audio and the current yt-dlp could not open it. The app fetches the newest one once a day; to get it now, use "check for new versions" in the download settings.',
     };
   }
   if (/FFmpegError|ffmpeg/i.test(text)) {
@@ -595,7 +833,7 @@ export function explainFailure(text: string): Explanation {
   return { code: "unknown", fa: "دانلود انجام نشد. جزئیات خطا را ببینید و دوباره امتحان کنید.", en: "The download failed. See the details and try again." };
 }
 
-/** The lines worth showing from spotDL's output: tracebacks lose their frame boxes, the tail is kept. */
+/** The lines worth showing from an engine's output: tracebacks lose their frame boxes, the tail is kept. */
 export function failureDetail(lines: string[], max = 6): string {
   // The exception lines ("SSLError: …", "ERROR: [youtube] …") say it all when there are any. On Windows the
   // traceback around them may be rich's box, its ASCII form (| +--) or Python's plain one.
@@ -609,7 +847,7 @@ export function failureDetail(lines: string[], max = 6): string {
   return kept.slice(-max).join("\n").slice(0, 1500);
 }
 
-/** One failure from a line of spotDL's error list ("<url> - <Error>: <message>") or a log error. */
+/** One failure from an engine's error line. */
 export function failureFrom(text: string, subject?: string): DownloadFailure {
   const explained = explainFailure(text);
   const fromList = /^(https?:\/\/\S+) - (.+)$/.exec(text.trim());
@@ -622,64 +860,28 @@ export function failureFrom(text: string, subject?: string): DownloadFailure {
   };
 }
 
-/** spotDL's --save-errors file: a time stamp line, then one "<url> - <Error>: <message>" per failed song. */
-export function parseErrorsFile(text: string): DownloadFailure[] {
-  const out: DownloadFailure[] = [];
-  for (const line of text.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed || /^\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-\d{2}$/.test(trimmed)) continue;
-    out.push(failureFrom(trimmed));
-  }
-  return out;
-}
-
 /* ---------------------------------------------------------------- */
-/* Engine                                                            */
+/* Engines                                                           */
 /* ---------------------------------------------------------------- */
 
-/** The video id in a YouTube / YouTube Music address. */
-function videoId(text: string): string | null {
-  return /(?:[?&]v=|youtu\.be\/|\/shorts\/)([\w-]{11})/.exec(text)?.[1] ?? null;
-}
+/** spotDL finds the songs; yt-dlp downloads them. Each is shipped pinned and can be updated in the app. */
+export type EngineTool = "spotdl" | "ytdlp";
 
-/**
- * spotDL turns every yt-dlp failure into "AudioProviderError: YT-DLP download error - <url>" and logs the
- * real reason (the bot check, an age limit, a signature change…) only at DEBUG, just before. This finds
- * that reason for the failure's video, from the DEBUG messages of the run.
- */
-export function debugCause(detail: string, debug: readonly string[]): string | null {
-  if (!/YT-DLP download error/i.test(detail)) return null;
-  const id = videoId(detail);
-  const looksLikeError = (line: string): boolean =>
-    /ERROR:|Error\b|error:|Sign in|unavailable|not available|forbidden|\b403\b|\b429\b/i.test(line) && !/YT-DLP download error/i.test(line);
-  for (let index = debug.length - 1; index >= 0; index -= 1) {
-    const line = debug[index];
-    if (id && line.includes(id) && looksLikeError(line)) return line.slice(0, 800);
-  }
-  for (let index = debug.length - 1; index >= 0; index -= 1) {
-    if (/^(?:ERROR:|yt_dlp\.utils\.\w+Error|\w*DownloadError)/.test(debug[index])) return debug[index].slice(0, 800);
-  }
-  return null;
-}
-
-/** A failure with the real yt-dlp reason added and explained again (unchanged when there is none). */
-export function withDebugCause(failure: DownloadFailure, debug: readonly string[]): DownloadFailure {
-  const cause = debugCause(failure.detail, debug);
-  if (!cause) return failure;
-  const explained = explainFailure(cause);
-  return { ...failure, code: explained.code, messageFa: explained.fa, messageEn: explained.en, detail: `${cause}\n${failure.detail}`.slice(0, 1500) };
+export interface ToolInfo {
+  /** e.g. "4.6.0" (spotDL), "2026.12.12" (yt-dlp); null when unknown. */
+  version: string | null;
+  /** `bundled`: shipped with the installer; `updated`: a newer release fetched in the app; `override`: REEDANCE_SPOTDL / REEDANCE_YTDLP. */
+  source: "bundled" | "updated" | "override" | "missing";
 }
 
 export interface DownloaderEngineInfo {
-  /** spotDL version, e.g. "4.6.0"; null when unknown. */
-  version: string | null;
-  /** `bundled`: shipped with the installer; `updated`: a newer release fetched in the app; `override`: REEDANCE_SPOTDL. */
-  source: "bundled" | "updated" | "override" | "missing";
+  spotdl: ToolInfo;
+  ytdlp: ToolInfo;
   denoVersion: string | null;
 }
 
 export interface DownloaderStatus {
-  /** Engine, Deno and ffmpeg are all present. */
+  /** Both engines, Deno and ffmpeg are present. */
   ready: boolean;
   /** What is missing, in plain words (FA / EN). */
   problems: { fa: string; en: string }[];
@@ -693,7 +895,8 @@ export interface DownloaderStatus {
   running: boolean;
 }
 
-export interface DownloaderUpdateCheck {
+export interface ToolUpdate {
+  tool: EngineTool;
   current: string | null;
   latest: string;
   newer: boolean;
@@ -702,7 +905,13 @@ export interface DownloaderUpdateCheck {
   notesUrl: string;
 }
 
-/** "4.6.0" > "4.5.2"; non-numeric parts count as 0. */
+export interface DownloaderUpdateCheck {
+  tools: ToolUpdate[];
+  /** Any of them has a newer release. */
+  newer: boolean;
+}
+
+/** "4.6.0" > "4.5.2", "2026.12.12" > "2026.12.6"; non-numeric parts count as 0. */
 export function compareVersions(a: string, b: string): number {
   const parts = (value: string): number[] =>
     value
@@ -718,31 +927,47 @@ export function compareVersions(a: string, b: string): number {
   return 0;
 }
 
-/** The Windows asset of a spotDL GitHub release ("spotdl-4.6.0-win32.exe") with the sha256 GitHub publishes for it. */
-export function pickWindowsAsset(release: unknown): {
-  version: string;
-  name: string;
-  url: string;
-  bytes: number;
-  sha256: string;
-  publishedAt: string;
-  notesUrl: string;
-} {
+const RELEASES: Record<EngineTool, { tag: RegExp; asset: (version: string) => string; url: RegExp; repo: string; name: string }> = {
+  spotdl: {
+    tag: /^v(\d{1,3}\.\d{1,3}\.\d{1,3})$/,
+    asset: (version) => `spotdl-${version}-win32.exe`,
+    url: /^https:\/\/github\.com\/spotDL\/spotify-downloader\/releases\/download\//,
+    repo: "spotDL/spotify-downloader",
+    name: "spotDL",
+  },
+  ytdlp: {
+    tag: /^(\d{4}\.\d{2}\.\d{2}(?:\.\d+)?)$/,
+    asset: () => "yt-dlp.exe",
+    url: /^https:\/\/github\.com\/yt-dlp\/yt-dlp\/releases\/download\//,
+    repo: "yt-dlp/yt-dlp",
+    name: "yt-dlp",
+  },
+};
+
+export function releasesApiUrl(tool: EngineTool): string {
+  return `https://api.github.com/repos/${RELEASES[tool].repo}/releases/latest`;
+}
+
+/** The Windows executable of an engine's GitHub release, with the SHA-256 GitHub publishes for it. */
+export function pickWindowsAsset(
+  release: unknown,
+  tool: EngineTool,
+): { version: string; name: string; url: string; bytes: number; sha256: string; publishedAt: string; notesUrl: string } {
+  const spec = RELEASES[tool];
   const value = release && typeof release === "object" ? (release as Record<string, unknown>) : {};
   const tag = typeof value.tag_name === "string" ? value.tag_name : "";
-  const version = tag.replace(/^v/i, "");
-  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`unexpected spotDL release tag: ${tag || "none"}`);
+  const version = spec.tag.exec(tag)?.[1];
+  if (!version) throw new Error(`unexpected ${spec.name} release tag: ${tag || "none"}`);
   const assets = Array.isArray(value.assets) ? (value.assets as Record<string, unknown>[]) : [];
-  const asset = assets.find((item) => item && item.name === `spotdl-${version}-win32.exe`);
-  if (!asset) throw new Error(`spotDL ${version} has no Windows executable yet / نسخهٔ ${version} هنوز فایل ویندوز ندارد`);
+  const asset = assets.find((item) => item && item.name === spec.asset(version));
+  if (!asset) throw new Error(`${spec.name} ${version} has no Windows executable yet / نسخهٔ ${version} هنوز فایل ویندوز ندارد`);
   const digest = typeof asset.digest === "string" ? asset.digest : "";
   const sha256 = /^sha256:([a-f0-9]{64})$/.exec(digest)?.[1];
-  if (!sha256) throw new Error("GitHub gave no SHA-256 for the spotDL executable; the update is not safe to install");
+  if (!sha256) throw new Error(`GitHub gave no SHA-256 for the ${spec.name} executable; the update is not safe to install`);
   const url = typeof asset.browser_download_url === "string" ? asset.browser_download_url : "";
-  if (!/^https:\/\/github\.com\/spotDL\/spotify-downloader\/releases\/download\//.test(url))
-    throw new Error("unexpected download address for the spotDL executable");
+  if (!spec.url.test(url)) throw new Error(`unexpected download address for the ${spec.name} executable`);
   const bytes = typeof asset.size === "number" ? asset.size : 0;
-  if (bytes < 5_000_000 || bytes > 400_000_000) throw new Error("unexpected size of the spotDL executable");
+  if (bytes < 5_000_000 || bytes > 400_000_000) throw new Error(`unexpected size of the ${spec.name} executable`);
   return {
     version,
     name: String(asset.name),
@@ -750,6 +975,6 @@ export function pickWindowsAsset(release: unknown): {
     bytes,
     sha256,
     publishedAt: typeof value.published_at === "string" ? value.published_at : "",
-    notesUrl: typeof value.html_url === "string" ? value.html_url : `https://github.com/spotDL/spotify-downloader/releases/tag/${tag}`,
+    notesUrl: typeof value.html_url === "string" ? value.html_url : `https://github.com/${spec.repo}/releases/tag/${tag}`,
   };
 }

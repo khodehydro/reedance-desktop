@@ -1574,7 +1574,7 @@ export function createMockBridge(): StudioApi {
       const status = (running = false): DownloaderStatus => ({
         ready: true,
         problems: [],
-        engine: { version: "4.6.0", source: "bundled", denoVersion: "2.9.9" },
+        engine: { spotdl: { version: "4.6.0", source: "bundled" }, ytdlp: { version: "2026.12.12", source: "bundled" }, denoVersion: "2.9.9" },
         deno: true,
         ffmpeg: true,
         options,
@@ -1585,16 +1585,16 @@ export function createMockBridge(): StudioApi {
       const pretend = async (links: string[]): Promise<DownloadResult> => {
         cancelled = false;
         const names = links.map((link, index) => (link.includes("://") ? `Artist ${index + 1} - Song ${index + 1}` : link));
-        const stages: [DownloadProgress["songs"][number]["stage"], number][] = [["searching", 25], ["meta", 40], ["downloading", 70], ["embedding", 95], ["done", 100]];
+        const stages: [DownloadProgress["songs"][number]["stage"], number][] = [["searching", 3], ["queued", 8], ["downloading", 40], ["downloading", 80], ["embedding", 95], ["done", 100]];
         for (const [stage, percent] of stages) {
           if (cancelled) break;
           await new Promise((resolve) => setTimeout(resolve, 450));
           const done = stage === "done" ? names.length : 0;
-          for (const listener of listeners) listener({ phase: "downloading", total: names.length, completed: done, songs: names.map((name) => ({ name, stage, percent })) });
+          for (const listener of listeners) listener({ phase: "downloading", total: names.length, completed: done, songs: names.map((name) => ({ name, stage, percent, ...(stage === "downloading" ? { speed: 2_400_000 } : {}) })) });
         }
         const folder = status().folder;
         const ext = options.format;
-        const files = cancelled ? [] : names.map((name) => ({ path: `${folder}\\${name}.${ext}`, name: `${name}.${ext}`, bytes: 4_812_345, extension: ext }));
+        const files = cancelled ? [] : names.map((name) => ({ path: `${folder}\\${name}.${ext}`, name: `${name}.${ext}`, bytes: 4_812_345, extension: ext, tagged: true }));
         return { folder, files, failures: [], cancelled };
       };
       return {
@@ -1640,7 +1640,13 @@ export function createMockBridge(): StudioApi {
         },
         showFile: async () => undefined,
         openFolder: async () => status().folder,
-        checkUpdate: async () => ({ current: "4.6.0", latest: "4.6.0", newer: false, bytes: 46_939_120, publishedAt: "2026-10-26T03:47:47Z", notesUrl: "https://github.com/spotDL/spotify-downloader/releases/tag/v4.6.0" }),
+        checkUpdate: async () => ({
+          newer: false,
+          tools: [
+            { tool: "ytdlp" as const, current: "2026.12.12", latest: "2026.12.12", newer: false, bytes: 23_676_803, publishedAt: "2026-12-13T00:00:00Z", notesUrl: "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12" },
+            { tool: "spotdl" as const, current: "4.6.0", latest: "4.6.0", newer: false, bytes: 46_939_120, publishedAt: "2026-10-26T03:47:47Z", notesUrl: "https://github.com/spotDL/spotify-downloader/releases/tag/v4.6.0" },
+          ],
+        }),
         update: async () => status(),
         resetEngine: async () => status(),
         onProgress: (callback: (progress: DownloadProgress) => void) => {

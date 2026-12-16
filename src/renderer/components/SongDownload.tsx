@@ -11,7 +11,9 @@ import {
   type DownloadResult,
   type DownloaderStatus,
   type DownloaderUpdateCheck,
+  type EngineTool,
   type SongStage,
+  type ToolInfo,
 } from "@shared/songDownload";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -34,17 +36,20 @@ function errorText(error: unknown): string {
 
 const STAGE_TEXT: Record<SongStage, [string, string]> = {
   searching: ["جستجو", "searching"],
-  meta: ["خواندن اطلاعات", "reading info"],
+  queued: ["در صف", "queued"],
   downloading: ["دانلود", "downloading"],
   converting: ["تبدیل", "converting"],
   embedding: ["نوشتن کاور و اطلاعات", "writing cover & tags"],
   done: ["تمام", "done"],
-  skipped: ["قبلاً بود", "already there"],
   error: ["خطا", "error"],
 };
 
+function formatSpeed(bytesPerSecond: number): string {
+  return bytesPerSecond >= 1024 * 1024 ? `${(bytesPerSecond / 1024 / 1024).toFixed(1)} MB/s` : `${Math.max(1, Math.round(bytesPerSecond / 1024))} KB/s`;
+}
+
 function stageTone(stage: SongStage): "ok" | "bad" | "info" | "muted" {
-  return stage === "done" ? "ok" : stage === "error" ? "bad" : stage === "skipped" ? "muted" : "info";
+  return stage === "done" ? "ok" : stage === "error" ? "bad" : stage === "queued" ? "muted" : "info";
 }
 
 /** Live progress of the running job (or the engine update). */
@@ -59,7 +64,7 @@ function ProgressView({ progress, t }: { progress: DownloadProgress; t: T }): Re
     return (
       <div className="dl-progress">
         <div className="row between tiny">
-          <span>{t("دریافت موتور تازه از گیت‌هاب…", "Fetching the new engine from GitHub…")}</span>
+          <span>{t(`دریافت ${progress.message ?? "موتور"} تازه از گیت‌هاب…`, `Fetching the new ${progress.message ?? "engine"} from GitHub…`)}</span>
           <span>{progress.percent ?? 0}%</span>
         </div>
         <Progress value={progress.percent ?? 0} max={100} />
@@ -71,18 +76,25 @@ function ProgressView({ progress, t }: { progress: DownloadProgress; t: T }): Re
     progress.phase === "starting"
       ? t("آماده‌سازی موتور…", "Starting the engine…")
       : progress.phase === "reading"
-        ? t("خواندن لینک از اسپاتیفای / یوتیوب…", "Reading the link from Spotify / YouTube…")
+        ? t("پیدا کردن آهنگ‌ها…", "Finding the songs…")
         : progress.phase === "finishing"
           ? t("ذخیرهٔ فایل‌ها…", "Saving the files…")
           : total
             ? t(`${progress.completed} از ${total} آهنگ`, `${progress.completed} of ${total} songs`)
             : t("در حال دانلود…", "Downloading…");
+  const speed = progress.songs.reduce((sum, song) => sum + (song.stage === "downloading" ? (song.speed ?? 0) : 0), 0);
   const average = progress.songs.length ? progress.songs.reduce((sum, song) => sum + song.percent, 0) / Math.max(total, progress.songs.length) : 0;
   return (
     <div className="dl-progress" aria-live="polite">
       <div className="row between tiny">
-        <span>{label}</span>
-        {total ? <span>{Math.round(average)}%</span> : null}
+        <span dir="auto">
+          {label}
+          {progress.phase === "reading" && progress.message ? <span className="muted"> — {progress.message}</span> : null}
+        </span>
+        <span className="mono">
+          {speed > 0 ? `${formatSpeed(speed)} · ` : ""}
+          {total ? `${Math.round(average)}%` : ""}
+        </span>
       </div>
       <Progress value={progress.phase === "finishing" ? 100 : average} max={100} />
       {progress.songs.length ? (
@@ -92,6 +104,7 @@ function ProgressView({ progress, t }: { progress: DownloadProgress; t: T }): Re
               <span className="dl-song-name" dir="auto">
                 {song.name}
               </span>
+              {song.stage === "downloading" ? <span className="tiny mono muted">{song.percent}%</span> : null}
               <Badge tone={stageTone(song.stage)}>{t(...STAGE_TEXT[song.stage])}</Badge>
             </li>
           ))}
@@ -363,8 +376,8 @@ export function SongDownloadPage(): React.ReactElement {
           <h1>{t("دانلود آهنگ", "Song download")}</h1>
           <p className="muted">
             {t(
-              "با یک لینک و یک کلیک: آهنگ با کیفیت اصلی، کاور آلبوم و مشخصات کامل. موتور: spotDL (متن‌باز) همراه با ffmpeg و Deno، داخل همین نرم‌افزار.",
-              "One link, one click: the song in its original quality with the album cover and full tags. Engine: spotDL (open source) with ffmpeg and Deno, inside this app.",
+              "با یک لینک و یک کلیک: آهنگ با کیفیت اصلی، کاور آلبوم و مشخصات کامل. موتورها: yt-dlp و spotDL (متن‌باز) همراه با ffmpeg و Deno، داخل همین نرم‌افزار.",
+              "One link, one click: the song in its original quality with the album cover and full tags. Engines: yt-dlp and spotDL (open source) with ffmpeg and Deno, inside this app.",
             )}
           </p>
         </div>
@@ -470,14 +483,16 @@ function DownloaderSettings({
   };
 
   const engine = status.engine;
-  const source =
-    engine.source === "updated"
-      ? t("به‌روزشده در برنامه", "updated in the app")
-      : engine.source === "bundled"
+  const sourceText = (source: ToolInfo["source"]): string =>
+    source === "updated"
+      ? t("به‌روزشده", "updated")
+      : source === "bundled"
         ? t("همراه نصب", "bundled")
-        : engine.source === "override"
-          ? "REEDANCE_SPOTDL"
+        : source === "override"
+          ? "override"
           : t("نیست", "missing");
+  const newer = update?.tools.filter((tool) => tool.newer) ?? [];
+  const toolName = (tool: EngineTool): string => (tool === "ytdlp" ? "yt-dlp" : "spotDL");
 
   return (
     <Section
@@ -627,16 +642,17 @@ function DownloaderSettings({
           </div>
         </Field>
         <Field
-          label={t("موتور دانلود", "Download engine")}
+          label={t("موتورهای دانلود", "Download engines")}
           hint={t(
-            "spotDL (متن‌باز، MIT). یوتیوب گاهی روشش را عوض می‌کند؛ اگر دانلودها خطا دادند، نسخهٔ تازه را بگیرید. فایل با هش SHA-256 گیت‌هاب بررسی می‌شود.",
-            "spotDL (open source, MIT). YouTube changes from time to time; if downloads fail, get the new version. The file is checked against GitHub's SHA-256.",
+            "yt-dlp آهنگ را دانلود می‌کند و spotDL آهنگِ لینک اسپاتیفای یا جستجو را پیدا می‌کند (هر دو متن‌باز). یوتیوب مرتب روشش را عوض می‌کند و yt-dlp ظرف چند روز خودش را با آن هماهنگ می‌کند؛ برنامه روزی یک‌بار نسخهٔ تازهٔ yt-dlp را خودکار می‌گیرد. هر فایل با هش SHA-256 گیت‌هاب بررسی می‌شود.",
+            "yt-dlp downloads the songs; spotDL finds the song of a Spotify link or a search (both open source). YouTube changes often and yt-dlp follows within days; the app fetches the newest yt-dlp once a day by itself. Every file is checked against GitHub's SHA-256.",
           )}
         >
           <div className="stack gap-sm">
             <span className="tiny">
-              spotDL <span className="mono">{engine.version ?? "?"}</span> ({source}) · Deno <span className="mono">{engine.denoVersion ?? "?"}</span> · ffmpeg{" "}
-              {status.ffmpeg ? "✓" : "✗"}
+              yt-dlp <span className="mono">{engine.ytdlp.version ?? "?"}</span> ({sourceText(engine.ytdlp.source)}) · spotDL{" "}
+              <span className="mono">{engine.spotdl.version ?? "?"}</span> ({sourceText(engine.spotdl.source)}) · Deno{" "}
+              <span className="mono">{engine.denoVersion ?? "?"}</span> · ffmpeg {status.ffmpeg ? "✓" : "✗"}
             </span>
             <div className="row gap-sm wrap">
               <Button
@@ -645,21 +661,20 @@ function DownloaderSettings({
                 disabled={busy || working !== null}
                 onClick={() => void act("check", async () => setUpdate(await api.downloader.checkUpdate()))}
               >
-                {t("بررسی نسخهٔ تازهٔ موتور", "Check for a new engine")}
+                {t("بررسی نسخهٔ تازه", "Check for new versions")}
               </Button>
-              {update?.newer ? (
+              {newer.length ? (
                 <Button
                   size="sm"
                   variant="primary"
                   disabled={busy || working !== null}
-                  onClick={() =>
-                    void act("update", () => api.downloader.update(), t(`موتور به نسخهٔ ${update.latest} به‌روز شد.`, `Engine updated to ${update.latest}.`))
-                  }
+                  onClick={() => void act("update", () => api.downloader.update(), t("موتورها به‌روز شدند.", "Engines updated."))}
                 >
-                  {t(`نصب نسخهٔ ${update.latest} (${formatBytes(update.bytes)})`, `Install ${update.latest} (${formatBytes(update.bytes)})`)}
+                  {t("نصب", "Install")} {newer.map((tool) => `${toolName(tool.tool)} ${tool.latest}`).join(" + ")} (
+                  {formatBytes(newer.reduce((sum, tool) => sum + tool.bytes, 0))})
                 </Button>
               ) : null}
-              {engine.source === "updated" ? (
+              {engine.spotdl.source === "updated" || engine.ytdlp.source === "updated" ? (
                 <Button
                   size="sm"
                   variant="ghost"
@@ -667,18 +682,17 @@ function DownloaderSettings({
                   disabled={busy || working !== null}
                   onClick={() => void act("reset", () => api.downloader.resetEngine())}
                 >
-                  {t("برگشت به موتور همراه نصب", "Back to the bundled engine")}
+                  {t("برگشت به موتورهای همراه نصب", "Back to the bundled engines")}
                 </Button>
               ) : null}
             </div>
-            {update && !update.newer ? (
-              <span className="tiny muted">{t(`نسخهٔ فعلی تازه‌ترین است (${update.latest}).`, `This is the newest version (${update.latest}).`)}</span>
-            ) : null}
-            {update?.newer ? (
-              <a className="tiny" href={update.notesUrl} target="_blank" rel="noreferrer">
-                <ExternalLink size={12} aria-hidden="true" /> {t("تغییرات نسخهٔ تازه", "What's new")}
+            {update && !update.newer ? <span className="tiny muted">{t("نسخه‌های فعلی تازه‌ترین‌اند.", "These are the newest versions.")}</span> : null}
+            {newer.map((tool) => (
+              <a key={tool.tool} className="tiny" href={tool.notesUrl} target="_blank" rel="noreferrer">
+                <ExternalLink size={12} aria-hidden="true" />{" "}
+                {t(`تغییرات ${toolName(tool.tool)} ${tool.latest}`, `What's new in ${toolName(tool.tool)} ${tool.latest}`)}
               </a>
-            ) : null}
+            ))}
             {working === "update" && progress ? <ProgressView progress={progress} t={t} /> : null}
           </div>
         </Field>

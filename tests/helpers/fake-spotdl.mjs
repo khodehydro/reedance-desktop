@@ -1,19 +1,17 @@
 #!/usr/bin/env node
 /**
- * A stand-in for spotDL in tests/song-download.test.ts: same command line, same log lines
- * (`--log-format @@%(levelname)s@@%(message)s`, `--simple-tui`), same errors file. What it does is
- * chosen by the query:
- *   OKTRACK / "Good Artist - Good Song"  one song (the bytes of FAKE_SPOTDL_AUDIO)
- *   PLAYLIST                            three songs, the third not found
- *   NETFAIL                             YouTube Music unreachable at start-up (rich traceback, exit 1)
- *   BOTCHECK                            the song fails on YouTube's bot check
- *   HANG                                starts a grandchild and waits forever (for "stop")
- *   PERSIAN                             one song with a Persian name (every message as Python's ascii())
+ * A stand-in for spotDL in tests/song-download.test.ts: `save <queries…> --save-file <f> --preload`, the
+ * same log lines (`--log-format @@%(levelname)s@@%(message)a`, `--simple-tui`) and the same save file
+ * (UTF-8 JSON, one entry per song, null for a song without a match). What it does is chosen by the query:
+ *   OKTRACK / anything else  "Good Artist - Good Song"          → ddddddddddd
+ *   PLAYLIST                 three songs, the third without a match (A - One, B - Two)
+ *   NETFAIL                  YouTube Music unreachable at start-up (rich traceback, exit 1)
+ *   BOTCHECK                 a song whose download hits YouTube's bot check → botbotbotbo
+ *   HANG                     a song whose download never ends → hanghanghan
+ *   PERSIAN                  «محسن چاوشی - امیر بی گزند» (every message as Python's ascii()) → eeeeeeeeeee
  * FAKE_SPOTDL_LOG (optional) receives the argv and the parts of the environment the app sets.
  */
-import { spawn } from "node:child_process";
 import fs from "node:fs";
-import path from "node:path";
 
 const args = process.argv.slice(2);
 if (args.includes("--version")) {
@@ -43,10 +41,18 @@ function pyAscii(text) {
   return `${quote}${out}${quote}`;
 }
 const log = (level, message) => process.stdout.write(`@@${level}@@${pyAscii(message)}\n`);
-const output = option("--output");
-const errorsFile = option("--save-errors");
-const query = args[1];
 const pathKey = Object.keys(process.env).find((key) => key.toUpperCase() === "PATH") ?? "PATH";
+
+if (args[0] !== "save" || !args.includes("--preload")) {
+  log("ERROR", `unexpected command line: ${args.join(" ")}`);
+  process.exit(2);
+}
+const saveFile = option("--save-file");
+const queries = [];
+for (const arg of args.slice(1)) {
+  if (arg.startsWith("--")) break;
+  queries.push(arg);
+}
 
 if (process.env.FAKE_SPOTDL_LOG) {
   fs.writeFileSync(
@@ -61,68 +67,69 @@ if (process.env.FAKE_SPOTDL_LOG) {
   );
 }
 
-const ext = path.extname(process.env.FAKE_SPOTDL_AUDIO ?? "x.m4a").slice(1) || option("--format");
-function save(artist, title) {
-  const target = output.replace("{artists}", artist).replace("{title}", title).replace("{output-ext}", ext);
-  fs.writeFileSync(target, fs.readFileSync(process.env.FAKE_SPOTDL_AUDIO));
+let number = 0;
+function song(artists, name, id, extra = {}) {
+  number += 1;
+  const display = `${artists.join(", ")} - ${name}`;
+  const url = `https://music.youtube.com/watch?v=${id}`;
+  log("INFO", `Found url for ${display}: ${url}`);
+  return {
+    name,
+    artists,
+    artist: artists[0],
+    genres: ["pop"],
+    disc_number: 1,
+    disc_count: 1,
+    album_name: `${name} (Single)`,
+    album_artist: artists[0],
+    duration: 201,
+    year: 2024,
+    date: "2024-03-01",
+    track_number: 1,
+    tracks_count: 1,
+    song_id: `song${number}`.padEnd(22, "0"),
+    explicit: false,
+    publisher: "Test Records",
+    url: `https://open.spotify.com/track/${`song${number}`.padEnd(22, "0")}`,
+    isrc: "TEST00000001",
+    // Refused at once (nothing listens on port 9): the cover falls back to the video thumbnail.
+    cover_url: "https://127.0.0.1:9/cover.jpg",
+    copyright_text: "2024 Test Records",
+    download_url: url,
+    lyrics: null,
+    popularity: 50,
+    album_id: "album".padEnd(22, "0"),
+    list_name: null,
+    list_url: null,
+    list_position: null,
+    list_length: null,
+    artist_id: "artist".padEnd(22, "0"),
+    album_type: "single",
+    ...extra,
+  };
 }
-function song(artist, title, url) {
-  const name = `${artist} - ${title}`;
-  for (const stage of ["Searching for song", "Getting audio meta", "Downloading", "Embedding metadata"]) log("INFO", `${name}: ${stage}`);
-  save(artist, title);
-  log("INFO", `${name}: Done`);
-  log("INFO", `Downloaded "${name}": ${url}`);
-}
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-log("INFO", `Processing query: ${query}`);
-
-if (query.includes("NETFAIL")) {
-  process.stdout.write("╭─────────────── Traceback (most recent call last) ────────────────╮\n");
-  process.stdout.write("│ /site-packages/urllib3/connectionpool.py:470 in _make_request     │\n");
-  process.stdout.write("╰───────────────────────────────────────────────────────────────────╯\n");
-  process.stdout.write(
-    "SSLError: HTTPSConnectionPool(host='music.youtube.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF)')))\n",
-  );
-  process.exit(1);
+const saved = [];
+for (const query of queries) {
+  log("INFO", `Processing query: ${query}`);
+  if (query.includes("NETFAIL")) {
+    process.stdout.write("╭─────────────── Traceback (most recent call last) ────────────────╮\n");
+    process.stdout.write("│ /site-packages/urllib3/connectionpool.py:470 in _make_request     │\n");
+    process.stdout.write("╰───────────────────────────────────────────────────────────────────╯\n");
+    process.stdout.write(
+      "SSLError: HTTPSConnectionPool(host='music.youtube.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF)')))\n",
+    );
+    process.exit(1);
+  }
+  if (query.includes("PLAYLIST")) {
+    log("INFO", "Found 3 songs in Test List (Playlist)");
+    saved.push(song(["A"], "One", "aaaaaaaaaaa"), song(["B"], "Two", "bbbbbbbbbbb"));
+    log("ERROR", "Could not find a match for C - Three");
+    saved.push(null);
+  } else if (query.includes("BOTCHECK")) saved.push(song(["Bot"], "Check", "botbotbotbo"));
+  else if (query.includes("HANG")) saved.push(song(["Hang"], "Forever", "hanghanghan"));
+  else if (query.includes("PERSIAN")) saved.push(song(["محسن چاوشی"], "امیر بی گزند", "eeeeeeeeeee", { genres: [] }));
+  else saved.push(song(["Good Artist"], "Good Song", "ddddddddddd"));
 }
-
-if (query.includes("HANG")) {
-  const grandchild = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" });
-  if (process.env.FAKE_SPOTDL_PIDS) fs.writeFileSync(process.env.FAKE_SPOTDL_PIDS, JSON.stringify({ child: process.pid, grandchild: grandchild.pid }));
-  log("INFO", "Hang - Forever: Searching for song");
-  setInterval(() => {}, 1000);
-} else if (query.includes("PLAYLIST")) {
-  log("INFO", "Found 3 songs in Test List (Playlist)");
-  song("A", "One", "https://music.youtube.com/watch?v=aaaaaaaaaaa");
-  log("INFO", "1/3 complete");
-  await sleep(30);
-  song("B", "Two", "https://music.youtube.com/watch?v=bbbbbbbbbbb");
-  log("INFO", "2/3 complete");
-  log("INFO", "C - Three: Error");
-  log("ERROR", "LookupError: No results found for song: C - Three");
-  log("INFO", "3/3 complete");
-  fs.appendFileSync(
-    errorsFile,
-    "2026-11-25-10-00-00\nhttps://open.spotify.com/track/3333333333333333333333 - LookupError: No results found for song: C - Three\n",
-  );
-  log("ERROR", "https://open.spotify.com/track/3333333333333333333333 - LookupError: No results found for song: C - Three");
-  log("INFO", `Saved errors to ${errorsFile}`);
-} else if (query.includes("BOTCHECK")) {
-  // As spotDL 4.6.0 does: the yt-dlp reason only at DEBUG (with rich's columns), then the generic error.
-  process.stdout.write(
-    `[10:00:00] DEBUG    @@DEBUG@@${pyAscii("ERROR: [youtube] ccccccccccc: Sign in to confirm you’re not a bot. Use --cookies")}${" ".repeat(30)}base.py:408\n`,
-  );
-  log("INFO", "Bot - Check: Error");
-  log("ERROR", "AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=ccccccccccc");
-  fs.appendFileSync(
-    errorsFile,
-    "2026-11-25-10-00-00\nhttps://open.spotify.com/track/4444444444444444444444 - AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=ccccccccccc\n",
-  );
-} else if (query.includes("PERSIAN")) {
-  song("محسن چاوشی", "امیر بی گزند", "https://music.youtube.com/watch?v=eeeeeeeeeee");
-  log("INFO", "1/1 complete");
-} else {
-  song("Good Artist", "Good Song", "https://music.youtube.com/watch?v=ddddddddddd");
-  log("INFO", "1/1 complete");
-}
+fs.writeFileSync(saveFile, JSON.stringify(saved, null, 4), "utf8");
+log("INFO", `Saved ${saved.length} song${saved.length > 1 ? "s" : ""} to ${saveFile}`);
