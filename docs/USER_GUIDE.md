@@ -2,16 +2,16 @@
 
 ## نصب
 
-1. فایل `Reedance-Studio-Setup-1.0.63-x64.exe` را اجرا کنید.
+1. فایل `Reedance-Studio-Setup-1.0.64-x64.exe` را اجرا کنید.
 2. چون فایل با گواهی تجاری امضا نشده است، ویندوز SmartScreen هشدار می‌دهد: **More info → Run anyway**.
 3. مسیر نصب را انتخاب کنید (نصب برای کاربر جاری، بدون نیاز به دسترسی مدیر).
 4. میان‌بر روی دسکتاپ و منوی استارت ساخته می‌شود.
 
-نسخهٔ فایل: `1.0.63` — SHA-256:
-`73b49e71f7222bbaf208ca0af61c6bca5438454d031b7881b15a815b519da468`
+نسخهٔ فایل: `1.0.64` — SHA-256:
+`6b4abdfee88eed3c543a2f1ec252a4cb4bd917d9c68a011b2ae7d2c231f57038`
 
-**نرم‌افزار اپراتور** (فقط برای اعضای تیم؛ پایین‌تر را ببینید): `Reedance-Operator-Setup-1.0.63-x64.exe` — SHA-256:
-`90e47621be6e1e491f3ba4e348a2c7bfc01e11a517b70b77d374930be3db2573`
+**نرم‌افزار اپراتور** (فقط برای اعضای تیم؛ پایین‌تر را ببینید): `Reedance-Operator-Setup-1.0.64-x64.exe` — SHA-256:
+`c8550417a8529659637e7512d6f7c2ded99dcf52d58dfdaef81e2e82c5b2c887`
 
 ## زبان‌ها
 
@@ -30,7 +30,7 @@
 1. در زبانهٔ «نمای کلی»، کادر صوت، لینک را در **«دانلود آهنگ از لینک»** بچسبانید.
 2. **«دانلود و افزودن»** را بزنید (اگر پروژه صوت دارد: «دانلود و جایگزینی»). Enter هم کار می‌کند.
 3. پیشرفت مرحله‌به‌مرحله دیده می‌شود: جستجو، مشخصات، دانلود، نوشتن کاور و تگ‌ها. در پایان پیام سبز می‌آید و صوت روی پروژه است. کاور آلبوم هم طبق قانون نسخهٔ 1.0.63 کاور پروژه می‌شود، یعنی کاوری که خودتان انتخاب کرده‌اید عوض نمی‌شود.
-4. لینک ندارید؟ دکمهٔ **«یا جستجو با نام: «خواننده - آهنگ»»** با نام و خوانندهٔ همین پروژه جستجو و دانلود می‌کند.
+4. لینک ندارید؟ دکمهٔ **«یا جستجو با نام: «خواننده - آهنگ»»** با نام و خوانندهٔ همین پروژه جستجو و دانلود می‌کند. جستجو اولین نتیجهٔ اسپاتیفای را برمی‌دارد و ممکن است آهنگ دیگری باشد؛ مخصوصاً برای آهنگ‌های فارسی که در اسپاتیفای نیستند. نام آهنگ پیدا‌شده در پیشرفت و پیام پایانی دیده می‌شود. برای نتیجهٔ دقیق، لینک بدهید.
 
 صوت قبلی در تاریخچه می‌ماند و با «برگشت» برمی‌گردد. یک نسخه از فایل هم در پوشهٔ دانلود می‌ماند.
 
@@ -840,7 +840,7 @@
 
 # Reedance Studio — user guide (English)
 
-Install `Reedance-Studio-Setup-1.0.63-x64.exe`, accept the SmartScreen warning (**More info → Run anyway**) because the build is not code-signed, and launch *Reedance Studio*.
+Install `Reedance-Studio-Setup-1.0.64-x64.exe`, accept the SmartScreen warning (**More info → Run anyway**) because the build is not code-signed, and launch *Reedance Studio*.
 
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
