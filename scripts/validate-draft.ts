@@ -6,8 +6,11 @@
  * ReeView film JSONs (`contentType: "reeview"`, `*.reeview.json`, Studio 1.0.50,
  * docs/interop/REEVIEW_CONTENT_AGENT_FA.md) are recognised automatically: the ReeView schema
  * and rules R1–R18 are blocking, W1–W11 are quality issues (blocking with --strict).
- * Song drafts also get W12 (practice v2, 1.0.61): at least SUGGESTED_LISTENING listening questions
- * (or one per teachable line), gapFill with all three levels and echo — the app no longer makes any.
+ * Song drafts also get W12 (practice v2, 1.0.61): at least MIN_LISTENING listening questions
+ * (or one per teachable line) in all three forms, gapFill with all three levels and echo — the app no longer makes any.
+ * Since 1.0.67 the question bank is checked as a whole (30+ questions, every type, 2–6 speak, the story /
+ * conjugation / synonym skills, no duplicate, every key word practised, listening lineId on its first line,
+ * clips ≤ 30 s) and so is the Persian text (ی/ک, never the Arabic letters; a Persian translation on every line).
  *
  * Layer 1 (always blocking) runs the exact checks the studio runs on import:
  * UTF-8 without BOM, strict JSON (no duplicate keys), no media/timing keys
@@ -62,7 +65,7 @@ import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
 import { draftSyncIssues } from "../src/shared/lyricsync";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_LIMITS, boldGaps, highlightRef, type HighlightEntry } from "../src/shared/highlights";
 import { storyWordGaps, storyWordMisses, storyWordProblems, storyWordStats } from "../src/shared/storyWords";
-import { GAP_LEVELS, GAP_MIN_DISTRACTORS, SUGGESTED_LISTENING, suggestEcho, suggestListeningQuestions } from "../src/shared/practice";
+import { GAP_LEVELS, GAP_MIN_DISTRACTORS, suggestEcho, suggestListeningQuestions } from "../src/shared/practice";
 import { validateReeviewDraft } from "../src/main/reeviewValidation";
 import { formatTimecode, ruleCode, type ReeviewDraft } from "../src/shared/reeview";
 
@@ -70,7 +73,20 @@ process.env.REEDANCE_CONTRACTS_DIR ??= path.join(__dirname, "..", "contracts");
 
 const DRAFT_MAX_BYTES = 4 * 1024 * 1024;
 const MIN_STORY_LINES = 25;
-const MIN_QUESTIONS = 12;
+/** Question bank (1.0.67, docs/prompts/SONG_DRAFT_AGENT_PROMPT_FA.md §13): 30+ questions of every type, from this JSON only. */
+const MIN_QUESTIONS = 30;
+const MIN_LISTENING = 8;
+const SPEAK_RANGE = [2, 6] as const;
+const QUESTION_TYPES = ["choice", "match", "order", "typing", "speak"] as const;
+/** Skill groups the guide names with fixed skillEn labels, and how many questions each needs. */
+const SKILL_MINIMUMS: { label: string; pattern: RegExp; min: number }[] = [
+  { label: "Story comprehension", pattern: /\bstory\b/i, min: 3 },
+  { label: "Conjugation", pattern: /\bconjugat/i, min: 3 },
+  { label: "Synonyms & antonyms", pattern: /\b(synonym|antonym)/i, min: 2 },
+];
+/** Arabic yeh, alef maksura and kaf: Persian text uses ی and ک (U+06CC, U+06A9). */
+const ARABIC_LETTERS = /[\u064A\u0649\u0643]/u;
+const PERSIAN_LETTER = /[\u0600-\u06FF]/u;
 const MIN_LEXEME_COVERAGE = 0.85;
 const MIN_RELATED_COVERAGE = 0.7;
 /** Share of song-language lines whose Android "Learn this line" sheet has at least one grammar card or note. */
@@ -379,10 +395,70 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     }
   }
 
-  // Questions.
+  // Questions (1.0.67): the whole quiz bank of the song — 30+, every type, listening ones on their exact lines.
   if (draft.questions.length < MIN_QUESTIONS) q("questions", `only ${draft.questions.length} questions (minimum ${MIN_QUESTIONS})`);
   draft.questions.forEach((question, index) => {
     if (question.type === "typing" && !/_{3,}/.test(question.context)) q(`questions[${index}].context`, "typing context must contain the gap as ____");
+  });
+  const typeCount = (type: string): number => draft.questions.filter((question) => question.type === type).length;
+  const absentTypes = QUESTION_TYPES.filter((type) => typeCount(type) === 0);
+  if (absentTypes.length) q("questions", `no ${absentTypes.join(" / ")} question — the bank has every type: choice, match, order, typing and speak`);
+  const speaking = typeCount("speak");
+  if (speaking && (speaking < SPEAK_RANGE[0] || speaking > SPEAK_RANGE[1])) q("questions", `${speaking} speak question(s); write ${SPEAK_RANGE[0]}–${SPEAK_RANGE[1]}`);
+  for (const skill of SKILL_MINIMUMS) {
+    const count = draft.questions.filter((question) => skill.pattern.test(question.skillEn)).length;
+    if (count < skill.min) q("questions", `${count} "${skill.label}" question(s) (skillEn), at least ${skill.min}`);
+  }
+  const signature = (question: DraftContent["questions"][number]): string => {
+    const own = question as unknown as Record<string, unknown>;
+    const parts = [question.type, question.context ?? "", (own.text as string) ?? "", JSON.stringify(question.listen?.lineIds ?? [])];
+    if (question.type === "choice") parts.push(question.options.map((option) => option.en).sort().join("|"), question.promptEn);
+    if (question.type === "match") parts.push(question.pairs.map((pair) => pair.lexemeId).sort().join("|"));
+    if (question.type === "order") parts.push(question.chunks.map((chunk) => chunk.text).join(" "), question.chunksLanguage ?? "target");
+    return norm(parts.join(" ¦ "));
+  };
+  const firstOf = new Map<string, string>();
+  draft.questions.forEach((question, index) => {
+    const key = signature(question);
+    const earlier = firstOf.get(key);
+    if (earlier) q(`questions[${index}]`, `"${question.id}" asks the same as "${earlier}" — every question of the bank practises something new`);
+    else firstOf.set(key, question.id);
+    if (question.listen?.lineIds?.length && question.lineId !== question.listen.lineIds[0]) {
+      q(`questions[${index}].lineId`, `a listening question's lineId is the first line it plays ("${question.listen.lineIds[0]}")`);
+    }
+    if (question.type === "order" && (question.chunksLanguage ?? "target") === "target" && !question.translationFa?.trim()) {
+      q(`questions[${index}].translationFa`, "an order question in the song's language needs translationFa (Android shows it after the answer; export refuses it without)");
+    }
+  });
+  // Every key word is practised at least once (relatedLexemeIds or a match pair).
+  const practised = new Set(draft.questions.flatMap((question) => [...(question.relatedLexemeIds ?? []), ...(question.type === "match" ? question.pairs.map((pair) => pair.lexemeId) : [])]));
+  const unpractised = (draft.highlights?.vocabulary ?? []).map((entry) => entry.lexemeId).filter((id) => !practised.has(id));
+  if (unpractised.length) q("questions", `key word(s) ${unpractised.join(", ")} are in no question — put each in relatedLexemeIds (or a match pair) of at least one question`);
+  // A listening clip plays at most 30 s (export refuses longer); checked where the suggested timings allow it.
+  const timed = draft.lyrics as (DraftContent["lyrics"][number] & { sync?: { startMs: number; endMs?: number } })[];
+  draft.questions.forEach((question, index) => {
+    const ids = question.listen?.lineIds ?? [];
+    const first = timed.findIndex((line) => line.id === ids[0]);
+    const last = timed.findIndex((line) => line.id === ids[ids.length - 1]);
+    if (first < 0 || last < 0 || !timed[first].sync) return;
+    const end = timed[last].sync?.endMs ?? timed[last + 1]?.sync?.startMs;
+    if (end !== undefined && end - timed[first].sync!.startMs > 30_000) q(`questions[${index}].listen`, "the clip is longer than 30 s by the suggested timings — use fewer lines");
+  });
+
+  // Persian text (1.0.67): ی and ک, never the Arabic letters; every lyric line has a real Persian translation.
+  const arabic: string[] = [];
+  const walk = (value: unknown, at: string, persian: boolean): void => {
+    if (typeof value === "string") {
+      if (persian && ARABIC_LETTERS.test(value)) arabic.push(at);
+    } else if (Array.isArray(value)) value.forEach((item, index) => walk(item, `${at}[${index}]`, persian));
+    else if (value && typeof value === "object") {
+      for (const [key, item] of Object.entries(value)) walk(item, at ? `${at}.${key}` : key, persian || key === "fa" || key === "faReading" || /Fa$/.test(key));
+    }
+  };
+  walk(draft, "", false);
+  if (arabic.length) q(arabic[0], `${arabic.length} Persian text(s) use the Arabic ي / ى / ك — write ی and ک: ${arabic.slice(0, 8).join(", ")}`);
+  draft.lyrics.forEach((line, index) => {
+    if (!PERSIAN_LETTER.test(line.translationFa)) q(`lyrics[${index}].translationFa`, `"${line.id}" has no Persian translation`);
   });
 
   // Story: present, long enough, mirrored in <stem>.story.txt.
@@ -441,9 +517,19 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
 
   // W12 (1.0.61): every question and game the app shows comes from this JSON (practice v2).
   const listening = draft.questions.filter((question) => question.listen).length;
-  const teachable = suggestListeningQuestions({ ...draft, questions: [] }, SUGGESTED_LISTENING).length;
+  const teachable = suggestListeningQuestions({ ...draft, questions: [] }, MIN_LISTENING).length;
   if (listening < teachable) {
     q("questions", `W12 ${listening} listening question(s), ${teachable} expected — set listen.lineIds (1–4 consecutive song-language lines) on choice / order / typing questions; the app makes none of its own`);
+  }
+  if (teachable >= 3) {
+    const heard = draft.questions.filter((question) => question.listen);
+    const forms: [string, boolean][] = [
+      ["build the heard sentence (order)", heard.some((question) => question.type === "order" && (question.chunksLanguage ?? "target") === "target")],
+      ["build its Persian meaning (order, chunksLanguage fa)", heard.some((question) => question.type === "order" && question.chunksLanguage === "fa")],
+      ["dictation (typing)", heard.some((question) => question.type === "typing")],
+    ];
+    const absent = forms.filter(([, present]) => !present).map(([label]) => label);
+    if (absent.length) q("questions", `W12 no listening ${absent.join(" / ")} — the listening part has all three forms`);
   }
   const gapLevels = GAP_LEVELS.filter((level) => (draft.gapFill?.levels?.[level] ?? []).length > 0);
   if (gapLevels.length < GAP_LEVELS.length) {

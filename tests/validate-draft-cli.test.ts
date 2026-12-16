@@ -138,3 +138,28 @@ test("1.0.50: validate:draft recognises a ReeView film JSON (R rules block, W ru
   assert.match(bad.out, /ERROR\s+cards\.c-1\.lines\.c-1-l-2: R9/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("1.0.67: validate:draft --strict checks the whole question bank and the Persian letters", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rd-bank-"));
+  const draft = JSON.parse(fs.readFileSync(fixture, "utf8"));
+  draft.lyrics[0].translationFa = "یک گام آرام"; // fine
+  draft.lyrics[1].translationFa = "اميد را زنده نگه مي‌دارم"; // Arabic yeh
+  draft.highlights = { vocabulary: [{ lexemeId: "en:step", reasonFa: "پرکاربرد", reasonEn: "frequent" }] };
+  const order = draft.questions.find((question: { type: string }) => question.type === "order");
+  delete order.translationFa;
+  draft.questions.push({ ...structuredClone(order), id: "line-order-again" }); // same question twice
+  const typing = draft.questions.find((question: { type: string }) => question.type === "typing");
+  draft.questions.push({ ...structuredClone(typing), id: "hope-listen", lineId: "line-1", listen: { lineIds: ["line-2"] } });
+  const file = path.join(dir, "bank.rddraft.json");
+  fs.writeFileSync(file, JSON.stringify(draft));
+  const out = run(file, "--strict").out;
+  assert.match(out, /only 6 questions \(minimum 30\)/);
+  assert.match(out, /no speak question — the bank has every type/);
+  assert.match(out, /0 "Story comprehension" question\(s\) \(skillEn\), at least 3/);
+  assert.match(out, /0 "Conjugation" question\(s\)/);
+  assert.match(out, /"line-order-again" asks the same as "line-order"/);
+  assert.match(out, /a listening question's lineId is the first line it plays \("line-2"\)/);
+  assert.match(out, /an order question in the song's language needs translationFa/);
+  assert.match(out, /key word\(s\) en:step are in no question/);
+  assert.match(out, /Persian text\(s\) use the Arabic ي \/ ى \/ ك — write ی and ک: lyrics\[1\]\.translationFa/);
+});
