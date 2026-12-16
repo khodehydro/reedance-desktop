@@ -75,6 +75,7 @@ import { claimTimelineUndo, undoKeyOf, UndoHistory } from "../undoHistory";
 import { drawReelFrame, drawSafeZones, loadReelFonts, type ReelScene, type Sized } from "../reels/compositor";
 import { exportReel, ReelExportCancelled, renderReelPng, videoFrameAt, type ReelExportProgress } from "../reels/exportReel";
 import { reelSource, type ReelSource } from "../reels/reelData";
+import "../reels/fonts";
 import { ClipRangeBar } from "../reels/ClipRangeBar";
 import { TemplateThumb } from "../reels/TemplateThumb";
 import { Badge, Button, Callout, Field, Modal, Select, Spinner, TextInput, Toggle, useToast } from "./ui";
