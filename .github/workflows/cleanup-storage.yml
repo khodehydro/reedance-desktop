@@ -4,6 +4,8 @@ name: cleanup-storage
 # free storage quota; the installers already live in the releases, so every
 # artifact is deleted. Releases: only the three newest build-N releases (and
 # their tags) are kept. Runs when this file changes, weekly, or on demand.
+# The weekly schedule only fires once this file is on the default branch; until
+# then build-windows.yml (job prune-storage) does the same after every build.
 on:
   push:
     branches: ["**"]
