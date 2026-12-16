@@ -8,6 +8,7 @@
  *   NETFAIL                             YouTube Music unreachable at start-up (rich traceback, exit 1)
  *   BOTCHECK                            the song fails on YouTube's bot check
  *   HANG                                starts a grandchild and waits forever (for "stop")
+ *   PERSIAN                             one song with a Persian name (every message as Python's ascii())
  * FAKE_SPOTDL_LOG (optional) receives the argv and the parts of the environment the app sets.
  */
 import { spawn } from "node:child_process";
@@ -24,7 +25,24 @@ const option = (name) => {
   const index = args.indexOf(name);
   return index >= 0 ? args[index + 1] : undefined;
 };
-const log = (level, message) => process.stdout.write(`@@${level}@@${message}\n`);
+/** Python's ascii(): what `--log-format @@%(levelname)s@@%(message)a` writes. */
+function pyAscii(text) {
+  const quote = text.includes("'") && !text.includes('"') ? '"' : "'";
+  let out = "";
+  for (const char of text) {
+    const code = char.codePointAt(0);
+    if (char === "\\" || char === quote) out += `\\${char}`;
+    else if (char === "\n") out += "\\n";
+    else if (char === "\r") out += "\\r";
+    else if (char === "\t") out += "\\t";
+    else if (code < 0x20 || code === 0x7f || (code >= 0x80 && code <= 0xff)) out += `\\x${code.toString(16).padStart(2, "0")}`;
+    else if (code > 0xffff) out += `\\U${code.toString(16).padStart(8, "0")}`;
+    else if (code > 0xff) out += `\\u${code.toString(16).padStart(4, "0")}`;
+    else out += char;
+  }
+  return `${quote}${out}${quote}`;
+}
+const log = (level, message) => process.stdout.write(`@@${level}@@${pyAscii(message)}\n`);
 const output = option("--output");
 const errorsFile = option("--save-errors");
 const query = args[1];
@@ -93,7 +111,7 @@ if (query.includes("HANG")) {
 } else if (query.includes("BOTCHECK")) {
   // As spotDL 4.6.0 does: the yt-dlp reason only at DEBUG (with rich's columns), then the generic error.
   process.stdout.write(
-    `[10:00:00] DEBUG    @@DEBUG@@ERROR: [youtube] ccccccccccc: Sign in to confirm you’re not a bot. Use --cookies${" ".repeat(30)}base.py:408\n`,
+    `[10:00:00] DEBUG    @@DEBUG@@${pyAscii("ERROR: [youtube] ccccccccccc: Sign in to confirm you’re not a bot. Use --cookies")}${" ".repeat(30)}base.py:408\n`,
   );
   log("INFO", "Bot - Check: Error");
   log("ERROR", "AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=ccccccccccc");
@@ -101,6 +119,9 @@ if (query.includes("HANG")) {
     errorsFile,
     "2026-11-25-10-00-00\nhttps://open.spotify.com/track/4444444444444444444444 - AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=ccccccccccc\n",
   );
+} else if (query.includes("PERSIAN")) {
+  song("محسن چاوشی", "امیر بی گزند", "https://music.youtube.com/watch?v=eeeeeeeeeee");
+  log("INFO", "1/1 complete");
 } else {
   song("Good Artist", "Good Song", "https://music.youtube.com/watch?v=ddddddddddd");
   log("INFO", "1/1 complete");

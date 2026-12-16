@@ -277,7 +277,10 @@ export function spotdlArgs(input: SpotdlArgsInput): string[] {
     "--log-level",
     "DEBUG",
     "--log-format",
-    `${LOG_PREFIX}%(levelname)s${LOG_PREFIX}%(message)s`,
+    // `%(message)a` = Python's ascii(message): spotDL's Windows executable writes in the ANSI code page
+    // (PyInstaller ignores PYTHONIOENCODING / PYTHONUTF8), where Persian cannot be written at all; as an
+    // ASCII literal every message arrives whole and decodePythonAscii gives the exact text back.
+    `${LOG_PREFIX}%(levelname)s${LOG_PREFIX}%(message)a`,
     "--print-errors",
     "--save-errors",
     input.errorsFile,
@@ -343,6 +346,21 @@ export type SpotdlEvent =
   | { type: "debug"; message: string }
   | { type: "raw"; line: string };
 
+/**
+ * The text of a Python `ascii()` literal (`'...'` or `"..."` with \\xNN, \\uNNNN, \\UNNNNNNNN, \\n …);
+ * anything that is not such a literal is returned as it is.
+ */
+export function decodePythonAscii(text: string): string {
+  const quoted = /^(['"])(.*)\1$/s.exec(text);
+  if (!quoted) return text;
+  const simple: Record<string, string> = { "\\": "\\", "'": "'", '"': '"', n: "\n", r: "\r", t: "\t", a: "\u0007", b: "\b", f: "\f", v: "\v", "0": "\0" };
+  return quoted[2].replace(/\\(U[0-9a-fA-F]{8}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[\\'"abfnrtv0])/g, (_, escape: string) => {
+    if (escape.length === 1) return simple[escape];
+    const code = parseInt(escape.slice(1), 16);
+    return escape[0] === "U" ? (code <= 0x10ffff ? String.fromCodePoint(code) : "\ufffd") : String.fromCharCode(code);
+  });
+}
+
 export function parseSpotdlLine(raw: string): SpotdlEvent | null {
   const line = raw.replace(/\u001b\[[0-9;]*[A-Za-z]/g, "").replace(/\s+$/, "");
   if (!line.trim()) return null;
@@ -351,7 +369,7 @@ export function parseSpotdlLine(raw: string): SpotdlEvent | null {
   const prefixed = new RegExp(`${LOG_PREFIX}([A-Z]+)${LOG_PREFIX}(.*)$`).exec(line);
   if (!prefixed) return { type: "raw", line: line.trim() };
   const level = prefixed[1];
-  const message = prefixed[2].replace(/\s{2,}\S+:\d+$/, "").trim();
+  const message = decodePythonAscii(prefixed[2].replace(/\s{2,}\S+:\d+$/, "").trim());
   if (level === "DEBUG") return { type: "debug", message };
   if (level === "ERROR" || level === "CRITICAL") return { type: "error", message: message.trim() };
   if (level === "WARNING") return { type: "warning", message: message.trim() };
@@ -579,9 +597,13 @@ export function explainFailure(text: string): Explanation {
 
 /** The lines worth showing from spotDL's output: tracebacks lose their frame boxes, the tail is kept. */
 export function failureDetail(lines: string[], max = 6): string {
+  // The exception lines ("SSLError: …", "ERROR: [youtube] …") say it all when there are any. On Windows the
+  // traceback around them may be rich's box, its ASCII form (| +--) or Python's plain one.
+  const exceptions = lines.map((line) => line.trim()).filter((line) => /^(?:[A-Za-z_][\w.]*(?:Error|Exception|Warning|Exit)|ERROR):\s/.test(line));
+  if (exceptions.length) return [...new Set(exceptions)].slice(-max).join("\n").slice(0, 1500);
   const kept = lines
     // Rich draws a traceback as a box: every frame line starts with a border; only the lines after it matter.
-    .filter((line) => !/^\s*[│╭╰┃┏┗]/.test(line))
+    .filter((line) => !/^\s*(?:[│╭╰┃┏┗|]|\+[-=+])/.test(line))
     .map((line) => line.replace(/^[\s│╭╰─┃┏┗━]+|[\s│╮╯─┃┓┛━]+$/g, "").trim())
     .filter((line) => line && !/^(Traceback|During handling|The above exception|❱|\d+ │)/.test(line) && !/^File "|site-packages|\.py:\d+/.test(line));
   return kept.slice(-max).join("\n").slice(0, 1500);

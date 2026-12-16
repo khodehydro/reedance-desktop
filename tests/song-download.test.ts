@@ -14,6 +14,7 @@ import {
   ProgressBoard,
   cleanProxy,
   debugCause,
+  decodePythonAscii,
   withDebugCause,
   compareVersions,
   explainFailure,
@@ -207,7 +208,7 @@ test("command line: M4A keeps the stream, MP3 is 320k; YouTube Music first; no l
   assert.equal(value(m4a, "--ffmpeg"), base.ffmpeg);
   assert.deepEqual(m4a.slice(m4a.indexOf("--audio") + 1, m4a.indexOf("--audio") + 3), ["youtube-music", "youtube"]);
   assert.equal(value(m4a, "--lyrics"), "--overwrite", "--lyrics is given no provider");
-  assert.equal(value(m4a, "--log-format"), "@@%(levelname)s@@%(message)s");
+  assert.equal(value(m4a, "--log-format"), "@@%(levelname)s@@%(message)a", "messages as ASCII literals: safe in any Windows code page");
   assert.equal(value(m4a, "--log-level"), "DEBUG", "the real yt-dlp errors are only logged at DEBUG");
   assert.ok(m4a.includes("--simple-tui") && m4a.includes("--print-errors"));
   assert.ok(!m4a.includes("--proxy") && !m4a.includes("--use-official-api") && !m4a.includes("--cookie-file"));
@@ -295,6 +296,55 @@ test("log: spotDL's lines become events and a progress board; tracebacks stay ra
   snapshot = board.snapshot();
   assert.equal(snapshot.completed, 1);
   assert.equal(snapshot.songs[1].stage, "error");
+});
+
+test("log: messages come as Python ascii() literals (any Windows code page) and are decoded exactly", () => {
+  assert.equal(decodePythonAscii("'Processing query: \\u0645\\u062d\\u0633\\u0646 \\u0686\\u0627\\u0648\\u0634\\u06cc'"), "Processing query: محسن چاوشی");
+  assert.equal(decodePythonAscii(`'you\\u2019re [x] \\\\ back \\U0001f600 "q" it\\'s'`), `you’re [x] \\ back 😀 "q" it's`);
+  assert.equal(decodePythonAscii(`"it's caf\\xe9\\n\\tnext"`), "it's café\n\tnext");
+  assert.equal(decodePythonAscii("plain text"), "plain text");
+  assert.equal(decodePythonAscii("'"), "'");
+  // Exactly what spotDL 4.6.0 printed through a strict cp1252 stdout (run locally with its own init_logging).
+  const pad = " ".repeat(40);
+  assert.deepEqual(
+    parseSpotdlLine(
+      `[15:07:24] INFO     @@INFO@@'Processing query: \\u0645\\u062d\\u0633\\u0646 \\u0686\\u0627\\u0648\\u0634\\u06cc - \\u0627\\u0645\\u06cc\\u0631 \\u0628\\u06cc \\u06af\\u0632\\u0646\\u062f'${pad}<string>:7`,
+    ),
+    { type: "query", query: "محسن چاوشی - امیر بی گزند" },
+  );
+  assert.deepEqual(parseSpotdlLine(`@@INFO@@'\\u0627\\u0628\\u06cc - \\u06af\\u0644 \\u06cc\\u062e: Downloading'`), {
+    type: "song",
+    name: "ابی - گل یخ",
+    stage: "downloading",
+  });
+  assert.deepEqual(parseSpotdlLine(`@@INFO@@'Downloaded "A - B": https://music.youtube.com/watch?v=x'`), {
+    type: "downloaded",
+    name: "A - B",
+    url: "https://music.youtube.com/watch?v=x",
+  });
+  assert.deepEqual(parseSpotdlLine(`@@ERROR@@"LookupError: No results found for song: Guns N' Roses - X"`), {
+    type: "error",
+    message: "LookupError: No results found for song: Guns N' Roses - X",
+  });
+});
+
+test("failure detail: exception lines win over any traceback form (rich box, ASCII box, plain Python)", () => {
+  const plain = [
+    "Traceback (most recent call last):",
+    '  File "spotdl\\console\\entry_point.py", line 51, in console_entry_point',
+    "    raise SSLError(e, request=request)",
+    "requests.exceptions.SSLError: HTTPSConnectionPool(host='music.youtube.com', port=443): Max retries exceeded",
+  ];
+  assert.equal(failureDetail(plain), "requests.exceptions.SSLError: HTTPSConnectionPool(host='music.youtube.com', port=443): Max retries exceeded");
+  const asciiBox = [
+    "+----------------- Traceback (most recent call last) -----------------+",
+    "| C:\\x\\adapters.py:727 in send |",
+    "|  > 727      raise SSLError(e, request=request) |",
+    "+---------------------------------------------------------------------+",
+    "SSLError: closed",
+  ];
+  assert.equal(failureDetail(asciiBox), "SSLError: closed");
+  assert.equal(failureDetail(["Something odd happened", "+--- box ---+", "| inner |"]), "Something odd happened");
 });
 
 test("failures: each kind of spotDL failure gets its plain-language reason", () => {
@@ -477,6 +527,22 @@ test("one song: saved in the folder with its name, progress on the way, Deno and
 
   const again = await runDownload([parseDownloadLink("Good Artist - Good Song")], { folder: downloads });
   assert.equal(again.files[0].name, "Good Artist - Good Song (2).wav", "an existing file is never overwritten");
+});
+
+test("a Persian song: its name reaches the progress list and the file name intact", async () => {
+  const seen = new Set<string>();
+  const result = await runDownload([parseDownloadLink("PERSIAN محسن چاوشی")], {
+    folder: path.join(workspace, "persian"),
+    onProgress: (progress) => {
+      for (const song of progress.songs) seen.add(song.name);
+      if (progress.message) seen.add(progress.message);
+    },
+  });
+  assert.deepEqual(result.failures, []);
+  assert.equal(result.files[0].name, "محسن چاوشی - امیر بی گزند.wav");
+  assert.ok(fs.existsSync(result.files[0].path));
+  assert.ok(seen.has("محسن چاوشی - امیر بی گزند"), [...seen].join(" | "));
+  assert.ok(seen.has("PERSIAN محسن چاوشی"), "the query echo");
 });
 
 test("a playlist: the songs that came, and the one that did not with its reason", async () => {
