@@ -204,7 +204,7 @@ test("lesson.json always carries highlights (1.0.31), compacted and valid", () =
   const draft = withHighlights();
   draft.highlights!.vocabulary![0].reasonFa = "  از پرکاربردترین فعل‌ها  ";
 
-  const on = assembleLesson({ content: draft, marks, media, rights });
+  const on = assembleLesson({ access: "free", content: draft, marks, media, rights });
   assert.deepEqual(on.highlights?.vocabulary?.[0], {
     lexemeId: "en:keep",
     reasonFa: "از پرکاربردترین فعل‌ها",
@@ -214,7 +214,7 @@ test("lesson.json always carries highlights (1.0.31), compacted and valid", () =
   assert.deepEqual(validateLessonStructure(on), []);
   assert.deepEqual(validateLessonSemantics(on, media.durationMs, media.audioSha256).filter((issue) => issue.severity === "error"), []);
 
-  const none = assembleLesson({ content: base(), marks, media, rights });
+  const none = assembleLesson({ access: "free", content: base(), marks, media, rights });
   assert.equal("highlights" in none, false, "nothing selected = no key");
 });
 

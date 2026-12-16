@@ -131,7 +131,7 @@ test("the export gate opens once audio, marks and rights are complete", () => {
 });
 
 test("the exported pack ships the story audio at maximum DEFLATE and lesson.json references it", () => {
-  const lesson = assembleLesson({ content: draft, marks, storyMarks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, storyMarks, media, rights });
   assert.ok(lesson.media.storyAudio, "assembleLesson must map the story audio into lesson.json");
   assert.equal(lesson.media.storyAudio.path, "story.wav");
   assert.equal(lesson.media.storyAudio.sha256, media.storyAudioSha256);
@@ -147,7 +147,7 @@ test("the exported pack ships the story audio at maximum DEFLATE and lesson.json
   const sig = SIGNING_KEY_ID;
   const outcome = runExport(
     projectId,
-    { encryptionKeyId: enc, signatureKeyId: sig, displayVersion: "1.0.0", manifestBaseUrl: "" },
+    { encryptionKeyId: enc, signatureKeyId: sig, displayVersion: "1.0.0", manifestBaseUrl: "", access: "free" },
     { archiveRoot },
   );
 
@@ -165,7 +165,7 @@ test("the exported pack ships the story audio at maximum DEFLATE and lesson.json
 });
 
 test("story audio validation rejects an impossible duration and a bad path", () => {
-  const lesson = assembleLesson({ content: draft, marks, storyMarks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, storyMarks, media, rights });
   const broken = JSON.parse(JSON.stringify(lesson)) as typeof lesson;
   broken.media.storyAudio = { ...broken.media.storyAudio!, durationMs: 0 };
   assert.ok(
@@ -246,13 +246,13 @@ test("a pack without a story audio still re-opens and validates", () => {
     stripped[key] = undefined;
   }
   saveMedia(projectId, stripped, false);
-  const lesson = assembleLesson({ content: draft, marks, media: stripped, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, media: stripped, rights });
   assert.equal(lesson.media.storyAudio, undefined);
   assert.deepEqual(validateLessonStructure(lesson), []);
   const enc = PACK_KEY_ID;
   const outcome = runExport(
     projectId,
-    { encryptionKeyId: enc, signatureKeyId: SIGNING_KEY_ID, displayVersion: "1.0.1", manifestBaseUrl: "" },
+    { encryptionKeyId: enc, signatureKeyId: SIGNING_KEY_ID, displayVersion: "1.0.1", manifestBaseUrl: "", access: "free" },
     { archiveRoot },
   );
   const { plaintext } = decryptPack(fs.readFileSync(outcome.packPath), getAesKey(enc));

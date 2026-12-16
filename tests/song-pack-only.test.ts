@@ -86,7 +86,7 @@ test("the release fragment is strict: three required fields, no extra keys", () 
 });
 
 test("a song export is the .rdpack plus a readable cover: no latest.json, no manifests/", () => {
-  const outcome = runQuickExport(projectId, {}, { archiveRoot });
+  const outcome = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   const dir = path.dirname(outcome.packPath);
   assert.equal(path.resolve(dir), path.resolve(archiveRoot, "en", "quiet-step"));
   assert.equal(path.resolve(projectPackageDir(projectId, archiveRoot)), path.resolve(dir), "the library card's folder button opens the export folder (1.0.38)");
@@ -105,7 +105,7 @@ test("a song export is the .rdpack plus a readable cover: no latest.json, no man
 
 test("the version travels inside lesson.json and validates", () => {
   {
-    const outcome = runQuickExport(projectId, { displayVersion: "2.1.0" }, { archiveRoot });
+    const outcome = runQuickExport(projectId, { access: "free", displayVersion: "2.1.0" }, { archiveRoot });
     const { lesson } = unpackLesson(outcome.packPath);
     assert.equal(outcome.releaseEmbedded, true);
     assert.equal(lesson.release?.contentVersionCode, outcome.versionCode);

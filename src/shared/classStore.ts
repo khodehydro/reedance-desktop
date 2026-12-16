@@ -14,7 +14,7 @@ import {
 
 /**
  * Studio-side class state (1.0.46): the two class recordings, the timing of
- * every segment and the publish switch. Nothing here is part of the draft:
+ * every segment. Nothing here is part of the draft:
  * the draft (and a replaced JSON) only holds the class text, and every timing
  * is stored under the segment's recording identity (`segmentKey`: track,
  * speaker, slow, text), so a renumbered or moved segment keeps its timing and
@@ -170,7 +170,6 @@ export interface ClassTrackReport {
 
 export interface ClassReadiness {
   hasClass: boolean;
-  publish: boolean;
   teacher: ClassTrackReport;
   model: ClassTrackReport;
   /** S/U errors of the class. */
@@ -206,13 +205,12 @@ function trackReport(cls: SongClass, doc: ClassStoreDoc, track: ClassTrack, timi
   return { segments: segments.length, timed, confirmed, low, stale, durationMs: audio?.durationMs ?? 0 };
 }
 
-export function classReadiness(content: DraftContent, doc: ClassStoreDoc, publish = false): ClassReadiness {
+export function classReadiness(content: DraftContent, doc: ClassStoreDoc): ClassReadiness {
   const cls = content.class;
   const empty: ClassTrackReport = { segments: 0, timed: 0, confirmed: 0, low: 0, stale: false, durationMs: 0 };
   if (!cls) {
     return {
       hasClass: false,
-      publish,
       teacher: empty,
       model: empty,
       errors: [],
@@ -261,7 +259,6 @@ export function classReadiness(content: DraftContent, doc: ClassStoreDoc, publis
   }
   return {
     hasClass: true,
-    publish,
     teacher,
     model,
     errors,

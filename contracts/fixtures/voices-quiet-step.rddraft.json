@@ -390,7 +390,8 @@
           "text": "alive."
         }
       ],
-      "presentationOrder": ["alive", "i-keep", "hope"]
+      "presentationOrder": ["alive", "i-keep", "hope"],
+      "translationFa": "من امید را زنده نگه می‌دارم."
     },
     {
       "id": "hope-type",

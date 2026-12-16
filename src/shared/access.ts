@@ -9,9 +9,11 @@
  *   dialogue.json  (ReeTalk)  "access": { "tier": "premium" }
  *   reeview.json   (ReeView)  "access": { "tier": "premium" }
  *
- * A pack without `access` (made before 1.0.59, or with the Settings switch
- * off) carries no tier: the app falls back to the catalog record and then to
- * free. Contract: contracts/lesson-access.fragment.json; Android guide:
+ * Every pack carries it (1.0.62: nothing was released before, so there is no
+ * pack without it to support): the Studio refuses an export without a choice
+ * and the app refuses to install a pack without `access`. The site panel reads
+ * the catalog value from the pack. Contract: contracts/lesson-access.fragment.json;
+ * Android guides: docs/interop/ANDROID_PACKS_HANDOFF_FA.md (part A) and
  * docs/interop/PREMIUM_ACCESS_ANDROID_FA.md.
  */
 export const CONTENT_ACCESS_TIERS = ["free", "premium"] as const;
@@ -46,27 +48,18 @@ export function catalogAccessOf(tier: ContentAccessTier): CatalogAccess {
   return tier === "premium" ? "paid" : "free";
 }
 
-/** What a content JSON from a pack says: the tier, and whether the pack declared it at all. */
-export function readPackAccess(content: unknown): { tier: ContentAccessTier; declared: boolean } | { error: string } {
+/** A pack without `access` is refused (by the app at install and by the Studio checks). */
+export const ACCESS_MISSING = "access is missing: every pack carries access.tier (free or premium)";
+
+/** What a content JSON says: the tier, or null when it has no `access` block (a draft; never a pack). */
+export function readPackAccess(content: unknown): { tier: ContentAccessTier | null } | { error: string } {
   if (!content || typeof content !== "object" || Array.isArray(content)) return { error: "content is not an object" };
   const raw = (content as Record<string, unknown>).access;
-  if (raw === undefined) return { tier: "free", declared: false };
+  if (raw === undefined) return { tier: null };
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { error: "access must be an object" };
   const keys = Object.keys(raw);
   if (keys.length !== 1 || keys[0] !== "tier") return { error: 'access must have exactly one key, "tier"' };
   const tier = (raw as Record<string, unknown>).tier;
   if (!isAccessTier(tier)) return { error: 'access.tier must be "free" or "premium"' };
-  return { tier, declared: true };
-}
-
-/**
- * The tier the app enforces for an installed pack: the pack when it declares
- * one (it is authenticated by the pack key; the catalog is only a listing),
- * else the catalog record saved at install time (`paid` or anything unknown =
- * premium, the existing app rule), else free.
- */
-export function effectiveAccess(pack: { tier: ContentAccessTier; declared: boolean } | null, catalog: string | null | undefined): ContentAccessTier {
-  if (pack?.declared) return pack.tier;
-  if (catalog === undefined || catalog === null) return "free";
-  return catalog === "free" ? "free" : "premium";
+  return { tier };
 }

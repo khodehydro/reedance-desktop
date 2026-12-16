@@ -1249,7 +1249,7 @@ export function registerIpc(): void {
   };
   handle(CH.classState, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
-    return classState(project, songContent(project), getSettings().publishClass);
+    return classState(project, songContent(project));
   });
   handle(CH.classImportAudio, async (_event, projectId: unknown, track: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
@@ -1267,7 +1267,7 @@ export function registerIpc(): void {
     audit(project, `class-audio-import-${which}`, "operator", { file: path.basename(file) });
     flushNow();
     notifyChanged();
-    return classState(project, content, getSettings().publishClass);
+    return classState(project, content);
   });
   handle(CH.classRemoveAudio, (_event, projectId: unknown, track: unknown) => {
     const project = id(projectId, "projectId");
@@ -1275,7 +1275,7 @@ export function registerIpc(): void {
     removeClassTrack(project, which);
     audit(project, `class-audio-remove-${which}`, "operator", {});
     notifyChanged();
-    return classState(project, songContent(project), getSettings().publishClass);
+    return classState(project, songContent(project));
   });
   handle(CH.classSaveTimings, (_event, projectId: unknown, track: unknown, entries: unknown, overwrite: unknown) => {
     const project = id(projectId, "projectId");
@@ -1296,7 +1296,7 @@ export function registerIpc(): void {
     });
     const content = songContent(project);
     const result = saveClassTimings(project, content, which, list, overwrite === true);
-    return { ...result, state: classState(project, content, getSettings().publishClass) };
+    return { ...result, state: classState(project, content) };
   });
   handle(CH.classClearTimings, (_event, projectId: unknown, track: unknown, segmentIds: unknown) => {
     const project = id(projectId, "projectId");
@@ -1305,12 +1305,12 @@ export function registerIpc(): void {
       segmentIds === null || segmentIds === undefined ? null : Array.isArray(segmentIds) ? segmentIds.map((value) => str(value, "segmentId", 16)) : null;
     const content = songContent(project);
     clearClassTimings(project, content, which, ids);
-    return classState(project, content, getSettings().publishClass);
+    return classState(project, content);
   });
   handle(CH.classSetVoices, (_event, projectId: unknown, voices: unknown) => {
     const project = id(projectId, "projectId");
     setClassVoices(project, classVoicePatch(voices));
-    return classState(project, songContent(project), getSettings().publishClass);
+    return classState(project, songContent(project));
   });
   handle(CH.classTtsPlan, (_event, projectId: unknown, track: unknown) => {
     const project = id(projectId, "projectId");
@@ -1351,7 +1351,6 @@ export function registerIpc(): void {
     if (!/^v-[1-6]$/.test(box)) throw new Error("boxId must be v-1 … v-6");
     return box;
   };
-  const publishVoices = (): boolean => getSettings().publishVoices;
   const voicesContent = (project: string): DraftContent => {
     const content = songContent(project);
     if (!content.voices) throw new Error("this project has no voices / این پروژه ویس ندارد");
@@ -1359,7 +1358,7 @@ export function registerIpc(): void {
   };
   handle(CH.voicesState, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
-    return voicesState(project, songContent(project), publishVoices());
+    return voicesState(project, songContent(project));
   });
   handle(CH.voicesImportBox, async (_event, projectId: unknown, box: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
@@ -1377,14 +1376,14 @@ export function registerIpc(): void {
     audit(project, "voices-import-box", "operator", { box: which, file: path.basename(file) });
     flushNow();
     notifyChanged();
-    return voicesState(project, content, publishVoices());
+    return voicesState(project, content);
   });
   handle(CH.voicesRemoveBox, (_event, projectId: unknown, box: unknown) => {
     const project = id(projectId, "projectId");
     const which = boxIdOf(box);
     removeVoiceBoxFile(project, which);
     audit(project, "voices-remove-box", "operator", { box: which });
-    return voicesState(project, songContent(project), publishVoices());
+    return voicesState(project, songContent(project));
   });
   handle(CH.voicesImportSource, async (_event, projectId: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
@@ -1401,13 +1400,13 @@ export function registerIpc(): void {
     audit(project, "voices-import-source", "operator", { file: path.basename(file) });
     flushNow();
     notifyChanged();
-    return voicesState(project, content, publishVoices());
+    return voicesState(project, content);
   });
   handle(CH.voicesRemoveSource, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     removeVoiceSource(project);
     audit(project, "voices-remove-source", "operator", {});
-    return voicesState(project, songContent(project), publishVoices());
+    return voicesState(project, songContent(project));
   });
   handle(CH.voicesSaveBounds, (_event, projectId: unknown, entries: unknown, overwrite: unknown) => {
     const project = id(projectId, "projectId");
@@ -1428,7 +1427,7 @@ export function registerIpc(): void {
       };
     });
     const result = saveVoiceBounds(project, parsed, overwrite === true);
-    return { applied: result.applied, kept: result.kept, state: voicesState(project, content, publishVoices()) };
+    return { applied: result.applied, kept: result.kept, state: voicesState(project, content) };
   });
   handle(CH.voicesCut, (_event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
@@ -1446,7 +1445,7 @@ export function registerIpc(): void {
     storeVoiceCuts(project, sampleRate, slices);
     flushNow();
     notifyChanged();
-    return voicesState(project, content, publishVoices());
+    return voicesState(project, content);
   });
   handle(CH.voicesRecord, (_event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
@@ -1461,7 +1460,7 @@ export function registerIpc(): void {
     storeVoiceRecording(project, content.voices!, target, sampleRate, pcm);
     flushNow();
     notifyChanged();
-    return voicesState(project, content, publishVoices());
+    return voicesState(project, content);
   });
   /* ReeView (1.0.50): films and animations, kept apart from the song/ReeTalk projects. */
   const reeviewId = (value: unknown): string => {
@@ -1553,10 +1552,7 @@ export function registerIpc(): void {
   });
   handle(CH.reeviewExport, (_event, projectId: unknown, access: unknown) => {
     const tier = accessArg(access, true);
-    const outcome = exportReeviewPack(reeviewId(projectId), getSettings().archiveDir, {
-      ...(tier ? { access: tier } : {}),
-      embedAccess: getSettings().publishAccess === true,
-    });
+    const outcome = exportReeviewPack(reeviewId(projectId), getSettings().archiveDir, tier ? { access: tier } : {});
     notifyChanged();
     return outcome;
   });
@@ -1612,7 +1608,7 @@ export function registerIpc(): void {
     const project = id(projectId, "projectId");
     if (voice !== null && voice !== undefined && !isTtsVoice(voice)) throw new Error(`unknown voice ${String(voice)}`);
     setVoicesVoice(project, (voice as TtsVoiceName | null | undefined) ?? null);
-    return voicesState(project, songContent(project), publishVoices());
+    return voicesState(project, songContent(project));
   });
   handle(CH.voicesTtsPlan, (_event, projectId: unknown, voice: unknown) => {
     const project = id(projectId, "projectId");

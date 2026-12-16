@@ -154,7 +154,7 @@ test("the lesson and the pack get startMs/endMs only — never the label, the co
   const content = getProjectDetail(projectId).content as DraftContent;
   // Time the two remaining lines by hand so the lesson can be built.
   saveMarks(projectId, [{ lineId: "line-4", startMs: 12_000, endMs: null }, { lineId: "line-7", startMs: 20_000, endMs: null }], readMedia(projectId)!.media, content);
-  const lesson = assembleLesson({ content, marks: readMarks(projectId), media: readMedia(projectId)!.media, rights });
+  const lesson = assembleLesson({ access: "free", content, marks: readMarks(projectId), media: readMedia(projectId)!.media, rights });
   assert.deepEqual(validateLessonStructure(lesson), []);
   const json = JSON.stringify(lesson);
   assert.ok(!/"sync"|"source"\s*:\s*"imported"|confidence|provider-a/.test(json), "no sync metadata in lesson.json");

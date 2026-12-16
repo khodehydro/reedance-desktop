@@ -23,12 +23,8 @@ export function issueTarget(cls: SongClass, path: string): ClassSelection | null
 
 export function ReadinessPanel({
   readiness,
-  publish,
-  onOpenSettings,
 }: {
   readiness: ClassReadiness;
-  publish: boolean;
-  onOpenSettings?: () => void;
 }): React.ReactElement {
   const { t, lang } = useLang();
   const blockers = lang === "fa" ? readiness.blockersFa : readiness.blockersEn;
@@ -62,18 +58,10 @@ export function ReadinessPanel({
       </div>
       {readiness.complete ? (
         <Callout tone="ok" title={t("کلاس کامل است", "The class is complete")}>
-          {publish
-            ? t(
-                "با خروجی بعدی، کلاس و دو فایل صدایش داخل بستهٔ آهنگ قرار می‌گیرند.",
-                "The next export puts the class and its two recordings into the song pack.",
-              )
-            : t(
-                "انتشار کلاس در تنظیمات خاموش است؛ خروجی بعدی بدون کلاس ساخته می‌شود.",
-                "Publishing classes is off in Settings; the next export is built without the class.",
-              )}
+          {t("با خروجی بعدی، کلاس و دو فایل صدایش داخل بستهٔ آهنگ قرار می‌گیرند.", "The next export puts the class and its two recordings into the song pack.")}
         </Callout>
       ) : (
-        <Callout tone={publish ? "warn" : "info"} title={t("هنوز کامل نیست", "Not complete yet")}>
+        <Callout tone="warn" title={t("هنوز کامل نیست", "Not complete yet")}>
           <ul className="ce-blockers">
             {blockers.map((line, index) => (
               <li key={index}>{line}</li>
@@ -87,17 +75,6 @@ export function ReadinessPanel({
           </p>
         </Callout>
       )}
-      <div className="row between wrap gap-sm">
-        <span className="tiny">
-          {t("انتشار کلاس در بسته:", "Publish class in the pack:")}{" "}
-          {publish ? <Badge tone="ok">{t("روشن", "on")}</Badge> : <Badge tone="muted">{t("خاموش", "off")}</Badge>}
-        </span>
-        {onOpenSettings ? (
-          <button type="button" className="ce-link" onClick={onOpenSettings}>
-            {t("تغییر در تنظیمات", "Change in Settings")}
-          </button>
-        ) : null}
-      </div>
     </div>
   );
 }

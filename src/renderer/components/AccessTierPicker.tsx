@@ -1,30 +1,25 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Crown, Gift } from "lucide-react";
 import type { ContentAccessTier } from "@shared/access";
-import { api } from "../api";
 import { useLang } from "../i18n";
-import { Callout, Mono, Toggle } from "./ui";
+import { Callout, Mono } from "./ui";
 
 /**
  * Free / premium choice of a pack (1.0.59), shown above the export button of
  * songs, ReeTalk dialogues and ReeView films. The choice is stored per content
- * id; with «write the access tier into the pack» on it travels inside the
- * content JSON (`access: {tier}`) and the Android app locks a premium pack —
+ * id and always travels inside the content JSON (`access: {tier}`); an export
+ * without a choice is refused. The Android app locks a premium pack —
  * and every word / card learned from it — offline when the subscription ends
  * (docs/interop/PREMIUM_ACCESS_ANDROID_FA.md).
  */
 export function AccessTierPicker({
   tier,
   onChange,
-  publish,
-  onPublishChange,
   contentFile,
   disabled,
 }: {
   tier: ContentAccessTier | null;
   onChange: (tier: ContentAccessTier) => void;
-  publish: boolean;
-  onPublishChange: (value: boolean) => void;
   /** lesson.json / dialogue.json / reeview.json */
   contentFile: string;
   disabled?: boolean;
@@ -48,7 +43,7 @@ export function AccessTierPicker({
   );
   return (
     <Callout
-      tone={tier === null ? "warn" : publish ? "ok" : "info"}
+      tone={tier === null ? "warn" : "ok"}
       title={tier === null ? t("نوع دسترسی این بسته را انتخاب کنید", "Choose the access of this pack") : t("نوع دسترسی بسته", "Pack access")}
     >
       <div className="stack">
@@ -69,49 +64,15 @@ export function AccessTierPicker({
             ),
           )}
         </div>
-        <Toggle
-          checked={publish}
-          onChange={onPublishChange}
-          label={t("نوشتن نوع دسترسی داخل بسته", "Write the access tier into the pack")}
-          hint={
-            publish
-              ? t(`${contentFile} یک بلوک access دارد و اپ اندروید از خود بسته می‌خواند.`, `${contentFile} gets an access block; the Android app reads it from the pack.`)
-              : t(
-                  "خاموش: انتخاب فقط در استودیو ثبت می‌شود و بسته مثل قبل است (برای اپ‌های قدیمی). وقتی نسخهٔ اندرویدی که access را می‌خواند منتشر شد، روشنش کنید.",
-                  "Off: the choice is recorded in the studio only and the pack stays as before (for older apps). Turn it on once the Android build that reads access is out.",
-                )
-          }
-        />
         <p className="tiny muted">
-          {t("تغییر نوع دسترسی فقط با یک خروجی تازه (نسخهٔ بعدی) به اپ می‌رسد. در پنل سایت، مقدار کاتالوگ باید ", "A change reaches the app only with a new export (the next version). In the site panel the catalog value must be ")}
-          <Mono>{tier === "premium" ? "paid" : "free"}</Mono>
-          {t(" باشد.", ".")}
+          {t(`داخل ${contentFile} نوشته می‌شود (`, `Written into ${contentFile} (`)}
+          <Mono>{`"access": { "tier": "${tier ?? "…"}" }`}</Mono>
+          {t(
+            "). پنل سایت هنگام بارگذاری بسته همین را می‌خواند و در کاتالوگ نشان می‌دهد. تغییرش فقط با یک خروجی تازه (نسخهٔ بعدی) به اپ می‌رسد.",
+            "). The site panel reads it when the pack is uploaded and shows it in the catalog. A change reaches the app only with a new export (the next version).",
+          )}
         </p>
       </div>
     </Callout>
   );
-}
-
-/** Settings → publishAccess, read once and written through (shared by the song, ReeTalk and ReeView export). */
-export function usePublishAccess(onError: (message: string) => void): [boolean, (value: boolean) => Promise<void>] {
-  const [publish, setPublish] = useState(false);
-  useEffect(() => {
-    let active = true;
-    void api.settings
-      .get()
-      .then((settings) => active && setPublish(settings.publishAccess === true))
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, []);
-  const update = async (value: boolean): Promise<void> => {
-    try {
-      const next = await api.settings.set({ publishAccess: value });
-      setPublish(next.publishAccess === true);
-    } catch (error) {
-      onError(error instanceof Error ? error.message : String(error));
-    }
-  };
-  return [publish, update];
 }

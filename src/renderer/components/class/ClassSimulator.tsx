@@ -168,7 +168,6 @@ export function ClassSimulator({
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>("1");
   const [subtitles, setSubtitles] = useState(true);
   const [dark, setDark] = useState(false);
-  const [previewOnly, setPreviewOnly] = useState(false);
   const [showChapters, setShowChapters] = useState(false);
   const [songUrl, setSongUrl] = useState<string | null>(null);
   const [view, setView] = useState<ClassRunnerView | null>(null);
@@ -210,7 +209,6 @@ export function ClassSimulator({
       speed: Number(speed),
       timings,
       clock,
-      previewOnly,
       locale: content.targetLanguage,
     });
     runnerRef.current = runner;
@@ -223,14 +221,13 @@ export function ClassSimulator({
     };
     // quick / speed are pushed into the running engine below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cls, content.lyrics, content.targetLanguage, timings, clock, urls.teacher, urls.model, songUrl, previewOnly]);
+  }, [cls, content.lyrics, content.targetLanguage, timings, clock, urls.teacher, urls.model, songUrl]);
 
   useEffect(() => runnerRef.current?.setQuick(quick), [quick]);
   useEffect(() => runnerRef.current?.setSpeed(Number(speed)), [speed]);
 
   useEffect(() => {
     if (!request) return;
-    setPreviewOnly(false);
     const timer = setTimeout(() => runnerRef.current?.startAt(request.stepId), 0);
     return () => clearTimeout(timer);
   }, [request]);
@@ -324,9 +321,8 @@ export function ClassSimulator({
           <ol className="cs-chapter-list">
             {cls.chapters.map((item, index) => (
               <li key={item.id}>
-                <button type="button" onClick={() => runner?.gotoChapter(index)} disabled={previewOnly && index > 0}>
+                <button type="button" onClick={() => runner?.gotoChapter(index)}>
                   <span>{index + 1}</span> {item.titleFa}
-                  {previewOnly && index > 0 ? <small> 🔒</small> : null}
                 </button>
               </li>
             ))}
@@ -340,10 +336,7 @@ export function ClassSimulator({
     if (status === "done") {
       return (
         <div className="cs-report" dir="rtl">
-          <h3>{view.previewEnded ? t("پایان پیش‌نمایش", "End of the preview") : t("کارنامهٔ کلاس", "Class report")}</h3>
-          {view.previewEnded ? (
-            <p className="cs-summary">{t("بقیهٔ کلاس با اشتراک باز می‌شود.", "The rest of the class unlocks with a subscription.")}</p>
-          ) : null}
+          <h3>{t("کارنامهٔ کلاس", "Class report")}</h3>
           <div className="cs-tally">
             <div className="is-ok">
               <b>{tally.correct}</b>
@@ -530,7 +523,6 @@ export function ClassSimulator({
                     type="button"
                     key={item.id}
                     className={index === view?.chapterIndex ? "is-on" : ""}
-                    disabled={previewOnly && index > 0}
                     onClick={() => {
                       setShowChapters(false);
                       runner?.gotoChapter(index);
@@ -571,7 +563,6 @@ export function ClassSimulator({
           </div>
           <Select value={startStep} onChange={setStartStep} options={stepOptions} />
           <Toggle checked={quick} onChange={setQuick} label={t("حالت سریع (بدون قدم‌های اختیاری)", "Quick mode (optional steps skipped)")} />
-          <Toggle checked={previewOnly} onChange={setPreviewOnly} label={t("پیش‌نمایش رایگان (فقط فصل ۱)", "Free preview (chapter 1 only)")} />
           <Toggle checked={dark} onChange={setDark} label={t("تم تیره (تخته‌سیاه)", "Dark theme (blackboard)")} />
         </div>
 

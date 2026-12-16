@@ -7,9 +7,10 @@
  * writes `contracts/fixtures/access-packs/`:
  *   song/      quiet-step v1 (premium) and v2 (free), the normal export pipeline
  *   reetalk/   en-t01-s01 v1 (premium)
- *   legacy/    quiet-step v3 exported with the switch off (no access block)
- *   invalid/   packs that must be refused: an unknown tier, an extra key
- *              (re-encrypted with the embedded enc-main key, one defect each)
+ *   invalid/   packs that must be refused: no access block, an unknown tier,
+ *              an extra key (re-encrypted with the embedded enc-main key, one
+ *              defect each). Since 1.0.62 every pack carries access; nothing
+ *              was released before, so there is no older pack to accept.
  *   index.json every pack with its expected access, and catalog cases
  *              (catalog access + pack → expected verdict and enforced tier)
  *
@@ -44,7 +45,7 @@ async function main(): Promise<void> {
 
   await openDatabase();
   const archiveRoot = path.join(workspace, "archive");
-  updateSettings({ archiveDir: archiveRoot, publishAccess: true });
+  updateSettings({ archiveDir: archiveRoot });
   const fixtures = path.join(repo, "contracts", "fixtures");
   const aesKey = getAesKey("enc-main");
   const withAudio = (projectId: string) => {
@@ -77,9 +78,6 @@ async function main(): Promise<void> {
   distributeMarks(songProject);
   const songPremium = runQuickExport(songProject, { displayVersion: "1.0.0", access: "premium" }, { archiveRoot });
   const songFree = runQuickExport(songProject, { displayVersion: "1.0.1", access: "free" }, { archiveRoot });
-  updateSettings({ publishAccess: false });
-  const songLegacy = runQuickExport(songProject, { displayVersion: "1.0.2" }, { archiveRoot });
-  updateSettings({ publishAccess: true });
 
   const talkDraft = path.join(workspace, "en-t01-s01.json");
   fs.copyFileSync(path.join(repo, "tests", "fixtures", "reetalk-en-t01-s01.json"), talkDraft);
@@ -91,7 +89,6 @@ async function main(): Promise<void> {
   const files = {
     songPremium: copyOut(songPremium.packPath, "song"),
     songFree: copyOut(songFree.packPath, "song"),
-    songLegacy: copyOut(songLegacy.packPath, "legacy"),
     talkPremium: copyOut(talkPremium.packPath, "reetalk"),
   };
 
@@ -109,6 +106,7 @@ async function main(): Promise<void> {
     return path.relative(out, target).split(path.sep).join("/");
   };
   const invalid = {
+    missing: reseal(songFree.packPath, (lesson) => delete lesson.access, "song-access-missing", 2),
     unknownTier: reseal(songPremium.packPath, (lesson) => (lesson.access = { tier: "gold" }), "song-access-gold", 1),
     extraKey: reseal(songPremium.packPath, (lesson) => (lesson.access = { tier: "premium", expiresAt: "2030-01-01" }), "song-access-extra-key", 1),
   };
@@ -132,24 +130,24 @@ async function main(): Promise<void> {
   for (const key of Object.keys(files)) if (!packs[key].ok) throw new Error(`${key} should be valid: ${packs[key].problems.join("; ")}`);
   for (const key of Object.keys(invalid)) if (packs[key].ok) throw new Error(`${key} should be refused`);
 
+  // The panel takes the catalog value from the pack; the app refuses any disagreement and any pack without access.
   const cases = [
     { name: "premium-pack-paid-catalog", pack: "songPremium", catalogAccess: "paid", expect: "install", enforcedTier: "premium" },
     { name: "premium-pack-free-catalog", pack: "songPremium", catalogAccess: "free", expect: "refuse", enforcedTier: null },
-    { name: "premium-pack-no-catalog-access", pack: "songPremium", catalogAccess: null, expect: "install", enforcedTier: "premium" },
+    { name: "premium-pack-no-catalog-access", pack: "songPremium", catalogAccess: null, expect: "refuse", enforcedTier: null },
+    { name: "premium-pack-unknown-catalog-value", pack: "songPremium", catalogAccess: "vip", expect: "refuse", enforcedTier: null },
     { name: "free-pack-free-catalog", pack: "songFree", catalogAccess: "free", expect: "install", enforcedTier: "free" },
     { name: "free-pack-paid-catalog", pack: "songFree", catalogAccess: "paid", expect: "refuse", enforcedTier: null },
-    { name: "legacy-pack-paid-catalog", pack: "songLegacy", catalogAccess: "paid", expect: "install", enforcedTier: "premium" },
-    { name: "legacy-pack-free-catalog", pack: "songLegacy", catalogAccess: "free", expect: "install", enforcedTier: "free" },
-    { name: "legacy-pack-unknown-catalog-value", pack: "songLegacy", catalogAccess: "vip", expect: "install", enforcedTier: "premium" },
-    { name: "legacy-pack-no-catalog-access", pack: "songLegacy", catalogAccess: null, expect: "install", enforcedTier: "free" },
+    { name: "free-pack-no-catalog-access", pack: "songFree", catalogAccess: null, expect: "refuse", enforcedTier: null },
     { name: "reetalk-premium-paid-catalog", pack: "talkPremium", catalogAccess: "paid", expect: "install", enforcedTier: "premium" },
+    { name: "missing-access", pack: "missing", catalogAccess: "free", expect: "refuse", enforcedTier: null },
     { name: "unknown-tier", pack: "unknownTier", catalogAccess: "paid", expect: "refuse", enforcedTier: null },
     { name: "extra-key", pack: "extraKey", catalogAccess: "paid", expect: "refuse", enforcedTier: null },
   ];
 
   const index = {
     comment:
-      "Reedance access-tier packs (docs/interop/PREMIUM_ACCESS_ANDROID_FA.md). Generated by `npm run fixture:access`; re-checked by tests/access-fixtures.test.ts. enforcedTier = the tier the app stores for the installed pack (null = not installed).",
+      "Reedance access-tier packs (docs/interop/PREMIUM_ACCESS_ANDROID_FA.md). Generated by `npm run fixture:access`; re-checked by tests/access-fixtures.test.ts. enforcedTier = the tier the app stores for the installed pack (null = not installed). Every pack must carry access and the catalog must say the same (free / paid).",
     generatedBy: `Reedance Studio ${pkg.version}`,
     packKeyId: "enc-main",
     packs,

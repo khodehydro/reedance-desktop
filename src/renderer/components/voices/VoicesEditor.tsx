@@ -108,7 +108,6 @@ export function VoicesOutline({
               <small>
                 <span className="mono-inline">{box.id}</span> · {lang === "fa" ? VOICE_FOCUS_LABELS[box.focus]?.fa : VOICE_FOCUS_LABELS[box.focus]?.en} ·{" "}
                 {durations[box.id] ? formatDuration(ms) : `~${formatDuration(ms)}`} · {box.checks.length} {t("سؤال", "q")}
-                {index === 0 ? ` · ${t("رایگان", "free")}` : ""}
               </small>
             </span>
             {errors ? <Badge tone="bad">{errors}</Badge> : own.length ? <Badge tone="warn">{own.length}</Badge> : null}
@@ -132,8 +131,8 @@ export function VoicesOutline({
       </Button>
       <p className="tiny muted">
         {t(
-          `هدف: ${VOICE_TARGET.boxesMin} تا ${VOICE_TARGET.boxesMax} باکس، هرکدام ۱٫۵ تا ۳ دقیقه، روی هم ۸ تا ۱۲ دقیقه. باکس اول رایگان است.`,
-          `Target: ${VOICE_TARGET.boxesMin}–${VOICE_TARGET.boxesMax} boxes of 1.5–3 min, 8–12 min in total. The first box is free.`,
+          `هدف: ${VOICE_TARGET.boxesMin} تا ${VOICE_TARGET.boxesMax} باکس، هرکدام ۱٫۵ تا ۳ دقیقه، روی هم ۸ تا ۱۲ دقیقه.`,
+          `Target: ${VOICE_TARGET.boxesMin}–${VOICE_TARGET.boxesMax} boxes of 1.5–3 min, 8–12 min in total.`,
         )}
       </p>
     </nav>
@@ -280,7 +279,6 @@ export function BoxEditor({
       <div className="row between wrap gap-sm">
         <h3 className="ve-title">
           {t("باکس", "Box")} {index + 1} <span className="mono-inline">{box.id}</span>
-          {index === 0 ? <Badge tone="ok">{t("رایگان", "free")}</Badge> : <Badge tone="muted">{t("اشتراکی", "subscribers")}</Badge>}
         </h3>
         <div className="row gap-sm">
           <Button size="sm" variant="ghost" icon={ArrowUp} disabled={index === 0} onClick={() => move(-1)} title={t("بالاتر", "Move up")} />

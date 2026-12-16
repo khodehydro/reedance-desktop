@@ -26,7 +26,7 @@ function lessonOf(content: DraftContent) {
     durationMs: content.lyrics.length * 2000 + 1000, bytes: 10, importedAt: new Date().toISOString(), sourceName: "audio.wav",
   };
   const rights = { audioCredit: "me", coverCredit: "", evidenceRef: "x" } as RightsChecklist;
-  return assembleLesson({ content, marks, media, rights });
+  return assembleLesson({ access: "free", content, marks, media, rights });
 }
 
 test("the fixture's synonyms and antonyms are valid in the draft and published in lesson.json", () => {

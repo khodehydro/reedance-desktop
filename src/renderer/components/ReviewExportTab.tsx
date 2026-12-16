@@ -7,10 +7,12 @@ import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate, shortHash } from "../format";
 import { normalizeHostFileName } from "@shared/packNames";
-import { Badge, Button, Callout, CopyButton, Field, Modal, Mono, Section, TextInput, Toggle, useToast } from "./ui";
+import { Badge, Button, Callout, CopyButton, Field, Modal, Mono, Section, TextInput, useToast } from "./ui";
 import { ACCESS_LABELS, type ContentAccessTier } from "@shared/access";
-import { AccessTierPicker, usePublishAccess } from "./AccessTierPicker";
+import { AccessTierPicker } from "./AccessTierPicker";
 import { PackStorageNote } from "./PackStorageNote";
+import { practiceSummary } from "@shared/practice";
+import type { PracticeSummary } from "@shared/types";
 
 /**
  * Export is one button.
@@ -27,6 +29,7 @@ export function ReviewExportTab({
   onOpenTimeline,
   onOpenClass,
   onOpenVoices,
+  onOpenQuiz,
 }: {
   detail: ProjectDetail;
   onChanged: () => Promise<void>;
@@ -34,6 +37,7 @@ export function ReviewExportTab({
   onOpenStats?: () => void;
   onOpenClass?: () => void;
   onOpenVoices?: () => void;
+  onOpenQuiz?: () => void;
 }): React.ReactElement {
   const { t, lang } = useLang();
   const toast = useToast();
@@ -45,7 +49,6 @@ export function ReviewExportTab({
 
   const isTalk = isReeTalkContent(detail.content);
   // Access tier (1.0.59): chosen per content id before the export button unlocks.
-  const [publishAccess, setPublishAccess] = usePublishAccess((message) => toast.push(message, "bad"));
   const [accessSaving, setAccessSaving] = useState(false);
   const accessTier = detail.accessTier;
   const chooseAccess = async (tier: ContentAccessTier): Promise<void> => {
@@ -79,18 +82,9 @@ export function ReviewExportTab({
       active = false;
     };
   }, [hasClass, projectId, detail]);
-  const classPublish = !!classState?.readiness.publish;
   const classComplete = !!classState?.readiness.complete;
-  const classGoesIn = hasClass && classPublish && classComplete;
+  const classGoesIn = hasClass && classComplete;
   const classBlockers = classState ? (lang === "fa" ? classState.readiness.blockersFa : classState.readiness.blockersEn) : [];
-  const setClassPublish = async (value: boolean): Promise<void> => {
-    try {
-      await api.settings.set({ publishClass: value });
-      setClassState(await api.songClass.state(projectId));
-    } catch (error) {
-      toast.push(error instanceof Error ? error.message : String(error), "bad");
-    }
-  };
   // Teacher voices (1.0.48): the same visibility as the class.
   const hasVoices = !isTalk && !!(detail.content as DraftContent).voices;
   const [voicesState, setVoicesState] = useState<VoicesState | null>(null);
@@ -108,18 +102,9 @@ export function ReviewExportTab({
       active = false;
     };
   }, [hasVoices, projectId, detail]);
-  const voicesPublish = !!voicesState?.readiness.publish;
   const voicesComplete = !!voicesState?.readiness.complete;
-  const voicesGoIn = hasVoices && voicesPublish && voicesComplete;
+  const voicesGoIn = hasVoices && voicesComplete;
   const voicesBlockers = voicesState ? (lang === "fa" ? voicesState.readiness.blockersFa : voicesState.readiness.blockersEn) : [];
-  const setVoicesPublish = async (value: boolean): Promise<void> => {
-    try {
-      await api.settings.set({ publishVoices: value });
-      setVoicesState(await api.voices.state(projectId));
-    } catch (error) {
-      toast.push(error instanceof Error ? error.message : String(error), "bad");
-    }
-  };
   const classMissing = hasClass && !!classState && !classGoesIn;
   const voicesMissing = hasVoices && !!voicesState && !voicesGoIn;
   const lineCount = isReeTalkContent(detail.content) ? detail.content.turns.length : detail.content.lyrics.length;
@@ -248,8 +233,6 @@ export function ReviewExportTab({
         <AccessTierPicker
           tier={accessTier}
           onChange={(tier) => void chooseAccess(tier)}
-          publish={publishAccess}
-          onPublishChange={(value) => void setPublishAccess(value)}
           contentFile={isTalk ? "dialogue.json" : "lesson.json"}
           disabled={busy || accessSaving}
         />
@@ -263,12 +246,7 @@ export function ReviewExportTab({
                       "کلاس کامل است و همراه دو فایل صدایش (معلم و گوینده) داخل بسته می‌رود.",
                       "The class is complete and goes into the pack with both recordings.",
                     )
-                  : !classPublish
-                    ? t(
-                        "«انتشار کلاس در بسته» خاموش است، پس بسته بدون کلاس ساخته می‌شود. برای فرستادن کلاس، آن را روشن کنید.",
-                        "Publish the class in the pack is off, so the pack is built without the class. Turn it on to ship the class.",
-                      )
-                    : t("کلاس هنوز کامل نیست، پس بسته بدون کلاس ساخته می‌شود:", "The class is not complete yet, so the pack is built without it:")}
+                  : t("کلاس هنوز کامل نیست، پس بسته بدون کلاس ساخته می‌شود:", "The class is not complete yet, so the pack is built without it:")}
               </span>
               {!classComplete ? (
                 <ul className="tiny">
@@ -277,18 +255,13 @@ export function ReviewExportTab({
                   ))}
                 </ul>
               ) : null}
-              <div className="row gap-sm wrap">
-                <Toggle
-                  checked={classPublish}
-                  onChange={(value) => void setClassPublish(value)}
-                  label={t("انتشار کلاس در بسته", "Publish the class in the pack")}
-                />
-                {!classComplete && onOpenClass ? (
+              {!classComplete && onOpenClass ? (
+                <div className="row gap-sm wrap">
                   <Button size="sm" variant="ghost" onClick={onOpenClass}>
                     {t("رفتن به زبانهٔ کلاس", "Go to the Class tab")}
                   </Button>
-                ) : null}
-              </div>
+                </div>
+              ) : null}
             </div>
           </Callout>
         ) : null}
@@ -302,12 +275,7 @@ export function ReviewExportTab({
                       `ویس‌ها کامل‌اند و با ${voicesState.readiness.boxes.length} فایل صدا (یکی برای هر باکس) داخل بسته می‌روند.`,
                       `The voices are complete and go into the pack with ${voicesState.readiness.boxes.length} audio file(s), one per box.`,
                     )
-                  : !voicesPublish
-                    ? t(
-                        "«انتشار ویس‌ها در بسته» خاموش است، پس بسته بدون ویس ساخته می‌شود. برای فرستادن ویس‌ها، آن را روشن کنید.",
-                        "Publish the voices in the pack is off, so the pack is built without them. Turn it on to ship the voices.",
-                      )
-                    : t("ویس‌ها هنوز کامل نیستند، پس بسته بدون ویس ساخته می‌شود:", "The voices are not complete yet, so the pack is built without them:")}
+                  : t("ویس‌ها هنوز کامل نیستند، پس بسته بدون ویس ساخته می‌شود:", "The voices are not complete yet, so the pack is built without them:")}
               </span>
               {!voicesComplete ? (
                 <ul className="tiny">
@@ -316,21 +284,18 @@ export function ReviewExportTab({
                   ))}
                 </ul>
               ) : null}
-              <div className="row gap-sm wrap">
-                <Toggle
-                  checked={voicesPublish}
-                  onChange={(value) => void setVoicesPublish(value)}
-                  label={t("انتشار ویس‌ها در بسته", "Publish the voices in the pack")}
-                />
-                {!voicesComplete && onOpenVoices ? (
+              {!voicesComplete && onOpenVoices ? (
+                <div className="row gap-sm wrap">
                   <Button size="sm" variant="ghost" onClick={onOpenVoices}>
                     {t("رفتن به زبانهٔ ویس‌ها", "Go to the Voices tab")}
                   </Button>
-                ) : null}
-              </div>
+                </div>
+              ) : null}
             </div>
           </Callout>
         ) : null}
+
+        {!isTalk ? <PracticeBeforeExport content={detail.content as DraftContent} onOpenQuiz={onOpenQuiz} /> : null}
 
         <Modal
           open={classAsk}
@@ -365,40 +330,17 @@ export function ReviewExportTab({
                   {t("رفتن به زبانهٔ ویس‌ها", "Go to the Voices tab")}
                 </Button>
               ) : null}
-              <Button variant={(classMissing && classComplete) || (voicesMissing && voicesComplete) ? "default" : "primary"} onClick={() => void runExport()}>
+              <Button variant="primary" onClick={() => void runExport()}>
                 {classMissing && voicesMissing
                   ? t("خروجی بدون آن‌ها", "Export without them")
                   : voicesMissing
                     ? t("خروجی بدون ویس‌ها", "Export without the voices")
                     : t("خروجی بدون کلاس", "Export without the class")}
               </Button>
-              {voicesMissing && !voicesPublish && voicesComplete && !(classMissing && !classPublish && classComplete) ? (
-                <Button variant="primary" onClick={() => void setVoicesPublish(true).then(() => runExport())}>
-                  {t("روشن کردن انتشار و خروجی با ویس‌ها", "Turn publishing on and export with the voices")}
-                </Button>
-              ) : null}
-              {classMissing && voicesMissing && !classPublish && classComplete && !voicesPublish && voicesComplete ? (
-                <Button
-                  variant="primary"
-                  onClick={() =>
-                    void setClassPublish(true)
-                      .then(() => setVoicesPublish(true))
-                      .then(() => runExport())
-                  }
-                >
-                  {t("روشن کردن هر دو و خروجی", "Turn both on and export")}
-                </Button>
-              ) : null}
-              {classMissing && !classPublish && classComplete && !(voicesMissing && !voicesPublish && voicesComplete) ? (
-                <Button variant="primary" onClick={() => void setClassPublish(true).then(() => runExport())}>
-                  {t("روشن کردن انتشار و خروجی با کلاس", "Turn publishing on and export with the class")}
-                </Button>
-              ) : null}
             </>
           }
         >
           <div className="stack">
-            {classMissing && !classPublish ? <p>{t("«انتشار کلاس در بسته» خاموش است.", "Publish the class in the pack is off.")}</p> : null}
             {classMissing && !classComplete ? (
               <>
                 <p>{t("کلاس هنوز کامل نیست:", "The class is not complete yet:")}</p>
@@ -409,7 +351,6 @@ export function ReviewExportTab({
                 </ul>
               </>
             ) : null}
-            {voicesMissing && !voicesPublish ? <p>{t("«انتشار ویس‌ها در بسته» خاموش است.", "Publish the voices in the pack is off.")}</p> : null}
             {voicesMissing && !voicesComplete ? (
               <>
                 <p>{t("ویس‌ها هنوز کامل نیستند:", "The voices are not complete yet:")}</p>
@@ -486,33 +427,16 @@ export function ReviewExportTab({
                 <div>
                   <dt>{t("نوع دسترسی", "access")}</dt>
                   <dd>
-                    {result.access.tier ? (
-                      <Badge tone={result.access.tier === "premium" ? "warn" : "ok"}>{t(ACCESS_LABELS[result.access.tier].fa, ACCESS_LABELS[result.access.tier].en)}</Badge>
-                    ) : (
-                      <Badge tone="muted">{t("انتخاب نشده", "not chosen")}</Badge>
-                    )}
-                    <span className="tiny muted">
-                      {" "}
-                      {result.access.embedded
-                        ? t(`داخل ${isTalk ? "dialogue.json" : "lesson.json"} (access)`, `inside ${isTalk ? "dialogue.json" : "lesson.json"} (access)`)
-                        : t("فقط در استودیو ثبت شد؛ داخل بسته نیست (کلید «نوشتن نوع دسترسی داخل بسته» خاموش است).", "recorded in the studio only; not in the pack (the write-into-pack switch is off).")}
-                    </span>
+                    <Badge tone={result.access.tier === "premium" ? "warn" : "ok"}>{t(ACCESS_LABELS[result.access.tier].fa, ACCESS_LABELS[result.access.tier].en)}</Badge>
+                    <span className="tiny muted"> {t(`داخل ${isTalk ? "dialogue.json" : "lesson.json"} (access)`, `inside ${isTalk ? "dialogue.json" : "lesson.json"} (access)`)}</span>
                   </dd>
                 </div>
               ) : null}
-              {result.practice && (result.practice.listening || result.practice.speaking || result.practice.gapFill || result.practice.echo) ? (
+              {result.practice ? (
                 <div>
-                  <dt>{t("تمرین‌های نسخهٔ ۲", "practice v2")}</dt>
+                  <dt>{t("تمرین‌ها", "practice")}</dt>
                   <dd>
-                    <Badge tone={result.practice.published ? "ok" : "muted"}>{result.practice.published ? t("در بسته", "in the pack") : t("فقط پیش‌نویس", "draft only")}</Badge>
-                    <span className="tiny muted">
-                      {" "}
-                      {t(
-                        `${result.practice.listening} شنیداری، ${result.practice.speaking} گفتاری${result.practice.gapFill ? "، گوش بده و کامل کن" : ""}${result.practice.echo ? "، گوش بده و بخون" : ""}`,
-                        `${result.practice.listening} listening, ${result.practice.speaking} speaking${result.practice.gapFill ? ", fill-in" : ""}${result.practice.echo ? ", echo" : ""}`,
-                      )}
-                      {result.practice.published ? "" : t(" (کلید «انتشار تمرین‌های نسخهٔ ۲» خاموش است).", " (the publish-practice switch is off).")}
-                    </span>
+                    <PracticeSummaryNote summary={result.practice} />
                   </dd>
                 </div>
               ) : null}
@@ -538,8 +462,6 @@ export function ReviewExportTab({
                         {" "}
                         {lang === "fa" ? (result.classSkippedReasonFa ?? result.classSkippedReason) : result.classSkippedReason}
                       </span>
-                    ) : !result.classPublished ? (
-                      <span className="tiny muted"> {t("انتشار کلاس در تنظیمات خاموش است.", "Class publishing is off in Settings.")}</span>
                     ) : null}
                   </dd>
                 </div>
@@ -558,8 +480,6 @@ export function ReviewExportTab({
                         {" "}
                         {lang === "fa" ? (result.voicesSkippedReasonFa ?? result.voicesSkippedReason) : result.voicesSkippedReason}
                       </span>
-                    ) : !result.voicesPublished ? (
-                      <span className="tiny muted"> {t("انتشار ویس‌ها در تنظیمات خاموش است.", "Voices publishing is off in Settings.")}</span>
                     ) : null}
                   </dd>
                 </div>
@@ -672,10 +592,7 @@ export function ReviewExportTab({
                     </td>
                     <td>
                       {item.accessTier ? (
-                        <Badge tone={item.accessEmbedded ? (item.accessTier === "premium" ? "warn" : "ok") : "muted"}>
-                          {t(ACCESS_LABELS[item.accessTier].fa, ACCESS_LABELS[item.accessTier].en)}
-                          {item.accessEmbedded ? "" : t(" (بیرون بسته)", " (not in pack)")}
-                        </Badge>
+                        <Badge tone={item.accessTier === "premium" ? "warn" : "ok"}>{t(ACCESS_LABELS[item.accessTier].fa, ACCESS_LABELS[item.accessTier].en)}</Badge>
                       ) : (
                         <span className="tiny muted">—</span>
                       )}
@@ -829,5 +746,59 @@ function HostFileNameSection({
             )}
       </p>
     </Section>
+  );
+}
+
+/** What a song carries of practice v2: listening, speaking, «گوش بده و کامل کن» per level, «گوش بده و بخون». */
+function PracticeSummaryNote({ summary }: { summary: PracticeSummary }): React.ReactElement {
+  const { t } = useLang();
+  const gap = summary.gapFill;
+  const item = (ok: boolean, fa: string, en: string): React.ReactElement => (
+    <Badge tone={ok ? "ok" : "warn"}>{t(fa, en)}</Badge>
+  );
+  return (
+    <span className="row gap-sm wrap">
+      {item(summary.listening > 0, `${summary.listening} سؤال شنیداری`, `${summary.listening} listening`)}
+      {item(summary.speaking > 0, `${summary.speaking} سؤال گفتاری`, `${summary.speaking} speaking`)}
+      {item(
+        !!gap && gap.easy > 0 && gap.medium > 0 && gap.hard > 0,
+        gap ? `گوش بده و کامل کن: آسون ${gap.easy}، متوسط ${gap.medium}، سخت ${gap.hard} خط` : "گوش بده و کامل کن: ندارد",
+        gap ? `fill-in: easy ${gap.easy}, medium ${gap.medium}, hard ${gap.hard} lines` : "fill-in: none",
+      )}
+      {item(summary.echo > 0, summary.echo ? `گوش بده و بخون: ${summary.echo} خط` : "گوش بده و بخون: ندارد", summary.echo ? `echo: ${summary.echo} lines` : "echo: none")}
+    </span>
+  );
+}
+
+/**
+ * Practice v2 before the export (1.0.62): the app makes no question or game of its
+ * own, so whatever is missing here is missing for the learner. Never a gate.
+ */
+function PracticeBeforeExport({ content, onOpenQuiz }: { content: DraftContent; onOpenQuiz?: () => void }): React.ReactElement {
+  const { t } = useLang();
+  const summary = practiceSummary(content);
+  const gap = summary.gapFill;
+  const full = summary.listening > 0 && !!gap && gap.easy > 0 && gap.medium > 0 && gap.hard > 0 && summary.echo > 0;
+  return (
+    <Callout tone={full ? "ok" : "warn"} title={t("تمرین‌ها در این بسته", "Practice in this pack")}>
+      <div className="stack">
+        <PracticeSummaryNote summary={summary} />
+        {!full ? (
+          <span className="tiny">
+            {t(
+              "اپ هیچ سؤال یا بازی‌ای خودش نمی‌سازد؛ هر چه این‌جا «ندارد» یا ۰ است، در اپ برای این آهنگ نیست. در زبانهٔ «آزمون» دکمه‌های پیشنهاد را بزنید و بازبینی کنید.",
+              "The app makes no question or game of its own: whatever is none or 0 here is missing in the app for this song. Use the suggest buttons in the Quiz tab and review.",
+            )}
+          </span>
+        ) : null}
+        {!full && onOpenQuiz ? (
+          <div className="row gap-sm wrap">
+            <Button size="sm" variant="ghost" onClick={onOpenQuiz}>
+              {t("رفتن به زبانهٔ آزمون", "Go to the Quiz tab")}
+            </Button>
+          </div>
+        ) : null}
+      </div>
+    </Callout>
   );
 }

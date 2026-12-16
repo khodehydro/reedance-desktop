@@ -105,7 +105,7 @@ export function ReeviewSimulator({
   if (!draft || !state) return null;
   const index = draft.cards.findIndex((item) => item.id === open);
   const card: ReeviewCard | undefined = index >= 0 ? draft.cards[index] : undefined;
-  const locked = (cardIndex: number): boolean => freeUser && cardIndex > 0;
+  const locked = (_cardIndex: number): boolean => freeUser;
   const clipOk = card ? clipStatus(card, state.doc.clips[card.id], state.doc.video?.key) === "ok" : false;
   const clipUrl = card ? (state.urls.clips[card.id] ?? null) : null;
   // 1.0.56: a censored card never plays from the film — the film still has the censored scene. Only its cut clip
@@ -175,8 +175,8 @@ export function ReeviewSimulator({
           <Toggle
             checked={freeUser}
             onChange={setFreeUser}
-            label={t("کاربر رایگانِ فیلم پریمیوم", "Free user, premium film")}
-            hint={t("در اپ فقط صحنهٔ اول باز است (limit = 1)", "Only the first scene is open in the app (limit = 1)")}
+            label={t("فیلم پریمیوم، بدون اشتراک", "Premium film, no subscription")}
+            hint={t("در اپ همهٔ صحنه‌ها قفل‌اند (limit = 0)", "Every scene is locked in the app (limit = 0)")}
           />
           <button className="rv-pick" onClick={() => setProgress({ watched: new Set(), practiced: new Set() })}>
             <RotateCcw size={12} /> {t("شروع دوباره (پاک کردن دیده‌شده و تمرین‌شده)", "Start over (clear watched and practised)")}
@@ -323,7 +323,7 @@ function LockedScreen({ onBack }: { onBack: () => void }): React.ReactElement {
       <div className="rvp-locked">
         <Lock size={28} />
         <strong>{t("فیلم پریمیوم", "Premium film")}</strong>
-        <p>{t("صحنهٔ اول باز است؛ بقیهٔ صحنه‌ها با اشتراک پریمیوم باز می‌شوند.", "The first scene is open; the rest unlock with Premium.")}</p>
+        <p>{t("همهٔ صحنه‌های این فیلم با اشتراک پریمیوم باز می‌شوند.", "Every scene of this film unlocks with Premium.")}</p>
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ import { validatePublishedReeview } from "./reeviewValidation";
 import type { PublishedReeview } from "../shared/reeview";
 
 import { classifyPackName, MAX_CONTENT_VERSION, packageUrlName } from "../shared/packNames";
-import { catalogAccessOf, readPackAccess, type ContentAccessTier } from "../shared/access";
+import { ACCESS_MISSING, catalogAccessOf, readPackAccess, type ContentAccessTier } from "../shared/access";
 
 export {
   classifyPackName,
@@ -59,11 +59,8 @@ export interface PackInspection {
   sizeBytes: number;
   entries: string[];
   hasCover: boolean;
-  /**
-   * Access tier inside the content JSON (1.0.59). `declared: false` = no
-   * `access` block (older pack): the app keeps the catalog record's value.
-   */
-  access: { tier: ContentAccessTier; declared: boolean };
+  /** Access tier inside the content JSON (1.0.59); null = missing, which is a problem (1.0.62). */
+  access: ContentAccessTier | null;
   /** Version and hash carried by a `v<code>-<sha256>.rdpack` file name, when the name has that shape. */
   name?: { version: number; sha256: string };
 }
@@ -90,7 +87,7 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     sizeBytes: bytes.length,
     entries: [],
     hasCover: false,
-    access: { tier: "free", declared: false },
+    access: null,
   };
   const fail = (message: string): PackInspection => {
     result.problems.push(message);
@@ -226,7 +223,8 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
   if (content !== undefined) {
     const access = readPackAccess(content);
     if ("error" in access) result.problems.push(`access: ${access.error}`);
-    else result.access = access;
+    else if (access.tier === null) result.problems.push(ACCESS_MISSING);
+    else result.access = access.tier;
   }
 
   if (result.name && result.version !== null && result.name.version !== result.version) {
@@ -351,11 +349,11 @@ export function checkAgainstCatalog(inspection: PackInspection, entry: CatalogEn
     problems.push(`pack version ${inspection.version ?? "missing"} ≠ catalog packageVersion ${entry.packageVersion}`);
   if (entry.packageSha256 !== undefined && entry.packageSha256 !== inspection.sha256) problems.push("sha256 differs from catalog packageSha256");
   if (entry.packageSizeBytes !== undefined && entry.packageSizeBytes !== inspection.sizeBytes) problems.push("size differs from catalog packageSizeBytes");
-  // 1.0.59: a pack that declares its tier must agree with the catalog (unknown catalog values count as paid).
-  if (entry.access !== undefined && inspection.access.declared) {
-    const catalog = entry.access === "free" ? "free" : "paid";
-    const pack = catalogAccessOf(inspection.access.tier);
-    if (catalog !== pack) problems.push(`access in the pack is ${inspection.access.tier} (${pack}) but the catalog says ${entry.access}`);
+  // The panel takes the catalog value from the pack; a record that disagrees (or has none) is refused.
+  if (inspection.access) {
+    const pack = catalogAccessOf(inspection.access);
+    if (entry.access === undefined) problems.push(`the catalog record has no access; the pack says ${pack}`);
+    else if (entry.access !== pack) problems.push(`access in the pack is ${inspection.access} (${pack}) but the catalog says ${entry.access}`);
   }
   return problems;
 }

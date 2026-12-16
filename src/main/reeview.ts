@@ -1030,8 +1030,8 @@ export interface ReeviewExportOutcome {
   versionCode: number;
   clips: number;
   clipBytes: number;
-  /** Access tier of this pack (1.0.59): `embedded` = written into reeview.json. */
-  access: { tier: ContentAccessTier | null; embedded: boolean };
+  /** Access tier written into reeview.json (1.0.59; required since 1.0.62). */
+  access: { tier: ContentAccessTier };
   /** Installed size on the phone: reeview.json stays, the clips can be removed (1.0.60). */
   storage?: PackStorage;
 }
@@ -1057,18 +1057,16 @@ function nextReeviewVersion(doc: ReeviewProjectDoc, dir: string): number {
 export function exportReeviewPack(
   projectId: string,
   archiveRoot: string,
-  options: { access?: ContentAccessTier; embedAccess?: boolean } = {},
+  options: { access?: ContentAccessTier } = {},
 ): ReeviewExportOutcome {
   if (!archiveRoot) throw new Error("choose the archive folder in Settings first / اول پوشهٔ آرشیو را در تنظیمات انتخاب کنید");
   if (options.access !== undefined && !cleanAccessTier(options.access)) throw new Error('access must be "free" or "premium"');
   let doc = readReeviewDoc(projectId);
   // Access tier (1.0.59): the one chosen with this export is remembered for the next.
   if (options.access && doc.access !== options.access) doc = writeReeviewDoc({ ...doc, access: options.access });
+  // Every pack carries its tier (1.0.62): never a silent default.
   const tier = doc.access ?? null;
-  if (options.embedAccess && !tier) {
-    throw new Error("choose the access of this pack first: free or premium / اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
-  }
-  const embed = !!options.embedAccess && !!tier;
+  if (!tier) throw new Error("choose the access of this pack first: free or premium / اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
   const issues = validateReeviewDraft(doc.draft, doc.video?.durationMs);
   const state = reeviewState(projectId, doc);
   const readiness = reeviewReadiness(
@@ -1081,7 +1079,7 @@ export function exportReeviewPack(
   const dir = packageDirFor(archiveRoot, doc.draft.targetLanguage, doc.draft.movieId);
   fs.mkdirSync(dir, { recursive: true });
   const versionCode = nextReeviewVersion(doc, dir);
-  const published = buildPublishedReeview(doc.draft, doc.clips, versionCode, embed && tier ? tier : undefined);
+  const published = buildPublishedReeview(doc.draft, doc.clips, versionCode, tier);
   const problems = validatePublishedReeview(published).filter((item) => item.severity === "error");
   if (problems.length) throw new Error(`reeview.json is not valid:\n${formatList(problems)}`);
   const json = Buffer.from(JSON.stringify(published, null, 2), "utf8");
@@ -1113,7 +1111,7 @@ export function exportReeviewPack(
     const bytes = reopened.files[card.clip.path];
     if (!bytes || crypto.createHash("sha256").update(bytes).digest("hex") !== card.clip.sha256) throw new Error(`verification failed for ${card.clip.path}`);
   }
-  if ((film.access?.tier ?? null) !== (embed ? tier : null)) throw new Error("verification failed: reeview.json does not carry the chosen access");
+  if (film.access?.tier !== tier) throw new Error("verification failed: reeview.json does not carry the chosen access");
 
   const sha = crypto.createHash("sha256").update(pack).digest("hex");
   const fileName = packFileName(versionCode, sha);
@@ -1131,7 +1129,7 @@ export function exportReeviewPack(
         bytes: pack.length,
         sha256: sha,
         contentVersionCode: versionCode,
-        ...(tier ? { access: tier, accessEmbedded: embed } : {}),
+        access: tier,
       },
     ].slice(-50),
   });
@@ -1143,7 +1141,7 @@ export function exportReeviewPack(
     versionCode,
     clips: doc.draft.cards.length,
     clipBytes,
-    access: { tier, embedded: embed },
+    access: { tier },
     storage,
   };
 }

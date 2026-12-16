@@ -47,7 +47,6 @@ export function ClassTab({
   const toast = useToast();
   const [view, setView] = useState<View>("edit");
   const [state, setState] = useState<ClassState | null>(null);
-  const [publish, setPublish] = useState(false);
   const [selection, setSelection] = useState<ClassSelection>({ kind: "meta" });
   const [simRequest, setSimRequest] = useState<SimulatorRequest | null>(null);
   const cls = content.class;
@@ -58,10 +57,6 @@ export function ClassTab({
       .state(projectId)
       .then((value) => active && setState(value))
       .catch((reason) => active && toast.push(errorText(reason), "bad"));
-    void api.settings
-      .get()
-      .then((settings) => active && setPublish(!!settings.publishClass))
-      .catch(() => undefined);
     return () => {
       active = false;
     };
@@ -72,7 +67,7 @@ export function ClassTab({
   const doc = state?.doc ?? emptyClassStore();
   const timings = useMemo(() => resolveClassTimings(cls, doc), [cls, doc]);
   const plain = useMemo(() => plainTimings(timings), [timings]);
-  const readiness = useMemo(() => classReadiness(content, doc, publish), [content, doc, publish]);
+  const readiness = useMemo(() => classReadiness(content, doc), [content, doc]);
   const issues = useMemo(() => (cls ? classIssues(content) : []), [cls, content]);
   const estimate = useMemo(() => (cls ? estimateClass(cls, content.lyrics, plain) : null), [cls, content.lyrics, plain]);
   const urls = useMemo(() => state?.urls ?? {}, [state?.urls]);
@@ -189,7 +184,6 @@ export function ClassTab({
                 </Badge>
               ) : null}
               {readiness.complete ? <Badge tone="ok">{t("آمادهٔ انتشار", "ready to publish")}</Badge> : <Badge tone="warn">{t("ناقص", "incomplete")}</Badge>}
-              <Badge tone={publish ? "ok" : "muted"}>{publish ? t("انتشار: روشن", "publish: on") : t("انتشار: خاموش", "publish: off")}</Badge>
             </div>
           </div>
         </div>
@@ -269,7 +263,7 @@ export function ClassTab({
         ) : view === "review" ? (
           <div className="ct-review">
             <Section title={t("آمادگی انتشار", "Publishing readiness")} icon={ClipboardCheck}>
-              <ReadinessPanel readiness={readiness} publish={publish} />
+              <ReadinessPanel readiness={readiness} />
             </Section>
             <Section
               title={t("خطاها و هشدارها", "Errors and warnings")}

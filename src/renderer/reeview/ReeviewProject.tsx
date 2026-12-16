@@ -22,7 +22,7 @@ import type { ReeviewExportResult, ReeviewFfProgress } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { DropZone } from "../components/DropZone";
-import { AccessTierPicker, usePublishAccess } from "../components/AccessTierPicker";
+import { AccessTierPicker } from "../components/AccessTierPicker";
 import { PackStorageNote } from "../components/PackStorageNote";
 import { ACCESS_LABELS, type ContentAccessTier } from "@shared/access";
 import { Badge, Button, Callout, Progress, Select, Spinner, Tabs, useToast } from "../components/ui";
@@ -275,7 +275,6 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
   };
 
   // Access tier (1.0.59): free / premium, stored in the project and sent with the export.
-  const [publishAccess, setPublishAccess] = usePublishAccess((message) => toast.push(message, "bad"));
   const [accessSaving, setAccessSaving] = useState(false);
   const chooseAccess = async (tier: ContentAccessTier): Promise<void> => {
     setAccessSaving(true);
@@ -674,8 +673,6 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
             <AccessTierPicker
               tier={doc.access ?? null}
               onChange={(tier) => void chooseAccess(tier)}
-              publish={publishAccess}
-              onPublishChange={(value) => void setPublishAccess(value)}
               contentFile="reeview.json"
               disabled={exporting || accessSaving}
             />
@@ -689,13 +686,11 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                   <br />
                   {formatBytes(exported.bytes)} · {exported.clips} clips · sha256 {exported.sha256.slice(0, 16)}…
                 </div>
-                {exported.access.tier ? (
-                  <div className="tiny">
-                    {t(ACCESS_LABELS[exported.access.tier].fa, ACCESS_LABELS[exported.access.tier].en)}
-                    {" · "}
-                    {exported.access.embedded ? t("داخل reeview.json", "inside reeview.json") : t("فقط در استودیو (داخل بسته نیست)", "studio only (not in the pack)")}
-                  </div>
-                ) : null}
+                <div className="tiny">
+                  {t(ACCESS_LABELS[exported.access.tier].fa, ACCESS_LABELS[exported.access.tier].en)}
+                  {" · "}
+                  {t("داخل reeview.json", "inside reeview.json")}
+                </div>
                 {exported.storage ? (
                   <div>
                     <PackStorageNote storage={exported.storage} />
@@ -712,7 +707,7 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                   .map((record) => (
                     <li key={record.fileName}>
                       v{record.contentVersionCode} · {formatBytes(record.bytes)} · {record.at.slice(0, 16).replace("T", " ")}
-                      {record.access ? ` · ${record.access}${record.accessEmbedded ? "" : " (studio only)"}` : ""}
+                      {record.access ? ` · ${record.access}` : ""}
                     </li>
                   ))}
               </ul>

@@ -24,6 +24,7 @@ import type {
   Lesson,
   LyricLine,
   OrderQuestion,
+  PracticeSummary,
   Question,
   QuestionListen,
   TypingQuestion,
@@ -297,8 +298,6 @@ function echoIssues(content: DraftContent, echo: EchoLines, lineIndex: Map<strin
 export function publishedPracticeIssues(lesson: Lesson): Issue[] {
   const issues: Issue[] = [];
   const duration = lesson.media.audio.durationMs;
-  // A lesson without any practice v2 part (Settings → publishPractice off) keeps the v1 rules.
-  const v2 = hasPracticeV2(lesson);
   lesson.questions.forEach((question, index) => {
     const path = `questions[${index}]`;
     if (question.listen) {
@@ -314,7 +313,7 @@ export function publishedPracticeIssues(lesson: Lesson): Issue[] {
         issues.push({ path: `${path}.listen`, message: `the clip is longer than ${LISTEN_MAX_MS / 1000} s; use fewer lines`, severity: "error" });
       }
     }
-    if (v2 && question.type === "order" && (question.chunksLanguage ?? "target") === "target" && !question.translationFa?.trim()) {
+    if (question.type === "order" && (question.chunksLanguage ?? "target") === "target" && !question.translationFa?.trim()) {
       issues.push({ path: `${path}.translationFa`, message: "an order question needs its Persian meaning (translationFa)", severity: "error" });
     }
   });
@@ -366,40 +365,15 @@ export function publishEcho(echo: EchoLines | undefined): EchoLines | undefined 
   return echo?.lineIds?.length ? { version: 1, lineIds: [...echo.lineIds] } : undefined;
 }
 
-/** True when the lesson carries anything an app before practice v2 would reject or misread. */
-export function hasPracticeV2(lesson: Pick<Lesson, "questions" | "gapFill" | "echo">): boolean {
-  return (
-    !!lesson.gapFill ||
-    !!lesson.echo ||
-    lesson.questions.some((question) => question.type === "speak" || !!question.listen || (question.type === "order" && (!!question.extraChunks || !!question.chunksLanguage)))
-  );
-}
-
-/**
- * Settings → publishPractice off: lesson.json as before 1.0.61. Listening, speaking
- * and Persian-piece questions are left out (an older app cannot play or show them),
- * `extraChunks` / `chunksLanguage` / `gapFill` / `echo` are removed. Throws when no
- * question would be left (lesson v1 needs one).
- */
-export function withoutPracticeV2(lesson: Lesson): Lesson {
-  const questions = lesson.questions
-    .filter((question) => question.type !== "speak" && !question.listen && !(question.type === "order" && question.chunksLanguage === "fa"))
-    .map((question) => {
-      if (question.type !== "order") return question;
-      const { extraChunks: _extra, chunksLanguage: _language, ...rest } = question;
-      void _extra;
-      void _language;
-      return rest as OrderQuestion;
-    });
-  if (questions.length === 0) {
-    throw new Error(
-      "همهٔ سؤال‌ها شنیداری یا گفتاری‌اند و با خاموش بودن «انتشار تمرین‌های نسخهٔ ۲» سؤالی نمی‌ماند / every question is a listening or speaking one: with Settings → publishPractice off no question is left",
-    );
-  }
-  const { gapFill: _gap, echo: _echo, ...rest } = lesson;
-  void _gap;
-  void _echo;
-  return { ...rest, questions };
+/** What the lesson carries of practice v2 (the export result shows it). */
+export function practiceSummary(lesson: Pick<Lesson, "questions" | "gapFill" | "echo">): PracticeSummary {
+  const count = (level: GapLevel): number => lesson.gapFill?.levels?.[level]?.filter((row) => row.tokens.length > 0).length ?? 0;
+  return {
+    listening: lesson.questions.filter((question) => !!question.listen).length,
+    speaking: lesson.questions.filter((question) => question.type === "speak").length,
+    gapFill: lesson.gapFill ? { easy: count("easy"), medium: count("medium"), hard: count("hard") } : null,
+    echo: lesson.echo?.lineIds?.length ?? 0,
+  };
 }
 
 /* ------------------------------------------------------------------ */

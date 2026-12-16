@@ -20,7 +20,7 @@ import { ClassCheckCard } from "../class/ClassCheckCard";
  *  - After the last question the box folds with «۲ از ۳ درست» and «باکس بعدی».
  *  - «پخش همه» plays only the voices; their questions wait with
  *    «سؤال‌ها منتظر تو هستند».
- *  - Free preview: only the first box is open.
+ *  - «پریمیوم بدون اشتراک»: every box is locked (premium guide P10; no free box).
  * Boxes without audio play silently for their estimated length.
  */
 
@@ -83,7 +83,7 @@ export function VoicesSimulator({
   const { t } = useLang();
   const song = useSegmentAudio();
   const cue = useCue();
-  const [freeOnly, setFreeOnly] = useState(false);
+  const [noSubscription, setNoSubscription] = useState(false);
   const [dark, setDark] = useState(false);
   const [runs, setRuns] = useState<Record<string, BoxRun>>({});
   const [openId, setOpenId] = useState<string | null>(voices.boxes[0]?.id ?? null);
@@ -97,7 +97,7 @@ export function VoicesSimulator({
   const lines = useMemo(() => new Map(content.lyrics.map((line) => [line.id, line])), [content.lyrics]);
   const boxes = voices.boxes;
   const runOf = useCallback((box: VoiceBox): BoxRun => runs[box.id] ?? freshRun(box), [runs]);
-  const locked = (index: number): boolean => freeOnly && index > 0;
+  const locked = (_index: number): boolean => noSubscription;
   const doneCount = boxes.filter((box) => runOf(box).phase === "done").length;
 
   // An edit of the boxes restarts the simulator.
@@ -451,7 +451,7 @@ export function VoicesSimulator({
               ))}
             </div>
             <div className="vs-list">{boxes.map(boxCard)}</div>
-            {freeOnly && boxes.length > 1 ? <p className="vs-paywall">بقیهٔ باکس‌ها با اشتراک باز می‌شوند.</p> : null}
+            {noSubscription ? <p className="vs-paywall">این آهنگ پریمیوم است؛ ویس‌ها با اشتراک باز می‌شوند.</p> : null}
           </div>
           <div className="phone-home" />
         </div>
@@ -464,7 +464,12 @@ export function VoicesSimulator({
               {t("شروع دوباره", "Start over")}
             </Button>
           </div>
-          <Toggle checked={freeOnly} onChange={setFreeOnly} label={t("کاربر رایگان (فقط باکس ۱)", "Free user (box 1 only)")} />
+          <Toggle
+            checked={noSubscription}
+            onChange={setNoSubscription}
+            label={t("آهنگ پریمیوم، بدون اشتراک", "Premium song, no subscription")}
+            hint={t("در اپ همهٔ باکس‌ها قفل‌اند (باکس رایگان وجود ندارد)", "Every box is locked in the app (there is no free box)")}
+          />
           <Toggle checked={dark} onChange={setDark} label={t("تم تیره", "Dark theme")} />
         </div>
         <div className="preview-card">

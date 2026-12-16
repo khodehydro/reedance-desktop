@@ -368,6 +368,18 @@ export interface TypingQuestion extends QuestionBase {
   accepted: string[];
 }
 
+/** What a song export wrote of practice v2 (shown in the export result). */
+export interface PracticeSummary {
+  /** Questions with `listen`. */
+  listening: number;
+  /** `speak` questions. */
+  speaking: number;
+  /** Lines with a gap, per level. */
+  gapFill: { easy: number; medium: number; hard: number } | null;
+  /** Lines of «گوش بده و بخون». */
+  echo: number;
+}
+
 /** Speaking practice (Android 0.1.11 `speak`; Studio 1.0.61): say `text`, scored offline. */
 export interface SpeakQuestion extends QuestionBase {
   type: "speak";
@@ -633,8 +645,8 @@ export interface ReetalkDialogue {
   learning: ReetalkLearning;
   /** `cover` is optional since Studio 1.0.24: the app can show a catalog image link instead. */
   media: { audio: ReetalkMediaAudio; cover?: ReetalkMediaCover };
-  /** Free / premium (1.0.59), same block as lesson.json. */
-  access?: ContentAccess;
+  /** Free / premium (1.0.59), same block as lesson.json; every pack carries it (1.0.62). */
+  access: ContentAccess;
 }
 
 /** Signed `latest.json` payload for ReeTalk (manifestVersion 2). */
@@ -741,13 +753,13 @@ export interface Lesson {
   highlights?: LessonHighlights;
   /** Pack version inside the pack (1.0.28, contracts/lesson-release.fragment.json). */
   release?: LessonRelease;
-  /** Free / premium, chosen at the final export (1.0.59, contracts/lesson-access.fragment.json). */
-  access?: ContentAccess;
+  /** Free / premium, chosen at the final export (1.0.59, contracts/lesson-access.fragment.json); every pack carries it (1.0.62). */
+  access: ContentAccess;
   /** Song class with per-segment timings (1.0.46, contracts/lesson-class.fragment.json). */
   class?: SongClass;
   /** Teacher voices, one audio file per box (1.0.48, contracts/lesson-voices.fragment.json). */
   voices?: SongVoices;
-  /** Practice v2 (1.0.61, contracts/lesson-practice.fragment.json), with Settings → publishPractice. */
+  /** Practice v2 (1.0.61, contracts/lesson-practice.fragment.json): authored in the draft, always published. */
   gapFill?: GapFill;
   echo?: EchoLines;
 }
@@ -919,10 +931,8 @@ export interface ExportSummary {
   signatureKeyId: string;
   exportedAt: string;
   usedTestKeys: boolean;
-  /** Tier this export was made with (1.0.59); null = before 1.0.59 or never chosen. */
+  /** Tier written inside this pack (1.0.59; every pack carries one since 1.0.62). */
   accessTier: ContentAccessTier | null;
-  /** Whether that tier is written inside the pack. */
-  accessEmbedded: boolean;
   fileState: "present" | "missing";
   superseded: boolean;
   publication: {
@@ -1062,8 +1072,8 @@ export interface ReeviewExportResult {
   versionCode: number;
   clips: number;
   clipBytes: number;
-  /** Access tier of this pack (1.0.59): `embedded` = written into reeview.json. */
-  access: { tier: ContentAccessTier | null; embedded: boolean };
+  /** Access tier written into reeview.json (1.0.59; required since 1.0.62). */
+  access: { tier: ContentAccessTier };
   /** Installed size on the phone: reeview.json stays, the clips can be removed (1.0.60). */
   storage?: PackStorage;
 }
@@ -1195,7 +1205,7 @@ export interface ExportOutcome {
   releaseEmbedded?: boolean;
   /** Song class (1.0.46): set when the draft has a class. */
   classPublished?: boolean;
-  /** Why the class stayed out of this pack (switch on but incomplete). */
+  /** Why the class stayed out of this pack (incomplete; never blocks the song). */
   classSkippedReason?: string;
   /** The same reason in Persian (what the export tab shows). */
   classSkippedReasonFa?: string;
@@ -1203,12 +1213,12 @@ export interface ExportOutcome {
   voicesPublished?: boolean;
   voicesSkippedReason?: string;
   voicesSkippedReasonFa?: string;
-  /** Access tier of this export (1.0.59): `embedded` = written inside the pack. */
-  access?: { tier: ContentAccessTier | null; embedded: boolean };
+  /** Access tier written inside the pack (1.0.59; required since 1.0.62). */
+  access?: { tier: ContentAccessTier };
   /** Installed size on the phone, split into the lesson that stays and the media the user can remove (1.0.60). */
   storage?: PackStorage;
-  /** Practice v2 (1.0.61): what the draft authored and whether it went into lesson.json (Settings → publishPractice). */
-  practice?: { published: boolean; listening: number; speaking: number; gapFill: boolean; echo: boolean };
+  /** Practice v2 (1.0.61): what went into lesson.json (src/shared/practice.ts practiceSummary). */
+  practice?: PracticeSummary;
   usedTestKeys: boolean;
   verification: {
     packLength: number;
@@ -1301,32 +1311,6 @@ export interface Settings {
   theme: ThemeMode;
   reducedMotion: boolean;
   allowTestKeys: boolean;
-  /**
-   * «انتشار کلاس در بسته» (1.0.46): a complete song class goes into the pack.
-   * Off until most users run the Android build that reads `class`.
-   */
-  publishClass: boolean;
-  /**
-   * «انتشار ویس‌ها در بسته» (1.0.48): complete teacher voices go into the
-   * pack. Off until most users run the Android build that reads `voices`
-   * (an older app rejects a lesson.json with an unknown root field).
-   */
-  publishVoices: boolean;
-  /**
-   * «نوشتن نوع دسترسی در بسته» (1.0.59): lesson.json / dialogue.json /
-   * reeview.json get `access: {tier}` (free / premium). Off until most users
-   * run the Android build that reads `access` (an older app rejects an
-   * unknown root field). The tier is chosen and remembered either way.
-   */
-  publishAccess?: boolean;
-  /**
-   * «انتشار تمرین‌های نسخهٔ ۲» (1.0.61): listening questions (`listen`),
-   * speaking questions, order pieces (`extraChunks`, `chunksLanguage`),
-   * `gapFill` and `echo` go into lesson.json. Off until most users run the
-   * Android build that reads them (an older app rejects unknown fields and
-   * makes its own listening questions). The draft keeps them either way.
-   */
-  publishPractice?: boolean;
   /**
    * «نام اپراتور» (1.0.55): who made a work package (.rdwork). Written with the
    * date into every package and shown in the studio when it is imported.

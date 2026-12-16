@@ -170,8 +170,8 @@ export interface PublishedReeview extends ReeviewCommon {
   contentType: "reeview";
   schemaVersion: 1;
   contentVersionCode: number;
-  /** Free / premium (1.0.59), same block as lesson.json; absent with the Settings switch off. */
-  access?: ContentAccess;
+  /** Free / premium (1.0.59), same block as lesson.json; every pack carries it (1.0.62). */
+  access: ContentAccess;
   cards: PublishedReeviewCard[];
 }
 
@@ -918,7 +918,7 @@ export function buildPublishedReeview(
   draft: ReeviewDraft,
   clips: Record<string, ReeviewClip>,
   contentVersionCode: number,
-  access?: ContentAccessTier,
+  access: ContentAccessTier,
 ): PublishedReeview {
   const {
     draftSchemaVersion: _version,
@@ -941,7 +941,8 @@ export function buildPublishedReeview(
     schemaVersion: 1,
     contentVersionCode,
     ...common,
-    ...(access ? { access: { tier: access } } : {}),
+    // Every pack carries its tier (1.0.59, required 1.0.62).
+    access: { tier: access },
     cards: cards.map((full) => {
       const clip = clips[full.id];
       if (!clip) throw new Error(`${full.id} has no clip`);
@@ -1062,9 +1063,8 @@ export interface ReeviewExportRecord {
   bytes: number;
   sha256: string;
   contentVersionCode: number;
-  /** Tier of this pack (1.0.59); `accessEmbedded` = written into reeview.json. */
-  access?: ContentAccessTier;
-  accessEmbedded?: boolean;
+  /** Tier written into this pack's reeview.json (1.0.59). */
+  access: ContentAccessTier;
 }
 
 export interface ReeviewProjectDoc {

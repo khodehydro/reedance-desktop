@@ -6,7 +6,6 @@
  */
 import { cleanAccessTier, type ContentAccessTier } from "../shared/access";
 import { audit, flushNow, get, run } from "./db";
-import { getSettings } from "./settings";
 import { nowIso } from "./util";
 
 export function getContentAccess(contentId: string): ContentAccessTier | null {
@@ -30,25 +29,22 @@ export function setContentAccess(contentId: string, tier: ContentAccessTier | nu
 }
 
 export interface AccessDecision {
-  /** The tier this export carries in the Studio history (null = not chosen, switch off). */
-  tier: ContentAccessTier | null;
-  /** Whether the content JSON of the pack gets `access` (Settings → publishAccess). */
-  embed: boolean;
+  /** The tier written into the content JSON of the pack (always, since 1.0.62). */
+  tier: ContentAccessTier;
 }
 
 /**
  * The tier of one export: the one passed with the export (saved for next
- * time), else the stored one. With «write the access tier into the pack» on,
- * a tier is required: an export must never silently default to free.
+ * time), else the stored one. Every pack carries it, so a tier is required:
+ * an export must never silently default to free.
  */
 export function resolveExportAccess(contentId: string, requested: unknown, auditTarget: string): AccessDecision {
   const asked = cleanAccessTier(requested);
   if (requested !== undefined && requested !== null && asked === null) throw new Error('access must be "free" or "premium"');
   if (asked) setContentAccess(contentId, asked, auditTarget);
   const tier = asked ?? getContentAccess(contentId);
-  const embed = getSettings().publishAccess === true;
-  if (embed && tier === null) {
+  if (tier === null) {
     throw new Error("choose the access of this pack first: free or premium / اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
   }
-  return { tier, embed: embed && tier !== null };
+  return { tier };
 }

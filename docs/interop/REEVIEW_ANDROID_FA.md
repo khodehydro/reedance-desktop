@@ -51,7 +51,7 @@
 | D2 | پیشرفت کارت‌ها (دیده‌شده، تمرین‌شده، آخرین کارت) در SharedPreferences `reeview_progress` است، مثل `VoicesProgressStore`. | داده کوچک و محلی است و به جست‌وجوی SQL نیازی ندارد. |
 | D3 | شمای ReeView **یک فایل خودبسنده** است (`reeview.schema.json`). تعریف‌های درس آهنگ (word، grammarItem، phrase، question و…) داخل همین فایل ادغام شده‌اند و همهٔ `$ref`ها به شکل `#/$defs/...` هستند. | `LessonValidation` فقط `$ref` محلی را می‌فهمد. فایل را استودیو می‌سازد و تست استودیو نشان می‌دهد که فقط کلیدواژه‌های پشتیبانی‌شدهٔ اندروید در آن هست. |
 | D4 | اپ **دقیقاً همان قاعده‌هایی** را اجرا می‌کند که استودیو هنگام ساختن بسته اجرا می‌کند (schema + RV1 تا RV12)، نه بیشتر. شمار کارت‌ها (۵ تا ۳۵)، شمار جمله‌ها (۲ تا ۵) و قاعده‌های کیفیت W* فقط کار استودیو هستند. | نباید پیش بیاید که استودیو بسته‌ای را بپذیرد و اپ ردش کند. حد سخت را schema می‌گذارد: ۱ تا ۳۵ کارت و ۱ تا ۱۶ جمله. |
-| D5 | فیلم‌های پولی (`access: "paid"`) فقط با اشتراک دانلود می‌شوند، مثل ری‌تاک. اگر بسته نصب باشد و اشتراک تمام شود، `LessonAccess.limit("reeview") = 1` است: فقط کارت اول باز می‌ماند و بقیه قفل می‌شوند. | بسته‌ها بزرگ‌اند (تا ۲۵۶ مگابایت) و پیش‌نمایشِ با دانلود منطقی نیست. |
+| D5 | **(بازنویسی 1.0.62، طبق [`PREMIUM_ACCESS_ANDROID_FA.md`](PREMIUM_ACCESS_ANDROID_FA.md) P10)** نوع دسترسی از `access.tier` خود بسته است (اجباری؛ بستهٔ بی‌`access` رد می‌شود) و رکورد کاتالوگ باید با آن برابر باشد (`premium` = `paid`). فیلم پریمیوم فقط با اشتراک دانلود می‌شود. اگر بسته نصب باشد و اشتراک تمام شود، `LessonAccess.limit("reeview") = 0`: **هیچ** کارتی باز نیست (کارت اول هم نه). | خواستهٔ محصول: کل محتوای پریمیوم تا تمدید قفل است؛ پیش‌نمایش وجود ندارد. |
 | D6 | پلیر کارت و صفحهٔ کارت با `FLAG_SECURE` قفل‌اند (`SecureWindow`). روی `SurfaceView` هم `setSecure(true)` صدا زده می‌شود. | محتوای فیلم دارای حق نشر است. |
 | D7 | پخش جمله فقط صوتی است: همان فایل `clip-c-N.mp4`، با یک ExoPlayer جدا، تراک ویدئو خاموش، و clipping از `startMs` تا `endMs` همان جمله. | خواستهٔ قطعی محصول. این روش کلیپ جدا یا فایل صوتی جدا لازم ندارد. |
 | D8 | به وابستگی تازه نیازی نیست. ویدئو با `ExoPlayer.setVideoSurfaceView` روی یک `SurfaceView` داخل `AndroidView` نمایش داده می‌شود و `media3-ui` لازم نیست. | APK کوچک می‌ماند و ریسک نسخهٔ کتابخانه هم نیست. |
@@ -380,10 +380,10 @@ internal fun reeViewUpdate(spec: ReeViewPackSpec, installed: InstalledReeView?):
       "access": "free",
       "cardCount": 5,
       "durationMs": 70100,
-      "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack",
+      "packageUrl": "https://dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/v000001-8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16.rdpack",
       "packageVersion": 1,
-      "packageSha256": "c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab",
-      "packageSizeBytes": 212360
+      "packageSha256": "8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16",
+      "packageSizeBytes": 212376
     }
   ]
 }
@@ -391,7 +391,7 @@ internal fun reeViewUpdate(spec: ReeViewPackSpec, installed: InstalledReeView?):
 
 - نام فیلدهای بسته (`packageUrl`، `packageVersion`، `packageSha256` و `packageSizeBytes`) همان نام‌های پنل و `CatalogEntry` استودیو با `kind: "reeview"` و `movieId` است. برای ReeView نام‌های قدیمی ری‌تاک (`downloadUrl`، `downloadBytes` و…) **پذیرفته نمی‌شوند**.
 - `cardCount` و `durationMs` (جمع `clip.durationMs`) فقط برای نمایش پیش از دانلودند. بعد از نصب، عدد واقعی از `reeview.json` خوانده می‌شود.
-- `access` یکی از `"free"` یا `"paid"` است. مقدار ناشناخته را `"paid"` حساب کن.
+- `access` **اجباری** و یکی از `"free"` یا `"paid"` است و باید با `access.tier` بسته برابر باشد؛ رکورد بی‌`access`، مقدار ناشناخته یا ناهمسان = نصب رد می‌شود (سند پریمیوم P4). برای کاشی فیلمِ هنوز دانلودنشده، مقدار ناشناخته مثل `"paid"` نمایش داده می‌شود.
 - `coverUrl` خالی یعنی کاشی رنگی با عنوان. بعد از نصب می‌شود قاب ثانیهٔ ۱ از `clip-c-1.mp4` را با `MediaMetadataRetriever.getFrameAtTime(1_000_000)` به‌عنوان کاور محلی نشان داد (در IO و با کش در حافظه). این کاور فقط داخل اپ است و صفحه‌اش هم امن است.
 - **در نسخهٔ release، فهرست `films` خالی می‌ماند** تا اولین فیلم واقعی منتشر شود. کاشی ReeView در «یادگیری» فقط وقتی دیده می‌شود که برای زبان فعلی دست‌کم یک فیلم باشد (§۱۰.۱). نمونهٔ بالا فقط شکل فایل را نشان می‌دهد. برای آزمودن روی دستگاه، یک `src/debug/assets/reeview_catalog.json` بساز که به فایل فیکسچر روی یکی از سه میزبان مجاز اشاره کند (مثلاً فایل `v000001-…rdpack` را در `dl.reedance.ir/reeview/en/en-the-lighthouse-keeper/` بگذار). این فایل در release نمی‌آید.
 
@@ -468,7 +468,7 @@ internal fun reeViewReviewLesson(film: JsonObject): JsonObject = JsonObject().ap
 | `reviews` (combine) | به شرط فعلی این را اضافه کن: `\|\| isReeViewSongId(it.songId) && reeViewLanguage(it.songId) == prefs.targetLanguage` |
 | `bookmarks` | `settings` را به combine اضافه کن و همان شرط را بگذار |
 | `lessonForReview(songId)` | `isReeViewSongId(songId) -> reeView.installedFilm(reeViewMovieId(songId))?.let(::reeViewReviewLesson)`. اگر فیلم نصب نباشد، `null` است و کارت فعلاً رد می‌شود ولی پیشرفتش می‌ماند |
-| `toggleBookmark` | برای `songId` با پیشوند `reeview:`، دسترسی را از کاتالوگ ReeView بگیر (`LessonAccess(premium = film.access == "paid", subscribed)`)، نه از `catalog` آهنگ‌ها. بقیه همان است: نشان واژه، یک `ReviewCard` هم می‌سازد |
+| `toggleBookmark` | برای `songId` با پیشوند `reeview:`، دسترسی را از `ContentAccessStore.tierOf("reeview:<movieId>")` بگیر (همان `access.tier` بسته؛ سند پریمیوم §۴.۳)، نه از کاتالوگ. بقیه همان است: نشان واژه، یک `ReviewCard` هم می‌سازد |
 | تازه: `recordReeView(entry, answer, grade)` | `QuizResult(entry.key.songId /* cardKey */, entry.key.questionId, installedVersion, json(answer), grade.correct)` + برای هر `grade.missed`: `ReviewCard(id, 1, now, old?.savedAt ?: now, reeViewFilmId(movieId))`. یعنی جواب غلط، واژه‌های مرتبط را به لایتنر فیلم می‌فرستد، مثل `record` آهنگ |
 | `LessonPracticeSession` | پارامتر اختیاری `onGrade: suspend (GymQuestion, List<String>, Grade) -> Unit = model::recordGym` بگیر و صفحهٔ ReeView `model::recordReeView` را بدهد |
 
@@ -496,7 +496,7 @@ internal fun reeViewReviewLesson(film: JsonObject): JsonObject = JsonObject().ap
 
 - بالای صفحه: عنوان، `work` (مثلاً «انیمیشن · ۲۰۲۴»)، سطح، `summaryFa` و دکمهٔ دانلود، به‌روزرسانی یا حذف (§۸.۲). پیشرفت دانلود سه مرحله دارد: «دانلود» با درصد، «باز کردن» و «بررسی کلیپ‌ها».
 - فهرست کارت‌ها: شماره، `titleFa`، مدت کلیپ («۱۸ ثانیه»)، و وضعیت (✓ دیده‌شده و ★ تمرین‌شده، از §۱۱).
-- اگر فیلم پولی است و اشتراک تمام شده، فقط `access.limit("reeview")` کارت اول (یعنی ۱) باز است. بقیه قفل‌اند و `openPremium()` را صدا می‌زنند.
+- اگر فیلم پریمیوم است و اشتراک تمام شده، `access.limit("reeview") = 0`: همهٔ کارت‌ها قفل‌اند و زدن هر کدام `openPremium()` را صدا می‌زند (D5).
 - تا وقتی بسته نصب نیست، فهرست کارت‌ها نشان داده نمی‌شود (پیش از دانلود، عنوان کارت‌ها را نداریم).
 
 ### ۱۰.۴ صفحهٔ کارت: پلیر
@@ -568,18 +568,18 @@ preview.setMediaItem(dialogueMediaItem(clipFile, line.startMs, line.endMs))
 
 ### ۱۲.۱ محل و کپی
 
-ریپوی دسکتاپ: `contracts/fixtures/android-packs/reeview/`. کل این پوشه (۱٫۸ مگابایت) را **عیناً** در `android/app/src/test/resources/reeview/` کپی کن (با همان زیرپوشهٔ `invalid/`). این فایل‌ها بستهٔ واقعی استودیو هستند که با `enc-main` رمز شده‌اند. بایت‌ها، هش‌ها و حجم‌ها در `index.json` آمده‌اند.
+ریپوی دسکتاپ: `contracts/fixtures/android-packs/reeview/`. **از 1.0.62 همهٔ این بسته‌ها با `access` دوباره مهر شدند و نامشان عوض شد؛ نسخهٔ قبلی را پاک کن و دوباره کپی کن.** کل این پوشه (۱٫۸ مگابایت) را **عیناً** در `android/app/src/test/resources/reeview/` کپی کن (با همان زیرپوشهٔ `invalid/`). این فایل‌ها بستهٔ واقعی استودیو هستند که با `enc-main` رمز شده‌اند. بایت‌ها، هش‌ها و حجم‌ها در `index.json` آمده‌اند.
 
 | فایل | نسخه | حجم | نتیجه |
 |---|---|---|---|
-| `v000001-c2fb9746…14ab.rdpack` | 1 | 212360 | ✓ نصب |
-| `v000002-a80656b2…0d7d.rdpack` | 2 | 212377 | ✓ نصب (فقط یک ترجمهٔ فارسی عوض شده) |
-| `invalid/reeview-version-3-named-4/v000004-…` | داخل: 3 | 212377 | ✗ نام v4 است، داخل v3 (RV1) |
-| `invalid/reeview-broken-clip/v000003-…` | 3 | 212377 | ✗ یک بایت `clip-c-2.mp4` عوض شده (sha256، §۶.۲) |
-| `invalid/reeview-line-outside-clip/v000003-…` | 3 | 212377 | ✗ پایان `c-1-l-4` نیم ثانیه بعد از پایان کلیپ است (RV6) |
-| `invalid/reeview-undeclared-clip/v000003-…` | 3 | 255957 | ✗ فایل اضافهٔ `clip-c-6.mp4` (§۶.۱) |
-| `invalid/reeview-missing-clip/v000003-…` | 3 | 168797 | ✗ `clip-c-5.mp4` نیست (§۶.۱) |
-| `invalid/reeview-tampered/v000002-…` | – | 212377 | ✗ یک بایت متن رمز عوض شده و تگ GCM رد می‌شود |
+| `v000001-8b8356e5…4b16.rdpack` | 1 | 212376 | ✓ نصب |
+| `v000002-e7641a92…67a1.rdpack` | 2 | 212393 | ✓ نصب (فقط یک ترجمهٔ فارسی عوض شده) |
+| `invalid/reeview-version-3-named-4/v000004-…` | داخل: 3 | 212394 | ✗ نام v4 است، داخل v3 (RV1) |
+| `invalid/reeview-broken-clip/v000003-…` | 3 | 212394 | ✗ یک بایت `clip-c-2.mp4` عوض شده (sha256، §۶.۲) |
+| `invalid/reeview-line-outside-clip/v000003-…` | 3 | 212393 | ✗ پایان `c-1-l-4` نیم ثانیه بعد از پایان کلیپ است (RV6) |
+| `invalid/reeview-undeclared-clip/v000003-…` | 3 | 255974 | ✗ فایل اضافهٔ `clip-c-6.mp4` (§۶.۱) |
+| `invalid/reeview-missing-clip/v000003-…` | 3 | 168814 | ✗ `clip-c-5.mp4` نیست (§۶.۱) |
+| `invalid/reeview-tampered/v000002-…` | – | 212393 | ✗ یک بایت متن رمز عوض شده و تگ GCM رد می‌شود |
 | `reeview.v1.json` | | | همان `reeview.json` داخل v1 (برای تست‌های schema و RV) |
 | `index.json` | | | فهرست بسته‌ها و ۱۵ حالت |
 
@@ -650,7 +650,7 @@ StrictPackZip.extract(zip, File(root, "content"), reeView = true)
 | `ReeViewIdsTest` | `reeViewFilmId`، `reeViewCardKey`، `reeViewMovieId` و `reeViewLanguage` رفت‌وبرگشت درست دارند و `isReeViewSongId` برای شناسهٔ آهنگ و 504 `false` است |
 | `ReeViewLessonsTest` | `reeViewCardLesson` روی کارت ۱ فیکسچر: `songId = "reeview:en-the-lighthouse-keeper#c-1"`، ۴ سطر با زمان نسبی، و `preparePracticeQuestions` سؤال‌های همان کارت را با کلید درست می‌دهد؛ `reeViewReviewLesson` واژه‌ها را بدون تکرار و به ترتیب کارت‌ها می‌دهد |
 | `ReeViewProgressTest` | قاعدهٔ ★ با `questionCount`؛ «شروع دوباره» |
-| `ContentAccessTest` (موجود) | `LessonAccess(true, false).limit("reeview") == 1` و برای مشترک `Int.MAX_VALUE` |
+| `ContentAccessTest` (موجود) | `LessonAccess(true, false).limit("reeview") == 0` و برای مشترک `Int.MAX_VALUE` |
 | `scripts/test_assets.py` (موجود) | `assets/reeview.schema.json` برابر `contracts/reeview/reeview.android.schema.json` است؛ با `Draft202012Validator`، `reeview.v1.json` معتبر است؛ هیچ `$ref` غیرمحلی و هیچ `format` در آن نیست |
 
 `docs/STATUS.md`: یک بند «ReeView در Android 0.1.10 (کد ۱۱)، قرارداد Studio 1.0.51 (`docs/interop/REEVIEW_ANDROID_FA.md` دسکتاپ)» به سبک بندهای کلاس و ویس اضافه کن، با جملهٔ «**هنوز روی دستگاه یا با Gradle ساخته و آزموده نشده است.**» اگر نشده است.
@@ -701,7 +701,7 @@ StrictPackZip.extract(zip, File(root, "content"), reeView = true)
 | دانلود نیمه‌کاره یا قطع اینترنت | `.stage-*` پاک می‌شود و نسخهٔ قبلی می‌ماند. دکمه دوباره نشان داده می‌شود |
 | پوشهٔ فعال دستی پاک شده | «نصب نیست»؛ دانلود دوبارهٔ همان نسخه مجاز است (`repair`) |
 | اشتراک وسط دانلود تمام شود | `check(allowed())` در callback دانلود خطا می‌دهد؛ نصب نمی‌شود |
-| اشتراک بعد از نصب تمام شود | فقط کارت ۱ (D5). لایتنر و نشان‌های موجود می‌مانند و دیده می‌شوند |
+| اشتراک بعد از نصب تمام شود | همهٔ کارت‌ها قفل (D5). لایتنر و نشان‌ها پاک نمی‌شوند و با تمدید برمی‌گردند (سند پریمیوم P12) |
 | گوشی HEVC را decode نمی‌کند | `onPlayerError` پیام «این گوشی ویدئوی این صحنه را پخش نمی‌کند» می‌دهد. پخش صوتی جمله‌ها (تراک ویدئو خاموش) باز هم کار می‌کند. نصب رد نمی‌شود، چون `MediaMetadataRetriever` معمولاً ابعاد HEVC را بدون decode می‌خواند |
 | `subtitleText` وجود دارد | نمایش نده |
 | `speakers[].gender` | فقط اطلاع است و در UI استفاده نمی‌شود |
@@ -735,7 +735,7 @@ StrictPackZip.extract(zip, File(root, "content"), reeView = true)
    کتابخانه و LessonPracticeSession (§9.3). Room دست نمی‌خورد (D1).
 7. UI: کاشی و مسیر در «یادگیری»، فهرست فیلم‌ها، صفحهٔ فیلم، صفحهٔ کارت با پلیر SurfaceView امن، زیرنویس روی تصویر
    و پنج تب (§10). پخش جمله فقط صوتی با تراک ویدئوی خاموش (§10.6).
-8. data/ReeViewProgressStore.kt (§11). LessonAccess.limit("reeview") = 1 (D5).
+8. data/ReeViewProgressStore.kt (§11). LessonAccess.limit("reeview") = 0 برای پریمیوم بدون اشتراک (D5).
 9. تست‌های §13 (ReeViewZipTest، ReeViewValidationTest، ReeViewPackTest، ReeViewCatalogTest، ReeViewIdsTest،
    ReeViewLessonsTest، ReeViewProgressTest، ContentAccessTest و scripts/test_assets.py) و بند docs/STATUS.md.
 10. versionCode 11 و versionName "0.1.10".

@@ -44,7 +44,7 @@ const marks: LyricMark[] = [
 ];
 
 test("the studio turns a content-only draft into a timed lesson that validates", () => {
-  const lesson = assembleLesson({ content: draft, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, media, rights });
   assert.equal(lesson.schemaVersion, 1);
   assert.deepEqual(
     lesson.lyrics.map((line) => line.startMs),
@@ -60,13 +60,13 @@ test("the studio turns a content-only draft into a timed lesson that validates",
 
 test("a line without a start time cannot become a published lesson", () => {
   assert.throws(
-    () => assembleLesson({ content: draft, marks: [marks[0]], media, rights }),
+    () => assembleLesson({ access: "free", content: draft, marks: [marks[0]], media, rights }),
     /no start time/,
   );
 });
 
 test("out-of-order or out-of-range timings are blocking errors", () => {
-  const lesson = assembleLesson({ content: draft, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, media, rights });
   const bad = {
     ...lesson,
     lyrics: [
@@ -89,7 +89,7 @@ test("out-of-order or out-of-range timings are blocking errors", () => {
 });
 
 test("end-to-end: pack, manifest and independent re-open like the Android client", () => {
-  const lesson = assembleLesson({ content: draft, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, media, rights });
   const lessonBytes = Buffer.from(JSON.stringify(lesson, null, 2), "utf8");
   const zip = buildZip([
     { name: "lesson.json", data: lessonBytes, compress: true },
@@ -146,7 +146,7 @@ test("end-to-end: pack, manifest and independent re-open like the Android client
 });
 
 test("a story section is mapped to the Android story shape and validates", () => {
-  const lesson = assembleLesson({ content: draft, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, media, rights });
   assert.ok(lesson.story, "the draft story must reach the published lesson");
   const story = draft.story!;
   assert.equal(lesson.story.title, story.title);
@@ -168,13 +168,13 @@ test("a story section is mapped to the Android story shape and validates", () =>
 
 test("a draft without a story still exports a valid lesson", () => {
   const withoutStory = { ...draft, story: undefined };
-  const lesson = assembleLesson({ content: withoutStory, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: withoutStory, marks, media, rights });
   assert.equal(lesson.story, undefined);
   assert.deepEqual(validateLessonStructure(lesson), []);
 });
 
 test("missing line ends fall back to the next start and the audio duration", () => {
-  const lesson = assembleLesson({ content: draft, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, media, rights });
   assert.deepEqual(
     lesson.lyrics.map((line) => line.endMs),
     [2000, 4000],
@@ -186,7 +186,7 @@ test("missing line ends fall back to the next start and the audio duration", () 
 
 test("a recorded end is preserved as a silence gap", () => {
   const gapped = marks.map((mark, index) => (index === 0 ? { ...mark, endMs: 1500 } : mark));
-  const lesson = assembleLesson({ content: draft, marks: gapped, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks: gapped, media, rights });
   assert.deepEqual(
     lesson.lyrics.map((line) => line.endMs),
     [1500, 4000],
@@ -195,7 +195,7 @@ test("a recorded end is preserved as a silence gap", () => {
 });
 
 test("inverted or out-of-range ends are blocking; an overlap with the next line warns", () => {
-  const lesson = assembleLesson({ content: draft, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, media, rights });
 
   const inverted = {
     ...lesson,

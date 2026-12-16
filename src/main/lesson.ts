@@ -14,6 +14,7 @@ import { resolveStoryTimings, storyTimingLines } from "../shared/storyTiming";
 import { compactHighlights } from "../shared/highlights";
 import { isSongWord, songLexemes } from "../shared/storyWords";
 import { publishEcho, publishGapFill, publishQuestions } from "../shared/practice";
+import type { ContentAccessTier } from "../shared/access";
 
 /**
  * Pure conversion from the editable project to the published `lesson.json`.
@@ -36,6 +37,8 @@ export function assembleLesson(input: {
    * since 1.0.31; the target Android build accepts all three.
    */
   release?: LessonRelease;
+  /** Who may open the pack (1.0.59); every published lesson carries it (1.0.62). */
+  access: ContentAccessTier;
 }): Lesson {
   const { content, marks, media, rights } = input;
   const highlights = compactHighlights(content.highlights);
@@ -45,7 +48,7 @@ export function assembleLesson(input: {
   const credits = content.credits ?? {};
   const byLine = new Map(marks.map((mark) => [mark.lineId, mark]));
 
-  const lesson: Lesson = {
+  const lesson: Omit<Lesson, "access"> = {
     schemaVersion: 1,
     songId: content.songId,
     targetLanguage: content.targetLanguage,
@@ -152,14 +155,14 @@ export function assembleLesson(input: {
     ...(input.release ? { release: { ...input.release } } : {}),
   };
   // Practice v2 (1.0.61): listening clips timed from the published lyrics, the
-  // games as authored. Settings → publishPractice decides at export whether
-  // they stay (src/shared/practice.ts withoutPracticeV2).
+  // games as authored; they always go into the pack (1.0.62).
   lesson.questions = publishQuestions(content.questions, lesson.lyrics, lesson.media.audio.durationMs, content.locale);
   const gapFill = publishGapFill(content.gapFill);
   const echo = publishEcho(content.echo);
   if (gapFill) lesson.gapFill = gapFill;
   if (echo) lesson.echo = echo;
-  return lesson;
+  // Access tier (1.0.59): the last root field; the exporter keeps it last after the class / voices blocks.
+  return { ...lesson, access: { tier: input.access } };
 }
 
 /**

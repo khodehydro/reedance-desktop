@@ -8,9 +8,9 @@
   "lessonSchemaVersion": 1,
   "releasedAt": "2026-01-01T00:00:00Z",
   "package": {
-    "fileName": "v000001-93b278b821bcefeed5ff46d7aa105030113fab65806fee32cde33c559fb4a1e4.rdpack",
-    "sizeBytes": 74110,
-    "sha256": "93b278b821bcefeed5ff46d7aa105030113fab65806fee32cde33c559fb4a1e4",
+    "fileName": "v000001-923db4144cf18a7f2c734059d54acfd3fc52e213ca6400b9998a715ffdd566fd.rdpack",
+    "sizeBytes": 74226,
+    "sha256": "923db4144cf18a7f2c734059d54acfd3fc52e213ca6400b9998a715ffdd566fd",
     "encryptionKeyId": "enc-test-v1"
   }
 }

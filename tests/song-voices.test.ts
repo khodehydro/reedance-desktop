@@ -36,7 +36,6 @@ import { getProjectDetail, saveMarks, saveMedia, saveRights } from "../src/main/
 import { readVoicesStore, removeVoiceBoxFile, saveVoiceBounds, voicesState } from "../src/main/voicesStore";
 import { generateVoicesForProject, voicesPlanForProject, type FetchLike, type TtsTransport } from "../src/main/tts";
 import { storeVoiceCuts, storeVoiceRecording } from "../src/main/voices";
-import { updateSettings } from "../src/main/settings";
 import { runExport } from "../src/main/exporter";
 import { decryptPack } from "../src/main/crypto/pack";
 import { buildZip, readZipStrict, type ZipEntryInput } from "../src/main/crypto/zip";
@@ -436,7 +435,7 @@ test("a draft with voices imports; the store starts empty and the readiness list
   projectId = importDraftFile(draftFile).projectId;
   const content = getProjectDetail(projectId).content as DraftContent;
   assert.equal(content.voices?.boxes.length, 3);
-  const state = voicesState(projectId, content, false);
+  const state = voicesState(projectId, content);
   assert.equal(state.readiness.hasVoices, true);
   assert.equal(state.readiness.complete, false);
   assert.ok(
@@ -473,7 +472,7 @@ test("voices TTS: every script in ONE request, cut into one file per box at the 
   assert.deepEqual(Object.keys(doc.files).sort(), ["v-1", "v-2", "v-3"]);
   assert.ok(Object.values(doc.files).every((file) => file.origin === "cut" && file.extension === "mp3" && file.durationMs > 2000));
   const fresh = getProjectDetail(projectId).content as DraftContent;
-  const readiness = voicesReadiness(fresh, doc, validateDraftVoices(fresh), true);
+  const readiness = voicesReadiness(fresh, doc, validateDraftVoices(fresh));
   assert.equal(readiness.complete, true, readiness.blockersEn.join("; "));
   assert.deepEqual(readiness.noticesEn, []);
   // Cached: generating again costs no request.
@@ -483,7 +482,7 @@ test("voices TTS: every script in ONE request, cut into one file per box at the 
   // A later script edit marks the box voice stale (notice, not a blocker).
   const edited = structuredClone(fresh);
   edited.voices!.boxes[0].scriptFa = `${edited.voices!.boxes[0].scriptFa} یک جملهٔ تازه.`;
-  const staleness = voicesReadiness(edited, doc, [], true);
+  const staleness = voicesReadiness(edited, doc, []);
   assert.equal(staleness.complete, true);
   assert.ok(staleness.noticesEn.some((line) => /v-1/.test(line)));
 });
@@ -492,13 +491,13 @@ test("moving a bound asks for a new cut; the renderer cut stores each slice as t
   const content = getProjectDetail(projectId).content as DraftContent;
   const bound = readVoicesStore(projectId).bounds["v-2"];
   saveVoiceBounds(projectId, [{ boxId: "v-2", startMs: bound.startMs + 100, endMs: bound.endMs, source: "manual", confirmed: true }], false);
-  let readiness = voicesState(projectId, content, true).readiness;
+  let readiness = voicesState(projectId, content).readiness;
   assert.ok(readiness.boxes.find((box) => box.id === "v-2")?.recut);
   // A later automatic split keeps the manual bound.
   const kept = saveVoiceBounds(projectId, [{ boxId: "v-2", startMs: 0, endMs: 5000, source: "silence" }], false);
   assert.equal(kept.kept, 1);
   storeVoiceCuts(projectId, 24_000, [{ boxId: "v-2", pcm: tone(3000) }]);
-  readiness = voicesState(projectId, content, true).readiness;
+  readiness = voicesState(projectId, content).readiness;
   const v2 = readiness.boxes.find((box) => box.id === "v-2")!;
   assert.equal(v2.recut, false);
   assert.ok(Math.abs((v2.file?.durationMs ?? 0) - 3000) < 100);
@@ -523,7 +522,7 @@ function prepareSongExport(): void {
 function exportPack(version: string): { outcome: ReturnType<typeof runExport>; lesson: Lesson; names: string[]; files: Record<string, Buffer> } {
   const outcome = runExport(
     projectId,
-    { encryptionKeyId: PACK_KEY_ID, signatureKeyId: SIGNING_KEY_ID, displayVersion: version, manifestBaseUrl: "" },
+    { encryptionKeyId: PACK_KEY_ID, signatureKeyId: SIGNING_KEY_ID, displayVersion: version, manifestBaseUrl: "", access: "free" },
     { archiveRoot },
   );
   const { plaintext } = decryptPack(fs.readFileSync(outcome.packPath), getAesKey(PACK_KEY_ID));
@@ -531,19 +530,10 @@ function exportPack(version: string): { outcome: ReturnType<typeof runExport>; l
   return { outcome, lesson: JSON.parse(zip.files["lesson.json"].toString("utf8")) as Lesson, names: zip.entries.map((entry) => entry.name), files: zip.files };
 }
 
-test("export: the publish switch is off by default, so the voices stay out and the song still exports", () => {
+test("export: complete voices always ship one file per box and pass the published rules", () => {
   prepareSongExport();
   const gate = getProjectDetail(projectId).preflight.gates.find((entry) => entry.key === "voices");
   assert.ok(gate?.ok, "the voices gate never blocks");
-  const { outcome, lesson, names } = exportPack("1.0.0");
-  assert.equal(outcome.voicesPublished, false);
-  assert.equal(outcome.voicesSkippedReason, undefined);
-  assert.equal(lesson.voices, undefined);
-  assert.ok(!names.some((name) => name.startsWith("voice-")));
-});
-
-test("export: with the switch on, complete voices ship one file per box and pass the published rules", () => {
-  updateSettings({ publishVoices: true });
   const { outcome, lesson, names, files } = exportPack("1.0.1");
   assert.equal(outcome.voicesPublished, true, outcome.voicesSkippedReason);
   assert.ok(lesson.voices);
@@ -566,7 +556,6 @@ test("export: incomplete voices never block the song; the reason is reported in 
   assert.match(outcome.voicesSkippedReasonFa ?? "", /باکس صدا ندارد/);
   assert.equal(lesson.voices, undefined);
   assert.ok(!names.some((name) => name.startsWith("voice-")));
-  updateSettings({ publishVoices: false });
   assert.deepEqual(readVoicesStore(projectId).files["v-3"], undefined);
   assert.equal(emptyVoicesStore().version, 1);
 });
@@ -600,7 +589,7 @@ test("recording in the Studio (1.0.49): a box take becomes that box's MP3; a tak
   assert.ok(Math.abs(v1.durationMs - 4000) < 100, String(v1.durationMs));
   assert.equal(v1.scriptKey, scriptKey(voices.boxes[0].scriptFa));
   assert.equal(normalizeVoicesStore(JSON.parse(JSON.stringify(doc))).files["v-1"].origin, "record", "the origin survives a reload");
-  let readiness = voicesState(projectId, content, true).readiness;
+  let readiness = voicesState(projectId, content).readiness;
   const status = readiness.boxes.find((box) => box.id === "v-1")!;
   assert.equal(status.stale, false);
   assert.equal(status.recut, false);
@@ -617,7 +606,7 @@ test("recording in the Studio (1.0.49): a box take becomes that box's MP3; a tak
   assert.deepEqual(doc.bounds, {});
   assert.equal(normalizeVoicesStore(JSON.parse(JSON.stringify(doc))).source?.origin, "record");
   // Box files cut from the old recording now ask for a new cut (a notice); the recorded box is untouched.
-  readiness = voicesState(projectId, content, true).readiness;
+  readiness = voicesState(projectId, content).readiness;
   assert.ok(readiness.boxes.find((box) => box.id === "v-2")?.recut, "v-2 was cut from the old recording");
   assert.equal(readiness.boxes.find((box) => box.id === "v-1")?.recut, false);
   // A cut of the recorded source carries its fingerprints like a Gemini one (v-3 was removed by the export test).
@@ -626,6 +615,6 @@ test("recording in the Studio (1.0.49): a box take becomes that box's MP3; a tak
   doc = readVoicesStore(projectId);
   assert.equal(doc.files["v-3"].scriptKey, scriptKey(voices.boxes[2].scriptFa));
   assert.equal(doc.files["v-3"].cutFrom?.sourceSha, doc.source?.sha256);
-  readiness = voicesState(projectId, content, true).readiness;
+  readiness = voicesState(projectId, content).readiness;
   assert.equal(readiness.complete, true, readiness.blockersEn.join("; "));
 });

@@ -125,7 +125,7 @@ test("a Turkish project exports a pack whose lesson.json validates", () => {
   assert.equal(preflight(projectId).canExport, true);
 
   const { encryptionKeyId } = ensureStudioKeys();
-  const exported = runQuickExport(projectId, {}, { archiveRoot: path.join(workspace, "archive") });
+  const exported = runQuickExport(projectId, { access: "free" }, { archiveRoot: path.join(workspace, "archive") });
 
   const pack = fs.readFileSync(exported.packPath);
   assert.equal(sha256Hex(pack), exported.packSha256);

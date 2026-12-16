@@ -149,6 +149,8 @@ test("full pipeline: approve, export, verify, statistics", () => {
     signatureKeyId: sigKeyId,
     displayVersion: "1.0.0",
     manifestBaseUrl: "https://content.example.com/reedance",
+
+    access: "free" as const,
   };
 
   assert.throws(
@@ -173,7 +175,7 @@ test("full pipeline: approve, export, verify, statistics", () => {
   assert.equal(outcome.usedTestKeys, false);
   if (process.platform !== "win32") assert.equal(fs.statSync(outcome.packPath).mode & 0o777, 0o444);
 
-  const { lesson } = buildLessonForExport(projectId);
+  const { lesson } = buildLessonForExport(projectId, "free");
   assert.deepEqual(validateLessonStructure(lesson), []);
   assert.deepEqual(
     validateLessonSemantics(lesson, audio.durationMs, audio.audioSha256).filter((issue) => issue.severity === "error"),
@@ -187,6 +189,7 @@ test("full pipeline: approve, export, verify, statistics", () => {
   assert.deepEqual(Object.keys(unpacked.files).sort(), ["audio.wav", "lesson.json"]);
   const packed = JSON.parse(unpacked.files["lesson.json"].toString("utf8")) as typeof lesson;
   assert.equal(packed.release?.contentVersionCode, outcome.versionCode, "the version travels inside lesson.json");
+  assert.deepEqual(packed.access, { tier: "free" }, "every pack carries its tier (1.0.62)");
   const { release: _release, ...packedRest } = packed;
   assert.deepEqual(packedRest, lesson);
   assert.equal(sha256Hex(unpacked.files["audio.wav"]), audio.audioSha256);
@@ -227,6 +230,7 @@ test("a second export reserves the next version code and keeps the first pack", 
       signatureKeyId: sigKeyId,
       displayVersion: "1.0.1",
       manifestBaseUrl: "https://content.example.com/reedance",
+      access: "free" as const,
     },
     { archiveRoot },
   );
@@ -270,6 +274,7 @@ test("editing content keeps export possible but revokes the recorded approval an
           signatureKeyId: sigKeyId,
           displayVersion: "1.0.2",
           manifestBaseUrl: "https://content.example.com/reedance",
+          access: "free" as const,
         },
         { archiveRoot },
       ),
@@ -286,7 +291,7 @@ test("an untimed project reports only the reasons that actually block the file",
     content,
   );
   assert.throws(
-    () => runQuickExport(projectId, {}, { archiveRoot }),
+    () => runQuickExport(projectId, { access: "free" }, { archiveRoot }),
     (error: Error) => {
       assert.match(error.message, /export is locked/);
       assert.ok(!/reviewed|approval/i.test(error.message), `irrelevant gates leaked: ${error.message}`);
@@ -302,7 +307,7 @@ test("the timeline can distribute every line evenly and export immediately", () 
   assert.ok(detail.marks.every((mark) => mark.startMs !== null));
   assert.ok(detail.marks.every((mark) => (mark.startMs ?? 0) < audio.durationMs));
   assert.ok(detail.preflight.canExport);
-  const outcome = runQuickExport(projectId, {}, { archiveRoot });
+  const outcome = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   assert.ok(fs.existsSync(outcome.packPath));
 });
 
@@ -317,7 +322,7 @@ test("one-click export needs nothing from the operator: keys and version are aut
     audio,
     content,
   );
-  const outcome = runQuickExport(projectId, {}, { archiveRoot });
+  const outcome = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   assert.equal(outcome.usedTestKeys, false, "exports always use the embedded production keys");
   assert.ok(fs.existsSync(outcome.packPath));
   assert.equal(outcome.manifestUrlHint, "", "no hosting URL is required to export");
@@ -326,7 +331,7 @@ test("one-click export needs nothing from the operator: keys and version are aut
   assert.equal(row?.signatureKeyId, SIGNING_KEY_ID, "the embedded signing key is recorded");
   assert.equal(verifyExport(outcome.exportId).verified, true);
 
-  const next = runQuickExport(projectId, {}, { archiveRoot });
+  const next = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   const nextRow = getProjectDetail(projectId).exports.find((item) => item.exportId === next.exportId);
   assert.equal(nextRow?.encryptionKeyId, row?.encryptionKeyId, "the studio key is reused, not regenerated");
 });
@@ -376,7 +381,7 @@ test("replacing the song JSON keeps audio and surviving timings, and bumps the n
     audio,
     outcome.detail.content,
   );
-  const exported = runQuickExport(projectId, {}, { archiveRoot });
+  const exported = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   assert.equal(exported.versionCode, latest + 1);
   assert.equal(verifyExport(exported.exportId).verified, true);
 });

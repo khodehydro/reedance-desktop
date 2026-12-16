@@ -180,8 +180,6 @@ export interface VoiceBoxStatus {
 
 export interface VoicesReadiness {
   hasVoices: boolean;
-  /** Settings → «انتشار ویس‌ها». */
-  publish: boolean;
   boxes: VoiceBoxStatus[];
   totalMs: number;
   errors: Issue[];
@@ -205,12 +203,11 @@ export function voiceDurations(doc: VoicesStoreDoc): Record<string, number> {
  * process computes them with the schema; the renderer may pass the V-rules
  * only).
  */
-export function voicesReadiness(content: DraftContent, doc: VoicesStoreDoc, errors: Issue[], publish = false): VoicesReadiness {
+export function voicesReadiness(content: DraftContent, doc: VoicesStoreDoc, errors: Issue[]): VoicesReadiness {
   const voices = content.voices;
   if (!voices) {
     return {
       hasVoices: false,
-      publish,
       boxes: [],
       totalMs: 0,
       errors: [],
@@ -266,7 +263,6 @@ export function voicesReadiness(content: DraftContent, doc: VoicesStoreDoc, erro
   }
   return {
     hasVoices: true,
-    publish,
     boxes,
     totalMs,
     errors,

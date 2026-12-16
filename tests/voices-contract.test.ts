@@ -19,9 +19,18 @@ const read = (file: string): Record<string, unknown> => JSON.parse(fs.readFileSy
 
 const fragment = read("contracts/lesson-voices.fragment.json") as { properties: Record<string, Json>; $defs: Record<string, Json> };
 
+/** Every published lesson carries `access` (contracts/lesson-access.fragment.json, required since 1.0.62). */
+function withAccess(lesson: Schema): Schema {
+  const access = read("contracts/lesson-access.fragment.json") as { required: string[]; properties: Record<string, Json>; $defs: Record<string, Json> };
+  Object.assign(lesson.properties as Record<string, Json>, access.properties);
+  Object.assign(lesson.$defs as Record<string, Json>, access.$defs);
+  lesson.required = [...(lesson.required as string[]), ...access.required];
+  return lesson;
+}
+
 /** lesson.schema.json + the voices fragment (guide §7.1): properties into the root, $defs into $defs. */
 function mergedLessonSchema(withClass = false): Schema {
-  const lesson = read("contracts/lesson.schema.json") as Schema;
+  const lesson = withAccess(read("contracts/lesson.schema.json") as Schema);
   const properties = lesson.properties as Record<string, Json>;
   const defs = lesson.$defs as Record<string, Json>;
   Object.assign(properties, fragment.properties);

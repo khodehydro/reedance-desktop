@@ -934,5 +934,8 @@
       "line-3",
       "line-5"
     ]
+  },
+  "access": {
+    "tier": "free"
   }
 }

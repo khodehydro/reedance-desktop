@@ -181,10 +181,16 @@ function mergeFragment(lessonSchema: Record<string, unknown>, key: string, fileN
   const file = path.join(contractsDir(), fileName);
   if (!fs.existsSync(file)) return lessonSchema;
   const fragment = JSON.parse(fs.readFileSync(file, "utf8")) as {
+    required?: string[];
     properties: Record<string, unknown>;
     $defs: Record<string, unknown>;
   };
   Object.assign(properties, fragment.properties);
+  // A fragment may add root keys that every published lesson must carry (access, 1.0.62).
+  if (fragment.required?.length) {
+    const required = Array.isArray(lessonSchema.required) ? (lessonSchema.required as string[]) : [];
+    lessonSchema.required = [...required, ...fragment.required.filter((name) => !required.includes(name))];
+  }
   const defs = (lessonSchema.$defs ??= {}) as Record<string, unknown>;
   for (const [key, value] of Object.entries(fragment.$defs)) {
     if (!(key in defs)) defs[key] = value;

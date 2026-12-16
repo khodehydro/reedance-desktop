@@ -38,8 +38,7 @@ import { hashJson, nowIso, sha256Hex } from "./util";
 import { assembleLesson } from "./lesson";
 import { getHostFileName, hostCopyInfo } from "./hostCopy";
 import { getContentAccess } from "./contentAccess";
-import { cleanAccessTier } from "../shared/access";
-import { getSettings } from "./settings";
+import { cleanAccessTier, type ContentAccessTier } from "../shared/access";
 import { compactHighlights } from "../shared/highlights";
 import { matchParked, planSyncCarry, syncExactText, syncTextKey, type CarryUnit, type ParkedTiming } from "../shared/syncCarry";
 import { assembleDialogue, turnIds, validateReeTalkDialogue, validateReeTalkDraft } from "./reetalk";
@@ -660,7 +659,6 @@ export function exportSummaries(projectId?: string, songId?: string): ExportSumm
       exportedAt: row.exported_at,
       usedTestKeys: row.used_test_keys === 1,
       accessTier: cleanAccessTier(row.access_tier),
-      accessEmbedded: row.access_embedded === 1,
       fileState: present ? "present" : "missing",
       superseded: row.version_code < maxVersion,
       publication:
@@ -766,26 +764,16 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
 }
 
 /**
- * Song class gate (1.0.46, guide §11.6): informational only. With the
- * publish switch on and a complete class, `class` and both recordings go into
- * the pack; otherwise the song pack is built without the class.
+ * Song class gate (1.0.46, guide §11.6): informational only. A complete
+ * class goes into the pack with both recordings (always, since 1.0.62); an
+ * incomplete one is left out, with the reason in the export result.
  */
 function classGate(projectId: string, content: DraftContent): PreflightGate {
   const doc = readClassStore(projectId);
   if (!content.class) {
     return { key: "class", labelFa: "کلاس آهنگ (اختیاری)", labelEn: "Song class (optional)", ok: true, detail: "کلاسی در JSON نیست" };
   }
-  const publish = getSettings().publishClass;
-  const readiness = classReadiness(content, doc, publish);
-  if (!publish) {
-    return {
-      key: "class",
-      labelFa: "کلاس آهنگ (اختیاری)",
-      labelEn: "Song class (optional)",
-      ok: true,
-      detail: `«انتشار کلاس در بسته» خاموش است · ${readiness.complete ? "کلاس کامل است" : `ناقص: ${readiness.blockersFa.join("، ")}`}`,
-    };
-  }
+  const readiness = classReadiness(content, doc);
   return {
     key: "class",
     labelFa: "کلاس آهنگ در بسته",
@@ -796,25 +784,15 @@ function classGate(projectId: string, content: DraftContent): PreflightGate {
 }
 
 /**
- * Teacher voices gate (1.0.48): informational only, like the class. With the
- * publish switch on and complete voices, `voices` and one file per box go
- * into the pack; otherwise the song pack is built without them.
+ * Teacher voices gate (1.0.48): informational only, like the class. Complete
+ * voices go into the pack with one file per box (always, since 1.0.62);
+ * incomplete ones are left out, with the reason in the export result.
  */
 function voicesGate(projectId: string, content: DraftContent): PreflightGate {
   if (!content.voices) {
     return { key: "voices", labelFa: "ویس‌های مدرس (اختیاری)", labelEn: "Teacher voices (optional)", ok: true, detail: "ویسی در JSON نیست" };
   }
-  const publish = getSettings().publishVoices;
-  const readiness = voicesReadiness(content, readVoicesStore(projectId), validateDraftVoices(content), publish);
-  if (!publish) {
-    return {
-      key: "voices",
-      labelFa: "ویس‌های مدرس (اختیاری)",
-      labelEn: "Teacher voices (optional)",
-      ok: true,
-      detail: `«انتشار ویس‌ها در بسته» خاموش است · ${readiness.complete ? "ویس‌ها کامل‌اند" : `ناقص: ${readiness.blockersFa.join("، ")}`}`,
-    };
-  }
+  const readiness = voicesReadiness(content, readVoicesStore(projectId), validateDraftVoices(content));
   return {
     key: "voices",
     labelFa: "ویس‌های مدرس در بسته",
@@ -828,8 +806,7 @@ function voicesGate(projectId: string, content: DraftContent): PreflightGate {
 
 /**
  * The class part of a song export: `class` with timings plus the two
- * recordings, or nothing (with the reason) when the switch is off or the
- * class is incomplete. Never throws for an incomplete class.
+ * recordings, or nothing (with the reason) when the class is incomplete. Never throws for an incomplete class.
  */
 export function classForExport(
   projectId: string,
@@ -841,8 +818,7 @@ export function classForExport(
 } {
   if (!content.class) return { published: null, skippedReason: null, skippedReasonFa: null };
   const doc = readClassStore(projectId);
-  if (!getSettings().publishClass) return { published: null, skippedReason: null, skippedReasonFa: null };
-  const readiness = classReadiness(content, doc, true);
+  const readiness = classReadiness(content, doc);
   const structure = validateClassStructure(content.class, false);
   if (structure.length) {
     const where = `${structure[0].path} ${structure[0].message}`;
@@ -2032,7 +2008,12 @@ export function latestRevision(projectId: string) {
   );
 }
 
-export function buildLessonForExport(projectId: string, release?: LessonRelease): { lesson: Lesson; media: MediaInfo; content: DraftContent } {
+/** The published lesson of a song project; `access` is the tier chosen for this export (every pack carries one). */
+export function buildLessonForExport(
+  projectId: string,
+  access: ContentAccessTier,
+  release?: LessonRelease,
+): { lesson: Lesson; media: MediaInfo; content: DraftContent } {
   const row = loadProject(projectId);
   const stored = readProjectContent(row);
   if (isReeTalkContent(stored)) throw new Error("this project is a ReeTalk dialogue: export it as a dialogue pack");
@@ -2041,14 +2022,17 @@ export function buildLessonForExport(projectId: string, release?: LessonRelease)
   if (!media) throw new Error("select audio from the system before exporting");
   const marks = readMarks(projectId);
   const storyMarks = readStoryMarks(projectId, media);
-  const lesson = assembleLesson({
-    content,
-    marks,
-    storyMarks,
-    media,
-    rights: readRights(row),
-    release,
-  });
+  const lesson: Lesson = {
+    ...assembleLesson({
+      content,
+      marks,
+      storyMarks,
+      media,
+      rights: readRights(row),
+      release,
+      access,
+    }),
+  };
   const structural = validateLessonStructure(lesson);
   if (structural.length) {
     throw new Error(
@@ -2065,14 +2049,18 @@ export function buildLessonForExport(projectId: string, release?: LessonRelease)
  * Build the published `dialogue.json` for a ReeTalk project. The version code
  * is decided before assembly because it is embedded in the JSON itself.
  */
-export function buildReeTalkForExport(projectId: string, contentVersionCode: number): { dialogue: ReetalkDialogue; media: MediaInfo; draft: ReetalkDraft } {
+export function buildReeTalkForExport(
+  projectId: string,
+  contentVersionCode: number,
+  access: ContentAccessTier,
+): { dialogue: ReetalkDialogue; media: MediaInfo; draft: ReetalkDraft } {
   const row = loadProject(projectId);
   const content = readProjectContent(row);
   if (!isReeTalkContent(content)) throw new Error("this project is a song lesson, not a ReeTalk dialogue");
   const media = readMedia(projectId)?.media ?? null;
   if (!media) throw new Error("select the recorded audio from the system before exporting");
   const marks = readMarks(projectId);
-  const dialogue = assembleDialogue({ draft: content, marks, media, contentVersionCode });
+  const dialogue = assembleDialogue({ draft: content, marks, media, contentVersionCode, access });
   const errors = validateReeTalkDialogue(dialogue, media.durationMs, media.audioSha256).filter((issue) => issue.severity === "error");
   if (errors.length) {
     throw new Error(

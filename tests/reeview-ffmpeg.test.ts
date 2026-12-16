@@ -417,7 +417,7 @@ test(
 
         // The pack: reeview.json + one clip per card. The film never goes in.
         const archive = path.join(workspace, "archive");
-        const exported = store.exportReeviewPack(imported.projectId, archive);
+        const exported = store.exportReeviewPack(imported.projectId, archive, { access: "free" });
         assert.equal(exported.clips, draft.cards.length);
         const { encryptionKeyId } = ensureStudioKeys();
         const zip = readZipStrict(decryptPack(fs.readFileSync(exported.packPath), getAesKey(encryptionKeyId)).plaintext, ZIP_MAX_TOTAL, "reeview");

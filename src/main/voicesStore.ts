@@ -81,14 +81,14 @@ export function removeVoicesStore(projectId: string): void {
   if (fs.existsSync(file)) fs.rmSync(file, { force: true });
 }
 
-export function voicesState(projectId: string, content: DraftContent, publish: boolean): VoicesState {
+export function voicesState(projectId: string, content: DraftContent): VoicesState {
   const doc = readVoicesStore(projectId);
   const errors = validateDraftVoices(content);
   const files: Record<string, string> = {};
   for (const [id, file] of Object.entries(doc.files)) if (voiceAssetPath(file.assetId)) files[id] = voiceAssetUrl(file.assetId);
   return {
     doc,
-    readiness: voicesReadiness(content, doc, errors, publish),
+    readiness: voicesReadiness(content, doc, errors),
     urls: {
       ...(doc.source && voiceAssetPath(doc.source.assetId) ? { source: voiceAssetUrl(doc.source.assetId) } : {}),
       files,

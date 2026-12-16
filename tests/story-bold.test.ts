@@ -157,7 +157,7 @@ test("lesson.json always carries story-word links (1.0.31), and only for song wo
   draft.vocabulary.push({ ...draft.vocabulary[0], lexemeId: "en:night", lemma: "night" });
   draft.story!.pages[0].lines[0].tokens[5].lexemeId = "en:night"; // not heard in the song
 
-  const on = assembleLesson({ content: draft, marks, media, rights });
+  const on = assembleLesson({ access: "free", content: draft, marks, media, rights });
   assert.deepEqual(
     storyWords(on).filter((word) => word.lexemeId).map((word) => [word.text, word.lexemeId]),
     [
@@ -172,14 +172,14 @@ test("lesson.json always carries story-word links (1.0.31), and only for song wo
 });
 
 test("the published validator refuses a story link that is not a song word", () => {
-  const lesson = assembleLesson({ content: base(), marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: base(), marks, media, rights });
   const words = storyWords(lesson);
   words[0].lexemeId = "en:ghost"; // "One": unknown card
   words[5].lexemeId = "en:quiet"; // fine
   const errors = validateLessonSemantics(lesson, media.durationMs, media.audioSha256).filter((issue) => issue.severity === "error");
   assert.deepEqual(errors.map((issue) => issue.path), ["story.pages[0].lines[0].words[0].lexemeId"]);
 
-  const foreign = assembleLesson({ content: base(), marks, media, rights });
+  const foreign = assembleLesson({ access: "free", content: base(), marks, media, rights });
   foreign.lyrics[1].language = "es"; // keep and hope are no longer heard in the song language
   const notHeard = validateLessonSemantics(foreign, media.durationMs, media.audioSha256).filter(
     (issue) => issue.severity === "error" && issue.path.startsWith("story."),
@@ -200,7 +200,7 @@ test("the schema extension adds lexemeId to storyGloss without overriding a vend
   assert.deepEqual(((vendored.$defs as Record<string, { properties: Record<string, unknown> }>).storyGloss.properties).lexemeId, { const: "upstream" });
 
   // An unknown extra key on a story word is still refused (additionalProperties stays false).
-  const lesson = assembleLesson({ content: base(), marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: base(), marks, media, rights });
   (storyWords(lesson)[0] as unknown as Record<string, unknown>).bold = true;
   assert.ok(validateLessonStructure(lesson).length > 0);
 });
@@ -269,6 +269,7 @@ test("the Android golden sample is exactly what the exporter writes", () => {
     grammar: [{ grammarId: "keep-object", reasonFa: "الگوی پرکاربرد", reasonEn: "A very common pattern" }],
   };
   const lesson = assembleLesson({
+    access: "free",
     content: draft,
     marks,
     media: { ...media, importedAt: "2026-11-25T10:00:00.000Z" },

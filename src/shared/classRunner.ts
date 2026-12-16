@@ -75,8 +75,6 @@ export interface ClassRunnerView {
   completedSteps: string[];
   /** Wall-clock class time (paused time excluded). */
   elapsedMs: number;
-  /** Preview (non-subscriber): stopped after chapter 1. */
-  previewEnded: boolean;
   /** Last bank phrase per key (for the test panel). */
   lastBank: Partial<Record<ClassBankKey, string>>;
 }
@@ -86,8 +84,6 @@ export interface ClassRunnerOptions {
   speed: number;
   timings: ReadonlyMap<string, ClassTiming>;
   clock?: SongClock;
-  /** Preview mode plays chapter 1 only (guide §12, premium preview). */
-  previewOnly?: boolean;
   locale?: string;
   random?: () => number;
   /** Tick of the pausable timers (ms). */
@@ -146,7 +142,6 @@ export class ClassRunner {
       results: {},
       completedSteps: [],
       elapsedMs: 0,
-      previewEnded: false,
       lastBank: {},
     };
   }
@@ -185,7 +180,7 @@ export class ClassRunner {
     this.flushWaiters();
     this.startedAt = Date.now();
     const gen = this.gen;
-    this.set({ status: "running", previewEnded: false });
+    this.set({ status: "running" });
     void this.runFrom(gen, chapterIndex, stepIndex, resume).catch((error) => {
       if (!(error instanceof Cancelled)) throw error;
     });
@@ -390,10 +385,6 @@ export class ClassRunner {
     if (resume) await this.bankSay(gen, "resume");
     let previous: { step: ClassTeachStep; state: BoardState } | null = null;
     for (let c = chapterIndex; c < this.cls.chapters.length; c += 1) {
-      if (this.options.previewOnly && c > 0) {
-        this.set({ previewEnded: true, status: "done", check: null, subtitle: null, pause: null });
-        return;
-      }
       const chapter = this.cls.chapters[c];
       const steps = chapter.steps ?? [];
       const first = c === chapterIndex ? stepIndex : 0;

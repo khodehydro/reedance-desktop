@@ -37,10 +37,9 @@ import { normalizeKey, validatePublishedClass, validatePublishedVoices, validate
 import { voicesForExport } from "./voices";
 import { refreshHostCopy } from "./hostCopy";
 import { resolveExportAccess, type AccessDecision } from "./contentAccess";
-import { readPackAccess, type ContentAccessTier } from "../shared/access";
+import { ACCESS_MISSING, readPackAccess, type ContentAccessTier } from "../shared/access";
 import { packStorage } from "../shared/packMedia";
-import { hasPracticeV2, withoutPracticeV2 } from "../shared/practice";
-import { getSettings } from "./settings";
+import { practiceSummary } from "../shared/practice";
 
 const LESSON_MAX_BYTES = 4 * 1024 * 1024;
 const PACK_MAX_BYTES = 256 * 1024 * 1024;
@@ -52,8 +51,8 @@ export interface ExportOptions {
   manifestBaseUrl: string;
   /**
    * Free / premium for this export (1.0.59). Omitted = the tier stored for the
-   * content id. Written into the pack only with Settings → publishAccess on,
-   * and then a tier is required.
+   * content id; with neither, the export is refused. Always written into the
+   * pack (1.0.62).
    */
   access?: ContentAccessTier;
 }
@@ -217,25 +216,16 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   const releasedAt = nowIso();
   // 1.0.31: the version always travels inside lesson.json (no setting any more).
   const embedRelease = true;
-  const built = buildLessonForExport(projectId, {
+  const built = buildLessonForExport(projectId, access.tier, {
     contentVersionCode: versionCode,
     displayVersion: options.displayVersion,
     releasedAt,
   });
   const media = built.media;
   let lesson = built.lesson;
-  // Practice v2 (1.0.61): listening / speaking questions, gapFill and echo only with Settings → publishPractice.
-  const authored = lesson;
-  const practicePublished = getSettings().publishPractice === true;
-  if (!practicePublished && hasPracticeV2(lesson)) lesson = withoutPracticeV2(lesson);
-  const practice = {
-    published: practicePublished,
-    listening: authored.questions.filter((question) => !!question.listen).length,
-    speaking: authored.questions.filter((question) => question.type === "speak").length,
-    gapFill: !!authored.gapFill,
-    echo: !!authored.echo,
-  };
-  // Song class (1.0.46): only with the publish switch on and a complete class; never blocks the song.
+  // Practice v2 (1.0.61): listening / speaking questions, gapFill and echo, always as authored (1.0.62).
+  const practice = practiceSummary(lesson);
+  // Song class (1.0.46): a complete class always goes in; an incomplete one never blocks the song.
   const classPart = classForExport(projectId, stored);
   let classSkipped = classPart.skippedReason;
   let classSkippedFa = classPart.skippedReasonFa;
@@ -267,7 +257,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     } else lesson = candidate;
   }
   if (classSkipped) audit(projectId, "class-not-published", "system", { reason: classSkipped });
-  // Teacher voices (1.0.48): the same rule — only with the switch on and complete voices; never blocks the song.
+  // Teacher voices (1.0.48): the same rule — complete voices always go in; never blocks the song.
   const voicesPart = voicesForExport(projectId, stored);
   let voicesSkipped = voicesPart.skippedReason;
   let voicesSkippedFa = voicesPart.skippedReasonFa;
@@ -280,12 +270,10 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     } else lesson = candidate;
   }
   if (voicesSkipped) audit(projectId, "voices-not-published", "system", { reason: voicesSkipped });
-  // Access tier (1.0.59): last root field, authenticated with the rest of lesson.json by the pack's AES-GCM tag.
-  if (access.embed && access.tier) {
-    lesson = { ...lesson, access: { tier: access.tier } };
-    const problems = validateLessonStructure(lesson);
-    if (problems.length) throw new Error(`access: ${problems[0].path} ${problems[0].message}`);
-  }
+  // Access tier (1.0.59, required 1.0.62): set by buildLessonForExport, authenticated with the rest of lesson.json by the pack's AES-GCM tag.
+  // It is moved to the end so the class / voices blocks never change its place in the file.
+  const { access: tierBlock, ...rest } = lesson;
+  lesson = { ...rest, access: tierBlock };
   const semantic = validateLessonSemantics(lesson, media.durationMs, media.audioSha256);
   const blocking = semantic.filter((issue) => issue.severity === "error");
   if (blocking.length) {
@@ -412,7 +400,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     expectedSha: packSha,
     profile: "lesson",
     versionCode,
-    access: access.embed ? access.tier : null,
+    access: access.tier,
   });
 
   const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -439,7 +427,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
         0,
         releasedAt,
         access.tier,
-        access.embed ? 1 : 0,
+        1,
       ],
     );
     for (const word of lesson.vocabulary) {
@@ -479,7 +467,6 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       classPublished: !!lesson.class,
       voicesPublished: !!lesson.voices,
       accessTier: access.tier,
-      accessEmbedded: access.embed,
     });
   });
   flushNow();
@@ -544,10 +531,9 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   const access = resolveExportAccess(stored.dialogueId, options.access, projectId);
   const songDir = songArchiveDir(context, stored.targetLanguage, stored.dialogueId, false);
   const versionCode = nextFreeVersion(stored.dialogueId, songDir);
-  const built = buildReeTalkForExport(projectId, versionCode);
+  const built = buildReeTalkForExport(projectId, versionCode, access.tier);
   const media = built.media;
-  // Access tier (1.0.59): the same block as lesson.json, the last root field.
-  const dialogue: ReetalkDialogue = access.embed && access.tier ? { ...built.dialogue, access: { tier: access.tier } } : built.dialogue;
+  const dialogue: ReetalkDialogue = built.dialogue;
 
   const dialogueBytes = Buffer.from(JSON.stringify(dialogue, null, 2), "utf8");
   if (dialogueBytes.length > LESSON_MAX_BYTES) throw new Error("dialogue.json exceeds the 4 MiB contract limit");
@@ -637,7 +623,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     expectedSha: packSha,
     profile: "reetalk",
     versionCode,
-    access: access.embed ? access.tier : null,
+    access: access.tier,
   });
 
   const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -666,7 +652,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
         0,
         nowIso(),
         access.tier,
-        access.embed ? 1 : 0,
+        1,
       ],
     );
     const grammarTables = dialogue.learning.grammar.reduce((total, card) => total + card.tables.length, 0);
@@ -693,7 +679,6 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
       packOnly: true,
       usedTestKeys: false,
       accessTier: access.tier,
-      accessEmbedded: access.embed,
     });
   });
   flushNow();
@@ -742,19 +727,18 @@ interface VerifyInput {
   access?: ContentAccessTier | null;
 }
 
-function accessOutcome(access: AccessDecision): { tier: ContentAccessTier | null; embedded: boolean } {
-  return { tier: access.tier, embedded: access.embed };
+function accessOutcome(access: AccessDecision): { tier: ContentAccessTier } {
+  return { tier: access.tier };
 }
 
-/** The reopened content JSON must carry exactly the tier that was chosen (or none). */
+/** The reopened content JSON must carry its tier, and exactly the chosen one when it is known. */
 function assertPackAccess(content: unknown, expected: ContentAccessTier | null | undefined, label: string): string {
   const read = readPackAccess(content);
   if ("error" in read) throw new Error(`${label}: ${read.error}`);
-  if (expected === undefined) return read.declared ? `access ${read.tier} (not checked)` : "no access block";
-  const want = expected;
-  const got = read.declared ? read.tier : null;
-  if (got !== want) throw new Error(`${label} carries access ${got ?? "none"}, the export chose ${want ?? "none"}`);
-  return got ? `access ${got} ok` : "no access block (free unless the catalog says paid)";
+  if (read.tier === null) throw new Error(`${label}: ${ACCESS_MISSING}`);
+  if (expected === undefined || expected === null) return `access ${read.tier} (not checked)`;
+  if (read.tier !== expected) throw new Error(`${label} carries access ${read.tier}, the export chose ${expected}`);
+  return `access ${read.tier} ok`;
 }
 
 export function verifyArtifacts(input: VerifyInput) {

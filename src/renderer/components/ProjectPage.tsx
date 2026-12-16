@@ -630,6 +630,7 @@ export function ProjectPage({
             onOpenStats={onOpenStats}
             onOpenClass={() => setTab("class")}
             onOpenVoices={() => setTab("voices")}
+            onOpenQuiz={() => setTab("quiz")}
           />
         )}
       </SegmentAudioProvider>

@@ -288,7 +288,7 @@ test("a clip cut before a censor change is stale; the matching clip is ok", () =
 test("the published JSON has clip times and no censor fields, and passes the published schema", () => {
   const censored = renumberDraft(censorLines(draft(), "c-1", ["c-1-l-2"], { at: AT, reasonFa: "x" }).draft).draft;
   const clips = Object.fromEntries(censored.cards.map((card) => [card.id, clipFor(card)]));
-  const published = buildPublishedReeview(censored, clips, 3);
+  const published = buildPublishedReeview(censored, clips, 3, "free");
   const text = JSON.stringify(published);
   assert.ok(!text.includes("censor"), "no censor / censorLog in the app's JSON");
   assert.deepEqual(validatePublishedReeview(published), []);
@@ -473,7 +473,7 @@ test(
     assert.ok(keptDurationMs(c1) < c1.endMs - c1.startMs - 1000, "the first sentence is out of the clip");
 
     // The pack: clip times, no censor fields, and the censored sentence is nowhere in it.
-    const exported = store.exportReeviewPack(imported.projectId, path.join(workspace, "archive"));
+    const exported = store.exportReeviewPack(imported.projectId, path.join(workspace, "archive"), { access: "free" });
     const { encryptionKeyId } = ensureStudioKeys();
     const zip = readZipStrict(decryptPack(fs.readFileSync(exported.packPath), getAesKey(encryptionKeyId)).plaintext, ZIP_MAX_TOTAL, "reeview");
     const json = zip.files["reeview.json"].toString("utf8");

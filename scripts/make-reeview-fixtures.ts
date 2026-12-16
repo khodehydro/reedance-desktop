@@ -169,11 +169,11 @@ async function main(): Promise<void> {
     });
   }
   const archive = path.join(workspace, "archive");
-  const v1 = store.exportReeviewPack(projectId, archive);
+  const v1 = store.exportReeviewPack(projectId, archive, { access: "free" });
   const edited = structuredClone(doc.draft) as ReeviewDraft;
   edited.cards[0].lines[0].translationFa = `${edited.cards[0].lines[0].translationFa} (ویرایش ۲)`;
   store.saveReeviewDraft(projectId, edited);
-  const v2 = store.exportReeviewPack(projectId, archive);
+  const v2 = store.exportReeviewPack(projectId, archive, { access: "free" });
 
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(path.join(out, "invalid"), { recursive: true });
@@ -310,6 +310,7 @@ async function main(): Promise<void> {
     packageSha256: meta(file).sha256,
     packageSizeBytes: meta(file).sizeBytes,
     packageUrl: `https://dl.reedance.ir/reeview/en/${movieId}/${path.posix.basename(file)}`,
+    access: "free",
     ...overrides,
   });
   const installed = (file: string) => ({

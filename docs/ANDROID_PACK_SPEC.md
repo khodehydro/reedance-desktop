@@ -103,19 +103,19 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
 - `class` + `media.classTeacher` + `media.classModel` (optional, all three or none; Studio 1.0.46,
   `contracts/lesson-class.fragment.json`): the interactive song class (teacher on an animated
   whiteboard, two complete voice tracks `class-teacher.(mp3|m4a|wav)` and
-  `class-model.(mp3|m4a|wav)` with per-segment `startMs`/`endMs`, mid-lesson checks). Written into
-  packs only when the Studio setting "publish class" is on. Older apps reject it. Full contract and
+  `class-model.(mp3|m4a|wav)` with per-segment `startMs`/`endMs`, mid-lesson checks). Since Studio
+  1.0.62 a complete class is always written (no setting); the class is shelved, so new drafts carry
+  none. Full contract and
   player behaviour: `docs/interop/SONG_CLASS_FA.md`.
 - `story.pages[].lines[].words[].lexemeId` (optional, Studio 1.0.30,
   `contracts/lesson-story-words.fragment.json`): present only on a story word borrowed from the
   song (the card exists and is linked from a song-language lyric token); always written by
   Studio 1.0.31+. The app draws such words bold. Android ≤ 0.1.6 rejects it.
-- `access` (optional, Studio 1.0.59, `contracts/lesson-access.fragment.json`): exactly
-  `{ "tier": "free" | "premium" }`, no other keys, at the root of `lesson.json` (and of ReeTalk
-  `dialogue.json` and ReeView `reeview.json`). Chosen by the owner at the final export and written
-  only when the Studio setting "write the access tier into packs" is on; older apps reject it.
-  `premium` equals catalog `access: "paid"`. A pack without the block falls back to the catalog
-  value at install time (`paid` or unknown = premium, `free` = free, none = free). A premium pack
+- `access` (**required** since Studio 1.0.62; added in 1.0.59, `contracts/lesson-access.fragment.json`):
+  exactly `{ "tier": "free" | "premium" }`, no other keys, at the root of `lesson.json` (and of
+  ReeTalk `dialogue.json` and ReeView `reeview.json`). Chosen by the owner at the final export and
+  always written; a pack without it is refused (`access is missing: every pack carries access.tier
+  (free or premium)`). `premium` equals catalog `access: "paid"`. A premium pack
   locks completely (lesson, audio, story, class, voices, words, review cards, bookmarks) while
   the user's subscription is not active, offline too, judged from a server-signed entitlement
   stored on the device. Full contract, Kotlin port and server side:
@@ -128,8 +128,8 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
   lyric timing), `type: "speak"` questions, `extraChunks` (wrong pieces) and `chunksLanguage`
   (`"fa"` = build the Persian meaning) on order questions, root `gapFill` (per level the hidden
   token indices of each line and its wrong choices) and root `echo` (`lineIds` of "listen and
-  say"). Written only when the Studio setting "publish practice v2" is on; older apps reject it.
-  With it the app generates no question, gap or echo line of its own. Full contract and the
+  say"). Always written when authored (no setting since 1.0.62). A song-language order question
+  always carries `translationFa`. The app generates no question, gap or echo line of its own. Full contract and the
   Android changes: `docs/interop/ANDROID_PACKS_HANDOFF_FA.md` part B; reference
   `src/shared/practice.ts`; golden sample `contracts/fixtures/practice-v2.lesson.json`.
 - Golden sample of a Studio 1.0.31 lesson: `contracts/fixtures/android-0.1.7-sample.lesson.json`.
@@ -148,11 +148,11 @@ rollback); after download, every identity field, the version, sha256 and size mu
 catalog record, otherwise keep the previous install. Real packs and 23 expected outcomes:
 `contracts/fixtures/android-packs/index.json`.
 
-**Access (Studio 1.0.59):** when the pack carries `access` and the catalog record carries `access`,
-they must agree (`premium` = `paid`), otherwise the install is refused with
-`access in the pack is premium (paid) but the catalog says free`. After install only the tier
+**Access (Studio 1.0.62):** every pack carries `access` and every catalog record must carry the
+same value (`premium` = `paid`); a missing or different catalog value refuses the install
+(`the catalog record has no access; …` / `access in the pack is premium (paid) but the catalog says free`). After install only the tier
 recorded at install time counts (a later catalog change does not unlock or lock an installed pack;
-a changed tier ships as a new version). Real packs and 12 catalog cases:
+a changed tier ships as a new version). Real packs (including three refused ones) and 11 catalog cases:
 `contracts/fixtures/access-packs/index.json`.
 
 
@@ -207,7 +207,7 @@ a higher version is a normal update. Reference `src/shared/packMedia.ts`, `decid
 ## 6. File naming
 
 Packs are named `v<versionCode padded to 6 digits>-<sha256 hex of the whole pack bytes>.rdpack`,
-e.g. `v000001-93b278b8….rdpack`. Multiple versions of one song may exist side by side; the
+e.g. `v000001-923db414….rdpack`. Multiple versions of one song may exist side by side; the
 highest `v<code>` is the newest. The code in the name must equal the version inside the pack.
 
 **Simple names (Studio 1.0.35):** a hosted pack may also be called e.g. `01.rdpack`

@@ -35,7 +35,6 @@ export function VoicesTab({
   const toast = useToast();
   const [view, setView] = useState<View>("edit");
   const [state, setState] = useState<VoicesState | null>(null);
-  const [publish, setPublish] = useState(false);
   const [selection, setSelection] = useState<VoicesSelection>({ kind: "box", id: content.voices?.boxes[0]?.id ?? "v-1" });
   const voices = content.voices;
 
@@ -52,10 +51,6 @@ export function VoicesTab({
 
   useEffect(() => {
     void reload();
-    void api.settings
-      .get()
-      .then((settings) => setPublish(!!settings.publishVoices))
-      .catch(() => undefined);
   }, [reload]);
   // The readiness (schema errors, stale scripts) is computed by the main process: refresh it when a view that shows it opens.
   useEffect(() => {
@@ -145,7 +140,6 @@ export function VoicesTab({
               <Badge tone="warn">{t("ناقص", "incomplete")}</Badge>
             )
           ) : null}
-          <Badge tone={publish ? "ok" : "muted"}>{publish ? t("انتشار: روشن", "publish: on") : t("انتشار: خاموش", "publish: off")}</Badge>
         </div>
       </div>
 
@@ -226,18 +220,13 @@ export function VoicesTab({
               <div className="stack">
                 {readiness.complete ? (
                   <Callout tone="ok" title={t("ویس‌ها کامل‌اند", "The voices are complete")}>
-                    {publish
-                      ? t(
-                          "با خروجی بعدی، ویس‌ها و یک فایل صدا برای هر باکس داخل بستهٔ آهنگ قرار می‌گیرند.",
-                          "The next export puts the voices and one audio file per box into the song pack.",
-                        )
-                      : t(
-                          "انتشار ویس‌ها در تنظیمات (یا تب خروجی) خاموش است؛ خروجی بعدی بدون ویس ساخته می‌شود.",
-                          "Publishing voices is off in Settings (or the Export tab); the next export is built without them.",
-                        )}
+                    {t(
+                      "با خروجی بعدی، ویس‌ها و یک فایل صدا برای هر باکس داخل بستهٔ آهنگ قرار می‌گیرند.",
+                      "The next export puts the voices and one audio file per box into the song pack.",
+                    )}
                   </Callout>
                 ) : (
-                  <Callout tone={publish ? "warn" : "info"} title={t("هنوز کامل نیست", "Not complete yet")}>
+                  <Callout tone="warn" title={t("هنوز کامل نیست", "Not complete yet")}>
                     <ul className="ce-blockers">
                       {(lang === "fa" ? readiness.blockersFa : readiness.blockersEn).map((line, index) => (
                         <li key={index}>{line}</li>

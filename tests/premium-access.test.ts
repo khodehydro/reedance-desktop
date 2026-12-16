@@ -4,9 +4,9 @@ import os from "node:os";
 import path from "node:path";
 import test, { after, before } from "node:test";
 import type { Lesson, MediaInfo, RightsChecklist } from "../src/shared/types";
-import { catalogAccessOf, cleanAccessTier, effectiveAccess, readPackAccess } from "../src/shared/access";
-import { decryptPack } from "../src/main/crypto/pack";
-import { readZipStrict } from "../src/main/crypto/zip";
+import { ACCESS_MISSING, catalogAccessOf, cleanAccessTier, readPackAccess } from "../src/shared/access";
+import { decryptPack, encryptPack } from "../src/main/crypto/pack";
+import { buildZip, readZipStrict } from "../src/main/crypto/zip";
 import { all, closeDatabase, openDatabase } from "../src/main/db";
 import { runQuickExport, verifyExport } from "../src/main/exporter";
 import { importDraftFile } from "../src/main/import";
@@ -82,57 +82,41 @@ test("the access fragment is strict: one required key, two values, merged into l
   }
 });
 
-test("shared helpers: tiers, catalog words, pack reading and the effective tier", () => {
+test("shared helpers: tiers, catalog words and pack reading", () => {
   assert.equal(cleanAccessTier("premium"), "premium");
   assert.equal(cleanAccessTier("paid"), null);
   assert.equal(catalogAccessOf("premium"), "paid");
   assert.equal(catalogAccessOf("free"), "free");
-  assert.deepEqual(readPackAccess({}), { tier: "free", declared: false });
-  assert.deepEqual(readPackAccess({ access: { tier: "premium" } }), { tier: "premium", declared: true });
+  assert.deepEqual(readPackAccess({}), { tier: null }, "a draft has none; a pack without it is refused by inspectPack");
+  assert.deepEqual(readPackAccess({ access: { tier: "premium" } }), { tier: "premium" });
   assert.ok("error" in readPackAccess({ access: { tier: "premium", until: 1 } }));
   assert.ok("error" in readPackAccess({ access: "premium" }));
-  // The pack wins; an older pack falls back to the catalog record (unknown = premium), then free.
-  assert.equal(effectiveAccess({ tier: "free", declared: true }, "paid"), "free");
-  assert.equal(effectiveAccess({ tier: "free", declared: false }, "paid"), "premium");
-  assert.equal(effectiveAccess({ tier: "free", declared: false }, "gold"), "premium");
-  assert.equal(effectiveAccess({ tier: "free", declared: false }, "free"), "free");
-  assert.equal(effectiveAccess(null, null), "free");
+  // The retired switch is dropped from stored settings (1.0.62).
+  updateSettings({ publishAccess: false } as never);
+  assert.equal((getSettings() as unknown as Record<string, unknown>).publishAccess, undefined);
 });
 
-test("switch off (default): the tier is remembered but lesson.json stays as before", () => {
-  assert.equal(getSettings().publishAccess, false);
-  const outcome = runQuickExport(projectId, { access: "premium" }, { archiveRoot });
-  assert.deepEqual(outcome.access, { tier: "premium", embedded: false });
-  assert.equal(packLesson(outcome.packPath).access, undefined, "older apps keep installing it");
-  // 1.0.60: the export reports what stays on the phone and what the user can remove.
-  assert.ok(outcome.storage && outcome.storage.keptBytes > 0, "lesson.json is kept");
-  assert.deepEqual(
-    outcome.storage.groups.map((item) => item.group),
-    ["song"],
-  );
-  assert.equal(outcome.storage.removableBytes, outcome.storage.groups[0].bytes);
-  assert.equal(getContentAccess("quiet-step"), "premium");
-  const detail = getProjectDetail(projectId);
-  assert.equal(detail.accessTier, "premium");
-  assert.deepEqual(
-    detail.exports.map((item) => [item.accessTier, item.accessEmbedded]),
-    [["premium", false]],
-  );
-  assert.deepEqual(inspect(outcome.packPath).access, { tier: "free", declared: false });
-  // No tier passed, none stored: an older caller still exports (nothing written).
-  setContentAccess("quiet-step", null);
-  const plain = runQuickExport(projectId, {}, { archiveRoot });
-  assert.deepEqual(plain.access, { tier: null, embedded: false });
-});
-
-test("switch on: a choice is required, then lesson.json carries it and every check reads it", () => {
-  updateSettings({ publishAccess: true });
-  try {
+test("every export carries its tier: a choice is required, lesson.json carries it and every check reads it", () => {
+  {
     assert.throws(() => runQuickExport(projectId, {}, { archiveRoot }), /free or premium/);
     assert.throws(() => runQuickExport(projectId, { access: "gold" as "free" }, { archiveRoot }), /"free" or "premium"/);
 
     const premium = runQuickExport(projectId, { access: "premium" }, { archiveRoot });
-    assert.deepEqual(premium.access, { tier: "premium", embedded: true });
+    assert.deepEqual(premium.access, { tier: "premium" });
+    // 1.0.60: the export reports what stays on the phone and what the user can remove.
+    assert.ok(premium.storage && premium.storage.keptBytes > 0, "lesson.json is kept");
+    assert.deepEqual(
+      premium.storage.groups.map((item) => item.group),
+      ["song"],
+    );
+    assert.equal(premium.storage.removableBytes, premium.storage.groups[0].bytes);
+    assert.equal(getContentAccess("quiet-step"), "premium");
+    const detail = getProjectDetail(projectId);
+    assert.equal(detail.accessTier, "premium");
+    assert.deepEqual(
+      detail.exports.map((item) => item.accessTier),
+      ["premium"],
+    );
     const lesson = packLesson(premium.packPath);
     assert.deepEqual(lesson.access, { tier: "premium" });
     assert.deepEqual(validateLessonStructure(lesson), []);
@@ -143,9 +127,9 @@ test("switch on: a choice is required, then lesson.json carries it and every che
 
     const inspection = inspect(premium.packPath);
     assert.deepEqual(inspection.problems, []);
-    assert.deepEqual(inspection.access, { tier: "premium", declared: true });
+    assert.equal(inspection.access, "premium");
 
-    // The catalog must agree with the pack; a record without access is not judged.
+    // The panel takes the catalog value from the pack: a record that disagrees or has none is refused.
     const entry: CatalogEntry = {
       kind: "song",
       songId: "quiet-step",
@@ -154,21 +138,37 @@ test("switch on: a choice is required, then lesson.json carries it and every che
       packageSha256: premium.packSha256,
       packageSizeBytes: premium.packSize,
     };
-    assert.deepEqual(checkAgainstCatalog(inspection, entry), []);
     assert.deepEqual(checkAgainstCatalog(inspection, { ...entry, access: "paid" }), []);
     assert.match(checkAgainstCatalog(inspection, { ...entry, access: "free" }).join(" "), /premium \(paid\) but the catalog says free/);
+    assert.match(checkAgainstCatalog(inspection, entry).join(" "), /no access/);
 
     // The stored choice is used when none is passed; changing it needs a new export (a new version).
     const again = runQuickExport(projectId, {}, { archiveRoot });
-    assert.deepEqual(again.access, { tier: "premium", embedded: true });
+    assert.deepEqual(again.access, { tier: "premium" });
     const free = runQuickExport(projectId, { access: "free" }, { archiveRoot });
     assert.equal(free.versionCode, again.versionCode + 1);
     assert.deepEqual(packLesson(free.packPath).access, { tier: "free" });
-    assert.deepEqual(inspect(free.packPath).access, { tier: "free", declared: true });
+    assert.equal(inspect(free.packPath).access, "free");
+
+    // A pack without access (the Studio never writes one) is refused by the install check.
+    const files = readZipStrict(decryptPack(fs.readFileSync(free.packPath), getAesKey(PACK_KEY_ID)).plaintext).files;
+    const { access: _dropped, ...bare } = JSON.parse(files["lesson.json"].toString("utf8")) as Lesson;
+    void _dropped;
+    const stripped = encryptPack(
+      buildZip(Object.entries(files).map(([name, data]) => ({ name: name as never, data: name === "lesson.json" ? Buffer.from(JSON.stringify(bare)) : data, compress: name === "lesson.json" }))),
+      PACK_KEY_ID,
+      getAesKey(PACK_KEY_ID),
+    );
+    const refused = inspectPack(stripped, getAesKey(PACK_KEY_ID), {});
+    assert.ok(refused.problems.includes(ACCESS_MISSING), refused.problems.join("; "));
+    assert.equal(refused.ok, false);
+    assert.equal(refused.access, null);
+
+    // No stored choice any more: refused again, never a silent free.
+    setContentAccess("quiet-step", null);
+    assert.throws(() => runQuickExport(projectId, {}, { archiveRoot }), /free or premium/);
 
     const audits = all<{ kind: string }>("SELECT kind FROM audit_events WHERE entity_id = ? AND kind = 'access-tier-set'", [projectId]);
     assert.ok(audits.length >= 2, "tier changes are audited");
-  } finally {
-    updateSettings({ publishAccess: false });
   }
 });

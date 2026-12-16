@@ -11,6 +11,7 @@ import path from "node:path";
 import { decryptPack } from "./crypto/pack";
 import { readZipStrict, ZIP_MAX_TOTAL, type ZipProfile } from "./crypto/zip";
 import { getAesKey } from "./keys";
+import { catalogAccessOf, type ContentAccessTier } from "../shared/access";
 import { decideUpdate, type CatalogEntry, type InstalledState } from "./packCheck";
 import {
   CONTENT_ENTRY,
@@ -64,14 +65,30 @@ export interface MediaOffloadIndex {
   features: { name: string; source: string; kind: PackMediaKind; removed: MediaGroup[]; expect: OfflineFeatures }[];
 }
 
-const PACKS: { key: string; file: string; kind: PackMediaKind }[] = [
-  { key: "songV1", file: "android-packs/song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack", kind: "song" },
-  { key: "songV2", file: "android-packs/song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack", kind: "song" },
-  { key: "talkV1", file: "android-packs/reetalk/v000001-c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9.rdpack", kind: "reetalk" },
-  { key: "talkV2", file: "android-packs/reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack", kind: "reetalk" },
-  { key: "filmV1", file: "android-packs/reeview/v000001-c2fb974678a072ce4b8eb50cd48d344bc47e4d177781b28fc4c2039e7b9314ab.rdpack", kind: "reeview" },
-  { key: "filmV2", file: "android-packs/reeview/v000002-a80656b2689850ebf5b7047cc52b702b5271e3b03d5b570b8d9194ee1f0f0d7d.rdpack", kind: "reeview" },
-];
+/**
+ * The six source packs: the valid v1 / v2 of the song, the dialogue and the film,
+ * looked up in the fixture indexes (android-packs/index.json, android-packs/reeview/index.json)
+ * so a regenerated fixture set never leaves a stale file name here.
+ */
+function offloadPacks(fixturesDir: string): { key: string; file: string; kind: PackMediaKind }[] {
+  type Listed = { file: string; kind: string; version: number | null; installable: boolean };
+  const list = (relative: string): Listed[] => (JSON.parse(fs.readFileSync(path.join(fixturesDir, relative), "utf8")) as { packs: Listed[] }).packs;
+  const pick = (packs: Listed[], folder: string, kind: PackMediaKind, version: number): string => {
+    const found = packs.find((item) => item.installable && item.kind === kind && item.version === version && item.file.startsWith(`${folder}/v`));
+    if (!found) throw new Error(`no valid ${kind} v${version} in the fixture index`);
+    return found.file;
+  };
+  const main = list("android-packs/index.json");
+  const films = list("android-packs/reeview/index.json").map((item) => ({ ...item, file: `reeview/${item.file}` }));
+  return [
+    { key: "songV1", file: `android-packs/${pick(main, "song", "song", 1)}`, kind: "song" },
+    { key: "songV2", file: `android-packs/${pick(main, "song", "song", 2)}`, kind: "song" },
+    { key: "talkV1", file: `android-packs/${pick(main, "reetalk", "reetalk", 1)}`, kind: "reetalk" },
+    { key: "talkV2", file: `android-packs/${pick(main, "reetalk", "reetalk", 2)}`, kind: "reetalk" },
+    { key: "filmV1", file: `android-packs/${pick(films, "reeview", "reeview", 1)}`, kind: "reeview" },
+    { key: "filmV2", file: `android-packs/${pick(films, "reeview", "reeview", 2)}`, kind: "reeview" },
+  ];
+}
 
 const PROFILE: Record<PackMediaKind, ZipProfile> = { song: "lesson", reetalk: "reetalk", reeview: "reeview" };
 
@@ -125,7 +142,8 @@ export function openOffloadPack(fixturesDir: string, spec: { key: string; file: 
 }
 
 export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
-  const opened = new Map(PACKS.map((spec) => [spec.key, openOffloadPack(fixturesDir, spec)]));
+  const specs = offloadPacks(fixturesDir);
+  const opened = new Map(specs.map((spec) => [spec.key, openOffloadPack(fixturesDir, spec)]));
   const pack = (key: string): OffloadPack => opened.get(key)!.pack;
   const content = (key: string): unknown => opened.get(key)!.content;
 
@@ -139,6 +157,8 @@ export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
       packageSha256: item.sha256,
       packageSizeBytes: item.sizeBytes,
       packageUrl: url ?? `https://dl.reedance.ir/${item.kind}/${item.contentId}/${path.basename(item.file)}`,
+      // The catalog says what the pack says (1.0.62).
+      access: catalogAccessOf((content(key) as { access: { tier: ContentAccessTier } }).access.tier),
     };
   };
   const installedOf = (key: string, mediaRemoved: boolean): InstalledState & { pack: string } => ({
@@ -231,7 +251,7 @@ export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
       "Removable media of installed packs (Studio 1.0.60, docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md): what the user can delete while the lesson stays, and how downloading the same pack again restores only the deleted files.",
     generatedBy: "npm run fixture:media (scripts/make-media-offload-fixtures.ts, src/main/mediaOffloadFixtures.ts)",
     rule: "same version + same sha256 + media removed = restore-media (only the removed files, each checked against the installed JSON); higher version = normal update; lower or other hash = refuse",
-    packs: PACKS.map((spec) => pack(spec.key)),
+    packs: specs.map((spec) => pack(spec.key)),
     lessons,
     update,
     restore,

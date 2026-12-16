@@ -7,15 +7,14 @@ import { assembleLesson } from "../src/main/lesson";
 import { validateContentSemantics, validateLessonSemantics, validateLessonStructure, validateDraftStructure } from "../src/main/validation";
 import {
   echoWords,
-  hasPracticeV2,
   lineEnd,
   listenClip,
+  practiceSummary,
   practiceIssues,
   publishedPracticeIssues,
   suggestEcho,
   suggestGapFill,
   suggestListeningQuestions,
-  withoutPracticeV2,
 } from "../src/shared/practice";
 import type { DraftContent, LyricLine, LyricMark, MediaInfo, OrderQuestion, Question, RightsChecklist, SpeakQuestion } from "../src/shared/types";
 
@@ -177,13 +176,16 @@ test("a draft without practice v2 only gets warnings", () => {
   assert.deepEqual(errors(issues), []);
   assert.deepEqual(
     issues.map((issue) => issue.path),
-    ["questions[2].translationFa", "questions", "gapFill", "echo"],
+    ["questions", "gapFill", "echo"],
   );
+  // An order question without its meaning is only a warning in the draft (export copies it on an exact match).
+  delete (content.questions[2] as OrderQuestion).translationFa;
+  assert.deepEqual(practiceIssues(content).map((issue) => issue.path)[0], "questions[2].translationFa");
 });
 
 test("lesson.json carries the clip times, gapFill and echo, and passes both validators", () => {
   const content = authored();
-  const lesson = assembleLesson({ content, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content, marks, media, rights });
   const listening = lesson.questions.filter((question) => question.listen);
   assert.equal(listening.length, 3);
   for (const question of listening) {
@@ -194,13 +196,12 @@ test("lesson.json carries the clip times, gapFill and echo, and passes both vali
   assert.equal(order.translationFa, "من امید را زنده نگه می‌دارم.", "copied from the linked line on an exact match");
   assert.deepEqual(lesson.gapFill, content.gapFill);
   assert.deepEqual(lesson.echo, content.echo);
-  assert.ok(hasPracticeV2(lesson));
   assert.deepEqual(validateLessonStructure(lesson), []);
   assert.deepEqual(errors(validateLessonSemantics(lesson, media.durationMs, media.audioSha256)), []);
 });
 
 test("the published rules refuse a moved clip and an order question with no meaning", () => {
-  const lesson = assembleLesson({ content: authored(), marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: authored(), marks, media, rights });
   const question = lesson.questions.find((item) => item.listen)!;
   question.listen!.startMs = (question.listen!.startMs ?? 0) + 100;
   const index = lesson.questions.indexOf(question);
@@ -215,26 +216,21 @@ test("the published rules refuse a moved clip and an order question with no mean
   assert.match(publishedPracticeIssues(lesson).find((issue) => issue.path === `questions[${index}].listen`)!.message, /required/);
 });
 
-test("publishPractice off: lesson.json as before 1.0.61", () => {
-  const lesson = withoutPracticeV2(assembleLesson({ content: authored(), marks, media, rights }));
-  assert.equal(hasPracticeV2(lesson), false);
-  assert.equal(lesson.gapFill, undefined);
-  assert.equal(lesson.echo, undefined);
-  assert.deepEqual(
-    lesson.questions.map((question: Question) => question.id),
-    ["quiet-choice", "word-match", "line-order", "hope-type"],
-  );
-  assert.deepEqual(validateLessonStructure(lesson), []);
-  assert.deepEqual(errors(validateLessonSemantics(lesson, media.durationMs, media.audioSha256)), []);
-  // An order question with wrong pieces keeps its sentence but loses the pieces.
-  const withExtras = assembleLesson({ content: authored(), marks, media, rights });
-  (withExtras.questions.find((question) => question.id === "line-order") as OrderQuestion).extraChunks = [{ id: "x", text: "never" }];
-  delete (withExtras.questions.find((question) => question.id === "line-order") as OrderQuestion).presentationOrder;
-  assert.equal((withoutPracticeV2(withExtras).questions.find((question) => question.id === "line-order") as OrderQuestion).extraChunks, undefined);
+test("the export result counts what the pack carries", () => {
+  const lesson = assembleLesson({ access: "free", content: authored(), marks, media, rights });
+  assert.deepEqual(practiceSummary(lesson), { listening: 3, speaking: 1, gapFill: { easy: 4, medium: 4, hard: 4 }, echo: 4 });
+  assert.deepEqual(practiceSummary(assembleLesson({ access: "free", content: draft(), marks, media, rights })), { listening: 0, speaking: 0, gapFill: null, echo: 0 });
+});
 
-  const onlyListening = assembleLesson({ content: authored(), marks, media, rights });
-  onlyListening.questions = onlyListening.questions.filter((question) => question.listen || question.type === "speak");
-  assert.throws(() => withoutPracticeV2(onlyListening), /publishPractice/);
+test("every published order question in the song language needs its meaning, practice or not", () => {
+  const content = draft();
+  const lesson = assembleLesson({ access: "free", content, marks, media, rights });
+  const order = lesson.questions.find((question: Question) => question.id === "line-order") as OrderQuestion;
+  delete order.translationFa;
+  assert.deepEqual(
+    errors(publishedPracticeIssues(lesson)).map((issue) => issue.path),
+    [`questions[${lesson.questions.indexOf(order)}].translationFa`],
+  );
 });
 
 /**
@@ -246,7 +242,9 @@ test("publishPractice off: lesson.json as before 1.0.61", () => {
 test("the practice v2 golden sample is exactly what the exporter writes", () => {
   const content = authored();
   content.songId = "quiet-step-practice";
+  // Every pack carries its access tier (1.0.62), the last root field.
   const lesson = assembleLesson({
+    access: "free",
     content,
     marks,
     media: { ...media, importedAt: "2026-11-25T10:00:00.000Z" },

@@ -1,5 +1,6 @@
 {
-  "$comment": "Reedance lesson v1 extension: `access` (Studio 1.0.59). Merge `properties` into the root `properties` of lesson.schema.json and `$defs` into its `$defs`. The same block is allowed at the root of ReeTalk dialogue.json and ReeView reeview.json. It lives inside the encrypted pack, so the tier travels with the content and the app can lock an installed pack offline when the subscription ends. Optional for the schema: packs before 1.0.59 (or exported with the Studio switch off) have no block, and the app then uses the catalog record (free / paid), else free. Android builds without this fragment reject packs that carry it (additionalProperties false at the root), so ship the app first. Only keywords the Android evaluator supports are used.",
+  "$comment": "Reedance lesson v1 extension: `access` (Studio 1.0.59; required since 1.0.62). Merge `properties` into the root `properties` of lesson.schema.json, `$defs` into its `$defs`, and append `required` to its root `required`. The same block is required at the root of ReeTalk dialogue.json and ReeView reeview.json. It lives inside the encrypted pack, so the tier travels with the content and the app can lock an installed pack offline when the subscription ends. Every pack carries it: the Studio refuses an export without a choice, the app refuses a pack without it, and the site panel takes the catalog value (free / paid) from it. Only keywords the Android evaluator supports are used.",
+  "required": ["access"],
   "properties": {
     "access": { "$ref": "#/$defs/contentAccess" }
   },

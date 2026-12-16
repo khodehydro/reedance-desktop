@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { effectiveAccess } from "../src/shared/access";
 import { getAesKey } from "../src/main/keys";
 import { checkAgainstCatalog, inspectPack, type CatalogEntry } from "../src/main/packCheck";
 
@@ -18,7 +17,7 @@ interface PackRecord {
   sha256: string;
   sizeBytes: number;
   ok: boolean;
-  access: { tier: "free" | "premium"; declared: boolean };
+  access: "free" | "premium" | null;
   problems: string[];
 }
 const index = JSON.parse(fs.readFileSync(path.join(root, "index.json"), "utf8")) as {
@@ -35,10 +34,11 @@ test("every committed access pack still inspects as recorded", () => {
     assert.deepEqual(inspection.access, record.access, name);
     if (!record.ok) assert.match(inspection.problems.join(" "), /access/, `${name} is refused because of access`);
   }
-  assert.deepEqual(index.packs.songPremium.access, { tier: "premium", declared: true });
-  assert.deepEqual(index.packs.songFree.access, { tier: "free", declared: true });
-  assert.deepEqual(index.packs.songLegacy.access, { tier: "free", declared: false });
-  assert.deepEqual(index.packs.talkPremium.access, { tier: "premium", declared: true });
+  assert.equal(index.packs.songPremium.access, "premium");
+  assert.equal(index.packs.songFree.access, "free");
+  assert.equal(index.packs.talkPremium.access, "premium");
+  assert.equal(index.packs.missing.access, null);
+  assert.equal(index.packs.missing.ok, false);
 });
 
 test("catalog cases: verdict and the tier the app enforces", () => {
@@ -57,7 +57,8 @@ test("catalog cases: verdict and the tier the app enforces", () => {
     };
     const problems = checkAgainstCatalog(inspection, entry);
     assert.equal(problems.length === 0 ? "install" : "refuse", item.expect, `${item.name}: ${problems.join("; ")}`);
-    const enforced = problems.length === 0 ? effectiveAccess(inspection.access, item.catalogAccess) : null;
+    // The pack is the only source of the tier once installed.
+    const enforced = problems.length === 0 ? inspection.access : null;
     assert.equal(enforced, item.enforcedTier, item.name);
   }
 });

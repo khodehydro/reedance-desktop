@@ -132,7 +132,7 @@ test("assembleLesson writes startMs/endMs on every story line and splits long pa
   const media = fakeMedia(32_000);
   const marks = spread(content, 32_000);
   marks[0] = { ...marks[0], endMs: 1500 }; // a recorded end (silence after the line) is kept
-  const lesson = assembleLesson({ content, marks: lyricMarks(content), storyMarks: marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content, marks: lyricMarks(content), storyMarks: marks, media, rights });
   const pages = lesson.story!.pages;
   assert.deepEqual(pages.map((page) => page.lines.length), [2, 12, 2, 1], "a 14-line draft page becomes 12 + 2");
   const lines = pages.flatMap((page) => page.lines);
@@ -151,17 +151,17 @@ test("assembleLesson writes startMs/endMs on every story line and splits long pa
 
 test("without a story audio no story line carries a time; with one, a missing time fails the export", () => {
   const content = storyDraft();
-  const plain = assembleLesson({ content, marks: lyricMarks(content), storyMarks: spread(content, 32_000), media: fakeMedia(null), rights });
+  const plain = assembleLesson({ access: "free", content, marks: lyricMarks(content), storyMarks: spread(content, 32_000), media: fakeMedia(null), rights });
   assert.ok(plain.story!.pages.flatMap((page) => page.lines).every((line) => line.startMs === undefined && line.endMs === undefined));
   assert.throws(
-    () => assembleLesson({ content, marks: lyricMarks(content), storyMarks: spread(content, 32_000).slice(2), media: fakeMedia(32_000), rights }),
+    () => assembleLesson({ access: "free", content, marks: lyricMarks(content), storyMarks: spread(content, 32_000).slice(2), media: fakeMedia(32_000), rights }),
     /story line "story-1-1" has no start time/,
   );
 });
 
 test("lesson validation enforces the all-or-nothing story timing contract", () => {
   const content = storyDraft();
-  const lesson = assembleLesson({ content, marks: lyricMarks(content), storyMarks: spread(content, 32_000), media: fakeMedia(32_000), rights });
+  const lesson = assembleLesson({ access: "free", content, marks: lyricMarks(content), storyMarks: spread(content, 32_000), media: fakeMedia(32_000), rights });
   const withoutAudio = JSON.parse(JSON.stringify(lesson)) as typeof lesson;
   delete withoutAudio.media.storyAudio;
   assert.match(validateStoryTiming(withoutAudio)[0]?.message ?? "", /needs media.storyAudio/);

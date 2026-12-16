@@ -338,7 +338,8 @@
         "alive",
         "i-keep",
         "hope"
-      ]
+      ],
+      "translationFa": "من امید را زنده نگه می‌دارم."
     },
     {
       "id": "hope-type",
@@ -368,5 +369,8 @@
       "durationMs": 4000,
       "sha256": "bff9ae2d1c0defb0f2b9070f43439fcb723621dbeb1cca5e2dbadcd9bfb13c68"
     }
+  },
+  "access": {
+    "tier": "free"
   }
 }

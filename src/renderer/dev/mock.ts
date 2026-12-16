@@ -44,6 +44,7 @@ import { estimateBoxMs, validateVoicesSemantics, voiceScriptBoxes } from "@share
 import { ruleContext } from "@shared/songClass";
 import { normalizeHostFileName } from "@shared/packNames";
 import type { ContentAccessTier } from "@shared/access";
+import { practiceSummary } from "@shared/practice";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved } from "@shared/vocalSeparator";
 import type { AutoSyncProgressEvent, MediaSlot, ReelAsset } from "@shared/types";
@@ -113,10 +114,6 @@ const SETTINGS: Settings = {
   theme: "dark",
   reducedMotion: false,
   allowTestKeys: true,
-  publishClass: false,
-  publishVoices: false,
-  publishAccess: false,
-  publishPractice: false,
   operatorName: "",
   defaultManifestBaseUrl: "https://content.example.com/reedance",
 };
@@ -663,7 +660,7 @@ export function createMockBridge(): StudioApi {
   let voicesDoc: VoicesStoreDoc = emptyVoicesStore();
   const mockVoicesState = (): VoicesState => ({
     doc: voicesDoc,
-    readiness: voicesReadiness(content, voicesDoc, content.voices ? validateVoicesSemantics(content.voices, ruleContext(content)) : [], SETTINGS.publishVoices),
+    readiness: voicesReadiness(content, voicesDoc, content.voices ? validateVoicesSemantics(content.voices, ruleContext(content)) : []),
     urls: { files: {} },
   });
   const mockAsset = (seed: string, durationMs: number) => ({
@@ -680,7 +677,7 @@ export function createMockBridge(): StudioApi {
   const mockClassState = (): ClassState => ({
     doc: classDoc,
     timings: Object.fromEntries(resolveClassTimings(content.class, classDoc)),
-    readiness: classReadiness(content, classDoc, SETTINGS.publishClass),
+    readiness: classReadiness(content, classDoc),
     urls: {},
   });
   if (demoReetalk) {
@@ -962,8 +959,8 @@ export function createMockBridge(): StudioApi {
     access?: ContentAccessTier;
   }): ExportOutcome => {
     if (options.access) accessTier = options.access;
-    const embedAccess = settings.publishAccess === true && accessTier !== null;
-    if (settings.publishAccess && !accessTier) throw new Error("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
+    const tier = accessTier;
+    if (!tier) throw new Error("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
     const versionCode = exportsList.length + 1;
     const sha = Array.from({ length: 64 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
     exportsList = [
@@ -984,8 +981,7 @@ export function createMockBridge(): StudioApi {
         signatureKeyId: options.signatureKeyId,
         exportedAt: new Date().toISOString(),
         usedTestKeys: true,
-        accessTier,
-        accessEmbedded: embedAccess,
+        accessTier: tier,
         fileState: "present",
         superseded: false,
         publication: null,
@@ -1006,7 +1002,8 @@ export function createMockBridge(): StudioApi {
       coverPath: `(preview)/en/${content.songId}/cover.jpg`,
       ...(hostCopyNow() ? { hostCopy: hostCopyNow()! } : {}),
       releaseEmbedded: true,
-      access: { tier: accessTier, embedded: embedAccess },
+      access: { tier },
+      practice: practiceSummary(content),
       storage: { keptBytes: 96_000, removableBytes: 6_100_000, groups: [{ group: "song", bytes: 5_200_000 }, { group: "story", bytes: 900_000 }] },
       usedTestKeys: true,
       verification: {
@@ -1224,13 +1221,12 @@ export function createMockBridge(): StudioApi {
         const doc = reeviewDoc(projectId);
         if (access) doc.access = access;
         const tier = doc.access ?? null;
-        const embedded = settings.publishAccess === true && tier !== null;
-        if (settings.publishAccess && !tier) throw new Error("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
+        if (!tier) throw new Error("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
         const missing = doc.draft.cards.filter((card) => !doc.clips[card.id]).map((card) => card.id);
         if (missing.length) throw new Error(`clip of ${missing.join(", ")} is missing`);
         doc.contentVersionCode += 1;
         const fileName = `v${String(doc.contentVersionCode).padStart(6, "0")}-${"b".repeat(64)}.rdpack`;
-        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000, access: { tier, embedded }, storage: { keptBytes: 900_000, removableBytes: 63_000_000, groups: [{ group: "clips", bytes: 63_000_000 }] } };
+        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000, access: { tier }, storage: { keptBytes: 900_000, removableBytes: 63_000_000, groups: [{ group: "clips", bytes: 63_000_000 }] } };
       },
       setAccess: async (projectId, tier) => {
         const doc = reeviewDoc(projectId);

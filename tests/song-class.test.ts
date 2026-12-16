@@ -35,7 +35,6 @@ import { importAudio } from "../src/main/media";
 import { EXPORT_GATES, getProjectDetail, replaceProjectDraft, saveMarks, saveMedia, saveRights } from "../src/main/projects";
 import { classState, readClassStore, removeClassTrack, saveClassTimings } from "../src/main/classStore";
 import { classModelRequest, classPlanForProject, DEFAULT_REQUEST_OPTIONS, generateClassForProject, type FetchLike, type TtsTransport } from "../src/main/tts";
-import { updateSettings } from "../src/main/settings";
 import { runExport } from "../src/main/exporter";
 import { decryptPack } from "../src/main/crypto/pack";
 import { buildZip, readZipStrict } from "../src/main/crypto/zip";
@@ -246,7 +245,7 @@ interface RunLog {
 
 function runClass(
   answerFor: (check: ClassCheck, stepId: string) => ClassAnswer | null,
-  options: { previewOnly?: boolean; quick?: boolean } = {},
+  options: { quick?: boolean } = {},
 ): Promise<RunLog> {
   const played: string[] = [];
   const songs: string[] = [];
@@ -269,7 +268,7 @@ function runClass(
       pauseAudio: () => undefined,
       resumeAudio: () => undefined,
     },
-    { quick: !!options.quick, speed: 1, timings: new Map(), timeScale: 0.0005, tickMs: 1, previewOnly: options.previewOnly, random: () => 0.42 },
+    { quick: !!options.quick, speed: 1, timings: new Map(), timeScale: 0.0005, tickMs: 1, random: () => 0.42 },
   );
   return new Promise<RunLog>((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error("the class run did not finish")), 20_000);
@@ -297,7 +296,6 @@ function runClass(
 test("ClassRunner: every right answer gets praise and the class runs to the end", async () => {
   const log = await runClass((check) => correctAnswer(check));
   assert.equal(log.view.status, "done");
-  assert.equal(log.view.previewEnded, false);
   const checks = allSteps(cls).filter((ref) => isCheckStep(ref.step));
   assert.deepEqual(Object.keys(log.view.results).sort(), checks.map((ref) => ref.step.id).sort());
   assert.ok(Object.values(log.view.results).every((result) => result === "correct"));
@@ -317,13 +315,6 @@ test("ClassRunner: a wrong answer says 'be careful', replays the related part on
   // "Don't know" uses its own phrase.
   const dontKnow = await runClass(() => null);
   assert.ok(dontKnow.view.lastBank.dontKnow);
-});
-
-test("ClassRunner: preview plays chapter 1 only", async () => {
-  const log = await runClass((check) => correctAnswer(check), { previewOnly: true });
-  assert.equal(log.view.previewEnded, true);
-  const firstChapter = new Set((cls.chapters[0].steps ?? []).map((step) => step.id));
-  assert.ok(log.view.completedSteps.every((id) => firstChapter.has(id)));
 });
 
 /* ------------------------------------------------------------------ */
@@ -400,7 +391,7 @@ test("a draft with a class imports; the class store starts empty and the readine
   const detail = getProjectDetail(projectId);
   const content = detail.content as DraftContent;
   assert.equal(content.class?.segments.length, cls.segments.length);
-  const state = classState(projectId, content, false);
+  const state = classState(projectId, content);
   assert.equal(state.readiness.hasClass, true);
   assert.equal(state.readiness.complete, false);
   assert.ok(state.readiness.blockersEn.some((line) => /teacher audio is missing/.test(line)));
@@ -443,7 +434,7 @@ test("class TTS makes one teacher and one model recording and times every segmen
   const doc = readClassStore(projectId);
   assert.ok(doc.tracks.teacher && doc.tracks.model, "two recordings, not one per step");
   assert.notEqual(doc.tracks.teacher.sha256, doc.tracks.model.sha256);
-  const readiness = classReadiness(content, doc, true);
+  const readiness = classReadiness(content, doc);
   assert.equal(readiness.teacher.timed, readiness.teacher.segments);
   assert.equal(readiness.model.timed, readiness.model.segments);
   assert.deepEqual(readiness.timingIssues, []);
@@ -523,7 +514,7 @@ function prepareSongExport(): void {
 function exportPack(version: string): { outcome: ReturnType<typeof runExport>; lesson: Lesson; names: string[]; files: Record<string, Buffer> } {
   const outcome = runExport(
     projectId,
-    { encryptionKeyId: PACK_KEY_ID, signatureKeyId: SIGNING_KEY_ID, displayVersion: version, manifestBaseUrl: "" },
+    { encryptionKeyId: PACK_KEY_ID, signatureKeyId: SIGNING_KEY_ID, displayVersion: version, manifestBaseUrl: "", access: "free" },
     { archiveRoot },
   );
   const { plaintext } = decryptPack(fs.readFileSync(outcome.packPath), getAesKey(PACK_KEY_ID));
@@ -531,22 +522,12 @@ function exportPack(version: string): { outcome: ReturnType<typeof runExport>; l
   return { outcome, lesson: JSON.parse(zip.files["lesson.json"].toString("utf8")) as Lesson, names: zip.entries.map((entry) => entry.name), files: zip.files };
 }
 
-test("export: the publish switch is off by default, so the class stays out and the song still exports", () => {
+test("export: a complete class always ships with both recordings and timed segments", () => {
   prepareSongExport();
   const gates = getProjectDetail(projectId).preflight.gates.filter(
     (gate) => !gate.ok && (EXPORT_GATES as readonly string[]).includes(gate.key) && gate.key !== "story-timed",
   );
   assert.deepEqual(gates, [], gates.map((gate) => gate.key).join(", "));
-  const { outcome, lesson, names } = exportPack("1.0.0");
-  assert.equal(outcome.classPublished, false);
-  assert.equal(outcome.classSkippedReason, undefined);
-  assert.equal(lesson.class, undefined);
-  assert.equal(lesson.media.classTeacher, undefined);
-  assert.ok(!names.some((name) => name.startsWith("class-")));
-});
-
-test("export: with the switch on, a complete class ships with both recordings and timed segments", () => {
-  updateSettings({ publishClass: true });
   const { outcome, lesson, names, files } = exportPack("1.0.1");
   assert.equal(outcome.classPublished, true, outcome.classSkippedReason);
   assert.ok(lesson.class, "lesson.class is present");
@@ -585,7 +566,6 @@ test("export: an incomplete class never blocks the song; the reason is reported"
   assert.match(outcome.classSkippedReasonFa ?? "", /صدای گویندهٔ نمونه ساخته نشده/, "the export tab shows the reason in Persian");
   assert.equal(lesson.class, undefined);
   assert.ok(!names.some((name) => name.startsWith("class-")));
-  updateSettings({ publishClass: false });
 });
 
 test("the pack ZIP accepts the two class recordings only together", () => {

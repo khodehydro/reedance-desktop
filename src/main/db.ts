@@ -279,8 +279,8 @@ const MIGRATIONS: Migration[] = [
   },
   /* v9 — access tier (1.0.59): free / premium per content id (song, ReeTalk
      dialogue or ReeView film), chosen at the final export and written into the
-     pack (src/shared/access.ts). Every export remembers the tier it carried;
-     NULL = an export made before 1.0.59 (no tier in the pack). */
+     pack (src/shared/access.ts). Every export remembers the tier it carried
+     (access_embedded is always 1 since 1.0.62: every pack carries its tier). */
   (database) => {
     database.exec(`CREATE TABLE IF NOT EXISTS content_access(
       content_id TEXT PRIMARY KEY,

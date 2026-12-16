@@ -71,7 +71,10 @@ async function main(): Promise<void> {
     return imported.media.durationMs > 0 ? imported.media : withMeasuredDuration(imported.media, 4000);
   };
 
-  fs.rmSync(out, { recursive: true, force: true });
+  // Everything but reeview/ (written by scripts/make-reeview-fixtures.ts) is rebuilt here.
+  for (const entry of fs.existsSync(out) ? fs.readdirSync(out) : []) {
+    if (entry !== "reeview") fs.rmSync(path.join(out, entry), { recursive: true, force: true });
+  }
   for (const dir of ["song", "reetalk", "simple", "invalid"]) fs.mkdirSync(path.join(out, dir), { recursive: true });
   const copyOut = (source: string, dir: string, name = path.basename(source)): string => {
     const target = path.join(out, dir, name);
@@ -100,11 +103,11 @@ async function main(): Promise<void> {
     coverCredit: "Flat fixture cover",
   });
   distributeMarks(songProject);
-  const songV1 = runQuickExport(songProject, { displayVersion: "1.0.0" }, { archiveRoot });
+  const songV1 = runQuickExport(songProject, { access: "free", displayVersion: "1.0.0" }, { archiveRoot });
   const songContent = structuredClone(getProjectDetail(songProject).content as DraftContent);
   songContent.lyrics[0].translationFa = `${songContent.lyrics[0].translationFa} (ویرایش ۲)`;
   saveContent(songProject, songContent);
-  const songV2 = runQuickExport(songProject, { displayVersion: "1.0.1" }, { archiveRoot });
+  const songV2 = runQuickExport(songProject, { access: "free", displayVersion: "1.0.1" }, { archiveRoot });
 
   /* ---------------- ReeTalk: en-t01-s01 v1 (no cover) → v2 (cover) ---------------- */
   const talkDraft = path.join(workspace, "en-t01-s01.json");
@@ -112,12 +115,12 @@ async function main(): Promise<void> {
   const talkProject = importDraftFile(talkDraft).projectId;
   saveMedia(talkProject, withAudio(talkProject), true);
   distributeMarks(talkProject);
-  const talkV1 = runQuickExport(talkProject, {}, { archiveRoot });
+  const talkV1 = runQuickExport(talkProject, { access: "free" }, { archiveRoot });
   const talkCover = path.join(workspace, "talk-cover.png");
   fs.writeFileSync(talkCover, flatPng(500, 300));
   const talkMedia = importCover(talkProject, talkCover, getProjectDetail(talkProject).media!, COVER_LIMITS.reetalk);
   saveMedia(talkProject, talkMedia, false);
-  const talkV2 = runQuickExport(talkProject, {}, { archiveRoot });
+  const talkV2 = runQuickExport(talkProject, { access: "free" }, { archiveRoot });
   const talkContent = getProjectDetail(talkProject).content as ReetalkDraft;
 
   const files = {
@@ -244,6 +247,7 @@ async function main(): Promise<void> {
     packageSha256: meta(file).sha256,
     packageSizeBytes: meta(file).sizeBytes,
     packageUrl: url(file, "song"),
+    access: "free",
     ...overrides,
   });
   const talkCatalog = (file: string, overrides: Record<string, unknown> = {}) => ({
@@ -255,6 +259,7 @@ async function main(): Promise<void> {
     packageSha256: meta(file).sha256,
     packageSizeBytes: meta(file).sizeBytes,
     packageUrl: url(file, "reetalk"),
+    access: "free",
     ...overrides,
   });
   const installedOf = (file: string) => ({ file, version: meta(file).version, sha256: meta(file).sha256 });

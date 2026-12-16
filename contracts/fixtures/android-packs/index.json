@@ -1,7 +1,7 @@
 {
   "description": "Real Reedance Studio packs for the shared package-version tests (reedance-site-doc docs/package-version-handoff.md). Every pack is encrypted with the embedded enc-main key. `cases`: given the installed state and the catalog record, `button` is what the app shows before downloading and `expect` is the outcome after downloading `file` (install = activate; reject = keep the previous install untouched; refuse = never download; no-action = up to date). File names: a versioned name vNNNNNN-<sha256>.rdpack must agree with the catalog and the pack; a simple name such as 01.rdpack means nothing — the version comes from inside the pack and the hash from catalog packageSha256 (rule: src/shared/packNames.ts, same as the panel).",
-  "generatedBy": "Reedance Studio 1.0.34",
-  "generatedAt": "2026-12-09T17:40:41.858Z",
+  "generatedBy": "Reedance Studio 1.0.61",
+  "generatedAt": "2026-12-16T10:28:41.221Z",
   "encryptionKeyId": "enc-main",
   "fileNameRule": {
     "versioned": "^v([0-9]{6,10})-([a-f0-9]{64})\\.rdpack$ (canonical padding to 6 digits, 1…2147483647)",
@@ -11,13 +11,13 @@
   "versionRule": "song: lesson.json release.contentVersionCode; ReeTalk: dialogue.json contentVersionCode. Integer 1…2147483647, identity and language fixed across versions.",
   "packs": [
     {
-      "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+      "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
       "kind": "song",
       "contentId": "quiet-step",
       "language": "en",
       "version": 1,
-      "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
-      "sizeBytes": 4033,
+      "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
+      "sizeBytes": 4055,
       "cover": true,
       "entries": [
         "lesson.json",
@@ -27,13 +27,13 @@
       "installable": true
     },
     {
-      "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+      "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
       "kind": "song",
       "contentId": "quiet-step",
       "language": "en",
       "version": 2,
-      "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-      "sizeBytes": 4049,
+      "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+      "sizeBytes": 4070,
       "cover": true,
       "entries": [
         "lesson.json",
@@ -43,14 +43,14 @@
       "installable": true
     },
     {
-      "file": "reetalk/v000001-c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9.rdpack",
+      "file": "reetalk/v000001-42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507.rdpack",
       "kind": "reetalk",
       "contentId": "en-t01-s01",
       "language": "en",
       "categoryId": "introductions",
       "version": 1,
-      "sha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9",
-      "sizeBytes": 7508,
+      "sha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507",
+      "sizeBytes": 7528,
       "cover": false,
       "entries": [
         "dialogue.json",
@@ -59,14 +59,14 @@
       "installable": true
     },
     {
-      "file": "reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+      "file": "reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
       "kind": "reetalk",
       "contentId": "en-t01-s01",
       "language": "en",
       "categoryId": "introductions",
       "version": 2,
-      "sha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
-      "sizeBytes": 7814,
+      "sha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+      "sizeBytes": 7832,
       "cover": true,
       "entries": [
         "dialogue.json",
@@ -76,13 +76,13 @@
       "installable": true
     },
     {
-      "file": "invalid/song-no-release/v000003-27ab68bb3e8335a0f068c4f8587722b21026fe0111243272a8d6149ed506fadf.rdpack",
+      "file": "invalid/song-no-release/v000003-31097c89ab2e83988b8c5487fee52d84d8199483e3726c94ebd0161c898c905e.rdpack",
       "kind": "song",
       "contentId": "quiet-step",
       "language": "en",
       "version": null,
-      "sha256": "27ab68bb3e8335a0f068c4f8587722b21026fe0111243272a8d6149ed506fadf",
-      "sizeBytes": 3980,
+      "sha256": "31097c89ab2e83988b8c5487fee52d84d8199483e3726c94ebd0161c898c905e",
+      "sizeBytes": 4002,
       "cover": true,
       "entries": [
         "lesson.json",
@@ -95,13 +95,13 @@
       ]
     },
     {
-      "file": "invalid/song-release-3-named-4/v000004-5faf2e20672deae0aa6d2e4f02182a987815714ba6325734b8bde295810ad965.rdpack",
+      "file": "invalid/song-release-3-named-4/v000004-c33ac560425fd61899746786fccb7ecacf9579da50d101d50c71e324cbe8a480.rdpack",
       "kind": "song",
       "contentId": "quiet-step",
       "language": "en",
       "version": 3,
-      "sha256": "5faf2e20672deae0aa6d2e4f02182a987815714ba6325734b8bde295810ad965",
-      "sizeBytes": 4049,
+      "sha256": "c33ac560425fd61899746786fccb7ecacf9579da50d101d50c71e324cbe8a480",
+      "sizeBytes": 4070,
       "cover": true,
       "entries": [
         "lesson.json",
@@ -114,13 +114,13 @@
       ]
     },
     {
-      "file": "invalid/song-broken-audio/v000003-b02e0c5b2625e2d44416b96987166f593fb55e7c11c868bfe7de66fe954937d2.rdpack",
+      "file": "invalid/song-broken-audio/v000003-82b68f93e105af0b8be338bffd5cabbf6468d59b11a7af3432753f4e3e56e11e.rdpack",
       "kind": "song",
       "contentId": "quiet-step",
       "language": "en",
       "version": 3,
-      "sha256": "b02e0c5b2625e2d44416b96987166f593fb55e7c11c868bfe7de66fe954937d2",
-      "sizeBytes": 4056,
+      "sha256": "82b68f93e105af0b8be338bffd5cabbf6468d59b11a7af3432753f4e3e56e11e",
+      "sizeBytes": 4077,
       "cover": true,
       "entries": [
         "lesson.json",
@@ -133,14 +133,14 @@
       ]
     },
     {
-      "file": "invalid/reetalk-version-3-named-4/v000004-4a53d2cce7c4d33a73e51acfaa19c396e435a914cefee5586be41268a4781361.rdpack",
+      "file": "invalid/reetalk-version-3-named-4/v000004-922948bbbabaf9811a269cb6784388c60da94a06b3140c94efab6669da5eb739.rdpack",
       "kind": "reetalk",
       "contentId": "en-t01-s01",
       "language": "en",
       "categoryId": "introductions",
       "version": 3,
-      "sha256": "4a53d2cce7c4d33a73e51acfaa19c396e435a914cefee5586be41268a4781361",
-      "sizeBytes": 7814,
+      "sha256": "922948bbbabaf9811a269cb6784388c60da94a06b3140c94efab6669da5eb739",
+      "sizeBytes": 7832,
       "cover": true,
       "entries": [
         "dialogue.json",
@@ -153,14 +153,14 @@
       ]
     },
     {
-      "file": "invalid/reetalk-broken-audio/v000003-c84289590331aa53334ef4ce6d5df10518f06a8a1b45aa4cbe344bc57b95b8eb.rdpack",
+      "file": "invalid/reetalk-broken-audio/v000003-3c4d208cdd365f2a223117844b423e578630ee9271713fb8c7784e9fa4d56902.rdpack",
       "kind": "reetalk",
       "contentId": "en-t01-s01",
       "language": "en",
       "categoryId": "introductions",
       "version": 3,
-      "sha256": "c84289590331aa53334ef4ce6d5df10518f06a8a1b45aa4cbe344bc57b95b8eb",
-      "sizeBytes": 7821,
+      "sha256": "3c4d208cdd365f2a223117844b423e578630ee9271713fb8c7784e9fa4d56902",
+      "sizeBytes": 7839,
       "cover": true,
       "entries": [
         "dialogue.json",
@@ -173,13 +173,13 @@
       ]
     },
     {
-      "file": "invalid/song-tampered/v000002-e3410a85cdd7c3d3ab6be5999326698ac311d145ef518979db9f691b829da2d4.rdpack",
+      "file": "invalid/song-tampered/v000002-2d8e472b63c066c996ab5cb7a4cffd75f8f041b20970633d473600bf79b6b1c2.rdpack",
       "kind": null,
       "contentId": "",
       "language": "",
       "version": null,
-      "sha256": "e3410a85cdd7c3d3ab6be5999326698ac311d145ef518979db9f691b829da2d4",
-      "sizeBytes": 4049,
+      "sha256": "2d8e472b63c066c996ab5cb7a4cffd75f8f041b20970633d473600bf79b6b1c2",
+      "sizeBytes": 4070,
       "cover": false,
       "entries": [],
       "installable": false,
@@ -193,8 +193,8 @@
       "contentId": "quiet-step",
       "language": "en",
       "version": 1,
-      "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
-      "sizeBytes": 4033,
+      "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
+      "sizeBytes": 4055,
       "cover": true,
       "entries": [
         "lesson.json",
@@ -209,8 +209,8 @@
       "contentId": "quiet-step",
       "language": "en",
       "version": 2,
-      "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-      "sizeBytes": 4049,
+      "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+      "sizeBytes": 4070,
       "cover": true,
       "entries": [
         "lesson.json",
@@ -226,8 +226,8 @@
       "language": "en",
       "categoryId": "introductions",
       "version": 1,
-      "sha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9",
-      "sizeBytes": 7508,
+      "sha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507",
+      "sizeBytes": 7528,
       "cover": false,
       "entries": [
         "dialogue.json",
@@ -242,8 +242,8 @@
       "language": "en",
       "categoryId": "introductions",
       "version": 2,
-      "sha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
-      "sizeBytes": 7814,
+      "sha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+      "sizeBytes": 7832,
       "cover": true,
       "entries": [
         "dialogue.json",
@@ -258,8 +258,8 @@
       "contentId": "quiet-step",
       "language": "en",
       "version": null,
-      "sha256": "27ab68bb3e8335a0f068c4f8587722b21026fe0111243272a8d6149ed506fadf",
-      "sizeBytes": 3980,
+      "sha256": "31097c89ab2e83988b8c5487fee52d84d8199483e3726c94ebd0161c898c905e",
+      "sizeBytes": 4002,
       "cover": true,
       "entries": [
         "lesson.json",
@@ -281,49 +281,52 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
-        "packageSizeBytes": 4033,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack"
+        "packageSha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
+        "packageSizeBytes": 4055,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
+        "access": "free"
       },
-      "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+      "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
       "expect": "install",
       "button": "download"
     },
     {
       "id": "song-update-v2",
       "installed": {
-        "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+        "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
         "version": 1,
-        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a"
+        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
+        "access": "free"
       },
-      "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+      "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
       "expect": "install",
       "button": "update"
     },
     {
       "id": "song-up-to-date",
       "installed": {
-        "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+        "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
         "version": 2,
-        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e"
+        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "no-action",
@@ -332,18 +335,19 @@
     {
       "id": "song-rollback-v1-after-v2",
       "installed": {
-        "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+        "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
         "version": 2,
-        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e"
+        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
-        "packageSizeBytes": 4033,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack"
+        "packageSha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
+        "packageSizeBytes": 4055,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -353,18 +357,19 @@
     {
       "id": "song-same-version-other-hash",
       "installed": {
-        "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+        "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
         "version": 2,
-        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e"
+        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack"
+        "packageSha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -379,11 +384,12 @@
         "songId": "another-song",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
+        "access": "free"
       },
-      "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+      "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
       "expect": "reject",
       "button": "download",
       "reason": "identity"
@@ -396,11 +402,12 @@
         "songId": "quiet-step",
         "language": "es",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
+        "access": "free"
       },
-      "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+      "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
       "expect": "reject",
       "button": "download",
       "reason": "language"
@@ -408,18 +415,19 @@
     {
       "id": "song-catalog-version-differs-from-name",
       "installed": {
-        "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+        "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
         "version": 1,
-        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a"
+        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 3,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -429,20 +437,21 @@
     {
       "id": "song-no-release",
       "installed": {
-        "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+        "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
         "version": 2,
-        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e"
+        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 3,
-        "packageSha256": "27ab68bb3e8335a0f068c4f8587722b21026fe0111243272a8d6149ed506fadf",
-        "packageSizeBytes": 3980,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000003-27ab68bb3e8335a0f068c4f8587722b21026fe0111243272a8d6149ed506fadf.rdpack"
+        "packageSha256": "31097c89ab2e83988b8c5487fee52d84d8199483e3726c94ebd0161c898c905e",
+        "packageSizeBytes": 4002,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000003-31097c89ab2e83988b8c5487fee52d84d8199483e3726c94ebd0161c898c905e.rdpack",
+        "access": "free"
       },
-      "file": "invalid/song-no-release/v000003-27ab68bb3e8335a0f068c4f8587722b21026fe0111243272a8d6149ed506fadf.rdpack",
+      "file": "invalid/song-no-release/v000003-31097c89ab2e83988b8c5487fee52d84d8199483e3726c94ebd0161c898c905e.rdpack",
       "expect": "reject",
       "button": "update",
       "reason": "no release block"
@@ -450,20 +459,21 @@
     {
       "id": "song-release-differs-from-name",
       "installed": {
-        "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+        "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
         "version": 2,
-        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e"
+        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 4,
-        "packageSha256": "5faf2e20672deae0aa6d2e4f02182a987815714ba6325734b8bde295810ad965",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000004-5faf2e20672deae0aa6d2e4f02182a987815714ba6325734b8bde295810ad965.rdpack"
+        "packageSha256": "c33ac560425fd61899746786fccb7ecacf9579da50d101d50c71e324cbe8a480",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000004-c33ac560425fd61899746786fccb7ecacf9579da50d101d50c71e324cbe8a480.rdpack",
+        "access": "free"
       },
-      "file": "invalid/song-release-3-named-4/v000004-5faf2e20672deae0aa6d2e4f02182a987815714ba6325734b8bde295810ad965.rdpack",
+      "file": "invalid/song-release-3-named-4/v000004-c33ac560425fd61899746786fccb7ecacf9579da50d101d50c71e324cbe8a480.rdpack",
       "expect": "reject",
       "button": "update",
       "reason": "file name says v4 but the pack says v3"
@@ -471,20 +481,21 @@
     {
       "id": "song-broken-audio",
       "installed": {
-        "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+        "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
         "version": 2,
-        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e"
+        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 3,
-        "packageSha256": "b02e0c5b2625e2d44416b96987166f593fb55e7c11c868bfe7de66fe954937d2",
-        "packageSizeBytes": 4056,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000003-b02e0c5b2625e2d44416b96987166f593fb55e7c11c868bfe7de66fe954937d2.rdpack"
+        "packageSha256": "82b68f93e105af0b8be338bffd5cabbf6468d59b11a7af3432753f4e3e56e11e",
+        "packageSizeBytes": 4077,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000003-82b68f93e105af0b8be338bffd5cabbf6468d59b11a7af3432753f4e3e56e11e.rdpack",
+        "access": "free"
       },
-      "file": "invalid/song-broken-audio/v000003-b02e0c5b2625e2d44416b96987166f593fb55e7c11c868bfe7de66fe954937d2.rdpack",
+      "file": "invalid/song-broken-audio/v000003-82b68f93e105af0b8be338bffd5cabbf6468d59b11a7af3432753f4e3e56e11e.rdpack",
       "expect": "reject",
       "button": "update",
       "reason": "audio bytes do not match"
@@ -492,20 +503,21 @@
     {
       "id": "song-tampered-ciphertext",
       "installed": {
-        "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+        "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
         "version": 1,
-        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a"
+        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "e3410a85cdd7c3d3ab6be5999326698ac311d145ef518979db9f691b829da2d4",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-e3410a85cdd7c3d3ab6be5999326698ac311d145ef518979db9f691b829da2d4.rdpack"
+        "packageSha256": "2d8e472b63c066c996ab5cb7a4cffd75f8f041b20970633d473600bf79b6b1c2",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-2d8e472b63c066c996ab5cb7a4cffd75f8f041b20970633d473600bf79b6b1c2.rdpack",
+        "access": "free"
       },
-      "file": "invalid/song-tampered/v000002-e3410a85cdd7c3d3ab6be5999326698ac311d145ef518979db9f691b829da2d4.rdpack",
+      "file": "invalid/song-tampered/v000002-2d8e472b63c066c996ab5cb7a4cffd75f8f041b20970633d473600bf79b6b1c2.rdpack",
       "expect": "reject",
       "button": "update",
       "reason": "AES-GCM"
@@ -513,18 +525,19 @@
     {
       "id": "song-link-hash-differs-from-catalog",
       "installed": {
-        "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+        "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
         "version": 1,
-        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a"
+        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack"
+        "packageSha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -539,9 +552,10 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a",
-        "packageSizeBytes": 4033,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack"
+        "packageSha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
+        "packageSizeBytes": 4055,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack",
+        "access": "free"
       },
       "file": "simple/song-v1/01.rdpack",
       "expect": "install",
@@ -550,18 +564,19 @@
     {
       "id": "song-simple-update-v2",
       "installed": {
-        "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+        "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
         "version": 1,
-        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a"
+        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack",
+        "access": "free"
       },
       "file": "simple/song-v2/01.rdpack",
       "expect": "install",
@@ -570,18 +585,19 @@
     {
       "id": "song-simple-host-still-old",
       "installed": {
-        "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+        "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
         "version": 1,
-        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a"
+        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack",
+        "access": "free"
       },
       "file": "simple/song-v1/01.rdpack",
       "expect": "reject",
@@ -591,18 +607,19 @@
     {
       "id": "song-simple-up-to-date",
       "installed": {
-        "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+        "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
         "version": 2,
-        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e"
+        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "no-action",
@@ -611,17 +628,18 @@
     {
       "id": "song-simple-without-catalog-sha",
       "installed": {
-        "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+        "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
         "version": 1,
-        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a"
+        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack"
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -631,18 +649,19 @@
     {
       "id": "song-simple-no-release",
       "installed": {
-        "file": "song/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack",
+        "file": "song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
         "version": 2,
-        "sha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e"
+        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 3,
-        "packageSha256": "27ab68bb3e8335a0f068c4f8587722b21026fe0111243272a8d6149ed506fadf",
-        "packageSizeBytes": 3980,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack"
+        "packageSha256": "31097c89ab2e83988b8c5487fee52d84d8199483e3726c94ebd0161c898c905e",
+        "packageSizeBytes": 4002,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack",
+        "access": "free"
       },
       "file": "invalid/song-no-release-simple/01.rdpack",
       "expect": "reject",
@@ -657,9 +676,10 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v01.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v01.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -674,9 +694,10 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack?v=2"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack?v=2",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -691,9 +712,10 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": null
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": null,
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -703,18 +725,19 @@
     {
       "id": "song-catalog-without-version",
       "installed": {
-        "file": "song/v000001-ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a.rdpack",
+        "file": "song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
         "version": 1,
-        "sha256": "ec2b14a20b76b6cdf9a2f342d8399b47a57487126f44840faebeb5bb83dd9d0a"
+        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc"
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": null,
-        "packageSha256": "6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e",
-        "packageSizeBytes": 4049,
-        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-6f3522c81dad15f36cfe2510876a57646d0810e5150610b3d44ea4f7c794819e.rdpack"
+        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
+        "packageSizeBytes": 4070,
+        "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -730,20 +753,21 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9",
-        "packageSizeBytes": 7508,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000001-c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9.rdpack"
+        "packageSha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507",
+        "packageSizeBytes": 7528,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000001-42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507.rdpack",
+        "access": "free"
       },
-      "file": "reetalk/v000001-c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9.rdpack",
+      "file": "reetalk/v000001-42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507.rdpack",
       "expect": "install",
       "button": "download"
     },
     {
       "id": "reetalk-update-v2-with-cover",
       "installed": {
-        "file": "reetalk/v000001-c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9.rdpack",
+        "file": "reetalk/v000001-42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507.rdpack",
         "version": 1,
-        "sha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9"
+        "sha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507"
       },
       "catalog": {
         "kind": "reetalk",
@@ -751,20 +775,21 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
-        "packageSizeBytes": 7814,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack"
+        "packageSha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+        "packageSizeBytes": 7832,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
+        "access": "free"
       },
-      "file": "reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+      "file": "reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
       "expect": "install",
       "button": "update"
     },
     {
       "id": "reetalk-rollback-v1-after-v2",
       "installed": {
-        "file": "reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+        "file": "reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
         "version": 2,
-        "sha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3"
+        "sha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376"
       },
       "catalog": {
         "kind": "reetalk",
@@ -772,9 +797,10 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9",
-        "packageSizeBytes": 7508,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000001-c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9.rdpack"
+        "packageSha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507",
+        "packageSizeBytes": 7528,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000001-42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -784,9 +810,9 @@
     {
       "id": "reetalk-same-version-other-hash",
       "installed": {
-        "file": "reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+        "file": "reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
         "version": 2,
-        "sha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3"
+        "sha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376"
       },
       "catalog": {
         "kind": "reetalk",
@@ -794,9 +820,10 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9",
-        "packageSizeBytes": 7814,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/01.rdpack"
+        "packageSha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507",
+        "packageSizeBytes": 7832,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/01.rdpack",
+        "access": "free"
       },
       "file": null,
       "expect": "refuse",
@@ -812,11 +839,12 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
-        "packageSizeBytes": 7814,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack"
+        "packageSha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+        "packageSizeBytes": 7832,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
+        "access": "free"
       },
-      "file": "reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+      "file": "reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
       "expect": "reject",
       "button": "download",
       "reason": "identity"
@@ -830,11 +858,12 @@
         "categoryId": "food-and-restaurants",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
-        "packageSizeBytes": 7814,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack"
+        "packageSha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+        "packageSizeBytes": 7832,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
+        "access": "free"
       },
-      "file": "reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+      "file": "reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
       "expect": "reject",
       "button": "download",
       "reason": "categoryId"
@@ -848,11 +877,12 @@
         "categoryId": "introductions",
         "language": "tr",
         "packageVersion": 2,
-        "packageSha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
-        "packageSizeBytes": 7814,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack"
+        "packageSha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+        "packageSizeBytes": 7832,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
+        "access": "free"
       },
-      "file": "reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+      "file": "reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
       "expect": "reject",
       "button": "download",
       "reason": "language"
@@ -860,9 +890,9 @@
     {
       "id": "reetalk-version-differs-from-name",
       "installed": {
-        "file": "reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+        "file": "reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
         "version": 2,
-        "sha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3"
+        "sha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376"
       },
       "catalog": {
         "kind": "reetalk",
@@ -870,11 +900,12 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 4,
-        "packageSha256": "4a53d2cce7c4d33a73e51acfaa19c396e435a914cefee5586be41268a4781361",
-        "packageSizeBytes": 7814,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000004-4a53d2cce7c4d33a73e51acfaa19c396e435a914cefee5586be41268a4781361.rdpack"
+        "packageSha256": "922948bbbabaf9811a269cb6784388c60da94a06b3140c94efab6669da5eb739",
+        "packageSizeBytes": 7832,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000004-922948bbbabaf9811a269cb6784388c60da94a06b3140c94efab6669da5eb739.rdpack",
+        "access": "free"
       },
-      "file": "invalid/reetalk-version-3-named-4/v000004-4a53d2cce7c4d33a73e51acfaa19c396e435a914cefee5586be41268a4781361.rdpack",
+      "file": "invalid/reetalk-version-3-named-4/v000004-922948bbbabaf9811a269cb6784388c60da94a06b3140c94efab6669da5eb739.rdpack",
       "expect": "reject",
       "button": "update",
       "reason": "file name says v4 but the pack says v3"
@@ -888,9 +919,10 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9",
-        "packageSizeBytes": 7508,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/01.rdpack"
+        "packageSha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507",
+        "packageSizeBytes": 7528,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/01.rdpack",
+        "access": "free"
       },
       "file": "simple/reetalk-v1/01.rdpack",
       "expect": "install",
@@ -899,9 +931,9 @@
     {
       "id": "reetalk-simple-update-v2-with-cover",
       "installed": {
-        "file": "reetalk/v000001-c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9.rdpack",
+        "file": "reetalk/v000001-42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507.rdpack",
         "version": 1,
-        "sha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9"
+        "sha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507"
       },
       "catalog": {
         "kind": "reetalk",
@@ -909,9 +941,10 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
-        "packageSizeBytes": 7814,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/01.rdpack"
+        "packageSha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+        "packageSizeBytes": 7832,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/01.rdpack",
+        "access": "free"
       },
       "file": "simple/reetalk-v2/01.rdpack",
       "expect": "install",
@@ -920,9 +953,9 @@
     {
       "id": "reetalk-simple-host-still-old",
       "installed": {
-        "file": "reetalk/v000001-c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9.rdpack",
+        "file": "reetalk/v000001-42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507.rdpack",
         "version": 1,
-        "sha256": "c4099b10f051dfb1c0a494789c56d3848403b12b83a8d0251ad9264961052aa9"
+        "sha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507"
       },
       "catalog": {
         "kind": "reetalk",
@@ -930,9 +963,10 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3",
-        "packageSizeBytes": 7814,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/01.rdpack"
+        "packageSha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+        "packageSizeBytes": 7832,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/01.rdpack",
+        "access": "free"
       },
       "file": "simple/reetalk-v1/01.rdpack",
       "expect": "reject",
@@ -942,9 +976,9 @@
     {
       "id": "reetalk-broken-audio",
       "installed": {
-        "file": "reetalk/v000002-b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3.rdpack",
+        "file": "reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
         "version": 2,
-        "sha256": "b78f0ec7f59e2f1a99c341f336c534e64a65b62765f481bbd94dbba062e205e3"
+        "sha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376"
       },
       "catalog": {
         "kind": "reetalk",
@@ -952,11 +986,12 @@
         "categoryId": "introductions",
         "language": "en",
         "packageVersion": 3,
-        "packageSha256": "c84289590331aa53334ef4ce6d5df10518f06a8a1b45aa4cbe344bc57b95b8eb",
-        "packageSizeBytes": 7821,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000003-c84289590331aa53334ef4ce6d5df10518f06a8a1b45aa4cbe344bc57b95b8eb.rdpack"
+        "packageSha256": "3c4d208cdd365f2a223117844b423e578630ee9271713fb8c7784e9fa4d56902",
+        "packageSizeBytes": 7839,
+        "packageUrl": "https://dl.reedance.ir/reetalk/en/t01/v000003-3c4d208cdd365f2a223117844b423e578630ee9271713fb8c7784e9fa4d56902.rdpack",
+        "access": "free"
       },
-      "file": "invalid/reetalk-broken-audio/v000003-c84289590331aa53334ef4ce6d5df10518f06a8a1b45aa4cbe344bc57b95b8eb.rdpack",
+      "file": "invalid/reetalk-broken-audio/v000003-3c4d208cdd365f2a223117844b423e578630ee9271713fb8c7784e9fa4d56902.rdpack",
       "expect": "reject",
       "button": "update",
       "reason": "audio bytes do not match"

@@ -8,7 +8,7 @@ import type {
   ReetalkTurn,
 } from "../shared/types";
 import { SUPPORTED_LANGUAGES } from "../shared/types";
-import { readPackAccess } from "../shared/access";
+import { ACCESS_MISSING, readPackAccess, type ContentAccessTier } from "../shared/access";
 
 /**
  * ReeTalk profile: validation and draft → dialogue.json assembly.
@@ -473,6 +473,8 @@ export function assembleDialogue(input: {
   marks: LyricMark[];
   media: MediaInfo;
   contentVersionCode: number;
+  /** Who may open the pack (1.0.59); every dialogue.json carries it (1.0.62). */
+  access: ContentAccessTier;
 }): ReetalkDialogue {
   const { draft, marks, media, contentVersionCode } = input;
   // The cover is optional (1.0.24): shipped when selected, otherwise the pack
@@ -521,6 +523,8 @@ export function assembleDialogue(input: {
           }
         : {}),
     },
+    // The same block as lesson.json, the last root field.
+    access: { tier: input.access },
   };
 }
 
@@ -542,9 +546,10 @@ export function validateReeTalkDialogue(
   if (dialogue.schemaVersion !== 1) {
     issues.push({ path: "$.schemaVersion", message: "schemaVersion must be 1", severity: "error" });
   }
-  // 1.0.59: optional `access` = { tier: "free" | "premium" } (contracts/lesson-access.fragment.json).
+  // 1.0.59: `access` = { tier: "free" | "premium" } (contracts/lesson-access.fragment.json); required since 1.0.62.
   const access = readPackAccess(dialogue);
   if ("error" in access) issues.push({ path: "$.access", message: access.error, severity: "error" });
+  else if (access.tier === null) issues.push({ path: "$.access", message: ACCESS_MISSING, severity: "error" });
   if (!Number.isInteger(dialogue.contentVersionCode) || dialogue.contentVersionCode < 1 || dialogue.contentVersionCode > 2147483647) {
     issues.push({ path: "$.contentVersionCode", message: "contentVersionCode must be an integer 1…2147483647", severity: "error" });
   }

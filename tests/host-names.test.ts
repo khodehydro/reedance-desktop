@@ -134,6 +134,7 @@ test("catalog rules for simple names: sha256 required, stale host bytes rejected
     packageSha256: SHA,
     packageSizeBytes: 100,
     packageUrl: "https://dl.reedance.ir/reetalk/en/01.rdpack",
+    access: "free",
   };
   assert.equal(decideUpdate(base, null).action, "download");
   assert.equal(decideUpdate(base, { version: 1, sha256: "cd".repeat(32) }).action, "update");
@@ -169,14 +170,14 @@ test("Studio writes the newest pack under the simple name, keeps the versioned a
   assert.equal(setHostFileName(id, "01"), null);
   assert.equal(getProjectDetail(projectId).hostFileName, "01.rdpack");
 
-  const v1 = runQuickExport(projectId, {}, { archiveRoot });
+  const v1 = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   const folder = path.dirname(v1.packPath);
   const copy01 = path.join(folder, "01.rdpack");
   assert.equal(v1.hostCopy?.path, copy01);
   assert.equal(v1.hostCopy?.versionCode, 1);
   assert.equal(sha256Hex(fs.readFileSync(copy01)), v1.packSha256);
 
-  const v2 = runQuickExport(projectId, {}, { archiveRoot });
+  const v2 = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   assert.equal(v2.hostCopy?.versionCode, 2);
   assert.equal(sha256Hex(fs.readFileSync(copy01)), v2.packSha256, "the simple name always holds the newest export");
   assert.ok(fs.existsSync(v1.packPath) && fs.existsSync(v2.packPath), "versioned archive files stay");
@@ -195,6 +196,7 @@ test("Studio writes the newest pack under the simple name, keeps the versioned a
     packageSha256: v2.packSha256,
     packageSizeBytes: v2.packSize,
     packageUrl: "https://dl.reedance.ir/reetalk/en/01.rdpack",
+    access: "free",
   };
   assert.deepEqual(checkAgainstCatalog(inspection, catalog), []);
   // Host still serving v1 under the same name while the catalog says v2 → rejected with a clear reason.
@@ -233,7 +235,7 @@ test("Studio writes the newest pack under the simple name, keeps the versioned a
 
 test("publish refuses a link name the panel and Android would refuse, before any download", async () => {
   const projectId = exportableTalk("en-t09-s02");
-  const outcome = runQuickExport(projectId, {}, { archiveRoot });
+  const outcome = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   await assert.rejects(publishExport(outcome.exportId, "https://dl.reedance.ir/V01.rdpack"), /invalid pack file name/);
   await assert.rejects(publishExport(outcome.exportId, "https://dl.reedance.ir/01.rdpack?v=2"), /query/);
 });

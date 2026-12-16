@@ -23,8 +23,17 @@ const fragment = read("contracts/lesson-class.fragment.json") as {
 };
 
 /** lesson.schema.json + the class fragment, merged the way the guide (§10.1) prescribes. */
+/** Every published lesson carries `access` (contracts/lesson-access.fragment.json, required since 1.0.62). */
+function withAccess(lesson: Schema): Schema {
+  const access = read("contracts/lesson-access.fragment.json") as { required: string[]; properties: Record<string, Json>; $defs: Record<string, Json> };
+  Object.assign(lesson.properties as Record<string, Json>, access.properties);
+  Object.assign(lesson.$defs as Record<string, Json>, access.$defs);
+  lesson.required = [...(lesson.required as string[]), ...access.required];
+  return lesson;
+}
+
 function mergedLessonSchema(): Schema {
-  const lesson = read("contracts/lesson.schema.json") as Schema;
+  const lesson = withAccess(read("contracts/lesson.schema.json") as Schema);
   const properties = lesson.properties as Record<string, Json>;
   Object.assign(properties, fragment.properties);
   const defs = lesson.$defs as Record<string, Json>;

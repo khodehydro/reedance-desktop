@@ -7,6 +7,7 @@ import type { ReetalkDraft, ReetalkDialogue } from "../src/shared/types";
 import { decryptPack } from "../src/main/crypto/pack";
 import { readZipStrict, ZIP_MAX_TOTAL } from "../src/main/crypto/zip";
 import { closeDatabase, openDatabase } from "../src/main/db";
+import { setContentAccess } from "../src/main/contentAccess";
 import { runQuickExport, verifyExport } from "../src/main/exporter";
 import { importDraftFile, replaceDraftFile } from "../src/main/import";
 import { ensureStudioKeys, getAesKey } from "../src/main/keys";
@@ -319,7 +320,7 @@ test("the cover is optional: a ReeTalk pack without one is dialogue.json + audio
   assert.equal(coverGate?.labelEn, "Cover (optional)");
   assert.equal(before.canExport, true, before.gates.filter((gate) => !gate.ok).map((gate) => gate.key).join(","));
 
-  const bare = runQuickExport(projectId, {}, { archiveRoot });
+  const bare = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   assert.equal(bare.versionCode, 1);
   const bareCheck = verifyExport(bare.exportId);
   assert.ok(bareCheck.verified, bareCheck.detail.join(" | "));
@@ -368,7 +369,7 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
     detail.content,
   );
 
-  const outcome = runQuickExport(projectId, {}, { archiveRoot });
+  const outcome = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   assert.equal(outcome.versionCode, 2, "v1 was the cover-less pack");
   assert.equal(path.resolve(projectPackageDir(projectId, archiveRoot)), path.resolve(path.dirname(outcome.packPath)), "the card's folder button opens the dialogue's package folder");
   const check = verifyExport(outcome.exportId);
@@ -442,12 +443,12 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
   void signatureKeyId;
 });
 
-test("1.0.59: dialogue.json carries the chosen access tier when the switch is on", () => {
-  updateSettings({ publishAccess: true });
-  try {
-    assert.throws(() => runQuickExport(projectId, {}, { archiveRoot }), /free or premium/, "the switch on requires a choice");
+test("dialogue.json always carries the chosen access tier; an export without one is refused", () => {
+  {
+    setContentAccess(getProjectDetail(projectId).summary.songId, null);
+    assert.throws(() => runQuickExport(projectId, {}, { archiveRoot }), /free or premium/, "a choice is required");
     const outcome = runQuickExport(projectId, { access: "premium" }, { archiveRoot });
-    assert.deepEqual(outcome.access, { tier: "premium", embedded: true });
+    assert.deepEqual(outcome.access, { tier: "premium" });
     const { plaintext } = decryptPack(fs.readFileSync(outcome.packPath), getAesKey(ensureStudioKeys().encryptionKeyId));
     const dialogue = JSON.parse(readZipStrict(plaintext, ZIP_MAX_TOTAL, "reetalk").files["dialogue.json"].toString("utf8")) as ReetalkDialogue;
     assert.deepEqual(dialogue.access, { tier: "premium" });
@@ -455,7 +456,6 @@ test("1.0.59: dialogue.json carries the chosen access tier when the switch is on
     assert.equal(getProjectDetail(projectId).accessTier, "premium");
     const history = getProjectDetail(projectId).exports.find((item) => item.exportId === outcome.exportId);
     assert.equal(history?.accessTier, "premium");
-    assert.equal(history?.accessEmbedded, true);
     const media = getProjectDetail(projectId).media!;
     const broken = { ...dialogue, access: { tier: "gold" } } as unknown as ReetalkDialogue;
     assert.match(
@@ -464,8 +464,6 @@ test("1.0.59: dialogue.json carries the chosen access tier when the switch is on
         .join(" "),
       /\$\.access/,
     );
-  } finally {
-    updateSettings({ publishAccess: false });
   }
 });
 
@@ -484,7 +482,7 @@ test("a recorded end that overlaps the next turn locks the export", () => {
   const report = preflight(projectId);
   assert.equal(report.gates.find((gate) => gate.key === "timing")?.ok, false);
   assert.equal(report.canExport, false);
-  assert.throws(() => runQuickExport(projectId, {}, { archiveRoot }), /export is locked/);
+  assert.throws(() => runQuickExport(projectId, { access: "free" }, { archiveRoot }), /export is locked/);
 
   // Clear the bad ends again so later suites start from a clean slate.
   saveMarks(

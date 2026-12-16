@@ -279,7 +279,7 @@
       }
     },
     "contentAccess": {
-      "description": "Studio 1.0.59, same block as lesson.json access (contracts/lesson-access.fragment.json): free = everyone; premium = only with an active subscription (catalog \"paid\"). Optional: absent = the catalog record decides, else free.",
+      "description": "Studio 1.0.59, same block as lesson.json access (contracts/lesson-access.fragment.json): free = everyone; premium = only with an active subscription (catalog \"paid\"). Required in every published reeview.json (1.0.62): a pack without it is refused, and the catalog access must say the same.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -874,7 +874,8 @@
           "required": [
             "contentType",
             "schemaVersion",
-            "contentVersionCode"
+            "contentVersionCode",
+            "access"
           ],
           "properties": {
             "contentType": {

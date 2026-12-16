@@ -32,6 +32,9 @@
       "gender": "male"
     }
   ],
+  "access": {
+    "tier": "free"
+  },
   "cards": [
     {
       "id": "c-1",

@@ -100,25 +100,25 @@ test("categoryId is immutable when the JSON of a ReeTalk project is replaced", (
 test("a published identity keeps its language and category in later exports", () => {
   const draft = { ...readTalk(), dialogueId: "en-t06-s01" };
   const projectId = exportableTalk(draft, "stable.json");
-  const first = runQuickExport(projectId, {}, { archiveRoot });
+  const first = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   assert.equal(first.versionCode, 1);
 
   // Simulate an older record of the same dialogue exported in another category.
   run("UPDATE exports SET payload_json = json_set(payload_json, '$.categoryId', 'food-and-restaurants') WHERE export_id = ?", [first.exportId]);
-  assert.throws(() => runQuickExport(projectId, {}, { archiveRoot }), /category of a dialogue can never change/);
+  assert.throws(() => runQuickExport(projectId, { access: "free" }, { archiveRoot }), /category of a dialogue can never change/);
 
   run("UPDATE exports SET payload_json = json_set(payload_json, '$.categoryId', ?, '$.targetLanguage', 'de') WHERE export_id = ?", [
     draft.categoryId,
     first.exportId,
   ]);
-  assert.throws(() => runQuickExport(projectId, {}, { archiveRoot }), /language of a package can never change/);
+  assert.throws(() => runQuickExport(projectId, { access: "free" }, { archiveRoot }), /language of a package can never change/);
 });
 
 test("ReeTalk exports never write latest.json or manifests/, and the version is inside dialogue.json", () => {
   const draft = { ...readTalk(), dialogueId: "en-t07-s01" };
   const projectId = exportableTalk(draft, "pack-only.json");
-  const v1 = runQuickExport(projectId, {}, { archiveRoot });
-  const v2 = runQuickExport(projectId, {}, { archiveRoot });
+  const v1 = runQuickExport(projectId, { access: "free" }, { archiveRoot });
+  const v2 = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   assert.deepEqual([v1.versionCode, v2.versionCode], [1, 2]);
   const folder = path.dirname(v2.packPath);
   assert.deepEqual(

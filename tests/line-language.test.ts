@@ -66,7 +66,7 @@ test("lesson.json keeps the line language and publishes grammar links (Android 0
     durationMs: 4000, bytes: 10, importedAt: new Date().toISOString(), sourceName: "audio.wav",
   };
   const rights = { audioCredit: "me", coverCredit: "", evidenceRef: "x" } as RightsChecklist;
-  const lesson = assembleLesson({ content: sameLanguage, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: sameLanguage, marks, media, rights });
   assert.equal(lesson.lyrics[1].language, "es", "the alternate language is published");
   assert.equal("language" in lesson.lyrics[0], false, "a language equal to the song is omitted");
   assert.deepEqual(lesson.grammar[0].lineIds, ["line-1"], "grammar links are published for card playback");
@@ -75,13 +75,13 @@ test("lesson.json keeps the line language and publishes grammar links (Android 0
   const reordered = structuredClone(sameLanguage);
   reordered.lyrics[1].language = undefined;
   reordered.grammar[0].lineIds = ["line-2", "line-1"];
-  const ordered = assembleLesson({ content: reordered, marks, media, rights });
+  const ordered = assembleLesson({ access: "free", content: reordered, marks, media, rights });
   assert.deepEqual(ordered.grammar[0].lineIds, ["line-1", "line-2"], "links follow the lyric order");
 
   const emptied = structuredClone(sameLanguage);
   emptied.grammar[0].lineIds = [];
   assert.deepEqual(validateDraftStructure(emptied), [], "an emptied link list is fine while editing");
-  const withoutLinks = assembleLesson({ content: emptied, marks, media, rights });
+  const withoutLinks = assembleLesson({ access: "free", content: emptied, marks, media, rights });
   assert.equal("lineIds" in withoutLinks.grammar[0], false, "an empty list never reaches lesson.json");
   assert.deepEqual(validateLessonStructure(withoutLinks), []);
 

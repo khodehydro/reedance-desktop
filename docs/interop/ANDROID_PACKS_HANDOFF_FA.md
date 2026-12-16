@@ -1,6 +1,6 @@
 # راهنمای تحویل اندروید: پریمیومِ کل بسته، همهٔ سؤال‌ها از JSON، حذف صوت برای آزاد کردن حافظه
 
-> از Studio 1.0.61 · ریپوی مرجع: `khodehydro/reedance-desktop` · اپ: `khodehydro/reedance-android`
+> از Studio 1.0.61، بازنویسی برای 1.0.62 · ریپوی مرجع: `khodehydro/reedance-desktop` · اپ: `khodehydro/reedance-android`
 > این سند **سند اصلی** برای ایجنت اندروید و برنامه‌نویس سرور/پنل است. سه بخش دارد و هر بخش به‌تنهایی قابل اجراست:
 >
 > - **بخش A:** پریمیومِ کل بسته (نوع دسترسی داخل بسته، پنل، قفل آفلاین با اشتراک امضاشده).
@@ -10,10 +10,17 @@
 > بخش‌های A و C سند کامل جداگانه دارند و این سند خلاصهٔ تصمیم‌ها، تغییرات دقیق کد فعلی اندروید و ترتیب کار را می‌دهد:
 > [`PREMIUM_ACCESS_ANDROID_FA.md`](PREMIUM_ACCESS_ANDROID_FA.md) و [`MEDIA_OFFLOAD_ANDROID_FA.md`](MEDIA_OFFLOAD_ANDROID_FA.md). هر جا جزئیاتی اینجا نیامده (مثلاً امضای سرور یا شکل فایل وضعیت)، همان سند معتبر است.
 > **بخش B کامل و خودبسنده است** و سند دیگری لازم ندارد.
+>
+> **از 1.0.62 همه‌چیز «از صفر» است:** هنوز هیچ آهنگ یا بسته‌ای منتشر نشده و اپ هم منتشر نشده است. برای همین هیچ کلید روشن/خاموش، هیچ «بستهٔ قدیمی» و هیچ رفتار سازگاری با گذشته وجود ندارد. **هر** بسته‌ای که استودیو می‌سازد `access`، تمرین‌های نسخهٔ ۲ (اگر نوشته شده باشند)، کلاس و ویس‌ها (اگر کامل باشند) را دارد، و اپ بسته‌ای را که با این قرارداد نمی‌خواند نصب نمی‌کند.
+>
+> **فیکسچرهای 1.0.62 را دوباره کپی کن** (همه با `access` ساخته شده‌اند و نام بسته‌ها عوض شده است):
+> - **بردار ثابت قرارداد دوباره کلید خورد.** `contracts/fixtures/keys.test.json`، `latest.json`، `manifest-payload.json` و بستهٔ تازهٔ `v000001-923db4144cf18a7f2c734059d54acfd3fc52e213ca6400b9998a715ffdd566fd.rdpack` را **با هم** در `app/src/test/resources` بگذار (بستهٔ قبلی `v000001-93b278…` حذف شد). کلید عمومی تازهٔ `sig-test-v1`: `sMQwDFVZoBEz8MRDx4B4VtDyrO6NeH28NMnDmYXQ6ZE` (فقط تست). کلید `enc-test-v1` عوض نشده است. سازنده: `npm run fixture:vector` (تکرارپذیر؛ بذر کلید تست در `keys.test.json`).
+> - `contracts/fixtures/android-packs/` (همراه `reeview/` که دوباره مهر شد و نام همهٔ بسته‌هایش عوض شد)، `access-packs/` (۶ بسته، ۱۱ حالت) و `media-offload/index.json` دوباره ساخته شدند. هر کد تستی که نام بسته را دستی نوشته، باید آن را از `index.json` همان پوشه بخواند.
+> - سؤال `order` در همهٔ فیکسچرهای درس `translationFa` دارد.
 
 همهٔ مسیرهای اندروید در این سند نسبت به `android/app/src/main/java/com/hydro/reedance/` هستند و با کد شاخهٔ فعلی اپ (`17ef48c`) سنجیده شده‌اند. شمارهٔ سطرها تقریبی است؛ نام تابع ملاک است.
 
-نام‌های تازه‌ای که این سند برای کد اندروید می‌آورد (مثل `listeningClipOf`، `hasPracticeV2`، `lineEnd`، `orderPieces`، `gradeOrderWithExtras`، `expectedClip`، `GymQuestion.meaningAfter`، `QuizSessionData.listeningWithoutAudio`، `model.offlineFeatures`) **پیشنهاد** هستند و هنوز در اپ وجود ندارند. می‌توانی نامشان را عوض کنی؛ رفتار و آزمون‌های §B10 ملاک است.
+نام‌های تازه‌ای که این سند برای کد اندروید می‌آورد (مثل `listeningClipOf`، `lineEnd`، `orderPieces`، `gradeOrderWithExtras`، `expectedClip`، `GymQuestion.meaningAfter`، `QuizSessionData.listeningWithoutAudio`، `model.offlineFeatures`) **پیشنهاد** هستند و هنوز در اپ وجود ندارند. می‌توانی نامشان را عوض کنی؛ رفتار و آزمون‌های §B10 ملاک است.
 
 ## فهرست
 
@@ -31,9 +38,9 @@
 
 ## ۰. خلاصه در پانزده خط
 
-1. **پریمیوم داخل بسته است:** `lesson.json`، `dialogue.json` و `reeview.json` بلوک ریشهٔ `"access": { "tier": "free" | "premium" }` دارند. استودیو هنگام خروجی نهایی آن را می‌نویسد و AES-GCM بسته از آن محافظت می‌کند.
-2. اپ نوع دسترسی هر بستهٔ نصب‌شده را **فقط از خود بسته** (و برای بستهٔ قدیمیِ بی‌`access`، از کاتالوگ لحظهٔ نصب) در `ContentAccessStore` ثبت می‌کند. بعد از نصب، کاتالوگ دیگر ملاک قفل نیست.
-3. پنل (CMS) برای نمایش عمومی در اپ، برای هر محتوا `access: "free" | "paid"` دارد و باید با بسته یکی باشد. اگر یکی نبود، نصب رد می‌شود.
+1. **پریمیوم داخل بسته است:** `lesson.json`، `dialogue.json` و `reeview.json` **همیشه** بلوک ریشهٔ `"access": { "tier": "free" | "premium" }` دارند (در schema اجباری است). استودیو بدون انتخاب نوع دسترسی خروجی نمی‌دهد و AES-GCM بسته از آن محافظت می‌کند.
+2. اپ نوع دسترسی هر بستهٔ نصب‌شده را **فقط از خود بسته** در `ContentAccessStore` ثبت می‌کند. بستهٔ بی‌`access` نصب نمی‌شود. بعد از نصب، کاتالوگ دیگر ملاک قفل نیست.
+3. پنل (CMS) برای نمایش عمومی در اپ، برای هر محتوا `access: "free" | "paid"` دارد که **از خود بسته خوانده می‌شود**. رکورد بی‌`access` یا ناهمسان با بسته = نصب رد می‌شود.
 4. اشتراک روی سرور ثبت می‌شود و یک **پاکت امضاشده (Ed25519)** روی گوشی ذخیره می‌شود. آفلاین، اپ با همین پاکت و ساعت قابل‌اعتماد تصمیم می‌گیرد و سر موعد **همهٔ** محتوای بسته‌های پریمیوم را قفل می‌کند. با تمدید همه‌چیز با همان پیشرفت برمی‌گردد.
 5. **سؤال‌ها:** هر سؤال، سؤال شنیداری، بازی «گوش بده و کامل کن» و «گوش بده و بخون» که اپ نشان می‌دهد **عیناً از `lesson.json`** می‌آید. تولید خودکار اپ (`prepareListeningQuestions`، `autoGaps`، پر کردن گزینه‌ها از واژه‌های آهنگ، انتخاب خودکار سطرهای echo) حذف می‌شود.
 6. سؤال شنیداری یک سؤال `choice`، `order` یا `typing` است با فیلد `listen: { lineIds, startMs, endMs }`. `lineIds` دقیقاً همان ۱ تا ۴ سطر پشت‌سرهمِ آهنگ است که پخش می‌شود و `startMs`/`endMs` را استودیو از سینک لیریک حساب کرده است.
@@ -44,7 +51,7 @@
 11. برگرداندن = دانلود **همان** بسته (همان نسخه و هش) و بیرون آوردن فقط فایل‌های پاک‌شده با هش اعلام‌شده در فایل محتوای نصب‌شده. اگر نسخهٔ بالاتری هست، به‌روزرسانی عادی.
 12. بدون صوت آهنگ: سؤال‌های شنیداری، «گوش بده و کامل کن» و «گوش بده و بخون» **اجرا نمی‌شوند** و شمرده نمی‌شوند (غلط ثبت نمی‌شوند). بقیهٔ سؤال‌ها مثل همیشه.
 13. قفل پریمیوم بر همه مقدم است: محتوای قفل، با صوت یا بی‌صوت، باز نمی‌شود. پاک کردن صوت همیشه مجاز است؛ برگرداندن برای بستهٔ پریمیوم اشتراک فعال می‌خواهد.
-14. استودیو هر سه قابلیت را پشت یک کلید تنظیمات نگه می‌دارد («نوشتن نوع دسترسی»، «انتشار تمرین‌های نسخهٔ ۲»؛ حذف صوت کلید ندارد چون قالب بسته عوض نمی‌شود). تا اپ تازه منتشر نشده، بسته‌ها مثل قبل‌اند.
+14. هیچ کلید تنظیماتی نیست (1.0.62): استودیو نوع دسترسی، تمرین‌های نسخهٔ ۲، کلاس کامل و ویس‌های کامل را **همیشه** در بسته می‌نویسد. اپ و استودیو با هم و از صفر منتشر می‌شوند؛ بستهٔ قدیمی‌ای وجود ندارد که لازم باشد پشتیبانی شود.
 15. همهٔ قاعده‌ها با فیکسچرهای مشترک سنجیده می‌شوند (§A9، §B10، §C6). اگر کد اندروید با فیکسچر نخواند، اشکال از کد است.
 
 ---
@@ -53,17 +60,17 @@
 
 | فایل در ریپوی دسکتاپ | چیست | بخش |
 |---|---|---|
-| `contracts/lesson-access.fragment.json` | قطعهٔ schema بلوک `access` | A |
+| `contracts/lesson-access.fragment.json` | قطعهٔ schema بلوک `access` (با `required: ["access"]` برای ریشه) | A |
 | `contracts/reeview.android.schema.json` | schema خودبسندهٔ ReeView با `access` | A |
 | `src/shared/access.ts`، `src/shared/entitlement.ts` | خواندن `access`، قاعدهٔ کاتالوگ، ارزیابی آفلاین پاکت | A |
-| `contracts/fixtures/entitlement/vectors.json`، `contracts/fixtures/access-packs/` | تست‌وکتورها و بسته‌های واقعی پریمیوم | A |
+| `contracts/fixtures/entitlement/vectors.json`، `contracts/fixtures/access-packs/` | تست‌وکتورها و بسته‌های واقعی پریمیوم (و بستهٔ بی‌`access` که باید رد شود) | A |
 | `contracts/lesson-practice.fragment.json` | **قطعهٔ schema تمرین‌ها، نسخهٔ ۲** (جایگزین نسخهٔ ۱ اندروید) | B |
 | `src/shared/practice.ts` | **مرجع اجرایی بخش B**: قواعد معنایی، زمان کلیپ، `lineEnd`، `echoWords` | B |
 | `contracts/fixtures/practice-v2.lesson.json` | **نمونهٔ طلایی**: درس کاملِ دارای همهٔ انواع (§B10) | B |
 | `tests/practice.test.ts` | تست‌های دسکتاپ بخش B (نمونهٔ هر خطا با مسیر فیلدش) | B |
 | `src/shared/packMedia.ts`، `src/main/packCheck.ts` | گروه‌های رسانه، حجم «می‌ماند / پاک‌شدنی»، تصمیم برگرداندن | C |
 | `contracts/fixtures/media-offload/` | بسته‌ها و ۱۲+ حالت آزمون حذف و برگرداندن | C |
-| `docs/ANDROID_PACK_SPEC.md` §4 | فهرست همهٔ بلوک‌های اختیاری `lesson.json` | همه |
+| `docs/ANDROID_PACK_SPEC.md` §4 | فهرست همهٔ بلوک‌های `lesson.json` | همه |
 
 ---
 
@@ -76,9 +83,9 @@
 | # | تصمیم |
 |---|---|
 | A-1 | واحد دسترسی **کل بسته** است: یک آهنگ (یا یک دیالوگ ری‌تاک یا یک فیلم ReeView) یا تمامش رایگان است یا تمامش پریمیوم. هیچ «بخش رایگان» یا «پیش‌نمایش» برای بستهٔ پریمیومِ **نصب‌شده** نیست. |
-| A-2 | نوع دسترسی را صاحب محتوا **هنگام خروجی نهایی** در استودیو انتخاب می‌کند و داخل بسته نوشته می‌شود: `"access": { "tier": "premium" }` یا `"free"`. فقط همین یک کلید. |
-| A-3 | پنل (CMS) همان مقدار را برای نمایش عمومی دارد: `access: "paid"` (= `premium`) یا `"free"`. اپ از آن برای کاشی‌های محتوای **نصب‌نشده**، فیلتر کاتالوگ و تصمیم دانلود استفاده می‌کند. |
-| A-4 | اگر بسته و کاتالوگ هر دو مقدار دارند و فرق دارند، **نصب رد می‌شود**. |
+| A-2 | نوع دسترسی را صاحب محتوا **هنگام خروجی نهایی** در استودیو انتخاب می‌کند و داخل **هر** بسته نوشته می‌شود: `"access": { "tier": "premium" }` یا `"free"`. فقط همین یک کلید. بدون انتخاب، خروجی ساخته نمی‌شود (پیش‌فرض بی‌صدای «رایگان» وجود ندارد). |
+| A-3 | پنل (CMS) همان مقدار را برای نمایش عمومی دارد: `access: "paid"` (= `premium`) یا `"free"`، و آن را **از خود بسته** برمی‌دارد. اپ از آن برای کاشی‌های محتوای **نصب‌نشده**، فیلتر کاتالوگ و تصمیم دانلود استفاده می‌کند. |
+| A-4 | بسته بدون `access`، رکورد کاتالوگ بدون `access`، یا ناهمسانی این دو = **نصب رد می‌شود**. |
 | A-5 | بعد از نصب، **فقط** `ContentAccessStore` ملاک قفل است، نه کاتالوگ. تغییر نوع دسترسی فقط با نسخهٔ تازهٔ بسته می‌رسد. |
 | A-6 | اشتراک: منبع حقیقت سرور است. اپ فقط **پاکت امضاشده** را باور می‌کند و آن را رمزشده در `noBackupFilesDir` نگه می‌دارد. آفلاین تا `expiresAtMs` با **ساعت قابل‌اعتماد** (هرگز عقب نمی‌رود) فعال است. |
 | A-7 | بستهٔ پریمیوم بدون اشتراک: **همه‌چیز قفل** (`LessonAccess.limit(...) = 0`): درس، متن، صدا، داستان، کلاس، ویس‌ها، سؤال‌ها، واژه‌ها و کارت‌های لایتنرش، نشان‌ها. قفل یعنی **رندر نکردن**، نه تار کردن. |
@@ -93,8 +100,8 @@
 "access": { "tier": "premium" }
 ```
 
-- اختیاری است. اگر باشد: شیء با **دقیقاً یک** کلید `tier` و مقدار `"free"` یا `"premium"`. هر شکل دیگر (`"access": "premium"`، `{ "tier": "gold" }`، `{}`، کلید اضافه) = نصب رد می‌شود.
-- schema: قطعهٔ `contracts/lesson-access.fragment.json` را در `assets/lesson.schema.json` ادغام کن (سند پریمیوم §۳.۲). ReeView: `contracts/reeview.android.schema.json` را عیناً جایگزین کن. ری‌تاک schema ندارد؛ همان قاعده در `validateReeTalk`.
+- **اجباری است.** شیء با **دقیقاً یک** کلید `tier` و مقدار `"free"` یا `"premium"`. نبودنش یا هر شکل دیگر (`"access": "premium"`، `{ "tier": "gold" }`، `{}`، کلید اضافه) = نصب رد می‌شود.
+- schema: قطعهٔ `contracts/lesson-access.fragment.json` را در `assets/lesson.schema.json` ادغام کن: `properties` در `properties` ریشه، `$defs` در `$defs`، و **`required` به `required` ریشه اضافه شود** (سند پریمیوم §۳.۲). ReeView: `contracts/reeview.android.schema.json` را عیناً جایگزین کن (آنجا هم `access` در `required` است). ری‌تاک schema ندارد؛ همان قاعده (اجباری) در `validateReeTalk`.
 
 **در کاتالوگ پنل** (هر رکورد آهنگ، ری‌تاک و ReeView):
 
@@ -104,19 +111,20 @@
 
 | بسته | کاتالوگ | نتیجه | نوع ثبت‌شده |
 |---|---|---|---|
-| `premium` | `paid` یا بدون `access` | نصب | پریمیوم |
-| `premium` | `free` | **رد** | — |
-| `free` | `free` یا بدون `access` | نصب | رایگان |
-| `free` | `paid` | **رد** | — |
-| بدون `access` | `paid` یا هر مقدار ناشناخته | نصب | پریمیوم |
-| بدون `access` | `free` یا بدون `access` | نصب | رایگان |
+| `premium` | `paid` | نصب | پریمیوم |
+| `premium` | `free`، بدون `access` یا مقدار ناشناخته | **رد** | — |
+| `free` | `free` | نصب | رایگان |
+| `free` | `paid`، بدون `access` یا مقدار ناشناخته | **رد** | — |
+| بدون `access` یا شکل نامعتبر | هر چه باشد | **رد** | — |
+
+نوع ثبت‌شده همیشه همان `access.tier` بسته است؛ تابعی مثل «اگر بسته نگفت، از کاتالوگ بخوان» وجود ندارد.
 
 ## A3. پنل (CMS) و سرور
 
 1. **فیلد دسترسی:** هر رکورد کاتالوگ آهنگ `access: "free" | "paid"` دارد (ری‌تاک و ReeView از قبل دارند). اپ همین را در کاشی‌ها (نشان «پریمیوم»)، فیلتر «رایگان / پریمیوم» کاتالوگ (`ui/Catalog.kt`) و پیش از دانلود نشان می‌دهد.
 2. **همسان‌سازی با بسته:** پنل همین الان `release.contentVersionCode` را از داخل بسته می‌خواند (راهنمای کاربر استودیو). همان‌جا `access.tier` را هم بخواند و:
-   - اگر `tier` هست، فیلد `access` رکورد را خودش پر کند (`premium` → `paid`) و اجازهٔ ذخیرهٔ مقدار مخالف ندهد (پیام: «نوع دسترسی داخل بسته پریمیوم است»).
-   - اگر بسته `access` ندارد (بستهٔ قدیمی یا کلید استودیو خاموش)، مقدار دستی پنل ملاک است.
+   - فیلد `access` رکورد را خودش از `tier` پر کند (`premium` → `paid`، `free` → `free`) و اجازهٔ ذخیرهٔ مقدار مخالف ندهد (پیام: «نوع دسترسی داخل بسته پریمیوم است»).
+   - بسته‌ای که `access` ندارد را اصلاً نپذیرد (پیام: «این بسته نوع دسترسی ندارد؛ دوباره از استودیو خروجی بگیر»). مقدار دستی بدون بسته وجود ندارد.
    - این همان قاعدهٔ A-4 است، یک قدم زودتر: خطای پنل قبل از رسیدن به گوشی کاربر گرفته می‌شود.
 3. **اشتراک:** جدول‌ها، کلید `ent-1`، ساخت و امضای پاکت و دو endpoint: سند پریمیوم §۱۱. نمونهٔ امضا: `src/main/entitlementVectors.ts` (`signEnvelope`). کلید آزمون: `ent-test-1`، کلید عمومی `vZcwKZAedr9yZObU1w3cmbS7Wb95QBpcmsnWGedz0Xw`.
 
@@ -141,7 +149,7 @@
 ## A5. تست‌های الزامی بخش A
 
 - `contracts/fixtures/entitlement/vectors.json`: ۱۹ حالت ارزیابی، ۶ حالت پذیرش پاکت، ۶ حالت قفل. همه باید عیناً پاس شوند.
-- `contracts/fixtures/access-packs/`: بسته‌های واقعی (آهنگ پریمیوم، رایگان، قدیمی بدون `access`، ری‌تاک پریمیوم، دو بستهٔ خراب) و `index.json` با ۱۲ حالت کاتالوگ: نتیجهٔ نصب و نوع ثبت‌شده.
+- `contracts/fixtures/access-packs/`: بسته‌های واقعی (آهنگ پریمیوم، آهنگ رایگان، ری‌تاک پریمیوم، و سه بستهٔ ردشدنی: بدون `access`، `tier` ناشناخته، کلید اضافه) و `index.json` با ۱۱ حالت کاتالوگ: نتیجهٔ نصب و نوع ثبت‌شده.
 - آزمون دستی: سند پریمیوم §۱۳.۴ (عقب کشیدن ساعت، حالت هواپیما تا لحظهٔ انقضا، تمدید و برگشت پیشرفت).
 
 ---
@@ -166,13 +174,13 @@
 | Q4 | `startMs`/`endMs` در `lesson.json` **همیشه** هستند و **همیشه** با قاعدهٔ `lineEnd` (§B3.2) روی همان سطرها برابرند. نصب‌کننده این برابری را می‌سنجد. اپ زمان را دوباره حساب نمی‌کند. | یک منبع حقیقت؛ اختلاف = بستهٔ خراب. |
 | Q5 | `extraChunks` تکه‌های غلط سؤال ساخت جمله‌اند (هر سؤال `order`، شنیداری یا نه). اپ همهٔ تکه‌ها را با **بذر شناسهٔ سؤال** بُر می‌زند. `presentationOrder` با `extraChunks` نمی‌آید. | ترتیب پایدار برای ادامهٔ تمرین ذخیره‌شده. |
 | Q6 | `chunksLanguage: "fa"` = تکه‌ها فارسی‌اند و زبان‌آموز معنی فارسی جملهٔ شنیده‌شده را می‌سازد. نبودن = زبان آهنگ. | جای «listen-meaning» تولیدی فعلی. |
-| Q7 | سؤال `order` به زبان آهنگ همیشه `translationFa` دارد. اپ معنی را از جای دیگری **حدس نمی‌زند** (برای بستهٔ نسخهٔ ۲). | `orderSentenceMeaningFa` تطبیق متنی می‌کرد و گاهی معنی سطر دیگری را می‌آورد. |
+| Q7 | سؤال `order` به زبان آهنگ همیشه `translationFa` دارد. اپ معنی را از جای دیگری **حدس نمی‌زند**. | `orderSentenceMeaningFa` تطبیق متنی می‌کرد و گاهی معنی سطر دیگری را می‌آورد. |
 | Q8 | `gapFill`: هر سطح فهرست سطرها با اندیس توکن‌های پنهان و گزینه‌های غلط. در آسان و متوسط هر سطر **حداقل ۳ گزینهٔ غلط** دارد و اپ **فقط** از همان‌ها انتخاب می‌کند. | گزینه از واژه‌های آهنگ گاهی هم‌معنا یا همان واژه بود. |
 | Q9 | `echo.lineIds`: سطرهای «گوش بده و بخون» به ترتیب لیریک. اپ فقط همین‌ها را می‌آورد. | فیلتر خودکار گاهی سطر بی‌معنی یا تکراری نگه می‌داشت. |
 | Q10 | نبودن `gapFill` یا `echo` = آن بازی برای این آهنگ **نشان داده نمی‌شود** (ورودی‌اش در صفحهٔ آهنگ پنهان). نبودن سؤال شنیداری = آزمون فقط سؤال‌های دیگر را دارد. | تولید جایگزین ممنوع است (Q1). |
-| Q11 | بستهٔ قدیمی (بدون این بخش‌ها): همان رفتار Q10. هیچ fallback تولیدی نمی‌ماند. با خروجی دوبارهٔ آهنگ از استودیو، تمرین‌ها می‌رسند. | Q1 بدون استثنا. |
+| Q11 | آهنگی که نویسنده برایش سؤال شنیداری، `gapFill` یا `echo` ننوشته: همان رفتار Q10. هیچ fallback تولیدی وجود ندارد. | Q1 بدون استثنا. |
 | Q12 | بدون صوت آهنگ (حذف‌شده، بخش C): سؤال‌های شنیداری از دور حذف می‌شوند و شمرده نمی‌شوند؛ ورودی دو بازی پیام «صوت آهنگ حذف شده · [دانلود صوت]» می‌دهد. | نمی‌شود چیزی را که پخش نمی‌شود پرسید. |
-| Q13 | Room و کلید پیشرفت عوض نمی‌شوند. شناسهٔ سؤال‌های شنیداری از بسته می‌آید (`listen-line-3`، …)؛ پیشرفت ذخیره‌شدهٔ دور قبلی که شناسه‌های تولیدی (`listen:line-3`) داشت با `restorePracticeOrder` خودبه‌خود نامعتبر و از اول شروع می‌شود. | همان قاعدهٔ موجود؛ چیزی پاک نمی‌شود. |
+| Q13 | Room و کلید پیشرفت عوض نمی‌شوند. شناسهٔ سؤال‌های شنیداری از بسته می‌آید (`listen-line-3`، …) و ترتیب ذخیره‌شدهٔ تمرین با همین شناسه‌ها بازیابی می‌شود (`restorePracticeOrder`). | یک منبع شناسه: بسته. |
 | Q14 | بخش‌های املانویس (`SpellingPractice`) و بازی‌های واژه (`BoatGame`، `SliceGame`، `Honeycomb`) سؤال نیستند: فقط حروف یا واژه‌های **نوشته‌شده در بسته** را پنهان یا جابه‌جا می‌کنند و چیزی زبانی نمی‌سازند. **دست نمی‌خورند.** | محدودهٔ این تغییر سؤال‌ها و تمرین‌های شنیداری‌اند. |
 | Q15 | `ReviewQuestions.reviewQuestion` (ساخت سؤال از کارت واژه) هیچ فراخوانی ندارد؛ **حذف شود** تا کسی دوباره به کارش نبرد. | کد مرده‌ای که خلاف Q1 است. |
 
@@ -213,7 +221,7 @@
 
 - `lineIds`: ۱ تا ۴ شناسهٔ سطر لیریک، **پشت‌سرهم و به همان ترتیب** (`lyrics[i]`، `lyrics[i+1]`، …)، هیچ‌کدام سطر زبان دیگر (`language` متفاوت با `targetLanguage`).
 - `startMs` = `startMs` سطر اول؛ `endMs` = `lineEnd` سطر آخر (§B3.2). طول کلیپ حداکثر ۳۰ ثانیه و `endMs` ≤ `media.audio.durationMs`.
-- `lineId` سؤال (اختیاری، قدیمی) معمولاً برابر سطر اول است. برای پخش، **فقط `listen`** ملاک است.
+- `lineId` سؤال (اختیاری؛ پیوند سؤال به سطر برای پخش در درس) معمولاً برابر سطر اول است. برای پخش سؤال شنیداری، **فقط `listen`** ملاک است.
 - `order` شنیداری `context` ندارد (جمله را لو می‌دهد). `typing` شنیداری در `context` همان سطر را با یک `____` دارد (دیکته). `choice` شنیداری فقط `promptFa` دارد («چه شنیدی؟»).
 - `speak` و `match` هرگز `listen` ندارند.
 
@@ -325,7 +333,7 @@ fun expectedClip(lesson: JsonObject, lineIds: List<String>): Pair<Long, Long>? {
 4. `endMs ≤ media.audio.durationMs` و `endMs − startMs ≤ 30000`.
 5. `order` شنیداری: `context` خالی یا نبود.
 6. `extraChunks`: شناسه با `chunks` و با هم تکراری نیست؛ متن خالی نیست و با هیچ تکهٔ درستی برابر نیست (§B3.1)؛ با `extraChunks`، `presentationOrder` نیست.
-7. `order` با زبان آهنگ (بدون `chunksLanguage` یا `"target"`): `translationFa` غیرخالی. **فقط وقتی** بسته دست‌کم یکی از بخش‌های نسخهٔ ۲ را دارد (`gapFill`، `echo`، یا سؤالی با `listen` / `speak` / `extraChunks` / `chunksLanguage`). بستهٔ قدیمی این قاعده را ندارد و رفتار فعلی (`orderSentenceMeaningFa`) برایش می‌ماند.
+7. `order` با زبان آهنگ (بدون `chunksLanguage` یا `"target"`): `translationFa` غیرخالی، در **هر** بسته (استثنا ندارد).
 8. `speak`: `text` حداقل یک واژه دارد؛ `text` و `accepted` (پس از §B3.1) خالی یا تکراری نیستند؛ `minScore` اگر هست عدد صحیح ۳۰ تا ۱۰۰.
 
 **`gapFill`:**
@@ -389,7 +397,7 @@ def merge_lesson(text, fragment):
 
 اجرای دوباره باید بی‌اثر باشد (`setdefault` و بررسی تکراری) و `assets/lesson.schema.json` با `contracts/v1/lesson.schema.json` برابر بماند (`scripts/test_assets.py`). اگر تستی چیدمان دست‌ساز فایل را می‌سنجد، همان تست را به مقایسهٔ JSON (نه متن) عوض کن.
 
-> **مهم:** اپ‌های قدیمی `lesson.json` دارای `listen`، `extraChunks`، `chunksLanguage` یا `echo` را رد می‌کنند (`unevaluatedProperties: false` / `additionalProperties: false`). استودیو این‌ها را فقط وقتی می‌نویسد که کلید «انتشار تمرین‌های نسخهٔ ۲» روشن باشد (§۳).
+> **مهم:** schema فعلی اندروید `lesson.json` دارای `listen`، `extraChunks`، `chunksLanguage`، `echo` یا `access` را رد می‌کند (`unevaluatedProperties: false` / `additionalProperties: false`). استودیو این‌ها را **همیشه** می‌نویسد (کلیدی برای خاموش کردن نیست)، پس بسته‌های استودیو فقط با اپی نصب می‌شوند که این قطعه‌ها را ادغام کرده باشد. چون هنوز هیچ اپ یا بسته‌ای منتشر نشده، این ترتیب مشکلی نمی‌سازد (§۳).
 
 ## B6. حذف تولید خودکار: فهرست دقیق
 
@@ -399,7 +407,7 @@ def merge_lesson(text, fragment):
 | `ListeningPractice.kt` `mixPracticeQuestions`، `evenlySpread` | چیدن سؤال‌های شنیداری لای بقیه | **می‌ماند.** ورودی‌اش حالا از خود بسته جدا می‌شود (§B7.3). |
 | `ListeningPractice.kt` `gradeListening` | نمرهٔ `order` شنیداری | تبدیل به `gradeOrderWithExtras` و استفاده برای **هر** `order` که `extraChunks` دارد (§B7.4). |
 | `domain/GymQuestions.kt` `preparePracticeQuestions` | سؤال‌های نوشته‌شده؛ `order` بدون معنی حذف | ساختن `ListeningClip` از `listen`، پذیرش `chunksLanguage: "fa"` (§B7.2). |
-| `GymQuestions.kt` `orderSentenceMeaningFa` | `translationFa` یا حدس از سطرهای هم‌متن | فقط برای بستهٔ قدیمی (بدون نسخهٔ ۲). برای بستهٔ نسخهٔ ۲ فقط `translationFa` خود سؤال (§B4 قاعدهٔ ۷ تضمینش می‌کند). |
+| `GymQuestions.kt` `orderSentenceMeaningFa` | `translationFa` یا حدس از سطرهای هم‌متن | **حذف.** فقط `translationFa` خود سؤال (§B4 قاعدهٔ ۷ تضمینش می‌کند). |
 | `GymQuestions.kt` `typeForRound` | تشخیص شنیداری از `listening` تولیدی | از `listen` بسته (§B7.2). |
 | `data/AppModel.kt:1068` باشگاه | `preparePracticeQuestions(source) + prepareListeningQuestions(source)` | `preparePracticeQuestions(source)` و حذف شنیداری‌ها اگر صوت آهنگ نیست (§B7.3). |
 | `ui/Quiz.kt` ~L100 و ~L139 (`QuizScreen`، `SongQuizTab`) | `mixPracticeQuestions(questions, prepareListeningQuestions(data))` | §B7.3 |
@@ -413,7 +421,7 @@ def merge_lesson(text, fragment):
 بعد از این تغییر، این جست‌وجو در `android/app/src/main` باید **هیچ** نتیجه‌ای نداشته باشد:
 
 ```
-grep -rnE "prepareListeningQuestions|autoGaps|fun reviewQuestion|MaxListeningQuestions" android/app/src/main
+grep -rnE "prepareListeningQuestions|autoGaps|fun reviewQuestion|MaxListeningQuestions|orderSentenceMeaningFa|hasPracticeV2" android/app/src/main
 ```
 
 ## B7. سؤال‌ها: کد تازه
@@ -457,7 +465,6 @@ internal fun JsonObject.extraChunks(): Map<String, String> = a("extraChunks").as
 internal fun preparePracticeQuestions(source: JsonObject): List<GymQuestion> {
     val foreignLines = source.foreignLyricIds()
     val foreignWords = source.foreignOnlyLexemes()
-    val v2 = source.hasPracticeV2()
     return source.a("questions").mapNotNull { question ->
         if (question.s("lineId") in foreignLines || question.strings("relatedLexemeIds").any { it in foreignWords } ||
             question.a("pairs").any { it.s("lexemeId") in foreignWords }) return@mapNotNull null
@@ -465,17 +472,12 @@ internal fun preparePracticeQuestions(source: JsonObject): List<GymQuestion> {
         val clip = listeningClipOf(question, source)
         val meaning = when {
             question.s("type") != "order" || question.s("chunksLanguage") == "fa" -> null
-            v2 -> question.s("translationFa").trim().ifEmpty { return@mapNotNull null }
-            else -> orderSentenceMeaningFa(question, source).ifBlank { return@mapNotNull null } // old packs only
+            // Required by the installer (§B4 rule 7); the guard only protects a hand-edited install.
+            else -> question.s("translationFa").trim().ifEmpty { return@mapNotNull null }
         }
         // A listening order question hides the meaning until the answer (it is shown with the heard text).
         GymQuestion(question, source, orderMeaningFa = meaning.takeIf { clip == null }, listening = clip, meaningAfter = meaning)
     }.distinctBy { it.key }
-}
-
-/** src/shared/practice.ts hasPracticeV2. */
-internal fun JsonObject.hasPracticeV2(): Boolean = has("gapFill") || has("echo") || a("questions").any { q ->
-    q.s("type") == "speak" || q.has("listen") || (q.s("type") == "order" && (q.has("extraChunks") || q.has("chunksLanguage")))
 }
 ```
 
@@ -616,7 +618,7 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 |---|---|
 | schema | فیکسچر طلایی با `assets/lesson.schema.json` ادغام‌شده پاس می‌شود. |
 | §B4 | فیکسچر طلایی **بدون خطا**. هر یک از این تغییرها دست‌کم یک خطا با همین مسیر می‌دهد (تغییر سطرها خطای زمان کلیپ `questions[4].listen` را هم دارد): `startMs` سؤال `listen-line-1` + ۱۰۰ → `questions[4].listen`؛ `lineIds` → `["line-1","line-3"]` → `questions[4].listen.lineIds`؛ `lineIds` → `["line-4"]` (سطر اسپانیایی) → `questions[4].listen.lineIds[0]`؛ `listen` روی `word-match` → `questions[1].listen`؛ حذف `translationFa` از `line-order` → `questions[2].translationFa`؛ `extraChunks[0].text = "One"` در `listen-line-1` → `questions[4].extraChunks[0].text`؛ حذف یک `distractors` از `gapFill.levels.easy[0]` → `gapFill.levels.easy[0].distractors`؛ `"One"` به‌عنوان گزینهٔ غلط سطر `line-1` در `easy` وقتی `tokens = [0]` → `gapFill.levels.easy[0].distractors[0]`؛ `echo.lineIds = ["line-3","line-2"]` → `echo.lineIds[1]`. |
-| بستهٔ قدیمی | `contracts/fixtures/android-0.1.7-sample.lesson.json` بدون خطا نصب می‌شود؛ سؤال شنیداری ندارد؛ `gapLines(..., Easy)` و `echoLines(...)` خالی‌اند؛ ورودی دو بازی پنهان است. |
+| آهنگ بدون تمرین شنیداری | `contracts/fixtures/android-0.1.7-sample.lesson.json` (دارای `access`، بدون `gapFill` / `echo` / `listen`) بدون خطا نصب می‌شود؛ سؤال شنیداری ندارد؛ `gapLines(..., Easy)` و `echoLines(...)` خالی‌اند؛ ورودی دو بازی پنهان است. |
 | `preparePracticeQuestions` | روی فیکسچر طلایی ۸ سؤال؛ ۳ تا `listening != null` با کلیپ‌های `0–2000`، `4000–6000`، `8000–9500`؛ `listen-fa-line-3` با `persianPieces = true` و `orderMeaningFa = null`. |
 | `orderPieces` | برای `listen-line-1` همیشه همان ترتیب (بذر شناسه)، شامل `extra-1` و `extra-2`، و هرگز ترتیب حل‌شده. |
 | `gradeOrderWithExtras` | `["part-1","part-2","part-3"]` درست؛ هر پاسخی شامل `extra-*` غلط. |
@@ -624,17 +626,18 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 | `gapChoices` | فقط از `distractors` سطر؛ هرگز واژهٔ دیگری از آهنگ. |
 | `echoLines` | دقیقاً `line-1`، `line-2`، `line-3`، `line-5`. |
 | بدون صوت | با گروه `song` حذف‌شده: دور آزمون ۵ سؤال (بدون شنیداری‌ها) و `listeningWithoutAudio = 3`. |
+| بدون `access` | فیکسچر طلایی بدون کلید `access` → نصب رد می‌شود (`$ must have required property 'access'`). |
 | grep | جست‌وجوی §B6 بی‌نتیجه. |
 
-**آزمون دستی:** یک آهنگ واقعی خروجی‌گرفته با استودیو 1.0.61 (کلید «انتشار تمرین‌های نسخهٔ ۲» روشن): هر سؤال شنیداری دقیقاً همان سطرها را پخش می‌کند و وسط واژه قطع نمی‌شود؛ متن تا پاسخ پنهان است؛ تکه‌های غلط می‌آیند و بعد از بستن و باز کردن اپ همان ترتیب‌اند؛ «گوش بده و کامل کن» در هر سطح فقط گزینه‌های نوشته‌شده را دارد؛ «گوش بده و بخون» فقط سطرهای انتخاب‌شده را دارد.
+**آزمون دستی:** یک آهنگ واقعی خروجی‌گرفته با استودیو 1.0.62 یا بالاتر: هر سؤال شنیداری دقیقاً همان سطرها را پخش می‌کند و وسط واژه قطع نمی‌شود؛ متن تا پاسخ پنهان است؛ تکه‌های غلط می‌آیند و بعد از بستن و باز کردن اپ همان ترتیب‌اند؛ «گوش بده و کامل کن» در هر سطح فقط گزینه‌های نوشته‌شده را دارد؛ «گوش بده و بخون» فقط سطرهای انتخاب‌شده را دارد.
 
 ## B11. سمت استودیو (برای اطلاع)
 
-- **تب «سؤال‌ها»:** هر سؤال `choice` / `order` / `typing` تیک «سؤال شنیداری» و انتخاب سطرها دارد (با پخش همان تکه)؛ سؤال `speak`؛ تکه‌های غلط و زبان تکه‌ها و معنی فارسی سؤال ساخت جمله؛ دکمهٔ «پیشنهاد ۵ سؤال شنیداری» (پخش در اول، وسط و آخر آهنگ؛ ساخت جمله، ساخت معنی، دیکته).
+- **تب «آزمون» (Quiz):** هر سؤال `choice` / `order` / `typing` تیک «سؤال شنیداری» و انتخاب سطرها دارد (با پخش همان تکه)؛ سؤال `speak`؛ تکه‌های غلط و زبان تکه‌ها و معنی فارسی سؤال ساخت جمله؛ دکمهٔ «پیشنهاد ۵ سؤال شنیداری» (پخش در اول، وسط و آخر آهنگ؛ ساخت جمله، ساخت معنی، دیکته).
 - همان تب دو بخش «گوش بده و کامل کن» (برای هر سطح زدن روی واژه‌ها برای پنهان کردن، و گزینه‌های غلط هر سطر؛ دکمهٔ پیشنهاد) و «گوش بده و بخون» (تیک سطرها؛ دکمهٔ پیشنهاد) دارد. سطرهای آوازی بی‌معنی هیچ‌وقت پیشنهاد نمی‌شوند.
 - **شبیه‌ساز** سؤال‌ها و هر دو بازی را عیناً با همین داده نشان می‌دهد.
 - **خروجی:** زمان کلیپ‌ها از سینک لیریک نوشته می‌شود؛ `translationFa` سؤال ساخت جمله اگر خالی باشد و جمله دقیقاً همان سطر پیوندشده باشد، از ترجمهٔ همان سطر کپی می‌شود (هرگز حدس). قبل از ثبت نسخه، همهٔ قواعد §B4 اجرا می‌شوند.
-- **کلید تنظیمات** «انتشار تمرین‌های نسخهٔ ۲ در بسته» (پیش‌فرض خاموش). خاموش: این‌ها فقط در پیش‌نویس می‌مانند و `lesson.json` مثل قبل است (سؤال‌های شنیداری، گفتاری و ساخت معنی بیرون می‌مانند؛ `extraChunks`، `gapFill` و `echo` نوشته نمی‌شوند).
+- **کلید تنظیمات ندارد (1.0.62):** هر چه در پیش‌نویس نوشته و بازبینی شده، همیشه در `lesson.json` می‌آید. تب خروجی پیش از دکمه نشان می‌دهد چند سؤال شنیداری، گفتاری، سطر «گوش بده و کامل کن» در هر سطح و سطر «گوش بده و بخون» در بسته می‌رود (اگر هیچ‌کدام نیست، با دکمهٔ رفتن به تب «آزمون»)، و بعد از خروجی همان شمارش را از خود بسته گزارش می‌کند.
 - **پرامپت Gemini** (`docs/prompts/SONG_DRAFT_AGENT_PROMPT_FA.md` §۱۳-ج) و `validate:draft` (قاعدهٔ W12) پیش‌نویس‌های تازه را با همهٔ این بخش‌ها می‌خواهند.
 
 ---
@@ -647,7 +650,7 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 
 | # | تصمیم |
 |---|---|
-| C-1 | **قالب بسته و schemaها عوض نمی‌شوند.** هر رسانه یک ورودی جدای ZIP است و `sha256`اش در فایل محتوا نوشته شده؛ همین برای حذف و برگرداندن کافی است. بسته‌های قبلی هم پشتیبانی می‌شوند. |
+| C-1 | **قالب بسته و schemaها برای این بخش عوض نمی‌شوند.** هر رسانه یک ورودی جدای ZIP است و `sha256`اش در فایل محتوا نوشته شده؛ همین برای حذف و برگرداندن کافی است. |
 | C-2 | پاک‌شدنی‌ها در شش گروه‌اند: `song` (`audio.*`)، `story` (`story.*`)، `class` (`class-teacher.*` + `class-model.*`)، `voices` (`voice-v-N.*`)، `dialogue` (ری‌تاک `audio.*`)، `clips` (ReeView `clip-c-N.mp4`). |
 | C-3 | فایل محتوا (`lesson.json`، `dialogue.json`، `reeview.json`) و کاور **هرگز** پاک نمی‌شوند. همهٔ متن، ترجمه، واژه، گرامر، داستان (متن)، سؤال‌ها و پیشرفت می‌مانند. |
 | C-4 | وضعیت حذف در `filesDir/media_offload.json` (نه Room، نه `.state` نصب‌کننده). ترتیب حذف: **اول ثبت، بعد پاک کردن فایل**. ترتیب برگرداندن: **اول فایل، بعد پاک کردن ثبت**. در هر شروع اپ یک بار `reconcile`. |
@@ -702,7 +705,7 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 | پریمیوم، اشتراک فعال، صوت هست | ✓ | ✓ | — |
 | پریمیوم، اشتراک فعال، صوت حذف‌شده | ✓ | ✗ | «دانلود صوت» |
 | پریمیوم، اشتراک تمام‌شده (با یا بی‌صوت) | 🔒 کل بسته قفل | 🔒 | «تمدید اشتراک» (برگرداندن صوت هم همین) |
-| بستهٔ قدیمی بدون تمرین نسخهٔ ۲ | ✓ (فقط سؤال‌های نوشته‌شده) | ✗ (ورودی بازی‌ها پنهان) | — |
+| آهنگی که تمرین شنیداری برایش نوشته نشده | ✓ (فقط سؤال‌های نوشته‌شده) | ✗ (ورودی بازی‌ها پنهان) | — |
 
 ترتیب بررسی در هر صفحه: **۱) قفل پریمیوم** (اگر قفل است، هیچ چیز دیگری رندر نمی‌شود) → **۲) صوت** (`offlineFeatures`) → **۳) وجود داده در بسته** (`listen` / `gapFill` / `echo`).
 
@@ -710,30 +713,29 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 
 ## ۳. ترتیب انتشار
 
-1. **اپ اندروید** با هر سه بخش منتشر شود (قطعه‌های schema `access` و تمرین نسخهٔ ۲، `ContentAccessStore`، پاکت اشتراک، حذف تولید خودکار، `MediaOffloadStore`). نسخهٔ تازه همهٔ بسته‌های قبلی را هم نصب و اجرا می‌کند.
-2. **سرور و پنل:** جدول‌ها و endpointهای اشتراک (سند پریمیوم §۱۱)، فیلد `access` کاتالوگ آهنگ‌ها و همسان‌سازی آن با بسته (§A3).
-3. وقتی بیشتر کاربران نسخهٔ تازه را دارند، در **استودیو → تنظیمات**:
-   - «نوشتن نوع دسترسی (رایگان / پریمیوم) داخل بسته» را روشن کن. از آن به بعد انتخاب نوع دسترسی پیش از هر خروجی لازم است.
-   - «انتشار تمرین‌های نسخهٔ ۲ در بسته» را روشن کن.
-4. آهنگ‌های موجود را یکی‌یکی در استودیو باز کن، در تب «سؤال‌ها» پیشنهادها را بزن و بازبینی کن، و خروجی تازه بگیر. تا آن موقع این آهنگ‌ها سؤال شنیداری و دو بازی ندارند (Q11).
-5. حذف صوت کلید ندارد و با انتشار اپ فعال است.
+هیچ اپ و هیچ بسته‌ای هنوز منتشر نشده است؛ پس «گذار» و «بستهٔ قدیمی» وجود ندارد و ترتیب ساده است:
+
+1. **اپ اندروید** هر سه بخش را پیاده می‌کند: قطعه‌های schema (`access` با `required`، تمرین نسخهٔ ۲)، `ContentAccessStore`، پاکت اشتراک، حذف تولید خودکار، `MediaOffloadStore`. تست‌ها با فیکسچرهای همین ریپو (§A5، §B10، §C6) پاس شوند.
+2. **سرور و پنل:** جدول‌ها و endpointهای اشتراک (سند پریمیوم §۱۱)، فیلد `access` کاتالوگ که از خود بسته خوانده می‌شود، و رد بستهٔ بی‌`access` (§A3).
+3. **محتوا:** هر آهنگ، دیالوگ ری‌تاک و فیلم ReeView در استودیو آماده و بازبینی می‌شود (برای آهنگ: سؤال‌های شنیداری، «گوش بده و کامل کن» و «گوش بده و بخون» در تب «آزمون»)، و با انتخاب «رایگان» یا «پریمیوم» خروجی می‌گیرد. استودیو کلیدی برای خاموش کردن هیچ بخشی ندارد.
+4. اپ، پنل و اولین بسته‌ها با هم منتشر می‌شوند. حذف صوت هم از همان روز اول فعال است.
 
 ---
 
 ## ۴. چک‌لیست نهایی
 
 **بخش A**
-- [ ] قطعهٔ `access` در `lesson.schema.json`، schema تازهٔ ReeView، قاعده در `validateReeTalk`.
-- [ ] سه نصب‌کننده `access` را می‌خوانند، قاعدهٔ کاتالوگ را اجرا و در `ContentAccessStore` ثبت می‌کنند؛ `repair` در شروع اپ.
+- [ ] قطعهٔ `access` (با `required` ریشه) در `lesson.schema.json`، schema تازهٔ ReeView، قاعدهٔ اجباری در `validateReeTalk`؛ بستهٔ بی‌`access` رد می‌شود.
+- [ ] سه نصب‌کننده `access` را می‌خوانند، قاعدهٔ کاتالوگ (§A2: فقط برابری) را اجرا و در `ContentAccessStore` ثبت می‌کنند؛ `repair` در شروع اپ.
 - [ ] هیچ `s("access")` روی `lesson.json` نمانده (کرش با شیء).
 - [ ] همهٔ جاهای جدول §A4 از `accessFor(...)` می‌خوانند؛ `LessonAccess.limit = 0` برای قفل.
 - [ ] `PremiumEntitlement` از پاکت امضاشده + ساعت قابل‌اعتماد؛ ۱۹ + ۶ + ۶ وکتور پاس.
-- [ ] پنل `access` آهنگ‌ها را دارد و با بسته همسان است.
+- [ ] پنل `access` را از خود بسته برمی‌دارد و بستهٔ بی‌`access` را نمی‌پذیرد.
 
 **بخش B**
 - [ ] قطعهٔ تمرین نسخهٔ ۲ جایگزین شد و `merge_practice_fragment.py` کلیدهای تازه را ادغام می‌کند.
 - [ ] ۱۳ قاعدهٔ §B4 در `LessonValidation.kt` با مسیر فیلد.
-- [ ] `prepareListeningQuestions`، `autoGaps`، `reviewQuestion` حذف شدند (grep §B6 خالی).
+- [ ] `prepareListeningQuestions`، `autoGaps`، `reviewQuestion`، `orderSentenceMeaningFa` حذف شدند (grep §B6 خالی).
 - [ ] سؤال شنیداری دقیقاً `listen.startMs`–`endMs` را پخش می‌کند و متن را تا پاسخ پنهان می‌کند.
 - [ ] `extraChunks` با بذر شناسه بُر خورده و در نمره هیچ‌وقت درست نیستند؛ `chunksLanguage: "fa"` راست‌به‌چپ.
 - [ ] `gapChoices` فقط از `distractors`؛ بازی‌ها بدون `gapFill` / `echo` پنهان‌اند.
@@ -766,6 +768,7 @@ docs/interop/ANDROID_PACKS_HANDOFF_FA.md در ریپوی khodehydro/reedance-des
 3) بخش C (حذف صوت): سند حذف صوت، به‌علاوهٔ §C3 و §C5 این سند، با contracts/fixtures/media-offload.
 
 قواعد: اپ هیچ سؤال، جای خالی، گزینهٔ غلط یا سطری از خودش نمی‌سازد. هیچ داده‌ای را «درست» نکن؛
-بستهٔ ناسازگار نصب نمی‌شود. Room مهاجرت نمی‌خواهد. حدس نزن: اگر چیزی با سند نخواند، اول فیکسچر را
+بستهٔ ناسازگار نصب نمی‌شود. هیچ اپ یا بسته‌ای هنوز منتشر نشده: هیچ کد سازگاری با «بستهٔ قدیمی»
+(بی‌access، بی‌translationFa، تولید جایگزین) ننویس؛ access در هر بسته اجباری است. Room مهاجرت نمی‌خواهد. حدس نزن: اگر چیزی با سند نخواند، اول فیکسچر را
 ببین، بعد بپرس. در پایان grep §B6 را اجرا کن و خروجی همهٔ تست‌ها و چک‌لیست §۴ را گزارش بده.
 ```

@@ -10,10 +10,6 @@ const DEFAULT_SETTINGS: Settings = {
   theme: "dark",
   reducedMotion: false,
   allowTestKeys: false,
-  publishClass: false,
-  publishVoices: false,
-  publishAccess: false,
-  publishPractice: false,
   operatorName: "",
   defaultManifestBaseUrl: "",
   complianceAckAt: undefined,
@@ -23,8 +19,19 @@ const DEFAULT_SETTINGS: Settings = {
 /**
  * Publishing switches retired in 1.0.31: highlights, the version inside a
  * song's lesson.json and the song words in the story are always published.
+ * Retired in 1.0.62 (nothing was released yet, so there is no older app to
+ * protect): the class, the teacher voices, the access tier and practice v2
+ * always go into the pack.
  */
-const RETIRED_KEYS = ["publishHighlights", "embedReleaseInLesson", "publishStoryWordLinks"] as const;
+const RETIRED_KEYS = [
+  "publishHighlights",
+  "embedReleaseInLesson",
+  "publishStoryWordLinks",
+  "publishClass",
+  "publishVoices",
+  "publishAccess",
+  "publishPractice",
+] as const;
 
 function stripRetired(settings: Settings): void {
   for (const key of RETIRED_KEYS) delete (settings as unknown as Record<string, unknown>)[key];
@@ -47,10 +54,6 @@ export function updateSettings(patch: Partial<Settings>): Settings {
   }
   if (next.lang !== "fa" && next.lang !== "en") next.lang = "fa";
   stripRetired(next);
-  next.publishClass = next.publishClass === true;
-  next.publishVoices = next.publishVoices === true;
-  next.publishAccess = next.publishAccess === true;
-  next.publishPractice = next.publishPractice === true;
   next.operatorName = cleanOperatorName(next.operatorName);
   if (typeof next.workDir !== "string" || !next.workDir) delete next.workDir;
   if (next.theme !== "dark" && next.theme !== "light" && next.theme !== "system") next.theme = "dark";

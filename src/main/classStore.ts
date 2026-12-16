@@ -80,13 +80,13 @@ export function removeClassStore(projectId: string): void {
   if (fs.existsSync(file)) fs.rmSync(file, { force: true });
 }
 
-export function classState(projectId: string, content: DraftContent, publish: boolean): ClassState {
+export function classState(projectId: string, content: DraftContent): ClassState {
   const doc = readClassStore(projectId);
   const timings = resolveClassTimings(content.class, doc);
   return {
     doc,
     timings: Object.fromEntries(timings),
-    readiness: classReadiness(content, doc, publish),
+    readiness: classReadiness(content, doc),
     urls: {
       ...(doc.tracks.teacher && classAssetPath(doc.tracks.teacher.assetId) ? { teacher: classAssetUrl(doc.tracks.teacher.assetId) } : {}),
       ...(doc.tracks.model && classAssetPath(doc.tracks.model.assetId) ? { model: classAssetUrl(doc.tracks.model.assetId) } : {}),

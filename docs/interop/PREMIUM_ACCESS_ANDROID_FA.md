@@ -1,6 +1,6 @@
 # محتوای پریمیوم و اشتراک آفلاین در اندروید: راهنمای کامل
 
-> از Studio 1.0.59 · قرارداد `access` در `contracts/lesson-access.fragment.json` · مرجع اجرایی: `src/shared/access.ts` و `src/shared/entitlement.ts`
+> از Studio 1.0.59، بازنویسی برای 1.0.62 (`access` در هر بسته اجباری؛ بدون کلید و بدون بستهٔ قدیمی) · قرارداد `access` در `contracts/lesson-access.fragment.json` · مرجع اجرایی: `src/shared/access.ts` و `src/shared/entitlement.ts`
 > همهٔ فایل‌های مرجع در ریپوی دسکتاپ `khodehydro/reedance-desktop` هستند (جدول §۲).
 > این سند جای تصمیم D5 در [`REEVIEW_ANDROID_FA.md`](REEVIEW_ANDROID_FA.md) و هر «پیش‌نمایش» محتوای پریمیومِ **نصب‌شده** را می‌گیرد. هر جا با سندهای قبلی فرق داشت، این سند معتبر است.
 
@@ -36,9 +36,9 @@
 
 ## ۰. خلاصه در دوازده خط
 
-1. استودیو در `lesson.json`، `dialogue.json` و `reeview.json` یک بلوک ریشه می‌نویسد: `"access": { "tier": "premium" }` یا `"free"`. فقط همین یک کلید. این بلوک داخل بستهٔ رمزشده است و برچسب AES-GCM از آن محافظت می‌کند، پس کسی نمی‌تواند پریمیوم را رایگان کند.
-2. بستهٔ بدون `access` (قدیمی، یا ساخته‌شده با کلید خاموش) پیش‌فرض دارد: مقدار کاتالوگ هنگام نصب (`paid` یا هر مقدار ناشناخته = پریمیوم، `free` = رایگان)، و اگر کاتالوگ هم چیزی نگفت، رایگان.
-3. اگر بسته `access` دارد و کاتالوگ هم `access` دارد، باید یکی باشند (`premium` = `paid`). اگر نبودند، نصب رد می‌شود.
+1. استودیو در `lesson.json`، `dialogue.json` و `reeview.json` **همیشه** یک بلوک ریشه می‌نویسد: `"access": { "tier": "premium" }` یا `"free"`. فقط همین یک کلید. این بلوک داخل بستهٔ رمزشده است و برچسب AES-GCM از آن محافظت می‌کند، پس کسی نمی‌تواند پریمیوم را رایگان کند.
+2. `access` **اجباری** است (در schema هم `required`). هنوز هیچ اپ یا بسته‌ای منتشر نشده، پس «بستهٔ قدیمی بی‌`access`» وجود ندارد: بستهٔ بی‌`access` نصب نمی‌شود و هیچ پیش‌فرضی (نه از کاتالوگ، نه «رایگان») برایش نیست.
+3. رکورد کاتالوگ هم باید `access` داشته باشد و با بسته یکی باشد (`premium` = `paid`، `free` = `free`). نبودن یا ناهمسانی = نصب رد می‌شود. پنل این مقدار را از خود بسته برمی‌دارد.
 4. نصب‌کننده‌ها (آهنگ، `ReeTalkInstaller`، `ReeViewInstaller`) نوع دسترسی را در یک فایل کوچک کنار بسته‌ها ثبت می‌کنند: `ContentAccessStore` (§۴.۳). همه‌جای اپ از همین می‌خواند.
 5. سرور منبع حقیقت اشتراک است. بعد از هر خرید، تمدید، بازپرداخت یا ورود، یک **پاکت امضاشده** (Ed25519) برای همان کاربر و همان نصب برمی‌گرداند (§۵).
 6. اپ پاکت را **دقیقاً با همان بایت‌ها** ذخیره می‌کند: رمزشده با کلید Android Keystore، در `noBackupFilesDir` (از بکاپ بیرون است). کنارش یک «لنگر ساعت» و «بالاترین زمان دیده‌شده» می‌گذارد (§۶).
@@ -57,8 +57,8 @@
 |---|---|---|
 | P1 | نوع دسترسی **داخل خود بسته** است (`access.tier`)، نه فقط در کاتالوگ. | بستهٔ نصب‌شده آفلاین است. کاتالوگ ممکن است در دسترس نباشد یا عوض شود. بایت‌های بسته با AES-GCM احراز می‌شوند. |
 | P2 | فقط دو مقدار: `free` و `premium`. هیچ کلید دیگری (تاریخ، قیمت، طرح) در بسته نیست. | تاریخ و طرح مال کاربر است، نه محتوا. اگر در بسته باشد، با هر تغییر طرح باید بسته عوض شود. |
-| P3 | `premium` در بسته = `paid` در کاتالوگ. مقدار ناشناختهٔ کاتالوگ = `paid` (قاعدهٔ موجود ری‌تاک و ReeView). | سازگاری با کاتالوگ فعلی. |
-| P4 | اگر بسته و کاتالوگ هر دو نوع دسترسی دارند و فرق دارند، **نصب رد می‌شود** (`access in the pack is … but the catalog says …`). | یا پنل اشتباه است یا فایل اشتباه آپلود شده. نصب بی‌صدا یکی از این دو خطا را پنهان می‌کند. |
+| P3 | `premium` در بسته = `paid` در کاتالوگ؛ `free` = `free`. مقدار ناشناختهٔ کاتالوگ برای **نصب** ناهمسان است (رد، P4)؛ فقط برای کاشی محتوای نصب‌نشده (پیش از دانلود) مثل `paid` نمایش داده می‌شود (امن‌تر). | نام‌های فعلی کاتالوگ ری‌تاک و ReeView. |
+| P4 | بسته همیشه `access` دارد و رکورد کاتالوگ هم باید داشته باشد و برابر باشد. بستهٔ بی‌`access` (`ACCESS_MISSING`)، رکورد بی‌`access` (`the catalog record has no access; …`) یا ناهمسانی (`access in the pack is … but the catalog says …`) = **نصب رد می‌شود**. | یا پنل اشتباه است یا فایل اشتباه آپلود شده. نصب بی‌صدا یکی از این دو خطا را پنهان می‌کند. هیچ بسته‌ای منتشر نشده، پس استثنای «بستهٔ قدیمی» لازم نیست. |
 | P5 | بعد از نصب، **فقط** مقدار ثبت‌شده در `ContentAccessStore` ملاک قفل است. تغییر کاتالوگ بعدی روی بستهٔ نصب‌شده اثر ندارد. تغییر نوع دسترسی فقط با نسخهٔ تازهٔ بسته می‌رسد. | قفل نباید با یک فایل کاتالوگ خراب یا کش‌شده جابه‌جا شود. استودیو هم برای تغییر نوع، نسخهٔ بعدی می‌سازد. |
 | P6 | منبع حقیقت اشتراک سرور است. اپ فقط **پاکت امضاشده** را باور می‌کند، نه عددی که خودش ذخیره کرده. | کاربر نمی‌تواند با ویرایش فایل یا SharedPreferences اشتراک بسازد. |
 | P7 | تصمیم آفلاین هیچ سقف «باید آنلاین شوی» ندارد، مگر سرور در پاکت `maxOfflineMs` بگذارد (پیش‌فرض `null`). | خواستهٔ محصول: اپ تا پایان مدت خریده‌شده آفلاین کار کند. سرور اگر بخواهد می‌تواند سقف بگذارد. |
@@ -77,13 +77,13 @@
 |---|---|---|
 | `contracts/lesson-access.fragment.json` | قطعهٔ schema برای `access` | در `assets/lesson.schema.json` ادغام شود (§۳.۲) |
 | `contracts/reeview.android.schema.json` | schema خودبسندهٔ ReeView، حالا با `access` | جایگزین `assets/reeview.schema.json` |
-| `src/shared/access.ts` | `readPackAccess`، `effectiveAccess`، `catalogAccessOf` | مرجع §۳ و §۴ |
+| `src/shared/access.ts` | `readPackAccess`، `ACCESS_MISSING`، `catalogAccessOf` | مرجع §۳ و §۴ |
 | `src/shared/entitlement.ts` | ارزیابی آفلاین، پذیرش پاکت، قاعدهٔ قفل | خط به خط به Kotlin برگردان (§۷) |
 | `src/main/entitlementVectors.ts` | سازندهٔ تست‌وکتورها + `signEnvelope` (نمونهٔ امضای سرور) | مرجع امضای سرور (§۱۱.۴) |
 | `contracts/fixtures/entitlement/vectors.json` | ۱۹ حالت ارزیابی، ۶ حالت پذیرش، ۶ حالت قفل | `src/test/resources/entitlement_vectors.json` (§۱۳) |
-| `contracts/fixtures/access-packs/` | بسته‌های واقعی: آهنگ پریمیوم، آهنگ رایگان، آهنگ قدیمی بدون access، ری‌تاک پریمیوم، دو بستهٔ خراب + `index.json` با ۱۲ حالت کاتالوگ | `src/test/resources/access-packs/` |
+| `contracts/fixtures/access-packs/` | ۶ بستهٔ واقعی: آهنگ پریمیوم، آهنگ رایگان، ری‌تاک پریمیوم، و سه بستهٔ ردشدنی (بدون `access`، `tier: "gold"`، کلید اضافه) + `index.json` با ۱۱ حالت کاتالوگ | `src/test/resources/access-packs/` |
 | `src/main/packCheck.ts` | `inspectPack(...).access` و `checkAgainstCatalog` | مرجع قاعدهٔ P4 |
-| `docs/ANDROID_PACK_SPEC.md` §4 | فهرست بلوک‌های اختیاری `lesson.json` | — |
+| `docs/ANDROID_PACK_SPEC.md` §4 | فهرست بلوک‌های `lesson.json` | — |
 
 ---
 
@@ -103,8 +103,8 @@
 
 قاعده‌ها:
 
-- `access` اختیاری است. اگر باشد: یک شیء با **دقیقاً یک** کلید `tier`، و `tier` یکی از `"free"` یا `"premium"`.
-- هر چیز دیگری خطاست و بسته نصب نمی‌شود: `"access": "premium"`، `{ "tier": "gold" }`، `{ "tier": "premium", "expiresAt": "…" }`، `{}`.
+- `access` **اجباری** است: یک شیء با **دقیقاً یک** کلید `tier`، و `tier` یکی از `"free"` یا `"premium"`.
+- هر چیز دیگری خطاست و بسته نصب نمی‌شود: نبودن `access`، `"access": null`، `"access": "premium"`، `{ "tier": "gold" }`، `{ "tier": "premium", "expiresAt": "…" }`، `{}`.
 - ترتیب کلیدها در JSON معنایی ندارد؛ جای بالا فقط عادت استودیو است.
 
 ### ۳.۲ schema
@@ -113,12 +113,13 @@
 
 - `properties.access` را به `properties` ریشهٔ `assets/lesson.schema.json` اضافه کن: `{ "$ref": "#/$defs/contentAccess" }`.
 - `$defs.contentAccess` را به `$defs` اضافه کن. فقط از کلیدواژه‌هایی استفاده می‌کند که `LessonValidation` می‌شناسد: `type`، `additionalProperties`، `required`، `properties`، `enum`، `description`.
+- `"access"` را به آرایهٔ `required` ریشه اضافه کن (قطعه آن را در `required` خودش دارد). خطای schema برای بستهٔ بی‌`access`: `$ must have required property 'access'`.
 
-`reeview.json`: فایل `contracts/reeview.android.schema.json` را عیناً جای `assets/reeview.schema.json` بگذار (`$defs.contentAccess` و `access` در شاخهٔ `reeview` اضافه شده است).
+`reeview.json`: فایل `contracts/reeview.android.schema.json` را عیناً جای `assets/reeview.schema.json` بگذار (`$defs.contentAccess`، و `access` در `properties` و `required` شاخهٔ `reeview`).
 
-`dialogue.json`: ری‌تاک schema ندارد و با کد بررسی می‌شود. در `validateReeTalk` همان قاعدهٔ `readPackAccess` را بگذار (§۳.۳).
+`dialogue.json`: ری‌تاک schema ندارد و با کد بررسی می‌شود. در `validateReeTalk` همان قاعدهٔ `PackAccessReader.read` را بگذار (§۳.۳)؛ نبودن `access` هم خطاست.
 
-> **مهم:** اپ‌های قدیمی که این قطعه را ندارند، `lesson.json` دارای `access` را رد می‌کنند (ریشه `additionalProperties: false` است). برای همین استودیو تا وقتی کلید «نوشتن نوع دسترسی داخل بسته» خاموش است، این بلوک را نمی‌نویسد (§۱۴).
+> **مهم:** schema فعلی اندروید `lesson.json` دارای `access` را رد می‌کند (ریشه `additionalProperties: false` است) و استودیو از 1.0.62 همیشه آن را می‌نویسد. پس بسته‌های استودیو فقط روی اپی نصب می‌شوند که این قطعه را ادغام کرده است. چون اپ هنوز منتشر نشده، این ترتیب مشکلی نمی‌سازد (§۱۴).
 
 ### ۳.۳ خواندن (Kotlin)
 
@@ -132,20 +133,20 @@ enum class AccessTier { FREE, PREMIUM;
     }
 }
 
-/** declared = false: the pack has no access block (older pack). */
-data class PackAccess(val tier: AccessTier, val declared: Boolean)
+/** src/shared/access.ts ACCESS_MISSING (same text, for the log). */
+const val ACCESS_MISSING = "access is missing: every pack carries access.tier (free or premium)"
 
 object PackAccessReader {
     /** Throws IllegalArgumentException with the exact reason; the installer turns it into a refusal. */
-    fun read(content: JsonObject): PackAccess {
-        val raw = content.get("access") ?: return PackAccess(AccessTier.FREE, declared = false)
+    fun read(content: JsonObject): AccessTier {
+        val raw = requireNotNull(content.get("access")) { ACCESS_MISSING }
         require(raw.isJsonObject) { "access must be an object" }
         val obj = raw.asJsonObject
         require(obj.size() == 1 && obj.has("tier")) { "access must have exactly one key, \"tier\"" }
         val tierJson = obj.get("tier")
         val tier = if (tierJson.isJsonPrimitive && tierJson.asJsonPrimitive.isString) AccessTier.parse(tierJson.asString) else null
         requireNotNull(tier) { "access.tier must be \"free\" or \"premium\"" }
-        return PackAccess(tier, declared = true)
+        return tier
     }
 }
 ```
@@ -160,50 +161,45 @@ object PackAccessReader {
 
 در هر سه نصب‌کننده، **بعد از** اعتبارسنجی schema و معنایی و بررسی رسانه، و **پیش از** جابه‌جایی اتمیک پوشهٔ فعال:
 
-1. `val pack = PackAccessReader.read(contentJson)` (اگر خطا داد، نصب رد می‌شود و پوشهٔ stage پاک می‌شود).
-2. قاعدهٔ کاتالوگ (§۴.۲) را روی `pack` و رکورد کاتالوگی که دانلود از آن شروع شد اجرا کن. اگر رد شد، نصب رد می‌شود.
-3. `val tier = effectiveAccess(pack, catalogAccess)` (§۴.۲).
+1. `val tier = PackAccessReader.read(contentJson)` (اگر خطا داد، از جمله نبودن `access`، نصب رد می‌شود و پوشهٔ stage پاک می‌شود). schema همین را زودتر هم می‌گیرد؛ این خط محافظ دوم و منبع مقدار است.
+2. قاعدهٔ کاتالوگ (§۴.۲) را روی `tier` و رکورد کاتالوگی که دانلود از آن شروع شد اجرا کن. اگر رد شد، نصب رد می‌شود.
+3. نوع ثبت‌شده **همان `tier` بسته** است.
 4. همهٔ کارهای فعلی نصب (جابه‌جایی، `.state`) و بلافاصله بعد، زیر همان قفل نصب: `ContentAccessStore.put(contentKey, record)`.
 
-اگر برنامه بین جابه‌جایی پوشه و ثبت در `ContentAccessStore` بسته شد: در شروع بعدی برای هر بستهٔ نصب‌شده‌ای که رکورد ندارد، `content` را دوباره بخوان و رکورد را بساز (`ContentAccessStore.repair`، §۴.۳). مقدار کاتالوگ آن موقع در دسترس نیست، پس اگر بسته `access` ندارد، مقدار کاتالوگ ذخیره‌شده در `.state` (§۴.۴) را به کار ببر.
+اگر برنامه بین جابه‌جایی پوشه و ثبت در `ContentAccessStore` بسته شد: در شروع بعدی برای هر بستهٔ نصب‌شده‌ای که رکورد ندارد، `content` را دوباره بخوان و رکورد را از `access` خود بسته بساز (`ContentAccessStore.repair`، §۴.۳). به کاتالوگ نیازی نیست.
 
 ### ۴.۲ قاعدهٔ کاتالوگ و نوع نهایی
 
 `catalogAccess` = مقدار `access` در رکورد کاتالوگ (`"free"`، `"paid"`، هر رشتهٔ دیگر، یا نبودنِ کلید = `null`).
 
 ```kotlin
-/** P4: a pack that declares its tier must agree with a catalog record that declares one. */
-fun catalogAccessProblem(pack: PackAccess, catalogAccess: String?): String? {
-    if (catalogAccess == null || !pack.declared) return null
-    val catalog = if (catalogAccess == "free") "free" else "paid"
-    return if (catalog == pack.tier.catalogValue) null
-    else "access in the pack is ${pack.tier.name.lowercase()} (${pack.tier.catalogValue}) but the catalog says $catalogAccess"
-}
-
-/** src/shared/access.ts effectiveAccess: the pack wins, then the catalog (unknown = premium), then free. */
-fun effectiveAccess(pack: PackAccess?, catalogAccess: String?): AccessTier = when {
-    pack?.declared == true -> pack.tier
-    catalogAccess == null -> AccessTier.FREE
-    catalogAccess == "free" -> AccessTier.FREE
-    else -> AccessTier.PREMIUM
+/** P4 (src/main/packCheck.ts checkAgainstCatalog): the catalog record must carry access and equal the pack. */
+fun catalogAccessProblem(tier: AccessTier, catalogAccess: String?): String? = when (catalogAccess) {
+    null -> "the catalog record has no access; the pack says ${tier.catalogValue}"
+    tier.catalogValue -> null
+    else -> "access in the pack is ${tier.name.lowercase()} (${tier.catalogValue}) but the catalog says $catalogAccess"
 }
 ```
+
+تابعی مثل «اگر بسته نگفت، از کاتالوگ بخوان» (`effectiveAccess`) وجود ندارد: نوع همیشه از بسته است.
 
 جدول کامل (همان `contracts/fixtures/access-packs/index.json`):
 
 | بسته | کاتالوگ | نتیجه | نوع ثبت‌شده |
 |---|---|---|---|
-| `premium` | `paid` | نصب | پریمیوم |
-| `premium` | `free` | **رد** | — |
-| `premium` | بدون `access` | نصب | پریمیوم |
-| `free` | `free` | نصب | رایگان |
-| `free` | `paid` | **رد** | — |
-| بدون `access` | `paid` | نصب | پریمیوم |
-| بدون `access` | `free` | نصب | رایگان |
-| بدون `access` | `vip` (ناشناخته) | نصب | پریمیوم |
-| بدون `access` | بدون `access` | نصب | رایگان |
-| `{ "tier": "gold" }` | هر چه | **رد** (schema) | — |
-| `{ "tier": "premium", "expiresAt": … }` | هر چه | **رد** (schema) | — |
+| بسته | کاتالوگ | نتیجه | نوع ثبت‌شده | حالت در `index.json` |
+|---|---|---|---|---|
+| `premium` | `paid` | نصب | پریمیوم | `premium-pack-paid-catalog` |
+| `premium` | `free` | **رد** | — | `premium-pack-free-catalog` |
+| `premium` | بدون `access` | **رد** | — | `premium-pack-no-catalog-access` |
+| `premium` | `vip` (ناشناخته) | **رد** | — | `premium-pack-unknown-catalog-value` |
+| `free` | `free` | نصب | رایگان | `free-pack-free-catalog` |
+| `free` | `paid` | **رد** | — | `free-pack-paid-catalog` |
+| `free` | بدون `access` | **رد** | — | `free-pack-no-catalog-access` |
+| ری‌تاک `premium` | `paid` | نصب | پریمیوم | `reetalk-premium-paid-catalog` |
+| بدون `access` | هر چه | **رد** (schema + `ACCESS_MISSING`) | — | `missing-access` |
+| `{ "tier": "gold" }` | هر چه | **رد** (schema) | — | `unknown-tier` |
+| `{ "tier": "premium", "expiresAt": … }` | هر چه | **رد** (schema) | — | `extra-key` |
 
 پیام رد برای کاربر: «این بسته با فهرست برنامه نمی‌خواند. بعداً دوباره امتحان کن. / This pack does not match the catalog. Try again later.» و متن فنی در لاگ.
 
@@ -215,8 +211,8 @@ fun effectiveAccess(pack: PackAccess?, catalogAccess: String?): AccessTier = whe
 {
   "v": 1,
   "items": {
-    "quiet-step":               { "tier": "premium", "declared": true,  "version": 4, "sha256": "…" },
-    "reeview:en-the-lighthouse-keeper": { "tier": "free", "declared": false, "version": 1, "sha256": "…" }
+    "quiet-step":               { "tier": "premium", "version": 4, "sha256": "…" },
+    "reeview:en-the-lighthouse-keeper": { "tier": "free", "version": 1, "sha256": "…" }
   }
 }
 ```
@@ -234,7 +230,7 @@ API:
 ```kotlin
 class ContentAccessStore(private val file: File) {
     @Synchronized fun tierOf(contentKey: String): AccessTier
-    @Synchronized fun put(contentKey: String, tier: AccessTier, declared: Boolean, version: Long, sha256: String)
+    @Synchronized fun put(contentKey: String, tier: AccessTier, version: Long, sha256: String)
     @Synchronized fun remove(contentKey: String)          // only when the pack is deleted
     @Synchronized fun repair(installed: List<InstalledPack>) // §4.1, once at start-up
     val changes: StateFlow<Long>                           // bumps on every put/remove, for combine()
@@ -250,11 +246,11 @@ class ContentAccessStore(private val file: File) {
 
 ### ۴.۴ `.state` نصب‌کننده
 
-به رکورد `.state` موجود (همان که `highestSeen` و نسخه را نگه می‌دارد) این دو فیلد را اضافه کن: `"access": "premium" | "free"` و `"catalogAccess": "<مقدار کاتالوگ یا null>"`. فقط برای `repair` لازم است.
+به رکورد `.state` موجود (همان که `highestSeen` و نسخه را نگه می‌دارد) فیلد `"access": "premium" | "free"` (همان `tier` بسته) را اضافه کن. برای نمایش سریع و بررسی `repair` است؛ منبع حقیقت همچنان خود بسته است.
 
 ### ۴.۵ دانلود و به‌روزرسانی
 
-- دانلود یا به‌روزرسانی بستهٔ پریمیوم (کاتالوگ `paid`/ناشناخته، یا هر محتوایی که `tierOf` آن پریمیوم است) فقط با `PremiumEntitlement.active.value == true`. همان `check(allowed())` فعلی در شروع و در هر callback دانلود.
+- دانلود یا به‌روزرسانی بستهٔ پریمیوم (کاتالوگ `paid`، یا هر محتوایی که `tierOf` آن پریمیوم است؛ مقدار ناشناختهٔ کاتالوگ هم برای این تصمیم پریمیوم حساب می‌شود و نصبش بعد رد می‌شود) فقط با `PremiumEntitlement.active.value == true`. همان `check(allowed())` فعلی در شروع و در هر callback دانلود.
 - به‌روزرسانی بستهٔ پریمیوم وقتی اشتراک تمام شده: دکمه «تمدید اشتراک» است و `openPremium()` را صدا می‌زند.
 - اگر نسخهٔ تازه نوع را عوض کرد (پریمیوم → رایگان یا برعکس)، رکورد با نوع تازه بازنویسی می‌شود.
 
@@ -941,7 +937,7 @@ export function signEnvelope(payload: object, keyId = "ent-1") {
 | خروج از حساب | پاکت پاک؛ پریمیوم‌ها قفل؛ بسته‌ها و پیشرفت می‌مانند |
 | حساب دیگر روی همان گوشی | `refresh()` پاکت کاربر جدید را می‌گیرد؛ `highestSeq` برای کاربر دیگر معنی ندارد: هنگام ورود حساب تازه فایل را پاک کن، بعد `accept` |
 | بستهٔ پریمیوم نصب، کاربر هرگز اشتراک نداشته (مثلاً نصب از فایل) | قفل؛ دانلود بستهٔ پریمیوم بدون اشتراک ممکن نیست، ولی قفل به نصب بستگی ندارد |
-| بستهٔ قدیمی بدون `access` و کاتالوگ `paid` | پریمیوم (جدول §۴.۲) |
+| بستهٔ بدون `access` (دست‌ساز یا خراب) | نصب رد می‌شود (`missing-access`، جدول §۴.۲) |
 | نسخهٔ تازهٔ بسته نوعش را عوض کرد | رکورد `ContentAccessStore` با نوع تازه |
 | کاتالوگ بعد از نصب `free` شد ولی بسته پریمیوم است | بستهٔ نصب‌شده پریمیوم می‌ماند (P5) تا نسخهٔ تازه |
 | یک واژه هم در آهنگ رایگان هم پریمیوم | دو `ReviewCard` جدا (`songId` متفاوت، رفتار فعلی): کارت آهنگ رایگان باز، کارت پریمیوم قفل. اگر روزی لایتنر بین محتواها یکی شد، `isDerivedItemOpen` (باز اگر یکی از منبع‌ها باز باشد) |
@@ -970,8 +966,8 @@ export function signEnvelope(payload: object, keyId = "ent-1") {
 
 `contracts/fixtures/access-packs/` را در `src/test/resources/access-packs/` کپی کن و `PackAccessInstallTest`:
 
-- `packs.songPremium`، `songFree`، `songLegacy`، `talkPremium`: نصب موفق و `ContentAccessStore` با `access` ثبت‌شده در `index.json`.
-- `packs.unknownTier`، `extraKey`: نصب رد.
+- `packs.songPremium`، `songFree`، `talkPremium`: نصب موفق و `ContentAccessStore` با `access` ثبت‌شده در `index.json`.
+- `packs.missing`، `unknownTier`، `extraKey`: نصب رد (`problems` در `index.json` متن دقیق دلیل را دارد؛ برای `missing` هم خطای schema و هم `ACCESS_MISSING`).
 - `cases[]`: رکورد کاتالوگ با `catalogAccess` + همان بسته → `expect` (`install`/`refuse`) و `enforcedTier`.
 
 ### ۱۳.۳ تست‌های واحد دیگر
@@ -979,7 +975,7 @@ export function signEnvelope(payload: object, keyId = "ent-1") {
 | تست | چه |
 |---|---|
 | `ContentAccessTest` | `limit` برای `(true, false)` = 0، برای `(true, true)` و `(false, *)` = `Int.MAX_VALUE` |
-| `PackAccessReaderTest` | نبود `access`، دو مقدار درست، `null`، رشته، کلید اضافه، `tier` عددی |
+| `PackAccessReaderTest` | دو مقدار درست؛ و رد برای نبود `access` (پیام `ACCESS_MISSING`)، `null`، رشته، کلید اضافه، `tier` عددی |
 | `ContentAccessStoreTest` | نوشتن اتمیک، `repair` پس از قطع وسط نصب، کلید essential |
 | `KeystoreBoxTest` (instrumented) | seal/open، فایل دست‌کاری‌شده → null |
 | `PremiumEntitlementTest` | با ساعت ساختگی: `highWaterMs` هر دقیقه ذخیره می‌شود؛ گذر از انقضا `active` را false می‌کند؛ `accept` رد شده چیزی را عوض نمی‌کند |
@@ -1000,16 +996,16 @@ export function signEnvelope(payload: object, keyId = "ent-1") {
 
 ## ۱۴. ترتیب انتشار
 
-1. **اپ اندروید** با همهٔ این سند منتشر شود (قطعهٔ schema، `ContentAccessStore`، `PremiumEntitlement` تازه، قفل‌ها). تا سرور آماده نیست، اپ می‌تواند همان منبع اشتراک فعلی را با یک adapter به `EntEvaluation` بدهد، ولی بخش ذخیرهٔ امضاشده بدون سرور معنا ندارد؛ پس بهتر است سرور هم‌زمان آماده شود.
-2. **سرور**: جدول‌ها، کلید `ent-1`، دو endpoint. کلید عمومی `ent-1` در جدول اپ.
-3. **کاتالوگ آهنگ‌ها** در پنل: برای هر آهنگ `access: "free" | "paid"` (برای ری‌تاک و ReeView از قبل هست).
-4. وقتی بیشتر کاربران نسخهٔ تازه را دارند: در **استودیو**، تنظیمات → «نوشتن نوع دسترسی (رایگان / پریمیوم) داخل بسته» را روشن کن. از آن به بعد:
-   - پیش از هر خروجی، انتخاب «رایگان» یا «پریمیوم» لازم است (دکمهٔ خروجی تا انتخاب نشود غیرفعال است).
-   - `lesson.json` / `dialogue.json` / `reeview.json` بلوک `access` می‌گیرند و استودیو پیش از ثبت نسخه، بسته را باز می‌کند و برابری آن را می‌سنجد.
-   - در تاریخچهٔ نسخه‌ها، ستون «دسترسی» نشان می‌دهد هر نسخه چه بوده و داخل بسته نوشته شده یا نه.
-5. بسته‌های قدیمی که دوباره خروجی نگرفته‌اند با قاعدهٔ کاتالوگ (§۴.۲) کار می‌کنند.
+هیچ اپ، بسته یا اشتراکی هنوز منتشر نشده است؛ پس «گذار» و «بستهٔ قدیمی» وجود ندارد:
 
-تا کلید استودیو خاموش است، انتخاب نوع دسترسی فقط در استودیو ثبت می‌شود (برای تاریخچه و پنل) و بسته عیناً مثل قبل است، پس اپ‌های قدیمی هم نصبش می‌کنند.
+1. **اپ اندروید** همهٔ این سند را پیاده می‌کند (قطعهٔ schema با `required`، `ContentAccessStore`، `PremiumEntitlement` تازه، قفل‌ها) و با فیکسچرهای §۱۳ سبز است.
+2. **سرور**: جدول‌ها، کلید `ent-1`، دو endpoint. کلید عمومی `ent-1` در جدول اپ.
+3. **پنل:** فیلد `access` هر رکورد کاتالوگ (آهنگ، ری‌تاک، ReeView) هنگام آپلود از خود بسته پر می‌شود (`premium` → `paid`) و قابل تغییر دستی نیست؛ بستهٔ بی‌`access` پذیرفته نمی‌شود.
+4. **استودیو** (از 1.0.62، بدون هیچ کلید تنظیمات):
+   - پیش از هر خروجی، انتخاب «رایگان» یا «پریمیوم» لازم است (دکمهٔ خروجی تا انتخاب نشود غیرفعال است).
+   - `lesson.json` / `dialogue.json` / `reeview.json` همیشه بلوک `access` دارند و استودیو پیش از ثبت نسخه، بسته را باز می‌کند و برابری آن را می‌سنجد.
+   - در تاریخچهٔ نسخه‌ها، ستون «دسترسی» نوع هر نسخه را نشان می‌دهد.
+5. اپ، سرور، پنل و اولین بسته‌ها با هم منتشر می‌شوند.
 
 ---
 
@@ -1017,11 +1013,11 @@ export function signEnvelope(payload: object, keyId = "ent-1") {
 
 **بسته و نصب**
 
-- [ ] `contentAccess` و `properties.access` در `assets/lesson.schema.json`؛ `assets/reeview.schema.json` از روی `contracts/reeview.android.schema.json`.
-- [ ] `PackAccessReader.read` در سه نصب‌کننده، پیش از جابه‌جایی پوشه؛ خطا = رد نصب.
-- [ ] `catalogAccessProblem` (P4) و `effectiveAccess` (§۴.۲)؛ ۱۲ حالت `access-packs/index.json` سبز.
+- [ ] `contentAccess`، `properties.access` و `"access"` در `required` ریشهٔ `assets/lesson.schema.json`؛ `assets/reeview.schema.json` از روی `contracts/reeview.android.schema.json`؛ `access` اجباری در `validateReeTalk`.
+- [ ] `PackAccessReader.read` در سه نصب‌کننده، پیش از جابه‌جایی پوشه؛ خطا (از جمله نبودن `access`) = رد نصب.
+- [ ] `catalogAccessProblem` (P4: رکورد بی‌`access` یا ناهمسان = رد)؛ نوع ثبت‌شده = `tier` بسته؛ ۱۱ حالت `access-packs/index.json` سبز.
 - [ ] `ContentAccessStore` با کلیدهای §۴.۳، نوشتن اتمیک، `repair`، `remove` هنگام حذف بسته.
-- [ ] `.state` با `access` و `catalogAccess`.
+- [ ] `.state` با `access`.
 - [ ] دانلود/به‌روزرسانی پریمیوم فقط با اشتراک فعال.
 
 **اشتراک**
@@ -1054,7 +1050,9 @@ export function signEnvelope(payload: object, keyId = "ent-1") {
 
 ```
 تو روی اپ اندروید Reedance کار می‌کنی. سند مرجع: docs/interop/PREMIUM_ACCESS_ANDROID_FA.md در ریپوی
-khodehydro/reedance-desktop (Studio 1.0.59). همه‌اش را دقیق بخوان و بدون حدس پیاده کن.
+khodehydro/reedance-desktop (Studio 1.0.62). همه‌اش را دقیق بخوان و بدون حدس پیاده کن.
+هیچ اپ یا بسته‌ای هنوز منتشر نشده: access در هر بسته و هر رکورد کاتالوگ اجباری است و هیچ کد سازگاری
+با «بستهٔ قدیمی» (پیش‌فرض رایگان، خواندن نوع از کاتالوگ) ننویس.
 
 ۱. بلوک access بسته‌ها: قطعهٔ contracts/lesson-access.fragment.json را در assets/lesson.schema.json ادغام کن،
    assets/reeview.schema.json را با contracts/reeview.android.schema.json عوض کن، PackAccessReader و

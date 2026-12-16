@@ -208,7 +208,7 @@ test("a Russian project exports a pack whose lesson.json validates", () => {
   assert.equal(preflight(projectId).canExport, true, "the Android warning does not block the export");
 
   const { encryptionKeyId } = ensureStudioKeys();
-  const exported = runQuickExport(projectId, {}, { archiveRoot: path.join(workspace, "archive") });
+  const exported = runQuickExport(projectId, { access: "free" }, { archiveRoot: path.join(workspace, "archive") });
   const pack = fs.readFileSync(exported.packPath);
   assert.equal(sha256Hex(pack), exported.packSha256);
   const { plaintext } = decryptPack(pack, getAesKey(encryptionKeyId));

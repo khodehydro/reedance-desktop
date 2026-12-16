@@ -3,7 +3,6 @@ import { RECORD_MAX_MS, RECORD_MIN_MS, type RecordTarget } from "../shared/voice
 import { voicesReadiness, type VoicesStoreDoc } from "../shared/voicesStore";
 import type { DraftContent } from "../shared/types";
 import { audit } from "./db";
-import { getSettings } from "./settings";
 import { encodeVoiceSlice } from "./tts";
 import { validateDraftVoices, validateVoicesStructure } from "./validation";
 import { readVoiceAsset, readVoicesStore, setVoiceBoxFile, setVoiceSource, storeVoiceAsset } from "./voicesStore";
@@ -77,19 +76,18 @@ export interface VoicesExportPart {
 
 /**
  * The voices part of a song export: `voices` with one audio entry per box
- * plus the box files, or nothing (with the reason) when the switch is off or
- * the voices are incomplete. Never throws for incomplete voices.
+ * plus the box files, or nothing (with the reason) when the voices are
+ * incomplete. Never throws for incomplete voices.
  */
 export function voicesForExport(projectId: string, content: DraftContent): VoicesExportPart {
   if (!content.voices) return { published: null, skippedReason: null, skippedReasonFa: null };
-  if (!getSettings().publishVoices) return { published: null, skippedReason: null, skippedReasonFa: null };
   const structure = validateVoicesStructure(content.voices, false);
   if (structure.length) {
     const where = `${structure[0].path} ${structure[0].message}`;
     return { published: null, skippedReason: `voices schema: ${where}`, skippedReasonFa: `ساختار ویس‌ها با قرارداد نمی‌خواند: ${where}` };
   }
   const doc = readVoicesStore(projectId);
-  const readiness = voicesReadiness(content, doc, validateDraftVoices(content), true);
+  const readiness = voicesReadiness(content, doc, validateDraftVoices(content));
   if (!readiness.complete) return { published: null, skippedReason: readiness.blockersEn.join("; "), skippedReasonFa: readiness.blockersFa.join("، ") };
   const audio = new Map<string, VoiceAudio>();
   const files: { name: string; bytes: Buffer }[] = [];

@@ -154,7 +154,7 @@ test("resolveTimings reproduces the song exporter's endMs exactly", () => {
     { lineId: "line-4", startMs: 6000, endMs: null },
     { lineId: "line-5", startMs: 8000, endMs: null },
   ] as LyricMark[];
-  const lesson = assembleLesson({ content: draft, marks, media, rights });
+  const lesson = assembleLesson({ access: "free", content: draft, marks, media, rights });
   const record = Object.fromEntries(marks.map((mark) => [mark.lineId, mark]));
   const resolved = resolveTimings(draft.lyrics.map((line) => line.id), record, media.durationMs);
   assert.deepEqual(
@@ -187,7 +187,7 @@ test("resolveTimings reproduces the ReeTalk exporter and flags what the export r
     startMs: index * 2000,
     endMs: index === 2 ? 5000 : null,
   })) as LyricMark[];
-  const dialogue = assembleDialogue({ draft, marks, media, contentVersionCode: 1 });
+  const dialogue = assembleDialogue({ draft, marks, media, contentVersionCode: 1, access: "free" });
   const record = Object.fromEntries(marks.map((mark) => [mark.lineId, mark]));
   const ids = draft.turns.map((turn) => turn.id);
   const resolved = resolveTimings(ids, record, media.durationMs);
