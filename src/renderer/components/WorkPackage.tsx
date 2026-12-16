@@ -142,6 +142,7 @@ export function WorkExportModal({
             items={[
               { label: t("فایل", "File"), value: done.path, mono: true },
               { label: t("حجم", "Size"), value: formatBytes(done.bytes) },
+              ...(done.coverPath ? [{ label: t("کاور (کنار فایل)", "Cover (beside the file)"), value: done.coverPath, mono: true }] : []),
               { label: t("اپراتور", "Operator"), value: done.manifest.operator.name },
               ...(done.manifest.operator.fingerprint ? [{ label: t("امضا با کلید", "Signed with key"), value: <FingerprintText value={done.manifest.operator.fingerprint} /> }] : []),
               ...(done.manifest.packageId ? [{ label: t("شناسهٔ بسته", "Package id"), value: done.manifest.packageId, mono: true }] : []),

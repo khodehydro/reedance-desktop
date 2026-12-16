@@ -17,6 +17,7 @@ export function CoverBox({
   onSelect,
   onRemove,
   onDropFile,
+  onFromAudio,
 }: {
   coverUrl: string | null;
   media: MediaInfo | null | undefined;
@@ -25,6 +26,8 @@ export function CoverBox({
   onRemove: () => void;
   /** An image dragged from the computer onto the cover (1.0.19). */
   onDropFile?: (file: File) => void;
+  /** «کاور از فایل آهنگ» (1.0.63): take the picture from the song file's metadata. Songs only. */
+  onFromAudio?: () => void;
 }): React.JSX.Element {
   const { t } = useLang();
   const [size, setSize] = useState<{ url: string; width: number; height: number } | null>(null);
@@ -68,6 +71,11 @@ export function CoverBox({
         <Button size="sm" variant="ghost" onClick={onSelect} disabled={busy}>
           {media?.coverPath ? t("تعویض کاور", "Replace cover") : t("انتخاب کاور", "Select cover")}
         </Button>
+        {onFromAudio ? (
+          <Button size="sm" variant="ghost" onClick={onFromAudio} disabled={busy}>
+            {t("کاور از فایل آهنگ", "Cover from the song file")}
+          </Button>
+        ) : null}
         {media?.coverPath ? (
           <Button size="sm" variant="ghost" onClick={onRemove} disabled={busy}>
             {t("حذف", "Remove")}

@@ -355,6 +355,8 @@ export interface WorkExportOutcome {
   path: string;
   bytes: number;
   manifest: WorkManifest;
+  /** The readable song cover written beside the `.rdwork` (`<name>.cover.jpg`, 1.0.63), when the song has one. */
+  coverPath?: string;
 }
 
 /** Where a project's content last came from (shown in the project header). */

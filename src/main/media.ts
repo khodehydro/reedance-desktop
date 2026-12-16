@@ -568,7 +568,12 @@ export function importCover(
   media: MediaInfo,
   limits: { maxSide: number; maxPixels: number } = COVER_LIMITS.song,
 ): MediaInfo {
-  const buffer = readFileLimited(sourcePath, COVER_MAX_BYTES);
+  return importCoverBytes(projectId, readFileLimited(sourcePath, COVER_MAX_BYTES), media, limits);
+}
+
+/** The format and pixel checks of a cover (the same for a selected file and one taken from the song's metadata). */
+export function checkCover(buffer: Buffer, limits: { maxSide: number; maxPixels: number } = COVER_LIMITS.song): CoverExtension {
+  if (buffer.length > COVER_MAX_BYTES) throw new Error("cover is larger than 8 MB / کاور بزرگ‌تر از ۸ مگابایت است");
   const extension = sniffCover(buffer);
   const size = coverDimensions(buffer);
   if (size && (size.width < 1 || size.height < 1 || size.width > limits.maxSide || size.height > limits.maxSide || size.width * size.height > limits.maxPixels)) {
@@ -577,6 +582,17 @@ export function importCover(
         `کاور ${size.width}×${size.height} پیکسل است؛ اپ اندروید حداکثر ${limits.maxSide}×${limits.maxSide} پیکسل را می‌پذیرد.`,
     );
   }
+  return extension;
+}
+
+/** Store cover bytes byte-for-byte as the project cover (the earlier cover is kept in the media history). */
+export function importCoverBytes(
+  projectId: string,
+  buffer: Buffer,
+  media: MediaInfo,
+  limits: { maxSide: number; maxPixels: number } = COVER_LIMITS.song,
+): MediaInfo {
+  const extension = checkCover(buffer, limits);
   const sha = hashFile(buffer);
   const dir = projectDir(projectId);
   if (media.coverSha256 && media.coverSha256 !== sha) keepMediaFile(projectId, "cover", media.coverPath, media.coverSha256);

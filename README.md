@@ -254,6 +254,13 @@ validator check the links. Contract fragment:
 - **Styles:** in `styles/simsync.css`; the phone's Android look
   (`preview.css`) is untouched.
 
+### The song's own cover from its metadata (1.0.63)
+
+- **Parser (`src/main/embeddedCover.ts`):** header-only, like the rest of `media.ts`; the picture is cut out byte for byte (never decoded or re-encoded). MP3: ID3v2.2 `PIC`, ID3v2.3/2.4 `APIC` (tag-wide and per-frame unsynchronisation, the extended header, the v2.4 data length indicator; compressed or encrypted frames are skipped). M4A: `moov/udta/meta/ilst/covr/data` (ISO full-box and QuickTime `meta`). WAV: an `id3 `/`ID3 ` RIFF chunk. Several pictures: the front cover (type 3) wins. A malformed tag gives no cover and never fails the audio import.
+- **Rules (`src/main/songCover.ts`):** the picture must pass the same checks as a selected cover (`checkCover`: JPG/PNG/WEBP, ≤ 8 MB, Android's pixel limits). On a song audio import (`media:select-audio`) it becomes the cover when there is none, or when the current cover is the picture of the previous audio file (read before the import, so no stored flag is needed); a hand-chosen cover is never replaced (`kept`). `media:cover-from-audio` («کاور از فایل آهنگ») takes it explicitly. The old cover goes to the media history (undo). ReeTalk is skipped. `MediaOutcome.cover` (`EmbeddedCoverReport`) tells the renderer what happened (`applied` / `same` / `kept` / `none` / `unusable`, `stale`).
+- **Where it ends up:** the pack and the readable `cover.*` beside it (unchanged export path), and the work package — the cover is inside the `.rdwork` already; `writeWorkCover` also writes `<name>.cover.<ext>` beside it (`WorkExportOutcome.coverPath`).
+- **Tests:** `tests/embedded-cover.test.ts` (hand-built ID3 v2.2/2.3/2.4, unsynchronisation, M4A, WAV, broken tags; ffmpeg-written MP3/M4A when a binary is available; the import rules; the work package copy).
+
 ### No switches, no legacy: every pack carries everything (1.0.62)
 
 - **Why:** nothing has been released yet — no song, no pack, no app on the store, nothing on the server. So there is nothing old to stay compatible with, and every "publish …" switch and every fallback for "an older pack" is gone. Content is prepared as if from scratch.

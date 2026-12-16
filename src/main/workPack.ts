@@ -14,6 +14,7 @@ import {
   WORK_MAX_BYTES,
   WORK_NOTE_MAX,
   LEGACY_WORK_CONTENT,
+  WORK_EXTENSION,
   checkWorkContent,
   cleanOperatorName,
   parseWorkManifest,
@@ -33,7 +34,7 @@ import {
 } from "../shared/work";
 import { all, audit, flushNow, get } from "./db";
 import { parseDraftBytes } from "./import";
-import { AUDIO_MAX_BYTES, COVER_LIMITS, COVER_MAX_BYTES, importAudio, importCover, importStoryAudio, withMeasuredDuration } from "./media";
+import { AUDIO_MAX_BYTES, COVER_LIMITS, COVER_MAX_BYTES, hashFile, importAudio, importCover, importStoryAudio, withMeasuredDuration } from "./media";
 import { readFileLimited, writeFileAtomic } from "./paths";
 import {
   createProject,
@@ -348,9 +349,40 @@ export function buildWorkPackage(projectId: string, input: BuildWorkInput): { by
 export function writeWorkPackage(projectId: string, target: string, input: BuildWorkInput): WorkExportOutcome {
   const { bytes, manifest } = buildWorkPackage(projectId, input);
   writeFileAtomic(target, bytes);
-  audit(projectId, "work-exported", manifest.operator.name, { file: path.basename(target), bytes: bytes.length, summary: manifest.summary });
+  const coverPath = writeWorkCover(projectId, target);
+  audit(projectId, "work-exported", manifest.operator.name, {
+    file: path.basename(target),
+    bytes: bytes.length,
+    summary: manifest.summary,
+    ...(coverPath ? { cover: path.basename(coverPath) } : {}),
+  });
   flushNow();
-  return { path: target, bytes: bytes.length, manifest };
+  return { path: target, bytes: bytes.length, manifest, ...(coverPath ? { coverPath } : {}) };
+}
+
+/**
+ * A readable copy of the song cover beside the `.rdwork` (1.0.63): `<name>.cover.jpg|png|webp`. The package
+ * itself is encrypted and already carries the cover; this copy is for the person who made it. Best effort: the
+ * work package is what matters, so a failure here is only audited.
+ */
+export function writeWorkCover(projectId: string, target: string): string | undefined {
+  const media = readMedia(projectId)?.media;
+  const base = target.replace(new RegExp(`\\.${WORK_EXTENSION}$`, "i"), "");
+  try {
+    for (const other of ["jpg", "png", "webp"] as const) {
+      const stale = `${base}.cover.${other}`;
+      if (other !== media?.coverExtension && fs.existsSync(stale)) fs.rmSync(stale, { force: true });
+    }
+    if (!media?.coverPath || !media.coverSha256 || !media.coverExtension) return undefined;
+    const coverPath = `${base}.cover.${media.coverExtension}`;
+    const bytes = readFileLimited(media.coverPath, COVER_MAX_BYTES);
+    if (hashFile(bytes) !== media.coverSha256) throw new Error("the project cover copy changed after import");
+    writeFileAtomic(coverPath, bytes, 0o644);
+    return coverPath;
+  } catch (error) {
+    audit(projectId, "work-cover-failed", "system", { message: (error as Error).message });
+    return undefined;
+  }
 }
 
 /* ------------------------------------------------------------------ */

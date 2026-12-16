@@ -1159,6 +1159,27 @@ export interface MediaOutcome {
   media: MediaInfo;
   warnings: Issue[];
   durationSource: "container" | "decoder" | "unknown";
+  /** Song audio import / «کاور از فایل آهنگ» (1.0.63): what happened with the picture in the song's metadata. */
+  cover?: EmbeddedCoverReport;
+}
+
+/**
+ * The cover embedded in the song file (ID3 APIC, M4A covr):
+ * - `applied`: it is now the project cover;
+ * - `same`: the project cover already is that picture;
+ * - `kept`: the file has a picture, but a cover chosen by hand stays (use «کاور از فایل آهنگ» to take it);
+ * - `none`: the file carries no picture;
+ * - `unusable`: it has one the app cannot ship (`reason`: not JPG/PNG/WEBP, too large…).
+ * `stale` (with `none` / `unusable`): the current cover came from the previous audio file.
+ */
+export interface EmbeddedCoverReport {
+  status: "applied" | "same" | "kept" | "none" | "unusable";
+  reason?: string;
+  stale?: boolean;
+  width?: number;
+  height?: number;
+  bytes?: number;
+  extension?: "jpg" | "png" | "webp";
 }
 
 export interface KeyRecord {
@@ -1501,6 +1522,8 @@ export interface StudioApi {
     selectAudio(projectId: string, file?: File): Promise<MediaOutcome | null>;
     selectCover(projectId: string, file?: File): Promise<MediaOutcome | null>;
     removeCover(projectId: string): Promise<MediaOutcome>;
+    /** «کاور از فایل آهنگ» (1.0.63): the picture in the song file's metadata becomes the cover. */
+    coverFromAudio(projectId: string): Promise<MediaOutcome>;
     selectStoryAudio(projectId: string, file?: File): Promise<MediaOutcome | null>;
     removeStoryAudio(projectId: string): Promise<MediaOutcome>;
     /**

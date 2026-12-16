@@ -32,6 +32,7 @@ import { runExport, runQuickExport, verifyExportReport } from "./exporter";
 import { createEmptyDraft, importDraftFile, loadLyricSyncFor, replaceDraftFile } from "./import";
 import { ensureStudioKeys } from "./keys";
 import { COVER_LIMITS, importAudio, importCover, importStoryAudio, reconcileDecodedDuration } from "./media";
+import { applyEmbeddedCover, embeddedCoverSha } from "./songCover";
 import { publishExport } from "./publication";
 import {
   approveProject,
@@ -619,14 +620,45 @@ export function registerIpc(): void {
       "Select the song audio from this computer",
     );
     if (!file) return null;
-    loadProject(project);
+    const song = !isReeTalkContent(readProjectContent(loadProject(project)));
     const previous = readMedia(project)?.media ?? null;
+    // Read before the import replaces the file: a cover equal to the previous audio's picture came from it (1.0.63).
+    const previousSha = song ? embeddedCoverSha(previous) : null;
     const { media, outcome } = importAudio(project, file, previous);
-    saveMedia(project, media, true);
-    audit(project, "audio-import", "operator", { file: path.basename(file) });
+    let saved = media;
+    if (song) {
+      try {
+        const cover = applyEmbeddedCover(project, media, { previousSha });
+        saved = cover.media;
+        outcome.media = saved;
+        outcome.cover = cover.report;
+      } catch (error) {
+        // The audio is what was asked for: a cover problem never fails the import.
+        outcome.cover = { status: "unusable", reason: (error as Error).message };
+      }
+    }
+    saveMedia(project, saved, true);
+    audit(project, "audio-import", "operator", { file: path.basename(file), ...(outcome.cover ? { embeddedCover: outcome.cover.status } : {}) });
     flushNow();
     notifyChanged();
     return outcome;
+  });
+
+  handle(CH.mediaCoverFromAudio, (_event, projectId: unknown) => {
+    const project = id(projectId, "projectId");
+    if (isReeTalkContent(readProjectContent(loadProject(project)))) throw new Error("only a song's audio carries a cover / فقط فایل آهنگ کاور دارد");
+    const media = readMedia(project)?.media;
+    if (!media) throw new Error("select the song audio first / اول فایل آهنگ را انتخاب کنید");
+    const { media: updated, report } = applyEmbeddedCover(project, media, { force: true });
+    if (report.status === "none") throw new Error("this song file has no cover in its metadata / این فایل آهنگ در متادیتایش کاور ندارد");
+    if (report.status === "unusable") throw new Error(report.reason ?? "the picture in the song file cannot be used");
+    if (report.status === "applied") {
+      saveMedia(project, updated, false);
+      audit(project, "cover-from-audio", "operator", { bytes: report.bytes, extension: report.extension });
+      flushNow();
+      notifyChanged();
+    }
+    return { media: updated, warnings: [], durationSource: "container" as const, cover: report };
   });
 
   handle(CH.mediaSelectCover, async (_event, projectId: unknown, dropped: unknown) => {

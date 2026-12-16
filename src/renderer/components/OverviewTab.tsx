@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Check, Circle } from "lucide-react";
-import type { DraftContent, ProjectDetail } from "@shared/types";
+import type { DraftContent, EmbeddedCoverReport, ProjectDetail } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { CoverBox } from "./CoverBox";
@@ -52,6 +52,8 @@ export function OverviewTab({
           outcome.warnings.length ? "warn" : "ok",
         );
         for (const warning of outcome.warnings) toast.push(warning.message, "warn");
+        const notice = coverNotice(outcome.cover, !!outcome.media.coverPath, t);
+        if (notice) toast.push(notice.message, notice.tone);
       }
       await reload();
     } catch (error) {
@@ -67,6 +69,20 @@ export function OverviewTab({
       const outcome = await api.media.selectCover(detail.summary.projectId, file);
       await reload();
       if (outcome) toast.push(t("کاور ثبت شد.", "Cover recorded."), "ok");
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const coverFromAudio = async (): Promise<void> => {
+    setBusy("cover");
+    try {
+      const outcome = await api.media.coverFromAudio(detail.summary.projectId);
+      await reload();
+      const notice = coverNotice(outcome.cover, true, t);
+      if (notice) toast.push(notice.message, notice.tone);
     } catch (error) {
       toast.push(error instanceof Error ? error.message : String(error), "bad");
     } finally {
@@ -136,6 +152,7 @@ export function OverviewTab({
                 onSelect={() => void selectCover()}
                 onDropFile={(file) => void selectCover(file)}
                 onRemove={() => void removeCover()}
+                onFromAudio={() => void coverFromAudio()}
               />
             </div>
           ) : (
@@ -324,4 +341,37 @@ export function OverviewTab({
       </Section>
     </div>
   );
+}
+
+/** What to tell the operator about the cover in the song file's metadata (1.0.63); null = nothing worth a toast. */
+export function coverNotice(
+  report: EmbeddedCoverReport | undefined,
+  hasCover: boolean,
+  t: (fa: string, en: string) => string,
+): { message: string; tone: "info" | "ok" | "warn" } | null {
+  if (!report) return null;
+  const facts = [report.width && report.height ? `${report.width}×${report.height}` : "", report.extension?.toUpperCase() ?? ""].filter(Boolean).join(" · ");
+  const suffix = facts ? ` (${facts})` : "";
+  const stale = report.stale
+    ? t(" کاور فعلی از فایل قبلی است؛ اگر مال این آهنگ نیست عوضش کنید.", " The current cover came from the previous file; replace it if it is not this song's.")
+    : "";
+  switch (report.status) {
+    case "applied":
+      return { message: t(`کاور آهنگ از متادیتای فایل برداشته و ثبت شد${suffix}.`, `The song's cover was taken from the file's metadata${suffix}.`), tone: "ok" };
+    case "kept":
+      return {
+        message: t(
+          `فایل آهنگ کاور داخلی دارد${suffix}؛ کاوری که خودتان انتخاب کرده‌اید ماند. برای استفاده از آن «کاور از فایل آهنگ» را بزنید.`,
+          `The song file has its own cover${suffix}; the cover you chose stays. Use "Cover from the song file" to take it.`,
+        ),
+        tone: "info",
+      };
+    case "unusable":
+      return { message: `${report.reason ?? t("کاور داخل فایل آهنگ قابل استفاده نیست.", "The cover inside the song file cannot be used.")}${stale}`, tone: "warn" };
+    case "none":
+      if (report.stale) return { message: t("فایل جدید کاور داخلی ندارد.", "The new file has no cover of its own.") + stale, tone: "warn" };
+      return hasCover ? null : { message: t("این فایل آهنگ کاور داخلی ندارد؛ کاور را دستی انتخاب کنید.", "This song file has no cover of its own; select one by hand."), tone: "info" };
+    default:
+      return null;
+  }
 }

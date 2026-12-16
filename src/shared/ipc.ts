@@ -41,6 +41,7 @@ export const CH = {
   mediaSelectAudio: "media:select-audio",
   mediaSelectCover: "media:select-cover",
   mediaRemoveCover: "media:remove-cover",
+  mediaCoverFromAudio: "media:cover-from-audio",
   mediaSelectStoryAudio: "media:select-story-audio",
   mediaRemoveStoryAudio: "media:remove-story-audio",
   mediaReportDuration: "media:report-duration",

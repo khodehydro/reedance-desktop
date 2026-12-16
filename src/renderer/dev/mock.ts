@@ -1516,6 +1516,18 @@ export function createMockBridge(): StudioApi {
         media = { ...media, ...emptySlot("cover") };
         return { media, warnings: [], durationSource: "container" as const };
       },
+      coverFromAudio: async () => {
+        keepSlot("cover");
+        media = {
+          ...media,
+          coverPath: "browser-preview://cover.svg",
+          coverSha256: fakeSha(`cover:embedded:${media.audioSha256}`),
+          coverBytes: 184_320,
+          coverMimeType: "image/jpeg",
+          coverExtension: "jpg",
+        };
+        return { media, warnings: [], durationSource: "container" as const, cover: { status: "applied" as const, width: 1000, height: 1000, bytes: 184_320, extension: "jpg" as const } };
+      },
       selectStoryAudio: async (_projectId, file) => {
         keepSlot("story");
         storyMarks = [];
