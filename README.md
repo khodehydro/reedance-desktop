@@ -674,11 +674,11 @@ See `docs/CRYPTO.md` and `src/shared/work.ts`.
 
 | file | size | SHA-256 |
 | --- | --- | --- |
-| `Reedance-Studio-Setup-1.0.64-x64.exe` (owner only) | 271,506,359 bytes | `6b4abdfee88eed3c543a2f1ec252a4cb4bd917d9c68a011b2ae7d2c231f57038` |
-| `Reedance-Operator-Setup-1.0.64-x64.exe` (song operators) | 270,798,858 bytes | `c8550417a8529659637e7512d6f7c2ded99dcf52d58dfdaef81e2e82c5b2c887` |
+| `Reedance-Studio-Setup-1.0.65-x64.exe` (owner only) | 294,913,740 bytes | `c1af020815e6a9c4c20c1f2d5a7ae43b4088ab169323c67afde2bc6b1d9cbaf9` |
+| `Reedance-Operator-Setup-1.0.65-x64.exe` (song operators) | 294,204,509 bytes | `00965f95de570584ac8e570cc2af61fb210b8a58e1302640a9a0bae8455c0ef1` |
 
 Download them from the GitHub release
-[`build-147`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-147).
+[`build-149`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-149).
 Give team members only the Operator installer.
 It is unsigned, so Windows SmartScreen asks for **More info → Run anyway**.
 See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) for the Persian walkthrough, the
