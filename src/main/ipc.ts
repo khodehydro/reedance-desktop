@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from "electron";
 import { searchLrclib } from "./lrclib";
-import type { AppInfo, DraftContent, MarkPatch, MediaFileRef, MediaOutcome, ProjectContent, RightsChecklist, Settings, StatsScope, TargetLanguage } from "../shared/types";
+import type { AppInfo, DraftContent, MarkPatch, MediaFileRef, ProjectContent, RightsChecklist, Settings, StatsScope, TargetLanguage } from "../shared/types";
 import { SUPPORTED_LANGUAGES, isReeTalkContent, isTargetLanguage } from "../shared/types";
 import { CH, STUDIO_ONLY_CHANNELS } from "../shared/ipc";
 import { IS_OPERATOR } from "../shared/edition";
@@ -31,20 +31,8 @@ import { rescanArchive, stageExport } from "./archive";
 import { runExport, runQuickExport, verifyExportReport } from "./exporter";
 import { createEmptyDraft, importDraftFile, loadLyricSyncFor, replaceDraftFile } from "./import";
 import { ensureStudioKeys } from "./keys";
-import { COVER_LIMITS, importCover, importStoryAudio, reconcileDecodedDuration } from "./media";
-import { applyEmbeddedCover, importSongAudio } from "./songCover";
-import {
-  cancelDownload,
-  checkEngineUpdate,
-  downloadFolder,
-  downloaderStatus,
-  resetEngine,
-  runDownload,
-  setDownloaderOptions,
-  setSpotifySecret,
-  updateEngine,
-} from "./songDownload";
-import { parseDownloadLink, parseDownloadLinks, type DownloadProgress } from "../shared/songDownload";
+import { COVER_LIMITS, importAudio, importCover, importStoryAudio, reconcileDecodedDuration } from "./media";
+import { applyEmbeddedCover, embeddedCoverSha } from "./songCover";
 import { publishExport } from "./publication";
 import {
   approveProject,
@@ -283,13 +271,6 @@ function speak(text: string, lang: string): boolean {
   } catch {
     return false;
   }
-}
-
-/** The project's audio from a file (picked, dropped or downloaded, 1.0.64), then the library is told. */
-function importSongAudioFile(project: string, file: string, extra: Record<string, unknown> = {}): MediaOutcome {
-  const outcome = importSongAudio(project, file, extra);
-  notifyChanged();
-  return outcome;
 }
 
 /** Settings-table store for the remembered dialog folders. */
@@ -639,7 +620,28 @@ export function registerIpc(): void {
       "Select the song audio from this computer",
     );
     if (!file) return null;
-    return importSongAudioFile(project, file);
+    const song = !isReeTalkContent(readProjectContent(loadProject(project)));
+    const previous = readMedia(project)?.media ?? null;
+    // Read before the import replaces the file: a cover equal to the previous audio's picture came from it (1.0.63).
+    const previousSha = song ? embeddedCoverSha(previous) : null;
+    const { media, outcome } = importAudio(project, file, previous);
+    let saved = media;
+    if (song) {
+      try {
+        const cover = applyEmbeddedCover(project, media, { previousSha });
+        saved = cover.media;
+        outcome.media = saved;
+        outcome.cover = cover.report;
+      } catch (error) {
+        // The audio is what was asked for: a cover problem never fails the import.
+        outcome.cover = { status: "unusable", reason: (error as Error).message };
+      }
+    }
+    saveMedia(project, saved, true);
+    audit(project, "audio-import", "operator", { file: path.basename(file), ...(outcome.cover ? { embeddedCover: outcome.cover.status } : {}) });
+    flushNow();
+    notifyChanged();
+    return outcome;
   });
 
   handle(CH.mediaCoverFromAudio, (_event, projectId: unknown) => {
@@ -657,100 +659,6 @@ export function registerIpc(): void {
       notifyChanged();
     }
     return { media: updated, warnings: [], durationSource: "container" as const, cover: report };
-  });
-
-  /* ---- «دانلود آهنگ از لینک» (1.0.64): spotDL finds, yt-dlp downloads (1.0.65), in both apps ---- */
-
-  const downloadProgress = (event: Electron.IpcMainInvokeEvent) => (payload: DownloadProgress): void => {
-    if (!event.sender.isDestroyed()) event.sender.send(CH.downloadProgress, payload);
-  };
-
-  handle(CH.downloadStatus, () => downloaderStatus());
-
-  handle(CH.downloadSetOptions, (_event, patch: unknown) => {
-    setDownloaderOptions(obj(patch, "options"));
-    return downloaderStatus();
-  });
-
-  handle(CH.downloadSetSpotifySecret, (_event, secret: unknown) => {
-    setSpotifySecret(secret === null ? null : str(secret, "secret", 200));
-    return downloaderStatus();
-  });
-
-  handle(CH.downloadChooseFolder, async () => {
-    const folder = await pickFolder("Where should downloaded songs be saved?");
-    if (!folder) return null;
-    setDownloaderOptions({ folder });
-    return downloaderStatus();
-  });
-
-  handle(CH.downloadChooseCookies, async () => {
-    const parent = mainWindow();
-    const options: Electron.OpenDialogOptions = { title: "YouTube cookies.txt (Netscape format)", filters: [{ name: "cookies.txt", extensions: ["txt"] }], properties: ["openFile"] };
-    const result = parent ? await dialog.showOpenDialog(parent, options) : await dialog.showOpenDialog(options);
-    if (result.canceled || !result.filePaths[0]) return null;
-    const head = readFileLimited(result.filePaths[0], 8 * 1024 * 1024).subarray(0, 4096).toString("utf8");
-    if (!/Netscape HTTP Cookie File|^\.?[a-z0-9.-]+\t(TRUE|FALSE)\t/im.test(head)) {
-      throw new Error("this is not a Netscape cookies.txt (export it with a «Get cookies.txt» browser extension) / این فایل cookies.txt با قالب Netscape نیست");
-    }
-    setDownloaderOptions({ cookieFile: result.filePaths[0] });
-    return downloaderStatus();
-  });
-
-  handle(CH.downloadRun, async (event, text: unknown) => {
-    const links = parseDownloadLinks(str(text, "links", 60_000));
-    return runDownload(links, { onProgress: downloadProgress(event) });
-  });
-
-  handle(CH.downloadToProject, async (event, projectId: unknown, query: unknown) => {
-    const project = id(projectId, "projectId");
-    if (isReeTalkContent(readProjectContent(loadProject(project)))) throw new Error("only a song is downloaded from a link / فقط آهنگ از لینک دانلود می‌شود");
-    const link = parseDownloadLink(str(query, "link", 1000));
-    if (!link.single && link.kind !== "spotify-short") {
-      throw new Error("a project takes one song: give the link of the track, not of an album or playlist / پروژه یک آهنگ می‌گیرد؛ لینک خود آهنگ را بدهید، نه آلبوم یا پلی‌لیست");
-    }
-    const result = await runDownload([link], { onProgress: downloadProgress(event) });
-    if (result.cancelled || result.files.length === 0) return { result };
-    if (result.files.length > 1) {
-      result.failures.push({
-        code: "bad-link",
-        messageFa: `این لینک ${result.files.length} آهنگ داشت؛ همه در پوشهٔ دانلود ذخیره شدند. آهنگ درست را با «انتخاب فایل آهنگ» بدهید.`,
-        messageEn: `The link had ${result.files.length} songs; all were saved in the download folder. Give the right one with "Select audio file".`,
-        detail: result.files.map((file) => file.name).join("\n"),
-      });
-      return { result };
-    }
-    const file = result.files[0];
-    const outcome = importSongAudioFile(project, file.path, { downloadedFrom: link.kind === "search" ? "search" : link.query });
-    return { result, file, outcome };
-  });
-
-  handle(CH.downloadCancel, () => cancelDownload());
-
-  handle(CH.downloadShowFile, (_event, file: unknown) => {
-    const target = path.resolve(str(file, "file", 4000));
-    if (!fs.existsSync(target) || !fs.statSync(target).isFile()) throw new Error("the file is no longer there / فایل دیگر آنجا نیست");
-    shell.showItemInFolder(target);
-  });
-
-  handle(CH.downloadOpenFolder, async () => {
-    const folder = downloadFolder();
-    fs.mkdirSync(folder, { recursive: true });
-    const error = await shell.openPath(folder);
-    if (error) throw new Error(error);
-    return folder;
-  });
-
-  handle(CH.downloadCheckUpdate, () => checkEngineUpdate());
-
-  handle(CH.downloadUpdate, async (event) => {
-    await updateEngine(downloadProgress(event));
-    return downloaderStatus();
-  });
-
-  handle(CH.downloadResetEngine, () => {
-    resetEngine();
-    return downloaderStatus();
   });
 
   handle(CH.mediaSelectCover, async (_event, projectId: unknown, dropped: unknown) => {

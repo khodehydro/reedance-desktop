@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
-import { bundledTool } from "./bundledTool";
+import fs from "node:fs";
+import path from "node:path";
 import { parseFfmpegInfo, parseFfmpegProgress, type FfMedia } from "../shared/reeviewMedia";
 import { frameDb, quantizeDb, SPEECH_FRAME_MS } from "../shared/reeviewSync";
 
@@ -9,9 +10,25 @@ import { frameDb, quantizeDb, SPEECH_FRAME_MS } from "../shared/reeviewSync";
  * any format and cut the card clips; it never touches the network.
  */
 
+const EXE = process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg";
+
 /** Location of ffmpeg: env override, packaged resources, or vendor/ffmpeg in a checkout. */
 export function ffmpegBinary(): string | null {
-  return bundledTool("ffmpeg", "ffmpeg", "REEDANCE_FFMPEG");
+  const candidates: string[] = [];
+  const override = process.env.REEDANCE_FFMPEG;
+  if (override && override.trim()) candidates.push(path.resolve(override));
+  const resources = (process as NodeJS.Process & { resourcesPath?: string }).resourcesPath;
+  if (resources) candidates.push(path.join(resources, "ffmpeg", EXE));
+  candidates.push(path.resolve(__dirname, "..", "..", "vendor", "ffmpeg", EXE));
+  candidates.push(path.resolve(process.cwd(), "vendor", "ffmpeg", EXE));
+  for (const candidate of candidates) {
+    try {
+      if (fs.statSync(candidate).isFile()) return candidate;
+    } catch {
+      /* try the next one */
+    }
+  }
+  return null;
 }
 
 function requireBinary(): string {

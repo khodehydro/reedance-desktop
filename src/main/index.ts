@@ -106,7 +106,8 @@ function createWindow(): BrowserWindow {
     minWidth: 1120,
     minHeight: 720,
     show: false,
-    backgroundColor: "#08111f",
+    // The brand blue of the splash (index.html), so the very first frame is already the splash, as on Android.
+    backgroundColor: "#0090FF",
     title: APP_NAME,
     icon: nativeImage.createFromPath(iconPath),
     titleBarStyle: process.platform === "darwin" ? "hiddenInset" : "default",

@@ -11,12 +11,9 @@
  * was selected. «کاور از فایل آهنگ» takes the picture explicitly.
  */
 import fs from "node:fs";
-import path from "node:path";
-import { isReeTalkContent, type EmbeddedCoverReport, type MediaInfo, type MediaOutcome } from "../shared/types";
-import { audit, flushNow } from "./db";
+import type { EmbeddedCoverReport, MediaInfo } from "../shared/types";
 import { findEmbeddedCover } from "./embeddedCover";
-import { checkCover, coverDimensions, COVER_LIMITS, hashFile, importAudio, importCoverBytes } from "./media";
-import { loadProject, readMedia, readProjectContent, saveMedia } from "./projects";
+import { checkCover, coverDimensions, COVER_LIMITS, hashFile, importCoverBytes } from "./media";
 
 type Found = { kind: "picture"; bytes: Buffer; sha: string } | { kind: "none" } | { kind: "unusable"; reason: string };
 
@@ -82,32 +79,4 @@ export function applyEmbeddedCover(
   if (!options.force && media.coverPath && !fromPrevious) return { media, report: { status: "kept", ...describe(found.bytes, extension) } };
   const updated = importCoverBytes(projectId, found.bytes, media, COVER_LIMITS.song);
   return { media: updated, report: { status: "applied", ...describe(found.bytes, extension) } };
-}
-
-/**
- * The project's audio from a file on this computer — picked, dropped, or downloaded from a link
- * (1.0.64). For a song, the picture in the file's metadata becomes the cover by the rule above.
- */
-export function importSongAudio(projectId: string, file: string, extra: Record<string, unknown> = {}): MediaOutcome {
-  const song = !isReeTalkContent(readProjectContent(loadProject(projectId)));
-  const previous = readMedia(projectId)?.media ?? null;
-  // Read before the import replaces the file: a cover equal to the previous audio's picture came from it.
-  const previousSha = song ? embeddedCoverSha(previous) : null;
-  const { media, outcome } = importAudio(projectId, file, previous);
-  let saved = media;
-  if (song) {
-    try {
-      const cover = applyEmbeddedCover(projectId, media, { previousSha });
-      saved = cover.media;
-      outcome.media = saved;
-      outcome.cover = cover.report;
-    } catch (error) {
-      // The audio is what was asked for: a cover problem never fails the import.
-      outcome.cover = { status: "unusable", reason: (error as Error).message };
-    }
-  }
-  saveMedia(projectId, saved, true);
-  audit(projectId, "audio-import", "operator", { file: path.basename(file), ...extra, ...(outcome.cover ? { embeddedCover: outcome.cover.status } : {}) });
-  flushNow();
-  return outcome;
 }

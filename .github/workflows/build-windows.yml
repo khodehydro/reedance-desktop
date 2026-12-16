@@ -88,32 +88,6 @@ jobs:
             exit 1
           }
 
-      - name: Fetch the song downloader (yt-dlp + spotDL + Deno, 1.0.65)
-        run: node scripts/fetch-spotdl.mjs --out vendor/spotdl
-
-      - name: Smoke-test the song downloader (versions, then the stand-in engine tests with the real ffmpeg)
-        shell: pwsh
-        run: |
-          $y = & vendor/spotdl/yt-dlp.exe --version 2>&1 | Out-String
-          if ($LASTEXITCODE -ne 0 -or $y -notmatch '2026\.12\.12') { Write-Host "::error::yt-dlp --version failed ($LASTEXITCODE): $y"; exit 1 }
-          Write-Host "yt-dlp: $($y.Trim())"
-          $s = & vendor/spotdl/spotdl.exe --version 2>&1 | Out-String
-          if ($LASTEXITCODE -ne 0 -or $s -notmatch '4\.6\.0') { Write-Host "::error::spotdl --version failed ($LASTEXITCODE): $s"; exit 1 }
-          Write-Host "spotdl: $($s.Trim())"
-          $d = & vendor/spotdl/deno.exe --version 2>&1 | Out-String
-          if ($LASTEXITCODE -ne 0 -or $d -notmatch 'deno 2\.9\.9') { Write-Host "::error::deno --version failed ($LASTEXITCODE): $d"; exit 1 }
-          Write-Host ($d -split "`n" | Select-Object -First 1)
-          $env:REEDANCE_FFMPEG = (Resolve-Path vendor/ffmpeg/ffmpeg.exe).Path
-          node --import tsx --test tests/song-download.test.ts
-          if ($LASTEXITCODE -ne 0) { Write-Host "::error::tests/song-download.test.ts failed on Windows"; exit 1 }
-
-      # The real thing from the runner: the app's runDownload with the bundled engines, a YouTube and a
-      # Spotify link and a Persian search, each file through the importer. Network / bot-check failures of
-      # a data-centre address are warnings; a broken engine fails the build.
-      - name: Live song download (YouTube + Spotify link + Persian search through the bundled engines)
-        timeout-minutes: 12
-        run: node --import tsx scripts/spotdl-live.ts
-
       - name: Package installer
         run: npx electron-builder --win nsis --x64 --publish never --config electron-builder.yml
 

@@ -254,21 +254,11 @@ validator check the links. Contract fragment:
 - **Styles:** in `styles/simsync.css`; the phone's Android look
   (`preview.css`) is untouched.
 
-### Song download from a link (1.0.64; yt-dlp downloads since 1.0.65)
+### The Android app's icon and splash; song download removed (1.0.66)
 
-- **What:** «دانلود آهنگ از لینک» in both apps. In a song project's audio box, paste a Spotify / YouTube link and press one button: the song is downloaded with its tags and album art, the file goes through the normal song audio import (`importSongAudio` in `src/main/songCover.ts`, shared with `media:select-audio`), and the embedded-cover rule of 1.0.63 applies. A search button uses the project's «artist - title». The sidebar page «دانلود آهنگ» takes up to 50 lines (links, albums, playlists or searches) into a download folder (default `Music\\Reedance`).
-- **Why yt-dlp downloads (1.0.65):** spotDL's Windows executable is a PyInstaller build that freezes the yt-dlp of its release day (4.6.0, 26 Oct 2026 → yt-dlp ≈ 2026.10.21). YouTube changed its player in November and December 2026 (yt-dlp 2026.11.23: new default clients and the STS workaround; 2026.12.06: reworked player JS, yt-dlp-ejs 0.9.0; 2026.12.12: more fixes). An old yt-dlp can no longer solve the player challenges, and YouTube then serves the audio throttled to a crawl, or refuses it as a bot. So the work is split into three stages:
-  1. **Find — [spotDL](https://github.com/spotDL/spotify-downloader) `save --preload`** (Spotify links and searches only): Spotify's data for each song and its YouTube Music address (spotDL's matching by title, artist and duration), written as UTF-8 JSON (`songsFromSaveFile`). No download and no lyric lookup.
-  2. **Download — the current [yt-dlp](https://github.com/yt-dlp/yt-dlp)** (`ytdlpArgs`): one process per song, three songs at a time, `--concurrent-fragments 4`, generous retries, `--js-runtimes deno:<bundled deno.exe>` (the official executable carries yt-dlp-ejs; no remote components), `bestaudio[ext=m4a]` extracted without re-encoding (or MP3 320k), plus `.info.json` and the thumbnail. YouTube links skip spotDL and go here directly; a YouTube playlist is listed first (`--flat-playlist --print id`). Progress comes from `--progress-template` as machine-readable `@@DL@@bytes@@total@@estimate@@speed` lines (`parseYtdlpLine`), so the UI shows each song's percentage and the speed.
-  3. **Tag — ffmpeg** (`ffmpegTagArgs`): the stream copied (`-c copy`), title / artists / album / album artist / date / track / disc / genre / copyright, and the cover: Spotify's 640×640 album art, else the YouTube thumbnail cut to its centre square (`ffmpegSquareCoverArgs`). M4A gets an attached picture, MP3 ID3v2.3 with a front cover. If the cover cannot be written, the song is saved with its tags only; if tagging fails, the audio is saved as downloaded (`DownloadedFile.tagged = false`). Never lost.
-- **Engines (`src/main/songDownload.ts`):** yt-dlp 2026.12.12, spotDL 4.6.0 and Deno 2.9.9, the official Windows executables pinned with GitHub's SHA-256 by `scripts/fetch-spotdl.mjs` into `vendor/spotdl` → `resources/spotdl` (both installers, plus ffmpeg). **yt-dlp updates itself once a day** in the background (`maybeAutoUpdate`): the latest GitHub release, only `yt-dlp.exe` from the project's own release URL with GitHub's `sha256` digest, size and hash verified, `--version` run, then used (`downloader.engine.ytdlp` setting, `<studio>/tools/ytdlp`). «بررسی نسخهٔ تازه» does the same for both engines on demand; «برگشت به موتورهای همراه نصب» resets. A running download keeps the file it started with.
-- **Jobs:** each job works in a folder of its own (`<studio>/tmp/download-*`: `dl/`, `out/`, the save file), so the result is exactly the files that appear there; output never overwrites (`name (2).m4a`, `safeFileBase` keeps names Windows-safe and Persian intact). One job at a time; «توقف» and a 4-minute stall watchdog end every running process with its children (PyInstaller one-file = two processes). Progress reaches the renderer at most five times a second, except a new phase or message, which is sent at once.
-- **spotDL's log:** `--log-format @@%(levelname)s@@%(message)a --simple-tui`. `%(message)a` is Python's `ascii()`, because the PyInstaller executable ignores `PYTHONIOENCODING`/`PYTHONUTF8` and writes in the ANSI code page, where Persian cannot be written; `decodePythonAscii` restores the exact text. "Could not find a match for X" becomes a `not-found` failure for that song.
-- **Settings:** format, folder, `cookies.txt` (`--cookie-file` for spotDL, `--cookies` for yt-dlp), proxy (yt-dlp takes any proxy with `--proxy`; spotDL only http IPv4, so every proxy also goes to the children's environment), and an own Spotify app (`--use-official-api --client-id --client-secret`, secret kept with `safeStorage`).
-- **Links (`parseDownloadLink`):** Spotify track/album/playlist/artist (intl and `?si` stripped, `spotify:` URIs), `spotify.link`; every YouTube video form becomes `music.youtube.com/watch?v=` of that one video; YouTube playlists only `PL…`/`OLAK5uy_…`; `spoti.fi`, mixes and other sites are refused with guidance; anything else is a search. A project takes single songs only; ReeTalk projects are refused.
-- **Failures (`explainFailure`):** network (names the host), YouTube bot check, age restriction, rate limit, not found, unavailable, JavaScript runtime / signature (→ the daily yt-dlp update, or «بررسی نسخهٔ تازه» now), ffmpeg, bad link — each with a Persian/English fix; the detail shows the engine's own exception / `ERROR:` lines.
-- **IPC:** `download:*` channels (`api.downloader`), progress on `download:progress`.
-- **Tests:** `tests/song-download.test.ts` (links, options, both command lines, environment, both logs, the save file, YouTube song data, file names, ffmpeg tags, failures, both update assets; whole runs against `tests/helpers/fake-spotdl.mjs`, `fake-ytdlp.mjs` and `fake-ffmpeg.mjs`: a Spotify link with speed in the progress, a YouTube link and playlist without spotDL, a Persian song, a playlist with an unmatched song, no connection, bot check, a cover ffmpeg refuses, stop with a grandchild process, settings reaching both engines; and with a real ffmpeg the whole chain: tags and cover inside the M4A and the import making it the project cover). The argv were also checked against spotDL 4.6.0's and yt-dlp 2026.12.12's own argument parsers. CI fetches the real engines, smoke-tests `--version`, reruns the tests on Windows with the real ffmpeg, and runs `scripts/spotdl-live.ts`: real downloads of a YouTube link, a Spotify link and a Persian search through `runDownload`, each file through the importer, with the top speed (network / bot-check failures of the runner are warnings).
+- **Song download removed:** «دانلود آهنگ از لینک» of 1.0.64/1.0.65 is gone from both apps, with all its code (`songDownload`, the `download:*` channels, the sidebar page, the overview box, tests, CI steps), the bundled engines (yt-dlp, spotDL, Deno) and the Operator installer's ffmpeg, which it only carried for that. Both installers are back to their 1.0.63 size. Song audio is chosen from a file as before; the embedded cover of 1.0.63 is unchanged.
+- **Icon:** the Android launcher icon (`reedance.launcherIcon=logo3` in reedance-android `gradle.properties`): the white mascot on the brand blue `#0090FF`. Its adaptive-icon foreground `res/drawable-nodpi/ic_launcher_logo3_foreground.png` (432×432, sha256 `fa7bedb31fb22aaa70b4d8929204e5039a4edeb9b0c1e0fed9042168fb17b121`) is a 108 dp layer of which the launcher shows the central 72 dp; exactly that square (288 px) is the desktop icon, with rounded corners (radius 22.5 %): `build/icon.png` 512 px (window icon, Linux), `build/icon.ico` 16–256 px, each size resampled from the source (installer, uninstaller, taskbar), and `src/renderer/public/logo.png` (sidebar mark, Settings › About, favicon). Same icon for the Studio and the Operator.
+- **Splash (`src/renderer/index.html`), as the Android `ui/BrandSplash.kt`:** full-window `#0090FF` — the window's own background colour too, so the very first frame is the splash; the mascot `reedance_splash_mascot.png` (512×669, sha256 `56e6190c4defd5eb6177b53a86c04ba27598d7a8ef31023e1e848a6f52779e29`, `src/renderer/public/splash-mascot.png`) eases in a little above the centre (after 100 ms; 560 ms, cubic-bezier(.22, 1, .36, 1); scale .9 → 1, 16 px rise, fast fade), «Reedance» in Estedad Black rises at the bottom (120 ms later). When the library is loaded — and not before 900 ms — `leaveBootSplash` (App.tsx) fades it out in 300 ms while the mascot grows 5 %. It is the only splash (the React `Splash` and its hand-off are gone), so the motion never restarts; reduced motion shows it still. The font is Estedad Black (OFL 1.1, sha256 `34f895a3…f34b`, the file Android bundles) subset to the letters of «Reedance»: `src/renderer/public/fonts/estedad-black-reedance.woff2` (4 KB) with `Estedad-OFL.txt`.
 
 ### The song's own cover from its metadata (1.0.63)
 
@@ -640,8 +630,8 @@ same origin, byte-for-byte sha256 and size). Android-side spec:
 
 The UI is Persian-first with a full English switch, RTL, blue/white, ships
 **dark, light and follow-system themes**, and uses
-the repository `logo.png` as window icon, sidebar mark, splash logo and
-installer icon. The splash screen is signed "HYDRO team".
+the Android app's launcher icon and splash (1.0.66, below) as window icon,
+sidebar mark, installer icon and start-up screen.
 
 ## Two apps: Reedance Studio and Reedance Operator (1.0.55)
 
@@ -674,11 +664,11 @@ See `docs/CRYPTO.md` and `src/shared/work.ts`.
 
 | file | size | SHA-256 |
 | --- | --- | --- |
-| `Reedance-Studio-Setup-1.0.65-x64.exe` (owner only) | 294,913,740 bytes | `c1af020815e6a9c4c20c1f2d5a7ae43b4088ab169323c67afde2bc6b1d9cbaf9` |
-| `Reedance-Operator-Setup-1.0.65-x64.exe` (song operators) | 294,204,509 bytes | `00965f95de570584ac8e570cc2af61fb210b8a58e1302640a9a0bae8455c0ef1` |
+| `Reedance-Studio-Setup-1.0.63-x64.exe` (owner only) | 193,228,290 bytes | `73b49e71f7222bbaf208ca0af61c6bca5438454d031b7881b15a815b519da468` |
+| `Reedance-Operator-Setup-1.0.63-x64.exe` (song operators) | 161,963,623 bytes | `90e47621be6e1e491f3ba4e348a2c7bfc01e11a517b70b77d374930be3db2573` |
 
 Download them from the GitHub release
-[`build-149`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-149).
+[`build-143`](https://github.com/khodehydro/reedance-desktop/releases/tag/build-143).
 Give team members only the Operator installer.
 It is unsigned, so Windows SmartScreen asks for **More info → Run anyway**.
 See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) for the Persian walkthrough, the
@@ -739,7 +729,7 @@ src/preload/          contextBridge API — the renderer has no Node access
 src/renderer/         React UI (Persian/English, RTL, waveform editor)
 tests/                contract, crypto, validation and end-to-end tests
 scripts/              build pipeline (vite + esbuild)
-build/                icon.ico / icon.png derived from the repository logo
+build/                icon.ico / icon.png: the Android launcher icon (logo3), 1.0.66
 ```
 
 ## Develop

@@ -16,10 +16,8 @@ import { SidebarNav } from "./components/Sidebar";
 import { HOME_SCOPE, groupOf, scopeTitle, type LibraryScope } from "./libraryScope";
 import { ProjectPage } from "./components/ProjectPage";
 import { ReeviewHome } from "./reeview/ReeviewHome";
-import { Splash } from "./components/Splash";
 import { StatsPage } from "./components/StatsPage";
 import { SettingsPage } from "./components/SettingsPage";
-import { SongDownloadPage } from "./components/SongDownload";
 import { useFileDragHint } from "./components/DropZone";
 import { lyricSyncMessage } from "./lyricSyncText";
 import { WorkImportModal, workImportedMessage } from "./components/WorkPackage";
@@ -44,9 +42,7 @@ type View =
   | { name: "stats" }
   | { name: "settings" }
   /** ReeView (1.0.50): the film list, or one film. */
-  | { name: "reeview"; projectId?: string }
-  /** «دانلود آهنگ» (1.0.64). */
-  | { name: "download" };
+  | { name: "reeview"; projectId?: string };
 
 const EMPTY_LIBRARY: LibraryData = {
   projects: [],
@@ -65,6 +61,17 @@ function editionLibrary(data: LibraryData): LibraryData {
   return IS_OPERATOR ? { ...data, projects: data.projects.filter((project) => project.kind === "song") } : data;
 }
 
+/** From the first frame (performance.now() = 0): the mascot's entrance (100 + 560 ms) and a short hold, as on Android. */
+const SPLASH_MIN_MS = 900;
+
+/** The brand splash of index.html fades out (300 ms, the mascot grows 5%) and is removed. */
+function leaveBootSplash(): void {
+  const splash = document.getElementById("boot-splash");
+  if (!splash || splash.classList.contains("leaving")) return;
+  splash.classList.add("leaving");
+  window.setTimeout(() => splash.remove(), 340);
+}
+
 function AppInner(): React.ReactElement {
   useFileDragHint();
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -75,14 +82,12 @@ function AppInner(): React.ReactElement {
   const [lastScope, setLastScope] = useState<LibraryScope>(HOME_SCOPE);
   const [newProjectLanguage, setNewProjectLanguage] = useState<TargetLanguage | undefined>(undefined);
   const [booted, setBooted] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
   const [fatal, setFatal] = useState<string | null>(null);
   const [newProjectOpen, setNewProjectOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   /** A work package opened for import (1.0.55): shown before anything changes. */
   const [workPreview, setWorkPreview] = useState<WorkPreview | null>(null);
   const toast = useToast();
-  const bootStarted = useRef(Date.now());
 
   const openScope = useCallback((scope: LibraryScope) => {
     setLastScope(scope);
@@ -146,11 +151,10 @@ function AppInner(): React.ReactElement {
     void bootstrap();
   }, [bootstrap]);
 
+  // The brand splash (index.html) leaves once the library is loaded, and never before its entrance has played.
   useEffect(() => {
     if (!booted) return;
-    const elapsed = Date.now() - bootStarted.current;
-    const remaining = Math.max(0, 900 - elapsed);
-    const timer = setTimeout(() => setShowSplash(false), remaining);
+    const timer = setTimeout(leaveBootSplash, Math.max(0, SPLASH_MIN_MS - performance.now()));
     return () => clearTimeout(timer);
   }, [booted]);
 
@@ -267,7 +271,6 @@ function AppInner(): React.ReactElement {
   return (
     <LangContext.Provider value={ctxValue}>
       <div className="app" dir={lang === "fa" ? "rtl" : "ltr"}>
-        {showSplash || !booted ? <Splash fading={booted && !showSplash} /> : null}
         <aside className="sidebar">
           <button className="brand" onClick={() => openScope(HOME_SCOPE)} title={APP_NAME}>
             <img src="./logo.png" alt="" />
@@ -285,7 +288,6 @@ function AppInner(): React.ReactElement {
             onSettings={() => setView({ name: "settings" })}
             onReeview={IS_OPERATOR ? undefined : () => setView({ name: "reeview" })}
             onOpenWork={() => void openWork()}
-            onDownload={() => setView({ name: "download" })}
           />
 
           <div className="sidebar-foot">
@@ -347,9 +349,7 @@ function AppInner(): React.ReactElement {
                 </>
               ) : (
                 <>
-                  <span className="crumb-current">
-                    {view.name === "stats" ? t("آمار و گزارش", "Statistics") : view.name === "download" ? t("دانلود آهنگ", "Song download") : t("تنظیمات", "Settings")}
-                  </span>
+                  <span className="crumb-current">{view.name === "stats" ? t("آمار و گزارش", "Statistics") : t("تنظیمات", "Settings")}</span>
                 </>
               )}
             </div>
@@ -416,8 +416,6 @@ function AppInner(): React.ReactElement {
               />
             ) : view.name === "reeview" && !IS_OPERATOR ? (
               <ReeviewHome projectId={view.projectId} onOpen={(projectId) => setView({ name: "reeview", projectId })} />
-            ) : view.name === "download" ? (
-              <SongDownloadPage />
             ) : view.name === "stats" && !IS_OPERATOR ? (
               <StatsPage />
             ) : (

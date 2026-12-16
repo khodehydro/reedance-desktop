@@ -1393,66 +1393,6 @@ code,
   }
 }
 
-/* ------------------------------ splash ------------------------------ */
-
-.splash {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  background: var(--bg);
-  transition: opacity 420ms ease, visibility 420ms ease;
-}
-
-.splash-fading {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.splash-inner {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-}
-
-.splash-logo {
-  width: 132px;
-  height: 132px;
-  border-radius: 34px;
-  animation: splash-float 3.2s ease-in-out infinite;
-}
-
-.splash-title {
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-}
-
-.splash-sub {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.splash-team {
-  margin-top: 8px;
-  font-size: 10.5px;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-@keyframes splash-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

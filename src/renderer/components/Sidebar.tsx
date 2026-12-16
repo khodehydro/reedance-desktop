@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { LANGUAGE_META, SUPPORTED_LANGUAGES, type ContentKind, type LibraryData } from "@shared/types";
-import { BarChart3, ChevronDown, Clapperboard, Download, LayoutDashboard, PackageOpen, Settings as SettingsIcon } from "lucide-react";
+import { BarChart3, ChevronDown, Clapperboard, LayoutDashboard, PackageOpen, Settings as SettingsIcon } from "lucide-react";
 import { useLang } from "../i18n";
 import { PACKAGE_GROUPS, countByKindAndLanguage, type LibraryScope } from "../libraryScope";
 import { KindIcon } from "./KindIcon";
@@ -31,11 +31,10 @@ export function SidebarNav({
   onSettings,
   onReeview,
   onOpenWork,
-  onDownload,
 }: {
   library: LibraryData;
   /** Which top-level page is shown. */
-  page: "library" | "project" | "stats" | "settings" | "reeview" | "download";
+  page: "library" | "project" | "stats" | "settings" | "reeview";
   /** The library scope being shown, or the scope of the open project. */
   scope: LibraryScope | null;
   onScope: (scope: LibraryScope) => void;
@@ -46,8 +45,6 @@ export function SidebarNav({
   onOpenWork?: () => void;
   /** ReeView (1.0.50): films and animations, outside the song/ReeTalk library. */
   onReeview?: () => void;
-  /** «دانلود آهنگ» (1.0.64): songs from Spotify / YouTube links, in both apps. */
-  onDownload: () => void;
 }): React.ReactElement {
   const { t } = useLang();
   const [open, setOpen] = useState<Record<ContentKind, boolean>>(readOpen);
@@ -155,13 +152,6 @@ export function SidebarNav({
       ) : null}
 
       <div className="nav-section-label">{t("ابزارها", "Tools")}</div>
-
-      <button className={`nav-item${page === "download" ? " nav-active" : ""}`} onClick={onDownload} title={t("دانلود آهنگ از لینک اسپاتیفای / یوتیوب", "Download songs from Spotify / YouTube links")}>
-        <span className="nav-icon">
-          <Download size={18} strokeWidth={2} aria-hidden="true" />
-        </span>
-        <span className="nav-label-text">{t("دانلود آهنگ", "Song download")}</span>
-      </button>
 
       {onOpenWork ? (
         <button className="nav-item" onClick={onOpenWork} title={t("باز کردن بستهٔ کار (.rdwork)", "Open a work package (.rdwork)")}>

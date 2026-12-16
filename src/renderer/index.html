@@ -15,60 +15,102 @@
         color: #f2f2f2;
         font-family: "Estedad", "Segoe UI", "Vazirmatn", Tahoma, sans-serif;
       }
+      /*
+       * The brand splash, as the Android app shows it (reedance-android ui/BrandSplash.kt): the brand blue, the
+       * mascot (logo3_splash) easing in a little above the centre, and «Reedance» rising at the bottom. It is the
+       * only splash: it is up from the first frame (the window itself is this blue) until App has loaded the
+       * library, then it fades away (App.tsx, leaveBootSplash), so the motion never restarts.
+       */
+      @font-face {
+        font-family: "Reedance Brand";
+        src: url("./fonts/estedad-black-reedance.woff2") format("woff2");
+        font-weight: 900;
+        font-display: block;
+      }
       #boot-splash {
+        --brand-ease: cubic-bezier(0.22, 1, 0.36, 1);
         position: fixed;
         inset: 0;
-        display: grid;
-        place-items: center;
         z-index: 999;
-        background: #121212;
-        transition: opacity 380ms ease;
+        overflow: hidden;
+        background: #0090ff;
+        transition: opacity 300ms var(--brand-ease);
+        cursor: default;
+        user-select: none;
       }
-      #boot-splash .boot-inner {
-        display: grid;
-        justify-items: center;
-        gap: 18px;
+      #boot-splash .boot-mascot {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: clamp(112px, 17vmin, 220px);
+        aspect-ratio: 512 / 669;
+        transform: translate(-50%, -50%) translateY(-24px);
+        transition: scale 300ms var(--brand-ease);
+        animation:
+          boot-mascot-move 560ms var(--brand-ease) 100ms both,
+          boot-mascot-fade 200ms var(--brand-ease) 100ms both;
+        -webkit-user-drag: none;
       }
-      #boot-splash img {
-        width: 128px;
-        height: 128px;
-        border-radius: 32px;
-        animation: boot-pulse 1.6s ease-in-out infinite;
+      #boot-splash .boot-name {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 48px;
+        text-align: center;
+        direction: ltr;
+        color: #ffffff;
+        font-family: "Reedance Brand", "Estedad", "Segoe UI", sans-serif;
+        font-weight: 900;
+        font-size: 30px;
+        line-height: 1.2;
+        animation: boot-name-in 440ms var(--brand-ease) 220ms both;
       }
-      #boot-splash .boot-title {
-        font-size: 20px;
-        letter-spacing: 0.06em;
-        color: #f2f2f2;
+      #boot-splash.leaving {
+        opacity: 0;
+        pointer-events: none;
       }
-      #boot-splash .boot-team {
-        font-size: 12px;
-        letter-spacing: 0.32em;
-        text-transform: uppercase;
-        color: #a9a9b0;
+      #boot-splash.leaving .boot-mascot {
+        scale: 1.05;
       }
-      @keyframes boot-pulse {
-        0%,
-        100% {
-          transform: translateY(0) scale(1);
+      @keyframes boot-mascot-move {
+        from {
+          transform: translate(-50%, -50%) translateY(-8px) scale(0.9);
         }
-        50% {
-          transform: translateY(-6px) scale(1.02);
+        to {
+          transform: translate(-50%, -50%) translateY(-24px) scale(1);
+        }
+      }
+      @keyframes boot-mascot-fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes boot-name-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #boot-splash img {
+        #boot-splash,
+        #boot-splash .boot-mascot,
+        #boot-splash .boot-name {
           animation: none;
+          transition: none;
         }
       }
     </style>
   </head>
   <body>
-    <div id="boot-splash">
-      <div class="boot-inner">
-        <img src="./logo.png" alt="Reedance" />
-        <div class="boot-title">Reedance Studio</div>
-        <div class="boot-team">HYDRO team</div>
-      </div>
+    <div id="boot-splash" role="img" aria-label="Reedance">
+      <img class="boot-mascot" src="./splash-mascot.png" alt="" draggable="false" />
+      <div class="boot-name">Reedance</div>
     </div>
     <div id="root"></div>
     <script type="module" src="./main.tsx"></script>

@@ -32,14 +32,3 @@ createRoot(container).render(
     <App />
   </React.StrictMode>,
 );
-
-// Hand over from the static boot splash to the React splash once the first
-// paint has happened, so the window never flashes empty content.
-requestAnimationFrame(() => {
-  window.setTimeout(() => {
-    const splash = document.getElementById("boot-splash");
-    if (!splash) return;
-    splash.style.opacity = "0";
-    window.setTimeout(() => splash.remove(), 420);
-  }, 120);
-});
