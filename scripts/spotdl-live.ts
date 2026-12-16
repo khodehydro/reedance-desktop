@@ -17,8 +17,16 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), "reedance-spotdl-live-"));
 process.env.REEDANCE_STUDIO_ROOT = path.join(root, "studio");
 process.env.REEDANCE_SQL_WASM_DIR = path.resolve("node_modules/sql.js/dist");
 
-const LINKS = ["https://youtu.be/dQw4w9WgXcQ", "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT"];
+// A Persian search too: spotDL echoes the query and logs the song names, so the run proves that Persian
+// text reaches the app intact through the Windows pipe (the progress list shows those names).
+const PERSIAN = "محسن چاوشی - امیر بی گزند";
+const LINKS = ["https://youtu.be/dQw4w9WgXcQ", "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT", PERSIAN];
 const ENVIRONMENT = new Set(["network", "bot-check", "rate-limit", "age-restricted", "unavailable", "not-found"]);
+
+/** Non-ASCII as \\uXXXX, so what the app received is visible exactly, whatever the log viewer does. */
+function escaped(text: string): string {
+  return text.replace(/[^\x20-\x7e]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`);
+}
 
 function note(level: "notice" | "warning" | "error", text: string): void {
   console.log(`::${level}::${text.replace(/\r?\n/g, " | ").slice(0, 3500)}`);
@@ -40,7 +48,33 @@ async function main(): Promise<number> {
   let broken = 0;
   for (const link of LINKS) {
     const started = Date.now();
-    const result = await runDownload([parseDownloadLink(link)], { folder: path.join(root, "songs") });
+    const received = new Set<string>();
+    const result = await runDownload([parseDownloadLink(link)], {
+      folder: path.join(root, "songs"),
+      onProgress: (progress) => {
+        if (progress.message) received.add(progress.message);
+        for (const song of progress.songs) received.add(song.name);
+      },
+    });
+    for (const failure of result.failures) received.add(failure.detail);
+    for (const file of result.files) received.add(file.name);
+    const texts = [...received];
+    const mangled = texts.filter((text) => text.includes("\ufffd"));
+    if (mangled.length) {
+      note("error", `text from the engine arrived mangled (U+FFFD): ${mangled.map(escaped).join(" | ")}`);
+      broken += 1;
+    } else if (texts.some((text) => /[^\x00-\x7f]/.test(text))) {
+      note(
+        "notice",
+        `non-ASCII text from the engine arrived intact: ${texts
+          .filter((text) => /[^\x00-\x7f]/.test(text))
+          .map(escaped)
+          .join(" | ")
+          .slice(0, 1500)}`,
+      );
+    }
+    if (link === PERSIAN && !texts.some((text) => text.includes(PERSIAN)))
+      note("warning", `the Persian query was not echoed back intact: ${texts.map(escaped).join(" | ").slice(0, 1500)}`);
     const seconds = ((Date.now() - started) / 1000).toFixed(1);
     console.log(JSON.stringify(result, null, 2));
     for (const file of result.files) {
