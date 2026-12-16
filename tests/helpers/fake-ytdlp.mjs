@@ -58,7 +58,7 @@ if (id === "hanghanghan") {
   const total = 4_000_000;
   for (const done of [0, 1_000_000, 2_500_000, total]) {
     console.log(`@@DL@@${done}@@${total}@@NA@@${done ? 1_250_000.5 : "NA"}`);
-    await sleep(process.env.FAKE_YTDLP_SLOW ? 250 : 10);
+    await sleep(process.env.FAKE_YTDLP_SLOW ? 250 : 1);
   }
   console.log("@@PP@@FFmpegExtractAudio@@started");
   fs.copyFileSync(process.env.FAKE_YTDLP_AUDIO, `${base}.${format}`);

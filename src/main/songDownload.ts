@@ -652,6 +652,11 @@ export async function runDownload(links: DownloadLink[], run: DownloadRunOptions
                 board.rename(item.key, name);
               }
               board.song(item.key, name, "downloading", event.total ? event.downloaded / event.total : undefined, event.speed ?? undefined);
+              // The last line of a download (with its speed) is always shown, however fast it was.
+              if (event.total && event.downloaded >= event.total) {
+                send(true);
+                return;
+              }
             } else if (event.type === "postprocess") board.song(item.key, name, "converting");
             else if (event.type === "error") errors.push(event.message);
             send();

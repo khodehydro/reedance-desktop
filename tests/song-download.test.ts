@@ -746,8 +746,13 @@ test("a YouTube link: straight to yt-dlp (no spotDL); the song's name read from 
   assert.equal(tagRun[tagRun.indexOf("-i", tagRun.indexOf("-i") + 1) + 1].endsWith(".square.jpg"), true);
 });
 
-test("a YouTube playlist: its videos listed by yt-dlp, then downloaded three at a time", async () => {
-  const result = await runDownload([parseDownloadLink("https://www.youtube.com/playlist?list=PLabcdefghijklmnop")], { folder: path.join(workspace, "ytlist") });
+test("a YouTube playlist: its videos listed by yt-dlp, then downloaded three at a time; each song's speed shown however fast it was", async () => {
+  const speeds = new Map<string, number>();
+  const result = await runDownload([parseDownloadLink("https://www.youtube.com/playlist?list=PLabcdefghijklmnop")], {
+    folder: path.join(workspace, "ytlist"),
+    onProgress: (progress) => progress.songs.forEach((song) => song.speed && speeds.set(song.name, song.speed)),
+  });
+  assert.equal(speeds.size, 3, [...speeds.keys()].join(" | "));
   assert.deepEqual(result.failures, []);
   assert.deepEqual(result.files.map((file) => file.name).sort(), [
     "Channel plistsong01 - Song plistsong01.m4a",
