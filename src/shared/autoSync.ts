@@ -210,7 +210,7 @@ export function normalizeWord(text: string, language: string): string {
   let value = text.normalize("NFKC");
   value = lowerFor(value, language);
   value = value.replace(/ß/g, "ss").replace(/ё/g, "е");
-  // Persian (class teacher track, 1.0.46): Arabic yeh/kaf and heh variants are the same letter.
+  // Persian (teacher voices): Arabic yeh/kaf and heh variants are the same letter.
   value = value.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ه").replace(/[أإآ]/g, "ا");
   if (!alignsByCharacter(language)) {
     value = value

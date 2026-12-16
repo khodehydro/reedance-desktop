@@ -26,9 +26,8 @@ import {
   formatIssues,
   parseStrictJson,
   validateContentSemantics,
-  validateClassStructure,
   validateDraftStructure,
-  validateDraftStructureWithoutClass,
+  validateDraftStructureWithoutVoices,
   validateVoicesStructure,
 } from "./validation";
 
@@ -118,22 +117,10 @@ export function parseDraftBytes(bytes: Buffer, fileName: string): ParsedDraft {
 
   const structural = validateDraftStructure(parsed);
   if (structural.length) {
-    // Song class (1.0.46): name the class problem readably instead of the oneOf noise.
-    const hasClass = !!parsed && typeof parsed === "object" && "class" in (parsed as object);
-    if (
-      hasClass &&
-      validateDraftStructureWithoutClass(parsed as DraftContent).length === 0 &&
-      validateClassStructure((parsed as DraftContent).class, false).length
-    ) {
-      const classIssues = validateClassStructure((parsed as DraftContent).class, false);
-      throw new Error(
-        `the class in this draft failed schema validation / ساختار کلاس این پیش‌نویس درست نیست: ${formatIssues((classIssues.length ? classIssues : structural).slice(0, 6))}`,
-      );
-    }
-    // Teacher voices (1.0.48): the same, readable.
+    // Teacher voices (1.0.48): name the voices problem readably instead of the oneOf noise.
     const hasVoices = !!parsed && typeof parsed === "object" && "voices" in (parsed as object);
     const voiceIssues = hasVoices ? validateVoicesStructure((parsed as DraftContent).voices, false) : [];
-    if (voiceIssues.length && validateDraftStructureWithoutClass(parsed as DraftContent).length === 0) {
+    if (voiceIssues.length && validateDraftStructureWithoutVoices(parsed as DraftContent).length === 0) {
       throw new Error(`the voices in this draft failed schema validation / ساختار ویس‌های این پیش‌نویس درست نیست: ${formatIssues(voiceIssues.slice(0, 6))}`);
     }
     throw new Error(`draft failed schema validation: ${formatIssues(structural.slice(0, 6))}`);

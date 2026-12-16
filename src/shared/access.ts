@@ -2,7 +2,7 @@
  * Content access tier (1.0.59): free or premium, chosen by the owner at the
  * final export and written into the pack itself, so the Android app knows —
  * offline, for every installed song, dialogue or film and everything that
- * came from it (words, grammar, story, class, voices, review cards) — what to
+ * came from it (words, grammar, story, voices, review cards) — what to
  * lock when the user's subscription ends.
  *
  *   lesson.json    (song)     "access": { "tier": "premium" }

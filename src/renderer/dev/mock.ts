@@ -27,21 +27,9 @@ import { normalizeReelsDoc, REEL_ASSET_ID } from "@shared/reels";
 import { normalizeRvReelsDoc, rekeyRvReels } from "@shared/reeviewReels";
 import { censorKey, keptDurationMs } from "@shared/reeviewCensor";
 import { alignSubtitles, draftCues, quantizeDb, speechActivity, SPEECH_FRAME_MS } from "@shared/reeviewSync";
-import {
-  classReadiness,
-  classTrackOrder,
-  emptyClassStore,
-  mergeClassTimings,
-  resolveClassTimings,
-  type ClassState,
-  type ClassStoreDoc,
-} from "@shared/classStore";
-import { classChunks, classSegmentKeys, estimateSegmentMs } from "@shared/songClass";
-import { makeDemoClass } from "./demoClass";
 import { makeDemoVoices } from "./demoVoices";
 import { emptyVoicesStore, voicesReadiness, type VoicesState, type VoicesStoreDoc } from "@shared/voicesStore";
-import { estimateBoxMs, validateVoicesSemantics, voiceScriptBoxes } from "@shared/songVoices";
-import { ruleContext } from "@shared/songClass";
+import { estimateBoxMs, ruleContext, validateVoicesSemantics, voiceScriptBoxes } from "@shared/songVoices";
 import { normalizeHostFileName } from "@shared/packNames";
 import type { ContentAccessTier } from "@shared/access";
 import { practiceSummary } from "@shared/practice";
@@ -655,7 +643,6 @@ export function createMockBridge(): StudioApi {
   const demoReetalk = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("demo") === "reetalk";
   const dialogue = reetalkDemo as unknown as ReetalkDraft;
   const content = makeDemoContent();
-  if (!demoReetalk) content.class = makeDemoClass(content);
   if (!demoReetalk) content.voices = makeDemoVoices(content);
   let voicesDoc: VoicesStoreDoc = emptyVoicesStore();
   const mockVoicesState = (): VoicesState => ({
@@ -672,13 +659,6 @@ export function createMockBridge(): StudioApi {
     bytes: Math.round(durationMs * 8),
     label: seed,
     createdAt: new Date().toISOString(),
-  });
-  let classDoc: ClassStoreDoc = emptyClassStore();
-  const mockClassState = (): ClassState => ({
-    doc: classDoc,
-    timings: Object.fromEntries(resolveClassTimings(content.class, classDoc)),
-    readiness: classReadiness(content, classDoc),
-    urls: {},
   });
   if (demoReetalk) {
     content.songId = dialogue.dialogueId;
@@ -1460,7 +1440,6 @@ export function createMockBridge(): StudioApi {
       get: async () => detail(),
       saveContent: async (_projectId, next) => {
         Object.assign(content, next);
-        if (!("class" in next)) delete content.class;
         return detail();
       },
       saveRights: async (_projectId, next) => {
@@ -1970,88 +1949,6 @@ export function createMockBridge(): StudioApi {
         link.click();
         window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
         return `browser-download://${input.defaultName}`;
-      },
-    },
-    songClass: {
-      state: async () => mockClassState(),
-      importAudio: async () => mockClassState(),
-      removeAudio: async (_projectId, track) => {
-        delete classDoc.tracks[track];
-        classDoc.timings[track] = {};
-        return mockClassState();
-      },
-      saveTimings: async (_projectId, track, entries, overwrite) => {
-        if (!content.class) throw new Error("no class");
-        const merged = mergeClassTimings(classDoc, content.class, track, entries, overwrite === true);
-        classDoc = merged.doc;
-        return { applied: merged.applied, kept: merged.kept, state: mockClassState() };
-      },
-      clearTimings: async (_projectId, track, segmentIds) => {
-        if (!segmentIds) classDoc.timings[track] = {};
-        else if (content.class) {
-          const keys = classSegmentKeys(content.class);
-          for (const segment of content.class.segments) if (segmentIds.includes(segment.id)) delete classDoc.timings[track][keys.get(segment.id)!];
-        }
-        return mockClassState();
-      },
-      setVoices: async (_projectId, voices) => {
-        classDoc.voices = { ...voices };
-        return mockClassState();
-      },
-      ttsPlan: async (_projectId, track) => {
-        const segments = (content.class?.segments ?? []).filter((segment) => segment.track === track);
-        const characters = segments.reduce((sum, segment) => sum + segment.text.length, 0);
-        return {
-          track,
-          segments: segments.length,
-          characters,
-          requests: content.class ? classChunks(content.class, track).length : 0,
-          cachedRequests: 0,
-          estimatedSeconds: Math.round(characters / 12 + segments.length * 0.7),
-          voices: track === "teacher" ? { teacher: classDoc.voices.teacher ?? "Kore" } : { modelA: classDoc.voices.modelA ?? "Puck" },
-          genders: track === "teacher" ? { teacher: content.class?.voices.teacher ?? "woman" } : { modelA: content.class?.voices.model ?? "man" },
-          twoSpeakers: false,
-          replaces: !!classDoc.tracks[track],
-        };
-      },
-      ttsGenerate: async (_projectId, input) => {
-        // Browser preview: no speech; the "recording" is laid out from the estimates so the simulator has timings.
-        if (!content.class) throw new Error("no class");
-        let cursor = 300;
-        const order = classTrackOrder(content.class, input.track);
-        classDoc.timings[input.track] = {};
-        const keys = classSegmentKeys(content.class);
-        for (const segment of order) {
-          const length = estimateSegmentMs(segment);
-          classDoc.timings[input.track][keys.get(segment.id)!] = { startMs: cursor, endMs: cursor + length, source: "tts", confidence: 0.75 };
-          cursor += length + 700;
-        }
-        classDoc.tracks[input.track] = {
-          assetId: `${mockHex(`class-${input.track}`)}.mp3`,
-          sha256: fakeSha(`class-${input.track}`),
-          extension: "mp3",
-          mimeType: "audio/mpeg",
-          durationMs: cursor,
-          bytes: Math.round(cursor * 8),
-          source: "tts",
-          label: "Gemini TTS (preview)",
-          createdAt: new Date().toISOString(),
-          order: order.map((segment) => keys.get(segment.id)!),
-        };
-        return {
-          track: input.track,
-          model: "gemini-3.8-flash-tts",
-          requests: 0,
-          cached: 0,
-          durationMs: cursor,
-          bytes: Math.round(cursor * 8),
-          timed: order.length,
-          lowConfidence: 0,
-          voices: input.voices,
-          keySlots: [],
-          keySwitches: 0,
-          suspectShort: false,
-        };
       },
     },
     voices: {

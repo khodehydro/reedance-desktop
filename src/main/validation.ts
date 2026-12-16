@@ -5,17 +5,7 @@ import addFormats from "ajv-formats";
 import { SUPPORTED_LANGUAGES, type DraftContent, type Issue, type Lesson, type Question } from "../shared/types";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_REF, boldGaps, highlightRef, itemIds, type HighlightEntry } from "../shared/highlights";
 import { songLexemes, storyWordGaps, storyWordProblems } from "../shared/storyWords";
-import {
-  CHECK_TYPES,
-  ELEMENT_TYPES,
-  isCheckStep,
-  ruleContext,
-  stepPath,
-  validateClassSemantics,
-  validateClassTimings,
-  type SongClass,
-} from "../shared/songClass";
-import { VOICE_CHECK_TYPES, validateVoicesSemantics, type SongVoices } from "../shared/songVoices";
+import { VOICE_CHECK_TYPES, ruleContext, validateVoicesSemantics, type SongVoices } from "../shared/songVoices";
 import { practiceIssues, publishedPracticeIssues } from "../shared/practice";
 
 /**
@@ -219,35 +209,6 @@ export function extendDraftLyricSync(lessonSchema: Record<string, unknown>): Rec
 }
 
 /**
- * Song class (1.0.46, contracts/lesson-class.fragment.json): `class` at the
- * lesson root, `media.classTeacher` / `media.classModel`, and every class
- * `$defs`. A vendored copy that already defines `class` wins.
- */
-export function extendClass(lessonSchema: Record<string, unknown>): Record<string, unknown> {
-  const properties = lessonSchema.properties as Record<string, unknown> | undefined;
-  if (!properties || properties.class) return lessonSchema;
-  const file = path.join(contractsDir(), "lesson-class.fragment.json");
-  if (!fs.existsSync(file)) return lessonSchema;
-  const fragment = JSON.parse(fs.readFileSync(file, "utf8")) as {
-    properties: Record<string, unknown>;
-    patchDefs: Record<string, { properties: Record<string, unknown> }>;
-    $defs: Record<string, unknown>;
-  };
-  Object.assign(properties, fragment.properties);
-  const defs = (lessonSchema.$defs ??= {}) as Record<string, { properties?: Record<string, unknown> }>;
-  for (const [key, value] of Object.entries(fragment.$defs)) {
-    if (!(key in defs)) defs[key] = value as { properties?: Record<string, unknown> };
-  }
-  for (const [name, patch] of Object.entries(fragment.patchDefs ?? {})) {
-    const target = defs[name];
-    if (!target) continue;
-    const props = (target.properties ??= {});
-    for (const [key, value] of Object.entries(patch.properties)) if (!(key in props)) props[key] = value;
-  }
-  return lessonSchema;
-}
-
-/**
  * Teacher voices (1.0.48, contracts/lesson-voices.fragment.json): `voices` at
  * the lesson root and its `$defs`. A vendored copy that already defines
  * `voices` wins.
@@ -324,16 +285,6 @@ function extendDraftVoices(draftSchema: Record<string, unknown>, draftLesson: Re
   return draftSchema;
 }
 
-/** The draft accepts `class` as `$defs/classDraft` (no timings). */
-function extendDraftClass(draftSchema: Record<string, unknown>, draftLesson: Record<string, unknown>): Record<string, unknown> {
-  const properties = draftSchema.properties as Record<string, unknown> | undefined;
-  const lessonDefs = draftLesson.$defs as Record<string, unknown> | undefined;
-  if (properties && !properties.class && lessonDefs?.classDraft) {
-    properties.class = { $ref: "urn:reedance:lesson:v1#/$defs/classDraft" };
-  }
-  return draftSchema;
-}
-
 /** The draft accepts the same `highlights` object as the lesson. */
 function extendDraftHighlights(draftSchema: Record<string, unknown>, draftLesson: Record<string, unknown>): Record<string, unknown> {
   const properties = draftSchema.properties as Record<string, unknown> | undefined;
@@ -348,16 +299,16 @@ function ensureAjv(): void {
   if (ajv) return;
   // Published lesson: the pinned v1 contract plus the optional `highlights`.
   const lessonInstance = newAjv();
-  const lessonSchema = extendPractice(extendAccess(extendVoices(extendClass(extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json")))))))));
+  const lessonSchema = extendPractice(extendAccess(extendVoices(extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json"))))))));
   lessonInstance.addSchema(lessonSchema, "urn:reedance:lesson:v1");
   lessonValidator = lessonInstance.getSchema("urn:reedance:lesson:v1") ?? lessonInstance.compile(lessonSchema);
   // Draft: same definitions, but an emptied grammar link list is tolerated.
   const draftInstance = newAjv();
   const draftLesson = extendPractice(
-    extendVoices(extendClass(extendHighlights(extendDraftLyricSync(extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json"))))))),
+    extendVoices(extendHighlights(extendDraftLyricSync(extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json")))))),
   );
   const draftSchema = extendDraftPractice(
-    extendDraftVoices(extendDraftClass(extendDraftHighlights(extendContractLanguages(loadSchema("draft.schema.json")), draftLesson), draftLesson), draftLesson),
+    extendDraftVoices(extendDraftHighlights(extendContractLanguages(loadSchema("draft.schema.json")), draftLesson), draftLesson),
     draftLesson,
   );
   draftInstance.addSchema(draftLesson, "urn:reedance:lesson:v1");
@@ -388,81 +339,17 @@ export function validateDraftStructure(value: unknown): Issue[] {
 }
 
 /**
- * The draft without its class and its voices: both may be incomplete for a
- * moment while they are edited, and neither ever blocks the song (an
- * incomplete one is simply not published, see `validateClassStructure` and
- * `validateVoicesStructure`).
+ * The draft without its voices: they may be incomplete for a moment while
+ * they are edited, and they never block the song (incomplete voices are
+ * simply not published, see `validateVoicesStructure`).
  */
-export function validateDraftStructureWithoutClass(value: DraftContent): Issue[] {
-  const { class: _class, voices: _voices, ...rest } = value;
-  void _class;
+export function validateDraftStructureWithoutVoices(value: DraftContent): Issue[] {
+  const { voices: _voices, ...rest } = value;
   void _voices;
   return validateDraftStructure(rest);
 }
 
-/* Class structure, dispatched by kind/type so the oneOf branches give readable messages. */
 type Validator = ValidateFunction;
-let classValidators: {
-  draft: Validator;
-  published: Validator;
-  teach: Validator;
-  check: Validator;
-  elements: Record<string, Validator>;
-  checks: Record<string, Validator>;
-} | null = null;
-
-function ensureClassValidators(): NonNullable<typeof classValidators> {
-  if (classValidators) return classValidators;
-  const lesson = extendClass(extendContractLanguages(loadSchema("lesson.schema.json")));
-  const defs = structuredClone(lesson.$defs) as Record<string, Record<string, unknown>>;
-  // Shell: steps / elements / checks are checked one by one against their own definition.
-  defs.classStep = { type: "object", required: ["id", "kind"] };
-  defs.classElement = { type: "object", required: ["id", "type"] };
-  defs.classCheck = { type: "object", required: ["type"] };
-  const instance = newAjv();
-  instance.addSchema({ $id: "urn:reedance:class:v1", $defs: defs });
-  const ref = (name: string): Validator => instance.compile({ $ref: `urn:reedance:class:v1#/$defs/${name}` });
-  const capital = (text: string): string => text[0].toUpperCase() + text.slice(1);
-  classValidators = {
-    draft: ref("classDraft"),
-    published: ref("class"),
-    teach: ref("classTeachStep"),
-    check: ref("classCheckStep"),
-    elements: Object.fromEntries(ELEMENT_TYPES.map((type) => [type, ref(`class${capital(type)}Element`)])),
-    checks: Object.fromEntries(CHECK_TYPES.map((type) => [type, ref(`class${type === "truefalse" ? "TrueFalse" : capital(type)}Check`)])),
-  };
-  return classValidators;
-}
-
-/** Schema of a class (draft shape, or published with timings), with readable paths. */
-export function validateClassStructure(value: unknown, published = false): Issue[] {
-  const validators = ensureClassValidators();
-  const out: Issue[] = [];
-  const shell = published ? validators.published : validators.draft;
-  if (!shell(value)) out.push(...ajvIssues(shell.errors, "class"));
-  const cls = value as SongClass;
-  if (!cls || typeof cls !== "object" || !Array.isArray(cls.chapters)) return out;
-  for (const chapter of cls.chapters) {
-    for (const step of Array.isArray(chapter?.steps) ? chapter.steps : []) {
-      if (!step || typeof step !== "object") continue;
-      const where = stepPath(String(step.id ?? "?"));
-      const validator = isCheckStep(step) ? validators.check : validators.teach;
-      if (!validator(step)) out.push(...ajvIssues(validator.errors, where));
-      if (isCheckStep(step)) {
-        const check = validators.checks[String(step.check?.type)];
-        if (!check) out.push({ path: `${where}/check/type`, message: `unknown check type ${String(step.check?.type)}`, severity: "error" });
-        else if (!check(step.check)) out.push(...ajvIssues(check.errors, `${where}/check`));
-        continue;
-      }
-      for (const element of Array.isArray(step.board) ? step.board : []) {
-        const validate = validators.elements[String(element?.type)];
-        if (!validate) out.push({ path: `${where}/board`, message: `unknown board element type ${String(element?.type)}`, severity: "error" });
-        else if (!validate(element)) out.push(...ajvIssues(validate.errors, `${where}/board/${String((element as { id?: unknown }).id)}`));
-      }
-    }
-  }
-  return out;
-}
 
 /* Voices structure, dispatched by check type so the oneOf gives readable messages. */
 let voicesValidators: { draft: Validator; published: Validator; draftBox: Validator; box: Validator; checks: Record<string, Validator> } | null = null;
@@ -523,14 +410,6 @@ export function validatePublishedVoices(lesson: Lesson): Issue[] {
   const structure = validateVoicesStructure(lesson.voices, true);
   if (structure.length) return structure;
   return validateVoicesSemantics(lesson.voices, ruleContext(lesson as unknown as DraftContent), { published: true });
-}
-
-/** Schema + S1–S16 of a draft's class (errors only). */
-export function validateDraftClass(content: DraftContent): Issue[] {
-  if (!content.class) return [];
-  const structure = validateClassStructure(content.class, false);
-  if (structure.length) return structure;
-  return validateClassSemantics(content.class, ruleContext(content));
 }
 
 /** Structural validation of the published `lesson.json`. */
@@ -1197,37 +1076,7 @@ export function validateLessonSemantics(lesson: Lesson, mediaDurationMs: number,
     }
   }
   issues.push(...validateStoryTiming(lesson));
-  issues.push(...validatePublishedClass(lesson));
   issues.push(...validatePublishedVoices(lesson));
-  return issues;
-}
-
-/** L1 + L2 + S1–S16 of a published class (guide §10). */
-export function validatePublishedClass(lesson: Lesson): Issue[] {
-  const issues: Issue[] = [];
-  const teacher = lesson.media.classTeacher;
-  const model = lesson.media.classModel;
-  if (!lesson.class) {
-    if (teacher || model) issues.push({ path: "media.classTeacher", message: "L1 class audio without a class", severity: "error" });
-    return issues;
-  }
-  if (!teacher || !model) {
-    issues.push({ path: "class", message: "L1 a class needs both media.classTeacher and media.classModel", severity: "error" });
-    return issues;
-  }
-  const pairs: [typeof teacher, string][] = [
-    [teacher, "class-teacher"],
-    [model, "class-model"],
-  ];
-  for (const [audio, name] of pairs) {
-    const match = new RegExp(`^${name}\\.(mp3|m4a|wav)$`).exec(audio.path);
-    const mime = { mp3: "audio/mpeg", m4a: "audio/mp4", wav: "audio/wav" } as const;
-    if (!match) issues.push({ path: `media.${name}`, message: `L3 ${name} path must be ${name}.mp3|m4a|wav`, severity: "error" });
-    else if (mime[match[1] as keyof typeof mime] !== audio.mimeType)
-      issues.push({ path: `media.${name}`, message: `L3 ${audio.path} does not match ${audio.mimeType}`, severity: "error" });
-  }
-  issues.push(...validateClassSemantics(lesson.class, ruleContext(lesson as unknown as DraftContent)));
-  issues.push(...validateClassTimings(lesson.class, { teacher: teacher.durationMs, model: model.durationMs }));
   return issues;
 }
 

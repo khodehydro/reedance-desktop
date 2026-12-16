@@ -43,18 +43,14 @@ import { compactHighlights } from "../shared/highlights";
 import { matchParked, planSyncCarry, syncExactText, syncTextKey, type CarryUnit, type ParkedTiming } from "../shared/syncCarry";
 import { assembleDialogue, turnIds, validateReeTalkDialogue, validateReeTalkDraft } from "./reetalk";
 import {
-  validateClassStructure,
   validateDraftVoices,
   validateContentSemantics,
   validateDraftStructure,
-  validateDraftStructureWithoutClass,
+  validateDraftStructureWithoutVoices,
   validateLessonStructure,
 } from "./validation";
-import { classAssetPath, readClassStore } from "./classStore";
 import { readVoicesStore } from "./voicesStore";
 import { voicesReadiness } from "../shared/voicesStore";
-import { classReadiness, plainTimings, resolveClassTimings, type ClassTrackAudio } from "../shared/classStore";
-import { classIssues, publishedClass, type SongClass } from "../shared/songClass";
 
 export interface ProjectRow {
   project_id: string;
@@ -715,7 +711,7 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
     return { errors, warnings };
   }
   const song = content;
-  const structural = validateDraftStructureWithoutClass(song);
+  const structural = validateDraftStructureWithoutVoices(song);
   const semantic = validateContentSemantics(song);
   const all_ = [...structural, ...semantic];
   const warnings = all_.filter((issue) => issue.severity === "warning");
@@ -735,20 +731,7 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
   }
   const pending = androidLanguageWarning(content.targetLanguage);
   if (pending) warnings.push(pending);
-  // Song class (1.0.46): never blocks the song; one summary line, details in the class tab.
-  if (song.class) {
-    const classStructure = validateClassStructure(song.class, false);
-    const found = classStructure.length ? classStructure : classIssues(song);
-    const classErrors = found.filter((issue) => issue.severity === "error").length;
-    if (classErrors) {
-      warnings.push({
-        path: "class",
-        message: `the class has ${classErrors} error(s); it is not published until they are fixed (Class tab) / کلاس ${classErrors} خطا دارد و تا رفع نشود منتشر نمی‌شود`,
-        severity: "warning",
-      });
-    }
-  }
-  // Teacher voices (1.0.48): never block the song either.
+  // Teacher voices (1.0.48): never block the song.
   if (song.voices) {
     const voiceErrors = validateDraftVoices(song).length;
     if (voiceErrors) {
@@ -764,27 +747,7 @@ function projectIssues(row: ProjectRow, content: ProjectContent, media: MediaInf
 }
 
 /**
- * Song class gate (1.0.46, guide §11.6): informational only. A complete
- * class goes into the pack with both recordings (always, since 1.0.62); an
- * incomplete one is left out, with the reason in the export result.
- */
-function classGate(projectId: string, content: DraftContent): PreflightGate {
-  const doc = readClassStore(projectId);
-  if (!content.class) {
-    return { key: "class", labelFa: "کلاس آهنگ (اختیاری)", labelEn: "Song class (optional)", ok: true, detail: "کلاسی در JSON نیست" };
-  }
-  const readiness = classReadiness(content, doc);
-  return {
-    key: "class",
-    labelFa: "کلاس آهنگ در بسته",
-    labelEn: "Song class in the pack",
-    ok: readiness.complete,
-    detail: readiness.complete ? "کامل · کلاس و دو صدای آن در بسته می‌روند" : `ناقص (${readiness.blockersFa.join("، ")}) · بستهٔ آهنگ بدون کلاس ساخته می‌شود`,
-  };
-}
-
-/**
- * Teacher voices gate (1.0.48): informational only, like the class. Complete
+ * Teacher voices gate (1.0.48): informational only. Complete
  * voices go into the pack with one file per box (always, since 1.0.62);
  * incomplete ones are left out, with the reason in the export result.
  */
@@ -801,43 +764,6 @@ function voicesGate(projectId: string, content: DraftContent): PreflightGate {
     detail: readiness.complete
       ? `کامل · ${readiness.boxes.length} باکس و ${readiness.boxes.length} فایل صدا در بسته می‌روند`
       : `ناقص (${readiness.blockersFa.join("، ")}) · بستهٔ آهنگ بدون ویس‌ها ساخته می‌شود`,
-  };
-}
-
-/**
- * The class part of a song export: `class` with timings plus the two
- * recordings, or nothing (with the reason) when the class is incomplete. Never throws for an incomplete class.
- */
-export function classForExport(
-  projectId: string,
-  content: DraftContent,
-): {
-  published: { cls: SongClass; teacher: { audio: ClassTrackAudio; bytes: Buffer }; model: { audio: ClassTrackAudio; bytes: Buffer } } | null;
-  skippedReason: string | null;
-  skippedReasonFa: string | null;
-} {
-  if (!content.class) return { published: null, skippedReason: null, skippedReasonFa: null };
-  const doc = readClassStore(projectId);
-  const readiness = classReadiness(content, doc);
-  const structure = validateClassStructure(content.class, false);
-  if (structure.length) {
-    const where = `${structure[0].path} ${structure[0].message}`;
-    return { published: null, skippedReason: `class schema: ${where}`, skippedReasonFa: `ساختار کلاس با قرارداد نمی‌خواند: ${where}` };
-  }
-  if (!readiness.complete) return { published: null, skippedReason: readiness.blockersEn.join("; "), skippedReasonFa: readiness.blockersFa.join("، ") };
-  const load = (track: "teacher" | "model"): { audio: ClassTrackAudio; bytes: Buffer } => {
-    const audio = doc.tracks[track]!;
-    const file = classAssetPath(audio.assetId);
-    if (!file) throw new Error(`the ${track} class recording is missing from the class store`);
-    const bytes = fs.readFileSync(file);
-    if (sha256Hex(bytes) !== audio.sha256) throw new Error(`the ${track} class recording changed on disk`);
-    return { audio, bytes };
-  };
-  const timings = plainTimings(resolveClassTimings(content.class, doc));
-  return {
-    published: { cls: publishedClass(content.class, timings), teacher: load("teacher"), model: load("model") },
-    skippedReason: null,
-    skippedReasonFa: null,
   };
 }
 
@@ -1083,7 +1009,6 @@ export function preflight(projectId: string): PreflightReport {
       detail: errors.length ? `${errors.length} خطا` : "بدون خطا",
     },
     highlightsGate(content),
-    classGate(projectId, content),
     voicesGate(projectId, content),
     {
       key: "rights",
@@ -1438,12 +1363,6 @@ export function replaceProjectDraft(
       needTiming: story.fresh,
     },
     nextVersionCode: detail.preflight.nextVersionCode,
-    ...(!isReeTalkContent(draft) && draft.class
-      ? (() => {
-          const kept = resolveClassTimings(draft.class, readClassStore(projectId)).size;
-          return { classSync: { segments: draft.class.segments.length, kept, needTiming: draft.class.segments.length - kept } };
-        })()
-      : {}),
   };
 }
 

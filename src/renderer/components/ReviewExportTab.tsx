@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { CircleCheck } from "lucide-react";
 import { isReeTalkContent, type DraftContent, type ExportOutcome, type ExportSummary, type ProjectDetail } from "@shared/types";
-import type { ClassState } from "@shared/classStore";
 import type { VoicesState } from "@shared/voicesStore";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -27,7 +26,6 @@ export function ReviewExportTab({
   detail,
   onChanged,
   onOpenTimeline,
-  onOpenClass,
   onOpenVoices,
   onOpenQuiz,
 }: {
@@ -35,7 +33,6 @@ export function ReviewExportTab({
   onChanged: () => Promise<void>;
   onOpenTimeline: () => void;
   onOpenStats?: () => void;
-  onOpenClass?: () => void;
   onOpenVoices?: () => void;
   onOpenQuiz?: () => void;
 }): React.ReactElement {
@@ -63,29 +60,9 @@ export function ReviewExportTab({
       setAccessSaving(false);
     }
   };
-  // Song class: shown before the export, so a pack never leaves without the class unnoticed.
-  const hasClass = !isTalk && !!(detail.content as DraftContent).class;
-  const [classState, setClassState] = useState<ClassState | null>(null);
-  const [classAsk, setClassAsk] = useState(false);
+  // Teacher voices: shown before the export, so a pack never leaves without them unnoticed.
+  const [voicesAsk, setVoicesAsk] = useState(false);
   const projectId = detail.summary.projectId;
-  useEffect(() => {
-    if (!hasClass) {
-      setClassState(null);
-      return undefined;
-    }
-    let active = true;
-    void api.songClass
-      .state(projectId)
-      .then((value) => active && setClassState(value))
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, [hasClass, projectId, detail]);
-  const classComplete = !!classState?.readiness.complete;
-  const classGoesIn = hasClass && classComplete;
-  const classBlockers = classState ? (lang === "fa" ? classState.readiness.blockersFa : classState.readiness.blockersEn) : [];
-  // Teacher voices (1.0.48): the same visibility as the class.
   const hasVoices = !isTalk && !!(detail.content as DraftContent).voices;
   const [voicesState, setVoicesState] = useState<VoicesState | null>(null);
   useEffect(() => {
@@ -105,7 +82,6 @@ export function ReviewExportTab({
   const voicesComplete = !!voicesState?.readiness.complete;
   const voicesGoIn = hasVoices && voicesComplete;
   const voicesBlockers = voicesState ? (lang === "fa" ? voicesState.readiness.blockersFa : voicesState.readiness.blockersEn) : [];
-  const classMissing = hasClass && !!classState && !classGoesIn;
   const voicesMissing = hasVoices && !!voicesState && !voicesGoIn;
   const lineCount = isReeTalkContent(detail.content) ? detail.content.turns.length : detail.content.lyrics.length;
   const timedCount = detail.marks.filter((mark) => mark.startMs !== null).length;
@@ -119,12 +95,12 @@ export function ReviewExportTab({
       toast.push(t("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم.", "Choose the pack access first: free or premium."), "bad");
       return;
     }
-    if (classMissing || voicesMissing) setClassAsk(true);
+    if (voicesMissing) setVoicesAsk(true);
     else void runExport();
   };
 
   const runExport = async (): Promise<void> => {
-    setClassAsk(false);
+    setVoicesAsk(false);
     setBusy(true);
     try {
       const outcome = await api.exports.quick(detail.summary.projectId, {
@@ -237,35 +213,6 @@ export function ReviewExportTab({
           disabled={busy || accessSaving}
         />
 
-        {hasClass && classState ? (
-          <Callout tone={classGoesIn ? "ok" : "warn"} title={t("کلاس آموزش در این بسته", "Song class in this pack")}>
-            <div className="stack">
-              <span>
-                {classGoesIn
-                  ? t(
-                      "کلاس کامل است و همراه دو فایل صدایش (معلم و گوینده) داخل بسته می‌رود.",
-                      "The class is complete and goes into the pack with both recordings.",
-                    )
-                  : t("کلاس هنوز کامل نیست، پس بسته بدون کلاس ساخته می‌شود:", "The class is not complete yet, so the pack is built without it:")}
-              </span>
-              {!classComplete ? (
-                <ul className="tiny">
-                  {classBlockers.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              ) : null}
-              {!classComplete && onOpenClass ? (
-                <div className="row gap-sm wrap">
-                  <Button size="sm" variant="ghost" onClick={onOpenClass}>
-                    {t("رفتن به زبانهٔ کلاس", "Go to the Class tab")}
-                  </Button>
-                </div>
-              ) : null}
-            </div>
-          </Callout>
-        ) : null}
-
         {hasVoices && voicesState ? (
           <Callout tone={voicesGoIn ? "ok" : "warn"} title={t("ویس‌ها در این بسته", "Teacher voices in this pack")}>
             <div className="stack">
@@ -298,32 +245,16 @@ export function ReviewExportTab({
         {!isTalk ? <PracticeBeforeExport content={detail.content as DraftContent} onOpenQuiz={onOpenQuiz} /> : null}
 
         <Modal
-          open={classAsk}
-          title={
-            classMissing && voicesMissing
-              ? t("کلاس و ویس‌ها داخل این بسته نمی‌روند", "The class and the voices will not be in this pack")
-              : voicesMissing
-                ? t("ویس‌ها داخل این بسته نمی‌روند", "The voices will not be in this pack")
-                : t("کلاس داخل این بسته نمی‌رود", "The class will not be in this pack")
-          }
-          onClose={() => setClassAsk(false)}
+          open={voicesAsk}
+          title={t("ویس‌ها داخل این بسته نمی‌روند", "The voices will not be in this pack")}
+          onClose={() => setVoicesAsk(false)}
           footer={
             <>
-              <Button onClick={() => setClassAsk(false)}>{t("انصراف", "Cancel")}</Button>
-              {classMissing && !classComplete && onOpenClass ? (
-                <Button
-                  onClick={() => {
-                    setClassAsk(false);
-                    onOpenClass();
-                  }}
-                >
-                  {t("رفتن به زبانهٔ کلاس", "Go to the Class tab")}
-                </Button>
-              ) : null}
+              <Button onClick={() => setVoicesAsk(false)}>{t("انصراف", "Cancel")}</Button>
               {voicesMissing && !voicesComplete && onOpenVoices ? (
                 <Button
                   onClick={() => {
-                    setClassAsk(false);
+                    setVoicesAsk(false);
                     onOpenVoices();
                   }}
                 >
@@ -331,26 +262,12 @@ export function ReviewExportTab({
                 </Button>
               ) : null}
               <Button variant="primary" onClick={() => void runExport()}>
-                {classMissing && voicesMissing
-                  ? t("خروجی بدون آن‌ها", "Export without them")
-                  : voicesMissing
-                    ? t("خروجی بدون ویس‌ها", "Export without the voices")
-                    : t("خروجی بدون کلاس", "Export without the class")}
+                {t("خروجی بدون ویس‌ها", "Export without the voices")}
               </Button>
             </>
           }
         >
           <div className="stack">
-            {classMissing && !classComplete ? (
-              <>
-                <p>{t("کلاس هنوز کامل نیست:", "The class is not complete yet:")}</p>
-                <ul>
-                  {classBlockers.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
             {voicesMissing && !voicesComplete ? (
               <>
                 <p>{t("ویس‌ها هنوز کامل نیستند:", "The voices are not complete yet:")}</p>
@@ -445,24 +362,6 @@ export function ReviewExportTab({
                   <dt>{t("حجم در گوشی", "size on the phone")}</dt>
                   <dd>
                     <PackStorageNote storage={result.storage} />
-                  </dd>
-                </div>
-              ) : null}
-              {result.classPublished !== undefined ? (
-                <div>
-                  <dt>{t("کلاس آهنگ", "song class")}</dt>
-                  <dd>
-                    {result.classPublished ? (
-                      <Badge tone="ok">{t("داخل بسته (با دو فایل صدا)", "in the pack (with both recordings)")}</Badge>
-                    ) : (
-                      <Badge tone="muted">{t("داخل بسته نیست", "not in the pack")}</Badge>
-                    )}
-                    {result.classSkippedReason ? (
-                      <span className="tiny muted">
-                        {" "}
-                        {lang === "fa" ? (result.classSkippedReasonFa ?? result.classSkippedReason) : result.classSkippedReason}
-                      </span>
-                    ) : null}
                   </dd>
                 </div>
               ) : null}

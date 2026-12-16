@@ -220,7 +220,6 @@ export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
   });
 
   const lessonFiles: { file: string; kind: PackMediaKind }[] = [
-    { file: "class.lesson.json", kind: "song" },
     { file: "voices.lesson.json", kind: "song" },
   ];
   const lessonContent = new Map(lessonFiles.map((item) => [item.file, JSON.parse(fs.readFileSync(path.join(fixturesDir, item.file), "utf8")) as unknown]));
@@ -234,8 +233,6 @@ export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
   const featureSpecs: { name: string; source: string; kind: PackMediaKind; removed: MediaGroup[] }[] = [
     { name: "song-complete", source: "songV1", kind: "song", removed: [] },
     { name: "song-audio-removed", source: "songV1", kind: "song", removed: ["song"] },
-    { name: "class-lesson-song-removed", source: "class.lesson.json", kind: "song", removed: ["song"] },
-    { name: "class-lesson-class-removed", source: "class.lesson.json", kind: "song", removed: ["class"] },
     { name: "voices-lesson-voices-removed", source: "voices.lesson.json", kind: "song", removed: ["voices"] },
     { name: "voices-lesson-song-removed", source: "voices.lesson.json", kind: "song", removed: ["song"] },
     { name: "reetalk-dialogue-removed", source: "talkV2", kind: "reetalk", removed: ["dialogue"] },

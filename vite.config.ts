@@ -33,7 +33,10 @@ function editionHtmlPlugin(): Plugin {
   return {
     name: "reedance-edition-html",
     transformIndexHtml(html) {
-      return which === "operator" ? html.replaceAll("Reedance Studio", "Reedance Operator") : html;
+      if (which !== "operator") return html;
+      const edition = '<div class="boot-edition" aria-hidden="true">Studio</div>';
+      if (!html.includes(edition)) throw new Error("index.html: the splash edition label is missing");
+      return html.replaceAll("Reedance Studio", "Reedance Operator").replace(edition, edition.replace(">Studio<", ">Operator<"));
     },
   };
 }

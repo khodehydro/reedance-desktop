@@ -1,16 +1,14 @@
-import { normalizeClassAnswer } from "./songClass";
-
 /**
- * One answer to a class check (guide §5.4) or a voice-box check (voices guide
- * §6) and its evaluation. Shared by the Studio simulators and the tests;
- * Android implements the same rules.
+ * One answer to a voice-box check (docs/interop/SONG_VOICES_FA.md §6) and its
+ * evaluation. Shared by the Studio simulator and the tests; Android
+ * implements the same rules.
  */
 
 interface CheckOption {
   id: string;
   text: string;
 }
-/** What every class check and voice check has in common (they differ only in their audio references). */
+/** A voice-box check without its audio references. */
 export type AnswerableCheck = { questionFa: string; explainFa: string } & (
   | { type: "choice" | "listen"; options: CheckOption[]; correctId: string }
   | { type: "truefalse"; statement: string; answer: boolean }
@@ -18,7 +16,7 @@ export type AnswerableCheck = { questionFa: string; explainFa: string } & (
   | { type: "match"; pairs: { id: string; left: string; right: string }[] }
   | { type: "order"; chunks: CheckOption[] }
 );
-export type ClassAnswer =
+export type VoiceAnswer =
   | { type: "choice" | "listen"; optionId: string }
   | { type: "truefalse"; value: boolean }
   | { type: "blank"; text: string }
@@ -26,7 +24,7 @@ export type ClassAnswer =
   | { type: "match"; pairs: Record<string, string> }
   | { type: "order"; order: string[] };
 
-export interface ClassAnswerResult {
+export interface VoiceAnswerResult {
   correct: boolean;
   /** match: pairs joined wrongly (their own replays run). */
   wrongPairIds: string[];
@@ -52,7 +50,7 @@ export function correctAnswerText(check: AnswerableCheck): string {
   }
 }
 
-export function evaluateClassAnswer(check: AnswerableCheck, answer: ClassAnswer | null, locale = "en-GB"): ClassAnswerResult {
+export function evaluateVoiceAnswer(check: AnswerableCheck, answer: VoiceAnswer | null, locale = "en-GB"): VoiceAnswerResult {
   const correctText = correctAnswerText(check);
   if (!answer) return { correct: false, wrongPairIds: [], answerText: "نمی‌دونم", correctText };
   switch (check.type) {
@@ -67,8 +65,8 @@ export function evaluateClassAnswer(check: AnswerableCheck, answer: ClassAnswer 
     }
     case "blank": {
       const text = answer.type === "blank" ? answer.text : "";
-      const given = normalizeClassAnswer(text, locale);
-      const correct = given.length > 0 && check.answers.some((option) => normalizeClassAnswer(option, locale) === given);
+      const given = normalizeVoiceAnswer(text, locale);
+      const correct = given.length > 0 && check.answers.some((option) => normalizeVoiceAnswer(option, locale) === given);
       return { correct, wrongPairIds: [], answerText: text.trim(), correctText };
     }
     case "match": {
@@ -85,4 +83,29 @@ export function evaluateClassAnswer(check: AnswerableCheck, answer: ClassAnswer 
       return { correct, wrongPairIds: [], answerText: order.map((id) => byId.get(id) ?? "").join(" "), correctText };
     }
   }
+}
+
+/** Typed `blank` answers (voices guide §6): the app's normalizeAnswer plus quotes and spaces. */
+export function normalizeVoiceAnswer(value: string, locale = "en-GB"): string {
+  let text = value.normalize("NFC").replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+  try {
+    text = text.toLocaleLowerCase(locale);
+  } catch {
+    text = text.toLowerCase();
+  }
+  return text.replace(/[.!?,…]+$/u, "").trimEnd();
+}
+
+/** A shuffle that never equals the original order (order checks). */
+export function shuffleNotIdentity<T>(items: readonly T[], random: () => number = Math.random): T[] {
+  if (items.length < 2) return [...items];
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const copy = [...items];
+    for (let index = copy.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(random() * (index + 1));
+      [copy[index], copy[swap]] = [copy[swap], copy[index]];
+    }
+    if (copy.some((item, index) => item !== items[index])) return copy;
+  }
+  return [...items.slice(1), items[0]];
 }

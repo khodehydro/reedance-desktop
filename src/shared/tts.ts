@@ -373,67 +373,11 @@ export interface Mp3ConvertResult {
 }
 
 /* ------------------------------------------------------------------ */
-/* Song class (1.0.46): one recording per track                         */
+/* Teacher voices (1.0.48): every box script in ONE Gemini request      */
 /* ------------------------------------------------------------------ */
 
-/** Class recordings: mono 24 kHz, 64 kbps (speech only, half the size of the dialogue audio). */
-export const CLASS_MP3_KBPS = 64;
-/** Pause between two class chunks inside one recording. */
-export const CLASS_CHUNK_GAP_MS = 700;
-
-export type ClassVoiceSlot = "teacher" | "modelA" | "modelB";
-
-/** A voice of `gender` for `slot`: keeps the current one if it fits, never the voice of another slot of the same request. */
-export function classVoiceForGender(gender: TtsGender, slot: ClassVoiceSlot, chosen: Partial<Record<ClassVoiceSlot, TtsVoiceName>>): TtsVoiceName {
-  const current = chosen[slot];
-  if (current && voiceGender(current) === gender) return current;
-  const taken = new Set(
-    Object.entries(chosen)
-      .filter(([other]) => other !== slot)
-      .map(([, voice]) => voice),
-  );
-  const options = voicesOf(gender);
-  return options.find((voice) => !taken.has(voice)) ?? options[0];
-}
-
-export interface ClassTtsPlan {
-  track: "teacher" | "model";
-  segments: number;
-  characters: number;
-  requests: number;
-  /** Requests already in the local cache (no quota). */
-  cachedRequests: number;
-  estimatedSeconds: number;
-  /** Automatic voices (stable per song) and the stored choice. */
-  voices: Partial<Record<ClassVoiceSlot, TtsVoiceName>>;
-  genders: Partial<Record<ClassVoiceSlot, TtsGender>>;
-  twoSpeakers: boolean;
-  replaces: boolean;
-}
-
-export interface ClassTtsInput {
-  track: "teacher" | "model";
-  voices: Partial<Record<ClassVoiceSlot, TtsVoiceName>>;
-}
-
-export interface ClassTtsResult {
-  track: "teacher" | "model";
-  model: TtsModelId;
-  requests: number;
-  cached: number;
-  durationMs: number;
-  bytes: number;
-  /** Segments that got a first timing from the pauses (Whisper refines them). */
-  timed: number;
-  lowConfidence: number;
-  voices: Partial<Record<ClassVoiceSlot, TtsVoiceName>>;
-  keySlots: number[];
-  keySwitches: number;
-  /** Far shorter than the text needs: Gemini probably stopped early; check the last segments before syncing. */
-  suspectShort: boolean;
-}
-
-/* ---- Teacher voices (1.0.48): every box script in ONE Gemini request ---- */
+/** Teacher voice recordings: mono 24 kHz, 64 kbps (speech only, half the size of the dialogue audio). */
+export const SPEECH_MP3_KBPS = 64;
 
 export interface VoicesTtsPlan {
   boxes: number;

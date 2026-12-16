@@ -70,9 +70,7 @@ import { autoSyncModel, type AutoSyncModelId } from "../shared/autoSync";
 import { computeStats, statsJson, statsToCsv } from "./stats";
 import {
   KeyRing,
-  classPlanForProject,
   convertProjectWavToMp3,
-  generateClassForProject,
   generateVoicesForProject,
   voicesPlanForProject,
   dbKeyStateStore,
@@ -99,7 +97,6 @@ import {
   type TtsStatus,
   type TtsTestResult,
   type TtsVoiceName,
-  type ClassVoiceSlot,
 } from "../shared/tts";
 import { SCENE_MAX_CHARS, isImageModel, isImageSize, type ImageStatus } from "../shared/image";
 import { applyCover, generateCover, imageModel, imageSize, planCover, saveScene, setImageOptions, writeScene } from "./image";
@@ -107,16 +104,6 @@ import { ensureDirs, readFileLimited } from "./paths";
 import { setHostFileName } from "./hostCopy";
 import { setContentAccess } from "./contentAccess";
 import { cleanAccessTier, type ContentAccessTier } from "../shared/access";
-import {
-  classState,
-  clearClassTimings,
-  importClassAudio,
-  readClassStore,
-  removeClassStore,
-  removeClassTrack,
-  saveClassTimings,
-  setClassVoices,
-} from "./classStore";
 import {
   importVoiceBoxFile,
   importVoiceSource,
@@ -598,11 +585,6 @@ export function registerIpc(): void {
       /* reels specs are promotion extras; a leftover file is harmless */
     }
     try {
-      removeClassStore(project);
-    } catch {
-      /* class timings are rebuilt from the audio; a leftover file is harmless */
-    }
-    try {
       removeVoicesStore(project);
     } catch {
       /* the voices store only holds recordings; a leftover file is harmless */
@@ -887,10 +869,10 @@ export function registerIpc(): void {
     if (raw.byteLength > sampleRate * 2 * 60 * 30) throw new Error("the recording is longer than 30 minutes");
     const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
     const fresh = value.fresh === undefined ? false : bool(value.fresh, "fresh");
-    if (value.target !== undefined && !["story", "lyrics", "class-teacher", "class-model", "voices"].includes(value.target as string)) {
-      throw new Error("target must be story, lyrics, class-teacher, class-model or voices");
+    if (value.target !== undefined && !["story", "lyrics", "voices"].includes(value.target as string)) {
+      throw new Error("target must be story, lyrics or voices");
     }
-    const target = value.target as "story" | "lyrics" | "class-teacher" | "class-model" | "voices" | undefined;
+    const target = value.target as "story" | "lyrics" | "voices" | undefined;
     const vocals = value.vocals === undefined ? false : bool(value.vocals, "vocals");
     let vocalSource: string | undefined;
     if (value.vocalSource !== undefined) {
@@ -1259,123 +1241,12 @@ export function registerIpc(): void {
     });
   });
 
-  /* Song class (1.0.46): recordings, segment timings and voices live in the class store. */
+  /* Songs only (voices below). */
   const songContent = (project: string): DraftContent => {
     const content = readProjectContent(loadProject(project));
-    if (isReeTalkContent(content)) throw new Error("a ReeTalk dialogue has no class");
+    if (isReeTalkContent(content)) throw new Error("a ReeTalk dialogue has no teacher voices");
     return content;
   };
-  const classTrack = (value: unknown): "teacher" | "model" => {
-    if (value !== "teacher" && value !== "model") throw new Error("track must be teacher or model");
-    return value;
-  };
-  const classVoicePatch = (value: unknown): Partial<Record<ClassVoiceSlot, TtsVoiceName>> => {
-    const raw = obj(value ?? {}, "voices");
-    const out: Partial<Record<ClassVoiceSlot, TtsVoiceName>> = {};
-    for (const slot of ["teacher", "modelA", "modelB"] as const) {
-      if (raw[slot] === undefined || raw[slot] === null) continue;
-      if (!isTtsVoice(raw[slot])) throw new Error(`unknown voice ${String(raw[slot])}`);
-      out[slot] = raw[slot] as TtsVoiceName;
-    }
-    return out;
-  };
-  handle(CH.classState, (_event, projectId: unknown) => {
-    const project = id(projectId, "projectId");
-    return classState(project, songContent(project));
-  });
-  handle(CH.classImportAudio, async (_event, projectId: unknown, track: unknown, dropped: unknown) => {
-    const project = id(projectId, "projectId");
-    const which = classTrack(track);
-    const content = songContent(project);
-    const file = await fileFromDropOrDialog(
-      dropped,
-      AUDIO_EXTENSIONS,
-      "media",
-      [{ name: "Class audio", extensions: [...AUDIO_EXTENSIONS] }],
-      which === "teacher" ? "Select the class teacher recording" : "Select the class model-voice recording",
-    );
-    if (!file) return null;
-    importClassAudio(project, which, file);
-    audit(project, `class-audio-import-${which}`, "operator", { file: path.basename(file) });
-    flushNow();
-    notifyChanged();
-    return classState(project, content);
-  });
-  handle(CH.classRemoveAudio, (_event, projectId: unknown, track: unknown) => {
-    const project = id(projectId, "projectId");
-    const which = classTrack(track);
-    removeClassTrack(project, which);
-    audit(project, `class-audio-remove-${which}`, "operator", {});
-    notifyChanged();
-    return classState(project, songContent(project));
-  });
-  handle(CH.classSaveTimings, (_event, projectId: unknown, track: unknown, entries: unknown, overwrite: unknown) => {
-    const project = id(projectId, "projectId");
-    const which = classTrack(track);
-    if (!Array.isArray(entries) || entries.length > 2000) throw new Error("entries must be a list of at most 2000 timings");
-    const list = entries.map((raw) => {
-      const value = obj(raw, "timing");
-      const source = value.source;
-      if (source !== "whisper" && source !== "manual" && source !== "tts") throw new Error("source must be whisper, manual or tts");
-      return {
-        segmentId: str(value.segmentId, "segmentId", 16),
-        startMs: num(value.startMs, "startMs", 0, 86_400_000),
-        endMs: num(value.endMs, "endMs", 1, 86_400_000),
-        source: source as "whisper" | "manual" | "tts",
-        ...(value.confidence !== undefined ? { confidence: num(value.confidence, "confidence", 0, 1) } : {}),
-        ...(value.confirmed !== undefined ? { confirmed: bool(value.confirmed, "confirmed") } : {}),
-      };
-    });
-    const content = songContent(project);
-    const result = saveClassTimings(project, content, which, list, overwrite === true);
-    return { ...result, state: classState(project, content) };
-  });
-  handle(CH.classClearTimings, (_event, projectId: unknown, track: unknown, segmentIds: unknown) => {
-    const project = id(projectId, "projectId");
-    const which = classTrack(track);
-    const ids =
-      segmentIds === null || segmentIds === undefined ? null : Array.isArray(segmentIds) ? segmentIds.map((value) => str(value, "segmentId", 16)) : null;
-    const content = songContent(project);
-    clearClassTimings(project, content, which, ids);
-    return classState(project, content);
-  });
-  handle(CH.classSetVoices, (_event, projectId: unknown, voices: unknown) => {
-    const project = id(projectId, "projectId");
-    setClassVoices(project, classVoicePatch(voices));
-    return classState(project, songContent(project));
-  });
-  handle(CH.classTtsPlan, (_event, projectId: unknown, track: unknown) => {
-    const project = id(projectId, "projectId");
-    const which = classTrack(track);
-    const doc = readClassStore(project);
-    const plan = classPlanForProject(project, which, doc.voices);
-    return { ...plan, replaces: !!doc.tracks[which] };
-  });
-  handle(CH.classTtsGenerate, async (event, projectId: unknown, input: unknown) => {
-    const project = id(projectId, "projectId");
-    const value = obj(input, "input");
-    const track = classTrack(value.track);
-    const voices = classVoicePatch(value.voices);
-    if (ttsAbort) throw new Error("a speech generation is already running / یک ساخت صدا در حال اجراست");
-    const ring = new KeyRing(loadApiKeys("tts"), dbKeyStateStore);
-    ttsAbort = new AbortController();
-    try {
-      const result = await generateClassForProject(
-        project,
-        { track, voices },
-        ring,
-        nodeTransport,
-        (payload) => {
-          if (!event.sender.isDestroyed()) event.sender.send(CH.ttsProgress, payload);
-        },
-        ttsAbort.signal,
-      );
-      notifyChanged();
-      return result;
-    } finally {
-      ttsAbort = null;
-    }
-  });
 
   /* Teacher voices (1.0.48): box recordings, the single recording and its bounds live in the voices store. */
   const boxIdOf = (value: unknown): string => {

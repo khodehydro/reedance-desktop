@@ -121,7 +121,7 @@ suspend fun extract(zip: File, destination: File, reeTalk: Boolean = false, reeV
     // ...
     // ReeView (REEVIEW_ANDROID_FA.md §3.3): reeview.json + 1..35 clips -> 2..36 entries.
     val count = input.u16()
-    require(when { reeView -> count in 2..36; reeTalk -> count in 2..3; else -> count in 2..12 } && input.u16() == count)
+    require(when { reeView -> count in 2..36; reeTalk -> count in 2..3; else -> count in 2..10 } && input.u16() == count)
     // ... inside the central-directory loop:
     val limit = if(reeView) when {
         name == "reeview.json" -> 4L * 1024 * 1024
@@ -134,7 +134,7 @@ suspend fun extract(zip: File, destination: File, reeTalk: Boolean = false, reeV
     if(reeView) {
         require(entries.count { it.name == "reeview.json" } == 1)
     } else {
-        /* existing song/ReeTalk checks unchanged (metadata, audio, covers, stories, class, voices) */
+        /* existing song/ReeTalk checks unchanged (metadata, audio, covers, stories, voices) */
     }
     require(entries.sumOf { it.size } <= 252L * 1024 * 1024)
     // extraction loop unchanged
@@ -653,7 +653,7 @@ StrictPackZip.extract(zip, File(root, "content"), reeView = true)
 | `ContentAccessTest` (موجود) | `LessonAccess(true, false).limit("reeview") == 0` و برای مشترک `Int.MAX_VALUE` |
 | `scripts/test_assets.py` (موجود) | `assets/reeview.schema.json` برابر `contracts/reeview/reeview.android.schema.json` است؛ با `Draft202012Validator`، `reeview.v1.json` معتبر است؛ هیچ `$ref` غیرمحلی و هیچ `format` در آن نیست |
 
-`docs/STATUS.md`: یک بند «ReeView در Android 0.1.10 (کد ۱۱)، قرارداد Studio 1.0.51 (`docs/interop/REEVIEW_ANDROID_FA.md` دسکتاپ)» به سبک بندهای کلاس و ویس اضافه کن، با جملهٔ «**هنوز روی دستگاه یا با Gradle ساخته و آزموده نشده است.**» اگر نشده است.
+`docs/STATUS.md`: یک بند «ReeView در Android 0.1.10 (کد ۱۱)، قرارداد Studio 1.0.51 (`docs/interop/REEVIEW_ANDROID_FA.md` دسکتاپ)» به سبک بند ویس اضافه کن، با جملهٔ «**هنوز روی دستگاه یا با Gradle ساخته و آزموده نشده است.**» اگر نشده است.
 
 ---
 
@@ -741,7 +741,7 @@ StrictPackZip.extract(zip, File(root, "content"), reeView = true)
 10. versionCode 11 و versionName "0.1.10".
 
 معیار پذیرش: هر 8 بستهٔ فیکسچر نتیجهٔ ستون installable در index.json را دارند. هر 15 حالت index.json همان
-button و expect را می‌دهند. تست‌های قبلی آهنگ، ری‌تاک، کلاس و ویس بی‌تغییر سبزند. روی دستگاه، با نصب v1 و زدن
+button و expect را می‌دهند. تست‌های قبلی آهنگ، ری‌تاک و ویس بی‌تغییر سبزند. روی دستگاه، با نصب v1 و زدن
 جمله‌های کارت ۱، چهار بوق 440، 550، 660 و 770 هرتز جدا شنیده می‌شود، بدون تصویر.
 در پایان گزارش بده: فهرست فایل‌ها، نتیجهٔ تست‌ها و هر جا که مجبور شدی از این سند دور شوی، با دلیل.
 ```

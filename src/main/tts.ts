@@ -30,13 +30,8 @@ import {
   narratorVoice,
   paceStyle,
   ttsText,
-  CLASS_CHUNK_GAP_MS,
-  CLASS_MP3_KBPS,
+  SPEECH_MP3_KBPS,
   TTS_GAPS,
-  type ClassTtsInput,
-  type ClassTtsPlan,
-  type ClassTtsResult,
-  type ClassVoiceSlot,
   type VoicesTtsInput,
   type VoicesTtsPlan,
   type VoicesTtsResult,
@@ -63,10 +58,6 @@ import { studioRoot, writeFileAtomic } from "./paths";
 import { loadProject, readMarks, readMedia, readProjectContent, readStoryMarks, saveMarks, saveMedia, saveStoryMarks } from "./projects";
 import { keyFingerprint } from "./keyList";
 import { sha256Hex } from "./util";
-import { readClassStore, setClassTrack, setClassVoices, storeClassAudio } from "./classStore";
-import { CLASS_LOW_CONFIDENCE, CLASS_TRACK_FILE, type StoredClassTiming } from "../shared/classStore";
-import { classChunks, classSegmentKeys, type ClassChunk, type ClassSegment, type ClassTrack, type SongClass } from "../shared/songClass";
-import { splitBySilence } from "../shared/classSplit";
 import { energyEnvelope } from "../shared/autoSync";
 import { scriptKey, voiceScriptBoxes } from "../shared/songVoices";
 import { VOICE_LOW_CONFIDENCE, voiceBoundsFromEnvelope, type VoiceBound } from "../shared/voicesStore";
@@ -1402,324 +1393,13 @@ export function convertProjectWavToMp3(projectId: string, kind: "audio" | "story
 }
 
 /* ------------------------------------------------------------------ */
-/* Song class (1.0.46): one teacher and one model recording             */
-/* ------------------------------------------------------------------ */
-
-const CLASS_STYLE = {
-  teacher: "as a warm, encouraging Persian language teacher speaking clearly at a calm classroom pace, with a clear pause of about 0.7 seconds between lines",
-  model: "with natural, clear native pronunciation, with a clear pause of about 0.7 seconds between lines",
-  slow: "speaking slowly and very clearly for language learners, with a clear pause of about 0.7 seconds between lines",
-} as const;
-
-function classGenders(cls: SongClass): Record<ClassVoiceSlot, TtsGender> {
-  const model = cls.voices?.model === "man" ? "man" : "woman";
-  return { teacher: cls.voices?.teacher === "man" ? "man" : "woman", modelA: model, modelB: model === "man" ? "woman" : "man" };
-}
-
-/** Automatic voices for a class: stable per song, never the same voice twice. */
-export function classAutoVoices(content: DraftContent): Record<ClassVoiceSlot, TtsVoiceName> {
-  const genders = classGenders(content.class!);
-  const [teacher, modelA, modelB] = autoVoices(`class:${content.songId}`, [genders.teacher, genders.modelA, genders.modelB]);
-  return { teacher, modelA, modelB };
-}
-
-function classVoices(content: DraftContent, chosen: Partial<Record<ClassVoiceSlot, TtsVoiceName>>): Record<ClassVoiceSlot, TtsVoiceName> {
-  const auto = classAutoVoices(content);
-  const out = { ...auto };
-  for (const slot of ["teacher", "modelA", "modelB"] as const) {
-    const voice = chosen[slot];
-    if (voice !== undefined) {
-      if (!isTtsVoice(voice)) throw new Error(`unknown voice ${String(voice)}`);
-      out[slot] = voice;
-    }
-  }
-  return out;
-}
-
-interface ClassJob {
-  chunk: ClassChunk;
-  segments: ClassSegment[];
-  build: (options: RequestOptions) => JsonObject;
-}
-
-/**
- * The model track in one request. Every segment is its own part with its own
- * style (slow repeat items slowly, the rest at a natural pace) and, with a
- * second speaker, its speaker label. Fallback (an API that rejects per-part
- * metadata): one transcript whose slow lines carry a [slow] tag the prompt
- * explains and forbids reading aloud.
- */
-export function classModelRequest(
-  segments: readonly ClassSegment[],
-  voices: Record<ClassVoiceSlot, TtsVoiceName>,
-  twoSpeakers: boolean,
-  options: RequestOptions = DEFAULT_REQUEST_OPTIONS,
-): JsonObject {
-  const label = (segment: ClassSegment): string => (segment.speaker === "b" ? "B" : "A");
-  const speechConfig: JsonObject = twoSpeakers
-    ? {
-        multiSpeakerVoiceConfig: {
-          speakerVoiceConfigs: [
-            { speaker: "A", voiceConfig: { prebuiltVoiceConfig: { voiceName: voices.modelA } } },
-            { speaker: "B", voiceConfig: { prebuiltVoiceConfig: { voiceName: voices.modelB } } },
-          ],
-        },
-      }
-    : { voiceConfig: options.singleVoiceForm === "voice" ? { voice: voices.modelA } : { prebuiltVoiceConfig: { voiceName: voices.modelA } } };
-  const parts: JsonObject[] =
-    options.turnForm === "parts"
-      ? segments.map((segment) => {
-          const part: JsonObject = { text: ttsText(segment.text) };
-          part.speech_metadata = metadata(segment.slow ? CLASS_STYLE.slow : CLASS_STYLE.model, twoSpeakers ? label(segment) : undefined);
-          return part;
-        })
-      : [
-          {
-            text:
-              `Read the following lines one by one ${CLASS_STYLE.model}. ` +
-              "Lines that start with [slow] are spoken slowly and very clearly for language learners; never say the tag [slow] itself." +
-              (twoSpeakers ? " A and B are the two speakers." : "") +
-              "\n" +
-              segments.map((segment) => `${twoSpeakers ? `${label(segment)}: ` : ""}${segment.slow ? "[slow] " : ""}${ttsText(segment.text)}`).join("\n"),
-          },
-        ];
-  return { contents: [{ role: "user", parts }], generationConfig: generationConfig(speechConfig, options) };
-}
-
-/** One job per track (classChunks gives exactly one chunk): the whole track is one Gemini request. */
-function classJobs(cls: SongClass, track: ClassTrack, voices: Record<ClassVoiceSlot, TtsVoiceName>): ClassJob[] {
-  const byId = new Map((cls.segments ?? []).map((segment) => [segment.id, segment]));
-  return classChunks(cls, track).map((chunk) => {
-    const segments = chunk.ids.map((id) => byId.get(id)!).filter(Boolean);
-    const build = (options: RequestOptions): JsonObject =>
-      track === "teacher"
-        ? singleSpeakerRequest(segments.map((segment) => ttsText(segment.text)).join("\n\n"), voices.teacher, CLASS_STYLE.teacher, options)
-        : classModelRequest(segments, voices, chunk.twoSpeakers, options);
-    return { chunk, segments, build };
-  });
-}
-
-export function classPlanForProject(
-  projectId: string,
-  track: ClassTrack,
-  stored: Partial<Record<ClassVoiceSlot, TtsVoiceName>> = {},
-  model: TtsModelId = ttsModel(),
-): ClassTtsPlan {
-  const content = readProjectContent(loadProject(projectId));
-  if (isReeTalkContent(content) || !content.class) throw new Error("this project has no class / این پروژه کلاس ندارد");
-  const voices = classVoices(content, stored);
-  const jobs = classJobs(content.class, track, voices);
-  const characters = jobs.reduce((sum, job) => sum + job.chunk.chars, 0);
-  const cachedRequests = jobs.filter((job) => readCache(cacheKey(model, job.build(DEFAULT_REQUEST_OPTIONS))) !== null).length;
-  const segments = jobs.reduce((sum, job) => sum + job.segments.length, 0);
-  const genders = classGenders(content.class);
-  const twoSpeakers = jobs.some((job) => job.chunk.twoSpeakers);
-  return {
-    track,
-    segments,
-    characters,
-    requests: jobs.length,
-    cachedRequests,
-    estimatedSeconds: classExpectedSeconds(track, characters, segments),
-    voices: track === "teacher" ? { teacher: voices.teacher } : twoSpeakers ? { modelA: voices.modelA, modelB: voices.modelB } : { modelA: voices.modelA },
-    genders: track === "teacher" ? { teacher: genders.teacher } : twoSpeakers ? { modelA: genders.modelA, modelB: genders.modelB } : { modelA: genders.modelA },
-    twoSpeakers,
-    replaces: false,
-  };
-}
-
-/** Rough spoken length of a track: what the plan shows and what a cut-short reply is measured against. */
-export function classExpectedSeconds(track: ClassTrack, characters: number, segments: number): number {
-  return Math.round(characters / (track === "teacher" ? 13 : 10) + segments * 0.7);
-}
-
-/** One request carries a whole track (10+ minutes of speech), so it may take far longer than a line. */
-export const CLASS_REQUEST_TIMEOUT_MS = 900_000;
-
-/** A reply under this share of the expected length most likely stopped early (Gemini's output cap). */
-export const CLASS_SHORT_RATIO = 0.5;
-
-export interface GeneratedClassTrack {
-  mp3: Buffer;
-  durationMs: number;
-  /** First timings from the pauses, by segment id (relative to the final MP3). */
-  pieces: Map<string, { startMs: number; endMs: number; confidence: number }>;
-  order: string[];
-  requests: number;
-  cached: number;
-  keySlots: number[];
-  keySwitches: number;
-  /** The reply is far shorter than the text needs: probably cut off; the last segments may be missing. */
-  suspectShort: boolean;
-}
-
-/** Generate one class track: a single request (cached), first timings from the pauses; Whisper refines them. */
-export async function synthesizeClassTrack(
-  cls: SongClass,
-  track: ClassTrack,
-  voices: Record<ClassVoiceSlot, TtsVoiceName>,
-  keys: KeyRing | string,
-  model: TtsModelId,
-  transport: TtsTransport,
-  onProgress: (event: TtsProgressEvent) => void,
-  signal?: AbortSignal,
-): Promise<GeneratedClassTrack> {
-  const jobs = classJobs(cls, track, voices);
-  if (jobs.length === 0) throw new Error(`the class has no ${track} segments / کلاس تکه‌ای برای این صدا ندارد`);
-  const ring = typeof keys === "string" ? KeyRing.single(keys) : keys;
-  const state = { options: { ...DEFAULT_REQUEST_OPTIONS } };
-  let keySlot: number | undefined;
-  let cached = 0;
-  const clips: { job: ClassJob; audio: PcmAudio }[] = [];
-  onProgress({ phase: "prepare", done: 0, total: jobs.length });
-  for (const [index, job] of jobs.entries()) {
-    if (signal?.aborted) throw new Error("cancelled / لغو شد");
-    const key0 = cacheKey(model, job.build(DEFAULT_REQUEST_OPTIONS));
-    let audio = readCache(key0);
-    if (audio) cached += 1;
-    else {
-      onProgress({ phase: "request", done: index, total: jobs.length, lineId: job.segments[0]?.id, keySlot });
-      audio = await generateWithRetry(
-        transport,
-        ring,
-        model,
-        job.build,
-        state,
-        {
-          onKey: (slot) => {
-            keySlot = slot;
-          },
-          onWait: (seconds) => onProgress({ phase: "wait", done: index, total: jobs.length, waitSeconds: seconds, lineId: job.segments[0]?.id, keySlot }),
-          onSwitch: (fromSlot, toSlot, reason) => {
-            if (toSlot !== null) keySlot = toSlot;
-            onProgress({ phase: "switch", done: index, total: jobs.length, lineId: job.segments[0]?.id, fromSlot, keySlot: toSlot ?? undefined, reason });
-          },
-        },
-        signal,
-        CLASS_REQUEST_TIMEOUT_MS,
-      );
-      if (audio.samples.length === 0) throw new TtsError("Gemini returned empty audio / جمینی صدای خالی برگرداند", 502);
-      writeCache(key0, audio);
-    }
-    clips.push({ job, audio });
-    onProgress({ phase: "request", done: index + 1, total: jobs.length, lineId: job.segments[0]?.id, keySlot });
-  }
-  onProgress({ phase: "encode", done: jobs.length, total: jobs.length });
-  const sampleRate = clips[0].audio.sampleRate;
-  if (clips.some((clip) => clip.audio.sampleRate !== sampleRate)) throw new Error("Gemini returned mixed sample rates");
-  const gap = Math.round((sampleRate * CLASS_CHUNK_GAP_MS) / 1000);
-  const lead = Math.round((sampleRate * TTS_GAPS.leadIn) / 1000);
-  let offset = lead;
-  const placed: { offset: number; samples: Int16Array }[] = [];
-  const pieces = new Map<string, { startMs: number; endMs: number; confidence: number }>();
-  const delayMs = (MP3_ENCODER_DELAY * 1000) / sampleRate;
-  for (const [index, clip] of clips.entries()) {
-    if (index > 0) offset += gap;
-    const samples = trimSilence(clip.audio.samples, sampleRate);
-    placed.push({ offset, samples });
-    const baseMs = (offset * 1000) / sampleRate + delayMs;
-    const split = splitBySilence(
-      energyEnvelope(samples, sampleRate),
-      clip.job.segments.map((segment) => [...segment.text.trim()].length),
-    );
-    split.forEach((piece, pieceIndex) => {
-      const segment = clip.job.segments[pieceIndex];
-      if (segment)
-        pieces.set(segment.id, { startMs: Math.round(baseMs + piece.startMs), endMs: Math.round(baseMs + piece.endMs), confidence: piece.confidence });
-    });
-    offset += samples.length;
-  }
-  const total = offset + Math.round((sampleRate * TTS_GAPS.tail) / 1000);
-  const pcm = joinClips(placed, total);
-  const mp3 = encodeMp3({ samples: pcm, sampleRate, channels: 1 }, CLASS_MP3_KBPS);
-  const durationMs = Math.round(((pcm.length + MP3_ENCODER_DELAY) * 1000) / sampleRate);
-  const storeKeys = classSegmentKeys(cls);
-  const order = jobs.flatMap((job) => job.segments.map((segment) => storeKeys.get(segment.id)!));
-  const voicedMs = placed.reduce((sum, clip) => sum + (clip.samples.length * 1000) / sampleRate, 0);
-  const expected = jobs.reduce((sum, job) => sum + classExpectedSeconds(track, job.chunk.chars, job.segments.length), 0);
-  const suspectShort = voicedMs < expected * 1000 * CLASS_SHORT_RATIO;
-  return {
-    mp3,
-    durationMs,
-    pieces,
-    order,
-    requests: jobs.length - cached,
-    cached,
-    keySlots: [...ring.used].sort((a, b) => a - b),
-    keySwitches: ring.switches,
-    suspectShort,
-  };
-}
-
-/** Full flow: generate, store in the class store, write the first timings (manual/confirmed ones are kept). */
-export async function generateClassForProject(
-  projectId: string,
-  input: ClassTtsInput,
-  keys: KeyRing | string,
-  transport: TtsTransport,
-  onProgress: (event: TtsProgressEvent) => void,
-  signal?: AbortSignal,
-  model: TtsModelId = ttsModel(),
-): Promise<ClassTtsResult> {
-  const content = readProjectContent(loadProject(projectId));
-  if (isReeTalkContent(content) || !content.class) throw new Error("this project has no class / این پروژه کلاس ندارد");
-  const cls = content.class;
-  pruneTtsCache();
-  const voices = classVoices(content, input.voices);
-  const generated = await synthesizeClassTrack(cls, input.track, voices, keys, model, transport, onProgress, signal);
-  if (signal?.aborted) throw new Error("cancelled / لغو شد");
-  onProgress({ phase: "save", done: 1, total: 1 });
-  const usedVoices: Partial<Record<ClassVoiceSlot, TtsVoiceName>> =
-    input.track === "teacher" ? { teacher: voices.teacher } : { modelA: voices.modelA, modelB: voices.modelB };
-  const entry = storeClassAudio(generated.mp3, `${CLASS_TRACK_FILE[input.track]}.mp3`, "tts", {
-    durationMs: generated.durationMs,
-    order: generated.order,
-    voices: usedVoices,
-  });
-  const byId = new Map(cls.segments.map((segment) => [segment.id, segment]));
-  const storeKeys = classSegmentKeys(cls);
-  const timings: Record<string, StoredClassTiming> = {};
-  let low = 0;
-  for (const [segmentId, piece] of generated.pieces) {
-    const segment = byId.get(segmentId);
-    if (!segment) continue;
-    timings[storeKeys.get(segment.id)!] = { startMs: piece.startMs, endMs: piece.endMs, source: "tts", confidence: piece.confidence };
-    if (piece.confidence < CLASS_LOW_CONFIDENCE) low += 1;
-  }
-  setClassTrack(projectId, input.track, entry, timings);
-  // A new recording replaces every old timing of the track, also manual ones: they were measured on other audio.
-  setClassVoices(projectId, { ...readClassStore(projectId).voices, ...input.voices });
-  audit(projectId, `tts-class-${input.track}`, "operator", {
-    model,
-    voices: usedVoices,
-    requests: generated.requests,
-    cached: generated.cached,
-    durationMs: generated.durationMs,
-    bytes: generated.mp3.length,
-    keySlots: generated.keySlots.map((slot) => slot + 1),
-    keySwitches: generated.keySwitches,
-    suspectShort: generated.suspectShort,
-  });
-  flushNow();
-  return {
-    track: input.track,
-    model,
-    requests: generated.requests,
-    cached: generated.cached,
-    durationMs: generated.durationMs,
-    bytes: generated.mp3.length,
-    timed: generated.pieces.size,
-    lowConfidence: low,
-    voices: usedVoices,
-    keySlots: generated.keySlots,
-    keySwitches: generated.keySwitches,
-    suspectShort: generated.suspectShort,
-  };
-}
-
-/* ------------------------------------------------------------------ */
 /* Teacher voices (1.0.48): every box script in ONE request             */
 /* ------------------------------------------------------------------ */
+
+/** Voices: one request reads every box; it can take minutes. */
+export const VOICES_REQUEST_TIMEOUT_MS = 900_000;
+/** A recording far shorter than its text (below this share of the expected length) probably stopped early. */
+export const TTS_SHORT_RATIO = 0.5;
 
 const VOICES_STYLE =
   "as a warm, friendly Persian language teacher explaining one point at a time at a calm, clear pace; English words and examples are pronounced naturally. " +
@@ -1790,7 +1470,7 @@ export interface GeneratedVoices {
 
 /** One box slice → its own MP3 (mono, 64 kbps; the source sample rate). */
 export function encodeVoiceSlice(samples: Int16Array, sampleRate: number): { mp3: Buffer; durationMs: number } {
-  const mp3 = encodeMp3({ samples, sampleRate, channels: 1 }, CLASS_MP3_KBPS);
+  const mp3 = encodeMp3({ samples, sampleRate, channels: 1 }, SPEECH_MP3_KBPS);
   return { mp3, durationMs: Math.max(1, Math.round(((samples.length + MP3_ENCODER_DELAY) * 1000) / sampleRate)) };
 }
 
@@ -1835,7 +1515,7 @@ export async function synthesizeVoices(
         },
       },
       signal,
-      CLASS_REQUEST_TIMEOUT_MS,
+      VOICES_REQUEST_TIMEOUT_MS,
     );
     if (audio.samples.length === 0) throw new TtsError("Gemini returned empty audio / جمینی صدای خالی برگرداند", 502);
     writeCache(key0, audio);
@@ -1848,7 +1528,7 @@ export async function synthesizeVoices(
   const lead = Math.round((sampleRate * TTS_GAPS.leadIn) / 1000);
   const tail = Math.round((sampleRate * TTS_GAPS.tail) / 1000);
   const pcm = joinClips([{ offset: lead, samples }], lead + samples.length + tail);
-  const mp3 = encodeMp3({ samples: pcm, sampleRate, channels: 1 }, CLASS_MP3_KBPS);
+  const mp3 = encodeMp3({ samples: pcm, sampleRate, channels: 1 }, SPEECH_MP3_KBPS);
   const durationMs = Math.round(((pcm.length + MP3_ENCODER_DELAY) * 1000) / sampleRate);
   // Bounds on the whole recording's timeline (the MP3 shifts everything by the encoder delay).
   const delayMs = Math.round((MP3_ENCODER_DELAY * 1000) / sampleRate);
@@ -1874,7 +1554,7 @@ export async function synthesizeVoices(
     };
   });
   const characters = scripts.reduce((sum, text) => sum + [...text.trim()].length, 0);
-  const suspectShort = (samples.length * 1000) / sampleRate < voicesExpectedSeconds(characters, ids.length) * 1000 * CLASS_SHORT_RATIO;
+  const suspectShort = (samples.length * 1000) / sampleRate < voicesExpectedSeconds(characters, ids.length) * 1000 * TTS_SHORT_RATIO;
   return { mp3, durationMs, boxes, cached, keySlots: [...ring.used].sort((a, b) => a - b), keySwitches: ring.switches, suspectShort };
 }
 

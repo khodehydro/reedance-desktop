@@ -21,7 +21,6 @@ import {
   PackageCheck,
   Send,
   Mic,
-  Presentation,
   Redo2,
   RefreshCcw,
   Smartphone,
@@ -42,7 +41,6 @@ import { QuizTab } from "./QuizTab";
 import { ReviewExportTab } from "./ReviewExportTab";
 import { PreviewTab } from "./PreviewTab";
 import { ReelsTab } from "./ReelsTab";
-import { ClassTab } from "./class/ClassTab";
 import { VoicesTab } from "./voices/VoicesTab";
 import { WorkExportModal } from "./WorkPackage";
 import { IS_OPERATOR } from "@shared/edition";
@@ -63,7 +61,7 @@ const STATE_LABEL: Record<string, { fa: string; en: string; tone: "muted" | "inf
 };
 
 type TabId =
-  "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "class" | "voices" | "dialogue" | "talk-learning" | "preview" | "reels" | "review";
+  "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "voices" | "dialogue" | "talk-learning" | "preview" | "reels" | "review";
 
 const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   overview: { fa: "نمای کلی", en: "Overview" },
@@ -72,7 +70,6 @@ const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   story: { fa: "داستان", en: "Story" },
   learning: { fa: "آموزش", en: "Learning" },
   quiz: { fa: "آزمون", en: "Quiz" },
-  class: { fa: "کلاس", en: "Class" },
   voices: { fa: "ویس‌ها", en: "Voices" },
   dialogue: { fa: "گفت‌وگو و نوبت‌ها", en: "Dialogue & turns" },
   "talk-learning": { fa: "آموزش و سؤال", en: "Learning & questions" },
@@ -82,7 +79,7 @@ const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
 };
 
 /** Song tabs that are not in Reedance Operator (1.0.55). */
-const OPERATOR_HIDDEN_TABS: ReadonlySet<TabId> = new Set<TabId>(["class", "reels", "review"]);
+const OPERATOR_HIDDEN_TABS: ReadonlySet<TabId> = new Set<TabId>(["reels", "review"]);
 
 function operatorTab(id: string): boolean {
   return !IS_OPERATOR || !OPERATOR_HIDDEN_TABS.has(id as TabId);
@@ -570,12 +567,6 @@ export function ProjectPage({
                 { id: "learning", label: t("آموزش", "Learning"), icon: GraduationCap },
                 { id: "quiz", label: t("آزمون", "Quiz"), badge: isReeTalkContent(content) ? 0 : content.questions.length, icon: ListChecks },
                 {
-                  id: "class",
-                  label: t("کلاس", "Class"),
-                  icon: Presentation,
-                  badge: isReeTalkContent(content) || !content.class ? undefined : content.class.chapters.length,
-                },
-                {
                   id: "voices",
                   label: t("ویس‌ها", "Voices"),
                   icon: Mic,
@@ -614,8 +605,6 @@ export function ProjectPage({
           <LearningTab content={content as DraftContent} update={update} />
         ) : tab === "quiz" ? (
           <QuizTab content={content as DraftContent} update={update} />
-        ) : tab === "class" && !reetalk ? (
-          <ClassTab projectId={projectId} detail={detail} content={content as DraftContent} update={update} flush={flush} />
         ) : tab === "voices" && !reetalk ? (
           <VoicesTab projectId={projectId} content={content as DraftContent} update={update} flush={flush} />
         ) : tab === "reels" ? (
@@ -628,7 +617,6 @@ export function ProjectPage({
             onChanged={reload}
             onOpenTimeline={() => setTab("timeline")}
             onOpenStats={onOpenStats}
-            onOpenClass={() => setTab("class")}
             onOpenVoices={() => setTab("voices")}
             onOpenQuiz={() => setTab("quiz")}
           />
@@ -724,22 +712,6 @@ export function ProjectPage({
                 <div>
                   <b>{replaced.story.parked}</b>
                   <span>{t("کنار گذاشته شد", "parked")}</span>
-                </div>
-              </div>
-            ) : null}
-            {replaced.classSync ? (
-              <div className="replace-stats">
-                <div>
-                  <b>{replaced.classSync.segments}</b>
-                  <span>{t("تکهٔ صدای کلاس", "class segments")}</span>
-                </div>
-                <div className="is-ok">
-                  <b>{replaced.classSync.kept}</b>
-                  <span>{t("زمان کلاس حفظ شد", "class timings kept")}</span>
-                </div>
-                <div className={replaced.classSync.needTiming ? "is-warn" : ""}>
-                  <b>{replaced.classSync.needTiming}</b>
-                  <span>{t("نیاز به زمان (کلاس)", "need timing (class)")}</span>
                 </div>
               </div>
             ) : null}

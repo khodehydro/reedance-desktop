@@ -1,9 +1,8 @@
 import { ENVELOPE_HOP_MS, silenceThreshold } from "./autoSync";
 
 /**
- * First timing of a TTS class chunk (1.0.46), before Whisper: the chunk holds
- * `weights.length` segments read one after another with a ~0.7 s pause
- * between them, so the boundaries are the longest pauses near the positions
+ * First timing of a TTS recording, before Whisper: it holds `weights.length`
+ * pieces (voice boxes) read one after another with a clear pause between them, so the boundaries are the longest pauses near the positions
  * the text lengths predict. Times are relative to the chunk start.
  *
  * Confidence: 0.75 when exactly the expected number of clear (≥ 450 ms)
@@ -41,14 +40,14 @@ function runsOf(envelope: Float32Array, threshold: number, hopMs: number): Run[]
 
 export interface SplitOptions {
   /**
-   * What counts as a sure boundary: 450 ms between class segments, about
-   * 1.2 s between the boxes of a voices recording (read with a two-second
-   * pause; sentence pauses inside a box are shorter).
+   * What counts as a sure boundary: 450 ms by default; about 1.2 s between
+   * the boxes of a voices recording (read with a two-second pause; sentence
+   * pauses inside a box are shorter).
    */
   clearPauseMs?: number;
   /**
    * Fallback pick: score = pause length − distance from the expected place ×
-   * this. 0.35 for short class segments; far lower for minutes-long voice
+   * this. 0.35 by default (short pieces); far lower for minutes-long voice
    * boxes, whose expected places are only rough.
    */
   distanceWeight?: number;

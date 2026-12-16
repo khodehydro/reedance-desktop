@@ -169,8 +169,8 @@ export function SettingsPage({
         </div>
         <p className="tiny muted">
           {t(
-            "هر بسته همیشه همهٔ بخش‌هایش را دارد و کلیدی برای خاموش کردنشان نیست: «مهم‌ها» و Bold واژه‌های مهم، نسخه داخل lesson.json (release)، واژه‌های آهنگ در داستان، کلاس و ویس‌های مدرس (وقتی کامل‌اند)، نوع دسترسی رایگان / پریمیوم (پیش از هر خروجی انتخاب می‌شود) و همهٔ سؤال‌ها و تمرین‌ها (شنیداری، گفتاری، «گوش بده و کامل کن»، «گوش بده و بخون»). اپ اندروید هیچ سؤالی خودش نمی‌سازد.",
-            "Every pack always carries all of its parts; there is no switch to leave them out: highlights and bold key words, the version inside lesson.json (release), the song words in the story, the class and the teacher voices (when complete), the free / premium access tier (chosen before every export) and every question and practice (listening, speaking, listen-and-fill, listen-and-say). The Android app makes no question of its own.",
+            "هر بسته همیشه همهٔ بخش‌هایش را دارد و کلیدی برای خاموش کردنشان نیست: «مهم‌ها» و Bold واژه‌های مهم، نسخه داخل lesson.json (release)، واژه‌های آهنگ در داستان، ویس‌های مدرس و سؤال‌هایشان (وقتی کامل‌اند)، نوع دسترسی رایگان / پریمیوم (پیش از هر خروجی انتخاب می‌شود) و همهٔ سؤال‌ها و تمرین‌ها (شنیداری، گفتاری، «گوش بده و کامل کن»، «گوش بده و بخون»). اپ اندروید هیچ سؤالی خودش نمی‌سازد.",
+            "Every pack always carries all of its parts; there is no switch to leave them out: highlights and bold key words, the version inside lesson.json (release), the song words in the story, the teacher voices and their questions (when complete), the free / premium access tier (chosen before every export) and every question and practice (listening, speaking, listen-and-fill, listen-and-say). The Android app makes no question of its own.",
           )}
         </p>
         <div className="row gap-sm">

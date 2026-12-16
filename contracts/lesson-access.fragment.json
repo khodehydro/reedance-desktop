@@ -6,7 +6,7 @@
   },
   "$defs": {
     "contentAccess": {
-      "description": "Who may open this content. free = everyone; premium = only with an active subscription (catalog value \"paid\"). Without a subscription a premium pack follows the app's preview limits (LessonAccess); everything learned from it (words, grammar, story, class, voices, review cards) is locked the same way.",
+      "description": "Who may open this content. free = everyone; premium = only with an active subscription (catalog value \"paid\"). Without a subscription a premium pack follows the app's preview limits (LessonAccess); everything learned from it (words, grammar, story, voices, review cards) is locked the same way.",
       "type": "object",
       "additionalProperties": false,
       "required": ["tier"],

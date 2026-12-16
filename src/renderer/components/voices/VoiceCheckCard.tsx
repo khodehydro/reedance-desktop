@@ -1,14 +1,13 @@
 import React, { useMemo, useState } from "react";
 import { Check, Volume2, X } from "lucide-react";
-import { shuffleNotIdentity } from "@shared/songClass";
-import type { AnswerableCheck, ClassAnswer, ClassAnswerResult } from "@shared/classAnswer";
+import { shuffleNotIdentity, type AnswerableCheck, type VoiceAnswer, type VoiceAnswerResult } from "@shared/voiceAnswer";
 import { useLang } from "../../i18n";
 
 /**
- * Question card (class guide §6.1-4, voices guide §6). Locked once answered;
- * shows the result. Used by the class simulator and the voices simulator.
+ * Question card of a voice box (voices guide §6). Locked once answered;
+ * shows the result. Used by the voices simulator.
  */
-export function ClassCheckCard({
+export function VoiceCheckCard({
   check,
   result,
   review,
@@ -17,9 +16,9 @@ export function ClassCheckCard({
   footer,
 }: {
   check: AnswerableCheck;
-  result: (ClassAnswerResult & { dontKnow: boolean }) | null;
+  result: (VoiceAnswerResult & { dontKnow: boolean }) | null;
   review: boolean;
-  onAnswer: (answer: ClassAnswer | null) => void;
+  onAnswer: (answer: VoiceAnswer | null) => void;
   /** listen checks: play the sound again. */
   onListen: () => void;
   /** Extra controls under the result (e.g. «دوباره گوش بده»). */

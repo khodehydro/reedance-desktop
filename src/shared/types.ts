@@ -19,10 +19,8 @@ import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync
 import type { SeparatorQuality } from "./vocalSeparator";
 import type { ReelAssetKind, ReelsDoc } from "./reels";
 import type { RvReelsDoc } from "./reeviewReels";
-import type { ClassTrack, SongClass } from "./songClass";
 import type { SongVoices } from "./songVoices";
 import type { VoiceBoundSource, VoicesState } from "./voicesStore";
-import type { ClassState, ClassTimingSource } from "./classStore";
 import type { LyricSyncPlan, LyricSyncSkipReason } from "./lyricsync";
 import type { ContentAccess, ContentAccessTier } from "./access";
 import type { PackStorage } from "./packMedia";
@@ -32,13 +30,9 @@ import type {
   KeyAddResult,
   KeyListStatus,
   KeyTestResult,
-  ClassTtsInput,
-  ClassTtsPlan,
-  ClassTtsResult,
   VoicesTtsInput,
   VoicesTtsPlan,
   VoicesTtsResult,
-  ClassVoiceSlot,
   Mp3ConvertResult,
   TtsGenerateInput,
   TtsGenerateResult,
@@ -490,8 +484,6 @@ export interface DraftContent {
   questions: Question[];
   idAliases?: IdAlias[];
   highlights?: LessonHighlights;
-  /** Song class (1.0.46, docs/interop/SONG_CLASS_FA.md): text only, no timings. */
-  class?: SongClass;
   /** Teacher voices tab (1.0.48, docs/interop/SONG_VOICES_FA.md): text and scripts only, no audio. */
   voices?: SongVoices;
   /** "Listen and fill in" (1.0.61): authored gaps per level. */
@@ -740,7 +732,7 @@ export interface Lesson {
   disclaimerFa?: string;
   disclaimerEn?: string;
   credits: LessonCredits;
-  media: { audio: LessonAudio; cover?: LessonCover; storyAudio?: LessonAudio; classTeacher?: LessonClassAudio; classModel?: LessonClassAudio };
+  media: { audio: LessonAudio; cover?: LessonCover; storyAudio?: LessonAudio };
   lyrics: (Omit<LyricLine, never> & { startMs: number; endMs?: number })[];
   story?: LessonStory;
   vocabulary: Word[];
@@ -755,20 +747,11 @@ export interface Lesson {
   release?: LessonRelease;
   /** Free / premium, chosen at the final export (1.0.59, contracts/lesson-access.fragment.json); every pack carries it (1.0.62). */
   access: ContentAccess;
-  /** Song class with per-segment timings (1.0.46, contracts/lesson-class.fragment.json). */
-  class?: SongClass;
   /** Teacher voices, one audio file per box (1.0.48, contracts/lesson-voices.fragment.json). */
   voices?: SongVoices;
   /** Practice v2 (1.0.61, contracts/lesson-practice.fragment.json): authored in the draft, always published. */
   gapFill?: GapFill;
   echo?: EchoLines;
-}
-
-export interface LessonClassAudio {
-  path: "class-teacher.mp3" | "class-teacher.m4a" | "class-teacher.wav" | "class-model.mp3" | "class-model.m4a" | "class-model.wav";
-  mimeType: "audio/mpeg" | "audio/mp4" | "audio/wav";
-  durationMs: number;
-  sha256: string;
 }
 
 export interface LessonRelease {
@@ -1143,8 +1126,6 @@ export interface ReplaceDraftOutcome {
   warnings: number;
   /** Present when the new draft carried timings on its lines (`lyrics[].sync`). */
   lyricSync?: LyricSyncReport;
-  /** Song class (1.0.46): segment timings follow their text (track, speaker, slow, text). */
-  classSync?: { segments: number; kept: number; needTiming: number };
 }
 
 /** One media file of a project, by content (undo / redo of media, 1.0.39). */
@@ -1224,12 +1205,6 @@ export interface ExportOutcome {
   hostCopyError?: string;
   /** Song packs: whether lesson.json carries `release` (Settings). */
   releaseEmbedded?: boolean;
-  /** Song class (1.0.46): set when the draft has a class. */
-  classPublished?: boolean;
-  /** Why the class stayed out of this pack (incomplete; never blocks the song). */
-  classSkippedReason?: string;
-  /** The same reason in Persian (what the export tab shows). */
-  classSkippedReasonFa?: string;
   /** Teacher voices (1.0.48): set when the draft has voices. */
   voicesPublished?: boolean;
   voicesSkippedReason?: string;
@@ -1406,7 +1381,7 @@ export interface AutoSyncRunInput {
    * Song projects: what to sync. `story` (default) = the story narration,
    * `lyrics` = the sung lyric lines on the song audio (1.0.36). Ignored for ReeTalk.
    */
-  target?: "story" | "lyrics" | "class-teacher" | "class-model" | "voices";
+  target?: "story" | "lyrics" | "voices";
   /** The PCM is the isolated vocal of the song (kept apart in the recognition cache). */
   vocals?: boolean;
   /**
@@ -1649,25 +1624,6 @@ export interface StudioApi {
     /** Save dialog for a rendered video / frame; returns the path or null. */
     saveOutput(input: { bytes: ArrayBuffer; defaultName: string; kind: "mp4" | "png" }): Promise<string | null>;
   };
-  /** Song class (1.0.46): recordings, segment timings and voices (the class text lives in the content). */
-  songClass: {
-    state(projectId: string): Promise<ClassState>;
-    /** Open dialog (or the dropped file); null when cancelled. */
-    importAudio(projectId: string, track: ClassTrack, file?: File): Promise<ClassState | null>;
-    removeAudio(projectId: string, track: ClassTrack): Promise<ClassState>;
-    /** Manual / Whisper timings; confirmed and manual ones are only replaced with `overwrite`. */
-    saveTimings(
-      projectId: string,
-      track: ClassTrack,
-      entries: ClassTimingInput[],
-      overwrite?: boolean,
-    ): Promise<{ applied: number; kept: number; state: ClassState }>;
-    clearTimings(projectId: string, track: ClassTrack, segmentIds: string[] | null): Promise<ClassState>;
-    setVoices(projectId: string, voices: Partial<Record<ClassVoiceSlot, TtsVoiceName>>): Promise<ClassState>;
-    ttsPlan(projectId: string, track: ClassTrack): Promise<ClassTtsPlan>;
-    /** Progress arrives on `tts.onProgress`; `tts.cancel` stops it. */
-    ttsGenerate(projectId: string, input: ClassTtsInput): Promise<ClassTtsResult>;
-  };
   /** Teacher voices (1.0.48): box recordings, the single recording and its bounds (the box texts live in the content). */
   voices: {
     state(projectId: string): Promise<VoicesState>;
@@ -1744,15 +1700,6 @@ export interface VoiceBoundInput {
   startMs: number;
   endMs: number;
   source: VoiceBoundSource;
-  confidence?: number;
-  confirmed?: boolean;
-}
-
-export interface ClassTimingInput {
-  segmentId: string;
-  startMs: number;
-  endMs: number;
-  source: ClassTimingSource;
   confidence?: number;
   confirmed?: boolean;
 }

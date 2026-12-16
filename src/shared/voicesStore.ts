@@ -1,7 +1,7 @@
 import type { DraftContent, Issue } from "./types";
 import type { TtsVoiceName } from "./tts";
 import { scriptKey, voicesWarnings, type VoiceAudioExtension, type VoiceAudioMime } from "./songVoices";
-import { splitBySilence } from "./classSplit";
+import { splitBySilence } from "./silenceSplit";
 import { ENVELOPE_HOP_MS } from "./autoSync";
 
 /**

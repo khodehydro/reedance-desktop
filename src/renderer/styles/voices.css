@@ -1,3 +1,346 @@
+/* Shared editor, review and check-card layout of the voices tab (moved from the removed song class, 1.0.67). */
+
+.ct-head h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.ct-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-low);
+  width: fit-content;
+}
+
+.ct-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ct-view:hover {
+  background: var(--surface-high);
+}
+
+.ct-view.is-on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ct-review {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(320px, 1.4fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ce-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ce-editor {
+  min-width: 0;
+}
+
+.ce-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.ce-blockers {
+  margin: 0 0 6px;
+  padding-inline-start: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-card.is-wrong {
+    animation: cb-fade-only 150ms ease both !important;
+  }
+}
+
+.cc-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1.5px solid var(--cb-line, #e4dfd2);
+  border-radius: 16px;
+  background: var(--ph-paper, var(--panel));
+  color: var(--ph-ink);
+}
+
+.cc-card.is-wrong {
+  animation: cc-shake 400ms ease;
+}
+
+.cc-head {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.cc-review {
+  font-size: 11px;
+  color: var(--ph-ink-soft);
+}
+
+.cc-statement {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cc-options {
+  display: grid;
+  gap: 6px;
+}
+
+.cc-options.is-two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.cc-option,
+.cc-chip,
+.cc-submit,
+.cc-listen,
+.cc-dontknow {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--cb-line, #e4dfd2);
+  border-radius: 12px;
+  background: var(--cb-board, #fffdf7);
+  color: var(--ph-ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cc-option:hover:not(:disabled),
+.cc-chip:hover:not(:disabled) {
+  border-color: var(--ph-accent);
+}
+
+.cc-option.is-ok {
+  border-color: #1f9d63;
+  background: rgba(31, 157, 99, 0.12);
+}
+
+.cc-option:disabled,
+.cc-chip:disabled {
+  cursor: default;
+}
+
+.cc-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: center;
+}
+
+.cc-typed {
+  display: flex;
+  gap: 6px;
+}
+
+.cc-typed .input {
+  flex: 1;
+}
+
+.cc-submit {
+  background: var(--ph-accent);
+  border-color: var(--ph-accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.cc-submit:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cc-dontknow {
+  min-height: 32px;
+  border: 0;
+  background: none;
+  color: var(--ph-ink-soft);
+  font-size: 12.5px;
+  text-decoration: underline;
+}
+
+.cc-match {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cc-col {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.cc-chip {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.cc-chip.is-picked {
+  border-color: var(--ph-accent);
+  background: rgba(46, 112, 223, 0.12);
+}
+
+.cc-chip.is-joined {
+  border-style: dashed;
+}
+
+.cc-chip small {
+  display: block;
+  font-size: 11px;
+  color: var(--ph-ink-soft);
+}
+
+.cc-answer-line,
+.cc-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.cc-answer-line {
+  border: 1.5px dashed var(--cb-line, #e4dfd2);
+}
+
+.cc-placeholder {
+  font-size: 12px;
+  color: var(--ph-ink-soft);
+  align-self: center;
+}
+
+.cc-result {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.cc-result p {
+  margin: 4px 0 0;
+}
+
+.cc-result.is-ok {
+  background: rgba(31, 157, 99, 0.12);
+}
+
+.cc-result.is-bad {
+  background: rgba(214, 69, 69, 0.1);
+}
+
+.cc-result-sign {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.cc-result.is-ok .cc-result-sign {
+  background: #1f9d63;
+}
+
+.cc-result.is-bad .cc-result-sign {
+  background: #d64545;
+}
+
+.cc-explain {
+  color: var(--ph-ink-soft);
+}
+
+@media (max-width: 1180px) {
+  .ce-layout,
+  .ct-review {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cs-layout {
+  align-items: start;
+}
+
+.ca-voices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.ca-voice-row {
+  display: grid;
+  grid-template-columns: 90px auto minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.ca-voice-role {
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .ca-voice-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes cc-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes cb-fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Voices tab «ویس‌ها» (Studio 1.0.48): editor, audio/cut panel and the
    phone simulator. Flat surfaces only (guide §6.2): solid fills, thin lines,
    no colour ramps and no heavy shadows. Reuses the class tab shell

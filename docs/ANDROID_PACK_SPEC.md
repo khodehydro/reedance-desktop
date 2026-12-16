@@ -68,7 +68,7 @@ The plaintext is a **ZIP archive** with strict rules:
 - Entries only: `STORE` (level 0) or `DEFLATE` level **9** (maximum). Every real entry is
   packed at maximum DEFLATE.
 - **No** ZIP64, no data descriptors, no extra fields, no encryption, no duplicate entries.
-- **2..4 entries** total, in this exact shape:
+- **2..10 entries** total, in this exact shape:
 
 | Entry name | Required | Content |
 | --- | --- | --- |
@@ -76,6 +76,7 @@ The plaintext is a **ZIP archive** with strict rules:
 | `audio.mp3` / `audio.m4a` / `audio.wav` | always | The song audio, exactly the bytes the operator imported (hash-checked at export time). |
 | `cover.jpg` / `cover.png` / `cover.webp` | optional | The cover image. |
 | `story.mp3` / `story.m4a` / `story.wav` | optional | The story/narration audio. **Some songs have no story** — the entry may be absent. |
+| `voice-v-1.mp3` … `voice-v-6.(mp3\|m4a\|wav)` | with `voices` | One teacher-voice file per box of `voices` (at most six, each at most once); an unknown `voice-…` name is refused. |
 
 Extraction must be memory-safe: enforce a total budget of 252 MiB and per-entry checks; reject
 any name containing `/`, `\` or `..`.
@@ -100,13 +101,11 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
 - `highlights` (optional, Studio 1.0.26, `contracts/lesson-highlights.fragment.json`): always
   written by Studio 1.0.31+ when the song has a selection. Key words of
   `highlights.vocabulary` are drawn bold in song-language lyric lines (by token `lexemeId`).
-- `class` + `media.classTeacher` + `media.classModel` (optional, all three or none; Studio 1.0.46,
-  `contracts/lesson-class.fragment.json`): the interactive song class (teacher on an animated
-  whiteboard, two complete voice tracks `class-teacher.(mp3|m4a|wav)` and
-  `class-model.(mp3|m4a|wav)` with per-segment `startMs`/`endMs`, mid-lesson checks). Since Studio
-  1.0.62 a complete class is always written (no setting); the class is shelved, so new drafts carry
-  none. Full contract and
-  player behaviour: `docs/interop/SONG_CLASS_FA.md`.
+- `voices` (optional, Studio 1.0.48, `contracts/lesson-voices.fragment.json`): the song's teacher
+  voices — 1–6 boxes, each with its own audio entry `voice-v-N.*` (`sha256`, `durationMs`) and 1–3
+  in-box checks (choice, listen, true/false, blank, match, order). Always written when complete.
+  Full contract and player behaviour: `docs/interop/SONG_VOICES_FA.md`. There is no `class` key
+  (the song class was removed in Studio 1.0.67; a lesson carrying `class` is invalid).
 - `story.pages[].lines[].words[].lexemeId` (optional, Studio 1.0.30,
   `contracts/lesson-story-words.fragment.json`): present only on a story word borrowed from the
   song (the card exists and is linked from a song-language lyric token); always written by
@@ -116,7 +115,7 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
   ReeTalk `dialogue.json` and ReeView `reeview.json`). Chosen by the owner at the final export and
   always written; a pack without it is refused (`access is missing: every pack carries access.tier
   (free or premium)`). `premium` equals catalog `access: "paid"`. A premium pack
-  locks completely (lesson, audio, story, class, voices, words, review cards, bookmarks) while
+  locks completely (lesson, audio, story, voices, words, review cards, bookmarks) while
   the user's subscription is not active, offline too, judged from a server-signed entitlement
   stored on the device. Full contract, Kotlin port and server side:
   `docs/interop/PREMIUM_ACCESS_ANDROID_FA.md`; reference `src/shared/access.ts`,
@@ -194,7 +193,7 @@ Payload fields the app may consume: `manifestVersion: 1`, `songId`, `targetLangu
 `package.sha256` must match the hash of the whole `.rdpack` file bytes.
 
 **Removable media (Studio 1.0.60):** the app may delete the media files of an installed pack
-(song `audio.*`, `story.*`, `class-*.*`, `voice-v-*.*`; ReeTalk `audio.*`; ReeView `clip-c-*.mp4`)
+(song `audio.*`, `story.*`, `voice-v-*.*`; ReeTalk `audio.*`; ReeView `clip-c-*.mp4`)
 to free storage while the content JSON and cover stay, and every word, mark, review card and
 result keyed by it is untouched. No format change: each media file is a separate entry with its
 `sha256` in the content JSON. With media removed, the same version and hash in the catalog is

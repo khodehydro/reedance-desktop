@@ -2,8 +2,8 @@
  * Removable media of an installed pack (1.0.60) — reference implementation.
  *
  * Packs are downloaded and stay on the phone. The learning content (lesson /
- * dialogue / film JSON, cover) is small; the media (song audio, story, class
- * and teacher-voice audio, ReeTalk audio, ReeView clips) is almost the whole
+ * dialogue / film JSON, cover) is small; the media (song audio, story and
+ * teacher-voice audio, ReeTalk audio, ReeView clips) is almost the whole
  * size. The Android app lets the user delete the media of one pack to free
  * storage while the JSON — and therefore every word, mark, review card and
  * result keyed by it — stays exactly as it was. Downloading the *same* pack
@@ -22,13 +22,12 @@
 export type PackMediaKind = "song" | "reetalk" | "reeview";
 
 /** Removable groups; the user removes / restores one group or all of them. */
-export const MEDIA_GROUPS = ["song", "story", "class", "voices", "dialogue", "clips"] as const;
+export const MEDIA_GROUPS = ["song", "story", "voices", "dialogue", "clips"] as const;
 export type MediaGroup = (typeof MEDIA_GROUPS)[number];
 
 export const MEDIA_GROUP_LABELS: Record<MediaGroup, { fa: string; en: string }> = {
   song: { fa: "صوت آهنگ", en: "Song audio" },
   story: { fa: "صوت داستان", en: "Story narration" },
-  class: { fa: "صوت کلاس", en: "Class audio" },
   voices: { fa: "ویس‌های مدرس", en: "Teacher voices" },
   dialogue: { fa: "صوت دیالوگ", en: "Dialogue audio" },
   clips: { fa: "ویدئوی کارت‌ها", en: "Card videos" },
@@ -69,8 +68,6 @@ export function removableMedia(kind: PackMediaKind, content: unknown): Removable
     const media = obj(root.media);
     push("song", mediaRef(media?.audio));
     push("story", mediaRef(media?.storyAudio));
-    push("class", mediaRef(media?.classTeacher));
-    push("class", mediaRef(media?.classModel));
     const boxes = obj(root.voices)?.boxes;
     if (Array.isArray(boxes)) for (const box of boxes) push("voices", mediaRef(obj(box)?.audio));
   } else if (kind === "reetalk") {
@@ -97,8 +94,6 @@ export interface OfflineFeatures {
   /** Song player, karaoke highlight, line ▶, word-card and review-card snippets, question evidence. */
   songAudio: boolean;
   storyNarration: boolean;
-  /** The class needs both class tracks and the song (its third player). */
-  classLesson: boolean;
   voicesAudio: boolean;
   /** The pack has teacher voices and their `listen` checks can play a song line. False = skip those checks, never show them broken. */
   voicesListenChecks: boolean;
@@ -116,7 +111,6 @@ export function offlineFeatures(kind: PackMediaKind, content: unknown, removed: 
   return {
     songAudio: has("song"),
     storyNarration: has("story"),
-    classLesson: has("class") && has("song"),
     voicesAudio: has("voices"),
     voicesListenChecks: groups.has("voices") && has("song"),
     dialogueAudio: has("dialogue"),

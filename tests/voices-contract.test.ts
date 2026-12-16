@@ -6,7 +6,6 @@
  *   published `voices` (one audio file per box), with Ajv and with the port of
  *   Android's LessonValidation.check().
  * - Draft and published shapes do not mix (audio only in lesson.json, scriptFa only in the draft).
- * - The voices fragment and the class fragment can be merged together.
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -29,25 +28,12 @@ function withAccess(lesson: Schema): Schema {
 }
 
 /** lesson.schema.json + the voices fragment (guide §7.1): properties into the root, $defs into $defs. */
-function mergedLessonSchema(withClass = false): Schema {
+function mergedLessonSchema(): Schema {
   const lesson = withAccess(read("contracts/lesson.schema.json") as Schema);
   const properties = lesson.properties as Record<string, Json>;
   const defs = lesson.$defs as Record<string, Json>;
   Object.assign(properties, fragment.properties);
   for (const [key, value] of Object.entries(fragment.$defs)) defs[key] = value;
-  if (withClass) {
-    const cls = read("contracts/lesson-class.fragment.json") as {
-      properties: Record<string, Json>;
-      patchDefs: Record<string, { properties: Record<string, Json> }>;
-      $defs: Record<string, Json>;
-    };
-    Object.assign(properties, cls.properties);
-    for (const [key, value] of Object.entries(cls.$defs)) {
-      assert.ok(!(key in fragment.$defs), `class and voices define ${key} twice`);
-      defs[key] = value;
-    }
-    for (const [name, patch] of Object.entries(cls.patchDefs)) Object.assign((defs[name] as { properties: Record<string, Json> }).properties, patch.properties);
-  }
   return lesson;
 }
 
@@ -67,7 +53,6 @@ test("voices contract: the published lesson fixture is valid (Ajv and Android ev
   const validate = ajvFor(schema);
   assert.ok(validate(lesson), JSON.stringify(validate.errors?.slice(0, 5), null, 1));
   new AndroidEvaluator(schema).validate(lesson);
-  new AndroidEvaluator(mergedLessonSchema(true)).validate(lesson);
   const old = read("contracts/lesson.schema.json") as Schema;
   assert.throws(() => new AndroidEvaluator(old).validate(lesson), Error);
 });

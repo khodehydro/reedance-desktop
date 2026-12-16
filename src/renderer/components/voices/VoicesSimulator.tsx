@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Bookmark, BookmarkCheck, ChevronDown, Lock, Pause, Play, RotateCcw, SkipForward, Volume2 } from "lucide-react";
-import { evaluateClassAnswer, type ClassAnswer, type ClassAnswerResult } from "@shared/classAnswer";
+import { evaluateVoiceAnswer, type VoiceAnswer, type VoiceAnswerResult } from "@shared/voiceAnswer";
 import { VOICE_FOCUS_LABELS, estimateBoxMs, formatDuration, type SongVoices, type VoiceBox } from "@shared/songVoices";
 import type { DraftContent } from "@shared/types";
 import { useLang } from "../../i18n";
 import { useSegmentAudio } from "../SegmentAudio";
 import { Badge, Button, Callout, Toggle } from "../ui";
-import { ClassCheckCard } from "../class/ClassCheckCard";
+import { VoiceCheckCard } from "./VoiceCheckCard";
 
 /**
  * Voices simulator (voices guide §6): behaves like the Android tab.
@@ -25,7 +25,7 @@ import { ClassCheckCard } from "../class/ClassCheckCard";
  */
 
 type Phase = "idle" | "checks" | "done";
-type Result = (ClassAnswerResult & { dontKnow: boolean }) | null;
+type Result = (VoiceAnswerResult & { dontKnow: boolean }) | null;
 
 interface BoxRun {
   phase: Phase;
@@ -207,11 +207,11 @@ export function VoicesSimulator({
     step(0);
   };
 
-  const answer = (box: VoiceBox, value: ClassAnswer | null): void => {
+  const answer = (box: VoiceBox, value: VoiceAnswer | null): void => {
     const run = runOf(box);
     const check = box.checks[run.checkIndex];
     if (!check) return;
-    const evaluated = evaluateClassAnswer(check, value, content.targetLanguage);
+    const evaluated = evaluateVoiceAnswer(check, value, content.targetLanguage);
     const results = [...run.results];
     results[run.checkIndex] = { ...evaluated, dontKnow: value === null };
     cue(evaluated.correct ? "right" : "wrong");
@@ -387,7 +387,7 @@ export function VoicesSimulator({
                   <div className="vs-check-count">
                     سؤال {run.checkIndex + 1} از {box.checks.length}
                   </div>
-                  <ClassCheckCard
+                  <VoiceCheckCard
                     key={`${box.id}-${run.checkIndex}`}
                     check={check}
                     result={result}

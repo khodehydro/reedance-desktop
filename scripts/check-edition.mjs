@@ -8,7 +8,7 @@ import { OPERATOR_FORBIDDEN_INPUTS, root } from "./edition.mjs";
  *
  *  1. dist/edition/{main,renderer}-inputs.json (written by the bundlers) list
  *     every source file in the bundles; none may match OPERATOR_FORBIDDEN_INPUTS
- *     (ReeView, ReeTalk, reels, class, approval / export, the .rdpack code).
+ *     (ReeView, ReeTalk, reels, approval / export, the .rdpack code).
  *  2. No file under dist/ contains the embedded .rdpack / signing key bytes
  *     (src/main/crypto/appkey.ts), the studio's work-package secret
  *     (src/main/workStudioKey.ts, 1.0.57), the old shared work key

@@ -1,7 +1,7 @@
 /**
  * Operator build stub of `../dev/mock` (scripts/edition.mjs, Vite only): the
  * installed app always has the preload bridge, so the browser-preview mock
- * (with its demo film, dialogue and class) is not shipped.
+ * (with its demo film and dialogue) is not shipped.
  */
 import type { StudioApi } from "@shared/types";
 

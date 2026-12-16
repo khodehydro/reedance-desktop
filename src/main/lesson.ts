@@ -161,7 +161,7 @@ export function assembleLesson(input: {
   const echo = publishEcho(content.echo);
   if (gapFill) lesson.gapFill = gapFill;
   if (echo) lesson.echo = echo;
-  // Access tier (1.0.59): the last root field; the exporter keeps it last after the class / voices blocks.
+  // Access tier (1.0.59): the last root field; the exporter keeps it last after the voices block.
   return { ...lesson, access: { tier: input.access } };
 }
 

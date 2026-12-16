@@ -98,7 +98,7 @@ test("the stub resolver only swaps the listed modules", () => {
 });
 
 test("the operator main process refuses every studio-only channel and keeps the song ones", () => {
-  for (const channel of [CH.exportRun, CH.exportQuick, CH.exportPublish, CH.reviewApprove, CH.statsGet, CH.reelsSave, CH.classState, CH.reeviewImport, CH.reeviewCutFfmpeg]) {
+  for (const channel of [CH.exportRun, CH.exportQuick, CH.exportPublish, CH.reviewApprove, CH.statsGet, CH.reelsSave, CH.reeviewImport, CH.reeviewCutFfmpeg]) {
     assert.ok(STUDIO_ONLY_CHANNELS.has(channel), channel);
   }
   for (const channel of [CH.projectImport, CH.mediaSelectAudio, CH.marksSave, CH.autoSyncRun, CH.ttsGenerate, CH.voicesRecord, CH.imageGenerate, CH.workExport, CH.workPreview, CH.workImport]) {

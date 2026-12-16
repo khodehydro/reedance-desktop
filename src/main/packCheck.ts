@@ -216,8 +216,6 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     mediaCheck(lesson.media?.audio, "audio");
     mediaCheck(lesson.media?.cover, "cover");
     mediaCheck(lesson.media?.storyAudio, "story audio");
-    mediaCheck(lesson.media?.classTeacher, "class teacher audio");
-    mediaCheck(lesson.media?.classModel, "class model audio");
   }
 
   if (content !== undefined) {

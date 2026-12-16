@@ -24,11 +24,12 @@ import {
   type SongVoices,
   type VoiceAudio,
   type VoiceCheck,
+  ruleContext,
 } from "../src/shared/songVoices";
-import { ruleContext } from "../src/shared/songClass";
 import { boundProblems, padBounds, voiceBoundsFromEnvelope, voicesReadiness, emptyVoicesStore, normalizeVoicesStore } from "../src/shared/voicesStore";
-import { energyEnvelope } from "../src/shared/autoSync";
-import { evaluateClassAnswer, type ClassAnswer } from "../src/shared/classAnswer";
+import { ENVELOPE_HOP_MS, energyEnvelope } from "../src/shared/autoSync";
+import { evaluateVoiceAnswer, type VoiceAnswer } from "../src/shared/voiceAnswer";
+import { splitBySilence } from "../src/shared/silenceSplit";
 import { closeDatabase, openDatabase } from "../src/main/db";
 import { importDraftFile } from "../src/main/import";
 import { importAudio } from "../src/main/media";
@@ -230,8 +231,8 @@ test("publishedVoices drops the scripts, adds one audio per box and validates ag
   assert.ok(draftShape.boxes.every((box) => box.audio === undefined));
 });
 
-test("evaluateClassAnswer works for every voice check type (right, wrong, don't know)", () => {
-  const right = (check: VoiceCheck): ClassAnswer => {
+test("evaluateVoiceAnswer works for every voice check type (right, wrong, don't know)", () => {
+  const right = (check: VoiceCheck): VoiceAnswer => {
     switch (check.type) {
       case "choice":
       case "listen":
@@ -250,8 +251,8 @@ test("evaluateClassAnswer works for every voice check type (right, wrong, don't 
   for (const box of voices.boxes) {
     for (const check of box.checks) {
       seen.add(check.type);
-      assert.equal(evaluateClassAnswer(check, right(check)).correct, true, `${box.id} ${check.type}`);
-      const none = evaluateClassAnswer(check, null);
+      assert.equal(evaluateVoiceAnswer(check, right(check)).correct, true, `${box.id} ${check.type}`);
+      const none = evaluateVoiceAnswer(check, null);
       assert.equal(none.correct, false);
       assert.ok(none.correctText.length > 0);
     }
@@ -568,11 +569,10 @@ test("the pack ZIP takes up to six box voices, each at most once, and no unknown
     { name: "audio.mp3", data: bytes, compress: true },
     { name: "cover.jpg", data: bytes, compress: true },
     { name: "story.mp3", data: bytes, compress: true },
-    { name: "class-teacher.mp3", data: bytes, compress: true },
-    { name: "class-model.mp3", data: bytes, compress: true },
   ];
   const all = [1, 2, 3, 4, 5, 6].map((index) => ({ name: `voice-v-${index}.mp3` as ZipEntryInput["name"], data: bytes, compress: true }));
-  assert.equal(readZipStrict(buildZip([...base, ...all])).entries.length, 12);
+  assert.equal(readZipStrict(buildZip([...base, ...all])).entries.length, 10);
+  assert.throws(() => buildZip([...base, ...all, { name: "class-teacher.mp3" as ZipEntryInput["name"], data: bytes, compress: true }]), /2\.\.10 entries/);
   assert.throws(() => buildZip([...base.slice(0, 2), all[0], { ...all[0], name: "voice-v-1.wav" }]), /at most one/);
   assert.throws(() => buildZip([...base.slice(0, 2), { ...all[0], name: "voice-v-7.mp3" as ZipEntryInput["name"] }]), /unknown voice entry/);
 });
@@ -617,4 +617,40 @@ test("recording in the Studio (1.0.49): a box take becomes that box's MP3; a tak
   assert.equal(doc.files["v-3"].cutFrom?.sourceSha, doc.source?.sha256);
   readiness = voicesState(projectId, content).readiness;
   assert.equal(readiness.complete, true, readiness.blockersEn.join("; "));
+});
+
+test("splitBySilence finds the box boundaries at the pauses the text lengths predict", () => {
+  const hop = ENVELOPE_HOP_MS;
+  const frames = (ms: number): number => Math.round(ms / hop);
+  const parts: number[] = [];
+  const push = (ms: number, value: number): void => {
+    for (let index = 0; index < frames(ms); index += 1) parts.push(value);
+  };
+  // The envelope is in dB (energyEnvelope): speech about -12, pauses about -80.
+  push(300, -80);
+  push(2000, -12);
+  push(700, -80);
+  push(1000, -12);
+  push(700, -80);
+  push(3000, -12);
+  push(300, -80);
+  const pieces = splitBySilence(Float32Array.from(parts), [20, 10, 30]);
+  assert.equal(pieces.length, 3);
+  assert.ok(
+    pieces.every((piece) => piece.confidence >= 0.75),
+    "three clear pauses for three pieces",
+  );
+  const near = (value: number, expected: number): boolean => Math.abs(value - expected) <= 200;
+  assert.ok(near(pieces[0].startMs, 300), `first start ${pieces[0].startMs}`);
+  assert.ok(near(pieces[1].startMs, 3000), `second start ${pieces[1].startMs}`);
+  assert.ok(near(pieces[2].startMs, 4700), `third start ${pieces[2].startMs}`);
+  for (let index = 1; index < pieces.length; index += 1) assert.ok(pieces[index].startMs >= pieces[index - 1].endMs, "no overlap");
+  // Too few pauses: still one piece per box, flagged low.
+  const flat = splitBySilence(new Float32Array(frames(4000)).fill(-12), [1, 1, 1]);
+  assert.equal(flat.length, 3);
+  assert.ok(flat.every((piece) => piece.confidence < 0.6));
+  assert.ok(flat[2].startMs > 2000, "proportional split over the whole clip");
+  const silent = splitBySilence(new Float32Array(frames(3000)).fill(-90), [1, 1]);
+  assert.equal(silent.length, 2);
+  assert.ok(silent[1].startMs >= 1000 && silent[1].startMs <= 2000, `silent clip split ${JSON.stringify(silent)}`);
 });

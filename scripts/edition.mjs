@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
  *   REEDANCE_EDITION=operator  Reedance Operator, the song operator's app.
  *
  * For the operator build every module below is replaced by its stub at
- * bundle time, so ReeView, ReeTalk, the reels, the class, approval / export
+ * bundle time, so ReeView, ReeTalk, the reels, approval / export
  * and the .rdpack keys are not in the operator installer at all (not merely
  * hidden). `scripts/check-edition.mjs` scans the built bundles and fails the
  * build if any of them slipped through. Each stub exports the same names
@@ -40,14 +40,13 @@ export const OPERATOR_STUBS = {
   "src/renderer/components/ReelsTab": "src/renderer/operator/ReelsTab.stub.tsx",
   "src/renderer/components/ReeTalkEditors": "src/renderer/operator/ReeTalkEditors.stub.tsx",
   "src/renderer/components/ReeTalkOverviewTab": "src/renderer/operator/ReeTalkOverviewTab.stub.tsx",
-  "src/renderer/components/class/ClassTab": "src/renderer/operator/ClassTab.stub.tsx",
   "src/renderer/components/ReviewExportTab": "src/renderer/operator/ReviewExportTab.stub.tsx",
   "src/renderer/components/StatsPage": "src/renderer/operator/StatsPage.stub.tsx",
 };
 
 /**
  * Swapped only in the operator's Vite build: the browser-preview mock (demo
- * ReeView film, ReeTalk dialogue, class) is never needed inside Electron. The
+ * ReeView film, ReeTalk dialogue) is never needed inside Electron. The
  * renderer smoke tests keep the real mock (they run in jsdom without a bridge).
  */
 export const OPERATOR_VITE_STUBS = {

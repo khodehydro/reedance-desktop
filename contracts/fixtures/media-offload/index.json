@@ -252,31 +252,6 @@
   ],
   "lessons": [
     {
-      "file": "class.lesson.json",
-      "kind": "song",
-      "groups": [
-        "song",
-        "class"
-      ],
-      "removable": [
-        {
-          "group": "song",
-          "path": "audio.wav",
-          "sha256": "bff9ae2d1c0defb0f2b9070f43439fcb723621dbeb1cca5e2dbadcd9bfb13c68"
-        },
-        {
-          "group": "class",
-          "path": "class-teacher.mp3",
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
-        },
-        {
-          "group": "class",
-          "path": "class-model.mp3",
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
-        }
-      ]
-    },
-    {
       "file": "voices.lesson.json",
       "kind": "song",
       "groups": [
@@ -621,7 +596,6 @@
       "expect": {
         "songAudio": true,
         "storyNarration": false,
-        "classLesson": false,
         "voicesAudio": false,
         "voicesListenChecks": false,
         "dialogueAudio": false,
@@ -639,43 +613,6 @@
       "expect": {
         "songAudio": false,
         "storyNarration": false,
-        "classLesson": false,
-        "voicesAudio": false,
-        "voicesListenChecks": false,
-        "dialogueAudio": false,
-        "clipVideo": false,
-        "text": true
-      }
-    },
-    {
-      "name": "class-lesson-song-removed",
-      "source": "class.lesson.json",
-      "kind": "song",
-      "removed": [
-        "song"
-      ],
-      "expect": {
-        "songAudio": false,
-        "storyNarration": false,
-        "classLesson": false,
-        "voicesAudio": false,
-        "voicesListenChecks": false,
-        "dialogueAudio": false,
-        "clipVideo": false,
-        "text": true
-      }
-    },
-    {
-      "name": "class-lesson-class-removed",
-      "source": "class.lesson.json",
-      "kind": "song",
-      "removed": [
-        "class"
-      ],
-      "expect": {
-        "songAudio": true,
-        "storyNarration": false,
-        "classLesson": false,
         "voicesAudio": false,
         "voicesListenChecks": false,
         "dialogueAudio": false,
@@ -693,7 +630,6 @@
       "expect": {
         "songAudio": true,
         "storyNarration": false,
-        "classLesson": false,
         "voicesAudio": false,
         "voicesListenChecks": true,
         "dialogueAudio": false,
@@ -711,7 +647,6 @@
       "expect": {
         "songAudio": false,
         "storyNarration": false,
-        "classLesson": false,
         "voicesAudio": true,
         "voicesListenChecks": false,
         "dialogueAudio": false,
@@ -729,7 +664,6 @@
       "expect": {
         "songAudio": false,
         "storyNarration": false,
-        "classLesson": false,
         "voicesAudio": false,
         "voicesListenChecks": false,
         "dialogueAudio": false,
@@ -747,7 +681,6 @@
       "expect": {
         "songAudio": false,
         "storyNarration": false,
-        "classLesson": false,
         "voicesAudio": false,
         "voicesListenChecks": false,
         "dialogueAudio": false,

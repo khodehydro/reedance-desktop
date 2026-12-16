@@ -17,7 +17,6 @@ import { ensureStudioKeys, getAesKey, getSigningPrivateKey, getSigningPublicKey,
 import { assertInside, packageDirFor, writeFileAtomic } from "./paths";
 import {
   buildLessonForExport,
-  classForExport,
   buildReeTalkForExport,
   exportGatesFor,
   exportRow,
@@ -33,7 +32,7 @@ import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
 import { decryptPack, encryptPack, packFileName, parsePackHeader } from "./crypto/pack";
 import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ZipEntryInput, type ZipProfile } from "./crypto/zip";
-import { normalizeKey, validatePublishedClass, validatePublishedVoices, validateLessonSemantics, validateLessonStructure } from "./validation";
+import { normalizeKey, validatePublishedVoices, validateLessonSemantics, validateLessonStructure } from "./validation";
 import { voicesForExport } from "./voices";
 import { refreshHostCopy } from "./hostCopy";
 import { resolveExportAccess, type AccessDecision } from "./contentAccess";
@@ -225,39 +224,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   let lesson = built.lesson;
   // Practice v2 (1.0.61): listening / speaking questions, gapFill and echo, always as authored (1.0.62).
   const practice = practiceSummary(lesson);
-  // Song class (1.0.46): a complete class always goes in; an incomplete one never blocks the song.
-  const classPart = classForExport(projectId, stored);
-  let classSkipped = classPart.skippedReason;
-  let classSkippedFa = classPart.skippedReasonFa;
-  if (classPart.published) {
-    const { cls, teacher, model } = classPart.published;
-    const candidate: Lesson = {
-      ...lesson,
-      media: {
-        ...lesson.media,
-        classTeacher: {
-          path: `class-teacher.${teacher.audio.extension}` as NonNullable<Lesson["media"]["classTeacher"]>["path"],
-          mimeType: teacher.audio.mimeType,
-          durationMs: teacher.audio.durationMs,
-          sha256: teacher.audio.sha256,
-        },
-        classModel: {
-          path: `class-model.${model.audio.extension}` as NonNullable<Lesson["media"]["classModel"]>["path"],
-          mimeType: model.audio.mimeType,
-          durationMs: model.audio.durationMs,
-          sha256: model.audio.sha256,
-        },
-      },
-      class: cls,
-    };
-    const classProblems = [...validateLessonStructure(candidate), ...validatePublishedClass(candidate).filter((issue) => issue.severity === "error")];
-    if (classProblems.length) {
-      classSkipped = `class: ${classProblems[0].path} ${classProblems[0].message}`;
-      classSkippedFa = `کلاس با قرارداد lesson.json نمی‌خواند: ${classProblems[0].path} ${classProblems[0].message}`;
-    } else lesson = candidate;
-  }
-  if (classSkipped) audit(projectId, "class-not-published", "system", { reason: classSkipped });
-  // Teacher voices (1.0.48): the same rule — complete voices always go in; never blocks the song.
+  // Teacher voices (1.0.48): complete voices always go in; incomplete ones never block the song.
   const voicesPart = voicesForExport(projectId, stored);
   let voicesSkipped = voicesPart.skippedReason;
   let voicesSkippedFa = voicesPart.skippedReasonFa;
@@ -271,7 +238,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   }
   if (voicesSkipped) audit(projectId, "voices-not-published", "system", { reason: voicesSkipped });
   // Access tier (1.0.59, required 1.0.62): set by buildLessonForExport, authenticated with the rest of lesson.json by the pack's AES-GCM tag.
-  // It is moved to the end so the class / voices blocks never change its place in the file.
+  // It is moved to the end so the voices block never changes its place in the file.
   const { access: tierBlock, ...rest } = lesson;
   lesson = { ...rest, access: tierBlock };
   const semantic = validateLessonSemantics(lesson, media.durationMs, media.audioSha256);
@@ -319,12 +286,6 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       data: storyBytes,
       compress: true,
     });
-  }
-  if (lesson.class && classPart.published) {
-    entries.push(
-      { name: lesson.media.classTeacher!.path, data: classPart.published.teacher.bytes, compress: true },
-      { name: lesson.media.classModel!.path, data: classPart.published.model.bytes, compress: true },
-    );
   }
   if (lesson.voices && voicesPart.published) {
     for (const file of voicesPart.published.files) entries.push({ name: file.name as ZipEntryInput["name"], data: file.bytes, compress: true });
@@ -464,7 +425,6 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       packOnly: true,
       releaseEmbedded: embedRelease,
       usedTestKeys: false,
-      classPublished: !!lesson.class,
       voicesPublished: !!lesson.voices,
       accessTier: access.tier,
     });
@@ -485,12 +445,6 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     ...(coverPath ? { coverPath } : {}),
     ...host,
     releaseEmbedded: embedRelease,
-    ...(stored.class
-      ? {
-          classPublished: !!lesson.class,
-          ...(classSkipped ? { classSkippedReason: classSkipped, classSkippedReasonFa: classSkippedFa ?? classSkipped } : {}),
-        }
-      : {}),
     ...(stored.voices
       ? {
           voicesPublished: !!lesson.voices,
@@ -821,14 +775,6 @@ export function verifyArtifacts(input: VerifyInput) {
       if (sha256Hex(storyBytes) !== lesson.media.storyAudio.sha256) throw new Error("story audio hash mismatch inside the pack");
       detail.push("story audio sha256 ok");
     }
-    for (const classAudio of [lesson.media.classTeacher, lesson.media.classModel]) {
-      if (!classAudio) continue;
-      const bytes = zip.files[classAudio.path];
-      if (!bytes) throw new Error(`pack is missing ${classAudio.path} referenced by lesson.json`);
-      if (sha256Hex(bytes) !== classAudio.sha256) throw new Error(`${classAudio.path} hash mismatch inside the pack`);
-      detail.push(`${classAudio.path} sha256 ok`);
-    }
-    if (!!lesson.class !== !!(lesson.media.classTeacher && lesson.media.classModel)) throw new Error("class and its two recordings must ship together");
     const declaredVoices = new Set<string>();
     for (const box of lesson.voices?.boxes ?? []) {
       if (!box.audio) throw new Error(`voice box ${box.id} has no audio in lesson.json`);

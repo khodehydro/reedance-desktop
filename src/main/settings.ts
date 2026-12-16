@@ -20,14 +20,13 @@ const DEFAULT_SETTINGS: Settings = {
  * Publishing switches retired in 1.0.31: highlights, the version inside a
  * song's lesson.json and the song words in the story are always published.
  * Retired in 1.0.62 (nothing was released yet, so there is no older app to
- * protect): the class, the teacher voices, the access tier and practice v2
+ * protect): the teacher voices, the access tier and practice v2
  * always go into the pack.
  */
 const RETIRED_KEYS = [
   "publishHighlights",
   "embedReleaseInLesson",
   "publishStoryWordLinks",
-  "publishClass",
   "publishVoices",
   "publishAccess",
   "publishPractice",

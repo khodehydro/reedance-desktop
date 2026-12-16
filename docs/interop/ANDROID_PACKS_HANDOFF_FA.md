@@ -1,17 +1,18 @@
 # راهنمای تحویل اندروید: پریمیومِ کل بسته، همهٔ سؤال‌ها از JSON، حذف صوت برای آزاد کردن حافظه
 
-> از Studio 1.0.61، بازنویسی برای 1.0.62 · ریپوی مرجع: `khodehydro/reedance-desktop` · اپ: `khodehydro/reedance-android`
-> این سند **سند اصلی** برای ایجنت اندروید و برنامه‌نویس سرور/پنل است. سه بخش دارد و هر بخش به‌تنهایی قابل اجراست:
+> از Studio 1.0.61، بازنویسی برای 1.0.62، بخش D در 1.0.67 · ریپوی مرجع: `khodehydro/reedance-desktop` · اپ: `khodehydro/reedance-android`
+> این سند **سند اصلی** برای ایجنت اندروید و برنامه‌نویس سرور/پنل است. چهار بخش دارد و هر بخش به‌تنهایی قابل اجراست:
 >
 > - **بخش A:** پریمیومِ کل بسته (نوع دسترسی داخل بسته، پنل، قفل آفلاین با اشتراک امضاشده).
 > - **بخش B:** همهٔ سؤال‌ها و تمرین‌ها، از جمله سؤال‌های شنیداری، فقط از `lesson.json`. اپ دیگر هیچ سؤالی نمی‌سازد. **این بخش تازه است.**
 > - **بخش C:** حذف صوت بسته برای آزاد کردن حافظه، بدون حذف محتوای آموزشی، و برگرداندنش با دانلود دوباره.
+> - **بخش D (1.0.67):** حذف کامل «کلاس آهنگ» از اپ. ویس‌ها و سؤال‌هایشان جای آن را گرفته‌اند. **این بخش تازه است.**
 >
 > بخش‌های A و C سند کامل جداگانه دارند و این سند خلاصهٔ تصمیم‌ها، تغییرات دقیق کد فعلی اندروید و ترتیب کار را می‌دهد:
 > [`PREMIUM_ACCESS_ANDROID_FA.md`](PREMIUM_ACCESS_ANDROID_FA.md) و [`MEDIA_OFFLOAD_ANDROID_FA.md`](MEDIA_OFFLOAD_ANDROID_FA.md). هر جا جزئیاتی اینجا نیامده (مثلاً امضای سرور یا شکل فایل وضعیت)، همان سند معتبر است.
 > **بخش B کامل و خودبسنده است** و سند دیگری لازم ندارد.
 >
-> **از 1.0.62 همه‌چیز «از صفر» است:** هنوز هیچ آهنگ یا بسته‌ای منتشر نشده و اپ هم منتشر نشده است. برای همین هیچ کلید روشن/خاموش، هیچ «بستهٔ قدیمی» و هیچ رفتار سازگاری با گذشته وجود ندارد. **هر** بسته‌ای که استودیو می‌سازد `access`، تمرین‌های نسخهٔ ۲ (اگر نوشته شده باشند)، کلاس و ویس‌ها (اگر کامل باشند) را دارد، و اپ بسته‌ای را که با این قرارداد نمی‌خواند نصب نمی‌کند.
+> **از 1.0.62 همه‌چیز «از صفر» است:** هنوز هیچ آهنگ یا بسته‌ای منتشر نشده و اپ هم منتشر نشده است. برای همین هیچ کلید روشن/خاموش، هیچ «بستهٔ قدیمی» و هیچ رفتار سازگاری با گذشته وجود ندارد. **هر** بسته‌ای که استودیو می‌سازد `access`، تمرین‌های نسخهٔ ۲ (اگر نوشته شده باشند) و ویس‌ها (اگر کامل باشند) را دارد، و اپ بسته‌ای را که با این قرارداد نمی‌خواند نصب نمی‌کند.
 >
 > **فیکسچرهای 1.0.62 را دوباره کپی کن** (همه با `access` ساخته شده‌اند و نام بسته‌ها عوض شده است):
 > - **بردار ثابت قرارداد دوباره کلید خورد.** `contracts/fixtures/keys.test.json`، `latest.json`، `manifest-payload.json` و بستهٔ تازهٔ `v000001-923db4144cf18a7f2c734059d54acfd3fc52e213ca6400b9998a715ffdd566fd.rdpack` را **با هم** در `app/src/test/resources` بگذار (بستهٔ قبلی `v000001-93b278…` حذف شد). کلید عمومی تازهٔ `sig-test-v1`: `sMQwDFVZoBEz8MRDx4B4VtDyrO6NeH28NMnDmYXQ6ZE` (فقط تست). کلید `enc-test-v1` عوض نشده است. سازنده: `npm run fixture:vector` (تکرارپذیر؛ بذر کلید تست در `keys.test.json`).
@@ -29,6 +30,7 @@
 - [بخش A: پریمیومِ کل بسته](#بخش-a-پریمیوم-کل-بسته)
 - [بخش B: همهٔ سؤال‌ها و تمرین‌ها از JSON](#بخش-b-همهٔ-سؤالها-و-تمرینها-از-json)
 - [بخش C: حذف صوت برای آزاد کردن حافظه](#بخش-c-حذف-صوت-برای-آزاد-کردن-حافظه)
+- [بخش D: حذف کامل کلاس آهنگ](#بخش-d-حذف-کامل-کلاس-آهنگ)
 - [۲. اثر سه بخش بر هم](#۲-اثر-سه-بخش-بر-هم)
 - [۳. ترتیب انتشار](#۳-ترتیب-انتشار)
 - [۴. چک‌لیست نهایی](#۴-چکلیست-نهایی)
@@ -47,11 +49,11 @@
 7. سؤال ساخت جمله می‌تواند تکهٔ غلط (`extraChunks`) و تکه‌های فارسی (`chunksLanguage: "fa"`) داشته باشد. معنی فارسی جمله در `translationFa` خود سؤال است.
 8. `gapFill` برای هر سطح، واژه‌های پنهان هر سطر و **همهٔ** گزینه‌های غلط را دارد. `echo.lineIds` سطرهای «گوش بده و بخون» را دارد. نبودنِ هر کدام یعنی آن بازی برای این آهنگ نشان داده نمی‌شود.
 9. نصب‌کننده همهٔ این‌ها را با schema و قواعد معنایی (§B4) می‌سنجد. بستهٔ ناسازگار نصب نمی‌شود؛ اپ چیزی را «درست نمی‌کند».
-10. **حذف صوت:** گروه‌های رسانه (`song`، `story`، `class`، `voices`، `dialogue`، `clips`) از پوشهٔ نصب پاک می‌شوند و در `filesDir/media_offload.json` ثبت می‌شوند. فایل محتوا، کاور، پیشرفت و Room دست نمی‌خورند.
+10. **حذف صوت:** گروه‌های رسانه (`song`، `story`، `voices`، `dialogue`، `clips`) از پوشهٔ نصب پاک می‌شوند و در `filesDir/media_offload.json` ثبت می‌شوند. فایل محتوا، کاور، پیشرفت و Room دست نمی‌خورند.
 11. برگرداندن = دانلود **همان** بسته (همان نسخه و هش) و بیرون آوردن فقط فایل‌های پاک‌شده با هش اعلام‌شده در فایل محتوای نصب‌شده. اگر نسخهٔ بالاتری هست، به‌روزرسانی عادی.
 12. بدون صوت آهنگ: سؤال‌های شنیداری، «گوش بده و کامل کن» و «گوش بده و بخون» **اجرا نمی‌شوند** و شمرده نمی‌شوند (غلط ثبت نمی‌شوند). بقیهٔ سؤال‌ها مثل همیشه.
 13. قفل پریمیوم بر همه مقدم است: محتوای قفل، با صوت یا بی‌صوت، باز نمی‌شود. پاک کردن صوت همیشه مجاز است؛ برگرداندن برای بستهٔ پریمیوم اشتراک فعال می‌خواهد.
-14. هیچ کلید تنظیماتی نیست (1.0.62): استودیو نوع دسترسی، تمرین‌های نسخهٔ ۲، کلاس کامل و ویس‌های کامل را **همیشه** در بسته می‌نویسد. اپ و استودیو با هم و از صفر منتشر می‌شوند؛ بستهٔ قدیمی‌ای وجود ندارد که لازم باشد پشتیبانی شود.
+14. هیچ کلید تنظیماتی نیست (1.0.62): استودیو نوع دسترسی، تمرین‌های نسخهٔ ۲ و ویس‌های کامل را **همیشه** در بسته می‌نویسد. اپ و استودیو با هم و از صفر منتشر می‌شوند؛ بستهٔ قدیمی‌ای وجود ندارد که لازم باشد پشتیبانی شود.
 15. همهٔ قاعده‌ها با فیکسچرهای مشترک سنجیده می‌شوند (§A9، §B10، §C6). اگر کد اندروید با فیکسچر نخواند، اشکال از کد است.
 
 ---
@@ -88,7 +90,7 @@
 | A-4 | بسته بدون `access`، رکورد کاتالوگ بدون `access`، یا ناهمسانی این دو = **نصب رد می‌شود**. |
 | A-5 | بعد از نصب، **فقط** `ContentAccessStore` ملاک قفل است، نه کاتالوگ. تغییر نوع دسترسی فقط با نسخهٔ تازهٔ بسته می‌رسد. |
 | A-6 | اشتراک: منبع حقیقت سرور است. اپ فقط **پاکت امضاشده** را باور می‌کند و آن را رمزشده در `noBackupFilesDir` نگه می‌دارد. آفلاین تا `expiresAtMs` با **ساعت قابل‌اعتماد** (هرگز عقب نمی‌رود) فعال است. |
-| A-7 | بستهٔ پریمیوم بدون اشتراک: **همه‌چیز قفل** (`LessonAccess.limit(...) = 0`): درس، متن، صدا، داستان، کلاس، ویس‌ها، سؤال‌ها، واژه‌ها و کارت‌های لایتنرش، نشان‌ها. قفل یعنی **رندر نکردن**، نه تار کردن. |
+| A-7 | بستهٔ پریمیوم بدون اشتراک: **همه‌چیز قفل** (`LessonAccess.limit(...) = 0`): درس، متن، صدا، داستان، ویس‌ها، سؤال‌ها، واژه‌ها و کارت‌های لایتنرش، نشان‌ها. قفل یعنی **رندر نکردن**، نه تار کردن. |
 | A-8 | قفل هیچ داده‌ای را پاک نمی‌کند. با تمدید همه‌چیز همان‌جا برمی‌گردد. Room مهاجرت ندارد. |
 | A-9 | محتوای پایهٔ داخل اپ (`isEssentialSongId`) و همهٔ محتوای رایگان هرگز قفل نمی‌شوند. |
 
@@ -651,7 +653,7 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 | # | تصمیم |
 |---|---|
 | C-1 | **قالب بسته و schemaها برای این بخش عوض نمی‌شوند.** هر رسانه یک ورودی جدای ZIP است و `sha256`اش در فایل محتوا نوشته شده؛ همین برای حذف و برگرداندن کافی است. |
-| C-2 | پاک‌شدنی‌ها در شش گروه‌اند: `song` (`audio.*`)، `story` (`story.*`)، `class` (`class-teacher.*` + `class-model.*`)، `voices` (`voice-v-N.*`)، `dialogue` (ری‌تاک `audio.*`)، `clips` (ReeView `clip-c-N.mp4`). |
+| C-2 | پاک‌شدنی‌ها در پنج گروه‌اند: `song` (`audio.*`)، `story` (`story.*`)، `voices` (`voice-v-N.*`)، `dialogue` (ری‌تاک `audio.*`)، `clips` (ReeView `clip-c-N.mp4`). |
 | C-3 | فایل محتوا (`lesson.json`، `dialogue.json`، `reeview.json`) و کاور **هرگز** پاک نمی‌شوند. همهٔ متن، ترجمه، واژه، گرامر، داستان (متن)، سؤال‌ها و پیشرفت می‌مانند. |
 | C-4 | وضعیت حذف در `filesDir/media_offload.json` (نه Room، نه `.state` نصب‌کننده). ترتیب حذف: **اول ثبت، بعد پاک کردن فایل**. ترتیب برگرداندن: **اول فایل، بعد پاک کردن ثبت**. در هر شروع اپ یک بار `reconcile`. |
 | C-5 | برگرداندن = دانلود **همان** بسته (همان نسخه و `sha256` کل فایل)، باز کردن در پوشهٔ موقت و برگرداندن **فقط** فایل‌های پاک‌شده، هر کدام با هش اعلام‌شده در فایل محتوای **نصب‌شده**. فایل محتوا جایگزین نمی‌شود. |
@@ -673,7 +675,6 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 | پخش آهنگ، هایلایت سطر، ▶ سطر، دکمهٔ «شنیدن» | گروه `song` |
 | **سؤال‌های شنیداری، «گوش بده و کامل کن»، «گوش بده و بخون»** (بخش B) | گروه `song` |
 | روایت داستان | گروه `story` |
-| کلاس | گروه `class` **و** `song` |
 | صوت ویس‌ها / سؤال‌های `listen` ویس | `voices` / `voices` و `song` |
 | ری‌تاک صوتی / ویدئوی ReeView | `dialogue` / `clips` |
 
@@ -693,6 +694,52 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 
 - `contracts/fixtures/media-offload/index.json`: حالت‌های حذف، برگرداندن، نسخهٔ بالاتر، هش ناهمخوان، قطع شدن وسط کار.
 - با بخش B: بستهٔ `practice-v2` با گروه `song` حذف‌شده → §B10 ردیف «بدون صوت».
+
+---
+
+# بخش D: حذف کامل کلاس آهنگ
+
+> Studio 1.0.67. «کلاس آهنگ» (تختهٔ متحرک، دو صدای `class-teacher` / `class-model`، فصل‌ها و قدم‌ها) دیگر **وجود ندارد**. آموزش صوتی هر آهنگ فقط **ویس‌ها** (`voices`) و سؤال‌های داخل باکس‌هاست ([`SONG_VOICES_FA.md`](SONG_VOICES_FA.md)). چون هیچ اپ یا بسته‌ای منتشر نشده، کلاس را **کامل پاک کن**؛ هیچ کد سازگاری، پرچم یا «اگر بسته کلاس داشت» نگه ندار.
+
+## D1. تصمیم‌های قطعی
+
+| # | تصمیم |
+|---|---|
+| D-1 | کلید `class` و `media.classTeacher` / `media.classModel` در `lesson.json` نیستند. schema درس `additionalProperties: false` است، پس بسته‌ای که هنوز `class` دارد **رد** می‌شود (نه نادیده گرفته). |
+| D-2 | ZIP آهنگ حداکثر **۱۰ ورودی** دارد: `lesson.json`، `audio.*`، `cover.*`، `story.*` و `voice-v-1..6.*`. نام `class-teacher.*` یا `class-model.*` ورودی ناشناخته است و بسته رد می‌شود. |
+| D-3 | گروه رسانهٔ `class` حذف می‌شود؛ گروه‌ها پنج‌تا هستند: `song`، `story`، `voices`، `dialogue`، `clips`. `offlineFeatures` دیگر `classLesson` ندارد. |
+| D-4 | صفحه، مسیر (`song-class`)، دکمهٔ ورود کلاس در صفحهٔ آهنگ، پخش‌کننده، تخته، موتور، پیشرفت ذخیره‌شده و گزارش کلاس همه حذف می‌شوند. |
+| D-5 | سؤال‌های ویس امروز از نوع‌های کلاس استفاده می‌کنند (`ClassCheck`، `ClassAnswer`، `ClassGrade`، `gradeClassCheck`، `normalizeClassAnswer`، `ClassOption`، `MatchPair`، `OrderChunk`، `ClassLyric`). این‌ها **به نام ویس منتقل می‌شوند** (مثلاً `VoiceCheckType`، `VoiceAnswer`، `VoiceGrade`، `gradeVoiceCheck`، `normalizeVoiceAnswer`، `VoiceOption`، `VoiceMatchPair`، `VoiceOrderChunk`، `VoiceLyric`) با **همان رفتار**: مرجع استودیو `src/shared/voiceAnswer.ts` (`evaluateVoiceAnswer`، `normalizeVoiceAnswer`، `shuffleNotIdentity`). `VoiceCheck.step` (شکل `ClassStep.Check`) هم حذف می‌شود و کارت سؤال مستقیم با `VoiceCheck` کار می‌کند. |
+| D-6 | Room و DataStore: اگر جدول یا کلیدی فقط برای پیشرفت کلاس هست، پاکش کن. مهاجرت لازم نیست (چیزی منتشر نشده). |
+
+## D2. تغییر فایل‌ها (اندروید)
+
+مسیرها نسبت به `android/app/src/main/java/com/hydro/reedance/` و با شاخهٔ فعلی سنجیده شده‌اند؛ پیش از حذف هر فایل، با grep مطمئن شو که فقط کلاس از آن استفاده می‌کند.
+
+| فایل | کار |
+|---|---|
+| `domain/SongClass.kt`، `domain/ClassEngine.kt`، `domain/ClassCardText.kt` | نوع‌ها و توابعی که ویس‌ها لازم دارند (D-5) را به `domain/VoiceChecks.kt` منتقل و نام‌گذاری دوباره کن؛ بقیه (تخته، cue، فصل، قدم، bank، `ClassEngine`، `ClassPlan`، `ClassProgress`، `ClassReport`، `ClassTiming`، `ClassMotion`) و خود این سه فایل را حذف کن. متن جواب درست/جواب کاربر (`classCorrectAnswerText`، `classGivenAnswerText`، `classFillBlank`، `classMatchRightOrder`) اگر در کارت ویس به کار می‌رود، با نام ویس منتقل شود. |
+| `install/ClassValidation.kt` | حذف. هر فراخوانی آن در `PackInstaller.kt` و `LessonValidation.kt` هم حذف. |
+| `install/VoiceValidation.kt` | `normalizeClassAnswer` → `normalizeVoiceAnswer`. |
+| `install/StrictPackZip.kt` | نام‌های `class-teacher.*` / `class-model.*` و قاعدهٔ «دو صدای کلاس با هم» حذف؛ سقف ورودی‌ها ۱۰. |
+| `install/PackInstaller.kt` | بررسی هش و مدت صدای کلاس و هر شاخهٔ `class` حذف. |
+| `install/PackMedia.kt`، `domain/MediaOffload.kt` | `MediaGroup.CLASS`، دو `add(MediaGroup.CLASS, …)` و `classLesson` حذف. |
+| `data/LocalContentRepository.kt` | `classAudioFiles` حذف. |
+| `ui/ClassScreen.kt`، `ui/ClassBoard.kt`، `ui/ClassAudioPlayer.kt`، `ui/ClassQuestionCard.kt` | حذف. اگر `VoiceQuestionCard.kt` چیزی از `ClassQuestionCard.kt` برمی‌دارد، همان تکه را به خود کارت ویس منتقل کن. |
+| `ui/App.kt` | مسیر `"song-class"` از همهٔ مجموعه‌ها، `navigate`، بازگشت و `SongClassScreen` حذف. |
+| `ui/Song.kt` | `hasClass`، `classNeedsAudio`، `openClass` و پارامتر `onClass` (و دکمه‌اش در هدر/تب‌ها) حذف. |
+| `ui/VoiceQuestionCard.kt`، `ui/VoicesScreen.kt`، `domain/SongVoices.kt` | به نوع‌های تازهٔ D-5 وصل شوند؛ هیچ import یا نام `Class…` نماند. |
+| `assets/lesson.schema.json`، `contracts/v1/lesson.schema.json` | دوباره از schema ادغام‌شده ساخته شوند **بدون** قطعهٔ کلاس. |
+| `contracts/v1/fragments/lesson-class.fragment.json`، `contracts/v1/fixtures/class.lesson.json`، `scripts/merge_class_fragment.py` | حذف؛ `scripts/test_assets.py` و `contracts/v1/README.md` به‌روز شوند. |
+| `contracts/v1/fixtures/media-offload/index.json` | دوباره از دسکتاپ کپی شود (۱ درس، ۶ حالت قابلیت، بدون گروه `class`). |
+| تست‌ها: `ClassEngineTest.kt`، `ClassCardTextTest.kt`، `SongClassPackTest.kt`، `SongClassValidationTest.kt`، `androidTest/ClassQuestionCardTest.kt` | حذف. تست‌های لازمِ ارزیابی جواب (هر ۶ نوع، «نمی‌دونم»، نرمال‌سازی) به `VoiceChecksTest.kt` منتقل شوند. `PackMediaTest.kt` و `SongVoicesPackTest.kt` بدون class. یک تست تازه: بستهٔ دارای `class` یا ورودی `class-teacher.mp3` رد می‌شود. |
+| `docs/STATUS.md`، `docs/interop/SONG_CLASS_FA.md` | بند کلاس از STATUS حذف؛ سند کلاس حذف (اسناد interop را از دسکتاپ دوباره کپی کن). |
+
+## D3. پذیرش
+
+- `grep -rniE "SongClass|ClassEngine|ClassCheck|ClassAnswer|ClassGrade|ClassStep|ClassLyric|classLesson|classTeacher|classModel|class-teacher|class-model|song-class|MediaGroup.CLASS" android contracts scripts` خالی است.
+- همهٔ تست‌های ویس (پیشین و منتقل‌شده) سبزند و رفتار سؤال‌های ویس عوض نشده است (درست → تشویق؛ غلط → بازپخش همان قسمت، سؤال تکرار نمی‌شود).
+- صفحهٔ آهنگ هیچ دکمه یا اشاره‌ای به کلاس ندارد.
 
 ---
 
@@ -748,6 +795,11 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 - [ ] بدون صوت آهنگ، سؤال‌های شنیداری و دو بازی اجرا نمی‌شوند (§C3) و شمرده نمی‌شوند.
 - [ ] همهٔ حالت‌های `media-offload/index.json` پاس.
 
+**بخش D**
+- [ ] grep §D3 خالی؛ هیچ فایل، مسیر، تست یا فیکسچر کلاس نمانده.
+- [ ] ارزیابی سؤال‌های ویس با نوع‌های `Voice…` و همان رفتار؛ تست‌هایش سبز.
+- [ ] بستهٔ دارای `class` یا `class-*.mp3` رد می‌شود؛ گروه‌های رسانه پنج‌تا.
+
 ---
 
 ## ۵. پرامپت آماده برای ایجنت اندروید
@@ -758,7 +810,7 @@ docs/interop/ANDROID_PACKS_HANDOFF_FA.md در ریپوی khodehydro/reedance-des
 (شاخهٔ arena/0bd4efcc-reedance-desktop). آن را کامل بخوان، همراه با دو سندی که بخش A و C به آن‌ها
 ارجاع می‌دهند (docs/interop/PREMIUM_ACCESS_ANDROID_FA.md و docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md).
 
-سه کار، به همین ترتیب، هر کدام با تست‌های خودش:
+چهار کار، به همین ترتیب، هر کدام با تست‌های خودش:
 1) بخش B (همهٔ سؤال‌ها از JSON): قطعهٔ contracts/lesson-practice.fragment.json دسکتاپ را جایگزین
    contracts/v1/fragments/lesson-practice.fragment.json کن و scripts/merge_practice_fragment.py را طبق §B5
    به‌روز کن؛ ۱۳ قاعدهٔ §B4 را در LessonValidation.kt بگذار؛ تولید خودکار §B6 را حذف کن و کد §B7 تا §B9
@@ -766,6 +818,7 @@ docs/interop/ANDROID_PACKS_HANDOFF_FA.md در ریپوی khodehydro/reedance-des
 2) بخش A (پریمیوم کل بسته): همهٔ جدول §A4 و سند پریمیوم، با وکتورهای contracts/fixtures/entitlement و
    بسته‌های contracts/fixtures/access-packs.
 3) بخش C (حذف صوت): سند حذف صوت، به‌علاوهٔ §C3 و §C5 این سند، با contracts/fixtures/media-offload.
+4) بخش D (حذف کامل کلاس آهنگ): جدول §D2؛ نوع‌های سؤال ویس را از کلاس جدا کن و همهٔ کد کلاس را پاک کن.
 
 قواعد: اپ هیچ سؤال، جای خالی، گزینهٔ غلط یا سطری از خودش نمی‌سازد. هیچ داده‌ای را «درست» نکن؛
 بستهٔ ناسازگار نصب نمی‌شود. هیچ اپ یا بسته‌ای هنوز منتشر نشده: هیچ کد سازگاری با «بستهٔ قدیمی»

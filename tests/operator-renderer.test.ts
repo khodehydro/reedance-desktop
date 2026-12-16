@@ -9,7 +9,7 @@ import { OPERATOR_FORBIDDEN_INPUTS, operatorStubsEsbuild } from "../scripts/edit
  * Reedance Operator renderer (1.0.55): the operator edition is bundled the way
  * the operator build does it (edition define + studio-only modules swapped for
  * their stubs) and mounted in jsdom against the mock bridge. Songs only: no
- * ReeView, ReeTalk, reels, class, statistics or .rdpack export, and the song
+ * ReeView, ReeTalk, reels, statistics or .rdpack export, and the song
  * ends in «خروجی بستهٔ کار».
  */
 const repo = path.join(__dirname, "..");
@@ -119,7 +119,7 @@ test("1.0.55: Reedance Operator — songs only, no studio pages, and the song en
   assert.ok(text().includes("Gemini TTS") && text().includes("تست همهٔ کلیدها"), "each operator enters their own Gemini keys");
   assert.ok(text().includes("Reedance Operator"));
 
-  // A song: the voices tab and the simulator, but no class, reels or export tab.
+  // A song: the voices tab and the simulator, but no reels or export tab (and no class: it is gone).
   (Array.from(doc.querySelectorAll(".nav-item")).find((item) => /داشبورد/.test(item.textContent ?? "")) as unknown as HTMLElement).click();
   await pause(150);
   const card = doc.querySelector(".project-card")!;

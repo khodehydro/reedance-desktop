@@ -54,28 +54,25 @@ test("planMediaRestore restores only the removed groups of the installed JSON", 
   assert.equal(byName.get("song-other-hash-refused")?.expect, "refuse");
   assert.equal(byName.get("reeview-restore-all-clips")?.files.length, 5);
 
-  const lesson = JSON.parse(fs.readFileSync(path.join(fixtures, "class.lesson.json"), "utf8")) as unknown;
-  const plan = planMediaRestore("song", lesson, { version: 3, sha256: "b".repeat(64), removed: ["class"] }, { version: 3, sha256: "b".repeat(64) });
+  const lesson = JSON.parse(fs.readFileSync(path.join(fixtures, "voices.lesson.json"), "utf8")) as unknown;
+  const plan = planMediaRestore("song", lesson, { version: 3, sha256: "b".repeat(64), removed: ["voices"] }, { version: 3, sha256: "b".repeat(64) });
   assert.equal(plan.action, "restore-media");
   if (plan.action === "restore-media")
     assert.deepEqual(
       plan.files.map((file) => file.path),
-      ["class-teacher.mp3", "class-model.mp3"],
+      ["voice-v-1.mp3", "voice-v-2.mp3", "voice-v-3.mp3"],
     );
 });
 
-test("offline features: text always stays, the class needs its tracks and the song", () => {
+test("offline features: text always stays, voice listen checks need the song", () => {
   const voices = JSON.parse(fs.readFileSync(path.join(fixtures, "voices.lesson.json"), "utf8")) as unknown;
-  const lesson = JSON.parse(fs.readFileSync(path.join(fixtures, "class.lesson.json"), "utf8")) as unknown;
   assert.deepEqual(mediaGroupsOf("song", voices), ["song", "voices"]);
-  assert.equal(offlineFeatures("song", lesson, ["song"]).classLesson, false);
-  assert.equal(offlineFeatures("song", lesson, []).classLesson, true);
   const noVoiceAudio = offlineFeatures("song", voices, ["voices"]);
   assert.equal(noVoiceAudio.voicesAudio, false);
   assert.equal(noVoiceAudio.voicesListenChecks, true);
   assert.equal(offlineFeatures("song", voices, ["song"]).voicesListenChecks, false);
   for (const item of committed.features) assert.equal(item.expect.text, true);
-  assert.equal(MEDIA_GROUPS.length, 6);
+  assert.equal(MEDIA_GROUPS.length, 5);
   assert.deepEqual(removableMedia("song", null), []);
 });
 

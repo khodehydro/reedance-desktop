@@ -3,7 +3,6 @@ import { Readable } from "node:stream";
 import { protocol } from "electron";
 import { readMedia } from "./projects";
 import { reelAssetMime, reelAssetPath } from "./reels";
-import { classAssetMime, classAssetPath } from "./classStore";
 import { voiceAssetMime, voiceAssetPath } from "./voicesStore";
 import { reeviewClipPath, reeviewPlayableMime, reeviewPlayablePath } from "./reeview";
 
@@ -61,12 +60,6 @@ export function registerMediaProtocol(): void {
         if (!stored) return new Response("not found", { status: 404 });
         file = stored;
         type = reelAssetMime(projectId);
-      } else if (kind === "class" && projectId) {
-        // Class store (1.0.46): the two class recordings, content-addressed.
-        const stored = classAssetPath(projectId);
-        if (!stored) return new Response("not found", { status: 404 });
-        file = stored;
-        type = classAssetMime(projectId);
       } else if (kind === "voices" && projectId) {
         // Voices store (1.0.48): box recordings and the single recording, content-addressed.
         const stored = voiceAssetPath(projectId);

@@ -61,15 +61,43 @@ function editionLibrary(data: LibraryData): LibraryData {
   return IS_OPERATOR ? { ...data, projects: data.projects.filter((project) => project.kind === "song") } : data;
 }
 
-/** From the first frame (performance.now() = 0): the mascot's entrance (100 + 560 ms) and a short hold, as on Android. */
-const SPLASH_MIN_MS = 900;
+/**
+ * How long the brand splash stays on screen at least, counted from the moment the window is really visible
+ * (public/boot-splash.js stores it in data-shown-at): its whole entrance (about 1.6 s) plus a short hold.
+ */
+const SPLASH_MIN_VISIBLE_MS = 2200;
 
-/** The brand splash of index.html fades out (300 ms, the mascot grows 5%) and is removed. */
+/** The brand splash of index.html fades out (460 ms, the stage grows 5%) and is removed. */
 function leaveBootSplash(): void {
   const splash = document.getElementById("boot-splash");
   if (!splash || splash.classList.contains("leaving")) return;
   splash.classList.add("leaving");
-  window.setTimeout(() => splash.remove(), 340);
+  window.setTimeout(() => splash.remove(), 500);
+}
+
+/**
+ * Leaves the splash once it has been seen for SPLASH_MIN_VISIBLE_MS. While the window is still hidden there is no
+ * shown-at yet, so this waits for boot-splash.js to report it. Without that script (tests) the page start counts.
+ */
+function leaveBootSplashWhenSeen(): () => void {
+  const splash = document.getElementById("boot-splash");
+  if (!splash) return () => undefined;
+  let timer = 0;
+  const schedule = (): boolean => {
+    const armed = splash.hasAttribute("data-armed");
+    const shownAt = armed ? Number(splash.getAttribute("data-shown-at") ?? NaN) : 0;
+    if (!Number.isFinite(shownAt)) return false;
+    timer = window.setTimeout(leaveBootSplash, Math.max(0, shownAt + SPLASH_MIN_VISIBLE_MS - performance.now()));
+    return true;
+  };
+  const onShown = (): void => {
+    if (schedule()) splash.removeEventListener("reedance-splash-shown", onShown);
+  };
+  if (!schedule()) splash.addEventListener("reedance-splash-shown", onShown);
+  return () => {
+    splash.removeEventListener("reedance-splash-shown", onShown);
+    window.clearTimeout(timer);
+  };
 }
 
 function AppInner(): React.ReactElement {
@@ -151,11 +179,10 @@ function AppInner(): React.ReactElement {
     void bootstrap();
   }, [bootstrap]);
 
-  // The brand splash (index.html) leaves once the library is loaded, and never before its entrance has played.
+  // The brand splash (index.html) leaves once the library is loaded, and never before it has been seen long enough.
   useEffect(() => {
     if (!booted) return;
-    const timer = setTimeout(leaveBootSplash, Math.max(0, SPLASH_MIN_MS - performance.now()));
-    return () => clearTimeout(timer);
+    return leaveBootSplashWhenSeen();
   }, [booted]);
 
   useEffect(() => {

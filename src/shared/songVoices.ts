@@ -1,5 +1,5 @@
 import type { DraftContent, Issue, LyricLine } from "./types";
-import { normalizeClassAnswer, ruleContext, type ClassRuleContext } from "./songClass";
+import { normalizeVoiceAnswer } from "./voiceAnswer";
 
 /**
  * Teacher voices tab «ویس‌ها» (Studio 1.0.48, docs/interop/SONG_VOICES_FA.md,
@@ -162,7 +162,7 @@ export const VOICE_TARGET = {
   checksMax: 3,
 } as const;
 
-/** Persian speech of a teacher: about 13 characters per second (same measure as the class). */
+/** Persian speech of a teacher: about 13 characters per second. */
 export const VOICE_CHARS_PER_SECOND = 13;
 
 export function estimateBoxMs(box: Pick<VoiceBox, "scriptFa">): number {
@@ -305,6 +305,27 @@ export function boxPath(boxId: string): string {
   return `voices.boxes.${boxId}`;
 }
 
+/** What the voice rules need from the song. */
+export interface VoiceRuleContext {
+  lyrics: readonly LyricLine[];
+  targetLanguage: string;
+  lexemeIds: ReadonlySet<string>;
+  grammarIds: ReadonlySet<string>;
+  idiomIds: ReadonlySet<string>;
+  sentenceIds: ReadonlySet<string>;
+}
+
+export function ruleContext(content: DraftContent): VoiceRuleContext {
+  return {
+    lyrics: content.lyrics ?? [],
+    targetLanguage: content.targetLanguage,
+    lexemeIds: new Set((content.vocabulary ?? []).map((word) => word.lexemeId)),
+    grammarIds: new Set((content.grammar ?? []).map((item) => item.id)),
+    idiomIds: new Set((content.idioms ?? []).map((item) => item.id)),
+    sentenceIds: new Set((content.sentences ?? []).map((item) => item.id)),
+  };
+}
+
 export interface VoiceRuleOptions {
   /** Published lesson: audio is required and checked (V10, V11), teacher complete (V12). */
   published?: boolean;
@@ -326,7 +347,7 @@ export interface VoiceRuleOptions {
  *  V11 published: every box has audio voice-<id>.<ext> whose mimeType matches the extension
  *  V12 published: teacher name and gender are set
  */
-export function validateVoicesSemantics(voices: SongVoices, ctx: ClassRuleContext, options: VoiceRuleOptions = {}): Issue[] {
+export function validateVoicesSemantics(voices: SongVoices, ctx: VoiceRuleContext, options: VoiceRuleOptions = {}): Issue[] {
   const out: Issue[] = [];
   const boxes = Array.isArray(voices?.boxes) ? voices.boxes : [];
   const lineText = new Map(ctx.lyrics.map((line: LyricLine) => [line.id, line.text ?? ""]));
@@ -374,14 +395,14 @@ export function validateVoicesSemantics(voices: SongVoices, ctx: ClassRuleContex
         const ids = (check.options ?? []).map((option) => option.id);
         if (!sequential(ids, "o")) out.push(issue(where, "V5 option ids must be o-1, o-2, … in order"));
         if (!ids.includes(check.correctId)) out.push(issue(where, `V5 correctId ${check.correctId} is not an option`));
-        if (duplicates((check.options ?? []).map((option) => normalizeClassAnswer(option.text ?? ""))).length)
+        if (duplicates((check.options ?? []).map((option) => normalizeVoiceAnswer(option.text ?? ""))).length)
           out.push(issue(where, "V5 option texts must be distinct"));
         if (check.type === "listen" && !knownLine(check.lineId)) out.push(issue(where, `V2 listen.lineId: unknown or empty lyric line ${check.lineId}`));
       }
       if (check.type === "blank") {
         const text = check.text ?? "";
         if (text.split("___").length - 1 !== 1 || /_{4,}/.test(text)) out.push(issue(where, "V6 blank text needs exactly one ___ (three underscores)"));
-        const answers = (check.answers ?? []).map((answer) => normalizeClassAnswer(answer));
+        const answers = (check.answers ?? []).map((answer) => normalizeVoiceAnswer(answer));
         if (duplicates(answers).length) out.push(issue(where, "V6 blank answers must be distinct"));
         if (check.options) {
           if (duplicates(check.options).length) out.push(issue(where, "V6 blank options must be distinct"));
@@ -399,8 +420,8 @@ export function validateVoicesSemantics(voices: SongVoices, ctx: ClassRuleContex
           )
         )
           out.push(issue(where, "V7 pair ids must be p-1, p-2, … in order"));
-        if (duplicates(pairs.map((pair) => normalizeClassAnswer(pair.left ?? ""))).length) out.push(issue(where, "V7 left items must be distinct"));
-        if (duplicates(pairs.map((pair) => normalizeClassAnswer(pair.right ?? ""))).length) out.push(issue(where, "V7 right items must be distinct"));
+        if (duplicates(pairs.map((pair) => normalizeVoiceAnswer(pair.left ?? ""))).length) out.push(issue(where, "V7 left items must be distinct"));
+        if (duplicates(pairs.map((pair) => normalizeVoiceAnswer(pair.right ?? ""))).length) out.push(issue(where, "V7 right items must be distinct"));
       }
       if (check.type === "order") {
         const chunks = check.chunks ?? [];
@@ -411,7 +432,7 @@ export function validateVoicesSemantics(voices: SongVoices, ctx: ClassRuleContex
           )
         )
           out.push(issue(where, "V8 chunk ids must be c-1, c-2, … in the correct order"));
-        if (duplicates(chunks.map((chunk) => normalizeClassAnswer(chunk.text ?? ""))).length) out.push(issue(where, "V8 chunk texts must be distinct"));
+        if (duplicates(chunks.map((chunk) => normalizeVoiceAnswer(chunk.text ?? ""))).length) out.push(issue(where, "V8 chunk texts must be distinct"));
       }
       // V10
       if (check.replayFromMs !== undefined) {
@@ -463,9 +484,9 @@ export function voicesWarnings(content: DraftContent, durations: Readonly<Record
   let total = 0;
   const quizTexts = new Set<string>();
   for (const question of content.questions ?? []) {
-    quizTexts.add(normalizeClassAnswer(question.promptFa ?? ""));
-    if (question.type === "order") quizTexts.add(normalizeClassAnswer(question.chunks.map((chunk) => chunk.text).join(" ")));
-    if (question.type === "typing") quizTexts.add(normalizeClassAnswer(question.context ?? ""));
+    quizTexts.add(normalizeVoiceAnswer(question.promptFa ?? ""));
+    if (question.type === "order") quizTexts.add(normalizeVoiceAnswer(question.chunks.map((chunk) => chunk.text).join(" ")));
+    if (question.type === "typing") quizTexts.add(normalizeVoiceAnswer(question.context ?? ""));
   }
   quizTexts.delete("");
   const seen = new Map<string, string>();
@@ -481,7 +502,7 @@ export function voicesWarnings(content: DraftContent, durations: Readonly<Record
       // A generic instruction («جای خالی را پر کن») is no copy; the question itself is compared from 25 characters on.
       const question = [...(check.questionFa ?? "").trim()].length >= 25 ? check.questionFa : "";
       const texts = [question, check.type === "order" ? check.chunks.map((chunk) => chunk.text).join(" ") : "", check.type === "blank" ? check.text : ""];
-      if (texts.some((text) => quizTexts.has(normalizeClassAnswer(text ?? ""))))
+      if (texts.some((text) => quizTexts.has(normalizeVoiceAnswer(text ?? ""))))
         warn(`${path}.checks.${index}`, "W6 this question copies the quiz tab; a box question must be its own");
     }
     const key = `${box.focus}|${[...(box.lineIds ?? [])].sort().join(",")}`;

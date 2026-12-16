@@ -21,6 +21,11 @@
 - `lexemeId` در همهٔ زبان‌ها اسلاگ لاتین است (روسی با آوانویسی، مثل `ru:lyubov`؛ آلمانی `ä→ae`؛ فرانسوی بدون اعراب). قواعد کامل در پرامپت ایجنت محتوا آمده است.
 - اگر پیش‌نویس فیلد `level` نداشته باشد، در تب «نمای کلی» سطح A1–C2 را انتخاب کنید؛ تا آن زمان خروجی قفل است.
 
+## کلاس حذف شد؛ صفحهٔ شروع تازه (از نسخهٔ 1.0.67)
+
+- **کلاس آهنگ به‌کلی حذف شد** (در استودیو و اپراتور): زبانهٔ «کلاس»، ساخت صدای کلاس، کارت کلاس در خروجی، و بخش کلاس در بسته و راهنماها دیگر نیست. آموزش صوتی هر آهنگ فقط زبانهٔ **«ویس‌ها»** و سؤال‌های داخل باکس‌هاست. جیسونی که کلید `class` داشته باشد پذیرفته نمی‌شود.
+- **صفحهٔ شروع:** حالا واقعاً دیده می‌شود. زمانش از لحظه‌ای شمرده می‌شود که پنجره روی صفحه می‌آید، نه از لحظهٔ اجرای برنامه، و دست‌کم ۲٫۲ ثانیه می‌ماند (اگر کتابخانه دیرتر آماده شود، بیشتر). روی آبی برند، حلقه‌های صدا از پشت شخصیت Reedance موج می‌زنند. شخصیت با فنر وارد می‌شود و بعد آرام شناور می‌ماند. «Reedance» حرف‌به‌حرف بالا می‌آید و زیرش نام نسخه (STUDIO یا OPERATOR) می‌آید. یک اکولایزر کوچک تا آماده شدن برنامه می‌جنبد و بعد صفحه نرم محو می‌شود.
+
 ## آیکون و صفحهٔ شروع تازه (از نسخهٔ 1.0.66)
 
 استودیو و نرم‌افزار اپراتور حالا همان آیکون و صفحهٔ شروع اپ اندروید را دارند:
@@ -50,8 +55,8 @@
 
 هنوز هیچ آهنگ یا بسته‌ای منتشر نشده و اپ هم منتشر نشده است؛ پس استودیو دیگر هیچ کلید «انتشار …» و هیچ رفتاری برای «اپ یا بستهٔ قدیمی» ندارد. فرض این است که محتوا را از صفر آماده می‌کنیم.
 
-- **همیشه داخل بسته:** نوع دسترسی (رایگان / پریمیوم)، تمرین‌های نسخهٔ ۲ (سؤال شنیداری و گفتاری، تکه‌های غلط و فارسی، «گوش بده و کامل کن»، «گوش بده و بخون»)، کلاسِ کامل و ویس‌های کامل. کلیدهای «نوشتن نوع دسترسی»، «انتشار تمرین‌های نسخهٔ ۲»، «انتشار کلاس» و «انتشار ویس‌ها» از تنظیمات حذف شدند.
-- **کلاس یا ویس ناقص** همچنان جلوی خروجی آهنگ را نمی‌گیرد: بدون آن ساخته می‌شود و دلیلش پیش و پس از خروجی نوشته می‌شود.
+- **همیشه داخل بسته:** نوع دسترسی (رایگان / پریمیوم)، تمرین‌های نسخهٔ ۲ (سؤال شنیداری و گفتاری، تکه‌های غلط و فارسی، «گوش بده و کامل کن»، «گوش بده و بخون») و ویس‌های کامل. کلیدهای «نوشتن نوع دسترسی»، «انتشار تمرین‌های نسخهٔ ۲» و «انتشار ویس‌ها» از تنظیمات حذف شدند.
+- **ویس ناقص** همچنان جلوی خروجی آهنگ را نمی‌گیرد: بدون آن ساخته می‌شود و دلیلش پیش و پس از خروجی نوشته می‌شود.
 - **نوع دسترسی اجباری است:** بدون انتخاب «رایگان» یا «پریمیوم» خروجی ساخته نمی‌شود، و اپ بستهٔ بدون `access` را نصب نمی‌کند. مقدار `access` کاتالوگ سایت باید با بسته یکی باشد (پریمیوم = `paid`)؛ نبودنش یا فرقش = نصب رد می‌شود.
 - **سؤال ساخت جمله** (به زبان آهنگ) همیشه معنی فارسی می‌خواهد؛ اپ معنی را حدس نمی‌زند.
 - **شبیه‌سازها مثل اپ:** آهنگ یا فیلم پریمیوم بدون اشتراک یعنی **همه‌چیز قفل** (نه «صحنهٔ اول» یا «باکس اول» رایگان). باکس اول ویس‌ها دیگر «رایگان» علامت نمی‌خورد.
@@ -75,7 +80,7 @@
 بسته‌ها دانلودی‌اند و بیشتر حجمشان صوت (یا ویدئوی ReeView) است. در اپ اندروید کاربر می‌تواند **صوت یک بسته را پاک کند** تا حافظه آزاد شود. متن، ترجمه، واژه‌ها، گرامر، سؤال‌ها، داستان، یادداشت ویس‌ها، کارت‌های مرور، واژه‌های نشان‌دار و پیشرفتش **همه می‌مانند**. هر وقت صوت را خواست، همان بسته را دوباره دانلود می‌کند و **فقط صوت برمی‌گردد**؛ چیز دیگری عوض نمی‌شود. اگر در این فاصله نسخهٔ تازه‌تری منتشر کرده باشید، دانلود همان به‌روزرسانی عادی است و نسخهٔ تازه با صوت کامل نصب می‌شود.
 
 - **قالب بسته برای این کار عوض نشده است.** هر فایل صوت جدا و با هش خودش داخل بسته است.
-- **پس از خروجی**، کارت نتیجه («بازبینی و خروجی»، و برای ReeView «برش و بسته») سطر «حجم در گوشی» دارد: چقدر محتوای آموزشی همیشه می‌ماند و کاربر چقدر صوت (به تفکیک صوت آهنگ، داستان، کلاس و ویس‌ها، یا ویدئوی کارت‌ها) می‌تواند پاک کند.
+- **پس از خروجی**، کارت نتیجه («بازبینی و خروجی»، و برای ReeView «برش و بسته») سطر «حجم در گوشی» دارد: چقدر محتوای آموزشی همیشه می‌ماند و کاربر چقدر صوت (به تفکیک صوت آهنگ، داستان و ویس‌ها، یا ویدئوی کارت‌ها) می‌تواند پاک کند.
 - **شبیه‌ساز:** در زبانهٔ «پیش‌نمایش» آهنگ، کلید **«شبیه‌سازی: صوت از گوشی حذف شده»** نشان می‌دهد کاربر بدون صوت چه می‌بیند. نوار پخش جایش را به «دانلود صوت» می‌دهد، دکمه‌های ▶ و «شنیدن» نیستند، داستان خوانندهٔ ساده است و همهٔ متن‌ها و کارت‌ها هستند.
 - **نکته برای انتشار:** فایل نسخه‌ای را که کاربران نصب دارند تا وقتی نسخهٔ تازه‌تری جایش نیامده روی هاست نگه دارید. برگرداندن صوت همان فایل را دوباره دانلود می‌کند.
 
@@ -86,7 +91,7 @@
 هر آهنگ، دیالوگ ری‌تاک و فیلم ReeView پیش از خروجی نهایی یک **نوع دسترسی** می‌گیرد:
 
 - **رایگان:** برای همه باز است و هیچ‌وقت قفل نمی‌شود.
-- **پریمیوم (اشتراکی):** فقط با اشتراک فعال باز است. وقتی اشتراک کاربر تمام شود، **همهٔ** محتوای آن بسته در اپ اندروید قفل می‌شود (درس، متن، صدا، داستان، کلاس، ویس‌ها، واژه‌ها، کارت‌های مرور و نشان‌ها)، حتی اگر بسته را دانلود کرده و آفلاین باشد. با تمدید، همه با همان پیشرفت برمی‌گردند.
+- **پریمیوم (اشتراکی):** فقط با اشتراک فعال باز است. وقتی اشتراک کاربر تمام شود، **همهٔ** محتوای آن بسته در اپ اندروید قفل می‌شود (درس، متن، صدا، داستان، ویس‌ها، واژه‌ها، کارت‌های مرور و نشان‌ها)، حتی اگر بسته را دانلود کرده و آفلاین باشد. با تمدید، همه با همان پیشرفت برمی‌گردند.
 
 **کجا انتخاب می‌شود:**
 
@@ -110,11 +115,11 @@
 | نصب‌کننده | `Reedance-Studio-Setup-…exe` | `Reedance-Operator-Setup-…exe` |
 | آهنگ: تایم‌لاین، متن و واژه، داستان، آموزش، آزمون، ویس‌ها، شبیه‌ساز اندروید | ✓ | ✓ |
 | سینک خودکار Whisper، LRCLIB، جداکنندهٔ صدا، Gemini (صدا و تصویر) | ✓ | ✓ (هر اپراتور کلید Gemini خودش را می‌گذارد) |
-| ری‌تاک، ReeView، ریلز، کلاس، آمار | ✓ | — |
+| ری‌تاک، ReeView، ریلز، آمار | ✓ | — |
 | بازبینی و خروجی `.rdpack`، انتشار، کلیدهای بسته | ✓ | — |
 | خروجی «بستهٔ کار» (`.rdwork`) | ✓ | ✓ |
 
-**چرا امن است:** در نصب‌کنندهٔ اپراتور کد بخش‌های استودیو اصلاً نیست؛ نه کلید `.rdpack`، نه کلید امضا، نه ffmpeg و نه صفحه‌های ری‌تاک، ReeView، ریلز، کلاس، آمار و خروجی. ساخت اپراتور همیشه با `scripts/check-edition.mjs` بررسی می‌شود. اگر حتی یک فایل از بخش‌های استودیو یا یکی از کلیدها داخل ساخت باشد، CI متوقف می‌شود و نصب‌کننده‌ای ساخته نمی‌شود. اپراتور با هیچ ترفندی در رابط کاربری هم نمی‌تواند خروجی اندروید بگیرد، چون پردازش اصلی برنامه همهٔ کانال‌های مخصوص استودیو را رد می‌کند.
+**چرا امن است:** در نصب‌کنندهٔ اپراتور کد بخش‌های استودیو اصلاً نیست؛ نه کلید `.rdpack`، نه کلید امضا، نه ffmpeg و نه صفحه‌های ری‌تاک، ReeView، ریلز، آمار و خروجی. ساخت اپراتور همیشه با `scripts/check-edition.mjs` بررسی می‌شود. اگر حتی یک فایل از بخش‌های استودیو یا یکی از کلیدها داخل ساخت باشد، CI متوقف می‌شود و نصب‌کننده‌ای ساخته نمی‌شود. اپراتور با هیچ ترفندی در رابط کاربری هم نمی‌تواند خروجی اندروید بگیرد، چون پردازش اصلی برنامه همهٔ کانال‌های مخصوص استودیو را رد می‌کند.
 
 دو برنامه کنار هم نصب می‌شوند. شناسه، میان‌بر و پوشهٔ داده‌شان (`%APPDATA%\Reedance Operator`) جداست.
 
@@ -303,7 +308,7 @@
 
 ## ویس‌های مدرس (از نسخهٔ 1.0.48)
 
-زبانهٔ تازهٔ **«ویس‌ها»** (بعد از «کلاس») چند باکس آموزشی کوتاه برای هر آهنگ دارد (معمولاً ۳ تا ۵، حداکثر ۶). هر باکس یک نکته است که تب‌های دیگر نمی‌گویند، یا نکته‌ای از آن‌ها که این‌جا روشن‌تر و عمیق‌تر گفته می‌شود: زبان محاوره و دستور شکسته، تلفظ و شنیدن، معنای پشت سطر یا استعاره، کاربرد در مکالمهٔ واقعی، یا اشتباه رایج فارسی‌زبان‌ها. مدرس دربارهٔ هر باکس ۱٫۵ تا ۳ دقیقه حرف می‌زند و بعد ۱ تا ۳ سؤال در همان باکس باز می‌شود. ویس‌ها داخل **همان جیسون آهنگ** (`voices` در rddraft و lesson.json) هستند؛ فایل جدایی ندارند. راهنمای کامل محتوا، قرارداد، رفتار اپ و پرامپت‌های آماده: `docs/interop/SONG_VOICES_FA.md`.
+زبانهٔ **«ویس‌ها»** (بعد از «آموزش و سؤال») چند باکس آموزشی کوتاه برای هر آهنگ دارد (معمولاً ۳ تا ۵، حداکثر ۶). هر باکس یک نکته است که تب‌های دیگر نمی‌گویند، یا نکته‌ای از آن‌ها که این‌جا روشن‌تر و عمیق‌تر گفته می‌شود: زبان محاوره و دستور شکسته، تلفظ و شنیدن، معنای پشت سطر یا استعاره، کاربرد در مکالمهٔ واقعی، یا اشتباه رایج فارسی‌زبان‌ها. مدرس دربارهٔ هر باکس ۱٫۵ تا ۳ دقیقه حرف می‌زند و بعد ۱ تا ۳ سؤال در همان باکس باز می‌شود. ویس‌ها داخل **همان جیسون آهنگ** (`voices` در rddraft و lesson.json) هستند؛ فایل جدایی ندارند. راهنمای کامل محتوا، قرارداد، رفتار اپ و پرامپت‌های آماده: `docs/interop/SONG_VOICES_FA.md`.
 
 - **باکس‌ها و ویرایش:** سمت راست مدرس و همهٔ باکس‌ها با مدت، تعداد سؤال. «باکس تازه»، بالا/پایین و حذف. برای هر باکس: عنوان، نوع نکته، سطرهای آهنگ (با پخش همان تکه)، نکتهٔ کلیدی ۱ تا ۳ خطی، ۱ تا ۲ مثال با معنی فارسی، پیوند به واژه‌ها/گرامر/اصطلاح‌های همین درس، متن کامل معلم (با شمارش حرف و مدت برآوردی) و سؤال‌ها از شش نوع: چندگزینه‌ای، درست/غلط، جای خالی، مرتب‌کردن، وصل‌کردن، شنیداری. خطای هر قسمت زیر همان قسمت است و همه‌چیز با Ctrl+Z برمی‌گردد.
 - **صدا و برش:** هر باکس در بسته **یک فایل صدای جدا** دارد. دو راه دارید: (الف) برای هر باکس: **«ضبط»** با میکروفون همین‌جا در استودیو (از 1.0.49)، یا «بارگذاری» فایل، یا کشیدن و رها کردن فایل روی ردیف همان باکس؛ (ب) یک فایل یکجا برای همهٔ باکس‌ها: با Gemini در **یک درخواست** (پیش از فرستادن «زن / مرد» و صدای دلخواه را انتخاب کنید)، «ضبط یکجا با میکروفون»، یا وارد کردن ضبط مدرس از روی «برگهٔ ضبط (.txt)». بعد «مرز از مکث‌ها» یا «مرز با Whisper» شروع و پایان هر باکس را پیدا می‌کند؛ با پخش و ± لبه‌ها را درست کنید، «تأیید» بزنید و «برش به فایل باکس‌ها» را بزنید. اگر جواب Gemini خیلی کوتاه‌تر از متن باشد هشدار می‌گیرید. ساخت با Gemini صدای همهٔ باکس‌ها را جایگزین می‌کند؛ «برش» به باکسی که فایل جدای خودش را دارد دست نمی‌زند مگر تأیید کنید.
@@ -311,20 +316,7 @@
 - **بررسی و آمادگی:** آنچه جلوی انتشار را می‌گیرد (خطاها، نام و جنسیت مدرس، صدای همهٔ باکس‌ها) و هشدارهای کیفیت با پرش به همان باکس.
 - **شبیه‌ساز:** تب را مثل اپ اجرا می‌کند: مدرس و «پخش همه» بالای تب، «۲ از ۴ باکس»، دکمهٔ «متوجه شدم» از اول، سؤال‌ها بعد از تمام شدن صدا یا «متوجه شدم»، جواب درست = تشویق کوتاه و سؤال بعد، جواب غلط = «بیشتر دقت کن»، جواب درست با یک خط توضیح و «دوباره گوش بده» (سؤال دوباره پرسیده نمی‌شود)، و در آخر جمع شدن باکس با «۲ از ۳ درست» و «باکس بعدی». «پخش همه» فقط صداها را پشت هم پخش می‌کند و سؤال‌ها با نشان «سؤال‌ها منتظر تو هستند» می‌مانند. کاربر رایگان فقط باکس اول را باز می‌کند. نشان کردن باکس و تم تیره هم هست.
 - **انتشار:** کلید ندارد (از 1.0.62): ویس‌های **کامل** همیشه با بخش `voices` و یک فایل برای هر باکس (`voice-v-1.mp3`، …) داخل بسته می‌روند. ویس ناقص **هیچ‌وقت جلوی خروجی آهنگ را نمی‌گیرد**. زبانهٔ «بازبینی و خروجی» کارت «ویس‌ها در این بسته» را نشان می‌دهد و اگر کامل نیستند، پیش از ساخت می‌پرسد: «خروجی بدون ویس‌ها» یا «رفتن به زبانهٔ ویس‌ها».
-- **کلاس:** کلاس آهنگ کنار گذاشته شده ولی کدش و زبانه‌اش می‌ماند؛ برای آهنگ‌های تازه کلاس ننویسید (کلاسِ کامل همیشه در بسته می‌رود و کلیدی برای نگه‌داشتنش بیرون نیست).
-
-## کلاس آهنگ (از نسخهٔ 1.0.46)
-
-زبانهٔ تازهٔ **«کلاس»** (بعد از «آموزش و سؤال») کلاس ۱۵ تا ۲۰ دقیقه‌ای هر آهنگ را نشان می‌دهد، ویرایش می‌کند، صدایش را می‌سازد و پیش از انتشار اجرا می‌کند. کلاس داخل **همان جیسون آهنگ** (`class` در rddraft و lesson.json) است؛ فایل جدایی ندارد. راهنمای کامل محتوا و قرارداد: `docs/interop/SONG_CLASS_FA.md`.
-
-- **ویرایش:** سمت راست درخت کلاس است (اطلاعات کلاس، بانک جمله‌ها، نقش سطرها، تکه‌های صدا و فصل‌ها با قدم‌هایشان). هر قسمت را انتخاب کنید و فیلدهایش را مثل بخش‌های دیگر ویرایش کنید: متن معلم و گوینده، عنصرهای تخته (سطر، واژه، مثال، بازنویسی، جدول، مقایسه، گفت‌وگو، تلفظ)، cueها (گفتن، پخش آهنگ، مکث، «تکرار کن» و «منتظر بمان») و سؤال‌ها (چندگزینه‌ای، شنیداری، درست/غلط، جای خالی، وصل‌کردن، مرتب‌کردن) با بازپخش بعد از جواب غلط. افزودن، حذف، جابه‌جایی و دکمهٔ «JSON» (ویرایش مستقیم همان قسمت) هست و همه‌چیز با Ctrl+Z برمی‌گردد.
-- **کلاس تازه:** اگر آهنگ کلاس ندارد، «ساخت اسکلت کلاس» یک کلاس خالی معتبر (فصل‌ها، بانک و نقش سطرها) می‌سازد که می‌توانید پرش کنید یا جیسون کامل‌شده را جایگزین کنید.
-- **معنی‌ها:** همهٔ معنی‌های فارسی واژه‌ها، مثال‌ها و گفت‌وگوهای کلاس در یک فهرست، برای بازبینی سریع.
-- **صدا:** کلاس **دو فایل صدا** دارد، نه یک فایل برای هر قدم: «صدای معلم» (فارسی) و «صدای گوینده» (زبان آهنگ). هر دو را با Gemini بسازید (پیشرفت و لغو). پیش از فرستادن درخواست، در همان پنجره جنس صدای هر نقش را با «زن / مرد» انتخاب کنید و صدای دلخواه از همان جنس را بردارید؛ پیشنهاد جیسون از قبل انتخاب شده و «نمونه» صدا را پخش می‌کند. هر صدا **فقط یک درخواست** است: کل متن آن یکجا فرستاده می‌شود و یک فایل برمی‌گردد، پس کل کلاس دو درخواست می‌شود. اگر فایل خیلی کوتاه‌تر از متن باشد، هشدار می‌گیرید که تکه‌های آخر را گوش کنید. یا فایل ضبط‌شدهٔ خودتان را بدهید. زمان هر تکه اول از مکث‌های فایل تخمین زده می‌شود؛ «سینک با Whisper» آن را دقیق می‌کند (مثل ری‌تاک). در فهرست زمان‌ها هر تکه را پخش کنید، با ± لبه‌ها را ۱۰۰ میلی‌ثانیه جابه‌جا کنید و «تأیید» بزنید. زرد یعنی اطمینان کم. Whisper زمان‌های تأییدشده را عوض نمی‌کند. مکث‌های «تکرار کن» داخل جیسون‌اند، نه داخل فایل صدا.
-- **بررسی:** خطاها و هشدارهای کلاس (ساختار، یکتایی محتوا نسبت به لغات/گرامر/سؤال‌ها، کیفیت و مدت) با دکمهٔ رفتن به همان قسمت، و آمادگی انتشار (دو فایل صدا، زمان همهٔ تکه‌ها، بدون خطا).
-- **شبیه‌ساز:** کلاس را مثل اپ اجرا می‌کند: تختهٔ متحرک، زیرنویس، کارت فصل، نوار پیشرفت فصل‌به‌فصل، قبلی/پخش/بعدی، سرعت، حالت کامل/سریع، پیش‌نمایش فصل اول، و سؤال‌ها با رفتار واقعی: جواب درست = تشویق و ادامه؛ جواب غلط = «بیشتر دقت کن»، نمایش جواب، بازپخش همان قسمت و ادامه (سؤال دوباره پرسیده نمی‌شود). Space پخش/مکث است. از هر قدم در ویرایشگر می‌توانید «پخش از اینجا» بزنید. بدون صدا هم کار می‌کند (با مدت تخمینی).
-- **جایگزینی جیسون:** زمان‌ها به متن تکه وصل‌اند نه به شماره‌اش؛ با جایگزینی جیسون، زمان تکه‌های بدون تغییر می‌ماند و فقط تکه‌های عوض‌شده زمان تازه می‌خواهند (پیغام جایگزینی تعدادشان را می‌گوید).
-- **انتشار:** کلید ندارد (از 1.0.62): کلاسِ **کامل** همیشه با دو فایل صدایش (`class-teacher.mp3` و `class-model.mp3`) داخل بسته می‌رود. کلاس ناقص **هیچ‌وقت جلوی خروجی آهنگ را نمی‌گیرد**؛ آهنگ بدون کلاس منتشر می‌شود. زبانهٔ «بازبینی و خروجی» پیش از ساخت بسته، کارت «کلاس آموزش در این بسته» را نشان می‌دهد (می‌رود یا نه، و دلیلش به فارسی). اگر کلاس داخل بسته نرود، دکمهٔ خروجی اول می‌پرسد: «خروجی بدون کلاس» یا «رفتن به زبانهٔ کلاس».
+- **جای کلاس را گرفته:** از نسخهٔ 1.0.67 «کلاس آهنگ» به‌کلی حذف شده (زبانه، صدا، خروجی، قرارداد و راهنما). آموزش صوتی هر آهنگ فقط همین ویس‌ها و سؤال‌هایشان است.
 
 ## ریلز و محتوای شبکه‌های اجتماعی (از نسخهٔ 1.0.45)
 
@@ -817,7 +809,7 @@ There is no password to create or copy: the studio seals packs with the fixed `e
 **Reedance Operator and work packages (1.0.55).** The same code now builds two apps. **Reedance Studio** stays with the owner. **Reedance Operator** (`Reedance-Operator-Setup-…exe`) is for the song operators.
 
 - **What the operator app has:** songs only. That covers the timeline, text and words, story, learning, quiz, teacher voices, the Android simulator, Whisper sync, LRCLIB, the voice separator and Gemini voice and image. Each operator enters their own Gemini keys.
-- **What it leaves out:** ReeTalk, ReeView, reels, class, statistics, review and export, `.rdpack`, publishing and the pack keys.
+- **What it leaves out:** ReeTalk, ReeView, reels, statistics, review and export, `.rdpack`, publishing and the pack keys.
 - **Why it is safe:** the operator build swaps every studio-only module for a stub. `scripts/check-edition.mjs` then fails the build if any studio source file, the pack key or the signing key is inside. The main process refuses every studio-only IPC channel as well.
 - **Side by side:** the two apps install next to each other, each with its own appId, shortcut and data folder.
 
@@ -831,19 +823,12 @@ In the Studio, drop the `.rdwork` on the window, or use **Work package** in the 
 
 The Studio can also export a work package to send a song back to an operator for fixes. You choose the operator it is sealed to; it is signed by the Studio.
 
-**Teacher voices (1.0.48).** The new **Voices** tab (after Class) holds a few short teaching boxes per song (usually 3–5, at most 6). Each box is one point the other tabs do not give, or one of theirs explained more clearly: colloquial forms, pronunciation and listening, the meaning behind a line, real-conversation use, or a common mistake of Persian speakers. The teacher talks 1.5–3 minutes per box, then 1–3 checks open inside the same box. The voices live in the same song JSON (`voices` in the rddraft and lesson.json). Full guide, contract, app behaviour and ready prompts: `docs/interop/SONG_VOICES_FA.md`.
+**Teacher voices (1.0.48).** The **Voices** tab (after the learning tab) holds a few short teaching boxes per song (usually 3–5, at most 6). Each box is one point the other tabs do not give, or one of theirs explained more clearly: colloquial forms, pronunciation and listening, the meaning behind a line, real-conversation use, or a common mistake of Persian speakers. The teacher talks 1.5–3 minutes per box, then 1–3 checks open inside the same box. The voices live in the same song JSON (`voices` in the rddraft and lesson.json). Full guide, contract, app behaviour and ready prompts: `docs/interop/SONG_VOICES_FA.md`.
 - **Boxes & editing:** the teacher and every box with length and check count; add, move, delete; title, focus, song lines (play the snippet), key point, examples, links to this lesson's words/grammar/idioms, the full teacher script (character count and estimated length) and checks of six types (choice, true/false, blank, order, match, listen). Undo with Ctrl+Z.
 - **Audio & cutting:** every box ships as **its own audio file**. Either **record** each box right in the Studio with the microphone (1.0.49), upload its file or drop it on the box row, or make one recording for all boxes — **one Gemini request** (pick Woman / Man and a voice first), **Record in one take**, or an imported take of the teacher reading the recording sheet (.txt) — then find the boundaries from the pauses or with Whisper, nudge and confirm them, and **Cut to box files**. Gemini replaces every box's audio; the cut leaves boxes with their own uploaded file alone unless you confirm.
 - **Recording in the Studio (1.0.49):** the recorder picks the microphone (remembered), shows a live level meter before you start, puts the teacher script on screen (adjustable size), counts in 3 s, and has Pause / Resume / Stop. Then you listen back; the silence at both ends is trimmed and you are warned about a quiet voice, clipping or an odd length. A silent take or one under a second is not saved. Saving makes a mono 24 kHz 64 kbps MP3, like Gemini. If Windows blocks the microphone, the dialog says where to allow it. The app only ever gets the microphone, never the camera.
 - **Review & simulator:** publish blockers and quality warnings with jump links; a phone simulator with Play all (voices only; checks wait with a badge), "I got it" from the start, praise / "be more careful" + answer + Listen again (never asked twice), the collapsed result ("2 of 3 correct"), Next box, bookmarks, the free tier and dark theme.
-- **Publishing:** no switch since 1.0.62: complete voices always go into the pack (`voices` and `voice-v-N.mp3` per box); incomplete voices never block the song. The export tab shows a "Teacher voices in this pack" card and asks before exporting without them. The class stays shelved (write no class for new songs).
-
-**Song class (1.0.46).** The new **Class** tab (after the learning tab) shows, edits, voices and plays each song's 15–20 minute class. The class lives inside the same song JSON (`class` in the rddraft and lesson.json); there is no separate file. Full content guide and contract: `docs/interop/SONG_CLASS_FA.md`.
-- **Edit:** a tree of the class (meta, phrase bank, line roles, audio segments, chapters and steps). Every part has form fields, add/remove/move, a raw-JSON editor and undo: board elements, cues (say, song, pause, repeat-after-me, wait) and the six check types with their replays.
-- **Audio:** two recordings, not one per step: the Persian teacher track and the target-language model track, made with Gemini or imported. Before the request is sent, choose **Woman / Man** for each role (teacher; speaker A/B) and then a voice of that gender; the JSON suggestion is preselected and Sample plays it. Each track is **one Gemini request** (the whole text at once, one file back), so a class costs two requests; a reply far shorter than the text is flagged so you can check the last segments. First timings come from the pauses; **Whisper sync** refines them. Review each segment, nudge edges by ±100 ms and confirm; Whisper never replaces confirmed timings.
-- **Review and simulator:** issues with jump-to links and publish readiness; a full simulator with the animated board, subtitles, chapter cards, speed, full/quick mode, chapter-1 preview and real check behaviour (right: praise and go on; wrong: "be more careful", show the answer, replay the part once, never ask again). Space plays/pauses.
-- **Replace JSON:** timings follow the segment text, so unchanged segments keep theirs.
-- **Publishing:** no switch since 1.0.62: a complete class always goes into the pack with `class-teacher.mp3` / `class-model.mp3`. An incomplete class never blocks the song export. The export tab shows a "Song class in this pack" card before the export (goes in or not, and why); when the class stays out, the export button asks first: export without the class, or go to the Class tab.
+- **Publishing:** no switch since 1.0.62: complete voices always go into the pack (`voices` and `voice-v-N.mp3` per box); incomplete voices never block the song. The export tab shows a "Teacher voices in this pack" card and asks before exporting without them. Since 1.0.67 the song class is removed completely; the voices and their checks replace it.
 
 **Reels & social content (1.0.45).** The new **Reels & social** tab (next to Export) turns the project's song into short promo videos for Instagram, TikTok, YouTube Shorts and Telegram. Rendering is fully **offline on this computer's CPU**, and the output is an **H.264 + AAC MP4**. Reels never go into the draft, `lesson.json` or the `.rdpack`; they are stored separately under the studio folder (`reels/`).
 - **Several reels per song:** new, rename and delete (up to 50). Everything autosaves, and every change is undoable (Ctrl+Z / Ctrl+Shift+Z).
