@@ -13,6 +13,7 @@ const DEFAULT_SETTINGS: Settings = {
   publishClass: false,
   publishVoices: false,
   publishAccess: false,
+  publishPractice: false,
   operatorName: "",
   defaultManifestBaseUrl: "",
   complianceAckAt: undefined,
@@ -49,6 +50,7 @@ export function updateSettings(patch: Partial<Settings>): Settings {
   next.publishClass = next.publishClass === true;
   next.publishVoices = next.publishVoices === true;
   next.publishAccess = next.publishAccess === true;
+  next.publishPractice = next.publishPractice === true;
   next.operatorName = cleanOperatorName(next.operatorName);
   if (typeof next.workDir !== "string" || !next.workDir) delete next.workDir;
   if (next.theme !== "dark" && next.theme !== "light" && next.theme !== "system") next.theme = "dark";

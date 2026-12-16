@@ -1,0 +1,101 @@
+{
+  "$comment": "Reedance lesson v1 practice extension, version 2 (Studio 1.0.61). Every question and every listening exercise of a song comes from lesson.json; the app generates none (docs/interop/ANDROID_PACKS_HANDOFF_FA.md, part B). Version 1 (Android 0.1.11, reedance-android contracts/v1/fragments/lesson-practice.fragment.json) brought `type: speak` and `gapFill`; this version is a superset and adds: `listen` on a question (the exact lyric lines whose audio the question plays, with the clip times the Studio computed), `extraChunks` and `chunksLanguage` on an order question, and `echo` (the lines of \"listen and say\"). Merge rules (src/main/validation.ts extendPractice, and the Android merge script): `properties` into the root properties, `$defs` into `$defs`, `questionTypes` into `$defs.questionBase.properties.type.enum`, `questionBranches` at the end of `$defs.question.oneOf`, `questionBaseProperties` into `$defs.questionBase.properties`, `orderProperties` into the properties of the `order` branch of `$defs.question.oneOf`. A copy that already defines a key keeps its own. The cross references (lines exist, are consecutive, are in the song's language; clip times match the lyrics; token indices are inside the line; distractors differ from the answers) are semantic checks: src/shared/practice.ts practiceIssues + publishedPracticeIssues, and LessonValidation.kt (guide part B §B4).",
+  "properties": {
+    "gapFill": { "$ref": "#/$defs/gapFill" },
+    "echo": { "$ref": "#/$defs/echo" }
+  },
+  "$defs": {
+    "gapFill": {
+      "description": "\"Listen and fill in\" (LyricsTraining-style): per level, the lyric lines and the token indices hidden in each. The song plays line by line and waits at the end of a line until its gaps are filled. easy and medium answer by choosing (the right word among the line's distractors), hard by typing.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "levels"],
+      "properties": {
+        "version": { "const": 1 },
+        "levels": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "easy": { "$ref": "#/$defs/gapFillLevel" },
+            "medium": { "$ref": "#/$defs/gapFillLevel" },
+            "hard": { "$ref": "#/$defs/gapFillLevel" }
+          }
+        }
+      }
+    },
+    "gapFillLevel": {
+      "description": "The lines of one level, in lyric order; a lyric line not listed is played through with no gap.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/gapFillLine" }
+    },
+    "gapFillLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lineId", "tokens"],
+      "properties": {
+        "lineId": { "$ref": "#/$defs/id" },
+        "tokens": { "description": "0-based indices into the line's tokens: the words hidden.", "type": "array", "minItems": 1, "maxItems": 40, "uniqueItems": true, "items": { "type": "integer", "minimum": 0, "maximum": 199 } },
+        "distractors": { "description": "Wrong choices for this line. Studio 1.0.61 writes at least 3 for every easy/medium line (the app adds none); none equals a hidden word of the line.", "type": "array", "maxItems": 12, "uniqueItems": true, "items": { "$ref": "#/$defs/shortText" } }
+      }
+    },
+    "echo": {
+      "description": "\"Listen and say\": the lyric lines the learner repeats, in lyric order. Each line plays once and stops at its end; the offline recogniser scores the words. The app adds no line of its own.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "lineIds"],
+      "properties": {
+        "version": { "const": 1 },
+        "lineIds": { "type": "array", "minItems": 1, "maxItems": 500, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "questionListen": {
+      "description": "A listening question: the app plays the song from startMs to endMs (the consecutive lyric lines lineIds) and hides their text until the answer. In lesson.json startMs and endMs are always present and computed by the Studio from the lyric timing: startMs = the first line's startMs; endMs = the last line's endMs, but never past the next line's startMs. A draft may omit both.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lineIds"],
+      "properties": {
+        "lineIds": { "type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "startMs": { "type": "integer", "minimum": 0 },
+        "endMs": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "speakQuestion": {
+      "description": "Speaking practice: the learner says `text` (or one of `accepted`) into the microphone; the phone's offline speech recognition writes what it heard and the app scores the words (0-100). `minScore` is the pass mark (default 70). `lineId` (from questionBase) plays that lyric line as the model.",
+      "type": "object",
+      "allOf": [
+        { "$ref": "#/$defs/questionBase" },
+        {
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "type": { "const": "speak" },
+            "text": { "$ref": "#/$defs/text" },
+            "accepted": { "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+            "minScore": { "type": "integer", "minimum": 30, "maximum": 100 }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "questionTypes": ["speak"],
+  "questionBranches": [{ "$ref": "#/$defs/speakQuestion" }],
+  "questionBaseProperties": {
+    "listen": { "$ref": "#/$defs/questionListen" }
+  },
+  "orderProperties": {
+    "extraChunks": {
+      "description": "Wrong pieces shown with the right ones (never part of the answer). Ids differ from the chunk ids; no text equals a chunk's text.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/orderChunk" }
+    },
+    "chunksLanguage": {
+      "description": "Language of the pieces: `target` (default, the song's language) or `fa` (the learner builds the Persian meaning; right to left).",
+      "enum": ["target", "fa"]
+    }
+  }
+}

@@ -500,6 +500,22 @@ export function ReviewExportTab({
                   </dd>
                 </div>
               ) : null}
+              {result.practice && (result.practice.listening || result.practice.speaking || result.practice.gapFill || result.practice.echo) ? (
+                <div>
+                  <dt>{t("تمرین‌های نسخهٔ ۲", "practice v2")}</dt>
+                  <dd>
+                    <Badge tone={result.practice.published ? "ok" : "muted"}>{result.practice.published ? t("در بسته", "in the pack") : t("فقط پیش‌نویس", "draft only")}</Badge>
+                    <span className="tiny muted">
+                      {" "}
+                      {t(
+                        `${result.practice.listening} شنیداری، ${result.practice.speaking} گفتاری${result.practice.gapFill ? "، گوش بده و کامل کن" : ""}${result.practice.echo ? "، گوش بده و بخون" : ""}`,
+                        `${result.practice.listening} listening, ${result.practice.speaking} speaking${result.practice.gapFill ? ", fill-in" : ""}${result.practice.echo ? ", echo" : ""}`,
+                      )}
+                      {result.practice.published ? "" : t(" (کلید «انتشار تمرین‌های نسخهٔ ۲» خاموش است).", " (the publish-practice switch is off).")}
+                    </span>
+                  </dd>
+                </div>
+              ) : null}
               {result.storage ? (
                 <div>
                   <dt>{t("حجم در گوشی", "size on the phone")}</dt>

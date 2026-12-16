@@ -6,6 +6,8 @@
  * ReeView film JSONs (`contentType: "reeview"`, `*.reeview.json`, Studio 1.0.50,
  * docs/interop/REEVIEW_CONTENT_AGENT_FA.md) are recognised automatically: the ReeView schema
  * and rules R1–R18 are blocking, W1–W11 are quality issues (blocking with --strict).
+ * Song drafts also get W12 (practice v2, 1.0.61): at least SUGGESTED_LISTENING listening questions
+ * (or one per teachable line), gapFill with all three levels and echo — the app no longer makes any.
  *
  * Layer 1 (always blocking) runs the exact checks the studio runs on import:
  * UTF-8 without BOM, strict JSON (no duplicate keys), no media/timing keys
@@ -60,6 +62,7 @@ import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
 import { draftSyncIssues } from "../src/shared/lyricsync";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_LIMITS, boldGaps, highlightRef, type HighlightEntry } from "../src/shared/highlights";
 import { storyWordGaps, storyWordMisses, storyWordProblems, storyWordStats } from "../src/shared/storyWords";
+import { GAP_LEVELS, GAP_MIN_DISTRACTORS, SUGGESTED_LISTENING, suggestEcho, suggestListeningQuestions } from "../src/shared/practice";
 import { validateReeviewDraft } from "../src/main/reeviewValidation";
 import { formatTimecode, ruleCode, type ReeviewDraft } from "../src/shared/reeview";
 
@@ -436,6 +439,20 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     }
   }
 
+  // W12 (1.0.61): every question and game the app shows comes from this JSON (practice v2).
+  const listening = draft.questions.filter((question) => question.listen).length;
+  const teachable = suggestListeningQuestions({ ...draft, questions: [] }, SUGGESTED_LISTENING).length;
+  if (listening < teachable) {
+    q("questions", `W12 ${listening} listening question(s), ${teachable} expected — set listen.lineIds (1–4 consecutive song-language lines) on choice / order / typing questions; the app makes none of its own`);
+  }
+  const gapLevels = GAP_LEVELS.filter((level) => (draft.gapFill?.levels?.[level] ?? []).length > 0);
+  if (gapLevels.length < GAP_LEVELS.length) {
+    q("gapFill", `W12 "listen and fill in" has ${gapLevels.length ? gapLevels.join("/") : "no level"} — write easy, medium and hard (hidden token indices; at least ${GAP_MIN_DISTRACTORS} distractors per easy/medium line)`);
+  }
+  if (!draft.echo?.lineIds.length && suggestEcho(draft).lineIds.length) {
+    q("echo", "W12 no \"listen and say\" lines — list in echo.lineIds the song-language lines worth repeating (3+ different real words)");
+  }
+
   const foreignLines = draft.lyrics.filter(isForeign).length;
   return {
     issues,
@@ -447,6 +464,7 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
       idioms: draft.idioms.length,
       sentences: draft.sentences.length,
       questions: draft.questions.length,
+      practice: `${listening}L/${draft.questions.filter((question) => question.type === "speak").length}S/${gapLevels.length}lv/${draft.echo?.lineIds.length ?? 0}e`,
       storyLines: storyLines.length,
       storySongWords: `${storyWords.usedLexemes}/${storyWords.songLexemes} (${storyWords.boldTokens} bold)`,
       lexemeCoverage: `${(coverage * 100).toFixed(0)}%`,

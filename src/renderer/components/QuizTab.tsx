@@ -7,8 +7,11 @@ import type {
   MatchQuestion,
   OrderQuestion,
   Question,
+  SpeakQuestion,
   TypingQuestion,
 } from "@shared/types";
+import { LISTEN_MAX_LINES, SUGGESTED_LISTENING, suggestListeningQuestions } from "@shared/practice";
+import { ListeningGamesEditor } from "./ListeningGamesEditor";
 import { useLang } from "../i18n";
 import { PlaySegment, UnitLinker } from "./SegmentAudio";
 import { Badge, Button, Callout, Field, Mono, Section, Select, TextArea, TextInput } from "./ui";
@@ -21,7 +24,11 @@ const TYPE_LABEL: Record<QuestionType, { fa: string; en: string }> = {
   match: { fa: "وصل‌کردن", en: "match" },
   order: { fa: "ساخت سطر", en: "order" },
   typing: { fa: "تایپ واژه", en: "typing" },
+  speak: { fa: "گفتاری", en: "speak" },
 };
+
+/** Types that can play lyric lines as a listening question (practice v2, 1.0.61). */
+const LISTENABLE = new Set<QuestionType>(["choice", "order", "typing"]);
 
 function newId(prefix: string, used: Set<string>): string {
   let index = 1;
@@ -78,6 +85,19 @@ function makeQuestion(type: QuestionType, content: DraftContent): Question {
     };
     return question;
   }
+  if (type === "speak") {
+    const line = content.lyrics.find((item) => item.id === base.lineId);
+    const question: SpeakQuestion = {
+      ...base,
+      skillFa: "تلفظ",
+      skillEn: "Speaking",
+      promptFa: "این خط رو بلند بگو.",
+      promptEn: "Say this line out loud.",
+      type: "speak",
+      text: line?.text ?? "",
+    };
+    return question;
+  }
   const question: TypingQuestion = {
     ...base,
     type: "typing",
@@ -94,12 +114,23 @@ export function QuizTab({ content, update }: { content: DraftContent; update: Up
       <Section
         title={t("سؤال‌های آزمون", "Quiz questions")}
         description={t(
-          "چهار قالب پشتیبانی می‌شود. پاسخ درست، توضیح فارسی/انگلیسی و ارجاع واژگان/سطر در خروجی بررسی می‌شود.",
-          "Four question types are supported. Correct answers, FA/EN explanations and line/lexeme references are validated before export.",
+          "پنج قالب: چهارگزینه‌ای، وصل‌کردن، ساخت سطر، تایپ و گفتاری. هر چهارگزینه‌ای، ساخت سطر یا تایپ می‌تواند «شنیداری» باشد: خط‌هایش را انتخاب کنید تا اپ همان تکهٔ آهنگ را پخش کند. اپ از این نسخه هیچ سؤالی خودش نمی‌سازد؛ همهٔ سؤال‌ها همین‌هایند.",
+          "Five types: choice, match, order, typing and speaking. A choice, order or typing question can be a listening one: pick its lines and the app plays exactly that part of the song. From this version the app makes no question of its own; these are all the questions.",
         )}
         actions={
           <div className="row gap-sm">
-            {(["choice", "match", "order", "typing"] as QuestionType[]).map((type) => (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() =>
+                update((draft) => {
+                  draft.questions.push(...suggestListeningQuestions(draft, SUGGESTED_LISTENING));
+                })
+              }
+            >
+              + {t(`پیشنهاد ${SUGGESTED_LISTENING} سؤال شنیداری`, `Suggest ${SUGGESTED_LISTENING} listening questions`)}
+            </Button>
+            {(["choice", "match", "order", "typing", "speak"] as QuestionType[]).map((type) => (
               <Button
                 key={type}
                 size="sm"
@@ -142,6 +173,7 @@ export function QuizTab({ content, update }: { content: DraftContent; update: Up
           </div>
         )}
       </Section>
+      <ListeningGamesEditor content={content} update={update} />
     </div>
   );
 }
@@ -164,8 +196,9 @@ function QuestionCard({
     <article className="card">
       <header>
         <div className="row gap-sm">
-          <PlaySegment playKey={`question:${question.id}`} ids={question.lineId ? [question.lineId] : []} />
+          <PlaySegment playKey={`question:${question.id}`} ids={question.listen?.lineIds ?? (question.lineId ? [question.lineId] : [])} />
           <Badge tone="info">{t(TYPE_LABEL[question.type].fa, TYPE_LABEL[question.type].en)}</Badge>
+          {question.listen ? <Badge tone="ok">{t("شنیداری", "listening")}</Badge> : null}
           <Mono>{question.id}</Mono>
         </div>
         <Button size="sm" variant="danger" onClick={onRemove}>
@@ -225,8 +258,10 @@ function QuestionCard({
 
       {question.type === "choice" ? <ChoiceEditor question={question} onChange={onChange} /> : null}
       {question.type === "match" ? <MatchEditor question={question} content={content} onChange={onChange} /> : null}
+      {LISTENABLE.has(question.type) ? <ListenEditor question={question} content={content} onChange={onChange} /> : null}
       {question.type === "order" ? <OrderEditor question={question} onChange={onChange} /> : null}
       {question.type === "typing" ? <TypingEditor question={question} onChange={onChange} /> : null}
+      {question.type === "speak" ? <SpeakEditor question={question} onChange={onChange} /> : null}
 
       <p className="tiny">
         {t("ارجاع واژگان باید در جدول واژگان بسته موجود باشد.", "Referenced lexemes must exist in this pack's vocabulary.")}
@@ -412,8 +447,38 @@ function MatchEditor({
 
 function OrderEditor({ question, onChange }: { question: OrderQuestion; onChange: (question: Question) => void }): React.ReactElement {
   const { t } = useLang();
+  const persian = question.chunksLanguage === "fa";
+  const extras = question.extraChunks ?? [];
+  const setExtras = (next: OrderQuestion["extraChunks"]): void => {
+    const copy: OrderQuestion = { ...question, extraChunks: next };
+    if (!next?.length) delete copy.extraChunks;
+    else delete copy.presentationOrder;
+    onChange(copy);
+  };
   return (
     <div className="sub-block">
+      <div className="form-grid">
+        <Field label="chunksLanguage" hint={t("زبان تکه‌ها", "language of the pieces")}>
+          <Select
+            value={persian ? "fa" : "target"}
+            onChange={(value) => {
+              const copy: OrderQuestion = { ...question };
+              if (value === "fa") copy.chunksLanguage = "fa";
+              else delete copy.chunksLanguage;
+              onChange(copy);
+            }}
+            options={[
+              { value: "target", label: t("زبان آهنگ (ساخت جمله)", "Song language (build the sentence)") },
+              { value: "fa", label: t("فارسی (ساخت معنی)", "Persian (build the meaning)") },
+            ]}
+          />
+        </Field>
+        {!persian ? (
+          <Field label="translationFa" hint={t("معنی فارسی جمله؛ بعد از پاسخ نشان داده می‌شود", "Persian meaning, shown after the answer")}>
+            <TextInput value={question.translationFa ?? ""} dir="rtl" onChange={(value) => onChange({ ...question, translationFa: value })} />
+          </Field>
+        ) : null}
+      </div>
       <div className="row between">
         <strong>{t("تکه‌ها به ترتیب درست", "Chunks in the correct order")}</strong>
         <Button
@@ -444,7 +509,7 @@ function OrderEditor({ question, onChange }: { question: OrderQuestion; onChange
           />
           <TextInput
             value={chunk.text}
-            dir="ltr"
+            dir={persian ? "rtl" : "ltr"}
             onChange={(value) => {
               const chunks = question.chunks.map((item) => ({ ...item }));
               chunks[index].text = value;
@@ -461,6 +526,137 @@ function OrderEditor({ question, onChange }: { question: OrderQuestion; onChange
           </Button>
         </div>
       ))}
+      <div className="row between">
+        <strong>{t("تکه‌های غلط (extraChunks)", "Wrong pieces (extraChunks)")}</strong>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={extras.length >= 6}
+          onClick={() => setExtras([...extras, { id: `extra-${extras.length + 1}`, text: "" }])}
+        >
+          {t("افزودن تکهٔ غلط", "Add a wrong piece")}
+        </Button>
+      </div>
+      {extras.length === 0 ? (
+        <p className="tiny muted">{t("بدون تکهٔ غلط؛ اپ چیزی اضافه نمی‌کند.", "No wrong piece; the app adds none.")}</p>
+      ) : null}
+      {extras.map((extra, index) => (
+        <div key={index} className="chunk-row">
+          <span className="line-number">×</span>
+          <TextInput
+            value={extra.id}
+            mono
+            dir="ltr"
+            onChange={(value) => setExtras(extras.map((item, position) => (position === index ? { ...item, id: value } : item)))}
+          />
+          <TextInput
+            value={extra.text}
+            dir={persian ? "rtl" : "ltr"}
+            onChange={(value) => setExtras(extras.map((item, position) => (position === index ? { ...item, text: value } : item)))}
+          />
+          <Button size="sm" variant="ghost" onClick={() => setExtras(extras.filter((_, position) => position !== index))}>
+            <X size={14} aria-hidden="true" />
+          </Button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Listening (practice v2): the consecutive lyric lines the app plays for this
+ * question. Their text stays hidden in the app until the answer.
+ */
+function ListenEditor({ question, content, onChange }: { question: Question; content: DraftContent; onChange: (question: Question) => void }): React.ReactElement {
+  const { t } = useLang();
+  const on = !!question.listen;
+  const order = new Map(content.lyrics.map((line, index) => [line.id, index]));
+  const first = content.lyrics.find((line) => !alternateLineLanguage(content.targetLanguage, line))?.id;
+  return (
+    <div className="sub-block">
+      <label className="row gap-sm">
+        <input
+          type="checkbox"
+          checked={on}
+          onChange={(event) => {
+            const copy = { ...question } as Question;
+            if (event.target.checked) {
+              const start = question.lineId ?? first;
+              copy.listen = { lineIds: start ? [start] : [] };
+              if (copy.type === "order") delete copy.context;
+            } else delete copy.listen;
+            onChange(copy);
+          }}
+        />
+        <strong>{t("سؤال شنیداری", "Listening question")}</strong>
+        <span className="tiny muted">
+          {t(
+            `اپ فقط همین خط‌ها (۱ تا ${LISTEN_MAX_LINES} خط پشت‌سرهم) را از آهنگ پخش می‌کند و متنشان را تا پاسخ نشان نمی‌دهد؛ زمان کلیپ در خروجی از سینک لیریک نوشته می‌شود.`,
+            `The app plays exactly these lines (1–${LISTEN_MAX_LINES} consecutive) and hides their text until the answer; the clip time is written from the lyric sync at export.`,
+          )}
+        </span>
+      </label>
+      {on ? (
+        <div className="row gap-sm">
+          <PlaySegment playKey={`listen:${question.id}`} ids={question.listen?.lineIds ?? []} />
+          <div className="field field-wide">
+            <UnitLinker
+              multiple
+              value={question.listen?.lineIds ?? []}
+              onChange={(ids) =>
+                onChange({
+                  ...question,
+                  listen: { lineIds: [...new Set(ids)].sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0)).slice(0, LISTEN_MAX_LINES) },
+                } as Question)
+              }
+              label={t("خط‌های شنیداری (listen.lineIds)", "Listening lines (listen.lineIds)")}
+            />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function SpeakEditor({ question, onChange }: { question: SpeakQuestion; onChange: (question: Question) => void }): React.ReactElement {
+  const { t } = useLang();
+  return (
+    <div className="sub-block">
+      <div className="form-grid">
+        <Field label="text" hint={t("جمله‌ای که زبان‌آموز می‌گوید", "the sentence the learner says")} wide>
+          <TextInput value={question.text} dir="ltr" onChange={(value) => onChange({ ...question, text: value })} />
+        </Field>
+        <Field label="accepted" hint={t("صورت‌های دیگرِ قابل قبول، هر خط یکی (اختیاری)", "other accepted forms, one per line (optional)")} wide>
+          <TextArea
+            value={(question.accepted ?? []).join("\n")}
+            rows={2}
+            dir="ltr"
+            onChange={(value) => {
+              const accepted = value
+                .split("\n")
+                .map((item) => item.trim())
+                .filter(Boolean);
+              const copy: SpeakQuestion = { ...question, accepted };
+              if (!accepted.length) delete copy.accepted;
+              onChange(copy);
+            }}
+          />
+        </Field>
+        <Field label="minScore" hint={t("نمرهٔ قبولی ۳۰ تا ۱۰۰؛ خالی = ۷۰", "pass mark 30–100; empty = 70")}>
+          <TextInput
+            value={question.minScore === undefined ? "" : String(question.minScore)}
+            mono
+            dir="ltr"
+            onChange={(value) => {
+              const copy: SpeakQuestion = { ...question };
+              const number = Number.parseInt(value, 10);
+              if (Number.isFinite(number)) copy.minScore = number;
+              else delete copy.minScore;
+              onChange(copy);
+            }}
+          />
+        </Field>
+      </div>
     </div>
   );
 }

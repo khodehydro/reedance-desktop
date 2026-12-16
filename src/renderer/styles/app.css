@@ -1736,3 +1736,87 @@
   align-items: center;
   gap: 5px;
 }
+
+/* ---------------- practice v2: listening games editor (1.0.61) ---------------- */
+
+.gap-levels {
+  margin-bottom: 10px;
+}
+
+.gap-lines {
+  display: grid;
+  gap: 6px;
+}
+
+.gap-line {
+  display: grid;
+  grid-template-columns: auto 1fr minmax(180px, 32%);
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-low);
+}
+
+.gap-line.has-gaps {
+  border-color: var(--accent-line);
+  background: var(--accent-wash);
+}
+
+.gap-line.echo-line {
+  grid-template-columns: auto auto 1fr;
+  cursor: pointer;
+}
+
+.gap-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.gap-token {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 2px 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gap-token.is-gap {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft-2);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline dotted;
+}
+
+.gap-punct {
+  opacity: 0.6;
+}
+
+.gap-distractors {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.gap-level {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gap-level.is-on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}

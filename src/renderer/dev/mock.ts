@@ -116,6 +116,7 @@ const SETTINGS: Settings = {
   publishClass: false,
   publishVoices: false,
   publishAccess: false,
+  publishPractice: false,
   operatorName: "",
   defaultManifestBaseUrl: "https://content.example.com/reedance",
 };

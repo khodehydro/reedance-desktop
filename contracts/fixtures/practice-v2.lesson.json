@@ -1,0 +1,938 @@
+{
+  "schemaVersion": 1,
+  "songId": "quiet-step-practice",
+  "targetLanguage": "en",
+  "locale": "en-GB",
+  "title": "Quiet Step (test only)",
+  "artist": "Reedance Contract Tests",
+  "level": "A1",
+  "credits": {
+    "audio": "Silent test audio",
+    "lyrics": "Original test text for this repository",
+    "noticeFa": "فقط نمونهٔ آزمایشی؛ آهنگ واقعی یا خروجی انتشار نیست.",
+    "noticeEn": "Test fixture only; not a real song or production release."
+  },
+  "media": {
+    "audio": {
+      "path": "audio.wav",
+      "mimeType": "audio/wav",
+      "durationMs": 12000,
+      "sha256": "bff9ae2d1c0defb0f2b9070f43439fcb723621dbeb1cca5e2dbadcd9bfb13c68"
+    }
+  },
+  "lyrics": [
+    {
+      "id": "line-1",
+      "startMs": 0,
+      "endMs": 2000,
+      "text": "One quiet step.",
+      "translationFa": "یک قدم آرام.",
+      "translationEn": "One calm step.",
+      "tokens": [
+        {
+          "surface": "One",
+          "translationFa": "یک",
+          "translationEn": "one"
+        },
+        {
+          "surface": "quiet",
+          "translationFa": "آرام",
+          "translationEn": "calm",
+          "lexemeId": "en:quiet"
+        },
+        {
+          "surface": "step.",
+          "translationFa": "قدم",
+          "translationEn": "step",
+          "lexemeId": "en:step"
+        }
+      ]
+    },
+    {
+      "id": "line-2",
+      "startMs": 2000,
+      "endMs": 3600,
+      "text": "I keep hope alive.",
+      "translationFa": "من امید را زنده نگه می‌دارم.",
+      "translationEn": "I hold on to hope.",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I"
+        },
+        {
+          "surface": "keep",
+          "translationFa": "نگه می‌دارم",
+          "translationEn": "keep",
+          "lexemeId": "en:keep"
+        },
+        {
+          "surface": "hope",
+          "translationFa": "امید",
+          "translationEn": "hope",
+          "lexemeId": "en:hope"
+        },
+        {
+          "surface": "alive.",
+          "translationFa": "زنده",
+          "translationEn": "alive"
+        }
+      ]
+    },
+    {
+      "id": "line-3",
+      "startMs": 4000,
+      "endMs": 6000,
+      "text": "We walk under the silver moon",
+      "translationFa": "ما زیر ماه نقره‌ای راه می‌رویم",
+      "translationEn": "We walk under the silver moon",
+      "tokens": [
+        {
+          "surface": "We",
+          "translationFa": "We",
+          "translationEn": "We"
+        },
+        {
+          "surface": "walk",
+          "translationFa": "walk",
+          "translationEn": "walk"
+        },
+        {
+          "surface": "under",
+          "translationFa": "under",
+          "translationEn": "under"
+        },
+        {
+          "surface": "the",
+          "translationFa": "the",
+          "translationEn": "the"
+        },
+        {
+          "surface": "silver",
+          "translationFa": "silver",
+          "translationEn": "silver"
+        },
+        {
+          "surface": "moon",
+          "translationFa": "moon",
+          "translationEn": "moon"
+        }
+      ]
+    },
+    {
+      "id": "line-4",
+      "language": "es",
+      "startMs": 6000,
+      "endMs": 8000,
+      "text": "Hola amigo mío",
+      "translationFa": "سلام دوست من",
+      "translationEn": "Hola amigo mío",
+      "tokens": [
+        {
+          "surface": "Hola",
+          "translationFa": "Hola",
+          "translationEn": "Hola"
+        },
+        {
+          "surface": "amigo",
+          "translationFa": "amigo",
+          "translationEn": "amigo"
+        },
+        {
+          "surface": "mío",
+          "translationFa": "mío",
+          "translationEn": "mío"
+        }
+      ]
+    },
+    {
+      "id": "line-5",
+      "startMs": 8000,
+      "endMs": 9500,
+      "text": "The night is long and bright",
+      "translationFa": "شب طولانی و روشن است",
+      "translationEn": "The night is long and bright",
+      "tokens": [
+        {
+          "surface": "The",
+          "translationFa": "The",
+          "translationEn": "The"
+        },
+        {
+          "surface": "night",
+          "translationFa": "night",
+          "translationEn": "night"
+        },
+        {
+          "surface": "is",
+          "translationFa": "is",
+          "translationEn": "is"
+        },
+        {
+          "surface": "long",
+          "translationFa": "long",
+          "translationEn": "long"
+        },
+        {
+          "surface": "and",
+          "translationFa": "and",
+          "translationEn": "and"
+        },
+        {
+          "surface": "bright",
+          "translationFa": "bright",
+          "translationEn": "bright"
+        }
+      ]
+    },
+    {
+      "id": "line-6",
+      "startMs": 10000,
+      "endMs": 12000,
+      "text": "Oh oh yeah yeah",
+      "translationFa": "اوه اوه آره آره",
+      "translationEn": "Oh oh yeah yeah",
+      "tokens": [
+        {
+          "surface": "Oh",
+          "translationFa": "Oh",
+          "translationEn": "Oh"
+        },
+        {
+          "surface": "oh",
+          "translationFa": "oh",
+          "translationEn": "oh"
+        },
+        {
+          "surface": "yeah",
+          "translationFa": "yeah",
+          "translationEn": "yeah"
+        },
+        {
+          "surface": "yeah",
+          "translationFa": "yeah",
+          "translationEn": "yeah"
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "The quiet step",
+    "pages": [
+      {
+        "lines": [
+          {
+            "text": "One quiet step starts the night.",
+            "meaningFa": "یک قدم آرام شب را شروع می‌کند.",
+            "meaningEn": "One calm step begins the night.",
+            "words": [
+              {
+                "text": "One",
+                "meaningFa": "یک",
+                "meaningEn": "one"
+              },
+              {
+                "text": "quiet",
+                "meaningFa": "آرام",
+                "meaningEn": "calm",
+                "lexemeId": "en:quiet"
+              },
+              {
+                "text": "step",
+                "meaningFa": "قدم",
+                "meaningEn": "step",
+                "lexemeId": "en:step"
+              },
+              {
+                "text": "starts",
+                "meaningFa": "شروع می‌کند",
+                "meaningEn": "begins"
+              },
+              {
+                "text": "the",
+                "meaningFa": "—",
+                "meaningEn": "the"
+              },
+              {
+                "text": "night.",
+                "meaningFa": "شب.",
+                "meaningEn": "night"
+              }
+            ]
+          },
+          {
+            "text": "Hope stays alive in the dark.",
+            "meaningFa": "امید در تاریکی زنده می‌ماند.",
+            "meaningEn": "Hope remains alive in the dark.",
+            "words": [
+              {
+                "text": "Hope",
+                "meaningFa": "امید",
+                "meaningEn": "hope",
+                "lexemeId": "en:hope"
+              },
+              {
+                "text": "stays",
+                "meaningFa": "می‌ماند",
+                "meaningEn": "remains"
+              },
+              {
+                "text": "alive",
+                "meaningFa": "زنده",
+                "meaningEn": "alive"
+              },
+              {
+                "text": "in",
+                "meaningFa": "در",
+                "meaningEn": "in"
+              },
+              {
+                "text": "the",
+                "meaningFa": "—",
+                "meaningEn": "the"
+              },
+              {
+                "text": "dark.",
+                "meaningFa": "تاریکی.",
+                "meaningEn": "the dark"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "lexemeId": "en:quiet",
+      "lemma": "quiet",
+      "normalizedKey": "quiet",
+      "translationFa": "آرام",
+      "translationEn": "calm",
+      "ipa": "/ˈkwaɪət/",
+      "faReading": "کوایِت",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "mint",
+      "example": {
+        "text": "A quiet room.",
+        "translationFa": "اتاقی آرام.",
+        "translationEn": "A calm room."
+      },
+      "synonyms": [
+        {
+          "text": "calm",
+          "translationFa": "آرام",
+          "translationEn": "peaceful and still",
+          "faReading": "کام",
+          "noteFa": "بیشتر برای حال و هوا و آدم‌ها",
+          "noteEn": "more about mood and people"
+        },
+        {
+          "text": "silent",
+          "translationFa": "ساکت؛ بی‌صدا",
+          "translationEn": "with no sound at all",
+          "faReading": "سایلِنت",
+          "noteFa": "شدیدتر: هیچ صدایی نیست",
+          "noteEn": "stronger: no sound at all"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "loud",
+          "translationFa": "بلند؛ پرسروصدا",
+          "translationEn": "making a lot of noise",
+          "faReading": "لاود"
+        },
+        {
+          "text": "noisy",
+          "translationFa": "شلوغ؛ پرسروصدا",
+          "translationEn": "full of noise",
+          "faReading": "نویزی"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:step",
+      "lemma": "step",
+      "normalizedKey": "step",
+      "translationFa": "قدم",
+      "translationEn": "a step",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "One step at a time.",
+        "translationFa": "هر بار یک قدم.",
+        "translationEn": "One step at a time."
+      }
+    },
+    {
+      "lexemeId": "en:keep",
+      "lemma": "keep",
+      "normalizedKey": "keep",
+      "translationFa": "نگه داشتن",
+      "translationEn": "to keep",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "example": {
+        "text": "Keep the note.",
+        "translationFa": "یادداشت را نگه دار.",
+        "translationEn": "Retain the note."
+      },
+      "synonyms": [
+        {
+          "text": "maintain",
+          "translationFa": "حفظ کردن",
+          "translationEn": "to keep something as it is",
+          "faReading": "مِینتِین",
+          "noteFa": "رسمی‌تر",
+          "noteEn": "more formal"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "lose",
+          "translationFa": "از دست دادن",
+          "translationEn": "to stop having something",
+          "faReading": "لوز"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:hope",
+      "lemma": "hope",
+      "normalizedKey": "hope",
+      "translationFa": "امید",
+      "translationEn": "hope",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "example": {
+        "text": "There is hope.",
+        "translationFa": "امید هست.",
+        "translationEn": "Hope remains."
+      },
+      "antonyms": [
+        {
+          "text": "despair",
+          "translationFa": "ناامیدی",
+          "translationEn": "the complete loss of hope",
+          "faReading": "دیسپِر"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "keep-object",
+      "conceptId": "en:keep-object",
+      "tagFa": "ساختار جمله",
+      "tagEn": "Sentence pattern",
+      "titleFa": "keep + مفعول + صفت",
+      "titleEn": "Keep + object + adjective",
+      "bodyFa": "پس از keep می‌توان مفعول و سپس صفت آورد تا ادامهٔ یک حالت را نشان دهیم.",
+      "bodyEn": "An object followed by an adjective after keep expresses maintaining a state.",
+      "example": {
+        "text": "I keep hope alive.",
+        "translationFa": "امید را زنده نگه می‌دارم.",
+        "translationEn": "I preserve hope."
+      },
+      "tone": "blue",
+      "tables": [
+        {
+          "titleFa": "بخش‌های جمله",
+          "titleEn": "Parts of the sentence",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "بخش",
+              "en": "Part"
+            },
+            {
+              "fa": "نمونه",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            [
+              "فاعل",
+              "I"
+            ],
+            [
+              "فعل",
+              "keep"
+            ],
+            [
+              "مفعول + صفت",
+              "hope alive"
+            ]
+          ]
+        }
+      ],
+      "takeawayFa": "پس از مفعول، صفت حالت او را توضیح می‌دهد.",
+      "takeawayEn": "The adjective describes the object's state.",
+      "check": {
+        "promptFa": "در keep hope alive، مفعول چیست؟",
+        "promptEn": "What is the object in keep hope alive?",
+        "answerFa": "hope",
+        "answerEn": "hope"
+      }
+    }
+  ],
+  "idioms": [
+    {
+      "id": "one-step",
+      "text": "one step at a time",
+      "translationFa": "قدم‌به‌قدم",
+      "translationEn": "gradually",
+      "contextFa": "برای پیشرفت آرام.",
+      "contextEn": "For gradual progress.",
+      "lineId": "line-1"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "hope-sentence",
+      "text": "I keep hope alive.",
+      "translationFa": "من امید را زنده نگه می‌دارم.",
+      "translationEn": "I hold on to hope.",
+      "contextFa": "برای حفظ امید.",
+      "contextEn": "For keeping hope.",
+      "lineId": "line-2"
+    }
+  ],
+  "vocabularyTables": [
+    {
+      "titleFa": "معنی واژه‌ها",
+      "titleEn": "Word meanings",
+      "columns": [
+        {
+          "fa": "واژه",
+          "en": "Word"
+        },
+        {
+          "fa": "معنی",
+          "en": "Meaning"
+        }
+      ],
+      "rows": [
+        [
+          "quiet",
+          {
+            "fa": "آرام",
+            "en": "calm"
+          }
+        ],
+        [
+          "hope",
+          {
+            "fa": "امید",
+            "en": "hope"
+          }
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "quiet-choice",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Meaning",
+      "promptFa": "quiet در متن یعنی چه؟",
+      "promptEn": "What does quiet mean?",
+      "explanationFa": "quiet یعنی آرام.",
+      "explanationEn": "Quiet means calm.",
+      "lineId": "line-1",
+      "relatedLexemeIds": [
+        "en:quiet"
+      ],
+      "options": [
+        {
+          "id": "fast",
+          "fa": "سریع",
+          "en": "fast"
+        },
+        {
+          "id": "calm",
+          "fa": "آرام",
+          "en": "calm"
+        },
+        {
+          "id": "loud",
+          "fa": "بلند",
+          "en": "loud"
+        }
+      ],
+      "correctId": "calm"
+    },
+    {
+      "id": "word-match",
+      "type": "match",
+      "skillFa": "وصل کردن",
+      "skillEn": "Match",
+      "promptFa": "واژه‌ها و معنی‌ها را وصل کن.",
+      "promptEn": "Match words to meanings.",
+      "explanationFa": "quiet آرام و hope امید است.",
+      "explanationEn": "Quiet is calm and hope is hope.",
+      "pairs": [
+        {
+          "id": "quiet",
+          "text": "quiet",
+          "fa": "آرام",
+          "en": "calm",
+          "lexemeId": "en:quiet"
+        },
+        {
+          "id": "hope",
+          "text": "hope",
+          "fa": "امید",
+          "en": "hope",
+          "lexemeId": "en:hope"
+        }
+      ],
+      "meaningOrder": [
+        "hope",
+        "quiet"
+      ]
+    },
+    {
+      "id": "line-order",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Build a line",
+      "promptFa": "بخش‌های جمله را مرتب کن.",
+      "promptEn": "Put the chunks in order.",
+      "explanationFa": "ترتیب: I keep + hope + alive.",
+      "explanationEn": "The line is I keep hope alive.",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:hope"
+      ],
+      "chunks": [
+        {
+          "id": "i-keep",
+          "text": "I keep"
+        },
+        {
+          "id": "hope",
+          "text": "hope"
+        },
+        {
+          "id": "alive",
+          "text": "alive."
+        }
+      ],
+      "presentationOrder": [
+        "alive",
+        "i-keep",
+        "hope"
+      ],
+      "translationFa": "من امید را زنده نگه می‌دارم."
+    },
+    {
+      "id": "hope-type",
+      "type": "typing",
+      "skillFa": "تایپ واژه",
+      "skillEn": "Type the word",
+      "promptFa": "واژهٔ جاافتاده را بنویس.",
+      "promptEn": "Type the missing word.",
+      "explanationFa": "واژه hope است.",
+      "explanationEn": "The missing word is hope.",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:hope"
+      ],
+      "context": "I keep ____ alive.",
+      "accepted": [
+        "hope"
+      ]
+    },
+    {
+      "id": "listen-line-1",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-1",
+      "listen": {
+        "lineIds": [
+          "line-1"
+        ],
+        "startMs": 0,
+        "endMs": 2000
+      },
+      "relatedLexemeIds": [
+        "en:quiet",
+        "en:step"
+      ],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "یک قدم آرام.",
+      "explanationEn": "One calm step.",
+      "translationFa": "یک قدم آرام.",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "One"
+        },
+        {
+          "id": "part-2",
+          "text": "quiet"
+        },
+        {
+          "id": "part-3",
+          "text": "step."
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "is"
+        },
+        {
+          "id": "extra-2",
+          "text": "walk"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-3",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-3",
+      "listen": {
+        "lineIds": [
+          "line-3"
+        ],
+        "startMs": 4000,
+        "endMs": 6000
+      },
+      "relatedLexemeIds": [],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«We walk under the silver moon» یعنی «ما زیر ماه نقره‌ای راه می‌رویم»",
+      "explanationEn": "\"We walk under the silver moon\" means \"We walk under the silver moon\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "ما"
+        },
+        {
+          "id": "part-2",
+          "text": "زیر"
+        },
+        {
+          "id": "part-3",
+          "text": "ماه"
+        },
+        {
+          "id": "part-4",
+          "text": "نقره‌ای"
+        },
+        {
+          "id": "part-5",
+          "text": "راه"
+        },
+        {
+          "id": "part-6",
+          "text": "می‌رویم"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "قدم"
+        },
+        {
+          "id": "extra-2",
+          "text": "است"
+        }
+      ]
+    },
+    {
+      "id": "dictation-line-5",
+      "type": "typing",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-5",
+      "listen": {
+        "lineIds": [
+          "line-5"
+        ],
+        "startMs": 8000,
+        "endMs": 9500
+      },
+      "relatedLexemeIds": [],
+      "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
+      "promptEn": "Listen and write the missing word.",
+      "explanationFa": "The night is long and bright — شب طولانی و روشن است",
+      "explanationEn": "The night is long and bright — The night is long and bright",
+      "context": "The night is long and ____",
+      "translationFa": "شب طولانی و روشن است",
+      "accepted": [
+        "bright"
+      ]
+    },
+    {
+      "id": "say-line-3",
+      "type": "speak",
+      "skillFa": "تلفظ",
+      "skillEn": "Speaking",
+      "promptFa": "این خط رو بلند بگو.",
+      "promptEn": "Say this line out loud.",
+      "explanationFa": "ما زیر ماه نقره‌ای راه می‌رویم",
+      "explanationEn": "We walk under the silver moon",
+      "lineId": "line-3",
+      "text": "We walk under the silver moon",
+      "minScore": 60
+    }
+  ],
+  "release": {
+    "contentVersionCode": 1,
+    "displayVersion": "1.0.0",
+    "releasedAt": "2026-11-25T10:00:00Z"
+  },
+  "gapFill": {
+    "version": 1,
+    "levels": {
+      "easy": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "alive",
+            "under",
+            "night"
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "moon",
+            "walk",
+            "long"
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            4
+          ],
+          "distractors": [
+            "bright",
+            "quiet",
+            "alive"
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            5
+          ],
+          "distractors": [
+            "silver",
+            "quiet",
+            "under"
+          ]
+        }
+      ],
+      "medium": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "night",
+            "alive",
+            "under"
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "long",
+            "moon",
+            "step"
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            2,
+            4
+          ],
+          "distractors": [
+            "quiet",
+            "night",
+            "alive"
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            1,
+            5
+          ],
+          "distractors": [
+            "quiet",
+            "under",
+            "alive"
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            1,
+            3,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "echo": {
+    "version": 1,
+    "lineIds": [
+      "line-1",
+      "line-2",
+      "line-3",
+      "line-5"
+    ]
+  }
+}

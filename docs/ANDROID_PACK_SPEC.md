@@ -122,6 +122,16 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
   `docs/interop/PREMIUM_ACCESS_ANDROID_FA.md`; reference `src/shared/access.ts`,
   `src/shared/entitlement.ts`; fixtures `contracts/fixtures/access-packs/`,
   `contracts/fixtures/entitlement/vectors.json`.
+- Practice v2 (optional, Studio 1.0.61, `contracts/lesson-practice.fragment.json`): `listen`
+  `{ lineIds: 1–4 consecutive song-language line ids, startMs, endMs }` on a choice / order /
+  typing question (the exact part of the song the question plays; the times always equal the
+  lyric timing), `type: "speak"` questions, `extraChunks` (wrong pieces) and `chunksLanguage`
+  (`"fa"` = build the Persian meaning) on order questions, root `gapFill` (per level the hidden
+  token indices of each line and its wrong choices) and root `echo` (`lineIds` of "listen and
+  say"). Written only when the Studio setting "publish practice v2" is on; older apps reject it.
+  With it the app generates no question, gap or echo line of its own. Full contract and the
+  Android changes: `docs/interop/ANDROID_PACKS_HANDOFF_FA.md` part B; reference
+  `src/shared/practice.ts`; golden sample `contracts/fixtures/practice-v2.lesson.json`.
 - Golden sample of a Studio 1.0.31 lesson: `contracts/fixtures/android-0.1.7-sample.lesson.json`.
 
 ## 5. `latest.json` manifest — legacy only (songs ≤ 1.0.27, ReeTalk ≤ 1.0.33)

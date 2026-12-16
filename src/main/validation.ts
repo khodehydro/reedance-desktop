@@ -16,6 +16,7 @@ import {
   type SongClass,
 } from "../shared/songClass";
 import { VOICE_CHECK_TYPES, validateVoicesSemantics, type SongVoices } from "../shared/songVoices";
+import { practiceIssues, publishedPracticeIssues } from "../shared/practice";
 
 /**
  * JSON Schema + semantic validation for the v1 contract.
@@ -259,6 +260,54 @@ export function extendVoices(lessonSchema: Record<string, unknown>): Record<stri
   return lessonSchema;
 }
 
+/**
+ * Practice v2 (1.0.61, contracts/lesson-practice.fragment.json): `gapFill` and
+ * `echo` at the root, the `speak` question, `listen` on every question and
+ * `extraChunks` / `chunksLanguage` on an order question. Keys a vendored copy
+ * already defines win (Android 0.1.11 already has `speak` and `gapFill`).
+ */
+export function extendPractice(lessonSchema: Record<string, unknown>): Record<string, unknown> {
+  const properties = lessonSchema.properties as Record<string, unknown> | undefined;
+  const defs = lessonSchema.$defs as Record<string, Record<string, unknown>> | undefined;
+  const file = path.join(contractsDir(), "lesson-practice.fragment.json");
+  if (!properties || !defs || !fs.existsSync(file)) return lessonSchema;
+  const fragment = JSON.parse(fs.readFileSync(file, "utf8")) as {
+    properties: Record<string, unknown>;
+    $defs: Record<string, Record<string, unknown>>;
+    questionTypes: string[];
+    questionBranches: { $ref: string }[];
+    questionBaseProperties: Record<string, unknown>;
+    orderProperties: Record<string, unknown>;
+  };
+  for (const [key, value] of Object.entries(fragment.properties)) if (!(key in properties)) properties[key] = value;
+  for (const [key, value] of Object.entries(fragment.$defs)) if (!(key in defs)) defs[key] = value;
+  const base = defs.questionBase as { properties?: Record<string, { enum?: string[] }> } | undefined;
+  const typeEnum = base?.properties?.type?.enum;
+  if (typeEnum) for (const type of fragment.questionTypes) if (!typeEnum.includes(type)) typeEnum.push(type);
+  if (base?.properties) for (const [key, value] of Object.entries(fragment.questionBaseProperties)) if (!(key in base.properties)) base.properties[key] = value as { enum?: string[] };
+  const branches = (defs.question as { oneOf?: Record<string, unknown>[] } | undefined)?.oneOf;
+  if (branches) {
+    for (const branch of fragment.questionBranches) if (!branches.some((item) => item.$ref === branch.$ref)) branches.push(branch);
+    for (const branch of branches) {
+      const parts = (branch.allOf as { properties?: Record<string, { const?: string }> }[] | undefined) ?? [];
+      const own = parts.find((part) => part.properties?.type?.const === "order");
+      if (own?.properties) for (const [key, value] of Object.entries(fragment.orderProperties)) if (!(key in own.properties)) own.properties[key] = value as { const?: string };
+    }
+  }
+  return lessonSchema;
+}
+
+/** The draft accepts `gapFill` and `echo` as in the lesson (practice v2). */
+function extendDraftPractice(draftSchema: Record<string, unknown>, draftLesson: Record<string, unknown>): Record<string, unknown> {
+  const properties = draftSchema.properties as Record<string, unknown> | undefined;
+  const lessonDefs = draftLesson.$defs as Record<string, unknown> | undefined;
+  if (!properties || !lessonDefs) return draftSchema;
+  for (const key of ["gapFill", "echo"]) {
+    if (!properties[key] && lessonDefs[key]) properties[key] = { $ref: `urn:reedance:lesson:v1#/$defs/${key}` };
+  }
+  return draftSchema;
+}
+
 /** The draft accepts `voices` as `$defs/voicesDraft` (scripts, no audio). */
 function extendDraftVoices(draftSchema: Record<string, unknown>, draftLesson: Record<string, unknown>): Record<string, unknown> {
   const properties = draftSchema.properties as Record<string, unknown> | undefined;
@@ -293,16 +342,16 @@ function ensureAjv(): void {
   if (ajv) return;
   // Published lesson: the pinned v1 contract plus the optional `highlights`.
   const lessonInstance = newAjv();
-  const lessonSchema = extendAccess(extendVoices(extendClass(extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json"))))))));
+  const lessonSchema = extendPractice(extendAccess(extendVoices(extendClass(extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json")))))))));
   lessonInstance.addSchema(lessonSchema, "urn:reedance:lesson:v1");
   lessonValidator = lessonInstance.getSchema("urn:reedance:lesson:v1") ?? lessonInstance.compile(lessonSchema);
   // Draft: same definitions, but an emptied grammar link list is tolerated.
   const draftInstance = newAjv();
-  const draftLesson = extendVoices(
-    extendClass(extendHighlights(extendDraftLyricSync(extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json")))))),
+  const draftLesson = extendPractice(
+    extendVoices(extendClass(extendHighlights(extendDraftLyricSync(extendDraftOnlyFields(extendContractLanguages(loadSchema("lesson.schema.json"))))))),
   );
-  const draftSchema = extendDraftVoices(
-    extendDraftClass(extendDraftHighlights(extendContractLanguages(loadSchema("draft.schema.json")), draftLesson), draftLesson),
+  const draftSchema = extendDraftPractice(
+    extendDraftVoices(extendDraftClass(extendDraftHighlights(extendContractLanguages(loadSchema("draft.schema.json")), draftLesson), draftLesson), draftLesson),
     draftLesson,
   );
   draftInstance.addSchema(draftLesson, "urn:reedance:lesson:v1");
@@ -521,7 +570,7 @@ function isCellObject(value: unknown): value is { fa?: unknown; en?: unknown } {
 }
 
 /** Cross-field rules shared by draft and published lesson content. */
-export function validateContentSemantics(content: DraftContent): Issue[] {
+export function validateContentSemantics(content: DraftContent, options: { published?: boolean } = {}): Issue[] {
   const issues: Issue[] = [];
   const lang = content.targetLanguage;
   const lineIds = new Set(content.lyrics.map((line) => line.id));
@@ -771,6 +820,9 @@ export function validateContentSemantics(content: DraftContent): Issue[] {
     issues.push(...validateQuestion(question, `questions[${index}]`, lineIds, lexemeIds));
     foreignLink(`questions[${index}].lineId`, question.lineId, "question");
   });
+  // Practice v2 (1.0.61): listening / speaking questions, gapFill, echo. The
+  // "nothing authored" notices belong to the draft, not to a published lesson.
+  issues.push(...practiceIssues(content).filter((issue) => !options.published || !["questions", "gapFill", "echo"].includes(issue.path)));
 
   if (content.idAliases) {
     const seen = new Set<string>();
@@ -1081,8 +1133,9 @@ function validatePublishedStoryWords(lesson: Lesson): Issue[] {
 }
 
 export function validateLessonSemantics(lesson: Lesson, mediaDurationMs: number, audioSha256: string): Issue[] {
-  const issues = validateContentSemantics(lesson as unknown as DraftContent);
+  const issues = validateContentSemantics(lesson as unknown as DraftContent, { published: true });
   issues.push(...validatePublishedStoryWords(lesson));
+  issues.push(...publishedPracticeIssues(lesson));
   const seen = new Set<number>();
   lesson.lyrics.forEach((line, index) => {
     if (!Number.isInteger(line.startMs) || line.startMs < 0) {

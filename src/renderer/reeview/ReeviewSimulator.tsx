@@ -1124,6 +1124,8 @@ function QuestionBody({ question, onAnswer }: { question: Question; onAnswer: (o
     );
   }
 
+  // A film quiz has no speaking question (reeview.schema.json); the song type allows it since 1.0.61.
+  if (question.type === "speak") return <p className="rvp-muted">{question.text}</p>;
   const meanings = question.meaningOrder ?? question.pairs.map((pair) => pair.id);
   const allPaired = Object.keys(pairs).length === question.pairs.length;
   const ok = question.pairs.every((pair) => pairs[pair.id] === pair.id);

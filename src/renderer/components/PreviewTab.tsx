@@ -29,6 +29,7 @@ import { songLexemes, storySegments } from "@shared/storyWords";
 import { formatMs } from "../format";
 import { Badge, Button, Toggle } from "./ui";
 import { SimSyncPanel, useSimSync, type SimSync, type SyncLine } from "./SimSyncPanel";
+import { PracticeSim } from "./PracticeSim";
 
 /** The sync editor beside the phone (1.0.43): the live timings plus where to draw the panel. */
 interface SimEditor {
@@ -1493,14 +1494,8 @@ function SongCards({
           <HearButton range={unitRange(one(phrase.lineId), timings)} label={hear} onPlay={onPlay} />
         </article>
       ))}
-      {draft.questions.length > 0 && <div className="ph-section-title">{t("سؤال‌ها", "Questions")}</div>}
-      {draft.questions.map((question) => (
-        <article key={question.id} className="ph-card">
-          <span className="ph-chip">{question.skillFa}</span>
-          <strong className="ph-question">{question.promptFa}</strong>
-          <HearButton range={unitRange(one(question.lineId), timings)} label={hear} onPlay={onPlay} />
-        </article>
-      ))}
+      {/* Practice v2 (1.0.61): the quiz and the listening games exactly as authored. */}
+      <PracticeSim draft={draft} timings={timings} onPlay={onPlay} />
     </div>
   );
 }

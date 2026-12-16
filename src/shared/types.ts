@@ -289,9 +289,21 @@ export interface Phrase {
   tone?: Tone;
 }
 
+/**
+ * A listening question (1.0.61, contracts/lesson-practice.fragment.json): the
+ * app plays exactly these consecutive lyric lines and hides their text until
+ * the answer. `startMs`/`endMs` are written by the Studio at export from the
+ * lyric timing (src/shared/practice.ts `listenClip`); a draft leaves them out.
+ */
+export interface QuestionListen {
+  lineIds: string[];
+  startMs?: number;
+  endMs?: number;
+}
+
 export interface QuestionBase {
   id: string;
-  type: "choice" | "match" | "order" | "typing";
+  type: "choice" | "match" | "order" | "typing" | "speak";
   skillFa: string;
   skillEn: string;
   promptFa: string;
@@ -299,9 +311,14 @@ export interface QuestionBase {
   explanationFa: string;
   explanationEn: string;
   context?: string;
+  /** Meaning of the sentence (lesson v1); required on an order question in the song's language since 1.0.61. */
+  translationFa?: string;
+  translationEn?: string;
   lineId?: string;
   speech?: string;
   relatedLexemeIds?: string[];
+  /** Listening question (choice, order, typing only). */
+  listen?: QuestionListen;
 }
 
 export interface ChoiceOption {
@@ -339,6 +356,10 @@ export interface OrderQuestion extends QuestionBase {
   type: "order";
   chunks: OrderChunk[];
   presentationOrder?: string[];
+  /** Wrong pieces shown with the right ones (1.0.61); never part of the answer. */
+  extraChunks?: OrderChunk[];
+  /** `fa`: the learner builds the Persian meaning (1.0.61). Default: the song's language. */
+  chunksLanguage?: "target" | "fa";
 }
 
 export interface TypingQuestion extends QuestionBase {
@@ -347,7 +368,36 @@ export interface TypingQuestion extends QuestionBase {
   accepted: string[];
 }
 
-export type Question = ChoiceQuestion | MatchQuestion | OrderQuestion | TypingQuestion;
+/** Speaking practice (Android 0.1.11 `speak`; Studio 1.0.61): say `text`, scored offline. */
+export interface SpeakQuestion extends QuestionBase {
+  type: "speak";
+  text: string;
+  accepted?: string[];
+  minScore?: number;
+}
+
+export type Question = ChoiceQuestion | MatchQuestion | OrderQuestion | TypingQuestion | SpeakQuestion;
+
+/** One line of a "listen and fill in" level: hidden token indices and wrong choices. */
+export interface GapFillLine {
+  lineId: string;
+  tokens: number[];
+  distractors?: string[];
+}
+
+export type GapLevel = "easy" | "medium" | "hard";
+
+/** "Listen and fill in" (contracts/lesson-practice.fragment.json `gapFill`). */
+export interface GapFill {
+  version: 1;
+  levels: Partial<Record<GapLevel, GapFillLine[]>>;
+}
+
+/** "Listen and say": the lines the learner repeats (`echo`, 1.0.61). */
+export interface EchoLines {
+  version: 1;
+  lineIds: string[];
+}
 
 export interface SourceClaim {
   description: string;
@@ -432,6 +482,10 @@ export interface DraftContent {
   class?: SongClass;
   /** Teacher voices tab (1.0.48, docs/interop/SONG_VOICES_FA.md): text and scripts only, no audio. */
   voices?: SongVoices;
+  /** "Listen and fill in" (1.0.61): authored gaps per level. */
+  gapFill?: GapFill;
+  /** "Listen and say" (1.0.61): authored lines. */
+  echo?: EchoLines;
 }
 
 /* ------------------------------------------------------------------ */
@@ -693,6 +747,9 @@ export interface Lesson {
   class?: SongClass;
   /** Teacher voices, one audio file per box (1.0.48, contracts/lesson-voices.fragment.json). */
   voices?: SongVoices;
+  /** Practice v2 (1.0.61, contracts/lesson-practice.fragment.json), with Settings → publishPractice. */
+  gapFill?: GapFill;
+  echo?: EchoLines;
 }
 
 export interface LessonClassAudio {
@@ -1150,6 +1207,8 @@ export interface ExportOutcome {
   access?: { tier: ContentAccessTier | null; embedded: boolean };
   /** Installed size on the phone, split into the lesson that stays and the media the user can remove (1.0.60). */
   storage?: PackStorage;
+  /** Practice v2 (1.0.61): what the draft authored and whether it went into lesson.json (Settings → publishPractice). */
+  practice?: { published: boolean; listening: number; speaking: number; gapFill: boolean; echo: boolean };
   usedTestKeys: boolean;
   verification: {
     packLength: number;
@@ -1260,6 +1319,14 @@ export interface Settings {
    * unknown root field). The tier is chosen and remembered either way.
    */
   publishAccess?: boolean;
+  /**
+   * «انتشار تمرین‌های نسخهٔ ۲» (1.0.61): listening questions (`listen`),
+   * speaking questions, order pieces (`extraChunks`, `chunksLanguage`),
+   * `gapFill` and `echo` go into lesson.json. Off until most users run the
+   * Android build that reads them (an older app rejects unknown fields and
+   * makes its own listening questions). The draft keeps them either way.
+   */
+  publishPractice?: boolean;
   /**
    * «نام اپراتور» (1.0.55): who made a work package (.rdwork). Written with the
    * date into every package and shown in the studio when it is imported.

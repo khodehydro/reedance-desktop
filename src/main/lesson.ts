@@ -13,6 +13,7 @@ import type {
 import { resolveStoryTimings, storyTimingLines } from "../shared/storyTiming";
 import { compactHighlights } from "../shared/highlights";
 import { isSongWord, songLexemes } from "../shared/storyWords";
+import { publishEcho, publishGapFill, publishQuestions } from "../shared/practice";
 
 /**
  * Pure conversion from the editable project to the published `lesson.json`.
@@ -44,7 +45,7 @@ export function assembleLesson(input: {
   const credits = content.credits ?? {};
   const byLine = new Map(marks.map((mark) => [mark.lineId, mark]));
 
-  return {
+  const lesson: Lesson = {
     schemaVersion: 1,
     songId: content.songId,
     targetLanguage: content.targetLanguage,
@@ -150,6 +151,15 @@ export function assembleLesson(input: {
     ...(highlights ? { highlights } : {}),
     ...(input.release ? { release: { ...input.release } } : {}),
   };
+  // Practice v2 (1.0.61): listening clips timed from the published lyrics, the
+  // games as authored. Settings → publishPractice decides at export whether
+  // they stay (src/shared/practice.ts withoutPracticeV2).
+  lesson.questions = publishQuestions(content.questions, lesson.lyrics, lesson.media.audio.durationMs, content.locale);
+  const gapFill = publishGapFill(content.gapFill);
+  const echo = publishEcho(content.echo);
+  if (gapFill) lesson.gapFill = gapFill;
+  if (echo) lesson.echo = echo;
+  return lesson;
 }
 
 /**

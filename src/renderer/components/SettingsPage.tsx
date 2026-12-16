@@ -257,6 +257,34 @@ export function SettingsPage({
             )}
           />
         </div>
+        <div className="settings-class-publish">
+          <Toggle
+            checked={!!settings?.publishPractice}
+            disabled={!settings}
+            onChange={(value) =>
+              void api.settings
+                .set({ publishPractice: value })
+                .then((next) => {
+                  onSettings(next);
+                  toast.push(
+                    value
+                      ? t(
+                          "انتشار تمرین‌های نسخهٔ ۲ روشن شد: سؤال‌های شنیداری و گفتاری، «گوش بده و کامل کن» و «گوش بده و بخون» در خروجی بعدی داخل بسته می‌روند.",
+                          "Practice v2 publishing is on: listening and speaking questions, listen-and-fill and listen-and-say go into the next export.",
+                        )
+                      : t("انتشار تمرین‌های نسخهٔ ۲ خاموش شد: بسته مثل قبل و بدون آن‌ها ساخته می‌شود.", "Practice v2 publishing is off: packs are built as before, without them."),
+                    "ok",
+                  );
+                })
+                .catch((error: unknown) => toast.push(error instanceof Error ? error.message : String(error), "bad"))
+            }
+            label={t("انتشار تمرین‌های نسخهٔ ۲ (سؤال شنیداری، گفتاری و بازی‌ها) در بسته", "Publish practice v2 (listening, speaking questions and games) in the pack")}
+            hint={t(
+              "روشن: سؤال‌های شنیداری (با خط‌ها و زمان دقیق کلیپ)، سؤال‌های گفتاری، تکه‌های غلط و فارسی سؤال‌های ساخت جمله، «گوش بده و کامل کن» (gapFill) و «گوش بده و بخون» (echo) داخل lesson.json می‌روند و اپ هیچ سؤالی خودش نمی‌سازد. خاموش: این‌ها فقط در پیش‌نویس می‌مانند. فقط وقتی روشن کنید که نسخهٔ اندرویدی که این‌ها را می‌خواند منتشر شده باشد؛ نسخه‌های قدیمی بستهٔ دارای آن‌ها را نصب نمی‌کنند.",
+              "On: listening questions (with their lines and exact clip times), speaking questions, wrong and Persian pieces of order questions, listen-and-fill (gapFill) and listen-and-say (echo) go into lesson.json and the app makes no question of its own. Off: they stay in the draft only. Turn this on only once the Android build that reads them is released; older builds refuse packs with them.",
+            )}
+          />
+        </div>
         <div className="row gap-sm">
           <Button variant="primary" onClick={() => void save()} disabled={busy}>
             {t("ذخیره", "Save")}

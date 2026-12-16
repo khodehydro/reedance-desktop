@@ -39,6 +39,8 @@ import { refreshHostCopy } from "./hostCopy";
 import { resolveExportAccess, type AccessDecision } from "./contentAccess";
 import { readPackAccess, type ContentAccessTier } from "../shared/access";
 import { packStorage } from "../shared/packMedia";
+import { hasPracticeV2, withoutPracticeV2 } from "../shared/practice";
+import { getSettings } from "./settings";
 
 const LESSON_MAX_BYTES = 4 * 1024 * 1024;
 const PACK_MAX_BYTES = 256 * 1024 * 1024;
@@ -222,6 +224,17 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   });
   const media = built.media;
   let lesson = built.lesson;
+  // Practice v2 (1.0.61): listening / speaking questions, gapFill and echo only with Settings → publishPractice.
+  const authored = lesson;
+  const practicePublished = getSettings().publishPractice === true;
+  if (!practicePublished && hasPracticeV2(lesson)) lesson = withoutPracticeV2(lesson);
+  const practice = {
+    published: practicePublished,
+    listening: authored.questions.filter((question) => !!question.listen).length,
+    speaking: authored.questions.filter((question) => question.type === "speak").length,
+    gapFill: !!authored.gapFill,
+    echo: !!authored.echo,
+  };
   // Song class (1.0.46): only with the publish switch on and a complete class; never blocks the song.
   const classPart = classForExport(projectId, stored);
   let classSkipped = classPart.skippedReason;
@@ -499,6 +512,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       : {}),
     access: accessOutcome(access),
     storage,
+    practice,
     usedTestKeys: false,
     verification: {
       packLength: verification.packLength,

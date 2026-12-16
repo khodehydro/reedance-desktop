@@ -1191,3 +1191,46 @@
   margin-top: 10px;
   max-width: 420px;
 }
+
+/* Practice v2 in the simulator (1.0.61) */
+.ph-practice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.ph-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0;
+}
+
+.ph-option {
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 9px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+.ph-option.is-right {
+  border-color: #2e9d5b;
+  color: #2e9d5b;
+  font-weight: 700;
+}
+
+.ph-chip-listen {
+  background: rgba(0, 42, 252, 0.12);
+}
+
+.ph-gap {
+  color: #6b4bff;
+  font-weight: 700;
+}
+
+.ph-muted {
+  font-size: 11px;
+  opacity: 0.65;
+}
