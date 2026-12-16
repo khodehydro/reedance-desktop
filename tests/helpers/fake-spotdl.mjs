@@ -91,11 +91,15 @@ if (query.includes("HANG")) {
   log("ERROR", "https://open.spotify.com/track/3333333333333333333333 - LookupError: No results found for song: C - Three");
   log("INFO", `Saved errors to ${errorsFile}`);
 } else if (query.includes("BOTCHECK")) {
+  // As spotDL 4.6.0 does: the yt-dlp reason only at DEBUG (with rich's columns), then the generic error.
+  process.stdout.write(
+    `[10:00:00] DEBUG    @@DEBUG@@ERROR: [youtube] ccccccccccc: Sign in to confirm you’re not a bot. Use --cookies${" ".repeat(30)}base.py:408\n`,
+  );
   log("INFO", "Bot - Check: Error");
   log("ERROR", "AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=ccccccccccc");
   fs.appendFileSync(
     errorsFile,
-    "2026-11-25-10-00-00\nhttps://open.spotify.com/track/4444444444444444444444 - AudioProviderError: ERROR: [youtube] ccccccccccc: Sign in to confirm you're not a bot\n",
+    "2026-11-25-10-00-00\nhttps://open.spotify.com/track/4444444444444444444444 - AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=ccccccccccc\n",
   );
 } else {
   song("Good Artist", "Good Song", "https://music.youtube.com/watch?v=ddddddddddd");

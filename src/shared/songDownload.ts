@@ -272,8 +272,10 @@ export function spotdlArgs(input: SpotdlArgsInput): string[] {
     "--threads",
     String(Math.max(1, Math.min(8, Math.round(input.threads ?? 3)))),
     "--simple-tui",
+    // DEBUG: spotDL logs the real yt-dlp error only there ("YT-DLP download error" hides it); the app
+    // keeps those lines apart and uses them to explain a failure (debugCause), never as progress.
     "--log-level",
-    "INFO",
+    "DEBUG",
     "--log-format",
     `${LOG_PREFIX}%(levelname)s${LOG_PREFIX}%(message)s`,
     "--print-errors",
@@ -338,14 +340,19 @@ export type SpotdlEvent =
   | { type: "error"; message: string }
   | { type: "warning"; message: string }
   | { type: "info"; message: string }
+  | { type: "debug"; message: string }
   | { type: "raw"; line: string };
 
 export function parseSpotdlLine(raw: string): SpotdlEvent | null {
   const line = raw.replace(/\u001b\[[0-9;]*[A-Za-z]/g, "").replace(/\s+$/, "");
   if (!line.trim()) return null;
-  const prefixed = new RegExp(`^\\s*${LOG_PREFIX}([A-Z]+)${LOG_PREFIX}(.*)$`).exec(line);
+  // At DEBUG, rich puts a time and a level column before the message and the source ("downloader.py:412")
+  // right-aligned after it.
+  const prefixed = new RegExp(`${LOG_PREFIX}([A-Z]+)${LOG_PREFIX}(.*)$`).exec(line);
   if (!prefixed) return { type: "raw", line: line.trim() };
-  const [, level, message] = prefixed;
+  const level = prefixed[1];
+  const message = prefixed[2].replace(/\s{2,}\S+:\d+$/, "").trim();
+  if (level === "DEBUG") return { type: "debug", message };
   if (level === "ERROR" || level === "CRITICAL") return { type: "error", message: message.trim() };
   if (level === "WARNING") return { type: "warning", message: message.trim() };
   let match = /^Processing query: (.+)$/.exec(message);
@@ -607,6 +614,39 @@ export function parseErrorsFile(text: string): DownloadFailure[] {
 /* ---------------------------------------------------------------- */
 /* Engine                                                            */
 /* ---------------------------------------------------------------- */
+
+/** The video id in a YouTube / YouTube Music address. */
+function videoId(text: string): string | null {
+  return /(?:[?&]v=|youtu\.be\/|\/shorts\/)([\w-]{11})/.exec(text)?.[1] ?? null;
+}
+
+/**
+ * spotDL turns every yt-dlp failure into "AudioProviderError: YT-DLP download error - <url>" and logs the
+ * real reason (the bot check, an age limit, a signature change…) only at DEBUG, just before. This finds
+ * that reason for the failure's video, from the DEBUG messages of the run.
+ */
+export function debugCause(detail: string, debug: readonly string[]): string | null {
+  if (!/YT-DLP download error/i.test(detail)) return null;
+  const id = videoId(detail);
+  const looksLikeError = (line: string): boolean =>
+    /ERROR:|Error\b|error:|Sign in|unavailable|not available|forbidden|\b403\b|\b429\b/i.test(line) && !/YT-DLP download error/i.test(line);
+  for (let index = debug.length - 1; index >= 0; index -= 1) {
+    const line = debug[index];
+    if (id && line.includes(id) && looksLikeError(line)) return line.slice(0, 800);
+  }
+  for (let index = debug.length - 1; index >= 0; index -= 1) {
+    if (/^(?:ERROR:|yt_dlp\.utils\.\w+Error|\w*DownloadError)/.test(debug[index])) return debug[index].slice(0, 800);
+  }
+  return null;
+}
+
+/** A failure with the real yt-dlp reason added and explained again (unchanged when there is none). */
+export function withDebugCause(failure: DownloadFailure, debug: readonly string[]): DownloadFailure {
+  const cause = debugCause(failure.detail, debug);
+  if (!cause) return failure;
+  const explained = explainFailure(cause);
+  return { ...failure, code: explained.code, messageFa: explained.fa, messageEn: explained.en, detail: `${cause}\n${failure.detail}`.slice(0, 1500) };
+}
 
 export interface DownloaderEngineInfo {
   /** spotDL version, e.g. "4.6.0"; null when unknown. */

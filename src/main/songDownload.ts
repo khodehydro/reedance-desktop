@@ -20,6 +20,7 @@ import {
   readDownloaderOptions,
   spotdlArgs,
   spotdlEnv,
+  withDebugCause,
   type DownloadFailure,
   type DownloadLink,
   type DownloadProgress,
@@ -370,6 +371,8 @@ export async function runDownload(links: DownloadLink[], run: DownloadRunOptions
 
   const tail: string[] = [];
   const logErrors: string[] = [];
+  /** spotDL's DEBUG messages (the real yt-dlp errors are only there): for explanations, never shown as such. */
+  const debug: string[] = [];
   let stalled = false;
   let exitCode: number | null = null;
   let spawnError: Error | null = null;
@@ -394,6 +397,11 @@ export async function runDownload(links: DownloadLink[], run: DownloadRunOptions
           for (const line of lines) {
             const event = parseSpotdlLine(line);
             if (!event) continue;
+            if (event.type === "debug") {
+              debug.push(event.message);
+              if (debug.length > 400) debug.shift();
+              continue;
+            }
             tail.push(event.type === "raw" ? event.line : line.replace(/^\s*@@[A-Z]+@@/, ""));
             if (tail.length > 120) tail.shift();
             if (event.type === "error") logErrors.push(event.message);
@@ -467,7 +475,7 @@ export async function runDownload(links: DownloadLink[], run: DownloadRunOptions
     } else if (!job.cancelled && exitCode !== 0 && failures.length === 0 && files.length < links.length && links.every((link) => link.single)) {
       failures.push(failureFrom(failureDetail(tail) || `exit code ${exitCode}`));
     }
-    return { folder, files, failures, cancelled: job.cancelled };
+    return { folder, files, failures: failures.map((failure) => withDebugCause(failure, debug)), cancelled: job.cancelled };
   } finally {
     current = null;
     fs.rmSync(jobDir, { recursive: true, force: true });

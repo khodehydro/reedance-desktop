@@ -13,6 +13,8 @@ import { cancelDownload, downloaderStatus, runDownload, setDownloaderOptions, se
 import {
   ProgressBoard,
   cleanProxy,
+  debugCause,
+  withDebugCause,
   compareVersions,
   explainFailure,
   failureDetail,
@@ -206,6 +208,7 @@ test("command line: M4A keeps the stream, MP3 is 320k; YouTube Music first; no l
   assert.deepEqual(m4a.slice(m4a.indexOf("--audio") + 1, m4a.indexOf("--audio") + 3), ["youtube-music", "youtube"]);
   assert.equal(value(m4a, "--lyrics"), "--overwrite", "--lyrics is given no provider");
   assert.equal(value(m4a, "--log-format"), "@@%(levelname)s@@%(message)s");
+  assert.equal(value(m4a, "--log-level"), "DEBUG", "the real yt-dlp errors are only logged at DEBUG");
   assert.ok(m4a.includes("--simple-tui") && m4a.includes("--print-errors"));
   assert.ok(!m4a.includes("--proxy") && !m4a.includes("--use-official-api") && !m4a.includes("--cookie-file"));
   const mp3 = spotdlArgs({
@@ -325,6 +328,54 @@ test("failures: each kind of spotDL failure gets its plain-language reason", () 
   assert.equal(failures[0].subject, "https://open.spotify.com/track/abc");
   assert.equal(failures[0].code, "not-found");
   assert.equal(failures[0].detail, "LookupError: No results found for song: X");
+});
+
+test('DEBUG lines (rich\'s time, level and source columns) and the real yt-dlp reason behind "YT-DLP download error"', () => {
+  const pad = " ".repeat(40);
+  // Exactly what spotDL 4.6.0's rich handler prints with --log-level DEBUG and the app's --log-format.
+  assert.deepEqual(
+    parseSpotdlLine(`[14:43:03] DEBUG    @@DEBUG@@ERROR: [youtube] lYBUbBu4W08: Sign in to confirm you’re not a bot. Use --cookies [x]${pad}base.py:408`),
+    {
+      type: "debug",
+      message: "ERROR: [youtube] lYBUbBu4W08: Sign in to confirm you’re not a bot. Use --cookies [x]",
+    },
+  );
+  assert.deepEqual(parseSpotdlLine(`[14:43:03] INFO     @@INFO@@Rick Astley - Never Gonna Give You Up: Downloading${pad}progress_handler.py:301`), {
+    type: "song",
+    name: "Rick Astley - Never Gonna Give You Up",
+    stage: "downloading",
+  });
+  assert.deepEqual(
+    parseSpotdlLine(`[14:43:03] ERROR    @@ERROR@@AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=lYBUbBu4W08${pad}<string>:8`),
+    {
+      type: "error",
+      message: "AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=lYBUbBu4W08",
+    },
+  );
+  assert.deepEqual(
+    parseSpotdlLine(`[14:43:03] DEBUG    @@DEBUG@@Found 5 results${pad}base.py:120`),
+    { type: "debug", message: "Found 5 results" },
+    "DEBUG never becomes progress",
+  );
+
+  const generic = "AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=lYBUbBu4W08";
+  const debug = [
+    "ERROR: [youtube] aaaaaaaaaaa: Video unavailable",
+    "ERROR: [youtube] lYBUbBu4W08: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication.",
+    "Searching for Other - Song",
+  ];
+  assert.match(debugCause(generic, debug) ?? "", /lYBUbBu4W08: Sign in/, "the line of the same video, not the latest error");
+  assert.equal(debugCause("LookupError: No results found", debug), null);
+  const failure = withDebugCause({ subject: "https://open.spotify.com/track/x", code: "unknown", messageFa: "", messageEn: "", detail: generic }, debug);
+  assert.equal(failure.code, "bot-check");
+  assert.equal(failure.subject, "https://open.spotify.com/track/x");
+  assert.match(failure.detail, /^ERROR: \[youtube\] lYBUbBu4W08: Sign in[^\n]*\nAudioProviderError/);
+  const signature = withDebugCause({ code: "unknown", messageFa: "", messageEn: "", detail: generic }, [
+    "yt_dlp.utils.DownloadError: ERROR: [youtube] zzzzzzzzzzz: nsig extraction failed: Some formats may be missing",
+  ]);
+  assert.equal(signature.code, "js-runtime", "no line for the video: the last yt-dlp error");
+  const untouched = { code: "unknown" as const, messageFa: "a", messageEn: "b", detail: generic };
+  assert.equal(withDebugCause(untouched, []), untouched);
 });
 
 test("engine update: only the Windows executable of a release with GitHub's SHA-256; versions compare by number", () => {
@@ -450,6 +501,8 @@ test("no connection: nothing saved, the reason names the host; YouTube's bot che
   const bot = await runDownload([parseDownloadLink("BOTCHECK - song")], { folder: path.join(workspace, "bot") });
   assert.equal(bot.failures.length, 1);
   assert.equal(bot.failures[0].code, "bot-check");
+  assert.match(bot.failures[0].detail, /^ERROR: \[youtube\] ccccccccccc: Sign in/, "the real reason, from spotDL's DEBUG line");
+  assert.equal(bot.failures[0].subject, "https://open.spotify.com/track/4444444444444444444444");
 });
 
 test("stop: the engine and everything it started are ended, finished files stay, the next job can start", async () => {
