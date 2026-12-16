@@ -16,6 +16,7 @@ import type {
   WorkPreview,
 } from "./work";
 import type { AutoSyncMode, AutoSyncModelId, AutoSyncProposal } from "./autoSync";
+import type { DownloadProgress, DownloadResult, DownloadedFile, DownloaderOptions, DownloaderStatus, DownloaderUpdateCheck } from "./songDownload";
 import type { SeparatorQuality } from "./vocalSeparator";
 import type { ReelAssetKind, ReelsDoc } from "./reels";
 import type { RvReelsDoc } from "./reeviewReels";
@@ -1540,6 +1541,33 @@ export interface StudioApi {
      * narration of a story page; never writes or transmits anything.
      */
     speak(input: { text: string; lang: string }): Promise<boolean>;
+  };
+  /**
+   * «دانلود آهنگ از لینک» (1.0.64): spotDL ships with both apps. A Spotify / YouTube Music / YouTube
+   * link or "artist - title" → the song with its metadata and album cover.
+   */
+  downloader: {
+    status(): Promise<DownloaderStatus>;
+    setOptions(patch: Partial<DownloaderOptions>): Promise<DownloaderStatus>;
+    /** Own Spotify app secret (stored encrypted); null clears it. */
+    setSpotifySecret(secret: string | null): Promise<DownloaderStatus>;
+    /** Folder dialog for the download folder; null when cancelled. */
+    chooseFolder(): Promise<DownloaderStatus | null>;
+    /** File dialog for a YouTube cookies.txt; null when cancelled. */
+    chooseCookieFile(): Promise<DownloaderStatus | null>;
+    /** Download the links / searches (one per line) into the download folder. */
+    run(links: string): Promise<DownloadResult>;
+    /** Download one song and make it this project's audio (the cover follows, 1.0.63). */
+    toProject(projectId: string, link: string): Promise<{ result: DownloadResult; file?: DownloadedFile; outcome?: MediaOutcome }>;
+    cancel(): Promise<boolean>;
+    showFile(file: string): Promise<void>;
+    /** Open the download folder; returns its path. */
+    openFolder(): Promise<string>;
+    checkUpdate(): Promise<DownloaderUpdateCheck>;
+    /** Install the newest spotDL release (SHA-256 checked against GitHub). */
+    update(): Promise<DownloaderStatus>;
+    resetEngine(): Promise<DownloaderStatus>;
+    onProgress(callback: (progress: DownloadProgress) => void): () => void;
   };
   marks: {
     save(projectId: string, marks: MarkPatch[]): Promise<ProjectDetail>;

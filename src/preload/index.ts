@@ -97,6 +97,26 @@ const api: StudioApi = {
     save: (projectId, marks) => ipcRenderer.invoke(CH.storyMarksSave, projectId, marks),
     distribute: (projectId) => ipcRenderer.invoke(CH.storyMarksDistribute, projectId),
   },
+  downloader: {
+    status: () => ipcRenderer.invoke(CH.downloadStatus),
+    setOptions: (patch) => ipcRenderer.invoke(CH.downloadSetOptions, patch),
+    setSpotifySecret: (secret) => ipcRenderer.invoke(CH.downloadSetSpotifySecret, secret),
+    chooseFolder: () => ipcRenderer.invoke(CH.downloadChooseFolder),
+    chooseCookieFile: () => ipcRenderer.invoke(CH.downloadChooseCookies),
+    run: (links) => ipcRenderer.invoke(CH.downloadRun, links),
+    toProject: (projectId, link) => ipcRenderer.invoke(CH.downloadToProject, projectId, link),
+    cancel: () => ipcRenderer.invoke(CH.downloadCancel),
+    showFile: (file) => ipcRenderer.invoke(CH.downloadShowFile, file),
+    openFolder: () => ipcRenderer.invoke(CH.downloadOpenFolder),
+    checkUpdate: () => ipcRenderer.invoke(CH.downloadCheckUpdate),
+    update: () => ipcRenderer.invoke(CH.downloadUpdate),
+    resetEngine: () => ipcRenderer.invoke(CH.downloadResetEngine),
+    onProgress: (callback) => {
+      const listener = (_event: unknown, payload: unknown): void => callback(payload as Parameters<typeof callback>[0]);
+      ipcRenderer.on(CH.downloadProgress, listener);
+      return () => ipcRenderer.removeListener(CH.downloadProgress, listener);
+    },
+  },
   autoSync: {
     status: () => ipcRenderer.invoke(CH.autoSyncStatus),
     downloadModel: (modelId) => ipcRenderer.invoke(CH.autoSyncDownload, modelId),

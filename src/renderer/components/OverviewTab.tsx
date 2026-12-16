@@ -5,6 +5,7 @@ import { api } from "../api";
 import { useLang } from "../i18n";
 import { CoverBox } from "./CoverBox";
 import { DropZone } from "./DropZone";
+import { ProjectSongDownload } from "./SongDownload";
 import { formatBytes, formatDate, formatSeconds, shortHash } from "../format";
 import { Button, Callout, Field, KeyValue, Mono, Section, Select, TextArea, TextInput, useToast } from "./ui";
 import type { UpdateContent } from "./ProjectPage";
@@ -163,6 +164,16 @@ export function OverviewTab({
               )}
             </Callout>
           )}
+          <ProjectSongDownload
+            projectId={detail.summary.projectId}
+            title={content.title}
+            artist={content.artist}
+            hasAudio={!!media}
+            disabled={busy !== null}
+            onImported={async () => {
+              await reload();
+            }}
+          />
         </Section>
       </DropZone>
 

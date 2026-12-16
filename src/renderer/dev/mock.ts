@@ -45,6 +45,7 @@ import { ruleContext } from "@shared/songClass";
 import { normalizeHostFileName } from "@shared/packNames";
 import type { ContentAccessTier } from "@shared/access";
 import { practiceSummary } from "@shared/practice";
+import { DEFAULT_DOWNLOADER_OPTIONS, type DownloadProgress, type DownloadResult, type DownloaderOptions, type DownloaderStatus } from "@shared/songDownload";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved } from "@shared/vocalSeparator";
 import type { AutoSyncProgressEvent, MediaSlot, ReelAsset } from "@shared/types";
@@ -1564,6 +1565,90 @@ export function createMockBridge(): StudioApi {
       bytes: async () => audioBlob.arrayBuffer(),
       speak: async () => true,
     },
+    downloader: (() => {
+      // Browser preview of «دانلود آهنگ از لینک» (1.0.64): a pretend download with real-looking progress.
+      const listeners = new Set<(progress: DownloadProgress) => void>();
+      let options: DownloaderOptions = { ...DEFAULT_DOWNLOADER_OPTIONS };
+      let secret = false;
+      let cancelled = false;
+      const status = (running = false): DownloaderStatus => ({
+        ready: true,
+        problems: [],
+        engine: { version: "4.6.0", source: "bundled", denoVersion: "2.9.9" },
+        deno: true,
+        ffmpeg: true,
+        options,
+        folder: options.folder || "C:\\Users\\you\\Music\\Reedance",
+        spotifySecretSet: secret,
+        running,
+      });
+      const pretend = async (links: string[]): Promise<DownloadResult> => {
+        cancelled = false;
+        const names = links.map((link, index) => (link.includes("://") ? `Artist ${index + 1} - Song ${index + 1}` : link));
+        const stages: [DownloadProgress["songs"][number]["stage"], number][] = [["searching", 25], ["meta", 40], ["downloading", 70], ["embedding", 95], ["done", 100]];
+        for (const [stage, percent] of stages) {
+          if (cancelled) break;
+          await new Promise((resolve) => setTimeout(resolve, 450));
+          const done = stage === "done" ? names.length : 0;
+          for (const listener of listeners) listener({ phase: "downloading", total: names.length, completed: done, songs: names.map((name) => ({ name, stage, percent })) });
+        }
+        const folder = status().folder;
+        const ext = options.format;
+        const files = cancelled ? [] : names.map((name) => ({ path: `${folder}\\${name}.${ext}`, name: `${name}.${ext}`, bytes: 4_812_345, extension: ext }));
+        return { folder, files, failures: [], cancelled };
+      };
+      return {
+        status: async () => status(),
+        setOptions: async (patch: Partial<DownloaderOptions>) => {
+          options = { ...options, ...patch };
+          return status();
+        },
+        setSpotifySecret: async (value: string | null) => {
+          secret = !!value;
+          return status();
+        },
+        chooseFolder: async () => {
+          options = { ...options, folder: "D:\\Songs" };
+          return status();
+        },
+        chooseCookieFile: async () => {
+          options = { ...options, cookieFile: "C:\\Users\\you\\Downloads\\cookies.txt" };
+          return status();
+        },
+        run: async (text: string) => pretend(text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)),
+        toProject: async (_projectId: string, link: string) => {
+          const result = await pretend([link]);
+          const file = result.files[0];
+          if (!file) return { result };
+          keepSlot("audio");
+          keepSlot("cover");
+          media = {
+            ...media,
+            audioFileName: file.name,
+            sourceName: file.name,
+            coverPath: "browser-preview://cover.svg",
+            coverSha256: fakeSha(`cover:downloaded:${file.name}`),
+            coverBytes: 98_304,
+            coverMimeType: "image/jpeg",
+            coverExtension: "jpg",
+          };
+          return { result, file, outcome: { media, warnings: [], durationSource: "container" as const, cover: { status: "applied" as const, width: 640, height: 640, bytes: 98_304, extension: "jpg" as const } } };
+        },
+        cancel: async () => {
+          cancelled = true;
+          return true;
+        },
+        showFile: async () => undefined,
+        openFolder: async () => status().folder,
+        checkUpdate: async () => ({ current: "4.6.0", latest: "4.6.0", newer: false, bytes: 46_939_120, publishedAt: "2026-10-26T03:47:47Z", notesUrl: "https://github.com/spotDL/spotify-downloader/releases/tag/v4.6.0" }),
+        update: async () => status(),
+        resetEngine: async () => status(),
+        onProgress: (callback: (progress: DownloadProgress) => void) => {
+          listeners.add(callback);
+          return () => listeners.delete(callback);
+        },
+      };
+    })(),
     marks: {
       distribute: async () => {
         const step = media.durationMs / content.lyrics.length;

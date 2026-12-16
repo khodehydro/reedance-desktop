@@ -21,8 +21,9 @@ files:
   - "!**/*.map"
   - "!**/*.ts"
 
-# whisper.cpp (automatic sync) and stems.cpp (vocal separator). No ffmpeg:
-# it is only for ReeView, which is not in this app.
+# whisper.cpp (automatic sync), stems.cpp (vocal separator), and the song
+# downloader of 1.0.64: spotDL + Deno with ffmpeg (the operator downloads the
+# song of a project from its Spotify / YouTube link). ReeView is not in this app.
 extraResources:
   - from: vendor/whisper
     to: whisper
@@ -30,6 +31,14 @@ extraResources:
       - "**/*"
   - from: vendor/stems
     to: stems
+    filter:
+      - "**/*"
+  - from: vendor/ffmpeg
+    to: ffmpeg
+    filter:
+      - "**/*"
+  - from: vendor/spotdl
+    to: spotdl
     filter:
       - "**/*"
 

@@ -19,6 +19,7 @@ import { ReeviewHome } from "./reeview/ReeviewHome";
 import { Splash } from "./components/Splash";
 import { StatsPage } from "./components/StatsPage";
 import { SettingsPage } from "./components/SettingsPage";
+import { SongDownloadPage } from "./components/SongDownload";
 import { useFileDragHint } from "./components/DropZone";
 import { lyricSyncMessage } from "./lyricSyncText";
 import { WorkImportModal, workImportedMessage } from "./components/WorkPackage";
@@ -43,7 +44,9 @@ type View =
   | { name: "stats" }
   | { name: "settings" }
   /** ReeView (1.0.50): the film list, or one film. */
-  | { name: "reeview"; projectId?: string };
+  | { name: "reeview"; projectId?: string }
+  /** «دانلود آهنگ» (1.0.64). */
+  | { name: "download" };
 
 const EMPTY_LIBRARY: LibraryData = {
   projects: [],
@@ -282,6 +285,7 @@ function AppInner(): React.ReactElement {
             onSettings={() => setView({ name: "settings" })}
             onReeview={IS_OPERATOR ? undefined : () => setView({ name: "reeview" })}
             onOpenWork={() => void openWork()}
+            onDownload={() => setView({ name: "download" })}
           />
 
           <div className="sidebar-foot">
@@ -343,7 +347,9 @@ function AppInner(): React.ReactElement {
                 </>
               ) : (
                 <>
-                  <span className="crumb-current">{view.name === "stats" ? t("آمار و گزارش", "Statistics") : t("تنظیمات", "Settings")}</span>
+                  <span className="crumb-current">
+                    {view.name === "stats" ? t("آمار و گزارش", "Statistics") : view.name === "download" ? t("دانلود آهنگ", "Song download") : t("تنظیمات", "Settings")}
+                  </span>
                 </>
               )}
             </div>
@@ -410,6 +416,8 @@ function AppInner(): React.ReactElement {
               />
             ) : view.name === "reeview" && !IS_OPERATOR ? (
               <ReeviewHome projectId={view.projectId} onOpen={(projectId) => setView({ name: "reeview", projectId })} />
+            ) : view.name === "download" ? (
+              <SongDownloadPage />
             ) : view.name === "stats" && !IS_OPERATOR ? (
               <StatsPage />
             ) : (
