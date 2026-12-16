@@ -148,3 +148,34 @@ jobs:
           # short-lived copy (artifacts count against the storage quota).
           retention-days: 1
           compression-level: 0
+
+  # Storage: a scheduled workflow only runs from the default branch, so the
+  # weekly cleanup never fires for this branch. Every successful build prunes
+  # here instead: only the three newest build-N releases stay, and artifacts of
+  # earlier runs are deleted (the installers live in the releases).
+  prune-storage:
+    name: Keep only the three newest releases
+    needs: windows-installer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - name: Delete older releases and artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          tags=$(gh api --paginate "repos/$REPO/releases?per_page=100" -q '.[].tag_name' | grep -E '^build-[0-9]+$' | sort -t- -k2 -n -r | tail -n +4 || true)
+          for tag in $tags; do
+            echo "deleting $tag"
+            gh release delete "$tag" --cleanup-tag -y -R "$REPO" || true
+          done
+          gh api "repos/$REPO/releases?per_page=100" -q '.[].tag_name'
+          ids=$(gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" -q ".artifacts[] | select(.workflow_run.id != ${GITHUB_RUN_ID}) | .id")
+          n=0
+          for id in $ids; do
+            gh api -X DELETE "repos/$REPO/actions/artifacts/$id" && n=$((n+1)) || true
+          done
+          echo "deleted $n artifacts of earlier runs"
