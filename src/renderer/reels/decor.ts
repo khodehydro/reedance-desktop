@@ -17,6 +17,7 @@ import {
   type Rect,
   type Sized,
 } from "./canvasKit";
+import { bunnyCard, chatSlot, drawBunny, drawEars, drawJoy, drawLockScreen, drawMessenger, drawPolaroids, drawVinyl, earsSlot, lockSlot, polaroidBox, vinylGeom } from "./scenes";
 
 /**
  * Reel decor (1.0.68): film texture (grain, vignette, scan lines, bars,
@@ -479,22 +480,27 @@ export function frameSlot(scene: DecorScene, g: Geo, top: number): FrameSlot | n
     case "player":
       return { box: playerGeom(g, top).lyrics, panel: true, anchor: "center" };
     case "vinyl":
-    case "cassette":
+      return { box: vinylGeom(g, top).below, panel: false };
     case "polaroid":
+      return { box: polaroidBox(g, top).below, panel: false };
+    case "cassette":
       return { box: objectGeom(scene, g, top).below, panel: false };
+    case "bunny": {
+      const card = bunnyCard(g, top, scene.spec.wordRow.enabled);
+      const pad = g.u * 5;
+      return { box: { x: card.x + pad, y: card.y + pad * 1.2, w: card.w - pad * 2, h: card.h - pad * 2 }, panel: true, anchor: "center" };
+    }
+    case "ears":
+      return { box: earsSlot(g, top), panel: false, anchor: "center" };
     case "notes": {
       const pad = g.u * 5;
       const headerH = g.u * 24;
       return { box: { x: g.left + pad, y: top + headerH, w: g.right - g.left - pad * 2, h: g.bottom - top - headerH - pad }, panel: true, anchor: "top" };
     }
-    case "chat": {
-      const headerH = g.u * 14;
-      return { box: { x: g.left, y: top + headerH + g.u * 3, w: g.right - g.left, h: g.bottom - top - headerH - g.u * 3 }, panel: false, anchor: "bottom" };
-    }
-    case "notify": {
-      const clockH = g.u * 34;
-      return { box: { x: g.left + g.u * 4, y: top + clockH, w: g.right - g.left - g.u * 8, h: g.bottom - top - clockH }, panel: true, anchor: "top" };
-    }
+    case "chat":
+      return { box: chatSlot(g, top), panel: false, anchor: "bottom" };
+    case "notify":
+      return { box: lockSlot(g, top), panel: true, anchor: "top" };
     case "window": {
       const win = windowRect(g, top);
       return { box: { x: win.x + g.u * 5, y: win.y + g.u * 11, w: win.w - g.u * 10, h: win.h - g.u * 15 }, panel: true, anchor: "center" };
@@ -652,75 +658,9 @@ export function drawFrame(ctx: Ctx, scene: DecorScene, g: Geo, tMs: number, top:
       skipIcon(ctx, cx + g.u * 13, cy, g.u * 2.6, true, ink);
       break;
     }
-    case "vinyl": {
-      const { box } = objectGeom(scene, g, top);
-      const cx = box.x + box.w / 2;
-      const cy = box.y + box.h / 2;
-      const r = box.w / 2;
-      const angle = (tMs / 1000) * Math.PI * 2 * (33.3 / 60);
-      ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
-      ctx.shadowBlur = g.u * 5;
-      ctx.fillStyle = panel;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fill();
-      noShadow(ctx);
-      ctx.strokeStyle = rgba(inkOn(panel) === "#ffffff" ? "#ffffff" : "#000000", 0.07);
-      ctx.lineWidth = Math.max(1, g.u * 0.25);
-      for (let ring = 0.42; ring < 0.98; ring += 0.055) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, r * ring, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      // Fixed light reflections (two wedges), like a lamp on the record.
-      ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
-      for (const start of [-0.9, 2.25]) {
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, r * 0.97, start, start + 0.5);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(angle);
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.36, 0, Math.PI * 2);
-      ctx.clip();
-      const art = artOf(scene);
-      if (art) drawCover(ctx, art, { x: -r * 0.36, y: -r * 0.36, w: r * 0.72, h: r * 0.72 });
-      else {
-        ctx.fillStyle = look.accent;
-        ctx.fillRect(-r, -r, r * 2, r * 2);
-        ctx.font = cssFont(fontById("playfair"), 700, r * 0.09);
-        ctx.fillStyle = inkOn(look.accent);
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(ellipsize(ctx, songLabel(scene), r * 0.6), 0, -r * 0.14);
-      }
-      ctx.restore();
-      ctx.fillStyle = "#0b0b0b";
-      ctx.beginPath();
-      ctx.arc(cx, cy, r * 0.035, 0, Math.PI * 2);
-      ctx.fill();
-      // Tone arm.
-      ctx.strokeStyle = ink;
-      ctx.lineCap = "round";
-      ctx.lineWidth = g.u * 1.1;
-      const px = box.x + box.w - g.u * 1;
-      const py = box.y + g.u * 3;
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(px - r * 0.12, py + r * 0.85);
-      ctx.lineTo(px - r * 0.34, py + r * 1.15);
-      ctx.stroke();
-      ctx.fillStyle = ink;
-      ctx.beginPath();
-      ctx.arc(px, py, g.u * 2.4, 0, Math.PI * 2);
-      ctx.fill();
-      fillRound(ctx, px - r * 0.34 - g.u * 2, py + r * 1.15 - g.u * 1.2, g.u * 4, g.u * 2.4, g.u * 0.6, ink);
+    case "vinyl":
+      drawVinyl(ctx, scene, g, tMs, top);
       break;
-    }
     case "cassette": {
       const { box } = objectGeom(scene, g, top);
       const r = box.w * 0.04;
@@ -799,31 +739,9 @@ export function drawFrame(ctx: Ctx, scene: DecorScene, g: Geo, tMs: number, top:
       }
       break;
     }
-    case "polaroid": {
-      const { box } = objectGeom(scene, g, top);
-      ctx.translate(box.x + box.w / 2, box.y + box.h / 2);
-      ctx.rotate(-0.045);
-      ctx.translate(-(box.x + box.w / 2), -(box.y + box.h / 2));
-      ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
-      ctx.shadowBlur = g.u * 4;
-      ctx.shadowOffsetY = g.u * 1.2;
-      ctx.fillStyle = panel;
-      ctx.fillRect(box.x, box.y, box.w, box.h);
-      noShadow(ctx);
-      const m = box.w * 0.06;
-      const photo = { x: box.x + m, y: box.y + m, w: box.w - m * 2, h: box.w - m * 2 };
-      drawArt(ctx, scene, photo, 0);
-      const script = fontById("pacifico");
-      const size = Math.min(box.h - photo.h - m * 2, box.w * 0.09) * 0.62;
-      ctx.font = cssFont(script, 400, size);
-      text(ctx, ellipsize(ctx, songLabel(scene), photo.w * 0.92), box.x + box.w / 2, photo.y + photo.h + (box.y + box.h - photo.y - photo.h) / 2, cssFont(script, 400, size), ink, "center");
-      // Tape on top.
-      ctx.fillStyle = rgba("#f7e9a8", 0.75);
-      ctx.translate(box.x + box.w / 2, box.y);
-      ctx.rotate(0.06);
-      ctx.fillRect(-box.w * 0.14, -g.u * 2, box.w * 0.28, g.u * 4.5);
+    case "polaroid":
+      drawPolaroids(ctx, scene, g, tMs, top);
       break;
-    }
     case "notes": {
       const pad = g.u * 5;
       const sheet = { x: g.left, y: top, w: g.right - g.left, h: g.bottom - top };
@@ -839,40 +757,21 @@ export function drawFrame(ctx: Ctx, scene: DecorScene, g: Geo, tMs: number, top:
       text(ctx, ellipsize(ctx, songLabel(scene), sheet.w - pad * 2), sheet.x + pad, sheet.y + g.u * 19, cssFont(ui, 700, g.u * 5.6), ink);
       break;
     }
-    case "chat": {
-      const headerH = g.u * 14;
-      const bar = { x: g.left, y: top, w: g.right - g.left, h: headerH };
-      ctx.shadowColor = "rgba(0, 0, 0, 0.18)";
-      ctx.shadowBlur = g.u * 2;
-      fillRound(ctx, bar.x, bar.y, bar.w, bar.h, g.u * 3, panel);
-      noShadow(ctx);
-      text(ctx, "‹", bar.x + g.u * 3, bar.y + headerH / 2, cssFont(ui, 400, g.u * 7), look.accent);
-      const ax = bar.x + g.u * 12;
-      const ar = g.u * 4.2;
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(ax, bar.y + headerH / 2, ar, 0, Math.PI * 2);
-      ctx.clip();
-      drawArt(ctx, scene, { x: ax - ar, y: bar.y + headerH / 2 - ar, w: ar * 2, h: ar * 2 }, 0);
-      ctx.restore();
-      const name = scene.song.artist.trim() || songLabel(scene);
-      ctx.font = cssFont(sans, 700, g.u * 3.6);
-      text(ctx, ellipsize(ctx, name, bar.w - g.u * 30), ax + ar + g.u * 2.5, bar.y + headerH * 0.38, cssFont(sans, 700, g.u * 3.6), ink);
-      text(ctx, "online", ax + ar + g.u * 2.5, bar.y + headerH * 0.7, cssFont(sans, 500, g.u * 2.6), "#2fbf71");
+    case "chat":
+      drawMessenger(ctx, scene, g, tMs, top);
       break;
-    }
-    case "notify": {
-      // Lock-screen clock and date over the picture.
-      const songMs = reelSongTime(scene, tMs);
-      const minutes = 41 + Math.floor(songMs / 60000);
-      const bebas = fontById("montserrat");
-      text(ctx, "Reedance", g.W / 2, top + g.u * 4, cssFont(sans, 600, g.u * 3), "rgba(255, 255, 255, 0.85)", "center");
-      ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
-      ctx.shadowBlur = g.u * 2;
-      text(ctx, `9:${String(minutes % 60).padStart(2, "0")}`, g.W / 2, top + g.u * 16, cssFont(bebas, 800, g.u * 17), "#ffffff", "center");
-      noShadow(ctx);
+    case "notify":
+      drawLockScreen(ctx, scene, g, tMs, top);
       break;
-    }
+    case "bunny":
+      drawBunny(ctx, scene, g, tMs, top);
+      break;
+    case "ears":
+      drawEars(ctx, scene, g, tMs);
+      break;
+    case "joy":
+      drawJoy(ctx, scene, g, tMs);
+      break;
     case "window": {
       const win = windowRect(g, top);
       const bevel = Math.max(2, g.u * 0.5);

@@ -71,6 +71,8 @@ import {
   type FrameSlot,
   type Geo,
 } from "./decor";
+import { bubbleTail, readTicks } from "./scenes";
+import { drawInvitePage, drawWordRow, layoutWordRow, type WordRowLayout } from "./invite";
 
 export { inkOn, isRtl, type Sized };
 
@@ -100,6 +102,8 @@ export interface ReelScene {
     /** Same order as `spec.background.images`; null = could not be loaded. */
     images: (Sized | null)[];
     logo: Sized | null;
+    /** The Reedance app icon (the invite card's mark when no logo is chosen). */
+    brandLogo?: Sized | null;
   };
   /** Song loudness (visualiser, beat pulse); null until the song is decoded. */
   levels?: ReelLevels | null;
@@ -684,6 +688,11 @@ function drawBlock(
     const headerH = f.u * 7;
     const panel = { x: area.left - f.u * 4, y: top - headerH - f.u * 4, w: area.right - area.left + f.u * 8, h: block.height + headerH + f.u * 8 };
     ctx.save();
+    // Older notifications stacked under the new one.
+    for (const depth of [2, 1]) {
+      const inset = f.u * 3 * depth;
+      fillRound(ctx, panel.x + inset, panel.y + panel.h - f.u * 6 + f.u * 2.4 * depth, panel.w - inset * 2, f.u * 6, f.u * 3.5, rgba(decor.frameColor, 0.75 - depth * 0.2));
+    }
     ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
     ctx.shadowBlur = f.u * 3;
     fillRound(ctx, panel.x, panel.y, panel.w, panel.h, f.u * 4.5, rgba(decor.frameColor, 0.94));
@@ -727,6 +736,7 @@ function drawBlock(
     if (block.rows.length > 0) {
       const w = Math.max(...block.rows.map((row) => row.width));
       fillRound(ctx, area.left, mainTop - bubblePad * 0.7, w + bubblePad * 2, block.mainH + bubblePad * 1.4, f.u * 4, decor.frameColor);
+      bubbleTail(ctx, area.left + f.u * 1.2, mainTop - bubblePad * 0.7 + block.mainH + bubblePad * 1.4, f.u * 2, "left", decor.frameColor);
     }
     if (block.meaning) {
       const w = Math.max(...block.meaning.widths);
@@ -734,7 +744,17 @@ function drawBlock(
       if (meaningAlpha > 0) {
         ctx.save();
         ctx.globalAlpha = alpha * meaningAlpha;
+        const bubbleBottom = meaningTop - bubblePad * 0.7 + block.meaningH + bubblePad * 1.4;
         fillRound(ctx, area.right - w - bubblePad * 2, meaningTop - bubblePad * 0.7, w + bubblePad * 2, block.meaningH + bubblePad * 1.4, f.u * 4, text.accent);
+        bubbleTail(ctx, area.right - f.u * 1.2, bubbleBottom, f.u * 2, "right", text.accent);
+        // Read ticks under the sent bubble.
+        ctx.fillStyle = rgba("#ffffff", 0.85);
+        ctx.font = cssFont(fontById("poppins"), 500, f.u * 2.3);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "top";
+        ctx.direction = "ltr";
+        ctx.fillText("9:41", area.right - f.u * 4.6, bubbleBottom + f.u * 0.8);
+        readTicks(ctx, area.right - f.u * 1, bubbleBottom + f.u * 2, f.u * 2, rgba("#ffffff", 0.9));
         ctx.restore();
       }
     }
@@ -1147,7 +1167,9 @@ function drawCard(ctx: Ctx, scene: ReelScene, f: F, card: ScheduledCard, centerY
   y += lemmaH;
   if (content.ipa || content.part) {
     const pieces = [content.ipa, content.part].filter(Boolean).join("   ·   ");
-    ctx.font = cssFont(face, face.regular, ipaSize);
+    // Display fonts (sticker, pixel, Bebas…) have no IPA letters: the phonetics use the system face.
+    const ipaFace = content.ipa ? fontById("system") : face;
+    ctx.font = cssFont(ipaFace, ipaFace.regular, ipaSize);
     ctx.direction = isRtl(content.part) && !content.ipa ? "rtl" : "ltr";
     ctx.fillStyle = colours.muted;
     ctx.fillText(pieces, cx, y + ipaSize * 0.8);
@@ -1389,6 +1411,19 @@ function drawMark(ctx: Ctx, scene: ReelScene, f: F, cx: number, cy: number, size
     ctx.drawImage(logo.source, cx - w / 2, cy - (w / ratio || h) / 2, w, w / ratio || h);
     return;
   }
+  if (scene.media.brandLogo) {
+    ctx.save();
+    ctx.shadowColor = "rgba(0, 0, 0, 0.3)";
+    ctx.shadowBlur = size * 0.12;
+    ctx.shadowOffsetY = size * 0.04;
+    fillRound(ctx, cx - size / 2, cy - size / 2, size, size, size * 0.23, "#0090ff");
+    noShadow(ctx);
+    roundRect(ctx, cx - size / 2, cy - size / 2, size, size, size * 0.23);
+    ctx.clip();
+    ctx.drawImage(scene.media.brandLogo.source, cx - size / 2, cy - size / 2, size, size);
+    ctx.restore();
+    return;
+  }
   ctx.fillStyle = text.accent;
   ctx.beginPath();
   ctx.arc(cx, cy, size / 2, 0, Math.PI * 2);
@@ -1401,10 +1436,14 @@ function drawMark(ctx: Ctx, scene: ReelScene, f: F, cx: number, cy: number, size
   ctx.fillText((brand.ctaTitle.trim()[0] ?? "R").toUpperCase(), cx, cy + size * 0.03);
 }
 
-function drawCta(ctx: Ctx, scene: ReelScene, f: F, alpha: number): void {
+function drawCta(ctx: Ctx, scene: ReelScene, f: F, alpha: number, tMs: number): void {
   if (alpha <= 0) return;
   const { brand, text } = scene.spec;
   const vars = varsOf(scene);
+  if (brand.ctaStyle !== "pill") {
+    drawInvitePage(ctx, scene, f, tMs, alpha, { vars, drawMark: (cx, cy, size) => drawMark(ctx, scene, f, cx, cy, size) });
+    return;
+  }
   const title = fillReelText(brand.ctaTitle.trim(), vars);
   const subtitle = fillReelText(brand.ctaSubtitle.trim(), vars);
   const button = fillReelText(brand.ctaButton.trim(), vars);
@@ -1546,6 +1585,7 @@ export function drawReelFrame(ctx: Ctx, scene: ReelScene, tMs: number, video: Si
   const caption = captionAt(scene.lines, spec, tMs);
   const songMs = spec.clip.startMs + tMs;
   let block: Block | null = null;
+  let row: WordRowLayout | null = null;
   let pageEnter = 1;
   if (caption) {
     const line = caption.line;
@@ -1553,7 +1593,9 @@ export function drawReelFrame(ctx: Ctx, scene: ReelScene, tMs: number, video: Si
     const range = pageRange(scene, timings, songMs + WORD_LEAD_MS);
     if (range.from > 0) pageEnter = clamp((songMs + WORD_LEAD_MS - range.startMs) / (220 / text.speed), 0, 1);
     const notifyRoom = decor.frame === "notify" ? f.u * 15 : 0;
-    block = fittedBlock(ctx, scene, f, line, range, maxWidth, Math.max(f.u * 8, contentBottom - contentTop - notifyRoom));
+    row = layoutWordRow(ctx, scene, line, maxWidth, f.u);
+    const rowRoom = row ? row.height + f.u * 3 : 0;
+    block = fittedBlock(ctx, scene, f, line, range, maxWidth, Math.max(f.u * 8, contentBottom - contentTop - notifyRoom - rowRoom));
   }
   const active = cardAt(scene.cards, tMs);
   const cardsOn = spec.cards.enabled && scene.cards.length > 0;
@@ -1566,8 +1608,14 @@ export function drawReelFrame(ctx: Ctx, scene: ReelScene, tMs: number, video: Si
     captionY = !slot && cardsOn && spec.cards.position === "auto" ? Math.max(f.H * 0.6, mid + f.u * 6) : mid;
   } else captionY = contentBottom - blockH / 2 - f.u * 2;
   captionY += (text.offsetY / 100) * f.H;
-  // Keep the block inside its area whatever its height.
-  if (contentBottom - contentTop > blockH) captionY = clamp(captionY, contentTop + blockH / 2, contentBottom - blockH / 2);
+  // The word row and the line are placed as one unit.
+  const rowRoom = row ? row.height + f.u * 3 : 0;
+  const below = spec.wordRow.position === "below";
+  if (row) captionY += below ? -rowRoom / 2 : rowRoom / 2;
+  // Keep the block (and the row) inside its area whatever its height.
+  const unitTop = blockH / 2 + (below ? 0 : rowRoom);
+  const unitBottom = blockH / 2 + (below ? rowRoom : 0);
+  if (contentBottom - contentTop > blockH + rowRoom) captionY = clamp(captionY, contentTop + unitTop, contentBottom - unitBottom);
   area.centerY = captionY;
 
   if (active && fade > 0) {
@@ -1599,9 +1647,13 @@ export function drawReelFrame(ctx: Ctx, scene: ReelScene, tMs: number, video: Si
     if (text.layout === "stack") drawStack(ctx, scene, f, caption, block, area, colours, fade * (1 - caption.exit));
     if (decor.frame === "chat") drawChatHistory(ctx, scene, f, caption, captionY - blockH / 2, area, fade);
     drawBlock(ctx, scene, f, caption, block, area, tMs, colours, slot, pageEnter, fade);
+    if (row) {
+      const rowTop = below ? captionY + blockH / 2 + f.u * 3 : captionY - blockH / 2 - f.u * 3 - row.height;
+      drawWordRow(ctx, scene, row, caption.line, area.left, rowTop, songMs, fade * (1 - caption.exit), f.u);
+    }
   }
 
-  drawCta(ctx, scene, f, cta);
+  drawCta(ctx, scene, f, cta, tMs);
   if (decor.scanlines) drawScanlines(ctx, f, tMs);
   drawGrain(ctx, f, decor.grain, tMs);
   ctx.restore();

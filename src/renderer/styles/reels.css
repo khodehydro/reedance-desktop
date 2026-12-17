@@ -1024,3 +1024,14 @@
   border-style: dashed;
   border-color: var(--warn-line);
 }
+
+/* Collapse-all / expand-all for the settings groups. */
+.reels-fold-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.reels-fold-bar .btn {
+  gap: 6px;
+}

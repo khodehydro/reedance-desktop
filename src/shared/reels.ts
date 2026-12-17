@@ -332,7 +332,17 @@ export const REEL_CARD_MEANINGS = ["fa", "en", "both"] as const;
 export const REEL_CARD_STYLES = ["light", "dark", "accent", "glass", "outline", "sticker", "paper"] as const;
 export const REEL_CARD_REVEALS = ["together", "flip", "typing"] as const;
 export const REEL_CARD_POSITIONS = ["auto", "top", "center", "bottom"] as const;
-export const REEL_FRAMES = ["none", "player", "vinyl", "cassette", "polaroid", "notes", "chat", "notify", "window", "paper", "film", "tv", "magazine"] as const;
+export const REEL_FRAMES = ["none", "player", "vinyl", "cassette", "polaroid", "notes", "chat", "notify", "window", "paper", "film", "tv", "magazine", "bunny", "ears", "joy"] as const;
+/** Per-word card row (1.0.72): one small card per word of the sung line, above or below it. */
+export const REEL_WORD_ROW_POSITIONS = ["below", "above"] as const;
+export const REEL_WORD_ROW_REVEALS = ["sung", "stagger", "together"] as const;
+export const REEL_WORD_ROW_WORDS = ["all", "vocab"] as const;
+/** Invite-to-install end card (1.0.72). */
+export const REEL_INVITE_ANIMS = ["none", "fade", "rise", "drop", "pop", "zoom", "slide", "bounce", "blur", "typewriter"] as const;
+export const REEL_INVITE_BACKGROUNDS = ["dim", "blur", "color", "brand", "cover"] as const;
+export const REEL_STORES = ["bazaar", "myket", "google-play", "app-store", "web"] as const;
+export const REEL_STORE_STYLES = ["badge", "icon"] as const;
+export const REEL_INVITE_ALIGNS = ["center", "top", "bottom"] as const;
 export const REEL_PARTICLES = ["none", "dust", "notes", "stars", "hearts", "bubbles"] as const;
 export const REEL_VISUALIZERS = ["none", "bars", "wave", "ring", "dots"] as const;
 export const REEL_FILTERS = ["none", "mono", "noir", "warm", "cool", "vintage", "vivid", "fade"] as const;
@@ -373,31 +383,34 @@ export type ReelTitleStyle = (typeof REEL_TITLE_STYLES)[number];
 export type ReelCorner = (typeof REEL_CORNERS)[number];
 export type ReelProgressPosition = (typeof REEL_PROGRESS_POSITIONS)[number];
 export type ReelCtaStyle = (typeof REEL_CTA_STYLES)[number];
+export type ReelWordRowPosition = (typeof REEL_WORD_ROW_POSITIONS)[number];
+export type ReelWordRowReveal = (typeof REEL_WORD_ROW_REVEALS)[number];
+export type ReelWordRowWords = (typeof REEL_WORD_ROW_WORDS)[number];
+export type ReelInviteAnim = (typeof REEL_INVITE_ANIMS)[number];
+export type ReelInviteBackground = (typeof REEL_INVITE_BACKGROUNDS)[number];
+export type ReelStoreId = (typeof REEL_STORES)[number];
+export type ReelStoreStyle = (typeof REEL_STORE_STYLES)[number];
+export type ReelInviteAlign = (typeof REEL_INVITE_ALIGNS)[number];
+/** The five parts of the invite card, each with its own entrance. */
+export const REEL_INVITE_PARTS = ["mark", "title", "subtitle", "button", "stores"] as const;
+export type ReelInvitePart = (typeof REEL_INVITE_PARTS)[number];
 export type ReelQuality = "medium" | "high" | "very-high";
 
 export const REEL_TEMPLATE_IDS = [
-  "karaoke",
-  "hook",
+  "brand-bunny",
+  "brand-night",
+  "brand-cards",
+  "brand-pop",
   "word",
   "flashcard",
   "quiz",
   "gloss",
-  "bilingual",
-  "tiktok",
-  "sheet",
-  "poster",
-  "cinema",
-  "minimal",
-  "neon",
-  "marker",
   "player",
   "vinyl",
   "polaroid",
-  "dreamy",
   "nastaliq",
   "cassette",
   "vhs",
-  "arcade",
   "typewriter",
   "chat",
   "notify",
@@ -566,6 +579,37 @@ export interface ReelSpec {
     /** End card over the last ms of the clip. */
     ctaMs: number;
   };
+  /** One card per word of the sung line (the meaning of each part of the sentence). */
+  wordRow: {
+    enabled: boolean;
+    position: ReelWordRowPosition;
+    /** sung = each card pops when its word is sung; stagger = one after another as the line appears. */
+    reveal: ReelWordRowReveal;
+    /** all = every word; vocab = only the words that have a lesson entry. */
+    words: ReelWordRowWords;
+    meaning: "fa" | "en";
+    style: ReelCardStyle;
+    scale: number;
+  };
+  /** The invite-to-install end card. Texts (title, subtitle, button) live in `brand`. */
+  invite: {
+    align: ReelInviteAlign;
+    /** Size factors (1 = default). */
+    titleSize: number;
+    subtitleSize: number;
+    buttonSize: number;
+    markSize: number;
+    stores: ReelStoreId[];
+    storeStyle: ReelStoreStyle;
+    storeSize: number;
+    anim: Record<ReelInvitePart, ReelInviteAnim>;
+    /** Delay between the parts' entrances. */
+    staggerMs: number;
+    background: ReelInviteBackground;
+    bgColor: string;
+    bgOpacity: number;
+    textColor: string;
+  };
   decor: {
     /** A designed scene around the text (music player, vinyl, chat, notes…). */
     frame: ReelFrame;
@@ -619,7 +663,9 @@ export const REEL_LIMITS = {
   maxCards: 12,
   nameLength: 80,
   hookLength: 140,
-  ctaLength: 120,
+  ctaLength: 240,
+  /** Typed line breaks in the invite title and subtitle. */
+  ctaLines: 4,
   watermarkLength: 60,
   badgeLength: 40,
   labelLength: 40,
@@ -659,6 +705,7 @@ type BackgroundLookKey = "color" | "dim" | "blur" | "filter" | "tint" | "tintAmo
 export interface ReelLook {
   text: ReelSpec["text"];
   decor: ReelSpec["decor"];
+  wordRow: ReelSpec["wordRow"];
   cards: Pick<ReelSpec["cards"], CardLookKey>;
   brand: Pick<ReelSpec["brand"], BrandLookKey>;
   background: Pick<ReelSpec["background"], BackgroundLookKey>;
@@ -667,6 +714,7 @@ export interface ReelLook {
 export interface ReelLookPatch {
   text?: Partial<ReelLook["text"]>;
   decor?: Partial<ReelLook["decor"]>;
+  wordRow?: Partial<ReelLook["wordRow"]>;
   cards?: Partial<ReelLook["cards"]>;
   brand?: Partial<ReelLook["brand"]>;
   background?: Partial<ReelLook["background"]>;
@@ -752,6 +800,7 @@ export function baseLook(): ReelLook {
       visualizerColor: "#ffffff",
       beatPulse: 0,
     },
+    wordRow: { enabled: false, position: "below", reveal: "sung", words: "all", meaning: "fa", style: "light", scale: 1 },
     cards: { enabled: false, style: "accent", reveal: "together", position: "auto", scale: 1, showIpa: true, showPart: false, showExample: false, meaning: "fa" },
     brand: {
       hookMs: 4000,
@@ -773,6 +822,7 @@ export function reelLook(spec: ReelSpec): ReelLook {
   return {
     text: { ...spec.text },
     decor: { ...spec.decor },
+    wordRow: { ...spec.wordRow },
     cards: pickKeys(spec.cards, CARD_LOOK_KEYS),
     brand: pickKeys(spec.brand, BRAND_LOOK_KEYS),
     background: pickKeys(spec.background, BACKGROUND_LOOK_KEYS),
@@ -783,6 +833,7 @@ export function mergeLook(look: ReelLook, patch: ReelLookPatch): ReelLook {
   return {
     text: { ...look.text, ...patch.text },
     decor: { ...look.decor, ...patch.decor },
+    wordRow: { ...look.wordRow, ...patch.wordRow },
     cards: { ...look.cards, ...patch.cards },
     brand: { ...look.brand, ...patch.brand },
     background: { ...look.background, ...patch.background },
@@ -796,6 +847,7 @@ export function withLook(spec: ReelSpec, look: ReelLook, templateId: ReelTemplat
     templateId,
     text: { ...look.text },
     decor: { ...look.decor },
+    wordRow: { ...look.wordRow },
     cards: { ...spec.cards, ...pickKeys(look.cards, CARD_LOOK_KEYS) },
     brand: { ...spec.brand, ...pickKeys(look.brand, BRAND_LOOK_KEYS) },
     background: { ...spec.background, ...pickKeys(look.background, BACKGROUND_LOOK_KEYS) },
@@ -806,11 +858,11 @@ export function withLook(spec: ReelSpec, look: ReelLook, templateId: ReelTemplat
 /* Templates                                                           */
 /* ------------------------------------------------------------------ */
 
-export type ReelTemplateCategory = "learn" | "lyrics" | "aesthetic" | "retro" | "social" | "promo";
+export type ReelTemplateCategory = "brand" | "learn" | "aesthetic" | "retro" | "social" | "promo";
 
 export const REEL_TEMPLATE_CATEGORIES: readonly { id: ReelTemplateCategory; fa: string; en: string }[] = [
+  { id: "brand", fa: "امضای ری‌دنس", en: "Reedance signature" },
   { id: "learn", fa: "آموزشی", en: "Learning" },
-  { id: "lyrics", fa: "متن آهنگ", en: "Lyrics" },
   { id: "aesthetic", fa: "زیبا و آرام", en: "Aesthetic" },
   { id: "retro", fa: "رترو", en: "Retro" },
   { id: "social", fa: "رابط گوشی", en: "Phone UI" },
@@ -836,29 +888,63 @@ function template(entry: Omit<ReelTemplate, "apply">): ReelTemplate {
 /** Templates change the look only — never the clip, the media or the texts the operator typed. */
 export const REEL_TEMPLATES: readonly ReelTemplate[] = [
   template({
-    id: "karaoke",
-    category: "lyrics",
-    labelFa: "کارائوکه",
-    labelEn: "Karaoke",
-    descriptionFa: "رنگ روی واژه‌ها همراه خواندن پر می‌شود؛ سطر قبل و بعد کم‌رنگ",
-    descriptionEn: "Colour fills the words as they are sung; neighbour lines dimmed",
+    id: "brand-bunny",
+    category: "brand",
+    labelFa: "خرگوش ری‌دنس",
+    labelEn: "Reedance bunny",
+    descriptionFa: "امضای ری‌دنس: کارت سفید با گوش‌های خرگوش که از پشتش سرک می‌کشند، رنگ آبی برند، فونت استداد",
+    descriptionEn: "The Reedance signature: a white card with the bunny's ears peeking over it, brand blue, Estedad",
     patch: {
-      text: { layout: "stack", sizePct: 7, translationSizePct: 4.4, effect: "shadow", entrance: "pop", wordMotion: "fill", karaokeBar: true, stackLines: 1 },
-      background: { dim: 0.45 },
-      brand: { ctaEnabled: false },
+      text: { font: "estedad", translationFont: "estedad", sizePct: 6.4, translationSizePct: 4.4, color: "#102d5c", accent: "#0090ff", translationColor: "#3c5a86", effect: "none", entrance: "pop", exit: "fade", wordMotion: "pill", emphasis: 1.08 },
+      decor: { frame: "bunny", frameColor: "#ffffff", frameInk: "#102d5c", particles: "dust", particleAmount: 0.25, particleColor: "#ffffff", beatPulse: 0.25 },
+      wordRow: { enabled: false },
+      cards: { style: "light" },
+      brand: { showSongTitle: true, titleStyle: "chip", progressBar: true, progressPosition: "top", hookStyle: "sticker", ctaStyle: "full" },
+      background: { color: "#0090ff", dim: 0.1, blur: 6, tint: "#0090ff", tintAmount: 0.82, tintBlend: "color", kenBurns: true },
     },
   }),
   template({
-    id: "hook",
-    category: "promo",
-    labelFa: "قلاب تبلیغاتی",
-    labelEn: "Promo hook",
-    descriptionFa: "تیتر جذاب بالا، کارت واژه، نوار پیشرفت و کارت دعوت پایانی",
-    descriptionEn: "Catchy title on top, word cards, progress bar and an end card",
+    id: "brand-night",
+    category: "brand",
+    labelFa: "شب آبی ری‌دنس",
+    labelEn: "Reedance night",
+    descriptionFa: "سرمه‌ای عمیق برند، متن سفید درشت، گوش‌های خرگوش در پایین کادر و ستاره‌های ریز",
+    descriptionEn: "Deep brand navy, big white lyrics, the bunny's ears rising from the bottom edge, tiny stars",
     patch: {
-      text: { sizePct: 6.2, box: "rows", effect: "none", entrance: "pop", wordMotion: "color" },
-      cards: { enabled: true, style: "accent", showIpa: true },
-      background: { dim: 0.5, blur: 10 },
+      text: { font: "estedad", translationFont: "estedad", sizePct: 7, translationSizePct: 4.6, color: "#ffffff", accent: "#9bc4ff", translationColor: "#cfe2ff", effect: "glow", effectColor: "#0090ff", effectStrength: 0.45, entrance: "rise", wordMotion: "fill", position: "center", offsetY: -6 },
+      decor: { frame: "ears", frameColor: "#ffffff", frameInk: "#0090ff", particles: "stars", particleAmount: 0.35, particleColor: "#9bc4ff", vignette: 0.35 },
+      brand: { showSongTitle: true, titleStyle: "plain", progressBar: true, ctaStyle: "full" },
+      background: { color: "#102d5c", dim: 0.35, blur: 18, tint: "#102d5c", tintAmount: 0.85, tintBlend: "color" },
+    },
+  }),
+  template({
+    id: "brand-cards",
+    category: "brand",
+    labelFa: "کلمه‌به‌کلمهٔ ری‌دنس",
+    labelEn: "Reedance word by word",
+    descriptionFa: "سطر روی کارت خرگوش و زیرش کارت معنی تک‌تک کلمه‌ها، هر کدام وقتی خوانده می‌شود",
+    descriptionEn: "The line on the bunny card with a meaning card for every word below it, each as it is sung",
+    patch: {
+      text: { font: "estedad", translationFont: "estedad", sizePct: 6, translationSizePct: 4, color: "#102d5c", accent: "#0090ff", translationColor: "#3c5a86", effect: "none", entrance: "pop", wordMotion: "underline" },
+      decor: { frame: "bunny", frameColor: "#ffffff", frameInk: "#102d5c" },
+      wordRow: { enabled: true, position: "below", reveal: "sung", words: "all", meaning: "fa", style: "accent", scale: 1 },
+      brand: { showSongTitle: true, titleStyle: "chip", progressBar: true },
+      background: { color: "#0090ff", dim: 0.1, blur: 8, tint: "#0090ff", tintAmount: 0.85, tintBlend: "color" },
+    },
+  }),
+  template({
+    id: "brand-pop",
+    category: "brand",
+    labelFa: "پاپ ری‌دنس",
+    labelEn: "Reedance pop",
+    descriptionFa: "زمینهٔ روشن کاغذی، نوار آبی برند پشت سطر، گوش‌های آبی خرگوش و حرکت شاد",
+    descriptionEn: "Light paper ground, a brand-blue band behind the line, blue bunny ears and a cheerful bounce",
+    patch: {
+      text: { font: "estedad", translationFont: "estedad", sizePct: 6.8, translationSizePct: 4.4, color: "#ffffff", accent: "#ffe14d", translationColor: "#102d5c", box: "rows", boxColor: "#0090ff", boxOpacity: 1, boxRadius: 0.35, effect: "none", entrance: "bounce", wordMotion: "pop", motion: "float" },
+      decor: { frame: "ears", frameColor: "#0090ff", frameInk: "#ffffff", particles: "bubbles", particleAmount: 0.3, particleColor: "#0090ff" },
+      wordRow: { enabled: false, style: "outline" },
+      brand: { showSongTitle: true, titleStyle: "chip", progressBar: true },
+      background: { color: "#f7f7fa", dim: 0, blur: 0, tint: "#f7f7fa", tintAmount: 0.9, tintBlend: "normal", kenBurns: false },
     },
   }),
   template({
@@ -914,159 +1000,6 @@ export const REEL_TEMPLATES: readonly ReelTemplate[] = [
     },
   }),
   template({
-    id: "bilingual",
-    category: "learn",
-    labelFa: "دوزبانه در کارت",
-    labelEn: "Bilingual card",
-    descriptionFa: "سطر و معنی در یک کارت شیشه‌ای، معنی با رنگ تأکید",
-    descriptionEn: "Line and meaning in one glass card, the meaning in the accent colour",
-    patch: {
-      text: {
-        sizePct: 5.8,
-        translationSizePct: 4.6,
-        box: "card",
-        boxOpacity: 0.55,
-        boxRadius: 0.35,
-        effect: "none",
-        entrance: "rise",
-        exit: "rise",
-        wordMotion: "color",
-        translationColor: "#f5c518",
-      },
-      background: { dim: 0.3, blur: 18 },
-    },
-  }),
-  template({
-    id: "tiktok",
-    category: "lyrics",
-    labelFa: "کلمه‌به‌کلمه (تیک‌تاکی)",
-    labelEn: "Word by word",
-    descriptionFa: "۲ واژه در هر لحظه، درشت و پررنگ با خط دور؛ سبک زیرنویس پربازدید",
-    descriptionEn: "Two big outlined words at a time — the viral caption look",
-    patch: {
-      text: {
-        font: "anton",
-        layout: "chunks",
-        chunkWords: 2,
-        case: "upper",
-        sizePct: 11,
-        translationSizePct: 4.2,
-        effect: "outline",
-        effectStrength: 0.9,
-        entrance: "pop",
-        exit: "cut",
-        wordMotion: "pop",
-        accent: "#ffd300",
-        offsetY: 4,
-      },
-      brand: { showSongTitle: false, hookStyle: "outline" },
-      background: { dim: 0.2 },
-    },
-  }),
-  template({
-    id: "sheet",
-    category: "lyrics",
-    labelFa: "ورق متن (اپل‌موزیکی)",
-    labelEn: "Lyric sheet",
-    descriptionFa: "سطرها مثل صفحهٔ متن آهنگ بالا می‌روند؛ سطر خوانده‌شده روشن، بقیه محو",
-    descriptionEn: "Lines scroll like a lyrics screen; the sung one bright, the rest faded",
-    patch: {
-      text: { font: "poppins", layout: "stack", stackLines: 2, align: "left", sizePct: 6.4, translationSizePct: 3.8, effect: "none", entrance: "rise", wordMotion: "color" },
-      background: { dim: 0.45, blur: 34, tint: "#1c2b4a", tintAmount: 0.35, tintBlend: "color" },
-      brand: { titleStyle: "plain" },
-    },
-  }),
-  template({
-    id: "poster",
-    category: "lyrics",
-    labelFa: "پوستر تایپوگرافی",
-    labelEn: "Type poster",
-    descriptionFa: "هر واژه یک ردیف، واژه‌های مهم خیلی درشت؛ با خوانده‌شدن ظاهر می‌شوند",
-    descriptionEn: "One word per row, key words huge, appearing as they are sung",
-    patch: {
-      text: { font: "bebas", layout: "poster", case: "upper", sizePct: 12, emphasis: 1.6, effect: "none", entrance: "none", wordMotion: "reveal", lineHeight: 1 },
-      background: { dim: 0.6, filter: "noir" },
-      decor: { grain: 0.35 },
-    },
-  }),
-  template({
-    id: "cinema",
-    category: "aesthetic",
-    labelFa: "سینمایی",
-    labelEn: "Cinema",
-    descriptionFa: "نوار سیاه بالا و پایین، زیرنویس دوزبانه، دانهٔ فیلم",
-    descriptionEn: "Letterbox bars, bilingual subtitles, film grain",
-    patch: {
-      text: { position: "bottom", sizePct: 4.8, translationSizePct: 4, font: "playfair", effect: "outline", effectStrength: 0.5, entrance: "fade", highlightWords: false },
-      decor: { letterbox: 0.12, grain: 0.25, vignette: 0.5 },
-      brand: { progressBar: false, showSongTitle: false, ctaStyle: "card" },
-      background: { dim: 0.15, filter: "vintage" },
-    },
-  }),
-  template({
-    id: "minimal",
-    category: "aesthetic",
-    labelFa: "مینیمال",
-    labelEn: "Minimal",
-    descriptionFa: "متن کوچک و تمیز، فقط معنی؛ تصویر پس‌زمینه دیده می‌شود",
-    descriptionEn: "Small clean text, meaning only; lets the background breathe",
-    patch: {
-      text: { position: "bottom", sizePct: 4.4, translationSizePct: 4.4, showOriginal: false, translation: "fa", effect: "shadow", effectStrength: 0.4, highlightWords: false },
-      brand: { progressBar: false, ctaStyle: "pill" },
-      background: { dim: 0.25 },
-    },
-  }),
-  template({
-    id: "neon",
-    category: "lyrics",
-    labelFa: "نئون شب",
-    labelEn: "Neon night",
-    descriptionFa: "حروف نئونی درخشان روی زمینهٔ تیره، تپش با ضرب آهنگ",
-    descriptionEn: "Glowing neon letters on a dark scene, pulsing with the beat",
-    patch: {
-      text: {
-        font: "montserrat",
-        sizePct: 7.4,
-        case: "upper",
-        color: "#ffffff",
-        accent: "#ff3d8b",
-        effect: "neon",
-        effectColor: "#ff3d8b",
-        effectStrength: 0.9,
-        entrance: "blur",
-        wordMotion: "glow",
-        motion: "pulse",
-        translationColor: "#7cf5ff",
-      },
-      decor: { beatPulse: 0.5, scanlines: true },
-      background: { dim: 0.7, blur: 6, color: "#07020c" },
-    },
-  }),
-  template({
-    id: "marker",
-    category: "lyrics",
-    labelFa: "ماژیک هایلایت",
-    labelEn: "Highlighter",
-    descriptionFa: "ماژیک رنگی پشت سطر کشیده می‌شود؛ سبک کارت‌های متن آهنگ",
-    descriptionEn: "A marker strip swipes behind the line — lyric-card style",
-    patch: {
-      text: {
-        font: "marker",
-        sizePct: 6.8,
-        box: "marker",
-        boxColor: "#ffe14d",
-        boxOpacity: 1,
-        color: "#111111",
-        accent: "#e4002b",
-        translationColor: "#ffffff",
-        effect: "none",
-        entrance: "wipe",
-        wordMotion: "underline",
-      },
-      background: { dim: 0.5 },
-    },
-  }),
-  template({
     id: "player",
     category: "aesthetic",
     labelFa: "کارت پلیر موسیقی",
@@ -1085,12 +1018,12 @@ export const REEL_TEMPLATES: readonly ReelTemplate[] = [
     category: "aesthetic",
     labelFa: "صفحهٔ گرامافون",
     labelEn: "Vinyl record",
-    descriptionFa: "صفحهٔ گردان با کاور روی برچسب و بازوی سوزن",
-    descriptionEn: "A spinning record with the cover on its label and a tonearm",
+    descriptionFa: "صفحه از جلد آلبوم بیرون می‌آید و می‌چرخد؛ شیارها، برق نور و برچسب با کاور",
+    descriptionEn: "The record slides out of its sleeve and spins: grooves, a light sheen and the cover on the label",
     patch: {
-      text: { font: "playfair", sizePct: 6, translationSizePct: 4, effect: "shadow", entrance: "fade", wordMotion: "color" },
-      decor: { frame: "vinyl", frameColor: "#111111", frameInk: "#ffffff", grain: 0.2 },
-      background: { dim: 0.55, blur: 24, tint: "#5b2a86", tintAmount: 0.35, tintBlend: "color" },
+      text: { font: "playfair", sizePct: 6, translationSizePct: 4, effect: "shadow", entrance: "fade", wordMotion: "color", accent: "#f2c46d" },
+      decor: { frame: "vinyl", frameColor: "#101010", frameInk: "#f4efe6", grain: 0.22, vignette: 0.4 },
+      background: { dim: 0.55, blur: 26, tint: "#3b1f5c", tintAmount: 0.35, tintBlend: "color" },
       brand: { showSongTitle: false },
     },
   }),
@@ -1099,39 +1032,13 @@ export const REEL_TEMPLATES: readonly ReelTemplate[] = [
     category: "aesthetic",
     labelFa: "پولاروید",
     labelEn: "Polaroid",
-    descriptionFa: "عکس فوری کج با نام آهنگ دست‌نویس؛ حال‌وهوای نوستالژیک",
-    descriptionEn: "A tilted instant photo with the title hand-written — nostalgic",
+    descriptionFa: "سه عکس پولاروید روی هم، عکس جلو کم‌کم ظاهر می‌شود، چسب کاغذی و دست‌خط",
+    descriptionEn: "Three stacked instant photos, the front one develops, washi tape and a handwritten caption",
     patch: {
-      text: { font: "pacifico", sizePct: 6, translationSizePct: 4.2, effect: "shadow", entrance: "rise", wordMotion: "color" },
-      decor: { frame: "polaroid", frameColor: "#fbf8f1", frameInk: "#2a2a2a", grain: 0.3 },
-      background: { dim: 0.45, blur: 20, filter: "warm" },
+      text: { font: "marker", sizePct: 6.4, translationSizePct: 4.2, effect: "shadow", effectStrength: 0.5, entrance: "rise", wordMotion: "color", accent: "#ffcf5a" },
+      decor: { frame: "polaroid", frameColor: "#fbfaf6", frameInk: "#2b2b2b", grain: 0.25, vignette: 0.3 },
+      background: { dim: 0.45, blur: 22, filter: "warm" },
       brand: { showSongTitle: false },
-    },
-  }),
-  template({
-    id: "dreamy",
-    category: "aesthetic",
-    labelFa: "رویایی",
-    labelEn: "Dreamy",
-    descriptionFa: "یک واژهٔ بزرگ در هر لحظه، پس‌زمینهٔ محو و ذرات معلق",
-    descriptionEn: "One big word at a time over a soft blur with floating dust",
-    patch: {
-      text: {
-        font: "playfair",
-        layout: "chunks",
-        chunkWords: 1,
-        sizePct: 12,
-        translationSizePct: 4.4,
-        effect: "glow",
-        effectColor: "#ffffff",
-        effectStrength: 0.4,
-        entrance: "blur",
-        exit: "blur",
-        motion: "float",
-        speed: 0.8,
-      },
-      decor: { particles: "dust", particleAmount: 0.6 },
-      background: { dim: 0.35, blur: 26, filter: "fade" },
     },
   }),
   template({
@@ -1187,32 +1094,6 @@ export const REEL_TEMPLATES: readonly ReelTemplate[] = [
     },
   }),
   template({
-    id: "arcade",
-    category: "retro",
-    labelFa: "آرکید ۸ بیتی",
-    labelEn: "8-bit arcade",
-    descriptionFa: "فونت پیکسلی، رنگ سبز فسفری و اکولایزر",
-    descriptionEn: "Pixel font, phosphor green and an equaliser",
-    patch: {
-      text: {
-        font: "pixel",
-        sizePct: 4.6,
-        translationSizePct: 4,
-        case: "upper",
-        color: "#ffffff",
-        accent: "#39ff14",
-        effect: "extrude",
-        effectColor: "#ff2a6d",
-        effectStrength: 0.7,
-        entrance: "typewriter",
-        wordMotion: "color",
-        lineHeight: 1.6,
-      },
-      decor: { visualizer: "bars", visualizerColor: "#39ff14", scanlines: true },
-      background: { dim: 0.75, color: "#050510", filter: "vivid" },
-    },
-  }),
-  template({
     id: "typewriter",
     category: "retro",
     labelFa: "ماشین تحریر",
@@ -1239,14 +1120,14 @@ export const REEL_TEMPLATES: readonly ReelTemplate[] = [
   template({
     id: "chat",
     category: "social",
-    labelFa: "گفت‌وگوی پیام‌رسان",
-    labelEn: "Chat",
-    descriptionFa: "هر سطر یک پیام دریافتی، معنی فارسی جواب ارسالی",
-    descriptionEn: "Each line arrives as a message; the Persian meaning is the reply",
+    labelFa: "پیام‌رسان",
+    labelEn: "Messenger",
+    descriptionFa: "صفحهٔ کامل پیام‌رسان: سرصفحه با «در حال نوشتن…»، حباب با دُم و تیک، نوار پیام پایین",
+    descriptionEn: "A full messenger screen: header with “typing…”, bubbles with tails and ticks, a message bar",
     patch: {
-      text: { font: "poppins", sizePct: 4.6, translationSizePct: 4.2, effect: "none", entrance: "rise", wordMotion: "color", accent: "#2e70df" },
+      text: { font: "poppins", sizePct: 4.6, translationSizePct: 4, color: "#111111", accent: "#2f7cf6", translationColor: "#ffffff", effect: "none", entrance: "pop", wordMotion: "color" },
       decor: { frame: "chat", frameColor: "#ffffff", frameInk: "#111111" },
-      background: { dim: 0.2, blur: 20, color: "#e9edf2" },
+      background: { dim: 0.2, blur: 30, tint: "#d9e6f5", tintAmount: 0.6, tintBlend: "normal" },
       brand: { showSongTitle: false, progressBar: false },
     },
   }),
@@ -1254,13 +1135,13 @@ export const REEL_TEMPLATES: readonly ReelTemplate[] = [
     id: "notify",
     category: "social",
     labelFa: "اعلان صفحهٔ قفل",
-    labelEn: "Lock-screen alerts",
-    descriptionFa: "سطرها مثل اعلان روی صفحهٔ قفل گوشی می‌رسند",
-    descriptionEn: "Lines arrive as notifications on a phone lock screen",
+    labelEn: "Lock screen",
+    descriptionFa: "صفحهٔ قفل کامل: نوار وضعیت، تاریخ و ساعت درشت، اعلان‌های روی هم و دکمه‌های چراغ‌قوه و دوربین",
+    descriptionEn: "A full lock screen: status bar, date and a big clock, stacked notifications, torch and camera buttons",
     patch: {
       text: { font: "poppins", sizePct: 4.2, translationSizePct: 3.8, effect: "none", entrance: "drop" },
       decor: { frame: "notify", frameColor: "#ffffff", frameInk: "#111111" },
-      background: { dim: 0.25, blur: 14 },
+      background: { dim: 0.2, blur: 16 },
       brand: { showSongTitle: false, progressBar: false },
     },
   }),
@@ -1294,10 +1175,10 @@ export const REEL_TEMPLATES: readonly ReelTemplate[] = [
   template({
     id: "sticker",
     category: "promo",
-    labelFa: "استیکری شاد",
-    labelEn: "Sticker pop",
-    descriptionFa: "واژه‌ها مثل استیکر روی تصویر می‌چسبند، قلب‌های معلق",
-    descriptionEn: "Words slap on like stickers, floating hearts",
+    labelFa: "استیکر شاد",
+    labelEn: "Joy stickers",
+    descriptionFa: "استیکرهای برش‌خورده با لبهٔ سفید (شکلک، ستاره، قلب، صاعقه) که یکی‌یکی می‌پرند و می‌رقصند",
+    descriptionEn: "Die-cut stickers with white edges (smiley, burst, heart, bolt) popping in one by one and wobbling",
     patch: {
       text: {
         font: "sticker",
@@ -1315,7 +1196,7 @@ export const REEL_TEMPLATES: readonly ReelTemplate[] = [
         wordMotion: "bounce",
         translationColor: "#ffffff",
       },
-      decor: { particles: "hearts", particleAmount: 0.35, particleColor: "#ff3d8b" },
+      decor: { frame: "joy", frameColor: "#ffd23f", frameInk: "#111111", particles: "none" },
       cards: { enabled: true, style: "sticker" },
       brand: { hookStyle: "sticker" },
       background: { dim: 0.25 },
@@ -1422,7 +1303,7 @@ export interface ReelLine {
   translationFa: string;
   translationEn: string;
   /** Surface + lexeme of each token (lexeme absent = not a vocabulary word). */
-  tokens: { surface: string; lexemeId?: string }[];
+  tokens: { surface: string; lexemeId?: string; meaningFa?: string; meaningEn?: string }[];
   startMs: number;
   endMs: number;
 }
@@ -1463,7 +1344,7 @@ export function defaultReelSpec(song: ReelSongContext, options: { now?: number; 
     id: options.id ?? newReelId(now),
     name: options.name ?? "Reel 1",
     updatedAt: new Date(now).toISOString(),
-    templateId: "hook",
+    templateId: "brand-bunny",
     formatId: "9x16",
     clip: { ...clip, fadeInMs: 600, fadeOutMs: 1200, songVolume: 1 },
     background: {
@@ -1488,15 +1369,32 @@ export function defaultReelSpec(song: ReelSongContext, options: { now?: number; 
       watermark: "Reedance",
       logo: null,
       badge: "",
-      ctaTitle: "Reedance",
-      ctaSubtitle: "یادگیری زبان با آهنگ — همین حالا نصب کن",
+      ctaTitle: "Reedance\nزبان رو با آهنگ یاد بگیر",
+      ctaSubtitle: "رایگان نصب کن و همین آهنگ رو\nکلمه‌به‌کلمه تمرین کن",
       ctaButton: "دانلود رایگان",
       ctaMs: 3000,
     },
     decor: look.decor,
+    wordRow: look.wordRow,
+    invite: {
+      align: "center",
+      titleSize: 1,
+      subtitleSize: 1,
+      buttonSize: 1,
+      markSize: 1,
+      stores: ["bazaar", "myket", "google-play"],
+      storeStyle: "badge",
+      storeSize: 1,
+      anim: { mark: "pop", title: "rise", subtitle: "fade", button: "bounce", stores: "rise" },
+      staggerMs: 180,
+      background: "brand",
+      bgColor: "#0090ff",
+      bgOpacity: 1,
+      textColor: "#ffffff",
+    },
     output: { fps: 30, quality: "high", resolution: "full" },
   };
-  return templateById("hook").apply(base);
+  return templateById("brand-bunny").apply(base);
 }
 
 const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
@@ -1507,6 +1405,17 @@ function num(value: unknown, fallback: number, min: number, max: number): number
 }
 function text(value: unknown, fallback: string, max: number): string {
   return typeof value === "string" ? value.slice(0, max) : fallback;
+}
+/** Multi-line text (invite title/subtitle): at most `ctaLines` lines, each trimmed. */
+function lines(value: unknown, fallback: string): string {
+  if (typeof value !== "string") return fallback;
+  return value
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .slice(0, REEL_LIMITS.ctaLines)
+    .map((row) => row.replace(/[ \t]+$/g, ""))
+    .join("\n")
+    .slice(0, REEL_LIMITS.ctaLength);
 }
 function bool(value: unknown, fallback: boolean): boolean {
   return typeof value === "boolean" ? value : fallback;
@@ -1534,6 +1443,9 @@ export function normalizeReelSpec(raw: unknown, fallback: ReelSpec, durationMs?:
   const cd = isObj(value.cards) ? value.cards : {};
   const br = isObj(value.brand) ? value.brand : {};
   const dc = isObj(value.decor) ? value.decor : {};
+  const wr = isObj(value.wordRow) ? value.wordRow : {};
+  const iv = isObj(value.invite) ? value.invite : {};
+  const ivAnim = isObj(iv.anim) ? iv.anim : {};
   const out = isObj(value.output) ? value.output : {};
   const limit = durationMs && durationMs > 0 ? durationMs : Number.MAX_SAFE_INTEGER;
   let startMs = Math.round(num(clipIn.startMs, fallback.clip.startMs, 0, limit));
@@ -1659,8 +1571,8 @@ export function normalizeReelSpec(raw: unknown, fallback: ReelSpec, durationMs?:
       progressPosition: pick(br.progressPosition, REEL_PROGRESS_POSITIONS, f.brand.progressPosition),
       ctaEnabled: bool(br.ctaEnabled, f.brand.ctaEnabled),
       ctaStyle: pick(br.ctaStyle, REEL_CTA_STYLES, f.brand.ctaStyle),
-      ctaTitle: text(br.ctaTitle, f.brand.ctaTitle, REEL_LIMITS.ctaLength),
-      ctaSubtitle: text(br.ctaSubtitle, f.brand.ctaSubtitle, REEL_LIMITS.ctaLength),
+      ctaTitle: lines(br.ctaTitle, f.brand.ctaTitle),
+      ctaSubtitle: lines(br.ctaSubtitle, f.brand.ctaSubtitle),
       ctaButton: text(br.ctaButton, f.brand.ctaButton, REEL_LIMITS.badgeLength),
       ctaMs: Math.round(num(br.ctaMs, f.brand.ctaMs, 1000, 10_000)),
     },
@@ -1681,6 +1593,39 @@ export function normalizeReelSpec(raw: unknown, fallback: ReelSpec, durationMs?:
       visualizerColor: color(dc.visualizerColor, f.decor.visualizerColor),
       beatPulse: num(dc.beatPulse, f.decor.beatPulse, 0, 1),
     },
+    wordRow: {
+      enabled: bool(wr.enabled, f.wordRow.enabled),
+      position: pick(wr.position, REEL_WORD_ROW_POSITIONS, f.wordRow.position),
+      reveal: pick(wr.reveal, REEL_WORD_ROW_REVEALS, f.wordRow.reveal),
+      words: pick(wr.words, REEL_WORD_ROW_WORDS, f.wordRow.words),
+      meaning: pick(wr.meaning, ["fa", "en"] as const, f.wordRow.meaning),
+      style: pick(wr.style, REEL_CARD_STYLES, f.wordRow.style),
+      scale: num(wr.scale, f.wordRow.scale, 0.6, 1.6),
+    },
+    invite: {
+      align: pick(iv.align, REEL_INVITE_ALIGNS, f.invite.align),
+      titleSize: num(iv.titleSize, f.invite.titleSize, 0.5, 2),
+      subtitleSize: num(iv.subtitleSize, f.invite.subtitleSize, 0.5, 2),
+      buttonSize: num(iv.buttonSize, f.invite.buttonSize, 0.5, 2),
+      markSize: num(iv.markSize, f.invite.markSize, 0, 2),
+      stores: Array.isArray(iv.stores)
+        ? REEL_STORES.filter((store) => (iv.stores as unknown[]).includes(store))
+        : f.invite.stores,
+      storeStyle: pick(iv.storeStyle, REEL_STORE_STYLES, f.invite.storeStyle),
+      storeSize: num(iv.storeSize, f.invite.storeSize, 0.5, 2),
+      anim: {
+        mark: pick(ivAnim.mark, REEL_INVITE_ANIMS, f.invite.anim.mark),
+        title: pick(ivAnim.title, REEL_INVITE_ANIMS, f.invite.anim.title),
+        subtitle: pick(ivAnim.subtitle, REEL_INVITE_ANIMS, f.invite.anim.subtitle),
+        button: pick(ivAnim.button, REEL_INVITE_ANIMS, f.invite.anim.button),
+        stores: pick(ivAnim.stores, REEL_INVITE_ANIMS, f.invite.anim.stores),
+      },
+      staggerMs: Math.round(num(iv.staggerMs, f.invite.staggerMs, 0, 1000)),
+      background: pick(iv.background, REEL_INVITE_BACKGROUNDS, f.invite.background),
+      bgColor: color(iv.bgColor, f.invite.bgColor),
+      bgOpacity: num(iv.bgOpacity, f.invite.bgOpacity, 0, 1),
+      textColor: color(iv.textColor, f.invite.textColor),
+    },
     output: {
       fps: out.fps === 60 ? 60 : out.fps === 30 ? 30 : f.output.fps,
       quality: pick(out.quality, ["medium", "high", "very-high"] as const, f.output.quality),
@@ -1699,6 +1644,7 @@ export function normalizeReelStyle(raw: unknown): ReelStyle | null {
       ...blank,
       text: { ...blank.text, ...(isObj(look.text) ? look.text : {}) },
       decor: { ...blank.decor, ...(isObj(look.decor) ? look.decor : {}) },
+      wordRow: { ...blank.wordRow, ...(isObj(look.wordRow) ? look.wordRow : {}) },
       cards: { ...blank.cards, ...(isObj(look.cards) ? look.cards : {}) },
       brand: { ...blank.brand, ...(isObj(look.brand) ? look.brand : {}) },
       background: { ...blank.background, ...(isObj(look.background) ? look.background : {}) },

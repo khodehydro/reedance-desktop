@@ -4,6 +4,8 @@ import {
   ArrowUp,
   BookA,
   Camera,
+  ChevronsDownUp,
+  ChevronsUpDown,
   Clapperboard,
   Copy,
   Download,
@@ -12,6 +14,7 @@ import {
   Film,
   Images,
   LayoutTemplate,
+  Layers,
   Megaphone,
   Palette,
   Save,
@@ -50,6 +53,8 @@ import {
   withLook,
   REEL_FONTS,
   REEL_FORMATS,
+  REEL_INVITE_PARTS,
+  REEL_STORES,
   REEL_LANGUAGE_FA,
   REEL_LIMITS,
   REEL_PALETTES,
@@ -62,6 +67,9 @@ import {
   templateById,
   videoTimeAt,
   type ReelAssetRef,
+  type ReelInviteAnim,
+  type ReelInvitePart,
+  type ReelStoreId,
   type ReelLevels,
   type ReelSpec,
   type ReelsDoc,
@@ -78,7 +86,7 @@ import { reelSource, type ReelSource } from "../reels/reelData";
 import "../reels/fonts";
 import { ClipRangeBar } from "../reels/ClipRangeBar";
 import { TemplateThumb } from "../reels/TemplateThumb";
-import { Badge, Button, Callout, Field, Modal, Select, Spinner, TextInput, Toggle, useToast } from "./ui";
+import { Badge, Button, Callout, Field, Modal, Select, Spinner, TextArea, TextInput, Toggle, useToast } from "./ui";
 
 /**
  * Reels / social content builder (Studio 1.0.45).
@@ -105,6 +113,9 @@ function previewSize(spec: ReelSpec): { width: number; height: number } {
   const scale = PREVIEW_SHORT_SIDE / Math.min(full.width, full.height);
   return { width: Math.round(full.width * scale), height: Math.round(full.height * scale) };
 }
+
+/** The Reedance app icon (`src/renderer/public/logo.png`): the invite card's mark when no logo is chosen. */
+const BRAND_LOGO_URL = "./logo.png";
 
 async function loadBitmap(url: string): Promise<Sized | null> {
   try {
@@ -167,6 +178,9 @@ const CASES = [o("none", "همان‌طور", "As is"), o("upper", "حروف ب�
 const ALIGNS = [o("left", "چپ", "Left"), o("center", "وسط", "Centre"), o("right", "راست", "Right")];
 const FRAMES = [
   o("none", "بدون", "None"),
+  o("bunny", "خرگوش ری‌دنس روی کارت", "Reedance bunny card"),
+  o("ears", "خرگوش ری‌دنس از پایین", "Reedance bunny peeking"),
+  o("joy", "استیکرهای شادی", "Joy stickers"),
   o("player", "پلیر موسیقی", "Music player"),
   o("vinyl", "صفحهٔ گرامافون", "Vinyl"),
   o("cassette", "نوار کاست", "Cassette"),
@@ -205,6 +219,34 @@ const CARD_STYLES = [
   o("sticker", "استیکر", "Sticker"),
   o("paper", "کاغذی", "Paper"),
 ];
+const INVITE_ANIMS = [
+  o("none", "بدون", "None"),
+  o("fade", "محو", "Fade"),
+  o("rise", "بالا آمدن", "Rise"),
+  o("drop", "افتادن", "Drop"),
+  o("pop", "پاپ", "Pop"),
+  o("zoom", "زوم", "Zoom"),
+  o("slide", "لغزش", "Slide"),
+  o("bounce", "فنری", "Bounce"),
+  o("blur", "از محو به واضح", "Blur in"),
+  o("typewriter", "ماشین تحریر", "Typewriter"),
+];
+const INVITE_BACKGROUNDS = [o("brand", "رنگ برند با حلقه‌ها", "Brand colour"), o("color", "رنگ ساده", "Plain colour"), o("dim", "تیره‌شدن ویدیو", "Dimmed video"), o("blur", "ویدیوی محو", "Blurred video"), o("cover", "کاور آهنگ", "Song cover")];
+const INVITE_ALIGNS = [o("top", "بالا", "Top"), o("center", "وسط", "Centre"), o("bottom", "پایین", "Bottom")];
+const INVITE_PART_NAMES: Record<ReelInvitePart, [string, string]> = {
+  mark: ["لوگو", "Logo"],
+  title: ["عنوان", "Title"],
+  subtitle: ["متن", "Text"],
+  button: ["دکمه", "Button"],
+  stores: ["مارکت‌ها", "Stores"],
+};
+const STORE_NAMES: Record<ReelStoreId, [string, string]> = {
+  bazaar: ["کافه‌بازار", "Cafe Bazaar"],
+  myket: ["مایکت", "Myket"],
+  "google-play": ["گوگل‌پلی", "Google Play"],
+  "app-store": ["اپ‌استور", "App Store"],
+  web: ["وب‌سایت", "Website"],
+};
 const CARD_REVEALS = [o("together", "همه با هم", "Together"), o("flip", "برگشتن (حدس بزن)", "Flip (guess it)"), o("typing", "تایپ معنی", "Type the meaning")];
 const CARD_POSITIONS = [o("auto", "خودکار", "Auto"), o("top", "بالا", "Top"), o("center", "وسط", "Centre"), o("bottom", "پایین", "Bottom")];
 
@@ -288,6 +330,9 @@ export function ColorField({ label, value, onChange }: { label: string; value: s
   );
 }
 
+/** Collapse-all / expand-all signal for every Group under it (`seq` changes on each click). */
+const GroupsSignal = React.createContext<{ seq: number; open: boolean } | null>(null);
+
 export function Group({
   title,
   icon: Icon,
@@ -299,8 +344,13 @@ export function Group({
   children: React.ReactNode;
   open?: boolean;
 }): React.ReactElement {
+  const signal = React.useContext(GroupsSignal);
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (signal && signal.seq > 0 && ref.current) ref.current.open = signal.open;
+  }, [signal]);
   return (
-    <details className="reels-group" open={open}>
+    <details ref={ref} className="reels-group" open={open}>
       <summary>
         <Icon size={15} />
         <span>{title}</span>
@@ -495,7 +545,12 @@ export function ReelsTab({
   }, [refKey]);
 
   const bitmaps = useRef(new Map<string, Promise<Sized | null>>());
-  const [media, setMedia] = useState<{ cover: Sized | null; images: (Sized | null)[]; logo: Sized | null }>({ cover: null, images: [], logo: null });
+  const [media, setMedia] = useState<{ cover: Sized | null; images: (Sized | null)[]; logo: Sized | null; brandLogo: Sized | null }>({
+    cover: null,
+    images: [],
+    logo: null,
+    brandLogo: null,
+  });
   const [coverUrl, setCoverUrl] = useState<string | null>(null);
   useEffect(() => {
     if (!detail.media?.coverPath && !detail.summary.audio?.hasCover) {
@@ -522,12 +577,13 @@ export function ReelsTab({
     if (!spec) return;
     let alive = true;
     void (async () => {
-      const [cover, logo, ...images] = await Promise.all([
+      const [brandLogo, cover, logo, ...images] = await Promise.all([
+        bitmapFor("brand-logo", BRAND_LOGO_URL),
         coverUrl ? bitmapFor(`cover:${coverUrl}`, coverUrl) : Promise.resolve(null),
         logoId ? bitmapFor(logoId, assets[logoId]?.url) : Promise.resolve(null),
         ...spec.background.images.map((image) => bitmapFor(image.assetId, assets[image.assetId]?.url)),
       ]);
-      if (alive) setMedia({ cover, logo, images });
+      if (alive) setMedia({ cover, logo, images, brandLogo });
     })();
     return () => {
       alive = false;
@@ -536,6 +592,7 @@ export function ReelsTab({
   }, [imageKey, logoId, coverUrl, assets]);
 
   const [importing, setImporting] = useState<"video" | "image" | "logo" | null>(null);
+  const [fold, setFold] = useState<{ seq: number; open: boolean }>({ seq: 0, open: true });
   const importMedia = useCallback(
     async (kind: "video" | "image" | "logo", files?: File[]) => {
       setImporting(kind);
@@ -1000,6 +1057,11 @@ export function ReelsTab({
     change((current) => ({ ...current, brand: { ...current.brand, [key]: value } }), `brand-${String(key)}`, merge);
   const opts = <T extends string>(list: Opt<T>[]): { value: T; label: string }[] => list.map((entry) => ({ value: entry.value, label: lang === "fa" ? entry.fa : entry.en }));
   const pct = (value: number): string => `${Math.round(value * 100)}%`;
+  const setRow = <K extends keyof ReelSpec["wordRow"]>(key: K, value: ReelSpec["wordRow"][K], merge = false): void =>
+    change((current) => ({ ...current, wordRow: { ...current.wordRow, [key]: value } }), `row-${String(key)}`, merge);
+  const setInvite = <K extends keyof ReelSpec["invite"]>(key: K, value: ReelSpec["invite"][K], merge = false): void =>
+    change((current) => ({ ...current, invite: { ...current.invite, [key]: value } }), `invite-${String(key)}`, merge);
+  const times = (value: number): string => `×${value.toFixed(2)}`;
 
   return (
     <div className="tab-body reels-tab" data-native-undo>
@@ -1145,6 +1207,17 @@ export function ReelsTab({
 
         {/* ----------------------------- controls ---------------------------- */}
         <div className="reels-controls">
+          <div className="reels-fold-bar">
+            <Button size="sm" variant="ghost" onClick={() => setFold((current) => ({ seq: current.seq + 1, open: false }))}>
+              <ChevronsDownUp size={14} />
+              {t("بستن همه", "Collapse all")}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setFold((current) => ({ seq: current.seq + 1, open: true }))}>
+              <ChevronsUpDown size={14} />
+              {t("باز کردن همه", "Expand all")}
+            </Button>
+          </div>
+          <GroupsSignal.Provider value={fold}>
           <Group title={t("قالب‌ها، رنگ‌ها و ابعاد", "Templates, colours & size")} icon={LayoutTemplate}>
             <div className="reels-cats" role="tablist" aria-label={t("دسته‌های قالب", "Template categories")}>
               {[
@@ -1820,6 +1893,77 @@ export function ReelsTab({
             <Toggle checked={spec.decor.scanlines} onChange={(value) => setDecor("scanlines", value, false)} label={t("خطوط اسکن تلویزیون قدیمی", "Old-TV scan lines")} />
           </Group>
 
+          <Group title={t("کارت‌های معنی واژه‌به‌واژه", "Word-by-word meaning cards")} icon={Layers}>
+            <Toggle
+              checked={spec.wordRow.enabled}
+              onChange={(value) => setRow("enabled", value)}
+              label={t("زیر یا بالای جمله، برای هر واژه یک کارت با معنی همان واژه", "A card with the meaning of each word, under or over the line")}
+            />
+            {spec.wordRow.enabled ? (
+              <>
+                <div className="reels-grid2">
+                  <Field label={t("جای کارت‌ها", "Cards position")}>
+                    <Segmented
+                      label={t("جای کارت‌ها", "Cards position")}
+                      value={spec.wordRow.position}
+                      onChange={(value) => setRow("position", value)}
+                      options={[
+                        { value: "below", label: t("زیر جمله", "Below") },
+                        { value: "above", label: t("بالای جمله", "Above") },
+                      ]}
+                    />
+                  </Field>
+                  <Field label={t("معنی", "Meaning")}>
+                    <Segmented
+                      label={t("معنی", "Meaning")}
+                      value={spec.wordRow.meaning}
+                      onChange={(value) => setRow("meaning", value)}
+                      options={[
+                        { value: "fa", label: t("فارسی", "Persian") },
+                        { value: "en", label: t("انگلیسی", "English") },
+                      ]}
+                    />
+                  </Field>
+                </div>
+                <Field label={t("آمدن کارت‌ها", "How cards appear")}>
+                  <Segmented
+                    label={t("آمدن کارت‌ها", "How cards appear")}
+                    value={spec.wordRow.reveal}
+                    onChange={(value) => setRow("reveal", value)}
+                    options={[
+                      { value: "sung", label: t("هم‌زمان با خوانده‌شدن هر واژه", "As each word is sung") },
+                      { value: "stagger", label: t("پشت‌سرهم", "One after another") },
+                      { value: "together", label: t("همه با هم", "Together") },
+                    ]}
+                  />
+                </Field>
+                <div className="reels-grid2">
+                  <Field label={t("کدام واژه‌ها", "Which words")}>
+                    <Segmented
+                      label={t("کدام واژه‌ها", "Which words")}
+                      value={spec.wordRow.words}
+                      onChange={(value) => setRow("words", value)}
+                      options={[
+                        { value: "all", label: t("همهٔ واژه‌ها", "Every word") },
+                        { value: "vocab", label: t("فقط واژه‌های درس", "Lesson words") },
+                      ]}
+                    />
+                  </Field>
+                  <Field label={t("ظاهر کارت‌ها", "Card look")}>
+                    <Select value={spec.wordRow.style} onChange={(value) => setRow("style", value)} options={opts(CARD_STYLES)} />
+                  </Field>
+                </div>
+                <Range label={t("اندازهٔ کارت‌ها", "Card size")} value={spec.wordRow.scale} min={0.6} max={1.8} step={0.05} format={times} onChange={(value) => setRow("scale", value, true)} />
+                <p className="field-hint">
+                  {t(
+                    "معنی هر کارت همان ترجمهٔ واژه‌به‌واژهٔ جمله (توکن‌ها) است؛ اگر خالی باشد معنی واژهٔ درس به کار می‌رود و واژهٔ بی‌معنی فقط خودش نشان داده می‌شود.",
+                    "Each card shows the word-by-word translation of the line (tokens); when empty the lesson word's meaning is used, otherwise only the word is shown.",
+                  )}
+                </p>
+              </>
+            ) : null}
+          </Group>
+
           <Group title={t("کارت واژه", "Word cards")} icon={BookA}>
             <Toggle
               checked={spec.cards.enabled}
@@ -2084,18 +2228,20 @@ export function ReelsTab({
             />
             {spec.brand.ctaEnabled ? (
               <>
-                <Field label={t("عنوان کارت پایانی", "End card title")}>
-                  <TextInput
+                <Field label={t("ظاهر کارت پایانی", "End card style")}>
+                  <Segmented label={t("ظاهر کارت پایانی", "End card style")} value={spec.brand.ctaStyle} onChange={(value) => setBrand("ctaStyle", value, false)} options={opts(CTA_STYLES)} />
+                </Field>
+                <Field label={t("عنوان (چندخطی؛ Enter = خط تازه)", "Title (multi-line; Enter = new line)")}>
+                  <TextArea
+                    rows={2}
                     value={spec.brand.ctaTitle}
                     onChange={(value) => change((current) => ({ ...current, brand: { ...current.brand, ctaTitle: value } }), "cta-title")}
                     dir="auto"
                   />
                 </Field>
-                <Field label={t("ظاهر کارت پایانی", "End card style")}>
-                  <Segmented label={t("ظاهر کارت پایانی", "End card style")} value={spec.brand.ctaStyle} onChange={(value) => setBrand("ctaStyle", value, false)} options={opts(CTA_STYLES)} />
-                </Field>
-                <Field label={t("متن کارت پایانی", "End card text")}>
-                  <TextInput
+                <Field label={t("متن (چندخطی)", "Text (multi-line)")}>
+                  <TextArea
+                    rows={3}
                     value={spec.brand.ctaSubtitle}
                     onChange={(value) => change((current) => ({ ...current, brand: { ...current.brand, ctaSubtitle: value } }), "cta-sub")}
                     dir="auto"
@@ -2104,6 +2250,82 @@ export function ReelsTab({
                 <Field label={t("متن دکمه (خالی = بدون دکمه)", "Button text (empty = no button)")}>
                   <TextInput value={spec.brand.ctaButton} onChange={(value) => setBrand("ctaButton", value)} dir="auto" />
                 </Field>
+                {spec.brand.ctaStyle !== "pill" ? (
+                  <>
+                    <Field label={t("جای محتوا", "Content position")}>
+                      <Segmented label={t("جای محتوا", "Content position")} value={spec.invite.align} onChange={(value) => setInvite("align", value)} options={opts(INVITE_ALIGNS)} />
+                    </Field>
+                    <div className="reels-grid2">
+                      <Range label={t("اندازهٔ لوگو (۰ = بدون)", "Logo size (0 = none)")} value={spec.invite.markSize} min={0} max={2} step={0.05} format={times} onChange={(value) => setInvite("markSize", value, true)} />
+                      <Range label={t("اندازهٔ عنوان", "Title size")} value={spec.invite.titleSize} min={0.5} max={2} step={0.05} format={times} onChange={(value) => setInvite("titleSize", value, true)} />
+                      <Range label={t("اندازهٔ متن", "Text size")} value={spec.invite.subtitleSize} min={0.5} max={2} step={0.05} format={times} onChange={(value) => setInvite("subtitleSize", value, true)} />
+                      <Range label={t("اندازهٔ دکمه", "Button size")} value={spec.invite.buttonSize} min={0.5} max={2} step={0.05} format={times} onChange={(value) => setInvite("buttonSize", value, true)} />
+                    </div>
+                    <Field label={t("مارکت‌ها (به همین ترتیب نشان داده می‌شوند)", "Stores (shown in this order)")}>
+                      <div className="reels-seg" role="group" aria-label={t("مارکت‌ها", "Stores")}>
+                        {REEL_STORES.map((store) => {
+                          const on = spec.invite.stores.includes(store);
+                          return (
+                            <button
+                              key={store}
+                              type="button"
+                              aria-pressed={on}
+                              className={`reels-seg-btn${on ? " is-on" : ""}`}
+                              onClick={() => setInvite("stores", on ? spec.invite.stores.filter((entry) => entry !== store) : [...spec.invite.stores, store])}
+                            >
+                              {lang === "fa" ? STORE_NAMES[store][0] : STORE_NAMES[store][1]}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </Field>
+                    {spec.invite.stores.length > 0 ? (
+                      <div className="reels-grid2">
+                        <Field label={t("نمایش مارکت", "Store look")}>
+                          <Segmented
+                            label={t("نمایش مارکت", "Store look")}
+                            value={spec.invite.storeStyle}
+                            onChange={(value) => setInvite("storeStyle", value)}
+                            options={[
+                              { value: "badge", label: t("نشان با نام", "Badge") },
+                              { value: "icon", label: t("فقط آیکن", "Icon") },
+                            ]}
+                          />
+                        </Field>
+                        <Range label={t("اندازهٔ مارکت‌ها", "Store size")} value={spec.invite.storeSize} min={0.5} max={1.8} step={0.05} format={times} onChange={(value) => setInvite("storeSize", value, true)} />
+                      </div>
+                    ) : null}
+                    <span className="field-label">{t("انیمیشن ورود هر بخش", "Entrance of each part")}</span>
+                    <div className="reels-grid2">
+                      {REEL_INVITE_PARTS.map((part) => (
+                        <Field key={part} label={lang === "fa" ? INVITE_PART_NAMES[part][0] : INVITE_PART_NAMES[part][1]}>
+                          <Select
+                            value={spec.invite.anim[part]}
+                            onChange={(value: ReelInviteAnim) => setInvite("anim", { ...spec.invite.anim, [part]: value })}
+                            options={opts(INVITE_ANIMS)}
+                          />
+                        </Field>
+                      ))}
+                    </div>
+                    <Range
+                      label={t("فاصلهٔ ورود بخش‌ها", "Delay between parts")}
+                      value={spec.invite.staggerMs}
+                      min={0}
+                      max={800}
+                      step={20}
+                      format={(value) => `${value}ms`}
+                      onChange={(value) => setInvite("staggerMs", value, true)}
+                    />
+                    <Field label={t("پس‌زمینه", "Background")}>
+                      <Select value={spec.invite.background} onChange={(value) => setInvite("background", value)} options={opts(INVITE_BACKGROUNDS)} />
+                    </Field>
+                    <div className="reels-grid2">
+                      <ColorField label={t("رنگ پس‌زمینه", "Background colour")} value={spec.invite.bgColor} onChange={(value) => setInvite("bgColor", value)} />
+                      <ColorField label={t("رنگ متن", "Text colour")} value={spec.invite.textColor} onChange={(value) => setInvite("textColor", value)} />
+                    </div>
+                    <Range label={t("پوشانندگی پس‌زمینه", "Background opacity")} value={spec.invite.bgOpacity} min={0} max={1} step={0.02} format={pct} onChange={(value) => setInvite("bgOpacity", value, true)} />
+                  </>
+                ) : null}
                 <Range
                   label={t("مدت کارت پایانی", "End card duration")}
                   value={spec.brand.ctaMs}
@@ -2158,6 +2380,7 @@ export function ReelsTab({
               )}
             </p>
           </Group>
+          </GroupsSignal.Provider>
         </div>
       </div>
 

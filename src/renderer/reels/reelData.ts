@@ -53,7 +53,12 @@ export function reelSource(detail: ProjectDetail, content: ProjectContent): Reel
       text: line.text,
       translationFa: line.translationFa,
       translationEn: line.translationEn,
-      tokens: line.tokens.map((token) => ({ surface: token.surface, lexemeId: foreign ? undefined : token.lexemeId })),
+      tokens: line.tokens.map((token) => ({
+        surface: token.surface,
+        lexemeId: foreign ? undefined : token.lexemeId,
+        meaningFa: token.translationFa || undefined,
+        meaningEn: token.translationEn || undefined,
+      })),
       startMs: time.startMs,
       endMs: time.endMs,
     });
@@ -112,7 +117,12 @@ function reetalkSource(detail: ProjectDetail, draft: ReetalkDraft, durationMs: n
       text: turn.text,
       translationFa: turn.translation.fa,
       translationEn: turn.translation.en,
-      tokens: turn.tokens.map((token) => ({ surface: token.surface, lexemeId: byKey.get(surfaceKey(token.surface)) })),
+      tokens: turn.tokens.map((token) => ({
+        surface: token.surface,
+        lexemeId: byKey.get(surfaceKey(token.surface)),
+        meaningFa: token.gloss.fa || undefined,
+        meaningEn: token.gloss.en || undefined,
+      })),
       startMs: time.startMs,
       endMs: time.endMs,
     });

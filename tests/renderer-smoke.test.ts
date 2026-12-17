@@ -759,13 +759,30 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(reelCanvas, "the reel preview canvas renders");
   assert.equal(reelCanvas.width, 540, "9:16 preview: 540 px wide");
   assert.equal(reelCanvas.height, 960, "9:16 preview: 960 px high");
-  assert.equal(doc.querySelectorAll(".reels-template").length, 30, "thirty templates (1.0.68)");
+  assert.equal(doc.querySelectorAll(".reels-template").length, 22, "twenty-two templates (1.0.72)");
+  // 1.0.72: brand templates, collapse/expand all, word-by-word cards and the invite card settings.
+  assert.ok(Array.from(doc.querySelectorAll(".reels-cat")).some((button) => /امضای ری‌دنس/.test(button.textContent ?? "")), "the brand category exists");
+  const foldButtons = Array.from(doc.querySelectorAll(".reels-fold-bar button")) as unknown as HTMLElement[];
+  assert.equal(foldButtons.length, 2, "collapse all and expand all");
+  foldButtons[0].click();
+  await wait(80);
+  assert.equal(Array.from(doc.querySelectorAll(".reels-controls details.reels-group")).filter((group) => (group as unknown as HTMLDetailsElement).open).length, 0, "collapse all closes every group");
+  foldButtons[1].click();
+  await wait(80);
+  assert.equal(
+    Array.from(doc.querySelectorAll(".reels-controls details.reels-group")).filter((group) => !(group as unknown as HTMLDetailsElement).open).length,
+    0,
+    "expand all opens every group",
+  );
+  assert.ok(/کارت‌های معنی واژه‌به‌واژه/.test(doc.body.textContent ?? ""), "the word-by-word cards group renders");
+  assert.ok(/مارکت‌ها/.test(doc.body.textContent ?? "") && /انیمیشن ورود هر بخش/.test(doc.body.textContent ?? ""), "the invite card has store and entrance settings");
+  assert.ok(doc.querySelectorAll(".reels-controls textarea").length >= 2, "the invite title and text are multi-line");
   assert.equal(doc.querySelectorAll(".reels-format").length, 4, "four video sizes");
   assert.equal(doc.querySelectorAll(".reels-font").length, 15, "fifteen fonts");
   // 1.0.68: template categories filter the gallery.
   (Array.from(doc.querySelectorAll(".reels-cat")).find((button) => /رترو/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
   await wait(80);
-  assert.ok(doc.querySelectorAll(".reels-template").length > 0 && doc.querySelectorAll(".reels-template").length < 30, "a category shows only its templates");
+  assert.ok(doc.querySelectorAll(".reels-template").length > 0 && doc.querySelectorAll(".reels-template").length < 22, "a category shows only its templates");
   (Array.from(doc.querySelectorAll(".reels-cat")).find((button) => /^همه$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
   await wait(80);
   assert.ok(doc.querySelectorAll(".reels-palette").length >= 10, "colour sets render");
@@ -812,8 +829,19 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   (Array.from(doc.querySelectorAll(".reels-seg-btn")).find((button) => /^ویدیو$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
   await wait(100);
   assert.ok(/ویدیو را اینجا رها کنید/.test(doc.body.textContent ?? ""), "the video background offers drop / choose");
-  // Word cards follow the clip.
+  // Word cards follow the clip (the default brand template has them off; switch them on).
+  const cardsToggle = Array.from(doc.querySelectorAll("label.toggle")).find((label) => /نمایش کارت واژه هنگام خوانده‌شدن واژه/.test(label.textContent ?? ""));
+  assert.ok(cardsToggle, "the word card switch renders");
+  const cardsInput = cardsToggle.querySelector("input") as unknown as HTMLInputElement;
+  if (!cardsInput.checked) cardsInput.click();
+  await wait(150);
   assert.ok(doc.querySelectorAll(".reels-cardlist li").length >= 1, "word cards are scheduled for the clip");
+  // 1.0.72: the word-by-word row switch.
+  const rowToggle = Array.from(doc.querySelectorAll("label.toggle")).find((label) => /برای هر واژه یک کارت با معنی همان واژه/.test(label.textContent ?? ""));
+  assert.ok(rowToggle, "the word-by-word row switch renders");
+  (rowToggle.querySelector("input") as unknown as HTMLInputElement).click();
+  await wait(150);
+  assert.ok(/هم‌زمان با خوانده‌شدن هر واژه/.test(doc.body.textContent ?? ""), "the word row settings open");
   // A second reel, then delete it again.
   const reelCount = (): number => doc.querySelectorAll(".reels-picker option").length;
   const reelsBefore = reelCount();

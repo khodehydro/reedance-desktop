@@ -107,7 +107,7 @@ function spec(patch: Partial<ReelSpec> = {}): ReelSpec {
 test("reels: default spec, suggested clip and output sizes", () => {
   const value = spec();
   assert.equal(value.formatId, "9x16");
-  assert.equal(value.templateId, "hook");
+  assert.equal(value.templateId, "brand-bunny");
   // Starts near the second line (intros are often instrumental) and fills 15–30 s.
   assert.equal(value.clip.startMs, 3700);
   assert.ok(value.clip.endMs - value.clip.startMs >= 15_000 && value.clip.endMs - value.clip.startMs <= 30_000);
@@ -196,8 +196,8 @@ test("reels: templates restyle but never touch the clip, media or typed texts", 
     assert.equal(value.brand.hook, "My hook");
     assert.equal(value.brand.ctaTitle, "Mine");
   }
-  assert.equal(templateById("minimal").apply(typed).text.showOriginal, false);
-  assert.equal(templateById("nope").id, "karaoke");
+  assert.equal(templateById("brand-cards").apply(typed).wordRow.enabled, true);
+  assert.equal(templateById("nope").id, "brand-bunny");
 });
 
 test("reels: clip from lines, lines in clip and the song gain envelope", () => {
@@ -526,7 +526,7 @@ test("reels 1.0.68: dragging the range handles, the clip and a new range", () =>
 });
 
 test("reels 1.0.68: template gallery, palettes and saved styles", () => {
-  assert.equal(REEL_TEMPLATES.length, 30);
+  assert.equal(REEL_TEMPLATES.length, 22);
   assert.deepEqual(
     REEL_TEMPLATES.map((template) => template.id),
     [...REEL_TEMPLATE_IDS],
@@ -545,7 +545,7 @@ test("reels 1.0.68: template gallery, palettes and saved styles", () => {
   assert.equal(painted.background.color, REEL_PALETTES[1].background);
   assert.deepEqual(painted.clip, spec().clip, "a palette never moves the clip");
   // A saved style is the look only and puts it back exactly.
-  const styled = templateById("neon").apply(spec());
+  const styled = templateById("brand-pop").apply(spec());
   const style = normalizeReelStyle({ id: "style-abc", name: "  Main  ", look: reelLook(styled), junk: 1 });
   assert.ok(style);
   assert.equal(style.name, "Main");
