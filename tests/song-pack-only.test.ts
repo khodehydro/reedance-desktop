@@ -203,7 +203,9 @@ test("deleting a song project removes its export records; the package folder onl
   const other = importDraftFile(path.join(fixtures, "story-night.rddraft.json")).projectId;
   const otherDir = projectPackageDir(other, archiveRoot);
   fs.mkdirSync(otherDir, { recursive: true });
-  fs.writeFileSync(path.join(otherDir, "v000001.rdpack"), "x");
+  fs.writeFileSync(path.join(otherDir, "v000001.rdpack"), "x", { mode: 0o444 });
+  fs.mkdirSync(path.join(otherDir, "generated-covers"));
+  fs.writeFileSync(path.join(otherDir, "generated-covers", "cover.jpg"), "y", { mode: 0o444 });
   const gone = removeProject(other, { archiveRoot, deletePackages: true });
   assert.equal(gone.packagesDeleted, true);
   assert.ok(!fs.existsSync(otherDir));

@@ -68,6 +68,23 @@ export function packageDirFor(archiveRoot: string, targetLanguage: string, conte
   return assertInside(archiveRoot, path.join(archiveRoot, targetLanguage, contentId));
 }
 
+/**
+ * Delete a folder and everything in it, including the read-only packs the
+ * archive keeps (`.rdpack` files are written 0444, which Windows refuses to
+ * delete until they are writable again). Used when a project is deleted.
+ */
+export function removeTree(dir: string): void {
+  if (!fs.existsSync(dir)) return;
+  const makeWritable = (target: string): void => {
+    const stat = fs.lstatSync(target);
+    if (stat.isSymbolicLink()) return;
+    if (stat.isDirectory()) for (const name of fs.readdirSync(target)) makeWritable(path.join(target, name));
+    fs.chmodSync(target, stat.isDirectory() ? 0o755 : 0o644);
+  };
+  makeWritable(dir);
+  fs.rmSync(dir, { recursive: true, force: true });
+}
+
 export function rawDraftPath(sha256: string): string {
   return path.join(studioRoot(), "raw", `${sha256}.rddraft.json`);
 }

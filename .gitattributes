@@ -1,0 +1,2 @@
+# catalog.json samples are compared byte for byte with what the Studio writes (LF).
+contracts/fixtures/catalog/*.json text eol=lf

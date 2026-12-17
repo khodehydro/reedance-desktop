@@ -39,7 +39,7 @@ import { writePackCatalog } from "./packCatalog";
 import { MAX_CONTENT_VERSION, VERSION_LOWER, VERSION_TAKEN } from "../shared/packNames";
 import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ClipEntryName, type ZipEntryInput } from "./crypto/zip";
 import { ensureStudioKeys, getAesKey } from "./keys";
-import { packageDirFor } from "./paths";
+import { packageDirFor, removeTree } from "./paths";
 import { parseStrictJson } from "./validation";
 import { ffmpegBinary, FfmpegCancelled, inspectMedia, readAudioLoudness, runFfmpeg } from "./ffmpeg";
 import {
@@ -247,7 +247,7 @@ export function deleteReeviewProject(projectId: string, options: { archiveRoot?:
   const packageDir = options.archiveRoot && doc && movieId ? packageDirFor(options.archiveRoot, doc.draft.targetLanguage, movieId) : null;
   let packagesDeleted = false;
   if (options.deletePackages && packageDir && sharedWith === 0 && fs.existsSync(packageDir)) {
-    fs.rmSync(packageDir, { recursive: true, force: true });
+    removeTree(packageDir);
     packagesDeleted = true;
   }
   return { exportsRemoved: doc?.exports.length ?? 0, packageDir, packagesDeleted, sharedWith };

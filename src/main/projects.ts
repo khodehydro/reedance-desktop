@@ -34,7 +34,7 @@ import {
 import { countReasons, LOW_SYNC_CONFIDENCE, mergeTimings, type LyricSyncPlan } from "../shared/lyricsync";
 import { checkStorySync, storyTimingLines } from "../shared/storyTiming";
 import { all, audit, flushNow, get, run, scalar, transaction } from "./db";
-import { packageDirFor, projectDir, rawDraftPath, revisionsDir, writeFileAtomic } from "./paths";
+import { packageDirFor, projectDir, rawDraftPath, removeTree, revisionsDir, writeFileAtomic } from "./paths";
 import { hashJson, nowIso, sha256Hex } from "./util";
 import { assembleLesson } from "./lesson";
 import { getHostFileName, hostCopyInfo } from "./hostCopy";
@@ -1935,7 +1935,7 @@ export function removeProject(projectId: string, options: { archiveRoot?: string
   }
   let packagesDeleted = false;
   if (options.deletePackages && packageDir && sharedWith === 0 && fs.existsSync(packageDir)) {
-    fs.rmSync(packageDir, { recursive: true, force: true });
+    removeTree(packageDir);
     packagesDeleted = true;
   }
   flushNow();
