@@ -1,4 +1,4 @@
-import type { GrammarItem, Issue, Level, Phrase, Question, TargetLanguage, Token, Word } from "./types";
+import type { GrammarItem, Issue, Level, Note, Question, Sentence, TargetLanguage, Token, Word } from "./types";
 import type { ReeviewEngine } from "./reeviewMedia";
 import type { ContentAccess, ContentAccessTier } from "./access";
 import { censorKey, censoredTexts, isCensored, keptDurationMs, linesInCuts, quotesSentence, remapCensor, shiftCensor, toClipMs } from "./reeviewCensor";
@@ -20,19 +20,6 @@ import { censorKey, censoredTexts, isCensored, keptDurationMs, linesInCuts, quot
  */
 
 export type ReeviewWorkKind = "movie" | "animation" | "series";
-export type ReeviewNoteKind = "colloquial" | "pronunciation" | "listening" | "culture" | "humor" | "usage" | "mistake";
-
-export const REEVIEW_NOTE_KINDS: readonly ReeviewNoteKind[] = ["colloquial", "pronunciation", "listening", "culture", "humor", "usage", "mistake"];
-
-export const REEVIEW_NOTE_LABELS: Record<ReeviewNoteKind, { fa: string; en: string }> = {
-  colloquial: { fa: "محاوره و شکسته", en: "Colloquial" },
-  pronunciation: { fa: "تلفظ", en: "Pronunciation" },
-  listening: { fa: "شنیدن (وصل‌گویی، حذف)", en: "Listening" },
-  culture: { fa: "نکتهٔ فرهنگی", en: "Culture" },
-  humor: { fa: "شوخی و طعنه", en: "Humor" },
-  usage: { fa: "کاربرد واقعی", en: "Usage" },
-  mistake: { fa: "اشتباه رایج فارسی‌زبان‌ها", en: "Common mistake" },
-};
 
 export interface ReeviewSpeaker {
   id: string;
@@ -52,15 +39,6 @@ export interface ReeviewLine {
   translationEn: string;
   tokens: Token[];
   noteFa?: string;
-}
-
-export interface ReeviewNote {
-  id: string;
-  kind: ReeviewNoteKind;
-  titleFa: string;
-  bodyFa: string;
-  bodyEn?: string;
-  lineIds: string[];
 }
 
 /**
@@ -89,7 +67,7 @@ export interface ReeviewCensorLogEntry {
   /** The removed sentences (target language). */
   texts: string[];
   reasonFa?: string;
-  removed: { lines: number; vocabulary: number; grammar: number; idioms: number; notes: number; questions: number; speakers: number };
+  removed: { lines: number; vocabulary: number; grammar: number; sentences: number; notes: number; questions: number; speakers: number };
 }
 
 export interface ReeviewCard {
@@ -103,8 +81,10 @@ export interface ReeviewCard {
   lines: ReeviewLine[];
   vocabulary: Word[];
   grammar: GrammarItem[];
-  idioms: Phrase[];
-  notes: ReeviewNote[];
+  /** Sentences & expressions of the scene (1.0.74): sentences and idioms in one list. */
+  sentences: Sentence[];
+  /** Notes that are not grammar (1.0.74: + background, optional lineIds). */
+  notes: Note[];
   questions: Question[];
   /** Censored parts (studio only, 1.0.56). */
   censor?: ReeviewCensor[];
@@ -581,7 +561,7 @@ export function setLineTimes(card: ReeviewCard, lineId: string, startMs: number,
 
 /**
  * Renumbers cards `c-1…` in order and their lines `c-N-l-1…`, rewriting every
- * reference inside the card (grammar.lineIds, idioms.lineId, notes.lineIds,
+ * reference inside the card (grammar.lineIds, sentences.lineId, notes.lineIds,
  * questions.lineId). Returns the renamed draft and the id changes.
  */
 export function renumberDraft(draft: ReeviewDraft): { draft: ReeviewDraft; renamed: Record<string, string> } {
@@ -600,8 +580,8 @@ export function renumberDraft(draft: ReeviewDraft): { draft: ReeviewDraft; renam
     });
     const map = (id: string): string => lineMap.get(id) ?? id;
     for (const item of card.grammar) if (item.lineIds) item.lineIds = item.lineIds.map(map);
-    for (const item of card.idioms) if (item.lineId) item.lineId = map(item.lineId);
-    for (const note of card.notes) note.lineIds = note.lineIds.map(map);
+    for (const item of card.sentences) if (item.lineId) item.lineId = map(item.lineId);
+    for (const note of card.notes) if (note.lineIds) note.lineIds = note.lineIds.map(map);
     for (const question of card.questions) if (question.lineId) question.lineId = map(question.lineId);
   });
   return { draft: next, renamed };
@@ -763,7 +743,7 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
       for (const id of ids ?? []) if (!lineIds.has(id)) out.push(issue(at, "R13", `unknown line ${id} (must be a line of ${card.id})`, "error"));
     };
     for (const item of card.grammar ?? []) refs(item.lineIds, `${where}.grammar.${item.id}`);
-    for (const item of card.idioms ?? []) refs(item.lineId ? [item.lineId] : [], `${where}.idioms.${item.id}`);
+    for (const item of card.sentences ?? []) refs(item.lineId ? [item.lineId] : [], `${where}.sentences.${item.id}`);
     for (const note of card.notes ?? []) refs(note.lineIds, `${where}.notes.${note.id}`);
     for (const question of card.questions ?? []) refs(question.lineId ? [question.lineId] : [], `${where}.questions.${question.id}`);
     for (const word of card.vocabulary ?? [])
@@ -771,7 +751,7 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
         out.push(issue(`${where}.vocabulary.${word.lexemeId}`, "R12", `lexemeId is not ${language}:`, "error"));
     const ids = [
       ...(card.grammar ?? []).map((item) => item.id),
-      ...(card.idioms ?? []).map((item) => item.id),
+      ...(card.sentences ?? []).map((item) => item.id),
       ...(card.notes ?? []).map((item) => item.id),
       ...(card.questions ?? []).map((item) => item.id),
     ];
@@ -805,8 +785,8 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
       }
     }
     if ((card.vocabulary ?? []).length === 0) out.push(issue(where, "W4", "card has no vocabulary", "warning"));
-    if ((card.grammar ?? []).length + (card.idioms ?? []).length + (card.notes ?? []).length === 0)
-      out.push(issue(where, "W4", "card has no grammar, idiom or note", "warning"));
+    if ((card.grammar ?? []).length + (card.sentences ?? []).length + (card.notes ?? []).length === 0)
+      out.push(issue(where, "W4", "card has no grammar, sentence/expression or note", "warning"));
     if ((card.questions ?? []).length === 0) out.push(issue(where, "W8", "card has no questions", "warning"));
     if (removedTexts.length) {
       const quoting = (text: string | undefined): boolean => removedTexts.some((sentence) => quotesSentence(text, sentence));
@@ -814,7 +794,7 @@ export function reeviewRules(draft: ReeviewDraft, videoDurationMs?: number): Iss
       if (quoting(card.contextEn) || quoting(card.titleEn)) found.push("context");
       for (const word of card.vocabulary ?? []) if (quoting(word.example?.text)) found.push(`vocabulary ${word.lemma}`);
       for (const item of card.grammar ?? []) if (quoting(item.example?.text)) found.push(`grammar ${item.id}`);
-      for (const item of card.idioms ?? []) if (quoting(item.text) || quoting(item.contextEn)) found.push(`idiom ${item.id}`);
+      for (const item of card.sentences ?? []) if (quoting(item.text) || quoting(item.contextEn)) found.push(`sentence ${item.id}`);
       for (const note of card.notes ?? []) if (quoting(note.bodyEn) || quoting(note.bodyFa)) found.push(`note ${note.id}`);
       for (const question of card.questions ?? [])
         if ([question.context, question.speech, question.promptEn, ...(question.type === "typing" ? question.accepted : [])].some(quoting))

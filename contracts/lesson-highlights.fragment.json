@@ -11,8 +11,7 @@
       "properties": {
         "vocabulary": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/$defs/highlightWord" } },
         "grammar": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/highlightGrammar" } },
-        "idioms": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/highlightIdiom" } },
-        "sentences": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/highlightSentence" } }
+        "sentences": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/highlightSentence" } }
       }
     },
     "highlightWord": {
@@ -31,16 +30,6 @@
       "required": ["grammarId"],
       "properties": {
         "grammarId": { "$ref": "#/$defs/id" },
-        "reasonFa": { "$ref": "#/$defs/shortText" },
-        "reasonEn": { "$ref": "#/$defs/shortText" }
-      }
-    },
-    "highlightIdiom": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["idiomId"],
-      "properties": {
-        "idiomId": { "$ref": "#/$defs/id" },
         "reasonFa": { "$ref": "#/$defs/shortText" },
         "reasonEn": { "$ref": "#/$defs/shortText" }
       }

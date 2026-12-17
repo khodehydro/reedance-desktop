@@ -5,17 +5,25 @@ import {
   emptyLine,
   formatTimecode,
   renumberDraft,
-  REEVIEW_NOTE_KINDS,
-  REEVIEW_NOTE_LABELS,
   tokensFollowText,
   tokensFromText,
   type ReeviewCard,
   type ReeviewDraft,
   type ReeviewLine,
-  type ReeviewNote,
 } from "@shared/reeview";
 import { pruneCardLines, pruneLines, pruneSpeakers } from "@shared/reeviewCensor";
-import type { GrammarItem, Phrase, Question, Token, Word } from "@shared/types";
+import {
+  NOTE_KIND_LABELS,
+  NOTE_KINDS,
+  SENTENCE_KIND_LABELS,
+  SENTENCE_KINDS,
+  type GrammarItem,
+  type Note,
+  type Question,
+  type Sentence,
+  type Token,
+  type Word,
+} from "@shared/types";
 import { useLang } from "../i18n";
 import { Badge, Button, Select, Tabs, useToast } from "../components/ui";
 import type { ReeviewApi } from "./useReeview";
@@ -24,11 +32,11 @@ import type { ReeviewApi } from "./useReeview";
  * Content editor «محتوا» (1.0.50): everything the content agent wrote can be
  * read and changed here — film details, speakers, every card's title and
  * context, sentences (text, translations, word-by-word tokens, notes),
- * vocabulary, grammar, idioms, notes and questions. Each item also opens as
+ * vocabulary, grammar, sentences & expressions, notes and questions. Each item also opens as
  * raw JSON for the fields that have no form.
  */
 
-type Part = "lines" | "vocabulary" | "grammar" | "idioms" | "notes" | "questions";
+type Part = "lines" | "vocabulary" | "grammar" | "sentences" | "notes" | "questions";
 
 function Txt({
   label,
@@ -296,19 +304,22 @@ const newGrammar = (card: ReeviewCard): GrammarItem => ({
   lineIds: card.lines[0] ? [card.lines[0].id] : [],
 });
 
-const newIdiom = (card: ReeviewCard): Phrase => ({
-  id: `${card.id}-i-${card.idioms.length + 1}`,
+const newSentence = (card: ReeviewCard): Sentence => ({
+  id: `${card.id}-s-${card.sentences.length + 1}`,
+  kind: "idiom",
   text: "…",
   translationFa: "…",
   translationEn: "…",
   ...(card.lines[0] ? { lineId: card.lines[0].id } : {}),
 });
 
-const newNote = (card: ReeviewCard): ReeviewNote => ({
+const newNote = (card: ReeviewCard): Note => ({
   id: `${card.id}-n-${card.notes.length + 1}`,
-  kind: "usage",
+  kind: "culture",
   titleFa: "…",
+  titleEn: "…",
   bodyFa: "…",
+  bodyEn: "…",
   lineIds: card.lines[0] ? [card.lines[0].id] : [],
 });
 
@@ -373,7 +384,7 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
       lines: [],
       vocabulary: [],
       grammar: [],
-      idioms: [],
+      sentences: [],
       notes: [],
       questions: [],
     };
@@ -452,7 +463,7 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
   };
 
   const listPart = <T extends object>(
-    key: "vocabulary" | "grammar" | "idioms" | "notes" | "questions",
+    key: "vocabulary" | "grammar" | "sentences" | "notes" | "questions",
     items: T[],
     render: (item: T, index: number, change: (next: T) => void) => React.ReactNode,
     title: (item: T) => React.ReactNode,
@@ -654,10 +665,10 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
             active={part}
             onChange={setPart}
             tabs={[
-              { id: "lines", label: t("جمله‌ها", "Sentences"), badge: card.lines.length },
+              { id: "lines", label: t("جمله‌های فیلم", "Film lines"), badge: card.lines.length },
               { id: "vocabulary", label: t("واژگان", "Vocabulary"), badge: card.vocabulary.length },
               { id: "grammar", label: t("گرامر", "Grammar"), badge: card.grammar.length },
-              { id: "idioms", label: t("اصطلاحات", "Idioms"), badge: card.idioms.length },
+              { id: "sentences", label: t("جمله‌ها و اصطلاحات", "Sentences & expressions"), badge: card.sentences.length },
               { id: "notes", label: t("نکته‌ها", "Notes"), badge: card.notes.length },
               { id: "questions", label: t("تمرین", "Practice"), badge: card.questions.length },
             ]}
@@ -834,14 +845,22 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
               () => newGrammar(card),
               "id",
             )
-          ) : part === "idioms" ? (
-            listPart<Phrase>(
-              "idioms",
-              card.idioms,
+          ) : part === "sentences" ? (
+            listPart<Sentence>(
+              "sentences",
+              card.sentences,
               (item, _index, change) => (
                 <>
                   <div className="rv-grid-2">
-                    <Txt label={t("اصطلاح", "Idiom")} dir="ltr" value={item.text} onChange={(value) => change({ ...item, text: value })} />
+                    <label className="rv-field">
+                      <span>{t("نوع", "Kind")}</span>
+                      <Select
+                        value={item.kind}
+                        onChange={(value) => change({ ...item, kind: value })}
+                        options={SENTENCE_KINDS.map((kind) => ({ value: kind, label: t(SENTENCE_KIND_LABELS[kind].fa, SENTENCE_KIND_LABELS[kind].en) }))}
+                      />
+                    </label>
+                    <Txt label={t("متن", "Text")} dir="ltr" value={item.text} onChange={(value) => change({ ...item, text: value })} />
                     <Txt
                       label={t("معنی فارسی", "Persian")}
                       dir="rtl"
@@ -860,6 +879,18 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
                       value={item.contextFa ?? ""}
                       onChange={(value) => change({ ...item, ...(value ? { contextFa: value } : { contextFa: undefined }) })}
                     />
+                    <Txt
+                      label={t("کاربرد (انگلیسی)", "Context (en)")}
+                      dir="ltr"
+                      value={item.contextEn ?? ""}
+                      onChange={(value) => change({ ...item, ...(value ? { contextEn: value } : { contextEn: undefined }) })}
+                    />
+                    <Txt
+                      label={t("معنی تحت‌اللفظی (اختیاری)", "Literal meaning (optional)")}
+                      dir="rtl"
+                      value={item.literalFa ?? ""}
+                      onChange={(value) => change({ ...item, ...(value ? { literalFa: value } : { literalFa: undefined }) })}
+                    />
                   </div>
                   <span className="tiny muted">{t("جملهٔ مربوط", "Related sentence")}</span>
                   <LineIdPicker
@@ -871,11 +902,12 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
                 </>
               ),
               (item) => `${item.text} — ${item.translationFa}`,
-              () => newIdiom(card),
+              () => newSentence(card),
               "id",
+              (item) => <Badge tone="info">{t(SENTENCE_KIND_LABELS[item.kind].fa, SENTENCE_KIND_LABELS[item.kind].en)}</Badge>,
             )
           ) : part === "notes" ? (
-            listPart<ReeviewNote>(
+            listPart<Note>(
               "notes",
               card.notes,
               (note, _index, change) => (
@@ -886,10 +918,16 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
                       <Select
                         value={note.kind}
                         onChange={(value) => change({ ...note, kind: value })}
-                        options={REEVIEW_NOTE_KINDS.map((kind) => ({ value: kind, label: t(REEVIEW_NOTE_LABELS[kind].fa, REEVIEW_NOTE_LABELS[kind].en) }))}
+                        options={NOTE_KINDS.map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))}
                       />
                     </label>
                     <Txt label={t("عنوان", "Title")} dir="rtl" value={note.titleFa} onChange={(value) => change({ ...note, titleFa: value })} />
+                    <Txt
+                      label={t("عنوان انگلیسی", "Title (en)")}
+                      dir="ltr"
+                      value={note.titleEn ?? ""}
+                      onChange={(value) => change({ ...note, ...(value ? { titleEn: value } : { titleEn: undefined }) })}
+                    />
                   </div>
                   <Txt label={t("متن فارسی", "Body (fa)")} dir="rtl" rows={3} value={note.bodyFa} onChange={(value) => change({ ...note, bodyFa: value })} />
                   <Txt
@@ -899,14 +937,14 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
                     value={note.bodyEn ?? ""}
                     onChange={(value) => change({ ...note, ...(value ? { bodyEn: value } : { bodyEn: undefined }) })}
                   />
-                  <span className="tiny muted">{t("جمله‌های مربوط", "Related sentences")}</span>
-                  <LineIdPicker card={card} value={note.lineIds} onChange={(ids) => change({ ...note, lineIds: ids })} />
+                  <span className="tiny muted">{t("جمله‌های مربوط (اختیاری؛ خالی = نکتهٔ کل صحنه)", "Related lines (optional; none = about the whole scene)")}</span>
+                  <LineIdPicker card={card} value={note.lineIds ?? []} onChange={(ids) => change({ ...note, ...(ids.length ? { lineIds: ids } : { lineIds: undefined }) })} />
                 </>
               ),
               (note) => note.titleFa,
               () => newNote(card),
               "id",
-              (note) => <Badge tone="info">{t(REEVIEW_NOTE_LABELS[note.kind].fa, REEVIEW_NOTE_LABELS[note.kind].en)}</Badge>,
+              (note) => <Badge tone="info">{t(NOTE_KIND_LABELS[note.kind].fa, NOTE_KIND_LABELS[note.kind].en)}</Badge>,
             )
           ) : (
             listPart<Question>(

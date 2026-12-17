@@ -548,7 +548,7 @@ export function ProjectPage({
                   id: "talk-learning",
                   icon: GraduationCap,
                   label: t("آموزش و سؤال", "Learning & questions"),
-                  badge: content.learning.words.length + content.learning.grammar.length + content.learning.phrases.length + content.learning.questions.length,
+                  badge: content.learning.words.length + content.learning.grammar.length + content.learning.sentences.length + content.learning.notes.length + content.learning.questions.length,
                 },
                 { id: "preview", label: t("شبیه‌ساز اندروید", "Android simulator"), icon: Smartphone },
                 { id: "reels", label: t("ریلز و محتوا", "Reels & social"), icon: Clapperboard },

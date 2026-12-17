@@ -21,6 +21,27 @@
 - `lexemeId` در همهٔ زبان‌ها اسلاگ لاتین است (روسی با آوانویسی، مثل `ru:lyubov`؛ آلمانی `ä→ae`؛ فرانسوی بدون اعراب). قواعد کامل در پرامپت ایجنت محتوا آمده است.
 - اگر پیش‌نویس فیلد `level` نداشته باشد، در تب «نمای کلی» سطح A1–C2 را انتخاب کنید؛ تا آن زمان خروجی قفل است.
 
+## «جمله‌ها و اصطلاحات» یک فهرست، گرامر فقط گرامر، و «نکته‌ها»ی جدا (از نسخهٔ 1.0.74)
+
+**چه تغییر کرد:**
+- **اصطلاح‌ها و جمله‌ها یک فهرست شدند: «جمله‌ها و اصطلاحات» (`sentences`).** هر مورد یک **نوع** (`kind`) دارد: جملهٔ کاربردی (`sentence`)، اصطلاح (`idiom`)، عبارت ثابت (`expression`)، فعل عبارتی (`phrasalVerb`) یا عامیانه (`slang`). فهرست جدای `idioms` دیگر وجود ندارد. برای اصطلاح‌ها می‌توانید معنای کلمه‌به‌کلمه (`literalFa`/`literalEn`) را هم جدا بنویسید.
+- **گرامر فقط گرامر است.** کارت‌های «نکتهٔ معنایی»، فرهنگی، تلفظ و کاربرد دیگر کارت گرامر نیستند.
+- **«نکته‌ها» (`notes`) بخش تازه‌ای است** برای چیزهایی که گرامر نیستند ولی برای فهمیدن لازم‌اند، با هشت نوع: نکتهٔ فرهنگی، پیش‌زمینه (داستان آهنگ، خواننده، فیلم)، محاوره و شکسته، تلفظ، کاربرد واقعی، اشتباه رایج فارسی‌زبان‌ها، شوخی و طعنه، و شنیدن (وصل‌گویی، حذف). هر نکته عنوان و متن فارسی و انگلیسی دارد و می‌تواند به سطرها وصل شود (`lineIds`؛ نکتهٔ بی‌سطر دربارهٔ کل آهنگ است). هر آهنگ دست‌کم ۳ نکته لازم دارد (اعتبارسنج سخت‌گیر).
+- یادداشت متنی برای اپراتور، که قبلاً `notes` نام داشت، حالا **`authorNotes`** است.
+
+**در استودیو:**
+- **آموزش:** زبانه‌های «گرامر»، «جمله‌ها و اصطلاحات» (با فیلتر نوع و شمارندهٔ هر نوع) و «نکته‌ها» جدا هستند.
+- **برگهٔ «یادگیری این خط»** در شبیه‌ساز چهار زبانه دارد: گرامر | نکته‌ها | جمله‌ها و اصطلاحات | لغات.
+- **ReeTalk:** «اصطلاحات» (`phrases`) به «جمله‌ها و اصطلاحات» (`sentences`) تبدیل شد و «نکته‌ها» اضافه شد؛ شبیه‌ساز شش صفحه دارد: چت، لغات، گرامر، جمله‌ها، نکته‌ها و سؤال.
+- **ReeView:** هر کارت «گرامر»، «جمله‌ها و اصطلاحات» و «نکته‌ها»ی جدا دارد و صفحهٔ صحنه در شبیه‌ساز هم همین سه زبانهٔ جدا را نشان می‌دهد. نکته‌های ReeView حالا نوع، عنوان انگلیسی و (اختیاری) سطرها را دارند.
+- **«مهم‌ها»:** لغت (سقف ۱۲، پیشنهاد ۵ تا ۱۰)، گرامر (سقف ۵، پیشنهاد ۱ تا ۳) و جمله‌ها و اصطلاحات (سقف ۸، پیشنهاد ۱ تا ۵). نکته‌ها در «مهم‌ها» نمی‌آیند.
+- **آمار دقیق آهنگ:** گروه‌های جدای «کارت گرامر»، «جمله‌ها و اصطلاحات» (به تفکیک نوع) و «نکته‌ها» (به تفکیک نوع).
+- **`catalog.json`:** شمار جمله‌ها و نکته‌ها به تفکیک نوع (`sentenceCounts`/`noteCounts`) و فهرست کامل هر دو.
+
+**پروژه‌های قدیمی خودکار منتقل می‌شوند:** با اولین اجرای 1.0.74، اصطلاح‌های هر آهنگ با نوع «اصطلاح» به انتهای «جمله‌ها و اصطلاحات» می‌روند (جمله‌های قبلی نوع «جملهٔ کاربردی» می‌گیرند)، اصطلاحات ری‌تاک نوع «عبارت ثابت» می‌گیرند، اصطلاح‌های هر کارت ری‌ویو به جمله‌های همان کارت می‌پیوندند، و «مهم‌ها» و پیوندهای ویس‌ها هم به همان شناسه‌ها اشاره می‌کنند. فهرست نکته‌ها خالی شروع می‌شود؛ نکته‌ها را ایجنت محتوا می‌نویسد. JSON قدیمی با کلید `idioms` هنگام «جایگزینی JSON» یا ورود هم خودکار به شکل تازه درمی‌آید.
+
+⚠️ **اپ اندروید باید آپدیت شود.** بسته‌های 1.0.74 دیگر `idioms` ندارند و `sentences[].kind` و `notes` دارند. تا وقتی نسخهٔ اندرویدی که این قرارداد را می‌خواند منتشر نشده، بسته‌های تازه را منتشر نکنید. قرارداد: `contracts/lesson.schema.json`، `contracts/catalog.schema.json`، `docs/interop/LINE_LEARNING_SHEET_FA.md`، `docs/interop/CATALOG_JSON_FA.md`.
+
 ## حذف پروژه، `catalog.json` کنار هر بسته، و حذف کد قدیمی manifest و امضا (از نسخهٔ 1.0.73)
 
 **حذف پروژه (آهنگ، ری‌تاک، ری‌ویو):**
@@ -32,9 +53,9 @@
 - نرم‌افزار اپراتور هم «حذف» دارد ولی گزینهٔ پوشهٔ بسته‌ها را ندارد (اپراتور بسته نمی‌سازد).
 
 **`catalog.json` کنار هر بسته:** استودیو کنار هر بسته (آهنگ، ری‌تاک، ری‌ویو) یک `catalog.json` می‌نویسد که همهٔ اطلاعات بسته را برای پنل مدیریت محتوا دارد، تا دیگر چیزی دستی وارد نشود:
-- **آهنگ:** نام آهنگ، خواننده، سطح، زبان، نوع دسترسی (`free`/`paid`)، نسخه، حجم، SHA-256، فایل‌های داخل بسته، کاور، همهٔ واژه‌ها (با معنی، نقش و IPA)، گرامرها، اصطلاح‌ها، جمله‌ها، تعداد سؤال‌ها (کل، شنیداری، گفتاری، هر نوع)، داستان، صداهای معلم، «بشنو و پر کن» و «بشنو و بگو».
+- **آهنگ:** نام آهنگ، خواننده، سطح، زبان، نوع دسترسی (`free`/`paid`)، نسخه، حجم، SHA-256، فایل‌های داخل بسته، کاور، همهٔ واژه‌ها (با معنی، نقش و IPA)، گرامرها، جمله‌ها و اصطلاحات، نکته‌ها، تعداد سؤال‌ها (کل، شنیداری، گفتاری، هر نوع)، داستان، صداهای معلم، «بشنو و پر کن» و «بشنو و بگو».
 - **ری‌تاک:** عنوان، هدف، دسته، گویندگان، تعداد نوبت‌ها، واژه‌ها، گرامر، عبارت‌ها و سؤال‌ها.
-- **ری‌ویو:** عنوان، نوع اثر (فیلم/انیمیشن/سریال)، سال، خلاصه، گویندگان، تعداد کارت‌ها، جمع طول کلیپ‌ها، مشخصات هر کارت، و فهرست واژه‌ها، گرامر و اصطلاح‌های کل فیلم.
+- **ری‌ویو:** عنوان، نوع اثر (فیلم/انیمیشن/سریال)، سال، خلاصه، گویندگان، تعداد کارت‌ها، جمع طول کلیپ‌ها، مشخصات هر کارت، و فهرست واژه‌ها، گرامر، جمله‌ها و اصطلاحات و نکته‌های کل فیلم.
 - از خود بسته خوانده می‌شود و روی هر کامپیوتری برای همان بسته دقیقاً همان فایل است. همیشه جدیدترین نسخهٔ پوشه را توصیف می‌کند. لینک دانلود ندارد: پنل بعد از آپلود اضافه‌اش می‌کند.
 - در تب «خروجی» ردیف **catalog.json** مسیر فایل را نشان می‌دهد، با دکمهٔ کپی مسیر و کپی متن. در ری‌ویو مسیرش زیر مسیر بسته می‌آید. «آماده‌سازی برای آپلود» آن را همراه بسته و کاور کپی می‌کند.
 - در پنل: `catalog.json` و `.rdpack` (و کاور) را آپلود کنید. قرارداد کامل برای برنامه‌نویس پنل: `docs/interop/CATALOG_JSON_FA.md` و `contracts/catalog.schema.json`.
@@ -72,7 +93,7 @@
 **آمار دقیق آهنگ (زبانهٔ «نمای کلی»، استودیو و اپراتور):** این پنل همه‌چیز را از محتوای فعلی می‌شمارد:
 - **لیریک:** سطر، کلمه، کلمهٔ یکتا، کلمهٔ وصل به کارت، ترجمه‌ها، سطرهای زمان‌دار و بازبینی‌شده.
 - **واژه‌ها:** به تفکیک نقش، تلفظ، مثال، مترادف، متضاد و جدول.
-- **گرامر، اصطلاح و جمله.**
+- **گرامر، جمله‌ها و اصطلاحات (به تفکیک نوع) و نکته‌ها (به تفکیک نوع).**
 - **داستان:** صفحه، سطر نسبت به ۲۵، کلمه، واژه‌های آهنگ و سطرهای زمان‌دار روایت.
 - **سؤال‌ها:** کل نسبت به ۳۰، شنیداری نسبت به ۸، هر نوع، وصل به سطر یا کارت، و با توضیح.
 - **تمرین‌ها:** «گوش بده و پر کن» در هر سطح و «گوش بده و بخون».
@@ -318,7 +339,7 @@
 
 ## ReeView: یادگیری زبان با فیلم و انیمیشن (از نسخهٔ 1.0.50)
 
-بخش **ReeView (فیلم)** در نوار کناری است. هر فیلم یا هر قسمت از یک سریال بسته به مدتش ۵ تا ۳۵ کارت دارد (حدود یک کارت برای هر ۲٫۵ دقیقه). هر کارت یک بازهٔ کوتاه از فیلم با ۲ تا ۵ جمله است با جمله‌ها، کلمه‌به‌کلمه، واژگان، گرامر، اصطلاح، نکته و تمرین.
+بخش **ReeView (فیلم)** در نوار کناری است. هر فیلم یا هر قسمت از یک سریال بسته به مدتش ۵ تا ۳۵ کارت دارد (حدود یک کارت برای هر ۲٫۵ دقیقه). هر کارت یک بازهٔ کوتاه از فیلم با ۲ تا ۵ جمله است با جمله‌ها، کلمه‌به‌کلمه، واژگان، گرامر، جمله‌ها و اصطلاحات، نکته‌ها و تمرین.
 
 1. **جیسون:** عامل محتوا آن را از زیرنویس زبان اصلی می‌سازد و زمان کارت‌ها و جمله‌ها داخلش است. آن را رها کنید.
 2. **فیلم:** فیلم کامل را با هر فرمتی رها کنید: MP4، MKV، AVI، MOV، WMV، WebM، TS/M2TS، MPG/VOB، FLV، 3GP، OGV و… (از 1.0.52؛ هر فرمتی که برنامه خودش نخواند را ffmpeg داخل نصب‌کننده می‌خواند و یک پیش‌نمایش سبک برای تایم‌لاین می‌سازد). فیلم کپی نمی‌شود و فقط وصل می‌شود. **خود فیلم هرگز داخل بسته نمی‌رود؛ فقط کلیپ کوتاه هر کارت که در استودیو بریده می‌شود.**
@@ -357,7 +378,7 @@
 **سانسور (از 1.0.56):** تب **«سانسور»** در پروژهٔ ReeView برای صحنه‌هایی است که پوشش نامناسب دارند یا خلاف قانون‌اند.
 
 - **حذف کل کارت:** کارت با کلیپ و همهٔ محتوایش می‌رود و کارت‌های بعدی (با کلیپ‌ها، علامت‌ها و ریلزهایشان) دوباره شماره می‌خورند.
-- **حذف جمله‌ها:** جمله‌ها را علامت بزنید. هرچه فقط مال همین جمله‌ها بود هم حذف می‌شود: واژه، گرامر، اصطلاح، نکته، سؤال تمرین و گوینده‌ای که دیگر جمله ندارد. مثال‌هایی که این جمله‌ها را نقل می‌کردند با جملهٔ دیگری از کارت عوض می‌شوند. صدا و تصویر جمله هم به‌طور پیش‌فرض از کلیپ بیرون می‌رود.
+- **حذف جمله‌ها:** جمله‌ها را علامت بزنید. هرچه فقط مال همین جمله‌ها بود هم حذف می‌شود: واژه، گرامر، جمله/اصطلاح، نکته، سؤال تمرین و گوینده‌ای که دیگر جمله ندارد. مثال‌هایی که این جمله‌ها را نقل می‌کردند با جملهٔ دیگری از کارت عوض می‌شوند. صدا و تصویر جمله هم به‌طور پیش‌فرض از کلیپ بیرون می‌رود.
 - **بخشی از صحنه:** بازه را انتخاب کنید و «حذف از کلیپ» (جمله‌های داخلش هم می‌روند)، «تار» یا «سیاه» (فقط تصویر پوشانده می‌شود و صدا و جمله‌ها می‌مانند) را بزنید.
 - قبل از اعمال، گزارش کامل همهٔ چیزهایی که حذف می‌شوند را می‌بینید. هر قدم با Ctrl+Z برمی‌گردد (جز ریلزهای کارت حذف‌شده). پخش‌کنندهٔ همین تب نتیجه را نشان می‌دهد.
 - بعد از سانسور، «برش» کلیپ آن کارت را دوباره و بدون بخش سانسورشده می‌سازد. تا آن موقع کارت سانسورشده در پیش‌نمایش و ریلز از خود فیلم پخش نمی‌شود.
@@ -370,7 +391,7 @@
 
 زبانهٔ **«ویس‌ها»** (بعد از «آموزش و سؤال») چند باکس آموزشی کوتاه برای هر آهنگ دارد (معمولاً ۳ تا ۵، حداکثر ۶). هر باکس یک نکته است که تب‌های دیگر نمی‌گویند، یا نکته‌ای از آن‌ها که این‌جا روشن‌تر و عمیق‌تر گفته می‌شود: زبان محاوره و دستور شکسته، تلفظ و شنیدن، معنای پشت سطر یا استعاره، کاربرد در مکالمهٔ واقعی، یا اشتباه رایج فارسی‌زبان‌ها. مدرس دربارهٔ هر باکس ۱٫۵ تا ۳ دقیقه حرف می‌زند و بعد ۱ تا ۳ سؤال در همان باکس باز می‌شود. ویس‌ها داخل **همان جیسون آهنگ** (`voices` در rddraft و lesson.json) هستند؛ فایل جدایی ندارند. راهنمای کامل محتوا، قرارداد، رفتار اپ و پرامپت‌های آماده: `docs/interop/SONG_VOICES_FA.md`.
 
-- **باکس‌ها و ویرایش:** سمت راست مدرس و همهٔ باکس‌ها با مدت، تعداد سؤال. «باکس تازه»، بالا/پایین و حذف. برای هر باکس: عنوان، نوع نکته، سطرهای آهنگ (با پخش همان تکه)، نکتهٔ کلیدی ۱ تا ۳ خطی، ۱ تا ۲ مثال با معنی فارسی، پیوند به واژه‌ها/گرامر/اصطلاح‌های همین درس، متن کامل معلم (با شمارش حرف و مدت برآوردی) و سؤال‌ها از شش نوع: چندگزینه‌ای، درست/غلط، جای خالی، مرتب‌کردن، وصل‌کردن، شنیداری. خطای هر قسمت زیر همان قسمت است و همه‌چیز با Ctrl+Z برمی‌گردد.
+- **باکس‌ها و ویرایش:** سمت راست مدرس و همهٔ باکس‌ها با مدت، تعداد سؤال. «باکس تازه»، بالا/پایین و حذف. برای هر باکس: عنوان، نوع نکته، سطرهای آهنگ (با پخش همان تکه)، نکتهٔ کلیدی ۱ تا ۳ خطی، ۱ تا ۲ مثال با معنی فارسی، پیوند به واژه‌ها/گرامر/جمله‌ها و اصطلاحات/نکته‌های همین درس، متن کامل معلم (با شمارش حرف و مدت برآوردی) و سؤال‌ها از شش نوع: چندگزینه‌ای، درست/غلط، جای خالی، مرتب‌کردن، وصل‌کردن، شنیداری. خطای هر قسمت زیر همان قسمت است و همه‌چیز با Ctrl+Z برمی‌گردد.
 - **صدا و برش:** هر باکس در بسته **یک فایل صدای جدا** دارد. دو راه دارید: (الف) برای هر باکس: **«ضبط»** با میکروفون همین‌جا در استودیو (از 1.0.49)، یا «بارگذاری» فایل، یا کشیدن و رها کردن فایل روی ردیف همان باکس؛ (ب) یک فایل یکجا برای همهٔ باکس‌ها: با Gemini در **یک درخواست** (پیش از فرستادن «زن / مرد» و صدای دلخواه را انتخاب کنید)، «ضبط یکجا با میکروفون»، یا وارد کردن ضبط مدرس از روی «برگهٔ ضبط (.txt)». بعد «مرز از مکث‌ها» یا «مرز با Whisper» شروع و پایان هر باکس را پیدا می‌کند؛ با پخش و ± لبه‌ها را درست کنید، «تأیید» بزنید و «برش به فایل باکس‌ها» را بزنید. اگر جواب Gemini خیلی کوتاه‌تر از متن باشد هشدار می‌گیرید. ساخت با Gemini صدای همهٔ باکس‌ها را جایگزین می‌کند؛ «برش» به باکسی که فایل جدای خودش را دارد دست نمی‌زند مگر تأیید کنید.
 - **ضبط در استودیو (از 1.0.49):** پنجرهٔ ضبط میکروفون را انتخاب می‌کند (انتخاب می‌ماند)، نوار بلندی را از قبل از ضبط نشان می‌دهد و متن معلم را با اندازهٔ قابل تنظیم روی صفحه می‌گذارد. شمارش معکوس ۳ ثانیه، «مکث»/«ادامه» و «پایان ضبط» دارد. بعد ضبط را گوش می‌دهید، سکوت اول و آخر خودکار حذف می‌شود و هشدار صدای ضعیف، دیستورت یا طول نامناسب می‌گیرید. ضبطِ بی‌صدا یا کوتاه‌تر از یک ثانیه ذخیره نمی‌شود. «ذخیره» ضبط را MP3 تک‌کاناله ۲۴ کیلوهرتز ۶۴ کیلوبیت می‌کند، مثل خروجی Gemini. اگر ویندوز اجازهٔ میکروفون نداده باشد، پنجره راهش را می‌گوید (Settings ← Privacy & security ← Microphone). برنامه فقط اجازهٔ میکروفون می‌گیرد، نه دوربین. راهنمای کامل در بخش ۸.۵ راهنمای ویس‌ها است.
 - **بررسی و آمادگی:** آنچه جلوی انتشار را می‌گیرد (خطاها، نام و جنسیت مدرس، صدای همهٔ باکس‌ها) و هشدارهای کیفیت با پرش به همان باکس.
@@ -672,7 +693,7 @@
 
 سینک به **متن** سطر وصل است، نه به بخش آموزشی. این قاعده برای سینک آهنگ، داستان و ری‌تاک یکی است:
 
-- **بخش آموزشی:** تغییر ترجمه‌ها، توکن‌ها، لغات، گرامر، اصطلاح‌ها، سؤال‌ها، «مهم‌ها» یا هر بخش آموزشی دیگر، چه با «جایگزینی JSON» و چه با ویرایش داخل استودیو، **هیچ اثری روی زمان‌ها و بازبینی سطرها ندارد**.
+- **بخش آموزشی:** تغییر ترجمه‌ها، توکن‌ها، لغات، گرامر، جمله‌ها و اصطلاحات، نکته‌ها، سؤال‌ها، «مهم‌ها» یا هر بخش آموزشی دیگر، چه با «جایگزینی JSON» و چه با ویرایش داخل استودیو، **هیچ اثری روی زمان‌ها و بازبینی سطرها ندارد**.
 - **شناسهٔ تازه یا سطر تازه:** اگر در فایل تازه شناسهٔ سطرها عوض شده یا سطری وسط کار اضافه شده باشد، زمان هر سطر **با متن خودش** جابه‌جا می‌شود. کُرِس‌های تکراری هم به ترتیب درست جفت می‌شوند.
 - **اصلاح غلط تایپی:** اگر متن سطری با همان شناسه کمی اصلاح شود، زمانش می‌ماند و فقط باید دوباره بازبینی شود.
 - **سطر حذف‌شده:** زمان سطری که در فایل تازه نیست **پاک نمی‌شود**. کنار گذاشته می‌شود و هر وقت همان سطر برگردد (با همان شناسه یا همان متن)، خودکار برمی‌گردد. حذف یک سطر در ویرایشگر و برگرداندنش هم همین‌طور است.
@@ -681,12 +702,12 @@
 
 ## «مهم‌ها»ی آهنگ (از نسخهٔ 1.0.26)
 
-برای کاربری که انرژی خواندن کل درس را ندارد، هر آهنگ می‌تواند یک فهرست کوتاه و مرتب از **مهم‌ترین** لغت‌ها، گرامرها، اصطلاح‌ها و جمله‌ها داشته باشد.
+برای کاربری که انرژی خواندن کل درس را ندارد، هر آهنگ می‌تواند یک فهرست کوتاه و مرتب از **مهم‌ترین** لغت‌ها، گرامرها و جمله‌ها و اصطلاحات داشته باشد.
 
 - **ویرایش:**
   - تب «یادگیری»، زیرتب **«★ مهم‌ها»**: افزودن، جابه‌جایی ↑↓، برداشتن، و نوشتن دلیل فارسی و انگلیسی برای هر مورد.
   - ستارهٔ ☆/★ کنار هر کارت (در تب‌ها و برگهٔ «بر اساس خط») هم مورد را اضافه یا حذف می‌کند.
-- **سقف‌ها:** لغت ۱۲، و گرامر، اصطلاح و جمله هر کدام ۵. پیشنهاد: ۵ تا ۱۰ لغت و ۱ تا ۳ گرامر.
+- **سقف‌ها:** لغت ۱۲، گرامر ۵، و جمله‌ها و اصطلاحات ۸ (از 1.0.74). پیشنهاد: ۵ تا ۱۰ لغت، ۱ تا ۳ گرامر و ۱ تا ۵ جمله/اصطلاح.
 - **همگام با کارت‌ها:** اگر شناسهٔ کارتی را عوض کنید، «مهم‌ها» هم به‌روز می‌شود. اگر کارتی را حذف کنید، از «مهم‌ها» هم برداشته می‌شود.
 - **انتشار:**
   - از 1.0.31 همیشه در `lesson.json` نوشته می‌شود (گزینه‌ای در کار نیست). اندروید 0.1.6 به بعد آن را می‌شناسد.
@@ -726,8 +747,8 @@
 - بزرگ‌نمایی تا ۴۰۰۰ پیکسل در ثانیه (هر پیکسل ربع میلی‌ثانیه) بدون به‌هم‌ریختگی: فقط بخش دیده‌شده رسم می‌شود. نوار کوچک پایین (نمای کل فایل) برای پرش سریع است.
 
 **ویرایش بعد از ورود و جایگزینی JSON (از نسخهٔ 1.0.11):**
-- **آهنگ:** همهٔ بخش‌ها (متن و توکن‌ها، لغات، گرامر، اصطلاح‌ها و جمله‌ها، سؤال‌ها، داستان) بعد از ورود قابل ویرایش‌اند.
-- **ReeTalk:** دو زبانهٔ جدید دارد: **گفت‌وگو و نوبت‌ها** (عنوان، هدف، سطح، نام گوینده‌ها، متن و ترجمهٔ هر نوبت، گوینده، توکن‌ها، افزودن/حذف/جابه‌جایی نوبت) و **آموزش و سؤال** (لغات، گرامر با جدول‌ها، اصطلاحات، سؤال‌ها با مرحله، گزینه‌ها، پاسخ درست و نوبت‌های شاهد). خطاهای هر نوبت یا کارت زیر همان مورد نشان داده می‌شود. شناسهٔ مکالمه، زبان و شناسهٔ گوینده‌ها ثابت می‌مانند.
+- **آهنگ:** همهٔ بخش‌ها (متن و توکن‌ها، لغات، گرامر، جمله‌ها و اصطلاحات، نکته‌ها، سؤال‌ها، داستان) بعد از ورود قابل ویرایش‌اند.
+- **ReeTalk:** دو زبانهٔ جدید دارد: **گفت‌وگو و نوبت‌ها** (عنوان، هدف، سطح، نام گوینده‌ها، متن و ترجمهٔ هر نوبت، گوینده، توکن‌ها، افزودن/حذف/جابه‌جایی نوبت) و **آموزش و سؤال** (لغات، گرامر با جدول‌ها، جمله‌ها و اصطلاحات، نکته‌ها، سؤال‌ها با مرحله، گزینه‌ها، پاسخ درست و نوبت‌های شاهد). خطاهای هر نوبت یا کارت زیر همان مورد نشان داده می‌شود. شناسهٔ مکالمه، زبان و شناسهٔ گوینده‌ها ثابت می‌مانند.
 - دکمهٔ **⟳ جایگزینی JSON** بالای پروژه مثل جایگزینی صوت کار می‌کند: یک فایل تازه برای **همان** آهنگ/مکالمه انتخاب کنید (همان songId/dialogueId و همان زبان).
   - صوت و کاور دست‌نخورده می‌مانند و زمانِ سطرهایی که هنوز وجود دارند حفظ می‌شود.
   - سطرهای تغییرکرده دوباره نیاز به بازبینی دارند و سطرهای جدید باید زمان‌گذاری شوند.
@@ -739,11 +760,12 @@
 - **خطاها:** واژه‌ای که خود لغت است، مورد تکراری، واژه‌ای که هم مترادف و هم متضاد است، و پیوند به کارتی که وجود ندارد.
 - فهرست خالی در پکیج نمی‌رود. در شبیه‌ساز، کارت لغت چیپ‌های مترادف و متضاد و جدول‌های خود لغت (مثل صرف فعل) را نشان می‌دهد.
 
-**برگهٔ «یادگیری این خط» (از نسخهٔ 1.0.14):** مثل اندروید، که با زدن روی هر خط آهنگ گرامر، نکات و لغات همان خط را یکجا نشان می‌دهد.
-- **شبیه‌ساز:** روی متن هر خط کلیک کنید تا همان برگهٔ اندروید باز شود: سه زبانهٔ گرامر | نکات | لغات، با پخش «شنیدن در آهنگ». کلمه‌ای که کارت لغت ندارد با کادر خط‌چین نمایش داده می‌شود (در اپ فقط ترجمهٔ توکنش دیده می‌شود).
-- **آموزش ← بر اساس خط** (زبانهٔ پیش‌فرض): فهرست همهٔ خط‌ها با شمارندهٔ G/N/W (گرامر، نکات، لغات)، درصد پوشش آهنگ، و فیلتر «فقط خط‌های بدون گرامر و نکته».
+**برگهٔ «یادگیری این خط» (از نسخهٔ 1.0.14):** مثل اندروید، که با زدن روی هر خط آهنگ گرامر، نکته‌ها، جمله‌ها و اصطلاحات و لغات همان خط را یکجا نشان می‌دهد.
+- **شبیه‌ساز:** روی متن هر خط کلیک کنید تا همان برگهٔ اندروید باز شود: چهار زبانهٔ گرامر | نکته‌ها | جمله‌ها و اصطلاحات | لغات (از 1.0.74)، با پخش «شنیدن در آهنگ». کلمه‌ای که کارت لغت ندارد با کادر خط‌چین نمایش داده می‌شود (در اپ فقط ترجمهٔ توکنش دیده می‌شود).
+- **آموزش ← بر اساس خط** (زبانهٔ پیش‌فرض): فهرست همهٔ خط‌ها با شمارندهٔ G/N/S/W (گرامر، نکته‌ها، جمله‌ها و اصطلاحات، لغات)، درصد پوشش آهنگ، و فیلتر «فقط خط‌های بدون گرامر، نکته و جمله».
   - **گرامر:** کارت موجود را به خط (و همهٔ تکرارهایش) وصل یا جدا کنید، یا «نکتهٔ گرامری جدید برای این خط» بسازید. مثال کارت جدید از خود خط پر می‌شود.
-  - **نکات:** اصطلاح یا جملهٔ موجود را به خط منتقل کنید، یا اصطلاح/جملهٔ جدید بسازید.
+  - **نکته‌ها:** نکتهٔ موجود را به خط وصل یا جدا کنید، یا نکتهٔ جدید بسازید.
+  - **جمله‌ها و اصطلاحات:** جمله/اصطلاح موجود را به خط منتقل کنید، یا مورد جدید بسازید.
   - **لغات:** کلمهٔ بدون کارت را به یکی از کارت‌های موجود وصل کنید.
   - همهٔ کارت‌ها همان‌جا قابل ویرایش‌اند.
 - قرارداد کامل: `docs/interop/LINE_LEARNING_SHEET_FA.md`.
@@ -752,16 +774,16 @@
 
 **سطرهای زبان دیگر (بج زبان):** اگر بخشی از آهنگ به زبانی غیر از زبان اصلی است (مثلاً یک سطر انگلیسی در آهنگ اسپانیایی)، در زبانهٔ «متن و واژه» برای آن سطر **زبان سطر** را انتخاب کنید.
 - آن سطر در تایم‌لاین، شبیه‌ساز و اپ اندروید با بج نام زبان نمایش داده می‌شود.
-- **آموزش داده نمی‌شود:** توکن‌هایش واژه نمی‌گیرند و هیچ لغت، گرامر، اصطلاح، جمله یا سؤالی نمی‌تواند به آن ارجاع دهد. استودیو این ارجاع‌ها را هنگام انتخاب زبان برمی‌دارد و جلوی اضافه‌کردنشان را می‌گیرد.
+- **آموزش داده نمی‌شود:** توکن‌هایش واژه نمی‌گیرند و هیچ لغت، گرامر، جمله/اصطلاح، نکته یا سؤالی نمی‌تواند به آن ارجاع دهد. استودیو این ارجاع‌ها را هنگام انتخاب زبان برمی‌دارد و جلوی اضافه‌کردنشان را می‌گیرد.
 - ترجمهٔ جمله و معنی کلمه‌به‌کلمه حفظ می‌شوند.
 - در فایل JSON همان فیلد `language` روی سطر است (مثل اندروید).
 
-**پخش قسمت مربوط به هر کارت (▶):** هر کارت لغت، گرامر، اصطلاح، جمله و سؤال یک دکمهٔ ▶ دارد. این دکمه از اولین شروع تا آخرین پایانِ سطرها/نوبت‌های مربوط را پخش می‌کند و دقیقاً همان‌جا می‌ایستد، مثل سؤال‌های ReeTalk.
+**پخش قسمت مربوط به هر کارت (▶):** هر کارت لغت، گرامر، جمله/اصطلاح، نکتهٔ وصل به سطر و سؤال یک دکمهٔ ▶ دارد. این دکمه از اولین شروع تا آخرین پایانِ سطرها/نوبت‌های مربوط را پخش می‌کند و دقیقاً همان‌جا می‌ایستد، مثل سؤال‌های ReeTalk.
 - از نسخهٔ 1.0.12، سطرهایی که برای کارت گرامر انتخاب می‌کنید با فیلد `grammar[].lineIds` داخل پکیج هم می‌روند. اپ اندروید از نسخهٔ 0.1.1 روی همهٔ کارت‌های آهنگ و ReeTalk دکمهٔ «شنیدن در آهنگ/مکالمه» دارد.
 - ⚠️ نسخهٔ 0.1.0 اندروید پکیجی را که این فیلد را دارد رد می‌کند. آهنگ‌هایی که کارت گرامرشان به هیچ سطری وصل نیست، دقیقاً مثل قبل خروجی می‌گیرند.
 - **آهنگ:**
   - لغت ← سطرهایی که توکنشان به آن واژه وصل است؛
-  - اصطلاح، جمله و سؤال ← `lineId`؛
+  - جمله/اصطلاح و سؤال ← `lineId`؛ نکته ← `lineIds`؛
   - گرامر ← سطرهایی که در کارت انتخاب می‌کنید. از نسخهٔ 1.0.12 در `lesson.json` به‌صورت `grammar[].lineIds` منتشر می‌شوند.
 - **ReeTalk:** در هر کارت «نوبت‌های شاهد» را انتخاب کنید (دکمهٔ «پیدا کردن در مکالمه» نوبت‌هایی را که آن کلمه در آن‌ها آمده پیشنهاد می‌دهد). این پیوندها در `dialogue.json` به‌صورت `evidenceTurnIds` می‌روند.
 - در شبیه‌ساز، آهنگ صفحهٔ جدید **کارت‌ها** دارد و کارت‌های ReeTalk دکمهٔ «شنیدن در مکالمه» دارند.
@@ -774,7 +796,7 @@
 تب **📱 شبیه‌ساز اندروید** (یا دکمهٔ Simulator بالای پروژه) همان صفحه‌ای را که کاربر روی گوشی می‌بیند با همین زمان‌بندی‌ها نشان می‌دهد — زمان‌ها با همان قاعدهٔ خروجی محاسبه می‌شوند، پس آنچه اینجا می‌بینید همان است که در اپ دیده می‌شود:
 
 - **آهنگ:** صفحهٔ پخش با کاور، لیریکِ در حال پخش که خودکار اسکرول و برجسته می‌شود، سه حالت «فقط متن / ترجمهٔ جمله / کلمه‌به‌کلمه»، دکمهٔ ▶ برای پخش دقیق هر سطر و مینی‌پلیر با سرعت و تم تیره.
-- **ReeTalk:** صفحهٔ چت با کاور پیش از شروع، پیام‌هایی که دقیقاً در زمانِ شروع هر نوبت ظاهر می‌شوند، آواتار دو گوینده با چهار حالت (صدا و پیام / بی‌صدا / فقط صدا / نقش‌آفرینی)، نمای فهرست یا دو پیام آخر، پنهان‌کردن پیام‌ها، ترجمهٔ جمله یا کلمه‌به‌کلمه، اندازهٔ متن و رنگ کاغذ (Sepia، Blue، Peach، Mint، Lavender)، به‌علاوهٔ صفحات لغات، گرامر، اصطلاحات و سؤالات (با پخش نوبتِ شاهد).
+- **ReeTalk:** صفحهٔ چت با کاور پیش از شروع، پیام‌هایی که دقیقاً در زمانِ شروع هر نوبت ظاهر می‌شوند، آواتار دو گوینده با چهار حالت (صدا و پیام / بی‌صدا / فقط صدا / نقش‌آفرینی)، نمای فهرست یا دو پیام آخر، پنهان‌کردن پیام‌ها، ترجمهٔ جمله یا کلمه‌به‌کلمه، اندازهٔ متن و رنگ کاغذ (Sepia، Blue، Peach، Mint، Lavender)، به‌علاوهٔ صفحات لغات، گرامر، جمله‌ها و اصطلاحات، نکته‌ها و سؤالات (با پخش نوبتِ شاهد).
 
 کنار گوشی، وضعیت آمادگی خروجی و فهرست ایرادهای زمان‌بندی با دکمهٔ رفتن به تایم‌لاین نمایش داده می‌شود.
 
@@ -864,6 +886,8 @@ Install `Reedance-Studio-Setup-1.0.73-x64.exe`, accept the SmartScreen warning (
 
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
+**Sentences & expressions, grammar only, and notes (1.0.74).** Idioms and sentences are now one list, `sentences`, and every item has a `kind`: `sentence`, `idiom`, `expression`, `phrasalVerb` or `slang` (optional `literalFa`/`literalEn` for the word-for-word meaning). The separate `idioms` list is gone. Grammar cards are grammar only. A new `notes` list holds what is not grammar, with eight kinds: culture, background, colloquial, pronunciation, usage, common mistake, humor and listening; each note has Persian and English title and body and optional `lineIds`. Every song needs at least 3 notes (strict validator). The old internal notes string is now `authorNotes`. The Learning tab has separate Grammar, Sentences & expressions (with kind filters) and Notes tabs; the "Learn this line" sheet shows Grammar | Notes | Sentences & expressions | Words; ReeTalk `phrases` became `sentences` plus `notes`; a ReeView card has separate grammar, sentences and notes. Highlights: words max 12, grammar max 5, sentences & expressions max 8. `catalog.json` lists sentences and notes with counts per kind. Stored projects (and old JSON with `idioms`) are moved automatically on first start (database v11). ⚠️ Android must ship the matching update before 1.0.74 packs are published.
+
 There is no password to create or copy: the studio seals packs with the fixed `enc-main` distribution key that the Android app also carries. Until a real key is provisioned the studio uses the published test key, and those exports are permanently marked as test and must not be published.
 
 **Reedance Operator and work packages (1.0.55).** The same code now builds two apps. **Reedance Studio** stays with the owner. **Reedance Operator** (`Reedance-Operator-Setup-…exe`) is for the song operators.
@@ -884,7 +908,7 @@ In the Studio, drop the `.rdwork` on the window, or use **Work package** in the 
 The Studio can also export a work package to send a song back to an operator for fixes. You choose the operator it is sealed to; it is signed by the Studio.
 
 **Teacher voices (1.0.48).** The **Voices** tab (after the learning tab) holds a few short teaching boxes per song (usually 3–5, at most 6). Each box is one point the other tabs do not give, or one of theirs explained more clearly: colloquial forms, pronunciation and listening, the meaning behind a line, real-conversation use, or a common mistake of Persian speakers. The teacher talks 1.5–3 minutes per box, then 1–3 checks open inside the same box. The voices live in the same song JSON (`voices` in the rddraft and lesson.json). Full guide, contract, app behaviour and ready prompts: `docs/interop/SONG_VOICES_FA.md`.
-- **Boxes & editing:** the teacher and every box with length and check count; add, move, delete; title, focus, song lines (play the snippet), key point, examples, links to this lesson's words/grammar/idioms, the full teacher script (character count and estimated length) and checks of six types (choice, true/false, blank, order, match, listen). Undo with Ctrl+Z.
+- **Boxes & editing:** the teacher and every box with length and check count; add, move, delete; title, focus, song lines (play the snippet), key point, examples, links to this lesson's words/grammar/sentences & expressions/notes, the full teacher script (character count and estimated length) and checks of six types (choice, true/false, blank, order, match, listen). Undo with Ctrl+Z.
 - **Audio & cutting:** every box ships as **its own audio file**. Either **record** each box right in the Studio with the microphone (1.0.49), upload its file or drop it on the box row, or make one recording for all boxes — **one Gemini request** (pick Woman / Man and a voice first), **Record in one take**, or an imported take of the teacher reading the recording sheet (.txt) — then find the boundaries from the pauses or with Whisper, nudge and confirm them, and **Cut to box files**. Gemini replaces every box's audio; the cut leaves boxes with their own uploaded file alone unless you confirm.
 - **Recording in the Studio (1.0.49):** the recorder picks the microphone (remembered), shows a live level meter before you start, puts the teacher script on screen (adjustable size), counts in 3 s, and has Pause / Resume / Stop. Then you listen back; the silence at both ends is trimmed and you are warned about a quiet voice, clipping or an odd length. A silent take or one under a second is not saved. Saving makes a mono 24 kHz 64 kbps MP3, like Gemini. If Windows blocks the microphone, the dialog says where to allow it. The app only ever gets the microphone, never the camera.
 - **Review & simulator:** publish blockers and quality warnings with jump links; a phone simulator with Play all (voices only; checks wait with a badge), "I got it" from the start, praise / "be more careful" + answer + Listen again (never asked twice), the collapsed result ("2 of 3 correct"), Next box, bookmarks, the free tier and dark theme.
@@ -997,10 +1021,11 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - Empty lists are not exported.
 
 **"Learn this line" sheet (1.0.14).** Mirrors Android, where tapping a lyric line shows that line's grammar, notes and words together.
-- In the simulator, click a line's text to open the same bottom sheet: Grammar | Notes | Words.
-- *Learning → By line* (the default tab) lists every line with G/N/W counts and the song's coverage. For the selected line you can:
+- In the simulator, click a line's text to open the same bottom sheet: Grammar | Notes | Sentences & expressions | Words (1.0.74).
+- *Learning → By line* (the default tab) lists every line with G/N/S/W counts and the song's coverage. For the selected line you can:
   - link a grammar card to the line and all its repeats, or create a new one;
-  - move an idiom or sentence onto the line;
+  - link a note to the line, or create one;
+  - move a sentence or expression onto the line;
   - link a card-less token to an existing word card.
 - Contract: `docs/interop/LINE_LEARNING_SHEET_FA.md`.
 - Packs that carry these fields need Android 0.1.2 or later.
@@ -1026,7 +1051,7 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 
 **Drag & drop and remembered folders (1.0.19).** Files can be dragged from Explorer straight onto their zone instead of using the file dialog: song / ReeTalk audio onto the *Audio* section of *Overview*, the cover onto the cover box, the story audio onto the *Story narration audio* box, and a `.rddraft.json` anywhere on the *Library* page. While dragging, every zone is outlined and the one under the pointer says what the drop will do; wrong file types are shown red and refused; with several files the first allowed one is used. The import is exactly the same as from the dialog (byte-for-byte copy, same checks). Every file dialog now **opens in the folder you last picked (or dropped) that kind of file from**, across restarts: audio, cover and story audio share one folder, drafts, output folders and saved reports each remember their own; a folder that no longer exists falls back to the last one that does. The **✨ Auto-sync with AI** button was redesigned and shows the model state (green *Ready*, or the one-time download size).
 
-**Song highlights (1.0.26).** Each song can carry a short, ordered list of its most useful items: words (max 12), and grammar, idioms and sentences (max 5 each). A learner with little energy can study just those.
+**Song highlights (1.0.26).** Each song can carry a short, ordered list of its most useful items: words (max 12), grammar (max 5) and sentences & expressions (max 8, from 1.0.74; idioms are one kind of sentence item). A learner with little energy can study just those.
 - **Editing:** use *Learning → ★ Highlights* to add, reorder, remove, and give each entry an optional Persian and English reason. The ☆/★ star on every card does the same.
 - **Sync with cards:** if you rename a card's id, its highlight follows. If you delete a card, its highlight is removed too.
 - **Publishing:** since 1.0.31 highlights always reach `lesson.json` (no switch). Android 0.1.6+ accepts them.

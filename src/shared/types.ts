@@ -273,15 +273,67 @@ export interface GrammarItem {
   lineIds?: string[];
 }
 
-export interface Phrase {
+/**
+ * "Sentences & expressions" (1.0.74): ONE list for useful sentences and for
+ * idioms, fixed expressions, phrasal verbs and slang — an idiom is a kind of
+ * sentence item, not a separate section. Same in songs and ReeView cards.
+ */
+export type SentenceKind = "sentence" | "idiom" | "expression" | "phrasalVerb" | "slang";
+
+export const SENTENCE_KINDS: readonly SentenceKind[] = ["sentence", "idiom", "expression", "phrasalVerb", "slang"];
+
+export const SENTENCE_KIND_LABELS: Record<SentenceKind, { fa: string; en: string }> = {
+  sentence: { fa: "جملهٔ کاربردی", en: "Useful sentence" },
+  idiom: { fa: "اصطلاح", en: "Idiom" },
+  expression: { fa: "عبارت ثابت", en: "Expression" },
+  phrasalVerb: { fa: "فعل عبارتی", en: "Phrasal verb" },
+  slang: { fa: "عامیانه", en: "Slang" },
+};
+
+export interface Sentence {
   id: string;
+  kind: SentenceKind;
   text: string;
   translationFa: string;
   translationEn: string;
+  /** Word-for-word meaning when it differs from the real one (idioms). */
+  literalFa?: string;
+  literalEn?: string;
   contextFa?: string;
   contextEn?: string;
   lineId?: string;
   tone?: Tone;
+}
+
+/**
+ * Notes (1.0.74): extra points that are NOT grammar — a cultural point, the
+ * background of the song or film, how people really speak, pronunciation,
+ * usage, a common mistake, humor, listening. Grammar stays in `grammar`.
+ * `lineIds` are optional: a note without lines is about the whole song/scene.
+ */
+export type NoteKind = "culture" | "background" | "colloquial" | "pronunciation" | "usage" | "mistake" | "humor" | "listening";
+
+export const NOTE_KINDS: readonly NoteKind[] = ["culture", "background", "colloquial", "pronunciation", "usage", "mistake", "humor", "listening"];
+
+export const NOTE_KIND_LABELS: Record<NoteKind, { fa: string; en: string }> = {
+  culture: { fa: "نکتهٔ فرهنگی", en: "Culture" },
+  background: { fa: "پیش‌زمینه", en: "Background" },
+  colloquial: { fa: "محاوره و شکسته", en: "Colloquial" },
+  pronunciation: { fa: "تلفظ", en: "Pronunciation" },
+  usage: { fa: "کاربرد واقعی", en: "Usage" },
+  mistake: { fa: "اشتباه رایج فارسی‌زبان‌ها", en: "Common mistake" },
+  humor: { fa: "شوخی و طعنه", en: "Humor" },
+  listening: { fa: "شنیدن (وصل‌گویی، حذف)", en: "Listening" },
+};
+
+export interface Note {
+  id: string;
+  kind: NoteKind;
+  titleFa: string;
+  titleEn?: string;
+  bodyFa: string;
+  bodyEn?: string;
+  lineIds?: string[];
 }
 
 /**
@@ -415,7 +467,7 @@ export interface SourceClaim {
 }
 
 export interface IdAlias {
-  kind: "lexeme" | "line" | "grammar" | "idiom" | "sentence";
+  kind: "lexeme" | "line" | "grammar" | "sentence" | "note";
   from: string;
   to: string;
 }
@@ -436,16 +488,12 @@ export interface HighlightWord extends HighlightReason {
 export interface HighlightGrammar extends HighlightReason {
   grammarId: string;
 }
-export interface HighlightIdiom extends HighlightReason {
-  idiomId: string;
-}
 export interface HighlightSentence extends HighlightReason {
   sentenceId: string;
 }
 export interface LessonHighlights {
   vocabulary?: HighlightWord[];
   grammar?: HighlightGrammar[];
-  idioms?: HighlightIdiom[];
   sentences?: HighlightSentence[];
 }
 
@@ -470,7 +518,8 @@ export interface DraftContent {
   level?: Level;
   createdAt: string;
   generator: string;
-  notes?: string;
+  /** Internal team notes; never shipped. Learner notes are `notes`. */
+  authorNotes?: string;
   sources: { lyrics: SourceClaim; lesson: SourceClaim };
   credits?: DraftCredits;
   disclaimerFa?: string;
@@ -479,8 +528,8 @@ export interface DraftContent {
   story?: StoryDraft;
   vocabulary: Word[];
   grammar: GrammarItem[];
-  idioms: Phrase[];
-  sentences: Phrase[];
+  sentences: Sentence[];
+  notes: Note[];
   vocabularyTables: LearningTable[];
   questions: Question[];
   idAliases?: IdAlias[];
@@ -556,13 +605,25 @@ export interface ReetalkGrammar {
   evidenceTurnIds?: string[];
 }
 
-export interface ReetalkPhrase {
+/** One item of "sentences & expressions" (1.0.74): a useful sentence, idiom, expression, phrasal verb or slang. */
+export interface ReetalkSentence {
   id: string;
+  kind: SentenceKind;
   text: string;
   pronunciation: { faReading: string; ipa: string };
   meaning: ReetalkLocalized;
   context: ReetalkLocalized;
   example: { text: string; translation: ReetalkLocalized };
+  evidenceTurnIds?: string[];
+}
+
+/** A note that is not grammar (1.0.74): culture, background, colloquial, pronunciation, usage, mistake, humor, listening. */
+export interface ReetalkNote {
+  id: string;
+  kind: NoteKind;
+  title: ReetalkLocalized;
+  body: ReetalkLocalized;
+  /** Turns it explains; none = a note about the whole dialogue. */
   evidenceTurnIds?: string[];
 }
 
@@ -586,7 +647,8 @@ export interface ReetalkQuestion {
 export interface ReetalkLearning {
   words: ReetalkWord[];
   grammar: ReetalkGrammar[];
-  phrases: ReetalkPhrase[];
+  sentences: ReetalkSentence[];
+  notes: ReetalkNote[];
   questions: ReetalkQuestion[];
 }
 
@@ -722,8 +784,8 @@ export interface Lesson {
   story?: LessonStory;
   vocabulary: Word[];
   grammar: GrammarItem[];
-  idioms: Phrase[];
-  sentences: Phrase[];
+  sentences: Sentence[];
+  notes: Note[];
   vocabularyTables: LearningTable[];
   questions: Question[];
   idAliases?: IdAlias[];
@@ -1204,7 +1266,7 @@ export interface LanguageStats {
   lexemeEntries: number;
   sentences: number;
   grammarCards: number;
-  idioms: number;
+  notes: number;
   lyricLines: number;
   questions: number;
   vocabTables: number;

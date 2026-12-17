@@ -25,7 +25,7 @@ import type { ReeviewApi } from "./useReeview";
  * 1.0.56 — censorship. The owner removes a whole card, sentences of a card or
  * a part of a scene (cut out of the clip, or its picture blurred / blacked
  * out). Everything that only existed for the removed sentences goes with
- * them (vocabulary, grammar, idioms, notes, questions, unused speakers), so
+ * them (vocabulary, grammar, sentences & expressions, notes, questions, unused speakers), so
  * no check fails and no reference breaks. Every step is previewed before it
  * is applied, is one undo step, and is written to the studio-only censor log
  * (never published).
@@ -35,7 +35,7 @@ const REMOVED_LABELS: Record<keyof CensorRemoved, { fa: string; en: string }> = 
   lines: { fa: "جمله", en: "sentences" },
   vocabulary: { fa: "واژه", en: "vocabulary" },
   grammar: { fa: "گرامر", en: "grammar" },
-  idioms: { fa: "اصطلاح", en: "idioms" },
+  sentences: { fa: "جمله/اصطلاح آموزشی", en: "learning sentences & expressions" },
   notes: { fa: "نکته", en: "notes" },
   questions: { fa: "سؤال تمرین", en: "practice questions" },
   speakers: { fa: "گوینده", en: "speakers" },
@@ -188,8 +188,8 @@ export function ReeviewCensor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
     <div className="rv-censor">
       <Callout tone="info" title={t("سانسور: حذف کارت، جمله یا بخشی از صحنه", "Censorship: remove a card, sentences or part of a scene")}>
         {t(
-          "برای صحنه‌های پوشش یا خلاف قانون. هر حذف همهٔ چیزهای وابسته را هم پاک می‌کند (واژه‌ها، گرامر، اصطلاح‌ها، نکته‌ها، سؤال‌های تمرین و گوینده‌ای که دیگر جمله ندارد) تا هیچ خطا یا ارجاع شکسته‌ای نماند. قبل از اعمال، گزارش کامل را می‌بینید؛ هر قدم با واگرد (Ctrl+Z) برمی‌گردد. بخش حذف‌شده از کلیپ بیرون می‌رود و در بسته نیست؛ «تار» و «سیاه» تصویر را می‌پوشانند و صدا و جمله‌ها می‌مانند. بعد از سانسور، کلیپ آن کارت دوباره بریده می‌شود و تا آن موقع از خود فیلم پخش نمی‌شود. گزارش سانسور فقط در استودیو می‌ماند و منتشر نمی‌شود.",
-          "For scenes with coverings or against the law. Every removal also removes what depended on it (vocabulary, grammar, idioms, notes, practice questions and a speaker left with no sentence), so no check fails and no reference breaks. You see the full report before it is applied; every step is undone with Ctrl+Z. A cut part leaves the clip and is never in the pack; «blur» and «black» cover the picture while sound and sentences stay. After censoring, that card's clip is cut again and until then never plays from the film. The censor log stays in the studio and is never published.",
+          "برای صحنه‌های پوشش یا خلاف قانون. هر حذف همهٔ چیزهای وابسته را هم پاک می‌کند (واژه‌ها، گرامر، جمله‌ها و اصطلاحات، نکته‌ها، سؤال‌های تمرین و گوینده‌ای که دیگر جمله ندارد) تا هیچ خطا یا ارجاع شکسته‌ای نماند. قبل از اعمال، گزارش کامل را می‌بینید؛ هر قدم با واگرد (Ctrl+Z) برمی‌گردد. بخش حذف‌شده از کلیپ بیرون می‌رود و در بسته نیست؛ «تار» و «سیاه» تصویر را می‌پوشانند و صدا و جمله‌ها می‌مانند. بعد از سانسور، کلیپ آن کارت دوباره بریده می‌شود و تا آن موقع از خود فیلم پخش نمی‌شود. گزارش سانسور فقط در استودیو می‌ماند و منتشر نمی‌شود.",
+          "For scenes with coverings or against the law. Every removal also removes what depended on it (vocabulary, grammar, sentences & expressions, notes, practice questions and a speaker left with no sentence), so no check fails and no reference breaks. You see the full report before it is applied; every step is undone with Ctrl+Z. A cut part leaves the clip and is never in the pack; «blur» and «black» cover the picture while sound and sentences stay. After censoring, that card's clip is cut again and until then never plays from the film. The censor log stays in the studio and is never published.",
         )}
       </Callout>
 

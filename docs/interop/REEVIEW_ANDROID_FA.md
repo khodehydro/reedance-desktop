@@ -30,7 +30,7 @@
 
 ## ۰. خلاصه در ده خط
 
-1. ReeView نوع سوم محتواست، کنار آهنگ و ری‌تاک. هر فیلم یا هر قسمت سریال **یک بسته** دارد که در آن ۵ تا ۳۵ «کارت» هست. هر کارت یک صحنهٔ کوتاه (یک کلیپ MP4) است با ۲ تا ۵ جمله و واژه، گرامر، اصطلاح، نکته و سؤال.
+1. ReeView نوع سوم محتواست، کنار آهنگ و ری‌تاک. هر فیلم یا هر قسمت سریال **یک بسته** دارد که در آن ۵ تا ۳۵ «کارت» هست. هر کارت یک صحنهٔ کوتاه (یک کلیپ MP4) است با ۲ تا ۵ جمله و واژه، گرامر، جمله‌ها و اصطلاحات، نکته و سؤال.
 2. بسته همان کانتینر `RDPACK1` با AES-GCM و کلید `enc-main` آهنگ‌ها و ری‌تاک است. `PackInstaller.decrypt` بدون تغییر کار می‌کند.
 3. داخل ZIP فقط این‌ها هست: `reeview.json` و `clip-c-1.mp4` تا `clip-c-N.mp4`. یعنی ۲ تا ۳۶ فایل.
 4. `StrictPackZip` یک پروفایل سوم `reeView` می‌گیرد (§۳.۴). کد آهنگ و ری‌تاک دست نمی‌خورد.
@@ -38,7 +38,7 @@
 6. برای هر کلیپ این‌ها بررسی می‌شود: هش sha256، `ftyp`، داشتن ویدئو و صدا، عرض و ارتفاع، و مدت با خطای حداکثر ±1000 میلی‌ثانیه (§۶).
 7. نصب‌کننده الگوی `ReeTalkInstaller` را تکرار می‌کند: پوشهٔ `reeview/<movieId>-<sha>`، رکورد `.state`، بدون بازگشت به نسخهٔ قدیمی‌تر، و جابه‌جایی اتمیک (§۷).
 8. کاتالوگ یک فایل داخل اپ است: `assets/reeview_catalog.json`. بدون sha256، حجم و نسخه هیچ دانلودی شروع نمی‌شود (§۸).
-9. صفحهٔ کارت این‌ها را دارد: پلیر ویدئو با `FLAG_SECURE` و زیرنویس روی تصویر، و پنج تب «جمله‌ها»، «کلمه‌به‌کلمه»، «واژگان»، «گرامر و نکته‌ها» و «تمرین». با زدن هر جمله **فقط صدای** همان جمله از خود کلیپ پخش می‌شود (§۱۰).
+9. صفحهٔ کارت این‌ها را دارد: پلیر ویدئو با `FLAG_SECURE` و زیرنویس روی تصویر، و هفت تب «جمله‌ها»، «کلمه‌به‌کلمه»، «واژگان»، «گرامر»، «جمله‌ها و اصطلاحات»، «نکته‌ها» و «تمرین» (از Studio 1.0.74 گرامر، جمله‌ها/اصطلاحات و نکته‌ها تب‌های جدا هستند). با زدن هر جمله **فقط صدای** همان جمله از خود کلیپ پخش می‌شود (§۱۰).
 10. پایگاه Room تغییر نمی‌کند و در نسخهٔ 4 می‌ماند. لایتنر، نشان‌ها و نتیجه‌ها همان جدول‌ها را با شناسهٔ `reeview:<movieId>` استفاده می‌کنند. پیشرفت کارت‌ها در SharedPreferences ذخیره می‌شود (§۹ و §۱۱).
 
 ---
@@ -68,7 +68,7 @@
 |---|---|---|
 | `contracts/reeview.android.schema.json` | شمای خودبسندهٔ `reeview.json`، ساختهٔ `npm run schema:reeview-android` | عیناً کپی کن در `android/app/src/main/assets/reeview.schema.json` و `contracts/reeview/reeview.android.schema.json` |
 | `contracts/reeview.schema.json` | شمای اصلی (پیش‌نویس + منتشرشده، با `$ref` به `urn:reedance:lesson:v1`) | فقط برای مطالعه؛ در اپ استفاده نکن |
-| `contracts/fixtures/android-packs/reeview/` | ۸ بستهٔ واقعی، `reeview.v1.json` و `index.json` (۱۵ حالت پذیرش) | کپی در `android/app/src/test/resources/reeview/` (§۱۲) |
+| `contracts/fixtures/android-packs/reeview/` | ۸ بستهٔ واقعی، `reeview.v1.json` و `index.json` (۱۳ حالت پذیرش) | کپی در `android/app/src/test/resources/reeview/` (§۱۲) |
 | `contracts/fixtures/reeview-lighthouse.reeview.json` | پیش‌نویس منبع فیکسچرها (زمان‌ها نسبت به فیلم) | لازم نیست |
 | `src/main/packCheck.ts` | قاعده‌های اپ‌طرف، نوشته‌شده با TypeScript: `inspectPack`، `decideUpdate`، `checkAgainstCatalog` (شاخهٔ reeview) | مرجع رفتار نصب و دکمه‌ها |
 | `src/main/reeviewValidation.ts` | `validatePublishedReeview`: schema + `clip.path` + زمان جمله داخل کلیپ | مرجع RV4 و RV6 |
@@ -181,11 +181,11 @@ suspend fun extract(zip: File, destination: File, reeTalk: Boolean = false, reeV
 | `lines` | ۱ تا ۱۶ جمله (§۴.۳) |
 | `vocabulary` | ۰ تا ۱۵ مورد با شکل `word` درس آهنگ (`lexemeId`، `lemma`، `normalizedKey`، `translationFa/En`، `partFa/En`، `example`، …) |
 | `grammar` | ۰ تا ۶ مورد با شکل `grammarItem` درس آهنگ (`id`، `lineIds`، `tagFa`، `titleFa`، `bodyFa`، `example`، …) |
-| `idioms` | ۰ تا ۸ مورد با شکل `phrase` درس آهنگ (`id`، `lineId?`، `text`، `translationFa/En`، …) |
-| `notes` | ۰ تا ۸ مورد `{id, kind, titleFa, bodyFa, bodyEn?, lineIds}` |
+| `sentences` | ۰ تا ۱۰ مورد «جمله‌ها و اصطلاحات» با شکل `sentence` درس آهنگ (`id`، `kind`، `text`، `translationFa/En`، `literalFa/En?`، `contextFa/En?`، `lineId?`، `tone?`). از 1.0.74 جای `idioms` را گرفت |
+| `notes` | ۰ تا ۸ مورد `{id, kind, titleFa, titleEn?, bodyFa, bodyEn?, lineIds?}` (همان `note` درس آهنگ؛ نکتهٔ بی‌`lineIds` دربارهٔ کل صحنه است) |
 | `questions` | ۰ تا ۶ مورد با شکل `question` درس آهنگ (`choice`، `match`، `order` و `typing`) |
 
-کلیدهای `vocabulary`، `grammar`، `idioms`، `notes` و `questions` در هر کارت **همیشه هستند**، حتی وقتی آرایه خالی است. `contextEn` اختیاری است.
+کلیدهای `vocabulary`، `grammar`، `sentences`، `notes` و `questions` در هر کارت **همیشه هستند**، حتی وقتی آرایه خالی است. `contextEn` اختیاری است.
 
 `kind` نکته‌ها و برچسب نمایشی هر کدام (همان برچسب‌های استودیو):
 
@@ -195,6 +195,7 @@ suspend fun extract(zip: File, destination: File, reeTalk: Boolean = false, reeV
 | `pronunciation` | تلفظ | Pronunciation |
 | `listening` | شنیدن (وصل‌گویی، حذف) | Listening |
 | `culture` | نکتهٔ فرهنگی | Culture |
+| `background` | پیش‌زمینه | Background |
 | `humor` | شوخی و طعنه | Humor |
 | `usage` | کاربرد واقعی | Usage |
 | `mistake` | اشتباه رایج فارسی‌زبان‌ها | Common mistake |
@@ -259,9 +260,9 @@ internal object ReeViewValidation {
 | RV4 | کارت شمارهٔ i (از صفر) شناسهٔ `c-${i+1}` دارد و `clip.path == "clip-${card.id}.mp4"` | `شمارهٔ کارت یا نام کلیپ درست نیست / Card id or clip name is wrong` |
 | RV5 | جملهٔ شمارهٔ j از کارت، شناسهٔ `${card.id}-l-${j+1}` دارد و `startMs` جمله‌ها نزولی نیست (`>=` جملهٔ قبلی) | `شمارهٔ جمله یا ترتیب جمله‌ها درست نیست / Line id or line order is wrong` |
 | RV6 | برای هر جمله: `0 <= startMs < endMs <= clip.durationMs + 50` | `زمان یک جمله بیرون از کلیپ است / A line is outside its clip` |
-| RV7 | `grammar[].lineIds`، `idioms[].lineId`، `notes[].lineIds` و `questions[].lineId` فقط به جمله‌های **همان کارت** اشاره می‌کنند | `پیوند به جملهٔ ناموجود / Link to an unknown line` |
+| RV7 | `grammar[].lineIds`، `sentences[].lineId`، `notes[].lineIds` و `questions[].lineId` فقط به جمله‌های **همان کارت** اشاره می‌کنند | `پیوند به جملهٔ ناموجود / Link to an unknown line` |
 | RV8 | `lexemeId` هر token و هر واژهٔ `vocabulary` با `"$lang:"` شروع می‌شود | `شناسهٔ واژه با زبان فیلم نمی‌خواند / Word id does not match the film language` |
-| RV9 | داخل هر کارت، شناسه‌های `grammar`، `idioms`، `notes` و `questions` روی هم تکراری نیستند | `شناسهٔ تکراری در کارت / Duplicate id in a card` |
+| RV9 | داخل هر کارت، شناسه‌های `grammar`، `sentences`، `notes` و `questions` روی هم تکراری نیستند | `شناسهٔ تکراری در کارت / Duplicate id in a card` |
 | RV10 | در سؤال `choice`، `correctId` یکی از `options[].id` است | `جواب درست سؤال در گزینه‌ها نیست / The correct answer is not an option` |
 | RV11 | `clip.sourceStartMs` کارت‌ها نزولی نیست (کارت‌ها به ترتیب فیلم‌اند) | `ترتیب کارت‌ها درست نیست / Cards are out of film order` |
 | RV12 | `cards.size` برابر شمار فایل‌های `clip-c-*.mp4` پوشه است و هیچ دو کارتی یک `clip.path` ندارند (نتیجهٔ RV4 + §۶.۱؛ جدا بنویس تا پیام روشن باشد) | `فایل‌های کلیپ با کارت‌ها نمی‌خوانند / Clip files do not match the cards` |
@@ -445,7 +446,7 @@ internal fun reeViewCardLesson(film: JsonObject, card: JsonObject): JsonObject =
     add("lyrics", JsonArray().apply { card.a("lines").forEach { line -> add(JsonObject().apply {
         for(key in listOf("id", "startMs", "endMs", "text", "translationFa", "translationEn", "tokens")) line.get(key)?.let { add(key, it.deepCopy()) }
     }) } })
-    for(key in listOf("vocabulary", "grammar", "idioms", "questions")) add(key, card.get(key)?.deepCopy() ?: JsonArray())
+    for(key in listOf("vocabulary", "grammar", "sentences", "notes", "questions")) add(key, card.get(key)?.deepCopy() ?: JsonArray())
 }
 
 /** The whole film for Leitner and the library: vocabulary merged in card order, first lexemeId wins. */
@@ -454,7 +455,7 @@ internal fun reeViewReviewLesson(film: JsonObject): JsonObject = JsonObject().ap
     addProperty("targetLanguage", film.s("targetLanguage")); addProperty("locale", film.s("locale"))
     val seen = HashSet<String>()
     add("vocabulary", JsonArray().apply { film.a("cards").flatMap { it.a("vocabulary") }.forEach { if(seen.add(it.s("lexemeId"))) add(it.deepCopy()) } })
-    add("lyrics", JsonArray()); add("grammar", JsonArray()); add("idioms", JsonArray()); add("questions", JsonArray())
+    add("lyrics", JsonArray()); add("grammar", JsonArray()); add("sentences", JsonArray()); add("notes", JsonArray()); add("questions", JsonArray())
 }
 ```
 
@@ -475,7 +476,7 @@ internal fun reeViewReviewLesson(film: JsonObject): JsonObject = JsonObject().ap
 - `ReviewScreen`: شرط `candidates` را این‌طور کن: `it.songId in installed || isEssentialSongId(it.songId) || isReeViewSongId(it.songId)`. پیام «بستهٔ آهنگ را دوباره نصب کن» برای ReeView این است: «برای دیدن این کارت‌ها، فیلم را دوباره دانلود کن. پیشرفتت حفظ شده است. / Download the film again to see these cards. Your progress is kept.»
 - `ReviewWidget`: در `lesson = …` همان شاخهٔ `isReeViewSongId` را اضافه کن.
 - کتابخانه (`LibraryContentLoader`، `LibraryBookmarkCard`): نشان‌های `reeview:` با عنوان فیلم (`title.fa`) و عنوان کارت نمایش داده می‌شوند. منبع آن‌ها `ReeViewInstaller.installed(...)` است، نه dao. دکمهٔ صدا ندارند.
-- `itemId` نشان: برای `vocabulary`، همان `lexemeId` است (در کل فیلم یکتاست و با لایتنر جفت می‌شود). برای `grammar`، `idioms` و `notes` به شکل `"${card.id}:${item.id}"` است، چون این شناسه‌ها فقط داخل کارت یکتا هستند. `itemType` برای نکته‌ها `"reeview-note"` است.
+- `itemId` نشان: برای `vocabulary`، همان `lexemeId` است (در کل فیلم یکتاست و با لایتنر جفت می‌شود). برای `grammar`، `sentences` و `notes` به شکل `"${card.id}:${item.id}"` است، چون این شناسه‌ها فقط داخل کارت یکتا هستند. `itemType` برای نکته‌ها `"reeview-note"` است.
 - `gymRound` (باشگاه): در 0.1.10 سؤال‌های ReeView را **وارد نکن**. باشگاه فقط از `dao.installedPackages()` (آهنگ‌ها) می‌خواند و این درست است.
 
 ---
@@ -516,10 +517,14 @@ internal fun reeViewReviewLesson(film: JsonObject): JsonObject = JsonObject().ap
 1. **جمله‌ها:** فهرست `lines`. برای هر جمله این‌ها نشان داده می‌شود: نام گوینده (`nameFa`، و اگر نباشد `name`)، `text`، `translationFa` (با کلید «پنهان کردن ترجمه» بالای تب) و `noteFa` اگر باشد. **زدن جمله فقط صدای همان جمله را پخش می‌کند** (§۱۰.۶)، و جملهٔ در حال پخش برجسته می‌شود. دکمهٔ «تکرار» و دکمهٔ «آهسته» (۰٫۷۵) کنار هر جمله هست. اگر پلیر ویدئو در حال پخش باشد، اول مکث می‌کند.
 2. **کلمه‌به‌کلمه:** برای هر جمله، tokenها به شکل چیپ‌های چپ‌به‌راست نشان داده می‌شوند که `translationFa` زیرشان است. زدن token با `lexemeId`، اگر واژه در `vocabulary` همان کارت باشد، `WordLearningContent(word)` را در `ReedanceBottomSheet` باز می‌کند. وگرنه فقط ترجمه را نشان بده. دکمهٔ پخش هر جمله اینجا هم هست.
 3. **واژگان:** `vocabulary` کارت با `WordLearningContent` + `CardFooter` (بدون `SongCardAudio`) و دکمهٔ نشان (`ShareableSaveAction` یا `toggleBookmark("vocabulary", lexemeId, reeViewFilmId(movieId))`). اگر واژه در tokenهای یک جمله باشد، دکمهٔ «شنیدن جمله» صدای اولین جمله‌ای را پخش می‌کند که آن `lexemeId` را دارد.
-4. **گرامر و نکته‌ها:** اول `grammar` با `LearningNote` می‌آید، بعد `idioms` با `PhraseLearningContent`، و بعد `notes` با کارتی که برچسب `kind` (جدول §۴.۲)، `titleFa` و `bodyFa` را نشان می‌دهد. هر مورد که `lineIds` یا `lineId` دارد، چیپ «جملهٔ ۲» دارد که صدای همان جمله را پخش می‌کند و در تب جمله‌ها آن را برجسته می‌کند.
-5. **تمرین:** این را صدا بزن: `LessonPracticeSession(model, preparePracticeQuestions(reeViewCardLesson(film, card)), progressKey = reeViewCardKey(movieId, card.id), onFinished = { correct, total -> progress.practiced(movieId, card.id, correct, total, questionCount) }, onGrade = model::recordReeView) { … }`. اگر کارت سؤال ندارد، این تب پنهان است.
+4. **گرامر:** `grammar` با `LearningNote`.
+5. **جمله‌ها و اصطلاحات:** `sentences` با `PhraseLearningContent` و برچسب `kind` (جملهٔ کاربردی، اصطلاح، عبارت ثابت، فعل عبارتی، عامیانه)؛ `literalFa` اگر باشد به‌صورت «کلمه‌به‌کلمه: …».
+6. **نکته‌ها:** `notes` با کارتی که برچسب `kind` (جدول §۴.۲)، `titleFa` و `bodyFa` را نشان می‌دهد.
 
-ترتیب تب‌ها همین است. تب خالی (مثلاً کارتی بدون `notes`، `grammar` و `idioms`) پنهان می‌شود، به‌جز «جمله‌ها» و «کلمه‌به‌کلمه» که همیشه هستند.
+در تب‌های ۴ تا ۶، هر مورد که `lineIds` یا `lineId` دارد، چیپ «جملهٔ ۲» دارد که صدای همان جمله را پخش می‌کند و در تب جمله‌ها آن را برجسته می‌کند.
+7. **تمرین:** این را صدا بزن: `LessonPracticeSession(model, preparePracticeQuestions(reeViewCardLesson(film, card)), progressKey = reeViewCardKey(movieId, card.id), onFinished = { correct, total -> progress.practiced(movieId, card.id, correct, total, questionCount) }, onGrade = model::recordReeView) { … }`. اگر کارت سؤال ندارد، این تب پنهان است.
+
+ترتیب تب‌ها همین است. تب خالی (مثلاً کارتی بدون `notes`) پنهان می‌شود، به‌جز «جمله‌ها» و «کلمه‌به‌کلمه» که همیشه هستند.
 
 ### ۱۰.۶ پخش صوتی جمله (`ReeViewSentenceAudio`)
 
@@ -581,11 +586,11 @@ preview.setMediaItem(dialogueMediaItem(clipFile, line.startMs, line.endMs))
 | `invalid/reeview-missing-clip/v000003-…` | 3 | 168814 | ✗ `clip-c-5.mp4` نیست (§۶.۱) |
 | `invalid/reeview-tampered/v000002-…` | – | 212393 | ✗ یک بایت متن رمز عوض شده و تگ GCM رد می‌شود |
 | `reeview.v1.json` | | | همان `reeview.json` داخل v1 (برای تست‌های schema و RV) |
-| `index.json` | | | فهرست بسته‌ها و ۱۵ حالت |
+| `index.json` | | | فهرست بسته‌ها و ۱۳ حالت |
 
 کلیپ‌ها H.264 Main با ابعاد 160×90 و ۱۰ فریم در ثانیه، و AAC-LC استریو ۴۸ کیلوهرتز هستند، با faststart. یک مربع سفید روی زمینهٔ آبی حرکت می‌کند. مدت کارت‌ها: c-1 18100، c-2 11200، c-3 15100، c-4 10700 و c-5 15000 میلی‌ثانیه. کارت‌ها ۴، ۳، ۳، ۲ و ۳ جمله دارند.
 
-### ۱۲.۲ ۱۵ حالت `index.json`
+### ۱۲.۲ ۱۳ حالت `index.json` (و دو حالت تست دستی)
 
 هر حالت `installed` (یا `null`)، `catalog` (با `kind`، `movieId`، `language`، `packageVersion`، `packageSha256?`، `packageSizeBytes` و `packageUrl`)، `file` (یا `null`)، `button` و `expect` دارد. مقدار `expect` یکی از این‌هاست: `install` (فعال شود)، `reject` (بعد از دانلود رد شود و نسخهٔ قبلی بماند)، `refuse` (اصلاً دانلود نشود) یا `no-action` (به‌روز است).
 
@@ -595,7 +600,7 @@ preview.setMediaItem(dialogueMediaItem(clipFile, line.startMs, line.endMs))
 | `reeview-update-v2` | update | install |
 | `reeview-up-to-date` | none | no-action |
 | `reeview-rollback-v1-after-v2` | none | refuse |
-| `reeview-same-version-other-hash` | none | refuse |
+| `reeview-same-version-other-hash` | none | refuse (در `index.json` نیست؛ در تست با رکورد کاتالوگ دستی بساز) |
 | `reeview-wrong-movie-id` | download | reject (RV2) |
 | `reeview-wrong-language` | download | reject (RV2؛ در اندروید spec از قبل رد می‌شود، چون `es` با پیشوند `en-` نمی‌خواند: §۸.۲ بند ۱) |
 | `reeview-version-differs-from-name` | update | reject (RV1) |
@@ -604,7 +609,7 @@ preview.setMediaItem(dialogueMediaItem(clipFile, line.startMs, line.endMs))
 | `reeview-undeclared-clip` | update | reject |
 | `reeview-missing-clip` | update | reject |
 | `reeview-tampered-ciphertext` | update | reject |
-| `reeview-catalog-without-hash` | none | refuse |
+| `reeview-catalog-without-hash` | none | refuse (در `index.json` نیست؛ در تست با رکورد کاتالوگ دستی بساز) |
 | `reeview-premium-no-public-link` | none | refuse |
 
 > `reeview-wrong-language`: کاتالوگ `language: "es"` با `movieId: "en-…"` است. در اندروید، این رکورد در بند ۱ §۸.۲ کنار گذاشته می‌شود و دکمه‌ای نمی‌گیرد. استودیو آن را بعد از دانلود رد می‌کند. هر دو رفتار نتیجهٔ یکسان دارند: نصب نمی‌شود. در تست اندروید بنویس `spec == null || install rejected`.
@@ -646,7 +651,7 @@ StrictPackZip.extract(zip, File(root, "content"), reeView = true)
 | `ReeViewZipTest` | پروفایل `reeView` در `StrictPackZip`: `reeview.json` + ۱ کلیپ (۲ فایل) و + ۳۵ کلیپ (۳۶ فایل) پذیرفته می‌شوند؛ ۳۷ فایل، `clip-c-0.mp4`، `clip-c-36.mp4`، `clip-c-01.mp4`، `Clip-c-1.mp4`، `clip-c-1.MP4`، `lesson.json`، `dialogue.json`، `audio.mp3`، `cover.jpg`، نبودن `reeview.json` و دو `reeview.json` رد می‌شوند. `reeview.json` و `clip-c-1.mp4` در ZIP آهنگ (`extract(zip, out)`) و ری‌تاک رد می‌شوند. `reeTalk = true, reeView = true` با هم رد می‌شود. همهٔ تست‌های ZIP آهنگ و ری‌تاک بی‌تغییر سبزند |
 | `ReeViewValidationTest` | asset برابر `contracts/reeview/reeview.android.schema.json` است؛ `reeview.v1.json` در schema و RV1 تا RV12 قبول می‌شود؛ ۲۰ جهش تست استودیو (`tests/reeview-fixtures.test.ts` → `broken`) همه رد می‌شوند: کلید ناشناخته در ریشه و کارت، `contentType`، `schemaVersion` 2، `contentVersionCode` 0 و 1.5، الگوی `movieId`، `level`، صفر کارت، ۳۶ کارت، `clip.path`، `mimeType`، sha256 با حروف بزرگ، مدت ۵۰۰، نبودن `width`، `tokens` خالی، id جمله، `kind` نکته، نوع سؤال و کلید اضافه در سؤال. برای هر RV، یک جهش با همان پیام دوزبانهٔ §۵.۳ |
 | `ReeViewPackTest` | هر ۸ فیکسچر با `decryptFixture` + `extract(reeView = true)` + اعتبارسنجی + `reeViewMediaFiles` + sha256 و magic، و نتیجه برابر ستون `installable` در `index.json`؛ هر بستهٔ invalid دقیقاً به دلیل خودش رد می‌شود (جدول §۱۲.۱) |
-| `ReeViewCatalogTest` | `loadReeViewFilms` روی یک کاتالوگ آزمایشی: رکورد بدون sha256، حجم، نسخه یا لینک spec نمی‌سازد؛ لینک نسخه‌دار ناسازگار با `packageVersion` یا sha رد می‌شود؛ زبان ناسازگار با پیشوند `movieId` رد می‌شود؛ هر ۱۵ حالت `index.json`: ستون `button` از `reeViewUpdate` و نتیجهٔ `expect` (`refuse` = spec تهی یا `requireInstallable` خطا؛ `no-action` = `UP_TO_DATE`) |
+| `ReeViewCatalogTest` | `loadReeViewFilms` روی یک کاتالوگ آزمایشی: رکورد بدون sha256، حجم، نسخه یا لینک spec نمی‌سازد؛ لینک نسخه‌دار ناسازگار با `packageVersion` یا sha رد می‌شود؛ زبان ناسازگار با پیشوند `movieId` رد می‌شود؛ هر ۱۳ حالت `index.json`: ستون `button` از `reeViewUpdate` و نتیجهٔ `expect` (`refuse` = spec تهی یا `requireInstallable` خطا؛ `no-action` = `UP_TO_DATE`) |
 | `ReeViewIdsTest` | `reeViewFilmId`، `reeViewCardKey`، `reeViewMovieId` و `reeViewLanguage` رفت‌وبرگشت درست دارند و `isReeViewSongId` برای شناسهٔ آهنگ و 504 `false` است |
 | `ReeViewLessonsTest` | `reeViewCardLesson` روی کارت ۱ فیکسچر: `songId = "reeview:en-the-lighthouse-keeper#c-1"`، ۴ سطر با زمان نسبی، و `preparePracticeQuestions` سؤال‌های همان کارت را با کلید درست می‌دهد؛ `reeViewReviewLesson` واژه‌ها را بدون تکرار و به ترتیب کارت‌ها می‌دهد |
 | `ReeViewProgressTest` | قاعدهٔ ★ با `questionCount`؛ «شروع دوباره» |

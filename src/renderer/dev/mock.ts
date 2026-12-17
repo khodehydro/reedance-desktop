@@ -425,10 +425,12 @@ export function makeDemoContent(): DraftContent {
         ],
       },
     ],
-    idioms: [
+    sentences: [
       {
         id: "hold-the-light",
+        kind: "idiom",
         text: "hold the light",
+        literalFa: "نور را نگه داشتن",
         translationFa: "امید را زنده نگه داشتن",
         translationEn: "to keep hope alive",
         contextFa: "در متن به معنی نگه‌داشتن امید است.",
@@ -436,10 +438,9 @@ export function makeDemoContent(): DraftContent {
         lineId: "line-5",
         tone: "amber",
       },
-    ],
-    sentences: [
       {
         id: "sentence-stay",
+        kind: "sentence",
         text: "We are learning how to stay.",
         translationFa: "ما داریم یاد می‌گیریم چطور بمانیم.",
         translationEn: "We are learning to remain.",
@@ -449,10 +450,39 @@ export function makeDemoContent(): DraftContent {
       },
       {
         id: "sentence-promise",
+        kind: "sentence",
         text: "Every step is a promise.",
         translationFa: "هر قدم یک وعده است.",
         translationEn: "Each step is a commitment.",
         lineId: "line-3",
+      },
+    ],
+    notes: [
+      {
+        id: "note-midnight",
+        kind: "background",
+        titleFa: "داستان آهنگ",
+        titleEn: "The story of the song",
+        bodyFa: "این آهنگ نمونه دربارهٔ شب‌بیداری در یک خیابان شلوغ شهر است؛ خواننده از امید در دل تاریکی حرف می‌زند.",
+        bodyEn: "This demo song is about a sleepless night on a busy city street; the singer talks about hope in the dark.",
+      },
+      {
+        id: "note-gonna",
+        kind: "colloquial",
+        titleFa: "حذف am در گفتار",
+        titleEn: "Dropping am in speech",
+        bodyFa: "در ترانه و گفتار سریع، I'm گاهی کامل شنیده نمی‌شود و فقط صدای m می‌ماند.",
+        bodyEn: "In lyrics and fast speech, I'm is often reduced to just an m sound.",
+        lineIds: ["line-4"],
+      },
+      {
+        id: "note-light",
+        kind: "culture",
+        titleFa: "نور به معنی امید",
+        titleEn: "Light as hope",
+        bodyFa: "در ترانه‌های انگلیسی light بسیار وقت‌ها استعاره از امید و راهنمایی است.",
+        bodyEn: "In English lyrics, light is very often a metaphor for hope and guidance.",
+        lineIds: ["line-5"],
       },
     ],
     vocabularyTables: [
@@ -1939,7 +1969,7 @@ export function createMockBridge(): StudioApi {
             lexemeEntries: content.vocabulary.length,
             sentences: content.sentences.length,
             grammarCards: content.grammar.length,
-            idioms: content.idioms.length,
+            notes: content.notes.length,
             lyricLines: content.lyrics.length,
             questions: content.questions.length,
             vocabTables: content.vocabularyTables.length,

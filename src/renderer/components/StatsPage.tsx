@@ -164,7 +164,7 @@ export function StatsPage(): React.ReactElement {
                       <th>{t("مدخل واژه", "lexeme entries")}</th>
                       <th>{t("جمله", "sentences")}</th>
                       <th>{t("کارت گرامر", "grammar cards")}</th>
-                      <th>{t("اصطلاح", "idioms")}</th>
+                      <th>{t("نکته", "notes")}</th>
                       <th>{t("سطر متن", "lyric lines")}</th>
                       <th>{t("سؤال", "questions")}</th>
                       <th>{t("جدول واژه", "vocab tables")}</th>
@@ -183,7 +183,7 @@ export function StatsPage(): React.ReactElement {
                         <td>{item.lexemeEntries}</td>
                         <td>{item.sentences}</td>
                         <td>{item.grammarCards}</td>
-                        <td>{item.idioms}</td>
+                        <td>{item.notes}</td>
                         <td>{item.lyricLines}</td>
                         <td>{item.questions}</td>
                         <td>{item.vocabTables}</td>

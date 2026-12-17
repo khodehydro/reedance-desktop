@@ -27,8 +27,10 @@
  * speech on every word, conjugation tables on verbs, noun gender/plural for
  * Spanish, lexeme coverage, and the Android per-line learning sheet
  * (docs/interop/LINE_LEARNING_SHEET_FA.md): every grammar card reachable from
- * its lines (including repeats), every idiom on its line, and at least 80% of
- * the song-language lines with a grammar card or note, and the song's
+ * its lines (including repeats), every idiom / expression / phrasal verb /
+ * slang of `sentences` on its line, and at least 80% of the song-language
+ * lines with a grammar card, note or sentence; at least 3 bilingual `notes`
+ * (culture, background, pronunciation… — never grammar), and the song's
  * `highlights` (key words/grammar with a bilingual reason, never an article,
  * interjection or proper noun; every lyric occurrence of a key word linked so it
  * is bold; docs/interop/SONG_HIGHLIGHTS_FA.md). These are
@@ -85,6 +87,8 @@ const MIN_LEXEME_COVERAGE = 0.85;
 const MIN_RELATED_COVERAGE = 0.7;
 /** Share of song-language lines whose Android "Learn this line" sheet has at least one grammar card or note. */
 const MIN_LINE_SHEET_COVERAGE = 0.8;
+/** Notes that are not grammar (1.0.74): culture, background, colloquial, pronunciation… */
+const MIN_NOTES = 3;
 const MAX_GRAMMAR_LINE_IDS = 50;
 
 /** Structural labels that must never be part of the lyric text (en/es/ko/tr/de/fr/ru). */
@@ -292,15 +296,15 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
   // Android "Learn this line" sheet (src/shared/lineLearning.ts mirrors LineLearning.kt).
   const sheetStats = lineSheetStats(draft);
   const mainSheets = sheetStats.filter((stat) => !stat.foreign);
-  const emptySheets = mainSheets.filter((stat) => stat.grammar + stat.notes === 0);
+  const emptySheets = mainSheets.filter((stat) => stat.grammar + stat.notes + stat.sentences === 0);
   const sheetCoverage = mainSheets.length ? (mainSheets.length - emptySheets.length) / mainSheets.length : 1;
   if (sheetCoverage < MIN_LINE_SHEET_COVERAGE) {
     q(
       "lyrics",
-      `only ${(sheetCoverage * 100).toFixed(0)}% of song-language lines show a grammar card or note when tapped on Android (minimum ${MIN_LINE_SHEET_COVERAGE * 100}%); empty sheets: ${emptySheets
+      `only ${(sheetCoverage * 100).toFixed(0)}% of song-language lines show a grammar card, note or sentence when tapped on Android (minimum ${MIN_LINE_SHEET_COVERAGE * 100}%); empty sheets: ${emptySheets
         .slice(0, 20)
         .map((stat) => stat.lineId)
-        .join(", ")} — link grammar[].lineIds / idioms[].lineId to these lines`,
+        .join(", ")} — link grammar[].lineIds / notes[].lineIds / sentences[].lineId to these lines`,
     );
   }
   const mainLines = draft.lyrics.filter((line) => !isForeign(line));
@@ -328,12 +332,21 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
       q(`grammar[${index}].lineIds`, `"${item.titleEn || item.id}" is linked to a repeated line but not to its repeats ${[...missingRepeats].slice(0, 10).join(", ")} — the same lyric must show the same grammar on every repeat`);
     }
   });
-  draft.idioms.forEach((phrase, index) => {
-    if (phrase.lineId) return;
-    const key = lineKey(phrase.text, draft.locale);
+  draft.sentences.forEach((item, index) => {
+    if (item.lineId || item.kind === "sentence") return;
+    const key = lineKey(item.text, draft.locale);
     if (!mainLines.some((line) => keyOf.get(line.id) === key)) {
-      q(`idioms[${index}].lineId`, `idiom "${phrase.text}" has no lineId — it never appears in Android's "Learn this line" sheet; set the line where it is sung`);
+      q(`sentences[${index}].lineId`, `${item.kind} "${item.text}" has no lineId — it never appears in Android's "Learn this line" sheet; set the line where it is sung`);
     }
+  });
+
+  // Notes (1.0.74): extra points that are not grammar.
+  const notes = draft.notes ?? [];
+  if (notes.length < MIN_NOTES) {
+    q("notes", `${notes.length} note(s); write at least ${MIN_NOTES} — culture, background, colloquial speech, pronunciation, usage, common mistakes, humor or listening (grammar goes in grammar[], never in notes)`);
+  }
+  notes.forEach((item, index) => {
+    if (!item.titleEn?.trim() || !item.bodyEn?.trim()) q(`notes[${index}]`, `note "${item.titleFa}" needs titleEn and bodyEn`);
   });
 
   // Android rejects any lesson that carries idAliases ("ID alias migration requires an app update").
@@ -341,12 +354,10 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     q("idAliases", "Android rejects packs with idAliases — never rename ids; remove idAliases and keep the original ids");
   }
 
-  // Phrases need context (this is where literal vs. real meaning is explained).
-  (["idioms", "sentences"] as const).forEach((kind) =>
-    draft[kind].forEach((phrase, index) => {
-      if (!phrase.contextFa?.trim() || !phrase.contextEn?.trim()) q(`${kind}[${index}]`, `"${phrase.text}" needs contextFa and contextEn`);
-    }),
-  );
+  // Sentences need context (this is where literal vs. real meaning is explained).
+  draft.sentences.forEach((item, index) => {
+    if (!item.contextFa?.trim() || !item.contextEn?.trim()) q(`sentences[${index}]`, `"${item.text}" needs contextFa and contextEn`);
+  });
 
   // Highlights (1.0.26): the ordered "most important" selection, chosen by
   // the content repo's own principles (docs/interop/SONG_HIGHLIGHTS_FA.md).
@@ -541,8 +552,8 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
       foreignLines,
       vocabulary: draft.vocabulary.length,
       grammar: draft.grammar.length,
-      idioms: draft.idioms.length,
       sentences: draft.sentences.length,
+      notes: (draft.notes ?? []).length,
       questions: draft.questions.length,
       practice: `${listening}L/${draft.questions.filter((question) => question.type === "speak").length}S/${gapLevels.length}lv/${draft.echo?.lineIds.length ?? 0}e`,
       storyLines: storyLines.length,
@@ -551,7 +562,7 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
       relatedWords: relatedTotal,
       lineSheets: `${(sheetCoverage * 100).toFixed(0)}%`,
       highlights: highlights
-        ? `${highlights.vocabulary?.length ?? 0}w/${highlights.grammar?.length ?? 0}g/${highlights.idioms?.length ?? 0}i/${highlights.sentences?.length ?? 0}s`
+        ? `${highlights.vocabulary?.length ?? 0}w/${highlights.grammar?.length ?? 0}g/${highlights.sentences?.length ?? 0}s`
         : "—",
     },
   };

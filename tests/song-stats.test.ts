@@ -28,7 +28,7 @@ test("song stats: lyrics, words, grammar, story and questions are counted exactl
   const groups = songStats({ content, marks, revisionCount: 3 });
   assert.deepEqual(
     groups.map((group) => group.id),
-    ["lyrics", "vocabulary", "grammar", "story", "questions", "practice", "voices", "media"],
+    ["lyrics", "vocabulary", "grammar", "sentences", "notes", "story", "questions", "practice", "voices", "media"],
   );
   const tokens = content.lyrics.flatMap((line) => wordTokens(line.tokens));
   assert.deepEqual(row(groups, "lyrics", "lines"), { kind: "count", value: content.lyrics.length });
@@ -41,7 +41,10 @@ test("song stats: lyrics, words, grammar, story and questions are counted exactl
     value: content.vocabulary.reduce((sum, word) => sum + (word.synonyms?.length ?? 0), 0),
   });
   assert.deepEqual(row(groups, "grammar", "items"), { kind: "count", value: content.grammar.length });
-  assert.deepEqual(row(groups, "grammar", "idioms"), { kind: "count", value: content.idioms.length });
+  assert.deepEqual(row(groups, "sentences", "total").value, content.sentences.length);
+  assert.deepEqual(row(groups, "sentences", "kind-idiom"), { kind: "count", value: content.sentences.filter((item) => item.kind === "idiom").length });
+  assert.deepEqual(row(groups, "notes", "total").value, content.notes.length);
+  assert.deepEqual(row(groups, "notes", "kind-culture"), { kind: "count", value: content.notes.filter((item) => item.kind === "culture").length });
   assert.deepEqual(row(groups, "story", "pages"), { kind: "count", value: content.story?.pages.length ?? 0 });
   assert.deepEqual(row(groups, "questions", "total"), { kind: "count", value: content.questions.length, target: SONG_TARGETS.questions });
   assert.deepEqual(row(groups, "questions", "listening"), { kind: "count", value: 1, target: SONG_TARGETS.listening });

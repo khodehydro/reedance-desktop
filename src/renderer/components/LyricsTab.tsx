@@ -53,7 +53,7 @@ export function LyricsTab({ content, update }: { content: DraftContent; update: 
     }
     const dependents = [
       ...content.sentences.filter((item) => item.lineId === id).map((item) => `sentence ${item.id}`),
-      ...content.idioms.filter((item) => item.lineId === id).map((item) => `idiom ${item.id}`),
+      ...content.notes.filter((item) => item.lineIds?.includes(id)).map((item) => `note ${item.id}`),
       ...content.questions.filter((item) => item.lineId === id).map((item) => `question ${item.id}`),
     ];
     if (dependents.length && !window.confirm(t(
@@ -99,15 +99,16 @@ export function LyricsTab({ content, update }: { content: DraftContent; update: 
           unlinked += 1;
         }
       }
-      for (const item of [...draft.idioms, ...draft.sentences, ...draft.questions]) {
+      for (const item of [...draft.sentences, ...draft.questions]) {
         if (item.lineId === lineId) {
           item.lineId = undefined;
           unlinked += 1;
         }
       }
-      for (const item of draft.grammar) {
+      for (const item of [...draft.grammar, ...draft.notes]) {
         if (item.lineIds?.includes(lineId)) {
-          item.lineIds = item.lineIds.filter((id) => id !== lineId);
+          const kept = item.lineIds.filter((id) => id !== lineId);
+          item.lineIds = kept.length ? kept : undefined;
           unlinked += 1;
         }
       }

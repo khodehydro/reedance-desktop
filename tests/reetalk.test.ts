@@ -112,9 +112,10 @@ function makeDraft(): ReetalkDraft {
           ],
         },
       ],
-      phrases: [
+      sentences: [
         {
           id: "phrase-how",
+          kind: "expression",
           text: "how are you",
           pronunciation: { faReading: "هاو آر یو", ipa: "haʊ ɑːr juː" },
           meaning: { fa: "حال تو چطور است", en: "how are you" },
@@ -122,6 +123,7 @@ function makeDraft(): ReetalkDraft {
           example: { text: "How are you today", translation: { fa: "امروز حال تو چطور است", en: "How are you today" } },
         },
       ],
+      notes: [],
       questions: [question("q-gist", "gist"), question("q-detail", "detail")],
     },
   };
@@ -278,8 +280,13 @@ test("ReeTalk content is editable in the studio, identity stays fixed", () => {
 
   // A link to a turn that does not exist is a content error (export gate).
   const broken = structuredClone(saved);
-  broken.learning.phrases[0].evidenceTurnIds = ["no-such-turn"];
-  assert.ok(validateReeTalkDraft(broken).some((issue) => issue.path === "$.learning.phrases[0].evidenceTurnIds[0]"));
+  broken.learning.sentences[0].evidenceTurnIds = ["no-such-turn"];
+  assert.ok(validateReeTalkDraft(broken).some((issue) => issue.path === "$.learning.sentences[0].evidenceTurnIds[0]"));
+  const brokenNote = structuredClone(saved);
+  brokenNote.learning.notes = [
+    { id: "note-greet", kind: "culture", title: { fa: "سلام", en: "Greeting" }, body: { fa: "سلام کوتاه رایج است.", en: "A short hello is common." }, evidenceTurnIds: ["no-such-turn"] },
+  ];
+  assert.ok(validateReeTalkDraft(brokenNote).some((issue) => issue.path === "$.learning.notes[0].evidenceTurnIds[0]"));
 });
 
 test("marks only accept dialogue turn ids", () => {
@@ -401,7 +408,7 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
     [dialogue.turns[1].id, dialogue.turns[2].id],
     "card → turn links travel in dialogue.json (Android ignores unknown keys until it plays them)",
   );
-  for (const card of [...dialogue.learning.words, ...dialogue.learning.grammar, ...dialogue.learning.phrases]) {
+  for (const card of [...dialogue.learning.words, ...dialogue.learning.grammar, ...dialogue.learning.sentences, ...dialogue.learning.notes]) {
     assert.ok(card.evidenceTurnIds === undefined || card.evidenceTurnIds.length > 0, "an empty card evidence list is never published");
   }
   assert.equal(dialogue.schemaVersion, 1);

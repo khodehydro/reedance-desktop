@@ -192,11 +192,36 @@
         }
       }
     },
-    "phrase": {
+    "sentenceKind": {
+      "enum": [
+        "sentence",
+        "idiom",
+        "expression",
+        "phrasalVerb",
+        "slang"
+      ],
+      "description": "Kind of a sentences & expressions item (lesson.schema.json $defs/sentenceKind)."
+    },
+    "noteKind": {
+      "enum": [
+        "culture",
+        "background",
+        "colloquial",
+        "pronunciation",
+        "usage",
+        "mistake",
+        "humor",
+        "listening"
+      ],
+      "description": "Kind of a note (lesson.schema.json $defs/noteKind)."
+    },
+    "sentence": {
       "type": "object",
       "additionalProperties": false,
+      "description": "One item of \"sentences & expressions\" (1.0.74): a useful sentence, idiom, fixed expression, phrasal verb or slang.",
       "required": [
         "id",
+        "kind",
         "text",
         "translationFa",
         "translationEn"
@@ -206,6 +231,9 @@
           "type": "string",
           "minLength": 1
         },
+        "kind": {
+          "$ref": "#/$defs/sentenceKind"
+        },
         "text": {
           "type": "string"
         },
@@ -214,6 +242,142 @@
         },
         "translationEn": {
           "type": "string"
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A note that is not grammar (1.0.74): culture, background, colloquial speech, pronunciation, usage, a common mistake, humor or listening.",
+      "required": [
+        "id",
+        "kind",
+        "titleFa"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "$ref": "#/$defs/noteKind"
+        },
+        "titleFa": {
+          "type": "string"
+        },
+        "titleEn": {
+          "type": "string"
+        }
+      }
+    },
+    "sentenceCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Sentences & expressions: total and per kind (every kind present, 0 when absent).",
+      "required": [
+        "total",
+        "byKind"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byKind": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sentence",
+            "idiom",
+            "expression",
+            "phrasalVerb",
+            "slang"
+          ],
+          "properties": {
+            "sentence": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "idiom": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "expression": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "phrasalVerb": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "slang": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "noteCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Notes: total and per kind (every kind present, 0 when absent).",
+      "required": [
+        "total",
+        "byKind"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byKind": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "culture",
+            "background",
+            "colloquial",
+            "pronunciation",
+            "usage",
+            "mistake",
+            "humor",
+            "listening"
+          ],
+          "properties": {
+            "culture": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "background": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "colloquial": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pronunciation": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "usage": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mistake": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "humor": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "listening": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       }
     },
@@ -300,8 +464,8 @@
         "counts",
         "vocabulary",
         "grammar",
-        "idioms",
         "sentences",
+        "notes",
         "story",
         "voices",
         "highlights"
@@ -449,8 +613,8 @@
             "lyricLines",
             "vocabulary",
             "grammar",
-            "idioms",
             "sentences",
+            "notes",
             "vocabularyTables",
             "questions",
             "storyPages",
@@ -473,13 +637,11 @@
               "type": "integer",
               "minimum": 0
             },
-            "idioms": {
-              "type": "integer",
-              "minimum": 0
-            },
             "sentences": {
-              "type": "integer",
-              "minimum": 0
+              "$ref": "#/$defs/sentenceCounts"
+            },
+            "notes": {
+              "$ref": "#/$defs/noteCounts"
             },
             "vocabularyTables": {
               "type": "integer",
@@ -545,16 +707,16 @@
             "$ref": "#/$defs/grammar"
           }
         },
-        "idioms": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/phrase"
-          }
-        },
         "sentences": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/phrase"
+            "$ref": "#/$defs/sentence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/note"
           }
         },
         "story": {
@@ -691,7 +853,6 @@
               "required": [
                 "vocabulary",
                 "grammar",
-                "idioms",
                 "sentences"
               ],
               "properties": {
@@ -702,12 +863,6 @@
                   }
                 },
                 "grammar": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "idioms": {
                   "type": "array",
                   "items": {
                     "type": "string"
@@ -752,7 +907,8 @@
         "counts",
         "words",
         "grammar",
-        "phrases"
+        "sentences",
+        "notes"
       ],
       "properties": {
         "catalogSchemaVersion": {
@@ -875,7 +1031,8 @@
             "turns",
             "words",
             "grammar",
-            "phrases",
+            "sentences",
+            "notes",
             "questions"
           ],
           "properties": {
@@ -891,9 +1048,11 @@
               "type": "integer",
               "minimum": 0
             },
-            "phrases": {
-              "type": "integer",
-              "minimum": 0
+            "sentences": {
+              "$ref": "#/$defs/sentenceCounts"
+            },
+            "notes": {
+              "$ref": "#/$defs/noteCounts"
             },
             "questions": {
               "type": "object",
@@ -977,13 +1136,14 @@
             }
           }
         },
-        "phrases": {
+        "sentences": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "required": [
               "id",
+              "kind",
               "text",
               "meaningFa",
               "meaningEn"
@@ -993,6 +1153,9 @@
                 "type": "string",
                 "minLength": 1
               },
+              "kind": {
+                "$ref": "#/$defs/sentenceKind"
+              },
               "text": {
                 "type": "string"
               },
@@ -1000,6 +1163,34 @@
                 "type": "string"
               },
               "meaningEn": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "titleFa",
+              "titleEn"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "$ref": "#/$defs/noteKind"
+              },
+              "titleFa": {
+                "type": "string"
+              },
+              "titleEn": {
                 "type": "string"
               }
             }
@@ -1035,7 +1226,8 @@
         "cards",
         "vocabulary",
         "grammar",
-        "idioms"
+        "sentences",
+        "notes"
       ],
       "properties": {
         "catalogSchemaVersion": {
@@ -1190,7 +1382,7 @@
             "lines",
             "vocabulary",
             "grammar",
-            "idioms",
+            "sentences",
             "notes",
             "questions"
           ],
@@ -1211,13 +1403,11 @@
               "type": "integer",
               "minimum": 0
             },
-            "idioms": {
-              "type": "integer",
-              "minimum": 0
+            "sentences": {
+              "$ref": "#/$defs/sentenceCounts"
             },
             "notes": {
-              "type": "integer",
-              "minimum": 0
+              "$ref": "#/$defs/noteCounts"
             },
             "questions": {
               "$ref": "#/$defs/questionCounts"
@@ -1237,7 +1427,7 @@
               "lines",
               "vocabulary",
               "grammar",
-              "idioms",
+              "sentences",
               "notes",
               "questions"
             ],
@@ -1268,7 +1458,7 @@
                 "type": "integer",
                 "minimum": 0
               },
-              "idioms": {
+              "sentences": {
                 "type": "integer",
                 "minimum": 0
               },
@@ -1296,10 +1486,44 @@
             "$ref": "#/$defs/grammar"
           }
         },
-        "idioms": {
+        "sentences": {
           "type": "array",
+          "description": "Every sentence/expression of the film once (first card wins by id), in card order.",
           "items": {
-            "$ref": "#/$defs/phrase"
+            "$ref": "#/$defs/sentence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "description": "Every note of the film with the card it belongs to, in card order.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cardId",
+              "id",
+              "kind",
+              "titleFa"
+            ],
+            "properties": {
+              "cardId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "$ref": "#/$defs/noteKind"
+              },
+              "titleFa": {
+                "type": "string"
+              },
+              "titleEn": {
+                "type": "string"
+              }
+            }
           }
         }
       }

@@ -253,7 +253,7 @@ export function OverviewTab({
             />
           </Field>
           <Field label={t("یادداشت داخلی پروژه", "internal notes")} wide hint={t("در بستهٔ نهایی نمی‌رود.", "never shipped in the pack.")}>
-            <TextArea value={content.notes ?? ""} rows={2} onChange={(value) => update((draft) => void (draft.notes = value))} />
+            <TextArea value={content.authorNotes ?? ""} rows={2} onChange={(value) => update((draft) => void (draft.authorNotes = value))} />
           </Field>
         </div>
       </Section>

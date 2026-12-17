@@ -93,7 +93,7 @@
             "$ref": "#/$defs/id"
           }
         },
-        "idiomIds": {
+        "noteIds": {
           "type": "array",
           "minItems": 1,
           "maxItems": 4,

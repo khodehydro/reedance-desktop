@@ -1,18 +1,23 @@
 import React, { useState } from "react";
 import { ArrowDown, ArrowUp, X } from "lucide-react";
-import type {
-  Issue,
-  Level,
-  ReetalkDraft,
-  ReetalkGrammar,
-  ReetalkLocalized,
-  ReetalkPhrase,
-  ReetalkQuestion,
-  ReetalkTable,
-  ReetalkTableCell,
-  ReetalkToken,
-  ReetalkTurn,
-  ReetalkWord,
+import {
+  NOTE_KIND_LABELS,
+  NOTE_KINDS,
+  SENTENCE_KIND_LABELS,
+  SENTENCE_KINDS,
+  type Issue,
+  type Level,
+  type ReetalkDraft,
+  type ReetalkGrammar,
+  type ReetalkLocalized,
+  type ReetalkNote,
+  type ReetalkSentence,
+  type ReetalkQuestion,
+  type ReetalkTable,
+  type ReetalkTableCell,
+  type ReetalkToken,
+  type ReetalkTurn,
+  type ReetalkWord,
 } from "@shared/types";
 import { useLang } from "../i18n";
 import { PlaySegment, UnitLinker } from "./SegmentAudio";
@@ -211,11 +216,12 @@ function rebuildTokens(turn: ReetalkTurn): ReetalkToken[] {
 }
 
 function evidenceUsers(content: ReetalkDraft, turnId: string): string[] {
-  const { words, grammar, phrases, questions } = content.learning;
+  const { words, grammar, sentences, notes, questions } = content.learning;
   return [
     ...words.filter((item) => item.evidenceTurnIds?.includes(turnId)).map((item) => `word ${item.id}`),
     ...grammar.filter((item) => item.evidenceTurnIds?.includes(turnId)).map((item) => `grammar ${item.id}`),
-    ...phrases.filter((item) => item.evidenceTurnIds?.includes(turnId)).map((item) => `phrase ${item.id}`),
+    ...sentences.filter((item) => item.evidenceTurnIds?.includes(turnId)).map((item) => `sentence ${item.id}`),
+    ...notes.filter((item) => item.evidenceTurnIds?.includes(turnId)).map((item) => `note ${item.id}`),
     ...questions.filter((item) => item.evidenceTurnIds.includes(turnId)).map((item) => `question ${item.id}`),
   ];
 }
@@ -259,7 +265,8 @@ export function ReeTalkDialogueTab({
       const strip = (ids: string[] | undefined): string[] | undefined => ids?.filter((id) => id !== turnId);
       for (const item of draft.learning.words) item.evidenceTurnIds = strip(item.evidenceTurnIds);
       for (const item of draft.learning.grammar) item.evidenceTurnIds = strip(item.evidenceTurnIds);
-      for (const item of draft.learning.phrases) item.evidenceTurnIds = strip(item.evidenceTurnIds);
+      for (const item of draft.learning.sentences) item.evidenceTurnIds = strip(item.evidenceTurnIds);
+      for (const item of draft.learning.notes) item.evidenceTurnIds = strip(item.evidenceTurnIds);
       for (const item of draft.learning.questions) item.evidenceTurnIds = strip(item.evidenceTurnIds) ?? [];
     });
   };
@@ -435,10 +442,10 @@ export function ReeTalkDialogueTab({
 }
 
 /* ------------------------------------------------------------------ */
-/* Learning tab: words, grammar, phrases, questions                    */
+/* Learning tab: words, grammar, sentences, notes, questions          */
 /* ------------------------------------------------------------------ */
 
-type Block = "words" | "grammar" | "phrases" | "questions";
+type Block = "words" | "grammar" | "sentences" | "notes" | "questions";
 
 function TableEditor({
   table,
@@ -571,8 +578,8 @@ export function ReeTalkLearningTab({
 }): React.ReactElement {
   const { t } = useLang();
   const [block, setBlock] = useState<Block>("words");
-  const { words, grammar, phrases, questions } = content.learning;
-  const allIds = [...words, ...grammar, ...phrases, ...questions].map((item) => item.id);
+  const { words, grammar, sentences, notes, questions } = content.learning;
+  const allIds = [...words, ...grammar, ...sentences, ...notes, ...questions].map((item) => item.id);
 
   const confirmRemove = (id: string): boolean => window.confirm(t(`«${id}» حذف شود؟`, `Remove "${id}"?`));
   const at = (name: Block, index: number): Issue[] => issuesAt(issues, `$.learning.${name}[${index}]`);
@@ -606,7 +613,8 @@ export function ReeTalkLearningTab({
         tabs={[
           { id: "words", label: t("لغات", "Words"), badge: words.length },
           { id: "grammar", label: t("گرامر", "Grammar"), badge: grammar.length },
-          { id: "phrases", label: t("اصطلاحات", "Phrases"), badge: phrases.length },
+          { id: "sentences", label: t("جمله‌ها و اصطلاحات", "Sentences & expressions"), badge: sentences.length },
+          { id: "notes", label: t("نکته‌ها", "Notes"), badge: notes.length },
           { id: "questions", label: t("سؤالات", "Questions"), badge: questions.length },
         ]}
       />
@@ -679,13 +687,18 @@ export function ReeTalkLearningTab({
         </Section>
       ) : null}
 
-      {block === "phrases" ? (
+      {block === "sentences" ? (
         <Section
-          title={t("اصطلاحات", "Phrases")}
-          actions={addButton(t("افزودن اصطلاح", "Add phrase"), () =>
+          title={t("جمله‌ها و اصطلاحات", "Sentences & expressions")}
+          description={t(
+            "یک فهرست برای جمله‌های کاربردی، اصطلاح‌ها، عبارت‌های ثابت، فعل‌های عبارتی و عامیانه؛ نوع هر مورد را انتخاب کنید.",
+            "One list for useful sentences, idioms, fixed expressions, phrasal verbs and slang; pick each item's kind.",
+          )}
+          actions={addButton(t("افزودن جمله/اصطلاح", "Add sentence/expression"), () =>
             update((draft) =>
-              void draft.learning.phrases.push({
-                id: uniqueId("phrase", allIds),
+              void draft.learning.sentences.push({
+                id: uniqueId("sentence", allIds),
+                kind: "expression",
                 text: "",
                 pronunciation: { faReading: "", ipa: "" },
                 meaning: emptyLocalized(),
@@ -696,18 +709,54 @@ export function ReeTalkLearningTab({
             ),
           )}
         >
-          <IssueList issues={blockIssues("phrases")} />
-          {evidenceHint(phrases)}
+          <IssueList issues={blockIssues("sentences")} />
+          {evidenceHint(sentences)}
           <div className="card-list">
-            {phrases.map((item, index) => (
-              <PhraseCard
+            {sentences.map((item, index) => (
+              <SentenceCard
                 key={`${item.id}-${index}`}
                 item={item}
                 content={content}
-                issues={at("phrases", index)}
-                onChange={(next) => update((draft) => void (draft.learning.phrases[index] = next))}
-                onMove={(direction) => update((draft) => move(draft.learning.phrases, index, direction))}
-                onRemove={() => confirmRemove(item.id) && update((draft) => void draft.learning.phrases.splice(index, 1))}
+                issues={at("sentences", index)}
+                onChange={(next) => update((draft) => void (draft.learning.sentences[index] = next))}
+                onMove={(direction) => update((draft) => move(draft.learning.sentences, index, direction))}
+                onRemove={() => confirmRemove(item.id) && update((draft) => void draft.learning.sentences.splice(index, 1))}
+              />
+            ))}
+          </div>
+        </Section>
+      ) : null}
+
+      {block === "notes" ? (
+        <Section
+          title={t("نکته‌ها", "Notes")}
+          description={t(
+            "نکته گرامر نیست: فرهنگ، پیش‌زمینه، محاوره، تلفظ، کاربرد واقعی، اشتباه رایج، شوخی یا نکتهٔ شنیداری. نوبت‌ها اختیاری‌اند؛ بدون نوبت = نکتهٔ کل گفتگو.",
+            "A note is not grammar: culture, background, colloquial speech, pronunciation, real usage, a common mistake, humor or listening. Turns are optional; none = a note about the whole dialogue.",
+          )}
+          actions={addButton(t("افزودن نکته", "Add note"), () =>
+            update((draft) =>
+              void draft.learning.notes.push({
+                id: uniqueId("note", allIds),
+                kind: "culture",
+                title: emptyLocalized(),
+                body: emptyLocalized(),
+                evidenceTurnIds: [],
+              }),
+            ),
+          )}
+        >
+          <IssueList issues={blockIssues("notes")} />
+          {notes.length === 0 ? <p className="muted">{t("نکته‌ای نوشته نشده است.", "No note yet.")}</p> : null}
+          <div className="card-list">
+            {notes.map((item, index) => (
+              <NoteCard
+                key={`${item.id}-${index}`}
+                item={item}
+                issues={at("notes", index)}
+                onChange={(next) => update((draft) => void (draft.learning.notes[index] = next))}
+                onMove={(direction) => update((draft) => move(draft.learning.notes, index, direction))}
+                onRemove={() => confirmRemove(item.id) && update((draft) => void draft.learning.notes.splice(index, 1))}
               />
             ))}
           </div>
@@ -812,14 +861,14 @@ function WordCard({ word, content, issues, onChange, onMove, onRemove }: CardPro
   );
 }
 
-function PhraseCard({ item, content, issues, onChange, onMove, onRemove }: CardProps<ReetalkPhrase> & { item: ReetalkPhrase; content: ReetalkDraft }): React.ReactElement {
+function SentenceCard({ item, content, issues, onChange, onMove, onRemove }: CardProps<ReetalkSentence> & { item: ReetalkSentence; content: ReetalkDraft }): React.ReactElement {
   const { t } = useLang();
-  const patch = (next: Partial<ReetalkPhrase>): void => onChange({ ...item, ...next });
+  const patch = (next: Partial<ReetalkSentence>): void => onChange({ ...item, ...next });
   return (
     <CardShell
       title={item.text}
       id={item.id}
-      playKey={`phrase:${item.id}`}
+      playKey={`sentence:${item.id}`}
       evidence={item.evidenceTurnIds ?? []}
       onEvidence={(evidenceTurnIds) => patch({ evidenceTurnIds })}
       onMove={onMove}
@@ -829,7 +878,14 @@ function PhraseCard({ item, content, issues, onChange, onMove, onRemove }: CardP
       <Field label="id">
         <TextInput value={item.id} mono dir="ltr" onChange={(id) => patch({ id })} />
       </Field>
-      <Field label={t("اصطلاح", "phrase")} wide>
+      <Field label={t("نوع", "kind")}>
+        <Select
+          value={item.kind}
+          onChange={(kind) => patch({ kind })}
+          options={SENTENCE_KINDS.map((kind) => ({ value: kind, label: t(SENTENCE_KIND_LABELS[kind].fa, SENTENCE_KIND_LABELS[kind].en) }))}
+        />
+      </Field>
+      <Field label={t("متن", "text")} wide>
         <div className="row gap-sm">
           <TextInput value={item.text} dir="ltr" onChange={(text) => patch({ text })} />
           {(item.evidenceTurnIds ?? []).length === 0 ? <SuggestEvidence content={content} text={item.text} onPick={(evidenceTurnIds) => patch({ evidenceTurnIds })} /> : null}
@@ -844,6 +900,32 @@ function PhraseCard({ item, content, issues, onChange, onMove, onRemove }: CardP
       <LocalizedFields label={t("معنی", "meaning")} value={item.meaning} onChange={(meaning) => patch({ meaning })} />
       <LocalizedFields label={t("موقعیت کاربرد", "context")} value={item.context} onChange={(context) => patch({ context })} />
       <ExampleFields value={item.example} onChange={(example) => patch({ example })} />
+    </CardShell>
+  );
+}
+
+function NoteCard({ item, issues, onChange, onMove, onRemove }: CardProps<ReetalkNote> & { item: ReetalkNote }): React.ReactElement {
+  const { t } = useLang();
+  const patch = (next: Partial<ReetalkNote>): void => onChange({ ...item, ...next });
+  return (
+    <CardShell
+      title={item.title.fa || item.title.en}
+      id={item.id}
+      playKey={`note:${item.id}`}
+      evidence={item.evidenceTurnIds ?? []}
+      onEvidence={(evidenceTurnIds) => patch({ evidenceTurnIds })}
+      onMove={onMove}
+      onRemove={onRemove}
+      issues={issues}
+    >
+      <Field label="id">
+        <TextInput value={item.id} mono dir="ltr" onChange={(id) => patch({ id })} />
+      </Field>
+      <Field label={t("نوع", "kind")}>
+        <Select value={item.kind} onChange={(kind) => patch({ kind })} options={NOTE_KINDS.map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))} />
+      </Field>
+      <LocalizedFields label={t("عنوان", "title")} value={item.title} onChange={(title) => patch({ title })} />
+      <LocalizedFields label={t("متن نکته", "body")} value={item.body} rows={3} onChange={(body) => patch({ body })} />
     </CardShell>
   );
 }

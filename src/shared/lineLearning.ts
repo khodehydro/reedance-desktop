@@ -1,4 +1,4 @@
-import { alternateLineLanguage, type DraftContent, type GrammarItem, type LyricLine, type Phrase, type Word } from "./types";
+import { alternateLineLanguage, type DraftContent, type GrammarItem, type LyricLine, type Note, type Sentence, type Word } from "./types";
 
 /**
  * What Android shows in the "Learn this line" bottom sheet when a lyric line
@@ -10,22 +10,23 @@ import { alternateLineLanguage, type DraftContent, type GrammarItem, type LyricL
  * - A line in another language (badge) has an empty sheet.
  * - Grammar: every card whose `lineIds` contains the line id, OR whose
  *   `example.text` equals the line text (case/punctuation-insensitive).
- * - Notes ("نکات"): idioms, then sentences. A phrase WITH `lineId` belongs to
- *   exactly that line; a phrase WITHOUT `lineId` belongs to every line whose
- *   text equals the phrase text.
+ * - Notes ("نکته‌ها", 1.0.74): every note whose `lineIds` contains the line id
+ *   (a note without lineIds is about the whole song and only shows in the
+ *   song's Notes tab).
+ * - Sentences ("جمله‌ها و اصطلاحات", 1.0.74): one list of sentences, idioms,
+ *   expressions, phrasal verbs and slang. An item WITH `lineId` belongs to
+ *   exactly that line; an item WITHOUT `lineId` belongs to every line whose
+ *   text equals the item text.
  * - Words: one entry per token in line order — the vocabulary card of the
  *   token's `lexemeId` (cards that only occur in foreign lines are excluded),
  *   otherwise a bare gloss built from the token (surface + translations).
  *   Duplicates are collapsed by lexemeId, or by surface + translationFa.
- * - The sheet opens on the first non-empty tab: Grammar → Notes → Words.
+ * - The sheet opens on the first non-empty tab: Grammar → Notes → Sentences → Words.
  */
 
-export type LineSheetTab = "grammar" | "notes" | "words";
+export type LineSheetTab = "grammar" | "notes" | "sentences" | "words";
 
-export interface LineSheetPhrase {
-  kind: "idioms" | "sentences";
-  phrase: Phrase;
-}
+export const LINE_SHEET_TABS: readonly LineSheetTab[] = ["grammar", "notes", "sentences", "words"];
 
 export interface LineSheetWord {
   /** The vocabulary card, when the token's lexemeId has one. */
@@ -40,9 +41,10 @@ export interface LineSheetWord {
 export interface LineSheet {
   foreign: boolean;
   grammar: GrammarItem[];
-  phrases: LineSheetPhrase[];
+  notes: Note[];
+  sentences: Sentence[];
   words: LineSheetWord[];
-  /** Tab the sheet opens on (first non-empty: grammar → notes → words). */
+  /** Tab the sheet opens on (first non-empty: grammar → notes → sentences → words). */
   initialTab: LineSheetTab;
 }
 
@@ -71,7 +73,7 @@ export function foreignOnlyLexemes(draft: Pick<DraftContent, "targetLanguage" | 
   return foreign;
 }
 
-type SheetSource = Pick<DraftContent, "targetLanguage" | "locale" | "lyrics" | "vocabulary" | "grammar" | "idioms" | "sentences">;
+type SheetSource = Pick<DraftContent, "targetLanguage" | "locale" | "lyrics" | "vocabulary" | "grammar" | "sentences" | "notes">;
 
 /** Prepared lookups so computing the sheet of every line stays linear. */
 export interface LineSheetIndex {
@@ -93,18 +95,15 @@ export function lineSheet(source: SheetSource | LineSheetIndex, line: LyricLine)
   const index = "vocabulary" in source && source.vocabulary instanceof Map ? (source as LineSheetIndex) : lineSheetIndex(source as SheetSource);
   const { draft, vocabulary } = index;
   if (alternateLineLanguage(draft.targetLanguage, line)) {
-    return { foreign: true, grammar: [], phrases: [], words: [], initialTab: "words" };
+    return { foreign: true, grammar: [], notes: [], sentences: [], words: [], initialTab: "words" };
   }
   const locale = draft.locale;
   const text = lineKey(line.text, locale);
   const matchesLine = (example: string | undefined): boolean => text.length > 0 && lineKey(example ?? "", locale) === text;
 
   const grammar = draft.grammar.filter((item) => (item.lineIds ?? []).includes(line.id) || matchesLine(item.example?.text));
-  const phrases: LineSheetPhrase[] = (["idioms", "sentences"] as const).flatMap((kind) =>
-    draft[kind]
-      .filter((phrase) => (phrase.lineId ? phrase.lineId === line.id : matchesLine(phrase.text)))
-      .map((phrase) => ({ kind, phrase })),
-  );
+  const notes = (draft.notes ?? []).filter((note) => (note.lineIds ?? []).includes(line.id));
+  const sentences = draft.sentences.filter((item) => (item.lineId ? item.lineId === line.id : matchesLine(item.text)));
 
   const seen = new Set<string>();
   const words: LineSheetWord[] = [];
@@ -119,8 +118,9 @@ export function lineSheet(source: SheetSource | LineSheetIndex, line: LyricLine)
     words.push(word);
   }
 
-  const initialTab: LineSheetTab = grammar.length > 0 ? "grammar" : phrases.length > 0 ? "notes" : "words";
-  return { foreign: false, grammar, phrases, words, initialTab };
+  const initialTab: LineSheetTab =
+    grammar.length > 0 ? "grammar" : notes.length > 0 ? "notes" : sentences.length > 0 ? "sentences" : "words";
+  return { foreign: false, grammar, notes, sentences, words, initialTab };
 }
 
 /** Per-line summary used by the editor list and the validator. */
@@ -129,6 +129,7 @@ export interface LineSheetStat {
   foreign: boolean;
   grammar: number;
   notes: number;
+  sentences: number;
   words: number;
   /** Words shown as a bare token gloss (no vocabulary card) — punctuation-only tokens excluded. */
   glossOnly: number;
@@ -142,7 +143,8 @@ export function lineSheetStats(draft: SheetSource): LineSheetStat[] {
       lineId: line.id,
       foreign: sheet.foreign,
       grammar: sheet.grammar.length,
-      notes: sheet.phrases.length,
+      notes: sheet.notes.length,
+      sentences: sheet.sentences.length,
       words: sheet.words.length,
       glossOnly: sheet.words.filter((word) => !word.card && lineKey(word.lemma).length > 0).length,
     };

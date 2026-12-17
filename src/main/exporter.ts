@@ -443,14 +443,14 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       );
     }
     run(
-      `INSERT INTO export_counts(export_id, sentence_count, grammar_count, lyric_line_count, idiom_count, question_count, vocab_table_count)
+      `INSERT INTO export_counts(export_id, sentence_count, grammar_count, lyric_line_count, note_count, question_count, vocab_table_count)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
         exportId,
         lesson.sentences.length,
         lesson.grammar.length,
         lesson.lyrics.length,
-        lesson.idioms.length,
+        lesson.notes.length,
         lesson.questions.length,
         lesson.vocabularyTables.length,
       ],
@@ -620,14 +620,14 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     );
     const grammarTables = dialogue.learning.grammar.reduce((total, card) => total + card.tables.length, 0);
     run(
-      `INSERT INTO export_counts(export_id, sentence_count, grammar_count, lyric_line_count, idiom_count, question_count, vocab_table_count)
+      `INSERT INTO export_counts(export_id, sentence_count, grammar_count, lyric_line_count, note_count, question_count, vocab_table_count)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
         exportId,
-        dialogue.learning.phrases.length,
+        dialogue.learning.sentences.length,
         dialogue.learning.grammar.length,
         dialogue.turns.length,
-        0,
+        dialogue.learning.notes.length,
         dialogue.learning.questions.length,
         grammarTables,
       ],

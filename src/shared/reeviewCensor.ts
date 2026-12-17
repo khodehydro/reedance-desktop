@@ -1,5 +1,5 @@
-import type { GrammarItem, Phrase, Question, Word } from "./types";
-import type { ReeviewCard, ReeviewCensor, ReeviewCensorLogEntry, ReeviewCensorMode, ReeviewDraft, ReeviewLine, ReeviewNote } from "./reeview";
+import type { GrammarItem, Note, Question, Sentence, Word } from "./types";
+import type { ReeviewCard, ReeviewCensor, ReeviewCensorLogEntry, ReeviewCensorMode, ReeviewDraft, ReeviewLine } from "./reeview";
 
 /**
  * ReeView censorship (Studio 1.0.56, docs/interop/REEVIEW_FA.md § سانسور).
@@ -16,7 +16,7 @@ import type { ReeviewCard, ReeviewCensor, ReeviewCensorLogEntry, ReeviewCensorMo
  *
  * Everything that belonged to what was removed goes with it, so no dangling
  * reference or orphan content is left: the line's tokens, vocabulary only that
- * line had, grammar / notes / idioms / questions about it, examples quoting it
+ * line had, grammar / notes / sentences & expressions / questions about it, examples quoting it
  * (replaced by a kept line of the same word where possible) and speakers no
  * line uses any more. Each step is logged in `draft.censorLog` (studio only;
  * never published) so later checks can find text that still quotes a removed
@@ -280,13 +280,13 @@ export interface CensorRemoved {
   lines: number;
   vocabulary: number;
   grammar: number;
-  idioms: number;
+  sentences: number;
   notes: number;
   questions: number;
   speakers: number;
 }
 
-export const NO_REMOVED: CensorRemoved = { lines: 0, vocabulary: 0, grammar: 0, idioms: 0, notes: 0, questions: 0, speakers: 0 };
+export const NO_REMOVED: CensorRemoved = { lines: 0, vocabulary: 0, grammar: 0, sentences: 0, notes: 0, questions: 0, speakers: 0 };
 
 /** What one censor step did, for the confirm dialog and the log. */
 export interface CensorReport {
@@ -405,25 +405,28 @@ export function pruneCardLines(card: ReeviewCard, lineIds: ReadonlySet<string>):
     grammar.push(next);
   }
 
-  const idioms: Phrase[] = [];
-  for (const item of card.idioms ?? []) {
+  const sentences: Sentence[] = [];
+  for (const item of card.sentences ?? []) {
     const gone = item.lineId
       ? !isKeptLine(item.lineId)
       : removedTexts.some((sentence) => quotesSentence(item.text, sentence) || containsWord(plainText(sentence), item.text)) &&
         !containsWord(keptPlain, item.text);
     if (gone) {
-      removed.idioms += 1;
-      items.push({ fa: `اصطلاح «${item.text}»`, en: `idiom "${item.text}"` });
-    } else idioms.push(item);
+      removed.sentences += 1;
+      items.push({ fa: `جمله/اصطلاح «${item.text}»`, en: `sentence/expression "${item.text}"` });
+    } else sentences.push(item);
   }
 
-  const notes: ReeviewNote[] = [];
+  const notes: Note[] = [];
   for (const note of card.notes ?? []) {
-    const kept = note.lineIds.filter(isKeptLine);
-    if (kept.length === 0) {
+    // A note about lines goes with its last line; a note about the whole scene
+    // (no lineIds) goes only when it quotes a removed sentence.
+    const kept = note.lineIds ? note.lineIds.filter(isKeptLine) : null;
+    const gone = kept ? kept.length === 0 : quotesRemoved(note.bodyEn) || quotesRemoved(note.bodyFa);
+    if (gone) {
       removed.notes += 1;
       items.push({ fa: `نکتهٔ «${note.titleFa}»`, en: `note "${note.titleFa}"` });
-    } else notes.push(kept.length === note.lineIds.length ? note : { ...note, lineIds: kept });
+    } else notes.push(kept && kept.length !== note.lineIds!.length ? { ...note, lineIds: kept } : note);
   }
 
   const questions: Question[] = [];
@@ -446,7 +449,7 @@ export function pruneCardLines(card: ReeviewCard, lineIds: ReadonlySet<string>):
   }
 
   return {
-    card: { ...card, lines: keptLines, vocabulary, grammar, idioms, notes, questions },
+    card: { ...card, lines: keptLines, vocabulary, grammar, sentences, notes, questions },
     removed,
     items,
     examplesReplaced,
@@ -567,7 +570,7 @@ export function censorCard(draft: ReeviewDraft, cardId: string, options: CensorO
     lines: card.lines.length,
     vocabulary: card.vocabulary.length,
     grammar: card.grammar.length,
-    idioms: card.idioms.length,
+    sentences: card.sentences.length,
     notes: card.notes.length,
     questions: card.questions.length,
     speakers: speakers.length,

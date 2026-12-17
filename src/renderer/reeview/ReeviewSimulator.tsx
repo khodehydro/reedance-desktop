@@ -16,7 +16,8 @@ import {
   Star,
   Volume2,
 } from "lucide-react";
-import { clipStatus, formatTimecode, REEVIEW_NOTE_LABELS, type ReeviewCard, type ReeviewDraft, type ReeviewLine, type ReeviewSpeaker } from "@shared/reeview";
+import { NOTE_KIND_LABELS, SENTENCE_KIND_LABELS } from "@shared/types";
+import { clipStatus, formatTimecode, type ReeviewCard, type ReeviewDraft, type ReeviewLine, type ReeviewSpeaker } from "@shared/reeview";
 import { clipViewCard, isCensored } from "@shared/reeviewCensor";
 import type { Question, Word } from "@shared/types";
 import { useLang } from "../i18n";
@@ -39,7 +40,7 @@ import type { ReeviewApi } from "./useReeview";
  * as the app will.
  */
 
-type Tab = "lines" | "tokens" | "vocabulary" | "notes" | "practice";
+type Tab = "lines" | "tokens" | "vocabulary" | "grammar" | "sentences" | "notes" | "practice";
 type Subtitles = 0 | 1 | 2;
 const SUBTITLE_BOTH: Subtitles = 0;
 const SUBTITLE_FILM: Subtitles = 1;
@@ -126,7 +127,9 @@ export function ReeviewSimulator({
   const hiddenTabs = card
     ? [
         card.vocabulary.length === 0 ? t("واژگان", "Vocabulary") : null,
-        card.grammar.length + card.idioms.length + card.notes.length === 0 ? t("گرامر و نکته‌ها", "Grammar & notes") : null,
+        card.grammar.length === 0 ? t("گرامر", "Grammar") : null,
+        card.sentences.length === 0 ? t("جمله‌ها و اصطلاحات", "Sentences & expressions") : null,
+        card.notes.length === 0 ? t("نکته‌ها", "Notes") : null,
         card.questions.length === 0 ? t("تمرین", "Practice") : null,
       ].filter((item): item is string => !!item)
     : [];
@@ -166,8 +169,8 @@ export function ReeviewSimulator({
       <div className="rv-sim-side">
         <Callout tone="info" title={t("مثل اپ اندروید", "Like the Android app")}>
           {t(
-            "صفحهٔ فیلم، صحنه‌ها و تب‌ها همان‌طورند که در گوشی دیده می‌شوند؛ تب خالی (واژگان، گرامر و نکته‌ها، تمرین) مثل اپ پنهان می‌شود. روی هر جمله بزنید: فقط صدای همان جمله پخش می‌شود و تصویر می‌ایستد؛ «آهسته» با سرعت ۰٫۷۵. اگر کلیپ کارت بریده شده باشد از کلیپ پخش می‌شود (دقیقاً مثل اپ)؛ وگرنه از خود فیلم بین زمان‌های کارت.",
-            "The film page, scenes and tabs are what the phone shows; an empty tab (vocabulary, grammar & notes, practice) is hidden like in the app. Tap a sentence: only its sound plays and the picture pauses; «Slow» plays at 0.75. With a cut clip it plays from the clip (exactly as the app); otherwise from the film between the card's times.",
+            "صفحهٔ فیلم، صحنه‌ها و تب‌ها همان‌طورند که در گوشی دیده می‌شوند؛ تب خالی (واژگان، گرامر، جمله‌ها و اصطلاحات، نکته‌ها، تمرین) مثل اپ پنهان می‌شود. روی هر جمله بزنید: فقط صدای همان جمله پخش می‌شود و تصویر می‌ایستد؛ «آهسته» با سرعت ۰٫۷۵. اگر کلیپ کارت بریده شده باشد از کلیپ پخش می‌شود (دقیقاً مثل اپ)؛ وگرنه از خود فیلم بین زمان‌های کارت.",
+            "The film page, scenes and tabs are what the phone shows; an empty tab (vocabulary, grammar, sentences & expressions, notes, practice) is hidden like in the app. Tap a sentence: only its sound plays and the picture pauses; «Slow» plays at 0.75. With a cut clip it plays from the clip (exactly as the app); otherwise from the film between the card's times.",
           )}
         </Callout>
         <div className="rv-sim-meta small">
@@ -383,7 +386,9 @@ function SceneScreen({
   const tabs = useMemo((): Tab[] => {
     const list: Tab[] = ["lines", "tokens"];
     if (card.vocabulary.length) list.push("vocabulary");
-    if (card.grammar.length || card.idioms.length || card.notes.length) list.push("notes");
+    if (card.grammar.length) list.push("grammar");
+    if (card.sentences.length) list.push("sentences");
+    if (card.notes.length) list.push("notes");
     if (card.questions.length) list.push("practice");
     return list;
   }, [card]);
@@ -393,7 +398,9 @@ function SceneScreen({
     lines: t("جمله‌ها", "Sentences"),
     tokens: t("کلمه‌به‌کلمه", "Word by word"),
     vocabulary: t("واژگان", "Vocabulary"),
-    notes: t("گرامر و نکته‌ها", "Grammar & notes"),
+    grammar: t("گرامر", "Grammar"),
+    sentences: t("جمله‌ها و اصطلاحات", "Sentences & expressions"),
+    notes: t("نکته‌ها", "Notes"),
     practice: t("تمرین", "Practice"),
   };
 
@@ -761,7 +768,7 @@ function SceneScreen({
                 <div className="rvp-footer">{hearButton(lineOf(word.lexemeId))}</div>
               </div>
             ))
-          ) : (
+          ) : shownTab === "grammar" ? (
             <>
               {card.grammar.map((item) => (
                 <div key={item.id} className="rvp-panel">
@@ -776,23 +783,30 @@ function SceneScreen({
                   {chips(item.lineIds ?? [])}
                 </div>
               ))}
-              {card.idioms.map((item) => (
+            </>
+          ) : shownTab === "sentences" ? (
+            <>
+              {card.sentences.map((item) => (
                 <div key={item.id} className="rvp-panel">
-                  <span className="rvp-kind">{t("اصطلاح", "Idiom")}</span>
+                  <span className="rvp-kind">{t(SENTENCE_KIND_LABELS[item.kind].fa, SENTENCE_KIND_LABELS[item.kind].en)}</span>
                   <strong className="rvp-title" dir="ltr">
                     {item.text}
                   </strong>
                   <span>{item.translationFa}</span>
+                  {item.literalFa ? <span className="rvp-muted">{t("تحت‌اللفظی:", "Literally:")} {item.literalFa}</span> : null}
                   {item.contextFa ? <span className="rvp-muted">{item.contextFa}</span> : null}
                   {chips([item.lineId])}
                 </div>
               ))}
+            </>
+          ) : (
+            <>
               {card.notes.map((note) => (
                 <div key={note.id} className="rvp-panel">
-                  <span className="rvp-kind">{t(REEVIEW_NOTE_LABELS[note.kind].fa, REEVIEW_NOTE_LABELS[note.kind].en)}</span>
+                  <span className="rvp-kind">{t(NOTE_KIND_LABELS[note.kind].fa, NOTE_KIND_LABELS[note.kind].en)}</span>
                   <strong className="rvp-title">{note.titleFa}</strong>
                   <p className="rvp-body">{note.bodyFa}</p>
-                  {chips(note.lineIds)}
+                  {chips(note.lineIds ?? [])}
                 </div>
               ))}
             </>

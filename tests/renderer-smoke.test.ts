@@ -266,7 +266,8 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(/نمای کلی|Overview/.test(projectText), "the overview tab is the default");
   assert.ok(projectText.includes("تایم‌لاین"), "the timeline tab is present");
   // 1.0.68: exact song statistics with copy (row, group, all).
-  assert.equal(window.document.querySelectorAll(".stats-group").length, 8, "eight statistic groups");
+  // 1.0.74: grammar, "sentences & expressions" and notes are three groups.
+  assert.equal(window.document.querySelectorAll(".stats-group").length, 10, "ten statistic groups");
   assert.ok(window.document.querySelectorAll(".stats-row").length >= 40, "every number has its own row");
   assert.ok(/آمار دقیق آهنگ/.test(projectText) && /کپی همهٔ آمار/.test(projectText), "the stats panel and copy-all render");
 
@@ -581,7 +582,7 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(doc.querySelector(".ph-related-antonyms .ph-related-chip"), "word cards show antonyms in the simulator");
   assert.ok(doc.querySelector(".ph-learning .ph-card .ph-table"), "word tables (conjugation) render on the word card");
   assert.ok(Array.from(doc.querySelectorAll(".ph-evidence")).some((button) => /شنیدن در آهنگ/.test(button.textContent ?? "")), "cards linked to timed lines can play their part of the song");
-  // Tapping a lyric line opens Android's "Learn this line" sheet (Grammar / Notes / Words).
+  // Tapping a lyric line opens Android's "Learn this line" sheet (Grammar / Notes / Sentences / Words, 1.0.74).
   const originalPill = Array.from(doc.querySelectorAll(".ph-pill")).find((element) => (element.textContent ?? "").includes("متن اصلی")) as unknown as HTMLElement;
   originalPill.click();
   await wait(60);
@@ -592,7 +593,7 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   const sheet = doc.querySelector(".ph-line-sheet");
   assert.ok(sheet, "the line learning sheet opens");
   assert.ok(/یادگیری این خط/.test(sheet?.textContent ?? ""), "the sheet has the Android title");
-  assert.equal(sheet?.querySelectorAll(".ph-pill").length, 3, "Grammar / Notes / Words tabs");
+  assert.equal(sheet?.querySelectorAll(".ph-pill").length, 4, "Grammar / Notes / Sentences / Words tabs");
   assert.ok((sheet?.querySelector(".ph-pill.is-on")?.textContent ?? "").includes("گرامر"), "opens on the first non-empty tab (grammar)");
   assert.ok(sheet?.querySelector(".ph-line-sheet-body .ph-card"), "the grammar card of the line is shown");
   const wordsPill = Array.from(sheet?.querySelectorAll(".ph-pill") ?? []).find((element) => (element.textContent ?? "").includes("لغات")) as unknown as HTMLElement;
@@ -717,6 +718,18 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await wait(100);
   assert.ok(/G2/.test(doc.querySelectorAll(".line-learn-item")[1]?.textContent ?? ""), "a new grammar card is linked to the line");
   assert.ok(doc.querySelector(".line-learn-detail .card"), "the new card opens for editing");
+  // 1.0.74: one "sentences & expressions" list with kind filters, and a separate notes list.
+  const sentencesTab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("جمله‌ها و اصطلاحات")) as unknown as HTMLElement;
+  assert.ok(sentencesTab, "the sentences & expressions tab exists");
+  sentencesTab.click();
+  await wait(120);
+  assert.ok(doc.querySelector(".filter-chips .chip"), "sentences are filtered by kind");
+  assert.ok(/اصطلاح/.test(doc.querySelector(".filter-chips")?.textContent ?? ""), "idiom is one of the kinds");
+  const notesTab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").trim().startsWith("نکته‌ها")) as unknown as HTMLElement;
+  assert.ok(notesTab, "the notes tab exists");
+  notesTab.click();
+  await wait(120);
+  assert.ok(/داستان آهنگ/.test(doc.body.textContent ?? ""), "the notes list shows the song's notes");
   const vocabularyTab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("واژگان")) as unknown as HTMLElement;
   vocabularyTab.click();
   await wait(120);
@@ -896,7 +909,7 @@ test("the Android simulator renders a ReeTalk scenario as the chat screen", asyn
 
   const doc = window.document;
   assert.ok(doc.querySelector(".phone .ph-chat"), "the chat screen renders inside the phone frame");
-  assert.equal(doc.querySelectorAll(".ph-pills .ph-pill").length, 5, "chat + words + grammar + phrases + questions");
+  assert.equal(doc.querySelectorAll(".ph-pills .ph-pill").length, 6, "chat + words + grammar + sentences + notes + questions");
   assert.ok(doc.querySelector(".ph-cover img"), "the cover is shown before playback, like the app");
   assert.ok(doc.querySelector(".ph-hint"), "the tap-play hint bubble is shown");
   assert.equal(doc.querySelectorAll(".ph-avatar").length, 2, "both speakers have an avatar");
@@ -1324,7 +1337,7 @@ test("1.0.50: ReeView lists the film, syncs it on the timeline, edits, previews 
   tab("محتوا");
   await wait(150);
   assert.ok(doc.querySelector(".rv-editor .rv-tokens"), "sentences show their word-by-word tokens");
-  for (const label of ["واژگان", "گرامر", "اصطلاحات", "نکته‌ها", "تمرین"]) {
+  for (const label of ["واژگان", "گرامر", "جمله‌ها و اصطلاحات", "نکته‌ها", "تمرین"]) {
     const sub = Array.from(doc.querySelectorAll(".rv-edit-body .tab")).find((item) => (item.textContent ?? "").includes(label));
     assert.ok(sub, `content part ${label}`);
     (sub as unknown as HTMLElement).click();
@@ -1337,8 +1350,8 @@ test("1.0.50: ReeView lists the film, syncs it on the timeline, edits, previews 
   await wait(150);
   assert.ok(doc.querySelectorAll(".rv-phone .rv-sim-line").length >= 2, "the phone lists the sentences");
   assert.ok((doc.querySelector(".rv-phone .rv-sim-line") as unknown as HTMLButtonElement).disabled, "no sound source yet");
-  // The tabs of the Android scene page: grammar, idioms and notes share one tab like in the app.
-  for (const label of ["کلمه‌به‌کلمه", "واژگان", "گرامر و نکته‌ها", "تمرین"]) {
+  // The tabs of the Android scene page (1.0.74): grammar, sentences & expressions and notes are separate tabs.
+  for (const label of ["کلمه‌به‌کلمه", "واژگان", "گرامر", "جمله‌ها و اصطلاحات", "نکته‌ها", "تمرین"]) {
     const sub = Array.from(doc.querySelectorAll(".rv-sim-tabs button")).find((item) => (item.textContent ?? "") === label);
     assert.ok(sub, `phone tab ${label}`);
     (sub as unknown as HTMLElement).click();

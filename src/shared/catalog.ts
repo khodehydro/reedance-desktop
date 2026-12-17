@@ -2,7 +2,7 @@ import type { CatalogAccess, ContentAccessTier } from "./access";
 import { catalogAccessOf } from "./access";
 import type { PublishedReeview } from "./reeview";
 import type { VoiceFocus, VoiceGender } from "./songVoices";
-import type { Lesson, Level, ReetalkDialogue, TargetLanguage } from "./types";
+import { NOTE_KINDS, SENTENCE_KINDS, type Lesson, type Level, type NoteKind, type ReetalkDialogue, type SentenceKind, type TargetLanguage } from "./types";
 
 /**
  * `catalog.json` (Studio 1.0.73): the catalog record of a pack, written by the
@@ -83,11 +83,26 @@ export interface CatalogGrammar {
   titleEn: string;
 }
 
-export interface CatalogPhrase {
+/** One item of "sentences & expressions" (1.0.74: sentences and idioms are one list). */
+export interface CatalogSentence {
   id: string;
+  kind: SentenceKind;
   text: string;
   translationFa: string;
   translationEn: string;
+}
+
+/** A note that is not grammar (1.0.74). */
+export interface CatalogNote {
+  id: string;
+  kind: NoteKind;
+  titleFa: string;
+  titleEn?: string;
+}
+
+export interface CatalogKindCounts<K extends string> {
+  total: number;
+  byKind: Record<K, number>;
 }
 
 export interface CatalogQuestionCounts {
@@ -110,8 +125,8 @@ export interface SongCatalog extends CatalogBase {
     lyricLines: number;
     vocabulary: number;
     grammar: number;
-    idioms: number;
-    sentences: number;
+    sentences: CatalogKindCounts<SentenceKind>;
+    notes: CatalogKindCounts<NoteKind>;
     vocabularyTables: number;
     questions: CatalogQuestionCounts;
     storyPages: number;
@@ -123,15 +138,15 @@ export interface SongCatalog extends CatalogBase {
   };
   vocabulary: CatalogWord[];
   grammar: CatalogGrammar[];
-  idioms: CatalogPhrase[];
-  sentences: CatalogPhrase[];
+  sentences: CatalogSentence[];
+  notes: CatalogNote[];
   story: { title: string; pages: number; lines: number; audioDurationMs: number | null } | null;
   voices: {
     teacher: { nameFa: string | null; gender: VoiceGender | null };
     totalDurationMs: number;
     boxes: { id: string; titleFa: string; focus: VoiceFocus; durationMs: number; checks: number }[];
   } | null;
-  highlights: { vocabulary: string[]; grammar: string[]; idioms: string[]; sentences: string[] } | null;
+  highlights: { vocabulary: string[]; grammar: string[]; sentences: string[] } | null;
 }
 
 export interface ReetalkCatalog extends CatalogBase {
@@ -148,12 +163,14 @@ export interface ReetalkCatalog extends CatalogBase {
     turns: number;
     words: number;
     grammar: number;
-    phrases: number;
+    sentences: CatalogKindCounts<SentenceKind>;
+    notes: CatalogKindCounts<NoteKind>;
     questions: { total: number; gist: number; detail: number; review: number };
   };
   words: { id: string; text: string; meaningFa: string; meaningEn: string }[];
   grammar: { id: string; titleFa: string; titleEn: string }[];
-  phrases: { id: string; text: string; meaningFa: string; meaningEn: string }[];
+  sentences: { id: string; kind: SentenceKind; text: string; meaningFa: string; meaningEn: string }[];
+  notes: { id: string; kind: NoteKind; titleFa: string; titleEn: string }[];
 }
 
 export interface ReeviewCatalog extends CatalogBase {
@@ -173,8 +190,8 @@ export interface ReeviewCatalog extends CatalogBase {
     lines: number;
     vocabulary: number;
     grammar: number;
-    idioms: number;
-    notes: number;
+    sentences: CatalogKindCounts<SentenceKind>;
+    notes: CatalogKindCounts<NoteKind>;
     questions: CatalogQuestionCounts;
   };
   cards: {
@@ -185,14 +202,17 @@ export interface ReeviewCatalog extends CatalogBase {
     lines: number;
     vocabulary: number;
     grammar: number;
-    idioms: number;
+    sentences: number;
     notes: number;
     questions: number;
   }[];
   /** Every word of the film once (first card wins), in card order. */
   vocabulary: CatalogWord[];
   grammar: CatalogGrammar[];
-  idioms: CatalogPhrase[];
+  /** Every sentence/expression of the film once (first card wins by id), in card order. */
+  sentences: CatalogSentence[];
+  /** Every note of the film with the card it belongs to, in card order. */
+  notes: (CatalogNote & { cardId: string })[];
 }
 
 export type PackCatalog = SongCatalog | ReetalkCatalog | ReeviewCatalog;
@@ -236,8 +256,19 @@ function grammar(item: Lesson["grammar"][number]): CatalogGrammar {
   return { id: item.id, tagFa: item.tagFa, tagEn: item.tagEn, titleFa: item.titleFa, titleEn: item.titleEn };
 }
 
-function phrase(item: Lesson["idioms"][number]): CatalogPhrase {
-  return { id: item.id, text: item.text, translationFa: item.translationFa, translationEn: item.translationEn };
+function sentence(item: Lesson["sentences"][number]): CatalogSentence {
+  return { id: item.id, kind: item.kind, text: item.text, translationFa: item.translationFa, translationEn: item.translationEn };
+}
+
+function note(item: Lesson["notes"][number]): CatalogNote {
+  return { id: item.id, kind: item.kind, titleFa: item.titleFa, ...(item.titleEn ? { titleEn: item.titleEn } : {}) };
+}
+
+/** Totals per kind, every kind present (0 when absent) in the contract order. */
+function kindCounts<K extends string>(kinds: readonly K[], items: readonly { kind: K }[]): CatalogKindCounts<K> {
+  const byKind = {} as Record<K, number>;
+  for (const kind of kinds) byKind[kind] = items.filter((item) => item.kind === kind).length;
+  return { total: items.length, byKind };
 }
 
 function base<K extends CatalogKind>(kind: K, id: string, content: { targetLanguage: TargetLanguage; locale: string; level: Level; access: { tier: ContentAccessTier } }, version: number, facts: PackFacts) {
@@ -295,8 +326,8 @@ export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
       lyricLines: lesson.lyrics.length,
       vocabulary: lesson.vocabulary.length,
       grammar: lesson.grammar.length,
-      idioms: lesson.idioms.length,
-      sentences: lesson.sentences.length,
+      sentences: kindCounts(SENTENCE_KINDS, lesson.sentences),
+      notes: kindCounts(NOTE_KINDS, lesson.notes),
       vocabularyTables: lesson.vocabularyTables.length,
       questions: questionCounts(lesson.questions),
       storyPages: lesson.story?.pages.length ?? 0,
@@ -308,8 +339,8 @@ export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
     },
     vocabulary: lesson.vocabulary.map(word),
     grammar: lesson.grammar.map(grammar),
-    idioms: lesson.idioms.map(phrase),
-    sentences: lesson.sentences.map(phrase),
+    sentences: lesson.sentences.map(sentence),
+    notes: lesson.notes.map(note),
     story: lesson.story
       ? { title: lesson.story.title, pages: lesson.story.pages.length, lines: storyLines, audioDurationMs: lesson.media.storyAudio?.durationMs ?? null }
       : null,
@@ -324,7 +355,6 @@ export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
       ? {
           vocabulary: (lesson.highlights.vocabulary ?? []).map((item) => item.lexemeId),
           grammar: (lesson.highlights.grammar ?? []).map((item) => item.grammarId),
-          idioms: (lesson.highlights.idioms ?? []).map((item) => item.idiomId),
           sentences: (lesson.highlights.sentences ?? []).map((item) => item.sentenceId),
         }
       : null,
@@ -348,12 +378,14 @@ export function reetalkCatalog(dialogue: ReetalkDialogue, facts: PackFacts): Ree
       turns: dialogue.turns.length,
       words: dialogue.learning.words.length,
       grammar: dialogue.learning.grammar.length,
-      phrases: dialogue.learning.phrases.length,
+      sentences: kindCounts(SENTENCE_KINDS, dialogue.learning.sentences),
+      notes: kindCounts(NOTE_KINDS, dialogue.learning.notes),
       questions: { total: dialogue.learning.questions.length, gist: stage("gist"), detail: stage("detail"), review: stage("review") },
     },
     words: dialogue.learning.words.map((item) => ({ id: item.id, text: item.text, meaningFa: item.meaning.fa, meaningEn: item.meaning.en })),
     grammar: dialogue.learning.grammar.map((item) => ({ id: item.id, titleFa: item.title.fa, titleEn: item.title.en })),
-    phrases: dialogue.learning.phrases.map((item) => ({ id: item.id, text: item.text, meaningFa: item.meaning.fa, meaningEn: item.meaning.en })),
+    sentences: dialogue.learning.sentences.map((item) => ({ id: item.id, kind: item.kind, text: item.text, meaningFa: item.meaning.fa, meaningEn: item.meaning.en })),
+    notes: dialogue.learning.notes.map((item) => ({ id: item.id, kind: item.kind, titleFa: item.title.fa, titleEn: item.title.en })),
     ...packagePart(facts),
   };
 }
@@ -363,14 +395,16 @@ export function reeviewCatalog(film: PublishedReeview, facts: PackFacts): Reevie
   const allQuestions = cards.flatMap((card) => card.questions);
   const seenWords = new Set<string>();
   const seenGrammar = new Set<string>();
-  const seenIdioms = new Set<string>();
+  const seenSentences = new Set<string>();
   const vocabulary: CatalogWord[] = [];
   const grammarList: CatalogGrammar[] = [];
-  const idioms: CatalogPhrase[] = [];
+  const sentences: CatalogSentence[] = [];
+  const notes: (CatalogNote & { cardId: string })[] = [];
   for (const card of cards) {
     for (const item of card.vocabulary) if (!seenWords.has(item.lexemeId) && seenWords.add(item.lexemeId)) vocabulary.push(word(item));
     for (const item of card.grammar) if (!seenGrammar.has(item.id) && seenGrammar.add(item.id)) grammarList.push(grammar(item));
-    for (const item of card.idioms) if (!seenIdioms.has(item.id) && seenIdioms.add(item.id)) idioms.push(phrase(item));
+    for (const item of card.sentences) if (!seenSentences.has(item.id) && seenSentences.add(item.id)) sentences.push(sentence(item));
+    for (const item of card.notes) notes.push({ cardId: card.id, ...note(item) });
   }
   const work = film.work;
   return {
@@ -396,8 +430,8 @@ export function reeviewCatalog(film: PublishedReeview, facts: PackFacts): Reevie
       lines: cards.reduce((sum, card) => sum + card.lines.length, 0),
       vocabulary: vocabulary.length,
       grammar: grammarList.length,
-      idioms: idioms.length,
-      notes: cards.reduce((sum, card) => sum + card.notes.length, 0),
+      sentences: kindCounts(SENTENCE_KINDS, sentences),
+      notes: kindCounts(NOTE_KINDS, notes),
       questions: questionCounts(allQuestions),
     },
     cards: cards.map((card) => ({
@@ -408,13 +442,14 @@ export function reeviewCatalog(film: PublishedReeview, facts: PackFacts): Reevie
       lines: card.lines.length,
       vocabulary: card.vocabulary.length,
       grammar: card.grammar.length,
-      idioms: card.idioms.length,
+      sentences: card.sentences.length,
       notes: card.notes.length,
       questions: card.questions.length,
     })),
     vocabulary,
     grammar: grammarList,
-    idioms,
+    sentences,
+    notes,
     ...packagePart(facts),
   };
 }

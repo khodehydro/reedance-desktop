@@ -8,7 +8,7 @@
   "access": "free",
   "accessTier": "free",
   "packageVersion": 3,
-  "packageSizeBytes": 7529,
+  "packageSizeBytes": 8122,
   "dialogueId": "en-t01-s01",
   "categoryId": "introductions",
   "titleFa": "اولین سلام سارا و امیر",
@@ -32,7 +32,29 @@
     "turns": 8,
     "words": 22,
     "grammar": 5,
-    "phrases": 8,
+    "sentences": {
+      "total": 8,
+      "byKind": {
+        "sentence": 3,
+        "idiom": 0,
+        "expression": 5,
+        "phrasalVerb": 0,
+        "slang": 0
+      }
+    },
+    "notes": {
+      "total": 3,
+      "byKind": {
+        "culture": 1,
+        "background": 0,
+        "colloquial": 0,
+        "pronunciation": 1,
+        "usage": 1,
+        "mistake": 0,
+        "humor": 0,
+        "listening": 0
+      }
+    },
     "questions": {
       "total": 3,
       "gist": 1,
@@ -201,65 +223,93 @@
       "titleEn": "Degree, addition and coordination"
     }
   ],
-  "phrases": [
+  "sentences": [
     {
       "id": "hello",
+      "kind": "expression",
       "text": "Hello!",
       "meaningFa": "سلام!",
       "meaningEn": "Hello!"
     },
     {
       "id": "hi",
+      "kind": "expression",
       "text": "Hi, Sara!",
       "meaningFa": "سلام، سارا!",
       "meaningEn": "Hi, Sara!"
     },
     {
       "id": "how-are-you",
+      "kind": "sentence",
       "text": "How are you today?",
       "meaningFa": "امروز حالت چطور است؟",
       "meaningEn": "How are you today?"
     },
     {
       "id": "fine-thanks",
+      "kind": "sentence",
       "text": "I am fine, thank you.",
       "meaningFa": "خوبم، ممنونم.",
       "meaningEn": "I am well, thank you."
     },
     {
       "id": "nice-to-meet",
+      "kind": "expression",
       "text": "It is very nice to meet you.",
       "meaningFa": "از آشنایی با تو خیلی خوشوقتم.",
       "meaningEn": "It is very nice to meet you."
     },
     {
       "id": "happy-to-meet",
+      "kind": "sentence",
       "text": "I am happy to meet you too.",
       "meaningFa": "من هم از آشنایی با تو خوشحالم.",
       "meaningEn": "I am happy to meet you too."
     },
     {
       "id": "glad-to-hear",
+      "kind": "expression",
       "text": "I am glad to hear that.",
       "meaningFa": "از شنیدن این حرف خوشحالم.",
       "meaningEn": "I am glad to hear that."
     },
     {
       "id": "thank-you",
+      "kind": "expression",
       "text": "Thank you, Sara.",
       "meaningFa": "ممنونم، سارا.",
       "meaningEn": "Thank you, Sara."
     }
   ],
+  "notes": [
+    {
+      "id": "note-hi-hello",
+      "kind": "usage",
+      "titleFa": "Hi یا Hello؟",
+      "titleEn": "Hi or Hello?"
+    },
+    {
+      "id": "note-fine-thanks",
+      "kind": "culture",
+      "titleFa": "How are you جواب طولانی نمی‌خواهد",
+      "titleEn": "How are you does not want a long answer"
+    },
+    {
+      "id": "note-meet-you-linking",
+      "kind": "pronunciation",
+      "titleFa": "meet you سریع: میچو",
+      "titleEn": "Fast meet you: meechoo"
+    }
+  ],
   "package": {
     "fileName": "v000003.rdpack",
-    "sizeBytes": 7529,
-    "sha256": "2748a8239ffd9de9d48427c33e0c96adf10e355b2cba98e71af0f6eb1c0b9556",
+    "sizeBytes": 8122,
+    "sha256": "fdbfe6b53172317574fc6ab1cce5d00bd4aab4e5c3bb159af81900a0366c39ee",
     "encryptionKeyId": "enc-main",
     "entries": [
       {
         "name": "dialogue.json",
-        "sizeBytes": 45357
+        "sizeBytes": 47531
       },
       {
         "name": "audio.wav",
@@ -267,7 +317,7 @@
       }
     ],
     "storage": {
-      "keptBytes": 45357,
+      "keptBytes": 47531,
       "removableBytes": 64044
     }
   },

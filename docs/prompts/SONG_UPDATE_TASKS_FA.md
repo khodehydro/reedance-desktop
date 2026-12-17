@@ -1,5 +1,7 @@
 # فهرست کارهای این دور: آهنگ‌ها در Reedance Studio 1.0.31
 
+> ⚠️ **از Reedance Studio 1.0.74:** فهرست `idioms` حذف شد و اصطلاح‌ها با `kind` در `sentences` («جمله‌ها و اصطلاحات») هستند؛ `highlights.idioms` به `highlights.sentences` (سقف ۸) و `links.idiomIds` ویس‌ها به `sentenceIds` رفت؛ «نکتهٔ معنایی» و هر کارت غیرگرامری دیگر از `grammar` به فهرست تازهٔ `notes` (حداقل ۳) می‌رود؛ یادداشت متنی اپراتور `authorNotes` است. هر جا این سند از `idioms`، «اصطلاحات» یا «نکتهٔ معنایی» حرف می‌زند، طبق [`CONTENT_SENTENCES_NOTES_PROMPT_FA.md`](CONTENT_SENTENCES_NOTES_PROMPT_FA.md) عمل کن؛ آن سند بر این یکی مقدم است.
+
 > **به‌روزرسانی 1.0.67:** «کلاس آهنگ» به‌کلی حذف شده است. هیچ جیسون آهنگی (`.rddraft.json` یا `lesson.json`) کلید `class` ندارد و بسته فایل `class-teacher.*`/`class-model.*` ندارد. ویس‌های مدرس (`voices`) جایش را گرفته‌اند. راهنمای کامل: [`SONG_DRAFT_AGENT_PROMPT_FA.md`](SONG_DRAFT_AGENT_PROMPT_FA.md) بند ۴ بخش ۱.
 
 > **چه چیزی عوض شد:** از استودیو **1.0.31** هیچ گزینه‌ای برای خاموش کردن انتشار نمانده است. بستهٔ هر آهنگ **همیشه** این‌ها را دارد:

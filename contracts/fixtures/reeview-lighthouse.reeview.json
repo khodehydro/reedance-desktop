@@ -268,9 +268,10 @@
           }
         }
       ],
-      "idioms": [
+      "sentences": [
         {
           "id": "c-1-i-1",
+          "kind": "idiom",
           "lineId": "c-1-l-3",
           "text": "to be exact",
           "translationFa": "دقیقش را بخواهی",
@@ -440,7 +441,7 @@
         }
       ],
       "grammar": [],
-      "idioms": [],
+      "sentences": [],
       "notes": [
         {
           "id": "c-2-n-1",
@@ -652,7 +653,7 @@
           }
         }
       ],
-      "idioms": [],
+      "sentences": [],
       "notes": [
         {
           "id": "c-3-n-1",
@@ -798,7 +799,7 @@
         }
       ],
       "grammar": [],
-      "idioms": [],
+      "sentences": [],
       "notes": [
         {
           "id": "c-4-n-1",
@@ -993,9 +994,10 @@
           }
         }
       ],
-      "idioms": [
+      "sentences": [
         {
           "id": "c-5-i-1",
+          "kind": "phrasalVerb",
           "lineId": "c-5-l-1",
           "text": "pull (something) off",
           "translationFa": "از پس کاری برآمدن",

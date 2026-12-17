@@ -21,7 +21,7 @@ import {
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { languageName } from "../lineLanguage";
-import { alternateLineLanguage } from "@shared/types";
+import { alternateLineLanguage, NOTE_KIND_LABELS, SENTENCE_KIND_LABELS } from "@shared/types";
 import { lineSheet, lineSheetIndex, type LineSheetTab } from "@shared/lineLearning";
 import { boldLexemes, isBoldToken } from "@shared/highlights";
 import { resolveStoryTimings, storyTimingLines } from "@shared/storyTiming";
@@ -602,7 +602,7 @@ function ReeTalkSimulator({ detail, draft, timings, editor }: { detail: ProjectD
   };
   const hearLabel = t("شنیدن در مکالمه", "Hear it in the dialogue");
 
-  const tabs = [t("چت", "Chat"), t("لغات", "Words"), t("گرامر", "Grammar"), t("اصطلاحات", "Phrases"), t("سؤالات", "Questions")];
+  const tabs = [t("چت", "Chat"), t("لغات", "Words"), t("گرامر", "Grammar"), t("جمله‌ها و اصطلاحات", "Sentences"), t("نکته‌ها", "Notes"), t("سؤالات", "Questions")];
   const visibleTurns = draft.turns.slice(0, revealed).map((turn, index) => ({ turn, index }));
   const messages = listMode ? visibleTurns : visibleTurns.slice(-2);
   const activeSpeaker = active >= 0 ? speakerIndex.get(draft.turns[active].speakerId) ?? 0 : -1;
@@ -790,8 +790,9 @@ function ReeTalkSimulator({ detail, draft, timings, editor }: { detail: ProjectD
                 </article>
               ))}
             {tab === 3 &&
-              draft.learning.phrases.map((phrase) => (
+              draft.learning.sentences.map((phrase) => (
                 <article key={phrase.id} className="ph-card">
+                  <span className="ph-chip">{t(SENTENCE_KIND_LABELS[phrase.kind].fa, SENTENCE_KIND_LABELS[phrase.kind].en)}</span>
                   <div className="ph-card-head" dir="ltr">
                     <strong>{phrase.text}</strong>
                     <span className="ph-ipa">{phrase.pronunciation.ipa}</span>
@@ -804,6 +805,19 @@ function ReeTalkSimulator({ detail, draft, timings, editor }: { detail: ProjectD
                 </article>
               ))}
             {tab === 4 &&
+              (draft.learning.notes.length === 0 ? (
+                <p className="ph-line-sheet-empty">{t("این گفتگو نکته‌ای ندارد.", "This dialogue has no notes.")}</p>
+              ) : (
+                draft.learning.notes.map((note) => (
+                  <article key={note.id} className="ph-card">
+                    <span className="ph-chip">{t(NOTE_KIND_LABELS[note.kind].fa, NOTE_KIND_LABELS[note.kind].en)}</span>
+                    <strong>{note.title.fa}</strong>
+                    <p>{note.body.fa}</p>
+                    <HearButton range={unitRange(note.evidenceTurnIds, timings)} label={hearLabel} onPlay={player.playRange} />
+                  </article>
+                ))
+              ))}
+            {tab === 5 &&
               draft.learning.questions.map((question) => <QuestionCard key={question.id} question={question} onEvidence={() => playEvidence(question)} />)}
           </div>
         )}
@@ -1308,7 +1322,7 @@ function StoryReaderSim({ detail, draft, audioRemoved = false }: { detail: Proje
 
 /**
  * Android "Learn this line" bottom sheet (`LineLearningSheet.kt`): title, the
- * line and its translation, then Grammar / Notes / Words pages. The content is
+ * line and its translation, then Grammar / Notes / Sentences / Words pages. The content is
  * selected by `@shared/lineLearning`, the same rules the phone uses.
  */
 function LineLearningSheet({
@@ -1332,7 +1346,8 @@ function LineLearningSheet({
     draft.lyrics.filter((item) => item.tokens.some((token) => token.lexemeId === lexemeId)).map((item) => item.id);
   const tabs: { id: LineSheetTab; label: string; count: number }[] = [
     { id: "grammar", label: t("گرامر", "Grammar"), count: sheet.grammar.length },
-    { id: "notes", label: t("نکات", "Notes"), count: sheet.phrases.length },
+    { id: "notes", label: t("نکته‌ها", "Notes"), count: sheet.notes.length },
+    { id: "sentences", label: t("جمله‌ها", "Sentences"), count: sheet.sentences.length },
     { id: "words", label: t("لغات", "Words"), count: sheet.words.length },
   ];
   const count = tabs.find((item) => item.id === tab)?.count ?? 0;
@@ -1384,13 +1399,24 @@ function LineLearningSheet({
               ))
             : null}
           {tab === "notes"
-            ? sheet.phrases.map(({ kind, phrase }) => (
-                <article key={`${kind}:${phrase.id}`} className="ph-card">
-                  <span className="ph-chip">{kind === "idioms" ? t("اصطلاح", "Idiom") : t("جمله", "Sentence")}</span>
+            ? sheet.notes.map((note) => (
+                <article key={note.id} className="ph-card">
+                  <span className="ph-chip">{t(NOTE_KIND_LABELS[note.kind].fa, NOTE_KIND_LABELS[note.kind].en)}</span>
+                  <strong>{note.titleFa}</strong>
+                  <p>{note.bodyFa}</p>
+                  <HearButton range={unitRange(note.lineIds?.length ? note.lineIds : [line.id], timings)} label={hear} onPlay={onPlay} />
+                </article>
+              ))
+            : null}
+          {tab === "sentences"
+            ? sheet.sentences.map((phrase) => (
+                <article key={phrase.id} className="ph-card">
+                  <span className="ph-chip">{t(SENTENCE_KIND_LABELS[phrase.kind].fa, SENTENCE_KIND_LABELS[phrase.kind].en)}</span>
                   <div className="ph-card-head" dir="ltr">
                     <strong>{phrase.text}</strong>
                   </div>
                   <div>{phrase.translationFa}</div>
+                  {phrase.literalFa ? <div className="ph-muted">{t("تحت‌اللفظی:", "Literally:")} {phrase.literalFa}</div> : null}
                   {phrase.contextFa ? <div className="ph-context">{phrase.contextFa}</div> : null}
                   <HearButton range={unitRange([phrase.lineId ?? line.id], timings)} label={hear} onPlay={onPlay} />
                 </article>
@@ -1483,13 +1509,24 @@ function SongCards({
           <HearButton range={unitRange(item.lineIds, timings)} label={hear} onPlay={onPlay} />
         </article>
       ))}
-      {draft.idioms.length + draft.sentences.length > 0 && <div className="ph-section-title">{t("اصطلاح‌ها و جمله‌ها", "Idioms & sentences")}</div>}
-      {[...draft.idioms, ...draft.sentences].map((phrase) => (
+      {draft.notes.length > 0 && <div className="ph-section-title">{t("نکته‌ها", "Notes")}</div>}
+      {draft.notes.map((note) => (
+        <article key={note.id} className="ph-card">
+          <span className="ph-chip">{t(NOTE_KIND_LABELS[note.kind].fa, NOTE_KIND_LABELS[note.kind].en)}</span>
+          <strong>{note.titleFa}</strong>
+          <p>{note.bodyFa}</p>
+          {note.lineIds?.length ? <HearButton range={unitRange(note.lineIds, timings)} label={hear} onPlay={onPlay} /> : null}
+        </article>
+      ))}
+      {draft.sentences.length > 0 && <div className="ph-section-title">{t("جمله‌ها و اصطلاحات", "Sentences & expressions")}</div>}
+      {draft.sentences.map((phrase) => (
         <article key={phrase.id} className="ph-card">
+          <span className="ph-chip">{t(SENTENCE_KIND_LABELS[phrase.kind].fa, SENTENCE_KIND_LABELS[phrase.kind].en)}</span>
           <div className="ph-card-head" dir="ltr">
             <strong>{phrase.text}</strong>
           </div>
           <div>{phrase.translationFa}</div>
+                  {phrase.literalFa ? <div className="ph-muted">{t("تحت‌اللفظی:", "Literally:")} {phrase.literalFa}</div> : null}
           {phrase.contextFa ? <div className="ph-context">{phrase.contextFa}</div> : null}
           <HearButton range={unitRange(one(phrase.lineId), timings)} label={hear} onPlay={onPlay} />
         </article>

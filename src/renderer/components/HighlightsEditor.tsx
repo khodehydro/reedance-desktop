@@ -22,8 +22,7 @@ import type { UpdateContent } from "./ProjectPage";
 const KIND_LABEL: Record<HighlightKind, { fa: string; en: string; unitFa: string; unitEn: string }> = {
   vocabulary: { fa: "واژه‌های مهم", en: "Key words", unitFa: "واژه", unitEn: "words" },
   grammar: { fa: "گرامرهای مهم", en: "Key grammar", unitFa: "کارت گرامر", unitEn: "grammar cards" },
-  idioms: { fa: "اصطلاح‌های مهم", en: "Key idioms", unitFa: "اصطلاح", unitEn: "idioms" },
-  sentences: { fa: "جمله‌های کاربردی مهم", en: "Key sentences", unitFa: "جمله", unitEn: "sentences" },
+  sentences: { fa: "جمله‌ها و اصطلاحات مهم", en: "Key sentences & expressions", unitFa: "جمله/اصطلاح", unitEn: "sentences & expressions" },
 };
 
 /** Short label of an item for the lists (lemma, card title, phrase text). */
@@ -36,12 +35,12 @@ function itemLabel(content: DraftContent, kind: HighlightKind, id: string): { ma
     const card = content.grammar.find((item) => item.id === id);
     return card ? { main: card.titleFa || card.titleEn || id, sub: card.tagFa } : null;
   }
-  const phrase = content[kind].find((item) => item.id === id);
-  return phrase ? { main: phrase.text || id, sub: phrase.translationFa } : null;
+  const item = content.sentences.find((entry) => entry.id === id);
+  return item ? { main: item.text || id, sub: item.translationFa } : null;
 }
 
 /**
- * Star toggle shown in the header of every word / grammar / idiom / sentence
+ * Star toggle shown in the header of every word / grammar / sentence-or-expression
  * card: on = part of the song's "most important" list (with its position).
  */
 export function HighlightStar({
@@ -95,8 +94,8 @@ export function HighlightsEditor({ content, update }: { content: DraftContent; u
       <Callout tone="info" title={t("«مهم‌ها» چیست؟", "What are highlights?")}>
         <p>
           {t(
-            "مهم‌ترین و کاربردی‌ترین واژه‌ها، گرامرها، اصطلاح‌ها و جمله‌های همین آهنگ، به ترتیب پیشنهادی یادگیری. کاربری که حوصلهٔ کل درس را ندارد، در اپ با «فقط مهم‌ها» همین‌ها را می‌خواند. چیزی تکرار نمی‌شود: هر مورد فقط به کارت موجودش اشاره می‌کند. با ستارهٔ ☆ روی هر کارت هم می‌توانید اضافه یا حذف کنید.",
-            "The most useful words, grammar, idioms and sentences of this song, in the recommended learning order. A learner with little time reads only these in the app (\"Highlights only\"). Nothing is duplicated: every entry points at its existing card. The ☆ star on each card adds or removes it too.",
+            "مهم‌ترین و کاربردی‌ترین واژه‌ها، گرامرها، و جمله‌ها و اصطلاحات همین آهنگ، به ترتیب پیشنهادی یادگیری. کاربری که حوصلهٔ کل درس را ندارد، در اپ با «فقط مهم‌ها» همین‌ها را می‌خواند. چیزی تکرار نمی‌شود: هر مورد فقط به کارت موجودش اشاره می‌کند. با ستارهٔ ☆ روی هر کارت هم می‌توانید اضافه یا حذف کنید.",
+            "The most useful words, grammar, and sentences & expressions of this song, in the recommended learning order. A learner with little time reads only these in the app (\"Highlights only\"). Nothing is duplicated: every entry points at its existing card. The ☆ star on each card adds or removes it too.",
           )}
         </p>
         <p className="tiny">

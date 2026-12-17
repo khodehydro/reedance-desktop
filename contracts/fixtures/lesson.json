@@ -190,9 +190,20 @@
       }
     }
   ],
-  "idioms": [
+  "sentences": [
+    {
+      "id": "hope-sentence",
+      "kind": "sentence",
+      "text": "I keep hope alive.",
+      "translationFa": "من امید را زنده نگه می‌دارم.",
+      "translationEn": "I hold on to hope.",
+      "contextFa": "برای حفظ امید.",
+      "contextEn": "For keeping hope.",
+      "lineId": "line-2"
+    },
     {
       "id": "one-step",
+      "kind": "idiom",
       "text": "one step at a time",
       "translationFa": "قدم‌به‌قدم",
       "translationEn": "gradually",
@@ -201,15 +212,36 @@
       "lineId": "line-1"
     }
   ],
-  "sentences": [
+  "notes": [
     {
-      "id": "hope-sentence",
-      "text": "I keep hope alive.",
-      "translationFa": "من امید را زنده نگه می‌دارم.",
-      "translationEn": "I hold on to hope.",
-      "contextFa": "برای حفظ امید.",
-      "contextEn": "For keeping hope.",
-      "lineId": "line-2"
+      "id": "note-quiet-background",
+      "kind": "background",
+      "titleFa": "دربارهٔ این آهنگ",
+      "titleEn": "About this song",
+      "bodyFa": "این متن برای آزمون‌ها نوشته شده است: گوینده با قدم‌های کوچک و آرام جلو می‌رود و امیدش را از دست نمی‌دهد.",
+      "bodyEn": "This text was written for the tests: the speaker moves forward in small, quiet steps and never loses hope."
+    },
+    {
+      "id": "note-keep-alive",
+      "kind": "usage",
+      "titleFa": "keep something alive در گفتار روزمره",
+      "titleEn": "keep something alive in everyday speech",
+      "bodyFa": "keep … alive فقط برای امید نیست؛ برای یک سنت، یک دوستی یا یک خاطره هم به کار می‌رود.",
+      "bodyEn": "keep … alive is not only for hope; people also say it about a tradition, a friendship or a memory.",
+      "lineIds": [
+        "line-2"
+      ]
+    },
+    {
+      "id": "note-one-step-stress",
+      "kind": "pronunciation",
+      "titleFa": "تکیه روی quiet و step",
+      "titleEn": "Stress on quiet and step",
+      "bodyFa": "در One quiet step تکیهٔ اصلی روی quiet و step است و one کوتاه و سبک گفته می‌شود.",
+      "bodyEn": "In One quiet step the main stress falls on quiet and step; one is short and light.",
+      "lineIds": [
+        "line-1"
+      ]
     }
   ],
   "vocabularyTables": [

@@ -8,15 +8,14 @@ import type { DraftContent, HighlightReason, LessonHighlights } from "./types";
  * Contract: contracts/lesson-highlights.fragment.json. Every entry points at
  * an item that already exists in the same song; nothing is duplicated.
  */
-export type HighlightKind = "vocabulary" | "grammar" | "idioms" | "sentences";
+export type HighlightKind = "vocabulary" | "grammar" | "sentences";
 
-export const HIGHLIGHT_KINDS: readonly HighlightKind[] = ["vocabulary", "grammar", "idioms", "sentences"];
+export const HIGHLIGHT_KINDS: readonly HighlightKind[] = ["vocabulary", "grammar", "sentences"];
 
 /** Name of the reference field inside an entry of each list. */
 export const HIGHLIGHT_REF = {
   vocabulary: "lexemeId",
   grammar: "grammarId",
-  idioms: "idiomId",
   sentences: "sentenceId",
 } as const satisfies Record<HighlightKind, string>;
 
@@ -27,14 +26,13 @@ export const HIGHLIGHT_REF = {
 export const HIGHLIGHT_LIMITS: Record<HighlightKind, { max: number; recommended: readonly [number, number] }> = {
   vocabulary: { max: 12, recommended: [5, 10] },
   grammar: { max: 5, recommended: [1, 3] },
-  idioms: { max: 5, recommended: [0, 3] },
-  sentences: { max: 5, recommended: [0, 3] },
+  sentences: { max: 8, recommended: [1, 5] },
 };
 
 export type HighlightEntry = HighlightReason & Partial<Record<(typeof HIGHLIGHT_REF)[HighlightKind], string>>;
 
 type WithHighlights = { highlights?: LessonHighlights };
-type ItemSource = Pick<DraftContent, "vocabulary" | "grammar" | "idioms" | "sentences">;
+type ItemSource = Pick<DraftContent, "vocabulary" | "grammar" | "sentences">;
 
 function entries(target: WithHighlights, kind: HighlightKind): HighlightEntry[] {
   return ((target.highlights?.[kind] as HighlightEntry[] | undefined) ?? []);

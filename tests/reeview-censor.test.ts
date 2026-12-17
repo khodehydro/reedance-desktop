@@ -140,7 +140,7 @@ test("removing a sentence takes its vocabulary, notes and the clip part with it;
   // «make it» was only in the removed sentence; the note about it goes too.
   assert.ok(!after.vocabulary.some((word) => word.lexemeId === "en:make-it"));
   assert.ok(after.vocabulary.some((word) => word.lexemeId === "en:get-used-to"));
-  assert.ok(after.notes.every((note) => !note.lineIds.includes("c-1-l-1")));
+  assert.ok(after.notes.every((note) => !note.lineIds?.includes("c-1-l-1")));
   assert.equal(report.removed.lines, 1);
   assert.ok(report.removed.vocabulary >= 1);
   assert.ok(report.removed.notes >= 1);
@@ -187,7 +187,7 @@ test("the editor's delete uses the same cascade without cutting or logging", () 
   const next = pruneLines(draft(), "c-1", ["c-1-l-3"]);
   const after = next.cards[0];
   assert.ok(!after.lines.some((line) => line.id === "c-1-l-3"));
-  assert.ok(!after.idioms.some((item) => item.lineId === "c-1-l-3"), "the idiom of the sentence goes");
+  assert.ok(!after.sentences.some((item) => item.lineId === "c-1-l-3"), "the idiom of the sentence goes");
   assert.ok(!after.questions.some((item) => item.lineId === "c-1-l-3"), "the question about the sentence goes");
   assert.equal(after.censor, undefined);
   assert.equal(next.censorLog, undefined);

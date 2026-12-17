@@ -35,7 +35,7 @@
         "lines",
         "vocabulary",
         "grammar",
-        "idioms",
+        "sentences",
         "notes",
         "questions"
       ],
@@ -84,11 +84,12 @@
             "$ref": "#/$defs/grammarItem"
           }
         },
-        "idioms": {
+        "sentences": {
           "type": "array",
-          "maxItems": 8,
+          "maxItems": 10,
+          "description": "Sentences & expressions of the scene: useful sentences, idioms, expressions, phrasal verbs and slang in one list (kind).",
           "items": {
-            "$ref": "#/$defs/phrase"
+            "$ref": "#/$defs/sentence"
           }
         },
         "notes": {
@@ -550,29 +551,24 @@
     "note": {
       "type": "object",
       "additionalProperties": false,
+      "description": "A note is NOT grammar: culture, background, colloquial speech, pronunciation, usage, a common mistake, humor or listening. Same shape as the song note; lineIds are the card's sentences it explains (none = a note about the whole scene).",
       "required": [
         "id",
         "kind",
         "titleFa",
-        "bodyFa",
-        "lineIds"
+        "bodyFa"
       ],
       "properties": {
         "id": {
           "$ref": "#/$defs/id"
         },
         "kind": {
-          "enum": [
-            "colloquial",
-            "pronunciation",
-            "listening",
-            "culture",
-            "humor",
-            "usage",
-            "mistake"
-          ]
+          "$ref": "#/$defs/noteKind"
         },
         "titleFa": {
+          "$ref": "#/$defs/shortText"
+        },
+        "titleEn": {
           "$ref": "#/$defs/shortText"
         },
         "bodyFa": {
@@ -592,6 +588,19 @@
         }
       }
     },
+    "noteKind": {
+      "enum": [
+        "culture",
+        "background",
+        "colloquial",
+        "pronunciation",
+        "usage",
+        "mistake",
+        "humor",
+        "listening"
+      ],
+      "description": "culture = customs and cultural references; background = the story behind the song, artist, film or a historical event; colloquial = how people really speak; pronunciation = sounds, linking, reductions; usage = when and with whom to use something; mistake = a common learner mistake; humor = a joke or wordplay; listening = what is hard to hear and why."
+    },
     "orderChunk": {
       "type": "object",
       "additionalProperties": false,
@@ -605,42 +614,6 @@
         },
         "text": {
           "$ref": "#/$defs/shortText"
-        }
-      }
-    },
-    "phrase": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "text",
-        "translationFa",
-        "translationEn"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "text": {
-          "$ref": "#/$defs/text"
-        },
-        "translationFa": {
-          "$ref": "#/$defs/text"
-        },
-        "translationEn": {
-          "$ref": "#/$defs/text"
-        },
-        "contextFa": {
-          "$ref": "#/$defs/text"
-        },
-        "contextEn": {
-          "$ref": "#/$defs/text"
-        },
-        "lineId": {
-          "$ref": "#/$defs/id"
-        },
-        "tone": {
-          "$ref": "#/$defs/tone"
         }
       }
     },
@@ -935,6 +908,63 @@
           "$ref": "#/$defs/lexemeId"
         }
       }
+    },
+    "sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "text",
+        "translationFa",
+        "translationEn"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/sentenceKind"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "translationFa": {
+          "$ref": "#/$defs/text"
+        },
+        "translationEn": {
+          "$ref": "#/$defs/text"
+        },
+        "literalFa": {
+          "$ref": "#/$defs/text",
+          "description": "Word-for-word meaning, when it differs from the real one (idioms)."
+        },
+        "literalEn": {
+          "$ref": "#/$defs/text"
+        },
+        "contextFa": {
+          "$ref": "#/$defs/text"
+        },
+        "contextEn": {
+          "$ref": "#/$defs/text"
+        },
+        "lineId": {
+          "$ref": "#/$defs/id"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        }
+      }
+    },
+    "sentenceKind": {
+      "enum": [
+        "sentence",
+        "idiom",
+        "expression",
+        "phrasalVerb",
+        "slang"
+      ],
+      "description": "sentence = a useful whole sentence; idiom = the meaning is not the sum of the words; expression = a fixed phrase or collocation (no way, by the way); phrasalVerb = verb + particle (give up); slang = informal or street speech."
     },
     "sha256": {
       "type": "string",

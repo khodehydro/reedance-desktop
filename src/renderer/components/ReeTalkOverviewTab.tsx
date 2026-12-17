@@ -239,8 +239,12 @@ export function ReeTalkOverviewTab({
             <span className="stat-label">{t("دستور زبان (+ جدول)", "grammar (+tables)")}</span>
           </div>
           <div className="stat-tile">
-            <span className="stat-value">{content.learning.phrases.length}</span>
-            <span className="stat-label">{t("عبارت", "phrases")}</span>
+            <span className="stat-value">{content.learning.sentences.length}</span>
+            <span className="stat-label">{t("جمله/اصطلاح", "sentences & expressions")}</span>
+          </div>
+          <div className="stat-tile">
+            <span className="stat-value">{content.learning.notes.length}</span>
+            <span className="stat-label">{t("نکته", "notes")}</span>
           </div>
           <div className="stat-tile">
             <span className="stat-value">{content.turns.length}</span>

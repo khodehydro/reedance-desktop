@@ -41,6 +41,7 @@ import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ClipEntryName, type ZipEnt
 import { ensureStudioKeys, getAesKey } from "./keys";
 import { packageDirFor, removeTree } from "./paths";
 import { parseStrictJson } from "./validation";
+import { migrateReeviewDraft } from "./contentMigration";
 import { ffmpegBinary, FfmpegCancelled, inspectMedia, readAudioLoudness, runFfmpeg } from "./ffmpeg";
 import {
   alignSubtitles,
@@ -297,6 +298,8 @@ export function importReeviewBytes(bytes: Buffer, sourceName: string): ReeviewIm
   } catch (error) {
     throw new Error(`the JSON cannot be read / جیسون خوانده نشد: ${error instanceof Error ? error.message : String(error)}`);
   }
+  // 1.0.74: a film written before sentences & notes (card idioms) moves first.
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) migrateReeviewDraft(parsed as Record<string, unknown>);
   const structure = validateReeviewStructure(parsed);
   if (structure.length) throw new Error(`the ReeView JSON does not match the contract / جیسون با قرارداد ReeView نمی‌خواند:\n${formatList(structure)}`);
   const draft = parsed as ReeviewDraft;

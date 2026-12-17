@@ -330,6 +330,23 @@ function ajvIssues(errors: ErrorObject[] | null | undefined, root: string): Issu
         severity: "error" as const,
       };
     }
+    // 1.0.74: idioms joined sentences (with a kind); the notes string became authorNotes.
+    if (error.keyword === "additionalProperties" && !error.instancePath && (error.params as { additionalProperty?: string }).additionalProperty === "idioms") {
+      return {
+        path: `${root}.idioms`,
+        message:
+          "idioms is not a separate list any more (Studio 1.0.74): move every item into sentences with a kind (idiom, expression, phrasalVerb or slang) and add kind \"sentence\" to the existing sentences — docs/prompts/CONTENT_SENTENCES_NOTES_PROMPT_FA.md / فهرست idioms دیگر جدا نیست (از استودیو 1.0.74): هر مورد را با kind مناسب به sentences ببر و به جمله‌های فعلی kind: \"sentence\" بده.",
+        severity: "error" as const,
+      };
+    }
+    if (error.instancePath === "/notes" && error.keyword === "type") {
+      return {
+        path: `${root}.notes`,
+        message:
+          "notes is now the list of learner notes (Studio 1.0.74); the old text note for the operator is authorNotes / notes حالا فهرست نکته‌های آموزشی است (از استودیو 1.0.74)؛ یادداشت متنی برای اپراتور authorNotes است.",
+        severity: "error" as const,
+      };
+    }
     const extra = error.params && Object.keys(error.params).length ? ` (${JSON.stringify(error.params)})` : "";
     return {
       path: location,
@@ -472,8 +489,8 @@ export function validateContentSemantics(content: DraftContent, options: { publi
 
   issues.push(...duplicateIds("lyrics", content.lyrics));
   issues.push(...duplicateIds("grammar", content.grammar));
-  issues.push(...duplicateIds("idioms", content.idioms));
   issues.push(...duplicateIds("sentences", content.sentences));
+  issues.push(...duplicateIds("notes", content.notes ?? []));
   issues.push(...duplicateIds("questions", content.questions));
 
   // Lines sung in another language are shown with a badge and never taught.
@@ -697,18 +714,21 @@ export function validateContentSemantics(content: DraftContent, options: { publi
 
   content.vocabularyTables.forEach((table, index) => validateTable(table, `vocabularyTables[${index}]`, issues));
 
-  const phrases: { prefix: string; list: typeof content.idioms }[] = [
-    { prefix: "idioms", list: content.idioms },
-    { prefix: "sentences", list: content.sentences },
-  ];
-  for (const { prefix, list } of phrases) {
-    list.forEach((phrase, index) => {
-      if (phrase.lineId && !lineIds.has(phrase.lineId)) {
-        issues.push({ path: `${prefix}[${index}].lineId`, message: `unknown line "${phrase.lineId}"`, severity: "error" });
+  content.sentences.forEach((item, index) => {
+    if (item.lineId && !lineIds.has(item.lineId)) {
+      issues.push({ path: `sentences[${index}].lineId`, message: `unknown line "${item.lineId}"`, severity: "error" });
+    }
+    foreignLink(`sentences[${index}].lineId`, item.lineId, "sentence");
+  });
+
+  (content.notes ?? []).forEach((item, index) => {
+    (item.lineIds ?? []).forEach((lineId, linkIndex) => {
+      if (!lineIds.has(lineId)) {
+        issues.push({ path: `notes[${index}].lineIds[${linkIndex}]`, message: `unknown line "${lineId}"`, severity: "error" });
       }
-      foreignLink(`${prefix}[${index}].lineId`, phrase.lineId, prefix === "idioms" ? "idiom" : "sentence");
+      foreignLink(`notes[${index}].lineIds[${linkIndex}]`, lineId, "note");
     });
-  }
+  });
 
   content.questions.forEach((question, index) => {
     issues.push(...validateQuestion(question, `questions[${index}]`, lineIds, lexemeIds));
@@ -736,8 +756,8 @@ export function validateContentSemantics(content: DraftContent, options: { publi
             ? lineIds.has(alias.to)
             : alias.kind === "grammar"
               ? content.grammar.some((item) => item.id === alias.to)
-              : alias.kind === "idiom"
-                ? content.idioms.some((item) => item.id === alias.to)
+              : alias.kind === "note"
+                ? (content.notes ?? []).some((item) => item.id === alias.to)
                 : content.sentences.some((item) => item.id === alias.to);
       if (!targetExists) {
         issues.push({ path: `idAliases[${index}].to`, message: `alias target "${alias.to}" does not exist in this version`, severity: "warning" });
@@ -780,7 +800,7 @@ function validateHighlights(content: DraftContent, foreignLines: Map<string, str
       const ref = entry && typeof entry === "object" ? highlightRef(kind, entry) : "";
       if (!ref) return; // schema: required
       if (!known.has(ref)) {
-        const where = kind === "vocabulary" ? "vocabulary card" : kind === "grammar" ? "grammar card" : kind === "idioms" ? "idiom" : "sentence";
+        const where = kind === "vocabulary" ? "vocabulary card" : kind === "grammar" ? "grammar card" : "sentence/expression";
         issues.push({ path: `${at}.${field}`, message: `no ${where} "${ref}" in this song`, severity: "error" });
       }
       if (seen.has(ref)) issues.push({ path: `${at}.${field}`, message: `"${ref}" is highlighted twice`, severity: "error" });

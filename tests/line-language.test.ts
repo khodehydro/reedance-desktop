@@ -17,6 +17,7 @@ function withSpanishLine(): DraftContent {
   draft.lyrics[1].language = "es";
   draft.lyrics[1].tokens = draft.lyrics[1].tokens.map(({ lexemeId: _lexemeId, ...token }) => token);
   draft.sentences = draft.sentences.map((item) => (item.lineId === "line-2" ? { ...item, lineId: undefined } : item));
+  draft.notes = draft.notes.map((note) => (note.lineIds?.includes("line-2") ? { ...note, lineIds: undefined } : note));
   draft.questions = draft.questions.map((question) => (question.lineId === "line-2" ? { ...question, lineId: undefined } : question));
   return draft;
 }
@@ -41,6 +42,7 @@ test("a foreign-language line is never taught", () => {
   const lexemeErrors = errors(lexeme).map((issue) => issue.path);
   assert.ok(lexemeErrors.some((p) => p.startsWith("lyrics[1].tokens[") && p.endsWith(".lexemeId")), "no lexemes on the line");
   assert.ok(lexemeErrors.includes("sentences[0].lineId"), "no sentence card from it");
+  assert.ok(lexemeErrors.includes("notes[1].lineIds[0]"), "no note on it");
   assert.ok(lexemeErrors.some((p) => /^questions\[\d+\]\.lineId$/.test(p)), "no question from it");
 
   const grammar = withSpanishLine();

@@ -211,7 +211,7 @@ export function TeacherEditor({
 /* ------------------------------------------------------------------ */
 
 type LinkKey = keyof VoiceLinks;
-const LINK_LIMIT: Record<LinkKey, number> = { lexemeIds: 8, grammarIds: 4, idiomIds: 4, sentenceIds: 4 };
+const LINK_LIMIT: Record<LinkKey, number> = { lexemeIds: 8, grammarIds: 4, sentenceIds: 4, noteIds: 4 };
 
 export function BoxEditor({
   boxId,
@@ -260,8 +260,8 @@ export function BoxEditor({
       items: (content.vocabulary ?? []).map((word) => ({ id: word.lexemeId, label: `${word.lemma} · ${word.translationFa}` })),
     },
     { key: "grammarIds", label: t("گرامر", "Grammar"), items: (content.grammar ?? []).map((item) => ({ id: item.id, label: item.titleFa })) },
-    { key: "idiomIds", label: t("اصطلاح‌ها", "Idioms"), items: (content.idioms ?? []).map((item) => ({ id: item.id, label: item.text })) },
-    { key: "sentenceIds", label: t("جمله‌ها", "Sentences"), items: (content.sentences ?? []).map((item) => ({ id: item.id, label: item.text })) },
+    { key: "sentenceIds", label: t("جمله‌ها و اصطلاحات", "Sentences & expressions"), items: (content.sentences ?? []).map((item) => ({ id: item.id, label: item.text })) },
+    { key: "noteIds", label: t("نکته‌ها", "Notes"), items: (content.notes ?? []).map((item) => ({ id: item.id, label: item.titleFa || item.titleEn || item.id })) },
   ];
   const toggleLink = (key: LinkKey, id: string): void =>
     edit((draft) => {

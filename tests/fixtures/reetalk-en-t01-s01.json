@@ -1210,9 +1210,10 @@
         ]
       }
     ],
-    "phrases": [
+    "sentences": [
       {
         "id": "hello",
+        "kind": "expression",
         "text": "Hello!",
         "pronunciation": {
           "faReading": "هِلُو",
@@ -1236,6 +1237,7 @@
       },
       {
         "id": "hi",
+        "kind": "expression",
         "text": "Hi, Sara!",
         "pronunciation": {
           "faReading": "های، سارا",
@@ -1259,6 +1261,7 @@
       },
       {
         "id": "how-are-you",
+        "kind": "sentence",
         "text": "How are you today?",
         "pronunciation": {
           "faReading": "هاو آر یو تودِی",
@@ -1282,6 +1285,7 @@
       },
       {
         "id": "fine-thanks",
+        "kind": "sentence",
         "text": "I am fine, thank you.",
         "pronunciation": {
           "faReading": "آی اَم فاین، ثَنک یو",
@@ -1305,6 +1309,7 @@
       },
       {
         "id": "nice-to-meet",
+        "kind": "expression",
         "text": "It is very nice to meet you.",
         "pronunciation": {
           "faReading": "ایت ایز وِری نایس تو میت یو",
@@ -1328,6 +1333,7 @@
       },
       {
         "id": "happy-to-meet",
+        "kind": "sentence",
         "text": "I am happy to meet you too.",
         "pronunciation": {
           "faReading": "آی اَم هَپی تو میت یو تو",
@@ -1351,6 +1357,7 @@
       },
       {
         "id": "glad-to-hear",
+        "kind": "expression",
         "text": "I am glad to hear that.",
         "pronunciation": {
           "faReading": "آی اَم گْلَد تو هیر ذَت",
@@ -1374,6 +1381,7 @@
       },
       {
         "id": "thank-you",
+        "kind": "expression",
         "text": "Thank you, Sara.",
         "pronunciation": {
           "faReading": "ثَنک یو، سارا",
@@ -1394,6 +1402,56 @@
             "en": "Thank you, Sara."
           }
         }
+      }
+    ],
+    "notes": [
+      {
+        "id": "note-hi-hello",
+        "kind": "usage",
+        "title": {
+          "fa": "Hi یا Hello؟",
+          "en": "Hi or Hello?"
+        },
+        "body": {
+          "fa": "Hello در همه‌جا مناسب است؛ Hi خودمانی‌تر است و بین دوستان، همکاران هم‌سن یا آدم‌های جوان رایج است.",
+          "en": "Hello works everywhere; Hi is more casual and common among friends, peers and younger people."
+        },
+        "evidenceTurnIds": [
+          "t01",
+          "t02"
+        ]
+      },
+      {
+        "id": "note-fine-thanks",
+        "kind": "culture",
+        "title": {
+          "fa": "How are you جواب طولانی نمی‌خواهد",
+          "en": "How are you does not want a long answer"
+        },
+        "body": {
+          "fa": "در فرهنگ انگلیسی‌زبان How are you بیشتر یک احوالپرسی مؤدبانه است؛ جواب کوتاه مثل I am fine, thank you کافی است و معمولاً همان سؤال را برمی‌گردانند.",
+          "en": "In English-speaking cultures How are you is mostly a polite greeting; a short answer like I am fine, thank you is enough, and people usually ask it back."
+        },
+        "evidenceTurnIds": [
+          "t03",
+          "t04"
+        ]
+      },
+      {
+        "id": "note-meet-you-linking",
+        "kind": "pronunciation",
+        "title": {
+          "fa": "meet you سریع: میچو",
+          "en": "Fast meet you: meechoo"
+        },
+        "body": {
+          "fa": "در گفتار سریع t آخر meet به y در you می‌چسبد و چیزی شبیه «میچو» شنیده می‌شود.",
+          "en": "In fast speech the final t of meet links with the y of you and sounds close to meechoo."
+        },
+        "evidenceTurnIds": [
+          "t05",
+          "t06"
+        ]
       }
     ],
     "questions": [

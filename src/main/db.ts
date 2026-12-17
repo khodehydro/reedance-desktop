@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import initSqlJs, { Database, SqlValue } from "sql.js";
-import { dbFile, ensureDirs, writeFileAtomic } from "./paths";
+import { migrateReeviewDoc, migrateSongContent } from "./contentMigration";
+import { dbFile, ensureDirs, studioRoot, writeFileAtomic } from "./paths";
+import { hashJson } from "./util";
 
 /**
  * Local SQLite store for the studio (library, versions, stats, audit trail).
@@ -298,6 +300,48 @@ const MIGRATIONS: Migration[] = [
     const publicationsHas = columns("publications");
     if (publicationsHas.has("remote_manifest_sha256")) database.exec("ALTER TABLE publications DROP COLUMN remote_manifest_sha256;");
     if (publicationsHas.has("manifest_url")) database.exec("ALTER TABLE publications RENAME COLUMN manifest_url TO pack_url;");
+  },
+  /* v11 — sentences & expressions, grammar, notes (1.0.74): idioms are one
+     kind of sentence item (a song's `idioms` join `sentences`, ReeTalk
+     `phrases` become `sentences`, a ReeView card's `idioms` join its
+     `sentences`), and `notes` is the new list of learner notes that are not
+     grammar (the old internal notes string becomes `authorNotes`). Stored
+     projects and ReeView film files move once (src/main/contentMigration.ts);
+     export counts keep notes instead of idioms. */
+  (database) => {
+    const rows = database.exec("SELECT project_id, draft_json, content_json FROM projects;")[0]?.values ?? [];
+    for (const [projectId, draftJson, contentJson] of rows) {
+      const draft = JSON.parse(String(draftJson)) as Record<string, unknown>;
+      const content = JSON.parse(String(contentJson)) as Record<string, unknown>;
+      const draftChanged = migrateSongContent(draft);
+      const contentChanged = migrateSongContent(content);
+      if (!draftChanged && !contentChanged) continue;
+      database.run("UPDATE projects SET draft_json = ?, content_json = ?, content_hash = ? WHERE project_id = ?", [
+        JSON.stringify(draft),
+        JSON.stringify(content),
+        hashJson(content),
+        String(projectId),
+      ]);
+    }
+    const counts = new Set((database.exec("PRAGMA table_info(export_counts);")[0]?.values ?? []).map((row) => String(row[1])));
+    if (counts.has("idiom_count")) {
+      database.exec("UPDATE export_counts SET sentence_count = sentence_count + idiom_count;");
+      database.exec("ALTER TABLE export_counts RENAME COLUMN idiom_count TO note_count;");
+      database.exec("UPDATE export_counts SET note_count = 0;");
+    }
+    const filmDir = path.join(studioRoot(), "reeview", "projects");
+    if (fs.existsSync(filmDir)) {
+      for (const name of fs.readdirSync(filmDir)) {
+        if (!name.endsWith(".json")) continue;
+        const file = path.join(filmDir, name);
+        try {
+          const doc = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
+          if (migrateReeviewDoc(doc)) writeFileAtomic(file, JSON.stringify(doc, null, 2));
+        } catch {
+          /* a damaged film file stays as it is; the library already skips it */
+        }
+      }
+    }
   },
 ];
 

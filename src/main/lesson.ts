@@ -146,8 +146,8 @@ export function assembleLesson(input: {
       const ordered = content.lyrics.map((line) => line.id).filter((id) => linked.has(id));
       return ordered.length ? { ...item, lineIds: ordered } : item;
     }),
-    idioms: content.idioms,
     sentences: content.sentences,
+    notes: content.notes,
     vocabularyTables: content.vocabularyTables,
     questions: content.questions,
     ...(content.idAliases?.length ? { idAliases: content.idAliases } : {}),

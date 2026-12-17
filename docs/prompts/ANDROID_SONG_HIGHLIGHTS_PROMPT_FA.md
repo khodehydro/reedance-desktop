@@ -8,7 +8,7 @@
 
 ## نقش و هدف
 
-تو ایجنت اندروید Reedance هستی. هر درس آهنگ همهٔ لغات، گرامرها، اصطلاح‌ها و جمله‌هایش را آموزش می‌دهد. از Reedance Studio **1.0.26** به بعد، درس می‌تواند یک فیلد اختیاری **`highlights`** هم داشته باشد. این فیلد فهرستی **مرتب و کوتاه** از مهم‌ترین و کاربردی‌ترین موارد همان آهنگ است. هدفش این است که کاربری که انرژی خواندن کل درس را ندارد، **حداقل مهم‌ها را** یاد بگیرد.
+تو ایجنت اندروید Reedance هستی. هر درس آهنگ همهٔ لغات، گرامرها، جمله‌ها و اصطلاحات (یک فهرست `sentences` با `kind`؛ از Studio 1.0.74) و نکته‌هایش را آموزش می‌دهد. از Reedance Studio **1.0.26** به بعد، درس می‌تواند یک فیلد اختیاری **`highlights`** هم داشته باشد. این فیلد فهرستی **مرتب و کوتاه** از مهم‌ترین و کاربردی‌ترین موارد همان آهنگ است. هدفش این است که کاربری که انرژی خواندن کل درس را ندارد، **حداقل مهم‌ها را** یاد بگیرد.
 
 کار تو در این نسخه (**0.1.6**):
 1. اپ درسی را که `highlights` دارد **بپذیرد و درست اعتبارسنجی کند**. نسخهٔ 0.1.5 چنین درسی را رد می‌کند.
@@ -26,20 +26,18 @@
     { "lexemeId": "en:anyway" }
   ],
   "grammar":   [ { "grammarId": "present-perfect", "reasonFa": "…", "reasonEn": "…" } ],
-  "idioms":    [ { "idiomId": "let-it-go" } ],
-  "sentences": [ { "sentenceId": "how-are-you" } ]
+  "sentences": [ { "sentenceId": "let-it-go" }, { "sentenceId": "how-are-you" } ]
 }
 ```
 
 - هر عضو فقط به **شناسهٔ** موردی اشاره می‌کند که از قبل در همان درس هست:
   - `vocabulary[].lexemeId`
   - `grammar[].id`
-  - `idioms[].id`
-  - `sentences[].id`
+  - `sentences[].id` (از 1.0.74 اصطلاح‌ها هم در همین فهرست‌اند، با `kind: "idiom"`؛ فهرست `idioms` دیگر وجود ندارد)
 - **ترتیب هر فهرست همان ترتیب پیشنهادی یادگیری است.** همان را نشان بده و مرتب‌سازی دیگری انجام نده.
 - `reasonFa` / `reasonEn` اختیاری‌اند (حداکثر ۲۵۶ کاراکتر). استودیو معمولاً هر دو را می‌فرستد. اگر فقط یکی بود، همان را در هر دو زبان رابط نشان بده.
-- حداکثر تعداد: لغت ۱۲، و گرامر، اصطلاح و جمله هر کدام ۵. فهرستی که هست حداقل ۱ عضو دارد.
-- هر چهار فهرست اختیاری‌اند، ولی اگر `highlights` هست، حداقل یکی از فهرست‌ها غیرخالی است.
+- حداکثر تعداد: لغت ۱۲، گرامر ۵، و جمله‌ها و اصطلاحات ۸. فهرستی که هست حداقل ۱ عضو دارد.
+- هر سه فهرست اختیاری‌اند، ولی اگر `highlights` هست، حداقل یکی از فهرست‌ها غیرخالی است.
 
 ---
 
@@ -72,8 +70,7 @@
       "properties": {
         "vocabulary": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/$defs/highlightWord" } },
         "grammar": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/highlightGrammar" } },
-        "idioms": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/highlightIdiom" } },
-        "sentences": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/highlightSentence" } }
+        "sentences": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/highlightSentence" } }
       }
     },
     "highlightWord": {
@@ -92,16 +89,6 @@
       "required": ["grammarId"],
       "properties": {
         "grammarId": { "$ref": "#/$defs/id" },
-        "reasonFa": { "$ref": "#/$defs/shortText" },
-        "reasonEn": { "$ref": "#/$defs/shortText" }
-      }
-    },
-    "highlightIdiom": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["idiomId"],
-      "properties": {
-        "idiomId": { "$ref": "#/$defs/id" },
         "reasonFa": { "$ref": "#/$defs/shortText" },
         "reasonEn": { "$ref": "#/$defs/shortText" }
       }
@@ -132,7 +119,6 @@ if(lesson.has("highlights")) {
     val targets = mapOf(
         "vocabulary" to ("lexemeId" to words.toSet()),
         "grammar" to ("grammarId" to lesson.a("grammar").map { it.s("id") }.toSet()),
-        "idioms" to ("idiomId" to lesson.a("idioms").map { it.s("id") }.toSet()),
         "sentences" to ("sentenceId" to lesson.a("sentences").map { it.s("id") }.toSet()),
     )
     require(targets.keys.any { highlights.a(it).isNotEmpty() }) { "Empty highlights" }
@@ -157,15 +143,15 @@ if(lesson.has("highlights")) {
 
 ```kotlin
 internal data class HighlightItem(val type: String, val id: String, val card: JsonObject, val reasonFa: String, val reasonEn: String, val sourceIndex: Int)
-internal data class LessonHighlights(val vocabulary: List<HighlightItem>, val grammar: List<HighlightItem>, val idioms: List<HighlightItem>, val sentences: List<HighlightItem>) {
-    val isEmpty get() = vocabulary.isEmpty() && grammar.isEmpty() && idioms.isEmpty() && sentences.isEmpty()
+internal data class LessonHighlights(val vocabulary: List<HighlightItem>, val grammar: List<HighlightItem>, val sentences: List<HighlightItem>) {
+    val isEmpty get() = vocabulary.isEmpty() && grammar.isEmpty() && sentences.isEmpty()
     val lexemeIds: Set<String> get() = vocabulary.map { it.id }.toSet()
 }
 internal fun JsonObject.lessonHighlights(): LessonHighlights?
 ```
 
 - **لغت‌ها** را از `teachingVocabulary()` (`domain/CardClips.kt` خط 39) پیدا کن، تا لغت‌های فقط-زبانِ-دیگر هیچ‌وقت نشان داده نشوند.
-- **اصطلاح‌ها و جمله‌ها** را مثل `Song.kt` (حدود خط 249) با `foreignLyricIds()` فیلتر کن.
+- **جمله‌ها و اصطلاحات** را مثل `Song.kt` (حدود خط 249) با `foreignLyricIds()` فیلتر کن.
 - ارجاعی که کارتش پیدا نشد را بی‌صدا کنار بگذار. اگر چیزی نماند، `null` برگردان.
 - `sourceIndex` = جایگاه کارت در فهرست اصلی همان بخش (همان index که `access.limit(...)` با آن مقایسه می‌شود). بخش ۵-ج را ببین.
 - ترتیب = ترتیب `highlights`.
@@ -176,16 +162,16 @@ internal fun JsonObject.lessonHighlights(): LessonHighlights?
 
 ### الف. ورودی «مهم‌ها» در صفحهٔ آهنگ (الزامی)
 وقتی `lessonHighlights()` غیر null است، یک دکمه یا کارت فشرده نزدیک `LessonTabs` (`ui/LessonTabs.kt` و `ui/Song.kt`) نشان بده. نمونه: «★ مهم‌ترین‌های این آهنگ · ۸ لغت · ۲ گرامر».
-- با زدنش یک برگهٔ پایین (`ReedanceBottomSheet`) یا صفحهٔ کامل باز شود با بخش‌های «لغت‌ها»، «گرامر»، «اصطلاح‌ها» و «جمله‌ها»، به همان ترتیب قرارداد.
+- با زدنش یک برگهٔ پایین (`ReedanceBottomSheet`) یا صفحهٔ کامل باز شود با بخش‌های «لغت‌ها»، «گرامر» و «جمله‌ها و اصطلاحات» (با برچسب `kind` هر مورد)، به همان ترتیب قرارداد.
 - هر مورد شماره‌اش (۱، ۲، …) و دلیلش (`tr(reasonFa, reasonEn)` با جایگزین زبان دیگر) را نشان دهد. با همان کامپوننت‌های موجود باز شود:
   - `WordLearningContent` برای لغت،
   - `LearningNote` برای گرامر،
-  - `PhraseLearningContent` برای اصطلاح و جمله،
+  - `PhraseLearningContent` برای جمله/اصطلاح (با برچسب نوع)،
   - به‌همراه `SongCardAudio` («شنیدن در آهنگ») و `ShareableSaveAction`.
 - برای درس بدون `highlights` هیچ چیزی نشان داده نشود.
 
 ### ب. فیلتر «فقط مهم‌ها» در تب‌ها (پیشنهادی)
-در تب‌های «نکته‌ها»، «لغت‌ها» و «عبارت‌ها» (`Song.kt` حدود خط 229 تا 260) یک چیپ روشن/خاموش «فقط مهم‌ها» بگذار. وقتی روشن است:
+در تب‌های «گرامر»، «لغت‌ها» و «جمله‌ها و اصطلاحات» (`Song.kt` حدود خط 229 تا 260) یک چیپ روشن/خاموش «فقط مهم‌ها» بگذار. وقتی روشن است:
 - فقط موارد مهم، به ترتیب قرارداد و با دلیل، نشان داده شوند.
 - جدول‌های `vocabularyTables` در این حالت پنهان شوند.
 
@@ -196,7 +182,7 @@ internal fun JsonObject.lessonHighlights(): LessonHighlights?
 - قفل بودن هر مورد در نمای «مهم‌ها» با **جایگاه اصلی‌اش** (`sourceIndex`) سنجیده شود، نه با جایگاهش در فهرست مهم‌ها:
   - `sourceIndex < access.limit("vocabulary")` ← باز
   - در غیر این صورت ← `LockedLessonItem` با همان رفتار فعلی (`subscriptionInfo = true`).
-- برای گرامر، اصطلاح و جمله هم همین‌طور، با `limit` همان بخش.
+- برای گرامر و جمله‌ها و اصطلاحات هم همین‌طور، با `limit` همان بخش.
 
 ### د. علامت در متن آهنگ (الزامی)
 در `ui/LyricLine.kt` (حدود خط 49، حلقهٔ `tokens`)، توکنی که `lexemeId` آن در `lexemeIds` مهم‌هاست یک تأکید ملایم بگیرد:
@@ -217,9 +203,9 @@ internal fun JsonObject.lessonHighlights(): LessonHighlights?
 ## ۶. تست‌ها
 
 **Kotlin (`android/app/src/test/...`):**
-- درس معتبر با `highlights` (هر چهار فهرست) نصب و اعتبارسنجی شود.
+- درس معتبر با `highlights` (هر سه فهرست) نصب و اعتبارسنجی شود.
 - این‌ها رد شوند:
-  - ارجاع ناموجود (`lexemeId`، `grammarId`، `idiomId` یا `sentenceId`)؛
+  - ارجاع ناموجود (`lexemeId`، `grammarId` یا `sentenceId`)؛
   - ارجاع تکراری؛
   - `highlights: {}`؛
   - فهرست خالی `[]` (schema)؛
@@ -228,7 +214,7 @@ internal fun JsonObject.lessonHighlights(): LessonHighlights?
 - درس بدون `highlights` مثل قبل پذیرفته شود. تست‌های فعلی بدون تغییر سبز بمانند.
 - `lessonHighlights()`:
   - ترتیب حفظ شود؛
-  - لغت فقط-زبانِ-دیگر و اصطلاحِ سطر زبان دیگر حذف شوند؛
+  - لغت فقط-زبانِ-دیگر و جمله/اصطلاحِ سطر زبان دیگر حذف شوند؛
   - `sourceIndex` درست باشد؛
   - درس بدون فیلد `null` بدهد.
 

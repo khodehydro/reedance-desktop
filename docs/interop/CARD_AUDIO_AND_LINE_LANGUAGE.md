@@ -43,7 +43,7 @@ The studio refuses to export a song where a foreign line is used for teaching. V
 |---|---|
 | No token of `L` has a `lexemeId` | `lyrics[i].tokens[j].lexemeId` → error |
 | No `sentences[].lineId == L.id` | error |
-| No `idioms[].lineId == L.id` | error |
+| No `notes[].lineIds` contains `L.id` (1.0.74; idioms are `sentences` items since 1.0.74) | error |
 | No `questions[].lineId == L.id` | error |
 | No grammar card is linked to `L` (studio-only, §3.2) | error |
 
@@ -103,7 +103,8 @@ Song `lesson.json` is strict v1. Android 0.1.1 added one optional key, `grammar[
 | Card | Linked lines | Notes |
 |---|---|---|
 | vocabulary word `W` | every line with a token whose `lexemeId == W.lexemeId` | Several lines possible |
-| sentence / idiom | `lineId` | Optional field; no ▶ when absent |
+| sentence & expression (any `kind`, idioms included) | `lineId` | Optional field; no ▶ when absent |
+| note | `lineIds` | Optional (1.0.74); no ▶ when absent |
 | question | `lineId` | Optional field; no ▶ when absent |
 | grammar | `lineIds` | Optional; 1–50 distinct lyric ids, none of them a foreign line |
 
@@ -127,7 +128,7 @@ All done in Android 0.1.1 (branch `arena/f1399a5c-reedance-android`):
 1. ✅ **Lyric badge**: `959bdae`.
 2. ✅ **Not taught**: `domain/CardClips.kt` (`teachingVocabulary`, `foreignLyricIds`). Review, the word game, Gym and line learning skip foreign lines.
 3. ✅ **ReeTalk cards**: `evidenceTurnIds` on words, grammar and phrases, validated in `ReeTalkInstaller.kt`. Cards show "▶ شنیدن در مکالمه".
-4. ✅ **Song cards**: "▶ شنیدن در آهنگ" on word, grammar, idiom, sentence and question cards, including quiz results. Uses a separate foreground player that pauses the main session without seeking it. Locked preview lines never play.
+4. ✅ **Song cards**: "▶ شنیدن در آهنگ" on word, grammar, sentence/expression, note and question cards, including quiz results. Uses a separate foreground player that pauses the main session without seeking it. Locked preview lines never play.
 5. ✅ **Docs and minimum turns**: `PACKAGE_V1.md` and `REETALK_PACKAGE_FA.md` updated. The installer now accepts 8–120 turns with ≥4 per speaker, matching the studio.
 
 ## 5. Studio side (for reference)

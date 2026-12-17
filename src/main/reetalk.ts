@@ -7,7 +7,7 @@ import type {
   ReetalkDialogue,
   ReetalkTurn,
 } from "../shared/types";
-import { SUPPORTED_LANGUAGES } from "../shared/types";
+import { NOTE_KINDS, SENTENCE_KINDS, SUPPORTED_LANGUAGES } from "../shared/types";
 import { ACCESS_MISSING, readPackAccess, type ContentAccessTier } from "../shared/access";
 
 /**
@@ -272,11 +272,13 @@ export function validateReeTalkDraft(value: unknown): Issue[] {
   const learning = (draft.learning ?? {}) as Partial<ReetalkDraft["learning"]>;
   const words = Array.isArray(learning.words) ? learning.words : [];
   const grammar = Array.isArray(learning.grammar) ? learning.grammar : [];
-  const phrases = Array.isArray(learning.phrases) ? learning.phrases : [];
+  const sentences = Array.isArray(learning.sentences) ? learning.sentences : [];
+  const notes = Array.isArray(learning.notes) ? learning.notes : [];
   const questions = Array.isArray(learning.questions) ? learning.questions : [];
   if (words.length < 1) issues.push({ path: "$.learning.words", message: "at least one word is required", severity: "error" });
   if (grammar.length < 1) issues.push({ path: "$.learning.grammar", message: "at least one grammar card is required", severity: "error" });
-  if (phrases.length < 1) issues.push({ path: "$.learning.phrases", message: "at least one phrase is required", severity: "error" });
+  if (sentences.length < 1) issues.push({ path: "$.learning.sentences", message: "at least one sentence or expression is required", severity: "error" });
+  if (!Array.isArray(learning.notes)) issues.push({ path: "$.learning.notes", message: "notes must be an array (it may be empty)", severity: "error" });
   if (questions.length < 1) issues.push({ path: "$.learning.questions", message: "at least one question is required", severity: "error" });
 
   // Optional card → turn links (played from the card like question evidence).
@@ -331,22 +333,39 @@ export function validateReeTalkDraft(value: unknown): Issue[] {
     tables.forEach((table, tableIndex) => validateTable(table, `$.learning.grammar[${index}].tables[${tableIndex}]`, issues));
   });
 
-  duplicateIds("$.learning.phrases", phrases, issues);
-  phrases.forEach((phrase, index) => {
-    if (!phrase || typeof phrase !== "object") return;
-    cardEvidence(`$.learning.phrases[${index}]`, phrase.evidenceTurnIds);
-    if (!str(phrase.text)) issues.push({ path: `$.learning.phrases[${index}].text`, message: "phrase text is required", severity: "error" });
-    if (!pronunciationOf(phrase.pronunciation)) {
-      issues.push({ path: `$.learning.phrases[${index}].pronunciation`, message: "pronunciation needs faReading and ipa", severity: "error" });
+  duplicateIds("$.learning.sentences", sentences, issues);
+  sentences.forEach((item, index) => {
+    if (!item || typeof item !== "object") return;
+    const at = `$.learning.sentences[${index}]`;
+    cardEvidence(at, item.evidenceTurnIds);
+    if (!SENTENCE_KINDS.includes(item.kind)) {
+      issues.push({ path: `${at}.kind`, message: `kind must be one of ${SENTENCE_KINDS.join(", ")}`, severity: "error" });
     }
-    if (!localized(phrase.meaning)) {
-      issues.push({ path: `$.learning.phrases[${index}].meaning`, message: "meaning needs non-empty fa and en", severity: "error" });
+    if (!str(item.text)) issues.push({ path: `${at}.text`, message: "sentence text is required", severity: "error" });
+    if (!pronunciationOf(item.pronunciation)) {
+      issues.push({ path: `${at}.pronunciation`, message: "pronunciation needs faReading and ipa", severity: "error" });
     }
-    if (!localized(phrase.context)) {
-      issues.push({ path: `$.learning.phrases[${index}].context`, message: "context needs non-empty fa and en", severity: "error" });
+    if (!localized(item.meaning)) {
+      issues.push({ path: `${at}.meaning`, message: "meaning needs non-empty fa and en", severity: "error" });
     }
-    if (!exampleOf(phrase.example)) {
-      issues.push({ path: `$.learning.phrases[${index}].example`, message: "example needs text and translation {fa,en}", severity: "error" });
+    if (!localized(item.context)) {
+      issues.push({ path: `${at}.context`, message: "context needs non-empty fa and en", severity: "error" });
+    }
+    if (!exampleOf(item.example)) {
+      issues.push({ path: `${at}.example`, message: "example needs text and translation {fa,en}", severity: "error" });
+    }
+  });
+
+  duplicateIds("$.learning.notes", notes, issues);
+  notes.forEach((item, index) => {
+    if (!item || typeof item !== "object") return;
+    const at = `$.learning.notes[${index}]`;
+    cardEvidence(at, item.evidenceTurnIds);
+    if (!NOTE_KINDS.includes(item.kind)) {
+      issues.push({ path: `${at}.kind`, message: `kind must be one of ${NOTE_KINDS.join(", ")}`, severity: "error" });
+    }
+    for (const key of ["title", "body"] as const) {
+      if (!localized(item[key])) issues.push({ path: `${at}.${key}`, message: `${key} needs non-empty fa and en`, severity: "error" });
     }
   });
 
@@ -624,7 +643,7 @@ export function turnIds(draft: ReetalkDraft): string[] {
 }
 
 /**
- * Card `evidenceTurnIds` (words / grammar / phrases) is optional: an empty
+ * Card `evidenceTurnIds` (words / grammar / sentences / notes) is optional: an empty
  * list is not published, so Android sees "no evidence" as an absent key.
  * Questions always keep theirs (required, non-empty).
  */
@@ -637,7 +656,8 @@ function publishLearning(learning: ReetalkDraft["learning"]): ReetalkDraft["lear
   return {
     words: learning.words.map(strip),
     grammar: learning.grammar.map(strip),
-    phrases: learning.phrases.map(strip),
+    sentences: learning.sentences.map(strip),
+    notes: learning.notes.map(strip),
     questions: learning.questions,
   };
 }

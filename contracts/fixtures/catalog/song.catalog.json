@@ -8,7 +8,7 @@
   "access": "free",
   "accessTier": "free",
   "packageVersion": 3,
-  "packageSizeBytes": 3966,
+  "packageSizeBytes": 4486,
   "songId": "quiet-step",
   "title": "Quiet Step (test only)",
   "artist": "Reedance Contract Tests",
@@ -32,8 +32,29 @@
     "lyricLines": 2,
     "vocabulary": 4,
     "grammar": 1,
-    "idioms": 1,
-    "sentences": 1,
+    "sentences": {
+      "total": 2,
+      "byKind": {
+        "sentence": 1,
+        "idiom": 1,
+        "expression": 0,
+        "phrasalVerb": 0,
+        "slang": 0
+      }
+    },
+    "notes": {
+      "total": 3,
+      "byKind": {
+        "culture": 0,
+        "background": 1,
+        "colloquial": 0,
+        "pronunciation": 1,
+        "usage": 1,
+        "mistake": 0,
+        "humor": 0,
+        "listening": 0
+      }
+    },
     "vocabularyTables": 1,
     "questions": {
       "total": 4,
@@ -102,20 +123,40 @@
       "titleEn": "Keep + object + adjective"
     }
   ],
-  "idioms": [
+  "sentences": [
+    {
+      "id": "hope-sentence",
+      "kind": "sentence",
+      "text": "I keep hope alive.",
+      "translationFa": "من امید را زنده نگه می‌دارم.",
+      "translationEn": "I hold on to hope."
+    },
     {
       "id": "one-step",
+      "kind": "idiom",
       "text": "one step at a time",
       "translationFa": "قدم‌به‌قدم",
       "translationEn": "gradually"
     }
   ],
-  "sentences": [
+  "notes": [
     {
-      "id": "hope-sentence",
-      "text": "I keep hope alive.",
-      "translationFa": "من امید را زنده نگه می‌دارم.",
-      "translationEn": "I hold on to hope."
+      "id": "note-quiet-background",
+      "kind": "background",
+      "titleFa": "دربارهٔ این آهنگ",
+      "titleEn": "About this song"
+    },
+    {
+      "id": "note-keep-alive",
+      "kind": "usage",
+      "titleFa": "keep something alive در گفتار روزمره",
+      "titleEn": "keep something alive in everyday speech"
+    },
+    {
+      "id": "note-one-step-stress",
+      "kind": "pronunciation",
+      "titleFa": "تکیه روی quiet و step",
+      "titleEn": "Stress on quiet and step"
     }
   ],
   "story": {
@@ -128,13 +169,13 @@
   "highlights": null,
   "package": {
     "fileName": "v000003.rdpack",
-    "sizeBytes": 3966,
-    "sha256": "0a9d5d6d526ee9d074133b86aefe31305cf58a147e4de22b37adcb1359134f80",
+    "sizeBytes": 4486,
+    "sha256": "5f76e65024620bc0e2cb4a970e0e66498d4b51595211cbaef7c59c64a3851e6b",
     "encryptionKeyId": "enc-main",
     "entries": [
       {
         "name": "lesson.json",
-        "sizeBytes": 14190
+        "sizeBytes": 15721
       },
       {
         "name": "audio.wav",
@@ -146,7 +187,7 @@
       }
     ],
     "storage": {
-      "keptBytes": 14290,
+      "keptBytes": 15821,
       "removableBytes": 64044
     }
   },

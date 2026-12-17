@@ -39,8 +39,7 @@ const withHighlights = (): DraftContent => {
       { lexemeId: "en:step", reasonFa: "در گفت‌وگوی روزمره زیاد می‌آید", reasonEn: "Frequent in everyday talk" },
     ],
     grammar: [{ grammarId: "keep-object", reasonFa: "الگوی پرکاربرد", reasonEn: "A very common pattern" }],
-    idioms: [{ idiomId: "one-step" }],
-    sentences: [{ sentenceId: "hope-sentence" }],
+    sentences: [{ sentenceId: "one-step" }, { sentenceId: "hope-sentence" }],
   };
   return draft;
 };
@@ -101,7 +100,7 @@ test("the contract limit stops toggling, and edits/removals in the editor are fo
   assert.deepEqual(highlightIds(edited, "vocabulary"), [], "a deleted word leaves the list");
 
   const dangling = base();
-  dangling.highlights = { vocabulary: [{ lexemeId: "en:gone" }, { lexemeId: "en:hope" }], idioms: [{ idiomId: "nope" }] };
+  dangling.highlights = { vocabulary: [{ lexemeId: "en:gone" }, { lexemeId: "en:hope" }], sentences: [{ sentenceId: "nope" }] };
   assert.equal(pruneHighlights(dangling), 2);
   assert.deepEqual(dangling.highlights, { vocabulary: [{ lexemeId: "en:hope" }] });
 });
@@ -141,7 +140,7 @@ test("unknown, duplicate and empty selections are blocking errors; shape is enfo
 
 test("editorial hints are warnings: half-translated reason, too many words, a word never heard", () => {
   const draft = withHighlights();
-  draft.highlights!.idioms = [{ idiomId: "one-step", reasonFa: "فقط فارسی" }];
+  draft.highlights!.sentences = [{ sentenceId: "one-step", reasonFa: "فقط فارسی" }];
   draft.highlights!.vocabulary!.push({ lexemeId: "en:quiet" }, { lexemeId: "en:hope" });
   draft.lyrics.forEach((line) =>
     line.tokens.forEach((token) => {
@@ -149,7 +148,7 @@ test("editorial hints are warnings: half-translated reason, too many words, a wo
     }),
   );
   const found = warnings(draft).map((issue) => `${issue.path} ${issue.message}`);
-  assert.ok(found.some((line) => line.startsWith("highlights.idioms[0]") && line.includes("reasonEn")), found.join("\n"));
+  assert.ok(found.some((line) => line.startsWith("highlights.sentences[0]") && line.includes("reasonEn")), found.join("\n"));
   assert.ok(found.some((line) => line.startsWith("highlights.vocabulary ") && line.includes("4 of 4")), found.join("\n"));
   assert.ok(found.some((line) => line.includes("en:hope") && line.includes("token")), found.join("\n"));
   assert.deepEqual(errors(draft).filter((issue) => issue.path.startsWith("highlights")), []);
@@ -210,7 +209,7 @@ test("lesson.json always carries highlights (1.0.31), compacted and valid", () =
     reasonFa: "از پرکاربردترین فعل‌ها",
     reasonEn: "One of the most common verbs",
   });
-  assert.deepEqual(on.highlights?.idioms, [{ idiomId: "one-step" }]);
+  assert.deepEqual(on.highlights?.sentences, [{ sentenceId: "one-step" }, { sentenceId: "hope-sentence" }]);
   assert.deepEqual(validateLessonStructure(on), []);
   assert.deepEqual(validateLessonSemantics(on, media.durationMs, media.audioSha256).filter((issue) => issue.severity === "error"), []);
 
@@ -269,10 +268,10 @@ test("validate:draft asks for highlights with reasons and rejects weak picks (qu
     const report = JSON.parse(goodRun.out) as { files: { stats: Record<string, string>; quality: { path: string }[] }[] } | { stats: unknown }[];
     const files = Array.isArray(report) ? report : report.files;
     const entry = files[0] as { stats: Record<string, string>; quality: { path: string }[] };
-    assert.equal(entry.stats.highlights, "3w/1g/1i/1s");
+    assert.equal(entry.stats.highlights, "3w/1g/2s");
     assert.ok(
-      entry.quality.filter((issue) => issue.path.startsWith("highlights")).every((issue) => /idioms|sentences/.test(issue.path)),
-      "only the reason-less idiom/sentence entries are reported",
+      entry.quality.filter((issue) => issue.path.startsWith("highlights")).every((issue) => /sentences/.test(issue.path)),
+      "only the reason-less sentence entries are reported",
     );
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

@@ -1,6 +1,21 @@
 import React, { useState } from "react";
 import { ArrowUp, Star, X } from "lucide-react";
-import type { DraftContent, GrammarItem, LearningTable, Phrase, RelatedWord, Tone, Word } from "@shared/types";
+import {
+  NOTE_KIND_LABELS,
+  NOTE_KINDS,
+  SENTENCE_KIND_LABELS,
+  SENTENCE_KINDS,
+  type DraftContent,
+  type GrammarItem,
+  type LearningTable,
+  type Note,
+  type NoteKind,
+  type RelatedWord,
+  type Sentence,
+  type SentenceKind,
+  type Tone,
+  type Word,
+} from "@shared/types";
 import { useLang } from "../i18n";
 import { PlaySegment, UnitLinker } from "./SegmentAudio";
 import { Badge, Button, Callout, Field, Mono, Section, Select, Tabs, TextArea, TextInput } from "./ui";
@@ -11,7 +26,7 @@ import { followItemEdit, highlightCount } from "@shared/highlights";
 
 const TONES: Tone[] = ["blue", "mint", "amber", "coral", "rose", "apricot"];
 
-type LearningTabId = "lines" | "highlights" | "vocabulary" | "grammar" | "phrases" | "tables";
+type LearningTabId = "lines" | "highlights" | "vocabulary" | "grammar" | "sentences" | "notes" | "tables";
 
 export function LearningTab({ content, update }: { content: DraftContent; update: UpdateContent }): React.ReactElement {
   const { t } = useLang();
@@ -27,7 +42,8 @@ export function LearningTab({ content, update }: { content: DraftContent; update
           { id: "highlights", icon: Star, label: t("مهم‌ها", "Highlights"), badge: highlightCount(content) },
           { id: "vocabulary", label: t("واژگان", "Vocabulary"), badge: content.vocabulary.length },
           { id: "grammar", label: t("گرامر", "Grammar"), badge: content.grammar.length },
-          { id: "phrases", label: t("اصطلاح و جمله", "Idioms & sentences"), badge: content.idioms.length + content.sentences.length },
+          { id: "sentences", label: t("جمله‌ها و اصطلاحات", "Sentences & expressions"), badge: content.sentences.length },
+          { id: "notes", label: t("نکته‌ها", "Notes"), badge: content.notes.length },
           { id: "tables", label: t("جدول‌های واژه", "Vocabulary tables"), badge: content.vocabularyTables.length },
         ]}
       />
@@ -36,7 +52,8 @@ export function LearningTab({ content, update }: { content: DraftContent; update
       {tab === "highlights" ? <HighlightsEditor content={content} update={update} /> : null}
       {tab === "vocabulary" ? <VocabularyEditor content={content} update={update} /> : null}
       {tab === "grammar" ? <GrammarEditor content={content} update={update} /> : null}
-      {tab === "phrases" ? <PhraseEditor content={content} update={update} /> : null}
+      {tab === "sentences" ? <SentenceEditor content={content} update={update} /> : null}
+      {tab === "notes" ? <NoteEditor content={content} update={update} /> : null}
       {tab === "tables" ? (
         <Section
           title={t("جدول‌های واژگان درس", "Lesson vocabulary tables")}
@@ -585,8 +602,8 @@ function GrammarEditor({ content, update }: { content: DraftContent; update: Upd
               while (used.has(`grammar-${index}`)) index += 1;
               draft.grammar.push({
                 id: `grammar-${index}`,
-                tagFa: "نکته",
-                tagEn: "Note",
+                tagFa: "گرامر",
+                tagEn: "Grammar",
                 titleFa: "",
                 titleEn: "",
                 bodyFa: "",
@@ -662,7 +679,7 @@ function GrammarCard({
         multiple
         value={item.lineIds ?? []}
         onChange={(ids) => patch({ lineIds: ids.length ? ids : undefined })}
-        label={t("سطرهایی که این نکته در آن‌ها شنیده می‌شود (برای دکمهٔ ▶ در استودیو و اپ اندروید 0.1.1+)", "Lines where this is heard (▶ in the studio and Android 0.1.1+)")}
+        label={t("سطرهایی که این گرامر در آن‌ها شنیده می‌شود (برای دکمهٔ ▶ در استودیو و برگهٔ هر خط در اندروید)", "Lines where this is heard (▶ in the studio and Android 0.1.1+)")}
       />
       <div className="form-grid">
         <Field label="id">
@@ -790,59 +807,86 @@ function GrammarCard({
   );
 }
 
-function PhraseEditor({ content, update }: { content: DraftContent; update: UpdateContent }): React.ReactElement {
+function nextId(used: Iterable<string>, prefix: string): string {
+  const taken = new Set(used);
+  let index = 1;
+  while (taken.has(`${prefix}-${index}`)) index += 1;
+  return `${prefix}-${index}`;
+}
+
+export function newSentence(used: Iterable<string>, kind: SentenceKind): Sentence {
+  return { id: nextId(used, "s"), kind, text: "", translationFa: "", translationEn: "", tone: "mint" };
+}
+
+export function newNote(used: Iterable<string>, kind: NoteKind, lineIds?: string[]): Note {
+  return { id: nextId(used, "n"), kind, titleFa: "", titleEn: "", bodyFa: "", bodyEn: "", ...(lineIds?.length ? { lineIds } : {}) };
+}
+
+/**
+ * "Sentences & expressions" (1.0.74): ONE list — useful sentences, idioms,
+ * fixed expressions, phrasal verbs and slang; `kind` tells them apart and the
+ * chips filter the list (Android shows the same kinds as labels and filters).
+ */
+function SentenceEditor({ content, update }: { content: DraftContent; update: UpdateContent }): React.ReactElement {
   const { t } = useLang();
-  const renderList = (
-    kind: "idioms" | "sentences",
-    title: string,
-    empty: string,
-  ): React.ReactElement => (
+  const [filter, setFilter] = useState<SentenceKind | "all">("all");
+  const [addKind, setAddKind] = useState<SentenceKind>("sentence");
+  const count = (kind: SentenceKind): number => content.sentences.filter((item) => item.kind === kind).length;
+  const shown = content.sentences.map((item, index) => ({ item, index })).filter(({ item }) => filter === "all" || item.kind === filter);
+  return (
     <Section
-      title={title}
+      title={t("جمله‌ها و اصطلاحات", "Sentences & expressions")}
+      description={t(
+        "یک فهرست برای جمله‌های کاربردی و اصطلاح‌ها، عبارت‌های ثابت، فعل‌های عبارتی و عامیانه‌ها. نوع هر مورد را انتخاب کنید؛ اپ با همین نوع برچسب و فیلتر می‌زند.",
+        "One list for useful sentences and idioms, fixed expressions, phrasal verbs and slang. Pick each item's kind; the app labels and filters by it.",
+      )}
       actions={
-        <Button
-          size="sm"
-          variant="primary"
-          onClick={() =>
-            update((draft) => {
-              let index = 1;
-              const used = new Set(draft[kind].map((item) => item.id));
-              const prefix = kind === "idioms" ? "idiom" : "sentence";
-              while (used.has(`${prefix}-${index}`)) index += 1;
-              draft[kind].push({
-                id: `${prefix}-${index}`,
-                text: "",
-                translationFa: "",
-                translationEn: "",
-                tone: "mint",
-              });
-            })
-          }
-        >
-          {t("افزودن", "Add")}
-        </Button>
+        <div className="row gap-sm">
+          <Select value={addKind} onChange={setAddKind} options={SENTENCE_KINDS.map((kind) => ({ value: kind, label: t(SENTENCE_KIND_LABELS[kind].fa, SENTENCE_KIND_LABELS[kind].en) }))} />
+          <Button
+            size="sm"
+            variant="primary"
+            onClick={() =>
+              update((draft) => {
+                draft.sentences.push(newSentence(draft.sentences.map((item) => item.id), addKind));
+              })
+            }
+          >
+            {t("افزودن", "Add")}
+          </Button>
+        </div>
       }
     >
-      {content[kind].length === 0 ? (
-        <p className="muted">{empty}</p>
+      <div className="filter-chips" role="group" aria-label={t("فیلتر نوع", "Kind filter")}>
+        <button type="button" className={`chip${filter === "all" ? " chip-active" : ""}`} onClick={() => setFilter("all")}>
+          {t("همه", "All")} <span className="chip-count">{content.sentences.length}</span>
+        </button>
+        {SENTENCE_KINDS.map((kind) => (
+          <button key={kind} type="button" className={`chip${filter === kind ? " chip-active" : ""}`} onClick={() => setFilter(kind)}>
+            {t(SENTENCE_KIND_LABELS[kind].fa, SENTENCE_KIND_LABELS[kind].en)} <span className="chip-count">{count(kind)}</span>
+          </button>
+        ))}
+      </div>
+      {shown.length === 0 ? (
+        <p className="muted">{t("موردی نیست.", "Nothing here.")}</p>
       ) : (
         <div className="card-list">
-          {content[kind].map((phrase, index) => (
-            <PhraseCard
-              key={phrase.id + index}
-              phrase={phrase}
-              star={<HighlightStar content={content} update={update} kind={kind} id={phrase.id} />}
+          {shown.map(({ item, index }) => (
+            <SentenceCard
+              key={item.id + index}
+              sentence={item}
+              star={<HighlightStar content={content} update={update} kind="sentences" id={item.id} />}
               onChange={(next) =>
                 update((draft) => {
-                  const before = draft[kind][index].id;
-                  draft[kind][index] = next;
-                  followItemEdit(draft, kind, before, next.id);
+                  const before = draft.sentences[index].id;
+                  draft.sentences[index] = next;
+                  followItemEdit(draft, "sentences", before, next.id);
                 })
               }
               onRemove={() =>
                 update((draft) => {
-                  const [removed] = draft[kind].splice(index, 1);
-                  if (removed) followItemEdit(draft, kind, removed.id, null);
+                  const [removed] = draft.sentences.splice(index, 1);
+                  if (removed) followItemEdit(draft, "sentences", removed.id, null);
                 })
               }
             />
@@ -851,36 +895,30 @@ function PhraseEditor({ content, update }: { content: DraftContent; update: Upda
       )}
     </Section>
   );
-
-  return (
-    <div className="stack">
-      {renderList("idioms", t("اصطلاح‌ها", "Idioms"), t("اصطلاحی تعریف نشده است.", "No idiom defined."))}
-      {renderList("sentences", t("جمله‌های کاربردی", "Useful sentences"), t("جمله‌ای تعریف نشده است.", "No sentence defined."))}
-    </div>
-  );
 }
 
-function PhraseCard({
-  phrase,
+function SentenceCard({
+  sentence,
   star,
   onChange,
   onRemove,
 }: {
-  phrase: Phrase;
+  sentence: Sentence;
   star?: React.ReactNode;
-  onChange: (phrase: Phrase) => void;
+  onChange: (sentence: Sentence) => void;
   onRemove: () => void;
 }): React.ReactElement {
   const { t } = useLang();
-  const patch = (next: Partial<Phrase>): void => onChange({ ...phrase, ...next });
+  const patch = (next: Partial<Sentence>): void => onChange({ ...sentence, ...next });
   return (
     <article className="card">
       <header>
         <div className="row gap-sm">
           {star}
-          <PlaySegment playKey={`phrase:${phrase.id}`} ids={phrase.lineId ? [phrase.lineId] : []} />
-          <Badge tone="info">{phrase.text || "—"}</Badge>
-          <Mono>{phrase.id}</Mono>
+          <PlaySegment playKey={`sentence:${sentence.id}`} ids={sentence.lineId ? [sentence.lineId] : []} />
+          <Badge tone={sentence.kind === "sentence" ? "info" : "ok"}>{t(SENTENCE_KIND_LABELS[sentence.kind].fa, SENTENCE_KIND_LABELS[sentence.kind].en)}</Badge>
+          <span dir="ltr">{sentence.text || "—"}</span>
+          <Mono>{sentence.id}</Mono>
         </div>
         <Button size="sm" variant="danger" onClick={onRemove}>
           {t("حذف", "Remove")}
@@ -888,33 +926,152 @@ function PhraseCard({
       </header>
       <div className="form-grid">
         <Field label="id">
-          <TextInput value={phrase.id} mono dir="ltr" onChange={(value) => patch({ id: value })} />
+          <TextInput value={sentence.id} mono dir="ltr" onChange={(value) => patch({ id: value })} />
+        </Field>
+        <Field label={t("نوع", "kind")}>
+          <Select
+            value={sentence.kind}
+            onChange={(kind) => patch({ kind })}
+            options={SENTENCE_KINDS.map((kind) => ({ value: kind, label: t(SENTENCE_KIND_LABELS[kind].fa, SENTENCE_KIND_LABELS[kind].en) }))}
+          />
         </Field>
         <div className="field field-wide">
           <UnitLinker
-            value={phrase.lineId ? [phrase.lineId] : []}
+            value={sentence.lineId ? [sentence.lineId] : []}
             onChange={(ids) => patch({ lineId: ids[0] })}
             label={t("سطر مربوط (lineId) — پخش ▶ از همین سطر", "Linked line (lineId) — ▶ plays this line")}
           />
         </div>
         <Field label={t("متن", "text")} wide>
-          <TextInput value={phrase.text} dir="ltr" onChange={(value) => patch({ text: value })} />
+          <TextInput value={sentence.text} dir="ltr" onChange={(value) => patch({ text: value })} />
         </Field>
         <Field label="translationFa">
-          <TextArea value={phrase.translationFa} rows={2} dir="rtl" onChange={(value) => patch({ translationFa: value })} />
+          <TextArea value={sentence.translationFa} rows={2} dir="rtl" onChange={(value) => patch({ translationFa: value })} />
         </Field>
         <Field label="translationEn">
-          <TextArea value={phrase.translationEn} rows={2} dir="ltr" onChange={(value) => patch({ translationEn: value })} />
+          <TextArea value={sentence.translationEn} rows={2} dir="ltr" onChange={(value) => patch({ translationEn: value })} />
+        </Field>
+        <Field label={t("معنی تحت‌اللفظی (literalFa)", "literalFa")} hint={t("وقتی با معنی واقعی فرق دارد (اصطلاح).", "When it differs from the real meaning (idioms).")}>
+          <TextInput value={sentence.literalFa ?? ""} dir="rtl" onChange={(value) => patch({ literalFa: value || undefined })} />
+        </Field>
+        <Field label="literalEn">
+          <TextInput value={sentence.literalEn ?? ""} dir="ltr" onChange={(value) => patch({ literalEn: value || undefined })} />
         </Field>
         <Field label="contextFa">
-          <TextInput value={phrase.contextFa ?? ""} dir="rtl" onChange={(value) => patch({ contextFa: value || undefined })} />
+          <TextInput value={sentence.contextFa ?? ""} dir="rtl" onChange={(value) => patch({ contextFa: value || undefined })} />
         </Field>
         <Field label="contextEn">
-          <TextInput value={phrase.contextEn ?? ""} dir="ltr" onChange={(value) => patch({ contextEn: value || undefined })} />
+          <TextInput value={sentence.contextEn ?? ""} dir="ltr" onChange={(value) => patch({ contextEn: value || undefined })} />
         </Field>
       </div>
     </article>
   );
 }
 
-export { TableEditor, GrammarCard, PhraseCard };
+/**
+ * Notes (1.0.74): extra points that are NOT grammar — culture, background,
+ * colloquial speech, pronunciation, usage, common mistakes, humor, listening.
+ * Lines are optional: a note without lines is about the whole song.
+ */
+function NoteEditor({ content, update }: { content: DraftContent; update: UpdateContent }): React.ReactElement {
+  const { t } = useLang();
+  const [addKind, setAddKind] = useState<NoteKind>("culture");
+  return (
+    <Section
+      title={t("نکته‌ها", "Notes")}
+      description={t(
+        "نکته گرامر نیست: توضیح فرهنگی، پیش‌زمینهٔ آهنگ یا خواننده، زبان محاوره، تلفظ، کاربرد واقعی، اشتباه رایج، شوخی یا نکتهٔ شنیداری. گرامر را در تب «گرامر» بنویسید. نکته‌ای که سطر دارد در برگهٔ همان سطرها هم دیده می‌شود.",
+        "A note is not grammar: a cultural point, the background of the song or artist, colloquial speech, pronunciation, real usage, a common mistake, humor or a listening point. Grammar goes in the Grammar tab. A note with lines also shows on those lines.",
+      )}
+      actions={
+        <div className="row gap-sm">
+          <Select value={addKind} onChange={setAddKind} options={NOTE_KINDS.map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))} />
+          <Button
+            size="sm"
+            variant="primary"
+            onClick={() =>
+              update((draft) => {
+                draft.notes.push(newNote(draft.notes.map((item) => item.id), addKind));
+              })
+            }
+          >
+            {t("افزودن نکته", "Add note")}
+          </Button>
+        </div>
+      }
+    >
+      {content.notes.length === 0 ? (
+        <p className="muted">{t("نکته‌ای نوشته نشده است. هر آهنگ دست‌کم ۳ نکته لازم دارد.", "No note yet. Every song needs at least 3 notes.")}</p>
+      ) : (
+        <div className="card-list">
+          {content.notes.map((item, index) => (
+            <NoteCard
+              key={item.id + index}
+              note={item}
+              onChange={(next) =>
+                update((draft) => {
+                  draft.notes[index] = next;
+                })
+              }
+              onRemove={() =>
+                update((draft) => {
+                  draft.notes.splice(index, 1);
+                })
+              }
+            />
+          ))}
+        </div>
+      )}
+    </Section>
+  );
+}
+
+function NoteCard({ note, onChange, onRemove }: { note: Note; onChange: (note: Note) => void; onRemove: () => void }): React.ReactElement {
+  const { t } = useLang();
+  const patch = (next: Partial<Note>): void => onChange({ ...note, ...next });
+  return (
+    <article className="card">
+      <header>
+        <div className="row gap-sm">
+          <PlaySegment playKey={`note:${note.id}`} ids={note.lineIds ?? []} />
+          <Badge tone="info">{t(NOTE_KIND_LABELS[note.kind].fa, NOTE_KIND_LABELS[note.kind].en)}</Badge>
+          <span>{note.titleFa || "—"}</span>
+          <Mono>{note.id}</Mono>
+        </div>
+        <Button size="sm" variant="danger" onClick={onRemove}>
+          {t("حذف", "Remove")}
+        </Button>
+      </header>
+      <div className="form-grid">
+        <Field label="id">
+          <TextInput value={note.id} mono dir="ltr" onChange={(value) => patch({ id: value })} />
+        </Field>
+        <Field label={t("نوع", "kind")}>
+          <Select value={note.kind} onChange={(kind) => patch({ kind })} options={NOTE_KINDS.map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))} />
+        </Field>
+        <div className="field field-wide">
+          <UnitLinker
+            multiple
+            value={note.lineIds ?? []}
+            onChange={(ids) => patch({ lineIds: ids.length ? ids : undefined })}
+            label={t("سطرهای مربوط (اختیاری؛ بدون سطر = نکتهٔ کل آهنگ)", "Related lines (optional; none = about the whole song)")}
+          />
+        </div>
+        <Field label="titleFa">
+          <TextInput value={note.titleFa} dir="rtl" onChange={(value) => patch({ titleFa: value })} />
+        </Field>
+        <Field label="titleEn">
+          <TextInput value={note.titleEn ?? ""} dir="ltr" onChange={(value) => patch({ titleEn: value || undefined })} />
+        </Field>
+        <Field label="bodyFa" wide>
+          <TextArea value={note.bodyFa} rows={3} dir="rtl" onChange={(value) => patch({ bodyFa: value })} />
+        </Field>
+        <Field label="bodyEn" wide>
+          <TextArea value={note.bodyEn ?? ""} rows={3} dir="ltr" onChange={(value) => patch({ bodyEn: value || undefined })} />
+        </Field>
+      </div>
+    </article>
+  );
+}
+
+export { TableEditor, GrammarCard, SentenceCard, NoteCard };

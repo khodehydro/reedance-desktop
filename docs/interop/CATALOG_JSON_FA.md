@@ -60,13 +60,14 @@
 | `durationMs` | طول آهنگ |
 | `credits` | `{audio, lyrics, cover?}` |
 | `has` | `{story, storyAudio, voices, gapFill, echo, highlights, cover}` — چه بخش‌هایی دارد |
-| `counts` | `lyricLines`, `vocabulary`, `grammar`, `idioms`, `sentences`, `vocabularyTables`, `questions {total, listening, speaking, byType {choice, match, order, typing, speak}}`, `storyPages`, `storyLines`, `voiceBoxes`, `voiceChecks`, `gapFill {easy, medium, hard}`, `echoLines` |
+| `counts` | `lyricLines`, `vocabulary`, `grammar`, `sentences {total, byKind}`, `notes {total, byKind}`, `vocabularyTables`, `questions {total, listening, speaking, byType {choice, match, order, typing, speak}}`, `storyPages`, `storyLines`, `voiceBoxes`, `voiceChecks`, `gapFill {easy, medium, hard}`, `echoLines` |
 | `vocabulary[]` | واژه‌ها: `{lexemeId, lemma, translationFa, translationEn, partFa?, partEn?, ipa?}` |
 | `grammar[]` | `{id, tagFa, tagEn, titleFa, titleEn}` |
-| `idioms[]`, `sentences[]` | `{id, text, translationFa, translationEn}` |
+| `sentences[]` | «جمله‌ها و اصطلاحات»: `{id, kind, text, translationFa, translationEn}` |
+| `notes[]` | نکته‌ها: `{id, kind, titleFa, titleEn?}` |
 | `story` | `{title, pages, lines, audioDurationMs}` یا `null` |
 | `voices` | `{teacher {nameFa, gender}, totalDurationMs, boxes [{id, titleFa, focus, durationMs, checks}]}` یا `null` |
-| `highlights` | شناسه‌های برجسته: `{vocabulary, grammar, idioms, sentences}` یا `null` |
+| `highlights` | شناسه‌های برجسته: `{vocabulary, grammar, sentences}` یا `null` |
 
 ## ری‌تاک (`kind: "reetalk"`)
 
@@ -76,8 +77,10 @@
 | `titleFa`, `titleEn`, `objectiveFa`, `objectiveEn` | عنوان و هدف |
 | `durationMs` | طول صوت |
 | `speakers[]` | `{id, name, gender}` |
-| `counts` | `turns`, `words`, `grammar`, `phrases`, `questions {total, gist, detail, review}` |
-| `words[]`, `phrases[]` | `{id, text, meaningFa, meaningEn}` |
+| `counts` | `turns`, `words`, `grammar`, `sentences {total, byKind}`, `notes {total, byKind}`, `questions {total, gist, detail, review}` |
+| `words[]` | `{id, text, meaningFa, meaningEn}` |
+| `sentences[]` | `{id, kind, text, meaningFa, meaningEn}` (جای `phrases` قبلی) |
+| `notes[]` | `{id, kind, titleFa, titleEn?}` |
 | `grammar[]` | `{id, titleFa, titleEn}` |
 
 > ری‌تاک فعلاً در اپ اندروید نیست ولی در استودیو می‌ماند؛ قرارداد آن آماده است.
@@ -92,9 +95,32 @@
 | `cardCount` | تعداد کارت‌ها (صحنه‌ها) |
 | `durationMs` | **جمع طول کلیپ‌ها** (آنچه کاربر می‌بیند، نه طول کل فیلم) |
 | `speakers[]` | `{id, name, nameFa?}` |
-| `counts` | `cards`, `lines`, `vocabulary`, `grammar`, `idioms`, `notes`, `questions {…}` |
-| `cards[]` | برای هر کارت: `{id, titleFa, titleEn, durationMs, lines, vocabulary, grammar, idioms, notes, questions}` |
-| `vocabulary[]`, `grammar[]`, `idioms[]` | فهرست کل فیلم، هر مورد یک بار (اولین کارت برنده است)، به ترتیب کارت‌ها |
+| `counts` | `cards`, `lines`, `vocabulary`, `grammar`, `sentences {total, byKind}`, `notes {total, byKind}`, `questions {…}` |
+| `cards[]` | برای هر کارت: `{id, titleFa, titleEn, durationMs, lines, vocabulary, grammar, sentences, notes, questions}` (همه عدد) |
+| `vocabulary[]`, `grammar[]`, `sentences[]` | فهرست کل فیلم، هر مورد یک بار (اولین کارت برنده است)، به ترتیب کارت‌ها؛ `sentences[]` = `{id, kind, text, translationFa, translationEn}` |
+| `notes[]` | همهٔ نکته‌های فیلم به ترتیب کارت‌ها: `{cardId, id, kind, titleFa, titleEn?}` (شناسهٔ نکته فقط داخل کارت یکتاست) |
+
+## جمله‌ها و نکته‌ها به تفکیک نوع (از Studio 1.0.74)
+
+از 1.0.74 در هر سه نوع محتوا «اصطلاح‌ها» فهرست جدایی ندارند: `sentences` = «جمله‌ها و اصطلاحات» و هر مورد `kind` دارد. `notes` فهرست نکته‌هایی است که گرامر نیستند. شمارش هر دو در `counts` این شکل را دارد و **همهٔ نوع‌ها همیشه هستند** (حتی با صفر)، به همین ترتیب:
+
+```json
+"sentences": { "total": 2, "byKind": { "sentence": 1, "idiom": 1, "expression": 0, "phrasalVerb": 0, "slang": 0 } },
+"notes": { "total": 3, "byKind": { "culture": 0, "background": 1, "colloquial": 0, "pronunciation": 1, "usage": 1, "mistake": 0, "humor": 0, "listening": 0 } }
+```
+
+| `kind` جمله | برچسب | `kind` نکته | برچسب |
+|---|---|---|---|
+| `sentence` | جملهٔ کاربردی | `culture` | نکتهٔ فرهنگی |
+| `idiom` | اصطلاح | `background` | پیش‌زمینه |
+| `expression` | عبارت ثابت | `colloquial` | محاوره و شکسته |
+| `phrasalVerb` | فعل عبارتی | `pronunciation` | تلفظ |
+| `slang` | عامیانه | `usage` | کاربرد واقعی |
+| | | `mistake` | اشتباه رایج فارسی‌زبان‌ها |
+| | | `humor` | شوخی و طعنه |
+| | | `listening` | شنیدن (وصل‌گویی، حذف) |
+
+پنل می‌تواند با `byKind` فیلتر بسازد (مثلاً «آهنگ‌هایی که فعل عبارتی دارند»). کاتالوگ‌های قبل از 1.0.74 کلیدهای `idioms` (و در ری‌تاک `phrases`) دارند؛ پنل اگر هنوز آن‌ها را می‌خواند، `idioms` را مثل `sentences` با `kind: "idiom"` و `phrases` را مثل `sentences` با `kind: "expression"` در نظر بگیرد.
 
 ## جریان کار پنل
 
@@ -125,7 +151,7 @@
 | `cardCount`, `durationMs`, `packageVersion`, `packageSizeBytes` | همان نام‌ها |
 | `packageUrl`, `coverUrl` | پنل |
 
-4. فهرست‌های کامل (`vocabulary`، `grammar`، `idioms`، `sentences`، `cards`) برای جست‌وجو، صفحهٔ معرفی محتوا، آمار و فیلتر در پنل است؛ لازم نیست همه به کاتالوگ اپ برود.
+4. فهرست‌های کامل (`vocabulary`، `grammar`، `sentences`، `notes`، `cards`) برای جست‌وجو، صفحهٔ معرفی محتوا، آمار و فیلتر در پنل است؛ لازم نیست همه به کاتالوگ اپ برود.
 
 ## در استودیو
 

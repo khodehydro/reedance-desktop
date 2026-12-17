@@ -215,7 +215,7 @@ test("fit card to lines and renumbering rewrite every reference", () => {
   const { draft: renumbered, renamed } = renumberDraft(value);
   assert.equal(renumbered.cards[0].id, "c-1");
   assert.equal(renamed["c-2"], "c-1");
-  const refs = JSON.stringify([renumbered.cards[0].grammar, renumbered.cards[0].notes, renumbered.cards[0].idioms, renumbered.cards[0].questions]);
+  const refs = JSON.stringify([renumbered.cards[0].grammar, renumbered.cards[0].notes, renumbered.cards[0].sentences, renumbered.cards[0].questions]);
   assert.ok(!refs.includes("c-2-l-"), "old line ids remain");
 });
 

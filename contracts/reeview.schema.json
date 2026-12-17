@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:reedance:reeview:v1",
   "title": "ReeView: language learning with films and animations",
-  "description": "One JSON per film or episode. The content agent writes the draft (reeviewDraft) from the original-language subtitle, with every card and line time taken from it. The studio imports that JSON and the video, syncs the times on its timeline, cuts one MP4 per card and publishes reeview.json (reeview) inside the pack. Word, grammar, phrase, example and question shapes are the song lesson's (urn:reedance:lesson:v1). Guide: docs/interop/REEVIEW_FA.md.",
+  "description": "One JSON per film or episode. The content agent writes the draft (reeviewDraft) from the original-language subtitle, with every card and line time taken from it. The studio imports that JSON and the video, syncs the times on its timeline, cuts one MP4 per card and publishes reeview.json (reeview) inside the pack. Word, grammar, sentence, note kind, example and question shapes are the song lesson's (urn:reedance:lesson:v1). Guide: docs/interop/REEVIEW_FA.md.",
   "$ref": "#/$defs/reeviewDraft",
   "$defs": {
     "ms": { "type": "integer", "minimum": 0, "maximum": 86400000 },
@@ -79,11 +79,13 @@
     "note": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "kind", "titleFa", "bodyFa", "lineIds"],
+      "description": "A note is NOT grammar: culture, background, colloquial speech, pronunciation, usage, a common mistake, humor or listening. Same shape as the song note; lineIds are the card's sentences it explains (none = a note about the whole scene).",
+      "required": ["id", "kind", "titleFa", "bodyFa"],
       "properties": {
         "id": { "$ref": "urn:reedance:lesson:v1#/$defs/id" },
-        "kind": { "enum": ["colloquial", "pronunciation", "listening", "culture", "humor", "usage", "mistake"] },
+        "kind": { "$ref": "urn:reedance:lesson:v1#/$defs/noteKind" },
         "titleFa": { "$ref": "urn:reedance:lesson:v1#/$defs/shortText" },
+        "titleEn": { "$ref": "urn:reedance:lesson:v1#/$defs/shortText" },
         "bodyFa": { "$ref": "urn:reedance:lesson:v1#/$defs/text" },
         "bodyEn": { "$ref": "urn:reedance:lesson:v1#/$defs/text" },
         "lineIds": { "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": { "$ref": "#/$defs/lineId" } }
@@ -91,7 +93,7 @@
     },
     "cardCore": {
       "type": "object",
-      "required": ["id", "titleFa", "titleEn", "contextFa", "startMs", "endMs", "lines", "vocabulary", "grammar", "idioms", "notes", "questions"],
+      "required": ["id", "titleFa", "titleEn", "contextFa", "startMs", "endMs", "lines", "vocabulary", "grammar", "sentences", "notes", "questions"],
       "properties": {
         "id": { "$ref": "#/$defs/cardId" },
         "titleFa": { "$ref": "urn:reedance:lesson:v1#/$defs/shortText" },
@@ -103,7 +105,7 @@
         "lines": { "type": "array", "minItems": 1, "maxItems": 16, "items": { "$ref": "#/$defs/line" } },
         "vocabulary": { "type": "array", "maxItems": 15, "items": { "$ref": "urn:reedance:lesson:v1#/$defs/word" } },
         "grammar": { "type": "array", "maxItems": 6, "items": { "$ref": "urn:reedance:lesson:v1#/$defs/grammarItem" } },
-        "idioms": { "type": "array", "maxItems": 8, "items": { "$ref": "urn:reedance:lesson:v1#/$defs/phrase" } },
+        "sentences": { "type": "array", "maxItems": 10, "description": "Sentences & expressions of the scene: useful sentences, idioms, expressions, phrasal verbs and slang in one list (kind).", "items": { "$ref": "urn:reedance:lesson:v1#/$defs/sentence" } },
         "notes": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/note" } },
         "questions": { "type": "array", "maxItems": 6, "items": { "$ref": "urn:reedance:lesson:v1#/$defs/question" } }
       }
@@ -138,12 +140,12 @@
         "removed": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["lines", "vocabulary", "grammar", "idioms", "notes", "questions", "speakers"],
+          "required": ["lines", "vocabulary", "grammar", "sentences", "notes", "questions", "speakers"],
           "properties": {
             "lines": { "type": "integer", "minimum": 0 },
             "vocabulary": { "type": "integer", "minimum": 0 },
             "grammar": { "type": "integer", "minimum": 0 },
-            "idioms": { "type": "integer", "minimum": 0 },
+            "sentences": { "type": "integer", "minimum": 0 },
             "notes": { "type": "integer", "minimum": 0 },
             "questions": { "type": "integer", "minimum": 0 },
             "speakers": { "type": "integer", "minimum": 0 }

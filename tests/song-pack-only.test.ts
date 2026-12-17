@@ -138,8 +138,8 @@ test("catalog.json is the full panel record of the newest song pack, valid and b
   assert.deepEqual(catalog.package.entries.map((entry) => entry.name).sort(), entries);
   assert.deepEqual(catalog.vocabulary.map((item) => item.lexemeId), lesson.vocabulary.map((item) => item.lexemeId));
   assert.deepEqual(catalog.grammar.map((item) => item.id), lesson.grammar.map((item) => item.id));
-  assert.deepEqual(catalog.idioms.map((item) => item.id), lesson.idioms.map((item) => item.id));
-  assert.deepEqual(catalog.sentences.map((item) => item.id), lesson.sentences.map((item) => item.id));
+  assert.deepEqual(catalog.sentences.map((item) => [item.id, item.kind]), lesson.sentences.map((item) => [item.id, item.kind]));
+  assert.deepEqual(catalog.notes.map((item) => [item.id, item.kind]), lesson.notes.map((item) => [item.id, item.kind]));
   assert.equal(catalog.counts.questions.total, lesson.questions.length);
   assert.equal(catalog.counts.lyricLines, lesson.lyrics.length);
   assert.equal(catalog.cover?.fileName, "cover.png");

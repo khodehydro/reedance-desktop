@@ -48,8 +48,8 @@ export interface VoiceExample {
 export interface VoiceLinks {
   lexemeIds?: string[];
   grammarIds?: string[];
-  idiomIds?: string[];
   sentenceIds?: string[];
+  noteIds?: string[];
 }
 
 export type VoiceAudioExtension = "mp3" | "m4a" | "wav";
@@ -311,8 +311,8 @@ export interface VoiceRuleContext {
   targetLanguage: string;
   lexemeIds: ReadonlySet<string>;
   grammarIds: ReadonlySet<string>;
-  idiomIds: ReadonlySet<string>;
   sentenceIds: ReadonlySet<string>;
+  noteIds: ReadonlySet<string>;
 }
 
 export function ruleContext(content: DraftContent): VoiceRuleContext {
@@ -321,8 +321,8 @@ export function ruleContext(content: DraftContent): VoiceRuleContext {
     targetLanguage: content.targetLanguage,
     lexemeIds: new Set((content.vocabulary ?? []).map((word) => word.lexemeId)),
     grammarIds: new Set((content.grammar ?? []).map((item) => item.id)),
-    idiomIds: new Set((content.idioms ?? []).map((item) => item.id)),
     sentenceIds: new Set((content.sentences ?? []).map((item) => item.id)),
+    noteIds: new Set((content.notes ?? []).map((item) => item.id)),
   };
 }
 
@@ -336,7 +336,7 @@ export interface VoiceRuleOptions {
  *
  *  V1  box ids unique
  *  V2  lineIds and listen.lineId name existing lyric lines with text
- *  V3  links name existing vocabulary / grammar / idioms / sentences
+ *  V3  links name existing vocabulary / grammar / sentences & expressions / notes
  *  V4  a box is tied to the song: at least one line or one link
  *  V5  choice / listen: options o-1… in order, distinct texts, correctId is an option
  *  V6  blank: exactly one ___, distinct answers, options hold answers[0] and no other accepted answer
@@ -363,9 +363,9 @@ export function validateVoicesSemantics(voices: SongVoices, ctx: VoiceRuleContex
     const links = box.links ?? {};
     for (const id of links.lexemeIds ?? []) if (!ctx.lexemeIds.has(id)) out.push(issue(path, `V3 links.lexemeIds: unknown word ${id}`));
     for (const id of links.grammarIds ?? []) if (!ctx.grammarIds.has(id)) out.push(issue(path, `V3 links.grammarIds: unknown grammar ${id}`));
-    for (const id of links.idiomIds ?? []) if (!ctx.idiomIds.has(id)) out.push(issue(path, `V3 links.idiomIds: unknown idiom ${id}`));
     for (const id of links.sentenceIds ?? []) if (!ctx.sentenceIds.has(id)) out.push(issue(path, `V3 links.sentenceIds: unknown sentence ${id}`));
-    const linkCount = (links.lexemeIds?.length ?? 0) + (links.grammarIds?.length ?? 0) + (links.idiomIds?.length ?? 0) + (links.sentenceIds?.length ?? 0);
+    for (const id of links.noteIds ?? []) if (!ctx.noteIds.has(id)) out.push(issue(path, `V3 links.noteIds: unknown note ${id}`));
+    const linkCount = (links.lexemeIds?.length ?? 0) + (links.grammarIds?.length ?? 0) + (links.sentenceIds?.length ?? 0) + (links.noteIds?.length ?? 0);
     if (!(box.lineIds ?? []).length && linkCount === 0) out.push(issue(path, "V4 the box is not tied to the song: add a lyric line (lineIds) or a link"));
 
     // V9 Persian / target-language text

@@ -1,9 +1,9 @@
 /**
  * Exact numbers of a song project for the overview tab (1.0.68): lyrics,
- * words, grammar, story, questions, practice, teacher voices and media.
+ * words, grammar, sentences & expressions, notes, story, questions, practice, teacher voices and media.
  * Pure — the renderer formats and copies them.
  */
-import type { DraftContent, LyricMark, MediaInfo, StoryMark, Token } from "./types";
+import { NOTE_KIND_LABELS, NOTE_KINDS, SENTENCE_KIND_LABELS, SENTENCE_KINDS, type DraftContent, type LyricMark, type MediaInfo, type NoteKind, type SentenceKind, type StoryMark, type Token } from "./types";
 import { VOICE_CHECK_LABELS, VOICE_FOCUS_LABELS, type VoiceCheckType, type VoiceFocus } from "./songVoices";
 
 export type StatValue = { kind: "count"; value: number; of?: number; target?: number } | { kind: "ms"; value: number } | { kind: "bytes"; value: number } | { kind: "text"; value: string };
@@ -19,7 +19,7 @@ export interface StatRow {
 }
 
 export interface StatGroup {
-  id: "lyrics" | "vocabulary" | "grammar" | "story" | "questions" | "practice" | "voices" | "media";
+  id: "lyrics" | "vocabulary" | "grammar" | "sentences" | "notes" | "story" | "questions" | "practice" | "voices" | "media";
   fa: string;
   en: string;
   rows: StatRow[];
@@ -155,21 +155,51 @@ export function songStats(input: SongStatsInput): StatGroup[] {
   const grammar = content.grammar;
   const grammarGroup: StatGroup = {
     id: "grammar",
-    fa: "گرامر، اصطلاح و جمله",
-    en: "Grammar, idioms & sentences",
+    fa: "گرامر",
+    en: "Grammar",
     rows: [
-      { id: "items", fa: "نکتهٔ گرامری", en: "Grammar notes", value: count(grammar.length) },
+      { id: "items", fa: "کارت گرامر", en: "Grammar cards", value: count(grammar.length) },
       { id: "tables", fa: "جدول‌های گرامر", en: "Grammar tables", value: count(grammar.reduce((sum, item) => sum + (item.tables?.length ?? 0), 0)) },
       { id: "checks", fa: "پرسش کوتاه گرامر", en: "Grammar checks", value: count(grammar.filter((item) => item.check).length, { of: grammar.length }) },
       { id: "lines", fa: "گرامر وصل به سطر آهنگ", en: "Grammar tied to lyric lines", value: count(grammar.filter((item) => item.lineIds?.length).length, { of: grammar.length }) },
-      { id: "idioms", fa: "اصطلاح‌ها", en: "Idioms", value: count(content.idioms.length) },
-      { id: "sentences", fa: "جمله‌های کاربردی", en: "Useful sentences", value: count(content.sentences.length) },
-      {
-        id: "highlights",
-        fa: "منتخب گرامر / اصطلاح / جمله",
-        en: "Highlighted grammar / idioms / sentences",
-        value: { kind: "text", value: `${highlights?.grammar?.length ?? 0} / ${highlights?.idioms?.length ?? 0} / ${highlights?.sentences?.length ?? 0}` },
-      },
+      { id: "highlights", fa: "گرامر منتخب", en: "Highlighted grammar", value: count(highlights?.grammar?.length ?? 0) },
+    ],
+  };
+
+  const sentences = content.sentences;
+  const sentenceKinds = SENTENCE_KINDS.map((kind) => [kind, sentences.filter((item) => item.kind === kind).length] as [SentenceKind, number]);
+  const sentencesGroup: StatGroup = {
+    id: "sentences",
+    fa: "جمله‌ها و اصطلاحات",
+    en: "Sentences & expressions",
+    rows: [
+      { id: "total", fa: "کل جمله‌ها و اصطلاحات", en: "All sentences & expressions", value: count(sentences.length), ...breakdown(sentenceKinds, SENTENCE_KIND_LABELS) },
+      ...SENTENCE_KINDS.map((kind) => ({
+        id: `kind-${kind}`,
+        fa: SENTENCE_KIND_LABELS[kind].fa,
+        en: SENTENCE_KIND_LABELS[kind].en,
+        value: count(sentenceKinds.find(([key]) => key === kind)?.[1] ?? 0),
+      })),
+      { id: "lines", fa: "وصل به سطر آهنگ", en: "Tied to a lyric line", value: count(sentences.filter((item) => item.lineId).length, { of: sentences.length }) },
+      { id: "highlights", fa: "منتخب", en: "Highlighted", value: count(highlights?.sentences?.length ?? 0) },
+    ],
+  };
+
+  const notes = content.notes ?? [];
+  const noteKinds = NOTE_KINDS.map((kind) => [kind, notes.filter((item) => item.kind === kind).length] as [NoteKind, number]);
+  const notesGroup: StatGroup = {
+    id: "notes",
+    fa: "نکته‌ها",
+    en: "Notes",
+    rows: [
+      { id: "total", fa: "کل نکته‌ها", en: "All notes", value: count(notes.length), ...breakdown(noteKinds, NOTE_KIND_LABELS) },
+      ...NOTE_KINDS.map((kind) => ({
+        id: `kind-${kind}`,
+        fa: NOTE_KIND_LABELS[kind].fa,
+        en: NOTE_KIND_LABELS[kind].en,
+        value: count(noteKinds.find(([key]) => key === kind)?.[1] ?? 0),
+      })),
+      { id: "lines", fa: "وصل به سطر آهنگ", en: "Tied to lyric lines", value: count(notes.filter((item) => item.lineIds?.length).length, { of: notes.length }) },
     ],
   };
 
@@ -306,7 +336,7 @@ export function songStats(input: SongStatsInput): StatGroup[] {
     ],
   };
 
-  return [lyricsGroup, vocabularyGroup, grammarGroup, storyGroup, questionsGroup, practiceGroup, voicesGroup, mediaGroup];
+  return [lyricsGroup, vocabularyGroup, grammarGroup, sentencesGroup, notesGroup, storyGroup, questionsGroup, practiceGroup, voicesGroup, mediaGroup];
 }
 
 /** "x", "x / of" or "x / target" (plain digits; the renderer may localise). */

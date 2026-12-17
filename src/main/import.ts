@@ -15,6 +15,7 @@ import {
   type TargetLanguage,
 } from "../shared/types";
 import { planLyricSync, splitDraftSync, type LyricSyncSet } from "../shared/lyricsync";
+import { migrateSongContent } from "./contentMigration";
 import { audit, flushNow } from "./db";
 import { readFileLimited } from "./paths";
 import { applyLyricSync, createProject, getProjectDetail, loadProject, readMedia, readProjectContent, replaceProjectDraft, saveRawSnapshot } from "./projects";
@@ -100,6 +101,19 @@ export function parseDraftBytes(bytes: Buffer, fileName: string): ParsedDraft {
     throw new Error(`draft contains media/timing data that only Windows may add: ${formatIssues(forbidden.slice(0, 4))}`);
   }
   const sha = sha256Hex(bytes);
+  // 1.0.74: a draft written before sentences & notes (idioms / ReeTalk phrases /
+  // a notes string) is moved to the new shape exactly like stored projects.
+  const legacy: Issue[] =
+    parsed && typeof parsed === "object" && !Array.isArray(parsed) && migrateSongContent(parsed as Record<string, unknown>)
+      ? [
+          {
+            path: "$",
+            severity: "warning",
+            message:
+              "older draft shape (before Studio 1.0.74) moved: idioms are now sentences & expressions with a kind, notes start empty / پیش‌نویس قدیمی به ساختار تازه منتقل شد: اصطلاح‌ها حالا در «جمله‌ها و اصطلاحات» با نوع هستند و فهرست نکته‌ها خالی است",
+          },
+        ]
+      : [];
 
   if (isReeTalkDraft(parsed) || (parsed && typeof parsed === "object" && (parsed as { contentType?: unknown }).contentType === "reetalk")) {
     if (IS_OPERATOR) {
@@ -112,7 +126,7 @@ export function parseDraftBytes(bytes: Buffer, fileName: string): ParsedDraft {
     if (errors.length) {
       throw new Error(`ReeTalk draft failed validation: ${formatIssues(errors.slice(0, 6))}`);
     }
-    return { kind: "reetalk", draft: parsed as ReetalkDraft, bytes, sha, warnings: issues.filter((issue) => issue.severity === "warning") };
+    return { kind: "reetalk", draft: parsed as ReetalkDraft, bytes, sha, warnings: [...legacy, ...issues.filter((issue) => issue.severity === "warning")] };
   }
 
   const structural = validateDraftStructure(parsed);
@@ -132,7 +146,7 @@ export function parseDraftBytes(bytes: Buffer, fileName: string): ParsedDraft {
   if (errors.length) {
     throw new Error(`draft has blocking content errors: ${formatIssues(errors.slice(0, 6))}`);
   }
-  return { kind: "song", draft, bytes, sha, warnings: semantic.filter((issue) => issue.severity === "warning"), sync };
+  return { kind: "song", draft, bytes, sha, warnings: [...legacy, ...semantic.filter((issue) => issue.severity === "warning")], sync };
 }
 
 export function importDraftFile(filePath: string): ImportOutcome {
@@ -238,7 +252,7 @@ export function createEmptyDraft(input: {
     level: input.level,
     createdAt: new Date().toISOString(),
     generator: "Reedance Studio — blank project",
-    notes: "Blank project created inside the studio. Fill lines, vocabulary, grammar and questions, then select audio from the system.",
+    authorNotes: "Blank project created inside the studio. Fill lines, vocabulary, grammar and questions, then select audio from the system.",
     sources: {
       lyrics: { description: "Operator-created content", rightsStatus: "unverified" },
       lesson: { description: "Operator-created content", rightsStatus: "unverified" },
@@ -247,8 +261,8 @@ export function createEmptyDraft(input: {
     lyrics: [{ id: "line-1", text: "", translationFa: "", translationEn: "", tokens: [] }],
     vocabulary: [],
     grammar: [],
-    idioms: [],
     sentences: [],
+    notes: [],
     vocabularyTables: [],
     questions: [],
   };

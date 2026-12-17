@@ -161,7 +161,7 @@ to equal `packageVersion` and be greater than the installed one. Full Android br
 
 **`catalog.json` (Studio 1.0.73):** next to every pack the Studio writes `catalog.json`, the full
 record of the newest pack (identity, title, artist/film, level, access, `packageVersion`, size,
-sha256, entries, cover, words, grammar, idioms, question counts …), read back from the pack
+sha256, entries, cover, words, grammar, sentences & expressions, notes, question counts …), read back from the pack
 itself and byte-identical on every machine. The content panel imports it instead of typing the
 record by hand. It is unsigned and is never read by the app: the app keeps reading the server
 catalog (`/api/catalog/v1`). Contract `contracts/catalog.schema.json`; guide

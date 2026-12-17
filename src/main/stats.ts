@@ -8,7 +8,8 @@ import { canonicalJson, nowIso, sha256Hex } from "./util";
  * Reporting rules from WINDOWS_AGENT.md:
  * - unique vocabulary is `DISTINCT normalized_key` per target language from the
  *   selected version set (never tokens, cards or senses),
- * - sentences are `sentences[]`, not lyric lines; grammar cards are `grammar[]`,
+ * - sentences are `sentences[]` (sentences and idioms are one list since
+ *   1.0.74), not lyric lines; grammar cards are `grammar[]`, notes `notes[]`,
  * - the default scope is the latest published pack per song, so superseded
  *   versions cannot inflate the numbers,
  * - lexeme rows and counts are aggregated separately to avoid joins that
@@ -21,7 +22,7 @@ interface CountRow {
   sentence_count: number;
   grammar_count: number;
   lyric_line_count: number;
-  idiom_count: number;
+  note_count: number;
   question_count: number;
   vocab_table_count: number;
 }
@@ -42,7 +43,7 @@ function emptyStats(language: TargetLanguage): LanguageStats {
     lexemeEntries: 0,
     sentences: 0,
     grammarCards: 0,
-    idioms: 0,
+    notes: 0,
     lyricLines: 0,
     questions: 0,
     vocabTables: 0,
@@ -87,7 +88,8 @@ function computeDraftStats(language: TargetLanguage | "all"): { languages: Langu
     entry.versions += 1; // for drafts this column counts projects
     if (isReeTalkContent(content)) {
       // ReeTalk maps its learning blocks onto the same report columns.
-      entry.sentences += content.learning.phrases.length;
+      entry.sentences += content.learning.sentences.length;
+      entry.notes += content.learning.notes.length;
       entry.grammarCards += content.learning.grammar.length;
       entry.lyricLines += content.turns.length;
       entry.questions += content.learning.questions.length;
@@ -100,7 +102,7 @@ function computeDraftStats(language: TargetLanguage | "all"): { languages: Langu
     entry.lexemeEntries += content.vocabulary.length;
     entry.sentences += content.sentences.length;
     entry.grammarCards += content.grammar.length;
-    entry.idioms += content.idioms.length;
+    entry.notes += content.notes.length;
     entry.lyricLines += content.lyrics.length;
     entry.questions += content.questions.length;
     entry.vocabTables += content.vocabularyTables.length;
@@ -161,7 +163,7 @@ export function computeStats(scope: StatsScope): StatsReport {
     : [];
   const countRows = ids.length
     ? all<CountRow>(
-        "SELECT export_id, sentence_count, grammar_count, lyric_line_count, idiom_count, question_count, vocab_table_count FROM export_counts WHERE export_id IN (" +
+        "SELECT export_id, sentence_count, grammar_count, lyric_line_count, note_count, question_count, vocab_table_count FROM export_counts WHERE export_id IN (" +
           ids.map(() => "?").join(",") +
           ")",
         ids,
@@ -187,7 +189,7 @@ export function computeStats(scope: StatsScope): StatsReport {
       entry.sentences += counts.sentence_count;
       entry.grammarCards += counts.grammar_count;
       entry.lyricLines += counts.lyric_line_count;
-      entry.idioms += counts.idiom_count;
+      entry.notes += counts.note_count;
       entry.questions += counts.question_count;
       entry.vocabTables += counts.vocab_table_count;
     }
@@ -255,7 +257,7 @@ export function statsToCsv(report: StatsReport): string {
   ];
   for (const notice of report.notices) lines.push(`# notice: ${notice.replace(/\s+/g, " ")}`);
   lines.push(
-    "targetLanguage,songs,versions,uniqueLexemes,lexemeEntries,sentences,grammarCards,idioms,lyricLines,questions,vocabTables,published,missingFiles",
+    "targetLanguage,songs,versions,uniqueLexemes,lexemeEntries,sentences,grammarCards,notes,lyricLines,questions,vocabTables,published,missingFiles",
   );
   for (const item of report.languages) {
     lines.push(
@@ -267,7 +269,7 @@ export function statsToCsv(report: StatsReport): string {
         item.lexemeEntries,
         item.sentences,
         item.grammarCards,
-        item.idioms,
+        item.notes,
         item.lyricLines,
         item.questions,
         item.vocabTables,

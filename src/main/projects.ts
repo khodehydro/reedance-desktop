@@ -903,8 +903,7 @@ function highlightsGate(content: DraftContent): PreflightGate {
   const parts = [
     highlights?.vocabulary?.length ? `${highlights.vocabulary.length} واژه` : "",
     highlights?.grammar?.length ? `${highlights.grammar.length} گرامر` : "",
-    highlights?.idioms?.length ? `${highlights.idioms.length} اصطلاح` : "",
-    highlights?.sentences?.length ? `${highlights.sentences.length} جمله` : "",
+    highlights?.sentences?.length ? `${highlights.sentences.length} جمله/اصطلاح` : "",
   ].filter(Boolean);
   return {
     key: "highlights",

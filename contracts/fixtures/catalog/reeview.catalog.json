@@ -8,7 +8,7 @@
   "access": "free",
   "accessTier": "free",
   "packageVersion": 2,
-  "packageSizeBytes": 212393,
+  "packageSizeBytes": 212409,
   "movieId": "en-the-lighthouse-keeper",
   "titleFa": "نگهبان فانوس دریایی",
   "titleEn": "The Lighthouse Keeper",
@@ -39,8 +39,29 @@
     "lines": 15,
     "vocabulary": 7,
     "grammar": 3,
-    "idioms": 2,
-    "notes": 6,
+    "sentences": {
+      "total": 2,
+      "byKind": {
+        "sentence": 0,
+        "idiom": 1,
+        "expression": 0,
+        "phrasalVerb": 1,
+        "slang": 0
+      }
+    },
+    "notes": {
+      "total": 6,
+      "byKind": {
+        "culture": 1,
+        "background": 0,
+        "colloquial": 2,
+        "pronunciation": 0,
+        "usage": 1,
+        "mistake": 1,
+        "humor": 0,
+        "listening": 1
+      }
+    },
     "questions": {
       "total": 5,
       "listening": 0,
@@ -63,7 +84,7 @@
       "lines": 4,
       "vocabulary": 2,
       "grammar": 1,
-      "idioms": 1,
+      "sentences": 1,
       "notes": 2,
       "questions": 1
     },
@@ -75,7 +96,7 @@
       "lines": 3,
       "vocabulary": 1,
       "grammar": 0,
-      "idioms": 0,
+      "sentences": 0,
       "notes": 1,
       "questions": 1
     },
@@ -87,7 +108,7 @@
       "lines": 3,
       "vocabulary": 1,
       "grammar": 1,
-      "idioms": 0,
+      "sentences": 0,
       "notes": 1,
       "questions": 1
     },
@@ -99,7 +120,7 @@
       "lines": 2,
       "vocabulary": 1,
       "grammar": 0,
-      "idioms": 0,
+      "sentences": 0,
       "notes": 1,
       "questions": 1
     },
@@ -111,7 +132,7 @@
       "lines": 3,
       "vocabulary": 2,
       "grammar": 1,
-      "idioms": 1,
+      "sentences": 1,
       "notes": 1,
       "questions": 1
     }
@@ -197,29 +218,69 @@
       "titleEn": "get to + verb"
     }
   ],
-  "idioms": [
+  "sentences": [
     {
       "id": "c-1-i-1",
+      "kind": "idiom",
       "text": "to be exact",
       "translationFa": "دقیقش را بخواهی",
       "translationEn": "precisely"
     },
     {
       "id": "c-5-i-1",
+      "kind": "phrasalVerb",
       "text": "pull (something) off",
       "translationFa": "از پس کاری برآمدن",
       "translationEn": "manage something difficult"
     }
   ],
+  "notes": [
+    {
+      "cardId": "c-1",
+      "id": "c-1-n-1",
+      "kind": "colloquial",
+      "titleFa": "like به‌عنوان پرکنندهٔ کلام"
+    },
+    {
+      "cardId": "c-1",
+      "id": "c-1-n-2",
+      "kind": "listening",
+      "titleFa": "made it شنیده می‌شود «مِیدیت»"
+    },
+    {
+      "cardId": "c-2",
+      "id": "c-2-n-1",
+      "kind": "colloquial",
+      "titleFa": "Told you بدون I"
+    },
+    {
+      "cardId": "c-3",
+      "id": "c-3-n-1",
+      "kind": "mistake",
+      "titleFa": "نگویید had better to fix"
+    },
+    {
+      "cardId": "c-4",
+      "id": "c-4-n-1",
+      "kind": "usage",
+      "titleFa": "miss یعنی دلتنگ بودن"
+    },
+    {
+      "cardId": "c-5",
+      "id": "c-5-n-1",
+      "kind": "culture",
+      "titleFa": "kiddo"
+    }
+  ],
   "package": {
     "fileName": "v000002.rdpack",
-    "sizeBytes": 212393,
-    "sha256": "3a1c020c58f003417b44637b60e851da88f9cd529876eef59e5fdf9ef46ca962",
+    "sizeBytes": 212409,
+    "sha256": "b32ab0067c0459eea59bf26f9dd05fad74183660c04e61105ff130c0b52282b0",
     "encryptionKeyId": "enc-main",
     "entries": [
       {
         "name": "reeview.json",
-        "sizeBytes": 36531
+        "sizeBytes": 36606
       },
       {
         "name": "clip-c-1.mp4",
@@ -243,7 +304,7 @@
       }
     ],
     "storage": {
-      "keptBytes": 36531,
+      "keptBytes": 36606,
       "removableBytes": 204321
     }
   },

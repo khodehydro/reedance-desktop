@@ -1,25 +1,25 @@
 import React, { useMemo, useState } from "react";
-import type { DraftContent, GrammarItem, LyricLine, Phrase } from "@shared/types";
-import { alternateLineLanguage } from "@shared/types";
+import type { DraftContent, GrammarItem, LyricLine, Note, Sentence } from "@shared/types";
+import { alternateLineLanguage, NOTE_KIND_LABELS, SENTENCE_KIND_LABELS } from "@shared/types";
 import { lineKey, lineSheet, lineSheetIndex, lineSheetStats } from "@shared/lineLearning";
 import { useLang } from "../i18n";
 import { languageName } from "../lineLanguage";
 import { PlaySegment } from "./SegmentAudio";
 import { Badge, Button, Callout, Mono, Section } from "./ui";
-import { GrammarCard, PhraseCard } from "./LearningTab";
+import { GrammarCard, newNote, newSentence, NoteCard, SentenceCard } from "./LearningTab";
 import { HighlightStar } from "./HighlightsEditor";
 import { followItemEdit } from "@shared/highlights";
 import type { UpdateContent } from "./ProjectPage";
 
-type PhraseKind = "idioms" | "sentences";
 /** Schema limit of grammar[].lineIds. */
 const MAX_LINE_IDS = 50;
 
 /**
  * "By line" view: everything Android shows in the "Learn this line" bottom
- * sheet (Grammar / Notes / Words) for each lyric line, computed with the same
- * rules (`@shared/lineLearning`). From here a grammar card can be linked to a
- * line (and its repeats), an idiom/sentence moved onto a line, and a token
+ * sheet (Grammar / Notes / Sentences / Words) for each lyric line, computed
+ * with the same rules (`@shared/lineLearning`). From here a grammar card or a
+ * note can be linked to a line (and its repeats), a sentence/expression moved
+ * onto a line, and a token
  * linked to an existing vocabulary card — without hunting through the lists.
  */
 export function LineLearningEditor({ content, update }: { content: DraftContent; update: UpdateContent }): React.ReactElement {
@@ -30,7 +30,7 @@ export function LineLearningEditor({ content, update }: { content: DraftContent;
   const [onlyGaps, setOnlyGaps] = useState(false);
 
   const main = stats.filter((stat) => !stat.foreign);
-  const covered = main.filter((stat) => stat.grammar + stat.notes > 0).length;
+  const covered = main.filter((stat) => stat.grammar + stat.notes + stat.sentences > 0).length;
   const withGrammar = main.filter((stat) => stat.grammar > 0).length;
   const glossOnly = main.reduce((sum, stat) => sum + stat.glossOnly, 0);
   const percent = main.length ? Math.round((covered / main.length) * 100) : 100;
@@ -38,18 +38,18 @@ export function LineLearningEditor({ content, update }: { content: DraftContent;
   const selected = content.lyrics.find((line) => line.id === selectedId) ?? content.lyrics[0] ?? null;
   const visible = content.lyrics
     .map((line, position) => ({ line, position, stat: stats[position] }))
-    .filter(({ stat }) => !onlyGaps || (!stat.foreign && stat.grammar + stat.notes === 0));
+    .filter(({ stat }) => !onlyGaps || (!stat.foreign && stat.grammar + stat.notes + stat.sentences === 0));
 
   return (
     <Section
       title={t("برگهٔ یادگیری هر خط", "Per-line learning sheet")}
       description={t(
-        "در اندروید با زدن روی هر خط آهنگ، برگه‌ای باز می‌شود که گرامر، نکات (اصطلاح و جمله) و لغات همان خط را یکجا نشان می‌دهد. این نما همان محاسبه را انجام می‌دهد: گرامر از lineIds (یا مثالِ برابر با متن خط)، نکات از lineId، و لغات از توکن‌ها.",
-        "On Android, tapping a lyric line opens a sheet with that line's grammar, notes (idioms & sentences) and words. This view computes the same thing: grammar from lineIds (or an example equal to the line), notes from lineId, words from the tokens.",
+        "در اندروید با زدن روی هر خط آهنگ، برگه‌ای باز می‌شود که گرامر، نکته‌ها، جمله‌ها و اصطلاحات، و لغات همان خط را یکجا نشان می‌دهد. این نما همان محاسبه را انجام می‌دهد: گرامر و نکته از lineIds (گرامر همچنین از مثالِ برابر با متن خط)، جمله و اصطلاح از lineId، و لغات از توکن‌ها.",
+        "On Android, tapping a lyric line opens a sheet with that line's grammar, notes, sentences & expressions and words. This view computes the same thing: grammar and notes from lineIds (grammar also from an example equal to the line), sentences from lineId, words from the tokens.",
       )}
     >
       <div className="line-learn-summary row wrap gap-sm">
-        <Badge tone={percent >= 80 ? "ok" : "warn"} title={t("خط‌هایی که حداقل یک گرامر یا نکته دارند", "Lines with at least one grammar card or note")}>
+        <Badge tone={percent >= 80 ? "ok" : "warn"} title={t("خط‌هایی که حداقل یک گرامر، نکته یا جمله دارند", "Lines with at least one grammar card, note or sentence")}>
           {t("پوشش", "Coverage")} {covered}/{main.length} ({percent}%)
         </Badge>
         <Badge tone="info">
@@ -60,7 +60,7 @@ export function LineLearningEditor({ content, update }: { content: DraftContent;
         </Badge>
         <label className="line-learn-filter">
           <input type="checkbox" checked={onlyGaps} onChange={(event) => setOnlyGaps(event.target.checked)} />
-          {t("فقط خط‌های بدون گرامر و نکته", "Only lines without grammar or notes")}
+          {t("فقط خط‌های خالی", "Only empty lines")}
         </label>
       </div>
 
@@ -69,7 +69,7 @@ export function LineLearningEditor({ content, update }: { content: DraftContent;
           {visible.length === 0 ? <li className="muted tiny">{t("همهٔ خط‌ها پوشش دارند.", "Every line is covered.")}</li> : null}
           {visible.map(({ line, position, stat }) => {
             const foreign = alternateLineLanguage(content.targetLanguage, line);
-            const empty = !stat.foreign && stat.grammar + stat.notes === 0;
+            const empty = !stat.foreign && stat.grammar + stat.notes + stat.sentences === 0;
             return (
               <li key={line.id}>
                 <button
@@ -84,7 +84,8 @@ export function LineLearningEditor({ content, update }: { content: DraftContent;
                   ) : (
                     <span className="line-learn-counts">
                       <span className={stat.grammar ? "has" : ""} title={t("گرامر", "Grammar")}>G{stat.grammar}</span>
-                      <span className={stat.notes ? "has" : ""} title={t("نکات", "Notes")}>N{stat.notes}</span>
+                      <span className={stat.notes ? "has" : ""} title={t("نکته‌ها", "Notes")}>N{stat.notes}</span>
+                      <span className={stat.sentences ? "has" : ""} title={t("جمله‌ها و اصطلاحات", "Sentences & expressions")}>S{stat.sentences}</span>
                       <span className={stat.glossOnly ? "warn" : "has"} title={t("لغات (بدون کارت)", "Words (without card)")}>
                         W{stat.words}
                         {stat.glossOnly ? `·${stat.glossOnly}` : ""}
@@ -173,8 +174,8 @@ function LineDetail({
       draft.grammar.push({
         id,
         lineIds: sortIds(targets).slice(0, MAX_LINE_IDS),
-        tagFa: "نکته",
-        tagEn: "Note",
+        tagFa: "گرامر",
+        tagEn: "Grammar",
         titleFa: "",
         titleEn: "",
         bodyFa: "",
@@ -189,27 +190,47 @@ function LineDetail({
   const otherGrammar = content.grammar.filter((item) => !sheet.grammar.includes(item));
 
   /* ---------------- notes ---------------- */
-  const linkPhrase = (kind: PhraseKind, id: string): void =>
+  const linkNote = (id: string): void =>
     update((draft) => {
-      const phrase = draft[kind].find((entry) => entry.id === id);
-      if (phrase) phrase.lineId = line.id;
+      const note = draft.notes.find((entry) => entry.id === id);
+      if (!note) return;
+      note.lineIds = sortIds([...(note.lineIds ?? []), ...targets]).slice(0, MAX_LINE_IDS);
     });
-  const unlinkPhrase = (kind: PhraseKind, id: string): void =>
+  const unlinkNote = (id: string): void =>
     update((draft) => {
-      const phrase = draft[kind].find((entry) => entry.id === id);
-      if (phrase) phrase.lineId = undefined;
+      const note = draft.notes.find((entry) => entry.id === id);
+      if (!note) return;
+      const kept = (note.lineIds ?? []).filter((lineId) => !targets.includes(lineId));
+      note.lineIds = kept.length ? kept : undefined;
     });
-  const addPhrase = (kind: PhraseKind): void => {
-    const id = nextId(content[kind].map((item) => item.id), kind === "idioms" ? "idiom" : "sentence");
+  const addNote = (): void => {
+    const note = newNote(content.notes.map((item) => item.id), "culture", sortIds(targets).slice(0, MAX_LINE_IDS));
     update((draft) => {
-      draft[kind].push({ id, lineId: line.id, text: "", translationFa: "", translationEn: "", tone: "mint" });
+      draft.notes.push(note);
     });
-    setEditing(`${kind}:${id}`);
+    setEditing(`note:${note.id}`);
   };
-  const inSheet = new Set(sheet.phrases.map(({ kind, phrase }) => `${kind}:${phrase.id}`));
-  const otherPhrases = (["idioms", "sentences"] as const).flatMap((kind) =>
-    content[kind].filter((phrase) => !inSheet.has(`${kind}:${phrase.id}`)).map((phrase) => ({ kind, phrase })),
-  );
+  const otherNotes = content.notes.filter((item) => !sheet.notes.includes(item));
+
+  /* ---------------- sentences & expressions ---------------- */
+  const linkSentence = (id: string): void =>
+    update((draft) => {
+      const item = draft.sentences.find((entry) => entry.id === id);
+      if (item) item.lineId = line.id;
+    });
+  const unlinkSentence = (id: string): void =>
+    update((draft) => {
+      const item = draft.sentences.find((entry) => entry.id === id);
+      if (item) item.lineId = undefined;
+    });
+  const addSentence = (kind: Sentence["kind"]): void => {
+    const item = { ...newSentence(content.sentences.map((entry) => entry.id), kind), lineId: line.id };
+    update((draft) => {
+      draft.sentences.push(item);
+    });
+    setEditing(`sentence:${item.id}`);
+  };
+  const otherSentences = content.sentences.filter((item) => !sheet.sentences.includes(item));
 
   /* ---------------- words ---------------- */
   const vocabularyIds = new Set(content.vocabulary.map((word) => word.lexemeId));
@@ -221,7 +242,8 @@ function LineDetail({
     });
 
   const grammarIndex = (id: string): number => content.grammar.findIndex((item) => item.id === id);
-  const phraseIndex = (kind: PhraseKind, id: string): number => content[kind].findIndex((item) => item.id === id);
+  const noteIndex = (id: string): number => content.notes.findIndex((item) => item.id === id);
+  const sentenceIndex = (id: string): number => content.sentences.findIndex((item) => item.id === id);
 
   return (
     <div className="stack">
@@ -233,7 +255,7 @@ function LineDetail({
           </span>
           <label className="line-learn-filter">
             <input type="checkbox" checked={allRepeats} onChange={(event) => setAllRepeats(event.target.checked)} />
-            {t("پیوند/برداشتن گرامر برای همهٔ تکرارها", "Link/unlink grammar on every repeat")}
+            {t("پیوند/برداشتن گرامر و نکته برای همهٔ تکرارها", "Link/unlink grammar and notes on every repeat")}
           </label>
         </div>
       ) : null}
@@ -317,29 +339,90 @@ function LineDetail({
       <div className="line-learn-block">
         <header className="row between wrap gap-sm">
           <strong>
-            {t("نکات (اصطلاح و جمله)", "Notes (idioms & sentences)")} <Badge tone={sheet.phrases.length ? "ok" : "muted"}>{sheet.phrases.length}</Badge>
+            {t("نکته‌ها", "Notes")} <Badge tone={sheet.notes.length ? "ok" : "muted"}>{sheet.notes.length}</Badge>
           </strong>
           <div className="row wrap gap-sm">
-            <select
-              className="input line-learn-select"
-              value=""
-              onChange={(event) => {
-                const [kind, id] = event.target.value.split("|") as [PhraseKind, string];
-                if (id) linkPhrase(kind, id);
-              }}
-            >
-              <option value="">+ {t("انتقال یک اصطلاح/جملهٔ موجود به این خط…", "Move an existing idiom/sentence here…")}</option>
-              {otherPhrases.map(({ kind, phrase }) => (
-                <option key={`${kind}:${phrase.id}`} value={`${kind}|${phrase.id}`}>
-                  {kind === "idioms" ? t("اصطلاح", "idiom") : t("جمله", "sentence")}: {phrase.text || phrase.id}
-                  {phrase.lineId ? ` (${t("الان روی خط", "now on line")} ${numberOf(phrase.lineId)})` : ""}
+            <select className="input line-learn-select" value="" onChange={(event) => event.target.value && linkNote(event.target.value)}>
+              <option value="">+ {t("پیوند یک نکتهٔ موجود…", "Link an existing note…")}</option>
+              {otherNotes.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {t(NOTE_KIND_LABELS[item.kind].fa, NOTE_KIND_LABELS[item.kind].en)}: {item.titleFa || item.id}
                 </option>
               ))}
             </select>
-            <Button size="sm" variant="primary" onClick={() => addPhrase("idioms")}>
+            <Button size="sm" variant="primary" onClick={addNote}>
+              {t("نکتهٔ جدید برای این خط", "New note for this line")}
+            </Button>
+          </div>
+        </header>
+        <p className="tiny muted">
+          {t(
+            "نکته گرامر نیست: فرهنگ، پیش‌زمینه، محاوره، تلفظ، کاربرد، اشتباه رایج، شوخی یا شنیدن.",
+            "A note is not grammar: culture, background, colloquial speech, pronunciation, usage, a common mistake, humor or listening.",
+          )}
+        </p>
+        {sheet.notes.length === 0 ? <p className="muted tiny">{t("هیچ نکته‌ای به این خط وصل نیست.", "No note is linked to this line.")}</p> : null}
+        {sheet.notes.map((item) => {
+          const open = editing === `note:${item.id}`;
+          const position = noteIndex(item.id);
+          return (
+            <div key={item.id} className="line-learn-entry">
+              <div className="row between wrap gap-sm">
+                <div className="row wrap gap-sm">
+                  <span className="line-learn-tag">{t(NOTE_KIND_LABELS[item.kind].fa, NOTE_KIND_LABELS[item.kind].en)}</span>
+                  <strong>{item.titleFa || item.titleEn || "—"}</strong>
+                  <Mono>{item.id}</Mono>
+                </div>
+                <div className="row gap-sm">
+                  <Button size="sm" variant="ghost" onClick={() => setEditing(open ? null : `note:${item.id}`)}>
+                    {open ? t("بستن", "Close") : t("ویرایش", "Edit")}
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={() => unlinkNote(item.id)}>
+                    {t("برداشتن از این خط", "Unlink")}
+                  </Button>
+                </div>
+              </div>
+              {open && position >= 0 ? (
+                <NoteCard
+                  note={item}
+                  onChange={(next: Note) =>
+                    update((draft) => {
+                      draft.notes[position] = next;
+                    })
+                  }
+                  onRemove={() => {
+                    setEditing(null);
+                    update((draft) => {
+                      draft.notes.splice(position, 1);
+                    });
+                  }}
+                />
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Sentences & expressions */}
+      <div className="line-learn-block">
+        <header className="row between wrap gap-sm">
+          <strong>
+            {t("جمله‌ها و اصطلاحات", "Sentences & expressions")} <Badge tone={sheet.sentences.length ? "ok" : "muted"}>{sheet.sentences.length}</Badge>
+          </strong>
+          <div className="row wrap gap-sm">
+            <select className="input line-learn-select" value="" onChange={(event) => event.target.value && linkSentence(event.target.value)}>
+              <option value="">+ {t("انتقال یک جمله/اصطلاح موجود به این خط…", "Move an existing sentence/expression here…")}</option>
+              {otherSentences.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {t(SENTENCE_KIND_LABELS[item.kind].fa, SENTENCE_KIND_LABELS[item.kind].en)}: {item.text || item.id}
+                  {item.lineId ? ` (${t("الان روی خط", "now on line")} ${numberOf(item.lineId)})` : ""}
+                </option>
+              ))}
+            </select>
+            <Button size="sm" variant="primary" onClick={() => addSentence("idiom")}>
               {t("اصطلاح جدید", "New idiom")}
             </Button>
-            <Button size="sm" onClick={() => addPhrase("sentences")}>
+            <Button size="sm" onClick={() => addSentence("sentence")}>
               {t("جملهٔ جدید", "New sentence")}
             </Button>
           </div>
@@ -347,51 +430,51 @@ function LineDetail({
         {repeats.length > 1 ? (
           <p className="tiny muted">
             {t(
-              "هر اصطلاح/جمله فقط یک lineId دارد؛ در اندروید فقط در برگهٔ همان یک خط دیده می‌شود (مگر اینکه lineId نداشته باشد و متنش دقیقاً برابر متن خط باشد).",
-              "An idiom/sentence has a single lineId; Android shows it only on that line's sheet (unless it has no lineId and its text equals the line exactly).",
+              "هر جمله/اصطلاح فقط یک lineId دارد؛ در اندروید فقط در برگهٔ همان یک خط دیده می‌شود (مگر اینکه lineId نداشته باشد و متنش دقیقاً برابر متن خط باشد).",
+              "A sentence/expression has a single lineId; Android shows it only on that line's sheet (unless it has no lineId and its text equals the line exactly).",
             )}
           </p>
         ) : null}
-        {sheet.phrases.length === 0 ? <p className="muted tiny">{t("هیچ اصطلاح یا جمله‌ای به این خط وصل نیست.", "No idiom or sentence is linked to this line.")}</p> : null}
-        {sheet.phrases.map(({ kind, phrase }) => {
-          const open = editing === `${kind}:${phrase.id}`;
-          const position = phraseIndex(kind, phrase.id);
+        {sheet.sentences.length === 0 ? <p className="muted tiny">{t("هیچ جمله یا اصطلاحی به این خط وصل نیست.", "No sentence or expression is linked to this line.")}</p> : null}
+        {sheet.sentences.map((item) => {
+          const open = editing === `sentence:${item.id}`;
+          const position = sentenceIndex(item.id);
           return (
-            <div key={`${kind}:${phrase.id}`} className="line-learn-entry">
+            <div key={item.id} className="line-learn-entry">
               <div className="row between wrap gap-sm">
                 <div className="row wrap gap-sm">
-                  <span className="line-learn-tag">{kind === "idioms" ? t("اصطلاح", "Idiom") : t("جمله", "Sentence")}</span>
-                  <strong dir="ltr">{phrase.text || "—"}</strong>
-                  <span className="muted tiny">{phrase.translationFa}</span>
-                  {phrase.lineId ? null : <Badge tone="muted">{t("بدون lineId (هم‌متن)", "no lineId (same text)")}</Badge>}
+                  <span className="line-learn-tag">{t(SENTENCE_KIND_LABELS[item.kind].fa, SENTENCE_KIND_LABELS[item.kind].en)}</span>
+                  <strong dir="ltr">{item.text || "—"}</strong>
+                  <span className="muted tiny">{item.translationFa}</span>
+                  {item.lineId ? null : <Badge tone="muted">{t("بدون lineId (هم‌متن)", "no lineId (same text)")}</Badge>}
                 </div>
                 <div className="row gap-sm">
-                  <Button size="sm" variant="ghost" onClick={() => setEditing(open ? null : `${kind}:${phrase.id}`)}>
+                  <Button size="sm" variant="ghost" onClick={() => setEditing(open ? null : `sentence:${item.id}`)}>
                     {open ? t("بستن", "Close") : t("ویرایش", "Edit")}
                   </Button>
-                  {phrase.lineId ? (
-                    <Button size="sm" variant="ghost" onClick={() => unlinkPhrase(kind, phrase.id)}>
+                  {item.lineId ? (
+                    <Button size="sm" variant="ghost" onClick={() => unlinkSentence(item.id)}>
                       {t("برداشتن از این خط", "Unlink")}
                     </Button>
                   ) : null}
                 </div>
               </div>
               {open && position >= 0 ? (
-                <PhraseCard
-                  phrase={phrase}
-                  star={<HighlightStar content={content} update={update} kind={kind} id={phrase.id} />}
-                  onChange={(next: Phrase) =>
+                <SentenceCard
+                  sentence={item}
+                  star={<HighlightStar content={content} update={update} kind="sentences" id={item.id} />}
+                  onChange={(next: Sentence) =>
                     update((draft) => {
-                      const before = draft[kind][position].id;
-                      draft[kind][position] = next;
-                      followItemEdit(draft, kind, before, next.id);
+                      const before = draft.sentences[position].id;
+                      draft.sentences[position] = next;
+                      followItemEdit(draft, "sentences", before, next.id);
                     })
                   }
                   onRemove={() => {
                     setEditing(null);
                     update((draft) => {
-                      const [removed] = draft[kind].splice(position, 1);
-                      if (removed) followItemEdit(draft, kind, removed.id, null);
+                      const [removed] = draft.sentences.splice(position, 1);
+                      if (removed) followItemEdit(draft, "sentences", removed.id, null);
                     });
                   }}
                 />
