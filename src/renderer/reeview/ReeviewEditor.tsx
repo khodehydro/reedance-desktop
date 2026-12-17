@@ -14,7 +14,7 @@ import {
 import { pruneCardLines, pruneLines, pruneSpeakers } from "@shared/reeviewCensor";
 import {
   NOTE_KIND_LABELS,
-  NOTE_KINDS,
+  authoringNoteKinds,
   SENTENCE_KIND_LABELS,
   SENTENCE_KINDS,
   type GrammarItem,
@@ -918,7 +918,7 @@ export function ReeviewEditor({ rv, selected, onSelect }: { rv: ReeviewApi; sele
                       <Select
                         value={note.kind}
                         onChange={(value) => change({ ...note, kind: value })}
-                        options={NOTE_KINDS.map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))}
+                        options={authoringNoteKinds(note.kind).map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))}
                       />
                     </label>
                     <Txt label={t("عنوان", "Title")} dir="rtl" value={note.titleFa} onChange={(value) => change({ ...note, titleFa: value })} />

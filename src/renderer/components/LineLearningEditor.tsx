@@ -357,8 +357,8 @@ function LineDetail({
         </header>
         <p className="tiny muted">
           {t(
-            "نکته گرامر نیست: فرهنگ، پیش‌زمینه، محاوره، تلفظ، کاربرد، اشتباه رایج، شوخی یا شنیدن.",
-            "A note is not grammar: culture, background, colloquial speech, pronunciation, usage, a common mistake, humor or listening.",
+            "نکته گرامر نیست و فقط آموزشی است: تلفظ، شنیدن، محاوره، کاربرد، اشتباه رایج، فرهنگِ به‌کاربردن زبان یا شوخی؛ نه دربارهٔ خواننده یا آهنگ.",
+            "A note is not grammar and only teaches: pronunciation, listening, colloquial speech, usage, a common mistake, the culture of using the language, or humor; never the artist or the song.",
           )}
         </p>
         {sheet.notes.length === 0 ? <p className="muted tiny">{t("هیچ نکته‌ای به این خط وصل نیست.", "No note is linked to this line.")}</p> : null}

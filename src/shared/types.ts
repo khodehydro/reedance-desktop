@@ -315,6 +315,16 @@ export type NoteKind = "culture" | "background" | "colloquial" | "pronunciation"
 
 export const NOTE_KINDS: readonly NoteKind[] = ["culture", "background", "colloquial", "pronunciation", "usage", "mistake", "humor", "listening"];
 
+/**
+ * Kinds offered when writing a note. Notes teach the language only, so
+ * "background" (the story of a song, artist or film) is no longer offered; it
+ * stays in the contract so older packs still open, and a note that already has
+ * it keeps it in its own menu until the author changes it.
+ */
+export function authoringNoteKinds(current?: NoteKind): NoteKind[] {
+  return NOTE_KINDS.filter((kind) => kind !== "background" || kind === current);
+}
+
 export const NOTE_KIND_LABELS: Record<NoteKind, { fa: string; en: string }> = {
   culture: { fa: "نکتهٔ فرهنگی", en: "Culture" },
   background: { fa: "پیش‌زمینه", en: "Background" },

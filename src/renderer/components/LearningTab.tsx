@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { ArrowUp, Star, X } from "lucide-react";
 import {
   NOTE_KIND_LABELS,
-  NOTE_KINDS,
+  authoringNoteKinds,
   SENTENCE_KIND_LABELS,
   SENTENCE_KINDS,
   type DraftContent,
@@ -980,12 +980,12 @@ function NoteEditor({ content, update }: { content: DraftContent; update: Update
     <Section
       title={t("نکته‌ها", "Notes")}
       description={t(
-        "نکته گرامر نیست: توضیح فرهنگی، پیش‌زمینهٔ آهنگ یا خواننده، زبان محاوره، تلفظ، کاربرد واقعی، اشتباه رایج، شوخی یا نکتهٔ شنیداری. گرامر را در تب «گرامر» بنویسید. نکته‌ای که سطر دارد در برگهٔ همان سطرها هم دیده می‌شود.",
-        "A note is not grammar: a cultural point, the background of the song or artist, colloquial speech, pronunciation, real usage, a common mistake, humor or a listening point. Grammar goes in the Grammar tab. A note with lines also shows on those lines.",
+        "نکته گرامر نیست: فقط نکتهٔ آموزشی و مطمئن دربارهٔ خود زبان: تلفظ، شنیدن، محاوره، کاربرد واقعی (مثلاً فرق منطقه‌ای)، اشتباه رایج، فرهنگِ به‌کاربردن زبان یا شوخی. دربارهٔ خواننده و داستان آهنگ نکته ننویسید. گرامر را در تب «گرامر» بنویسید. نکته‌ای که سطر دارد در برگهٔ همان سطرها هم دیده می‌شود.",
+        "Only certain, educational points about the language itself: pronunciation, listening, colloquial speech, real usage (e.g. a regional difference), a common mistake, the culture of using the language, or humor. No notes about the artist or the story of the song. Grammar goes in the Grammar tab. A note with lines also shows on those lines.",
       )}
       actions={
         <div className="row gap-sm">
-          <Select value={addKind} onChange={setAddKind} options={NOTE_KINDS.map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))} />
+          <Select value={addKind} onChange={setAddKind} options={authoringNoteKinds().map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))} />
           <Button
             size="sm"
             variant="primary"
@@ -1047,7 +1047,7 @@ function NoteCard({ note, onChange, onRemove }: { note: Note; onChange: (note: N
           <TextInput value={note.id} mono dir="ltr" onChange={(value) => patch({ id: value })} />
         </Field>
         <Field label={t("نوع", "kind")}>
-          <Select value={note.kind} onChange={(kind) => patch({ kind })} options={NOTE_KINDS.map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))} />
+          <Select value={note.kind} onChange={(kind) => patch({ kind })} options={authoringNoteKinds(note.kind).map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))} />
         </Field>
         <div className="field field-wide">
           <UnitLinker

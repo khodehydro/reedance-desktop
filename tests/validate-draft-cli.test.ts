@@ -155,3 +155,26 @@ test("1.0.67: validate:draft --strict checks the whole question bank and the Per
   assert.match(out, /key word\(s\) en:step are in no question/);
   assert.match(out, /Persian text\(s\) use the Arabic ي \/ ى \/ ك — write ی and ک: lyrics\[1\]\.translationFa/);
 });
+
+test("validate:draft --strict keeps notes educational: no background, artist, trivia, dates or statistics", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rd-notes-"));
+  const draft = JSON.parse(fs.readFileSync(fixture, "utf8"));
+  const base = { titleEn: "Note", bodyEn: "A learning note." };
+  draft.notes = [
+    { id: "note-story", kind: "background", titleFa: "داستان آهنگ", bodyFa: "این آهنگ دربارهٔ یک جدایی است.", ...base },
+    { id: "note-artist", kind: "culture", titleFa: "خواننده", bodyFa: "Reedance Contract Tests این را دوست دارد.", ...base },
+    { id: "note-album", kind: "usage", titleFa: "آلبوم", bodyFa: "این آهنگ در آلبوم دوم آمد.", ...base },
+    { id: "note-year", kind: "culture", titleFa: "تاریخ", bodyFa: "این عبارت از سال ۱۹۸۰ رایج شد.", ...base },
+    { id: "note-stat", kind: "usage", titleFa: "آمار", bodyFa: "۷۰٪ مردم این را می‌گویند.", ...base },
+    { id: "note-ok", kind: "usage", titleFa: "cheers در بریتانیا", bodyFa: "در بریتانیا cheers در محاوره به معنی «مرسی» هم به کار می‌رود.", ...base },
+  ];
+  const file = path.join(dir, "notes.rddraft.json");
+  fs.writeFileSync(file, JSON.stringify(draft));
+  const out = run(file, "--strict").out;
+  assert.match(out, /notes\[0\]: note "داستان آهنگ": kind "background" is not used/);
+  assert.match(out, /notes\[1\]: note "خواننده": mentions "Reedance Contract Tests"/);
+  assert.match(out, /notes\[2\]: note "آلبوم": "آلبوم" reads like trivia/);
+  assert.match(out, /notes\[3\]: note "تاریخ": contains a year \("۱۹۸۰"\)/);
+  assert.match(out, /notes\[4\]: note "آمار": contains a percentage/);
+  assert.doesNotMatch(out, /notes\[5\]/, "a regional usage note is exactly what notes are for");
+});

@@ -89,6 +89,37 @@ const MIN_RELATED_COVERAGE = 0.7;
 const MIN_LINE_SHEET_COVERAGE = 0.8;
 /** Notes that are not grammar (1.0.74): culture, background, colloquial, pronunciation… */
 const MIN_NOTES = 3;
+
+/**
+ * Notes teach the language only (owner decision after 1.0.74): no story of the
+ * song, the artist, an album, a film or its actors, no dates, statistics or
+ * other trivia, and nothing the writer is not sure of. Only the mechanical part
+ * can be checked; docs/prompts/CONTENT_SENTENCES_NOTES_PROMPT_FA.md has the rule.
+ */
+const TRIVIA_WORDS =
+  /\b(album|albums|billboard|grammy|grammys|oscar|oscars|music video|record label|box office|biography|songwriter|film director|the actor|the actress)\b|آلبوم|تک‌آهنگ|بیلبورد|گرمی|اسکار|کنسرت|تور جهانی|موزیک ویدیو|کارگردان|بازیگر نقش|گیشه|زندگی‌نامه|ترانه‌سرا|تهیه‌کننده|منتشر شد|منتشر کرد/i;
+const YEAR = /(?<![\d۰-۹])(?:1[5-9]\d\d|20\d\d|۱[۵-۹][۰-۹][۰-۹]|۲۰[۰-۹][۰-۹]|۱[۳۴][۰-۹][۰-۹])(?![\d۰-۹])/;
+const STATISTIC = /\d\s*%|[۰-۹]\s*[٪%]|درصد|percent/i;
+
+export function notePolicyProblems(
+  note: { kind?: string; titleFa?: string; titleEn?: string; bodyFa?: string; bodyEn?: string },
+  names: string[] = [],
+): string[] {
+  const problems: string[] = [];
+  const text = [note.titleFa, note.titleEn, note.bodyFa, note.bodyEn].filter(Boolean).join("\n");
+  if (note.kind === "background") {
+    problems.push(`kind "background" is not used — notes teach the language, not the story of the song, the artist or the film; remove the note, or rewrite a real language point as pronunciation / listening / colloquial / usage / mistake / culture / humor`);
+  }
+  for (const name of names.map((value) => value.trim()).filter((value) => value.length >= 3)) {
+    if (text.toLocaleLowerCase().includes(name.toLocaleLowerCase())) problems.push(`mentions "${name}" — notes are about the language, never about the artist`);
+  }
+  const trivia = TRIVIA_WORDS.exec(text);
+  if (trivia) problems.push(`"${trivia[0]}" reads like trivia about the song, artist or film — notes teach the language only`);
+  const year = YEAR.exec(text);
+  if (year) problems.push(`contains a year ("${year[0]}") — no dates or history in notes; write only what you are sure of and what a learner can use`);
+  if (STATISTIC.test(text)) problems.push(`contains a percentage — no statistics in notes`);
+  return problems;
+}
 const MAX_GRAMMAR_LINE_IDS = 50;
 
 /** Structural labels that must never be part of the lyric text (en/es/ko/tr/de/fr/ru). */
@@ -343,10 +374,11 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
   // Notes (1.0.74): extra points that are not grammar.
   const notes = draft.notes ?? [];
   if (notes.length < MIN_NOTES) {
-    q("notes", `${notes.length} note(s); write at least ${MIN_NOTES} — culture, background, colloquial speech, pronunciation, usage, common mistakes, humor or listening (grammar goes in grammar[], never in notes)`);
+    q("notes", `${notes.length} note(s); write at least ${MIN_NOTES} learning notes — pronunciation, listening, colloquial speech, usage (incl. regional variants), common mistakes, culture of language use or humor (grammar goes in grammar[], never in notes; nothing about the artist or the song, nothing you are not sure of)`);
   }
   notes.forEach((item, index) => {
     if (!item.titleEn?.trim() || !item.bodyEn?.trim()) q(`notes[${index}]`, `note "${item.titleFa}" needs titleEn and bodyEn`);
+    for (const problem of notePolicyProblems(item, [draft.artist ?? ""])) q(`notes[${index}]`, `note "${item.titleFa}": ${problem}`);
   });
 
   // Android rejects any lesson that carries idAliases ("ID alias migration requires an app update").
@@ -610,6 +642,13 @@ function checkReeview(parsed: unknown, report: FileReport): FileReport {
     };
     const warned = new Set(report.quality.map(ruleCode));
     if (warned.size) report.stats.warnings = [...warned].sort().join(",");
+    film.cards.forEach((card, cardIndex) => {
+      (card.notes ?? []).forEach((item, index) => {
+        for (const problem of notePolicyProblems(item)) {
+          report.quality.push({ path: `cards[${cardIndex}].notes[${index}]`, message: `note "${item.titleFa}": ${problem}`, severity: "warning" });
+        }
+      });
+    });
   }
   return report;
 }

@@ -106,13 +106,13 @@
 
 ```json
 "sentences": { "total": 2, "byKind": { "sentence": 1, "idiom": 1, "expression": 0, "phrasalVerb": 0, "slang": 0 } },
-"notes": { "total": 3, "byKind": { "culture": 0, "background": 1, "colloquial": 0, "pronunciation": 1, "usage": 1, "mistake": 0, "humor": 0, "listening": 0 } }
+"notes": { "total": 3, "byKind": { "culture": 0, "background": 0, "colloquial": 1, "pronunciation": 1, "usage": 1, "mistake": 0, "humor": 0, "listening": 0 } }
 ```
 
 | `kind` جمله | برچسب | `kind` نکته | برچسب |
 |---|---|---|---|
 | `sentence` | جملهٔ کاربردی | `culture` | نکتهٔ فرهنگی |
-| `idiom` | اصطلاح | `background` | پیش‌زمینه |
+| `idiom` | اصطلاح | `background` | پیش‌زمینه (محتوای تازه ندارد؛ همیشه ۰ مگر در بستهٔ قدیمی) |
 | `expression` | عبارت ثابت | `colloquial` | محاوره و شکسته |
 | `phrasalVerb` | فعل عبارتی | `pronunciation` | تلفظ |
 | `slang` | عامیانه | `usage` | کاربرد واقعی |

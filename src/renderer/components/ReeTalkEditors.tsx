@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { ArrowDown, ArrowUp, X } from "lucide-react";
 import {
   NOTE_KIND_LABELS,
-  NOTE_KINDS,
+  authoringNoteKinds,
   SENTENCE_KIND_LABELS,
   SENTENCE_KINDS,
   type Issue,
@@ -731,8 +731,8 @@ export function ReeTalkLearningTab({
         <Section
           title={t("نکته‌ها", "Notes")}
           description={t(
-            "نکته گرامر نیست: فرهنگ، پیش‌زمینه، محاوره، تلفظ، کاربرد واقعی، اشتباه رایج، شوخی یا نکتهٔ شنیداری. نوبت‌ها اختیاری‌اند؛ بدون نوبت = نکتهٔ کل گفتگو.",
-            "A note is not grammar: culture, background, colloquial speech, pronunciation, real usage, a common mistake, humor or listening. Turns are optional; none = a note about the whole dialogue.",
+            "نکته گرامر نیست و فقط آموزشی و مطمئن است: تلفظ، شنیدن، محاوره، کاربرد واقعی، اشتباه رایج، فرهنگِ به‌کاربردن زبان یا شوخی. نوبت‌ها اختیاری‌اند؛ بدون نوبت = نکتهٔ کل گفتگو.",
+            "A note is not grammar and only teaches what is certain: pronunciation, listening, colloquial speech, real usage, a common mistake, the culture of using the language, or humor. Turns are optional; none = a note about the whole dialogue.",
           )}
           actions={addButton(t("افزودن نکته", "Add note"), () =>
             update((draft) =>
@@ -922,7 +922,7 @@ function NoteCard({ item, issues, onChange, onMove, onRemove }: CardProps<Reetal
         <TextInput value={item.id} mono dir="ltr" onChange={(id) => patch({ id })} />
       </Field>
       <Field label={t("نوع", "kind")}>
-        <Select value={item.kind} onChange={(kind) => patch({ kind })} options={NOTE_KINDS.map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))} />
+        <Select value={item.kind} onChange={(kind) => patch({ kind })} options={authoringNoteKinds(item.kind).map((kind) => ({ value: kind, label: t(NOTE_KIND_LABELS[kind].fa, NOTE_KIND_LABELS[kind].en) }))} />
       </Field>
       <LocalizedFields label={t("عنوان", "title")} value={item.title} onChange={(title) => patch({ title })} />
       <LocalizedFields label={t("متن نکته", "body")} value={item.body} rows={3} onChange={(body) => patch({ body })} />
