@@ -2,16 +2,16 @@
 
 ## نصب
 
-1. فایل `Reedance-Studio-Setup-1.0.72-x64.exe` را اجرا کنید.
+1. فایل `Reedance-Studio-Setup-1.0.73-x64.exe` را اجرا کنید.
 2. چون فایل با گواهی تجاری امضا نشده است، ویندوز SmartScreen هشدار می‌دهد: **More info → Run anyway**.
 3. مسیر نصب را انتخاب کنید (نصب برای کاربر جاری، بدون نیاز به دسترسی مدیر).
 4. میان‌بر روی دسکتاپ و منوی استارت ساخته می‌شود.
 
-نسخهٔ فایل: `1.0.72` — SHA-256:
-`410842386a582976ff44620b596e1dfc89b7b447504ab785ad9fbce465d438bf`
+نسخهٔ فایل: `1.0.73` — SHA-256:
+`d634656417704a37294198a8939d1e350858fc3641c68fc4dea6dc2aff51b0eb`
 
-**نرم‌افزار اپراتور** (فقط برای اعضای تیم؛ پایین‌تر را ببینید): `Reedance-Operator-Setup-1.0.72-x64.exe` — SHA-256:
-`dae763b4fad0dddb6aefc7beaefb73d9d54ed2404a217b74bac2d435be80466f`
+**نرم‌افزار اپراتور** (فقط برای اعضای تیم؛ پایین‌تر را ببینید): `Reedance-Operator-Setup-1.0.73-x64.exe` — SHA-256:
+`2131ab8d5405b0c01f362bb59bad8530233e8e9661bca262b2560e67d2662346`
 
 ## زبان‌ها
 
@@ -860,7 +860,7 @@
 
 # Reedance Studio — user guide (English)
 
-Install `Reedance-Studio-Setup-1.0.72-x64.exe`, accept the SmartScreen warning (**More info → Run anyway**) because the build is not code-signed, and launch *Reedance Studio*.
+Install `Reedance-Studio-Setup-1.0.73-x64.exe`, accept the SmartScreen warning (**More info → Run anyway**) because the build is not code-signed, and launch *Reedance Studio*.
 
 The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
