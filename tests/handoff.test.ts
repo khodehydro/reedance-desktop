@@ -7,19 +7,10 @@ import test from "node:test";
 import { CH } from "../src/shared/ipc";
 import { decryptPack, encryptPack, parsePackHeader, sha256Hex } from "../src/main/crypto/pack";
 import { buildZip } from "../src/main/crypto/zip";
-import {
-  EMBEDDED_PACK_KEY_HEX,
-  EMBEDDED_SIGNING_PUBLIC_KEY_HEX,
-} from "../src/main/crypto/appkey";
-import {
-  PACK_KEY_ID,
-  SIGNING_KEY_ID,
-  getAesKey,
-  getPackKey,
-  getSigningPublicKey,
-  isTestKey,
-  listKeys,
-} from "../src/main/keys";
+import { EMBEDDED_PACK_KEY_HEX } from "../src/main/crypto/appkey";
+import * as appKey from "../src/main/crypto/appkey";
+import * as keys from "../src/main/keys";
+import { PACK_KEY_ID, getAesKey, getPackKey, listKeys } from "../src/main/keys";
 
 const repo = path.join(__dirname, "..");
 const fixtures = path.join(repo, "contracts", "fixtures");
@@ -48,14 +39,10 @@ test("keys are embedded in the binary and there is no operator surface for them"
   assert.equal(key.length, 32);
   assert.equal(key.toString("hex"), EMBEDDED_PACK_KEY_HEX, "the pack key is the embedded constant");
   assert.equal(PACK_KEY_ID, "enc-main");
-  assert.equal(SIGNING_KEY_ID, "sig-studio-embedded");
-  assert.equal(isTestKey(PACK_KEY_ID), false, "the embedded key is a production key, never a test key");
   assert.deepEqual(listKeys(), [], "no key records are exposed to the renderer");
-  assert.deepEqual(
-    getSigningPublicKey(SIGNING_KEY_ID),
-    Buffer.from(EMBEDDED_SIGNING_PUBLIC_KEY_HEX, "hex"),
-    "the signing public key matches the published embedded constant",
-  );
+  // 1.0.73: packs are never signed; no signing key or signing helper exists any more.
+  for (const name of [...Object.keys(appKey), ...Object.keys(keys)]) assert.ok(!/sign|ed25519/i.test(name), `signing export survived: ${name}`);
+  assert.ok(!fs.existsSync(path.join(repo, "src", "main", "crypto", "sign.ts")), "the manifest signing module is removed");
   // The keys module must not read or write any key material on disk.
   const keysDir = path.join(workspace, "keys");
   assert.ok(!fs.existsSync(keysDir), "reading the embedded keys never touches a keys directory");
@@ -106,6 +93,4 @@ test("an Android-compatible fixture pack decrypts here without any password", ()
 
 test("unknown key ids fail loudly; the embedded key is the only one available", () => {
   assert.throws(() => getAesKey("enc-does-not-exist"), /embedded pack key/);
-  assert.equal(getSigningPublicKey("sig-does-not-exist"), null, "an unknown signing key id yields no public key");
-  assert.equal(isTestKey("sig-does-not-exist"), false);
 });

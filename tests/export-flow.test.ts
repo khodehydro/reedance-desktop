@@ -4,7 +4,6 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { decryptPack, encryptPack, packFileName, sha256Hex } from "../src/main/crypto/pack";
-import { generateSigningKeyPair, signManifest, verifyManifest, ed25519PrivateKeyFromSeed } from "../src/main/crypto/sign";
 import { buildZip, readZipStrict } from "../src/main/crypto/zip";
 import { assembleLesson } from "../src/main/lesson";
 import { validateLessonSemantics, validateLessonStructure } from "../src/main/validation";
@@ -88,7 +87,7 @@ test("out-of-order or out-of-range timings are blocking errors", () => {
   assert.ok(outsideIssues.some((issue) => issue.message.includes("outside the")));
 });
 
-test("end-to-end: pack, manifest and independent re-open like the Android client", () => {
+test("end-to-end: pack and independent re-open like the Android client (no manifest, no signature)", () => {
   const lesson = assembleLesson({ access: "free", content: draft, marks, media, rights });
   const lessonBytes = Buffer.from(JSON.stringify(lesson, null, 2), "utf8");
   const zip = buildZip([
@@ -103,39 +102,13 @@ test("end-to-end: pack, manifest and independent re-open like the Android client
   const fileName = packFileName(7);
   assert.equal(fileName, "v000007.rdpack");
 
-  const versionCode = 7;
-  const payloadBytes = Buffer.from(
-    JSON.stringify({
-      manifestVersion: 1,
-      songId: lesson.songId,
-      targetLanguage: lesson.targetLanguage,
-      contentVersionCode: versionCode,
-      displayVersion: "1.0.0",
-      containerVersion: 1,
-      lessonSchemaVersion: 1,
-      releasedAt: new Date().toISOString(),
-      package: {
-        fileName,
-        sizeBytes: pack.length,
-        sha256: packSha,
-        encryptionKeyId,
-      },
-    }),
-    "utf8",
-  );
-
-  const { seed, publicRaw } = generateSigningKeyPair();
-  const envelope = signManifest(payloadBytes, "sig-flow-test", ed25519PrivateKeyFromSeed(seed));
-  const verdict = verifyManifest(envelope, publicRaw);
-  assert.equal(verdict.ok, true, verdict.reason);
-  assert.equal(verdict.payload?.package.sha256, packSha);
-
-  // Consumer side: verify signature first, then decrypt, unzip and validate.
+  // Consumer side: decrypt (the GCM tag authenticates everything), unzip and validate.
   const { plaintext } = decryptPack(pack, aesKey);
   const unpacked = readZipStrict(plaintext);
   const reopened = JSON.parse(unpacked.files["lesson.json"].toString("utf8"));
   assert.deepEqual(reopened, lesson);
-  assert.equal(sha256Hex(unpacked.files["audio.wav"]), verdict.payload?.package.sha256 === packSha ? media.audioSha256 : "");
+  assert.equal(sha256Hex(unpacked.files["audio.wav"]), media.audioSha256);
+  assert.equal(packSha.length, 64);
   assert.equal(unpacked.entries.length, 2);
   assert.ok(pack.length > zip.length);
 

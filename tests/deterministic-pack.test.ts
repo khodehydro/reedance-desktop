@@ -36,7 +36,7 @@ after(() => {
 });
 
 /** One export on a brand-new Studio in another process (another computer). */
-function exportOnFreshStudio(kind: "song" | "reetalk"): { packPath: string; sha256: string; placement: string } {
+function exportOnFreshStudio(kind: "song" | "reetalk"): { packPath: string; sha256: string; placement: string; catalogSha256: string } {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), `reedance-computer-${kind}-`));
   try {
     const result = spawnSync(process.execPath, ["--import", "tsx", path.join(repo, "tests", "helpers", "exportOnce.ts"), kind], {
@@ -46,7 +46,7 @@ function exportOnFreshStudio(kind: "song" | "reetalk"): { packPath: string; sha2
       timeout: 120_000,
     });
     assert.equal(result.status, 0, result.stderr);
-    const parsed = JSON.parse(result.stdout.trim().split("\n").pop() ?? "{}") as { packPath: string; sha256: string; placement: string };
+    const parsed = JSON.parse(result.stdout.trim().split("\n").pop() ?? "{}") as { packPath: string; sha256: string; placement: string; catalogSha256: string };
     return { ...parsed, packPath: path.basename(parsed.packPath) };
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
@@ -60,6 +60,12 @@ for (const kind of ["song", "reetalk"] as const) {
     assert.equal(owner.packPath, "v000003.rdpack");
     assert.equal(owner.placement, "new");
     assert.equal(employee.sha256, owner.sha256, "same content + same version = same bytes and hash");
+    assert.equal(employee.catalogSha256, owner.catalogSha256, "and the same catalog.json, byte for byte (1.0.73)");
+    assert.equal(
+      owner.catalogSha256,
+      sha256Hex(fs.readFileSync(path.join(fixtures, "catalog", `${kind}.catalog.json`))),
+      `contracts/fixtures/catalog/${kind}.catalog.json is exactly what the Studio writes for this pack`,
+    );
   });
 }
 
@@ -123,11 +129,10 @@ test("the owner chooses the version: rebuild = same file, lower refused, other c
   assert.throws(() => runQuickExport(projectId, { access: "free", versionCode: 1 }, context), /VERSION_LOWER/);
 
   // A published version can never get other bytes, not even with replace.
-  run("INSERT INTO publications(export_id, manifest_url, remote_pack_sha256, remote_manifest_sha256, verified_at, published_at) VALUES (?, ?, ?, ?, ?, ?)", [
+  run("INSERT INTO publications(export_id, pack_url, remote_pack_sha256, verified_at, published_at) VALUES (?, ?, ?, ?, ?)", [
     second.exportId,
     "https://dl.reedance.ir/songs/en/quiet-step/v000002.rdpack",
     second.packSha256,
-    "",
     "2026-11-25T10:00:00Z",
     "2026-11-25T10:00:00Z",
   ]);

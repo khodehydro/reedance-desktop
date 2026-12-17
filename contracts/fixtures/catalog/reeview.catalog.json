@@ -1,0 +1,251 @@
+{
+  "catalogSchemaVersion": 1,
+  "kind": "reeview",
+  "id": "en-the-lighthouse-keeper",
+  "language": "en",
+  "locale": "en-US",
+  "level": "B1",
+  "access": "free",
+  "accessTier": "free",
+  "packageVersion": 2,
+  "packageSizeBytes": 212393,
+  "movieId": "en-the-lighthouse-keeper",
+  "titleFa": "نگهبان فانوس دریایی",
+  "titleEn": "The Lighthouse Keeper",
+  "work": {
+    "kind": "animation",
+    "originalTitle": "The Lighthouse Keeper",
+    "year": 2024,
+    "studio": "Reedance sample (fictional)"
+  },
+  "summaryFa": "مایا، دختری کنجکاو، تابستان را پیش پدربزرگش که نگهبان یک فانوس دریایی قدیمی است می‌گذراند.",
+  "summaryEn": "Maya, a curious girl, spends the summer with her grandfather, the keeper of an old lighthouse.",
+  "cardCount": 5,
+  "durationMs": 70100,
+  "speakers": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "nameFa": "مایا"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa Joe",
+      "nameFa": "پدربزرگ جو"
+    }
+  ],
+  "counts": {
+    "cards": 5,
+    "lines": 15,
+    "vocabulary": 7,
+    "grammar": 3,
+    "idioms": 2,
+    "notes": 6,
+    "questions": {
+      "total": 5,
+      "listening": 0,
+      "speaking": 0,
+      "byType": {
+        "choice": 2,
+        "match": 0,
+        "order": 1,
+        "typing": 2,
+        "speak": 0
+      }
+    }
+  },
+  "cards": [
+    {
+      "id": "c-1",
+      "titleFa": "رسیدن به فانوس",
+      "titleEn": "Arriving at the lighthouse",
+      "durationMs": 18100,
+      "lines": 4,
+      "vocabulary": 2,
+      "grammar": 1,
+      "idioms": 1,
+      "notes": 2,
+      "questions": 1
+    },
+    {
+      "id": "c-2",
+      "titleFa": "شام در فانوس",
+      "titleEn": "Dinner in the lighthouse",
+      "durationMs": 11200,
+      "lines": 3,
+      "vocabulary": 1,
+      "grammar": 0,
+      "idioms": 0,
+      "notes": 1,
+      "questions": 1
+    },
+    {
+      "id": "c-3",
+      "titleFa": "نور خاموش شد",
+      "titleEn": "The light goes out",
+      "durationMs": 15100,
+      "lines": 3,
+      "vocabulary": 1,
+      "grammar": 1,
+      "idioms": 0,
+      "notes": 1,
+      "questions": 1
+    },
+    {
+      "id": "c-4",
+      "titleFa": "نامهٔ مادر",
+      "titleEn": "A letter from Mom",
+      "durationMs": 10700,
+      "lines": 2,
+      "vocabulary": 1,
+      "grammar": 0,
+      "idioms": 0,
+      "notes": 1,
+      "questions": 1
+    },
+    {
+      "id": "c-5",
+      "titleFa": "صبح بعد از طوفان",
+      "titleEn": "The morning after the storm",
+      "durationMs": 15000,
+      "lines": 3,
+      "vocabulary": 2,
+      "grammar": 1,
+      "idioms": 1,
+      "notes": 1,
+      "questions": 1
+    }
+  ],
+  "vocabulary": [
+    {
+      "lexemeId": "en:get-used-to",
+      "lemma": "get used to",
+      "translationFa": "عادت کردن به",
+      "translationEn": "become accustomed to",
+      "partFa": "فعل عبارتی",
+      "partEn": "phrasal verb"
+    },
+    {
+      "lexemeId": "en:make-it",
+      "lemma": "make it",
+      "translationFa": "رسیدن (به‌موقع یا بالاخره)",
+      "translationEn": "arrive, manage to get somewhere",
+      "partFa": "عبارت",
+      "partEn": "phrase"
+    },
+    {
+      "lexemeId": "en:give-it-a-try",
+      "lemma": "give it a try",
+      "translationFa": "امتحانش کردن",
+      "translationEn": "try something",
+      "partFa": "عبارت",
+      "partEn": "phrase"
+    },
+    {
+      "lexemeId": "en:grab",
+      "lemma": "grab",
+      "translationFa": "سریع برداشتن، قاپیدن",
+      "translationEn": "take quickly",
+      "partFa": "فعل",
+      "partEn": "verb"
+    },
+    {
+      "lexemeId": "en:write-back",
+      "lemma": "write back",
+      "translationFa": "جواب نامه را دادن",
+      "translationEn": "answer a letter or message",
+      "partFa": "فعل عبارتی",
+      "partEn": "phrasal verb"
+    },
+    {
+      "lexemeId": "en:pull-off",
+      "lemma": "pull off",
+      "translationFa": "از پس کار سختی برآمدن",
+      "translationEn": "succeed at something difficult",
+      "partFa": "فعل عبارتی",
+      "partEn": "phrasal verb"
+    },
+    {
+      "lexemeId": "en:a-natural",
+      "lemma": "a natural",
+      "translationFa": "آدمی که ذاتاً در کاری خوب است",
+      "translationEn": "someone naturally good at something",
+      "partFa": "اسم",
+      "partEn": "noun"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "c-1-g-1",
+      "tagFa": "محاوره",
+      "tagEn": "Spoken",
+      "titleFa": "gonna = going to",
+      "titleEn": "gonna = going to"
+    },
+    {
+      "id": "c-3-g-1",
+      "tagFa": "توصیه",
+      "tagEn": "Advice",
+      "titleFa": "had better (’d better) + فعل ساده",
+      "titleEn": "had better + base verb"
+    },
+    {
+      "id": "c-5-g-1",
+      "tagFa": "اجازه و فرصت",
+      "tagEn": "Permission",
+      "titleFa": "get to + فعل",
+      "titleEn": "get to + verb"
+    }
+  ],
+  "idioms": [
+    {
+      "id": "c-1-i-1",
+      "text": "to be exact",
+      "translationFa": "دقیقش را بخواهی",
+      "translationEn": "precisely"
+    },
+    {
+      "id": "c-5-i-1",
+      "text": "pull (something) off",
+      "translationFa": "از پس کاری برآمدن",
+      "translationEn": "manage something difficult"
+    }
+  ],
+  "package": {
+    "fileName": "v000002.rdpack",
+    "sizeBytes": 212393,
+    "sha256": "3a1c020c58f003417b44637b60e851da88f9cd529876eef59e5fdf9ef46ca962",
+    "encryptionKeyId": "enc-main",
+    "entries": [
+      {
+        "name": "reeview.json",
+        "sizeBytes": 36531
+      },
+      {
+        "name": "clip-c-1.mp4",
+        "sizeBytes": 52761
+      },
+      {
+        "name": "clip-c-2.mp4",
+        "sizeBytes": 33687
+      },
+      {
+        "name": "clip-c-3.mp4",
+        "sizeBytes": 41323
+      },
+      {
+        "name": "clip-c-4.mp4",
+        "sizeBytes": 33070
+      },
+      {
+        "name": "clip-c-5.mp4",
+        "sizeBytes": 43480
+      }
+    ],
+    "storage": {
+      "keptBytes": 36531,
+      "removableBytes": 204321
+    }
+  },
+  "cover": null
+}

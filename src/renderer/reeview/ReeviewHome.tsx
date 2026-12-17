@@ -7,6 +7,7 @@ import { useLang } from "../i18n";
 import { DropZone } from "../components/DropZone";
 import { Badge, Button, Empty, Progress, Spinner, useToast } from "../components/ui";
 import { ReeviewProject } from "./ReeviewProject";
+import { DeleteProjectDialog } from "../components/DeleteProjectDialog";
 
 /**
  * ReeView section (1.0.50): films and animations. The list of films, the
@@ -18,6 +19,8 @@ export function ReeviewHome({ projectId, onOpen }: { projectId?: string; onOpen:
   const toast = useToast();
   const [list, setList] = useState<ReeviewSummary[] | null>(null);
   const [busy, setBusy] = useState(false);
+  /** The film the delete dialog is open for (1.0.73). */
+  const [deleting, setDeleting] = useState<ReeviewSummary | null>(null);
 
   const refresh = useCallback(async () => {
     try {
@@ -64,8 +67,37 @@ export function ReeviewHome({ projectId, onOpen }: { projectId?: string; onOpen:
 
   if (projectId) return <ReeviewProject key={projectId} projectId={projectId} onBack={() => onOpen(undefined)} />;
 
+  const removeFilm = async (item: ReeviewSummary, deletePackages: boolean): Promise<void> => {
+    try {
+      const outcome = await api.reeview.remove(item.id, { deletePackages });
+      setDeleting(null);
+      toast.push(
+        outcome.packagesDeleted
+          ? t(`«${item.title}» و پوشهٔ بسته‌هایش حذف شدند.`, `"${item.title}" and its package folder were deleted.`)
+          : t(`«${item.title}» حذف شد.`, `"${item.title}" was deleted.`),
+        "ok",
+      );
+      if (deletePackages && !outcome.packagesDeleted && outcome.sharedWith > 0) {
+        toast.push(t("پوشهٔ بسته‌ها ماند: پروژهٔ دیگری همین فیلم را دارد.", "The package folder stayed: another project uses the same film id."), "warn");
+      }
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    }
+    void refresh();
+  };
+
   return (
     <div className="rv-home">
+      <DeleteProjectDialog
+        target={
+          deleting
+            ? { kind: "reeview", title: deleting.title, contentId: deleting.movieId, language: deleting.targetLanguage, exportCount: deleting.exportCount }
+            : null
+        }
+        allowPackages
+        onCancel={() => setDeleting(null)}
+        onConfirm={(deletePackages) => (deleting ? removeFilm(deleting, deletePackages) : Promise.resolve())}
+      />
       <DropZone kind="draft" onFile={(file) => void importJson(file)} label={t("رها کنید تا جیسون فیلم وارد شود", "Drop to import the film JSON")}>
         <section className="panel rv-hero">
           <div className="rv-hero-text">
@@ -129,21 +161,12 @@ export function ReeviewHome({ projectId, onOpen }: { projectId?: string; onOpen:
                 </span>
                 <button
                   className="rv-icon rv-danger"
-                  title={t("حذف از استودیو", "Remove from the studio")}
-                  onClick={async (event) => {
+                  title={t("حذف از استودیو", "Delete from the Studio")}
+                  onClick={(event) => {
                     event.stopPropagation();
-                    if (
-                      !window.confirm(
-                        t(
-                          `«${item.title}» از استودیو حذف شود؟ فیلم و بسته‌های ساخته‌شده دست نمی‌خورند.`,
-                          `Remove "${item.title}" from the studio? The film file and packs are not touched.`,
-                        ),
-                      )
-                    )
-                      return;
-                    await api.reeview.remove(item.id);
-                    void refresh();
+                    setDeleting(item);
                   }}
+                  onKeyDown={(event) => event.stopPropagation()}
                 >
                   <Trash2 size={14} />
                 </button>

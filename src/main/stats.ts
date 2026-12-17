@@ -221,9 +221,6 @@ export function computeStats(scope: StatsScope): StatsReport {
   if (selected.some((item) => item.fileState === "missing")) {
     notices.push("Some selected packs are missing from the archive folder; the report is incomplete until the rescan finds them again.");
   }
-  if (selected.some((item) => item.usedTestKeys)) {
-    notices.push("Some counted exports were produced with TEST-ONLY keys and must never be published.");
-  }
 
   const order = new Map(LANGUAGES.map((item, index) => [item, index]));
   const ordered = [...languages.values()].sort(

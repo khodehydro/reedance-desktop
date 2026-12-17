@@ -7,16 +7,17 @@ import type { DraftContent, Lesson, MediaInfo, RightsChecklist } from "../src/sh
 import { stageExport } from "../src/main/archive";
 import { decryptPack } from "../src/main/crypto/pack";
 import { readZipStrict } from "../src/main/crypto/zip";
-import { closeDatabase, openDatabase, run } from "../src/main/db";
+import { all, closeDatabase, openDatabase } from "../src/main/db";
 import { runQuickExport, verifyExport } from "../src/main/exporter";
 import { encodePng } from "../src/main/imageCodec";
 import { importDraftFile } from "../src/main/import";
 import { getAesKey } from "../src/main/keys";
 import { importAudio, importCover, withMeasuredDuration } from "../src/main/media";
-import { distributeMarks, getProjectDetail, projectPackageDir, saveMedia, saveRights } from "../src/main/projects";
+import { distributeMarks, getProjectDetail, projectPackageDir, removeProject, saveMedia, saveRights } from "../src/main/projects";
 import { getSettings, updateSettings } from "../src/main/settings";
-import { purgeSongManifests } from "../src/main/songPacks";
-import { extendRelease, validateLessonStructure } from "../src/main/validation";
+import { extendRelease, newAjv, validateLessonStructure } from "../src/main/validation";
+import { sha256Hex } from "../src/main/util";
+import type { SongCatalog } from "../src/shared/catalog";
 
 const repo = path.join(__dirname, "..");
 const fixtures = path.join(repo, "contracts", "fixtures");
@@ -39,14 +40,6 @@ const rights: RightsChecklist = {
 };
 
 let projectId = "";
-
-function envelope(payload: object): string {
-  return JSON.stringify({
-    signatureKeyId: "sig-main",
-    payload: Buffer.from(JSON.stringify(payload), "utf8").toString("base64url"),
-    signature: Buffer.alloc(64).toString("base64url"),
-  });
-}
 
 function unpackLesson(packPath: string): { lesson: Lesson; entries: string[] } {
   const { plaintext } = decryptPack(fs.readFileSync(packPath), getAesKey("enc-main"));
@@ -85,16 +78,15 @@ test("the release fragment is strict: three required fields, no extra keys", () 
   assert.equal(release.additionalProperties, false);
 });
 
-test("a song export is the .rdpack plus a readable cover: no latest.json, no manifests/", () => {
+test("a song export is the .rdpack plus a readable cover and catalog.json: no latest.json, no manifests/", () => {
   const outcome = runQuickExport(projectId, { access: "free" }, { archiveRoot });
   const dir = path.dirname(outcome.packPath);
   assert.equal(path.resolve(dir), path.resolve(archiveRoot, "en", "quiet-step"));
   assert.equal(path.resolve(projectPackageDir(projectId, archiveRoot)), path.resolve(dir), "the library card's folder button opens the export folder (1.0.38)");
-  assert.equal(outcome.manifestPath, "");
-  assert.equal(outcome.manifestUrlHint, "");
+  assert.equal(outcome.catalogPath, path.join(dir, "catalog.json"));
   assert.ok(outcome.coverPath && fs.existsSync(outcome.coverPath), "cover.* sits next to the pack");
   assert.equal(path.dirname(outcome.coverPath ?? ""), dir);
-  assert.deepEqual(fs.readdirSync(dir).sort(), [path.basename(outcome.packPath), "cover.png"].sort());
+  assert.deepEqual(fs.readdirSync(dir).sort(), [path.basename(outcome.packPath), "catalog.json", "cover.png"].sort());
   const { lesson, entries } = unpackLesson(outcome.packPath);
   assert.deepEqual(entries, ["audio.wav", "cover.png", "lesson.json"]);
   assert.equal(lesson.release?.contentVersionCode, outcome.versionCode, "the version always travels inside lesson.json (1.0.31)");
@@ -120,6 +112,47 @@ test("the version travels inside lesson.json and validates", () => {
     assert.equal(verifyExport(outcome.exportId).verified, true);
   }
 });
+test("catalog.json is the full panel record of the newest song pack, valid and byte-stable", () => {
+  const outcome = runQuickExport(projectId, { access: "premium", displayVersion: "3.0.0" }, { archiveRoot });
+  const file = path.join(path.dirname(outcome.packPath), "catalog.json");
+  const bytes = fs.readFileSync(file, "utf8");
+  const catalog = JSON.parse(bytes) as SongCatalog;
+  const validate = newAjv().compile(JSON.parse(fs.readFileSync(path.join(repo, "contracts", "catalog.schema.json"), "utf8")));
+  assert.ok(validate(catalog), JSON.stringify(validate.errors));
+  assert.equal(bytes, `${JSON.stringify(catalog, null, 2)}\n`, "two-space JSON with a final newline");
+  assert.deepEqual(outcome.catalog, catalog);
+  const { lesson, entries } = unpackLesson(outcome.packPath);
+  assert.equal(catalog.kind, "song");
+  assert.equal(catalog.id, lesson.songId);
+  assert.equal(catalog.title, lesson.title);
+  assert.equal(catalog.artist, lesson.artist);
+  assert.equal(catalog.level, lesson.level);
+  assert.equal(catalog.access, "paid", "premium in the pack is paid in the catalog");
+  assert.equal(catalog.accessTier, "premium");
+  assert.equal(catalog.packageVersion, outcome.versionCode);
+  assert.equal(catalog.displayVersion, "3.0.0");
+  assert.equal(catalog.package.fileName, path.basename(outcome.packPath));
+  assert.equal(catalog.package.sha256, outcome.packSha256);
+  assert.equal(catalog.package.sizeBytes, fs.statSync(outcome.packPath).size);
+  assert.equal(catalog.packageSizeBytes, catalog.package.sizeBytes);
+  assert.deepEqual(catalog.package.entries.map((entry) => entry.name).sort(), entries);
+  assert.deepEqual(catalog.vocabulary.map((item) => item.lexemeId), lesson.vocabulary.map((item) => item.lexemeId));
+  assert.deepEqual(catalog.grammar.map((item) => item.id), lesson.grammar.map((item) => item.id));
+  assert.deepEqual(catalog.idioms.map((item) => item.id), lesson.idioms.map((item) => item.id));
+  assert.deepEqual(catalog.sentences.map((item) => item.id), lesson.sentences.map((item) => item.id));
+  assert.equal(catalog.counts.questions.total, lesson.questions.length);
+  assert.equal(catalog.counts.lyricLines, lesson.lyrics.length);
+  assert.equal(catalog.cover?.fileName, "cover.png");
+  assert.equal(catalog.cover?.sha256, sha256Hex(fs.readFileSync(path.join(path.dirname(outcome.packPath), "cover.png"))));
+  for (const forbidden of ["exportedAt", "releasedAt", "packageUrl", "studioVersion", "packPath"]) assert.ok(!bytes.includes(`"${forbidden}"`), forbidden);
+  assert.ok(!bytes.includes(archiveRoot), "no machine path");
+  // The same pack again: the file is not rewritten and stays byte-identical.
+  const mtime = fs.statSync(file).mtimeMs;
+  const again = runQuickExport(projectId, { access: "premium", displayVersion: "3.0.0" }, { archiveRoot });
+  assert.equal(again.placement, "same");
+  assert.equal(fs.readFileSync(file, "utf8"), bytes);
+  assert.equal(fs.statSync(file).mtimeMs, mtime);
+});
 
 test("retired publishing switches are dropped from stored settings", () => {
   updateSettings({ publishHighlights: false, embedReleaseInLesson: false, publishStoryWordLinks: false } as never);
@@ -127,61 +160,28 @@ test("retired publishing switches are dropped from stored settings", () => {
   for (const key of ["publishHighlights", "embedReleaseInLesson", "publishStoryWordLinks"]) assert.equal(key in settings, false, key);
 });
 
-test("staging a song export copies the pack and the cover only", () => {
+test("staging a song export copies the pack, the cover and its catalog.json", () => {
   const latest = getProjectDetail(projectId).exports[0];
   const folder = path.join(workspace, "staged");
   const bundle = stageExport(latest.exportId, folder);
-  assert.equal(bundle.manifestPath, "");
-  assert.deepEqual(fs.readdirSync(folder).sort(), [path.basename(bundle.packPath), "cover.png"].sort());
+  assert.equal(bundle.catalogPath, path.join(folder, "catalog.json"));
+  assert.deepEqual(fs.readdirSync(folder).sort(), [path.basename(bundle.packPath), "catalog.json", "cover.png"].sort());
+  // An older version is staged without the catalog: catalog.json describes the newest export only.
+  const older = getProjectDetail(projectId).exports.find((item) => item.versionCode < latest.versionCode);
+  if (older) {
+    const oldFolder = path.join(workspace, "staged-old");
+    const oldBundle = stageExport(older.exportId, oldFolder);
+    assert.equal(oldBundle.catalogPath, undefined);
+    assert.ok(!fs.readdirSync(oldFolder).includes("catalog.json"));
+  }
 });
 
-test("old latest.json and manifests/ are removed for songs and, since 1.0.34, ReeTalk too", () => {
-  const songDir = path.join(archiveRoot, "en", "old-song");
-  const talkDir = path.join(archiveRoot, "en", "talk-1");
-  fs.mkdirSync(path.join(songDir, "manifests"), { recursive: true });
-  fs.mkdirSync(path.join(talkDir, "manifests"), { recursive: true });
-  const songManifest = envelope({ manifestVersion: 1, songId: "old-song", contentVersionCode: 1 });
-  const talkManifest = envelope({ manifestVersion: 2, contentType: "reetalk", dialogueId: "talk-1", contentVersionCode: 1 });
-  for (const file of [path.join(songDir, "latest.json"), path.join(songDir, "manifests", "v000001.json")]) {
-    fs.writeFileSync(file, songManifest, { mode: 0o444 });
-  }
-  for (const file of [path.join(talkDir, "latest.json"), path.join(talkDir, "manifests", "v000001.json")]) {
-    fs.writeFileSync(file, talkManifest, { mode: 0o444 });
-  }
-  fs.writeFileSync(path.join(songDir, "notes.json"), "{}");
-
-  // An export row of the manifest era points at its old manifest copy.
-  const latest = getProjectDetail(projectId).exports[0];
-  const legacyCopy = path.join(archiveRoot, "en", "quiet-step", "manifests", "v000099.json");
-  fs.mkdirSync(path.dirname(legacyCopy), { recursive: true });
-  fs.writeFileSync(legacyCopy, songManifest, { mode: 0o444 });
-  run("UPDATE exports SET manifest_path = ?, manifest_sha256 = 'x' WHERE export_id = ?", [legacyCopy, latest.exportId]);
-
-  const report = purgeSongManifests(archiveRoot);
-  assert.ok(!fs.existsSync(path.join(songDir, "latest.json")));
-  assert.ok(!fs.existsSync(path.join(songDir, "manifests")));
-  assert.ok(fs.existsSync(path.join(songDir, "notes.json")), "unrelated files stay");
-  assert.ok(!fs.existsSync(legacyCopy));
-  assert.ok(!fs.existsSync(path.join(talkDir, "latest.json")), "ReeTalk latest.json removed (pack-only since 1.0.34)");
-  assert.ok(!fs.existsSync(path.join(talkDir, "manifests")), "ReeTalk manifests/ removed");
-  assert.equal(report.removedFiles.length, 5);
-  assert.equal(report.clearedRows, 1);
-  assert.equal(verifyExport(latest.exportId).verified, true, "a cleared row verifies as a pack-only release");
-  assert.deepEqual(purgeSongManifests(archiveRoot).removedFiles, [], "idempotent");
-});
-
-test("the manifest of a song is never deleted while it is unreadable as a song manifest", () => {
-  const dir = path.join(archiveRoot, "en", "odd");
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "latest.json"), "not json");
-  fs.writeFileSync(path.join(dir, "manifests.json"), "{}");
-  const foreign = path.join(dir, "manifests");
-  fs.mkdirSync(foreign, { recursive: true });
-  // A manifest-shaped file that is neither a studio song nor ReeTalk payload stays.
-  fs.writeFileSync(path.join(foreign, "other.json"), envelope({ manifestVersion: 3, kind: "something-else" }));
-  purgeSongManifests(archiveRoot);
-  assert.ok(fs.existsSync(path.join(dir, "latest.json")));
-  assert.ok(fs.existsSync(path.join(foreign, "other.json")));
+test("the manifest era is gone: no purge helper, no manifest columns, no signing", () => {
+  assert.ok(!fs.existsSync(path.join(repo, "src", "main", "songPacks.ts")), "nothing writes manifests, so nothing purges them");
+  const columns = (table: string): string[] => all<{ name: string }>(`PRAGMA table_info(${table})`).map((row) => row.name);
+  for (const name of ["manifest_path", "manifest_sha256", "signature_key_id", "used_test_keys"]) assert.ok(!columns("exports").includes(name), name);
+  assert.ok(!columns("publications").includes("remote_manifest_sha256"));
+  assert.ok(columns("publications").includes("pack_url"));
 });
 
 test("the Android prompt embeds the exact release fragment", () => {
@@ -192,4 +192,32 @@ test("the Android prompt embeds the exact release fragment", () => {
   assert.ok(block, "json block after the marker");
   const fragment = JSON.parse(fs.readFileSync(path.join(repo, "contracts", "lesson-release.fragment.json"), "utf8"));
   assert.deepEqual(JSON.parse(block![1]), fragment);
+});
+
+test("deleting a song project removes its export records; the package folder only on request", () => {
+  const dir = projectPackageDir(projectId, archiveRoot);
+  const detail = getProjectDetail(projectId);
+  assert.ok(detail.exports.length >= 2);
+  const songId = detail.summary.songId;
+  // A second project of another song, deleted with its packages.
+  const other = importDraftFile(path.join(fixtures, "story-night.rddraft.json")).projectId;
+  const otherDir = projectPackageDir(other, archiveRoot);
+  fs.mkdirSync(otherDir, { recursive: true });
+  fs.writeFileSync(path.join(otherDir, "v000001.rdpack"), "x");
+  const gone = removeProject(other, { archiveRoot, deletePackages: true });
+  assert.equal(gone.packagesDeleted, true);
+  assert.ok(!fs.existsSync(otherDir));
+
+  const outcome = removeProject(projectId, { archiveRoot });
+  assert.equal(outcome.exportsRemoved, detail.exports.length);
+  assert.equal(outcome.packagesDeleted, false);
+  assert.equal(outcome.packageDir, dir);
+  assert.ok(fs.existsSync(path.join(dir, "catalog.json")), "packs and catalog.json stay unless asked");
+  for (const table of ["exports", "host_names", "host_copies"]) {
+    assert.equal(all(`SELECT 1 FROM ${table} WHERE song_id = ?`, [songId]).length, 0, table);
+  }
+  assert.equal(all("SELECT 1 FROM content_access WHERE content_id = ?", [songId]).length, 0);
+  assert.equal(all("SELECT 1 FROM projects WHERE project_id = ?", [projectId]).length, 0);
+  assert.equal(all("SELECT 1 FROM publications").length, 0);
+  assert.throws(() => getProjectDetail(projectId));
 });

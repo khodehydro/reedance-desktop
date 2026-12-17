@@ -43,6 +43,8 @@ import { validatePublishedReeview, validateReeviewDraft, validateReeviewStructur
 import * as store from "../src/main/reeview";
 import { buildZip, readZipStrict } from "../src/main/crypto/zip";
 import { inspectPack } from "../src/main/packCheck";
+import { newAjv } from "../src/main/validation";
+import type { ReeviewCatalog } from "../src/shared/catalog";
 import { getAesKey, PACK_KEY_ID } from "../src/main/keys";
 
 const repo = path.join(__dirname, "..");
@@ -395,14 +397,33 @@ test("store: import, link video, cut clips, re-import keeps untouched cards, exp
   assert.equal(inspection.kind, "reeview");
   assert.equal(inspection.version, 1);
   assert.deepEqual(inspection.entries.sort(), ["clip-c-1.mp4", "clip-c-2.mp4", "clip-c-3.mp4", "clip-c-4.mp4", "clip-c-5.mp4", "reeview.json"]);
+  // 1.0.73: catalog.json next to the pack, read back from it, valid against the contract.
+  const catalogFile = path.join(path.dirname(outcome.packPath), "catalog.json");
+  assert.equal(outcome.catalogPath, catalogFile);
+  const catalog = JSON.parse(fs.readFileSync(catalogFile, "utf8")) as ReeviewCatalog;
+  const validateCatalog = newAjv().compile(JSON.parse(fs.readFileSync(path.join(repo, "contracts", "catalog.schema.json"), "utf8")));
+  assert.ok(validateCatalog(catalog), JSON.stringify(validateCatalog.errors));
+  assert.equal(catalog.kind, "reeview");
+  assert.equal(catalog.movieId, fixture.movieId);
+  assert.equal(catalog.access, "free");
+  assert.equal(catalog.packageVersion, 1);
+  assert.equal(catalog.package.sha256, outcome.sha256);
+  assert.equal(catalog.package.sizeBytes, outcome.bytes);
+  assert.equal(catalog.cardCount, 5);
+  assert.equal(catalog.cards.length, 5);
+  assert.equal(catalog.package.storage.removableBytes, outcome.clipBytes);
+  assert.equal(new Set(catalog.vocabulary.map((item) => item.lexemeId)).size, catalog.vocabulary.length, "each word once");
+  assert.equal(catalog.counts.vocabulary, catalog.vocabulary.length);
   // 1.0.72 deterministic: the same film, cards and version again = byte for byte the same file.
   const firstBytes = fs.readFileSync(outcome.packPath);
+  const firstCatalog = fs.readFileSync(catalogFile);
   assert.equal(outcome.placement, "new");
   assert.equal(outcome.fileName, "v000001.rdpack");
   const rebuilt = store.exportReeviewPack(imported.projectId, archive);
   assert.equal(rebuilt.versionCode, 1, "without a chosen version the newest one is rebuilt");
   assert.equal(rebuilt.placement, "same");
   assert.deepEqual(fs.readFileSync(rebuilt.packPath), firstBytes);
+  assert.deepEqual(fs.readFileSync(catalogFile), firstCatalog, "the same pack gives the same catalog.json");
   assert.equal(store.readReeviewDoc(imported.projectId).exports.length, 1, "one record per version");
   assert.deepEqual(store.reeviewPackVersionInfo(imported.projectId, archive), { highest: 1, suggested: 1 });
   assert.equal(store.exportReeviewPack(imported.projectId, archive, { versionCode: 2 }).versionCode, 2);
@@ -432,8 +453,16 @@ test("store: import, link video, cut clips, re-import keeps untouched cards, exp
   assert.equal(store.setReeviewAccess(imported.projectId, null).access, undefined);
   assert.throws(() => store.exportReeviewPack(imported.projectId, archive), /free or premium/, "never a silent free");
 
-  store.deleteReeviewProject(imported.projectId);
+  // 1.0.73 delete: the project, its clips and previews go; the packs stay unless asked.
+  const clipsBefore = fs.readdirSync(path.join(store.reeviewRoot(), "clips")).length;
+  assert.ok(clipsBefore >= 5);
+  const removed = store.deleteReeviewProject(imported.projectId, { archiveRoot: archive });
+  assert.equal(removed.packagesDeleted, false);
+  assert.equal(removed.packageDir, path.join(archive, "en", fixture.movieId));
+  assert.ok(removed.exportsRemoved >= 4);
   assert.equal(store.listReeviewProjects().length, 0);
+  assert.deepEqual(fs.readdirSync(path.join(store.reeviewRoot(), "clips")), [], "no film uses the clips any more");
+  assert.ok(fs.existsSync(path.join(archive, "en", fixture.movieId, "catalog.json")), "the package folder stays");
 });
 
 test("rekeyIds: removing a card moves the stored times of the cards after it", () => {

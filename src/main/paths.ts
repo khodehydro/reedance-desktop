@@ -60,7 +60,8 @@ export function projectDir(projectId: string): string {
 /**
  * The package folder of one song / dialogue inside the archive:
  * `<archive>/<targetLanguage>/<songId|dialogueId>/` — the `.rdpack` versions
- * and `cover.*`. No `latest.json`/`manifests/` (songs 1.0.28, ReeTalk 1.0.34);
+ * plus `catalog.json` (the panel's record of the newest version, 1.0.73) and
+ * `cover.*`. Nothing else: no manifests, no signatures.
  * ReeTalk also keeps the Gemini images in `generated-covers/`.
  */
 export function packageDirFor(archiveRoot: string, targetLanguage: string, contentId: string): string {

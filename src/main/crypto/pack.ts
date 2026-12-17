@@ -139,7 +139,7 @@ export function sha256Hex(data: Buffer | string): string {
   return crypto.createHash("sha256").update(data).digest("hex");
 }
 
-/** Base64URL without padding, minimal encoding, as required by the manifest. */
+/** Base64URL without padding, minimal encoding. */
 export function toBase64Url(data: Buffer): string {
   return data.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }

@@ -726,7 +726,10 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
                   {exported.packPath}
                   <br />
                   {formatBytes(exported.bytes)} · {exported.clips} clips · sha256 {exported.sha256.slice(0, 16)}…
+                  <br />
+                  {exported.catalogPath}
                 </div>
+                <div className="tiny muted">{t("catalog.json کنار بسته: مشخصات کامل فیلم برای پنل مدیریت محتوا.", "catalog.json next to the pack: the full film record for the content panel.")}</div>
                 <div className="tiny">
                   {t(ACCESS_LABELS[exported.access.tier].fa, ACCESS_LABELS[exported.access.tier].en)}
                   {" · "}

@@ -3,7 +3,7 @@ import type {
   DraftContent,
   ExportOutcome,
   ExportSummary,
-  KeyRecord,
+  Lesson,
   LibraryData,
   LyricMark,
   StoryMark,
@@ -33,6 +33,7 @@ import { estimateBoxMs, ruleContext, validateVoicesSemantics, voiceScriptBoxes }
 import { normalizeHostFileName } from "@shared/packNames";
 import type { ContentAccessTier } from "@shared/access";
 import { practiceSummary } from "@shared/practice";
+import { songCatalog } from "@shared/catalog";
 import { AUTO_SYNC_MODELS, energyEnvelope, proposeTimings, type AutoSyncModelId, type WhisperWord } from "@shared/autoSync";
 import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved } from "@shared/vocalSeparator";
 import type { AutoSyncProgressEvent, MediaSlot, ReelAsset } from "@shared/types";
@@ -101,9 +102,7 @@ const SETTINGS: Settings = {
   lang: "fa",
   theme: "dark",
   reducedMotion: false,
-  allowTestKeys: true,
   operatorName: "",
-  defaultManifestBaseUrl: "https://content.example.com/reedance",
 };
 
 const NOW = new Date().toISOString();
@@ -916,14 +915,18 @@ export function createMockBridge(): StudioApi {
     }));
   };
 
+  /** Projects deleted in this preview session (1.0.73). */
+  const removedProjects = new Set<string>();
+  const libraryProjects = (): ProjectSummary[] => [summary(), ...showcase()].filter((item) => !removedProjects.has(item.projectId));
+
   const library = (): LibraryData => ({
-    projects: [summary(), ...showcase()],
+    projects: libraryProjects(),
     exports: exportsList,
     archiveDir: settings.archiveDir,
     dataDir: "(browser preview) memory only",
     counts: {
-      songs: 1 + showcase().length,
-      projects: 1 + showcase().length,
+      songs: libraryProjects().length,
+      projects: libraryProjects().length,
       exports: exportsList.length,
       published: exportsList.filter((item) => item.publication).length,
       missing: 0,
@@ -932,10 +935,7 @@ export function createMockBridge(): StudioApi {
 
   const mockExport = (options: {
     encryptionKeyId: string;
-    signatureKeyId: string;
     displayVersion: string;
-    manifestBaseUrl: string;
-    useTestKeys: boolean;
     access?: ContentAccessTier;
     versionCode?: number;
   }): ExportOutcome => {
@@ -962,12 +962,8 @@ export function createMockBridge(): StudioApi {
         packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}.rdpack`,
         packSha256: sha,
         packSize: 412000,
-        manifestPath: "",
-        manifestSha256: "",
         encryptionKeyId: options.encryptionKeyId,
-        signatureKeyId: options.signatureKeyId,
         exportedAt: new Date().toISOString(),
-        usedTestKeys: true,
         accessTier: tier,
         fileState: "present",
         superseded: false,
@@ -986,23 +982,42 @@ export function createMockBridge(): StudioApi {
       packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}.rdpack`,
       packSha256: sha,
       packSize: 412000,
-      // Songs ship as the bare .rdpack since 1.0.28 (cover next to it).
-      manifestPath: "",
-      manifestSha256: "",
-      manifestUrlHint: "",
+      // The bare .rdpack with the readable cover and catalog.json (1.0.73) next to it.
+      catalogPath: `(preview)/en/${content.songId}/catalog.json`,
+      catalog: songCatalog(
+        {
+          ...content,
+          artist: content.artist ?? "",
+          level: content.level ?? "B1",
+          credits: { audio: "preview", lyrics: content.credits?.lyrics ?? "preview", noticeFa: "", noticeEn: "" },
+          media: { audio: { path: "audio.wav", mimeType: "audio/wav", durationMs: media.durationMs, sha256: media.audioSha256 } },
+          release: { contentVersionCode: versionCode, displayVersion },
+          access: { tier },
+        } as unknown as Lesson,
+        {
+          fileName: `v${String(versionCode).padStart(6, "0")}.rdpack`,
+          sizeBytes: 412000,
+          sha256: sha,
+          encryptionKeyId: "enc-main",
+          entries: [
+            { name: "lesson.json", sizeBytes: 96_000 },
+            { name: "audio.wav", sizeBytes: 5_200_000 },
+          ],
+          storage: { keptBytes: 96_000, removableBytes: 6_100_000 },
+          cover: null,
+        },
+      ),
       coverPath: `(preview)/en/${content.songId}/cover.jpg`,
       ...(hostCopyNow() ? { hostCopy: hostCopyNow()! } : {}),
       releaseEmbedded: true,
       access: { tier },
       practice: practiceSummary(content),
       storage: { keptBytes: 96_000, removableBytes: 6_100_000, groups: [{ group: "song", bytes: 5_200_000 }, { group: "story", bytes: 900_000 }] },
-      usedTestKeys: true,
       verification: {
         packLength: 412000,
         packSha256: sha,
         audioSha256: media.audioSha256,
         lessonSchemaOk: true,
-        signatureVerified: false,
         zipEntries: ["lesson.json", "audio.wav"],
         nonceBase64url: "previewnonce",
       },
@@ -1099,8 +1114,15 @@ export function createMockBridge(): StudioApi {
         const doc = reeviewDoc((reeviewDemo as unknown as ReeviewDraft).movieId);
         return { projectId: doc.id, title: doc.draft.title.fa, replaced: true, cards: doc.draft.cards.length, warnings: reeviewRules(doc.draft).length, kept: [] };
       },
-      remove: async (projectId) => {
+      remove: async (projectId, options) => {
+        const doc = reeviewDocs.get(projectId);
         reeviewDocs.delete(projectId);
+        return {
+          exportsRemoved: doc?.exports.length ?? 0,
+          packageDir: doc ? `C:/Archive/${doc.draft.targetLanguage}/${doc.draft.movieId}` : null,
+          packagesDeleted: !!options?.deletePackages && !!doc && doc.exports.length > 0,
+          sharedWith: 0,
+        };
       },
       saveDraft: async (projectId, draft, renamed, timing) => {
         if (!isReeviewDraft(draft)) throw new Error("not a ReeView draft");
@@ -1223,7 +1245,7 @@ export function createMockBridge(): StudioApi {
         const placement = versionCode === doc.contentVersionCode ? ("same" as const) : ("new" as const);
         doc.contentVersionCode = versionCode;
         const fileName = `v${String(doc.contentVersionCode).padStart(6, "0")}.rdpack`;
-        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, placement, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000, access: { tier }, storage: { keptBytes: 900_000, removableBytes: 63_000_000, groups: [{ group: "clips", bytes: 63_000_000 }] } };
+        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, placement, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000, access: { tier }, storage: { keptBytes: 900_000, removableBytes: 63_000_000, groups: [{ group: "clips", bytes: 63_000_000 }] }, catalogPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/catalog.json` };
       },
       setAccess: async (projectId, tier) => {
         const doc = reeviewDoc(projectId);
@@ -1475,7 +1497,16 @@ export function createMockBridge(): StudioApi {
       replaceDraft: async () => null,
       // No file manager in the browser preview: report the folder that would open.
       openFolder: async () => "C:\\Users\\you\\Reedance Studio\\archive\\en\\song-id",
-      remove: async () => undefined,
+      remove: async (projectId, options) => {
+        const row = [summary(), ...showcase()].find((item) => item.projectId === projectId);
+        removedProjects.add(projectId);
+        return {
+          exportsRemoved: row?.exportCount ?? 0,
+          packageDir: row ? `C:/Archive/${row.targetLanguage}/${row.songId}` : null,
+          packagesDeleted: !!options?.deletePackages && !!row,
+          sharedWith: 0,
+        };
+      },
     },
     media: {
       // A dropped file (browser preview: name and size only) is recorded like an import.
@@ -1872,10 +1903,7 @@ export function createMockBridge(): StudioApi {
       quick: async (_projectId, input) =>
         mockExport({
           encryptionKeyId: "enc-main",
-          signatureKeyId: "sig-studio-preview",
           displayVersion: input?.displayVersion ?? "1.0.0",
-          manifestBaseUrl: input?.manifestBaseUrl ?? "",
-          useTestKeys: true,
           ...(input?.access ? { access: input.access } : {}),
           ...(input?.versionCode ? { versionCode: input.versionCode } : {}),
         }),
@@ -1885,11 +1913,10 @@ export function createMockBridge(): StudioApi {
       },
       verify: async () => ({ ...preflight(), verified: true, detail: ["Browser preview: nothing is written to disk."] }),
       stage: async () => null,
-      publish: async (_exportId, manifestUrl) => ({
+      publish: async (_exportId, packUrl) => ({
         exportId: "exp-preview",
-        manifestUrl,
+        packUrl,
         remotePackSha256: exportsList[0]?.packSha256 ?? "",
-        remoteManifestSha256: exportsList[0]?.manifestSha256 ?? "",
         verifiedAt: new Date().toISOString(),
         publishedAt: new Date().toISOString(),
       }),

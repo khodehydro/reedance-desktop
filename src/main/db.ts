@@ -113,12 +113,8 @@ const MIGRATIONS: Migration[] = [
     pack_path TEXT NOT NULL,
     pack_sha256 TEXT NOT NULL,
     pack_size INTEGER NOT NULL,
-    manifest_path TEXT NOT NULL,
-    manifest_sha256 TEXT NOT NULL,
     payload_json TEXT NOT NULL,
     encryption_key_id TEXT NOT NULL,
-    signature_key_id TEXT NOT NULL,
-    used_test_keys INTEGER NOT NULL DEFAULT 0,
     exported_at TEXT NOT NULL,
     file_state TEXT NOT NULL DEFAULT 'present',
     UNIQUE(song_id, version_code)
@@ -126,9 +122,8 @@ const MIGRATIONS: Migration[] = [
 
   CREATE TABLE publications(
     export_id TEXT PRIMARY KEY REFERENCES exports(export_id),
-    manifest_url TEXT NOT NULL,
+    pack_url TEXT NOT NULL,
     remote_pack_sha256 TEXT NOT NULL,
-    remote_manifest_sha256 TEXT NOT NULL,
     verified_at TEXT NOT NULL,
     published_at TEXT NOT NULL
   );
@@ -288,6 +283,21 @@ const MIGRATIONS: Migration[] = [
       updated_at TEXT NOT NULL
     );`);
     addColumns("exports", [["access_tier", "TEXT"], ["access_embedded", "INTEGER"]])(database);
+  },
+  /* v10 — no manifests and no signatures (1.0.73): packs carry their version
+     inside, so the manifest and signing columns of databases made before 1.0.73
+     go; a publication records the hosted pack link. From 1.0.73 on an export's
+     payload_json is its catalog record (catalog.json). */
+  (database) => {
+    const columns = (table: string): Set<string> =>
+      new Set((database.exec(`PRAGMA table_info(${table});`)[0]?.values ?? []).map((row) => String(row[1])));
+    const exportsHas = columns("exports");
+    for (const name of ["manifest_path", "manifest_sha256", "signature_key_id", "used_test_keys"]) {
+      if (exportsHas.has(name)) database.exec(`ALTER TABLE exports DROP COLUMN ${name};`);
+    }
+    const publicationsHas = columns("publications");
+    if (publicationsHas.has("remote_manifest_sha256")) database.exec("ALTER TABLE publications DROP COLUMN remote_manifest_sha256;");
+    if (publicationsHas.has("manifest_url")) database.exec("ALTER TABLE publications RENAME COLUMN manifest_url TO pack_url;");
   },
 ];
 

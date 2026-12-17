@@ -47,7 +47,7 @@ asarUnpack:
 
 extraMetadata:
   main: dist/main/index.js
-  description: Reedance Content Studio — import content drafts, sync lyrics to locally selected audio, review, and export encrypted .rdpack bundles with a signed latest.json.
+  description: Reedance Content Studio — import content drafts, sync lyrics to locally selected audio, review, and export deterministic encrypted .rdpack bundles with a catalog.json for the content panel.
   homepage: https://github.com/khodehydro/reedance
 
 win:

@@ -29,7 +29,6 @@ export const OPERATOR_STUBS = {
   "src/main/archive": "src/main/operator/archive.stub.ts",
   "src/main/packCheck": "src/main/operator/packCheck.stub.ts",
   "src/main/stats": "src/main/operator/stats.stub.ts",
-  "src/main/songPacks": "src/main/operator/songPacks.stub.ts",
   "src/main/ffmpeg": "src/main/operator/ffmpeg.stub.ts",
   "src/main/reetalk": "src/main/operator/reetalk.stub.ts",
   // 1.0.57: the studio's work-package secret and the old shared work key
@@ -59,7 +58,8 @@ export const OPERATOR_VITE_STUBS = {
  */
 export const OPERATOR_FORBIDDEN_INPUTS = [
   ...Object.keys(OPERATOR_STUBS).map((real) => new RegExp(`^${real.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}\\.(ts|tsx)$`)),
-  /^src\/main\/crypto\/(pack|sign|zip|appkey)\.ts$/,
+  /^src\/main\/crypto\/(pack|zip|appkey)\.ts$/,
+  /^src\/main\/(packCatalog|packVersions)\.ts$/,
   /^src\/main\/reeview[A-Za-z]*\.ts$/,
   /^src\/renderer\/reeview\//,
   /^src\/renderer\/reels\//,

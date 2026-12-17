@@ -23,7 +23,7 @@ Alongside song lessons the studio imports **ReeTalk** dialogues
 (`*.reetalkdraft.json`, `contentType: "reetalk"`): a two-speaker conversation
 with its learning blocks, timed against the operator's own recorded audio. A
 ReeTalk pack is deliberately different — `dialogue.json + audio`, plus the
-cover when one is selected (optional since 1.0.24; like every cover it ships byte-for-byte — never resized or recompressed), a `manifestVersion: 2` payload keyed by `dialogueId`,
+cover when one is selected (optional since 1.0.24; like every cover it ships byte-for-byte — never resized or recompressed), a `catalog.json` record keyed by `dialogueId`,
 and no-overlap timing rules where a recorded turn end is kept as a silence gap
 and a missing end falls back to the next turn's start (last turn: the audio
 duration). ReeTalk content is fully editable after import (Dialogue & turns,
@@ -252,6 +252,12 @@ validator check the links. Contract fragment:
 - **Installer size (1.0.70):** every `@fontsource/*` package is a dev dependency now. Vite bundles the faces into `dist/`; as runtime dependencies electron-builder also copied the whole packages (all subsets, woff and woff2, ~15 MB) into `node_modules` of both installers.
 - **Also:** new reel/ReeView reel ids can no longer collide when two are made in the same millisecond. Tests: `tests/reels.test.ts` (word timing, case and variables, loudness, dragging, gallery/palettes/styles), `tests/song-stats.test.ts`, renderer smoke (30 templates, categories, palettes, handles + keyboard + undo, 8 stat groups).
 
+### Project deletion, `catalog.json` next to every pack, no manifest or signing code (1.0.73)
+
+- **Delete projects (`DeleteProjectDialog.tsx`):** songs and ReeTalk dialogues from their library card («حذف»), ReeView films from the film list. The dialog lists what goes. `removeProject(projectId, {archiveRoot, deletePackages})` (`src/main/projects.ts`) deletes the project with its timings, revisions and media references and every export row of it (with `publications`, `export_lexemes`, `export_counts`); when no other project uses the content id, also `host_names`, `host_copies`, `content_access` and the `songs` row. The reels doc and voices store go as before. `deleteReeviewProject(projectId, {archiveRoot, deletePackages})` (`src/main/reeview.ts`) deletes the project file, previews and every cut clip no remaining film refers to (clips are content-addressed; with an unreadable project file around only the film's own clips go). The package folder `<archive>/<lang>/<id>/` (packs, `catalog.json`, cover, generated covers) is deleted only with «پوشهٔ بسته‌ها هم حذف شود» (off by default) and only for the last project of that id. The Operator has deletion without the package option. Both return `ProjectRemoveOutcome {exportsRemoved, packageDir, packagesDeleted, sharedWith}`.
+- **`catalog.json` (`src/shared/catalog.ts`, `src/main/packCatalog.ts`):** every song, ReeTalk and ReeView export writes `<archive>/<lang>/<id>/catalog.json`, the content panel's full record of the newest pack, built by decrypting and reading the written `.rdpack` (never the project): identity, title/artist or film/dialogue fields, level, `access` (`free`/`paid`) and `accessTier`, `packageVersion`, size, sha256, entries, storage, cover, the full word/grammar/idiom/sentence lists, question counts by type, story, voices, gap-fill and echo (songs), cards (ReeView), turns and phrases (ReeTalk). Deterministic (fixed key order, two-space JSON, no dates/paths/Studio version; unchanged bytes are not rewritten) and unsigned; no `packageUrl` (the panel adds it). `exports.payload_json` is the same record; `stageExport` copies the catalog when it matches the row; `verifyExport` checks its sha256. Shown with copy buttons in the export tab and under the ReeView pack. Contract `contracts/catalog.schema.json`; samples `contracts/fixtures/catalog/*.catalog.json` (the deterministic-pack test rebuilds the song and ReeTalk ones, the contract test the ReeView one from its pinned pack); guide `docs/interop/CATALOG_JSON_FA.md`.
+- **Manifest and signing code removed:** `crypto/sign.ts`, `songPacks.ts` (and its operator stub), the manifest/bootstrap schemas and fixtures (`latest.json`, `manifest-payload.json`, `bootstrap-catalog.test.json`), the Ed25519 Studio key and `sig-test-v1`, `signatureKeyId`/`manifestBaseUrl`/`usedTestKeys`/`manifestUrlHint`, the start-up purge, the test-keys badges and the retired settings `allowTestKeys`/`defaultManifestBaseUrl`. DB v10 drops `manifest_path`, `manifest_sha256`, `signature_key_id`, `used_test_keys` and `remote_manifest_sha256` and renames `publications.manifest_url` to `pack_url`. `publishExport(exportId, packUrl)` checks the hosted `.rdpack` only. ReeTalk stays in the Studio.
+
 ### Deterministic packs and brand reels (1.0.72)
 
 - **Deterministic `.rdpack`:** the same content and version give the same bytes on any machine (owner or employee). The AES-GCM nonce is derived from the ZIP (`packNonce`, HMAC-SHA256), the ZIP has fixed times, `releasedAt` is gone, and the catalog no longer carries `packageSha256`. Only the Reedance app reads the format (`RDPK` header, `enc-main`). The owner picks the version in Studio (`PackVersionField`; `VERSION_LOWER`/`VERSION_TAKEN`) and the file is named after it: `v000003.rdpack`. Android compares the server's `packageVersion` with the installed version and offers **Update** when it is higher. ReeView clips are cut with bit-exact ffmpeg flags (`CLIP_REPRODUCIBLE`). Test: `tests/deterministic-pack.test.ts`. Android work: `docs/prompts/ANDROID_DETERMINISTIC_PACKS_PROMPT_FA.md`.
@@ -292,7 +298,7 @@ validator check the links. Contract fragment:
 - **`access` is required:** `contracts/lesson-access.fragment.json` adds `required: ["access"]` to the lesson root, `reeview.schema.json` requires it in the published film, and `validateReeTalkDialogue` refuses a dialogue without it. Every export needs a tier (`buildLessonForExport(projectId, access)`, `buildReeTalkForExport(projectId, versionCode, access)`, `buildPublishedReeview(…, access)`); `inspectPack` refuses a pack without it (`ACCESS_MISSING`). The catalog record must carry `access` equal to the pack (`premium` = `paid`); a missing or different value is refused. The installed tier is always the pack's — `effectiveAccess` and `accessEmbedded` are gone.
 - **Order questions:** a published `order` question in the song language always needs `translationFa` (the app never guesses the meaning; `orderSentenceMeaningFa` goes away on Android).
 - **Simulators:** premium without a subscription locks *everything*, as the app does (premium guide P10): the ReeView and voices simulators lock every scene/box (no free first card or box) and the voices editor no longer marks box 1 "free".
-- **Fixtures rebuilt (Android must copy them again):** the pinned contract vector was re-keyed — copy `contracts/fixtures/keys.test.json`, `latest.json`, `manifest-payload.json` and the pack **together** (since 1.0.72 `v000001.rdpack`) (new test-only `sig-test-v1` public key `sMQwDFVZoBEz8MRDx4B4VtDyrO6NeH28NMnDmYXQ6ZE`, seed in `keys.test.json`; `npm run fixture:vector` rebuilds it reproducibly). `android-packs/` (incl. resealed `reeview/` with new names), `access-packs/` (6 packs, 11 cases, no legacy pack), `media-offload/index.json` and the goldens were regenerated with `access`.
+- **Fixtures rebuilt (Android must copy them again):** the pinned contract vector was re-keyed — copy `contracts/fixtures/keys.test.json`, `latest.json`, `manifest-payload.json` (the last two and the `sig-test-v1` key were removed in 1.0.73) and the pack **together** (since 1.0.72 `v000001.rdpack`) (new test-only `sig-test-v1` public key `sMQwDFVZoBEz8MRDx4B4VtDyrO6NeH28NMnDmYXQ6ZE`, seed in `keys.test.json`; `npm run fixture:vector` rebuilds it reproducibly). `android-packs/` (incl. resealed `reeview/` with new names), `access-packs/` (6 packs, 11 cases, no legacy pack), `media-offload/index.json` and the goldens were regenerated with `access`.
 - **Android guides rewritten:** `docs/interop/ANDROID_PACKS_HANDOFF_FA.md`, `PREMIUM_ACCESS_ANDROID_FA.md`, `REEVIEW_ANDROID_FA.md` (D5: `limit("reeview") = 0`), `SONG_VOICES_FA.md`.
 
 ### Every question and practice game from the pack: listening questions name their lines (1.0.61)
@@ -566,12 +572,10 @@ the Studio part of the site-doc `docs/package-version-handoff.md`:
   → `contentVersionCode` (integer 1…2147483647). The file name
   `v<code>-<sha256>.rdpack` repeats it; export and *Verify* fail if the two
   ever differ, and a song pack without `release` is refused.
-- **ReeTalk is pack-only:** no `latest.json` and no `manifests/` are written;
-  the record stays in the local database. Leftover ReeTalk `latest.json` /
-  `manifests/` (and song ones) are removed at start-up, on archive rescan and
-  on every export; foreign or unreadable files are never touched.
-  *Publish* checks the hosted `.rdpack` link for both kinds; the manifest base
-  URL fields are gone.
+- **Pack plus `catalog.json`:** no `latest.json` and no `manifests/` are
+  written for any kind; since 1.0.73 there is no manifest or signing code at
+  all. The panel's record is `catalog.json` next to the pack.
+  *Publish* checks the hosted `.rdpack` link for both kinds.
 - **ReeTalk id format:** `dialogueId` must be `<language>-t<NN>-s<NN>`
   (e.g. `en-t01-s01`) and start with the dialogue's own language; anything
   else (`greeting-dialogue`) is an import/validation error.
@@ -623,10 +627,8 @@ this round: `docs/prompts/CONTENT_SONG_UPDATE_PROMPT_FA.md`,
 **Song packs without a manifest (1.0.28)** — a song release is now just
 `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable
 `cover.jpg|png|webp` next to it (for the image link in the admin panel). No
-`latest.json` and no `manifests/` are written for songs any more, and the ones
-older versions left in the archive are deleted at start-up, on archive rescan
-and on every song export (`src/main/songPacks.ts`; only signed song payloads
-were touched; since 1.0.34 ReeTalk is pack-only as well, see the 1.0.34 notes above). The
+`latest.json` and no `manifests/` are written for songs any more (since 1.0.34
+ReeTalk is pack-only as well; 1.0.73 removed the cleanup code and all signing). The
 version code is always in the file name, and since 1.0.31 the encrypted
 `lesson.json` always carries `release: {contentVersionCode, displayVersion,
 releasedAt}` too (`contracts/lesson-release.fragment.json`, merged in memory
@@ -645,13 +647,13 @@ sidebar mark, installer icon and start-up screen.
 
 One codebase builds two Windows apps:
 
-- **Reedance Studio** (`electron-builder.yml`, `com.hydroteam.reedance.studio`) is the owner's app. It is the only one that reviews, exports `.rdpack` files and publishes, and it is the only one that carries the pack and signing keys.
+- **Reedance Studio** (`electron-builder.yml`, `com.hydroteam.reedance.studio`) is the owner's app. It is the only one that reviews, exports `.rdpack` files and publishes, and it is the only one that carries the pack key.
 - **Reedance Operator** (`electron-builder.operator.yml`, `com.hydroteam.reedance.operator`) is the song operator's app. It does songs only: timeline, text and words, story, learning, quiz, teacher voices, the Android simulator, Whisper sync, LRCLIB, stems and Gemini. Each operator uses their own Gemini keys. It hands the song over as an encrypted **work package** (`.rdwork`), and the Studio imports, reviews and finally exports that package.
 
 How the operator build works:
 
 - `REEDANCE_EDITION=operator npm run build` sets `__REEDANCE_EDITION__` and swaps every studio-only module for a stub (`scripts/edition.mjs`, `src/main/operator/`, `src/renderer/operator/`). The studio-only modules are ReeTalk, ReeView, reels, stats, the exporter, the pack keys, publication, archive and ffmpeg.
-- The build then runs `scripts/check-edition.mjs` on the esbuild/Vite module graphs and on every file in `dist/`. Any studio source, any pack or signing key (hex, raw or base64) or any `RDPACK1` code fails the build.
+- The build then runs `scripts/check-edition.mjs` on the esbuild/Vite module graphs and on every file in `dist/`. Any studio source, the pack key (hex, raw or base64) or any `RDPACK1` code fails the build.
 - The main process also refuses every studio-only IPC channel (`STUDIO_ONLY_CHANNELS`).
 - `tests/edition.test.ts` checks two things. First, every stub exports exactly the values of its real module. Second, the operator main process takes a song all the way to a work package that the Studio opens.
 
@@ -730,7 +732,7 @@ hashes, CSV/JSON statistics and the audit trail.
 contracts/            copy of the v1 JSON Schemas + TEST fixtures (no secrets)
 src/shared/           domain types and the IPC channel names
 src/main/             Electron main process (SQLite via sql.js, crypto, exports)
-src/main/crypto/      pack (AES-GCM), sign (Ed25519), zip (fflate, strict)
+src/main/crypto/      pack (AES-GCM), zip (fflate, strict); no signing
 src/main/operator/    stubs that replace studio-only main modules in Reedance Operator
 src/renderer/operator/ stubs that replace studio-only pages in Reedance Operator
 src/preload/          contextBridge API — the renderer has no Node access

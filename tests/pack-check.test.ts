@@ -107,14 +107,14 @@ test("a published identity keeps its language and category in later exports", ()
   run("UPDATE exports SET payload_json = json_set(payload_json, '$.categoryId', 'food-and-restaurants') WHERE export_id = ?", [first.exportId]);
   assert.throws(() => runQuickExport(projectId, { access: "free" }, { archiveRoot }), /category of a dialogue can never change/);
 
-  run("UPDATE exports SET payload_json = json_set(payload_json, '$.categoryId', ?, '$.targetLanguage', 'de') WHERE export_id = ?", [
+  run("UPDATE exports SET payload_json = json_set(payload_json, '$.categoryId', ?, '$.language', 'de') WHERE export_id = ?", [
     draft.categoryId,
     first.exportId,
   ]);
   assert.throws(() => runQuickExport(projectId, { access: "free" }, { archiveRoot }), /language of a package can never change/);
 });
 
-test("ReeTalk exports never write latest.json or manifests/, and the version is inside dialogue.json", () => {
+test("ReeTalk exports write the pack and its catalog.json only, and the version is inside dialogue.json", () => {
   const draft = { ...readTalk(), dialogueId: "en-t07-s01" };
   const projectId = exportableTalk(draft, "pack-only.json");
   const v1 = runQuickExport(projectId, { access: "free" }, { archiveRoot });
@@ -124,11 +124,15 @@ test("ReeTalk exports never write latest.json or manifests/, and the version is 
   const folder = path.dirname(v2.packPath);
   assert.deepEqual(
     fs.readdirSync(folder).filter((name) => !name.endsWith(".rdpack")),
-    [],
-    "only packs (and no cover/manifest files) live in the dialogue folder",
+    ["catalog.json"],
+    "only packs and catalog.json (no cover, no manifest) live in the dialogue folder",
   );
+  const catalog = JSON.parse(fs.readFileSync(path.join(folder, "catalog.json"), "utf8"));
+  assert.equal(catalog.kind, "reetalk");
+  assert.equal(catalog.packageVersion, 2, "catalog.json describes the newest export");
+  assert.equal(catalog.package.sha256, v2.packSha256);
   for (const outcome of [v1, v2]) {
-    assert.equal(outcome.manifestPath, "");
+    assert.equal(outcome.catalogPath, path.join(folder, "catalog.json"));
     const inspection = inspectPack(fs.readFileSync(outcome.packPath), aesKey(), { fileName: path.basename(outcome.packPath) });
     assert.equal(inspection.ok, true, inspection.problems.join("; "));
     assert.equal(inspection.version, outcome.versionCode);

@@ -1132,6 +1132,8 @@ export interface ReeviewSummary {
   hasVideo: boolean;
   updatedAt: string;
   exported: boolean;
+  /** Packs built for this film (1.0.73: the delete dialog says what goes). */
+  exportCount: number;
 }
 
 export interface ReeviewState {
@@ -1163,6 +1165,7 @@ export function summaryOf(doc: ReeviewProjectDoc, issues: readonly Issue[]): Ree
     hasVideo: !!doc.video,
     updatedAt: doc.updatedAt,
     exported: doc.exports.length > 0,
+    exportCount: doc.exports.length,
   };
 }
 

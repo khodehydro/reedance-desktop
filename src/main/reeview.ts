@@ -28,13 +28,14 @@ import {
   type ReeviewVideo,
   type TimeMap,
 } from "../shared/reeview";
-import type { Issue, PackPlacementKind, PackVersionInfo } from "../shared/types";
+import type { Issue, PackPlacementKind, PackVersionInfo, ProjectRemoveOutcome } from "../shared/types";
 import { cleanAccessTier, type ContentAccessTier } from "../shared/access";
 import { packStorage, type PackStorage } from "../shared/packMedia";
 import { assertInside, studioRoot, writeFileAtomic } from "./paths";
 import { validatePublishedReeview, validateReeviewDraft, validateReeviewStructure } from "./reeviewValidation";
 import { decryptPack, encryptPack, packFileName } from "./crypto/pack";
 import { highestVersionFile, placePack } from "./packVersions";
+import { writePackCatalog } from "./packCatalog";
 import { MAX_CONTENT_VERSION, VERSION_LOWER, VERSION_TAKEN } from "../shared/packNames";
 import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ClipEntryName, type ZipEntryInput } from "./crypto/zip";
 import { ensureStudioKeys, getAesKey } from "./keys";
@@ -203,10 +204,53 @@ export function listReeviewProjects(): ReeviewSummary[] {
   return out.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
-export function deleteReeviewProject(projectId: string): void {
+/**
+ * Delete a film project (1.0.73): its project file, previews and every cut
+ * clip no other film still uses (clips are stored by content, so two films can
+ * share one). `deletePackages` also deletes the film's package folder in the
+ * archive (`.rdpack` versions and `catalog.json`); without it the packs stay.
+ */
+export function deleteReeviewProject(projectId: string, options: { archiveRoot?: string; deletePackages?: boolean } = {}): ProjectRemoveOutcome {
   const file = docFile(projectId);
+  let doc: ReeviewProjectDoc | null = null;
+  try {
+    doc = fs.existsSync(file) ? readReeviewDoc(projectId) : null;
+  } catch {
+    doc = null;
+  }
+  const movieId = doc?.draft.movieId ?? null;
+  const otherIds = fs.existsSync(projectsDir())
+    ? fs.readdirSync(projectsDir()).filter((name) => name.endsWith(".json") && name !== `${projectId}.json`).map((name) => name.slice(0, -5))
+    : [];
+  let unreadable = 0;
+  const otherDocs = otherIds.flatMap((id) => {
+    try {
+      return [readReeviewDoc(id)];
+    } catch {
+      unreadable += 1;
+      return [];
+    }
+  });
+  const sharedWith = movieId ? otherDocs.filter((item) => item.draft.movieId === movieId).length : 0;
   if (fs.existsSync(file)) fs.rmSync(file);
   removePreviews(projectId);
+  // Clips no remaining film refers to: this film's, and leftovers of earlier
+  // recuts. With an unreadable project file around only this film's own clips go.
+  const used = new Set(otherDocs.flatMap((item) => Object.values(item.clips).map((clip) => clip.assetId)));
+  const own = new Set(Object.values(doc?.clips ?? {}).map((clip) => clip.assetId));
+  if (fs.existsSync(clipsDir())) {
+    for (const name of fs.readdirSync(clipsDir())) {
+      if (!CLIP_ASSET.test(name) || used.has(name)) continue;
+      if (unreadable === 0 || own.has(name)) fs.rmSync(path.join(clipsDir(), name), { force: true });
+    }
+  }
+  const packageDir = options.archiveRoot && doc && movieId ? packageDirFor(options.archiveRoot, doc.draft.targetLanguage, movieId) : null;
+  let packagesDeleted = false;
+  if (options.deletePackages && packageDir && sharedWith === 0 && fs.existsSync(packageDir)) {
+    fs.rmSync(packageDir, { recursive: true, force: true });
+    packagesDeleted = true;
+  }
+  return { exportsRemoved: doc?.exports.length ?? 0, packageDir, packagesDeleted, sharedWith };
 }
 
 /* ------------------------------------------------------------------------ */
@@ -1038,6 +1082,8 @@ export interface ReeviewExportOutcome {
   access: { tier: ContentAccessTier };
   /** Installed size on the phone: reeview.json stays, the clips can be removed (1.0.60). */
   storage?: PackStorage;
+  /** `catalog.json` written next to the pack (1.0.73): the panel's record, read back from the pack. */
+  catalogPath: string;
 }
 
 /** Newest version built for this film on this computer (its export records and `v000003.rdpack` files); 0 = none. */
@@ -1055,8 +1101,9 @@ export function reeviewPackVersionInfo(projectId: string, archiveRoot: string): 
 
 /**
  * `reeview.json` + `clip-c-N.mp4` sealed in the same `.rdpack` container as a
- * song (AES-GCM, embedded key), written as `<archive>/<lang>/<movieId>/v<code>-<sha>.rdpack`.
- * The film itself never ships. The pack is reopened and checked before it counts.
+ * song (AES-GCM, embedded key), written as `<archive>/<lang>/<movieId>/v000003.rdpack`
+ * with `catalog.json` next to it. The film itself never ships. The pack is
+ * reopened and checked before it counts.
  */
 export function exportReeviewPack(
   projectId: string,
@@ -1146,6 +1193,8 @@ function exportReeviewPackAt(
   const fileName = packFileName(versionCode);
   const packPath = assertInside(dir, path.join(dir, fileName));
   const placement = placePack(doc.draft.movieId, packPath, pack, versionCode, !!options.replaceVersion);
+  // The panel's record of this film, read back from the written pack (1.0.73).
+  const { catalogPath } = writePackCatalog(dir, "reeview", pack, fileName, aesKey);
   writeReeviewDoc({
     ...doc,
     contentVersionCode: versionCode,
@@ -1174,6 +1223,7 @@ function exportReeviewPackAt(
     clipBytes,
     access: { tier },
     storage,
+    catalogPath,
   };
 }
 

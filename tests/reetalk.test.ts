@@ -30,6 +30,7 @@ import {
 } from "../src/main/reetalk";
 import { computeStats } from "../src/main/stats";
 import { updateSettings } from "../src/main/settings";
+import { newAjv } from "../src/main/validation";
 
 const repo = path.join(__dirname, "..");
 const fixtures = path.join(repo, "contracts", "fixtures");
@@ -375,7 +376,7 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
   const check = verifyExport(outcome.exportId);
   assert.ok(check.verified, check.detail.join(" | "));
 
-  const { encryptionKeyId, signatureKeyId } = ensureStudioKeys();
+  const { encryptionKeyId } = ensureStudioKeys();
   const packBytes = fs.readFileSync(outcome.packPath);
   const { plaintext } = decryptPack(packBytes, getAesKey(encryptionKeyId));
   const zip = readZipStrict(plaintext, ZIP_MAX_TOTAL, "reetalk");
@@ -425,22 +426,21 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
     [],
   );
 
-  // 1.0.34 pack-only: the record stays in the database; no latest.json / manifests/ on disk.
+  // 1.0.73: the export's record is the catalog record of catalog.json next to the pack.
   const payload = readPayload(outcome.exportId) as Record<string, unknown>;
-  assert.equal(payload.manifestVersion, 2);
-  assert.equal(payload.contentType, "reetalk");
+  assert.equal(payload.kind, "reetalk");
   assert.equal(payload.dialogueId, "en-t02-s01");
   assert.equal(payload.categoryId, "daily-life");
-  assert.equal(payload.contentVersionCode, 2);
-  assert.equal("displayVersion" in payload, false, "v2 has no displayVersion");
+  assert.equal(payload.packageVersion, 2);
   assert.equal(payload.package && (payload.package as { sha256?: string }).sha256, outcome.packSha256);
-  assert.equal(outcome.manifestPath, "");
-  assert.equal(outcome.manifestUrlHint, "");
   const folder = path.dirname(outcome.packPath);
-  assert.equal(fs.existsSync(path.join(folder, "latest.json")), false, "no latest.json for ReeTalk any more");
-  assert.equal(fs.existsSync(path.join(folder, "manifests")), false, "no manifests/ for ReeTalk any more");
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(folder, "catalog.json"), "utf8")), payload, "catalog.json is the recorded record");
+  assert.deepEqual(outcome.catalog, payload);
+  const validateCatalog = newAjv().compile(JSON.parse(fs.readFileSync(path.join(repo, "contracts", "catalog.schema.json"), "utf8")));
+  assert.ok(validateCatalog(structuredClone(payload)), JSON.stringify(validateCatalog.errors));
+  assert.deepEqual((payload.cover as { fileName: string }).fileName, "cover.png", "the catalog names the readable cover");
+  assert.deepEqual(fs.readdirSync(folder).filter((name) => !name.endsWith(".rdpack")).sort(), ["catalog.json", "cover.png"], "no latest.json, no manifests/");
   assert.equal(path.basename(outcome.packPath), "v000002.rdpack");
-  void signatureKeyId;
 });
 
 test("dialogue.json always carries the chosen access tier; an export without one is refused", () => {

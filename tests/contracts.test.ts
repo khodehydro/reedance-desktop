@@ -4,10 +4,12 @@ import path from "node:path";
 import test from "node:test";
 import { decryptPack, parsePackHeader, sha256Hex } from "../src/main/crypto/pack";
 import { readZipStrict } from "../src/main/crypto/zip";
-import { verifyManifest } from "../src/main/crypto/sign";
 import { fromBase64Url } from "../src/main/crypto/pack";
-import { validateDraftStructure, validateLessonStructure, validateLessonSemantics } from "../src/main/validation";
-import type { Lesson, ManifestEnvelope } from "../src/shared/types";
+import { newAjv, validateDraftStructure, validateLessonStructure, validateLessonSemantics } from "../src/main/validation";
+import { catalogForPack } from "../src/main/packCatalog";
+import { embeddedPackKey } from "../src/main/crypto/appkey";
+import { catalogBytes } from "../src/shared/catalog";
+import type { Lesson } from "../src/shared/types";
 
 const fixtures = path.join(__dirname, "..", "contracts", "fixtures");
 const readJson = (name: string): unknown => JSON.parse(fs.readFileSync(path.join(fixtures, name), "utf8"));
@@ -16,8 +18,6 @@ const readBytes = (name: string): Buffer => fs.readFileSync(path.join(fixtures, 
 const keys = readJson("keys.test.json") as {
   encryptionKeyId: string;
   aes256KeyBase64url: string;
-  signatureKeyId: string;
-  ed25519PublicKeyBase64url: string;
 };
 
 test("the content-only fixture draft passes the draft schema", () => {
@@ -75,22 +75,25 @@ test("a tampered pack byte is rejected by the GCM tag", () => {
   assert.throws(() => decryptPack(pack, key));
 });
 
-test("the fixture latest.json verifies with the pinned public key and rejects a modified payload", () => {
-  const envelope = readJson("latest.json") as ManifestEnvelope;
-  const publicKey = fromBase64Url(keys.ed25519PublicKeyBase64url);
-  const verdict = verifyManifest(envelope, publicKey);
-  assert.equal(verdict.ok, true, verdict.reason);
-  assert.equal(verdict.payload?.songId, "quiet-step");
-  assert.equal(verdict.payload?.package.fileName, fs.readdirSync(fixtures).find((file) => file.endsWith(".rdpack")));
-
-  const tampered: ManifestEnvelope = { ...envelope, payload: envelope.payload.slice(0, -2) + (envelope.payload.endsWith("A") ? "B" : "A") + envelope.payload.slice(-1) };
-  const rejected = verifyManifest(tampered, publicKey);
-  assert.equal(rejected.ok, false);
+test("the manifest era is gone: no envelope, payload or bootstrap contract and no signing material in the fixtures", () => {
+  const contracts = path.join(__dirname, "..", "contracts");
+  for (const name of ["manifest-envelope.schema.json", "manifest-payload.schema.json", "bootstrap-catalog.schema.json"]) {
+    assert.ok(!fs.existsSync(path.join(contracts, name)), `${name} must not exist`);
+  }
+  for (const name of ["latest.json", "manifest-payload.json", "bootstrap-catalog.test.json"]) assert.ok(!fs.existsSync(path.join(fixtures, name)), `${name} must not exist`);
+  assert.deepEqual(Object.keys(keys).sort(), ["aes256KeyBase64url", "encryptionKeyId", "nonceBase64url", "testOnly"]);
 });
 
-test("a manifest signed for another key id fails verification", () => {
-  const envelope = readJson("latest.json") as ManifestEnvelope;
-  const publicKey = fromBase64Url(keys.ed25519PublicKeyBase64url);
-  const renamed: ManifestEnvelope = { ...envelope, signatureKeyId: "sig-other-v1" };
-  assert.equal(verifyManifest(renamed, publicKey).ok, false);
+test("catalog.json (1.0.73): the three samples follow contracts/catalog.schema.json and the ReeView one is read from its pinned pack", () => {
+  const validate = newAjv().compile(JSON.parse(fs.readFileSync(path.join(fixtures, "..", "catalog.schema.json"), "utf8")));
+  for (const kind of ["song", "reetalk", "reeview"] as const) {
+    const sample = readJson(path.join("catalog", `${kind}.catalog.json`)) as { kind: string; id: string; package: { sha256: string } };
+    assert.ok(validate(structuredClone(sample)), `${kind}: ${JSON.stringify(validate.errors)}`);
+    assert.equal(sample.kind, kind);
+    const broken = { ...structuredClone(sample), packageUrl: "https://dl.reedance.ir/x.rdpack" };
+    assert.equal(validate(broken), false, "no download link in catalog.json: the panel adds it");
+  }
+  const packFile = path.join(fixtures, "android-packs", "reeview", "v000002.rdpack");
+  const rebuilt = catalogBytes(catalogForPack("reeview", fs.readFileSync(packFile), "v000002.rdpack", embeddedPackKey()));
+  assert.equal(rebuilt, readBytes(path.join("catalog", "reeview.catalog.json")).toString("utf8"));
 });

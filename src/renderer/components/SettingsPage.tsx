@@ -11,9 +11,9 @@ import { WorkIdentitySection } from "./WorkSecurity";
 import { APP_NAME, IS_OPERATOR } from "@shared/edition";
 
 /**
- * Settings stays small on purpose: language, appearance, where exports go and
- * an optional hosting base URL. The export encryption and signing keys are
- * embedded in the app itself; the operator never sees or manages them.
+ * Settings stays small on purpose: language, appearance and where exports go.
+ * The pack encryption key is embedded in the app itself; the operator never
+ * sees or manages it.
  */
 export function SettingsPage({
   info,

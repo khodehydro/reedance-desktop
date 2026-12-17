@@ -11,7 +11,7 @@
  *    reader: one page, one line, word-by-word glosses on every token.
  *
  * The published `lesson.json` fixture and the encrypted `.rdpack` are pinned
- * artifacts (the manifest signature is checked against the pinned public key)
+ * artifacts (the pack bytes are deterministic and pinned by their hash)
  * and are deliberately left untouched. The draft → lesson assembly tests
  * (`tests/export-flow.test.ts`, `tests/studio-flow.test.ts`) cover the story
  * shape end to end through the studio pipeline instead.

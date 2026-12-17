@@ -40,7 +40,7 @@ import { storeVoiceCuts, storeVoiceRecording } from "../src/main/voices";
 import { runExport } from "../src/main/exporter";
 import { decryptPack } from "../src/main/crypto/pack";
 import { buildZip, readZipStrict, type ZipEntryInput } from "../src/main/crypto/zip";
-import { getAesKey, PACK_KEY_ID, SIGNING_KEY_ID } from "../src/main/keys";
+import { getAesKey, PACK_KEY_ID } from "../src/main/keys";
 import {
   validateDraftStructure,
   validateDraftVoices,
@@ -523,7 +523,7 @@ function prepareSongExport(): void {
 function exportPack(version: string): { outcome: ReturnType<typeof runExport>; lesson: Lesson; names: string[]; files: Record<string, Buffer> } {
   const outcome = runExport(
     projectId,
-    { encryptionKeyId: PACK_KEY_ID, signatureKeyId: SIGNING_KEY_ID, displayVersion: version, manifestBaseUrl: "", access: "free" },
+    { encryptionKeyId: PACK_KEY_ID, displayVersion: version, access: "free" },
     { archiveRoot },
   );
   const { plaintext } = decryptPack(fs.readFileSync(outcome.packPath), getAesKey(PACK_KEY_ID));

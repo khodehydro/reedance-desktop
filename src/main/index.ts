@@ -3,8 +3,6 @@ import { BrowserWindow, Menu, app, dialog, nativeImage, session, shell } from "e
 import { CH } from "../shared/ipc";
 import { allowPermissionCheck, allowPermissionRequest } from "./permissions";
 import { closeDatabase, flushNow, openDatabase } from "./db";
-import { purgePackManifests } from "./songPacks";
-import { getSettings } from "./settings";
 import { registerIpc } from "./ipc";
 import { autoSyncCancel } from "./autoSync";
 import { ensureStudioKeys } from "./keys";
@@ -206,12 +204,6 @@ app.whenReady().then(async () => {
         ensureStudioKeys();
       } catch (error) {
         console.error("could not provision the studio keys", error);
-      }
-      // Songs (1.0.28) and ReeTalk (1.0.34) ship as a bare .rdpack: drop the old latest.json/manifests/.
-      try {
-        purgePackManifests(getSettings().archiveDir);
-      } catch (error) {
-        console.error("could not remove old pack manifests", error);
       }
     }
     // Everything is refused except the microphone for the Studio page itself (voices recorder, 1.0.49).

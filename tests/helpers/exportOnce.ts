@@ -1,7 +1,7 @@
 /**
  * One export on a fresh Studio (its own data folder and database), as a second
  * computer would do it: `REEDANCE_STUDIO_ROOT=<empty dir> tsx exportOnce.ts song|reetalk`.
- * Prints `{"packPath","sha256","placement"}` (tests/deterministic-pack.test.ts).
+ * Prints `{"packPath","sha256","placement","catalogSha256"}` (tests/deterministic-pack.test.ts).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -56,7 +56,14 @@ async function main(): Promise<void> {
   }
   distributeMarks(projectId);
   const outcome = runQuickExport(projectId, { access: "free", displayVersion: "1.0.0", versionCode: 3 }, { archiveRoot });
-  process.stdout.write(JSON.stringify({ packPath: outcome.packPath, sha256: sha256Hex(fs.readFileSync(outcome.packPath)), placement: outcome.placement }));
+  process.stdout.write(
+    JSON.stringify({
+      packPath: outcome.packPath,
+      sha256: sha256Hex(fs.readFileSync(outcome.packPath)),
+      placement: outcome.placement,
+      catalogSha256: sha256Hex(fs.readFileSync(outcome.catalogPath)),
+    }),
+  );
   closeDatabase();
 }
 

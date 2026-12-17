@@ -16,8 +16,8 @@ import { ACCESS_MISSING, readPackAccess, type ContentAccessTier } from "../share
  * A ReeTalk project is deliberately separate from the song lesson pipeline
  * (REETALK_PACKAGE_FA.md §3): its raw file never enters the lyric timeline
  * tools, its pack ships `dialogue.json + audio` plus the cover when one is
- * selected (optional since 1.0.24), and its
- * manifest is payload v2. Timings come only from the operator recording them
+ * selected (optional since 1.0.24), and `catalog.json` next to the pack
+ * describes it for the panel. Timings come only from the operator recording them
  * against the real audio — no TTS, no estimated text timings — so a turn keeps
  * a recorded end when there is one and otherwise derives it from the next
  * turn's start (silence between turns stays representable).

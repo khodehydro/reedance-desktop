@@ -6,7 +6,7 @@ import { exportRow } from "./projects";
 import { sha256Hex } from "./util";
 import { writeFileAtomic } from "./paths";
 import { exportSummaries } from "./projects";
-import { purgePackManifests } from "./songPacks";
+import { CATALOG_FILE_NAME } from "../shared/catalog";
 import { getHostFileName, hostCopyPaths } from "./hostCopy";
 
 interface ExportFileRow {
@@ -16,8 +16,6 @@ interface ExportFileRow {
   pack_path: string;
   pack_sha256: string;
   pack_size: number;
-  manifest_path: string;
-  manifest_sha256: string;
   file_state: string;
 }
 
@@ -48,19 +46,12 @@ function walkPacks(root: string): string[] {
  * listed so the operator can decide what to do with them.
  */
 export function rescanArchive(archiveRoot: string): RescanReport {
-  purgePackManifests(archiveRoot);
-  const rows = all<ExportFileRow>(
-    "SELECT export_id, song_id, version_code, pack_path, pack_sha256, pack_size, manifest_path, manifest_sha256, file_state FROM exports",
-  );
+  const rows = all<ExportFileRow>("SELECT export_id, song_id, version_code, pack_path, pack_sha256, pack_size, file_state FROM exports");
   const report: RescanReport = { scanned: rows.length, present: 0, missing: [], orphans: [], warnings: [] };
   for (const row of rows) {
     let present = false;
     try {
       const stat = fs.statSync(row.pack_path);
-      // Packs have no manifest since 1.0.28 (songs) / 1.0.34 (ReeTalk): empty path.
-      if (row.manifest_path && !fs.existsSync(row.manifest_path)) {
-        report.warnings.push(`manifest copy is missing for v${row.version_code} ${row.song_id}`);
-      }
       if (stat.size !== row.pack_size) {
         report.warnings.push(`pack size changed on disk for v${row.version_code} ${row.song_id}`);
       } else if (stat.size <= 64 * 1024 * 1024) {
@@ -110,7 +101,7 @@ export function rescanArchive(archiveRoot: string): RescanReport {
   return report;
 }
 
-/** Copy the immutable pack and manifest into a deploy folder (pack first). */
+/** Copy the immutable pack into a deploy folder, with its cover and `catalog.json` when the archive has them. */
 export function stageExport(exportId: string, folder: string): StagedBundle {
   const row = exportRow(exportId);
   if (!row) throw new Error("export not found");
@@ -143,30 +134,25 @@ export function stageExport(exportId: string, folder: string): StagedBundle {
     writeFileAtomic(coverPath, fs.readFileSync(source), 0o644);
     break;
   }
-  if (!row.manifest_path) {
-    // Pack-only release (songs 1.0.28, ReeTalk 1.0.34): the .rdpack is the whole release, no latest.json.
-    audit(exportId, "staged", "operator", { folder, pack: targetPack, packOnly: true, ...(hostCopyPath ? { hostCopyPath } : {}) });
-    return {
-      folder,
-      packPath: targetPack,
-      manifestPath: "",
-      ...(coverPath ? { coverPath } : {}),
-      ...(hostCopyPath ? { hostCopyPath } : {}),
-      packSha256: row.pack_sha256,
-    };
+  // catalog.json (1.0.73) travels only when it describes exactly this version's bytes.
+  let catalogPath: string | undefined;
+  const catalogSource = path.join(path.dirname(row.pack_path), CATALOG_FILE_NAME);
+  try {
+    const record = JSON.parse(fs.readFileSync(catalogSource, "utf8")) as { packageVersion?: unknown; package?: { sha256?: unknown } };
+    if (record.packageVersion === row.version_code && record.package?.sha256 === row.pack_sha256) {
+      catalogPath = path.join(folder, CATALOG_FILE_NAME);
+      writeFileAtomic(catalogPath, fs.readFileSync(catalogSource), 0o644);
+    }
+  } catch {
+    /* no catalog.json for this version: the pack is still the whole release */
   }
-  const manifestBytes = fs.readFileSync(row.manifest_path);
-  if (sha256Hex(manifestBytes) !== row.manifest_sha256) {
-    throw new Error("the stored manifest copy no longer matches its recorded hash");
-  }
-  const targetManifest = path.join(folder, "latest.json");
-  writeFileAtomic(targetManifest, manifestBytes, 0o444);
-  audit(exportId, "staged", "operator", { folder, pack: targetPack });
+  audit(exportId, "staged", "operator", { folder, pack: targetPack, ...(hostCopyPath ? { hostCopyPath } : {}), ...(catalogPath ? { catalogPath } : {}) });
   return {
     folder,
     packPath: targetPack,
-    manifestPath: targetManifest,
+    ...(catalogPath ? { catalogPath } : {}),
     ...(coverPath ? { coverPath } : {}),
+    ...(hostCopyPath ? { hostCopyPath } : {}),
     packSha256: row.pack_sha256,
   };
 }

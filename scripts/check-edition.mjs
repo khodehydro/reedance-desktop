@@ -9,7 +9,7 @@ import { OPERATOR_FORBIDDEN_INPUTS, root } from "./edition.mjs";
  *  1. dist/edition/{main,renderer}-inputs.json (written by the bundlers) list
  *     every source file in the bundles; none may match OPERATOR_FORBIDDEN_INPUTS
  *     (ReeView, ReeTalk, reels, approval / export, the .rdpack code).
- *  2. No file under dist/ contains the embedded .rdpack / signing key bytes
+ *  2. No file under dist/ contains the embedded .rdpack key bytes
  *     (src/main/crypto/appkey.ts), the studio's work-package secret
  *     (src/main/workStudioKey.ts, 1.0.57), the old shared work key
  *     (src/main/workKey.ts) or the pack magic.
@@ -36,7 +36,7 @@ export function checkOperatorDist(distDir = path.join(root, "dist")) {
   // .rdpack keys, the studio's work-package secret (1.0.57) and the 1.0.55 shared work key.
   const secrets = [];
   for (const [file, least] of [
-    ["src/main/crypto/appkey.ts", 2],
+    ["src/main/crypto/appkey.ts", 1],
     ["src/main/workStudioKey.ts", 2],
     ["src/main/workKey.ts", 1],
   ]) {

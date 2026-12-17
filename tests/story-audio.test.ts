@@ -7,7 +7,7 @@ import type { DraftContent, LyricMark, MediaInfo, RightsChecklist, StoryMark } f
 import { storyTimingLines } from "../src/shared/storyTiming";
 import { decryptPack, parsePackHeader } from "../src/main/crypto/pack";
 import { buildZip, readZipStrict, MAX_DEFLATE_LEVEL } from "../src/main/crypto/zip";
-import { getAesKey, PACK_KEY_ID, SIGNING_KEY_ID } from "../src/main/keys";
+import { getAesKey, PACK_KEY_ID } from "../src/main/keys";
 import { importDraftFile } from "../src/main/import";
 import { importAudio, importStoryAudio } from "../src/main/media";
 import { getProjectDetail, readMedia, saveMarks, saveMedia, saveRights, saveStoryMarks } from "../src/main/projects";
@@ -144,10 +144,9 @@ test("the exported pack ships the story audio at maximum DEFLATE and lesson.json
   );
 
   const enc = PACK_KEY_ID;
-  const sig = SIGNING_KEY_ID;
   const outcome = runExport(
     projectId,
-    { encryptionKeyId: enc, signatureKeyId: sig, displayVersion: "1.0.0", manifestBaseUrl: "", access: "free" },
+    { encryptionKeyId: enc, displayVersion: "1.0.0", access: "free" },
     { archiveRoot },
   );
 
@@ -252,7 +251,7 @@ test("a pack without a story audio still re-opens and validates", () => {
   const enc = PACK_KEY_ID;
   const outcome = runExport(
     projectId,
-    { encryptionKeyId: enc, signatureKeyId: SIGNING_KEY_ID, displayVersion: "1.0.1", manifestBaseUrl: "", access: "free" },
+    { encryptionKeyId: enc, displayVersion: "1.0.1", access: "free" },
     { archiveRoot },
   );
   const { plaintext } = decryptPack(fs.readFileSync(outcome.packPath), getAesKey(enc));

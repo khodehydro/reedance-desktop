@@ -71,7 +71,7 @@ const api: StudioApi = {
     setHostFileName: (projectId, fileName) => ipcRenderer.invoke(CH.projectSetHostFileName, projectId, fileName),
     setAccess: (projectId, tier) => ipcRenderer.invoke(CH.projectSetAccess, projectId, tier),
     openFolder: (projectId) => ipcRenderer.invoke(CH.projectOpenFolder, projectId),
-    remove: (projectId) => ipcRenderer.invoke(CH.projectRemove, projectId),
+    remove: (projectId, options) => ipcRenderer.invoke(CH.projectRemove, projectId, options ?? {}),
   },
   media: {
     selectAudio: (projectId, file) => ipcRenderer.invoke(CH.mediaSelectAudio, projectId, droppedPath(file)),
@@ -160,7 +160,7 @@ const api: StudioApi = {
     run: (projectId, options) => ipcRenderer.invoke(CH.exportRun, projectId, options),
     verify: (exportId) => ipcRenderer.invoke(CH.exportVerify, exportId),
     stage: (exportId) => ipcRenderer.invoke(CH.exportStage, exportId),
-    publish: (exportId, manifestUrl) => ipcRenderer.invoke(CH.exportPublish, exportId, manifestUrl),
+    publish: (exportId, packUrl) => ipcRenderer.invoke(CH.exportPublish, exportId, packUrl),
     openFolder: (exportId) => ipcRenderer.invoke(CH.exportOpenFolder, exportId),
   },
   stats: {
@@ -192,7 +192,7 @@ const api: StudioApi = {
     list: () => ipcRenderer.invoke(CH.reeviewList),
     state: (projectId) => ipcRenderer.invoke(CH.reeviewState, projectId),
     importDraft: (file) => ipcRenderer.invoke(CH.reeviewImport, file ? droppedPath(file) : undefined),
-    remove: (projectId) => ipcRenderer.invoke(CH.reeviewDelete, projectId),
+    remove: (projectId, options) => ipcRenderer.invoke(CH.reeviewDelete, projectId, options ?? {}),
     saveDraft: (projectId, draft, renamed, timing) => ipcRenderer.invoke(CH.reeviewSaveDraft, projectId, draft, renamed ?? null, timing ?? null),
     timing: (projectId, input) => ipcRenderer.invoke(CH.reeviewTiming, projectId, input),
     restore: (projectId, input) => ipcRenderer.invoke(CH.reeviewRestore, projectId, input),

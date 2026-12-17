@@ -1,0 +1,275 @@
+{
+  "catalogSchemaVersion": 1,
+  "kind": "reetalk",
+  "id": "en-t01-s01",
+  "language": "en",
+  "locale": "en-US",
+  "level": "A1",
+  "access": "free",
+  "accessTier": "free",
+  "packageVersion": 3,
+  "packageSizeBytes": 7529,
+  "dialogueId": "en-t01-s01",
+  "categoryId": "introductions",
+  "titleFa": "اولین سلام سارا و امیر",
+  "titleEn": "Sara and Amir say hello",
+  "objectiveFa": "تشخیص بده امیر حالش چطور است و دو نفر دربارهٔ آشنایی با هم چه احساسی دارند.",
+  "objectiveEn": "Identify how Amir feels today and how the speakers feel about meeting each other.",
+  "durationMs": 4000,
+  "speakers": [
+    {
+      "id": "sara",
+      "name": "Sara",
+      "gender": "woman"
+    },
+    {
+      "id": "amir",
+      "name": "Amir",
+      "gender": "man"
+    }
+  ],
+  "counts": {
+    "turns": 8,
+    "words": 22,
+    "grammar": 5,
+    "phrases": 8,
+    "questions": {
+      "total": 3,
+      "gist": 1,
+      "detail": 2,
+      "review": 0
+    }
+  },
+  "words": [
+    {
+      "id": "hello",
+      "text": "hello",
+      "meaningFa": "سلام",
+      "meaningEn": "hello; a greeting"
+    },
+    {
+      "id": "hi",
+      "text": "hi",
+      "meaningFa": "سلام؛ دوستانه",
+      "meaningEn": "hi; an informal greeting"
+    },
+    {
+      "id": "how",
+      "text": "how",
+      "meaningFa": "چطور؛ چگونه",
+      "meaningEn": "how; asking about manner or condition"
+    },
+    {
+      "id": "are",
+      "text": "are",
+      "meaningFa": "هستی؛ هستید؛ هستیم، بسته به فاعل",
+      "meaningEn": "present form of be with you/we/they"
+    },
+    {
+      "id": "you",
+      "text": "you",
+      "meaningFa": "تو؛ تو",
+      "meaningEn": "you; the person or people addressed"
+    },
+    {
+      "id": "today",
+      "text": "today",
+      "meaningFa": "امروز",
+      "meaningEn": "today; on this day"
+    },
+    {
+      "id": "i",
+      "text": "I",
+      "meaningFa": "من",
+      "meaningEn": "I; the speaker"
+    },
+    {
+      "id": "am",
+      "text": "am",
+      "meaningFa": "هستم؛ شکل be با I",
+      "meaningEn": "am; present form of be with I"
+    },
+    {
+      "id": "fine",
+      "text": "fine",
+      "meaningFa": "خوب؛ در جواب احوالپرسی",
+      "meaningEn": "fine; well"
+    },
+    {
+      "id": "thank",
+      "text": "thank",
+      "meaningFa": "تشکر کردن از",
+      "meaningEn": "thank; express gratitude to"
+    },
+    {
+      "id": "it",
+      "text": "it",
+      "meaningFa": "فاعل صوری در ارزیابیِ It is nice؛ در فارسی ترجمهٔ مستقل ندارد",
+      "meaningEn": "it; dummy subject in It is nice to meet you"
+    },
+    {
+      "id": "is",
+      "text": "is",
+      "meaningFa": "است",
+      "meaningEn": "is; present singular form of be"
+    },
+    {
+      "id": "very",
+      "text": "very",
+      "meaningFa": "خیلی",
+      "meaningEn": "very; to a high degree"
+    },
+    {
+      "id": "nice",
+      "text": "nice",
+      "meaningFa": "خوشایند؛ خوب",
+      "meaningEn": "nice; pleasant"
+    },
+    {
+      "id": "to",
+      "text": "to",
+      "meaningFa": "نشانۀ مصدر پیش از meet و hear",
+      "meaningEn": "to; infinitive marker before meet and hear"
+    },
+    {
+      "id": "meet",
+      "text": "meet",
+      "meaningFa": "ملاقات کردن؛ آشنا شدن با",
+      "meaningEn": "meet; encounter or become acquainted with"
+    },
+    {
+      "id": "and",
+      "text": "and",
+      "meaningFa": "و",
+      "meaningEn": "and; joins related items"
+    },
+    {
+      "id": "happy",
+      "text": "happy",
+      "meaningFa": "خوشحال",
+      "meaningEn": "happy; pleased"
+    },
+    {
+      "id": "too",
+      "text": "too",
+      "meaningFa": "هم؛ نیز",
+      "meaningEn": "too; also"
+    },
+    {
+      "id": "glad",
+      "text": "glad",
+      "meaningFa": "خوشحال؛ خرسند",
+      "meaningEn": "glad; pleased"
+    },
+    {
+      "id": "hear",
+      "text": "hear",
+      "meaningFa": "شنیدن",
+      "meaningEn": "hear; perceive sound or receive news"
+    },
+    {
+      "id": "that",
+      "text": "that",
+      "meaningFa": "آن؛ آن حرف",
+      "meaningEn": "that; something already mentioned"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "present-be",
+      "titleFa": "am، are و is برای حال",
+      "titleEn": "Present forms of be"
+    },
+    {
+      "id": "how-question",
+      "titleFa": "پرسیدن حال با How و be",
+      "titleEn": "How questions with be"
+    },
+    {
+      "id": "adjective-infinitive",
+      "titleFa": "صفت + to و شکل سادهٔ فعل",
+      "titleEn": "Adjective + to-infinitive"
+    },
+    {
+      "id": "subject-object",
+      "titleFa": "ضمیر فاعلی و مفعولی",
+      "titleEn": "Subject and object pronouns"
+    },
+    {
+      "id": "very-too-and",
+      "titleFa": "تأکید، افزودن و پیوند",
+      "titleEn": "Degree, addition and coordination"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "hello",
+      "text": "Hello!",
+      "meaningFa": "سلام!",
+      "meaningEn": "Hello!"
+    },
+    {
+      "id": "hi",
+      "text": "Hi, Sara!",
+      "meaningFa": "سلام، سارا!",
+      "meaningEn": "Hi, Sara!"
+    },
+    {
+      "id": "how-are-you",
+      "text": "How are you today?",
+      "meaningFa": "امروز حالت چطور است؟",
+      "meaningEn": "How are you today?"
+    },
+    {
+      "id": "fine-thanks",
+      "text": "I am fine, thank you.",
+      "meaningFa": "خوبم، ممنونم.",
+      "meaningEn": "I am well, thank you."
+    },
+    {
+      "id": "nice-to-meet",
+      "text": "It is very nice to meet you.",
+      "meaningFa": "از آشنایی با تو خیلی خوشوقتم.",
+      "meaningEn": "It is very nice to meet you."
+    },
+    {
+      "id": "happy-to-meet",
+      "text": "I am happy to meet you too.",
+      "meaningFa": "من هم از آشنایی با تو خوشحالم.",
+      "meaningEn": "I am happy to meet you too."
+    },
+    {
+      "id": "glad-to-hear",
+      "text": "I am glad to hear that.",
+      "meaningFa": "از شنیدن این حرف خوشحالم.",
+      "meaningEn": "I am glad to hear that."
+    },
+    {
+      "id": "thank-you",
+      "text": "Thank you, Sara.",
+      "meaningFa": "ممنونم، سارا.",
+      "meaningEn": "Thank you, Sara."
+    }
+  ],
+  "package": {
+    "fileName": "v000003.rdpack",
+    "sizeBytes": 7529,
+    "sha256": "2748a8239ffd9de9d48427c33e0c96adf10e355b2cba98e71af0f6eb1c0b9556",
+    "encryptionKeyId": "enc-main",
+    "entries": [
+      {
+        "name": "dialogue.json",
+        "sizeBytes": 45357
+      },
+      {
+        "name": "audio.wav",
+        "sizeBytes": 64044
+      }
+    ],
+    "storage": {
+      "keptBytes": 45357,
+      "removableBytes": 64044
+    }
+  },
+  "cover": null
+}

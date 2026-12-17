@@ -24,6 +24,7 @@ import type { VoiceBoundSource, VoicesState } from "./voicesStore";
 import type { LyricSyncPlan, LyricSyncSkipReason } from "./lyricsync";
 import type { ContentAccess, ContentAccessTier } from "./access";
 import type { PackStorage } from "./packMedia";
+import type { PackCatalog } from "./catalog";
 import type { CoverCandidate, CoverPlan, CoverSceneResult, ImageModelId, ImageProgressEvent, ImageSize, ImageStatus } from "./image";
 import type {
   ApiKeyKind,
@@ -493,7 +494,7 @@ export interface DraftContent {
 }
 
 /* ------------------------------------------------------------------ */
-/* ReeTalk — timed two-speaker dialogue packages (manifest v2).        */
+/* ReeTalk — timed two-speaker dialogue packages.                       */
 /* Contract: reedance-android docs/interop/REETALK_PACKAGE_FA.md.      */
 /* ------------------------------------------------------------------ */
 
@@ -641,22 +642,6 @@ export interface ReetalkDialogue {
   access: ContentAccess;
 }
 
-/** Signed `latest.json` payload for ReeTalk (manifestVersion 2). */
-export interface ReetalkManifestPayload {
-  manifestVersion: 2;
-  contentType: "reetalk";
-  dialogueId: string;
-  targetLanguage: TargetLanguage;
-  dialogueSchemaVersion: 1;
-  contentVersionCode: number;
-  package: {
-    fileName: string;
-    sizeBytes: number;
-    sha256: string;
-    encryptionKeyId: string;
-  };
-}
-
 /** Either the song lesson draft or a ReeTalk dialogue draft. */
 export type ProjectContent = DraftContent | ReetalkDraft;
 
@@ -759,32 +744,6 @@ export interface LessonRelease {
   contentVersionCode: number;
   displayVersion: string;
 }
-
-export interface ManifestPayload {
-  manifestVersion: 1;
-  songId: string;
-  targetLanguage: TargetLanguage;
-  contentVersionCode: number;
-  displayVersion: string;
-  containerVersion: 1;
-  lessonSchemaVersion: 1;
-  releasedAt: string;
-  package: {
-    fileName: string;
-    sizeBytes: number;
-    sha256: string;
-    encryptionKeyId: string;
-  };
-}
-
-export interface ManifestEnvelope {
-  signatureKeyId: string;
-  payload: string;
-  signature: string;
-}
-
-/** Either the song payload (v1) or the ReeTalk payload (v2) inside an envelope. */
-export type SignedPayload = ManifestPayload | ReetalkManifestPayload;
 
 /** Operator rights checklist recorded in the local project (never in the pack). */
 export interface RightsChecklist {
@@ -908,18 +867,14 @@ export interface ExportSummary {
   packPath: string;
   packSha256: string;
   packSize: number;
-  manifestPath: string;
-  manifestSha256: string;
   encryptionKeyId: string;
-  signatureKeyId: string;
   exportedAt: string;
-  usedTestKeys: boolean;
   /** Tier written inside this pack (1.0.59; every pack carries one since 1.0.62). */
   accessTier: ContentAccessTier | null;
   fileState: "present" | "missing";
   superseded: boolean;
   publication: {
-    manifestUrl: string;
+    packUrl: string;
     verifiedAt: string;
     publishedAt: string;
     remotePackSha256: string;
@@ -1047,6 +1002,18 @@ export interface ReeviewImportResult {
   kept: string[];
 }
 
+/** What deleting a project removed (1.0.73: songs, ReeTalk dialogues and ReeView films). */
+export interface ProjectRemoveOutcome {
+  /** Export records of the project that were removed (ReeView keeps them inside the project file: its count). */
+  exportsRemoved: number;
+  /** The package folder in the archive (`<archive>/<lang>/<id>/`), or null when no archive was given. */
+  packageDir: string | null;
+  /** True when the package folder (packs, catalog.json, cover) was deleted too. */
+  packagesDeleted: boolean;
+  /** Other projects with the same content id: then the folder and the id's settings stay. */
+  sharedWith: number;
+}
+
 export interface ReeviewExportResult {
   packPath: string;
   fileName: string;
@@ -1061,6 +1028,8 @@ export interface ReeviewExportResult {
   access: { tier: ContentAccessTier };
   /** Installed size on the phone: reeview.json stays, the clips can be removed (1.0.60). */
   storage?: PackStorage;
+  /** `catalog.json` written next to the pack (1.0.73): the panel's record, read back from the pack. */
+  catalogPath: string;
 }
 
 export interface ReeviewFfProgress {
@@ -1165,29 +1134,6 @@ export interface EmbeddedCoverReport {
   extension?: "jpg" | "png" | "webp";
 }
 
-export interface KeyRecord {
-  keyId: string;
-  kind: "enc" | "sig";
-  createdAt: string;
-  testOnly: boolean;
-  protection: "safeStorage" | "none" | "passphrase";
-  publicKeyBase64url?: string;
-  fingerprint?: string;
-}
-
-/** Where the `.rdpack` AES-256 key comes from; never carries key bytes. */
-export type PackKeySource = "env" | "file" | "keystore" | "test";
-
-export interface PackKeyInfo {
-  keyId: string;
-  source: PackKeySource;
-  testOnly: boolean;
-  /** First 16 hex chars of SHA-256 over the key, for support/debugging only. */
-  fingerprint: string;
-  keyFile: string;
-  error?: string;
-}
-
 /** The version field of an export section (1.0.72): the newest version built on this computer and the one the field starts with. */
 export interface PackVersionInfo {
   highest: number;
@@ -1206,10 +1152,9 @@ export interface ExportOutcome {
   placement: PackPlacementKind;
   packSha256: string;
   packSize: number;
-  /** Empty for every new export: the .rdpack is the only file (songs 1.0.28, ReeTalk 1.0.34). */
-  manifestPath: string;
-  manifestSha256: string;
-  manifestUrlHint: string;
+  /** `catalog.json` written next to the pack (1.0.73): the panel's record, read back from the pack. */
+  catalogPath: string;
+  catalog: PackCatalog;
   /** Readable cover written next to the pack (for the panel's image link), when there is one. */
   coverPath?: string;
   /** The same pack under the simple host file name, when one is set (1.0.35). */
@@ -1228,13 +1173,11 @@ export interface ExportOutcome {
   storage?: PackStorage;
   /** Practice v2 (1.0.61): what went into lesson.json (src/shared/practice.ts practiceSummary). */
   practice?: PracticeSummary;
-  usedTestKeys: boolean;
   verification: {
     packLength: number;
     packSha256: string;
     audioSha256: string;
     lessonSchemaOk: boolean;
-    signatureVerified: boolean;
     zipEntries: string[];
     nonceBase64url: string;
   };
@@ -1294,8 +1237,8 @@ export interface AppInfo {
 export interface StagedBundle {
   folder: string;
   packPath: string;
-  /** Empty for song packs (no latest.json since 1.0.28). */
-  manifestPath: string;
+  /** `catalog.json` copied next to the pack, when the archive has one for this version (1.0.73). */
+  catalogPath?: string;
   /** Readable cover copied next to the pack, when the export has one. */
   coverPath?: string;
   /** The pack copied under the simple host file name too (1.0.35), when one is set. */
@@ -1305,9 +1248,8 @@ export interface StagedBundle {
 
 export interface PublicationOutcome {
   exportId: string;
-  manifestUrl: string;
+  packUrl: string;
   remotePackSha256: string;
-  remoteManifestSha256: string;
   verifiedAt: string;
   publishedAt: string;
 }
@@ -1319,7 +1261,6 @@ export interface Settings {
   lang: "fa" | "en";
   theme: ThemeMode;
   reducedMotion: boolean;
-  allowTestKeys: boolean;
   /**
    * «نام اپراتور» (1.0.55): who made a work package (.rdwork). Written with the
    * date into every package and shown in the studio when it is imported.
@@ -1328,7 +1269,6 @@ export interface Settings {
   /** Folder of the last saved work package (the save dialog opens there). */
   workDir?: string;
   lastProjectId?: string;
-  defaultManifestBaseUrl: string;
   complianceAckAt?: string;
 }
 
@@ -1499,7 +1439,8 @@ export interface StudioApi {
     setAccess(projectId: string, tier: ContentAccessTier | null): Promise<ProjectDetail>;
     /** Open the package folder (`<archive>/<lang>/<id>/`, created if missing) in the file manager; returns its path. */
     openFolder(projectId: string): Promise<string>;
-    remove(projectId: string): Promise<void>;
+    /** Delete the project and its export records; `deletePackages` also deletes its package folder in the archive (1.0.73). */
+    remove(projectId: string, options?: { deletePackages?: boolean }): Promise<ProjectRemoveOutcome>;
   };
   media: {
     /**
@@ -1600,14 +1541,14 @@ export interface StudioApi {
     revoke(projectId: string): Promise<ProjectDetail>;
   };
   exports: {
-    /** One-click export: keys, version and manifest URL are resolved by the app. */
+    /** One-click export: the key and the version are resolved by the app. */
     /**
      * 1.0.72: `versionCode` is the owner's version (omitted = rebuild the newest built one); `replaceVersion`
      * rebuilds a version whose file has other bytes (only for a version never published).
      */
     quick(
       projectId: string,
-      input?: { displayVersion?: string; manifestBaseUrl?: string; access?: ContentAccessTier; versionCode?: number; replaceVersion?: boolean },
+      input?: { displayVersion?: string; access?: ContentAccessTier; versionCode?: number; replaceVersion?: boolean },
     ): Promise<ExportOutcome>;
     /** The version field of the export section (1.0.72). */
     versionInfo(projectId: string): Promise<PackVersionInfo>;
@@ -1616,15 +1557,13 @@ export interface StudioApi {
       projectId: string,
       options: {
         encryptionKeyId: string;
-        signatureKeyId: string;
         displayVersion: string;
-        manifestBaseUrl: string;
-        useTestKeys: boolean;
       },
     ): Promise<ExportOutcome>;
     verify(exportId: string): Promise<PreflightReport & { verified: boolean; detail: string[] }>;
     stage(exportId: string): Promise<StagedBundle | null>;
-    publish(exportId: string, manifestUrl: string): Promise<PublicationOutcome>;
+    /** Check that the hosted `.rdpack` at `packUrl` is exactly this version, then record it as published. */
+    publish(exportId: string, packUrl: string): Promise<PublicationOutcome>;
     openFolder(exportId: string): Promise<void>;
   };
   stats: {
@@ -1673,7 +1612,8 @@ export interface StudioApi {
     list(): Promise<import("./reeview").ReeviewSummary[]>;
     state(projectId: string): Promise<import("./reeview").ReeviewState>;
     importDraft(file?: File): Promise<ReeviewImportResult | null>;
-    remove(projectId: string): Promise<void>;
+    /** Delete the film project, its clips and previews; `deletePackages` also deletes its package folder (1.0.73). */
+    remove(projectId: string, options?: { deletePackages?: boolean }): Promise<ProjectRemoveOutcome>;
     /**
      * `renamed`: id changes from `renumberDraft` (cards added or removed), so times, clips and marks follow.
      * `timing` (1.0.53): the pinned / needs-fix lists and the map saved with the draft.

@@ -9,7 +9,7 @@ import { readZipStrict } from "../src/main/crypto/zip";
 import { closeDatabase, openDatabase } from "../src/main/db";
 import { runExport, runQuickExport, verifyExport } from "../src/main/exporter";
 import { importDraftFile, replaceDraftFile } from "../src/main/import";
-import { PACK_KEY_ID, SIGNING_KEY_ID, getAesKey, listKeys } from "../src/main/keys";
+import { PACK_KEY_ID, getAesKey, listKeys } from "../src/main/keys";
 import { importAudio, withMeasuredDuration } from "../src/main/media";
 import {
   approveProject,
@@ -53,7 +53,6 @@ let projectId = "";
 let audio: MediaInfo;
 let outcome: ExportOutcome;
 let encKeyId = "";
-let sigKeyId = "";
 
 before(async () => {
   await openDatabase();
@@ -141,15 +140,11 @@ test("full pipeline: approve, export, verify, statistics", () => {
   // Exports always use the keys embedded in the binary; there are no
   // operator-managed keys and nothing to provision.
   encKeyId = PACK_KEY_ID;
-  sigKeyId = SIGNING_KEY_ID;
   assert.deepEqual(listKeys(), [], "the keystore surface is gone");
 
   const options = {
     encryptionKeyId: encKeyId,
-    signatureKeyId: sigKeyId,
     displayVersion: "1.0.0",
-    manifestBaseUrl: "https://content.example.com/reedance",
-
     access: "free" as const,
   };
 
@@ -157,22 +152,16 @@ test("full pipeline: approve, export, verify, statistics", () => {
     () => runExport(projectId, { ...options, encryptionKeyId: "enc-some-other-key" }, { archiveRoot }),
     /embedded pack key/,
   );
-  assert.throws(
-    () => runExport(projectId, { ...options, signatureKeyId: "sig-some-other-key" }, { archiveRoot }),
-    /embedded signing key/,
-  );
 
   outcome = runExport(projectId, options, { archiveRoot });
   assert.equal(outcome.versionCode, 1);
   assert.equal(path.basename(outcome.packPath), "v000001.rdpack");
   assert.ok(fs.existsSync(outcome.packPath));
-  // Songs ship as the bare .rdpack (1.0.28): no latest.json, no manifests/.
-  assert.equal(outcome.manifestPath, "");
-  assert.equal(outcome.manifestSha256, "");
+  // Songs ship as the bare .rdpack with catalog.json next to it: no latest.json, no manifests/.
+  assert.ok(fs.existsSync(outcome.catalogPath));
   assert.ok(!fs.existsSync(path.join(path.dirname(outcome.packPath), "latest.json")));
   assert.ok(!fs.existsSync(path.join(path.dirname(outcome.packPath), "manifests")));
   assert.equal(outcome.releaseEmbedded, true, "the version always travels inside lesson.json (1.0.31)");
-  assert.equal(outcome.usedTestKeys, false);
   if (process.platform !== "win32") assert.equal(fs.statSync(outcome.packPath).mode & 0o777, 0o444);
 
   const { lesson } = buildLessonForExport(projectId, "free");
@@ -227,9 +216,7 @@ test("a second export reserves the next version code and keeps the first pack", 
     projectId,
     {
       encryptionKeyId: encKeyId,
-      signatureKeyId: sigKeyId,
       displayVersion: "1.0.1",
-      manifestBaseUrl: "https://content.example.com/reedance",
       access: "free" as const,
     },
     { archiveRoot },
@@ -271,9 +258,7 @@ test("editing content keeps export possible but revokes the recorded approval an
         projectId,
         {
           encryptionKeyId: encKeyId,
-          signatureKeyId: sigKeyId,
           displayVersion: "1.0.2",
-          manifestBaseUrl: "https://content.example.com/reedance",
           access: "free" as const,
         },
         { archiveRoot },
@@ -323,12 +308,9 @@ test("one-click export needs nothing from the operator: keys and version are aut
     content,
   );
   const outcome = runQuickExport(projectId, { access: "free" }, { archiveRoot });
-  assert.equal(outcome.usedTestKeys, false, "exports always use the embedded production keys");
   assert.ok(fs.existsSync(outcome.packPath));
-  assert.equal(outcome.manifestUrlHint, "", "no hosting URL is required to export");
   const row = getProjectDetail(projectId).exports.find((item) => item.exportId === outcome.exportId);
   assert.equal(row?.encryptionKeyId, "enc-main", "one fixed distribution key, no password");
-  assert.equal(row?.signatureKeyId, SIGNING_KEY_ID, "the embedded signing key is recorded");
   assert.equal(verifyExport(outcome.exportId).verified, true);
 
   const next = runQuickExport(projectId, { access: "free" }, { archiveRoot });

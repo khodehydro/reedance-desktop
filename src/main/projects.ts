@@ -18,6 +18,7 @@ import {
   type PreflightReport,
   type ProjectContent,
   type ProjectDetail,
+  type ProjectRemoveOutcome,
   type ProjectState,
   type ProjectSummary,
   type ReetalkDialogue,
@@ -101,12 +102,9 @@ interface ExportRow {
   pack_path: string;
   pack_sha256: string;
   pack_size: number;
-  manifest_path: string;
-  manifest_sha256: string;
+  /** The catalog record of the pack (src/shared/catalog.ts), as written to catalog.json. */
   payload_json: string;
   encryption_key_id: string;
-  signature_key_id: string;
-  used_test_keys: number;
   exported_at: string;
   file_state: string;
   /** 1.0.59; NULL for older rows. */
@@ -611,12 +609,12 @@ export function exportSummaries(projectId?: string, songId?: string): ExportSumm
       target_language: TargetLanguage;
       title: string;
       published_at: string | null;
-      manifest_url: string | null;
+      pack_url: string | null;
       verified_at: string | null;
       remote_pack_sha256: string | null;
     }
   >(
-    `SELECT e.*, s.target_language, s.title, p.published_at, p.manifest_url, p.verified_at, p.remote_pack_sha256
+    `SELECT e.*, s.target_language, s.title, p.published_at, p.pack_url, p.verified_at, p.remote_pack_sha256
      FROM exports e
      JOIN songs s ON s.song_id = e.song_id
      LEFT JOIN publications p ON p.export_id = e.export_id
@@ -631,8 +629,7 @@ export function exportSummaries(projectId?: string, songId?: string): ExportSumm
   return rows.map((row) => {
     let present = false;
     try {
-      // Pack-only releases (songs 1.0.28, ReeTalk 1.0.34) have no manifest copy to look for.
-      present = fs.statSync(row.pack_path).size > 0 && (!row.manifest_path || fs.existsSync(row.manifest_path));
+      present = fs.statSync(row.pack_path).size > 0;
     } catch {
       present = false;
     }
@@ -648,19 +645,15 @@ export function exportSummaries(projectId?: string, songId?: string): ExportSumm
       packPath: row.pack_path,
       packSha256: row.pack_sha256,
       packSize: row.pack_size,
-      manifestPath: row.manifest_path,
-      manifestSha256: row.manifest_sha256,
       encryptionKeyId: row.encryption_key_id,
-      signatureKeyId: row.signature_key_id,
       exportedAt: row.exported_at,
-      usedTestKeys: row.used_test_keys === 1,
       accessTier: cleanAccessTier(row.access_tier),
       fileState: present ? "present" : "missing",
       superseded: row.version_code < maxVersion,
       publication:
-        row.published_at && row.manifest_url
+        row.published_at && row.pack_url
           ? {
-              manifestUrl: row.manifest_url,
+              packUrl: row.pack_url,
               verifiedAt: row.verified_at ?? "",
               publishedAt: row.published_at,
               remotePackSha256: row.remote_pack_sha256 ?? "",
@@ -1895,29 +1888,58 @@ export function revokeApproval(projectId: string, actor: string): ProjectDetail 
   return getProjectDetail(projectId);
 }
 
-export function removeProject(projectId: string): void {
+/**
+ * Delete a song or ReeTalk project (1.0.73), including its export records.
+ *
+ * The project, its timings, revisions, media references and every export row
+ * (with its publication, word and count rows) go. When no other project uses
+ * the same content id, the id's host name, host copy record and access tier
+ * go too. The package folder in the archive (`.rdpack` versions,
+ * `catalog.json`, `cover.*`, generated covers) is deleted only when asked
+ * (`deletePackages`) and no other project uses the id: an uploaded pack may
+ * still be needed, and a later export of the same id must not reuse a version
+ * number with other bytes.
+ */
+export function removeProject(projectId: string, options: { archiveRoot?: string; deletePackages?: boolean } = {}): ProjectRemoveOutcome {
   const row = loadProject(projectId);
-  const exportsForProject = scalar<number>("SELECT COUNT(*) FROM exports WHERE project_id = ?", [projectId]) ?? 0;
-  if (Number(exportsForProject) > 0) {
-    throw new Error("this project already produced exports; archive the project instead of deleting it");
-  }
+  const content = readProjectContent(row);
+  const contentId = isReeTalkContent(content) ? content.dialogueId : content.songId;
+  const exportIds = all<{ export_id: string }>("SELECT export_id FROM exports WHERE project_id = ?", [projectId]).map((item) => item.export_id);
+  const sharedWith = Number(scalar<number>("SELECT COUNT(*) FROM projects WHERE song_id = ? AND project_id <> ?", [row.song_id, projectId]) ?? 0);
+  const packageDir = options.archiveRoot ? packageDirFor(options.archiveRoot, content.targetLanguage, contentId) : null;
   transaction(() => {
+    for (const exportId of exportIds) {
+      run("DELETE FROM publications WHERE export_id = ?", [exportId]);
+      run("DELETE FROM export_lexemes WHERE export_id = ?", [exportId]);
+      run("DELETE FROM export_counts WHERE export_id = ?", [exportId]);
+      run("DELETE FROM exports WHERE export_id = ?", [exportId]);
+    }
+    if (sharedWith === 0) {
+      run("DELETE FROM host_names WHERE song_id = ?", [row.song_id]);
+      run("DELETE FROM host_copies WHERE song_id = ?", [row.song_id]);
+      run("DELETE FROM content_access WHERE content_id = ?", [contentId]);
+    }
     run("DELETE FROM lyric_marks WHERE project_id = ?", [projectId]);
     run("DELETE FROM story_marks WHERE project_id = ?", [projectId]);
     run("DELETE FROM parked_marks WHERE project_id = ?", [projectId]);
     run("DELETE FROM project_media WHERE project_id = ?", [projectId]);
     run("DELETE FROM revisions WHERE project_id = ?", [projectId]);
     run("DELETE FROM projects WHERE project_id = ?", [projectId]);
-    audit(projectId, "project-deleted", "operator", { songId: row.song_id });
+    if (sharedWith === 0) run("DELETE FROM songs WHERE song_id = ?", [row.song_id]);
+    audit(projectId, "project-deleted", "operator", { songId: row.song_id, exports: exportIds.length, deletePackages: !!options.deletePackages });
   });
   try {
     fs.rmSync(projectDir(projectId), { recursive: true, force: true });
   } catch {
     /* the database record is gone; stale files are harmless */
   }
-  const remaining = scalar<number>("SELECT COUNT(*) FROM projects WHERE song_id = ?", [row.song_id]) ?? 0;
-  if (Number(remaining) === 0) run("DELETE FROM songs WHERE song_id = ?", [row.song_id]);
+  let packagesDeleted = false;
+  if (options.deletePackages && packageDir && sharedWith === 0 && fs.existsSync(packageDir)) {
+    fs.rmSync(packageDir, { recursive: true, force: true });
+    packagesDeleted = true;
+  }
   flushNow();
+  return { exportsRemoved: exportIds.length, packageDir, packagesDeleted, sharedWith };
 }
 
 export function latestRevision(projectId: string) {

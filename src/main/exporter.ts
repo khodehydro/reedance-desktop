@@ -5,15 +5,12 @@ import {
   type ExportOutcome,
   type HostCopyInfo,
   type Lesson,
-  type ManifestEnvelope,
-  type ManifestPayload,
   type MediaInfo,
   type PreflightReport,
   type ReetalkDialogue,
-  type ReetalkManifestPayload,
 } from "../shared/types";
 import { all, audit, flushNow, get, run, scalar, transaction } from "./db";
-import { ensureStudioKeys, getAesKey, getSigningPrivateKey, getSigningPublicKey, PACK_KEY_ID, SIGNING_KEY_ID } from "./keys";
+import { ensureStudioKeys, getAesKey, PACK_KEY_ID } from "./keys";
 import { assertInside, packageDirFor, writeFileAtomic } from "./paths";
 import {
   buildLessonForExport,
@@ -27,7 +24,6 @@ import {
   readProjectContent,
 } from "./projects";
 import { writePackageCover } from "./media";
-import { purgePackManifests } from "./songPacks";
 import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
 import { decryptPack, encryptPack, packFileName, packNonce, parsePackHeader } from "./crypto/pack";
@@ -42,15 +38,15 @@ import { practiceSummary } from "../shared/practice";
 import { MAX_CONTENT_VERSION, parsePackName, VERSION_LOWER, VERSION_TAKEN } from "../shared/packNames";
 import type { PackVersionInfo } from "../shared/types";
 import { highestVersionFile, placePack } from "./packVersions";
+import { writePackCatalog } from "./packCatalog";
+import type { PackCatalog } from "../shared/catalog";
 
 const LESSON_MAX_BYTES = 4 * 1024 * 1024;
 const PACK_MAX_BYTES = 256 * 1024 * 1024;
 
 export interface ExportOptions {
   encryptionKeyId: string;
-  signatureKeyId: string;
   displayVersion: string;
-  manifestBaseUrl: string;
   /**
    * Free / premium for this export (1.0.59). Omitted = the tier stored for the
    * content id; with neither, the export is refused. Always written into the
@@ -146,16 +142,17 @@ function dropExportRows(contentId: string, versionCode: number): void {
  * and refuse a change, so the studio refuses it before writing a file.
  */
 function assertStableIdentity(contentId: string, language: string, categoryId?: string): void {
+  // payload_json is the catalog record of that export (1.0.73, src/shared/catalog.ts).
   const rows = all<{ payload_json: string; version_code: number }>("SELECT payload_json, version_code FROM exports WHERE song_id = ?", [contentId]);
   for (const row of rows) {
-    let payload: { targetLanguage?: unknown; categoryId?: unknown };
+    let payload: { language?: unknown; categoryId?: unknown };
     try {
       payload = JSON.parse(row.payload_json) as typeof payload;
     } catch {
       continue;
     }
-    if (typeof payload.targetLanguage === "string" && payload.targetLanguage !== language) {
-      throw new Error(`"${contentId}" was exported as ${payload.targetLanguage} (v${row.version_code}); the language of a package can never change`);
+    if (typeof payload.language === "string" && payload.language !== language) {
+      throw new Error(`"${contentId}" was exported as ${payload.language} (v${row.version_code}); the language of a package can never change`);
     }
     if (categoryId !== undefined && typeof payload.categoryId === "string" && payload.categoryId !== categoryId) {
       throw new Error(`"${contentId}" was exported in category ${payload.categoryId} (v${row.version_code}); the category of a dialogue can never change`);
@@ -175,7 +172,6 @@ function writeHostCopy(contentId: string): { hostCopy?: HostCopyInfo; hostCopyEr
 
 export interface QuickExportInput {
   displayVersion?: string;
-  manifestBaseUrl?: string;
   access?: ContentAccessTier;
   versionCode?: number;
   replaceVersion?: boolean;
@@ -184,20 +180,17 @@ export interface QuickExportInput {
 /**
  * The single button the operator uses.
  *
- * Everything the contract needs is resolved here: the studio keys (created on
- * first use), a version string and an optional manifest base URL. No key picker,
- * no confirmation dialogs.
+ * Everything the contract needs is resolved here: the embedded pack key and a
+ * version string. No key picker, no confirmation dialogs.
  */
 export function runQuickExport(projectId: string, input: QuickExportInput, context: ExportContext): ExportOutcome {
-  const { encryptionKeyId, signatureKeyId } = ensureStudioKeys();
+  const { encryptionKeyId } = ensureStudioKeys();
   const requested = (input.displayVersion ?? "").trim();
   return runExport(
     projectId,
     {
       encryptionKeyId,
-      signatureKeyId,
       displayVersion: /^\d+\.\d+\.\d+$/.test(requested) ? requested : "1.0.0",
-      manifestBaseUrl: (input.manifestBaseUrl ?? "").trim(),
       ...(input.access !== undefined ? { access: input.access } : {}),
       ...(input.versionCode !== undefined ? { versionCode: input.versionCode } : {}),
       ...(input.replaceVersion ? { replaceVersion: true } : {}),
@@ -214,24 +207,19 @@ export function projectPackVersionInfo(projectId: string, context: ExportContext
   return packVersionInfo(contentId, dir);
 }
 
-/** Package folder `<archive>/<lang>/<id>/`; ReeTalk also keeps its `manifests/` copies there. */
-export function songArchiveDir(context: ExportContext, targetLanguage: string, songId: string, withManifests = true): string {
+/** Package folder `<archive>/<lang>/<id>/`: the versioned packs, `catalog.json` and the readable cover. */
+export function songArchiveDir(context: ExportContext, targetLanguage: string, songId: string): string {
   const dir = packageDirFor(context.archiveRoot, targetLanguage, songId);
   ensureDir(dir);
-  if (withManifests) ensureDir(path.join(dir, "manifests"));
   return dir;
 }
 
 /**
- * Build `lesson.json`, wrap it into a ZIP with the locally selected audio (and
- * optional cover), encrypt it as `.rdpack`, sign the manifest and record the
- * immutable version. Everything is re-opened and verified before the operator
- * sees a success message.
- */
-/**
  * Export dispatch: the profile of the stored project decides whether a song
  * `lesson.json` pack or a ReeTalk `dialogue.json` pack is produced. Both use
- * the same container, keys, signing domain and versioning rules.
+ * the same container, key and versioning rules; the pack is re-opened and
+ * verified, and its `catalog.json` is written next to it, before the operator
+ * sees a success message.
  */
 export function runExport(projectId: string, options: ExportOptions, context: ExportContext): ExportOutcome {
   const content = readProjectContent(loadProject(projectId));
@@ -264,24 +252,18 @@ function assertCommonOptions(options: ExportOptions): void {
   if (!/^\d+\.\d+\.\d+$/.test(options.displayVersion)) {
     throw new Error("displayVersion must look like 1.0.0");
   }
-  if (options.manifestBaseUrl && !options.manifestBaseUrl.startsWith("https://")) {
-    throw new Error("manifest base URL must be https, or empty when nothing is hosted yet");
-  }
   // The pack key is embedded in the binary; a released pack must carry the
   // embedded key id. Any other id can never be opened by the Android app.
   if (options.encryptionKeyId !== PACK_KEY_ID) {
     throw new Error(`packs must use the embedded pack key ${PACK_KEY_ID}`);
   }
-  if (options.signatureKeyId !== SIGNING_KEY_ID) {
-    throw new Error(`packs must use the embedded signing key ${SIGNING_KEY_ID}`);
-  }
 }
 
 /**
- * Song export (1.0.28): the `.rdpack` is the whole release. No latest.json and
- * no manifests/ copy are written; the version can travel inside lesson.json
- * (`release`, Settings) and always in the file name `v<code>-<sha256>.rdpack`.
- * A readable cover is written next to the pack for the panel's image link.
+ * Song export: the `.rdpack` is the whole release; the version travels inside
+ * lesson.json (`release`) and in the file name `v000003.rdpack`. Next to the
+ * pack the readable cover (the panel's image) and `catalog.json` (the panel's
+ * record, 1.0.73) are written.
  */
 function runSongExport(projectId: string, options: ExportOptions, context: ExportContext): ExportOutcome {
   const report = preflight(projectId);
@@ -293,7 +275,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   if (isReeTalkContent(stored)) throw new Error("this project is a ReeTalk dialogue: export it as a dialogue pack");
   assertStableIdentity(stored.songId, stored.targetLanguage);
   const access = resolveExportAccess(stored.songId, options.access, projectId);
-  const songDir = songArchiveDir(context, stored.targetLanguage, stored.songId, false);
+  const songDir = songArchiveDir(context, stored.targetLanguage, stored.songId);
   const versionCode = resolvePackVersion(stored.songId, songDir, options.versionCode);
   // Local record only (database); nothing time-dependent goes into the pack (1.0.72).
   const releasedAt = nowIso();
@@ -405,42 +387,21 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       audit(projectId, "package-cover-failed", "system", { message: (error as Error).message });
     }
   }
-  // Leftovers of the manifest era are removed with every song export.
-  purgePackManifests(context.archiveRoot);
-
-  // Unsigned record of this release, kept in the database only (never written as a file).
-  const payload: ManifestPayload = {
-    manifestVersion: 1,
-    songId: lesson.songId,
-    targetLanguage: lesson.targetLanguage,
-    contentVersionCode: versionCode,
-    displayVersion: options.displayVersion,
-    containerVersion: 1,
-    lessonSchemaVersion: 1,
-    releasedAt,
-    package: {
-      fileName,
-      sizeBytes: pack.length,
-      sha256: packSha,
-      encryptionKeyId: options.encryptionKeyId,
-    },
-  };
-  const payloadBytes = Buffer.from(JSON.stringify(payload), "utf8");
-
   // Re-open everything we just produced before recording the version.
   const verification = verifyArtifacts({
     packPath,
-    manifestPath: "",
     contentBytes: lessonBytes,
     audioSha256: media.audioSha256,
     mediaDurationMs: media.durationMs,
-    publicKey: null,
     aesKey,
     expectedSha: packSha,
     profile: "lesson",
     versionCode,
     access: access.tier,
   });
+  // The panel's record of this pack, read back from the written file (1.0.73); also kept as the export's payload.
+  const { catalogPath, catalog } = writePackCatalog(songDir, "song", pack, fileName, aesKey);
+  const payloadBytes = Buffer.from(JSON.stringify(catalog), "utf8");
 
   // The same bytes as the recorded version keep their record; anything else replaces it (one row per id and version).
   const kept = sameExportRow(lesson.songId, versionCode, packSha);
@@ -450,9 +411,8 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     dropExportRows(lesson.songId, versionCode);
     run(
       `INSERT INTO exports(export_id, project_id, revision_id, song_id, version_code, display_version, pack_path, pack_sha256, pack_size,
-        manifest_path, manifest_sha256, payload_json, encryption_key_id, signature_key_id, used_test_keys, exported_at, file_state,
-        access_tier, access_embedded)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, 'present', ?, ?)`,
+        payload_json, encryption_key_id, exported_at, file_state, access_tier, access_embedded)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'present', ?, ?)`,
       [
         exportId,
         projectId,
@@ -465,8 +425,6 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
         pack.length,
         payloadBytes.toString("utf8"),
         options.encryptionKeyId,
-        options.signatureKeyId,
-        0,
         releasedAt,
         access.tier,
         1,
@@ -505,7 +463,6 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       encryptionKeyId: options.encryptionKeyId,
       packOnly: true,
       releaseEmbedded: embedRelease,
-      usedTestKeys: false,
       voicesPublished: !!lesson.voices,
       accessTier: access.tier,
     });
@@ -521,9 +478,8 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     placement,
     packSha256: packSha,
     packSize: pack.length,
-    manifestPath: "",
-    manifestSha256: "",
-    manifestUrlHint: "",
+    catalogPath,
+    catalog,
     ...(coverPath ? { coverPath } : {}),
     ...host,
     releaseEmbedded: embedRelease,
@@ -536,13 +492,11 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     access: accessOutcome(access),
     storage,
     practice,
-    usedTestKeys: false,
     verification: {
       packLength: verification.packLength,
       packSha256: verification.packSha256,
       audioSha256: verification.audioSha256,
       lessonSchemaOk: verification.lessonSchemaOk,
-      signatureVerified: false,
       zipEntries: verification.zipEntries,
       nonceBase64url: verification.nonceBase64url,
     },
@@ -551,8 +505,8 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
 
 /**
  * ReeTalk export: `dialogue.json + audio` (+ the optional cover) sealed under the
- * same container/keys as a song pack, with a manifestVersion 2 payload. The
- * version code is reserved first because it is embedded in dialogue.json, and
+ * same container/key as a song pack, with `catalog.json` next to it. The
+ * version code is decided first because it is embedded in dialogue.json, and
  * every turn carries an explicit interval (recorded end, else the next turn's
  * start, else the audio duration).
  */
@@ -565,7 +519,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   if (!isReeTalkContent(stored)) throw new Error("this project is not a ReeTalk dialogue");
   assertStableIdentity(stored.dialogueId, stored.targetLanguage, stored.categoryId);
   const access = resolveExportAccess(stored.dialogueId, options.access, projectId);
-  const songDir = songArchiveDir(context, stored.targetLanguage, stored.dialogueId, false);
+  const songDir = songArchiveDir(context, stored.targetLanguage, stored.dialogueId);
   const versionCode = resolvePackVersion(stored.dialogueId, songDir, options.versionCode);
   const built = buildReeTalkForExport(projectId, versionCode, access.tier);
   const media = built.media;
@@ -613,25 +567,6 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     assertUnpublished(stored.dialogueId, versionCode),
   );
 
-  // 1.0.34 (package-version handoff): the .rdpack is the whole ReeTalk release
-  // too — dialogue.json carries the version and identity. No latest.json or
-  // manifests/ are written; this record stays in the database only.
-  const payload: ReetalkManifestPayload & { categoryId: string } = {
-    manifestVersion: 2,
-    contentType: "reetalk",
-    dialogueId: dialogue.dialogueId,
-    targetLanguage: dialogue.targetLanguage,
-    categoryId: dialogue.categoryId,
-    dialogueSchemaVersion: 1,
-    contentVersionCode: versionCode,
-    package: {
-      fileName,
-      sizeBytes: pack.length,
-      sha256: packSha,
-      encryptionKeyId: options.encryptionKeyId,
-    },
-  };
-  const payloadBytes = Buffer.from(JSON.stringify(payload), "utf8");
   // Readable cover next to the pack (1.0.23). Best effort: the pack is the
   // contract, a locked cover file must not fail the export.
   let coverPath: string | undefined;
@@ -642,22 +577,19 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
       audit(projectId, "package-cover-failed", "system", { message: (error as Error).message });
     }
   }
-  // Leftovers of the manifest era (songs and dialogues) are removed with every export.
-  purgePackManifests(context.archiveRoot);
-
   const verification = verifyArtifacts({
     packPath,
-    manifestPath: "",
     contentBytes: dialogueBytes,
     audioSha256: media.audioSha256,
     mediaDurationMs: media.durationMs,
-    publicKey: null,
     aesKey,
     expectedSha: packSha,
     profile: "reetalk",
     versionCode,
     access: access.tier,
   });
+  const { catalogPath, catalog } = writePackCatalog(songDir, "reetalk", pack, fileName, aesKey);
+  const payloadBytes = Buffer.from(JSON.stringify(catalog), "utf8");
 
   // The same bytes as the recorded version keep their record; anything else replaces it (one row per id and version).
   const kept = sameExportRow(dialogue.dialogueId, versionCode, packSha);
@@ -667,9 +599,8 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     dropExportRows(dialogue.dialogueId, versionCode);
     run(
       `INSERT INTO exports(export_id, project_id, revision_id, song_id, version_code, display_version, pack_path, pack_sha256, pack_size,
-        manifest_path, manifest_sha256, payload_json, encryption_key_id, signature_key_id, used_test_keys, exported_at, file_state,
-        access_tier, access_embedded)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'present', ?, ?)`,
+        payload_json, encryption_key_id, exported_at, file_state, access_tier, access_embedded)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'present', ?, ?)`,
       [
         exportId,
         projectId,
@@ -680,12 +611,8 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
         packPath,
         packSha,
         pack.length,
-        "",
-        "",
         payloadBytes.toString("utf8"),
         options.encryptionKeyId,
-        options.signatureKeyId,
-        0,
         nowIso(),
         access.tier,
         1,
@@ -713,7 +640,6 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
       sizeBytes: pack.length,
       encryptionKeyId: options.encryptionKeyId,
       packOnly: true,
-      usedTestKeys: false,
       accessTier: access.tier,
     });
   });
@@ -728,20 +654,17 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     placement,
     packSha256: packSha,
     packSize: pack.length,
-    manifestPath: "",
-    manifestSha256: "",
-    manifestUrlHint: "",
+    catalogPath,
+    catalog,
     ...(coverPath ? { coverPath } : {}),
     ...host,
     access: accessOutcome(access),
     storage,
-    usedTestKeys: false,
     verification: {
       packLength: verification.packLength,
       packSha256: verification.packSha256,
       audioSha256: verification.audioSha256,
       lessonSchemaOk: verification.lessonSchemaOk,
-      signatureVerified: verification.signatureVerified,
       zipEntries: verification.zipEntries,
       nonceBase64url: verification.nonceBase64url,
     },
@@ -750,11 +673,9 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
 
 interface VerifyInput {
   packPath: string;
-  manifestPath: string;
   contentBytes: Buffer;
   audioSha256: string;
   mediaDurationMs: number;
-  publicKey: Buffer | null;
   aesKey: Buffer;
   expectedSha: string;
   profile: ZipProfile;
@@ -878,7 +799,7 @@ export function verifyArtifacts(input: VerifyInput) {
     contentOk = true;
   }
 
-  // Songs (1.0.28) and ReeTalk (1.0.34) carry no manifest: the file itself is the release.
+  // The file itself is the release: the version and identity live inside the pack.
   const named = parsePackName(path.basename(input.packPath));
   if (!named) throw new Error("pack file name must be v<code>.rdpack (six to ten digits)");
   if (input.versionCode !== undefined && named.version !== input.versionCode) throw new Error("pack file name carries a different version");
@@ -891,7 +812,6 @@ export function verifyArtifacts(input: VerifyInput) {
     packSha256: packSha,
     audioSha256: audioSha,
     lessonSchemaOk: contentOk,
-    signatureVerified: false,
     zipEntries: zip.entries.map((entry) => entry.name),
     nonceBase64url: header.nonce.toString("base64url"),
     detail,
@@ -947,8 +867,8 @@ export function verifyExport(exportId: string): { verified: boolean; detail: str
       audioPath = lesson.media.audio.path;
       audioDeclaredSha = lesson.media.audio.sha256;
     }
-    const payload = readPayload(exportId) as ManifestPayload;
-    if (payload.package.sha256 !== sha) throw new Error("recorded payload hash mismatch");
+    const record = readPayload(exportId) as PackCatalog;
+    if (record.package.sha256 !== sha) throw new Error("the recorded catalog record describes other bytes");
     // Pack-only releases: the version inside and the name v000003.rdpack are the release (1.0.72: no hash in the name).
     const named = parsePackName(path.basename(row.pack_path));
     if (!named || named.version !== row.version_code) throw new Error("pack file name does not match its version");
@@ -971,7 +891,7 @@ export function verifyExport(exportId: string): { verified: boolean; detail: str
     }
     if (sha256Hex(zip.files[audioPath] ?? Buffer.alloc(0)) !== audioDeclaredSha) throw new Error(`audio bytes differ from ${audioPath}`);
     detail.push(`audio bytes match ${audioPath}`);
-    detail.push("pack-only release (no latest.json or manifest needed)");
+    detail.push("pack-only release: the version and identity live inside the pack");
     return { verified: true, detail };
   } catch (error) {
     detail.push(error instanceof Error ? error.message : String(error));

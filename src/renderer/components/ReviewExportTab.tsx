@@ -327,7 +327,6 @@ export function ReviewExportTab({
                 <CircleCheck size={18} aria-hidden="true" />
                 {t("آماده است", "Done")}
               </h3>
-              <Badge tone={result.usedTestKeys ? "warn" : "ok"}>{result.usedTestKeys ? "test keys" : "studio keys"}</Badge>
             </div>
             <div className="kv">
               <div>
@@ -347,14 +346,14 @@ export function ReviewExportTab({
                   <CopyButton value={result.packSha256} label={t("کپی", "copy")} />
                 </dd>
               </div>
-              {result.manifestSha256 ? (
-                <div>
-                  <dt>latest.json</dt>
-                  <dd>
-                    <Mono>{shortHash(result.manifestSha256, 16)}</Mono>
-                  </dd>
-                </div>
-              ) : null}
+              <div>
+                <dt>catalog.json</dt>
+                <dd className="path-cell">
+                  <span className="tiny muted">{t("مشخصات کامل بسته برای پنل مدیریت محتوا، کنار بسته", "the full pack record for the content panel, next to the pack")}</span>
+                  <CopyButton value={result.catalogPath} label={t("کپی مسیر", "Copy path")} />
+                  <CopyButton value={JSON.stringify(result.catalog, null, 2)} label={t("کپی محتوا", "Copy JSON")} />
+                </dd>
+              </div>
               {result.coverPath ? (
                 <div>
                   <dt>cover</dt>
@@ -447,17 +446,11 @@ export function ReviewExportTab({
             <div className="row gap-sm wrap">
               <Button onClick={() => void openFolder(result.packPath)}>{t("نمایش در پوشه", "Show in folder")}</Button>
               <CopyButton value={result.packPath} label={t("کپی مسیر", "Copy path")} />
-              {result.manifestUrlHint ? <CopyButton value={result.manifestUrlHint} label={t("کپی نشانی انتشار", "Copy publish URL")} /> : null}
             </div>
             <div className="key-row">
               <span className="tiny muted">{t("رمز: ندارد — اندروید خودش باز می‌کند", "password: none — Android opens it itself")}</span>
               <Mono>enc-main</Mono>
             </div>
-            {result.manifestUrlHint ? (
-              <p className="tiny">
-                {t("نشانی انتشار:", "publish URL:")} <Mono>{result.manifestUrlHint}</Mono>
-              </p>
-            ) : null}
           </div>
         ) : null}
 

@@ -186,6 +186,11 @@ function bool(value: unknown, name: string): boolean {
 }
 
 /** Access tier from the renderer (1.0.59): "free" | "premium"; undefined / null = not given. */
+/** `{deletePackages: true}` from the delete dialog; anything else keeps the package folder. */
+function deletePackagesArg(value: unknown): boolean {
+  return !!value && typeof value === "object" && (value as { deletePackages?: unknown }).deletePackages === true;
+}
+
 function accessArg(value: unknown, optional: boolean): ContentAccessTier | undefined {
   if (value === undefined || value === null) {
     if (optional || value === null) return undefined;
@@ -590,9 +595,9 @@ export function registerIpc(): void {
     return dir;
   });
 
-  handle(CH.projectRemove, (_event, projectId: unknown) => {
+  handle(CH.projectRemove, (_event, projectId: unknown, options: unknown) => {
     const project = id(projectId, "projectId");
-    removeProject(project);
+    const outcome = removeProject(project, { archiveRoot: getSettings().archiveDir, deletePackages: !IS_OPERATOR && deletePackagesArg(options) });
     try {
       removeReelsDoc(project);
     } catch {
@@ -604,6 +609,7 @@ export function registerIpc(): void {
       /* the voices store only holds recordings; a leftover file is harmless */
     }
     notifyChanged();
+    return outcome;
   });
 
   handle(CH.mediaSelectAudio, async (_event, projectId: unknown, dropped: unknown) => {
@@ -1174,7 +1180,6 @@ export function registerIpc(): void {
       project,
       {
         displayVersion: raw.displayVersion === undefined ? undefined : str(raw.displayVersion, "displayVersion", 32),
-        manifestBaseUrl: raw.manifestBaseUrl === undefined ? undefined : str(raw.manifestBaseUrl, "manifestBaseUrl", 300),
         access: accessArg(raw.access, true),
         ...packVersionArgs(raw),
       },
@@ -1193,9 +1198,7 @@ export function registerIpc(): void {
       project,
       {
         encryptionKeyId: str(value.encryptionKeyId, "encryptionKeyId", 32),
-        signatureKeyId: str(value.signatureKeyId, "signatureKeyId", 32),
         displayVersion: str(value.displayVersion, "displayVersion", 32),
-        manifestBaseUrl: str(value.manifestBaseUrl, "manifestBaseUrl", 300),
         access: accessArg(value.access, true),
       },
       { archiveRoot: getSettings().archiveDir },
@@ -1214,8 +1217,8 @@ export function registerIpc(): void {
     return bundle;
   });
 
-  handle(CH.exportPublish, async (_event, exportId: unknown, manifestUrl: unknown) => {
-    const outcome = await publishExport(id(exportId, "exportId"), str(manifestUrl, "manifestUrl", 2000));
+  handle(CH.exportPublish, async (_event, exportId: unknown, packUrl: unknown) => {
+    const outcome = await publishExport(id(exportId, "exportId"), str(packUrl, "packUrl", 2000));
     notifyChanged();
     return outcome;
   });
@@ -1402,10 +1405,11 @@ export function registerIpc(): void {
       return outcome;
     })();
   });
-  handle(CH.reeviewDelete, (_event, projectId: unknown) => {
-    deleteReeviewProject(reeviewId(projectId));
+  handle(CH.reeviewDelete, (_event, projectId: unknown, options: unknown) => {
+    const outcome = deleteReeviewProject(reeviewId(projectId), { archiveRoot: getSettings().archiveDir, deletePackages: deletePackagesArg(options) });
     removeRvReelsDoc(reeviewId(projectId));
     notifyChanged();
+    return outcome;
   });
   handle(CH.reeviewSaveDraft, (_event, projectId: unknown, draft: unknown, renamed: unknown, timing: unknown) => {
     const project = reeviewId(projectId);

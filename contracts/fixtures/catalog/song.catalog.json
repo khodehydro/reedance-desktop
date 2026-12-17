@@ -1,0 +1,159 @@
+{
+  "catalogSchemaVersion": 1,
+  "kind": "song",
+  "id": "quiet-step",
+  "language": "en",
+  "locale": "en-GB",
+  "level": "A1",
+  "access": "free",
+  "accessTier": "free",
+  "packageVersion": 3,
+  "packageSizeBytes": 3966,
+  "songId": "quiet-step",
+  "title": "Quiet Step (test only)",
+  "artist": "Reedance Contract Tests",
+  "displayVersion": "1.0.0",
+  "durationMs": 4000,
+  "credits": {
+    "audio": "Silent fixture audio",
+    "lyrics": "Original test text for this repository",
+    "cover": "Fixture cover"
+  },
+  "has": {
+    "story": true,
+    "storyAudio": false,
+    "voices": false,
+    "gapFill": false,
+    "echo": false,
+    "highlights": false,
+    "cover": true
+  },
+  "counts": {
+    "lyricLines": 2,
+    "vocabulary": 4,
+    "grammar": 1,
+    "idioms": 1,
+    "sentences": 1,
+    "vocabularyTables": 1,
+    "questions": {
+      "total": 4,
+      "listening": 0,
+      "speaking": 0,
+      "byType": {
+        "choice": 1,
+        "match": 1,
+        "order": 1,
+        "typing": 1,
+        "speak": 0
+      }
+    },
+    "storyPages": 1,
+    "storyLines": 2,
+    "voiceBoxes": 0,
+    "voiceChecks": 0,
+    "gapFill": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    },
+    "echoLines": 0
+  },
+  "vocabulary": [
+    {
+      "lexemeId": "en:quiet",
+      "lemma": "quiet",
+      "translationFa": "آرام",
+      "translationEn": "calm",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "ipa": "/ˈkwaɪət/"
+    },
+    {
+      "lexemeId": "en:step",
+      "lemma": "step",
+      "translationFa": "قدم",
+      "translationEn": "a step",
+      "partFa": "اسم",
+      "partEn": "noun"
+    },
+    {
+      "lexemeId": "en:keep",
+      "lemma": "keep",
+      "translationFa": "نگه داشتن",
+      "translationEn": "to keep",
+      "partFa": "فعل",
+      "partEn": "verb"
+    },
+    {
+      "lexemeId": "en:hope",
+      "lemma": "hope",
+      "translationFa": "امید",
+      "translationEn": "hope",
+      "partFa": "اسم",
+      "partEn": "noun"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "keep-object",
+      "tagFa": "ساختار جمله",
+      "tagEn": "Sentence pattern",
+      "titleFa": "keep + مفعول + صفت",
+      "titleEn": "Keep + object + adjective"
+    }
+  ],
+  "idioms": [
+    {
+      "id": "one-step",
+      "text": "one step at a time",
+      "translationFa": "قدم‌به‌قدم",
+      "translationEn": "gradually"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "hope-sentence",
+      "text": "I keep hope alive.",
+      "translationFa": "من امید را زنده نگه می‌دارم.",
+      "translationEn": "I hold on to hope."
+    }
+  ],
+  "story": {
+    "title": "The quiet step",
+    "pages": 1,
+    "lines": 2,
+    "audioDurationMs": null
+  },
+  "voices": null,
+  "highlights": null,
+  "package": {
+    "fileName": "v000003.rdpack",
+    "sizeBytes": 3966,
+    "sha256": "0a9d5d6d526ee9d074133b86aefe31305cf58a147e4de22b37adcb1359134f80",
+    "encryptionKeyId": "enc-main",
+    "entries": [
+      {
+        "name": "lesson.json",
+        "sizeBytes": 14190
+      },
+      {
+        "name": "audio.wav",
+        "sizeBytes": 64044
+      },
+      {
+        "name": "cover.png",
+        "sizeBytes": 100
+      }
+    ],
+    "storage": {
+      "keptBytes": 14290,
+      "removableBytes": 64044
+    }
+  },
+  "cover": {
+    "fileName": "cover.png",
+    "mimeType": "image/png",
+    "sizeBytes": 100,
+    "sha256": "c3942599718432315f8644e0c63682f07ab58feb78f69bfe1dbf288d6793b39f"
+  }
+}

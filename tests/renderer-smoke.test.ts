@@ -1418,3 +1418,69 @@ test("1.0.54: ReeView reels — share-card templates, words one by one, palettes
   await wait(700);
   assert.deepEqual(errors, [], errors.join("; "));
 });
+
+test("1.0.73: songs, ReeTalk dialogues and ReeView films can be deleted, with a clear confirmation", async () => {
+  const { window, errors } = await boot("http://localhost/");
+  const doc = window.document;
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  const titles = (): string[] => Array.from(doc.querySelectorAll(".project-card h3")).map((element) => (element.textContent ?? "").trim());
+  const buttonIn = (root: ParentNode, pattern: RegExp): HTMLElement | undefined =>
+    Array.from(root.querySelectorAll("button")).find((button) => pattern.test((button.textContent ?? "").trim())) as unknown as HTMLElement | undefined;
+
+  const deleteCard = async (index: number): Promise<{ title: string; modal: string }> => {
+    const card = doc.querySelectorAll(".project-card")[index];
+    assert.ok(card, `a project card at ${index}`);
+    const title = (card.querySelector("h3")?.textContent ?? "").trim();
+    const remove = buttonIn(card, /^حذف$/);
+    assert.ok(remove, "every project card has a delete button");
+    remove!.click();
+    await wait(60);
+    const modal = doc.querySelector(".modal");
+    assert.ok(modal, "deleting asks first");
+    const text = modal!.textContent ?? "";
+    assert.ok(modal!.querySelector(".toggle input[type=checkbox]"), "the package folder is a separate choice");
+    assert.equal((modal!.querySelector(".toggle input[type=checkbox]") as unknown as HTMLInputElement).checked, false, "packs stay by default");
+    buttonIn(modal!, /^حذف پروژه$/)!.click();
+    await wait(150);
+    assert.equal(doc.querySelector(".modal"), null, "the dialog closes");
+    return { title, modal: text };
+  };
+
+  // A song: cancel first, then delete.
+  const firstCard = doc.querySelectorAll(".project-card")[0];
+  buttonIn(firstCard, /^حذف$/)!.click();
+  await wait(60);
+  assert.match(doc.querySelector(".modal h2")?.textContent ?? "", /^حذف /);
+  buttonIn(doc.querySelector(".modal")!, /^انصراف$/)!.click();
+  await wait(60);
+  assert.equal(doc.querySelector(".modal"), null, "cancel keeps everything");
+  const before = titles();
+  const song = await deleteCard(0);
+  assert.match(song.modal, /این کار برنمی‌گردد/);
+  assert.match(song.modal, /catalog\.json/, "the dialog names what the package folder holds");
+  assert.ok(!titles().includes(song.title), `"${song.title}" is gone from the library`);
+  assert.equal(titles().length >= before.length - 1, true);
+
+  // A ReeTalk dialogue from its own section.
+  const group = Array.from(doc.querySelectorAll(".nav-group")).find((element) => (element.querySelector(".nav-group-title")?.textContent ?? "").includes("ری‌تاک"));
+  const english = Array.from(group!.querySelectorAll(".nav-sub-item")).find((element) => (element.textContent ?? "").includes("انگلیسی")) as unknown as HTMLElement;
+  english.click();
+  await wait(150);
+  const talk = await deleteCard(0);
+  assert.match(talk.modal, /ری‌تاک/);
+  assert.ok(!titles().includes(talk.title));
+
+  // A ReeView film.
+  (Array.from(doc.querySelectorAll(".nav-item")).find((element) => (element.textContent ?? "").includes("ReeView")) as unknown as HTMLElement).click();
+  await wait(200);
+  assert.equal(doc.querySelectorAll(".rv-film").length, 1);
+  (doc.querySelector(".rv-film .rv-danger") as unknown as HTMLElement).click();
+  await wait(60);
+  assert.match(doc.querySelector(".modal h2")?.textContent ?? "", /فیلم ری‌ویو/);
+  assert.match(doc.querySelector(".modal")?.textContent ?? "", /کلیپ‌های بریده‌شده/);
+  assert.ok(doc.querySelector(".rv-steps") === null, "the delete button does not open the film");
+  buttonIn(doc.querySelector(".modal")!, /^حذف پروژه$/)!.click();
+  await wait(200);
+  assert.equal(doc.querySelectorAll(".rv-film").length, 0, "the film is gone");
+  assert.deepEqual(errors, [], errors.join("; "));
+});

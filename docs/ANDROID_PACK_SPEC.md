@@ -3,8 +3,7 @@
 This document is the complete contract for reading **Reedance Studio `.rdpack` release packs**.
 The Android app is the **only** program allowed to read these files. Implement exactly what
 this document describes; the reference implementation is the TypeScript code in this
-repository (`src/main/crypto/pack.ts`, `src/main/crypto/zip.ts`, `src/main/crypto/sign.ts`,
-`src/main/exporter.ts`).
+repository (`src/main/crypto/pack.ts`, `src/main/crypto/zip.ts`, `src/main/exporter.ts`).
 
 ## 1. Embedded key material (embed these exact bytes in the app)
 
@@ -16,24 +15,12 @@ Studio binary and must be embedded in the Android app. The operator never sees o
 | Encryption key id | `enc-main` |
 | AES-256 pack key, hex (32 bytes) | `54a096a2fab980c58aae27f6b92e2716ea5c55ad8de1644c37fc4717ed0f2000` |
 | AES-256 pack key, base64url | `VKCWovq5gMWKrif2uS4nFupcVa2N4WRMN_xHF-0PIAA` |
-| Signing key id | `sig-studio-embedded` |
-| Ed25519 signing seed, hex (32 bytes) | `ab3c2e1b621c98e4332415775a66b514970617c33d06d1e94dc5f2dd7e77ae5f` |
-| Ed25519 signing seed, base64url | `qzwuG2IcmOQzJBV3Wma1FJcGF8M9BtHpTcXy3X53rl8` |
-| Ed25519 raw public key, hex (32 bytes) | `a5ee7bee7a114353c169baf6a50ae3ceb25002418a71632ecf2b012e84ebd4e3` |
-| Ed25519 raw public key, base64url | `pe577noRQ1PBabr2pQrjzrJQAkGKcWMuzysBLoTr1OM` |
 
-**Ed25519 key construction (RFC 8410):**
+There is **no signing key** (Studio 1.0.73): nothing is signed, there is no manifest, and the
+app must delete the former `sig-studio-embedded` key and the test key `sig-test-v1`.
 
-- Private key = PKCS#8 DER: prefix bytes `30 2e 02 01 00 30 05 06 03 2b 65 70 04 22 04 20`
-  followed by the 32-byte seed above.
-- Public key = the raw 32 bytes listed above. It is exactly the last 32 bytes of the SPKI DER
-  of the public key (verified: `der[-32:] === a5ee7bee...`).
-- Verify with the raw 32-byte public key; do **not** use a DER/SPKI wrapper unless you strip it
-  to the last 32 bytes.
-
-If a pack header carries any key id other than `enc-main`, or the manifest carries any signing
-key id other than `sig-studio-embedded`, reject the file with an error — do not attempt to
-decrypt.
+If a pack header carries any key id other than `enc-main`, reject the file with an error — do
+not attempt to decrypt.
 
 ## 2. `.rdpack` container — `RDPACK1` v1
 
@@ -141,9 +128,9 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
   `src/shared/practice.ts`; golden sample `contracts/fixtures/practice-v2.lesson.json`.
 - Golden sample of a Studio 1.0.31 lesson: `contracts/fixtures/android-0.1.7-sample.lesson.json`.
 
-## 5. `latest.json` manifest — legacy only (songs ≤ 1.0.27, ReeTalk ≤ 1.0.33)
+## 5. Versions, the catalog and `catalog.json` (no manifest)
 
-**Studio 1.0.34+ writes no manifest for either kind.** The version is inside the pack (song
+**The Studio writes no manifest for any kind and has no manifest code (1.0.73).** The version is inside the pack (song
 `lesson.json` `release.contentVersionCode`, ReeTalk `dialogue.json` `contentVersionCode`,
 integer 1…2147483647) and the file name repeats it; identity (`songId` / `dialogueId`),
 `targetLanguage` and ReeTalk `categoryId` never change across versions. ReeTalk ids match
@@ -172,33 +159,13 @@ authenticates the bytes), validate `lesson.json` and the sha256 of every entry i
 to equal `packageVersion` and be greater than the installed one. Full Android brief:
 `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
 
-Nothing released ever used a manifest; the signed `latest.json` format below is kept only as the
-contract vector of `sign.ts` (`contracts/fixtures/latest.json`).
-
-Envelope shape (exactly three keys):
-
-```json
-{
-  "signatureKeyId": "sig-studio-embedded",
-  "payload": "<base64url, no padding: the UTF-8 JSON payload bytes>",
-  "signature": "<base64url, no padding: 64-byte Ed25519 signature>"
-}
-```
-
-Signature computation — sign over exactly these concatenated bytes:
-
-```
-UTF8("REEDANCE-MANIFEST-V1\n")  ||  UTF8(signatureKeyId)  ||  UTF8("\n")  ||  payloadBytes
-```
-
-Verify with the raw 32-byte public key from §1. Constraints: payload ≤ 16 KiB, envelope
-≤ 32 KiB, signature exactly 64 bytes. Any failure → reject the manifest (and therefore the
-release) with an error.
-
-Payload fields the app may consume: `manifestVersion: 1`, `songId`, `targetLanguage`,
-`contentVersionCode`, `displayVersion`, `containerVersion: 1`, `lessonSchemaVersion: 1`,
-`releasedAt`, and `package: { fileName, sizeBytes, sha256, encryptionKeyId }`. The
-`package.sha256` must match the hash of the whole `.rdpack` file bytes.
+**`catalog.json` (Studio 1.0.73):** next to every pack the Studio writes `catalog.json`, the full
+record of the newest pack (identity, title, artist/film, level, access, `packageVersion`, size,
+sha256, entries, cover, words, grammar, idioms, question counts …), read back from the pack
+itself and byte-identical on every machine. The content panel imports it instead of typing the
+record by hand. It is unsigned and is never read by the app: the app keeps reading the server
+catalog (`/api/catalog/v1`). Contract `contracts/catalog.schema.json`; guide
+`docs/interop/CATALOG_JSON_FA.md`.
 
 **Removable media (Studio 1.0.60):** the app may delete the media files of an installed pack
 (song `audio.*`, `story.*`, `voice-v-*.*`; ReeTalk `audio.*`; ReeView `clip-c-*.mp4`)
@@ -229,8 +196,7 @@ the version comes from inside the pack. Contract: `docs/interop/PACK_FILE_NAMES_
 2. Parse and decrypt a real `.rdpack` with the header as AAD; a tampered byte anywhere must
    fail with a GCM error.
 3. A pack whose header `keyId` is not `enc-main` is rejected.
-4. A manifest whose `signatureKeyId` is not `sig-studio-embedded`, or whose signature does not
-   verify against the embedded public key, is rejected.
+4. There is no manifest and no signature to check; the version is inside the pack.
 5. Extract all entries; `lesson.json` validates, `media.audio.sha256` matches the `audio.*`
    entry, and `media.storyAudio.sha256` matches the `story.*` entry **when present**.
 6. A song without story audio still opens and shows no story section.
@@ -239,7 +205,6 @@ the version comes from inside the pack. Contract: `docs/interop/PACK_FILE_NAMES_
 
 - `src/main/crypto/pack.ts` — container encode/decode (authoritative byte layout).
 - `src/main/crypto/zip.ts` — ZIP plaintext rules.
-- `src/main/crypto/sign.ts` — Ed25519 manifest signing/verification.
 - `src/main/crypto/appkey.ts` — the embedded constants in code.
 - `src/main/exporter.ts` — how a pack is produced end to end.
 - `tests/handoff.test.ts`, `tests/pack.test.ts`, `tests/story-audio.test.ts` — worked examples

@@ -9,7 +9,7 @@ import {
   type ProjectSummary,
   type TargetLanguage,
 } from "@shared/types";
-import { Archive, BarChart3, CircleAlert, Clock3, Disc3, FileUp, FolderOpen, FolderSearch, History, Layers, MessagesSquare, Music, PackageCheck, PackageOpen, Plus, RefreshCw, ScanSearch, Search, Send, ShieldCheck, Sparkles, Zap, type LucideIcon } from "lucide-react";
+import { Archive, BarChart3, CircleAlert, Clock3, Disc3, FileUp, FolderOpen, FolderSearch, History, Layers, MessagesSquare, Music, PackageCheck, PackageOpen, Plus, RefreshCw, ScanSearch, Search, Send, ShieldCheck, Sparkles, Trash2, Zap, type LucideIcon } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatBytes, formatDate, formatSeconds, shortHash, versionLabel } from "../format";
@@ -27,6 +27,7 @@ import {
 } from "../libraryScope";
 import { Badge, Button, Callout, Empty, Mono, Progress, Section, StatCard, useToast } from "./ui";
 import { DropZone, extensionOf } from "./DropZone";
+import { DeleteProjectDialog, type DeleteTarget } from "./DeleteProjectDialog";
 import { IS_OPERATOR } from "@shared/edition";
 import { KindIcon } from "./KindIcon";
 
@@ -79,6 +80,8 @@ export function LibraryPage({
   const [query, setQuery] = useState("");
   const [verifying, setVerifying] = useState<string | null>(null);
   const [exporting, setExporting] = useState<string | null>(null);
+  /** The project the delete dialog is open for (1.0.73). */
+  const [deleting, setDeleting] = useState<ProjectSummary | null>(null);
   /** Second filter: an artist (songs) or a season (ReeTalk) inside the scope; "" = all. */
   const [facet, setFacet] = useState<FacetValue>("");
 
@@ -180,6 +183,31 @@ export function LibraryPage({
     }
   };
 
+  /** Delete dialog confirmed: the project, its export records and (if chosen) its package folder go. */
+  const removeProject = async (project: ProjectSummary, deletePackages: boolean): Promise<void> => {
+    try {
+      const outcome = await api.projects.remove(project.projectId, { deletePackages });
+      setDeleting(null);
+      toast.push(
+        outcome.packagesDeleted
+          ? t(`«${project.title}» و پوشهٔ بسته‌هایش حذف شدند.`, `"${project.title}" and its package folder were deleted.`)
+          : t(`«${project.title}» حذف شد.`, `"${project.title}" was deleted.`),
+        "ok",
+      );
+      if (deletePackages && !outcome.packagesDeleted && outcome.sharedWith > 0) {
+        toast.push(t("پوشهٔ بسته‌ها ماند: پروژهٔ دیگری همین شناسه را دارد.", "The package folder stayed: another project uses the same id."), "warn");
+      }
+      await onRefresh();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      toast.push(`${t("حذف نشد", "Not deleted")}: ${message.replace(/^Error invoking remote method '[^']+': (Error: )?/, "")}`, "bad");
+    }
+  };
+
+  const deleteTarget: DeleteTarget | null = deleting
+    ? { kind: deleting.kind, title: deleting.title || deleting.songId, contentId: deleting.songId, language: deleting.targetLanguage, exportCount: deleting.exportCount }
+    : null;
+
   /** Card button: the package folder (.rdpack versions, cover) in the file manager. */
   const openFolder = async (project: ProjectSummary): Promise<void> => {
     try {
@@ -200,6 +228,7 @@ export function LibraryPage({
       exportLocked={exporting !== null && exporting !== project.projectId}
       onQuickExport={IS_OPERATOR ? undefined : (item) => void quickExport(item)}
       onOpenFolder={IS_OPERATOR ? undefined : (item) => void openFolder(item)}
+      onDelete={setDeleting}
     />
   );
 
@@ -220,6 +249,13 @@ export function LibraryPage({
   );
 
   return (
+    <>
+    <DeleteProjectDialog
+      target={deleteTarget}
+      allowPackages={!IS_OPERATOR}
+      onCancel={() => setDeleting(null)}
+      onConfirm={(deletePackages) => (deleting ? removeProject(deleting, deletePackages) : Promise.resolve())}
+    />
     <DropZone
       kind="intake"
       disabled={busy === "import"}
@@ -557,6 +593,7 @@ export function LibraryPage({
         </p>
       </div>
     </DropZone>
+    </>
   );
 }
 
@@ -636,6 +673,7 @@ function ProjectCard({
   onOpen,
   onQuickExport,
   onOpenFolder,
+  onDelete,
   exporting = false,
   exportLocked = false,
 }: {
@@ -644,6 +682,7 @@ function ProjectCard({
   onOpen: (projectId: string) => void;
   onQuickExport?: (project: ProjectSummary) => void;
   onOpenFolder?: (project: ProjectSummary) => void;
+  onDelete: (project: ProjectSummary) => void;
   /** This card's export is running. */
   exporting?: boolean;
   /** Another card's export is running. */
@@ -745,6 +784,16 @@ function ProjectCard({
               {t("پوشه", "Folder")}
             </Button>
           ) : null}
+          <Button
+            size="sm"
+            variant="ghost"
+            icon={Trash2}
+            disabled={exporting}
+            onClick={() => onDelete(project)}
+            title={t(`حذف این ${talk ? "مکالمه" : "آهنگ"} از استودیو`, `Delete this ${talk ? "dialogue" : "song"} from the Studio`)}
+          >
+            {t("حذف", "Delete")}
+          </Button>
         </div>
         <span className="tiny">{formatDate(project.updatedAt)}</span>
       </footer>
@@ -808,8 +857,6 @@ function ExportsTable({
                 </td>
                 <td className="tiny">
                   <div>{item.encryptionKeyId}</div>
-                  <div>{item.signatureKeyId}</div>
-                  {item.usedTestKeys ? <Badge tone="warn">TEST</Badge> : null}
                 </td>
                 <td>
                   <div className="badge-stack">

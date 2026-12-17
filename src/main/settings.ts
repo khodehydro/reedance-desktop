@@ -9,9 +9,7 @@ const DEFAULT_SETTINGS: Settings = {
   lang: "fa",
   theme: "dark",
   reducedMotion: false,
-  allowTestKeys: false,
   operatorName: "",
-  defaultManifestBaseUrl: "",
   complianceAckAt: undefined,
   lastProjectId: undefined,
 };
@@ -30,6 +28,9 @@ const RETIRED_KEYS = [
   "publishVoices",
   "publishAccess",
   "publishPractice",
+  // 1.0.73: packs are never signed and have no manifest; no test keys, no manifest URL.
+  "allowTestKeys",
+  "defaultManifestBaseUrl",
 ] as const;
 
 function stripRetired(settings: Settings): void {
