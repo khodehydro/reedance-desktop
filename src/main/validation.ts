@@ -321,6 +321,15 @@ function ajvIssues(errors: ErrorObject[] | null | undefined, root: string): Issu
   if (!errors) return [];
   return errors.map((error) => {
     const location = error.instancePath ? `${root}${error.instancePath}` : root;
+    // The song class was removed in 1.0.67: say so instead of a bare "additional property".
+    if (error.keyword === "additionalProperties" && !error.instancePath && (error.params as { additionalProperty?: string }).additionalProperty === "class") {
+      return {
+        path: `${root}.class`,
+        message:
+          "class is not part of a song any more (removed in Studio 1.0.67): delete the whole key. Teacher voices (voices) and their questions replace it. / کلید class دیگر وجود ندارد (از استودیو 1.0.67 حذف شده): کل کلید را پاک کن؛ ویس‌های مدرس (voices) و سؤال‌هایشان جای آن را گرفته‌اند.",
+        severity: "error" as const,
+      };
+    }
     const extra = error.params && Object.keys(error.params).length ? ` (${JSON.stringify(error.params)})` : "";
     return {
       path: location,

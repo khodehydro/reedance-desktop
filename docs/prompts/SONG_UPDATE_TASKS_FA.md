@@ -1,5 +1,7 @@
 # فهرست کارهای این دور: آهنگ‌ها در Reedance Studio 1.0.31
 
+> **به‌روزرسانی 1.0.67:** «کلاس آهنگ» به‌کلی حذف شده است. هیچ جیسون آهنگی (`.rddraft.json` یا `lesson.json`) کلید `class` ندارد و بسته فایل `class-teacher.*`/`class-model.*` ندارد. ویس‌های مدرس (`voices`) جایش را گرفته‌اند. راهنمای کامل: [`SONG_DRAFT_AGENT_PROMPT_FA.md`](SONG_DRAFT_AGENT_PROMPT_FA.md) بند ۴ بخش ۱.
+
 > **چه چیزی عوض شد:** از استودیو **1.0.31** هیچ گزینه‌ای برای خاموش کردن انتشار نمانده است. بستهٔ هر آهنگ **همیشه** این‌ها را دارد:
 > 1. فقط `.rdpack` + `cover.jpg` کنارش (بدون `latest.json` و `manifests/`)؛
 > 2. نسخه داخل `lesson.json` (`release`)؛

@@ -714,6 +714,8 @@ fun echoLines(lesson: JsonObject, lineLimit: Int = Int.MAX_VALUE): List<EchoLine
 
 ## D2. تغییر فایل‌ها (اندروید)
 
+> پرامپت آماده برای ایجنت اندروید، با شماره‌خط‌های کامیت `09e540f`: [`docs/prompts/ANDROID_CLASS_REMOVAL_PROMPT_FA.md`](../prompts/ANDROID_CLASS_REMOVAL_PROMPT_FA.md).
+
 مسیرها نسبت به `android/app/src/main/java/com/hydro/reedance/` و با شاخهٔ فعلی سنجیده شده‌اند؛ پیش از حذف هر فایل، با grep مطمئن شو که فقط کلاس از آن استفاده می‌کند.
 
 | فایل | کار |

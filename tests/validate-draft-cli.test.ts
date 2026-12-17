@@ -104,7 +104,8 @@ test("1.0.67: the song class is gone; voices replace it (a draft with `class` is
   fs.writeFileSync(withClass, JSON.stringify(draft));
   const refused = run(withClass);
   assert.equal(refused.code, 1, refused.out);
-  assert.match(refused.out, /ERROR +.*class/);
+  assert.match(refused.out, /ERROR +\$\.class: class is not part of a song any more \(removed in Studio 1\.0\.67\): delete the whole key/);
+  assert.match(refused.out, /کلید class دیگر وجود ندارد/, "the agent is told in Persian too");
 });
 
 test("1.0.50: validate:draft recognises a ReeView film JSON (R rules block, W rules are quality)", () => {
