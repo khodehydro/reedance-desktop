@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import {
   decryptPack,
   encryptPack,
   packFileName,
+  packNonce,
   parsePackHeader,
   PACK_MAGIC,
 } from "../src/main/crypto/pack";
@@ -23,8 +26,8 @@ function makeZip(): Buffer {
 
 test("the pack header follows the v1 byte layout exactly", () => {
   const zip = makeZip();
-  const nonce = Buffer.alloc(12, 7);
-  const pack = encryptPack(zip, "enc-local-v1", key, nonce);
+  const nonce = packNonce(zip, "enc-local-v1", key);
+  const pack = encryptPack(zip, "enc-local-v1", key);
   assert.equal(pack.subarray(0, 8).toString("binary"), PACK_MAGIC.toString("binary"));
   assert.equal(pack.readUInt8(8), "enc-local-v1".length);
   assert.equal(pack.subarray(9, 9 + 12).toString("ascii"), "enc-local-v1");
@@ -38,11 +41,35 @@ test("the pack header follows the v1 byte layout exactly", () => {
   assert.deepEqual(reopened.plaintext, zip);
 });
 
-test("every export gets a fresh nonce from the CSPRNG", () => {
+test("packs are deterministic: the same ZIP and key give the same bytes; any change gives another nonce", () => {
   const zip = makeZip();
   const first = encryptPack(zip, "enc-local-v1", key);
-  const second = encryptPack(zip, "enc-local-v1", key);
-  assert.notDeepEqual(parsePackHeader(first).nonce, parsePackHeader(second).nonce);
+  const second = encryptPack(Buffer.from(zip), "enc-local-v1", key);
+  assert.deepEqual(first, second);
+  // One byte of content or another key id: another nonce (a nonce is never reused for other plaintext).
+  const changed = Buffer.from(zip);
+  changed[changed.length - 30] ^= 0x01;
+  assert.notDeepEqual(parsePackHeader(encryptPack(changed, "enc-local-v1", key)).nonce, parsePackHeader(first).nonce);
+  assert.notDeepEqual(parsePackHeader(encryptPack(zip, "enc-other-v1", key)).nonce, parsePackHeader(first).nonce);
+  // The derivation is pinned (docs/CRYPTO.md): HMAC-SHA256(key, label ‖ keyId ‖ 0 ‖ u64be(len) ‖ zip)[0:12].
+  const length = Buffer.alloc(8);
+  length.writeBigUInt64BE(BigInt(zip.length));
+  const expected = crypto
+    .createHmac("sha256", key)
+    .update(Buffer.concat([Buffer.from("reedance-pack/1/nonce\0", "ascii"), Buffer.from("enc-local-v1", "ascii"), Buffer.from([0]), length, zip]))
+    .digest()
+    .subarray(0, 12);
+  assert.deepEqual(parsePackHeader(first).nonce, expected);
+});
+
+test("the contract vector carries the nonce keys.test.json pins", () => {
+  const fixtures = path.join(__dirname, "..", "contracts", "fixtures");
+  const keys = JSON.parse(fs.readFileSync(path.join(fixtures, "keys.test.json"), "utf8")) as { aes256KeyBase64url: string; nonceBase64url: string };
+  const vector = fs.readFileSync(path.join(fixtures, "v000001.rdpack"));
+  const aes = Buffer.from(keys.aes256KeyBase64url, "base64url");
+  const opened = decryptPack(vector, aes);
+  assert.equal(opened.nonce.toString("base64url"), keys.nonceBase64url);
+  assert.deepEqual(encryptPack(opened.plaintext, opened.keyId, aes), vector);
 });
 
 test("pack sizes that do not match the header are rejected", () => {
@@ -58,11 +85,11 @@ test("wrong keys and invalid key ids are rejected", () => {
   assert.throws(() => encryptPack(makeZip(), "enc-x", crypto.randomBytes(16)), /32 byte/);
 });
 
-test("the versioned pack name matches the contract pattern", () => {
-  const sha = "a".repeat(64);
-  assert.equal(packFileName(2, sha), `v000002-${sha}.rdpack`);
-  assert.throws(() => packFileName(0, sha));
-  assert.throws(() => packFileName(1, "A".repeat(64)));
+test("the versioned pack name is the version only (1.0.72)", () => {
+  assert.equal(packFileName(2), "v000002.rdpack");
+  assert.equal(packFileName(1234567), "v1234567.rdpack");
+  assert.throws(() => packFileName(0));
+  assert.throws(() => packFileName(1.5));
 });
 
 test("the ZIP reader refuses traversal, duplicates and unknown entries", () => {

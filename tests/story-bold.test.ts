@@ -274,7 +274,7 @@ test("the Android golden sample is exactly what the exporter writes", () => {
     marks,
     media: { ...media, importedAt: "2026-11-25T10:00:00.000Z" },
     rights,
-    release: { contentVersionCode: 8, displayVersion: "1.2.0", releasedAt: "2026-11-25T10:00:00Z" },
+    release: { contentVersionCode: 8, displayVersion: "1.2.0" },
   });
   assert.deepEqual(validateLessonStructure(lesson), []);
   assert.deepEqual(validateLessonSemantics(lesson, media.durationMs, media.audioSha256).filter((issue) => issue.severity === "error"), []);

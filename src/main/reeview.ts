@@ -28,12 +28,14 @@ import {
   type ReeviewVideo,
   type TimeMap,
 } from "../shared/reeview";
-import type { Issue } from "../shared/types";
+import type { Issue, PackPlacementKind, PackVersionInfo } from "../shared/types";
 import { cleanAccessTier, type ContentAccessTier } from "../shared/access";
 import { packStorage, type PackStorage } from "../shared/packMedia";
 import { assertInside, studioRoot, writeFileAtomic } from "./paths";
 import { validatePublishedReeview, validateReeviewDraft, validateReeviewStructure } from "./reeviewValidation";
 import { decryptPack, encryptPack, packFileName } from "./crypto/pack";
+import { highestVersionFile, placePack } from "./packVersions";
+import { MAX_CONTENT_VERSION, VERSION_LOWER, VERSION_TAKEN } from "../shared/packNames";
 import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ClipEntryName, type ZipEntryInput } from "./crypto/zip";
 import { ensureStudioKeys, getAesKey } from "./keys";
 import { packageDirFor } from "./paths";
@@ -1025,6 +1027,8 @@ const REEVIEW_JSON_MAX_BYTES = 4 * 1024 * 1024;
 export interface ReeviewExportOutcome {
   packPath: string;
   fileName: string;
+  /** 1.0.72: "same" = the export produced byte for byte the file already there. */
+  placement: PackPlacementKind;
   sha256: string;
   bytes: number;
   versionCode: number;
@@ -1036,17 +1040,17 @@ export interface ReeviewExportOutcome {
   storage?: PackStorage;
 }
 
-function nextReeviewVersion(doc: ReeviewProjectDoc, dir: string): number {
-  let best = Math.max(0, ...doc.exports.map((record) => record.contentVersionCode));
-  try {
-    for (const file of fs.readdirSync(dir)) {
-      const match = /^v(\d{6,10})-[a-f0-9]{64}\.rdpack$/.exec(file);
-      if (match) best = Math.max(best, Number(match[1]));
-    }
-  } catch {
-    /* no folder yet */
-  }
-  return best + 1;
+/** Newest version built for this film on this computer (its export records and `v000003.rdpack` files); 0 = none. */
+function highestReeviewVersion(doc: ReeviewProjectDoc, dir: string | null): number {
+  return Math.max(0, highestVersionFile(dir), ...doc.exports.map((record) => record.contentVersionCode));
+}
+
+/** The version field of the ReeView export (1.0.72): chosen by the owner, never counted by exports. */
+export function reeviewPackVersionInfo(projectId: string, archiveRoot: string): PackVersionInfo {
+  const doc = readReeviewDoc(projectId);
+  const dir = archiveRoot ? packageDirFor(archiveRoot, doc.draft.targetLanguage, doc.draft.movieId) : null;
+  const highest = highestReeviewVersion(doc, dir);
+  return { highest, suggested: Math.max(1, highest) };
 }
 
 /**
@@ -1057,7 +1061,22 @@ function nextReeviewVersion(doc: ReeviewProjectDoc, dir: string): number {
 export function exportReeviewPack(
   projectId: string,
   archiveRoot: string,
-  options: { access?: ContentAccessTier } = {},
+  options: { access?: ContentAccessTier; versionCode?: number; replaceVersion?: boolean } = {},
+): ReeviewExportOutcome {
+  if (options.versionCode !== undefined || options.replaceVersion) return exportReeviewPackAt(projectId, archiveRoot, options);
+  // No version chosen: unchanged cards rebuild the newest version (the same file); changed ones become the next version.
+  try {
+    return exportReeviewPackAt(projectId, archiveRoot, options);
+  } catch (error) {
+    if (!(error instanceof Error) || !error.message.startsWith(VERSION_TAKEN)) throw error;
+    return exportReeviewPackAt(projectId, archiveRoot, { ...options, versionCode: reeviewPackVersionInfo(projectId, archiveRoot).highest + 1 });
+  }
+}
+
+function exportReeviewPackAt(
+  projectId: string,
+  archiveRoot: string,
+  options: { access?: ContentAccessTier; versionCode?: number; replaceVersion?: boolean },
 ): ReeviewExportOutcome {
   if (!archiveRoot) throw new Error("choose the archive folder in Settings first / اول پوشهٔ آرشیو را در تنظیمات انتخاب کنید");
   if (options.access !== undefined && !cleanAccessTier(options.access)) throw new Error('access must be "free" or "premium"');
@@ -1078,7 +1097,17 @@ export function exportReeviewPack(
 
   const dir = packageDirFor(archiveRoot, doc.draft.targetLanguage, doc.draft.movieId);
   fs.mkdirSync(dir, { recursive: true });
-  const versionCode = nextReeviewVersion(doc, dir);
+  // 1.0.72: the owner's version; the same film, cards and version always give the same pack.
+  const highest = highestReeviewVersion(doc, dir);
+  const versionCode = options.versionCode ?? Math.max(1, highest);
+  if (!Number.isInteger(versionCode) || versionCode < 1 || versionCode > MAX_CONTENT_VERSION) {
+    throw new Error(`the version must be a whole number 1…${MAX_CONTENT_VERSION} / شمارهٔ نسخه باید عدد صحیح ۱ تا ${MAX_CONTENT_VERSION} باشد`);
+  }
+  if (versionCode < highest) {
+    throw new Error(
+      `${VERSION_LOWER}: v${versionCode} is lower than v${highest}, the newest version built for this film / نسخهٔ ${versionCode} از نسخهٔ ${highest} (آخرین نسخهٔ ساخته‌شده) پایین‌تر است`,
+    );
+  }
   const published = buildPublishedReeview(doc.draft, doc.clips, versionCode, tier);
   const problems = validatePublishedReeview(published).filter((item) => item.severity === "error");
   if (problems.length) throw new Error(`reeview.json is not valid:\n${formatList(problems)}`);
@@ -1114,14 +1143,15 @@ export function exportReeviewPack(
   if (film.access?.tier !== tier) throw new Error("verification failed: reeview.json does not carry the chosen access");
 
   const sha = crypto.createHash("sha256").update(pack).digest("hex");
-  const fileName = packFileName(versionCode, sha);
+  const fileName = packFileName(versionCode);
   const packPath = assertInside(dir, path.join(dir, fileName));
-  if (!fs.existsSync(packPath)) writeFileAtomic(packPath, pack, 0o444);
+  const placement = placePack(doc.draft.movieId, packPath, pack, versionCode, !!options.replaceVersion);
   writeReeviewDoc({
     ...doc,
     contentVersionCode: versionCode,
     exports: [
-      ...doc.exports,
+      // One record per version: the same bytes again or a rebuilt (unpublished) version replace it.
+      ...doc.exports.filter((record) => record.contentVersionCode !== versionCode),
       {
         at: now(),
         fileName,
@@ -1136,6 +1166,7 @@ export function exportReeviewPack(
   return {
     packPath,
     fileName,
+    placement,
     sha256: sha,
     bytes: pack.length,
     versionCode,

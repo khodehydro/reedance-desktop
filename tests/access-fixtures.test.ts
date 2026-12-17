@@ -51,7 +51,6 @@ test("catalog cases: verdict and the tier the app enforces", () => {
       ...(record.kind === "song" ? { songId: record.contentId } : { dialogueId: record.contentId, categoryId: inspection.categoryId }),
       language: "en",
       packageVersion: record.version,
-      packageSha256: record.sha256,
       packageSizeBytes: record.sizeBytes,
       ...(item.catalogAccess !== null ? { access: item.catalogAccess } : {}),
     };

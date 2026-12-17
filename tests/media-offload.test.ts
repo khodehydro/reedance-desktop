@@ -38,11 +38,10 @@ test("decideUpdate: same pack with media removed is restore-media, never up-to-d
   assert.equal(byName.get("song-same-pack-complete")?.expect, "up-to-date");
   assert.equal(byName.get("song-newer-while-media-removed")?.expect, "update");
   assert.equal(byName.get("song-older-while-media-removed")?.expect, "refuse");
-  assert.equal(byName.get("song-same-version-other-hash-media-removed")?.expect, "refuse");
   assert.equal(byName.get("song-simple-name-media-removed")?.expect, "restore-media");
   assert.equal(byName.get("reeview-newer-while-media-removed")?.expect, "update");
   assert.equal(
-    decideUpdate({ kind: "song", songId: "x", language: "en", packageVersion: 2 }, { version: 2, sha256: "a".repeat(64), mediaRemoved: true }).action,
+    decideUpdate({ kind: "song", songId: "x", language: "en", packageVersion: 2 }, { version: 2, mediaRemoved: true }).action,
     "restore-media",
   );
 });
@@ -51,11 +50,10 @@ test("planMediaRestore restores only the removed groups of the installed JSON", 
   const byName = new Map(committed.restore.map((item) => [item.name, item]));
   assert.deepEqual(byName.get("song-restore-song-audio")?.files, ["audio.wav"]);
   assert.equal(byName.get("song-nothing-removed")?.expect, "nothing-removed");
-  assert.equal(byName.get("song-other-hash-refused")?.expect, "refuse");
   assert.equal(byName.get("reeview-restore-all-clips")?.files.length, 5);
 
   const lesson = JSON.parse(fs.readFileSync(path.join(fixtures, "voices.lesson.json"), "utf8")) as unknown;
-  const plan = planMediaRestore("song", lesson, { version: 3, sha256: "b".repeat(64), removed: ["voices"] }, { version: 3, sha256: "b".repeat(64) });
+  const plan = planMediaRestore("song", lesson, { version: 3, removed: ["voices"] }, { version: 3 });
   assert.equal(plan.action, "restore-media");
   if (plan.action === "restore-media")
     assert.deepEqual(

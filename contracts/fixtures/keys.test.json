@@ -2,7 +2,7 @@
   "testOnly": true,
   "encryptionKeyId": "enc-test-v1",
   "aes256KeyBase64url": "EWTiwF5uDDU5h5G89KH4X9Gp5l7LEzw_yXUGMXSZ8lE",
-  "nonceBase64url": "DJYKx5GkoX32-zwi",
+  "nonceBase64url": "Yu6fDGg0l-n0ZgxC",
   "signatureKeyId": "sig-test-v1",
   "ed25519PublicKeyBase64url": "sMQwDFVZoBEz8MRDx4B4VtDyrO6NeH28NMnDmYXQ6ZE",
   "ed25519SeedBase64url": "NduDW5VhRa4TZ6vEWHBTCD48fIDzN8gB81-p3By3oWU"

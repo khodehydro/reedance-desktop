@@ -43,7 +43,7 @@ A pack is a raw byte sequence (not a file extension trick — the file is exactl
 offset 0..8       magic   "RDPACK1\0" (ASCII, 8 bytes)
 offset 8          L       uint8, length of the keyId string, 1..32
 offset 9..9+L     keyId   ASCII, matches ^enc-[a-z0-9-]+$
-offset 9+L..21+L  nonce   12 bytes, fresh CSPRNG per export (never repeated)
+offset 9+L..21+L  nonce   12 bytes, derived from the content (Studio 1.0.72, see below)
 offset 21+L..29+L plen    uint64 big-endian, length of the ZIP plaintext (1 .. 256 MiB)
 offset 29+L..29+L+plen   AES-256-GCM ciphertext of the ZIP plaintext
 offset ...              16-byte GCM tag
@@ -57,6 +57,14 @@ Decryption (`aes-256-gcm`, key = the 32-byte pack key above, nonce = from the he
    additional authenticated data. No re-serialization, no padding, no extra fields.
 3. Decrypt and verify the GCM tag. Any mismatch (wrong key, tampering, corrupt file) must fail.
 4. The result is the ZIP plaintext described in §3.
+
+**Deterministic packs (Studio 1.0.72).** The nonce is
+`HMAC-SHA256(key, "reedance-pack/1/nonce\0" ‖ keyId (ASCII) ‖ 0x00 ‖ uint64BE(plen) ‖ zip)[0:12]`,
+so the same ZIP always gives the same pack, on every computer, and any change of content gives
+another nonce (never reused for different plaintext). Nothing in a pack depends on time, chance
+or the machine (fixed ZIP times and entry order, no `releasedAt`, bit-exact ReeView clips). The
+reader needs no change: it takes the nonce from the header as before. Vector:
+`contracts/fixtures/keys.test.json` (`nonceBase64url`) with `contracts/fixtures/v000001.rdpack`.
 
 Constraints: plaintext length `1 .. 268 435 456` (256 MiB); no other versions exist in v1.
 
@@ -93,11 +101,11 @@ audio by `sha256` and duration:
 
 If `storyAudio` is present, verify its `sha256` against the extracted `story.*` bytes.
 
-- `release` (optional, Studio 1.0.28, `contracts/lesson-release.fragment.json`):
-  `{ contentVersionCode: 1..2147483647, displayVersion: "x.y.z", releasedAt: "…Z" }`, no other
-  keys. Always written by Studio 1.0.31+ (no setting). When present,
-  `contentVersionCode` equals the `v<code>` of the file name and is the anti-rollback number
-  for a pack installed without a manifest.
+- `release` (required, `contracts/lesson-release.fragment.json`):
+  `{ contentVersionCode: 1..2147483647, displayVersion: "x.y.z" }`, no other keys (1.0.72: no
+  `releasedAt` — a date would make packs differ). `contentVersionCode` is chosen by the owner in
+  Studio, equals the `v<code>` of a versioned file name and the catalog `packageVersion`, and is
+  the number the app compares with the installed version.
 - `highlights` (optional, Studio 1.0.26, `contracts/lesson-highlights.fragment.json`): always
   written by Studio 1.0.31+ when the song has a selection. Key words of
   `highlights.vocabulary` are drawn bold in song-language lyric lines (by token `lexemeId`).
@@ -140,11 +148,12 @@ If `storyAudio` is present, verify its `sha256` against the extracted `story.*` 
 integer 1…2147483647) and the file name repeats it; identity (`songId` / `dialogueId`),
 `targetLanguage` and ReeTalk `categoryId` never change across versions. ReeTalk ids match
 `^[a-z]{2}-t[0-9]{2}-s[0-9]{2}$` and start with the dialogue language. The catalog
-(`/api/catalog/v1`) carries `packageVersion` read from the pack. App rules (reference
-implementation `src/main/packCheck.ts`): no install → download; higher version → update;
-same version and hash → up to date; same version with another hash → error; lower → refuse (no
-rollback); after download, every identity field, the version, sha256 and size must equal the
-catalog record, otherwise keep the previous install. Real packs and 23 expected outcomes:
+(`/api/catalog/v1`) carries `packageVersion` (the same number the owner gave the pack; no
+`packageSha256`, `packageSizeBytes` only for progress). App rules (reference implementation
+`src/main/packCheck.ts`): no install → download; `packageVersion` higher than the installed
+version → update button; equal → up to date; lower → nothing (no rollback); after download,
+every identity field and the version inside the pack must equal the catalog record, otherwise
+keep the previous install. Real packs and expected outcomes:
 `contracts/fixtures/android-packs/index.json`.
 
 **Access (Studio 1.0.62):** every pack carries `access` and every catalog record must carry the
@@ -157,15 +166,14 @@ a changed tier ships as a new version). Real packs (including three refused ones
 
 **Songs (Studio 1.0.28+) have no manifest:** the release is the `.rdpack` alone (plus a readable
 `cover.*` next to it for the catalog image link). The app installs it from the catalog
-`packageUrl`: download with a size cap, check the file name pattern of §6, `sha256(file)` equals
-the name, decrypt (GCM authenticates the bytes), validate `lesson.json`, check `songId` /
-`targetLanguage` against the catalog item, and require the version (`release.contentVersionCode`,
-else the file-name code) to be greater than the installed one. Older song releases that still
-have a `latest.json` keep working through the path below. Full Android brief:
+`packageUrl`: download with a size cap, check the file name pattern of §6, decrypt (GCM
+authenticates the bytes), validate `lesson.json` and the sha256 of every entry it declares, check
+`songId` / `targetLanguage` against the catalog item, and require `release.contentVersionCode`
+to equal `packageVersion` and be greater than the installed one. Full Android brief:
 `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
 
-Older ReeTalk releases (≤ 1.0.33) wrote a sibling `latest.json` per release. An app that still reads one **must** verify the
-Ed25519 signature before trusting anything in it.
+Nothing released ever used a manifest; the signed `latest.json` format below is kept only as the
+contract vector of `sign.ts` (`contracts/fixtures/latest.json`).
 
 Envelope shape (exactly three keys):
 
@@ -196,23 +204,23 @@ Payload fields the app may consume: `manifestVersion: 1`, `songId`, `targetLangu
 (song `audio.*`, `story.*`, `voice-v-*.*`; ReeTalk `audio.*`; ReeView `clip-c-*.mp4`)
 to free storage while the content JSON and cover stay, and every word, mark, review card and
 result keyed by it is untouched. No format change: each media file is a separate entry with its
-`sha256` in the content JSON. With media removed, the same version and hash in the catalog is
-`restore-media` (not up to date): the same pack is downloaded, its sha256 must equal the
-installed one, and only the removed files are put back, each checked against the installed JSON;
+`sha256` in the content JSON. With media removed, the same version in the catalog is
+`restore-media` (not up to date): the same pack is downloaded (deterministic: the same version is
+the same file), and only the removed files are put back, each checked against the installed JSON;
 a higher version is a normal update. Reference `src/shared/packMedia.ts`, `decideUpdate` in
 `src/main/packCheck.ts`; cases `contracts/fixtures/media-offload/index.json`; Android guide
 `docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md`.
 
 ## 6. File naming
 
-Packs are named `v<versionCode padded to 6 digits>-<sha256 hex of the whole pack bytes>.rdpack`,
-e.g. `v000001-923db414….rdpack`. Multiple versions of one song may exist side by side; the
-highest `v<code>` is the newest. The code in the name must equal the version inside the pack.
+Packs are named `v<versionCode padded to 6 digits>.rdpack` (Studio 1.0.72), e.g.
+`v000003.rdpack`. Multiple versions of one song may exist side by side; the highest `v<code>` is
+the newest. The code in the name must equal the version inside the pack. The old
+`v000001-<sha256>.rdpack` shape is not a pack name any more.
 
 **Simple names (Studio 1.0.35):** a hosted pack may also be called e.g. `01.rdpack`
 (`^[a-z0-9][a-z0-9_-]{0,63}\.rdpack$`, not starting with `v` + digit). Such a name means nothing:
-the version comes from inside the pack and the expected hash from catalog `packageSha256`
-(required for simple names). Contract: `docs/interop/PACK_FILE_NAMES_FA.md`; reference
+the version comes from inside the pack. Contract: `docs/interop/PACK_FILE_NAMES_FA.md`; reference
 `src/shared/packNames.ts`; Android brief `docs/prompts/ANDROID_SIMPLE_PACK_NAMES_PROMPT_FA.md`.
 
 ## 7. Acceptance checklist (test your implementation against this)

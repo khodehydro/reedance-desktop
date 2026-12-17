@@ -30,7 +30,7 @@ import { writePackageCover } from "./media";
 import { purgePackManifests } from "./songPacks";
 import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
-import { decryptPack, encryptPack, packFileName, parsePackHeader } from "./crypto/pack";
+import { decryptPack, encryptPack, packFileName, packNonce, parsePackHeader } from "./crypto/pack";
 import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ZipEntryInput, type ZipProfile } from "./crypto/zip";
 import { normalizeKey, validatePublishedVoices, validateLessonSemantics, validateLessonStructure } from "./validation";
 import { voicesForExport } from "./voices";
@@ -39,6 +39,9 @@ import { resolveExportAccess, type AccessDecision } from "./contentAccess";
 import { ACCESS_MISSING, readPackAccess, type ContentAccessTier } from "../shared/access";
 import { packStorage } from "../shared/packMedia";
 import { practiceSummary } from "../shared/practice";
+import { MAX_CONTENT_VERSION, parsePackName, VERSION_LOWER, VERSION_TAKEN } from "../shared/packNames";
+import type { PackVersionInfo } from "../shared/types";
+import { highestVersionFile, placePack } from "./packVersions";
 
 const LESSON_MAX_BYTES = 4 * 1024 * 1024;
 const PACK_MAX_BYTES = 256 * 1024 * 1024;
@@ -54,6 +57,13 @@ export interface ExportOptions {
    * pack (1.0.62).
    */
   access?: ContentAccessTier;
+  /**
+   * 1.0.72: the version the owner chose. Omitted: the newest built version when the content is
+   * unchanged (the same file again), otherwise the next one (1 for the first export).
+   */
+  versionCode?: number;
+  /** 1.0.72: rebuild a version that already has a file with other bytes (only for a version never published). */
+  replaceVersion?: boolean;
 }
 
 export interface ExportContext {
@@ -64,20 +74,69 @@ function ensureDir(dir: string): void {
   fs.mkdirSync(dir, { recursive: true });
 }
 
-function nextFreeVersion(songId: string, songDir: string): number {
-  const fromDb = Number(scalar<number>("SELECT COALESCE(MAX(version_code), 0) FROM exports WHERE song_id = ?", [songId]) ?? 0);
-  let fromFiles = 0;
-  try {
-    for (const file of fs.readdirSync(songDir)) {
-      const match = /^v(\d{6,10})-[a-f0-9]{64}\.rdpack$/.exec(file);
-      if (match) fromFiles = Math.max(fromFiles, Number(match[1]));
-    }
-  } catch {
-    fromFiles = 0;
+/** Highest version built for this id on this computer (database and `v000003.rdpack` files); 0 = none. */
+function highestBuiltVersion(contentId: string, dir: string | null): number {
+  const fromDb = Number(scalar<number>("SELECT COALESCE(MAX(version_code), 0) FROM exports WHERE song_id = ?", [contentId]) ?? 0);
+  return Math.max(fromDb, highestVersionFile(dir));
+}
+
+/**
+ * Versions (1.0.72) are chosen by the owner and never counted by exports: the
+ * same content and the same version always give the same file, on every
+ * computer. Without a request the newest built version is rebuilt (1 for a
+ * first export). A version below the newest built one is refused (phones never
+ * go back).
+ */
+export function resolvePackVersion(contentId: string, dir: string | null, requested?: number): number {
+  const highest = highestBuiltVersion(contentId, dir);
+  const version = requested ?? Math.max(1, highest);
+  if (!Number.isInteger(version) || version < 1 || version > MAX_CONTENT_VERSION) {
+    throw new Error(`the version must be a whole number 1…${MAX_CONTENT_VERSION} / شمارهٔ نسخه باید عدد صحیح ۱ تا ${MAX_CONTENT_VERSION} باشد`);
   }
-  const next = Math.max(fromDb, fromFiles) + 1;
-  if (next > 2147483647) throw new Error("contentVersionCode limit reached for this song");
-  return next;
+  if (version < highest) {
+    throw new Error(
+      `${VERSION_LOWER}: v${version} is lower than v${highest}, the newest version built for "${contentId}"; phones never go back to a lower version / نسخهٔ ${version} از نسخهٔ ${highest} (آخرین نسخهٔ ساخته‌شده) پایین‌تر است؛ گوشی‌ها هرگز به نسخهٔ پایین‌تر برنمی‌گردند`,
+    );
+  }
+  return version;
+}
+
+/** The version field of the export section (1.0.72). */
+export function packVersionInfo(contentId: string, dir: string | null): PackVersionInfo {
+  const highest = highestBuiltVersion(contentId, dir);
+  return { highest, suggested: Math.max(1, highest) };
+}
+
+/** The database row of a built version, when it still describes exactly these bytes. */
+function sameExportRow(contentId: string, versionCode: number, packSha: string): string | null {
+  const row = get<{ export_id: string; pack_sha256: string }>("SELECT export_id, pack_sha256 FROM exports WHERE song_id = ? AND version_code = ?", [
+    contentId,
+    versionCode,
+  ]);
+  return row && row.pack_sha256 === packSha ? row.export_id : null;
+}
+
+/** A published version is on phones: it can never get other bytes, only a higher version can follow it. */
+function assertUnpublished(contentId: string, versionCode: number): void {
+  const published = scalar<number>(
+    "SELECT COUNT(*) FROM publications p JOIN exports e ON e.export_id = p.export_id WHERE e.song_id = ? AND e.version_code = ?",
+    [contentId, versionCode],
+  );
+  if (Number(published ?? 0) > 0) {
+    throw new Error(
+      `${VERSION_TAKEN}: v${versionCode} of "${contentId}" is published; raise the version instead / نسخهٔ ${versionCode} منتشر شده و جایگزین‌شدنی نیست؛ شمارهٔ نسخه را بالا ببرید`,
+    );
+  }
+}
+
+/** Forget the record of a version that is rebuilt with other bytes (one row per id and version). */
+function dropExportRows(contentId: string, versionCode: number): void {
+  for (const row of all<{ export_id: string }>("SELECT export_id FROM exports WHERE song_id = ? AND version_code = ?", [contentId, versionCode])) {
+    run("DELETE FROM publications WHERE export_id = ?", [row.export_id]);
+    run("DELETE FROM export_lexemes WHERE export_id = ?", [row.export_id]);
+    run("DELETE FROM export_counts WHERE export_id = ?", [row.export_id]);
+    run("DELETE FROM exports WHERE export_id = ?", [row.export_id]);
+  }
 }
 
 /**
@@ -118,6 +177,8 @@ export interface QuickExportInput {
   displayVersion?: string;
   manifestBaseUrl?: string;
   access?: ContentAccessTier;
+  versionCode?: number;
+  replaceVersion?: boolean;
 }
 
 /**
@@ -138,9 +199,19 @@ export function runQuickExport(projectId: string, input: QuickExportInput, conte
       displayVersion: /^\d+\.\d+\.\d+$/.test(requested) ? requested : "1.0.0",
       manifestBaseUrl: (input.manifestBaseUrl ?? "").trim(),
       ...(input.access !== undefined ? { access: input.access } : {}),
+      ...(input.versionCode !== undefined ? { versionCode: input.versionCode } : {}),
+      ...(input.replaceVersion ? { replaceVersion: true } : {}),
     },
     context,
   );
+}
+
+/** The version field of the export section for a project (song or ReeTalk). */
+export function projectPackVersionInfo(projectId: string, context: ExportContext): PackVersionInfo {
+  const stored = readProjectContent(loadProject(projectId));
+  const contentId = isReeTalkContent(stored) ? stored.dialogueId : stored.songId;
+  const dir = context.archiveRoot ? packageDirFor(context.archiveRoot, stored.targetLanguage, contentId) : null;
+  return packVersionInfo(contentId, dir);
 }
 
 /** Package folder `<archive>/<lang>/<id>/`; ReeTalk also keeps its `manifests/` copies there. */
@@ -164,7 +235,19 @@ export function songArchiveDir(context: ExportContext, targetLanguage: string, s
  */
 export function runExport(projectId: string, options: ExportOptions, context: ExportContext): ExportOutcome {
   const content = readProjectContent(loadProject(projectId));
-  return isReeTalkContent(content) ? runReeTalkExport(projectId, options, context) : runSongExport(projectId, options, context);
+  const go = (chosen: ExportOptions): ExportOutcome =>
+    isReeTalkContent(content) ? runReeTalkExport(projectId, chosen, context) : runSongExport(projectId, chosen, context);
+  if (options.versionCode !== undefined || options.replaceVersion) return go(options);
+  // No version chosen (library card, one call): unchanged content rebuilds the newest version
+  // (the same file); changed content becomes the next version. A chosen version is never moved.
+  try {
+    return go(options);
+  } catch (error) {
+    if (!(error instanceof Error) || !error.message.startsWith(VERSION_TAKEN)) throw error;
+    const contentId = isReeTalkContent(content) ? content.dialogueId : content.songId;
+    const dir = context.archiveRoot ? packageDirFor(context.archiveRoot, content.targetLanguage, contentId) : null;
+    return go({ ...options, versionCode: highestBuiltVersion(contentId, dir) + 1 });
+  }
 }
 
 function assertExportLock(report: ReturnType<typeof preflight>, kind: "song" | "reetalk"): void {
@@ -211,14 +294,14 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   assertStableIdentity(stored.songId, stored.targetLanguage);
   const access = resolveExportAccess(stored.songId, options.access, projectId);
   const songDir = songArchiveDir(context, stored.targetLanguage, stored.songId, false);
-  const versionCode = nextFreeVersion(stored.songId, songDir);
+  const versionCode = resolvePackVersion(stored.songId, songDir, options.versionCode);
+  // Local record only (database); nothing time-dependent goes into the pack (1.0.72).
   const releasedAt = nowIso();
   // 1.0.31: the version always travels inside lesson.json (no setting any more).
   const embedRelease = true;
   const built = buildLessonForExport(projectId, access.tier, {
     contentVersionCode: versionCode,
     displayVersion: options.displayVersion,
-    releasedAt,
   });
   const media = built.media;
   let lesson = built.lesson;
@@ -310,14 +393,9 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     }
   }
 
-  const fileName = packFileName(versionCode, packSha);
+  const fileName = packFileName(versionCode);
   const packPath = path.join(songDir, fileName);
-  if (fs.existsSync(packPath)) {
-    const existing = fs.readFileSync(packPath);
-    if (sha256Hex(existing) !== packSha) throw new Error("an unrelated pack already occupies this version path");
-  } else {
-    writeFileAtomic(packPath, pack, 0o444);
-  }
+  const placement = placePack(stored.songId, packPath, pack, versionCode, !!options.replaceVersion, () => assertUnpublished(stored.songId, versionCode));
   // Readable cover next to the pack (best effort: the pack is the contract).
   let coverPath: string | undefined;
   if (coverBytes && media.coverExtension) {
@@ -364,9 +442,12 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     access: access.tier,
   });
 
-  const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  // The same bytes as the recorded version keep their record; anything else replaces it (one row per id and version).
+  const kept = sameExportRow(lesson.songId, versionCode, packSha);
+  const exportId = kept ?? `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   const revision = get<{ revision_id: string }>("SELECT revision_id FROM revisions WHERE project_id = ? ORDER BY imported_at DESC LIMIT 1", [projectId]);
-  transaction(() => {
+  if (!kept) transaction(() => {
+    dropExportRows(lesson.songId, versionCode);
     run(
       `INSERT INTO exports(export_id, project_id, revision_id, song_id, version_code, display_version, pack_path, pack_sha256, pack_size,
         manifest_path, manifest_sha256, payload_json, encryption_key_id, signature_key_id, used_test_keys, exported_at, file_state,
@@ -437,6 +518,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     versionCode,
     displayVersion: options.displayVersion,
     packPath,
+    placement,
     packSha256: packSha,
     packSize: pack.length,
     manifestPath: "",
@@ -484,7 +566,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   assertStableIdentity(stored.dialogueId, stored.targetLanguage, stored.categoryId);
   const access = resolveExportAccess(stored.dialogueId, options.access, projectId);
   const songDir = songArchiveDir(context, stored.targetLanguage, stored.dialogueId, false);
-  const versionCode = nextFreeVersion(stored.dialogueId, songDir);
+  const versionCode = resolvePackVersion(stored.dialogueId, songDir, options.versionCode);
   const built = buildReeTalkForExport(projectId, versionCode, access.tier);
   const media = built.media;
   const dialogue: ReetalkDialogue = built.dialogue;
@@ -525,14 +607,11 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
   if (pack.length > PACK_MAX_BYTES) throw new Error("pack exceeds the 256 MiB contract limit");
   const packSha = sha256Hex(pack);
 
-  const fileName = packFileName(versionCode, packSha);
+  const fileName = packFileName(versionCode);
   const packPath = path.join(songDir, fileName);
-  if (fs.existsSync(packPath)) {
-    const existing = fs.readFileSync(packPath);
-    if (sha256Hex(existing) !== packSha) throw new Error("an unrelated pack already occupies this version path");
-  } else {
-    writeFileAtomic(packPath, pack, 0o444);
-  }
+  const placement = placePack(stored.dialogueId, packPath, pack, versionCode, !!options.replaceVersion, () =>
+    assertUnpublished(stored.dialogueId, versionCode),
+  );
 
   // 1.0.34 (package-version handoff): the .rdpack is the whole ReeTalk release
   // too — dialogue.json carries the version and identity. No latest.json or
@@ -580,9 +659,12 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     access: access.tier,
   });
 
-  const exportId = `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  // The same bytes as the recorded version keep their record; anything else replaces it (one row per id and version).
+  const kept = sameExportRow(dialogue.dialogueId, versionCode, packSha);
+  const exportId = kept ?? `exp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   const revision = get<{ revision_id: string }>("SELECT revision_id FROM revisions WHERE project_id = ? ORDER BY imported_at DESC LIMIT 1", [projectId]);
-  transaction(() => {
+  if (!kept) transaction(() => {
+    dropExportRows(dialogue.dialogueId, versionCode);
     run(
       `INSERT INTO exports(export_id, project_id, revision_id, song_id, version_code, display_version, pack_path, pack_sha256, pack_size,
         manifest_path, manifest_sha256, payload_json, encryption_key_id, signature_key_id, used_test_keys, exported_at, file_state,
@@ -643,6 +725,7 @@ function runReeTalkExport(projectId: string, options: ExportOptions, context: Ex
     versionCode,
     displayVersion: options.displayVersion,
     packPath,
+    placement,
     packSha256: packSha,
     packSize: pack.length,
     manifestPath: "",
@@ -796,10 +879,13 @@ export function verifyArtifacts(input: VerifyInput) {
   }
 
   // Songs (1.0.28) and ReeTalk (1.0.34) carry no manifest: the file itself is the release.
-  const named = /^v(\d{6,10})-([a-f0-9]{64})\.rdpack$/.exec(path.basename(input.packPath));
-  if (!named || named[2] !== packSha) throw new Error("pack file name must be v<code>-<sha256 of the file>.rdpack");
-  if (input.versionCode !== undefined && Number(named[1]) !== input.versionCode) throw new Error("pack file name carries a different version");
-  detail.push("pack-only release: the version and identity live inside the pack; the file name carries version and sha256");
+  const named = parsePackName(path.basename(input.packPath));
+  if (!named) throw new Error("pack file name must be v<code>.rdpack (six to ten digits)");
+  if (input.versionCode !== undefined && named.version !== input.versionCode) throw new Error("pack file name carries a different version");
+  // Deterministic packs (1.0.72): the nonce is the one derived from the key and the ZIP, never random.
+  if (!header.nonce.equals(packNonce(plaintext, header.keyId, input.aesKey))) throw new Error("the pack nonce is not the derived one (not a deterministic Studio pack)");
+  detail.push("pack-only release: the version and identity live inside the pack; the file name carries the version only");
+  detail.push("deterministic: the same content and version always give these exact bytes");
   return {
     packLength: packBytes.length,
     packSha256: packSha,
@@ -863,9 +949,12 @@ export function verifyExport(exportId: string): { verified: boolean; detail: str
     }
     const payload = readPayload(exportId) as ManifestPayload;
     if (payload.package.sha256 !== sha) throw new Error("recorded payload hash mismatch");
-    // Pack-only releases (songs 1.0.28, ReeTalk 1.0.34): name, hash and the version inside are the release.
-    const named = /^v(\d{6,10})-([a-f0-9]{64})\.rdpack$/.exec(path.basename(row.pack_path));
-    if (!named || named[2] !== sha || Number(named[1]) !== row.version_code) throw new Error("pack file name does not match its version and hash");
+    // Pack-only releases: the version inside and the name v000003.rdpack are the release (1.0.72: no hash in the name).
+    const named = parsePackName(path.basename(row.pack_path));
+    if (!named || named.version !== row.version_code) throw new Error("pack file name does not match its version");
+    if (!header.nonce.equals(packNonce(plaintext, header.keyId, getAesKey(row.encryption_key_id)))) {
+      throw new Error("the pack nonce is not the derived one (not a deterministic Studio pack)");
+    }
     if (reetalk) {
       const dialogue = JSON.parse(zip.files["dialogue.json"].toString("utf8")) as ReetalkDialogue;
       if (dialogue.dialogueId !== row.song_id) throw new Error("dialogueId inside the pack differs from the recorded id");
@@ -874,14 +963,11 @@ export function verifyExport(exportId: string): { verified: boolean; detail: str
     } else {
       const lesson = JSON.parse(zip.files["lesson.json"].toString("utf8")) as Lesson;
       if (lesson.songId !== row.song_id) throw new Error("songId inside the pack differs from the recorded id");
-      if (lesson.release && lesson.release.contentVersionCode !== row.version_code) {
+      if (!lesson.release) throw new Error("lesson.json has no release block");
+      if (lesson.release.contentVersionCode !== row.version_code) {
         throw new Error("release.contentVersionCode in lesson.json does not match the recorded version");
       }
-      detail.push(
-        lesson.release
-          ? `release v${lesson.release.contentVersionCode} inside lesson.json`
-          : "legacy pack (before 1.0.31): version only in the file name, no release block",
-      );
+      detail.push(`release v${lesson.release.contentVersionCode} inside lesson.json`);
     }
     if (sha256Hex(zip.files[audioPath] ?? Buffer.alloc(0)) !== audioDeclaredSha) throw new Error(`audio bytes differ from ${audioPath}`);
     detail.push(`audio bytes match ${audioPath}`);

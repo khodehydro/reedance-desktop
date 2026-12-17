@@ -8,11 +8,16 @@
  * `dialogue.json.contentVersionCode` for ReeTalk. No `latest.json` or
  * manifest is needed to install or update it.
  *
- * `inspectPack` opens a pack exactly like the panel/app would (header,
- * AES-256-GCM, strict ZIP, content validation, media hashes) and reports what
- * it found. `checkAgainstCatalog` applies the catalog rules (identity,
- * language, version, size, hash) the Android installer must apply. Both are
- * pure (no database), so the Android fixtures and their tests use them too.
+ * `inspectPack` opens a pack exactly like the Android app does (header,
+ * AES-256-GCM, strict ZIP, content validation) and reports what it found.
+ * `checkAgainstCatalog` applies the catalog rules (identity, language,
+ * version, access) the Android installer must apply. Both are pure (no
+ * database), so the Android fixtures and their tests use them too.
+ *
+ * 1.0.72: packs are deterministic (same content + version = same bytes on any
+ * computer), so the catalog needs no hash: the server announces
+ * `packageVersion`, the phone compares it with the version inside the
+ * installed pack, and a downloaded file must carry exactly that version.
  */
 import path from "node:path";
 import type { Lesson, ReetalkDialogue } from "../shared/types";
@@ -61,8 +66,8 @@ export interface PackInspection {
   hasCover: boolean;
   /** Access tier inside the content JSON (1.0.59); null = missing, which is a problem (1.0.62). */
   access: ContentAccessTier | null;
-  /** Version and hash carried by a `v<code>-<sha256>.rdpack` file name, when the name has that shape. */
-  name?: { version: number; sha256: string };
+  /** Version carried by a `v<code>.rdpack` file name, when the name has that shape. */
+  name?: { version: number };
 }
 
 function validVersion(value: unknown): value is number {
@@ -70,12 +75,10 @@ function validVersion(value: unknown): value is number {
 }
 
 /**
- * Open and validate a pack. `aesKey` is the embedded `enc-main` key.
- * `requireRelease` (default true): a song pack without `release` is refused —
- * new files must carry their version; pass false only for legacy reporting.
+ * Open and validate a pack. `aesKey` is the embedded `enc-main` key. A song
+ * pack without `release` is refused: every pack carries its version inside.
  */
-export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?: string; requireRelease?: boolean } = {}): PackInspection {
-  const requireRelease = options.requireRelease ?? true;
+export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?: string } = {}): PackInspection {
   const result: PackInspection = {
     ok: false,
     problems: [],
@@ -100,8 +103,7 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     if (!classified) {
       result.problems.push(`invalid pack file name "${path.basename(options.fileName)}"`);
     } else if (classified.type === "versioned") {
-      result.name = { version: classified.version, sha256: classified.sha256 };
-      if (classified.sha256 !== result.sha256) result.problems.push("file name hash differs from the sha256 of the file");
+      result.name = { version: classified.version };
     }
   }
 
@@ -208,10 +210,8 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
     if (lesson.release) {
       result.version = validVersion(lesson.release.contentVersionCode) ? lesson.release.contentVersionCode : null;
       if (result.version === null) result.problems.push("release.contentVersionCode must be an integer 1…2147483647");
-    } else if (requireRelease) {
-      result.problems.push("lesson.json has no release block (required for new packs)");
-    } else if (result.name) {
-      result.version = result.name.version; // legacy pack: the version only lives in the file name
+    } else {
+      result.problems.push("lesson.json has no release block (every pack carries its version inside)");
     }
     mediaCheck(lesson.media?.audio, "audio");
     mediaCheck(lesson.media?.cover, "cover");
@@ -233,8 +233,9 @@ export function inspectPack(bytes: Buffer, aesKey: Buffer, options: { fileName?:
 }
 
 /**
- * A catalog record as the site panel publishes it (`GET /api/catalog/v1`):
- * `packageVersion` is the version the panel read from the pack. Songs carry
+ * A catalog record as the server publishes it (`GET /api/catalog/v1`):
+ * `packageVersion` is the version the owner entered on the server for the
+ * uploaded pack (the server never opens packs; only Android can). Songs carry
  * `songId`, ReeTalk `dialogueId` + `categoryId`; `language` is shared.
  */
 export interface CatalogEntry {
@@ -246,13 +247,12 @@ export interface CatalogEntry {
   categoryId?: string;
   language: string;
   packageVersion: number;
-  packageSha256?: string;
+  /** Optional, only for the download progress bar; a wrong value refuses the file. */
   packageSizeBytes?: number;
   /**
    * The public download link (null for premium items). When present its file
-   * name is checked before downloading: a versioned name must agree with
-   * `packageVersion`/`packageSha256`; a simple name (`01.rdpack`) carries no
-   * information, so the catalog must then provide `packageSha256`.
+   * name is checked before downloading: a versioned name `v000003.rdpack` must
+   * agree with `packageVersion`; a simple name (`01.rdpack`) carries no information.
    */
   packageUrl?: string | null;
   /**
@@ -266,10 +266,9 @@ export interface CatalogEntry {
 /** Installed state on the device for one content identity. */
 export interface InstalledState {
   version: number;
-  sha256: string;
   /**
    * 1.0.60: the user deleted media of this pack to free storage (the lesson
-   * stays). The same version and hash is then "restore-media" instead of
+   * stays). The same version is then "restore-media" instead of
    * "up-to-date": the button downloads the same pack and puts back only the
    * removed files (src/shared/packMedia.ts planMediaRestore).
    */
@@ -285,55 +284,34 @@ export type UpdateDecision =
 
 /**
  * What the app button should do for a catalog record, before downloading:
- * nothing installed → download; higher version → update; the same version and
- * hash → up to date (restore-media when the user removed its media, 1.0.60);
- * the same version with another hash → refuse (mismatch,
- * never a silent update); a lower version → refuse (no rollback). A record
- * without a valid version is unknown, never an update.
+ * nothing installed → download; a higher server version → update; the same
+ * version → up to date (restore-media when the user removed its media, 1.0.60);
+ * a lower version → refuse (no rollback). A record without a valid version is
+ * unknown, never an update. Only the two version numbers are compared (1.0.72).
  */
 export function decideUpdate(entry: CatalogEntry, installed: InstalledState | null): UpdateDecision {
   if (!validVersion(entry.packageVersion)) return { action: "refuse", reason: "catalog has no verified packageVersion" };
-  if (entry.packageSha256 !== undefined && !/^[a-f0-9]{64}$/.test(entry.packageSha256)) {
-    return { action: "refuse", reason: "catalog packageSha256 is not 64 lowercase hex" };
-  }
-  if (entry.kind === "reeview" && (!entry.packageSha256 || entry.packageSizeBytes === undefined)) {
-    // A ReeView pack is up to 256 MiB of video: the record must pin hash and size before anything is downloaded.
-    return { action: "refuse", reason: "a ReeView catalog record must carry packageSha256 and packageSizeBytes" };
-  }
   if (entry.packageUrl === null) return { action: "refuse", reason: "no public package link (premium item)" };
   if (entry.packageUrl !== undefined) {
     const link = packageUrlName(entry.packageUrl);
     if ("error" in link) return { action: "refuse", reason: link.error };
-    if (link.name.type === "versioned") {
-      if (link.name.version !== entry.packageVersion) {
-        return { action: "refuse", reason: `file name says v${link.name.version}, catalog packageVersion is ${entry.packageVersion}` };
-      }
-      if (entry.packageSha256 && link.name.sha256 !== entry.packageSha256) {
-        return { action: "refuse", reason: "file name hash differs from catalog packageSha256" };
-      }
-    } else if (!entry.packageSha256) {
-      return { action: "refuse", reason: "a simple file name needs packageSha256 in the catalog" };
+    if (link.name.type === "versioned" && link.name.version !== entry.packageVersion) {
+      return { action: "refuse", reason: `file name says v${link.name.version}, catalog packageVersion is ${entry.packageVersion}` };
     }
   }
   if (!installed) return { action: "download" };
   if (entry.packageVersion > installed.version) return { action: "update" };
   if (entry.packageVersion < installed.version) return { action: "refuse", reason: "older than the installed version (no rollback)" };
-  if (entry.packageSha256 && entry.packageSha256 !== installed.sha256) {
-    return { action: "refuse", reason: "same version with a different sha256 (mismatch)" };
-  }
   return installed.mediaRemoved ? { action: "restore-media" } : { action: "up-to-date" };
 }
 
 /** Every reason a downloaded pack must not be activated for this catalog record. */
 export function checkAgainstCatalog(inspection: PackInspection, entry: CatalogEntry): string[] {
   const problems = [...inspection.problems];
-  if (entry.packageSha256 !== undefined && entry.packageSha256 !== inspection.sha256 && entry.packageUrl) {
-    const link = packageUrlName(entry.packageUrl);
-    if (!("error" in link) && link.name.type === "simple" && inspection.version !== null && inspection.version < entry.packageVersion) {
-      problems.push(
-        `the host still serves v${inspection.version} under this name; the catalog already expects v${entry.packageVersion} (upload the new file or wait for the cache)`,
-      );
-    }
+  if (inspection.version !== null && inspection.version < entry.packageVersion) {
+    problems.push(
+      `the host still serves v${inspection.version}; the catalog already expects v${entry.packageVersion} (upload the new file or wait for the cache)`,
+    );
   }
   if (inspection.kind !== entry.kind) problems.push(`catalog expects a ${entry.kind} pack, the file is ${inspection.kind ?? "unreadable"}`);
   const expectedId = entry.kind === "song" ? entry.songId : entry.kind === "reeview" ? entry.movieId : entry.dialogueId;
@@ -345,9 +323,8 @@ export function checkAgainstCatalog(inspection: PackInspection, entry: CatalogEn
   }
   if (inspection.version !== entry.packageVersion)
     problems.push(`pack version ${inspection.version ?? "missing"} ≠ catalog packageVersion ${entry.packageVersion}`);
-  if (entry.packageSha256 !== undefined && entry.packageSha256 !== inspection.sha256) problems.push("sha256 differs from catalog packageSha256");
   if (entry.packageSizeBytes !== undefined && entry.packageSizeBytes !== inspection.sizeBytes) problems.push("size differs from catalog packageSizeBytes");
-  // The panel takes the catalog value from the pack; a record that disagrees (or has none) is refused.
+  // The owner sets the catalog access on the server; a record that disagrees with the pack (or has none) is refused.
   if (inspection.access) {
     const pack = catalogAccessOf(inspection.access);
     if (entry.access === undefined) problems.push(`the catalog record has no access; the pack says ${pack}`);

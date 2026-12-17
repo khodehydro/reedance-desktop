@@ -18,12 +18,13 @@ import {
 } from "lucide-react";
 import { cardsNeedingFix, clipStatus, pickAudioTrack, reeviewReadiness, REEVIEW_TRACK_LANGUAGES, ruleCode, type ReeviewCard } from "@shared/reeview";
 import { isCensored } from "@shared/reeviewCensor";
-import type { ReeviewExportResult, ReeviewFfProgress } from "@shared/types";
+import type { PackVersionInfo, ReeviewExportResult, ReeviewFfProgress } from "@shared/types";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { DropZone } from "../components/DropZone";
 import { AccessTierPicker } from "../components/AccessTierPicker";
 import { PackStorageNote } from "../components/PackStorageNote";
+import { isVersionTaken, PackVersionField, parsePackVersion, placementMessage, VersionTakenModal } from "../components/PackVersionField";
 import { ACCESS_LABELS, type ContentAccessTier } from "@shared/access";
 import { Badge, Button, Callout, Progress, Select, Spinner, Tabs, useToast } from "../components/ui";
 import { CLIP_SIZES, CutCancelled, cutClips, estimateClipBytes, probeFilm, type ClipSize, type CutJob, type CutProgress } from "./media";
@@ -54,6 +55,25 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
   const job = useRef<CutJob | null>(null);
   const [exporting, setExporting] = useState(false);
   const [exported, setExported] = useState<ReeviewExportResult | null>(null);
+  // 1.0.72: the owner's pack version (deterministic packs: same cards + same version = same file).
+  const [versionInfo, setVersionInfo] = useState<PackVersionInfo | null>(null);
+  const [versionText, setVersionText] = useState("");
+  const [takenVersion, setTakenVersion] = useState<number | null>(null);
+  const exportedVersion = exported?.versionCode ?? 0;
+  useEffect(() => {
+    let live = true;
+    api.reeview
+      .packVersion(projectId)
+      .then((info) => {
+        if (!live) return;
+        setVersionInfo(info);
+        setVersionText(String(info.suggested));
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [projectId, exportedVersion]);
   /** ffmpeg work in the main process (preview or cut), 1.0.52. */
   const [ff, setFf] = useState<ReeviewFfProgress | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
@@ -289,22 +309,32 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
     }
   };
 
-  const runExport = async (): Promise<void> => {
+  const runExport = async (choice: { versionCode?: number; replace?: boolean } = {}): Promise<void> => {
+    setTakenVersion(null);
+    const versionCode = choice.versionCode ?? parsePackVersion(versionText) ?? undefined;
+    if (versionCode === undefined) {
+      toast.push(t("شمارهٔ نسخهٔ بسته معتبر نیست.", "The pack version is not valid."), "bad");
+      return;
+    }
     setExporting(true);
     try {
       await rv.flush();
-      const outcome = await api.reeview.exportPack(projectId, state?.doc.access);
+      const outcome = await api.reeview.exportPack(projectId, state?.doc.access, { versionCode, ...(choice.replace ? { replaceVersion: true } : {}) });
       setExported(outcome);
+      setVersionText(String(outcome.versionCode));
       await rv.reload();
       toast.push(
-        t(
-          `بستهٔ نسخهٔ ${outcome.versionCode} ساخته شد (${formatBytes(outcome.bytes)}).`,
-          `Pack v${outcome.versionCode} written (${formatBytes(outcome.bytes)}).`,
-        ),
-        "ok",
+        outcome.placement === "same"
+          ? placementMessage("same", outcome.fileName, t)
+          : t(
+              `بستهٔ نسخهٔ ${outcome.versionCode} ساخته شد (${formatBytes(outcome.bytes)}).`,
+              `Pack v${outcome.versionCode} written (${formatBytes(outcome.bytes)}).`,
+            ),
+        outcome.placement === "same" ? "info" : "ok",
       );
     } catch (error) {
-      toast.push(error instanceof Error ? error.message : String(error), "bad");
+      if (isVersionTaken(error)) setTakenVersion(versionCode);
+      else toast.push(error instanceof Error ? error.message : String(error), "bad");
     } finally {
       setExporting(false);
     }
@@ -657,8 +687,8 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
             <h3>{t("ساخت بسته", "Build the pack")}</h3>
             <p className="small muted">
               {t(
-                "reeview.json و کلیپ‌ها در یک فایل ‎.rdpack‎ رمزشده (همان قالب آهنگ‌ها) در پوشهٔ آرشیو، کنار بقیهٔ بسته‌های همین زبان. خود فیلم هرگز داخل بسته نمی‌رود.",
-                "reeview.json and the clips sealed in one encrypted .rdpack (same container as songs) in the archive folder. The film itself never ships.",
+                "reeview.json و کلیپ‌ها در یک فایل ‎.rdpack‎ رمزشده (همان قالب آهنگ‌ها) در پوشهٔ آرشیو، کنار بقیهٔ بسته‌های همین زبان. خود فیلم هرگز داخل بسته نمی‌رود. همین کارت‌ها و کلیپ‌ها با همین نسخه همیشه دقیقاً همان فایل را می‌سازند.",
+                "reeview.json and the clips sealed in one encrypted .rdpack (same container as songs) in the archive folder. The film itself never ships. The same cards and clips with the same version always give exactly the same file.",
               )}
             </p>
             {readiness && !readiness.ready ? (
@@ -675,6 +705,17 @@ export function ReeviewProject({ projectId, onBack }: { projectId: string; onBac
               onChange={(tier) => void chooseAccess(tier)}
               contentFile="reeview.json"
               disabled={exporting || accessSaving}
+            />
+            <PackVersionField info={versionInfo} value={versionText} onChange={setVersionText} disabled={exporting} />
+            <VersionTakenModal
+              version={takenVersion}
+              highest={versionInfo?.highest ?? 0}
+              onClose={() => setTakenVersion(null)}
+              onRaise={(next) => {
+                setVersionText(String(next));
+                void runExport({ versionCode: next });
+              }}
+              onReplace={() => void runExport({ versionCode: takenVersion ?? undefined, replace: true })}
             />
             <Button variant="primary" icon={Package} disabled={!readiness?.ready || exporting || !!cut || !doc.access} onClick={() => void runExport()}>
               {exporting ? t("در حال ساخت…", "Building…") : t("ساخت بسته", "Build pack")}

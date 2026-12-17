@@ -10,3 +10,6 @@ export const verifyArtifacts = studioOnly<Real["verifyArtifacts"]>("verifyArtifa
 export const verifyExport = studioOnly<Real["verifyExport"]>("verifyExport");
 export const verifyExportReport = studioOnly<Real["verifyExportReport"]>("verifyExportReport");
 export const exportMediaInfo = studioOnly<Real["exportMediaInfo"]>("exportMediaInfo");
+export const resolvePackVersion = studioOnly<Real["resolvePackVersion"]>("resolvePackVersion");
+export const packVersionInfo = studioOnly<Real["packVersionInfo"]>("packVersionInfo");
+export const projectPackVersionInfo = studioOnly<Real["projectPackVersionInfo"]>("projectPackVersionInfo");

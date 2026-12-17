@@ -48,11 +48,12 @@ after(() => {
 });
 
 /**
- * The panel's own check, copied from reedance-site-doc `package-identity.js`
- * (6bd7f25) so the two rules cannot drift apart unnoticed.
+ * The panel's check (reedance-site-doc `package-identity.js`), as 1.0.72
+ * requires it: the versioned name carries the version only (no hash), so the
+ * two rules cannot drift apart unnoticed.
  */
 function panelAccepts(name: string): boolean {
-  const m = /^v([0-9]{6,10})-([a-f0-9]{64})\.rdpack$/.exec(name);
+  const m = /^v([0-9]{6,10})\.rdpack$/.exec(name);
   if (!m && (!/^[a-z0-9][a-z0-9_-]{0,63}\.rdpack$/.test(name) || /^v[0-9]/.test(name))) return false;
   if (m) {
     const version = Number(m[1]);
@@ -70,13 +71,14 @@ const NAMES: [string, "versioned" | "simple" | null][] = [
   ["video.rdpack", "simple"],
   ["v.rdpack", "simple"],
   [`${"a".repeat(64)}.rdpack`, "simple"],
-  [`v000001-${SHA}.rdpack`, "versioned"],
-  [`v2147483647-${SHA}.rdpack`, "versioned"],
+  ["v000001.rdpack", "versioned"],
+  ["v2147483647.rdpack", "versioned"],
   ["v01.rdpack", null],
   ["v1.rdpack", null],
-  [`v0000001-${SHA}.rdpack`, null],
-  [`v000000-${SHA}.rdpack`, null],
-  [`v2147483648-${SHA}.rdpack`, null],
+  ["v0000001.rdpack", null],
+  ["v000000.rdpack", null],
+  ["v2147483648.rdpack", null],
+  [`v000001-${SHA}.rdpack`, null],
   ["01.RDPACK", null],
   ["Song.rdpack", null],
   ["-01.rdpack", null],
@@ -124,27 +126,27 @@ test("package links: https, no query/fragment/credentials, valid name", () => {
   }
 });
 
-test("catalog rules for simple names: sha256 required, stale host bytes rejected", () => {
+test("catalog rules for simple names: the version decides, stale host bytes rejected", () => {
   const base: CatalogEntry = {
     kind: "reetalk",
     dialogueId: "en-t01-s01",
     categoryId: "daily-life",
     language: "en",
     packageVersion: 2,
-    packageSha256: SHA,
     packageSizeBytes: 100,
     packageUrl: "https://dl.reedance.ir/reetalk/en/01.rdpack",
     access: "free",
   };
   assert.equal(decideUpdate(base, null).action, "download");
-  assert.equal(decideUpdate(base, { version: 1, sha256: "cd".repeat(32) }).action, "update");
-  assert.equal(decideUpdate({ ...base, packageSha256: undefined }, null).action, "refuse", "simple name without catalog sha");
+  assert.equal(decideUpdate(base, { version: 1 }).action, "update");
+  assert.equal(decideUpdate(base, { version: 2 }).action, "up-to-date");
+  assert.equal(decideUpdate({ ...base, packageSizeBytes: undefined }, null).action, "download", "the size is only for progress");
   assert.equal(decideUpdate({ ...base, packageUrl: "https://dl.reedance.ir/v01.rdpack" }, null).action, "refuse");
   assert.equal(decideUpdate({ ...base, packageUrl: null }, null).action, "refuse", "premium: no public link");
   // Versioned link must agree with the catalog before anything is downloaded.
-  assert.equal(decideUpdate({ ...base, packageUrl: `https://dl.reedance.ir/v000003-${SHA}.rdpack` }, null).action, "refuse");
-  assert.equal(decideUpdate({ ...base, packageUrl: `https://dl.reedance.ir/v000002-${"cd".repeat(32)}.rdpack` }, null).action, "refuse");
-  assert.equal(decideUpdate({ ...base, packageUrl: `https://dl.reedance.ir/v000002-${SHA}.rdpack` }, null).action, "download");
+  assert.equal(decideUpdate({ ...base, packageUrl: "https://dl.reedance.ir/v000003.rdpack" }, null).action, "refuse");
+  assert.equal(decideUpdate({ ...base, packageUrl: `https://dl.reedance.ir/v000002-${SHA}.rdpack` }, null).action, "refuse", "the old name with a hash is not a pack name");
+  assert.equal(decideUpdate({ ...base, packageUrl: "https://dl.reedance.ir/v000002.rdpack" }, null).action, "download");
 });
 
 function readTalk(dialogueId: string): ReetalkDraft {
@@ -177,11 +179,11 @@ test("Studio writes the newest pack under the simple name, keeps the versioned a
   assert.equal(v1.hostCopy?.versionCode, 1);
   assert.equal(sha256Hex(fs.readFileSync(copy01)), v1.packSha256);
 
-  const v2 = runQuickExport(projectId, { access: "free" }, { archiveRoot });
+  const v2 = runQuickExport(projectId, { access: "free", versionCode: 2 }, { archiveRoot });
   assert.equal(v2.hostCopy?.versionCode, 2);
   assert.equal(sha256Hex(fs.readFileSync(copy01)), v2.packSha256, "the simple name always holds the newest export");
   assert.ok(fs.existsSync(v1.packPath) && fs.existsSync(v2.packPath), "versioned archive files stay");
-  assert.equal(path.basename(v2.packPath), `v000002-${v2.packSha256}.rdpack`);
+  assert.equal(path.basename(v2.packPath), "v000002.rdpack");
 
   // The simple copy is a real, installable pack: version from inside, name means nothing.
   const inspection = inspectPack(fs.readFileSync(copy01), getAesKey("enc-main"), { fileName: "01.rdpack" });
@@ -193,7 +195,6 @@ test("Studio writes the newest pack under the simple name, keeps the versioned a
     categoryId: inspection.categoryId,
     language: "en",
     packageVersion: 2,
-    packageSha256: v2.packSha256,
     packageSizeBytes: v2.packSize,
     packageUrl: "https://dl.reedance.ir/reetalk/en/01.rdpack",
     access: "free",

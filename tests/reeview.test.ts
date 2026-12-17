@@ -395,18 +395,32 @@ test("store: import, link video, cut clips, re-import keeps untouched cards, exp
   assert.equal(inspection.kind, "reeview");
   assert.equal(inspection.version, 1);
   assert.deepEqual(inspection.entries.sort(), ["clip-c-1.mp4", "clip-c-2.mp4", "clip-c-3.mp4", "clip-c-4.mp4", "clip-c-5.mp4", "reeview.json"]);
-  assert.equal(store.exportReeviewPack(imported.projectId, archive).versionCode, 2);
+  // 1.0.72 deterministic: the same film, cards and version again = byte for byte the same file.
+  const firstBytes = fs.readFileSync(outcome.packPath);
+  assert.equal(outcome.placement, "new");
+  assert.equal(outcome.fileName, "v000001.rdpack");
+  const rebuilt = store.exportReeviewPack(imported.projectId, archive);
+  assert.equal(rebuilt.versionCode, 1, "without a chosen version the newest one is rebuilt");
+  assert.equal(rebuilt.placement, "same");
+  assert.deepEqual(fs.readFileSync(rebuilt.packPath), firstBytes);
+  assert.equal(store.readReeviewDoc(imported.projectId).exports.length, 1, "one record per version");
+  assert.deepEqual(store.reeviewPackVersionInfo(imported.projectId, archive), { highest: 1, suggested: 1 });
+  assert.equal(store.exportReeviewPack(imported.projectId, archive, { versionCode: 2 }).versionCode, 2);
+  assert.throws(() => store.exportReeviewPack(imported.projectId, archive, { versionCode: 1 }), /VERSION_LOWER/);
 
   // A moved film: the clips still export, the timeline needs the file linked again.
   fs.renameSync(videoFile, `${videoFile}.moved`);
   const missing = store.reeviewState(imported.projectId);
   assert.equal(missing.videoMissing, true);
   assert.equal(missing.urls.video, null);
-  assert.equal(store.exportReeviewPack(imported.projectId, archive).versionCode, 3);
+  assert.equal(store.exportReeviewPack(imported.projectId, archive, { versionCode: 3 }).versionCode, 3);
   assert.equal(inspection.access, "free");
 
-  // 1.0.59: free / premium inside reeview.json.
+  // 1.0.59: free / premium inside reeview.json. Other content under a built version is refused (1.0.72).
+  assert.throws(() => store.exportReeviewPack(imported.projectId, archive, { access: "premium", versionCode: 3 }), /VERSION_TAKEN/);
+  // Without a chosen version, changed content becomes the next version by itself.
   const premium = store.exportReeviewPack(imported.projectId, archive, { access: "premium" });
+  assert.equal(premium.versionCode, 4);
   assert.deepEqual(premium.access, { tier: "premium" });
   const premiumInspection = inspectPack(fs.readFileSync(premium.packPath), getAesKey(PACK_KEY_ID), { fileName: premium.fileName });
   assert.deepEqual(premiumInspection.problems, []);

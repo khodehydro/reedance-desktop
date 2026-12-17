@@ -39,4 +39,5 @@ export const storeReeviewClip = studioOnly<Real["storeReeviewClip"]>("storeReevi
 export const reeviewState = studioOnly<Real["reeviewState"]>("reeviewState");
 export const staleClips = studioOnly<Real["staleClips"]>("staleClips");
 export const exportReeviewPack = studioOnly<Real["exportReeviewPack"]>("exportReeviewPack");
+export const reeviewPackVersionInfo = studioOnly<Real["reeviewPackVersionInfo"]>("reeviewPackVersionInfo");
 export const setReeviewAccess = studioOnly<Real["setReeviewAccess"]>("setReeviewAccess");

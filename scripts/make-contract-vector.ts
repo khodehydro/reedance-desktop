@@ -4,8 +4,8 @@
  *   npm run fixture:vector
  *
  * reads `lesson.json` + `audio.wav` and writes, with the test-only keys of
- * `keys.test.json` and its fixed nonce (so the output is byte-reproducible):
- *   v000001-<sha256>.rdpack   the encrypted pack (stored ZIP: audio.wav, lesson.json)
+ * `keys.test.json` (byte-reproducible: since 1.0.72 every pack is):
+ *   v000001.rdpack            the encrypted pack (stored ZIP: audio.wav, lesson.json)
  *   manifest-payload.json     the legacy manifest payload pointing at that pack
  *   latest.json               that payload signed with sig-test-v1
  *
@@ -15,7 +15,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { encryptPack, packFileName, sha256Hex } from "../src/main/crypto/pack";
+import { encryptPack, packFileName, packNonce, sha256Hex } from "../src/main/crypto/pack";
 import { ed25519PrivateKeyFromSeed, ed25519PublicKeyRaw, generateSigningKeyPair, signManifest } from "../src/main/crypto/sign";
 import { buildZip } from "../src/main/crypto/zip";
 
@@ -52,9 +52,18 @@ const zip = buildZip([
   { name: "audio.wav", data: fs.readFileSync(path.join(fixtures, "audio.wav")), compress: false },
   { name: "lesson.json", data: lesson, compress: false },
 ]);
-const pack = encryptPack(zip, keys.encryptionKeyId, Buffer.from(keys.aes256KeyBase64url, "base64url"), Buffer.from(keys.nonceBase64url, "base64url"));
+const aesKey = Buffer.from(keys.aes256KeyBase64url, "base64url");
+const pack = encryptPack(zip, keys.encryptionKeyId, aesKey);
+// keys.test.json keeps the derived nonce as a vector for the nonce rule (docs/CRYPTO.md).
+const nonce = packNonce(zip, keys.encryptionKeyId, aesKey);
+const nonceAt = 9 + keys.encryptionKeyId.length;
+if (!pack.subarray(nonceAt, nonceAt + nonce.length).equals(nonce)) throw new Error("the pack does not carry its derived nonce");
+if (keys.nonceBase64url !== nonce.toString("base64url")) {
+  keys.nonceBase64url = nonce.toString("base64url");
+  fs.writeFileSync(keysPath, `${JSON.stringify(keys, null, 2)}\n`);
+}
 const sha256 = sha256Hex(pack);
-const fileName = packFileName(1, sha256);
+const fileName = packFileName(1);
 for (const old of fs.readdirSync(fixtures).filter((name) => name.endsWith(".rdpack"))) fs.rmSync(path.join(fixtures, old));
 fs.writeFileSync(path.join(fixtures, fileName), pack);
 

@@ -792,8 +792,7 @@
   ],
   "release": {
     "contentVersionCode": 1,
-    "displayVersion": "1.0.0",
-    "releasedAt": "2026-11-25T10:00:00Z"
+    "displayVersion": "1.0.0"
   },
   "gapFill": {
     "version": 1,

@@ -135,7 +135,6 @@ test("every export carries its tier: a choice is required, lesson.json carries i
       songId: "quiet-step",
       language: "en",
       packageVersion: premium.versionCode,
-      packageSha256: premium.packSha256,
       packageSizeBytes: premium.packSize,
     };
     assert.deepEqual(checkAgainstCatalog(inspection, { ...entry, access: "paid" }), []);

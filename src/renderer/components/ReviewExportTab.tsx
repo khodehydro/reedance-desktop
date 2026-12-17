@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { CircleCheck } from "lucide-react";
-import { isReeTalkContent, type DraftContent, type ExportOutcome, type ExportSummary, type ProjectDetail } from "@shared/types";
+import { isReeTalkContent, type DraftContent, type ExportOutcome, type ExportSummary, type PackVersionInfo, type ProjectDetail } from "@shared/types";
 import type { VoicesState } from "@shared/voicesStore";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -10,6 +10,7 @@ import { Badge, Button, Callout, CopyButton, Field, Modal, Mono, Section, TextIn
 import { ACCESS_LABELS, type ContentAccessTier } from "@shared/access";
 import { AccessTierPicker } from "./AccessTierPicker";
 import { PackStorageNote } from "./PackStorageNote";
+import { isVersionTaken, PackVersionField, parsePackVersion, placementMessage, VersionTakenModal } from "./PackVersionField";
 import { practiceSummary } from "@shared/practice";
 import type { PracticeSummary } from "@shared/types";
 
@@ -42,6 +43,26 @@ export function ReviewExportTab({
   const [result, setResult] = useState<ExportOutcome | null>(null);
   const [advanced, setAdvanced] = useState(false);
   const [displayVersion, setDisplayVersion] = useState("1.0.0");
+  // 1.0.72: the owner's pack version (deterministic packs: same content + same version = same file).
+  const [versionInfo, setVersionInfo] = useState<PackVersionInfo | null>(null);
+  const [versionText, setVersionText] = useState("");
+  const [takenVersion, setTakenVersion] = useState<number | null>(null);
+  const projectIdForVersion = detail.summary.projectId;
+  const exportCount = detail.exports.length;
+  useEffect(() => {
+    let live = true;
+    api.exports
+      .versionInfo(projectIdForVersion)
+      .then((info) => {
+        if (!live) return;
+        setVersionInfo(info);
+        setVersionText(String(info.suggested));
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [projectIdForVersion, exportCount]);
   const [filling, setFilling] = useState(false);
 
   const isTalk = isReeTalkContent(detail.content);
@@ -95,26 +116,33 @@ export function ReviewExportTab({
       toast.push(t("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم.", "Choose the pack access first: free or premium."), "bad");
       return;
     }
+    if (parsePackVersion(versionText) === null) {
+      toast.push(t("شمارهٔ نسخهٔ بسته معتبر نیست.", "The pack version is not valid."), "bad");
+      return;
+    }
     if (voicesMissing) setVoicesAsk(true);
     else void runExport();
   };
 
-  const runExport = async (): Promise<void> => {
+  const runExport = async (choice: { versionCode?: number; replace?: boolean } = {}): Promise<void> => {
     setVoicesAsk(false);
+    setTakenVersion(null);
+    const versionCode = choice.versionCode ?? parsePackVersion(versionText) ?? undefined;
     setBusy(true);
     try {
       const outcome = await api.exports.quick(detail.summary.projectId, {
         displayVersion: advanced ? displayVersion.trim() || undefined : undefined,
         ...(accessTier ? { access: accessTier } : {}),
+        ...(versionCode !== undefined ? { versionCode } : {}),
+        ...(choice.replace ? { replaceVersion: true } : {}),
       });
       setResult(outcome);
+      setVersionText(String(outcome.versionCode));
       await onChanged();
-      toast.push(
-        t(`فایل خروجی ساخته شد: ${outcome.packPath.split(/[\\/]/).pop() ?? ""}`, `Export written: ${outcome.packPath.split(/[\\/]/).pop() ?? ""}`),
-        "ok",
-      );
+      toast.push(placementMessage(outcome.placement, outcome.packPath.split(/[\\/]/).pop() ?? "", t), outcome.placement === "same" ? "info" : "ok");
     } catch (error) {
-      toast.push(error instanceof Error ? error.message : String(error), "bad");
+      if (isVersionTaken(error) && versionCode !== undefined) setTakenVersion(versionCode);
+      else toast.push(error instanceof Error ? error.message : String(error), "bad");
     } finally {
       setBusy(false);
     }
@@ -156,12 +184,12 @@ export function ReviewExportTab({
         description={
           isTalk
             ? t(
-                "یک کلیک: فقط بستهٔ .rdpack (و اگر کاور دارد، cover کنار آن) در پوشهٔ آرشیو ساخته می‌شود؛ latest.json و manifests دیگر لازم نیست. شمارهٔ نسخه داخل dialogue.json است و پنل آن را از خود فایل می‌خواند. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
-                "One click: only the .rdpack (plus the cover next to it, if any) is written to the archive folder; no latest.json or manifests/ any more. The version is inside dialogue.json and the panel reads it from the file. The app manages the keys and the version.",
+                "یک کلیک: فقط بستهٔ .rdpack (و اگر کاور دارد، cover کنار آن) در پوشهٔ آرشیو ساخته می‌شود. بسته قطعی است: همین محتوا با همین نسخه، روی هر سیستمی (شما یا کارمند) دقیقاً همان فایل را می‌سازد. شمارهٔ نسخه را شما تعیین می‌کنید؛ داخل dialogue.json می‌رود و همان عدد را در پنل ثبت می‌کنید تا اندروید دکمهٔ به‌روزرسانی نشان دهد.",
+                "One click: only the .rdpack (plus the cover next to it, if any) is written to the archive folder. Packs are deterministic: the same content with the same version gives exactly the same file on any computer (yours or an employee's). You choose the version; it goes inside dialogue.json and you enter the same number in the panel so Android shows the update button.",
               )
             : t(
-                "یک کلیک: فقط بستهٔ .rdpack (و یک cover برای لینک تصویر در پنل، کنار آن) در پوشهٔ آرشیو ساخته می‌شود؛ latest.json و manifests دیگر ساخته نمی‌شوند. شمارهٔ نسخه داخل lesson.json (release) است و پنل آن را از خود فایل می‌خواند. کلیدها و نسخه را خود برنامه مدیریت می‌کند.",
-                "One click: only the .rdpack (plus a cover next to it for the panel's image link) is written to the archive folder; no latest.json or manifests/ any more. The version is inside lesson.json (release) and the panel reads it from the file. The app manages the keys and the version.",
+                "یک کلیک: فقط بستهٔ .rdpack (و یک cover برای لینک تصویر در پنل، کنار آن) در پوشهٔ آرشیو ساخته می‌شود. بسته قطعی است: همین محتوا با همین نسخه، روی هر سیستمی (شما یا کارمند) دقیقاً همان فایل را می‌سازد. شمارهٔ نسخه را شما تعیین می‌کنید؛ داخل lesson.json (release) می‌رود و همان عدد را در پنل ثبت می‌کنید تا اندروید دکمهٔ به‌روزرسانی نشان دهد.",
+                "One click: only the .rdpack (plus a cover next to it for the panel's image link) is written to the archive folder. Packs are deterministic: the same content with the same version gives exactly the same file on any computer (yours or an employee's). You choose the version; it goes inside lesson.json (release) and you enter the same number in the panel so Android shows the update button.",
               )
         }
       >
@@ -172,7 +200,6 @@ export function ReviewExportTab({
               <Badge tone={timedCount === lineCount ? "ok" : "warn"}>
                 {t(`${timedCount}/${lineCount} سطر زمان‌دار`, `${timedCount}/${lineCount} lines timed`)}
               </Badge>
-              <Badge tone="info">{t(`نسخهٔ بعدی: ${detail.preflight.nextVersionCode}`, `next version: ${detail.preflight.nextVersionCode}`)}</Badge>
               <Badge tone={accessTier ? (accessTier === "premium" ? "warn" : "ok") : "bad"}>
                 {accessTier ? t(ACCESS_LABELS[accessTier].fa, ACCESS_LABELS[accessTier].en) : t("دسترسی انتخاب نشده", "access not chosen")}
               </Badge>
@@ -205,6 +232,18 @@ export function ReviewExportTab({
             </Button>
           </div>
         </div>
+
+        <PackVersionField info={versionInfo} value={versionText} onChange={setVersionText} disabled={busy} />
+        <VersionTakenModal
+          version={takenVersion}
+          highest={versionInfo?.highest ?? 0}
+          onClose={() => setTakenVersion(null)}
+          onRaise={(next) => {
+            setVersionText(String(next));
+            void runExport({ versionCode: next });
+          }}
+          onReplace={() => void runExport({ versionCode: takenVersion ?? undefined, replace: true })}
+        />
 
         <AccessTierPicker
           tier={accessTier}

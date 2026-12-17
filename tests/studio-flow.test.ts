@@ -164,7 +164,7 @@ test("full pipeline: approve, export, verify, statistics", () => {
 
   outcome = runExport(projectId, options, { archiveRoot });
   assert.equal(outcome.versionCode, 1);
-  assert.match(path.basename(outcome.packPath), /^v000001-[a-f0-9]{64}\.rdpack$/);
+  assert.equal(path.basename(outcome.packPath), "v000001.rdpack");
   assert.ok(fs.existsSync(outcome.packPath));
   // Songs ship as the bare .rdpack (1.0.28): no latest.json, no manifests/.
   assert.equal(outcome.manifestPath, "");

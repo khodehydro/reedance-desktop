@@ -118,7 +118,8 @@ test("ReeTalk exports never write latest.json or manifests/, and the version is 
   const draft = { ...readTalk(), dialogueId: "en-t07-s01" };
   const projectId = exportableTalk(draft, "pack-only.json");
   const v1 = runQuickExport(projectId, { access: "free" }, { archiveRoot });
-  const v2 = runQuickExport(projectId, { access: "free" }, { archiveRoot });
+  assert.equal(runQuickExport(projectId, { access: "free" }, { archiveRoot }).placement, "same", "unchanged content is the same file");
+  const v2 = runQuickExport(projectId, { access: "free", versionCode: 2 }, { archiveRoot });
   assert.deepEqual([v1.versionCode, v2.versionCode], [1, 2]);
   const folder = path.dirname(v2.packPath);
   assert.deepEqual(
@@ -141,29 +142,27 @@ test("ReeTalk exports never write latest.json or manifests/, and the version is 
 /* Pure rules                                                          */
 /* ------------------------------------------------------------------ */
 
-test("pack file names: v + 6–10 digits + sha256", () => {
+test("pack file names: v + 6–10 digits, the version only (1.0.72)", () => {
   const sha = "a".repeat(64);
-  assert.deepEqual(parsePackName(`v000001-${sha}.rdpack`), { version: 1, sha256: sha });
-  assert.deepEqual(parsePackName(`v${MAX_CONTENT_VERSION}-${sha}.rdpack`), { version: MAX_CONTENT_VERSION, sha256: sha });
-  for (const bad of [`v1-${sha}.rdpack`, `v000000-${sha}.rdpack`, `v2147483648-${sha}.rdpack`, `v000001-${sha.toUpperCase()}.rdpack`, "pack.rdpack"]) {
+  assert.deepEqual(parsePackName("v000001.rdpack"), { version: 1 });
+  assert.deepEqual(parsePackName(`v${MAX_CONTENT_VERSION}.rdpack`), { version: MAX_CONTENT_VERSION });
+  for (const bad of ["v1.rdpack", "v000000.rdpack", "v2147483648.rdpack", "v0000001.rdpack", `v000001-${sha}.rdpack`, "pack.rdpack"]) {
     assert.equal(parsePackName(bad), null, bad);
   }
 });
 
-test("decideUpdate: download, update, up to date, mismatch, no rollback", () => {
-  const entry = (packageVersion: number, packageSha256 = "b".repeat(64)): CatalogEntry => ({
+test("decideUpdate: the catalog version against the installed one — download, update, up to date, no rollback", () => {
+  const entry = (packageVersion: number): CatalogEntry => ({
     kind: "song",
     songId: "quiet-step",
     language: "en",
     packageVersion,
-    packageSha256,
   });
-  const installed = { version: 2, sha256: "b".repeat(64) };
+  const installed = { version: 2 };
   assert.equal(decideUpdate(entry(2), null).action, "download");
-  assert.equal(decideUpdate(entry(3, "c".repeat(64)), installed).action, "update");
+  assert.equal(decideUpdate(entry(3), installed).action, "update");
   assert.equal(decideUpdate(entry(2), installed).action, "up-to-date");
-  assert.equal(decideUpdate(entry(2, "c".repeat(64)), installed).action, "refuse");
-  assert.equal(decideUpdate(entry(1, "c".repeat(64)), installed).action, "refuse");
+  assert.equal(decideUpdate(entry(1), installed).action, "refuse");
   assert.equal(decideUpdate(entry(0), null).action, "refuse");
   assert.equal(decideUpdate(entry(MAX_CONTENT_VERSION + 1), installed).action, "refuse");
   assert.equal(decideUpdate({ ...entry(3), packageVersion: null as unknown as number }, installed).action, "refuse");
@@ -241,7 +240,7 @@ test("contracts/fixtures/android-packs: every pack matches index.json", () => {
 });
 
 test("contracts/fixtures/android-packs: every acceptance case gives the stated outcome", () => {
-  assert.ok(index.cases.length >= 35);
+  assert.ok(index.cases.length >= 31); // 1.0.72: the four hash cases are gone (no hash anywhere).
   assert.ok(index.cases.every((item) => "packageUrl" in item.catalog), "every catalog record carries its link");
   for (const item of index.cases) {
     const decision = decideUpdate(item.catalog, item.installed);

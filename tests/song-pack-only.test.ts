@@ -81,7 +81,7 @@ test("the release fragment is strict: three required fields, no extra keys", () 
   };
   assert.equal(schema.properties.release?.$ref, "#/$defs/release", "release is merged into the lesson properties");
   const release = schema.$defs.release;
-  assert.deepEqual([...(release.required ?? [])].sort(), ["contentVersionCode", "displayVersion", "releasedAt"]);
+  assert.deepEqual([...(release.required ?? [])].sort(), ["contentVersionCode", "displayVersion"], "no date: packs are deterministic (1.0.72)");
   assert.equal(release.additionalProperties, false);
 });
 
@@ -110,8 +110,8 @@ test("the version travels inside lesson.json and validates", () => {
     assert.equal(outcome.releaseEmbedded, true);
     assert.equal(lesson.release?.contentVersionCode, outcome.versionCode);
     assert.equal(lesson.release?.displayVersion, "2.1.0");
-    assert.match(lesson.release?.releasedAt ?? "", /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/);
-    assert.match(path.basename(outcome.packPath), new RegExp(`^v${String(outcome.versionCode).padStart(6, "0")}-`));
+    assert.equal("releasedAt" in (lesson.release ?? {}), false, "nothing time-dependent inside a pack (1.0.72)");
+    assert.equal(path.basename(outcome.packPath), `v${String(outcome.versionCode).padStart(6, "0")}.rdpack`);
     assert.deepEqual(validateLessonStructure(lesson), []);
     assert.ok(
       validateLessonStructure({ ...lesson, release: { ...lesson.release!, extra: 1 } as never }).length > 0,

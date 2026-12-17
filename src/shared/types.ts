@@ -754,10 +754,10 @@ export interface Lesson {
   echo?: EchoLines;
 }
 
+/** 1.0.72: no date (packs are deterministic); the version is chosen by the owner. */
 export interface LessonRelease {
   contentVersionCode: number;
   displayVersion: string;
-  releasedAt: string;
 }
 
 export interface ManifestPayload {
@@ -1050,6 +1050,8 @@ export interface ReeviewImportResult {
 export interface ReeviewExportResult {
   packPath: string;
   fileName: string;
+  /** 1.0.72: "same" = the export produced byte for byte the file already there. */
+  placement: PackPlacementKind;
   sha256: string;
   bytes: number;
   versionCode: number;
@@ -1186,11 +1188,22 @@ export interface PackKeyInfo {
   error?: string;
 }
 
+/** The version field of an export section (1.0.72): the newest version built on this computer and the one the field starts with. */
+export interface PackVersionInfo {
+  highest: number;
+  suggested: number;
+}
+
+/** "new" = first file of this version; "same" = exactly the file that was already there; "replaced" = an unpublished version rebuilt. */
+export type PackPlacementKind = "new" | "same" | "replaced";
+
 export interface ExportOutcome {
   exportId: string;
   versionCode: number;
   displayVersion: string;
   packPath: string;
+  /** 1.0.72: deterministic packs; "same" means the export produced byte for byte the file already there. */
+  placement: PackPlacementKind;
   packSha256: string;
   packSize: number;
   /** Empty for every new export: the .rdpack is the only file (songs 1.0.28, ReeTalk 1.0.34). */
@@ -1588,7 +1601,16 @@ export interface StudioApi {
   };
   exports: {
     /** One-click export: keys, version and manifest URL are resolved by the app. */
-    quick(projectId: string, input?: { displayVersion?: string; manifestBaseUrl?: string; access?: ContentAccessTier }): Promise<ExportOutcome>;
+    /**
+     * 1.0.72: `versionCode` is the owner's version (omitted = rebuild the newest built one); `replaceVersion`
+     * rebuilds a version whose file has other bytes (only for a version never published).
+     */
+    quick(
+      projectId: string,
+      input?: { displayVersion?: string; manifestBaseUrl?: string; access?: ContentAccessTier; versionCode?: number; replaceVersion?: boolean },
+    ): Promise<ExportOutcome>;
+    /** The version field of the export section (1.0.72). */
+    versionInfo(projectId: string): Promise<PackVersionInfo>;
     preflight(projectId: string): Promise<PreflightReport>;
     run(
       projectId: string,
@@ -1670,8 +1692,10 @@ export interface StudioApi {
     storeClip(projectId: string, cardId: string, bytes: Uint8Array, meta: ReeviewClipInput): Promise<import("./reeview").ReeviewState>;
     /** Saves the edited film JSON (with the synced times) where the operator chooses. */
     saveJson(projectId: string): Promise<string | null>;
-    /** Seals reeview.json + the clips into `<archive>/<lang>/<movieId>/v<code>-<sha>.rdpack`. */
-    exportPack(projectId: string, access?: ContentAccessTier): Promise<ReeviewExportResult>;
+    /** Seals reeview.json + the clips into `<archive>/<lang>/<movieId>/v000003.rdpack` (1.0.72: the owner's version, deterministic bytes). */
+    exportPack(projectId: string, access?: ContentAccessTier, version?: { versionCode?: number; replaceVersion?: boolean }): Promise<ReeviewExportResult>;
+    /** The version field of the ReeView export (1.0.72). */
+    packVersion(projectId: string): Promise<PackVersionInfo>;
     /** Free / premium for this film's next packs (1.0.59); null clears it. */
     setAccess(projectId: string, tier: ContentAccessTier | null): Promise<import("./reeview").ReeviewState>;
     /** The renderer could not decode the film: let ffmpeg read it instead (1.0.52). */

@@ -26,7 +26,7 @@
 - **Bold لیریک:** توکن لیریک Bold است ⇔ `lexemeId` دارد، آن `lexemeId` در `highlights.vocabulary` است، و سطرش به زبان آهنگ است.
 - **Bold داستان:** توکن داستان Bold است ⇔ `lexemeId` دارد و همان `lexemeId` روی دست‌کم یک توکن لیریکِ زبان آهنگ آمده است. همهٔ واژه‌های لیریک حساب‌اند، نه فقط «مهم‌ها»؛ مترادف حساب نمی‌شود.
 - **هیچ حدسی از روی متن زده نمی‌شود.** فقط `lexemeId` ملاک است.
-- **`release`:** `{ contentVersionCode, displayVersion, releasedAt }`؛ `contentVersionCode` = عدد `v00000N` نام فایل.
+- **`release`:** `{ contentVersionCode, displayVersion }` (از 1.0.72 بدون `releasedAt`)؛ `contentVersionCode` = نسخه‌ای که صاحب کار در استودیو انتخاب می‌کند = عدد نام فایل `v00000N.rdpack`.
 - **پیش‌نویس (`.rddraft.json`)** فیلد تازه‌ای ندارد. **بسته (`lesson.json`)** دو فیلد تازه دارد: `release` و `story.pages[].lines[].words[].lexemeId`.
 - **نمونهٔ طلایی:** `contracts/fixtures/android-0.1.7-sample.lesson.json`، همان چیزی که استودیو 1.0.31 در بسته می‌گذارد.
 

@@ -156,6 +156,7 @@ const api: StudioApi = {
   exports: {
     preflight: (projectId) => ipcRenderer.invoke(CH.exportPreflight, projectId),
     quick: (projectId, input) => ipcRenderer.invoke(CH.exportQuick, projectId, input ?? {}),
+    versionInfo: (projectId) => ipcRenderer.invoke(CH.exportVersionInfo, projectId),
     run: (projectId, options) => ipcRenderer.invoke(CH.exportRun, projectId, options),
     verify: (exportId) => ipcRenderer.invoke(CH.exportVerify, exportId),
     stage: (exportId) => ipcRenderer.invoke(CH.exportStage, exportId),
@@ -199,7 +200,8 @@ const api: StudioApi = {
     videoProbe: (projectId, probe) => ipcRenderer.invoke(CH.reeviewVideoProbe, projectId, probe),
     storeClip: (projectId, cardId, bytes, meta) => ipcRenderer.invoke(CH.reeviewStoreClip, projectId, cardId, bytes, meta),
     saveJson: (projectId) => ipcRenderer.invoke(CH.reeviewSaveJson, projectId),
-    exportPack: (projectId, access) => ipcRenderer.invoke(CH.reeviewExport, projectId, access),
+    exportPack: (projectId, access, version) => ipcRenderer.invoke(CH.reeviewExport, projectId, access, version ?? {}),
+    packVersion: (projectId) => ipcRenderer.invoke(CH.reeviewPackVersion, projectId),
     setAccess: (projectId, tier) => ipcRenderer.invoke(CH.reeviewSetAccess, projectId, tier),
     useFfmpeg: (projectId) => ipcRenderer.invoke(CH.reeviewUseFfmpeg, projectId),
     buildPreview: (projectId) => ipcRenderer.invoke(CH.reeviewPreview, projectId),

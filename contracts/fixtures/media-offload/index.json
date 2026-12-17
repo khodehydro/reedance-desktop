@@ -1,19 +1,19 @@
 {
   "description": "Removable media of installed packs (Studio 1.0.60, docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md): what the user can delete while the lesson stays, and how downloading the same pack again restores only the deleted files.",
   "generatedBy": "npm run fixture:media (scripts/make-media-offload-fixtures.ts, src/main/mediaOffloadFixtures.ts)",
-  "rule": "same version + same sha256 + media removed = restore-media (only the removed files, each checked against the installed JSON); higher version = normal update; lower or other hash = refuse",
+  "rule": "same version + media removed = restore-media (only the removed files, each checked against the sha256 the installed JSON declares); higher version = normal update; lower = refuse. Packs are deterministic (1.0.72): the same version is the same file.",
   "packs": [
     {
       "key": "songV1",
-      "file": "android-packs/song/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
+      "file": "android-packs/song/v000001.rdpack",
       "kind": "song",
       "contentId": "quiet-step",
       "language": "en",
       "version": 1,
-      "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
-      "sizeBytes": 4055,
+      "sha256": "d87b102ba00f4a6e9b136bdebd75fc9e2b9e5e20126ac2a6bbd84ad7b24921ba",
+      "sizeBytes": 4023,
       "contentEntry": "lesson.json",
-      "contentSha256": "8422b24964586c2016ff3682787f45e05d99bfa2cab6c9de5dd4a965b1646503",
+      "contentSha256": "0df222ac03c0bdf2fa18ba887d66fae3ee9e7c3c4f4acf3a5b2ae549e979f8a4",
       "kept": [
         {
           "path": "cover.png",
@@ -21,7 +21,7 @@
         },
         {
           "path": "lesson.json",
-          "bytes": 14241
+          "bytes": 14195
         }
       ],
       "removable": [
@@ -35,20 +35,20 @@
       "groups": [
         "song"
       ],
-      "keptBytes": 14895,
+      "keptBytes": 14849,
       "removableBytes": 64044
     },
     {
       "key": "songV2",
-      "file": "android-packs/song/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
+      "file": "android-packs/song/v000002.rdpack",
       "kind": "song",
       "contentId": "quiet-step",
       "language": "en",
       "version": 2,
-      "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
-      "sizeBytes": 4070,
+      "sha256": "50d54881220905bd5b24a360fb76b509134731fd150c1d7b48e53fc3e0e751d3",
+      "sizeBytes": 4041,
       "contentEntry": "lesson.json",
-      "contentSha256": "d680c7e59c2a77fe7cf180cd09874855bec0e50ee42e2496329f70491adc7787",
+      "contentSha256": "69f80f8278bb7bf7893fca29e7e5cf4cea606b71bdb0389b45665820094b5c3f",
       "kept": [
         {
           "path": "cover.png",
@@ -56,7 +56,7 @@
         },
         {
           "path": "lesson.json",
-          "bytes": 14259
+          "bytes": 14213
         }
       ],
       "removable": [
@@ -70,17 +70,17 @@
       "groups": [
         "song"
       ],
-      "keptBytes": 14913,
+      "keptBytes": 14867,
       "removableBytes": 64044
     },
     {
       "key": "talkV1",
-      "file": "android-packs/reetalk/v000001-42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507.rdpack",
+      "file": "android-packs/reetalk/v000001.rdpack",
       "kind": "reetalk",
       "contentId": "en-t01-s01",
       "language": "en",
       "version": 1,
-      "sha256": "42a0dc26776ae8575b8d6a711ce7d6332f3bfd2bca164c07dd61a1ff9cd28507",
+      "sha256": "95f20ba705a2894117ac361d104a6171e1aa5972f04866a819a62fcf095af297",
       "sizeBytes": 7528,
       "contentEntry": "dialogue.json",
       "contentSha256": "bde3067bfc59a3b54dc9edb46c0ffe60c0fbd22ba05d17eef47c59a67743834b",
@@ -106,12 +106,12 @@
     },
     {
       "key": "talkV2",
-      "file": "android-packs/reetalk/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
+      "file": "android-packs/reetalk/v000002.rdpack",
       "kind": "reetalk",
       "contentId": "en-t01-s01",
       "language": "en",
       "version": 2,
-      "sha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
+      "sha256": "fe3806c61280c4ab0281f410ae432d304b53de602a5e54fd03a7cea41848f2b3",
       "sizeBytes": 7832,
       "contentEntry": "dialogue.json",
       "contentSha256": "43eaf8475bd2db9021ce6e1c0f8acdb34865bf68059815a6bd4d0ad320ae299b",
@@ -141,12 +141,12 @@
     },
     {
       "key": "filmV1",
-      "file": "android-packs/reeview/v000001-8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16.rdpack",
+      "file": "android-packs/reeview/v000001.rdpack",
       "kind": "reeview",
       "contentId": "en-the-lighthouse-keeper",
       "language": "en",
       "version": 1,
-      "sha256": "8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16",
+      "sha256": "66994f540f8cedfb94abc0bbf63450494ceed46688f1dabea73e0efb0ca3b24b",
       "sizeBytes": 212376,
       "contentEntry": "reeview.json",
       "contentSha256": "e33121828078a707e843c8bae99236fa896a26859b435467b6e74429f162218f",
@@ -196,12 +196,12 @@
     },
     {
       "key": "filmV2",
-      "file": "android-packs/reeview/v000002-e7641a92933be412efa9b0f5bc80638075e4f457c3758d031e7b316f252d67a1.rdpack",
+      "file": "android-packs/reeview/v000002.rdpack",
       "kind": "reeview",
       "contentId": "en-the-lighthouse-keeper",
       "language": "en",
       "version": 2,
-      "sha256": "e7641a92933be412efa9b0f5bc80638075e4f457c3758d031e7b316f252d67a1",
+      "sha256": "3a1c020c58f003417b44637b60e851da88f9cd529876eef59e5fdf9ef46ca962",
       "sizeBytes": 212393,
       "contentEntry": "reeview.json",
       "contentSha256": "f450088cba60d27f35c7f69ab4caa22e7fc6932e3d3992ba5619a3f525d84ba9",
@@ -288,7 +288,6 @@
       "installed": {
         "pack": "songV1",
         "version": 1,
-        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
         "mediaRemoved": true
       },
       "catalog": {
@@ -296,9 +295,8 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
-        "packageSizeBytes": 4055,
-        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
+        "packageSizeBytes": 4023,
+        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001.rdpack",
         "access": "free"
       },
       "expect": "restore-media"
@@ -307,17 +305,15 @@
       "name": "song-same-pack-complete",
       "installed": {
         "pack": "songV1",
-        "version": 1,
-        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc"
+        "version": 1
       },
       "catalog": {
         "kind": "song",
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
-        "packageSizeBytes": 4055,
-        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
+        "packageSizeBytes": 4023,
+        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001.rdpack",
         "access": "free"
       },
       "expect": "up-to-date"
@@ -327,7 +323,6 @@
       "installed": {
         "pack": "songV1",
         "version": 1,
-        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
         "mediaRemoved": true
       },
       "catalog": {
@@ -335,9 +330,8 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
-        "packageSizeBytes": 4070,
-        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000002-15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6.rdpack",
+        "packageSizeBytes": 4041,
+        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000002.rdpack",
         "access": "free"
       },
       "expect": "update"
@@ -347,7 +341,6 @@
       "installed": {
         "pack": "songV2",
         "version": 2,
-        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
         "mediaRemoved": true
       },
       "catalog": {
@@ -355,29 +348,8 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
-        "packageSizeBytes": 4055,
-        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
-        "access": "free"
-      },
-      "expect": "refuse"
-    },
-    {
-      "name": "song-same-version-other-hash-media-removed",
-      "installed": {
-        "pack": "songV1",
-        "version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "mediaRemoved": true
-      },
-      "catalog": {
-        "kind": "song",
-        "songId": "quiet-step",
-        "language": "en",
-        "packageVersion": 1,
-        "packageSha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
-        "packageSizeBytes": 4055,
-        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001-ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc.rdpack",
+        "packageSizeBytes": 4023,
+        "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001.rdpack",
         "access": "free"
       },
       "expect": "refuse"
@@ -387,7 +359,6 @@
       "installed": {
         "pack": "songV2",
         "version": 2,
-        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
         "mediaRemoved": true
       },
       "catalog": {
@@ -395,8 +366,7 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
-        "packageSizeBytes": 4070,
+        "packageSizeBytes": 4041,
         "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack",
         "access": "free"
       },
@@ -407,7 +377,6 @@
       "installed": {
         "pack": "talkV2",
         "version": 2,
-        "sha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
         "mediaRemoved": true
       },
       "catalog": {
@@ -415,9 +384,8 @@
         "dialogueId": "en-t01-s01",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
         "packageSizeBytes": 7832,
-        "packageUrl": "https://dl.reedance.ir/reetalk/en-t01-s01/v000002-ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376.rdpack",
+        "packageUrl": "https://dl.reedance.ir/reetalk/en-t01-s01/v000002.rdpack",
         "access": "free"
       },
       "expect": "restore-media"
@@ -427,7 +395,6 @@
       "installed": {
         "pack": "filmV1",
         "version": 1,
-        "sha256": "8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16",
         "mediaRemoved": true
       },
       "catalog": {
@@ -435,9 +402,8 @@
         "movieId": "en-the-lighthouse-keeper",
         "language": "en",
         "packageVersion": 1,
-        "packageSha256": "8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16",
         "packageSizeBytes": 212376,
-        "packageUrl": "https://dl.reedance.ir/reeview/en-the-lighthouse-keeper/v000001-8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16.rdpack",
+        "packageUrl": "https://dl.reedance.ir/reeview/en-the-lighthouse-keeper/v000001.rdpack",
         "access": "free"
       },
       "expect": "restore-media"
@@ -447,7 +413,6 @@
       "installed": {
         "pack": "filmV1",
         "version": 1,
-        "sha256": "8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16",
         "mediaRemoved": true
       },
       "catalog": {
@@ -455,9 +420,8 @@
         "movieId": "en-the-lighthouse-keeper",
         "language": "en",
         "packageVersion": 2,
-        "packageSha256": "e7641a92933be412efa9b0f5bc80638075e4f457c3758d031e7b316f252d67a1",
         "packageSizeBytes": 212393,
-        "packageUrl": "https://dl.reedance.ir/reeview/en-the-lighthouse-keeper/v000002-e7641a92933be412efa9b0f5bc80638075e4f457c3758d031e7b316f252d67a1.rdpack",
+        "packageUrl": "https://dl.reedance.ir/reeview/en-the-lighthouse-keeper/v000002.rdpack",
         "access": "free"
       },
       "expect": "update"
@@ -469,7 +433,6 @@
       "installed": {
         "pack": "songV1",
         "version": 1,
-        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
         "removed": [
           "song"
         ]
@@ -485,7 +448,6 @@
       "installed": {
         "pack": "songV1",
         "version": 1,
-        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
         "removed": []
       },
       "downloaded": "songV1",
@@ -497,7 +459,6 @@
       "installed": {
         "pack": "songV1",
         "version": 1,
-        "sha256": "ae735ef1c130d137f52cdfe91af4f98e95114cb1e8d39cba58fb3547b23c3acc",
         "removed": [
           "song"
         ]
@@ -511,7 +472,6 @@
       "installed": {
         "pack": "songV2",
         "version": 2,
-        "sha256": "15cf19166ba2640a3ca813c8573bf74f4a2690f8b35db8e71ef5ab925d53acc6",
         "removed": [
           "song"
         ]
@@ -522,26 +482,10 @@
       "reason": "older than the installed version (no rollback)"
     },
     {
-      "name": "song-other-hash-refused",
-      "installed": {
-        "pack": "songV1",
-        "version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "removed": [
-          "song"
-        ]
-      },
-      "downloaded": "songV1",
-      "expect": "refuse",
-      "files": [],
-      "reason": "same version with a different sha256 (mismatch)"
-    },
-    {
       "name": "reetalk-restore-dialogue-audio",
       "installed": {
         "pack": "talkV2",
         "version": 2,
-        "sha256": "ef572083d6fa5f13f74a33f8921a56996e0a2e81879b542f00e51fd3752c7376",
         "removed": [
           "dialogue"
         ]
@@ -557,7 +501,6 @@
       "installed": {
         "pack": "filmV1",
         "version": 1,
-        "sha256": "8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16",
         "removed": [
           "clips"
         ]
@@ -577,7 +520,6 @@
       "installed": {
         "pack": "filmV1",
         "version": 1,
-        "sha256": "8b8356e53a110e723444b88ab3e78cbe326f36ff39f3df4d6c3b317466714b16",
         "removed": [
           "clips"
         ]

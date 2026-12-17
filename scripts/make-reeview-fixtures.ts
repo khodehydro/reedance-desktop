@@ -25,8 +25,8 @@
  * a blue frame with a moving white square. The sound is a tone **only inside
  * each line's time**, a different pitch per line (440 Hz, 550 Hz, 660 Hz …), so
  * playing one sentence on a device must give exactly one tone and silence
- * around it. Packs carry a fresh random nonce, so every run produces new bytes;
- * commit the output together with index.json. `tests/reeview-fixtures.test.ts`
+ * around it. Packs are deterministic since 1.0.72 (derived nonce, bit-exact
+ * clips), so the same sources give the same bytes; commit the output together with index.json. `tests/reeview-fixtures.test.ts`
  * re-checks the committed files against index.json.
  */
 import { execFileSync, spawnSync } from "node:child_process";
@@ -173,7 +173,7 @@ async function main(): Promise<void> {
   const edited = structuredClone(doc.draft) as ReeviewDraft;
   edited.cards[0].lines[0].translationFa = `${edited.cards[0].lines[0].translationFa} (ویرایش ۲)`;
   store.saveReeviewDraft(projectId, edited);
-  const v2 = store.exportReeviewPack(projectId, archive, { access: "free" });
+  const v2 = store.exportReeviewPack(projectId, archive, { access: "free", versionCode: 2 });
 
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(path.join(out, "invalid"), { recursive: true });
@@ -229,7 +229,7 @@ async function main(): Promise<void> {
       out,
       "invalid",
       name,
-      packFileName(nameVersion, sha256Hex(sealed)),
+      packFileName(nameVersion),
     );
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, sealed);
@@ -268,7 +268,7 @@ async function main(): Promise<void> {
     out,
     "invalid",
     "reeview-tampered",
-    packFileName(2, sha256Hex(tampered)),
+    packFileName(2),
   );
   fs.mkdirSync(path.dirname(tamperedPath), { recursive: true });
   fs.writeFileSync(tamperedPath, tampered);

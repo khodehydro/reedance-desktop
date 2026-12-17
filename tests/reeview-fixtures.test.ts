@@ -124,7 +124,7 @@ test("the valid packs hold real MP4 clips and the published reeview.json of the 
 
 test("every acceptance case gives the stated button and outcome (packCheck = the Android rules)", () => {
   const key = getAesKey(PACK_KEY_ID);
-  assert.equal(index.cases.length, 15);
+  assert.equal(index.cases.length, 13); // 1.0.72: no hash cases
   for (const item of index.cases) {
     const decision = decideUpdate(item.catalog, item.installed);
     const button =

@@ -1507,6 +1507,31 @@ code,
   justify-content: flex-start;
 }
 
+/* 1.0.72: the owner's pack version (deterministic packs). */
+.pack-version {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-low);
+}
+
+.pack-version-label {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.pack-version-input {
+  width: 120px;
+  text-align: center;
+}
+
+.text-bad {
+  color: var(--danger);
+}
+
 .path-cell {
   direction: ltr;
   unicode-bidi: embed;

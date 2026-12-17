@@ -56,7 +56,7 @@ export interface MediaOffloadIndex {
   update: { name: string; installed: (InstalledState & { pack: string }) | null; catalog: CatalogEntry; expect: string }[];
   restore: {
     name: string;
-    installed: { pack: string; version: number; sha256: string; removed: MediaGroup[] };
+    installed: { pack: string; version: number; removed: MediaGroup[] };
     downloaded: string;
     expect: RestorePlan["action"];
     files: string[];
@@ -154,7 +154,6 @@ export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
       ...(item.kind === "song" ? { songId: item.contentId } : item.kind === "reetalk" ? { dialogueId: item.contentId } : { movieId: item.contentId }),
       language: item.language,
       packageVersion: item.version,
-      packageSha256: item.sha256,
       packageSizeBytes: item.sizeBytes,
       packageUrl: url ?? `https://dl.reedance.ir/${item.kind}/${item.contentId}/${path.basename(item.file)}`,
       // The catalog says what the pack says (1.0.62).
@@ -164,7 +163,6 @@ export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
   const installedOf = (key: string, mediaRemoved: boolean): InstalledState & { pack: string } => ({
     pack: key,
     version: pack(key).version,
-    sha256: pack(key).sha256,
     ...(mediaRemoved ? { mediaRemoved: true } : {}),
   });
 
@@ -173,11 +171,6 @@ export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
     { name: "song-same-pack-complete", installed: installedOf("songV1", false), catalog: catalogOf("songV1") },
     { name: "song-newer-while-media-removed", installed: installedOf("songV1", true), catalog: catalogOf("songV2") },
     { name: "song-older-while-media-removed", installed: installedOf("songV2", true), catalog: catalogOf("songV1") },
-    {
-      name: "song-same-version-other-hash-media-removed",
-      installed: { pack: "songV1", version: 1, sha256: "0".repeat(64), mediaRemoved: true },
-      catalog: catalogOf("songV1"),
-    },
     {
       name: "song-simple-name-media-removed",
       installed: installedOf("songV2", true),
@@ -193,22 +186,18 @@ export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
     return { ...item, expect: decideUpdate(item.catalog, item.installed ? (state as InstalledState) : null).action };
   });
 
-  const restoreSpecs: { name: string; installed: string; removed: MediaGroup[]; downloaded: string; sha?: string }[] = [
+  const restoreSpecs: { name: string; installed: string; removed: MediaGroup[]; downloaded: string }[] = [
     { name: "song-restore-song-audio", installed: "songV1", removed: ["song"], downloaded: "songV1" },
     { name: "song-nothing-removed", installed: "songV1", removed: [], downloaded: "songV1" },
     { name: "song-newer-is-update", installed: "songV1", removed: ["song"], downloaded: "songV2" },
     { name: "song-older-refused", installed: "songV2", removed: ["song"], downloaded: "songV1" },
-    { name: "song-other-hash-refused", installed: "songV1", removed: ["song"], downloaded: "songV1", sha: "0".repeat(64) },
     { name: "reetalk-restore-dialogue-audio", installed: "talkV2", removed: ["dialogue"], downloaded: "talkV2" },
     { name: "reeview-restore-all-clips", installed: "filmV1", removed: ["clips"], downloaded: "filmV1" },
     { name: "reeview-newer-is-update", installed: "filmV1", removed: ["clips"], downloaded: "filmV2" },
   ];
   const restore = restoreSpecs.map((item) => {
-    const installed = { pack: item.installed, version: pack(item.installed).version, sha256: item.sha ?? pack(item.installed).sha256, removed: item.removed };
-    const plan = planMediaRestore(pack(item.installed).kind, content(item.installed), installed, {
-      version: pack(item.downloaded).version,
-      sha256: pack(item.downloaded).sha256,
-    });
+    const installed = { pack: item.installed, version: pack(item.installed).version, removed: item.removed };
+    const plan = planMediaRestore(pack(item.installed).kind, content(item.installed), installed, { version: pack(item.downloaded).version });
     return {
       name: item.name,
       installed,
@@ -247,7 +236,7 @@ export function buildMediaOffloadIndex(fixturesDir: string): MediaOffloadIndex {
     description:
       "Removable media of installed packs (Studio 1.0.60, docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md): what the user can delete while the lesson stays, and how downloading the same pack again restores only the deleted files.",
     generatedBy: "npm run fixture:media (scripts/make-media-offload-fixtures.ts, src/main/mediaOffloadFixtures.ts)",
-    rule: "same version + same sha256 + media removed = restore-media (only the removed files, each checked against the installed JSON); higher version = normal update; lower or other hash = refuse",
+    rule: "same version + media removed = restore-media (only the removed files, each checked against the sha256 the installed JSON declares); higher version = normal update; lower = refuse. Packs are deterministic (1.0.72): the same version is the same file.",
     packs: specs.map((spec) => pack(spec.key)),
     lessons,
     update,

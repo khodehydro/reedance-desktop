@@ -28,7 +28,7 @@ import {
   type DialogScope,
 } from "./fileInputs";
 import { rescanArchive, stageExport } from "./archive";
-import { runExport, runQuickExport, verifyExportReport } from "./exporter";
+import { projectPackVersionInfo, runExport, runQuickExport, verifyExportReport } from "./exporter";
 import { createEmptyDraft, importDraftFile, loadLyricSyncFor, replaceDraftFile } from "./import";
 import { ensureStudioKeys } from "./keys";
 import { COVER_LIMITS, importAudio, importCover, importStoryAudio, reconcileDecodedDuration } from "./media";
@@ -135,6 +135,7 @@ import {
   autoSyncReeview,
   SUBTITLE_EXTENSIONS,
   exportReeviewPack,
+  reeviewPackVersionInfo,
   setReeviewAccess,
   saveReeviewDraft,
   saveReeviewVideoProbe,
@@ -192,6 +193,19 @@ function accessArg(value: unknown, optional: boolean): ContentAccessTier | undef
   const tier = cleanAccessTier(value);
   if (!tier) throw new Error('access must be "free" or "premium"');
   return tier;
+}
+
+/** 1.0.72: the owner's pack version and the "replace this unpublished version" choice. */
+function packVersionArgs(raw: Record<string, unknown>): { versionCode?: number; replaceVersion?: boolean } {
+  const out: { versionCode?: number; replaceVersion?: boolean } = {};
+  if (raw.versionCode !== undefined && raw.versionCode !== null) {
+    if (typeof raw.versionCode !== "number" || !Number.isInteger(raw.versionCode) || raw.versionCode < 1 || raw.versionCode > 2147483647) {
+      throw new Error("versionCode must be a whole number 1…2147483647");
+    }
+    out.versionCode = raw.versionCode;
+  }
+  if (raw.replaceVersion === true) out.replaceVersion = true;
+  return out;
 }
 
 function obj(value: unknown, name: string): Record<string, unknown> {
@@ -1162,12 +1176,15 @@ export function registerIpc(): void {
         displayVersion: raw.displayVersion === undefined ? undefined : str(raw.displayVersion, "displayVersion", 32),
         manifestBaseUrl: raw.manifestBaseUrl === undefined ? undefined : str(raw.manifestBaseUrl, "manifestBaseUrl", 300),
         access: accessArg(raw.access, true),
+        ...packVersionArgs(raw),
       },
       { archiveRoot: getSettings().archiveDir },
     );
     notifyChanged();
     return outcome;
   });
+
+  handle(CH.exportVersionInfo, (_event, projectId: unknown) => projectPackVersionInfo(id(projectId, "projectId"), { archiveRoot: getSettings().archiveDir }));
 
   handle(CH.exportRun, (_event, projectId: unknown, options: unknown) => {
     const project = id(projectId, "projectId");
@@ -1453,12 +1470,14 @@ export function registerIpc(): void {
     notifyChanged();
     return reeviewState(project, doc);
   });
-  handle(CH.reeviewExport, (_event, projectId: unknown, access: unknown) => {
+  handle(CH.reeviewExport, (_event, projectId: unknown, access: unknown, version: unknown) => {
     const tier = accessArg(access, true);
-    const outcome = exportReeviewPack(reeviewId(projectId), getSettings().archiveDir, tier ? { access: tier } : {});
+    const versionArgs = packVersionArgs(version === undefined || version === null ? {} : obj(version, "version"));
+    const outcome = exportReeviewPack(reeviewId(projectId), getSettings().archiveDir, { ...(tier ? { access: tier } : {}), ...versionArgs });
     notifyChanged();
     return outcome;
   });
+  handle(CH.reeviewPackVersion, (_event, projectId: unknown) => reeviewPackVersionInfo(reeviewId(projectId), getSettings().archiveDir));
   handle(CH.reeviewSetAccess, (_event, projectId: unknown, access: unknown) => {
     const project = reeviewId(projectId);
     return reeviewState(project, setReeviewAccess(project, accessArg(access, false) ?? null));

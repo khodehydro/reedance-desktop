@@ -1033,7 +1033,7 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 **Song packs without latest.json (1.0.28).**
 - **Output:** a song release is just `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable `cover.*` next to it for the panel's image link. No `latest.json`, no `manifests/`.
 - **Cleanup:** song `latest.json` / `manifests/` left by older versions are deleted at start-up, on *Rescan archive* and on every song export. Only signed studio manifests are touched (ReeTalk ones too since 1.0.34).
-- **Version:** always in the file name. Since 1.0.31 `release {contentVersionCode, displayVersion, releasedAt}` is always written into the encrypted `lesson.json` too. Android ≤ 0.1.6 rejects it, so new song packs need Android 0.1.7.
+- **Version:** chosen by you in the export tab (1.0.72) and written into the encrypted `lesson.json` as `release {contentVersionCode, displayVersion}`; the file is `v000003.rdpack`. The same content with the same version always gives exactly the same file, on any computer.
 - **Publish:** for songs the hosted `.rdpack` link itself is downloaded and compared (size + SHA-256).
 - **Android spec:** `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
 

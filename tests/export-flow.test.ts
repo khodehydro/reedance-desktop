@@ -100,8 +100,8 @@ test("end-to-end: pack, manifest and independent re-open like the Android client
   const encryptionKeyId = "enc-flow-test";
   const pack = encryptPack(zip, encryptionKeyId, aesKey);
   const packSha = sha256Hex(pack);
-  const fileName = packFileName(7, packSha);
-  assert.match(fileName, /^v000007-[a-f0-9]{64}\.rdpack$/);
+  const fileName = packFileName(7);
+  assert.equal(fileName, "v000007.rdpack");
 
   const versionCode = 7;
   const payloadBytes = Buffer.from(

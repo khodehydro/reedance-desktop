@@ -99,6 +99,7 @@ export const CH = {
 
   exportPreflight: "export:preflight",
   exportQuick: "export:quick",
+  exportVersionInfo: "export:version-info",
   exportRun: "export:run",
   exportVerify: "export:verify",
   exportStage: "export:stage",
@@ -134,6 +135,7 @@ export const CH = {
   reeviewStoreClip: "reeview:store-clip",
   reeviewSaveJson: "reeview:save-json",
   reeviewExport: "reeview:export",
+  reeviewPackVersion: "reeview:pack-version",
   reeviewSetAccess: "reeview:set-access",
   reeviewUseFfmpeg: "reeview:use-ffmpeg",
   reeviewPreview: "reeview:preview",

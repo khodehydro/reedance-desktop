@@ -937,12 +937,19 @@ export function createMockBridge(): StudioApi {
     manifestBaseUrl: string;
     useTestKeys: boolean;
     access?: ContentAccessTier;
+    versionCode?: number;
   }): ExportOutcome => {
     if (options.access) accessTier = options.access;
     const tier = accessTier;
     if (!tier) throw new Error("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
-    const versionCode = exportsList.length + 1;
-    const sha = Array.from({ length: 64 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
+    // 1.0.72: the owner's version; the same version again is the same file (deterministic packs).
+    const highest = Math.max(0, ...exportsList.map((item) => item.versionCode));
+    const versionCode = options.versionCode ?? Math.max(1, highest);
+    const sha = String(versionCode).padStart(4, "0").repeat(16);
+    if (exportsList.some((item) => item.versionCode === versionCode)) {
+      const same = exportsList.find((item) => item.versionCode === versionCode)!;
+      return { ...mockOutcome(same.exportId, versionCode, options.displayVersion, sha, tier), placement: "same" };
+    }
     exportsList = [
       {
         exportId: `exp-preview-${versionCode}`,
@@ -952,7 +959,7 @@ export function createMockBridge(): StudioApi {
         title: content.title,
         versionCode,
         displayVersion: options.displayVersion,
-        packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}-${sha}.rdpack`,
+        packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}.rdpack`,
         packSha256: sha,
         packSize: 412000,
         manifestPath: "",
@@ -968,11 +975,15 @@ export function createMockBridge(): StudioApi {
       },
       ...exportsList.map((item) => ({ ...item, superseded: true })),
     ];
+    return { ...mockOutcome(`exp-preview-${versionCode}`, versionCode, options.displayVersion, sha, tier), placement: "new" };
+  };
+
+  const mockOutcome = (exportId: string, versionCode: number, displayVersion: string, sha: string, tier: ContentAccessTier): Omit<ExportOutcome, "placement"> => {
     return {
-      exportId: `exp-preview-${versionCode}`,
+      exportId,
       versionCode,
-      displayVersion: options.displayVersion,
-      packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}-${sha}.rdpack`,
+      displayVersion,
+      packPath: `(preview)/en/${content.songId}/v${String(versionCode).padStart(6, "0")}.rdpack`,
       packSha256: sha,
       packSize: 412000,
       // Songs ship as the bare .rdpack since 1.0.28 (cover next to it).
@@ -1197,16 +1208,22 @@ export function createMockBridge(): StudioApi {
           at: new Date().toISOString(),
         };
       },
-      exportPack: async (projectId, access) => {
+      packVersion: async (projectId) => {
+        const highest = reeviewDoc(projectId).contentVersionCode;
+        return { highest, suggested: Math.max(1, highest) };
+      },
+      exportPack: async (projectId, access, version) => {
         const doc = reeviewDoc(projectId);
         if (access) doc.access = access;
         const tier = doc.access ?? null;
         if (!tier) throw new Error("اول نوع دسترسی بسته را انتخاب کنید: رایگان یا پریمیوم");
         const missing = doc.draft.cards.filter((card) => !doc.clips[card.id]).map((card) => card.id);
         if (missing.length) throw new Error(`clip of ${missing.join(", ")} is missing`);
-        doc.contentVersionCode += 1;
-        const fileName = `v${String(doc.contentVersionCode).padStart(6, "0")}-${"b".repeat(64)}.rdpack`;
-        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000, access: { tier }, storage: { keptBytes: 900_000, removableBytes: 63_000_000, groups: [{ group: "clips", bytes: 63_000_000 }] } };
+        const versionCode = version?.versionCode ?? Math.max(1, doc.contentVersionCode);
+        const placement = versionCode === doc.contentVersionCode ? ("same" as const) : ("new" as const);
+        doc.contentVersionCode = versionCode;
+        const fileName = `v${String(doc.contentVersionCode).padStart(6, "0")}.rdpack`;
+        return { packPath: `C:/Archive/${doc.draft.targetLanguage}/${projectId}/${fileName}`, fileName, placement, sha256: "b".repeat(64), bytes: 64_000_000, versionCode: doc.contentVersionCode, clips: doc.draft.cards.length, clipBytes: 63_000_000, access: { tier }, storage: { keptBytes: 900_000, removableBytes: 63_000_000, groups: [{ group: "clips", bytes: 63_000_000 }] } };
       },
       setAccess: async (projectId, tier) => {
         const doc = reeviewDoc(projectId);
@@ -1860,7 +1877,12 @@ export function createMockBridge(): StudioApi {
           manifestBaseUrl: input?.manifestBaseUrl ?? "",
           useTestKeys: true,
           ...(input?.access ? { access: input.access } : {}),
+          ...(input?.versionCode ? { versionCode: input.versionCode } : {}),
         }),
+      versionInfo: async () => {
+        const highest = Math.max(0, ...exportsList.map((item) => item.versionCode));
+        return { highest, suggested: Math.max(1, highest) };
+      },
       verify: async () => ({ ...preflight(), verified: true, detail: ["Browser preview: nothing is written to disk."] }),
       stage: async () => null,
       publish: async (_exportId, manifestUrl) => ({

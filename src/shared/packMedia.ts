@@ -7,8 +7,9 @@
  * size. The Android app lets the user delete the media of one pack to free
  * storage while the JSON — and therefore every word, mark, review card and
  * result keyed by it — stays exactly as it was. Downloading the *same* pack
- * again (same version, same sha256) puts back only the deleted files, each
- * checked against the sha256 the installed JSON already declares; nothing
+ * again (the same version: packs are deterministic since 1.0.72, so it is the
+ * same file) puts back only the deleted files, each checked against the
+ * sha256 the installed JSON already declares for it; nothing
  * else on the phone changes. A newer version in the catalog is a normal
  * update instead (the media of version N must not be mixed with the text of
  * version N-1: line times would no longer match).
@@ -122,8 +123,6 @@ export function offlineFeatures(kind: PackMediaKind, content: unknown, removed: 
 /** What the app keeps per installed pack next to its install record. */
 export interface InstalledMedia {
   version: number;
-  /** sha256 of the whole installed .rdpack file. */
-  sha256: string;
   /** Groups the user removed (empty = complete). */
   removed: MediaGroup[];
 }
@@ -132,19 +131,19 @@ export type RestorePlan =
   { action: "restore-media"; files: RemovableMedia[] } | { action: "update" } | { action: "nothing-removed" } | { action: "refuse"; reason: string };
 
 /**
- * After the pack has been downloaded (its sha256 computed, decrypted and its
- * content JSON validated): restore only the removed files, run a normal
- * update, or refuse. `content` is the *installed* JSON (it is not replaced).
+ * After the pack has been downloaded (decrypted and its content JSON
+ * validated): restore only the removed files, run a normal update, or refuse.
+ * `content` is the *installed* JSON (it is not replaced); every restored file
+ * must match the sha256 that JSON declares for it.
  */
 export function planMediaRestore(
   kind: PackMediaKind,
   content: unknown,
   installed: InstalledMedia,
-  downloaded: { version: number; sha256: string },
+  downloaded: { version: number },
 ): RestorePlan {
   if (downloaded.version > installed.version) return { action: "update" };
   if (downloaded.version < installed.version) return { action: "refuse", reason: "older than the installed version (no rollback)" };
-  if (downloaded.sha256 !== installed.sha256) return { action: "refuse", reason: "same version with a different sha256 (mismatch)" };
   if (installed.removed.length === 0) return { action: "nothing-removed" };
   const gone = new Set(installed.removed);
   return { action: "restore-media", files: removableMedia(kind, content).filter((item) => gone.has(item.group)) };

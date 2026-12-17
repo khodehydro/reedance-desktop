@@ -7,7 +7,7 @@ import crypto from "node:crypto";
  *   0..8            magic "RDPACK1\0"
  *   8               L (1..32)
  *   9..9+L          keyId (ASCII, ^enc-[a-z0-9-]+$)
- *   9+L..21+L       nonce (12 bytes, CSPRNG, fresh for every export)
+ *   9+L..21+L       nonce (12 bytes, derived from the key and the content: see packNonce)
  *   21+L..29+L      plaintext ZIP length (uint64 big-endian)
  *   29+L..29+L+P    AES-256-GCM ciphertext
  *   ...             GCM tag (16 bytes)
@@ -70,7 +70,30 @@ export function decodePack(file: Buffer): DecodedPack {
   };
 }
 
-export function encryptPack(zipPlaintext: Buffer, keyId: string, key: Buffer, nonce?: Buffer): Buffer {
+/**
+ * Deterministic packs (1.0.72): the nonce is not random any more. It is the
+ * first 12 bytes of HMAC-SHA256(key, "reedance-pack/1/nonce\0" ‖ keyId ‖ 0x00 ‖
+ * uint64 BE(length) ‖ plaintext ZIP). The same content under the same key is
+ * therefore always the same file, on every computer and at every export, and
+ * two different contents get different nonces (a 96-bit collision is the only
+ * way to reuse one, as with a random nonce). Readers do not derive anything:
+ * the nonce is in the header exactly as before.
+ */
+export function packNonce(zipPlaintext: Buffer, keyId: string, key: Buffer): Buffer {
+  const length = Buffer.alloc(8);
+  length.writeBigUInt64BE(BigInt(zipPlaintext.length));
+  return crypto
+    .createHmac("sha256", key)
+    .update(Buffer.from("reedance-pack/1/nonce\0", "ascii"))
+    .update(Buffer.from(keyId, "ascii"))
+    .update(Buffer.from([0]))
+    .update(length)
+    .update(zipPlaintext)
+    .digest()
+    .subarray(0, PACK_NONCE_BYTES);
+}
+
+export function encryptPack(zipPlaintext: Buffer, keyId: string, key: Buffer): Buffer {
   if (!/^enc-[a-z0-9-]+$/.test(keyId) || keyId.length < 5 || keyId.length > 32) {
     throw new Error("encryptionKeyId must match ^enc-[a-z0-9-]+$ and be 5..32 chars");
   }
@@ -78,8 +101,7 @@ export function encryptPack(zipPlaintext: Buffer, keyId: string, key: Buffer, no
   if (zipPlaintext.length === 0 || zipPlaintext.length > PACK_MAX_PLAINTEXT) {
     throw new Error("ZIP plaintext length is out of range");
   }
-  const nonceBytes = nonce ?? crypto.randomBytes(PACK_NONCE_BYTES);
-  if (nonceBytes.length !== PACK_NONCE_BYTES) throw new Error("nonce must be 12 bytes");
+  const nonceBytes = packNonce(zipPlaintext, keyId, key);
 
   const header = Buffer.alloc(9 + keyId.length + PACK_NONCE_BYTES + 8);
   PACK_MAGIC.copy(header, 0);
@@ -105,12 +127,12 @@ export function decryptPack(file: Buffer, key: Buffer): { plaintext: Buffer; hea
   return { plaintext, header: decoded.header, keyId: decoded.keyId, nonce: decoded.nonce };
 }
 
-export function packFileName(versionCode: number, sha256: string): string {
+/** `v000003.rdpack` (1.0.72): the version only; no hash in the name. */
+export function packFileName(versionCode: number): string {
   if (!Number.isInteger(versionCode) || versionCode < 1 || versionCode > 2147483647) {
     throw new Error("contentVersionCode out of range");
   }
-  if (!/^[a-f0-9]{64}$/.test(sha256)) throw new Error("sha256 must be lowercase hex");
-  return `v${String(versionCode).padStart(6, "0")}-${sha256}.rdpack`;
+  return `v${String(versionCode).padStart(6, "0")}.rdpack`;
 }
 
 export function sha256Hex(data: Buffer | string): string {

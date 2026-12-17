@@ -4,17 +4,19 @@
  * as the operator types it.
  *
  * A release can be hosted under
- *  - a versioned name `v<code, 6+ digits>-<sha256>.rdpack` — then the name
- *    is checked: the code equals the version inside the pack and the hash is
- *    the sha256 of the file; or
+ *  - a versioned name `v<code, 6+ digits>.rdpack` (1.0.72, no hash) — then
+ *    the code must equal the version inside the pack; or
  *  - a simple name such as `01.rdpack` — then the name means nothing: the
- *    version comes from inside the pack and the hash from the catalog
- *    (`packageSha256`).
- * The panel (`package-identity.js`) uses exactly these two patterns.
+ *    version comes from inside the pack.
+ * Packs are deterministic (1.0.72): the same content and version always give
+ * the same bytes, so nothing needs a hash; the catalog carries the version.
  */
 
 export const MAX_CONTENT_VERSION = 2147483647;
-export const PACK_NAME_RE = /^v([0-9]{6,10})-([a-f0-9]{64})\.rdpack$/;
+/** Error tags the export screens recognise (1.0.72): a built version with other bytes, or a version below the newest. */
+export const VERSION_TAKEN = "VERSION_TAKEN";
+export const VERSION_LOWER = "VERSION_LOWER";
+export const PACK_NAME_RE = /^v([0-9]{6,10})\.rdpack$/;
 /**
  * A simple (fixed) file name the operator chooses for the download host, e.g.
  * `01.rdpack` or `en-t01-s01.rdpack` (1.0.35). Same rule as the site panel
@@ -31,14 +33,14 @@ function baseName(fileName: string): string {
 }
 
 /** Optional identity checks of the *file name* (a fixed name such as `01.rdpack` has none). */
-export function parsePackName(fileName: string): { version: number; sha256: string } | null {
+export function parsePackName(fileName: string): { version: number } | null {
   const match = PACK_NAME_RE.exec(baseName(fileName));
   if (!match) return null;
   const version = Number(match[1]);
   if (!Number.isSafeInteger(version) || version < 1 || version > MAX_CONTENT_VERSION) return null;
   // Canonical padding only (v000001, never v0000001), as the panel and Android require.
   if (String(version).padStart(6, "0") !== match[1]) return null;
-  return { version, sha256: match[2] };
+  return { version };
 }
 
 export function isSimplePackName(fileName: string): boolean {
@@ -46,14 +48,13 @@ export function isSimplePackName(fileName: string): boolean {
 }
 
 export type PackFileName =
-  | { type: "versioned"; version: number; sha256: string }
+  | { type: "versioned"; version: number }
   | { type: "simple" };
 
 /**
  * The one file-name rule shared by Studio, the panel and Android: a versioned
- * name (version + sha256 checked against the file), or a simple name (no
- * meaning — the version comes from inside the pack and the hash from the
- * catalog). Anything else is not a pack name (null).
+ * name (its version checked against the pack), or a simple name (no meaning —
+ * the version comes from inside the pack). Anything else is not a pack name (null).
  */
 export function classifyPackName(fileName: string): PackFileName | null {
   const versioned = parsePackName(fileName);
@@ -101,7 +102,7 @@ export function packageUrlName(packageUrl: string): { fileName: string; name: Pa
   if (url.search || url.hash) return { error: "package link must not contain a query string or fragment" };
   const fileName = decodeURIComponent(url.pathname.split("/").pop() ?? "");
   const name = classifyPackName(fileName);
-  if (!name) return { error: `invalid pack file name "${fileName}" (vNNNNNN-<sha256>.rdpack or a simple name such as 01.rdpack)` };
+  if (!name) return { error: `invalid pack file name "${fileName}" (vNNNNNN.rdpack or a simple name such as 01.rdpack)` };
   return { fileName, name };
 }
 

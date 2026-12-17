@@ -2,7 +2,7 @@
  * Simple file names for the download host (1.0.35).
  *
  * The archive keeps every release under its immutable versioned name
- * (`v000002-<sha256>.rdpack`): that is the history, the source of the next
+ * (`v000002.rdpack`, 1.0.72): that is the history, the source of the suggested
  * version number and what *Verify* checks. On top of that the operator may
  * choose ONE simple name per content id (e.g. `01.rdpack`, rule in
  * `src/shared/packNames.ts`, identical to the panel). Every export then also

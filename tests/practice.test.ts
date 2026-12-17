@@ -249,7 +249,7 @@ test("the practice v2 golden sample is exactly what the exporter writes", () => 
     marks,
     media: { ...media, importedAt: "2026-11-25T10:00:00.000Z" },
     rights,
-    release: { contentVersionCode: 1, displayVersion: "1.0.0", releasedAt: "2026-11-25T10:00:00Z" },
+    release: { contentVersionCode: 1, displayVersion: "1.0.0" },
   });
   assert.deepEqual(validateLessonStructure(lesson), []);
   assert.deepEqual(errors(validateLessonSemantics(lesson, media.durationMs, media.audioSha256)), []);

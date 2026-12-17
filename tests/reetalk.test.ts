@@ -439,7 +439,7 @@ test("with a cover selected the ReeTalk pack holds dialogue.json + audio + cover
   const folder = path.dirname(outcome.packPath);
   assert.equal(fs.existsSync(path.join(folder, "latest.json")), false, "no latest.json for ReeTalk any more");
   assert.equal(fs.existsSync(path.join(folder, "manifests")), false, "no manifests/ for ReeTalk any more");
-  assert.equal(path.basename(outcome.packPath), `v000002-${outcome.packSha256}.rdpack`);
+  assert.equal(path.basename(outcome.packPath), "v000002.rdpack");
   void signatureKeyId;
 });
 

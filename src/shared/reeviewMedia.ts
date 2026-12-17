@@ -238,6 +238,12 @@ const seconds = (ms: number): string => (Math.max(0, ms) / 1000).toFixed(3);
 
 const COMMON_HEAD = ["-hide_banner", "-nostdin", "-nostats", "-loglevel", "error", "-y", "-progress", "pipe:1"];
 const COMMON_TAIL = ["-sn", "-dn", "-map_metadata", "-1", "-map_chapters", "-1", "-max_muxing_queue_size", "4096", "-movflags", "+faststart", "-f", "mp4"];
+/**
+ * Reproducible clips (1.0.72): a fixed encoder thread count (x264 output depends on it) and bit-exact
+ * muxing (no encoder version string or time in the MP4), so the same film, card and settings cut with
+ * this Studio's ffmpeg give the same bytes on every computer, and so the same pack.
+ */
+export const CLIP_REPRODUCIBLE = ["-threads", "4", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact"];
 
 export const PREVIEW_HEIGHT = 540;
 
@@ -367,6 +373,7 @@ export function clipArgs(options: {
     String(CLIP_AUDIO_RATE),
     "-avoid_negative_ts",
     "make_zero",
+    ...CLIP_REPRODUCIBLE,
     ...COMMON_TAIL,
     options.output,
   ];
@@ -453,6 +460,7 @@ function censoredClipArgs(
     "2",
     "-ar",
     String(CLIP_AUDIO_RATE),
+    ...CLIP_REPRODUCIBLE,
     ...COMMON_TAIL,
     options.output,
   ];

@@ -31,7 +31,7 @@
 **از استودیو 1.0.31 هر بستهٔ آهنگ این بلوک را دارد؛ گزینه‌ای برای خاموش کردنش نیست.** نسخهٔ 0.1.6 کلید ناشناخته را رد می‌کند، پس بسته‌های تازه فقط با همین نسخه (0.1.7) نصب می‌شوند. در اسکیما «اختیاری» می‌ماند فقط برای بسته‌های قدیمی و bundled.
 
 ```json
-"release": { "contentVersionCode": 7, "displayVersion": "1.2.0", "releasedAt": "2026-11-25T10:00:00Z" }
+"release": { "contentVersionCode": 7, "displayVersion": "1.2.0" }
 ```
 
 - هر سه فیلد اجباری‌اند و هیچ کلید دیگری مجاز نیست.
@@ -50,14 +50,13 @@
   },
   "$defs": {
     "release": {
-      "description": "Version of this song pack. contentVersionCode is the same number as the vNNNNNN prefix of the .rdpack file name and only ever grows per songId; the app refuses to install a lower or equal code over an installed version.",
+      "description": "Version of this song pack, chosen by the owner in Studio (1.0.72). The same content and version always give the same .rdpack bytes (deterministic packs), so there is no date and no hash. contentVersionCode is the number of the vNNNNNN.rdpack file name and only ever grows per songId; the server catalog announces it as packageVersion, and the app offers an update when that is higher than the installed one.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["contentVersionCode", "displayVersion", "releasedAt"],
+      "required": ["contentVersionCode", "displayVersion"],
       "properties": {
         "contentVersionCode": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
-        "displayVersion": { "type": "string", "maxLength": 32, "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$" },
-        "releasedAt": { "type": "string", "maxLength": 32, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?Z$" }
+        "displayVersion": { "type": "string", "maxLength": 32, "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$" }
       }
     }
   }
@@ -100,7 +99,7 @@
 
 ## ۴. تست‌ها (لازم)
 
-- درس با `release` معتبر پذیرفته می‌شود؛ با کلید اضافه داخل `release`، `contentVersionCode` صفر، `displayVersion` غیر semver یا `releasedAt` بدون `Z` رد می‌شود.
+- درس با `release` معتبر پذیرفته می‌شود؛ با کلید اضافه داخل `release`، `contentVersionCode` صفر، `displayVersion` غیر semver یا هر کلید دیگری (از جمله `releasedAt` قدیمی؛ از 1.0.72 بسته تاریخ ندارد) رد می‌شود.
 - درس 0.1.6 بدون `release` همچنان معتبر است.
 - `release.contentVersionCode` ≠ عدد نام فایل → رد.
 - نصب مستقیم: نام نامعتبر، هش نادرست، بایت دستکاری‌شده (خطای GCM)، `songId` یا زبان متفاوت با کاتالوگ، و نسخهٔ برابر یا کمتر → همه رد؛ نسخهٔ بزرگ‌تر → نصب و ثبت در `SeenManifest`.

@@ -14,7 +14,9 @@
  *   index.json every pack with its expected access, and catalog cases
  *              (catalog access + pack → expected verdict and enforced tier)
  *
- * Packs carry a fresh random nonce, so every run produces new bytes; commit the
+ * Packs are deterministic (1.0.72: the nonce is derived from the key and the
+ * ZIP), so running this again on unchanged sources writes the same bytes;
+ * commit the
  * output together with index.json. tests/access-fixtures.test.ts re-checks the
  * committed files against index.json with src/main/packCheck.ts.
  */
@@ -77,7 +79,7 @@ async function main(): Promise<void> {
   });
   distributeMarks(songProject);
   const songPremium = runQuickExport(songProject, { displayVersion: "1.0.0", access: "premium" }, { archiveRoot });
-  const songFree = runQuickExport(songProject, { displayVersion: "1.0.1", access: "free" }, { archiveRoot });
+  const songFree = runQuickExport(songProject, { displayVersion: "1.0.1", access: "free", versionCode: 2 }, { archiveRoot });
 
   const talkDraft = path.join(workspace, "en-t01-s01.json");
   fs.copyFileSync(path.join(repo, "tests", "fixtures", "reetalk-en-t01-s01.json"), talkDraft);
@@ -100,7 +102,7 @@ async function main(): Promise<void> {
     mutate(lesson);
     contents["lesson.json"] = Buffer.from(JSON.stringify(lesson, null, 2));
     const sealed = encryptPack(buildZip(zip.entries.map((entry) => ({ name: entry.name as never, data: contents[entry.name], compress: true }))), "enc-main", aesKey);
-    const target = path.join(out, "invalid", name, packFileName(version, sha256Hex(sealed)));
+    const target = path.join(out, "invalid", name, packFileName(version));
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, sealed);
     return path.relative(out, target).split(path.sep).join("/");

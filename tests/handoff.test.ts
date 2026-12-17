@@ -71,7 +71,12 @@ test("a pack opens with the studio key alone: no secret is ever typed", () => {
   assert.deepEqual(plaintext, zipFixture());
 
   const second = encryptPack(zipFixture(), PACK_KEY_ID, getAesKey(PACK_KEY_ID));
-  assert.notEqual(parsePackHeader(second).nonce.toString("hex"), header.nonce.toString("hex"), "every export gets a fresh nonce");
+  // 1.0.72: deterministic — the same ZIP gives the same nonce and the very same bytes; another ZIP another nonce.
+  assert.equal(parsePackHeader(second).nonce.toString("hex"), header.nonce.toString("hex"), "the same content gives the same nonce");
+  assert.deepEqual(second, pack, "the same content gives identical pack bytes");
+  const changed = Buffer.from(zipFixture());
+  changed[changed.length - 1] ^= 1;
+  assert.notEqual(parsePackHeader(encryptPack(changed, PACK_KEY_ID, getAesKey(PACK_KEY_ID))).nonce.toString("hex"), header.nonce.toString("hex"));
 });
 
 test("a pack made with another key never opens, and tampering breaks the tag", () => {
@@ -96,7 +101,7 @@ test("an Android-compatible fixture pack decrypts here without any password", ()
   const { plaintext } = decryptPack(pack, key);
   assert.equal(sha256Hex(plaintext).length, 64);
   assert.equal(parsePackHeader(pack).keyId, fixtureKeys.encryptionKeyId);
-  assert.ok(packName.startsWith("v000001-"), "pack names carry the version and the hash");
+  assert.equal(packName, "v000001.rdpack", "pack names carry the version only (1.0.72)");
 });
 
 test("unknown key ids fail loudly; the embedded key is the only one available", () => {

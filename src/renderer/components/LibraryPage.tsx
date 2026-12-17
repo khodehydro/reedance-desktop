@@ -157,12 +157,18 @@ export function LibraryPage({
       const outcome = await api.exports.quick(project.projectId, {});
       const file = outcome.packPath.split(/[\\/]/).pop() ?? "";
       const host = outcome.hostCopy ? ` · ${outcome.hostCopy.fileName}` : "";
+      // 1.0.72: unchanged content rebuilds the newest version (the same file); changed content becomes the next one.
       toast.push(
-        t(
-          `خروجی «${project.title}» ساخته شد: ${versionLabel(outcome.versionCode)} · ${file}${host}`,
-          `"${project.title}" exported: ${versionLabel(outcome.versionCode)} · ${file}${host}`,
-        ),
-        "ok",
+        outcome.placement === "same"
+          ? t(
+              `«${project.title}»: ${file} همان فایل قبلی است (چیزی تغییر نکرده، پس نسخهٔ تازه لازم نیست).`,
+              `"${project.title}": ${file} is the same file as before (nothing changed, so no new version is needed).`,
+            )
+          : t(
+              `خروجی «${project.title}» ساخته شد: ${versionLabel(outcome.versionCode)} · ${file}${host}`,
+              `"${project.title}" exported: ${versionLabel(outcome.versionCode)} · ${file}${host}`,
+            ),
+        outcome.placement === "same" ? "info" : "ok",
       );
       if (outcome.hostCopyError) toast.push(`${t("نسخهٔ نام ساده نوشته نشد", "Simple-name copy not written")}: ${outcome.hostCopyError}`, "warn");
       await onRefresh();

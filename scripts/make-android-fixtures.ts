@@ -11,11 +11,13 @@
  *              one folder per version, as the host would serve them over time
  *   invalid/   packs that must be refused (built from the v2 packs, re-encrypted
  *              with the same embedded enc-main key, so only the stated defect differs)
- *   index.json every pack (identity, version, sha256, size) and every acceptance
+ *   index.json every pack (identity, version, size; sha256 only as a reference) and every acceptance
  *              case: catalog record (with its packageUrl) + installed state →
  *              expected app behaviour
  *
- * Packs carry a fresh random nonce, so every run produces new bytes; commit the
+ * Packs are deterministic (1.0.72: the nonce is derived from the key and the
+ * ZIP), so running this again on unchanged sources writes the same bytes;
+ * commit the
  * output together with index.json. `tests/android-fixtures.test.ts` re-checks
  * the committed files against index.json with `src/main/packCheck.ts`.
  */
@@ -107,7 +109,7 @@ async function main(): Promise<void> {
   const songContent = structuredClone(getProjectDetail(songProject).content as DraftContent);
   songContent.lyrics[0].translationFa = `${songContent.lyrics[0].translationFa} (ویرایش ۲)`;
   saveContent(songProject, songContent);
-  const songV2 = runQuickExport(songProject, { access: "free", displayVersion: "1.0.1" }, { archiveRoot });
+  const songV2 = runQuickExport(songProject, { access: "free", displayVersion: "1.0.1", versionCode: 2 }, { archiveRoot });
 
   /* ---------------- ReeTalk: en-t01-s01 v1 (no cover) → v2 (cover) ---------------- */
   const talkDraft = path.join(workspace, "en-t01-s01.json");
@@ -120,7 +122,7 @@ async function main(): Promise<void> {
   fs.writeFileSync(talkCover, flatPng(500, 300));
   const talkMedia = importCover(talkProject, talkCover, getProjectDetail(talkProject).media!, COVER_LIMITS.reetalk);
   saveMedia(talkProject, talkMedia, false);
-  const talkV2 = runQuickExport(talkProject, { access: "free" }, { archiveRoot });
+  const talkV2 = runQuickExport(talkProject, { access: "free", versionCode: 2 }, { archiveRoot });
   const talkContent = getProjectDetail(talkProject).content as ReetalkDraft;
 
   const files = {
@@ -150,7 +152,7 @@ async function main(): Promise<void> {
       "enc-main",
       aesKey,
     );
-    const target = path.join(out, "invalid", name, packFileName(nameVersion, sha256Hex(sealed)));
+    const target = path.join(out, "invalid", name, packFileName(nameVersion));
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, sealed);
     return path.relative(out, target).split(path.sep).join("/");
@@ -193,7 +195,7 @@ async function main(): Promise<void> {
   // Tampered ciphertext: one byte flipped after encryption (AES-GCM must fail).
   const tamperedBytes = Buffer.from(fs.readFileSync(songV2.packPath));
   tamperedBytes[tamperedBytes.length - 40] ^= 0x01;
-  const tamperedPath = path.join(out, "invalid", "song-tampered", packFileName(2, sha256Hex(tamperedBytes)));
+  const tamperedPath = path.join(out, "invalid", "song-tampered", packFileName(2));
   fs.mkdirSync(path.dirname(tamperedPath), { recursive: true });
   fs.writeFileSync(tamperedPath, tamperedBytes);
   const songTampered = path.relative(out, tamperedPath).split(path.sep).join("/");
@@ -208,9 +210,9 @@ async function main(): Promise<void> {
   };
 
   /* ---------------- index.json ---------------- */
-  const describe = (file: string, legacyOk = false) => {
+  const describe = (file: string) => {
     const bytes = fs.readFileSync(path.join(out, file));
-    const inspection = inspectPack(bytes, aesKey, { fileName: file, requireRelease: !legacyOk });
+    const inspection = inspectPack(bytes, aesKey, { fileName: file });
     return {
       file,
       kind: inspection.kind,
@@ -233,7 +235,7 @@ async function main(): Promise<void> {
     ...Object.values(simple).map((file) => describe(file)),
   ];
   const meta = (file: string) => packs.find((pack) => pack.file === file)!;
-  const named = (file: string): number => Number(/^v0*(\d+)-/.exec(path.posix.basename(file))?.[1] ?? Number.NaN);
+  const named = (file: string): number => Number(/^v0*(\d+)\.rdpack$/.exec(path.posix.basename(file))?.[1] ?? Number.NaN);
   /** The public link of a fixture file as the catalog would publish it. */
   const url = (file: string, kind: "song" | "reetalk"): string =>
     kind === "song"
@@ -244,7 +246,6 @@ async function main(): Promise<void> {
     songId: "quiet-step",
     language: "en",
     packageVersion: meta(file).version ?? named(file),
-    packageSha256: meta(file).sha256,
     packageSizeBytes: meta(file).sizeBytes,
     packageUrl: url(file, "song"),
     access: "free",
@@ -256,20 +257,18 @@ async function main(): Promise<void> {
     categoryId: talkContent.categoryId,
     language: talkContent.targetLanguage,
     packageVersion: meta(file).version ?? named(file),
-    packageSha256: meta(file).sha256,
     packageSizeBytes: meta(file).sizeBytes,
     packageUrl: url(file, "reetalk"),
     access: "free",
     ...overrides,
   });
-  const installedOf = (file: string) => ({ file, version: meta(file).version, sha256: meta(file).sha256 });
+  const installedOf = (file: string) => ({ file, version: meta(file).version });
 
   const cases = [
     { id: "song-install-v1", installed: null, catalog: songCatalog(files.songV1), file: files.songV1, expect: "install", button: "download" },
     { id: "song-update-v2", installed: installedOf(files.songV1), catalog: songCatalog(files.songV2), file: files.songV2, expect: "install", button: "update" },
     { id: "song-up-to-date", installed: installedOf(files.songV2), catalog: songCatalog(files.songV2), file: null, expect: "no-action", button: "none" },
     { id: "song-rollback-v1-after-v2", installed: installedOf(files.songV2), catalog: songCatalog(files.songV1), file: null, expect: "refuse", button: "none", reason: "older than the installed version" },
-    { id: "song-same-version-other-hash", installed: installedOf(files.songV2), catalog: songCatalog(simple.songV2, { packageSha256: meta(files.songV1).sha256 }), file: null, expect: "refuse", button: "none", reason: "same version with a different sha256" },
     { id: "song-wrong-song-id", installed: null, catalog: songCatalog(files.songV2, { songId: "another-song" }), file: files.songV2, expect: "reject", button: "download", reason: "identity" },
     { id: "song-wrong-language", installed: null, catalog: songCatalog(files.songV2, { language: "es" }), file: files.songV2, expect: "reject", button: "download", reason: "language" },
     { id: "song-catalog-version-differs-from-name", installed: installedOf(files.songV1), catalog: songCatalog(files.songV2, { packageVersion: 3 }), file: null, expect: "refuse", button: "none", reason: "the link name says v2, the catalog says 3" },
@@ -277,12 +276,10 @@ async function main(): Promise<void> {
     { id: "song-release-differs-from-name", installed: installedOf(files.songV2), catalog: songCatalog(invalid.songReleaseMismatch, { packageVersion: named(invalid.songReleaseMismatch) }), file: invalid.songReleaseMismatch, expect: "reject", button: "update", reason: "file name says v4 but the pack says v3" },
     { id: "song-broken-audio", installed: installedOf(files.songV2), catalog: songCatalog(invalid.songBrokenAudio), file: invalid.songBrokenAudio, expect: "reject", button: "update", reason: "audio bytes do not match" },
     { id: "song-tampered-ciphertext", installed: installedOf(files.songV1), catalog: songCatalog(songTampered, { packageVersion: 2 }), file: songTampered, expect: "reject", button: "update", reason: "AES-GCM" },
-    { id: "song-link-hash-differs-from-catalog", installed: installedOf(files.songV1), catalog: songCatalog(files.songV2, { packageSha256: meta(files.talkV2).sha256 }), file: null, expect: "refuse", button: "none", reason: "the link name hash differs from catalog packageSha256" },
     { id: "song-simple-install-v1", installed: null, catalog: songCatalog(simple.songV1), file: simple.songV1, expect: "install", button: "download" },
     { id: "song-simple-update-v2", installed: installedOf(files.songV1), catalog: songCatalog(simple.songV2), file: simple.songV2, expect: "install", button: "update" },
     { id: "song-simple-host-still-old", installed: installedOf(files.songV1), catalog: songCatalog(simple.songV2), file: simple.songV1, expect: "reject", button: "update", reason: "the host still serves v1 under 01.rdpack; keep v1, retry later" },
     { id: "song-simple-up-to-date", installed: installedOf(files.songV2), catalog: songCatalog(simple.songV2), file: null, expect: "no-action", button: "none" },
-    { id: "song-simple-without-catalog-sha", installed: installedOf(files.songV1), catalog: songCatalog(simple.songV2, { packageSha256: undefined }), file: null, expect: "refuse", button: "none", reason: "a simple name needs packageSha256 in the catalog" },
     { id: "song-simple-no-release", installed: installedOf(files.songV2), catalog: songCatalog(simple.songNoRelease, { packageVersion: 3 }), file: simple.songNoRelease, expect: "reject", button: "update", reason: "a simple name has no version, and the pack has no release block" },
     { id: "song-invalid-link-name", installed: null, catalog: songCatalog(files.songV2, { packageUrl: "https://dl.reedance.ir/songs/en/quiet-step/v01.rdpack" }), file: null, expect: "refuse", button: "none", reason: "v + digit is reserved for complete versioned names" },
     { id: "song-link-with-query", installed: null, catalog: songCatalog(simple.songV2, { packageUrl: "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack?v=2" }), file: null, expect: "refuse", button: "none", reason: "no query string or fragment in package links" },
@@ -291,7 +288,6 @@ async function main(): Promise<void> {
     { id: "reetalk-install-v1-without-cover", installed: null, catalog: talkCatalog(files.talkV1), file: files.talkV1, expect: "install", button: "download" },
     { id: "reetalk-update-v2-with-cover", installed: installedOf(files.talkV1), catalog: talkCatalog(files.talkV2), file: files.talkV2, expect: "install", button: "update" },
     { id: "reetalk-rollback-v1-after-v2", installed: installedOf(files.talkV2), catalog: talkCatalog(files.talkV1), file: null, expect: "refuse", button: "none", reason: "older than the installed version" },
-    { id: "reetalk-same-version-other-hash", installed: installedOf(files.talkV2), catalog: talkCatalog(simple.talkV2, { packageSha256: meta(files.talkV1).sha256 }), file: null, expect: "refuse", button: "none", reason: "same version with a different sha256" },
     { id: "reetalk-wrong-dialogue-id", installed: null, catalog: talkCatalog(files.talkV2, { dialogueId: "en-t01-s02" }), file: files.talkV2, expect: "reject", button: "download", reason: "identity" },
     { id: "reetalk-wrong-category", installed: null, catalog: talkCatalog(files.talkV2, { categoryId: "food-and-restaurants" }), file: files.talkV2, expect: "reject", button: "download", reason: "categoryId" },
     { id: "reetalk-wrong-language", installed: null, catalog: talkCatalog(files.talkV2, { language: "tr" }), file: files.talkV2, expect: "reject", button: "download", reason: "language" },
@@ -308,13 +304,15 @@ async function main(): Promise<void> {
       "Every pack is encrypted with the embedded enc-main key. `cases`: given the installed state and the catalog record, " +
       "`button` is what the app shows before downloading and `expect` is the outcome after downloading `file` " +
       "(install = activate; reject = keep the previous install untouched; refuse = never download; no-action = up to date). " +
-      "File names: a versioned name vNNNNNN-<sha256>.rdpack must agree with the catalog and the pack; a simple name such as 01.rdpack " +
-      "means nothing — the version comes from inside the pack and the hash from catalog packageSha256 (rule: src/shared/packNames.ts, same as the panel).",
+      "Packs are deterministic (Studio 1.0.72): the same content and version always give the same bytes, so the version alone identifies a pack — " +
+      "there is no hash in file names or in the catalog. File names: a versioned name vNNNNNN.rdpack must agree with the catalog and the pack; " +
+      "a simple name such as 01.rdpack means nothing — the version comes from inside the pack (rule: src/shared/packNames.ts, same as the panel). " +
+      "The app compares the catalog packageVersion with the installed version: higher = update button, equal = up to date, lower = never offered.",
     generatedBy: `Reedance Studio ${pkg.version}`,
     generatedAt: new Date().toISOString(),
     encryptionKeyId: "enc-main",
     fileNameRule: {
-      versioned: "^v([0-9]{6,10})-([a-f0-9]{64})\\.rdpack$ (canonical padding to 6 digits, 1…2147483647)",
+      versioned: "^v([0-9]{6,10})\\.rdpack$ (canonical padding to 6 digits, 1…2147483647)",
       simple: "^[a-z0-9][a-z0-9_-]{0,63}\\.rdpack$ and not ^v[0-9]",
       link: "https, a host, no credentials, no query string, no fragment; the last path segment is the file name",
     },

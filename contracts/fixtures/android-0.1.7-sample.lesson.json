@@ -537,8 +537,7 @@
   },
   "release": {
     "contentVersionCode": 8,
-    "displayVersion": "1.2.0",
-    "releasedAt": "2026-11-25T10:00:00Z"
+    "displayVersion": "1.2.0"
   },
   "access": {
     "tier": "free"
