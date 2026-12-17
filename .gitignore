@@ -24,3 +24,4 @@ coverage/
 vendor/
 e2e/reels/
 release-operator/
+.cache/
