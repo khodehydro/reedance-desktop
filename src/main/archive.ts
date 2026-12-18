@@ -146,13 +146,33 @@ export function stageExport(exportId: string, folder: string): StagedBundle {
   } catch {
     /* no catalog.json for this version: the pack is still the whole release */
   }
-  audit(exportId, "staged", "operator", { folder, pack: targetPack, ...(hostCopyPath ? { hostCopyPath } : {}), ...(catalogPath ? { catalogPath } : {}) });
+  // The web sidecar (1.0.75) travels with the pack when this export wrote one.
+  let webBundlePath: string | undefined;
+  const webSource = path.join(path.dirname(row.pack_path), `${path.basename(row.pack_path, ".rdpack")}.web`);
+  if (fs.existsSync(webSource) && fs.statSync(webSource).isDirectory()) {
+    const targetDir = path.join(folder, path.basename(webSource));
+    fs.mkdirSync(targetDir, { recursive: true });
+    for (const name of fs.readdirSync(webSource)) {
+      const source = path.join(webSource, name);
+      if (!fs.statSync(source).isFile()) continue;
+      writeFileAtomic(path.join(targetDir, name), fs.readFileSync(source), 0o644);
+    }
+    webBundlePath = targetDir;
+  }
+  audit(exportId, "staged", "operator", {
+    folder,
+    pack: targetPack,
+    ...(hostCopyPath ? { hostCopyPath } : {}),
+    ...(catalogPath ? { catalogPath } : {}),
+    ...(webBundlePath ? { webBundlePath } : {}),
+  });
   return {
     folder,
     packPath: targetPack,
     ...(catalogPath ? { catalogPath } : {}),
     ...(coverPath ? { coverPath } : {}),
     ...(hostCopyPath ? { hostCopyPath } : {}),
+    ...(webBundlePath ? { webBundlePath } : {}),
     packSha256: row.pack_sha256,
   };
 }

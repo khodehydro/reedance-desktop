@@ -51,6 +51,11 @@
         "C2"
       ]
     },
+    "contentLanguage": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}$",
+      "description": "Teaching language of this file (1.0.75): the language that fills the `*Fa` slots. Only a translated copy of a base lesson carries it (e.g. \"tr\"); the base content never does — Persian is the implicit base and English already travels in the `*En` slots."
+    },
     "createdAt": {
       "type": "string",
       "format": "date-time"

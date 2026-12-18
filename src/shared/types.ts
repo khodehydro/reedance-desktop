@@ -526,6 +526,13 @@ export interface DraftContent {
   title: string;
   artist?: string;
   level?: Level;
+  /**
+   * Teaching language of this content file (1.0.75): the language that fills
+   * the `*Fa` slots. Only a translated copy of a base lesson carries it
+   * (`"tr"`, `"ja"`, …); the base content itself never does — Persian is the
+   * implicit base and English already travels in the `*En` slots.
+   */
+  contentLanguage?: string;
   createdAt: string;
   generator: string;
   /** Internal team notes; never shipped. Learner notes are `notes`. */
@@ -1021,6 +1028,18 @@ export interface HostCopyInfo {
   present: boolean;
 }
 
+export interface ProjectLanguage {
+  /** The `contentLanguage` of the stored file (e.g. `tr`); the pack entry is `lang-<language>.json`. */
+  language: string;
+  addedAt: string;
+  /** Canonical sha256 of the stored content (`hashJson`), the same way `content_hash` hashes the base. */
+  sha256: string;
+  /** The file name the operator chose (dialog or drop), for the list in Studio. */
+  sourceName: string | null;
+  /** The base content changed after this file was added: re-check the translation before the next export. */
+  baseContentChanged: boolean;
+}
+
 export interface ProjectDetail {
   summary: ProjectSummary;
   /** Simple host file name chosen for this content id (null = versioned name only). */
@@ -1030,6 +1049,8 @@ export interface ProjectDetail {
   accessTier: ContentAccessTier | null;
   /** The stored draft: a song lesson or a ReeTalk dialogue (see `summary.kind`). */
   content: ProjectContent;
+  /** Translated teaching-language files stored for this project (1.0.75); empty for ReeTalk. */
+  languages: ProjectLanguage[];
   marks: LyricMark[];
   /** Story narration timing (song projects with a story audio; empty otherwise). */
   storyMarks: StoryMark[];
@@ -1245,6 +1266,16 @@ export interface ExportOutcome {
   storage?: PackStorage;
   /** Practice v2 (1.0.61): what went into lesson.json (src/shared/practice.ts practiceSummary). */
   practice?: PracticeSummary;
+  /** Teaching languages (1.0.75): `lang-XX.json` entries that went into the pack. */
+  languagesPublished?: string[];
+  /** A stored language file that could not go into this pack (schema, identity or line ids); the pack ships without it. */
+  languagesSkipped?: { language: string; reason: string }[];
+  /** The base content changed after a language file was added: shipped as is, but the translation may be behind. */
+  languagesStale?: { language: string; missing: number; extra: number }[];
+  /** Web sidecar (1.0.75): `vXXXXXX.web/` next to the pack — lesson.json + sync.json + audio (+ language files). */
+  webBundlePath?: string;
+  /** Set when the pack shipped but the web folder could not be written. */
+  webBundleError?: string;
   verification: {
     packLength: number;
     packSha256: string;
@@ -1315,6 +1346,8 @@ export interface StagedBundle {
   coverPath?: string;
   /** The pack copied under the simple host file name too (1.0.35), when one is set. */
   hostCopyPath?: string;
+  /** The `vXXXXXX.web/` folder copied next to the pack (1.0.75), when the export wrote one. */
+  webBundlePath?: string;
   packSha256: string;
 }
 
@@ -1509,6 +1542,14 @@ export interface StudioApi {
     setHostFileName(projectId: string, fileName: string | null): Promise<ProjectDetail>;
     /** Free / premium for the next exports (1.0.59); null clears the choice. */
     setAccess(projectId: string, tier: ContentAccessTier | null): Promise<ProjectDetail>;
+    /**
+     * Store a translated teaching-language content file for this project
+     * (1.0.75): the file's own `contentLanguage` names the language; null when
+     * the dialog was cancelled.
+     */
+    addLanguage(projectId: string, file?: File): Promise<ProjectDetail | null>;
+    /** Remove a stored teaching-language file; the pack keeps the rest. */
+    removeLanguage(projectId: string, language: string): Promise<ProjectDetail>;
     /** Open the package folder (`<archive>/<lang>/<id>/`, created if missing) in the file manager; returns its path. */
     openFolder(projectId: string): Promise<string>;
     /** Delete the project and its export records; `deletePackages` also deletes its package folder in the archive (1.0.73). */

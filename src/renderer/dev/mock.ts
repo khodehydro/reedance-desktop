@@ -12,6 +12,7 @@ import type {
   PreflightReport,
   HostCopyInfo,
   ProjectDetail,
+  ProjectLanguage,
   ProjectSummary,
   ReetalkDraft,
   RightsChecklist,
@@ -704,6 +705,10 @@ export function createMockBridge(): StudioApi {
   const audioUrl = URL.createObjectURL(audioBlob);
   let hostFileName: string | null = null;
   let accessTier: ContentAccessTier | null = null;
+  // Teaching languages (1.0.75): one preview row so the section is visible in the browser.
+  let languages: ProjectLanguage[] = [
+    { language: "tr", addedAt: new Date().toISOString(), sha256: fakeSha("lang:tr"), sourceName: "quiet-step.tr.json", baseContentChanged: false },
+  ];
   let rights: RightsChecklist = {
     audioRights: false,
     lyricsRights: true,
@@ -896,6 +901,7 @@ export function createMockBridge(): StudioApi {
     hostCopy: hostCopyNow(),
     accessTier,
     content: demoReetalk ? (JSON.parse(JSON.stringify(dialogue)) as ReetalkDraft) : (JSON.parse(JSON.stringify(content)) as DraftContent),
+    languages: languages.map((item) => ({ ...item })),
     marks: marks.map((mark) => ({ ...mark })),
     storyMarks: media.storyAudioPath ? storyMarks.map((mark) => ({ ...mark })) : [],
     media,
@@ -1525,6 +1531,26 @@ export function createMockBridge(): StudioApi {
       },
       // No file picker in the browser preview.
       replaceDraft: async () => null,
+      addLanguage: async (_projectId, file) => {
+        const language = "tr";
+        if (!languages.some((item) => item.language === language)) {
+          languages = [
+            ...languages,
+            {
+              language,
+              addedAt: new Date().toISOString(),
+              sha256: fakeSha(`lang:${file?.name ?? language}`),
+              sourceName: file?.name ?? `${language}.json`,
+              baseContentChanged: false,
+            },
+          ];
+        }
+        return detail();
+      },
+      removeLanguage: async (_projectId, language) => {
+        languages = languages.filter((item) => item.language !== language);
+        return detail();
+      },
       // No file manager in the browser preview: report the folder that would open.
       openFolder: async () => "C:\\Users\\you\\Reedance Studio\\archive\\en\\song-id",
       remove: async (projectId, options) => {

@@ -86,7 +86,11 @@ test("a song export is the .rdpack plus a readable cover and catalog.json: no la
   assert.equal(outcome.catalogPath, path.join(dir, "catalog.json"));
   assert.ok(outcome.coverPath && fs.existsSync(outcome.coverPath), "cover.* sits next to the pack");
   assert.equal(path.dirname(outcome.coverPath ?? ""), dir);
-  assert.deepEqual(fs.readdirSync(dir).sort(), [path.basename(outcome.packPath), "catalog.json", "cover.png"].sort());
+  // The web sidecar (1.0.75) is part of the song export: lesson.json + sync.json + audio beside the pack.
+  const webDir = `${path.basename(outcome.packPath, ".rdpack")}.web`;
+  assert.equal(outcome.webBundlePath, path.join(dir, webDir));
+  assert.deepEqual(fs.readdirSync(dir).sort(), [path.basename(outcome.packPath), "catalog.json", "cover.png", webDir].sort());
+  assert.deepEqual(fs.readdirSync(path.join(dir, webDir)).sort(), ["audio.wav", "lesson.json", "sync.json"]);
   const { lesson, entries } = unpackLesson(outcome.packPath);
   assert.deepEqual(entries, ["audio.wav", "cover.png", "lesson.json"]);
   assert.equal(lesson.release?.contentVersionCode, outcome.versionCode, "the version always travels inside lesson.json (1.0.31)");
@@ -165,7 +169,10 @@ test("staging a song export copies the pack, the cover and its catalog.json", ()
   const folder = path.join(workspace, "staged");
   const bundle = stageExport(latest.exportId, folder);
   assert.equal(bundle.catalogPath, path.join(folder, "catalog.json"));
-  assert.deepEqual(fs.readdirSync(folder).sort(), [path.basename(bundle.packPath), "catalog.json", "cover.png"].sort());
+  // The web folder travels with the pack (1.0.75).
+  const webDir = `${path.basename(bundle.packPath, ".rdpack")}.web`;
+  assert.equal(bundle.webBundlePath, path.join(folder, webDir));
+  assert.deepEqual(fs.readdirSync(folder).sort(), [path.basename(bundle.packPath), "catalog.json", "cover.png", webDir].sort());
   // An older version is staged without the catalog: catalog.json describes the newest export only.
   const older = getProjectDetail(projectId).exports.find((item) => item.versionCode < latest.versionCode);
   if (older) {

@@ -51,6 +51,7 @@ import {
   validateLessonStructure,
 } from "./validation";
 import { readVoicesStore } from "./voicesStore";
+import { listLanguages } from "./languages";
 import { voicesReadiness } from "../shared/voicesStore";
 
 export interface ProjectRow {
@@ -1191,6 +1192,7 @@ export function getProjectDetail(projectId: string): ProjectDetail {
     hostCopy: hostCopyInfo(row.song_id),
     accessTier: getContentAccess(row.song_id),
     content,
+    languages: listLanguages(projectId),
     marks,
     storyMarks: isReeTalkContent(content) ? [] : readStoryMarks(projectId, media),
     media,

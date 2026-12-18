@@ -119,7 +119,7 @@ test("a ReeView film: card idioms join the card sentences and the censor log cou
   assert.equal(migrateReeviewDraft(draft), false);
 });
 
-test("database v11 moves stored projects, export counts and ReeView film files once", async () => {
+test("database v12 moves stored projects, export counts and ReeView film files once", async () => {
   const projectId = importDraftFile(path.join(repo, "contracts", "fixtures", "voices-quiet-step.rddraft.json")).projectId;
   const song = oldSong();
   run("UPDATE projects SET draft_json = ?, content_json = ? WHERE project_id = ?", [JSON.stringify(song), JSON.stringify(song), projectId]);
@@ -139,7 +139,8 @@ test("database v11 moves stored projects, export counts and ReeView film files o
   closeDatabase();
 
   await openDatabase();
-  assert.equal(get<{ user_version: number }>("PRAGMA user_version;")?.user_version, 11);
+  // v11 moved the old shapes; v12 added project_languages (teaching languages, 1.0.75).
+  assert.equal(get<{ user_version: number }>("PRAGMA user_version;")?.user_version, 12);
   const detail = getProjectDetail(projectId);
   const content = detail.content as DraftContent;
   assert.equal("idioms" in content, false);

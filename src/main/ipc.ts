@@ -29,7 +29,7 @@ import {
 } from "./fileInputs";
 import { rescanArchive, stageExport } from "./archive";
 import { projectPackVersionInfo, runExport, runQuickExport, verifyExportReport } from "./exporter";
-import { createEmptyDraft, importDraftFile, loadLyricSyncFor, replaceDraftFile } from "./import";
+import { addLanguageFile, createEmptyDraft, importDraftFile, loadLyricSyncFor, removeProjectLanguage, replaceDraftFile } from "./import";
 import { ensureStudioKeys } from "./keys";
 import { COVER_LIMITS, importAudio, importCover, importStoryAudio, reconcileDecodedDuration } from "./media";
 import { applyEmbeddedCover, embeddedCoverSha } from "./songCover";
@@ -563,6 +563,28 @@ export function registerIpc(): void {
     const outcome = replaceDraftFile(project, file);
     notifyChanged();
     return outcome;
+  });
+
+  // Teaching languages (1.0.75): a translated content file stored beside the project.
+  handle(CH.projectAddLanguage, async (_event, projectId: unknown, dropped: unknown) => {
+    const project = id(projectId, "projectId");
+    const file = await fileFromDropOrDialog(
+      dropped,
+      DRAFT_EXTENSIONS,
+      "draft",
+      [{ name: "Teaching language content", extensions: ["json"] }],
+      "Import a teaching-language content JSON",
+    );
+    if (!file) return null;
+    const detail = addLanguageFile(project, file);
+    notifyChanged();
+    return detail;
+  });
+
+  handle(CH.projectRemoveLanguage, (_event, projectId: unknown, language: unknown) => {
+    const detail = removeProjectLanguage(id(projectId, "projectId"), str(language, "language", 16));
+    notifyChanged();
+    return detail;
   });
 
   handle(CH.projectSaveRights, (_event, projectId: unknown, rights: unknown) => {

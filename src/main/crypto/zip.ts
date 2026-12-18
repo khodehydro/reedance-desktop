@@ -15,8 +15,16 @@ import { unzipSync, zipSync, type Zippable } from "fflate";
  * dramatically, and already-compressed containers (MP3/M4A/JPEG) still go
  * through the strongest deflate available.
  */
-/** lesson + audio + cover + story audio + up to six box voices (1.0.48). */
-export const ZIP_MAX_ENTRIES = 10;
+/** lesson + audio + cover + story audio + up to six box voices + up to ten teaching-language files (1.0.75). */
+export const ZIP_MAX_ENTRIES = 20;
+/** One `lang-XX.json` per teaching language (1.0.75); the base lesson is `lesson.json`. */
+export const MAX_LANG_ENTRIES = 10;
+export const LANG_ENTRY = /^lang-[a-z]{2,3}\.json$/;
+/** Any entry that starts with `lang` must be a language file — a typo never ships. */
+export const LANG_PREFIX = /^lang/;
+/** Every legal name of a song pack's plaintext ZIP (1.0.75: language files added). */
+const KNOWN_LESSON_ENTRY =
+  /^(?:lesson\.json|audio\.(?:mp3|m4a|wav)|cover\.(?:jpg|png|webp)|story\.(?:mp3|m4a|wav)|voice-v-[1-6]\.(?:mp3|m4a|wav)|lang-[a-z]{2,3}\.json)$/;
 export const ZIP_MAX_TOTAL = 252 * 1024 * 1024;
 export const ZIP_MAX_PLAINTEXT = 256 * 1024 * 1024;
 
@@ -38,6 +46,9 @@ export const MAX_DEFLATE_LEVEL = 9;
 
 /** Teacher voices (1.0.48): one file per box, `voice-v-1.mp3` … `voice-v-6.wav`. */
 export type VoiceEntryName = `voice-v-${1 | 2 | 3 | 4 | 5 | 6}.${"mp3" | "m4a" | "wav"}`;
+
+/** Teaching languages (1.0.75): `lang-tr.json`, `lang-ja.json`, … one translated lesson per language. */
+export type LangEntryName = `lang-${string}.json`;
 export const VOICE_ENTRY = /^voice-v-[1-6]\.(mp3|m4a|wav)$/;
 
 export interface ZipEntryInput {
@@ -54,6 +65,7 @@ export interface ZipEntryInput {
     | "story.m4a"
     | "story.wav"
     | VoiceEntryName
+    | LangEntryName
     | "reeview.json"
     | ClipEntryName;
   data: Buffer;
@@ -101,6 +113,15 @@ function validateProfile(entries: ZipEntryInput[], profile: ZipProfile): void {
   }
   for (const name of names) {
     if (name.startsWith("voice-") && !VOICE_ENTRY.test(name)) throw new Error(`unknown voice entry ${name}`);
+    if (LANG_PREFIX.test(name) && !LANG_ENTRY.test(name)) throw new Error(`unknown language entry ${name}`);
+  }
+  const langCount = names.filter((name) => LANG_ENTRY.test(name)).length;
+  if (langCount > MAX_LANG_ENTRIES) {
+    throw new Error(`ZIP holds ${langCount} language entries; at most ${MAX_LANG_ENTRIES} are allowed`);
+  }
+  // A pack holds exactly the known names: anything else is a typo or an injection attempt.
+  for (const name of names) {
+    if (!KNOWN_LESSON_ENTRY.test(name)) throw new Error(`unknown ZIP entry ${name}`);
   }
   if (!names.includes("lesson.json")) throw new Error("ZIP has no lesson.json");
   // One file per kind: the song audio (required), cover, story audio and each box voice.
@@ -203,5 +224,15 @@ export function readZipStrict(data: Buffer, maxTotal = ZIP_MAX_TOTAL, profile: Z
     throw new Error(`ZIP must contain 2..${ZIP_MAX_ENTRIES} entries, found ${entries.length}`);
   }
   if (!files["lesson.json"]) throw new Error("ZIP has no lesson.json");
+  const langNames = entries.map((entry) => entry.name).filter((name) => LANG_PREFIX.test(name));
+  for (const name of langNames) {
+    if (!LANG_ENTRY.test(name)) throw new Error(`unknown language entry ${name}`);
+  }
+  if (langNames.length > MAX_LANG_ENTRIES) {
+    throw new Error(`ZIP holds ${langNames.length} language entries; at most ${MAX_LANG_ENTRIES} are allowed`);
+  }
+  for (const { name } of entries) {
+    if (!KNOWN_LESSON_ENTRY.test(name)) throw new Error(`unknown ZIP entry ${name}`);
+  }
   return { entries, files };
 }

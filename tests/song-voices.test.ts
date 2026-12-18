@@ -572,7 +572,10 @@ test("the pack ZIP takes up to six box voices, each at most once, and no unknown
   ];
   const all = [1, 2, 3, 4, 5, 6].map((index) => ({ name: `voice-v-${index}.mp3` as ZipEntryInput["name"], data: bytes, compress: true }));
   assert.equal(readZipStrict(buildZip([...base, ...all])).entries.length, 10);
-  assert.throws(() => buildZip([...base, ...all, { name: "class-teacher.mp3" as ZipEntryInput["name"], data: bytes, compress: true }]), /2\.\.10 entries/);
+  assert.throws(
+    () => buildZip([...base, ...all, { name: "class-teacher.mp3" as ZipEntryInput["name"], data: bytes, compress: true }]),
+    /unknown ZIP entry class-teacher\.mp3/,
+  );
   assert.throws(() => buildZip([...base.slice(0, 2), all[0], { ...all[0], name: "voice-v-1.wav" }]), /at most one/);
   assert.throws(() => buildZip([...base.slice(0, 2), { ...all[0], name: "voice-v-7.mp3" as ZipEntryInput["name"] }]), /unknown voice entry/);
 });

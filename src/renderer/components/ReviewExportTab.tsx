@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { CircleCheck } from "lucide-react";
 import { isReeTalkContent, type DraftContent, type ExportOutcome, type ExportSummary, type PackVersionInfo, type ProjectDetail } from "@shared/types";
 import type { VoicesState } from "@shared/voicesStore";
@@ -175,6 +175,34 @@ export function ReviewExportTab({
     }
   };
 
+  // Teaching languages (1.0.75): a translated content file stored beside the project.
+  const [langBusy, setLangBusy] = useState(false);
+  const langFileRef = useRef<HTMLInputElement>(null);
+  const addLanguage = async (file: File): Promise<void> => {
+    setLangBusy(true);
+    try {
+      await api.projects.addLanguage(detail.summary.projectId, file);
+      await onChanged();
+      toast.push(t("زبان آموزشی ذخیره شد و در خروجی بعدی داخل بسته می‌رود.", "The teaching language is stored and goes into the pack on the next export."), "ok");
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    } finally {
+      setLangBusy(false);
+    }
+  };
+  const removeLanguage = async (language: string): Promise<void> => {
+    setLangBusy(true);
+    try {
+      await api.projects.removeLanguage(detail.summary.projectId, language);
+      await onChanged();
+      toast.push(t(`زبان ${language} حذف شد.`, `Language ${language} removed.`), "info");
+    } catch (error) {
+      toast.push(error instanceof Error ? error.message : String(error), "bad");
+    } finally {
+      setLangBusy(false);
+    }
+  };
+
   const exports: ExportSummary[] = detail.exports;
 
   return (
@@ -188,8 +216,8 @@ export function ReviewExportTab({
                 "One click: only the .rdpack (plus the cover next to it, if any) is written to the archive folder. Packs are deterministic: the same content with the same version gives exactly the same file on any computer (yours or an employee's). You choose the version; it goes inside dialogue.json and you enter the same number in the panel so Android shows the update button.",
               )
             : t(
-                "یک کلیک: فقط بستهٔ .rdpack (و یک cover برای لینک تصویر در پنل، کنار آن) در پوشهٔ آرشیو ساخته می‌شود. بسته قطعی است: همین محتوا با همین نسخه، روی هر سیستمی (شما یا کارمند) دقیقاً همان فایل را می‌سازد. شمارهٔ نسخه را شما تعیین می‌کنید؛ داخل lesson.json (release) می‌رود و همان عدد را در پنل ثبت می‌کنید تا اندروید دکمهٔ به‌روزرسانی نشان دهد.",
-                "One click: only the .rdpack (plus a cover next to it for the panel's image link) is written to the archive folder. Packs are deterministic: the same content with the same version gives exactly the same file on any computer (yours or an employee's). You choose the version; it goes inside lesson.json (release) and you enter the same number in the panel so Android shows the update button.",
+                "یک کلیک: بستهٔ .rdpack (و یک cover برای لینک تصویر در پنل، کنار آن) و پوشهٔ وب vXXXXXX.web با lesson.json + sync.json + صوت برای سایت، در پوشهٔ آرشیو ساخته می‌شود. بسته قطعی است: همین محتوا با همین نسخه، روی هر سیستمی (شما یا کارمند) دقیقاً همان فایل را می‌سازد. شمارهٔ نسخه را شما تعیین می‌کنید؛ داخل lesson.json (release) می‌رود و همان عدد را در پنل ثبت می‌کنید تا اندروید دکمهٔ به‌روزرسانی نشان دهد.",
+                "One click: the .rdpack (plus a cover next to it for the panel's image link) and the web folder vXXXXXX.web with lesson.json + sync.json + audio for the site are written to the archive folder. Packs are deterministic: the same content with the same version gives exactly the same file on any computer (yours or an employee's). You choose the version; it goes inside lesson.json (release) and you enter the same number in the panel so Android shows the update button.",
               )
         }
       >
@@ -421,6 +449,30 @@ export function ReviewExportTab({
                   </dd>
                 </div>
               ) : null}
+              {result.languagesPublished?.length ? (
+                <div>
+                  <dt>{t("زبان‌های آموزشی در بسته", "teaching languages in the pack")}</dt>
+                  <dd className="row gap-sm wrap">
+                    {result.languagesPublished.map((code) => (
+                      <Badge key={code} tone="ok">
+                        {code}
+                      </Badge>
+                    ))}
+                  </dd>
+                </div>
+              ) : null}
+              {result.webBundlePath ? (
+                <div>
+                  <dt>{t("فایل‌های وب", "web files")}</dt>
+                  <dd className="path-cell">
+                    <Mono>{result.webBundlePath.split(/[\\/]/).pop()}</Mono>
+                    <span className="tiny muted">
+                      {t(" (lesson.json + sync.json + صوت، کنار بسته)", " (lesson.json + sync.json + audio, next to the pack)")}
+                    </span>
+                    <CopyButton value={result.webBundlePath} label={t("کپی مسیر", "Copy path")} />
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt>{t("مسیر", "path")}</dt>
                 <dd className="path-cell">
@@ -441,6 +493,37 @@ export function ReviewExportTab({
             {result.hostCopyError ? (
               <Callout tone="warn" title={t("فایل با نام ساده ساخته نشد", "The simple-name copy was not written")}>
                 {result.hostCopyError}
+              </Callout>
+            ) : null}
+            {result.languagesSkipped?.length ? (
+              <Callout tone="warn" title={t("زبان‌هایی داخل این بسته نرفتند", "Languages that did not go into this pack")}>
+                <div className="stack">
+                  {result.languagesSkipped.map((item) => (
+                    <span key={item.language} className="tiny">
+                      <Mono>{item.language}</Mono>: {item.reason}
+                    </span>
+                  ))}
+                </div>
+              </Callout>
+            ) : null}
+            {result.languagesStale?.length ? (
+              <Callout tone="warn" title={t("ترجمه‌ها از محتوای پایه عقب‌ترند", "Translations are behind the base content")}>
+                <div className="stack">
+                  {result.languagesStale.map((item) => (
+                    <span key={item.language} className="tiny">
+                      <Mono>{item.language}</Mono>:{" "}
+                      {t(
+                        `${item.missing} بخش در ترجمه نیست، ${item.extra} بخش اضافه دارد — بسته ساخته شد؛ فایل ترجمه را به‌روز کنید.`,
+                        `${item.missing} section(s) missing in the translation, ${item.extra} extra — the pack shipped; update the language file.`,
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </Callout>
+            ) : null}
+            {result.webBundleError ? (
+              <Callout tone="warn" title={t("پوشهٔ وب کنار بسته ساخته نشد", "The web folder next to the pack was not written")}>
+                {result.webBundleError}
               </Callout>
             ) : null}
             <div className="row gap-sm wrap">
@@ -484,6 +567,57 @@ export function ReviewExportTab({
           </Callout>
         ) : null}
       </Section>
+
+      {!isTalk ? (
+        <Section
+          title={t("زبان‌های آموزشی", "Teaching languages")}
+          description={t(
+            "یک فایل محتوای ترجمه‌شده به هر زبانی (ترکی، ژاپنی، …) اضافه کنید: با نام lang-XX.json داخل بستهٔ بعدی می‌رود و اپ اندروید متن همان زبان را به کاربر نشان می‌دهد. فایل باید همان شناسهٔ سطرها را داشته باشد و خودش contentLanguage داشته باشد؛ محتوای پایه (فارسی) دست نمی‌خورد.",
+            "Add a translated content file for any language (Turkish, Japanese, …): it goes into the next pack as lang-XX.json and the Android app shows that language to the user. The file must keep the same line ids and carry its own contentLanguage; the base content (Persian) is never touched.",
+          )}
+        >
+          {detail.languages.length === 0 ? (
+            <p className="tiny muted">
+              {t("زبانی ذخیره نشده — فقط محتوای پایه (فارسی در *Fa، انگلیسی در *En).", "No languages stored — only the base content (Persian in *Fa, English in *En).")}
+            </p>
+          ) : (
+            <div className="stack">
+              {detail.languages.map((item) => (
+                <div key={item.language} className="row gap-sm wrap">
+                  <Badge tone={item.baseContentChanged ? "warn" : "ok"}>{item.language}</Badge>
+                  <span className="tiny muted">
+                    {item.sourceName ? `${item.sourceName} · ` : ""}
+                    {formatDate(item.addedAt)}
+                    {item.baseContentChanged
+                      ? t(" — محتوای پایه بعد از این تغییر کرده؛ قبل از خروجی بازبینی کنید", " — the base content changed since; re-check before exporting")
+                      : ""}
+                  </span>
+                  <Button size="sm" variant="ghost" onClick={() => void removeLanguage(item.language)} disabled={langBusy}>
+                    {t("حذف", "Remove")}
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="row gap-sm">
+            <Button size="sm" onClick={() => langFileRef.current?.click()} disabled={langBusy}>
+              {t("افزودن زبان آموزشی جدید", "Add a teaching language")}
+            </Button>
+            <input
+              ref={langFileRef}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) void addLanguage(file);
+              }}
+            />
+            <span className="tiny muted">{t("فایل جیسون محتوا با contentLanguage", "a content JSON with contentLanguage")}</span>
+          </div>
+        </Section>
+      ) : null}
 
       <HostFileNameSection detail={detail} onChanged={onChanged} onOpenFolder={openFolder} />
 

@@ -9,6 +9,7 @@ import {
   type Issue,
   type LyricSyncLoad,
   type LyricSyncReport,
+  type ProjectDetail,
   type ReplaceDraftOutcome,
   type Level,
   type ReetalkDraft,
@@ -19,6 +20,7 @@ import { migrateSongContent } from "./contentMigration";
 import { audit, flushNow } from "./db";
 import { readFileLimited } from "./paths";
 import { applyLyricSync, createProject, getProjectDetail, loadProject, readMedia, readProjectContent, replaceProjectDraft, saveRawSnapshot } from "./projects";
+import { countLanguages, deleteLanguage, languageProblems, listLanguages, MAX_LANGUAGES, upsertLanguage } from "./languages";
 import { isReeTalkDraft, validateReeTalkDraft } from "./reetalk";
 import { sha256Hex } from "./util";
 import { IS_OPERATOR } from "../shared/edition";
@@ -294,4 +296,55 @@ export function pickExisting(target: string): boolean {
   } catch {
     return false;
   }
+}
+
+/* ----------------------- teaching languages (1.0.75) ----------------------- */
+
+/**
+ * Store a translated teaching-language file for a project. The file goes
+ * through the exact same read + validation pipeline as a draft import
+ * (size, UTF-8, strict JSON, draft schema, content semantics), then the
+ * identity and line-id rules of `languageProblems` decide whether it may be
+ * stored for THIS project. Adding a file never touches the base content,
+ * its hash or the approval. Returns the refreshed project detail.
+ */
+export function addLanguageFile(projectId: string, filePath: string): ProjectDetail {
+  const row = loadProject(projectId);
+  const base = readProjectContent(row);
+  if (isReeTalkContent(base)) throw new Error("ReeTalk dialogues have no teaching languages yet");
+  const parsed = parseDraftFile(filePath);
+  if (parsed.kind !== "song") throw new Error("the file is a ReeTalk dialogue; only song content can be a teaching language");
+  const language = parsed.draft;
+  const check = languageProblems(base, language);
+  if (check.errors.length) throw new Error(check.errors.join("; "));
+  const code = check.code;
+  if (!listLanguages(projectId).some((item) => item.language === code) && countLanguages(projectId) >= MAX_LANGUAGES) {
+    throw new Error(`this project already holds ${MAX_LANGUAGES} teaching languages; remove one before adding another`);
+  }
+  const { replaced, sha256 } = upsertLanguage(projectId, code, language, path.basename(filePath));
+  audit(
+    projectId,
+    replaced ? "language-replaced" : "language-added",
+    "operator",
+    {
+      language: code,
+      file: path.basename(filePath),
+      sha256,
+      fileSha256: parsed.sha,
+      ...(parsed.warnings.length ? { fileWarnings: parsed.warnings.map((issue) => issue.message) } : {}),
+      ...(check.warnings.length ? { warnings: check.warnings } : {}),
+      ...(check.missing ? { missing: check.missing } : {}),
+      ...(check.extra ? { extra: check.extra } : {}),
+    },
+  );
+  flushNow();
+  return getProjectDetail(projectId);
+}
+
+/** Drop one stored teaching-language file; the pack keeps the others. */
+export function removeProjectLanguage(projectId: string, language: string): ProjectDetail {
+  if (!deleteLanguage(projectId, language)) throw new Error(`no teaching language "${language}" is stored for this project`);
+  audit(projectId, "language-removed", "operator", { language });
+  flushNow();
+  return getProjectDetail(projectId);
 }

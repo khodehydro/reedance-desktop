@@ -343,6 +343,19 @@ const MIGRATIONS: Migration[] = [
       }
     }
   },
+  /* v11 — teaching languages (1.0.75): one translated content file per
+     language, stored beside the project so the base content, its hash and
+     the approval flow never see it. The pack entry is `lang-<language>.json`. */
+  `CREATE TABLE IF NOT EXISTS project_languages(
+    project_id TEXT NOT NULL REFERENCES projects(project_id) ON DELETE CASCADE,
+    language TEXT NOT NULL,
+    content_json TEXT NOT NULL,
+    content_sha256 TEXT NOT NULL,
+    source_name TEXT,
+    base_hash_at_add TEXT NOT NULL,
+    added_at TEXT NOT NULL,
+    PRIMARY KEY(project_id, language)
+  );`,
 ];
 
 export async function openDatabase(): Promise<void> {

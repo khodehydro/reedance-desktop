@@ -2,9 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   isReeTalkContent,
+  type DraftContent,
   type ExportOutcome,
   type HostCopyInfo,
   type Lesson,
+  type LessonRelease,
   type MediaInfo,
   type PreflightReport,
   type ReetalkDialogue,
@@ -19,15 +21,21 @@ import {
   exportRow,
   loadProject,
   preflight,
+  readMarks,
   readMedia,
   readPayload,
   readProjectContent,
+  readRights,
+  readStoryMarks,
 } from "./projects";
+import { assembleLesson } from "./lesson";
+import { languageProblems, readLanguageContents } from "./languages";
+import { buildSyncFile, writeWebBundle } from "./webBundle";
 import { writePackageCover } from "./media";
 import { validateReeTalkDialogue } from "./reetalk";
 import { nowIso, sha256Hex } from "./util";
 import { decryptPack, encryptPack, packFileName, packNonce, parsePackHeader } from "./crypto/pack";
-import { buildZip, readZipStrict, ZIP_MAX_TOTAL, type ZipEntryInput, type ZipProfile } from "./crypto/zip";
+import { buildZip, LANG_ENTRY, LANG_PREFIX, readZipStrict, ZIP_MAX_TOTAL, type LangEntryName, type ZipEntryInput, type ZipProfile } from "./crypto/zip";
 import { normalizeKey, validatePublishedVoices, validateLessonSemantics, validateLessonStructure } from "./validation";
 import { voicesForExport } from "./voices";
 import { refreshHostCopy } from "./hostCopy";
@@ -259,6 +267,82 @@ function assertCommonOptions(options: ExportOptions): void {
   }
 }
 
+interface LanguagePackParts {
+  entries: { name: LangEntryName; data: Buffer }[];
+  published: string[];
+  skipped: { language: string; reason: string }[];
+  stale: { language: string; missing: number; extra: number }[];
+}
+
+/**
+ * Teaching languages (1.0.75): every stored translation that still fits the
+ * base content becomes one `lang-XX.json` entry, assembled exactly like the
+ * base lesson (same marks and timings, same `release` and `access`, the
+ * teacher voices included) and validated against the same contracts. A file
+ * that no longer matches the base or fails validation never blocks the song:
+ * it is skipped with a reason and the pack ships without it — the rule voices
+ * have followed since 1.0.48.
+ */
+function buildLanguageEntries(input: {
+  projectId: string;
+  base: DraftContent;
+  baseLesson: Lesson;
+  media: MediaInfo;
+  release: LessonRelease;
+  access: ContentAccessTier;
+}): LanguagePackParts {
+  const parts: LanguagePackParts = { entries: [], published: [], skipped: [], stale: [] };
+  const stored = readLanguageContents(input.projectId);
+  if (!stored.length) return parts;
+  const marks = readMarks(input.projectId);
+  const storyMarks = readStoryMarks(input.projectId, input.media);
+  const rights = readRights(loadProject(input.projectId));
+  for (const { language, content } of stored) {
+    const check = languageProblems(input.base, content);
+    if (check.errors.length) {
+      parts.skipped.push({ language, reason: check.errors.join("; ") });
+      continue;
+    }
+    if (check.missing || check.extra) parts.stale.push({ language, missing: check.missing, extra: check.extra });
+    try {
+      const assembled = assembleLesson({
+        content,
+        marks,
+        storyMarks,
+        media: input.media,
+        rights,
+        release: input.release,
+        access: input.access,
+      });
+      const { access: tierBlock, ...rest } = assembled;
+      const langLesson: Lesson = {
+        ...rest,
+        ...(input.baseLesson.voices ? { voices: input.baseLesson.voices } : {}),
+        access: tierBlock,
+      };
+      const problems = [
+        ...validateLessonStructure(langLesson),
+        ...validatePublishedVoices(langLesson).filter((issue) => issue.severity === "error"),
+        ...validateLessonSemantics(langLesson, input.media.durationMs, input.media.audioSha256).filter((issue) => issue.severity === "error"),
+      ];
+      if (problems.length) {
+        parts.skipped.push({ language, reason: `${problems[0].path} ${problems[0].message}` });
+        continue;
+      }
+      const data = Buffer.from(JSON.stringify(langLesson, null, 2), "utf8");
+      if (data.length > LESSON_MAX_BYTES) {
+        parts.skipped.push({ language, reason: "the language lesson exceeds the 4 MiB contract limit" });
+        continue;
+      }
+      parts.entries.push({ name: `lang-${language}.json`, data });
+      parts.published.push(language);
+    } catch (error) {
+      parts.skipped.push({ language, reason: (error as Error).message });
+    }
+  }
+  return parts;
+}
+
 /**
  * Song export: the `.rdpack` is the whole release; the version travels inside
  * lesson.json (`release`) and in the file name `v000003.rdpack`. Next to the
@@ -324,6 +408,15 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   if (sha256Hex(audioBytes) !== media.audioSha256) {
     throw new Error("the project audio copy changed after import; re-select the audio");
   }
+  // Teaching languages (1.0.75): stored translations become lang-XX.json entries.
+  const languageParts = buildLanguageEntries({
+    projectId,
+    base: stored,
+    baseLesson: lesson,
+    media,
+    release: { contentVersionCode: versionCode, displayVersion: options.displayVersion },
+    access: access.tier,
+  });
   const entries: ZipEntryInput[] = [
     { name: "lesson.json", data: lessonBytes, compress: true },
     {
@@ -355,6 +448,7 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   if (lesson.voices && voicesPart.published) {
     for (const file of voicesPart.published.files) entries.push({ name: file.name as ZipEntryInput["name"], data: file.bytes, compress: true });
   }
+  for (const entry of languageParts.entries) entries.push({ name: entry.name, data: entry.data, compress: true });
   const storage = packStorage("song", lesson, Object.fromEntries(entries.map((entry) => [entry.name, entry.data.length])));
   const zip = buildZip(entries);
   const aesKey = getAesKey(options.encryptionKeyId);
@@ -402,6 +496,23 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
   // The panel's record of this pack, read back from the written file (1.0.73); also kept as the export's payload.
   const { catalogPath, catalog } = writePackCatalog(songDir, "song", pack, fileName, aesKey);
   const payloadBytes = Buffer.from(JSON.stringify(catalog), "utf8");
+
+  // Web sidecar (1.0.75): lesson.json + sync.json + the audio (and every
+  // language file) in the clear, beside the pack, for the web app. A failure
+  // here never takes the pack down — the pack is the contract.
+  let webBundlePath: string | undefined;
+  let webBundleError: string | undefined;
+  try {
+    webBundlePath = writeWebBundle(packPath, [
+      { name: "lesson.json", data: lessonBytes },
+      { name: "sync.json", data: buildSyncFile(lesson) },
+      { name: `audio.${media.extension}`, data: audioBytes },
+      ...languageParts.entries,
+    ]);
+  } catch (error) {
+    webBundleError = (error as Error).message;
+    audit(projectId, "web-bundle-failed", "system", { message: webBundleError });
+  }
 
   // The same bytes as the recorded version keep their record; anything else replaces it (one row per id and version).
   const kept = sameExportRow(lesson.songId, versionCode, packSha);
@@ -465,6 +576,15 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
       releaseEmbedded: embedRelease,
       voicesPublished: !!lesson.voices,
       accessTier: access.tier,
+      ...(languageParts.published.length || languageParts.skipped.length
+        ? {
+            languagesPublished: languageParts.published,
+            ...(languageParts.skipped.length ? { languagesSkipped: languageParts.skipped } : {}),
+            ...(languageParts.stale.length ? { languagesStale: languageParts.stale } : {}),
+          }
+        : {}),
+      ...(webBundlePath ? { webBundle: webBundlePath } : {}),
+      ...(webBundleError ? { webBundleError } : {}),
     });
   });
   flushNow();
@@ -492,6 +612,11 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     access: accessOutcome(access),
     storage,
     practice,
+    ...(languageParts.published.length ? { languagesPublished: languageParts.published } : {}),
+    ...(languageParts.skipped.length ? { languagesSkipped: languageParts.skipped } : {}),
+    ...(languageParts.stale.length ? { languagesStale: languageParts.stale } : {}),
+    ...(webBundlePath ? { webBundlePath } : {}),
+    ...(webBundleError ? { webBundleError } : {}),
     verification: {
       packLength: verification.packLength,
       packSha256: verification.packSha256,
@@ -790,6 +915,16 @@ export function verifyArtifacts(input: VerifyInput) {
     }
     const strayVoice = zip.entries.find((entry) => entry.name.startsWith("voice-") && !declaredVoices.has(entry.name));
     if (strayVoice) throw new Error(`pack holds ${strayVoice.name} that lesson.json does not declare`);
+    // Teaching languages (1.0.75): every lang-XX.json must be a lesson of this same song.
+    for (const [name, bytes] of Object.entries(zip.files)) {
+      if (!LANG_PREFIX.test(name)) continue;
+      if (!LANG_ENTRY.test(name)) throw new Error(`pack holds unknown language entry ${name}`);
+      const langLesson = JSON.parse(bytes.toString("utf8")) as Lesson;
+      const langIssues = validateLessonStructure(langLesson);
+      if (langIssues.length) throw new Error(`${name} failed schema validation: ${langIssues[0].path} ${langIssues[0].message}`);
+      if (langLesson.songId !== lesson.songId) throw new Error(`${name} is for a different song`);
+      detail.push(`${name} ok (${bytes.length} bytes)`);
+    }
     // Handoff: a new song pack without its version inside is an error.
     if (!lesson.release) throw new Error("lesson.json has no release block; every new song pack carries its version inside");
     if (input.versionCode !== undefined && lesson.release.contentVersionCode !== input.versionCode) {
