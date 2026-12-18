@@ -1,0 +1,2 @@
+31a10d7c555a213236b7e72f7a930eb2c7a535ab82359c973c5186ee42058146  Reedance-Studio-Setup-1.0.75-x64.exe
+95b5e37572a201b5aa17bb5b945cad6605c85de5aad03c942a74f7474364ea9d  Reedance-Operator-Setup-1.0.75-x64.exe
