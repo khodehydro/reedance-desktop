@@ -4571,5 +4571,155 @@
     ],
     "ipa": "/m/",
     "faReading": "مم"
+  },
+  "en:really": {
+    "lexemeId": "en:really",
+    "lemma": "really",
+    "normalizedKey": "really",
+    "translationFa": "واقعاً",
+    "translationEn": "really",
+    "faReading": "راِlای",
+    "partFa": "قید",
+    "partEn": "adverb",
+    "tone": "blue",
+    "example": {
+      "text": "I really enjoyed the film.",
+      "translationFa": "واقعاً از فیلم لذت بردم.",
+      "translationEn": "I really enjoyed the film."
+    },
+    "ipa": "/ɹɪliː/",
+    "synonyms": [
+      {
+        "text": "truly",
+        "translationFa": "واقعاً، حقیقتاً",
+        "translationEn": "truly",
+        "faReading": "ترولی"
+      }
+    ]
+  },
+  "en:ever": {
+    "lexemeId": "en:ever",
+    "lemma": "ever",
+    "normalizedKey": "ever",
+    "translationFa": "هیچ‌وقت، تا به حال، در هیچ زمانی",
+    "translationEn": "ever; at any time",
+    "ipa": "/ˈɛvər/",
+    "faReading": "اِوِر",
+    "partFa": "قید",
+    "partEn": "adverb",
+    "tone": "blue",
+    "example": {
+      "text": "Have you ever visited this town?",
+      "translationFa": "آیا تا به حال به این شهر آمده‌ای؟",
+      "translationEn": "Have you ever visited this town?"
+    },
+    "synonyms": [
+      {
+        "text": "at any time",
+        "translationFa": "هر وقت، در هر زمان",
+        "translationEn": "at any time",
+        "faReading": "ات اِنی تایم"
+      }
+    ]
+  },
+  "en:how": {
+    "lexemeId": "en:how",
+    "lemma": "how",
+    "normalizedKey": "how",
+    "translationFa": "چگونه، شیوه‌ای که",
+    "translationEn": "how; the way in which",
+    "ipa": "/haʊ/",
+    "faReading": "هاو",
+    "partFa": "قید موصولی و پرسشی",
+    "partEn": "relative / interrogative adverb",
+    "tone": "apricot",
+    "example": {
+      "text": "How she solves problems is impressive.",
+      "translationFa": "شیوهٔ حل مسئلهٔ او تحسین‌برانگیز است.",
+      "translationEn": "How she solves problems is impressive."
+    },
+    "synonyms": [
+      {
+        "text": "in what way",
+        "translationFa": "به چه روش، چطور",
+        "translationEn": "in what way",
+        "faReading": "این وات وِی"
+      }
+    ]
+  },
+  "en:other": {
+    "lexemeId": "en:other",
+    "lemma": "other",
+    "normalizedKey": "other",
+    "translationFa": "دیگر، طرفِ مقابل",
+    "translationEn": "other; different; opposite",
+    "ipa": "/ˈʌðər/",
+    "faReading": "آذِر",
+    "partEn": "determiner / adjective",
+    "partFa": "تعیین‌کننده / صفت",
+    "tone": "apricot",
+    "example": {
+      "text": "The other door leads to the kitchen.",
+      "translationFa": "درِ دیگر به آشپزخانه راه دارد.",
+      "translationEn": "The other door leads to the kitchen."
+    },
+    "synonyms": [
+      {
+        "text": "another",
+        "translationFa": "یکی دیگر، دیگری",
+        "translationEn": "another",
+        "faReading": "اَنَذَ"
+      }
+    ]
+  },
+  "en:even": {
+    "lexemeId": "en:even",
+    "lemma": "even",
+    "normalizedKey": "even",
+    "translationFa": "حتی",
+    "translationEn": "even; emphasizes an unexpected case",
+    "ipa": "/ˈiːvən/",
+    "faReading": "ایوِن",
+    "partEn": "adverb",
+    "partFa": "قید",
+    "tone": "apricot",
+    "example": {
+      "text": "Even the youngest student understood the question.",
+      "translationFa": "حتی جوان‌ترین دانش‌آموز سؤال رو فهمید.",
+      "translationEn": "Even the youngest student understood the question."
+    },
+    "synonyms": [
+      {
+        "text": "equally",
+        "translationFa": "به طور مساوی، به یک اندازه",
+        "translationEn": "equally",
+        "faReading": "ایکوالی"
+      }
+    ]
+  },
+  "en:over": {
+    "lexemeId": "en:over",
+    "lemma": "over",
+    "normalizedKey": "over",
+    "translationFa": "آنجا/اینجا، در over here/there برای تأکیدِ مکان",
+    "translationEn": "over; emphasizes location with here/there",
+    "ipa": "/ˈoʊvər/",
+    "faReading": "اُووِر",
+    "partEn": "adverb",
+    "partFa": "قید",
+    "tone": "amber",
+    "example": {
+      "text": "Please put the box over there.",
+      "translationFa": "لطفاً جعبه رو آنجا بگذار.",
+      "translationEn": "Please put the box over there."
+    },
+    "synonyms": [
+      {
+        "text": "across",
+        "translationFa": "از عرضِ، در امتداد",
+        "translationEn": "across",
+        "faReading": "اکروس"
+      }
+    ]
   }
 }
