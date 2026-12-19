@@ -3304,5 +3304,308 @@
         "faReading": "گلومی"
       }
     ]
+  },
+  "en:eenie": {
+    "lexemeId": "en:eenie",
+    "lemma": "eenie",
+    "normalizedKey": "eenie",
+    "translationFa": "واژهٔ آغازین ترانهٔ شمارش کودکانه",
+    "translationEn": "first word of the children's counting rhyme",
+    "ipa": "/ˈiːni/",
+    "faReading": "اینی",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "apricot",
+    "example": {
+      "text": "We used eenie meenie to pick who goes first.",
+      "translationFa": "برای انتخابِ اینکه چه کسی اول شروع کنه، اینی مینی گفتیم.",
+      "translationEn": "We said the rhyme to choose who starts."
+    }
+  },
+  "en:meenie": {
+    "lexemeId": "en:meenie",
+    "lemma": "meenie",
+    "normalizedKey": "meenie",
+    "translationFa": "واژهٔ دوم ترانهٔ شمارش",
+    "translationEn": "second word of the counting rhyme",
+    "ipa": "/ˈmiːni/",
+    "faReading": "مینی",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "apricot",
+    "example": {
+      "text": "The meenie comes right after eenie in the rhyme.",
+      "translationFa": "در ترانه، مینی درست بعد از اینی میاد.",
+      "translationEn": "Meenie follows eenie in the chant."
+    }
+  },
+  "en:miney": {
+    "lexemeId": "en:miney",
+    "lemma": "miney",
+    "normalizedKey": "miney",
+    "translationFa": "واژهٔ سوم ترانهٔ شمارش",
+    "translationEn": "third word of the counting rhyme",
+    "ipa": "/ˈmaɪni/",
+    "faReading": "ماینی",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "apricot",
+    "example": {
+      "text": "She chanted miney while counting on her fingers.",
+      "translationFa": "با انگشت‌هاش حساب می‌کرد و ماینی رو زمزمه می‌کرد.",
+      "translationEn": "She said miney as she counted on her fingers."
+    }
+  },
+  "en:mo": {
+    "lexemeId": "en:mo",
+    "lemma": "mo",
+    "normalizedKey": "mo",
+    "translationFa": "واژهٔ پایانی ترانهٔ شمارش",
+    "translationEn": "final word of the counting rhyme",
+    "ipa": "/moʊ/",
+    "faReading": "مو",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "apricot",
+    "example": {
+      "text": "The rhyme always ends with the word mo.",
+      "translationFa": "ترانهٔ شمارش همیشه با واژهٔ مو تموم میشه.",
+      "translationEn": "The chant always finishes with mo."
+    }
+  },
+  "en:shawty": {
+    "lexemeId": "en:shawty",
+    "lemma": "shawty",
+    "normalizedKey": "shawty",
+    "translationFa": "دختر (عامیانه؛ خطاب عاشقانه)",
+    "translationEn": "girl (slang; affectionate address)",
+    "ipa": "/ˈʃɔːti/",
+    "faReading": "شاوتی",
+    "partFa": "اسم (عامیانه)",
+    "partEn": "noun",
+    "tone": "rose",
+    "example": {
+      "text": "He called her shawty and smiled.",
+      "translationFa": "بهش گفت شاوتی و لبخند زد.",
+      "translationEn": "He smiled and called her shawty."
+    }
+  },
+  "en:chick": {
+    "lexemeId": "en:chick",
+    "lemma": "chick",
+    "normalizedKey": "chick",
+    "translationFa": "دختر (عامیانه)",
+    "translationEn": "girl (slang)",
+    "ipa": "/tʃɪk/",
+    "faReading": "چیک",
+    "partFa": "اسم (عامیانه)",
+    "partEn": "noun",
+    "tone": "rose",
+    "example": {
+      "text": "That chick over there is my friend.",
+      "translationFa": "اون دخترِ اونور دوستمه.",
+      "translationEn": "The girl over there is my friend."
+    }
+  },
+  "en:holla": {
+    "lexemeId": "en:holla",
+    "lemma": "holla",
+    "normalizedKey": "holla",
+    "translationFa": "صدا زدن؛ خبر دادن (عامیانه)",
+    "translationEn": "to call out; to shout (slang)",
+    "ipa": "/ˈhɒlə/",
+    "faReading": "هولا",
+    "partFa": "فعل (عامیانه)",
+    "partEn": "verb",
+    "tone": "coral",
+    "example": {
+      "text": "If you need me, just holla.",
+      "translationFa": "اگه بهم نیاز داشتی، فقط صدا بزن.",
+      "translationEn": "Call out to me if you need me."
+    },
+    "synonyms": [
+      {
+        "text": "shout",
+        "translationFa": "فریاد زدن",
+        "translationEn": "to yell"
+      },
+      {
+        "text": "call",
+        "translationFa": "صدا زدن",
+        "translationEn": "to shout for someone"
+      }
+    ]
+  },
+  "en:dice": {
+    "lexemeId": "en:dice",
+    "lemma": "dice",
+    "normalizedKey": "dice",
+    "translationFa": "تاس (در بازی)",
+    "translationEn": "small cubes used in games",
+    "ipa": "/daɪs/",
+    "faReading": "دایس",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "Roll the dice and move your piece.",
+      "translationFa": "تاس رو بینداز و مهره‌ات رو حرکت بده.",
+      "translationEn": "Throw the dice and move your game piece."
+    }
+  },
+  "en:roll": {
+    "lexemeId": "en:roll",
+    "lemma": "roll",
+    "normalizedKey": "roll",
+    "translationFa": "ریختن (تاس)؛ غلتیدن",
+    "translationEn": "to throw dice; to turn over and over",
+    "ipa": "/roʊl/",
+    "faReading": "رول",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "It is your turn to roll.",
+      "translationFa": "نوبت توئه که تاس بریزی.",
+      "translationEn": "It is your turn to throw the dice."
+    },
+    "synonyms": [
+      {
+        "text": "toss",
+        "translationFa": "پرتاب کردن",
+        "translationEn": "to throw lightly"
+      },
+      {
+        "text": "spin",
+        "translationFa": "چرخاندن",
+        "translationEn": "to make something turn"
+      }
+    ]
+  },
+  "en:please": {
+    "lexemeId": "en:please",
+    "lemma": "please",
+    "normalizedKey": "please",
+    "translationFa": "لطفاً",
+    "translationEn": "used to ask politely",
+    "ipa": "/pliːz/",
+    "faReading": "پلیز",
+    "partFa": "حرف ندا",
+    "partEn": "interjection",
+    "tone": "apricot",
+    "example": {
+      "text": "Please close the door on your way out.",
+      "translationFa": "لطفاً موقع بیرون رفتن در رو ببند.",
+      "translationEn": "Kindly shut the door as you leave."
+    }
+  },
+  "en:type": {
+    "lexemeId": "en:type",
+    "lemma": "type",
+    "normalizedKey": "type",
+    "translationFa": "نوع؛ دسته",
+    "translationEn": "a kind or category",
+    "ipa": "/taɪp/",
+    "faReading": "تایپ",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "What type of music do you like?",
+      "translationFa": "چه نوع موسیقی‌ای رو دوست داری؟",
+      "translationEn": "Which kind of music do you enjoy?"
+    }
+  },
+  "en:decide": {
+    "lexemeId": "en:decide",
+    "lemma": "decide",
+    "normalizedKey": "decide",
+    "translationFa": "تصمیم گرفتن",
+    "translationEn": "to make a choice after thinking",
+    "ipa": "/dɪˈsaɪd/",
+    "faReading": "دیساید",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "We need to decide by Friday.",
+      "translationFa": "باید تا جمعه تصمیم بگیریم.",
+      "translationEn": "We have to make up our minds by Friday."
+    },
+    "synonyms": [
+      {
+        "text": "choose",
+        "translationFa": "انتخاب کردن",
+        "translationEn": "to pick one option"
+      },
+      {
+        "text": "determine",
+        "translationFa": "تعیین کردن",
+        "translationEn": "to settle something"
+      }
+    ]
+  },
+  "en:search": {
+    "lexemeId": "en:search",
+    "lemma": "search",
+    "normalizedKey": "search",
+    "translationFa": "جستجو کردن",
+    "translationEn": "to look for something",
+    "ipa": "/sɜːrtʃ/",
+    "faReading": "سرچ",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "I searched the whole house for my keys.",
+      "translationFa": "کل خونه رو دنبال کلیدهام گشتم.",
+      "translationEn": "I looked everywhere at home for my keys."
+    },
+    "synonyms": [
+      {
+        "text": "look for",
+        "translationFa": "دنبال چیزی گشتن",
+        "translationEn": "to try to find"
+      },
+      {
+        "text": "seek",
+        "translationFa": "جستجو کردن",
+        "translationEn": "to look for carefully"
+      }
+    ]
+  },
+  "en:ya": {
+    "lexemeId": "en:ya",
+    "lemma": "ya",
+    "normalizedKey": "ya",
+    "translationFa": "تو (عامیانه)",
+    "translationEn": "you (informal)",
+    "ipa": "/jə/",
+    "faReading": "یا",
+    "partFa": "ضمیر (عامیانه)",
+    "partEn": "pronoun",
+    "tone": "rose",
+    "example": {
+      "text": "I told ya it would rain.",
+      "translationFa": "بهت گفتم که بارون میاد.",
+      "translationEn": "I let you know it would rain."
+    }
+  },
+  "en:mr": {
+    "lexemeId": "en:mr",
+    "lemma": "mr",
+    "normalizedKey": "mr",
+    "translationFa": "آقا (پیشوند قبل از اسم مرد)",
+    "translationEn": "title placed before a man's name",
+    "ipa": "/ˈmɪstər/",
+    "faReading": "میستر",
+    "partFa": "پیشوند اسم",
+    "partEn": "title",
+    "tone": "blue",
+    "example": {
+      "text": "Mr. Smith is our new neighbor.",
+      "translationFa": "آقای اسمیت همسایهٔ جدید ماست.",
+      "translationEn": "Mr. Smith is the new neighbour."
+    }
   }
 }

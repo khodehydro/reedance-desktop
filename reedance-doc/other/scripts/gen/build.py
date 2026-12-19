@@ -486,10 +486,12 @@ def main() -> int:
                 continue
             acc, k = "", j
             ok = False
-            while k < len(auths) and len(acc) <= len(raws[i]):
+            # split lines may drop boundary punctuation — compare letters/digits only here
+            strip_p = lambda s: re.sub(r"[^\w]+", "", s)
+            while k < len(auths) and len(acc) <= len(raws[i]) + 8:
                 acc = f"{acc} {auths[k]}".strip() if acc else auths[k]
                 k += 1
-                if acc == raws[i]:
+                if acc == raws[i] or strip_p(acc) == strip_p(raws[i]):
                     i, j, ok = i + 1, k, True
                     break
             if not ok:
@@ -1244,10 +1246,10 @@ def main() -> int:
     match_words = [lex for lex in hl_vocab[:6] if first_line_with(lex)][:6]
     if len(match_words) >= 4:
         pairs = []
-        for lex in match_words[:6]:
+        for pi, lex in enumerate(match_words[:6], start=1):
             card = cards[lex]
             pairs.append({
-                "id": surface_key(card["lemma"]),
+                "id": f"p-{pi}",  # schema pattern ^[a-z0-9]+(-[a-z0-9]+)*$ — no apostrophes/hyphens in words
                 "text": card["lemma"],
                 "fa": card["translationFa"].split("؛")[0].strip(),
                 "en": card["lemma"],
@@ -1278,10 +1280,15 @@ def main() -> int:
     ]
     oi = 0
     used_order_lines: Set[str] = set()
+    used_order_texts: Set[str] = set()
     for e in order_lines:
         if oi >= 3:
             break
         if e["id"] in used_order_lines:
+            continue
+        # identical repeated lines (choruses) would produce duplicate question signatures
+        norm_text = re.sub(r"[^\w]+", " ", e["text"]).lower().strip()
+        if norm_text in used_order_texts:
             continue
         ws = sp.words(e["text"])
         # group into chunks of 1-3 words
@@ -1298,6 +1305,7 @@ def main() -> int:
         if len(chunks) < 3:
             continue
         used_order_lines.add(e["id"])
+        used_order_texts.add(norm_text)
         extras_q = []
         # believable wrong pieces: -ing form of a chunk verb, or a swapped word
         for j, ch in enumerate(chunks):
@@ -1479,6 +1487,8 @@ def main() -> int:
         f"لیریک خام از {txt_files[0].name} در همین پوشه خوانده شد؛ برچسبی در متن نبود. "
         "ترجمه‌ها و کل محتوای آموزشی برای همین آهنگ نوشته شده‌اند؛ صوت و زمان‌بندی بعداً توسط اپراتور اضافه می‌شود."
     )
+    if isinstance(author_notes, list):
+        author_notes = " | ".join(str(x) for x in author_notes)
     draft = {
         "draftSchemaVersion": 1,
         "songId": f"{slugify(artist)}-{slugify(title)}",
@@ -1704,6 +1714,11 @@ def build_voices(
     # pick3–5 diverse topics (distinct focus, distinct lines)
     picked: List[Dict[str, Any]] = []
     seen_focus: Set[str] = set()
+    seen_keys: Set[str] = set()
+
+    def topic_key(t: Dict[str, Any]) -> str:
+        return f"{t['focus']}|{','.join(sorted(t.get('lineIds') or []))}"
+
     for t in topics:
         if len(picked) >= 5:
             break
@@ -1711,14 +1726,21 @@ def build_voices(
             continue
         if any(t["ref"] == p["ref"] for p in picked):
             continue
+        # W7: two boxes with the same focus AND the same lines are redundant
+        if (t.get("lineIds") or []) and topic_key(t) in seen_keys:
+            continue
         picked.append(t)
         seen_focus.add(t["focus"])
-    while len(picked) < 3 and topics:
+        seen_keys.add(topic_key(t))
+    while len(picked) < 3 and len(topics) > len(picked):
         t = topics[len(picked)]
-        if not any(t["ref"] == p["ref"] for p in picked):
-            picked.append(t)
-        else:
+        if any(t["ref"] == p["ref"] for p in picked):
             break
+        if (t.get("lineIds") or []) and topic_key(t) in seen_keys:
+            topics = [x for x in topics if x is not t]
+            continue
+        picked.append(t)
+        seen_keys.add(topic_key(t))
 
     boxes = []
     padding = (
