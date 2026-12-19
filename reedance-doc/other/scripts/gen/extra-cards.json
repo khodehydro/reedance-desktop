@@ -1,0 +1,2266 @@
+{
+  "en:start": {
+    "lexemeId": "en:start",
+    "lemma": "start",
+    "normalizedKey": "start",
+    "translationFa": "شروع کردن؛ شروع شدن",
+    "translationEn": "to begin; to begin something",
+    "ipa": "/stɑːrt/",
+    "faReading": "ستارت",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "blue",
+    "example": {
+      "text": "The show starts at eight tonight.",
+      "translationFa": "نمایش امشب هشت شروع می‌شه.",
+      "translationEn": "The show begins at eight tonight."
+    },
+    "synonyms": [
+      {
+        "text": "begin",
+        "translationFa": "شروع کردن",
+        "translationEn": "to begin",
+        "faReading": "بی‌گین",
+        "noteFa": "رسمی‌تر",
+        "noteEn": "more formal"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "finish",
+        "translationFa": "تمام کردن",
+        "translationEn": "to finish",
+        "faReading": "فینیش"
+      }
+    ]
+  },
+  "en:ride": {
+    "lexemeId": "en:ride",
+    "lemma": "ride",
+    "normalizedKey": "ride",
+    "translationFa": "سوار شدن؛ سوار کردن",
+    "translationEn": "to sit on and control a vehicle or animal",
+    "ipa": "/raɪd/",
+    "faReading": "راید",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "We rode our bikes to the park.",
+      "translationFa": "با دوچرخه رفتیم پارک.",
+      "translationEn": "We went to the park on our bikes."
+    },
+    "synonyms": [
+      {
+        "text": "drive",
+        "translationFa": "راندن",
+        "translationEn": "to drive",
+        "faReading": "دراوای"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "walk",
+        "translationFa": "پیاده رفتن",
+        "translationEn": "to walk",
+        "faReading": "ووک"
+      }
+    ]
+  },
+  "en:pay": {
+    "lexemeId": "en:pay",
+    "lemma": "pay",
+    "normalizedKey": "pay",
+    "translationFa": "پرداخت کردن؛ پول دادن",
+    "translationEn": "to give money for something",
+    "ipa": "/peɪ/",
+    "faReading": "پِی",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "amber",
+    "example": {
+      "text": "I'll pay for the tickets.",
+      "translationFa": "بلیت‌ها رو من حساب می‌کنم.",
+      "translationEn": "I will pay for the tickets."
+    },
+    "synonyms": [
+      {
+        "text": "spend",
+        "translationFa": "خرج کردن",
+        "translationEn": "to spend",
+        "faReading": "سپِند"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "earn",
+        "translationFa": "درآوردن",
+        "translationEn": "to earn",
+        "faReading": "اِرن"
+      }
+    ]
+  },
+  "en:send": {
+    "lexemeId": "en:send",
+    "lemma": "send",
+    "normalizedKey": "send",
+    "translationFa": "فرستادن؛ ارسال کردن",
+    "translationEn": "to make something go to a place",
+    "ipa": "/send/",
+    "faReading": "سِند",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "blue",
+    "example": {
+      "text": "She sent me a message last night.",
+      "translationFa": "شب گذشته یه پیام برام فرستاد.",
+      "translationEn": "She sent me a message last night."
+    },
+    "synonyms": [
+      {
+        "text": "deliver",
+        "translationFa": "تحویل دادن",
+        "translationEn": "to deliver",
+        "faReading": "دیلیوَر"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "receive",
+        "translationFa": "دریافت کردن",
+        "translationEn": "to receive",
+        "faReading": "ریسیو"
+      }
+    ]
+  },
+  "en:build": {
+    "lexemeId": "en:build",
+    "lemma": "build",
+    "normalizedKey": "build",
+    "translationFa": "ساختن؛ بنا کردن",
+    "translationEn": "to make something by putting parts together",
+    "ipa": "/bɪld/",
+    "faReading": "بیلد",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "coral",
+    "example": {
+      "text": "They built a small cabin by the lake.",
+      "translationFa": "کنار دریاچه یه کلبهٔ کوچیک ساختن.",
+      "translationEn": "They made a small cabin by the lake."
+    },
+    "synonyms": [
+      {
+        "text": "make",
+        "translationFa": "ساختن",
+        "translationEn": "to make",
+        "faReading": "مِیک"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "destroy",
+        "translationFa": "خراب کردن",
+        "translationEn": "to destroy",
+        "faReading": "دیستروی"
+      }
+    ]
+  },
+  "en:cut": {
+    "lexemeId": "en:cut",
+    "lemma": "cut",
+    "normalizedKey": "cut",
+    "translationFa": "بریدن؛ کم کردن",
+    "translationEn": "to divide with a sharp tool; to reduce",
+    "ipa": "/kʌt/",
+    "faReading": "کَت",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "rose",
+    "example": {
+      "text": "Cut the paper in half carefully.",
+      "translationFa": "کاغذ رو با دقت نصف کن.",
+      "translationEn": "Divide the paper in half carefully."
+    },
+    "synonyms": [
+      {
+        "text": "slice",
+        "translationFa": "ورقه ورقه بریدن",
+        "translationEn": "to slice",
+        "faReading": "سلايس"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "join",
+        "translationFa": "وصل کردن",
+        "translationEn": "to join",
+        "faReading": "جوین"
+      }
+    ]
+  },
+  "en:hit": {
+    "lexemeId": "en:hit",
+    "lemma": "hit",
+    "normalizedKey": "hit",
+    "translationFa": "زدن؛ برخورد کردن",
+    "translationEn": "to strike something with force",
+    "ipa": "/hɪt/",
+    "faReading": "هیت",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "coral",
+    "example": {
+      "text": "He hit the target on his first try.",
+      "translationFa": "اولین تلاش به هدف زد.",
+      "translationEn": "He struck the target on his first try."
+    },
+    "synonyms": [
+      {
+        "text": "strike",
+        "translationFa": "کوبیدن",
+        "translationEn": "to strike",
+        "faReading": "سترایک"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "miss",
+        "translationFa": "از دست دادن",
+        "translationEn": "to miss",
+        "faReading": "میس"
+      }
+    ]
+  },
+  "en:teach": {
+    "lexemeId": "en:teach",
+    "lemma": "teach",
+    "normalizedKey": "teach",
+    "translationFa": "درس دادن؛ یاد دادن",
+    "translationEn": "to help someone learn something",
+    "ipa": "/tiːtʃ/",
+    "faReading": "تیچ",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "My grandmother taught me that song.",
+      "translationFa": "مادربزرگم اون آهنگ رو بهم یاد داد.",
+      "translationEn": "My grandmother showed me how to sing that song."
+    },
+    "synonyms": [
+      {
+        "text": "educate",
+        "translationFa": "آموزش دادن",
+        "translationEn": "to educate",
+        "faReading": "اِدیوکِیت",
+        "noteFa": "رسمی‌تر و کلی‌تر",
+        "noteEn": "more formal and broader"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "learn",
+        "translationFa": "یاد گرفتن",
+        "translationEn": "to learn",
+        "faReading": "لِرن"
+      }
+    ]
+  },
+  "en:cure": {
+    "lexemeId": "en:cure",
+    "lemma": "cure",
+    "normalizedKey": "cure",
+    "translationFa": "درمان کردن؛ درمان",
+    "translationEn": "to make an illness or problem go away",
+    "ipa": "/kjʊr/",
+    "faReading": "کیور",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "A good rest will cure the tiredness.",
+      "translationFa": "استراحت خوب خستگی رو درمان می‌کنه.",
+      "translationEn": "Rest will make the tiredness go away."
+    },
+    "synonyms": [
+      {
+        "text": "heal",
+        "translationFa": "بهبود دادن",
+        "translationEn": "to heal",
+        "faReading": "هیل"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "worsen",
+        "translationFa": "بدتر کردن",
+        "translationEn": "to worsen",
+        "faReading": "ورسِن"
+      }
+    ]
+  },
+  "en:blind": {
+    "lexemeId": "en:blind",
+    "lemma": "blind",
+    "normalizedKey": "blind",
+    "translationFa": "کور؛ نابینا",
+    "translationEn": "unable to see; unwilling to see the truth",
+    "ipa": "/blaɪnd/",
+    "faReading": "بلایند",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "coral",
+    "example": {
+      "text": "He is blind to her feelings.",
+      "translationFa": "او به احساساتش کور است.",
+      "translationEn": "He does not notice her feelings."
+    },
+    "synonyms": [
+      {
+        "text": "sightless",
+        "translationFa": "نابینا",
+        "translationEn": "without sight",
+        "faReading": "سایتلِس",
+        "noteFa": "ادبی‌تر"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "sighted",
+        "translationFa": "بینا",
+        "translationEn": "able to see",
+        "faReading": "سایتِد"
+      }
+    ]
+  },
+  "en:foreign": {
+    "lexemeId": "en:foreign",
+    "lemma": "foreign",
+    "normalizedKey": "foreign",
+    "translationFa": "بیگانه؛ غریبه",
+    "translationEn": "from another country; not familiar",
+    "ipa": "/ˈfɒrən/",
+    "faReading": "فورِن",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "amber",
+    "example": {
+      "text": "She lived in a foreign city for years.",
+      "translationFa": "سال‌ها توی یه شهر بیگانه زندگی کرد.",
+      "translationEn": "She lived in a strange city for years."
+    },
+    "synonyms": [
+      {
+        "text": "overseas",
+        "translationFa": "خارج از کشور",
+        "translationEn": "from abroad",
+        "faReading": "اُوِرزیز"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "native",
+        "translationFa": "بومی",
+        "translationEn": "from here",
+        "faReading": "نیتیو"
+      }
+    ]
+  },
+  "en:smug": {
+    "lexemeId": "en:smug",
+    "lemma": "smug",
+    "normalizedKey": "smug",
+    "translationFa": "از خودراضی؛ مغرور",
+    "translationEn": "too pleased with yourself",
+    "ipa": "/smʌɡ/",
+    "faReading": "سماگ",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "rose",
+    "example": {
+      "text": "He gave a smug smile after winning.",
+      "translationFa": "بعد از برد لبخند از خودراضی زد.",
+      "translationEn": "He looked pleased with himself."
+    },
+    "synonyms": [
+      {
+        "text": "smirking",
+        "translationFa": "خندهٔ مغرورانه",
+        "translationEn": "with a self-satisfied smile",
+        "faReading": "سمِرکینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "humble",
+        "translationFa": "فروتن",
+        "translationEn": "modest",
+        "faReading": "هَمبِل"
+      }
+    ]
+  },
+  "en:unforeseen": {
+    "lexemeId": "en:unforeseen",
+    "lemma": "unforeseen",
+    "normalizedKey": "unforeseen",
+    "translationFa": "ناگهانی؛ غیرمنتظره",
+    "translationEn": "not expected before it happens",
+    "ipa": "/ˌʌnfɔːˈsiːn/",
+    "faReading": "آنفورسین",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "blue",
+    "example": {
+      "text": "The meeting was cancelled for unforeseen reasons.",
+      "translationFa": "جلسه به دلایل غیرمنتظره کنسل شد.",
+      "translationEn": "The meeting was cancelled for reasons nobody expected."
+    },
+    "synonyms": [
+      {
+        "text": "unexpected",
+        "translationFa": "غیرمنتظره",
+        "translationEn": "not expected",
+        "faReading": "آنیکسپِکتِد"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "expected",
+        "translationFa": "منتظرش بودیم",
+        "translationEn": "foreseen",
+        "faReading": "اِکسپِکتِد"
+      }
+    ]
+  },
+  "en:empathetic": {
+    "lexemeId": "en:empathetic",
+    "lemma": "empathetic",
+    "normalizedKey": "empathetic",
+    "translationFa": "همدل",
+    "translationEn": "able to understand how others feel",
+    "ipa": "/ˌempəˈθetɪk/",
+    "faReading": "اِمپاتتیک",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "mint",
+    "example": {
+      "text": "She is a very empathetic friend.",
+      "translationFa": "دوستِ خیلی همدلیه.",
+      "translationEn": "She understands her friends' feelings well."
+    },
+    "synonyms": [
+      {
+        "text": "understanding",
+        "translationFa": "باشعور؛ همدل",
+        "translationEn": "sympathetic",
+        "faReading": "آندرستاندینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "cold",
+        "translationFa": "بی‌احساس",
+        "translationEn": "without feeling",
+        "faReading": "کولد"
+      }
+    ]
+  },
+  "en:feverishly": {
+    "lexemeId": "en:feverishly",
+    "lemma": "feverishly",
+    "normalizedKey": "feverishly",
+    "translationFa": "با شیدایی؛ عجله‌ای",
+    "translationEn": "in a fast, excited, anxious way",
+    "ipa": "/ˈfiːvərɪʃli/",
+    "faReading": "فیوِریشلی",
+    "partFa": "قید",
+    "partEn": "adverb",
+    "tone": "coral",
+    "example": {
+      "text": "He feverishly packed his bags.",
+      "translationFa": "با عجله و شیدایی وسایلش رو جمع کرد.",
+      "translationEn": "He packed his bags very fast and nervously."
+    },
+    "synonyms": [
+      {
+        "text": "hurriedly",
+        "translationFa": "عجله‌ای",
+        "translationEn": "in a hurry",
+        "faReading": "هَریدلی"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "calmly",
+        "translationFa": "آرام",
+        "translationEn": "in a calm way",
+        "faReading": "کاملی"
+      }
+    ]
+  },
+  "en:hereby": {
+    "lexemeId": "en:hereby",
+    "lemma": "hereby",
+    "normalizedKey": "hereby",
+    "translationFa": "با این؛ به‌وسیلهٔ این",
+    "translationEn": "formal: by this very means",
+    "ipa": "/hɜːˈbaɪ/",
+    "faReading": "هربای",
+    "partFa": "قید",
+    "partEn": "adverb",
+    "tone": "blue",
+    "example": {
+      "text": "I hereby declare the meeting open.",
+      "translationFa": "با این اعلام می‌کنم جلسه رسمی است.",
+      "translationEn": "I declare the meeting open by saying this now."
+    },
+    "synonyms": [
+      {
+        "text": "herein",
+        "translationFa": "در اینجا",
+        "translationEn": "in this place",
+        "faReading": "هِراین"
+      }
+    ]
+  },
+  "en:descend": {
+    "lexemeId": "en:descend",
+    "lemma": "descend",
+    "normalizedKey": "descend",
+    "translationFa": "فرود آمدن؛ پایین آمدن",
+    "translationEn": "to move downward",
+    "ipa": "/dɪˈsend/",
+    "faReading": "دیسِند",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "blue",
+    "example": {
+      "text": "The fog descended on the valley.",
+      "translationFa": "مه روی دره فرود آمد.",
+      "translationEn": "The fog came down on the valley."
+    },
+    "synonyms": [
+      {
+        "text": "drop",
+        "translationFa": "افتادن",
+        "translationEn": "to fall quickly",
+        "faReading": "دراپ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "ascend",
+        "translationFa": "بالا رفتن",
+        "translationEn": "to go up",
+        "faReading": "اِسِند"
+      }
+    ]
+  },
+  "en:happen": {
+    "lexemeId": "en:happen",
+    "lemma": "happen",
+    "normalizedKey": "happen",
+    "translationFa": "اتفاق افتادن",
+    "translationEn": "to take place",
+    "ipa": "/ˈhæpən/",
+    "faReading": "هپِن",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "What will happen tomorrow?",
+      "translationFa": "فردا چی اتفاق می‌افته؟",
+      "translationEn": "What will take place tomorrow?"
+    },
+    "synonyms": [
+      {
+        "text": "occur",
+        "translationFa": "روی دادن",
+        "translationEn": "to occur",
+        "faReading": "اُکِر"
+      }
+    ]
+  },
+  "en:conduct": {
+    "lexemeId": "en:conduct",
+    "lemma": "conduct",
+    "normalizedKey": "conduct",
+    "translationFa": "انجام دادن؛ اداره کردن",
+    "translationEn": "to do or organize something",
+    "ipa": "/kənˈdʌkt/",
+    "faReading": "کاندَکت",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "amber",
+    "example": {
+      "text": "The team conducted a careful review.",
+      "translationFa": "تیم یه بررسی دقیق انجام داد.",
+      "translationEn": "The team did a careful review."
+    },
+    "synonyms": [
+      {
+        "text": "carry out",
+        "translationFa": "انجام دادن",
+        "translationEn": "to perform",
+        "faReading": "کَری آوت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "neglect",
+        "translationFa": "کوتاهی کردن",
+        "translationEn": "to ignore",
+        "faReading": "نیگلِکت"
+      }
+    ]
+  },
+  "en:glance": {
+    "lexemeId": "en:glance",
+    "lemma": "glance",
+    "normalizedKey": "glance",
+    "translationFa": "نگاه سریع",
+    "translationEn": "a quick look",
+    "ipa": "/ɡlɑːns/",
+    "faReading": "گلانس",
+    "partFa": "فعل / اسم",
+    "partEn": "noun / verb",
+    "tone": "amber",
+    "example": {
+      "text": "She glanced at her phone.",
+      "translationFa": "یه نگاه سریع به گوشیش انداخت.",
+      "translationEn": "She looked at her phone quickly."
+    },
+    "synonyms": [
+      {
+        "text": "peek",
+        "translationFa": "نگاه مخفیانه",
+        "translationEn": "a quick secret look",
+        "faReading": "پیک"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "gaze",
+        "translationFa": "خیره شدن",
+        "translationEn": "a long look",
+        "faReading": "گِیز"
+      }
+    ]
+  },
+  "en:gasp": {
+    "lexemeId": "en:gasp",
+    "lemma": "gasp",
+    "normalizedKey": "gasp",
+    "translationFa": "نفس بریدن؛ آه کوتاه",
+    "translationEn": "a short quick breath of surprise",
+    "ipa": "/ɡɑːsp/",
+    "faReading": "گاسپ",
+    "partFa": "فعل / اسم",
+    "partEn": "noun / verb",
+    "tone": "rose",
+    "example": {
+      "text": "She gasped when she saw the ring.",
+      "translationFa": "وقتی انگشتر رو دید نفسش بند اومد.",
+      "translationEn": "She took a short breath in surprise."
+    },
+    "synonyms": [
+      {
+        "text": "pant",
+        "translationFa": "نفس نفس زدن",
+        "translationEn": "to breathe fast",
+        "faReading": "پانت"
+      }
+    ]
+  },
+  "en:rattle": {
+    "lexemeId": "en:rattle",
+    "lemma": "rattle",
+    "normalizedKey": "rattle",
+    "translationFa": "صدای خرخر؛ به لرزه درآوردن",
+    "translationEn": "to make a short loud shaking sound",
+    "ipa": "/ˈrætəl/",
+    "faReading": "راتِل",
+    "partFa": "فعل / اسم",
+    "partEn": "noun / verb",
+    "tone": "coral",
+    "example": {
+      "text": "The old pipes rattle at night.",
+      "translationFa": "لوله‌های قدیمی شب‌ها صدای خرخر می‌دهن.",
+      "translationEn": "The old pipes make a shaking sound at night."
+    },
+    "synonyms": [
+      {
+        "text": "clatter",
+        "translationFa": "صدا دادن",
+        "translationEn": "to make a noise",
+        "faReading": "کلاتِر"
+      }
+    ]
+  },
+  "en:reel": {
+    "lexemeId": "en:reel",
+    "lemma": "reel",
+    "normalizedKey": "reel",
+    "translationFa": "گیج شدن؛ لِه زدن",
+    "translationEn": "to feel shocked and confused",
+    "ipa": "/riːl/",
+    "faReading": "ریل",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "rose",
+    "example": {
+      "text": "I was still reeling from the news.",
+      "translationFa": "هنوز از شنیدن خبر گیجم بود.",
+      "translationEn": "I was still shocked by the news."
+    },
+    "synonyms": [
+      {
+        "text": "stagger",
+        "translationFa": "تلنگر خوردن",
+        "translationEn": "to move unsteadily",
+        "faReading": "ستَگَر"
+      }
+    ]
+  },
+  "en:malady": {
+    "lexemeId": "en:malady",
+    "lemma": "malady",
+    "normalizedKey": "malady",
+    "translationFa": "بیماری؛ آفت",
+    "translationEn": "a serious problem or illness",
+    "ipa": "/ˈmælədi/",
+    "faReading": "مالادی",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "Loneliness can be a quiet malady.",
+      "translationFa": "تنهایی می‌تونه یه بیماری خاموش باشه.",
+      "translationEn": "Loneliness can be a quiet illness."
+    },
+    "synonyms": [
+      {
+        "text": "illness",
+        "translationFa": "بیماری",
+        "translationEn": "a sickness",
+        "faReading": "یلنس"
+      }
+    ]
+  },
+  "en:deflation": {
+    "lexemeId": "en:deflation",
+    "lemma": "deflation",
+    "normalizedKey": "deflation",
+    "translationFa": "توخالی شدن؛ کم شدن",
+    "translationEn": "the process of becoming less full or smaller",
+    "ipa": "/diːˈfleɪʃən/",
+    "faReading": "دیفلیشن",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "The deflation of the balloon was slow.",
+      "translationFa": "توخالی شدن بادکنک آهسته بود.",
+      "translationEn": "The balloon went down slowly."
+    },
+    "synonyms": [
+      {
+        "text": "collapse",
+        "translationFa": "فروپاشی",
+        "translationEn": "a sudden falling",
+        "faReading": "کالاپس"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "inflation",
+        "translationFa": "تورم",
+        "translationEn": "getting bigger",
+        "faReading": "اینفلیشن"
+      }
+    ]
+  },
+  "en:birthright": {
+    "lexemeId": "en:birthright",
+    "lemma": "birthright",
+    "normalizedKey": "birthright",
+    "translationFa": "حقِ ذاتی؛ حقِ طبیعی",
+    "translationEn": "a right you have from birth",
+    "ipa": "/ˈbɜːθraɪt/",
+    "faReading": "بِرثرایت",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "mint",
+    "example": {
+      "text": "Clean water should be a birthright.",
+      "translationFa": "آب سالم باید حقِ طبیعی هر کس باشه.",
+      "translationEn": "Clean water should be a right from birth."
+    },
+    "synonyms": [
+      {
+        "text": "entitlement",
+        "translationFa": "حق مسلم",
+        "translationEn": "a right to something",
+        "faReading": "اِن‌تایتل‌مِنت"
+      }
+    ]
+  },
+  "en:hothouse": {
+    "lexemeId": "en:hothouse",
+    "lemma": "hothouse",
+    "normalizedKey": "hothouse",
+    "translationFa": "گلخونه",
+    "translationEn": "a warm glass house for plants",
+    "ipa": "/ˈhɒthaʊs/",
+    "faReading": "هات‌هاوس",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "mint",
+    "example": {
+      "text": "Orchids grow well in a hothouse.",
+      "translationFa": "ارکیده‌ها توی گلخونه خوب رشد می‌کنن.",
+      "translationEn": "Orchids grow well in a warm glass house."
+    },
+    "synonyms": [
+      {
+        "text": "greenhouse",
+        "translationFa": "گلخونه",
+        "translationEn": "a glass house for plants",
+        "faReading": "گرین‌هاوس"
+      }
+    ]
+  },
+  "en:outdoorsman": {
+    "lexemeId": "en:outdoorsman",
+    "lemma": "outdoorsman",
+    "normalizedKey": "outdoorsman",
+    "translationFa": "طبیعت‌گرد؛ آدمِ بیرون",
+    "translationEn": "a man who spends time in nature",
+    "ipa": "/aʊtˈdɔːzmən/",
+    "faReading": "اوت‌دورزمن",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "As an outdoorsman, he sleeps under the stars.",
+      "translationFa": "طبیعت‌گرد زیر ستاره‌ها می‌خوابه.",
+      "translationEn": "He loves sleeping outside in nature."
+    },
+    "synonyms": [
+      {
+        "text": "hiker",
+        "translationFa": "کوه‌پیمادار",
+        "translationEn": "a person who hikes",
+        "faReading": "هایکِر"
+      }
+    ]
+  },
+  "en:interloper": {
+    "lexemeId": "en:interloper",
+    "lemma": "interloper",
+    "normalizedKey": "interloper",
+    "translationFa": "مزاحم؛ غریبهٔ ناخوانده",
+    "translationEn": "a person who intrudes",
+    "ipa": "/ˈɪntələʊpə/",
+    "faReading": "اینتِرلوپِر",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "They saw him as an interloper.",
+      "translationFa": "اون رو مزاحم می‌دونستن.",
+      "translationEn": "They saw him as someone who did not belong."
+    },
+    "synonyms": [
+      {
+        "text": "intruder",
+        "translationFa": "نفوذی",
+        "translationEn": "a person who intrudes",
+        "faReading": "اینترودِر"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "guest",
+        "translationFa": "میهمان",
+        "translationEn": "an invited person",
+        "faReading": "گِست"
+      }
+    ]
+  },
+  "en:post-mortem": {
+    "lexemeId": "en:post-mortem",
+    "lemma": "post-mortem",
+    "normalizedKey": "post-mortem",
+    "translationFa": "کالبدشکافی؛ بررسی بعد از مرگ",
+    "translationEn": "an examination after death; a review after failure",
+    "ipa": "/pəʊstˈmɔːtəm/",
+    "faReading": "پوست مورتِم",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "The team held a post-mortem of the project.",
+      "translationFa": "تیم کالبدشکافیِ پروژه رو انجام داد.",
+      "translationEn": "The team reviewed what went wrong after the project."
+    },
+    "synonyms": [
+      {
+        "text": "review",
+        "translationFa": "بازبینی",
+        "translationEn": "a look back at what happened",
+        "faReading": "ری‌ویو"
+      }
+    ]
+  },
+  "en:empathy": {
+    "lexemeId": "en:empathy",
+    "lemma": "empathy",
+    "normalizedKey": "empathy",
+    "translationFa": "همدلی",
+    "translationEn": "the ability to feel what another person feels",
+    "ipa": "/ˈempəθi/",
+    "faReading": "اِمپاتی",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "mint",
+    "example": {
+      "text": "Good friends need empathy.",
+      "translationFa": "دوستای خوب به همدلی نیاز دارن.",
+      "translationEn": "Good friends need to feel for each other."
+    },
+    "synonyms": [
+      {
+        "text": "understanding",
+        "translationFa": "فهمیدنِ حس دیگران",
+        "translationEn": "sympathetic understanding",
+        "faReading": "آندرستاندینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "indifference",
+        "translationFa": "بی‌تفاوتی",
+        "translationEn": "not caring",
+        "faReading": "ایندیفِرِنس"
+      }
+    ]
+  },
+  "en:hunger": {
+    "lexemeId": "en:hunger",
+    "lemma": "hunger",
+    "normalizedKey": "hunger",
+    "translationFa": "گرسنگی؛ اشتیاق",
+    "translationEn": "a strong need for food or for something",
+    "ipa": "/ˈhʌŋɡə/",
+    "faReading": "هَنگَر",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "Hunger for success kept him awake.",
+      "translationFa": "اشتیاق به موفقیت بیدارش نگه داشت.",
+      "translationEn": "The strong wish for success kept him awake."
+    },
+    "synonyms": [
+      {
+        "text": "craving",
+        "translationFa": "هوس شدید",
+        "translationEn": "a strong wish",
+        "faReading": "کرِیوینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "fullness",
+        "translationFa": "سیری",
+        "translationEn": "feeling full",
+        "faReading": "فولنس"
+      }
+    ]
+  },
+  "en:ghost": {
+    "lexemeId": "en:ghost",
+    "lemma": "ghost",
+    "normalizedKey": "ghost",
+    "translationFa": "روح؛ شبح",
+    "translationEn": "the spirit of a dead person",
+    "ipa": "/ɡəʊst/",
+    "faReading": "گوست",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "She felt like a ghost in her own house.",
+      "translationFa": "توی خونهٔ خودش مثل یه روح بود.",
+      "translationEn": "She felt invisible in her own house."
+    },
+    "synonyms": [
+      {
+        "text": "spirit",
+        "translationFa": "روح",
+        "translationEn": "a soul without a body",
+        "faReading": "سپیریت"
+      }
+    ]
+  },
+  "en:shop": {
+    "lexemeId": "en:shop",
+    "lemma": "shop",
+    "normalizedKey": "shop",
+    "translationFa": "مغازه؛ فروشگاه",
+    "translationEn": "a small store",
+    "ipa": "/ʃɒp/",
+    "faReading": "شاپ",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "The corner shop closes at ten.",
+      "translationFa": "مغازهٔ سر کوچه ده بسته می‌شه.",
+      "translationEn": "The small store on the corner closes at ten."
+    },
+    "synonyms": [
+      {
+        "text": "store",
+        "translationFa": "فروشگاه",
+        "translationEn": "a place that sells things",
+        "faReading": "ستور"
+      }
+    ]
+  },
+  "en:tree": {
+    "lexemeId": "en:tree",
+    "lemma": "tree",
+    "normalizedKey": "tree",
+    "translationFa": "درخت",
+    "translationEn": "a tall plant with a trunk",
+    "ipa": "/triː/",
+    "faReading": "تری",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "mint",
+    "example": {
+      "text": "They sat under a big tree.",
+      "translationFa": "زیر یه درخت بزرگ نشستن.",
+      "translationEn": "They sat under a big tree."
+    },
+    "synonyms": [
+      {
+        "text": "oak",
+        "translationFa": "بلوط",
+        "translationEn": "a kind of tree",
+        "faReading": "اوک"
+      }
+    ]
+  },
+  "en:husband": {
+    "lexemeId": "en:husband",
+    "lemma": "husband",
+    "normalizedKey": "husband",
+    "translationFa": "شوهر",
+    "translationEn": "a woman's married partner",
+    "ipa": "/ˈhʌzbənd/",
+    "faReading": "هَسبَند",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "rose",
+    "example": {
+      "text": "Her husband cooks on weekends.",
+      "translationFa": "شوهرش آخر هفته آشپزی می‌کنه.",
+      "translationEn": "Her husband cooks at the weekend."
+    },
+    "synonyms": [
+      {
+        "text": "spouse",
+        "translationFa": "همسر",
+        "translationEn": "a married partner",
+        "faReading": "سپاوس"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "wife",
+        "translationFa": "همسرِ زن",
+        "translationEn": "a woman's partner",
+        "faReading": "وایف"
+      }
+    ]
+  },
+  "en:cousin": {
+    "lexemeId": "en:cousin",
+    "lemma": "cousin",
+    "normalizedKey": "cousin",
+    "translationFa": "پسرخاله؛ دخترخاله؛ فامیل",
+    "translationEn": "a child of your aunt or uncle",
+    "ipa": "/ˈkʌzən/",
+    "faReading": "کَزن",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "My cousin visits every summer.",
+      "translationFa": "دخترخاله‌ام هر تابستان میاد.",
+      "translationEn": "My cousin comes to see us every summer."
+    },
+    "synonyms": [
+      {
+        "text": "relative",
+        "translationFa": "خویشاوند",
+        "translationEn": "a family member",
+        "faReading": "رِلِتیو"
+      }
+    ]
+  },
+  "en:victim": {
+    "lexemeId": "en:victim",
+    "lemma": "victim",
+    "normalizedKey": "victim",
+    "translationFa": "قربانی",
+    "translationEn": "a person harmed by something",
+    "ipa": "/ˈvɪktɪm/",
+    "faReading": "ویکتیم",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "He was the victim of a bad joke.",
+      "translationFa": "قربانیِ یه شوخیِ بد بود.",
+      "translationEn": "A bad joke was done at his expense."
+    },
+    "synonyms": [
+      {
+        "text": "target",
+        "translationFa": "هدف",
+        "translationEn": "a person aimed at",
+        "faReading": "تارگِت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "attacker",
+        "translationFa": "مهاجم",
+        "translationEn": "a person who attacks",
+        "faReading": "اِتکِر"
+      }
+    ]
+  },
+  "en:beloved": {
+    "lexemeId": "en:beloved",
+    "lemma": "beloved",
+    "normalizedKey": "beloved",
+    "translationFa": "معشوق؛ عزیز",
+    "translationEn": "deeply loved",
+    "ipa": "/bɪˈlʌvɪd/",
+    "faReading": "بیلَوود",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "rose",
+    "example": {
+      "text": "She read a letter from her beloved.",
+      "translationFa": "نامهٔ معشوقش رو خوند.",
+      "translationEn": "She read a letter from the person she loves."
+    },
+    "synonyms": [
+      {
+        "text": "dear",
+        "translationFa": "عزیز",
+        "translationEn": "loved and valued",
+        "faReading": "دیر"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "hated",
+        "translationFa": "مغضوب",
+        "translationEn": "strongly disliked",
+        "faReading": "هِیتِد"
+      }
+    ]
+  },
+  "en:bereft": {
+    "lexemeId": "en:bereft",
+    "lemma": "bereft",
+    "normalizedKey": "bereft",
+    "translationFa": "محروم؛ داغدار",
+    "translationEn": "very sad because something has been lost",
+    "ipa": "/bɪˈreft/",
+    "faReading": "بیرِفت",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "blue",
+    "example": {
+      "text": "He stood bereft of words.",
+      "translationFa": "محروم از کلام وایساده بود.",
+      "translationEn": "He was so sad he could not speak."
+    },
+    "synonyms": [
+      {
+        "text": "deprived",
+        "translationFa": "محروم‌شده",
+        "translationEn": "lacking something needed",
+        "faReading": "دی‌پرایود"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "blessed",
+        "translationFa": "خوش‌بخت",
+        "translationEn": "given something good",
+        "faReading": "بلِست"
+      }
+    ]
+  },
+  "en:circle": {
+    "lexemeId": "en:circle",
+    "lemma": "circle",
+    "normalizedKey": "circle",
+    "translationFa": "دایره؛ دور زدن",
+    "translationEn": "a round shape; to move around",
+    "ipa": "/ˈsɜːkəl/",
+    "faReading": "سِرکِل",
+    "partFa": "فعل / اسم",
+    "partEn": "noun / verb",
+    "tone": "blue",
+    "example": {
+      "text": "The kids danced in a circle.",
+      "translationFa": "بچه‌ها دایره‌ای رقصیدن.",
+      "translationEn": "The kids danced round in a ring."
+    },
+    "synonyms": [
+      {
+        "text": "ring",
+        "translationFa": "حلقه",
+        "translationEn": "a round shape",
+        "faReading": "رینگ"
+      }
+    ]
+  },
+  "en:circumstance": {
+    "lexemeId": "en:circumstance",
+    "lemma": "circumstance",
+    "normalizedKey": "circumstance",
+    "translationFa": "موقعیت؛ شرایط",
+    "translationEn": "a fact or condition connected to an event",
+    "ipa": "/ˈsɜːkəmstəns/",
+    "faReading": "سِرکَمستانس",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "Under no circumstances tell a lie.",
+      "translationFa": "به هیچ عنوان دروغ نگو.",
+      "translationEn": "In no situation should you lie."
+    },
+    "synonyms": [
+      {
+        "text": "situation",
+        "translationFa": "وضعیت",
+        "translationEn": "a set of circumstances",
+        "faReading": "سیچوئیشن"
+      }
+    ]
+  },
+  "en:except": {
+    "lexemeId": "en:except",
+    "lemma": "except",
+    "normalizedKey": "except",
+    "translationFa": "به جز؛ غیر از",
+    "translationEn": "not including; but not",
+    "ipa": "/ɪkˈsept/",
+    "faReading": "اِکسِپت",
+    "partFa": "حرف اضافه",
+    "partEn": "preposition",
+    "tone": "mint",
+    "example": {
+      "text": "Everyone came except Mark.",
+      "translationFa": "همه اومدن به جز مارک.",
+      "translationEn": "Everyone came but not Mark."
+    },
+    "synonyms": [
+      {
+        "text": "but",
+        "translationFa": "ولی",
+        "translationEn": "except; however",
+        "faReading": "بات"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "including",
+        "translationFa": "شامل",
+        "translationEn": "taking in",
+        "faReading": "اینکلودینگ"
+      }
+    ]
+  },
+  "en:agree": {
+    "lexemeId": "en:agree",
+    "lemma": "agree",
+    "normalizedKey": "agree",
+    "translationFa": "موافق بودن",
+    "translationEn": "to have the same opinion",
+    "ipa": "/əˈɡriː/",
+    "faReading": "اِگری",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "I agree with you.",
+      "translationFa": "با تو موافقم.",
+      "translationEn": "I share your opinion."
+    },
+    "synonyms": [
+      {
+        "text": "accept",
+        "translationFa": "پذیرفتن",
+        "translationEn": "to accept",
+        "faReading": "اِکسِپت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "disagree",
+        "translationFa": "مخالف بودن",
+        "translationEn": "to differ",
+        "faReading": "دیس‌اِگری"
+      }
+    ]
+  },
+  "en:afternoon": {
+    "lexemeId": "en:afternoon",
+    "lemma": "afternoon",
+    "normalizedKey": "afternoon",
+    "translationFa": "بعدازظهر",
+    "translationEn": "the time from noon to evening",
+    "ipa": "/ˌɑːftəˈnuːn/",
+    "faReading": "آفترنون",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "We met in the afternoon.",
+      "translationFa": "بعدازظهر همدیگر را دیدیم.",
+      "translationEn": "We met later in the day."
+    },
+    "synonyms": [
+      {
+        "text": "midday",
+        "translationFa": "روزِ میانه",
+        "translationEn": "the middle of the day",
+        "faReading": "میدی"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "morning",
+        "translationFa": "صبح",
+        "translationEn": "the early part of the day",
+        "faReading": "مورنینگ"
+      }
+    ]
+  },
+  "en:altruism": {
+    "lexemeId": "en:altruism",
+    "lemma": "altruism",
+    "normalizedKey": "altruism",
+    "translationFa": "نیکوکاری؛ خیرخواهی",
+    "translationEn": "helping others without wanting anything back",
+    "ipa": "/ˈæltruɪzəm/",
+    "faReading": "آلتروئیزم",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "mint",
+    "example": {
+      "text": "Her altruism showed in her quiet help.",
+      "translationFa": "نیکوکاری‌اش در کمکِ بی‌صدایش پیدا بود.",
+      "translationEn": "She helped others without wanting thanks."
+    },
+    "synonyms": [
+      {
+        "text": "selflessness",
+        "translationFa": "خودگذشتگی",
+        "translationEn": "thinking of others first",
+        "faReading": "سِلف‌لسنس"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "selfishness",
+        "translationFa": "خودخواهی",
+        "translationEn": "wanting only for oneself",
+        "faReading": "سِلفیشنس"
+      }
+    ]
+  },
+  "en:anti-hero": {
+    "lexemeId": "en:anti-hero",
+    "lemma": "anti-hero",
+    "normalizedKey": "anti-hero",
+    "translationFa": "ضدقهرمان",
+    "translationEn": "the main character who is not a hero",
+    "ipa": "/ˈænti ˈhiːrəʊ/",
+    "faReading": "آنتی‌هیرو",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "The anti-hero wins in the end.",
+      "translationFa": "ضدقهرمان در آخر پیروز می‌شه.",
+      "translationEn": "The main character is not a classic hero."
+    },
+    "synonyms": [
+      {
+        "text": "villain",
+        "translationFa": "شخصیتِ منفی",
+        "translationEn": "the bad character",
+        "faReading": "ویلِن"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "hero",
+        "translationFa": "قهرمان",
+        "translationEn": "the good main character",
+        "faReading": "هیرو"
+      }
+    ]
+  },
+  "en:big": {
+    "lexemeId": "en:big",
+    "lemma": "big",
+    "normalizedKey": "big",
+    "translationFa": "بزرگ",
+    "translationEn": "of more than average size",
+    "ipa": "/bɪɡ/",
+    "faReading": "بیگ",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "amber",
+    "example": {
+      "text": "They live in a big house.",
+      "translationFa": "توی یه خونهٔ بزرگ زندگی می‌کنن.",
+      "translationEn": "Their house is large."
+    },
+    "synonyms": [
+      {
+        "text": "large",
+        "translationFa": "بزرگ",
+        "translationEn": "of great size",
+        "faReading": "لارج"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "small",
+        "translationFa": "کوچک",
+        "translationEn": "of little size",
+        "faReading": "سمال"
+      }
+    ]
+  },
+  "en:congressman": {
+    "lexemeId": "en:congressman",
+    "lemma": "congressman",
+    "normalizedKey": "congressman",
+    "translationFa": "نمایندهٔ کنگره",
+    "translationEn": "a member of a parliament or congress",
+    "ipa": "/ˈkɒŋɡresmən/",
+    "faReading": "کانگرسمن",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "The congressman gave a long speech.",
+      "translationFa": "نمایندهٔ کنگره سخنرانیِ بلندی کرد.",
+      "translationEn": "The member of congress spoke for a long time."
+    },
+    "synonyms": [
+      {
+        "text": "politician",
+        "translationFa": "سیاست‌مدار",
+        "translationEn": "a person in politics",
+        "faReading": "پالتیشِن"
+      }
+    ]
+  },
+  "en:covert": {
+    "lexemeId": "en:covert",
+    "lemma": "covert",
+    "normalizedKey": "covert",
+    "translationFa": "پنهانی؛ مخفی",
+    "translationEn": "done secretly; not open",
+    "ipa": "/ˈkəʊvət/",
+    "faReading": "کووِرت",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "rose",
+    "example": {
+      "text": "There was a covert plan under it.",
+      "translationFa": "زیرش یه نقشهٔ پنهانی بود.",
+      "translationEn": "The plan was hidden on purpose."
+    },
+    "synonyms": [
+      {
+        "text": "secret",
+        "translationFa": "مخفی",
+        "translationEn": "known to few",
+        "faReading": "سیکرِت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "open",
+        "translationFa": "آشکار",
+        "translationEn": "not hidden",
+        "faReading": "اوپن"
+      }
+    ]
+  },
+  "en:crisis": {
+    "lexemeId": "en:crisis",
+    "lemma": "crisis",
+    "normalizedKey": "crisis",
+    "translationFa": "بحران",
+    "translationEn": "a time of great danger or difficulty",
+    "ipa": "/ˈkraɪsɪs/",
+    "faReading": "کرایسیس",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "The company is in a crisis.",
+      "translationFa": "شرکت توی بحرانه.",
+      "translationEn": "The company is in a hard time."
+    },
+    "synonyms": [
+      {
+        "text": "emergency",
+        "translationFa": "وضعیتِ اضطراری",
+        "translationEn": "a sudden urgent need",
+        "faReading": "ایمِرجنسی"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "calm",
+        "translationFa": "آرامی",
+        "translationEn": "a peaceful state",
+        "faReading": "کام"
+      }
+    ]
+  },
+  "en:daughter-in-law": {
+    "lexemeId": "en:daughter-in-law",
+    "lemma": "daughter-in-law",
+    "normalizedKey": "daughter-in-law",
+    "translationFa": "عروس",
+    "translationEn": "your son's wife",
+    "ipa": "/ˈdɔːtə ɪn lɔː/",
+    "faReading": "داتر این لاو",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "rose",
+    "example": {
+      "text": "His daughter-in-law visited on Friday.",
+      "translationFa": "عشورش جمعه آمد.",
+      "translationEn": "His son's wife came to visit."
+    },
+    "synonyms": [
+      {
+        "text": "bride",
+        "translationFa": "عروسِ تازه",
+        "translationEn": "a woman just married",
+        "faReading": "براید"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "mother-in-law",
+        "translationFa": "مادرزن",
+        "translationEn": "your spouse's mother",
+        "faReading": "ماذر این لاو"
+      }
+    ]
+  },
+  "en:device": {
+    "lexemeId": "en:device",
+    "lemma": "device",
+    "normalizedKey": "device",
+    "translationFa": "وسیله؛ ترفند",
+    "translationEn": "a tool or a clever plan",
+    "ipa": "/dɪˈvaɪs/",
+    "faReading": "دیوایس",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "She left them to their own devices.",
+      "translationFa": "آن‌ها را به حالِ خودشان رها کرد.",
+      "translationEn": "She let them do whatever they wanted."
+    },
+    "synonyms": [
+      {
+        "text": "gadget",
+        "translationFa": "ابزارک",
+        "translationEn": "a small useful tool",
+        "faReading": "گَجِت"
+      }
+    ]
+  },
+  "en:directly": {
+    "lexemeId": "en:directly",
+    "lemma": "directly",
+    "normalizedKey": "directly",
+    "translationFa": "مستقیم؛ بی‌واسطه",
+    "translationEn": "in a straight line; without anything in between",
+    "ipa": "/dəˈrektli/",
+    "faReading": "دایرِکتلی",
+    "partFa": "قید",
+    "partEn": "adverb",
+    "tone": "mint",
+    "example": {
+      "text": "Look directly at me.",
+      "translationFa": "مستقیم به من نگاه کن.",
+      "translationEn": "Look straight at me."
+    },
+    "synonyms": [
+      {
+        "text": "straightly",
+        "translationFa": "بی‌انحراف",
+        "translationEn": "in a straight way",
+        "faReading": "ستریتلی"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "indirectly",
+        "translationFa": "غیرمستقیم",
+        "translationEn": "not directly",
+        "faReading": "ایندایرِکتلی"
+      }
+    ]
+  },
+  "en:exhausting": {
+    "lexemeId": "en:exhausting",
+    "lemma": "exhausting",
+    "normalizedKey": "exhausting",
+    "translationFa": "فرسایشی؛ طاقت‌فرسا",
+    "translationEn": "making you very tired",
+    "ipa": "/ɪɡˈzɔːstɪŋ/",
+    "faReading": "اگزاستینگ",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "coral",
+    "example": {
+      "text": "The long walk was exhausting.",
+      "translationFa": "پیاده‌رویِ طولانی طاقت‌فرسا بود.",
+      "translationEn": "The long walk made me very tired."
+    },
+    "synonyms": [
+      {
+        "text": "tiring",
+        "translationFa": "خسته‌کننده",
+        "translationEn": "making you tired",
+        "faReading": "تایرینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "refreshing",
+        "translationFa": "نفس‌بخش",
+        "translationEn": "making you feel fresh",
+        "faReading": "ری‌فرِشینگ"
+      }
+    ]
+  },
+  "en:gather": {
+    "lexemeId": "en:gather",
+    "lemma": "gather",
+    "normalizedKey": "gather",
+    "translationFa": "جمع کردن؛ گرد هم آمدن",
+    "translationEn": "to come together or to collect",
+    "ipa": "/ˈɡæðə/",
+    "faReading": "گاذِر",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "amber",
+    "example": {
+      "text": "The family gathered around.",
+      "translationFa": "خانواده دور هم جمع شد.",
+      "translationEn": "The family came together."
+    },
+    "synonyms": [
+      {
+        "text": "collect",
+        "translationFa": "جمع کردن",
+        "translationEn": "to bring together",
+        "faReading": "کالِکت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "scatter",
+        "translationFa": "پراکنده کردن",
+        "translationEn": "to spread out",
+        "faReading": "سکَتَر"
+      }
+    ]
+  },
+  "en:graveyard": {
+    "lexemeId": "en:graveyard",
+    "lemma": "graveyard",
+    "normalizedKey": "graveyard",
+    "translationFa": "قبرستان",
+    "translationEn": "a place where dead people are buried",
+    "ipa": "/ˈɡreɪvjɑːd/",
+    "faReading": "گرِیویارد",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "The old graveyard was quiet.",
+      "translationFa": "قبرستانِ قدیمی ساکت بود.",
+      "translationEn": "The old cemetery was quiet."
+    },
+    "synonyms": [
+      {
+        "text": "cemetery",
+        "translationFa": "قبرستان",
+        "translationEn": "a burial ground",
+        "faReading": "سِمیتری"
+      }
+    ]
+  },
+  "en:hang": {
+    "lexemeId": "en:hang",
+    "lemma": "hang",
+    "normalizedKey": "hang",
+    "translationFa": "آویزان کردن؛ آویزان شدن",
+    "translationEn": "to fasten at the top and let drop",
+    "ipa": "/hæŋ/",
+    "faReading": "هنگ",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "rose",
+    "example": {
+      "text": "Hang your coat here.",
+      "translationFa": "کتت را اینجا آویزان کن.",
+      "translationEn": "Put your coat here to drop down."
+    },
+    "synonyms": [
+      {
+        "text": "dangle",
+        "translationFa": "تکان خوردن",
+        "translationEn": "to hang and swing",
+        "faReading": "دَنگِل"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "hold",
+        "translationFa": "نگه داشتن",
+        "translationEn": "to keep in hand",
+        "faReading": "هولد"
+      }
+    ]
+  },
+  "en:hi": {
+    "lexemeId": "en:hi",
+    "lemma": "hi",
+    "normalizedKey": "hi",
+    "translationFa": "سلام",
+    "translationEn": "a friendly hello",
+    "ipa": "/haɪ/",
+    "faReading": "های",
+    "partFa": "حرفِ تعجب",
+    "partEn": "interjection",
+    "tone": "mint",
+    "example": {
+      "text": "She said hi to everyone.",
+      "translationFa": "به همه سلام گفت.",
+      "translationEn": "She greeted everyone."
+    },
+    "synonyms": [
+      {
+        "text": "hello",
+        "translationFa": "درود",
+        "translationEn": "a greeting",
+        "faReading": "هِلو"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "bye",
+        "translationFa": "خداحافظ",
+        "translationEn": "a goodbye",
+        "faReading": "بای"
+      }
+    ]
+  },
+  "en:lurch": {
+    "lexemeId": "en:lurch",
+    "lemma": "lurch",
+    "normalizedKey": "lurch",
+    "translationFa": "لنگیدن؛ تلوتلو خوردن",
+    "translationEn": "to move forward unsteadily",
+    "ipa": "/lɜːtʃ/",
+    "faReading": "لِرچ",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "coral",
+    "example": {
+      "text": "The drunk man lurched forward.",
+      "translationFa": "مردِ مست تلوتلو‌کنان جلو رفت.",
+      "translationEn": "The man moved forward unsteadily."
+    },
+    "synonyms": [
+      {
+        "text": "stagger",
+        "translationFa": "تلنگر خوردن",
+        "translationEn": "to walk unsteadily",
+        "faReading": "ستَگَر"
+      }
+    ]
+  },
+  "en:midnight": {
+    "lexemeId": "en:midnight",
+    "lemma": "midnight",
+    "normalizedKey": "midnight",
+    "translationFa": "نیمه‌شب",
+    "translationEn": "twelve o'clock at night",
+    "ipa": "/ˈmɪdnaɪt/",
+    "faReading": "میدنایت",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "The train leaves at midnight.",
+      "translationFa": "قطار نیمه‌شب حرکت می‌کنه.",
+      "translationEn": "The train goes at twelve at night."
+    },
+    "synonyms": [
+      {
+        "text": "twelve o'clock at night",
+        "translationFa": "ساعتِ دوازدهٔ شب",
+        "translationEn": "middle of the night",
+        "faReading": "توِل اوکلاک ات نایت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "noon",
+        "translationFa": "ظهر",
+        "translationEn": "twelve in the day",
+        "faReading": "نون"
+      }
+    ]
+  },
+  "en:money": {
+    "lexemeId": "en:money",
+    "lemma": "money",
+    "normalizedKey": "money",
+    "translationFa": "پول",
+    "translationEn": "what people use to buy things",
+    "ipa": "/ˈmʌni/",
+    "faReading": "مانی",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "I save my money.",
+      "translationFa": "پولم را پس‌انداز می‌کنم.",
+      "translationEn": "I keep my money for later."
+    },
+    "synonyms": [
+      {
+        "text": "cash",
+        "translationFa": "نقد",
+        "translationEn": "money in coins and notes",
+        "faReading": "کش"
+      }
+    ]
+  },
+  "en:monster": {
+    "lexemeId": "en:monster",
+    "lemma": "monster",
+    "normalizedKey": "monster",
+    "translationFa": "هیولا",
+    "translationEn": "an imaginary frightening creature",
+    "ipa": "/ˈmɒnstə/",
+    "faReading": "مانستر",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "The monster lives in the dark.",
+      "translationFa": "هیولا توی تاریکی زندگی می‌کنه.",
+      "translationEn": "The scary creature lives in the dark."
+    },
+    "synonyms": [
+      {
+        "text": "beast",
+        "translationFa": "جانور",
+        "translationEn": "a large wild animal",
+        "faReading": "بیست"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "angel",
+        "translationFa": "فرشته",
+        "translationEn": "a gentle spirit",
+        "faReading": "اینجل"
+      }
+    ]
+  },
+  "en:narcissism": {
+    "lexemeId": "en:narcissism",
+    "lemma": "narcissism",
+    "normalizedKey": "narcissism",
+    "translationFa": "خودشیفتگی",
+    "translationEn": "loving yourself too much",
+    "ipa": "/ˈnɑːsɪsɪzəm/",
+    "faReading": "نارسیسیزم",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "rose",
+    "example": {
+      "text": "Covert narcissism hides behind kindness.",
+      "translationFa": "خودشیفتگیِ پنهان پشتِ مهربانی پنهان می‌شه.",
+      "translationEn": "Hidden self-love can look like kindness."
+    },
+    "synonyms": [
+      {
+        "text": "self-love",
+        "translationFa": "خودپسندی",
+        "translationEn": "love of oneself",
+        "faReading": "سِلف لَو"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "humility",
+        "translationFa": "فروتنی",
+        "translationEn": "thinking little of oneself",
+        "faReading": "هیویلیتی"
+      }
+    ]
+  },
+  "en:pierce": {
+    "lexemeId": "en:pierce",
+    "lemma": "pierce",
+    "normalizedKey": "pierce",
+    "translationFa": "سوراخ کردن",
+    "translationEn": "to make a hole through something",
+    "ipa": "/pɪəs/",
+    "faReading": "پیرس",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "amber",
+    "example": {
+      "text": "The arrow pierced the shield.",
+      "translationFa": "تیر سپر را سوراخ کرد.",
+      "translationEn": "The arrow went through the shield."
+    },
+    "synonyms": [
+      {
+        "text": "stab",
+        "translationFa": "خنجر زدن",
+        "translationEn": "to push a pointed thing in",
+        "faReading": "ستَب"
+      }
+    ]
+  },
+  "en:root": {
+    "lexemeId": "en:root",
+    "lemma": "root",
+    "normalizedKey": "root",
+    "translationFa": "ریشه؛ طرفداری کردن",
+    "translationEn": "the base of a plant; to support a team",
+    "ipa": "/ruːt/",
+    "faReading": "روت",
+    "partFa": "فعل / اسم",
+    "partEn": "noun / verb",
+    "tone": "mint",
+    "example": {
+      "text": "People rooted for the underdog.",
+      "translationFa": "مردم طرفدارِ بازندهٔ با اراده بودن.",
+      "translationEn": "People supported the weaker side."
+    },
+    "synonyms": [
+      {
+        "text": "cheer",
+        "translationFa": "هورا کشیدن",
+        "translationEn": "to shout support",
+        "faReading": "چیر"
+      }
+    ]
+  },
+  "en:scheme": {
+    "lexemeId": "en:scheme",
+    "lemma": "scheme",
+    "normalizedKey": "scheme",
+    "translationFa": "نقشه؛ توطئه",
+    "translationEn": "a secret plan, often not honest",
+    "ipa": "/skiːm/",
+    "faReading": "اسکیم",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "His scheme failed at last.",
+      "translationFa": "نقشه‌اش بالاخره شکست خورد.",
+      "translationEn": "His secret plan did not work."
+    },
+    "synonyms": [
+      {
+        "text": "plan",
+        "translationFa": "برنامه",
+        "translationEn": "an idea of what to do",
+        "faReading": "پلن"
+      }
+    ]
+  },
+  "en:sexy": {
+    "lexemeId": "en:sexy",
+    "lemma": "sexy",
+    "normalizedKey": "sexy",
+    "translationFa": "جذابِ جنسی؛ خوش‌تیپ",
+    "translationEn": "sexually attractive",
+    "ipa": "/ˈseksi/",
+    "faReading": "سکسی",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "rose",
+    "example": {
+      "text": "She wore a sexy dress.",
+      "translationFa": "با لباسِ جذابی رفت.",
+      "translationEn": "She wore an attractive dress."
+    },
+    "synonyms": [
+      {
+        "text": "attractive",
+        "translationFa": "جذاب",
+        "translationEn": "pleasant to look at",
+        "faReading": "اِتِراکتیو"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "plain",
+        "translationFa": "ساده و بی‌زرق‌وبرق",
+        "translationEn": "not pretty or special",
+        "faReading": "پلِین"
+      }
+    ]
+  },
+  "en:shift": {
+    "lexemeId": "en:shift",
+    "lemma": "shift",
+    "normalizedKey": "shift",
+    "translationFa": "شیفت؛ جابه‌جا کردن",
+    "translationEn": "a period of work; to move from one place to another",
+    "ipa": "/ʃɪft/",
+    "faReading": "شیفت",
+    "partFa": "فعل / اسم",
+    "partEn": "noun / verb",
+    "tone": "blue",
+    "example": {
+      "text": "She works the night shift.",
+      "translationFa": "او شیفتِ شب کار می‌کنه.",
+      "translationEn": "She works at night."
+    },
+    "synonyms": [
+      {
+        "text": "move",
+        "translationFa": "جابه‌جا شدن",
+        "translationEn": "to change place",
+        "faReading": "موو"
+      }
+    ]
+  },
+  "en:tale": {
+    "lexemeId": "en:tale",
+    "lemma": "tale",
+    "normalizedKey": "tale",
+    "translationFa": "قصه؛ داستان",
+    "translationEn": "a story, often exciting or untrue",
+    "ipa": "/teɪl/",
+    "faReading": "تیل",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "Grandpa told us a tale.",
+      "translationFa": "پدربزرگ یه قصه گفت.",
+      "translationEn": "Grandpa told us a story."
+    },
+    "synonyms": [
+      {
+        "text": "story",
+        "translationFa": "داستان",
+        "translationEn": "a written or told account",
+        "faReading": "ستوری"
+      }
+    ]
+  },
+  "en:teatime": {
+    "lexemeId": "en:teatime",
+    "lemma": "teatime",
+    "normalizedKey": "teatime",
+    "translationFa": "وقتِ چای",
+    "translationEn": "the time when people usually drink tea",
+    "ipa": "/ˈtiːtaɪm/",
+    "faReading": "تی‌تایم",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "mint",
+    "example": {
+      "text": "We talk at teatime.",
+      "translationFa": "موقعِ چای با هم حرف می‌زنیم.",
+      "translationEn": "We talk when we drink tea."
+    },
+    "synonyms": [
+      {
+        "text": "afternoon tea",
+        "translationFa": "چایِ عصر",
+        "translationEn": "tea in the afternoon",
+        "faReading": "آفترنون تی"
+      }
+    ]
+  },
+  "en:toward": {
+    "lexemeId": "en:toward",
+    "lemma": "toward",
+    "normalizedKey": "toward",
+    "translationFa": "به سمتِ",
+    "translationEn": "in the direction of",
+    "ipa": "/təˈwɔːd/",
+    "faReading": "توورд",
+    "partFa": "حرف اضافه",
+    "partEn": "preposition",
+    "tone": "blue",
+    "example": {
+      "text": "She walked toward the door.",
+      "translationFa": "به سمتِ در راه افتاد.",
+      "translationEn": "She walked in the direction of the door."
+    },
+    "synonyms": [
+      {
+        "text": "to",
+        "translationFa": "به",
+        "translationEn": "in the direction of",
+        "faReading": "تو"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "away from",
+        "translationFa": "دور شدن از",
+        "translationEn": "in the opposite direction",
+        "faReading": "اَوی فرام"
+      }
+    ]
+  },
+  "en:vice": {
+    "lexemeId": "en:vice",
+    "lemma": "vice",
+    "normalizedKey": "vice",
+    "translationFa": "اعتیاد؛ رذیلت",
+    "translationEn": "a bad habit that is hard to stop",
+    "ipa": "/vaɪs/",
+    "faReading": "وایس",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "He tried to quit his vices.",
+      "translationFa": "سعی کرد از شرِ عادت‌های بدش خلاص شه.",
+      "translationEn": "He tried to stop his bad habits."
+    },
+    "synonyms": [
+      {
+        "text": "bad habit",
+        "translationFa": "عادتِ بد",
+        "translationEn": "a harmful routine",
+        "faReading": "بَد هَبیت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "virtue",
+        "translationFa": "فضیلت",
+        "translationEn": "a good quality",
+        "faReading": "وِرتیو"
+      }
+    ]
+  },
+  "en:wise": {
+    "lexemeId": "en:wise",
+    "lemma": "wise",
+    "normalizedKey": "wise",
+    "translationFa": "عاقل؛ خردمند",
+    "translationEn": "able to make good judgments",
+    "ipa": "/waɪz/",
+    "faReading": "وایز",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "mint",
+    "example": {
+      "text": "She is wise beyond her years.",
+      "translationFa": "با هر سنی عاقل‌تر از سنشه.",
+      "translationEn": "She is very wise for her age."
+    },
+    "synonyms": [
+      {
+        "text": "smart",
+        "translationFa": "زیرک",
+        "translationEn": "clever",
+        "faReading": "سمارت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "foolish",
+        "translationFa": "احمقانه",
+        "translationEn": "not wise",
+        "faReading": "فولیش"
+      }
+    ]
+  },
+  "en:disguise": {
+    "lexemeId": "en:disguise",
+    "lemma": "disguise",
+    "normalizedKey": "disguise",
+    "translationFa": "نقاب زدن؛ پنهان کردن",
+    "translationEn": "to hide your true form or feelings",
+    "ipa": "/dɪsˈɡaɪz/",
+    "faReading": "دیس‌گایز",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "rose",
+    "example": {
+      "text": "He disguised his fear as a joke.",
+      "translationFa": "ترسش را پشتِ شوخی پنهان کرد.",
+      "translationEn": "He hid his fear behind a joke."
+    },
+    "synonyms": [
+      {
+        "text": "mask",
+        "translationFa": "نقاب زدن",
+        "translationEn": "to cover up",
+        "faReading": "ماسک"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "reveal",
+        "translationFa": "آشکار کردن",
+        "translationEn": "to show openly",
+        "faReading": "ری‌ویل"
+      }
+    ]
+  }
+}
