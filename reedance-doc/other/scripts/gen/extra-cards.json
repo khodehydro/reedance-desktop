@@ -2138,7 +2138,7 @@
     "translationFa": "به سمتِ",
     "translationEn": "in the direction of",
     "ipa": "/təˈwɔːd/",
-    "faReading": "توورд",
+    "faReading": "توورد",
     "partFa": "حرف اضافه",
     "partEn": "preposition",
     "tone": "blue",
@@ -3803,5 +3803,773 @@
       "translationFa": "اولین خونه‌اش براش سهم ساخت.",
       "translationEn": "Her first house gained value for her."
     }
+  },
+  "en:stall": {
+    "lexemeId": "en:stall",
+    "lemma": "stall",
+    "normalizedKey": "stall",
+    "translationFa": "معطل کردن، تأخیر انداختن",
+    "translationEn": "to delay, to postpone",
+    "example": {
+      "text": "I don't need a reason to stall you.",
+      "translationFa": "لازم نیست بهانه‌ای داشته باشم که معطّلت کنم.",
+      "translationEn": "I don't need a reason to stall you."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "postpone",
+        "translationFa": "به تعویق انداختن",
+        "translationEn": "to delay",
+        "faReading": "پَس‌پون"
+      }
+    ],
+    "ipa": "/stɔːl/",
+    "faReading": "ستول"
+  },
+  "en:patience": {
+    "lexemeId": "en:patience",
+    "lemma": "patience",
+    "normalizedKey": "patience",
+    "translationFa": "صبر، شکیبایی",
+    "translationEn": "the ability to wait calmly",
+    "example": {
+      "text": "I don't even have the patience to argue.",
+      "translationFa": "حتی صبرِ بحث کردن رو ندارم.",
+      "translationEn": "I don't even have the patience to argue."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/ˈpeɪʃəns/",
+    "faReading": "پِیشِنس"
+  },
+  "en:argue": {
+    "lexemeId": "en:argue",
+    "lemma": "argue",
+    "normalizedKey": "argue",
+    "translationFa": "بحث کردن، جرّ و بحث کردن",
+    "translationEn": "to disagree with words",
+    "example": {
+      "text": "I don't have the patience to argue.",
+      "translationFa": "صبرِ بحث کردن رو ندارم.",
+      "translationEn": "I don't have the patience to argue."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "quarrel",
+        "translationFa": "جدل کردن",
+        "translationEn": "to quarrel",
+        "faReading": "کوارِل"
+      }
+    ],
+    "ipa": "/ˈɑːrɡjuː/",
+    "faReading": "آرگیو"
+  },
+  "en:outta": {
+    "lexemeId": "en:outta",
+    "lemma": "outta",
+    "normalizedKey": "outta",
+    "translationFa": "(عامیانه) بیرون از، از",
+    "translationEn": "informal form of out of",
+    "example": {
+      "text": "He ran outta the room so fast.",
+      "translationFa": "اونقدر سریع از اتاق بیرون دوید.",
+      "translationEn": "He ran outta the room so fast."
+    },
+    "partFa": "حرف اضافه",
+    "partEn": "preposition",
+    "ipa": "/ˈaʊtə/",
+    "faReading": "اوتَ"
+  },
+  "en:pride": {
+    "lexemeId": "en:pride",
+    "lemma": "pride",
+    "normalizedKey": "pride",
+    "translationFa": "غرور، خودبینی",
+    "translationEn": "a feeling of self-respect",
+    "example": {
+      "text": "She had too much pride to ask for help.",
+      "translationFa": "غرورش اجازه نمی‌داد کمک بخواد.",
+      "translationEn": "She had too much pride to ask for help."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/praɪd/",
+    "faReading": "پراید"
+  },
+  "en:clockin": {
+    "lexemeId": "en:clockin",
+    "lemma": "clockin'",
+    "normalizedKey": "clockin'",
+    "translationFa": "(عامیانه) جا افتادن، فهمیده شدن",
+    "translationEn": "informal: to make sense, to register",
+    "example": {
+      "text": "Give it a week and it will clock in.",
+      "translationFa": "یه هفته بده جا میفته.",
+      "translationEn": "Give it a week and it will clock in."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "registering",
+        "translationFa": "ثبت شدن، جا افتادن",
+        "translationEn": "registering",
+        "faReading": "رِجیستِرینگ"
+      }
+    ],
+    "ipa": "/ˈklɑːkɪŋ/",
+    "faReading": "کلاکینگ"
+  },
+  "en:improved": {
+    "lexemeId": "en:improved",
+    "lemma": "improved",
+    "normalizedKey": "improved",
+    "translationFa": "بهترشده، اصلاح‌شده",
+    "translationEn": "made better",
+    "example": {
+      "text": "It's something new and improved.",
+      "translationFa": "یه چیزِ تازه و بهتره.",
+      "translationEn": "It's something new and improved."
+    },
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "synonyms": [
+      {
+        "text": "upgraded",
+        "translationFa": "ارتقایافته",
+        "translationEn": "upgraded",
+        "faReading": "اَپگرِیدِد"
+      }
+    ],
+    "ipa": "/ɪmˈpruːvd/",
+    "faReading": "امپروود"
+  },
+  "en:heat": {
+    "lexemeId": "en:heat",
+    "lemma": "heat",
+    "normalizedKey": "heat",
+    "translationFa": "داغی، حرارت، فشار",
+    "translationEn": "hotness; pressure",
+    "example": {
+      "text": "The heat of the summer was unbearable.",
+      "translationFa": "گرمای تابستون غیرقابل تحمل بود.",
+      "translationEn": "The heat of the summer was unbearable."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/hiːt/",
+    "faReading": "هیت"
+  },
+  "en:checkin": {
+    "lexemeId": "en:checkin",
+    "lemma": "checkin'",
+    "normalizedKey": "checkin'",
+    "translationFa": "(عامیانه) چک کردن، آزمایش کردن",
+    "translationEn": "informal: checking, testing",
+    "example": {
+      "text": "The coach is checkin the roster today.",
+      "translationFa": "مربی امروز داره لیست رو چک می‌کنه.",
+      "translationEn": "The coach is checkin the roster today."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "testing",
+        "translationFa": "آزمایش کردن",
+        "translationEn": "testing",
+        "faReading": "تِستینگ"
+      }
+    ],
+    "ipa": "/ˈtʃekɪŋ/",
+    "faReading": "چکینگ"
+  },
+  "en:chickens": {
+    "lexemeId": "en:chickens",
+    "lemma": "chickens",
+    "normalizedKey": "chickens",
+    "translationFa": "(لفظ عامیانهٔ این متن) آن‌ها، رقبا",
+    "translationEn": "slang in this song: them, rivals",
+    "example": {
+      "text": "The farmer feeds his chickens every morning.",
+      "translationFa": "کشاورز هر صبح مرغ‌هاش رو غذا میده.",
+      "translationEn": "The farmer feeds his chickens every morning."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/ˈtʃɪkɪnz/",
+    "faReading": "چیکِنز"
+  },
+  "en:speed": {
+    "lexemeId": "en:speed",
+    "lemma": "speed",
+    "normalizedKey": "speed",
+    "translationFa": "سرعت، تندی",
+    "translationEn": "how fast something goes",
+    "example": {
+      "text": "I go speed racin' for the record.",
+      "translationFa": "برای رکورد سرعت می‌رونم.",
+      "translationEn": "I go speed racin' for the record."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/spiːd/",
+    "faReading": "سپید"
+  },
+  "en:record": {
+    "lexemeId": "en:record",
+    "lemma": "record",
+    "normalizedKey": "record",
+    "translationFa": "رکورد، سابقه",
+    "translationEn": "the best result ever achieved",
+    "example": {
+      "text": "She broke the school record last year.",
+      "translationFa": "سال پیش رکورد مدرسه رو شکست.",
+      "translationEn": "She broke the school record last year."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/ˈrekərd/",
+    "faReading": "رِکِرد"
+  },
+  "en:achieve": {
+    "lexemeId": "en:achieve",
+    "lemma": "achieve",
+    "normalizedKey": "achieve",
+    "translationFa": "به دست آوردن، محقّق کردن",
+    "translationEn": "to reach a goal",
+    "example": {
+      "text": "You can achieve anything with practice.",
+      "translationFa": "با تمرین به هر چیزی می‌تونی برسی.",
+      "translationEn": "You can achieve anything with practice."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "accomplish",
+        "translationFa": "انجام دادن",
+        "translationEn": "to accomplish",
+        "faReading": "اَکامپلیش"
+      }
+    ],
+    "ipa": "/əˈtʃiːv/",
+    "faReading": "اچیو"
+  },
+  "en:greatness": {
+    "lexemeId": "en:greatness",
+    "lemma": "greatness",
+    "normalizedKey": "greatness",
+    "translationFa": "بزرگی، عظمت",
+    "translationEn": "the quality of being great",
+    "example": {
+      "text": "I achieve greatness by the second.",
+      "translationFa": "هر ثانیه به بزرگی می‌رسم.",
+      "translationEn": "I achieve greatness by the second."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/ˈɡreɪtnəs/",
+    "faReading": "گرِیتنِس"
+  },
+  "en:stress": {
+    "lexemeId": "en:stress",
+    "lemma": "stress",
+    "normalizedKey": "stress",
+    "translationFa": "استرس، فشارِ عصبی",
+    "translationEn": "worry and pressure",
+    "example": {
+      "text": "Stress can make you sick.",
+      "translationFa": "استرس می‌تونه مریضت کنه.",
+      "translationEn": "Stress can make you sick."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/stres/",
+    "faReading": "سترِس"
+  },
+  "en:creepin": {
+    "lexemeId": "en:creepin",
+    "lemma": "creepin'",
+    "normalizedKey": "creepin'",
+    "translationFa": "(عامیانه) پیش رفتن، جلو اومدن",
+    "translationEn": "informal: moving forward steadily",
+    "example": {
+      "text": "The cat keeps creepin behind the chair.",
+      "translationFa": "گربه همچنان داره پشت صندلی جلو میره.",
+      "translationEn": "The cat keeps creepin behind the chair."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "sneaking",
+        "translationFa": "دزدکی پیش رفتن",
+        "translationEn": "sneaking",
+        "faReading": "سنیکینگ"
+      }
+    ],
+    "ipa": "/ˈkriːpɪŋ/",
+    "faReading": "کریپینگ"
+  },
+  "en:demon": {
+    "lexemeId": "en:demon",
+    "lemma": "demon",
+    "normalizedKey": "demon",
+    "translationFa": "شیطان، دیو",
+    "translationEn": "an evil spirit",
+    "example": {
+      "text": "In the story, a demon guards the cave.",
+      "translationFa": "توی داستان، یه شیطان غار رو نگه میداره.",
+      "translationEn": "In the story, a demon guards the cave."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/ˈdiːmən/",
+    "faReading": "دیمِن"
+  },
+  "en:dreamin": {
+    "lexemeId": "en:dreamin",
+    "lemma": "dreamin'",
+    "normalizedKey": "dreamin'",
+    "translationFa": "رویا دیدن، خواب دیدن",
+    "translationEn": "to imagine while awake",
+    "example": {
+      "text": "Stop dreamin and start working.",
+      "translationFa": "دست از رویا بردار و شروع کن به کار کردن.",
+      "translationEn": "Stop dreamin and start working."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "imagining",
+        "translationFa": "تصوّر کردن",
+        "translationEn": "imagining",
+        "faReading": "ایمَجینینگ"
+      }
+    ],
+    "ipa": "/ˈdriːmɪŋ/",
+    "faReading": "دریمینگ"
+  },
+  "en:singin": {
+    "lexemeId": "en:singin",
+    "lemma": "singin'",
+    "normalizedKey": "singin'",
+    "translationFa": "خواندن (آواز)",
+    "translationEn": "singing",
+    "example": {
+      "text": "The birds are singin in the garden.",
+      "translationFa": "پرنده‌ها توی باغ دارن می‌خونن.",
+      "translationEn": "The birds are singin in the garden."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "singing",
+        "translationFa": "خواندن (آواز)",
+        "translationEn": "singing",
+        "faReading": "سینگینگ"
+      }
+    ],
+    "ipa": "/ˈsɪŋɪŋ/",
+    "faReading": "سینگینگ"
+  },
+  "en:baggage": {
+    "lexemeId": "en:baggage",
+    "lemma": "baggage",
+    "normalizedKey": "baggage",
+    "translationFa": "چمدان، بار (و بارِ روحی)",
+    "translationEn": "bags you carry; past troubles",
+    "example": {
+      "text": "Leave your emotional baggage at home.",
+      "translationFa": "بارِ احساسیت رو خونه بذار.",
+      "translationEn": "Leave your emotional baggage at home."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/ˈbæɡɪdʒ/",
+    "faReading": "بَگِج"
+  },
+  "en:pavin": {
+    "lexemeId": "en:pavin",
+    "lemma": "pavin'",
+    "normalizedKey": "pavin'",
+    "translationFa": "سنگ‌فرش کردن، هموار کردن",
+    "translationEn": "to make a path smooth",
+    "example": {
+      "text": "They are pavin the road this week.",
+      "translationFa": "این هفته دارن جاده رو سنگ‌فرش می‌کنن.",
+      "translationEn": "They are pavin the road this week."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "smoothing",
+        "translationFa": "هموار کردن",
+        "translationEn": "smoothing",
+        "faReading": "اسموُتینگ"
+      }
+    ],
+    "ipa": "/ˈpeɪvɪŋ/",
+    "faReading": "پیوینگ"
+  },
+  "en:fastforward": {
+    "lexemeId": "en:fastforward",
+    "lemma": "fast-forward",
+    "normalizedKey": "fast-forward",
+    "translationFa": "جلو بردن (ضبط/فیلم)",
+    "translationEn": "to move forward quickly in media",
+    "example": {
+      "text": "Fast-forward to the last chapter.",
+      "translationFa": "سریع برو سرِ آخرین فصل.",
+      "translationEn": "Fast-forward to the last chapter."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "skip ahead",
+        "translationFa": "سریع رد شدن",
+        "translationEn": "to skip ahead",
+        "faReading": "سک اَهِد"
+      }
+    ],
+    "ipa": "/ˌfæstˈfɔːrwərd/",
+    "faReading": "فَست‌فوروارد"
+  },
+  "en:rewind": {
+    "lexemeId": "en:rewind",
+    "lemma": "rewind",
+    "normalizedKey": "rewind",
+    "translationFa": "عقب بردن (ضبط/فیلم)",
+    "translationEn": "to go back in media",
+    "example": {
+      "text": "Rewind the tape to hear it again.",
+      "translationFa": "نوار رو برگردون تا دوباره بشنویش.",
+      "translationEn": "Rewind the tape to hear it again."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "replay",
+        "translationFa": "پخش دوباره",
+        "translationEn": "to replay",
+        "faReading": "ری‌پلی"
+      }
+    ],
+    "ipa": "/rɪˈwaɪnd/",
+    "faReading": "ری‌وایند"
+  },
+  "en:press": {
+    "lexemeId": "en:press",
+    "lemma": "press",
+    "normalizedKey": "press",
+    "translationFa": "فشار دادن",
+    "translationEn": "to push a button",
+    "example": {
+      "text": "Press the button to start.",
+      "translationFa": "دکمه رو بزن تا شروع بشه.",
+      "translationEn": "Press the button to start."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "push",
+        "translationFa": "فشار دادن، هل دادن",
+        "translationEn": "to push",
+        "faReading": "پوش"
+      }
+    ],
+    "ipa": "/pres/",
+    "faReading": "پرِس"
+  },
+  "en:seat": {
+    "lexemeId": "en:seat",
+    "lemma": "seat",
+    "normalizedKey": "seat",
+    "translationFa": "صندلی، جایگاه",
+    "translationEn": "a place to sit",
+    "example": {
+      "text": "Save me a seat by the window.",
+      "translationFa": "یه صندلی کنار پنجره برام نگه دار.",
+      "translationEn": "Save me a seat by the window."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/siːt/",
+    "faReading": "سیت"
+  },
+  "en:witness": {
+    "lexemeId": "en:witness",
+    "lemma": "witness",
+    "normalizedKey": "witness",
+    "translationFa": "شاهد بودن، نظاره کردن",
+    "translationEn": "to see something happen",
+    "example": {
+      "text": "No one witnessed the accident.",
+      "translationFa": "هیچ‌کس تصادف رو ندید.",
+      "translationEn": "No one witnessed the accident."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "observe",
+        "translationFa": "نظاره کردن",
+        "translationEn": "to observe",
+        "faReading": "ابزِرو"
+      }
+    ],
+    "ipa": "/ˈwɪtnəs/",
+    "faReading": "ویتنِس"
+  },
+  "en:redemption": {
+    "lexemeId": "en:redemption",
+    "lemma": "redemption",
+    "normalizedKey": "redemption",
+    "translationFa": "رستگاری، بازخرید",
+    "translationEn": "being saved from fault",
+    "example": {
+      "text": "The hero's redemption came at the end.",
+      "translationFa": "رستگاری قهرمان آخر داستان اومد.",
+      "translationEn": "The hero's redemption came at the end."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/rɪˈdempʃən/",
+    "faReading": "ریدِمپشن"
+  },
+  "en:lane": {
+    "lexemeId": "en:lane",
+    "lemma": "lane",
+    "normalizedKey": "lane",
+    "translationFa": "لاین، مسیرِ باریک",
+    "translationEn": "a narrow path or road line",
+    "example": {
+      "text": "Stay in your lane and keep driving.",
+      "translationFa": "تو لَنِ خودت بمون و رانندگی کن.",
+      "translationEn": "Stay in your lane and keep driving."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/leɪn/",
+    "faReading": "لِین"
+  },
+  "en:remindin": {
+    "lexemeId": "en:remindin",
+    "lemma": "remindin'",
+    "normalizedKey": "remindin'",
+    "translationFa": "یادآوری کردن",
+    "translationEn": "making someone remember",
+    "example": {
+      "text": "In case you need a remindin'.",
+      "translationFa": "برای اینکه هر وقت لازم داشتی یادآوری بشه.",
+      "translationEn": "In case you need a remindin'."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "reminding",
+        "translationFa": "یادآوری کردن",
+        "translationEn": "reminding",
+        "faReading": "ری‌مایندینگ"
+      }
+    ],
+    "faReading": "ری‌مایندین",
+    "ipa": "/rɪˈmaɪndɪŋ/"
+  },
+  "en:clappin": {
+    "lexemeId": "en:clappin",
+    "lemma": "clappin'",
+    "normalizedKey": "clappin'",
+    "translationFa": "دست زدن",
+    "translationEn": "clapping",
+    "example": {
+      "text": "The crowd keeps clappin for hours.",
+      "translationFa": "جمعیت ساعت‌ها داره دست می‌زنه.",
+      "translationEn": "The crowd keeps clappin for hours."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "applauding",
+        "translationFa": "تحسین کردن، دست زدن",
+        "translationEn": "applauding",
+        "faReading": "اَپلادینگ"
+      }
+    ],
+    "ipa": "/ˈklæpɪŋ/",
+    "faReading": "کلَپینگ"
+  },
+  "en:givin": {
+    "lexemeId": "en:givin",
+    "lemma": "givin'",
+    "normalizedKey": "givin'",
+    "translationFa": "دادن",
+    "translationEn": "giving",
+    "example": {
+      "text": "Stop givin excuses every day.",
+      "translationFa": "دست از بهانه تراشی روزانه بردار.",
+      "translationEn": "Stop givin excuses every day."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "providing",
+        "translationFa": "فراهم کردن",
+        "translationEn": "providing",
+        "faReading": "پرووایدینگ"
+      }
+    ],
+    "ipa": "/ˈɡɪvɪŋ/",
+    "faReading": "گیوینگ"
+  },
+  "en:doubtin": {
+    "lexemeId": "en:doubtin",
+    "lemma": "doubtin'",
+    "normalizedKey": "doubtin'",
+    "translationFa": "شک کردن، تردید کردن",
+    "translationEn": "doubting",
+    "example": {
+      "text": "They keep doubtin my plans.",
+      "translationFa": "اونا همچنان به برنامه‌هام شک دارن.",
+      "translationEn": "They keep doubtin my plans."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "questioning",
+        "translationFa": "زیر سؤال بردن",
+        "translationEn": "questioning",
+        "faReading": "کوِستچنینگ"
+      }
+    ],
+    "ipa": "/ˈdaʊtɪŋ/",
+    "faReading": "دَوتینگ"
+  },
+  "en:lovin": {
+    "lexemeId": "en:lovin",
+    "lemma": "lovin'",
+    "normalizedKey": "lovin'",
+    "translationFa": "عشق ورزیدن",
+    "translationEn": "loving",
+    "example": {
+      "text": "The world needs more lovin.",
+      "translationFa": "دنیا به عشقِ بیشتری نیاز داره.",
+      "translationEn": "The world needs more lovin."
+    },
+    "partFa": "فعل",
+    "partEn": "verb",
+    "synonyms": [
+      {
+        "text": "adoring",
+        "translationFa": "ستایش کردن، عشق ورزیدن",
+        "translationEn": "adoring",
+        "faReading": "ادورینگ"
+      }
+    ],
+    "ipa": "/ˈlʌvɪŋ/",
+    "faReading": "لاوینگ"
+  },
+  "en:sleeve": {
+    "lexemeId": "en:sleeve",
+    "lemma": "sleeve",
+    "normalizedKey": "sleeve",
+    "translationFa": "آستین",
+    "translationEn": "the part of a sleeve covering the arm",
+    "example": {
+      "text": "I had to put my heart on my sleeve.",
+      "translationFa": "مجبور شدم قلبم رو بذارم رو آستینم.",
+      "translationEn": "I had to put my heart on my sleeve."
+    },
+    "partFa": "اسم",
+    "partEn": "noun",
+    "ipa": "/sliːv/",
+    "faReading": "سلیو"
+  },
+  "en:mmmdash": {
+    "lexemeId": "en:mmmdash",
+    "lemma": "mm-mm",
+    "normalizedKey": "mm-mm",
+    "translationFa": "(نشانهٔ صوتی) اوه-اوه",
+    "translationEn": "a sound of reaction",
+    "example": {
+      "text": "An mm-mm means no.",
+      "translationFa": "یه مم-مم یعنی نه.",
+      "translationEn": "An mm-mm means no."
+    },
+    "partFa": "قید",
+    "partEn": "adverb",
+    "synonyms": [
+      {
+        "text": "hmm",
+        "translationFa": "همم (صدای تأمّل)",
+        "translationEn": "hmm",
+        "faReading": "همم"
+      }
+    ],
+    "ipa": "/ˌməmˈməm/",
+    "faReading": "مم-مم"
+  },
+  "en:uh": {
+    "lexemeId": "en:uh",
+    "lemma": "uh",
+    "normalizedKey": "uh",
+    "translationFa": "(نشانهٔ صوتی) اوه",
+    "translationEn": "a hesitation sound",
+    "example": {
+      "text": "Uh, I am not sure about that.",
+      "translationFa": "اوه، مطمئن نیستم.",
+      "translationEn": "Uh, I am not sure about that."
+    },
+    "partFa": "قید",
+    "partEn": "adverb",
+    "synonyms": [
+      {
+        "text": "hesitation",
+        "translationFa": "درنگ، تردید",
+        "translationEn": "hesitation",
+        "faReading": "هِزیتِیشن"
+      }
+    ],
+    "ipa": "/ʌ/",
+    "faReading": "اَ"
+  },
+  "en:mm": {
+    "lexemeId": "en:mm",
+    "lemma": "mm",
+    "normalizedKey": "mm",
+    "translationFa": "(نشانهٔ صوتی) اوه",
+    "translationEn": "a humming sound",
+    "example": {
+      "text": "But I, I put my pride to the side (mm).",
+      "translationFa": "ولی من، غرورم رو کنار گذاشتم (اوه).",
+      "translationEn": "But I, I put my pride to the side (mm)."
+    },
+    "partFa": "قید",
+    "partEn": "adverb",
+    "synonyms": [
+      {
+        "text": "hmm",
+        "translationFa": "همم (صدای تأمل)",
+        "translationEn": "hmm",
+        "faReading": "همم"
+      }
+    ],
+    "ipa": "/m/",
+    "faReading": "مم"
   }
 }

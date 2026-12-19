@@ -456,6 +456,8 @@ def main() -> int:
     raw_lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
     # §5: structural timestamp headers (e.g. "[00:00.00] Artist - Title") are never sung
     raw_lines = [ln for ln in raw_lines if not re.match(r"^\[\d{1,2}:\d{2}(?:[.:]\d+)?\]", ln)]
+    # §5: lone instrumental-note markers (♪ ♫ …) are editorial, not sung words
+    raw_lines = [ln for ln in raw_lines if not re.fullmatch(r"[♪♫♬♩♯♭]+", ln)]
 
     authored_path = REVIEW / "authored" / artist_nn / f"{song}.json"
     if not authored_path.is_file():
