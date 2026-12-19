@@ -3427,12 +3427,14 @@
       {
         "text": "shout",
         "translationFa": "فریاد زدن",
-        "translationEn": "to yell"
+        "translationEn": "to yell",
+        "faReading": "shout"
       },
       {
         "text": "call",
         "translationFa": "صدا زدن",
-        "translationEn": "to shout for someone"
+        "translationEn": "to shout for someone",
+        "faReading": "call"
       }
     ]
   },
@@ -3473,12 +3475,14 @@
       {
         "text": "toss",
         "translationFa": "پرتاب کردن",
-        "translationEn": "to throw lightly"
+        "translationEn": "to throw lightly",
+        "faReading": "toss"
       },
       {
         "text": "spin",
         "translationFa": "چرخاندن",
-        "translationEn": "to make something turn"
+        "translationEn": "to make something turn",
+        "faReading": "spin"
       }
     ]
   },
@@ -3536,12 +3540,14 @@
       {
         "text": "choose",
         "translationFa": "انتخاب کردن",
-        "translationEn": "to pick one option"
+        "translationEn": "to pick one option",
+        "faReading": "choose"
       },
       {
         "text": "determine",
         "translationFa": "تعیین کردن",
-        "translationEn": "to settle something"
+        "translationEn": "to settle something",
+        "faReading": "determine"
       }
     ]
   },
@@ -3565,12 +3571,14 @@
       {
         "text": "look for",
         "translationFa": "دنبال چیزی گشتن",
-        "translationEn": "to try to find"
+        "translationEn": "to try to find",
+        "faReading": "look for"
       },
       {
         "text": "seek",
         "translationFa": "جستجو کردن",
-        "translationEn": "to look for carefully"
+        "translationEn": "to look for carefully",
+        "faReading": "seek"
       }
     ]
   },
@@ -3645,12 +3653,14 @@
       {
         "text": "say",
         "translationFa": "گفتن",
-        "translationEn": "to speak"
+        "translationEn": "to speak",
+        "faReading": "say"
       },
       {
         "text": "name",
         "translationFa": "نام بردن",
-        "translationEn": "to call by name"
+        "translationEn": "to call by name",
+        "faReading": "name"
       }
     ]
   },
@@ -3725,12 +3735,14 @@
       {
         "text": "beautiful",
         "translationFa": "قشنگ",
-        "translationEn": "pleasing to look at"
+        "translationEn": "pleasing to look at",
+        "faReading": "beautiful"
       },
       {
         "text": "stunning",
         "translationFa": "خیره‌کننده",
-        "translationEn": "extremely impressive"
+        "translationEn": "extremely impressive",
+        "faReading": "stunning"
       }
     ],
     "antonyms": [
@@ -3761,12 +3773,14 @@
       {
         "text": "cook",
         "translationFa": "پختن",
-        "translationEn": "to prepare food"
+        "translationEn": "to prepare food",
+        "faReading": "cook"
       },
       {
         "text": "prepare",
         "translationFa": "آماده کردن",
-        "translationEn": "to get ready"
+        "translationEn": "to get ready",
+        "faReading": "prepare"
       }
     ]
   },
@@ -5217,6 +5231,456 @@
         "translationFa": "داستانِ اصلی",
         "translationEn": "storyline",
         "faReading": "استوری‌لاین"
+      }
+    ]
+  },
+  "en:dying": {
+    "lexemeId": "en:dying",
+    "lemma": "dying",
+    "normalizedKey": "whole",
+    "translationFa": "مردن",
+    "translationEn": "dying",
+    "ipa": "/ˈdaɪɪŋ/",
+    "faReading": "دایینگ",
+    "partFa": "فعل / اسم",
+    "partEn": "verb/noun (gerund)",
+    "example": {
+      "text": "The story ends with the hero dying.",
+      "translationFa": "داستان با مردن قهرمان تموم می‌شه.",
+      "translationEn": "The story ends with the hero dying."
+    },
+    "synonyms": [
+      {
+        "text": "passing",
+        "translationFa": "مردن، عبور",
+        "translationEn": "passing",
+        "faReading": "پاسینگ"
+      },
+      {
+        "text": "perishing",
+        "translationFa": "هلاک شدن",
+        "translationEn": "perishing",
+        "faReading": "پِریشینگ"
+      }
+    ]
+  },
+  "en:lying": {
+    "lexemeId": "en:lying",
+    "lemma": "lying",
+    "normalizedKey": "whole",
+    "translationFa": "دراز کشیدن",
+    "translationEn": "lying",
+    "ipa": "/ˈlaɪɪŋ/",
+    "faReading": "لایینگ",
+    "partFa": "فعل / اسم",
+    "partEn": "verb/noun (gerund)",
+    "example": {
+      "text": "I was lying on the grass.",
+      "translationFa": "روی چمن دراز کشیده بودم.",
+      "translationEn": "I was lying on the grass."
+    },
+    "synonyms": [
+      {
+        "text": "reclining",
+        "translationFa": "تکیه دادن",
+        "translationEn": "reclining",
+        "faReading": "ریکلاینینگ"
+      },
+      {
+        "text": "resting",
+        "translationFa": "استراحت کردن",
+        "translationEn": "resting",
+        "faReading": "رِستینگ"
+      }
+    ]
+  },
+  "en:splashin": {
+    "lexemeId": "en:splashin",
+    "lemma": "splashin",
+    "normalizedKey": "whole",
+    "translationFa": "پاشیدن",
+    "translationEn": "splashing",
+    "ipa": "/ˈsplæʃɪŋ/",
+    "faReading": "اسپلَشین",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "example": {
+      "text": "Kids were splashin' in the pool.",
+      "translationFa": "بچه‌ها توی استخر پاشیدن می‌کردن.",
+      "translationEn": "Kids were splashin' in the pool."
+    },
+    "synonyms": [
+      {
+        "text": "spattering",
+        "translationFa": "پاشیدن",
+        "translationEn": "spattering",
+        "faReading": "سپَترینگ"
+      },
+      {
+        "text": "spraying",
+        "translationFa": "پاشیدن",
+        "translationEn": "spraying",
+        "faReading": "سپریینگ"
+      }
+    ]
+  },
+  "en:flippin": {
+    "lexemeId": "en:flippin",
+    "lemma": "flippin",
+    "normalizedKey": "whole",
+    "translationFa": "پشتک زدن، ورق زدن",
+    "translationEn": "flipping",
+    "ipa": "/ˈflɪpɪŋ/",
+    "faReading": "فلیپین",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "example": {
+      "text": "She kept flippin' through the channels.",
+      "translationFa": "مرتب کانال‌ها رو عوض می‌کرد.",
+      "translationEn": "She kept flippin' through the channels."
+    },
+    "synonyms": [
+      {
+        "text": "tumbling",
+        "translationFa": "چرخیدن",
+        "translationEn": "tumbling",
+        "faReading": "تامبلینگ"
+      },
+      {
+        "text": "somersaulting",
+        "translationFa": "پشتک زدن",
+        "translationEn": "somersaulting",
+        "faReading": "سومرسولتینگ"
+      }
+    ]
+  },
+  "en:erupt": {
+    "lexemeId": "en:erupt",
+    "lemma": "erupt",
+    "normalizedKey": "whole",
+    "translationFa": "فوران کردن",
+    "translationEn": "erupt",
+    "ipa": "/ɪˈrʌpt/",
+    "faReading": "اِرَپت",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "example": {
+      "text": "The volcano erupted at dawn.",
+      "translationFa": "آتشفشان سحرگاه فوران کرد.",
+      "translationEn": "The volcano erupted at dawn."
+    },
+    "synonyms": [
+      {
+        "text": "burst",
+        "translationFa": "ترکیدن",
+        "translationEn": "burst",
+        "faReading": "بِرَست"
+      },
+      {
+        "text": "explode",
+        "translationFa": "منفجر شدن",
+        "translationEn": "explode",
+        "faReading": "اِکسپلود"
+      }
+    ]
+  },
+  "en:land": {
+    "lexemeId": "en:land",
+    "lemma": "land",
+    "normalizedKey": "whole",
+    "translationFa": "فرود آمدن، زمین",
+    "translationEn": "land",
+    "ipa": "/lænd/",
+    "faReading": "لَند",
+    "partFa": "فعل و اسم",
+    "partEn": "verb/noun",
+    "example": {
+      "text": "The plane will land soon.",
+      "translationFa": "هواپیما به‌زودی فرود میاد.",
+      "translationEn": "The plane will land soon."
+    },
+    "synonyms": [
+      {
+        "text": "arrive",
+        "translationFa": "رسیدن",
+        "translationEn": "arrive",
+        "faReading": "اَرایو"
+      },
+      {
+        "text": "ground",
+        "translationFa": "زمین",
+        "translationEn": "ground",
+        "faReading": "گراوند"
+      }
+    ]
+  },
+  "en:trip": {
+    "lexemeId": "en:trip",
+    "lemma": "trip",
+    "normalizedKey": "whole",
+    "translationFa": "لیز خوردن، سفر",
+    "translationEn": "trip",
+    "ipa": "/trɪp/",
+    "faReading": "تریپ",
+    "partFa": "فعل و اسم",
+    "partEn": "verb/noun",
+    "example": {
+      "text": "Be careful not to trip on the step.",
+      "translationFa": "مواظب باش از پله لیز نخوری.",
+      "translationEn": "Be careful not to trip on the step."
+    },
+    "synonyms": [
+      {
+        "text": "stumble",
+        "translationFa": "لغزیدن",
+        "translationEn": "stumble",
+        "faReading": "ستَمبُل"
+      },
+      {
+        "text": "slip",
+        "translationFa": "سر خوردن",
+        "translationEn": "slip",
+        "faReading": "سِلیپ"
+      }
+    ]
+  },
+  "en:alight": {
+    "lexemeId": "en:alight",
+    "lemma": "alight",
+    "normalizedKey": "whole",
+    "translationFa": "فرود آمدن، آتیش گرفتن",
+    "translationEn": "alight",
+    "ipa": "/əˈlaɪt/",
+    "faReading": "الایت",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "example": {
+      "text": "A butterfly alighted on her hand.",
+      "translationFa": "پروانه روی دستش نشست.",
+      "translationEn": "A butterfly alighted on her hand."
+    },
+    "synonyms": [
+      {
+        "text": "perch",
+        "translationFa": "نشستن",
+        "translationEn": "perch",
+        "faReading": "پِرچ"
+      },
+      {
+        "text": "ignite",
+        "translationFa": "آتش گرفتن",
+        "translationEn": "ignite",
+        "faReading": "ایگنایت"
+      }
+    ]
+  },
+  "en:ice": {
+    "lexemeId": "en:ice",
+    "lemma": "ice",
+    "normalizedKey": "whole",
+    "translationFa": "یخ",
+    "translationEn": "ice",
+    "ipa": "/aɪs/",
+    "faReading": "آیس",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "Put some ice in your drink.",
+      "translationFa": "یه تکه یخ بنداز تو نوشیدنیت.",
+      "translationEn": "Put some ice in your drink."
+    },
+    "synonyms": [
+      {
+        "text": "frost",
+        "translationFa": "یخ‌زدگی",
+        "translationEn": "frost",
+        "faReading": "فراست"
+      },
+      {
+        "text": "chill",
+        "translationFa": "سرما",
+        "translationEn": "chill",
+        "faReading": "چیل"
+      }
+    ]
+  },
+  "en:stream": {
+    "lexemeId": "en:stream",
+    "lemma": "stream",
+    "normalizedKey": "whole",
+    "translationFa": "نهر، جریان",
+    "translationEn": "stream",
+    "ipa": "/striːm/",
+    "faReading": "ستریم",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "We followed the stream uphill.",
+      "translationFa": "نزدیک نهر به بالا رفتیم.",
+      "translationEn": "We followed the stream uphill."
+    },
+    "synonyms": [
+      {
+        "text": "brook",
+        "translationFa": "brook",
+        "translationEn": "brook",
+        "faReading": "brook"
+      },
+      {
+        "text": "creek",
+        "translationFa": "creek",
+        "translationEn": "creek",
+        "faReading": "creek"
+      }
+    ]
+  },
+  "en:gold": {
+    "lexemeId": "en:gold",
+    "lemma": "gold",
+    "normalizedKey": "whole",
+    "translationFa": "طلا",
+    "translationEn": "gold",
+    "ipa": "/ɡoʊld/",
+    "faReading": "گوولد",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "The ring is made of gold.",
+      "translationFa": "انگشتر از طلا ساخته شده.",
+      "translationEn": "The ring is made of gold."
+    },
+    "synonyms": [
+      {
+        "text": "golden",
+        "translationFa": "طلایی",
+        "translationEn": "golden",
+        "faReading": "گوولدِن"
+      },
+      {
+        "text": "bullion",
+        "translationFa": "شمش طلا",
+        "translationEn": "bullion",
+        "faReading": "بولیون"
+      }
+    ]
+  },
+  "en:solid": {
+    "lexemeId": "en:solid",
+    "lemma": "solid",
+    "normalizedKey": "whole",
+    "translationFa": "جامد، محکم",
+    "translationEn": "solid",
+    "ipa": "/ˈsɑːlɪd/",
+    "faReading": "سالید",
+    "partFa": "صفت",
+    "partEn": "adj",
+    "example": {
+      "text": "The bridge is solid stone.",
+      "translationFa": "پل از سنگِ محکمه.",
+      "translationEn": "The bridge is solid stone."
+    },
+    "synonyms": [
+      {
+        "text": "sturdy",
+        "translationFa": "محکم",
+        "translationEn": "sturdy",
+        "faReading": "ستِردی"
+      },
+      {
+        "text": "firm",
+        "translationFa": "سفت",
+        "translationEn": "firm",
+        "faReading": "فِرم"
+      }
+    ]
+  },
+  "en:block": {
+    "lexemeId": "en:block",
+    "lemma": "block",
+    "normalizedKey": "whole",
+    "translationFa": "بلوک، قطعه",
+    "translationEn": "block",
+    "ipa": "/blɑːk/",
+    "faReading": "بلاک",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "A block of wood floated down.",
+      "translationFa": "یه تکه چوب شناور شد.",
+      "translationEn": "A block of wood floated down."
+    },
+    "synonyms": [
+      {
+        "text": "chunk",
+        "translationFa": "تکه",
+        "translationEn": "chunk",
+        "faReading": "چَنک"
+      },
+      {
+        "text": "slab",
+        "translationFa": "قطعه",
+        "translationEn": "slab",
+        "faReading": "سِلَب"
+      }
+    ]
+  },
+  "en:suddenly": {
+    "lexemeId": "en:suddenly",
+    "lemma": "suddenly",
+    "normalizedKey": "whole",
+    "translationFa": "ناگهان",
+    "translationEn": "suddenly",
+    "ipa": "/ˈsʌdənli/",
+    "faReading": "سَدنلی",
+    "partFa": "قید",
+    "partEn": "adverb",
+    "example": {
+      "text": "Suddenly the lights went out.",
+      "translationFa": "ناگهان چراغ‌ها رفت.",
+      "translationEn": "Suddenly the lights went out."
+    },
+    "synonyms": [
+      {
+        "text": "abruptly",
+        "translationFa": "ناگهانی",
+        "translationEn": "abruptly",
+        "faReading": "اَبْرَپْتلی"
+      },
+      {
+        "text": "unexpectedly",
+        "translationFa": "غیرمنتظره",
+        "translationEn": "unexpectedly",
+        "faReading": "اَنِکسپِکْتیدلی"
+      }
+    ]
+  },
+  "en:trampoline": {
+    "lexemeId": "en:trampoline",
+    "lemma": "trampoline",
+    "normalizedKey": "whole",
+    "translationFa": "ترامپولین",
+    "translationEn": "trampoline",
+    "ipa": "/ˈtræmpəliːn/",
+    "faReading": "ترامپولین",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "The kids jumped on the trampoline.",
+      "translationFa": "بچه‌ها روی ترامپولین پریدن.",
+      "translationEn": "The kids jumped on the trampoline."
+    },
+    "synonyms": [
+      {
+        "text": "rebounder",
+        "translationFa": "تشک پرش",
+        "translationEn": "rebounder",
+        "faReading": "ری‌بَوندِر"
+      },
+      {
+        "text": "springboard",
+        "translationFa": "تخته پرش",
+        "translationEn": "springboard",
+        "faReading": "سپرینگ‌بورد"
       }
     ]
   }
