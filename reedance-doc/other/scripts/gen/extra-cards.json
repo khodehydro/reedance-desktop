@@ -3020,9 +3020,9 @@
     "partEn": "adverb / particle",
     "tone": "blue",
     "example": {
-      "text": "Come back home.",
-      "translationFa": "برگرد خونه.",
-      "translationEn": "Return home."
+      "text": "Please come back later.",
+      "translationFa": "لطفاً بعداً برگرد.",
+      "translationEn": "Return at a later time."
     },
     "synonyms": [
       {
