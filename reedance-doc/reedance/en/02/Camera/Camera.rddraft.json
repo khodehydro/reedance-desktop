@@ -158,7 +158,8 @@
         {
           "surface": "had",
           "translationFa": "داشت؛ داشته",
-          "translationEn": "have (past)"
+          "translationEn": "have (past)",
+          "lexemeId": "en:have"
         },
         {
           "surface": "to",
@@ -597,7 +598,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "black",
@@ -646,7 +648,8 @@
         {
           "surface": "There's",
           "translationFa": "there's",
-          "translationEn": "there's"
+          "translationEn": "there's",
+          "lexemeId": "en:there-s"
         },
         {
           "surface": "somethin'",
@@ -688,9 +691,9 @@
     },
     {
       "id": "line-15",
-      "text": "I don't need a camеra when you're in my eyеs",
+      "text": "I don't need a camera when you're in my eyes",
       "translationFa": "وقتی تصویرت در چشم‌هایم است، دوربین نمی‌خوام",
-      "translationEn": "I don't need a camеra when you're in my eyеs",
+      "translationEn": "I don't need a camera when you're in my eyes",
       "tokens": [
         {
           "surface": "I",
@@ -717,9 +720,10 @@
           "lexemeId": "en:a"
         },
         {
-          "surface": "camеra",
-          "translationFa": "واژهٔ «camеra»",
-          "translationEn": "camеra"
+          "surface": "camera",
+          "translationFa": "واژهٔ «camera»",
+          "translationEn": "camera",
+          "lexemeId": "en:camera"
         },
         {
           "surface": "when",
@@ -746,9 +750,10 @@
           "lexemeId": "en:my"
         },
         {
-          "surface": "eyеs",
-          "translationFa": "واژهٔ «eyеs»",
-          "translationEn": "eyеs"
+          "surface": "eyes",
+          "translationFa": "واژهٔ «eyes»",
+          "translationEn": "eyes",
+          "lexemeId": "en:eyes"
         }
       ]
     },
@@ -811,7 +816,8 @@
         {
           "surface": "Is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "unfolding",
@@ -1005,7 +1011,8 @@
         {
           "surface": "Is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "like",
@@ -1033,7 +1040,8 @@
         {
           "surface": "had",
           "translationFa": "داشت؛ داشته",
-          "translationEn": "have (past)"
+          "translationEn": "have (past)",
+          "lexemeId": "en:have"
         },
         {
           "surface": "came",
@@ -1099,7 +1107,8 @@
         {
           "surface": "could",
           "translationFa": "می‌تونست",
-          "translationEn": "could"
+          "translationEn": "could",
+          "lexemeId": "en:can"
         },
         {
           "surface": "not",
@@ -1147,7 +1156,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "beating,",
@@ -1352,7 +1362,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "black",
@@ -1401,7 +1412,8 @@
         {
           "surface": "There's",
           "translationFa": "there's",
-          "translationEn": "there's"
+          "translationEn": "there's",
+          "lexemeId": "en:there-s"
         },
         {
           "surface": "somethin'",
@@ -1542,7 +1554,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "gone",
@@ -1861,7 +1874,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "black",
@@ -1910,7 +1924,8 @@
         {
           "surface": "There's",
           "translationFa": "there's",
-          "translationEn": "there's"
+          "translationEn": "there's",
+          "lexemeId": "en:there-s"
         },
         {
           "surface": "somethin'",
@@ -10744,7 +10759,7 @@
       "relatedLexemeIds": [
         "en:don-t"
       ],
-      "context": "I ____ need a camеra when you're in my eyеs",
+      "context": "I ____ need a camera when you're in my eyes",
       "accepted": [
         "don't"
       ]
@@ -10783,24 +10798,6 @@
       "context": "____ take this in until the sun comes up",
       "accepted": [
         "We'll"
-      ]
-    },
-    {
-      "id": "typing-line-30-don-t",
-      "type": "typing",
-      "skillFa": "تکمیل شکل واژه",
-      "skillEn": "Complete the word form",
-      "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
-      "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "زیر نور ستاره‌ها، چهرهٔ محبوبش می‌درخشد. راوی می‌خواد این لحظه رو بی‌واسطه در خاطر نگه دارد. دوربین لازم نیست؛ تصویرِ او در چشم‌ها و ذهنش مانده است.",
-      "explanationEn": "The sung text uses the spoken form “don't”.",
-      "lineId": "line-30",
-      "relatedLexemeIds": [
-        "en:don-t"
-      ],
-      "context": "I ____ need a camera when you're in my eyes",
-      "accepted": [
-        "don't"
       ]
     },
     {

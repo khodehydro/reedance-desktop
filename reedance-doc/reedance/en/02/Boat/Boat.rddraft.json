@@ -167,7 +167,8 @@
         {
           "surface": "There's",
           "translationFa": "there's",
-          "translationEn": "there's"
+          "translationEn": "there's",
+          "lexemeId": "en:there-s"
         },
         {
           "surface": "beauty",
@@ -184,7 +185,8 @@
         {
           "surface": "it's",
           "translationFa": "it's",
-          "translationEn": "it's"
+          "translationEn": "it's",
+          "lexemeId": "en:it-s"
         },
         {
           "surface": "bleak",
@@ -227,7 +229,8 @@
         {
           "surface": "lights",
           "translationFa": "چراغ‌ها",
-          "translationEn": "lights"
+          "translationEn": "lights",
+          "lexemeId": "en:lights"
         },
         {
           "surface": "down",
@@ -377,7 +380,8 @@
         {
           "surface": "times",
           "translationFa": "بار",
-          "translationEn": "times"
+          "translationEn": "times",
+          "lexemeId": "en:times"
         },
         {
           "surface": "that",
@@ -406,7 +410,8 @@
         {
           "surface": "were",
           "translationFa": "بودند؛ بودی",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "real",
@@ -745,7 +750,8 @@
         {
           "surface": "memories",
           "translationFa": "خاطره‌ها",
-          "translationEn": "memories"
+          "translationEn": "memories",
+          "lexemeId": "en:memories"
         },
         {
           "surface": "always",
@@ -800,7 +806,8 @@
         {
           "surface": "been",
           "translationFa": "بوده",
-          "translationEn": "be (past participle)"
+          "translationEn": "be (past participle)",
+          "lexemeId": "en:be"
         }
       ]
     },
@@ -989,7 +996,8 @@
         {
           "surface": "times",
           "translationFa": "بار",
-          "translationEn": "times"
+          "translationEn": "times",
+          "lexemeId": "en:times"
         },
         {
           "surface": "that",
@@ -1018,7 +1026,8 @@
         {
           "surface": "were",
           "translationFa": "بودند؛ بودی",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "real",
@@ -1399,7 +1408,8 @@
         {
           "surface": "times",
           "translationFa": "بار",
-          "translationEn": "times"
+          "translationEn": "times",
+          "lexemeId": "en:times"
         },
         {
           "surface": "that",
@@ -1428,7 +1438,8 @@
         {
           "surface": "were",
           "translationFa": "بودند؛ بودی",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "real",

@@ -47,7 +47,8 @@
         {
           "surface": "it's",
           "translationFa": "it's",
-          "translationEn": "it's"
+          "translationEn": "it's",
+          "lexemeId": "en:it-s"
         },
         {
           "surface": "a",
@@ -120,7 +121,8 @@
         {
           "surface": "Been",
           "translationFa": "بوده",
-          "translationEn": "be (past participle)"
+          "translationEn": "be (past participle)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "inside",
@@ -136,7 +138,8 @@
         {
           "surface": "most",
           "translationFa": "بیشترِ",
-          "translationEn": "most"
+          "translationEn": "most",
+          "lexemeId": "en:most"
         },
         {
           "surface": "this",
@@ -173,7 +176,8 @@
         {
           "surface": "thought",
           "translationFa": "فکر؛ اندیشه",
-          "translationEn": "thought; an idea in the mind"
+          "translationEn": "thought; an idea in the mind",
+          "lexemeId": "en:thought"
         },
         {
           "surface": "a",
@@ -220,12 +224,14 @@
         {
           "surface": "It's",
           "translationFa": "it's",
-          "translationEn": "it's"
+          "translationEn": "it's",
+          "lexemeId": "en:it-s"
         },
         {
           "surface": "been",
           "translationFa": "بوده",
-          "translationEn": "be (past participle)"
+          "translationEn": "be (past participle)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "a",
@@ -318,7 +324,8 @@
         {
           "surface": "holdin'",
           "translationFa": "نگه‌داشتن",
-          "translationEn": "holding (colloquial)"
+          "translationEn": "holding (colloquial)",
+          "lexemeId": "en:hold"
         },
         {
           "surface": "back",
@@ -360,17 +367,20 @@
         {
           "surface": "friends",
           "translationFa": "دوستان (جمع friend)",
-          "translationEn": "friends"
+          "translationEn": "friends",
+          "lexemeId": "en:friends"
         },
         {
           "surface": "are",
           "translationFa": "بودن، شدن",
-          "translationEn": "to be"
+          "translationEn": "to be",
+          "lexemeId": "en:be"
         },
         {
           "surface": "somewhere",
           "translationFa": "جایی",
-          "translationEn": "somewhere"
+          "translationEn": "somewhere",
+          "lexemeId": "en:somewhere"
         },
         {
           "surface": "else",
@@ -467,7 +477,8 @@
         {
           "surface": "step",
           "translationFa": "قدم؛ گام",
-          "translationEn": "step"
+          "translationEn": "step",
+          "lexemeId": "en:step"
         },
         {
           "surface": "in",
@@ -716,7 +727,8 @@
         {
           "surface": "eyes",
           "translationFa": "چشم‌ها",
-          "translationEn": "eyes"
+          "translationEn": "eyes",
+          "lexemeId": "en:eyes"
         },
         {
           "surface": "closed",
@@ -803,7 +815,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "movin'",
@@ -1041,7 +1054,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "here",
@@ -1084,7 +1098,8 @@
         {
           "surface": "you'll",
           "translationFa": "تو، شما",
-          "translationEn": "you"
+          "translationEn": "you",
+          "lexemeId": "en:you"
         },
         {
           "surface": "come",
@@ -1169,7 +1184,8 @@
         {
           "surface": "it's",
           "translationFa": "it's",
-          "translationEn": "it's"
+          "translationEn": "it's",
+          "lexemeId": "en:it-s"
         },
         {
           "surface": "only",
@@ -1234,7 +1250,8 @@
         {
           "surface": "could",
           "translationFa": "می‌تونست",
-          "translationEn": "could"
+          "translationEn": "could",
+          "lexemeId": "en:can"
         },
         {
           "surface": "just",
@@ -1270,7 +1287,8 @@
         {
           "surface": "are",
           "translationFa": "بودن، شدن",
-          "translationEn": "to be"
+          "translationEn": "to be",
+          "lexemeId": "en:be"
         },
         {
           "surface": "more",
@@ -1470,7 +1488,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "ever",
@@ -1639,7 +1658,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "now",
@@ -1737,7 +1757,8 @@
         {
           "surface": "eyes",
           "translationFa": "چشم‌ها",
-          "translationEn": "eyes"
+          "translationEn": "eyes",
+          "lexemeId": "en:eyes"
         },
         {
           "surface": "closed",
@@ -1824,7 +1845,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "movin'",
@@ -2202,7 +2224,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "already",
@@ -2288,7 +2311,8 @@
         {
           "surface": "eyes",
           "translationFa": "چشم‌ها",
-          "translationEn": "eyes"
+          "translationEn": "eyes",
+          "lexemeId": "en:eyes"
         },
         {
           "surface": "closed",
@@ -2369,7 +2393,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "movin'",
@@ -3463,6 +3488,20 @@
           "footerFa": "have – had – had.",
           "footerEn": "Principal parts: have – had – had."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "possess",
+          "translationFa": "داشتن، مالکیت",
+          "translationEn": "own or hold",
+          "faReading": "اون ار هالد"
+        },
+        {
+          "text": "own",
+          "translationFa": "مالکیت داشتن",
+          "translationEn": "have as property",
+          "faReading": "هاوا اس پراپارتی"
+        }
       ]
     },
     {
@@ -3599,7 +3638,21 @@
         "text": "Well, let us go.",
         "translationFa": "خب، بیا بریم.",
         "translationEn": "Well, let us go."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "properly",
+          "translationFa": "به‌درستی",
+          "translationEn": "in a correct way",
+          "faReading": "ین ا کارراکت وای"
+        },
+        {
+          "text": "smoothly",
+          "translationFa": "بدون مشکل",
+          "translationEn": "without difficulty",
+          "faReading": "ویتهااوت دیففیکاولتی"
+        }
+      ]
     },
     {
       "lexemeId": "en:so",
@@ -3616,7 +3669,21 @@
         "text": "So kind.",
         "translationFa": "این‌قدر مهربون.",
         "translationEn": "So kind."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "thus",
+          "translationFa": "بنابراین",
+          "translationEn": "for that reason",
+          "faReading": "فار تهات رااسان"
+        },
+        {
+          "text": "therefore",
+          "translationFa": "پس، از این رو",
+          "translationEn": "for that reason",
+          "faReading": "فار تهات رااسان"
+        }
+      ]
     },
     {
       "lexemeId": "en:just",
@@ -3633,7 +3700,21 @@
         "translationFa": "فقط یه لحظه.",
         "translationEn": "Just a moment."
       },
-      "ipa": "/dʒʌst/"
+      "ipa": "/dʒʌst/",
+      "synonyms": [
+        {
+          "text": "merely",
+          "translationFa": "صرفاً",
+          "translationEn": "only — nothing more",
+          "faReading": "انلی ناتهینگ مارا"
+        },
+        {
+          "text": "simply",
+          "translationFa": "ساده، فقط",
+          "translationEn": "only, nothing more",
+          "faReading": "انلی ناتهینگ مارا"
+        }
+      ]
     },
     {
       "lexemeId": "en:now",
@@ -3650,7 +3731,21 @@
         "text": "Now we go.",
         "translationFa": "حالا می‌ریم.",
         "translationEn": "Now we go."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "currently",
+          "translationFa": "در حال حاضر",
+          "translationEn": "at the present time",
+          "faReading": "ات تها پراسانت تیما"
+        },
+        {
+          "text": "presently",
+          "translationFa": "هم‌اکنون",
+          "translationEn": "soon or now",
+          "faReading": "ساان ار ناو"
+        }
+      ]
     },
     {
       "lexemeId": "en:when",
@@ -3854,7 +3949,21 @@
         "translationFa": "وقتِ بیشتر.",
         "translationEn": "More time."
       },
-      "ipa": "/mɔːr/"
+      "ipa": "/mɔːr/",
+      "synonyms": [
+        {
+          "text": "additional",
+          "translationFa": "بیشتر، افزوده",
+          "translationEn": "extra, further",
+          "faReading": "اکسترا فاورتهار"
+        },
+        {
+          "text": "extra",
+          "translationFa": "اضافی",
+          "translationEn": "more than needed",
+          "faReading": "مارا تهان نااداد"
+        }
+      ]
     },
     {
       "lexemeId": "en:very",
@@ -3871,7 +3980,21 @@
         "text": "Very good.",
         "translationFa": "خیلی خوب.",
         "translationEn": "Very good."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "extremely",
+          "translationFa": "به‌شدت",
+          "translationEn": "to a high degree",
+          "faReading": "تا ا هیگه داگراا"
+        },
+        {
+          "text": "highly",
+          "translationFa": "بسیار",
+          "translationEn": "to a great degree",
+          "faReading": "تا ا گراات داگراا"
+        }
+      ]
     },
     {
       "lexemeId": "en:too",
@@ -3888,7 +4011,22 @@
         "text": "Me too.",
         "translationFa": "منم همین‌طور.",
         "translationEn": "Me too."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "also",
+          "translationFa": "نیز، همچنین",
+          "translationEn": "in addition",
+          "faReading": "ین اددیتیان",
+          "lexemeId": "en:also"
+        },
+        {
+          "text": "excessively",
+          "translationFa": "بیش از حد",
+          "translationEn": "more than enough",
+          "faReading": "مارا تهان انااوگه"
+        }
+      ]
     },
     {
       "lexemeId": "en:also",
@@ -3905,7 +4043,21 @@
         "text": "I also like it.",
         "translationFa": "منم دوستش دارم.",
         "translationEn": "I also like it."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "besides",
+          "translationFa": "علاوه بر این",
+          "translationEn": "in addition",
+          "faReading": "ین اددیتیان"
+        },
+        {
+          "text": "as well",
+          "translationFa": "همچنین",
+          "translationEn": "too, in addition",
+          "faReading": "تاا ین اددیتیان"
+        }
+      ]
     },
     {
       "lexemeId": "en:only",
@@ -3922,7 +4074,21 @@
         "text": "Only you.",
         "translationFa": "فقط تو.",
         "translationEn": "Only you."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "solely",
+          "translationFa": "فقط، تنها",
+          "translationEn": "nothing more than",
+          "faReading": "ناتهینگ مارا تهان"
+        },
+        {
+          "text": "merely",
+          "translationFa": "صرفاً",
+          "translationEn": "just, nothing more",
+          "faReading": "جاوست ناتهینگ مارا"
+        }
+      ]
     },
     {
       "lexemeId": "en:still",
@@ -3939,7 +4105,21 @@
         "translationFa": "هنوز اینجا.",
         "translationEn": "Still here."
       },
-      "ipa": "/stɪl/"
+      "ipa": "/stɪl/",
+      "synonyms": [
+        {
+          "text": "yet",
+          "translationFa": "هنوز",
+          "translationEn": "up to now",
+          "faReading": "اوپ تا ناو"
+        },
+        {
+          "text": "yet again",
+          "translationFa": "باز هم",
+          "translationEn": "once more",
+          "faReading": "انکا مارا"
+        }
+      ]
     },
     {
       "lexemeId": "en:up",
@@ -3956,7 +4136,21 @@
         "text": "Pick up the pen.",
         "translationFa": "خودکار رو بردار.",
         "translationEn": "Pick up the pen."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "upward",
+          "translationFa": "به سمت بالا",
+          "translationEn": "toward a higher place",
+          "faReading": "تاوارد ا هیگهار پلاکا"
+        },
+        {
+          "text": "aloft",
+          "translationFa": "در هوا، بالا",
+          "translationEn": "in the air",
+          "faReading": "ین تها ایر"
+        }
+      ]
     },
     {
       "lexemeId": "en:down",
@@ -3973,7 +4167,21 @@
         "text": "Sit down.",
         "translationFa": "بشین.",
         "translationEn": "Sit down."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "downward",
+          "translationFa": "به سمت پایین",
+          "translationEn": "toward a lower place",
+          "faReading": "تاوارد ا لاوار پلاکا"
+        },
+        {
+          "text": "below",
+          "translationFa": "پایین‌تر",
+          "translationEn": "at a lower level",
+          "faReading": "ات ا لاوار لاوال"
+        }
+      ]
     },
     {
       "lexemeId": "en:out",
@@ -3990,7 +4198,21 @@
         "text": "Go out.",
         "translationFa": "بیرون برو.",
         "translationEn": "Go out."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "outside",
+          "translationFa": "بیرون",
+          "translationEn": "not inside",
+          "faReading": "نات ینسیدا"
+        },
+        {
+          "text": "away",
+          "translationFa": "دور",
+          "translationEn": "at a distance",
+          "faReading": "ات ا دیستانکا"
+        }
+      ]
     },
     {
       "lexemeId": "en:about",
@@ -4041,7 +4263,21 @@
         "text": "Over the hill.",
         "translationFa": "رویِ تپه.",
         "translationEn": "Over the hill."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "above",
+          "translationFa": "بالای، بر فراز",
+          "translationEn": "at a higher level",
+          "faReading": "ات ا هیگهار لاوال"
+        },
+        {
+          "text": "across",
+          "translationFa": "از سر تا سر",
+          "translationEn": "from one side to the other",
+          "faReading": "فرام انا سیدا تا تها اتهار"
+        }
+      ]
     },
     {
       "lexemeId": "en:under",
@@ -4075,7 +4311,21 @@
         "text": "Eat, then sleep.",
         "translationFa": "بخور، بعد بخواب.",
         "translationEn": "Eat, then sleep."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "next",
+          "translationFa": "سپس، بعد",
+          "translationEn": "after that",
+          "faReading": "افتار تهات"
+        },
+        {
+          "text": "afterwards",
+          "translationFa": "بعداً",
+          "translationEn": "later on",
+          "faReading": "لاتار ان"
+        }
+      ]
     },
     {
       "lexemeId": "en:there",
@@ -4092,7 +4342,21 @@
         "text": "There it is.",
         "translationFa": "اونجاست.",
         "translationEn": "There it is."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "over there",
+          "translationFa": "آنجا، اون‌طرف",
+          "translationEn": "in that place",
+          "faReading": "ین تهات پلاکا"
+        },
+        {
+          "text": "in that place",
+          "translationFa": "در آن مکان",
+          "translationEn": "at that location",
+          "faReading": "ات تهات لاکاتیان"
+        }
+      ]
     },
     {
       "lexemeId": "en:here",
@@ -4109,7 +4373,21 @@
         "text": "Come here.",
         "translationFa": "بیا اینجا.",
         "translationEn": "Come here."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "in this place",
+          "translationFa": "در این مکان",
+          "translationEn": "at this spot",
+          "faReading": "ات تهیس سپات"
+        },
+        {
+          "text": "around here",
+          "translationFa": "این‌جا، اطراف اینجا",
+          "translationEn": "near this place",
+          "faReading": "ناار تهیس پلاکا"
+        }
+      ]
     },
     {
       "lexemeId": "en:love",
@@ -4211,6 +4489,20 @@
           "footerFa": "love – loved – loved.",
           "footerEn": "Principal parts: love – loved – loved."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "adore",
+          "translationFa": "عشق ورزیدن، پرستیدن",
+          "translationEn": "love deeply",
+          "faReading": "لاوا دااپلی"
+        },
+        {
+          "text": "cherish",
+          "translationFa": "گرامی داشتن",
+          "translationEn": "hold dear",
+          "faReading": "هالد داار"
+        }
       ]
     },
     {
@@ -4262,7 +4554,21 @@
         "translationFa": "بیا بریم خونه.",
         "translationEn": "Let us go home."
       },
-      "ipa": "/hoʊm/"
+      "ipa": "/hoʊm/",
+      "synonyms": [
+        {
+          "text": "house",
+          "translationFa": "خانه، منزل",
+          "translationEn": "where one lives",
+          "faReading": "وهارا انا لیواس"
+        },
+        {
+          "text": "at home",
+          "translationFa": "در خانه",
+          "translationEn": "inside one's house",
+          "faReading": "ینسیدا اناس هااوسا"
+        }
+      ]
     },
     {
       "lexemeId": "en:light",
@@ -4279,7 +4585,21 @@
         "text": "The light is soft.",
         "translationFa": "نور ملایمه.",
         "translationEn": "The light is soft."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "bright",
+          "translationFa": "روشن، پرنور",
+          "translationEn": "giving much light",
+          "faReading": "گیوینگ ماوکه لیگهت"
+        },
+        {
+          "text": "pale",
+          "translationFa": "کم‌رنگ، رنگ‌پریده",
+          "translationEn": "not deep in color",
+          "faReading": "نات دااپ ین کالار"
+        }
+      ]
     },
     {
       "lexemeId": "en:day",
@@ -4500,6 +4820,20 @@
           "footerFa": "live – lived – lived.",
           "footerEn": "Principal parts: live – lived – lived."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "reside",
+          "translationFa": "زندگی کردن، سکونت داشتن",
+          "translationEn": "make one's home",
+          "faReading": "ماکا اناس هاما"
+        },
+        {
+          "text": "dwell",
+          "translationFa": "مسکن گزیدن",
+          "translationEn": "live in a place",
+          "faReading": "لیوا ین ا پلاکا"
+        }
       ]
     },
     {
@@ -4568,7 +4902,21 @@
         "text": "An old book.",
         "translationFa": "یه کتابِ قدیمی.",
         "translationEn": "An old book."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "aged",
+          "translationFa": "کهنه، قدیمی",
+          "translationEn": "having existed long",
+          "faReading": "هاوینگ اکسیستاد لانگ"
+        },
+        {
+          "text": "former",
+          "translationFa": "پیشین، سابق",
+          "translationEn": "of an earlier time",
+          "faReading": "اف ان اارلیار تیما"
+        }
+      ]
     },
     {
       "lexemeId": "en:man",
@@ -4721,6 +5069,20 @@
           "footerFa": "play – played – played.",
           "footerEn": "Principal parts: play – played – played."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "engage",
+          "translationFa": "درگیر شدن، بازی کردن",
+          "translationEn": "take part in",
+          "faReading": "تاکا پارت ین"
+        },
+        {
+          "text": "perform",
+          "translationFa": "اجرا کردن",
+          "translationEn": "play music or a role",
+          "faReading": "پلای ماوسیک ار ا رالا"
+        }
       ]
     },
     {
@@ -4822,6 +5184,20 @@
           "introEn": "The table shows find in the present simple; in the song the word appears where the verb is not fully inflected.",
           "footerFa": "find – found – found.",
           "footerEn": "Principal parts: find – found – found."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "discover",
+          "translationFa": "کشف کردن، یافتن",
+          "translationEn": "come upon by chance",
+          "faReading": "کاما اوپان بی کهانکا"
+        },
+        {
+          "text": "locate",
+          "translationFa": "مکان‌یابی کردن",
+          "translationEn": "find the place of",
+          "faReading": "فیند تها پلاکا اف"
         }
       ]
     },
@@ -4942,6 +5318,20 @@
           "footerFa": "take – took – taken.",
           "footerEn": "Principal parts: take – took – taken."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "grab",
+          "translationFa": "گرفتن، چنگ زدن",
+          "translationEn": "take hold of",
+          "faReading": "تاکا هالد اف"
+        },
+        {
+          "text": "seize",
+          "translationFa": "تصاحب کردن",
+          "translationEn": "grab firmly",
+          "faReading": "گراب فیرملی"
+        }
       ]
     },
     {
@@ -5060,6 +5450,20 @@
           "introEn": "The table shows kiss in the present simple; in the song the word appears where the verb is not fully inflected.",
           "footerFa": "kiss – kissed – kissed.",
           "footerEn": "Principal parts: kiss – kissed – kissed."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "peck",
+          "translationFa": "بوس کوچک زدن",
+          "translationEn": "a quick kiss",
+          "faReading": "ا کاویکک کیسس"
+        },
+        {
+          "text": "caress",
+          "translationFa": "نوازش کردن",
+          "translationEn": "touch lovingly",
+          "faReading": "تااوکه لاوینگلی"
         }
       ]
     },
@@ -5214,6 +5618,20 @@
           "footerFa": "back – backed – backed.",
           "footerEn": "Principal parts: back – backed – backed."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "backward",
+          "translationFa": "به عقب، رو به پس",
+          "translationEn": "toward the rear",
+          "faReading": "تاوارد تها راار"
+        },
+        {
+          "text": "behind",
+          "translationFa": "عقب، پشت",
+          "translationEn": "at the rear",
+          "faReading": "ات تها راار"
+        }
       ]
     },
     {
@@ -5316,6 +5734,20 @@
           "footerFa": "work – worked – worked.",
           "footerEn": "Principal parts: work – worked – worked."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "labor",
+          "translationFa": "کار کردن، زحمت کشیدن",
+          "translationEn": "do physical or mental work",
+          "faReading": "دا پهیسیکال ار مانتال وارک"
+        },
+        {
+          "text": "toil",
+          "translationFa": "سخت کار کردن، رنج کشیدن",
+          "translationEn": "work hard with effort",
+          "faReading": "وارک هارد ویته اففارت"
+        }
       ]
     },
     {
@@ -5333,7 +5765,21 @@
         "text": "Wash before you eat.",
         "translationFa": "قبل از خوردن دستت رو بشور.",
         "translationEn": "Wash before you eat."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "earlier",
+          "translationFa": "پیش‌تر، زودتر",
+          "translationEn": "at an earlier time",
+          "faReading": "ات ان اارلیار تیما"
+        },
+        {
+          "text": "previously",
+          "translationFa": "قبلاً، پیش از این",
+          "translationEn": "in a past time",
+          "faReading": "ین ا پاست تیما"
+        }
+      ]
     },
     {
       "lexemeId": "en:off",
@@ -5350,7 +5796,22 @@
         "text": "Get off the bus.",
         "translationFa": "از اتوبوس پیاده شو.",
         "translationEn": "Get off the bus."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "away",
+          "translationFa": "دور، کنار",
+          "translationEn": "at a distance",
+          "faReading": "ات ا دیستانکا"
+        },
+        {
+          "text": "out",
+          "translationFa": "بیرون، قطع",
+          "translationEn": "no longer on or working",
+          "faReading": "نا لانگار ان ار وارکینگ",
+          "lexemeId": "en:out"
+        }
+      ]
     },
     {
       "lexemeId": "en:place",
@@ -5451,6 +5912,20 @@
           "introEn": "The table shows place in the present simple; in the song the word appears where the verb is not fully inflected.",
           "footerFa": "place – placed – placed.",
           "footerEn": "Principal parts: place – placed – placed."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "spot",
+          "translationFa": "جا، نقطه",
+          "translationEn": "a particular spot",
+          "faReading": "ا پارتیکاولار سپات"
+        },
+        {
+          "text": "location",
+          "translationFa": "مکان، محل",
+          "translationEn": "where something is",
+          "faReading": "وهارا ساماتهینگ یس"
         }
       ]
     },
@@ -5554,6 +6029,20 @@
           "footerFa": "tell – told – told.",
           "footerEn": "Principal parts: tell – told – told."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "inform",
+          "translationFa": "خبر دادن، آگاه ساختن",
+          "translationEn": "let someone know",
+          "faReading": "لات ساماانا کناو"
+        },
+        {
+          "text": "relate",
+          "translationFa": "بازگو کردن، روایت کردن",
+          "translationEn": "tell a story",
+          "faReading": "تالل ا ستاری"
+        }
       ]
     },
     {
@@ -5571,7 +6060,21 @@
         "text": "We are the same age.",
         "translationFa": "ما هم‌سنیم.",
         "translationEn": "We are the same age."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "identical",
+          "translationFa": "یکسان، عین هم",
+          "translationEn": "exactly alike",
+          "faReading": "اکساکتلی الیکا"
+        },
+        {
+          "text": "similar",
+          "translationFa": "مشابه، مانند",
+          "translationEn": "alike in some ways",
+          "faReading": "الیکا ین ساما وایس"
+        }
+      ]
     },
     {
       "lexemeId": "en:part",
@@ -5690,6 +6193,20 @@
           "footerFa": "keep – kept – kept.",
           "footerEn": "Principal parts: keep – kept – kept."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "retain",
+          "translationFa": "نگه داشتن، حفظ کردن",
+          "translationEn": "continue to have",
+          "faReading": "کانتیناوا تا هاوا"
+        },
+        {
+          "text": "preserve",
+          "translationFa": "حفظ کردن",
+          "translationEn": "keep safe",
+          "faReading": "کااپ سافا"
+        }
       ]
     },
     {
@@ -5791,6 +6308,20 @@
           "introEn": "The table shows make in the present simple; in the song the word appears where the verb is not fully inflected.",
           "footerFa": "make – made – made.",
           "footerEn": "Principal parts: make – made – made."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "create",
+          "translationFa": "ساختن، آفریدن",
+          "translationEn": "bring into existence",
+          "faReading": "برینگ ینتا اکسیستانکا"
+        },
+        {
+          "text": "build",
+          "translationFa": "بنا کردن",
+          "translationEn": "construct",
+          "faReading": "کانستراوکت"
         }
       ]
     },
@@ -5894,6 +6425,20 @@
           "footerFa": "hope – hoped – hoped.",
           "footerEn": "Principal parts: hope – hoped – hoped."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "wish",
+          "translationFa": "آرزو کردن، امید داشتن",
+          "translationEn": "want something to happen",
+          "faReading": "وانت ساماتهینگ تا هاپپان"
+        },
+        {
+          "text": "expect",
+          "translationFa": "انتظار داشتن",
+          "translationEn": "look forward to",
+          "faReading": "لااک فاروارد تا"
+        }
       ]
     },
     {
@@ -5996,6 +6541,20 @@
           "footerFa": "think – thought – thought.",
           "footerEn": "Principal parts: think – thought – thought."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "believe",
+          "translationFa": "باور کردن، پنداشتن",
+          "translationEn": "hold as true",
+          "faReading": "هالد اس تراوا"
+        },
+        {
+          "text": "reckon",
+          "translationFa": "گمان کردن",
+          "translationEn": "suppose, think",
+          "faReading": "ساوپپاسا تهینک"
+        }
       ]
     },
     {
@@ -6013,7 +6572,21 @@
         "text": "The right answer.",
         "translationFa": "جوابِ درست.",
         "translationEn": "The right answer."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "correct",
+          "translationFa": "درست، صحیح",
+          "translationEn": "true, not wrong",
+          "faReading": "تراوا نات ورانگ"
+        },
+        {
+          "text": "proper",
+          "translationFa": "مناسب، شایسته",
+          "translationEn": "of the right kind",
+          "faReading": "اف تها ریگهت کیند"
+        }
+      ]
     },
     {
       "lexemeId": "en:hard",
@@ -6030,7 +6603,21 @@
         "text": "A hard question.",
         "translationFa": "سوالِ سخت.",
         "translationEn": "A hard question."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "difficult",
+          "translationFa": "سخت، دشوار",
+          "translationEn": "not easy",
+          "faReading": "نات ااسی"
+        },
+        {
+          "text": "firm",
+          "translationFa": "محکم، سفت",
+          "translationEn": "not soft",
+          "faReading": "نات سافت"
+        }
+      ]
     },
     {
       "lexemeId": "en:loud",
@@ -6047,7 +6634,21 @@
         "text": "Speak loud and clear.",
         "translationFa": "بلند و واضح حرف بزن.",
         "translationEn": "Speak loud and clear."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "noisy",
+          "translationFa": "پرسروصدا",
+          "translationEn": "full of noise",
+          "faReading": "فاولل اف نایسا"
+        },
+        {
+          "text": "deafening",
+          "translationFa": "گوش‌خراش",
+          "translationEn": "very loud",
+          "faReading": "واری لااود"
+        }
+      ]
     },
     {
       "lexemeId": "en:baby",
@@ -6098,7 +6699,21 @@
         "translationFa": "ادارهٔ بسته هنگام عصر خالی به نظر می‌رسید.",
         "translationEn": "The closed office looked empty in the evening."
       },
-      "ipa": "/kloʊzd/"
+      "ipa": "/kloʊzd/",
+      "synonyms": [
+        {
+          "text": "shut",
+          "translationFa": "بسته، مسدود",
+          "translationEn": "not open",
+          "faReading": "نات اپان"
+        },
+        {
+          "text": "sealed",
+          "translationFa": "مهر شده، بسته",
+          "translationEn": "firmly closed",
+          "faReading": "فیرملی کلاساد"
+        }
+      ]
     },
     {
       "lexemeId": "en:eye",
@@ -6128,9 +6743,9 @@
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
       "example": {
-        "text": "Just dancin' with my eyes closed",
-        "translationFa": "Just dancin ' با ـم چشم‌ها بسته",
-        "translationEn": "Just dancin' with my eyes closed"
+        "text": "We were dancin' till midnight.",
+        "translationFa": "تا نیمه‌شب می‌رقصیدیم.",
+        "translationEn": "We were dancin' till midnight."
       },
       "ipa": "/ˈdænsɪn/",
       "tables": [
@@ -6217,6 +6832,18 @@
           "footerFa": "dance – danced – danced. (dancin در آهنگ همین شکل است)",
           "footerEn": "Principal parts: dance – danced – danced."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "sway",
+          "translationFa": "تلو تلو خوردن، رقصیدن",
+          "translationEn": "move rhythmically"
+        },
+        {
+          "text": "move to music",
+          "translationFa": "همراه موسیقی حرکت کردن",
+          "translationEn": "step to the beat"
+        }
       ]
     },
     {
@@ -6230,9 +6857,9 @@
       "partEn": "pronoun + modal contraction",
       "tone": "blue",
       "example": {
-        "text": "So I'll keep dancin' with my",
-        "translationFa": "So من نگه داشتن dancin ' با ـم",
-        "translationEn": "So I'll keep dancin' with my"
+        "text": "I'll call you when I arrive.",
+        "translationFa": "وقتی رسیدم بهت زنگ می‌زنم.",
+        "translationEn": "I'll call you when I arrive."
       },
       "ipa": "/ɪl/"
     },
@@ -6247,9 +6874,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "'Cause I'm here alone",
-        "translationFa": "' Cause من here تنها",
-        "translationEn": "'Cause I'm here alone"
+        "text": "The cause of the fire is still unknown.",
+        "translationFa": "علت آتش‌سوزی هنوز نامعلوم است.",
+        "translationEn": "The cause of the fire is still unknown."
       },
       "ipa": "/kɑːz/",
       "tables": [
@@ -6336,6 +6963,18 @@
           "footerFa": "cause – caused – caused.",
           "footerEn": "Principal parts: cause – caused – caused."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "reason",
+          "translationFa": "دلیل، علت",
+          "translationEn": "why something happens"
+        },
+        {
+          "text": "because of",
+          "translationFa": "به خاطر، به واسطه",
+          "translationEn": "as a result of"
+        }
       ]
     },
     {
@@ -6366,9 +7005,9 @@
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
       "example": {
-        "text": "I'm still holdin' back these tears",
-        "translationFa": "من still holdin ' بازگشت these اشک‌ها",
-        "translationEn": "I'm still holdin' back these tears"
+        "text": "I'm glad you came to see us.",
+        "translationFa": "خوشحالم که آمدی ما را ببینی.",
+        "translationEn": "I'm glad you came to see us."
       },
       "ipa": "/ɪm/"
     },
@@ -6472,6 +7111,20 @@
           "footerFa": "know – knew – known.",
           "footerEn": "Principal parts: know – knew – known."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "understand",
+          "translationFa": "فهمیدن، دانستن",
+          "translationEn": "grasp the meaning of",
+          "faReading": "گراسپ تها ماانینگ اف"
+        },
+        {
+          "text": "recognize",
+          "translationFa": "شناختن",
+          "translationEn": "know who or what",
+          "faReading": "کناو وها ار وهات"
+        }
       ]
     },
     {
@@ -6485,9 +7138,9 @@
       "partEn": "auxiliary verb / negation",
       "tone": "blue",
       "example": {
-        "text": "And I don't know what else that I can do",
-        "translationFa": "و من don't دانستن چه else آن من می‌تونم انجام دادن",
-        "translationEn": "And I don't know what else that I can do"
+        "text": "Don't leave your keys on the table.",
+        "translationFa": "کلیدهایت را روی میز جا نگذار.",
+        "translationEn": "Don't leave your keys on the table."
       },
       "ipa": "/doʊnt/"
     },
@@ -6502,9 +7155,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "'Cause everywhere I look, I still see you",
-        "translationFa": "' Cause everywhere من به‌نظر رسیدن , من still دیدن تو",
-        "translationEn": "'Cause everywhere I look, I still see you"
+        "text": "There were flowers everywhere in spring.",
+        "translationFa": "بهار همه‌جا گل بود.",
+        "translationEn": "There were flowers everywhere in spring."
       },
       "ipa": "/ɛvɹiːwɛɹ/",
       "tables": [
@@ -6693,6 +7346,20 @@
           "footerFa": "help – helped – helped.",
           "footerEn": "Principal parts: help – helped – helped."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "assist",
+          "translationFa": "کمک کردن، یاری رساندن",
+          "translationEn": "give support",
+          "faReading": "گیوا ساوپپارت"
+        },
+        {
+          "text": "aid",
+          "translationFa": "یاری کردن",
+          "translationEn": "help in need",
+          "faReading": "هالپ ین نااد"
+        }
       ]
     },
     {
@@ -6706,9 +7373,9 @@
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
       "example": {
-        "text": "I know it's a bad idea",
-        "translationFa": "من دانستن آن یک bad idea",
-        "translationEn": "I know it's a bad idea"
+        "text": "It's too early for breakfast.",
+        "translationFa": "هنوز برای صبحانه زود است.",
+        "translationEn": "It's too early for breakfast."
       },
       "ipa": "/ɪts/"
     },
@@ -6812,6 +7479,20 @@
           "footerFa": "look – looked – looked.",
           "footerEn": "Principal parts: look – looked – looked."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "glance",
+          "translationFa": "نگاه کردن، خیره شدن",
+          "translationEn": "look quickly",
+          "faReading": "لااک کاویککلی"
+        },
+        {
+          "text": "gaze",
+          "translationFa": "خیره شدن",
+          "translationEn": "look steadily",
+          "faReading": "لااک ستاادیلی"
+        }
       ]
     },
     {
@@ -6825,9 +7506,9 @@
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
       "example": {
-        "text": "And time is movin' so slow",
-        "translationFa": "و زمان است movin ' so slow",
-        "translationEn": "And time is movin' so slow"
+        "text": "We're movin' to a bigger apartment.",
+        "translationFa": "داریم می‌ریم آپارتمان بزرگ‌تر.",
+        "translationEn": "We're movin' to a bigger apartment."
       },
       "ipa": "/ˈmuvɪn/",
       "tables": [
@@ -7016,6 +7697,20 @@
           "footerFa": "see – saw – seen.",
           "footerEn": "Principal parts: see – saw – seen."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "observe",
+          "translationFa": "دیدن، مشاهده کردن",
+          "translationEn": "notice with the eyes",
+          "faReading": "ناتیکا ویته تها ایاس"
+        },
+        {
+          "text": "notice",
+          "translationFa": "متوجه شدن",
+          "translationEn": "become aware of",
+          "faReading": "باکاما اوارا اف"
+        }
       ]
     },
     {
@@ -7033,7 +7728,21 @@
         "translationFa": "آروم حرف بزن لطفاً.",
         "translationEn": "Speak slowly, please."
       },
-      "ipa": "/sloʊ/"
+      "ipa": "/sloʊ/",
+      "synonyms": [
+        {
+          "text": "sluggish",
+          "translationFa": "کند، کم‌حرکت",
+          "translationEn": "moving slowly",
+          "faReading": "ماوینگ سلاولی"
+        },
+        {
+          "text": "gentle",
+          "translationFa": "ملایم، آرام",
+          "translationEn": "not fast, soft",
+          "faReading": "نات فاست سافت"
+        }
+      ]
     },
     {
       "lexemeId": "en:yeah",
@@ -7063,9 +7772,9 @@
       "partEn": "noun",
       "tone": "blue",
       "example": {
-        "text": "I step in the bar, it hit me so hard, oh, how can it be this heavy?",
-        "translationFa": "من قدم گذاشتن در bar , آن hit me so hard , oh , چطور می‌تونم آن بودن این heavy ?",
-        "translationEn": "I step in the bar, it hit me so hard, oh, how can it be this heavy?"
+        "text": "We waited outside the bar for an hour.",
+        "translationFa": "یک ساعت بیرون بار صبر کردیم.",
+        "translationEn": "We waited outside the bar for an hour."
       },
       "ipa": "/bɑːɹ/"
     },
@@ -7080,9 +7789,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "I pictured this year a little bit different, wedded in February",
-        "translationFa": "من pictured این year یک little bit different , wedded در February",
-        "translationEn": "I pictured this year a little bit different, wedded in February"
+        "text": "Just a bit of salt, please.",
+        "translationFa": "فقط یک ذره نمک، لطفاً.",
+        "translationEn": "Just a bit of salt, please."
       },
       "ipa": "/bɪt/",
       "tables": [
@@ -7301,9 +8010,9 @@
       "partEn": "noun",
       "tone": "blue",
       "example": {
-        "text": "I step in the bar, it hit me so hard, oh, how can it be this heavy?",
-        "translationFa": "من قدم گذاشتن در bar , آن hit me so hard , oh , چطور می‌تونم آن بودن این heavy ?",
-        "translationEn": "I step in the bar, it hit me so hard, oh, how can it be this heavy?"
+        "text": "This suitcase is too heavy for me.",
+        "translationFa": "این چمدان برای من خیلی سنگین است.",
+        "translationEn": "This suitcase is too heavy for me."
       },
       "ipa": "/hɛviː/"
     },
@@ -7335,9 +8044,9 @@
       "partEn": "verb (past)/adjective",
       "tone": "blue",
       "example": {
-        "text": "I pictured this year a little bit different, wedded in February",
-        "translationFa": "من pictured این year یک little bit different , wedded در February",
-        "translationEn": "I pictured this year a little bit different, wedded in February"
+        "text": "I pictured a quiet village.",
+        "translationFa": "روستای ساکتی را در ذهن تصور کردم.",
+        "translationEn": "I pictured a quiet village."
       },
       "ipa": "/pɪktʃɝd/",
       "tables": [
@@ -7437,9 +8146,9 @@
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
       "example": {
-        "text": "They're shutting the bar, they're cleanin' the floor, and everyone is already home",
-        "translationFa": "اونا shutting bar , اونا cleanin ' floor , و everyone است already home",
-        "translationEn": "They're shutting the bar, they're cleanin' the floor, and everyone is already home"
+        "text": "They're coming to dinner tonight.",
+        "translationFa": "امشب برای شام می‌آیند.",
+        "translationEn": "They're coming to dinner tonight."
       },
       "ipa": "/ðɛr/"
     },
@@ -7471,9 +8180,9 @@
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
       "example": {
-        "text": "Every song reminds me you're gone, and I feel the lump form in my throat",
-        "translationFa": "هر song یادآوری کردن me تو gone , و من احساس کردن lump form در ـم throat",
-        "translationEn": "Every song reminds me you're gone, and I feel the lump form in my throat"
+        "text": "You're taller than I remembered.",
+        "translationFa": "تو بلندقدتر از چیزی هستی که یادم بود.",
+        "translationEn": "You're taller than I remembered."
       },
       "ipa": "/jʊr/"
     },
@@ -7492,7 +8201,21 @@
         "translationFa": "لطفاً جملهٔ آخر رو دوباره بخوان.",
         "translationEn": "Please read the last sentence again."
       },
-      "ipa": "/ʌɡɛn/"
+      "ipa": "/ʌɡɛn/",
+      "synonyms": [
+        {
+          "text": "once more",
+          "translationFa": "یک بار دیگر",
+          "translationEn": "another time",
+          "faReading": "اناتهار تیما"
+        },
+        {
+          "text": "anew",
+          "translationFa": "از نو",
+          "translationEn": "in a new way",
+          "faReading": "ین ا ناو وای"
+        }
+      ]
     },
     {
       "lexemeId": "en:alone",
@@ -7543,7 +8266,21 @@
         "translationFa": "پیش از بازگشایی اتصالِ خراب رو تعمیر کردند.",
         "translationEn": "They repaired the bad connection before opening."
       },
-      "ipa": "/bæd/"
+      "ipa": "/bæd/",
+      "synonyms": [
+        {
+          "text": "poor",
+          "translationFa": "بد، نامناسب",
+          "translationEn": "of low quality",
+          "faReading": "اف لاو کاوالیتی"
+        },
+        {
+          "text": "awful",
+          "translationFa": "وحشتناک، بد",
+          "translationEn": "very bad",
+          "faReading": "واری باد"
+        }
+      ]
     },
     {
       "lexemeId": "en:blue",
@@ -7556,9 +8293,9 @@
       "partEn": "noun",
       "tone": "blue",
       "example": {
-        "text": "The colours are more than blue",
-        "translationFa": "رنگ‌ها هستند بیشتر than آبی",
-        "translationEn": "The colours are more than blue"
+        "text": "She wore a blue scarf around her neck.",
+        "translationFa": "روی گردنش شال آبی پیچیده بود.",
+        "translationEn": "She wore a blue scarf around her neck."
       },
       "ipa": "/bluː/"
     },
@@ -7573,9 +8310,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "A word brings me right back in",
-        "translationFa": "یک word brings me right بازگشت در",
-        "translationEn": "A word brings me right back in"
+        "text": "The post brings good news sometimes.",
+        "translationFa": "گاهی پست خبر خوب می‌آورد.",
+        "translationEn": "The post brings good news sometimes."
       },
       "ipa": "/bɹɪŋz/",
       "tables": [
@@ -7675,9 +8412,9 @@
       "partEn": "auxiliary verb / negation",
       "tone": "blue",
       "example": {
-        "text": "I can't help but missin' you (yeah, yeah, yeah)",
-        "translationFa": "من can't کمک کردن اما missin ' تو ( yeah , yeah , yeah )",
-        "translationEn": "I can't help but missin' you (yeah, yeah, yeah)"
+        "text": "I can't read this handwriting.",
+        "translationFa": "نمی‌توانم این دست‌خط را بخوانم.",
+        "translationEn": "I can't read this handwriting."
       },
       "ipa": "/kænt/"
     },
@@ -7692,9 +8429,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "Dealin' with the cards life dealt",
-        "translationFa": "Dealin ' با cards زندگی dealt",
-        "translationEn": "Dealin' with the cards life dealt"
+        "text": "We played cards until midnight.",
+        "translationFa": "تا نیمه‌شب ورق بازی کردیم.",
+        "translationEn": "We played cards until midnight."
       },
       "ipa": "/kɑːɹdz/",
       "tables": [
@@ -7794,9 +8531,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "Everything changes, nothing's the same, except the truth is now you're gone",
-        "translationFa": "Everything تغییر دادن , هیچ‌چیز same , except truth است حالا تو gone",
-        "translationEn": "Everything changes, nothing's the same, except the truth is now you're gone"
+        "text": "The seasons bring many changes.",
+        "translationFa": "فصل‌ها تغییرات زیادی می‌آورند.",
+        "translationEn": "The seasons bring many changes."
       },
       "ipa": "/tʃeɪndʒʌz/",
       "tables": [
@@ -7896,9 +8633,9 @@
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
       "example": {
-        "text": "They're shutting the bar, they're cleanin' the floor, and everyone is already home",
-        "translationFa": "اونا shutting bar , اونا cleanin ' floor , و everyone است already home",
-        "translationEn": "They're shutting the bar, they're cleanin' the floor, and everyone is already home"
+        "text": "She's cleanin' the kitchen now.",
+        "translationFa": "الان داره آشپزخانه را تمیز می‌کنه.",
+        "translationEn": "She's cleanin' the kitchen now."
       },
       "ipa": "/ˈklinɪn/",
       "tables": [
@@ -7998,9 +8735,9 @@
       "partEn": "noun (plural)",
       "tone": "blue",
       "example": {
-        "text": "The colours are more than blue",
-        "translationFa": "رنگ‌ها هستند بیشتر than آبی",
-        "translationEn": "The colours are more than blue"
+        "text": "The market is full of bright colours.",
+        "translationFa": "بازار پر از رنگ‌های شاد است.",
+        "translationEn": "The market is full of bright colours."
       },
       "ipa": "/kʌlɝz/"
     },
@@ -8104,6 +8841,20 @@
           "footerFa": "come – came – come.",
           "footerEn": "Principal parts: come – came – come."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "arrive",
+          "translationFa": "رسیدن، آمدن",
+          "translationEn": "reach a place",
+          "faReading": "رااکه ا پلاکا"
+        },
+        {
+          "text": "approach",
+          "translationFa": "نزدیک شدن",
+          "translationEn": "come nearer",
+          "faReading": "کاما ناارار"
+        }
       ]
     },
     {
@@ -8117,9 +8868,9 @@
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
       "example": {
-        "text": "Dealin' with the cards life dealt",
-        "translationFa": "Dealin ' با cards زندگی dealt",
-        "translationEn": "Dealin' with the cards life dealt"
+        "text": "He's dealin' with a difficult client.",
+        "translationFa": "داره با مشتری سختی سر و کله می‌زنه.",
+        "translationEn": "He's dealin' with a difficult client."
       },
       "ipa": "/ˈdilɪn/",
       "tables": [
@@ -8219,9 +8970,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "Dealin' with the cards life dealt",
-        "translationFa": "Dealin ' با cards زندگی dealt",
-        "translationEn": "Dealin' with the cards life dealt"
+        "text": "She dealt the cards quickly.",
+        "translationFa": "زود ورق‌ها را پخش کرد.",
+        "translationEn": "She dealt the cards quickly."
       },
       "ipa": "/dɛlt/",
       "tables": [
@@ -8321,9 +9072,9 @@
       "partEn": "noun",
       "tone": "blue",
       "example": {
-        "text": "It's been a while, my dear",
-        "translationFa": "آن بوده یک مدتی , ـم dear",
-        "translationEn": "It's been a while, my dear"
+        "text": "Dear friend, thank you for everything.",
+        "translationFa": "دوست عزیزم، بابت همه‌چیز ممنونم.",
+        "translationEn": "Dear friend, thank you for everything."
       },
       "ipa": "/dɪɹ/"
     },
@@ -8338,9 +9089,9 @@
       "partEn": "noun",
       "tone": "blue",
       "example": {
-        "text": "Delusion is here again",
-        "translationFa": "Delusion است here دوباره",
-        "translationEn": "Delusion is here again"
+        "text": "Living in delusion won't help.",
+        "translationFa": "زندگی در توهم کمکی نمی‌کند.",
+        "translationEn": "Living in delusion won't help."
       },
       "ipa": "/dɪluːʒʌn/"
     },
@@ -8355,9 +9106,9 @@
       "partEn": "noun (plural)",
       "tone": "blue",
       "example": {
-        "text": "And I thought a few drinks, they might help",
-        "translationFa": "و من thought یک few drinks , اونا might کمک کردن",
-        "translationEn": "And I thought a few drinks, they might help"
+        "text": "They ordered drinks for the table.",
+        "translationFa": "برای میز نوشیدنی سفارش دادند.",
+        "translationEn": "They ordered drinks for the table."
       },
       "ipa": "/dɹɪŋks/"
     },
@@ -8462,6 +9213,233 @@
           "footerEn": "Principal parts: ever – evered – evered."
         }
       ]
+    },
+    {
+      "lexemeId": "en:most",
+      "lemma": "most",
+      "normalizedKey": "most",
+      "translationFa": "بیشترین، بیشتر",
+      "translationEn": "greatest in amount",
+      "ipa": "/moʊ/",
+      "faReading": "موست",
+      "partFa": "صفت / قید",
+      "partEn": "adjective / adverb",
+      "tone": "mint",
+      "example": {
+        "text": "Most students passed the exam.",
+        "translationFa": "بیشتر دانش‌آموزان قبول شدند.",
+        "translationEn": "Most students passed the exam."
+      }
+    },
+    {
+      "lexemeId": "en:thought",
+      "lemma": "thought",
+      "normalizedKey": "thought",
+      "translationFa": "فکر، اندیشه",
+      "translationEn": "an idea in the mind",
+      "ipa": "/θɔːt/",
+      "faReading": "ثوت",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "A strange thought came to me.",
+        "translationFa": "فکر عجیبی به ذهنم آمد.",
+        "translationEn": "A strange thought came to me."
+      }
+    },
+    {
+      "lexemeId": "en:hold",
+      "lemma": "hold",
+      "normalizedKey": "hold",
+      "translationFa": "نگه داشتن، گرفتن",
+      "translationEn": "keep in the hands",
+      "ipa": "/hoʊld/",
+      "faReading": "هولد",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "Hold the rail.",
+        "translationFa": "نرده را بگیر.",
+        "translationEn": "Hold the rail."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف hold در حال ساده",
+          "titleEn": "hold — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "hold",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "hold",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "holds",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "hold",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "hold",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "hold",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ hold",
+          "titleEn": "hold — Simple past",
+          "introFa": "The simple past of hold is held.",
+          "introEn": "The simple past of hold is held.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "held",
+              {
+                "fa": "گذشتهٔ hold برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "held",
+              {
+                "fa": "گذشتهٔ hold برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "held",
+              {
+                "fa": "گذشتهٔ hold برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "held",
+              {
+                "fa": "گذشتهٔ hold برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "held",
+              {
+                "fa": "گذشتهٔ hold برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "held",
+              {
+                "fa": "گذشتهٔ hold برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:somewhere",
+      "lemma": "somewhere",
+      "normalizedKey": "somewhere",
+      "translationFa": "جایی",
+      "translationEn": "in or to an unknown place",
+      "ipa": "/ˈsʌmwer/",
+      "faReading": "سَم‌وِر",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Let's sit somewhere quiet.",
+        "translationFa": "بیا جای ساکتی بنشینیم.",
+        "translationEn": "Let's sit somewhere quiet."
+      }
+    },
+    {
+      "lexemeId": "en:step",
+      "lemma": "step",
+      "normalizedKey": "step",
+      "translationFa": "قدم، پله",
+      "translationEn": "a movement of the foot",
+      "ipa": "/stɛp/",
+      "faReading": "ستِپ",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Take one step forward.",
+        "translationFa": "یک قدم جلو بیا.",
+        "translationEn": "Take one step forward."
+      }
     }
   ],
   "grammar": [
@@ -9316,24 +10294,6 @@
       ]
     },
     {
-      "id": "typing-line-21-i-ll",
-      "type": "typing",
-      "skillFa": "تکمیل شکل واژه",
-      "skillEn": "Complete the word form",
-      "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
-      "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "سوگ، خاطره و دلتنگی؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
-      "explanationEn": "The sung text uses the spoken form “I'll”.",
-      "lineId": "line-21",
-      "relatedLexemeIds": [
-        "en:i-ll"
-      ],
-      "context": "So ____ keep dancin' with my-",
-      "accepted": [
-        "I'll"
-      ]
-    },
-    {
       "id": "typing-line-23-you-ll",
       "type": "typing",
       "skillFa": "تکمیل شکل واژه",
@@ -9388,42 +10348,6 @@
       ]
     },
     {
-      "id": "typing-line-38-i-ll",
-      "type": "typing",
-      "skillFa": "تکمیل شکل واژه",
-      "skillEn": "Complete the word form",
-      "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
-      "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "سوگ، خاطره و دلتنگی؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
-      "explanationEn": "The sung text uses the spoken form “I'll”.",
-      "lineId": "line-38",
-      "relatedLexemeIds": [
-        "en:i-ll"
-      ],
-      "context": "So ____ keep dancin' with my",
-      "accepted": [
-        "I'll"
-      ]
-    },
-    {
-      "id": "typing-line-42-i-ll",
-      "type": "typing",
-      "skillFa": "تکمیل شکل واژه",
-      "skillEn": "Complete the word form",
-      "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
-      "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "سوگ، خاطره و دلتنگی؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
-      "explanationEn": "The sung text uses the spoken form “I'll”.",
-      "lineId": "line-42",
-      "relatedLexemeIds": [
-        "en:i-ll"
-      ],
-      "context": "So ____ keep dancin' with my",
-      "accepted": [
-        "I'll"
-      ]
-    },
-    {
       "id": "typing-line-47-they-re",
       "type": "typing",
       "skillFa": "تکمیل شکل واژه",
@@ -9439,24 +10363,6 @@
       "context": "____ shutting the bar, ____ cleanin' the floor, and everyone is already home",
       "accepted": [
         "They're"
-      ]
-    },
-    {
-      "id": "typing-line-53-i-ll",
-      "type": "typing",
-      "skillFa": "تکمیل شکل واژه",
-      "skillEn": "Complete the word form",
-      "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
-      "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "سوگ، خاطره و دلتنگی؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
-      "explanationEn": "The sung text uses the spoken form “I'll”.",
-      "lineId": "line-53",
-      "relatedLexemeIds": [
-        "en:i-ll"
-      ],
-      "context": "So ____ keep dancin' with my",
-      "accepted": [
-        "I'll"
       ]
     },
     {
@@ -9846,17 +10752,278 @@
           "text": "همان"
         }
       ]
+    },
+    {
+      "id": "gen-conj-dancin",
+      "type": "choice",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "برای he در حال ساده، شکل dancin کدام است؟",
+      "promptEn": "Which is the third-person singular present of dancin?",
+      "explanationFa": "جدول شکل‌های dance را در زمان استمراری نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+      "explanationEn": "The table shows dance in the present progressive; in the song the word appears where the verb is not fully inflected.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "is dancing",
+          "en": "is dancing"
+        },
+        {
+          "id": "o2",
+          "fa": "dancin",
+          "en": "dancin"
+        },
+        {
+          "id": "o3",
+          "fa": "dancined",
+          "en": "dancined"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:dancin"
+      ]
+    },
+    {
+      "id": "gen-conj-keep",
+      "type": "choice",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "برای he در حال ساده، شکل keep کدام است؟",
+      "promptEn": "Which is the third-person singular present of keep?",
+      "explanationFa": "«So I'll keep dancin' with my» شکل «keep» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+      "explanationEn": "“keep” in «So I'll keep dancin' with my» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "keeps",
+          "en": "keeps"
+        },
+        {
+          "id": "o2",
+          "fa": "keep",
+          "en": "keep"
+        },
+        {
+          "id": "o3",
+          "fa": "keeped",
+          "en": "keeped"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:keep"
+      ]
+    },
+    {
+      "id": "gen-conj-everywhere",
+      "type": "choice",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "برای he در حال ساده، شکل everywhere کدام است؟",
+      "promptEn": "Which is the third-person singular present of everywhere?",
+      "explanationFa": "«'Cause everywhere I look, I still see you» شکل «everywhere» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+      "explanationEn": "“everywhere” in «'Cause everywhere I look, I still see you» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "everywheres",
+          "en": "everywheres"
+        },
+        {
+          "id": "o2",
+          "fa": "everywhere",
+          "en": "everywhere"
+        },
+        {
+          "id": "o3",
+          "fa": "everywhered",
+          "en": "everywhered"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:everywhere"
+      ]
+    },
+    {
+      "id": "gen-syn-closed",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms & antonyms",
+      "promptFa": "کدام واژه به closed نزدیک‌تر است؟",
+      "promptEn": "Which word is closest to closed?",
+      "explanationFa": "«shut» در این معنا یعنی بسته، مسدود.",
+      "explanationEn": "“shut” means not open.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "shut",
+          "en": "shut"
+        },
+        {
+          "id": "o2",
+          "fa": "ever",
+          "en": "ever"
+        },
+        {
+          "id": "o3",
+          "fa": "at",
+          "en": "at"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:closed"
+      ]
+    },
+    {
+      "id": "gen-syn-dancin",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms & antonyms",
+      "promptFa": "کدام واژه به dancin نزدیک‌تر است؟",
+      "promptEn": "Which word is closest to dancin?",
+      "explanationFa": "«sway» در این معنا یعنی تلو تلو خوردن، رقصیدن.",
+      "explanationEn": "“sway” means move rhythmically.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "sway",
+          "en": "sway"
+        },
+        {
+          "id": "o2",
+          "fa": "what",
+          "en": "what"
+        },
+        {
+          "id": "o3",
+          "fa": "one",
+          "en": "one"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:dancin"
+      ]
+    },
+    {
+      "id": "gen-match-1",
+      "type": "match",
+      "skillFa": "تطبیق عبارت و معنی",
+      "skillEn": "Expression matching",
+      "promptFa": "عبارت‌ها را به معنی درست وصل کن.",
+      "promptEn": "Match the expressions to their meanings.",
+      "explanationFa": "closed، eyes، dancin، keep را با معنی درستش جفت کن.",
+      "explanationEn": "Pair each word with its correct meaning.",
+      "pairs": [
+        {
+          "id": "closed",
+          "text": "closed",
+          "fa": "بسته",
+          "en": "closed",
+          "lexemeId": "en:closed"
+        },
+        {
+          "id": "eyes",
+          "text": "eyes",
+          "fa": "چشم‌ها",
+          "en": "eyes",
+          "lexemeId": "en:eyes"
+        },
+        {
+          "id": "dancin",
+          "text": "dancin",
+          "fa": "رقصیدن",
+          "en": "dancin",
+          "lexemeId": "en:dancin"
+        },
+        {
+          "id": "keep",
+          "text": "keep",
+          "fa": "نگه داشتن",
+          "en": "keep",
+          "lexemeId": "en:keep"
+        }
+      ],
+      "meaningOrder": [
+        "keep",
+        "dancin",
+        "closed",
+        "eyes"
+      ],
+      "relatedLexemeIds": [
+        "en:closed",
+        "en:eyes",
+        "en:dancin",
+        "en:keep"
+      ]
+    },
+    {
+      "id": "gen-speak-line-10",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را با اتصال طبیعی واژه‌ها بگو.",
+      "promptEn": "Say the line with natural linking.",
+      "text": "I step in the bar, it hit me so hard, oh, how can it be this heavy?",
+      "minScore": 70,
+      "lineId": "line-10",
+      "relatedLexemeIds": [
+        "en:i",
+        "en:step",
+        "en:in",
+        "en:the",
+        "en:bar",
+        "en:it",
+        "en:me",
+        "en:so",
+        "en:hard",
+        "en:oh",
+        "en:how",
+        "en:can",
+        "en:be",
+        "en:this",
+        "en:heavy"
+      ],
+      "translationFa": "پا به بار می‌گذارم و این‌قدر سخت بر من می‌کوبد؛ چطور می‌تونه این‌قدر سنگین باشه؟",
+      "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
+      "explanationEn": "Link the words naturally; stress the key words of the line."
+    },
+    {
+      "id": "gen-speak-line-31",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را با اتصال طبیعی واژه‌ها بگو.",
+      "promptEn": "Say the line with natural linking.",
+      "text": "And when it unfolds, you get in a hole, oh, how can it be this heavy?",
+      "minScore": 70,
+      "lineId": "line-31",
+      "relatedLexemeIds": [
+        "en:and",
+        "en:when",
+        "en:it",
+        "en:you",
+        "en:in",
+        "en:a",
+        "en:oh",
+        "en:how",
+        "en:can",
+        "en:be",
+        "en:this",
+        "en:heavy"
+      ],
+      "translationFa": "وقتی ماجرا پیش می‌رود، در گودالی می‌افتی؛ چطور می‌تونه این‌قدر سنگین باشه؟",
+      "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
+      "explanationEn": "Link the words naturally; stress the key words of the line."
     }
   ],
   "highlights": {
     "vocabulary": [
       {
         "lexemeId": "en:closed",
-        "reasonFa": "واژهٔ محوری",
-        "reasonEn": "key word"
-      },
-      {
-        "lexemeId": "en:eye",
         "reasonFa": "واژهٔ محوری",
         "reasonEn": "key word"
       },
@@ -9872,6 +11039,11 @@
       },
       {
         "lexemeId": "en:keep",
+        "reasonFa": "واژهٔ محوری",
+        "reasonEn": "key word"
+      },
+      {
+        "lexemeId": "en:everywhere",
         "reasonFa": "واژهٔ محوری",
         "reasonEn": "key word"
       }

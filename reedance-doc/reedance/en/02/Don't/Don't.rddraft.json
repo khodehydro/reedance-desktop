@@ -67,7 +67,8 @@
         {
           "surface": "met",
           "translationFa": "ملاقات کرد",
-          "translationEn": "met"
+          "translationEn": "met",
+          "lexemeId": "en:met"
         },
         {
           "surface": "this",
@@ -78,7 +79,8 @@
         {
           "surface": "girl",
           "translationFa": "دختر",
-          "translationEn": "girl"
+          "translationEn": "girl",
+          "lexemeId": "en:girl"
         },
         {
           "surface": "late",
@@ -89,7 +91,8 @@
         {
           "surface": "last",
           "translationFa": "گذشته، آخرین",
-          "translationEn": "last; previous; final"
+          "translationEn": "last; previous; final",
+          "lexemeId": "en:last"
         },
         {
           "surface": "year",
@@ -132,7 +135,8 @@
         {
           "surface": "worry,",
           "translationFa": "نگران بودن، نگران شدن",
-          "translationEn": "worry; feel anxious"
+          "translationEn": "worry; feel anxious",
+          "lexemeId": "en:worry"
         },
         {
           "surface": "if",
@@ -149,7 +153,8 @@
         {
           "surface": "disappear\"",
           "translationFa": "ناپدیدشدن",
-          "translationEn": "disappear"
+          "translationEn": "disappear",
+          "lexemeId": "en:disappear"
         }
       ]
     },
@@ -215,7 +220,8 @@
         {
           "surface": "mistake",
           "translationFa": "اشتباه",
-          "translationEn": "mistake"
+          "translationEn": "mistake",
+          "lexemeId": "en:mistake"
         }
       ]
     },
@@ -275,17 +281,20 @@
         {
           "surface": "trouble",
           "translationFa": "دردسر",
-          "translationEn": "trouble"
+          "translationEn": "trouble",
+          "lexemeId": "en:trouble"
         },
         {
           "surface": "could",
           "translationFa": "می‌تونست",
-          "translationEn": "could"
+          "translationEn": "could",
+          "lexemeId": "en:can"
         },
         {
           "surface": "wait",
           "translationFa": "منتظرماندن",
-          "translationEn": "to wait"
+          "translationEn": "to wait",
+          "lexemeId": "en:wait"
         }
       ]
     },
@@ -316,7 +325,8 @@
         {
           "surface": "jumped",
           "translationFa": "پریدم",
-          "translationEn": "jumped"
+          "translationEn": "jumped",
+          "lexemeId": "en:jumped"
         },
         {
           "surface": "right",
@@ -344,12 +354,14 @@
         {
           "surface": "later",
           "translationFa": "بعداً",
-          "translationEn": "later"
+          "translationEn": "later",
+          "lexemeId": "en:later"
         },
         {
           "surface": "returned",
           "translationFa": "بازگشت",
-          "translationEn": "returned"
+          "translationEn": "returned",
+          "lexemeId": "en:returned"
         }
       ]
     },
@@ -368,7 +380,8 @@
         {
           "surface": "reckon",
           "translationFa": "فکر کردن، گمان بردن",
-          "translationEn": "to reckon"
+          "translationEn": "to reckon",
+          "lexemeId": "en:reckon"
         },
         {
           "surface": "she",
@@ -379,7 +392,8 @@
         {
           "surface": "was",
           "translationFa": "بود؛ بودم",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "only",
@@ -408,7 +422,8 @@
         {
           "surface": "lover",
           "translationFa": "معشوق",
-          "translationEn": "lover"
+          "translationEn": "lover",
+          "lexemeId": "en:lover"
         },
         {
           "surface": "to",
@@ -419,7 +434,8 @@
         {
           "surface": "burn",
           "translationFa": "سوختن؛ سوزاندن",
-          "translationEn": "burn"
+          "translationEn": "burn",
+          "lexemeId": "en:burn"
         }
       ]
     },
@@ -473,7 +489,8 @@
         {
           "surface": "two",
           "translationFa": "دو",
-          "translationEn": "two"
+          "translationEn": "two",
+          "lexemeId": "en:two"
         },
         {
           "surface": "or",
@@ -484,7 +501,8 @@
         {
           "surface": "three",
           "translationFa": "سه",
-          "translationEn": "three"
+          "translationEn": "three",
+          "lexemeId": "en:three"
         },
         {
           "surface": "nights",
@@ -554,7 +572,8 @@
         {
           "surface": "was",
           "translationFa": "بود؛ بودم",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "right",
@@ -579,7 +598,8 @@
         {
           "surface": "went",
           "translationFa": "رفت، کاهش یافت",
-          "translationEn": "went"
+          "translationEn": "went",
+          "lexemeId": "en:went"
         },
         {
           "surface": "away",
@@ -596,7 +616,8 @@
         {
           "surface": "months",
           "translationFa": "ماه‌ها",
-          "translationEn": "months"
+          "translationEn": "months",
+          "lexemeId": "en:months"
         },
         {
           "surface": "until",
@@ -613,12 +634,14 @@
         {
           "surface": "paths",
           "translationFa": "مسیرها",
-          "translationEn": "paths"
+          "translationEn": "paths",
+          "lexemeId": "en:paths"
         },
         {
           "surface": "crossed",
           "translationFa": "از عرض گذشت؛ تلاقی کرد",
-          "translationEn": "crossed"
+          "translationEn": "crossed",
+          "lexemeId": "en:crossed"
         },
         {
           "surface": "again",
@@ -661,7 +684,8 @@
         {
           "surface": "was",
           "translationFa": "بود؛ بودم",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "never",
@@ -716,7 +740,8 @@
         {
           "surface": "could",
           "translationFa": "می‌تونست",
-          "translationEn": "could"
+          "translationEn": "could",
+          "lexemeId": "en:can"
         },
         {
           "surface": "swing",
@@ -738,7 +763,8 @@
         {
           "surface": "room",
           "translationFa": "اتاق",
-          "translationEn": "room"
+          "translationEn": "room",
+          "lexemeId": "en:room"
         },
         {
           "surface": "around",
@@ -749,7 +775,8 @@
         {
           "surface": "ten",
           "translationFa": "ده",
-          "translationEn": "ten"
+          "translationEn": "ten",
+          "lexemeId": "en:ten"
         }
       ]
     },
@@ -768,7 +795,8 @@
         {
           "surface": "bring",
           "translationFa": "آوردن",
-          "translationEn": "bring"
+          "translationEn": "bring",
+          "lexemeId": "en:bring"
         },
         {
           "surface": "the",
@@ -779,7 +807,8 @@
         {
           "surface": "lemon",
           "translationFa": "لیمو",
-          "translationEn": "lemon"
+          "translationEn": "lemon",
+          "lexemeId": "en:lemon"
         },
         {
           "surface": "and",
@@ -807,7 +836,8 @@
         {
           "surface": "gin",
           "translationFa": "جین (نوشیدنی)",
-          "translationEn": "gin"
+          "translationEn": "gin",
+          "lexemeId": "en:gin"
         }
       ]
     },
@@ -820,7 +850,8 @@
         {
           "surface": "We'll",
           "translationFa": "we'll",
-          "translationEn": "we'll"
+          "translationEn": "we'll",
+          "lexemeId": "en:we-ll"
         },
         {
           "surface": "be",
@@ -871,7 +902,8 @@
         {
           "surface": "a.m.",
           "translationFa": "هستم",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:a"
         }
       ]
     },
@@ -902,7 +934,8 @@
         {
           "surface": "wanted",
           "translationFa": "wanted",
-          "translationEn": "wanted"
+          "translationEn": "wanted",
+          "lexemeId": "en:wanted"
         },
         {
           "surface": "me,",
@@ -957,7 +990,8 @@
         {
           "surface": "She's",
           "translationFa": "she's",
-          "translationEn": "she's"
+          "translationEn": "she's",
+          "lexemeId": "en:she-s"
         },
         {
           "surface": "singing",
@@ -1038,7 +1072,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "so",
@@ -1213,7 +1248,8 @@
         {
           "surface": "knows",
           "translationFa": "knows",
-          "translationEn": "knows"
+          "translationEn": "knows",
+          "lexemeId": "en:knows"
         }
       ]
     },
@@ -1373,7 +1409,8 @@
         {
           "surface": "see",
           "translationFa": "دیدن",
-          "translationEn": "see"
+          "translationEn": "see",
+          "lexemeId": "en:see"
         },
         {
           "surface": "her",
@@ -1445,7 +1482,8 @@
         {
           "surface": "pizza",
           "translationFa": "پیتزا",
-          "translationEn": "pizza"
+          "translationEn": "pizza",
+          "lexemeId": "en:pizza"
         }
       ]
     },
@@ -1470,7 +1508,8 @@
         {
           "surface": "text",
           "translationFa": "پیامک؛ متن",
-          "translationEn": "text"
+          "translationEn": "text",
+          "lexemeId": "en:text"
         },
         {
           "surface": "message",
@@ -1480,7 +1519,8 @@
         {
           "surface": "was",
           "translationFa": "بود؛ بودم",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "the",
@@ -1534,7 +1574,8 @@
         {
           "surface": "she's",
           "translationFa": "she's",
-          "translationEn": "she's"
+          "translationEn": "she's",
+          "lexemeId": "en:she-s"
         },
         {
           "surface": "staying",
@@ -1838,7 +1879,8 @@
         {
           "surface": "two",
           "translationFa": "دو",
-          "translationEn": "two"
+          "translationEn": "two",
+          "lexemeId": "en:two"
         },
         {
           "surface": "planes,",
@@ -1903,7 +1945,8 @@
         {
           "surface": "been",
           "translationFa": "بوده",
-          "translationEn": "be (past participle)"
+          "translationEn": "be (past participle)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "what",
@@ -1914,7 +1957,8 @@
         {
           "surface": "it's",
           "translationFa": "it's",
-          "translationEn": "it's"
+          "translationEn": "it's",
+          "lexemeId": "en:it-s"
         },
         {
           "surface": "about",
@@ -1939,7 +1983,8 @@
         {
           "surface": "we'll",
           "translationFa": "we'll",
-          "translationEn": "we'll"
+          "translationEn": "we'll",
+          "lexemeId": "en:we-ll"
         },
         {
           "surface": "go",
@@ -2121,7 +2166,8 @@
         {
           "surface": "we'll",
           "translationFa": "we'll",
-          "translationEn": "we'll"
+          "translationEn": "we'll",
+          "lexemeId": "en:we-ll"
         },
         {
           "surface": "be",
@@ -2246,7 +2292,8 @@
         {
           "surface": "was",
           "translationFa": "بود؛ بودم",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "kissing",
@@ -2275,7 +2322,8 @@
         {
           "surface": "was",
           "translationFa": "بود؛ بودم",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "confused",
@@ -2427,7 +2475,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "so",
@@ -2602,7 +2651,8 @@
         {
           "surface": "knows",
           "translationFa": "knows",
-          "translationEn": "knows"
+          "translationEn": "knows",
+          "lexemeId": "en:knows"
         }
       ]
     },
@@ -2770,7 +2820,8 @@
         {
           "surface": "knows",
           "translationFa": "knows",
-          "translationEn": "knows"
+          "translationEn": "knows",
+          "lexemeId": "en:knows"
         },
         {
           "surface": "what",
@@ -2801,7 +2852,8 @@
         {
           "surface": "was",
           "translationFa": "بود؛ بودم",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "crying",
@@ -2876,7 +2928,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "what",
@@ -2985,7 +3038,8 @@
         {
           "surface": "didn't",
           "translationFa": "انجام دادن / نفی‌ساز",
-          "translationEn": "to do"
+          "translationEn": "to do",
+          "lexemeId": "en:do"
         },
         {
           "surface": "need",
@@ -3063,7 +3117,8 @@
         {
           "surface": "saw",
           "translationFa": "دید",
-          "translationEn": "saw"
+          "translationEn": "saw",
+          "lexemeId": "en:see"
         },
         {
           "surface": "him",
@@ -3123,7 +3178,8 @@
         {
           "surface": "disappeared",
           "translationFa": "ناپدید شد",
-          "translationEn": "disappeared"
+          "translationEn": "disappeared",
+          "lexemeId": "en:disappear"
         },
         {
           "surface": "with",
@@ -3176,7 +3232,8 @@
         {
           "surface": "It's",
           "translationFa": "it's",
-          "translationEn": "it's"
+          "translationEn": "it's",
+          "lexemeId": "en:it-s"
         },
         {
           "surface": "not",
@@ -3199,7 +3256,8 @@
         {
           "surface": "were",
           "translationFa": "بودند؛ بودی",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "both",
@@ -3234,7 +3292,8 @@
         {
           "surface": "were",
           "translationFa": "بودند؛ بودی",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "staying",
@@ -3299,7 +3358,8 @@
         {
           "surface": "wasn't",
           "translationFa": "بودن، شدن",
-          "translationEn": "to be"
+          "translationEn": "to be",
+          "lexemeId": "en:be"
         },
         {
           "surface": "looking",
@@ -3358,7 +3418,8 @@
         {
           "surface": "was",
           "translationFa": "بود؛ بودم",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "never",
@@ -3403,7 +3464,8 @@
         {
           "surface": "were",
           "translationFa": "بودند؛ بودی",
-          "translationEn": "be (past)"
+          "translationEn": "be (past)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "different",
@@ -3427,7 +3489,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "not",
@@ -3473,7 +3536,8 @@
         {
           "surface": "wanted",
           "translationFa": "wanted",
-          "translationEn": "wanted"
+          "translationEn": "wanted",
+          "lexemeId": "en:wanted"
         }
       ]
     },
@@ -3486,7 +3550,8 @@
         {
           "surface": "It's",
           "translationFa": "it's",
-          "translationEn": "it's"
+          "translationEn": "it's",
+          "lexemeId": "en:it-s"
         },
         {
           "surface": "a",
@@ -3579,7 +3644,8 @@
         {
           "surface": "knows",
           "translationFa": "knows",
-          "translationEn": "knows"
+          "translationEn": "knows",
+          "lexemeId": "en:knows"
         },
         {
           "surface": "I'm",
@@ -3666,7 +3732,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "so",
@@ -3841,7 +3908,8 @@
         {
           "surface": "knows",
           "translationFa": "knows",
-          "translationEn": "knows"
+          "translationEn": "knows",
+          "lexemeId": "en:knows"
         }
       ]
     },
@@ -3992,7 +4060,8 @@
         {
           "surface": "is",
           "translationFa": "است؛ هست",
-          "translationEn": "be (present)"
+          "translationEn": "be (present)",
+          "lexemeId": "en:be"
         },
         {
           "surface": "so",
@@ -4167,7 +4236,8 @@
         {
           "surface": "knows",
           "translationFa": "knows",
-          "translationEn": "knows"
+          "translationEn": "knows",
+          "lexemeId": "en:knows"
         }
       ]
     },
@@ -5042,6 +5112,21 @@
           "footerFa": "have – had – had.",
           "footerEn": "Principal parts: have – had – had."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "possess",
+          "translationFa": "داشتن، مالکیت",
+          "translationEn": "own or hold",
+          "faReading": "اون ار هالد"
+        },
+        {
+          "text": "own",
+          "translationFa": "مالکیت داشتن",
+          "translationEn": "have as property",
+          "faReading": "هاوا اس پراپارتی",
+          "lexemeId": "en:own"
+        }
       ]
     },
     {
@@ -5178,7 +5263,21 @@
         "text": "Well, let us go.",
         "translationFa": "خب، بیا بریم.",
         "translationEn": "Well, let us go."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "properly",
+          "translationFa": "به‌درستی",
+          "translationEn": "in a correct way",
+          "faReading": "ین ا کارراکت وای"
+        },
+        {
+          "text": "smoothly",
+          "translationFa": "بدون مشکل",
+          "translationEn": "without difficulty",
+          "faReading": "ویتهااوت دیففیکاولتی"
+        }
+      ]
     },
     {
       "lexemeId": "en:so",
@@ -5195,7 +5294,21 @@
         "text": "So kind.",
         "translationFa": "این‌قدر مهربون.",
         "translationEn": "So kind."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "thus",
+          "translationFa": "بنابراین",
+          "translationEn": "for that reason",
+          "faReading": "فار تهات رااسان"
+        },
+        {
+          "text": "therefore",
+          "translationFa": "پس، از این رو",
+          "translationEn": "for that reason",
+          "faReading": "فار تهات رااسان"
+        }
+      ]
     },
     {
       "lexemeId": "en:just",
@@ -5212,7 +5325,21 @@
         "translationFa": "فقط یه لحظه.",
         "translationEn": "Just a moment."
       },
-      "ipa": "/dʒʌst/"
+      "ipa": "/dʒʌst/",
+      "synonyms": [
+        {
+          "text": "merely",
+          "translationFa": "صرفاً",
+          "translationEn": "only — nothing more",
+          "faReading": "انلی ناتهینگ مارا"
+        },
+        {
+          "text": "simply",
+          "translationFa": "ساده، فقط",
+          "translationEn": "only, nothing more",
+          "faReading": "انلی ناتهینگ مارا"
+        }
+      ]
     },
     {
       "lexemeId": "en:now",
@@ -5229,7 +5356,21 @@
         "text": "Now we go.",
         "translationFa": "حالا می‌ریم.",
         "translationEn": "Now we go."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "currently",
+          "translationFa": "در حال حاضر",
+          "translationEn": "at the present time",
+          "faReading": "ات تها پراسانت تیما"
+        },
+        {
+          "text": "presently",
+          "translationFa": "هم‌اکنون",
+          "translationEn": "soon or now",
+          "faReading": "ساان ار ناو"
+        }
+      ]
     },
     {
       "lexemeId": "en:when",
@@ -5433,7 +5574,21 @@
         "text": "More time.",
         "translationFa": "وقتِ بیشتر.",
         "translationEn": "More time."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "additional",
+          "translationFa": "بیشتر، افزوده",
+          "translationEn": "extra, further",
+          "faReading": "اکسترا فاورتهار"
+        },
+        {
+          "text": "extra",
+          "translationFa": "اضافی",
+          "translationEn": "more than needed",
+          "faReading": "مارا تهان نااداد"
+        }
+      ]
     },
     {
       "lexemeId": "en:very",
@@ -5450,7 +5605,21 @@
         "text": "Very good.",
         "translationFa": "خیلی خوب.",
         "translationEn": "Very good."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "extremely",
+          "translationFa": "به‌شدت",
+          "translationEn": "to a high degree",
+          "faReading": "تا ا هیگه داگراا"
+        },
+        {
+          "text": "highly",
+          "translationFa": "بسیار",
+          "translationEn": "to a great degree",
+          "faReading": "تا ا گراات داگراا"
+        }
+      ]
     },
     {
       "lexemeId": "en:too",
@@ -5467,7 +5636,22 @@
         "text": "Me too.",
         "translationFa": "منم همین‌طور.",
         "translationEn": "Me too."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "also",
+          "translationFa": "نیز، همچنین",
+          "translationEn": "in addition",
+          "faReading": "ین اددیتیان",
+          "lexemeId": "en:also"
+        },
+        {
+          "text": "excessively",
+          "translationFa": "بیش از حد",
+          "translationEn": "more than enough",
+          "faReading": "مارا تهان انااوگه"
+        }
+      ]
     },
     {
       "lexemeId": "en:also",
@@ -5484,7 +5668,21 @@
         "text": "I also like it.",
         "translationFa": "منم دوستش دارم.",
         "translationEn": "I also like it."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "besides",
+          "translationFa": "علاوه بر این",
+          "translationEn": "in addition",
+          "faReading": "ین اددیتیان"
+        },
+        {
+          "text": "as well",
+          "translationFa": "همچنین",
+          "translationEn": "too, in addition",
+          "faReading": "تاا ین اددیتیان"
+        }
+      ]
     },
     {
       "lexemeId": "en:only",
@@ -5501,7 +5699,21 @@
         "translationFa": "فقط تو.",
         "translationEn": "Only you."
       },
-      "ipa": "/ˈoʊnli/"
+      "ipa": "/ˈoʊnli/",
+      "synonyms": [
+        {
+          "text": "solely",
+          "translationFa": "فقط، تنها",
+          "translationEn": "nothing more than",
+          "faReading": "ناتهینگ مارا تهان"
+        },
+        {
+          "text": "merely",
+          "translationFa": "صرفاً",
+          "translationEn": "just, nothing more",
+          "faReading": "جاوست ناتهینگ مارا"
+        }
+      ]
     },
     {
       "lexemeId": "en:still",
@@ -5518,7 +5730,21 @@
         "text": "Still here.",
         "translationFa": "هنوز اینجا.",
         "translationEn": "Still here."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "yet",
+          "translationFa": "هنوز",
+          "translationEn": "up to now",
+          "faReading": "اوپ تا ناو"
+        },
+        {
+          "text": "yet again",
+          "translationFa": "باز هم",
+          "translationEn": "once more",
+          "faReading": "انکا مارا"
+        }
+      ]
     },
     {
       "lexemeId": "en:up",
@@ -5535,7 +5761,21 @@
         "text": "Pick up the pen.",
         "translationFa": "خودکار رو بردار.",
         "translationEn": "Pick up the pen."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "upward",
+          "translationFa": "به سمت بالا",
+          "translationEn": "toward a higher place",
+          "faReading": "تاوارد ا هیگهار پلاکا"
+        },
+        {
+          "text": "aloft",
+          "translationFa": "در هوا، بالا",
+          "translationEn": "in the air",
+          "faReading": "ین تها ایر"
+        }
+      ]
     },
     {
       "lexemeId": "en:down",
@@ -5552,7 +5792,21 @@
         "text": "Sit down.",
         "translationFa": "بشین.",
         "translationEn": "Sit down."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "downward",
+          "translationFa": "به سمت پایین",
+          "translationEn": "toward a lower place",
+          "faReading": "تاوارد ا لاوار پلاکا"
+        },
+        {
+          "text": "below",
+          "translationFa": "پایین‌تر",
+          "translationEn": "at a lower level",
+          "faReading": "ات ا لاوار لاوال"
+        }
+      ]
     },
     {
       "lexemeId": "en:out",
@@ -5569,7 +5823,22 @@
         "text": "Go out.",
         "translationFa": "بیرون برو.",
         "translationEn": "Go out."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "outside",
+          "translationFa": "بیرون",
+          "translationEn": "not inside",
+          "faReading": "نات ینسیدا"
+        },
+        {
+          "text": "away",
+          "translationFa": "دور",
+          "translationEn": "at a distance",
+          "faReading": "ات ا دیستانکا",
+          "lexemeId": "en:away"
+        }
+      ]
     },
     {
       "lexemeId": "en:about",
@@ -5620,7 +5889,21 @@
         "text": "Over the hill.",
         "translationFa": "رویِ تپه.",
         "translationEn": "Over the hill."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "above",
+          "translationFa": "بالای، بر فراز",
+          "translationEn": "at a higher level",
+          "faReading": "ات ا هیگهار لاوال"
+        },
+        {
+          "text": "across",
+          "translationFa": "از سر تا سر",
+          "translationEn": "from one side to the other",
+          "faReading": "فرام انا سیدا تا تها اتهار"
+        }
+      ]
     },
     {
       "lexemeId": "en:under",
@@ -5654,7 +5937,21 @@
         "text": "Eat, then sleep.",
         "translationFa": "بخور، بعد بخواب.",
         "translationEn": "Eat, then sleep."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "next",
+          "translationFa": "سپس، بعد",
+          "translationEn": "after that",
+          "faReading": "افتار تهات"
+        },
+        {
+          "text": "afterwards",
+          "translationFa": "بعداً",
+          "translationEn": "later on",
+          "faReading": "لاتار ان"
+        }
+      ]
     },
     {
       "lexemeId": "en:there",
@@ -5671,7 +5968,21 @@
         "text": "There it is.",
         "translationFa": "اونجاست.",
         "translationEn": "There it is."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "over there",
+          "translationFa": "آنجا، اون‌طرف",
+          "translationEn": "in that place",
+          "faReading": "ین تهات پلاکا"
+        },
+        {
+          "text": "in that place",
+          "translationFa": "در آن مکان",
+          "translationEn": "at that location",
+          "faReading": "ات تهات لاکاتیان"
+        }
+      ]
     },
     {
       "lexemeId": "en:here",
@@ -5688,7 +5999,21 @@
         "text": "Come here.",
         "translationFa": "بیا اینجا.",
         "translationEn": "Come here."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "in this place",
+          "translationFa": "در این مکان",
+          "translationEn": "at this spot",
+          "faReading": "ات تهیس سپات"
+        },
+        {
+          "text": "around here",
+          "translationFa": "این‌جا، اطراف اینجا",
+          "translationEn": "near this place",
+          "faReading": "ناار تهیس پلاکا"
+        }
+      ]
     },
     {
       "lexemeId": "en:love",
@@ -5790,6 +6115,20 @@
           "footerFa": "love – loved – loved.",
           "footerEn": "Principal parts: love – loved – loved."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "adore",
+          "translationFa": "عشق ورزیدن، پرستیدن",
+          "translationEn": "love deeply",
+          "faReading": "لاوا دااپلی"
+        },
+        {
+          "text": "cherish",
+          "translationFa": "گرامی داشتن",
+          "translationEn": "hold dear",
+          "faReading": "هالد داار"
+        }
       ]
     },
     {
@@ -5841,7 +6180,21 @@
         "text": "I am going home.",
         "translationFa": "دارم می‌رم خونه.",
         "translationEn": "I am going home."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "house",
+          "translationFa": "خانه، منزل",
+          "translationEn": "where one lives",
+          "faReading": "وهارا انا لیواس"
+        },
+        {
+          "text": "at home",
+          "translationFa": "در خانه",
+          "translationEn": "inside one's house",
+          "faReading": "ینسیدا اناس هااوسا"
+        }
+      ]
     },
     {
       "lexemeId": "en:light",
@@ -5858,7 +6211,21 @@
         "text": "The light is soft.",
         "translationFa": "نور ملایمه.",
         "translationEn": "The light is soft."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "bright",
+          "translationFa": "روشن، پرنور",
+          "translationEn": "giving much light",
+          "faReading": "گیوینگ ماوکه لیگهت"
+        },
+        {
+          "text": "pale",
+          "translationFa": "کم‌رنگ، رنگ‌پریده",
+          "translationEn": "not deep in color",
+          "faReading": "نات دااپ ین کالار"
+        }
+      ]
     },
     {
       "lexemeId": "en:day",
@@ -6079,6 +6446,20 @@
           "footerFa": "live – lived – lived.",
           "footerEn": "Principal parts: live – lived – lived."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "reside",
+          "translationFa": "زندگی کردن، سکونت داشتن",
+          "translationEn": "make one's home",
+          "faReading": "ماکا اناس هاما"
+        },
+        {
+          "text": "dwell",
+          "translationFa": "مسکن گزیدن",
+          "translationEn": "live in a place",
+          "faReading": "لیوا ین ا پلاکا"
+        }
       ]
     },
     {
@@ -6147,7 +6528,21 @@
         "text": "An old book.",
         "translationFa": "یه کتابِ قدیمی.",
         "translationEn": "An old book."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "aged",
+          "translationFa": "کهنه، قدیمی",
+          "translationEn": "having existed long",
+          "faReading": "هاوینگ اکسیستاد لانگ"
+        },
+        {
+          "text": "former",
+          "translationFa": "پیشین، سابق",
+          "translationEn": "of an earlier time",
+          "faReading": "اف ان اارلیار تیما"
+        }
+      ]
     },
     {
       "lexemeId": "en:man",
@@ -6300,6 +6695,20 @@
           "footerFa": "play – played – played.",
           "footerEn": "Principal parts: play – played – played."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "engage",
+          "translationFa": "درگیر شدن، بازی کردن",
+          "translationEn": "take part in",
+          "faReading": "تاکا پارت ین"
+        },
+        {
+          "text": "perform",
+          "translationFa": "اجرا کردن",
+          "translationEn": "play music or a role",
+          "faReading": "پلای ماوسیک ار ا رالا"
+        }
       ]
     },
     {
@@ -6401,6 +6810,20 @@
           "introEn": "The table shows find in the present simple; in the song the word appears where the verb is not fully inflected.",
           "footerFa": "find – found – found.",
           "footerEn": "Principal parts: find – found – found."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "discover",
+          "translationFa": "کشف کردن، یافتن",
+          "translationEn": "come upon by chance",
+          "faReading": "کاما اوپان بی کهانکا"
+        },
+        {
+          "text": "locate",
+          "translationFa": "مکان‌یابی کردن",
+          "translationEn": "find the place of",
+          "faReading": "فیند تها پلاکا اف"
         }
       ]
     },
@@ -6521,6 +6944,20 @@
           "footerFa": "take – took – taken.",
           "footerEn": "Principal parts: take – took – taken."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "grab",
+          "translationFa": "گرفتن، چنگ زدن",
+          "translationEn": "take hold of",
+          "faReading": "تاکا هالد اف"
+        },
+        {
+          "text": "seize",
+          "translationFa": "تصاحب کردن",
+          "translationEn": "grab firmly",
+          "faReading": "گراب فیرملی"
+        }
       ]
     },
     {
@@ -6639,6 +7076,20 @@
           "introEn": "In «When she was kissing him, how I was confused about» “kissing” follows an auxiliary/modal, so the verb itself is not inflected there. The table reviews the forms across persons.",
           "footerFa": "kiss – kissed – kissed.",
           "footerEn": "Principal parts: kiss – kissed – kissed."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "peck",
+          "translationFa": "بوس کوچک زدن",
+          "translationEn": "a quick kiss",
+          "faReading": "ا کاویکک کیسس"
+        },
+        {
+          "text": "caress",
+          "translationFa": "نوازش کردن",
+          "translationEn": "touch lovingly",
+          "faReading": "تااوکه لاوینگلی"
         }
       ]
     },
@@ -6793,6 +7244,20 @@
           "footerFa": "back – backed – backed.",
           "footerEn": "Principal parts: back – backed – backed."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "backward",
+          "translationFa": "به عقب، رو به پس",
+          "translationEn": "toward the rear",
+          "faReading": "تاوارد تها راار"
+        },
+        {
+          "text": "behind",
+          "translationFa": "عقب، پشت",
+          "translationEn": "at the rear",
+          "faReading": "ات تها راار"
+        }
       ]
     },
     {
@@ -6895,6 +7360,20 @@
           "footerFa": "work – worked – worked.",
           "footerEn": "Principal parts: work – worked – worked."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "labor",
+          "translationFa": "کار کردن، زحمت کشیدن",
+          "translationEn": "do physical or mental work",
+          "faReading": "دا پهیسیکال ار مانتال وارک"
+        },
+        {
+          "text": "toil",
+          "translationFa": "سخت کار کردن، رنج کشیدن",
+          "translationEn": "work hard with effort",
+          "faReading": "وارک هارد ویته اففارت"
+        }
       ]
     },
     {
@@ -6912,7 +7391,21 @@
         "translationFa": "قبل از خوردن دستت رو بشور.",
         "translationEn": "Wash before you eat."
       },
-      "ipa": "/bɪˈfɔːr/"
+      "ipa": "/bɪˈfɔːr/",
+      "synonyms": [
+        {
+          "text": "earlier",
+          "translationFa": "پیش‌تر، زودتر",
+          "translationEn": "at an earlier time",
+          "faReading": "ات ان اارلیار تیما"
+        },
+        {
+          "text": "previously",
+          "translationFa": "قبلاً، پیش از این",
+          "translationEn": "in a past time",
+          "faReading": "ین ا پاست تیما"
+        }
+      ]
     },
     {
       "lexemeId": "en:off",
@@ -6929,7 +7422,23 @@
         "text": "Get off the bus.",
         "translationFa": "از اتوبوس پیاده شو.",
         "translationEn": "Get off the bus."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "away",
+          "translationFa": "دور، کنار",
+          "translationEn": "at a distance",
+          "faReading": "ات ا دیستانکا",
+          "lexemeId": "en:away"
+        },
+        {
+          "text": "out",
+          "translationFa": "بیرون، قطع",
+          "translationEn": "no longer on or working",
+          "faReading": "نا لانگار ان ار وارکینگ",
+          "lexemeId": "en:out"
+        }
+      ]
     },
     {
       "lexemeId": "en:place",
@@ -7030,6 +7539,20 @@
           "introEn": "“place” in «Now she's staying at my place, and loves the way I treat her» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "place – placed – placed.",
           "footerEn": "Principal parts: place – placed – placed."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "spot",
+          "translationFa": "جا، نقطه",
+          "translationEn": "a particular spot",
+          "faReading": "ا پارتیکاولار سپات"
+        },
+        {
+          "text": "location",
+          "translationFa": "مکان، محل",
+          "translationEn": "where something is",
+          "faReading": "وهارا ساماتهینگ یس"
         }
       ]
     },
@@ -7133,6 +7656,20 @@
           "footerFa": "tell – told – told.",
           "footerEn": "Principal parts: tell – told – told."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "inform",
+          "translationFa": "خبر دادن، آگاه ساختن",
+          "translationEn": "let someone know",
+          "faReading": "لات ساماانا کناو"
+        },
+        {
+          "text": "relate",
+          "translationFa": "بازگو کردن، روایت کردن",
+          "translationEn": "tell a story",
+          "faReading": "تالل ا ستاری"
+        }
       ]
     },
     {
@@ -7150,7 +7687,21 @@
         "translationFa": "ما هم‌سنیم.",
         "translationEn": "We are the same age."
       },
-      "ipa": "/seɪm/"
+      "ipa": "/seɪm/",
+      "synonyms": [
+        {
+          "text": "identical",
+          "translationFa": "یکسان، عین هم",
+          "translationEn": "exactly alike",
+          "faReading": "اکساکتلی الیکا"
+        },
+        {
+          "text": "similar",
+          "translationFa": "مشابه، مانند",
+          "translationEn": "alike in some ways",
+          "faReading": "الیکا ین ساما وایس"
+        }
+      ]
     },
     {
       "lexemeId": "en:part",
@@ -7269,6 +7820,20 @@
           "footerFa": "keep – kept – kept.",
           "footerEn": "Principal parts: keep – kept – kept."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "retain",
+          "translationFa": "نگه داشتن، حفظ کردن",
+          "translationEn": "continue to have",
+          "faReading": "کانتیناوا تا هاوا"
+        },
+        {
+          "text": "preserve",
+          "translationFa": "حفظ کردن",
+          "translationEn": "keep safe",
+          "faReading": "کااپ سافا"
+        }
       ]
     },
     {
@@ -7370,6 +7935,20 @@
           "introEn": "“make” in «But me and her, we make money the same way» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "make – made – made.",
           "footerEn": "Principal parts: make – made – made."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "create",
+          "translationFa": "ساختن، آفریدن",
+          "translationEn": "bring into existence",
+          "faReading": "برینگ ینتا اکسیستانکا"
+        },
+        {
+          "text": "build",
+          "translationFa": "بنا کردن",
+          "translationEn": "construct",
+          "faReading": "کانستراوکت"
         }
       ]
     },
@@ -7473,6 +8052,20 @@
           "footerFa": "hope – hoped – hoped.",
           "footerEn": "Principal parts: hope – hoped – hoped."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "wish",
+          "translationFa": "آرزو کردن، امید داشتن",
+          "translationEn": "want something to happen",
+          "faReading": "وانت ساماتهینگ تا هاپپان"
+        },
+        {
+          "text": "expect",
+          "translationFa": "انتظار داشتن",
+          "translationEn": "look forward to",
+          "faReading": "لااک فاروارد تا"
+        }
       ]
     },
     {
@@ -7575,6 +8168,21 @@
           "footerFa": "think – thought – thought.",
           "footerEn": "Principal parts: think – thought – thought."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "believe",
+          "translationFa": "باور کردن، پنداشتن",
+          "translationEn": "hold as true",
+          "faReading": "هالد اس تراوا"
+        },
+        {
+          "text": "reckon",
+          "translationFa": "گمان کردن",
+          "translationEn": "suppose, think",
+          "faReading": "ساوپپاسا تهینک",
+          "lexemeId": "en:reckon"
+        }
       ]
     },
     {
@@ -7592,7 +8200,21 @@
         "translationFa": "جوابِ درست.",
         "translationEn": "The right answer."
       },
-      "ipa": "/raɪt/"
+      "ipa": "/raɪt/",
+      "synonyms": [
+        {
+          "text": "correct",
+          "translationFa": "درست، صحیح",
+          "translationEn": "true, not wrong",
+          "faReading": "تراوا نات ورانگ"
+        },
+        {
+          "text": "proper",
+          "translationFa": "مناسب، شایسته",
+          "translationEn": "of the right kind",
+          "faReading": "اف تها ریگهت کیند"
+        }
+      ]
     },
     {
       "lexemeId": "en:hard",
@@ -7609,7 +8231,21 @@
         "text": "A hard question.",
         "translationFa": "سوالِ سخت.",
         "translationEn": "A hard question."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "difficult",
+          "translationFa": "سخت، دشوار",
+          "translationEn": "not easy",
+          "faReading": "نات ااسی"
+        },
+        {
+          "text": "firm",
+          "translationFa": "محکم، سفت",
+          "translationEn": "not soft",
+          "faReading": "نات سافت"
+        }
+      ]
     },
     {
       "lexemeId": "en:loud",
@@ -7626,7 +8262,21 @@
         "text": "Speak loud and clear.",
         "translationFa": "بلند و واضح حرف بزن.",
         "translationEn": "Speak loud and clear."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "noisy",
+          "translationFa": "پرسروصدا",
+          "translationEn": "full of noise",
+          "faReading": "فاولل اف نایسا"
+        },
+        {
+          "text": "deafening",
+          "translationFa": "گوش‌خراش",
+          "translationEn": "very loud",
+          "faReading": "واری لااود"
+        }
+      ]
     },
     {
       "lexemeId": "en:baby",
@@ -7673,9 +8323,9 @@
       "partEn": "interjection / discourse particle",
       "tone": "blue",
       "example": {
-        "text": "Ah-lah-m-lah-lah",
-        "translationFa": "Ah - lah - m - lah - lah",
-        "translationEn": "Ah-lah-m-lah-lah"
+        "text": "The singer ended with a la-la refrain.",
+        "translationFa": "خواننده با تک‌گویی لالا تمام کرد.",
+        "translationEn": "The singer ended with a la-la refrain."
       },
       "ipa": "/lɑː/"
     },
@@ -7690,9 +8340,9 @@
       "partEn": "auxiliary verb / negation",
       "tone": "blue",
       "example": {
-        "text": "She said, \"Don't you worry, if I disappear\"",
-        "translationFa": "She said , \" Don't تو worry , if من disappear \"",
-        "translationEn": "She said, \"Don't you worry, if I disappear\""
+        "text": "Don't leave your keys on the table.",
+        "translationFa": "کلیدهایت را روی میز جا نگذار.",
+        "translationEn": "Don't leave your keys on the table."
       },
       "ipa": "/doʊnt/"
     },
@@ -7796,6 +8446,20 @@
           "footerFa": "know – knew – known.",
           "footerEn": "Principal parts: know – knew – known."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "understand",
+          "translationFa": "فهمیدن، دانستن",
+          "translationEn": "grasp the meaning of",
+          "faReading": "گراسپ تها ماانینگ اف"
+        },
+        {
+          "text": "recognize",
+          "translationFa": "شناختن",
+          "translationEn": "know who or what",
+          "faReading": "کناو وها ار وهات"
+        }
       ]
     },
     {
@@ -7809,9 +8473,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "I don't wanna know that, babe",
-        "translationFa": "من don't wanna دانستن آن , babe",
-        "translationEn": "I don't wanna know that, babe"
+        "text": "Babe, could you close the window?",
+        "translationFa": "عزیزم، می‌شود پنجره را ببندی؟",
+        "translationEn": "Babe, could you close the window?"
       },
       "ipa": "/beɪb/",
       "tables": [
@@ -8000,6 +8664,20 @@
           "footerFa": "want – wanted – wanted. (wanna در آهنگ همین شکل است)",
           "footerEn": "Principal parts: want – wanted – wanted."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "want to",
+          "translationFa": "می‌خواهم",
+          "translationEn": "wish to",
+          "faReading": "ویسه تا"
+        },
+        {
+          "text": "would like to",
+          "translationFa": "دوست دارم",
+          "translationEn": "would care to",
+          "faReading": "وااولد کارا تا"
+        }
       ]
     },
     {
@@ -8013,9 +8691,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "I told her I'm not really looking for another mistake",
-        "translationFa": "من told her من نه really به‌نظر رسیدن برای دیگر mistake",
-        "translationEn": "I told her I'm not really looking for another mistake"
+        "text": "I told you to bring a jacket.",
+        "translationFa": "بهت گفتم کت بیاور.",
+        "translationEn": "I told you to bring a jacket."
       },
       "ipa": "/toʊld/",
       "tables": [
@@ -8102,6 +8780,18 @@
           "footerFa": "tell – told – told. (told در آهنگ همین شکل است)",
           "footerEn": "Principal parts: tell – told – told."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "inform",
+          "translationFa": "خبر دادن، آگاه ساختن",
+          "translationEn": "let someone know"
+        },
+        {
+          "text": "relate",
+          "translationFa": "بازگو کردن، روایت کردن",
+          "translationEn": "tell a story"
+        }
       ]
     },
     {
@@ -8115,9 +8805,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "I told her, she knows",
-        "translationFa": "من told her , she دانستن",
-        "translationEn": "I told her, she knows"
+        "text": "Nobody knows the real story.",
+        "translationFa": "هیچ‌کس داستان واقعی را نمی‌داند.",
+        "translationEn": "Nobody knows the real story."
       },
       "ipa": "/noʊz/",
       "tables": [
@@ -8204,6 +8894,18 @@
           "footerFa": "know – knew – known. (knows در آهنگ همین شکل است)",
           "footerEn": "Principal parts: know – knew – known."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "understand",
+          "translationFa": "فهمیدن، دانستن",
+          "translationEn": "grasp the meaning of"
+        },
+        {
+          "text": "recognize",
+          "translationFa": "شناختن",
+          "translationEn": "know who or what"
+        }
       ]
     },
     {
@@ -8221,7 +8923,21 @@
         "translationFa": "هیچ‌وقت قبل خواب نمی‌خورم.",
         "translationEn": "I never eat before bed."
       },
-      "ipa": "/nɛvɝ/"
+      "ipa": "/nɛvɝ/",
+      "synonyms": [
+        {
+          "text": "at no time",
+          "translationFa": "هرگز، در هیچ زمان",
+          "translationEn": "not ever",
+          "faReading": "نات اوار"
+        },
+        {
+          "text": "hardly ever",
+          "translationFa": "تقریباً هرگز",
+          "translationEn": "almost not at any time",
+          "faReading": "الماست نات ات انی تیما"
+        }
+      ]
     },
     {
       "lexemeId": "en:aim",
@@ -8234,9 +8950,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "Take aim and reload",
-        "translationFa": "گرفتن aim و reload",
-        "translationEn": "Take aim and reload"
+        "text": "Aim carefully before you shoot.",
+        "translationFa": "قبل از شلیک خوب نشانه بگیر.",
+        "translationEn": "Aim carefully before you shoot."
       },
       "ipa": "/eɪm/",
       "tables": [
@@ -8323,6 +9039,20 @@
           "footerFa": "aim – aimed – aimed.",
           "footerEn": "Principal parts: aim – aimed – aimed."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "target",
+          "translationFa": "نشانه گرفتن، هدف گرفتن",
+          "translationEn": "point at a target",
+          "faReading": "پاینت ات ا تارگات"
+        },
+        {
+          "text": "intend",
+          "translationFa": "قصد کردن، نیت داشتن",
+          "translationEn": "plan to do",
+          "faReading": "پلان تا دا"
+        }
       ]
     },
     {
@@ -8336,11 +9066,25 @@
       "partEn": "adjective",
       "tone": "blue",
       "example": {
-        "text": "That heart is so cold",
-        "translationFa": "آن قلب است so سرد",
-        "translationEn": "That heart is so cold"
+        "text": "The coffee is cold already.",
+        "translationFa": "قهوه از قبل سرد شده است.",
+        "translationEn": "The coffee is cold already."
       },
-      "ipa": "/koʊld/"
+      "ipa": "/koʊld/",
+      "synonyms": [
+        {
+          "text": "chilly",
+          "translationFa": "سرد، خنک",
+          "translationEn": "uncomfortably cool",
+          "faReading": "اونکامفارتابلی کاال"
+        },
+        {
+          "text": "freezing",
+          "translationFa": "یخ‌زده، بسیار سرد",
+          "translationEn": "extremely cold",
+          "faReading": "اکسترامالی کالد"
+        }
+      ]
     },
     {
       "lexemeId": "en:i-m",
@@ -8353,9 +9097,9 @@
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
       "example": {
-        "text": "I told her I'm not really looking for another mistake",
-        "translationFa": "من told her من نه really به‌نظر رسیدن برای دیگر mistake",
-        "translationEn": "I told her I'm not really looking for another mistake"
+        "text": "I'm glad you came to see us.",
+        "translationFa": "خوشحالم که آمدی ما را ببینی.",
+        "translationEn": "I'm glad you came to see us."
       },
       "ipa": "/ɪm/"
     },
@@ -8370,9 +9114,9 @@
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
       "example": {
-        "text": "I told her I'm not really looking for another mistake",
-        "translationFa": "من told her من نه really به‌نظر رسیدن برای دیگر mistake",
-        "translationEn": "I told her I'm not really looking for another mistake"
+        "text": "I'm looking for my passport.",
+        "translationFa": "دارم دنبال پاسپورتم می‌گردم.",
+        "translationEn": "I'm looking for my passport."
       },
       "ipa": "/lʊkɪŋ/",
       "tables": [
@@ -8458,6 +9202,18 @@
           "introEn": "“looking” in «I told her I'm not really looking for another mistake» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "look – looked – looked. (looking در آهنگ همین شکل است)",
           "footerEn": "Principal parts: look – looked – looked."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "glance",
+          "translationFa": "نگاه کردن، خیره شدن",
+          "translationEn": "look quickly"
+        },
+        {
+          "text": "gaze",
+          "translationFa": "خیره شدن",
+          "translationEn": "look steadily"
         }
       ]
     },
@@ -8561,6 +9317,20 @@
           "footerFa": "own – owned – owned.",
           "footerEn": "Principal parts: own – owned – owned."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "possess",
+          "translationFa": "مالکیت داشتن، داشتن",
+          "translationEn": "have as property",
+          "faReading": "هاوا اس پراپارتی"
+        },
+        {
+          "text": "hold",
+          "translationFa": "در اختیار داشتن",
+          "translationEn": "have in one's hands",
+          "faReading": "هاوا ین اناس هاندس"
+        }
       ]
     },
     {
@@ -8574,9 +9344,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "Take aim and reload",
-        "translationFa": "گرفتن aim و reload",
-        "translationEn": "Take aim and reload"
+        "text": "The printer needs a reload of paper.",
+        "translationFa": "پرینتر دوباره به کاغذ نیاز دارد.",
+        "translationEn": "The printer needs a reload of paper."
       },
       "ipa": "/ɹiːloʊd/",
       "tables": [
@@ -8676,9 +9446,9 @@
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
       "example": {
-        "text": "She's singing",
-        "translationFa": "She's singing",
-        "translationEn": "She's singing"
+        "text": "The birds are singing in the garden.",
+        "translationFa": "پرندگان در باغ آواز می‌خوانند.",
+        "translationEn": "The birds are singing in the garden."
       },
       "ipa": "/sɪŋɪŋ/",
       "tables": [
@@ -8765,6 +9535,18 @@
           "footerFa": "sing – sang – sung. (singing در آهنگ همین شکل است)",
           "footerEn": "Principal parts: sing – sang – sung."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "vocalizing",
+          "translationFa": "آواز خواندن",
+          "translationEn": "making music with the voice"
+        },
+        {
+          "text": "chanting",
+          "translationFa": "سرود خواندن",
+          "translationEn": "singing rhythmically"
+        }
       ]
     },
     {
@@ -8782,7 +9564,19 @@
         "translationFa": "لطفاً دارو رو دور از دسترس کودکان نگه دار.",
         "translationEn": "Please keep the medicine away from children."
       },
-      "ipa": "/ʌweɪ/"
+      "ipa": "/ʌweɪ/",
+      "synonyms": [
+        {
+          "text": "elsewhere",
+          "translationFa": "جای دیگر، دور",
+          "translationEn": "in another place"
+        },
+        {
+          "text": "far off",
+          "translationFa": "دور، مدور",
+          "translationEn": "at a distance"
+        }
+      ]
     },
     {
       "lexemeId": "en:get",
@@ -8884,6 +9678,20 @@
           "footerFa": "get – got – got/gotten.",
           "footerEn": "Principal parts: get – got – got/gotten."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "obtain",
+          "translationFa": "به دست آوردن",
+          "translationEn": "come to have",
+          "faReading": "کاما تا هاوا"
+        },
+        {
+          "text": "receive",
+          "translationFa": "دریافت کردن",
+          "translationEn": "be given",
+          "faReading": "با گیوان"
+        }
       ]
     },
     {
@@ -8897,9 +9705,9 @@
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
       "example": {
-        "text": "And those shows have never been what it's about",
-        "translationFa": "و those shows داشتن هرگز بوده چه آن about",
-        "translationEn": "And those shows have never been what it's about"
+        "text": "It's too early for breakfast.",
+        "translationFa": "هنوز برای صبحانه زود است.",
+        "translationEn": "It's too early for breakfast."
       },
       "ipa": "/ɪts/"
     },
@@ -8965,9 +9773,9 @@
       "partEn": "pronoun + modal contraction",
       "tone": "blue",
       "example": {
-        "text": "We'll be in between the sheets 'til the late a.m.",
-        "translationFa": "ما بودن در between sheets ' til late یک . m .",
-        "translationEn": "We'll be in between the sheets 'til the late a.m."
+        "text": "We'll meet you outside the cinema.",
+        "translationFa": "بیرون سینما با هم قرار می‌گذاریم.",
+        "translationEn": "We'll meet you outside the cinema."
       },
       "ipa": "/wɛl/"
     },
@@ -8982,9 +9790,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "Maybe we'll go together, and just figure it out",
-        "translationFa": "شاید ما رفتن together , و just figure آن بیرون",
-        "translationEn": "Maybe we'll go together, and just figure it out"
+        "text": "Can you figure out this puzzle?",
+        "translationFa": "می‌توانی این معما را حل کنی؟",
+        "translationEn": "Can you figure out this puzzle?"
       },
       "ipa": "/fɪɡjɝ/",
       "tables": [
@@ -9084,9 +9892,9 @@
       "partEn": "noun",
       "tone": "blue",
       "example": {
-        "text": "On my hotel door",
-        "translationFa": "ادامه ـم hotel door",
-        "translationEn": "On my hotel door"
+        "text": "The hotel overlooks the bay.",
+        "translationFa": "هتل روی خلیج مشرف است.",
+        "translationEn": "The hotel overlooks the bay."
       },
       "ipa": "/hoʊtɛl/"
     },
@@ -9101,9 +9909,9 @@
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
       "example": {
-        "text": "I'd rather put on a film with you and sit on the couch",
-        "translationFa": "من rather put ادامه یک film با تو و sit ادامه couch",
-        "translationEn": "I'd rather put on a film with you and sit on the couch"
+        "text": "I'd like a cup of tea, please.",
+        "translationFa": "یک فنجان چای می‌خواهم، لطفاً.",
+        "translationEn": "I'd like a cup of tea, please."
       },
       "ipa": "/ɪd/"
     },
@@ -9207,6 +10015,20 @@
           "footerFa": "like – liked – liked.",
           "footerEn": "Principal parts: like – liked – liked."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "enjoy",
+          "translationFa": "لذت بردن، پسندیدن",
+          "translationEn": "find pleasant",
+          "faReading": "فیند پلااسانت"
+        },
+        {
+          "text": "fancy",
+          "translationFa": "خوش آمدن",
+          "translationEn": "be attracted to",
+          "faReading": "با اتتراکتاد تا"
+        }
       ]
     },
     {
@@ -9309,6 +10131,18 @@
           "footerFa": "lose – lost – lost. (lost در آهنگ همین شکل است)",
           "footerEn": "Principal parts: lose – lost – lost."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "missing",
+          "translationFa": "مفقود، گم شده",
+          "translationEn": "not to be found"
+        },
+        {
+          "text": "gone astray",
+          "translationFa": "سرگشته، گم شده",
+          "translationEn": "off the right path"
+        }
       ]
     },
     {
@@ -9326,7 +10160,19 @@
         "translationFa": "شاید قطار بعدی خلوت‌تر باشه.",
         "translationEn": "Maybe the next train will be quieter."
       },
-      "ipa": "/meɪbiː/"
+      "ipa": "/meɪbiː/",
+      "synonyms": [
+        {
+          "text": "perhaps",
+          "translationFa": "شاید، ممکن است",
+          "translationEn": "possibly"
+        },
+        {
+          "text": "possibly",
+          "translationFa": "احتمالاً",
+          "translationEn": "it may be"
+        }
+      ]
     },
     {
       "lexemeId": "en:put",
@@ -9428,6 +10274,21 @@
           "footerFa": "put – put – put.",
           "footerEn": "Principal parts: put – put – put."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "place",
+          "translationFa": "قرار دادن، گذاشتن",
+          "translationEn": "put in a place",
+          "faReading": "پاوت ین ا پلاکا",
+          "lexemeId": "en:place"
+        },
+        {
+          "text": "set",
+          "translationFa": "نهادن",
+          "translationEn": "put in position",
+          "faReading": "پاوت ین پاسیتیان"
+        }
       ]
     },
     {
@@ -9441,9 +10302,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "She said, \"Don't you worry, if I disappear\"",
-        "translationFa": "She said , \" Don't تو worry , if من disappear \"",
-        "translationEn": "She said, \"Don't you worry, if I disappear\""
+        "text": "He said he would come later.",
+        "translationFa": "گفت بعداً می‌آید.",
+        "translationEn": "He said he would come later."
       },
       "ipa": "/sɛd/",
       "tables": [
@@ -9530,6 +10391,19 @@
           "footerFa": "say – said – said. (said در آهنگ همین شکل است)",
           "footerEn": "Principal parts: say – said – said."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "tell",
+          "translationFa": "گفتن، بازگو کردن",
+          "translationEn": "speak to someone",
+          "lexemeId": "en:tell"
+        },
+        {
+          "text": "state",
+          "translationFa": "بیان کردن",
+          "translationEn": "express plainly"
+        }
       ]
     },
     {
@@ -9543,9 +10417,9 @@
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
       "example": {
-        "text": "She's singing",
-        "translationFa": "She's singing",
-        "translationEn": "She's singing"
+        "text": "She's studying medicine at university.",
+        "translationFa": "او در دانشگاه پزشکی می‌خواند.",
+        "translationEn": "She's studying medicine at university."
       },
       "ipa": "/ʃiz/"
     },
@@ -9560,9 +10434,9 @@
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
       "example": {
-        "text": "Now she's staying at my place, and loves the way I treat her",
-        "translationFa": "حالا she's staying at ـم جا , و دوست داشتن way من treat her",
-        "translationEn": "Now she's staying at my place, and loves the way I treat her"
+        "text": "We're staying with relatives this week.",
+        "translationFa": "این هفته پیش اقوام می‌مانیم.",
+        "translationEn": "We're staying with relatives this week."
       },
       "ipa": "/steɪɪŋ/",
       "tables": [
@@ -9648,6 +10522,18 @@
           "introEn": "“staying” in «Now she's staying at my place, and loves the way I treat her» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "stay – stayed – stayed. (staying در آهنگ همین شکل است)",
           "footerEn": "Principal parts: stay – stayed – stayed."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "remain",
+          "translationFa": "ماندن، باقی ماندن",
+          "translationEn": "continue to be"
+        },
+        {
+          "text": "linger",
+          "translationFa": "درنگ کردن، ماندن",
+          "translationEn": "stay a while"
         }
       ]
     },
@@ -9751,6 +10637,20 @@
           "footerFa": "want – wanted – wanted.",
           "footerEn": "Principal parts: want – wanted – wanted."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "desire",
+          "translationFa": "میل، خواستن",
+          "translationEn": "wish for",
+          "faReading": "ویسه فار"
+        },
+        {
+          "text": "crave",
+          "translationFa": "شدیداً خواستن",
+          "translationEn": "want strongly",
+          "faReading": "وانت سترانگلی"
+        }
       ]
     },
     {
@@ -9764,9 +10664,9 @@
       "partEn": "verb (past)/adjective",
       "tone": "blue",
       "example": {
-        "text": "Baby, if you wanted me, then you should have just said",
-        "translationFa": "Baby , if تو wanted me , then تو should داشتن just said",
-        "translationEn": "Baby, if you wanted me, then you should have just said"
+        "text": "He wanted a quiet place to read.",
+        "translationFa": "جای ساکتی برای خواندن می‌خواست.",
+        "translationEn": "He wanted a quiet place to read."
       },
       "ipa": "/wɔːntɪd/",
       "tables": [
@@ -9853,6 +10753,18 @@
           "footerFa": "want – wanted – wanted. (wanted در آهنگ همین شکل است)",
           "footerEn": "Principal parts: want – wanted – wanted."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "desire",
+          "translationFa": "میل، خواستن",
+          "translationEn": "wish for"
+        },
+        {
+          "text": "crave",
+          "translationFa": "شدیداً خواستن",
+          "translationEn": "want strongly"
+        }
       ]
     },
     {
@@ -9870,7 +10782,21 @@
         "translationFa": "لطفاً جملهٔ آخر رو دوباره بخوان.",
         "translationEn": "Please read the last sentence again."
       },
-      "ipa": "/ʌɡɛn/"
+      "ipa": "/ʌɡɛn/",
+      "synonyms": [
+        {
+          "text": "once more",
+          "translationFa": "یک بار دیگر",
+          "translationEn": "another time",
+          "faReading": "اناتهار تیما"
+        },
+        {
+          "text": "anew",
+          "translationFa": "از نو",
+          "translationEn": "in a new way",
+          "faReading": "ین ا ناو وای"
+        }
+      ]
     },
     {
       "lexemeId": "en:already",
@@ -9917,9 +10843,9 @@
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
       "example": {
-        "text": "Singing out Aretha, all over the track like a feature",
-        "translationFa": "Singing بیرون Aretha , همه تمام‌شده/روی track like یک feature",
-        "translationEn": "Singing out Aretha, all over the track like a feature"
+        "text": "Aretha sang with incredible power.",
+        "translationFa": "آرتا با قدرت باورنکردنی خواند.",
+        "translationEn": "Aretha sang with incredible power."
       },
       "ipa": "/ɝiːθʌ/",
       "tables": [
@@ -10036,9 +10962,9 @@
       "partEn": "noun",
       "tone": "blue",
       "example": {
-        "text": "But you didn't need to take him to bed, that's all",
-        "translationFa": "اما تو didn't نیاز داشتن به گرفتن him به bed , آن همه",
-        "translationEn": "But you didn't need to take him to bed, that's all"
+        "text": "The children are already in bed.",
+        "translationFa": "بچه‌ها قبلاً خوابیده‌اند.",
+        "translationEn": "The children are already in bed."
       },
       "ipa": "/bɛd/"
     },
@@ -10058,6 +10984,2470 @@
         "translationEn": "Sit between us."
       },
       "ipa": "/bɪtwiːn/"
+    },
+    {
+      "lexemeId": "en:two",
+      "lemma": "two",
+      "normalizedKey": "two",
+      "translationFa": "دو",
+      "translationEn": "the number 2",
+      "ipa": "/tuː/",
+      "faReading": "تو",
+      "partFa": "عدد",
+      "partEn": "numeral",
+      "tone": "apricot",
+      "example": {
+        "text": "I need two apples.",
+        "translationFa": "به دو تا سیب نیاز دارم.",
+        "translationEn": "I need two apples."
+      }
+    },
+    {
+      "lexemeId": "en:met",
+      "lemma": "met",
+      "normalizedKey": "met",
+      "translationFa": "ملاقات کرد (گذشتهٔ meet)",
+      "translationEn": "past of meet",
+      "ipa": "/met/",
+      "faReading": "مِت",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "We met at a friend's wedding.",
+        "translationFa": "در عروسی یک دوست با هم آشنا شدیم.",
+        "translationEn": "We met at a friend's wedding."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف met در حال ساده",
+          "titleEn": "met — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "met",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "met",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "mets",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "met",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "met",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "met",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ met",
+          "titleEn": "met — Simple past",
+          "introFa": "The simple past of met is metted.",
+          "introEn": "The simple past of met is metted.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "metted",
+              {
+                "fa": "گذشتهٔ met برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "metted",
+              {
+                "fa": "گذشتهٔ met برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "metted",
+              {
+                "fa": "گذشتهٔ met برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "metted",
+              {
+                "fa": "گذشتهٔ met برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "metted",
+              {
+                "fa": "گذشتهٔ met برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "metted",
+              {
+                "fa": "گذشتهٔ met برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:girl",
+      "lemma": "girl",
+      "normalizedKey": "girl",
+      "translationFa": "دختر",
+      "translationEn": "a female child or young woman",
+      "ipa": "/ɡɜːrl/",
+      "faReading": "گِرل",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "The girl reads every day.",
+        "translationFa": "این دختر هر روز می‌خواند.",
+        "translationEn": "The girl reads every day."
+      }
+    },
+    {
+      "lexemeId": "en:last",
+      "lemma": "last",
+      "normalizedKey": "last",
+      "translationFa": "آخرین؛ ماندن",
+      "translationEn": "most recent; to continue",
+      "ipa": "/læst/",
+      "faReading": "لاست",
+      "partFa": "صفت / فعل",
+      "partEn": "adjective / verb",
+      "tone": "mint",
+      "example": {
+        "text": "This is my last try.",
+        "translationFa": "این آخرین تلاشم است.",
+        "translationEn": "This is my last try."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف last در حال ساده",
+          "titleEn": "last — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "last",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "last",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "lasts",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "last",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "last",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "last",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ last",
+          "titleEn": "last — Simple past",
+          "introFa": "The simple past of last is lasted.",
+          "introEn": "The simple past of last is lasted.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "lasted",
+              {
+                "fa": "گذشتهٔ last برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "lasted",
+              {
+                "fa": "گذشتهٔ last برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "lasted",
+              {
+                "fa": "گذشتهٔ last برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "lasted",
+              {
+                "fa": "گذشتهٔ last برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "lasted",
+              {
+                "fa": "گذشتهٔ last برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "lasted",
+              {
+                "fa": "گذشتهٔ last برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:worry",
+      "lemma": "worry",
+      "normalizedKey": "worry",
+      "translationFa": "نگران شدن",
+      "translationEn": "feel anxious",
+      "ipa": "/ˈwɜːri/",
+      "faReading": "وُری",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "Don't worry about me.",
+        "translationFa": "نگران من نباش.",
+        "translationEn": "Don't worry about me."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف worry در حال ساده",
+          "titleEn": "worry — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "worry",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "worry",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "worries",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "worry",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "worry",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "worry",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ worry",
+          "titleEn": "worry — Simple past",
+          "introFa": "The simple past of worry is worried.",
+          "introEn": "The simple past of worry is worried.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "worried",
+              {
+                "fa": "گذشتهٔ worry برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "worried",
+              {
+                "fa": "گذشتهٔ worry برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "worried",
+              {
+                "fa": "گذشتهٔ worry برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "worried",
+              {
+                "fa": "گذشتهٔ worry برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "worried",
+              {
+                "fa": "گذشتهٔ worry برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "worried",
+              {
+                "fa": "گذشتهٔ worry برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:disappear",
+      "lemma": "disappear",
+      "normalizedKey": "disappear",
+      "translationFa": "ناپدید شدن",
+      "translationEn": "vanish",
+      "ipa": "/ˌdɪsəˈpɪr/",
+      "faReading": "دیس اَپیر",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "The sun disappeared behind clouds.",
+        "translationFa": "خورشید پشت ابرها ناپدید شد.",
+        "translationEn": "The sun disappeared behind clouds."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف disappear در حال ساده",
+          "titleEn": "disappear — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "disappear",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "disappear",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "disappears",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "disappear",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "disappear",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "disappear",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ disappear",
+          "titleEn": "disappear — Simple past",
+          "introFa": "The simple past of disappear is disappeared.",
+          "introEn": "The simple past of disappear is disappeared.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "disappeared",
+              {
+                "fa": "گذشتهٔ disappear برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "disappeared",
+              {
+                "fa": "گذشتهٔ disappear برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "disappeared",
+              {
+                "fa": "گذشتهٔ disappear برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "disappeared",
+              {
+                "fa": "گذشتهٔ disappear برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "disappeared",
+              {
+                "fa": "گذشتهٔ disappear برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "disappeared",
+              {
+                "fa": "گذشتهٔ disappear برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:mistake",
+      "lemma": "mistake",
+      "normalizedKey": "mistake",
+      "translationFa": "اشتباه",
+      "translationEn": "something done wrongly",
+      "ipa": "/mɪˈsteɪk/",
+      "faReading": "مِستِیک",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Everyone makes mistakes.",
+        "translationFa": "همه اشتباه می‌کنند.",
+        "translationEn": "Everyone makes mistakes."
+      }
+    },
+    {
+      "lexemeId": "en:trouble",
+      "lemma": "trouble",
+      "normalizedKey": "trouble",
+      "translationFa": "مشکل، دردسر",
+      "translationEn": "difficulty or worry",
+      "ipa": "/ˈtrʌbəl/",
+      "faReading": "تِرَبِل",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "The car is giving trouble again.",
+        "translationFa": "ماشین باز دردسر درست کرده.",
+        "translationEn": "The car is giving trouble again."
+      }
+    },
+    {
+      "lexemeId": "en:wait",
+      "lemma": "wait",
+      "normalizedKey": "wait",
+      "translationFa": "صبر کردن",
+      "translationEn": "stay until something happens",
+      "ipa": "/weɪt/",
+      "faReading": "وِیت",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "Wait for me at the gate.",
+        "translationFa": "دَرِ ورودی منتظرم بمان.",
+        "translationEn": "Wait for me at the gate."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف wait در حال ساده",
+          "titleEn": "wait — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "wait",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "wait",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "waits",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "wait",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "wait",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "wait",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ wait",
+          "titleEn": "wait — Simple past",
+          "introFa": "The simple past of wait is waited.",
+          "introEn": "The simple past of wait is waited.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "waited",
+              {
+                "fa": "گذشتهٔ wait برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "waited",
+              {
+                "fa": "گذشتهٔ wait برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "waited",
+              {
+                "fa": "گذشتهٔ wait برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "waited",
+              {
+                "fa": "گذشتهٔ wait برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "waited",
+              {
+                "fa": "گذشتهٔ wait برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "waited",
+              {
+                "fa": "گذشتهٔ wait برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:jumped",
+      "lemma": "jumped",
+      "normalizedKey": "jumped",
+      "translationFa": "پرید",
+      "translationEn": "past of jump",
+      "ipa": "/dʒʌmpt/",
+      "faReading": "جَمپت",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "The cat jumped off the wall.",
+        "translationFa": "گربه از دیوار پرید.",
+        "translationEn": "The cat jumped off the wall."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف jumped در حال ساده",
+          "titleEn": "jumped — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "jumped",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "jumped",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "jumpeds",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "jumped",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "jumped",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "jumped",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ jumped",
+          "titleEn": "jumped — Simple past",
+          "introFa": "The simple past of jumped is jumpeded.",
+          "introEn": "The simple past of jumped is jumpeded.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "jumpeded",
+              {
+                "fa": "گذشتهٔ jumped برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "jumpeded",
+              {
+                "fa": "گذشتهٔ jumped برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "jumpeded",
+              {
+                "fa": "گذشتهٔ jumped برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "jumpeded",
+              {
+                "fa": "گذشتهٔ jumped برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "jumpeded",
+              {
+                "fa": "گذشتهٔ jumped برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "jumpeded",
+              {
+                "fa": "گذشتهٔ jumped برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:later",
+      "lemma": "later",
+      "normalizedKey": "later",
+      "translationFa": "بعداً، دیرتر",
+      "translationEn": "at a time in the future",
+      "ipa": "/ˈleɪtər/",
+      "faReading": "لِیتَر",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "See you later!",
+        "translationFa": "بعداً می‌بینمت!",
+        "translationEn": "See you later!"
+      }
+    },
+    {
+      "lexemeId": "en:returned",
+      "lemma": "returned",
+      "normalizedKey": "returned",
+      "translationFa": "بازگشت، برگرداند",
+      "translationEn": "past of return",
+      "ipa": "/rɪˈtɜːrnd/",
+      "faReading": "ریتِرند",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "He returned the book.",
+        "translationFa": "کتاب را برگرداند.",
+        "translationEn": "He returned the book."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف returned در حال ساده",
+          "titleEn": "returned — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "returned",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "returned",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "returneds",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "returned",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "returned",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "returned",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ returned",
+          "titleEn": "returned — Simple past",
+          "introFa": "The simple past of returned is returneded.",
+          "introEn": "The simple past of returned is returneded.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "returneded",
+              {
+                "fa": "گذشتهٔ returned برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "returneded",
+              {
+                "fa": "گذشتهٔ returned برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "returneded",
+              {
+                "fa": "گذشتهٔ returned برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "returneded",
+              {
+                "fa": "گذشتهٔ returned برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "returneded",
+              {
+                "fa": "گذشتهٔ returned برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "returneded",
+              {
+                "fa": "گذشتهٔ returned برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:reckon",
+      "lemma": "reckon",
+      "normalizedKey": "reckon",
+      "translationFa": "گمان کردن، تخمین زدن",
+      "translationEn": "think or suppose (informal)",
+      "ipa": "/ˈrekən/",
+      "faReading": "رِکِن",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "I reckon it will rain.",
+        "translationFa": "فکر کنم باران می‌آید.",
+        "translationEn": "I reckon it will rain."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف reckon در حال ساده",
+          "titleEn": "reckon — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "reckon",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "reckon",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "reckons",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "reckon",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "reckon",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "reckon",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ reckon",
+          "titleEn": "reckon — Simple past",
+          "introFa": "The simple past of reckon is reckoned.",
+          "introEn": "The simple past of reckon is reckoned.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "reckoned",
+              {
+                "fa": "گذشتهٔ reckon برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "reckoned",
+              {
+                "fa": "گذشتهٔ reckon برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "reckoned",
+              {
+                "fa": "گذشتهٔ reckon برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "reckoned",
+              {
+                "fa": "گذشتهٔ reckon برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "reckoned",
+              {
+                "fa": "گذشتهٔ reckon برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "reckoned",
+              {
+                "fa": "گذشتهٔ reckon برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:lover",
+      "lemma": "lover",
+      "normalizedKey": "lover",
+      "translationFa": "عاشق، معشوق",
+      "translationEn": "a person in love",
+      "ipa": "/ˈlʌvər/",
+      "faReading": "لَوِر",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "The song is for his lover.",
+        "translationFa": "این ترانه برای معشوقه‌اش است.",
+        "translationEn": "The song is for his lover."
+      }
+    },
+    {
+      "lexemeId": "en:burn",
+      "lemma": "burn",
+      "normalizedKey": "burn",
+      "translationFa": "سوختن، سوزاندن",
+      "translationEn": "be on fire",
+      "ipa": "/bɜːrn/",
+      "faReading": "بِرن",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "Be careful; the pan may burn.",
+        "translationFa": "مواظب باش، تابه ممکن است بسوزد.",
+        "translationEn": "Be careful; the pan may burn."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف burn در حال ساده",
+          "titleEn": "burn — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "burn",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "burn",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "burns",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "burn",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "burn",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "burn",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ burn",
+          "titleEn": "burn — Simple past",
+          "introFa": "The simple past of burn is burned.",
+          "introEn": "The simple past of burn is burned.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "burned",
+              {
+                "fa": "گذشتهٔ burn برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "burned",
+              {
+                "fa": "گذشتهٔ burn برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "burned",
+              {
+                "fa": "گذشتهٔ burn برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "burned",
+              {
+                "fa": "گذشتهٔ burn برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "burned",
+              {
+                "fa": "گذشتهٔ burn برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "burned",
+              {
+                "fa": "گذشتهٔ burn برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:three",
+      "lemma": "three",
+      "normalizedKey": "three",
+      "translationFa": "سه",
+      "translationEn": "the number 3",
+      "ipa": "/θriː/",
+      "faReading": "سری",
+      "partFa": "عدد",
+      "partEn": "numeral",
+      "tone": "apricot",
+      "example": {
+        "text": "The bus comes every three minutes.",
+        "translationFa": "اتوبوس هر سه دقیقه می‌آید.",
+        "translationEn": "The bus comes every three minutes."
+      }
+    },
+    {
+      "lexemeId": "en:went",
+      "lemma": "went",
+      "normalizedKey": "went",
+      "translationFa": "رفت (گذشتهٔ go)",
+      "translationEn": "past of go",
+      "ipa": "/went/",
+      "faReading": "وِنت",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "We went to the market.",
+        "translationFa": "به بازار رفتیم.",
+        "translationEn": "We went to the market."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف went در حال ساده",
+          "titleEn": "went — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "went",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "went",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "wents",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "went",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "went",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "went",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ went",
+          "titleEn": "went — Simple past",
+          "introFa": "The simple past of went is wented.",
+          "introEn": "The simple past of went is wented.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "wented",
+              {
+                "fa": "گذشتهٔ went برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "wented",
+              {
+                "fa": "گذشتهٔ went برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "wented",
+              {
+                "fa": "گذشتهٔ went برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "wented",
+              {
+                "fa": "گذشتهٔ went برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "wented",
+              {
+                "fa": "گذشتهٔ went برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "wented",
+              {
+                "fa": "گذشتهٔ went برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:months",
+      "lemma": "months",
+      "normalizedKey": "months",
+      "translationFa": "ماه‌ها",
+      "translationEn": "periods of about 30 days",
+      "ipa": "/mʌnθs/",
+      "faReading": "مَنتس",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "The course lasts six months.",
+        "translationFa": "دوره شش ماه طول می‌کشد.",
+        "translationEn": "The course lasts six months."
+      }
+    },
+    {
+      "lexemeId": "en:paths",
+      "lemma": "paths",
+      "normalizedKey": "paths",
+      "translationFa": "مسیرها، دنباله‌ها",
+      "translationEn": "ways or routes",
+      "ipa": "/pæθs/",
+      "faReading": "پَتس",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Two paths cross the forest.",
+        "translationFa": "دو مسیر از جنگل می‌گذرد.",
+        "translationEn": "Two paths cross the forest."
+      }
+    },
+    {
+      "lexemeId": "en:crossed",
+      "lemma": "crossed",
+      "normalizedKey": "crossed",
+      "translationFa": "عبور کرد، گذشت",
+      "translationEn": "past of cross",
+      "ipa": "/krɔːst/",
+      "faReading": "کراست",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "We crossed the bridge.",
+        "translationFa": "از پل گذشتیم.",
+        "translationEn": "We crossed the bridge."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف crossed در حال ساده",
+          "titleEn": "crossed — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "crossed",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "crossed",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "crosseds",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "crossed",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "crossed",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "crossed",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ crossed",
+          "titleEn": "crossed — Simple past",
+          "introFa": "The simple past of crossed is crosseded.",
+          "introEn": "The simple past of crossed is crosseded.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "crosseded",
+              {
+                "fa": "گذشتهٔ crossed برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "crosseded",
+              {
+                "fa": "گذشتهٔ crossed برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "crosseded",
+              {
+                "fa": "گذشتهٔ crossed برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "crosseded",
+              {
+                "fa": "گذشتهٔ crossed برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "crosseded",
+              {
+                "fa": "گذشتهٔ crossed برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "crosseded",
+              {
+                "fa": "گذشتهٔ crossed برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:room",
+      "lemma": "room",
+      "normalizedKey": "room",
+      "translationFa": "اتاق، فضا",
+      "translationEn": "a part of a house; space",
+      "ipa": "/ruːm/",
+      "faReading": "روم",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "The room smells of fresh coffee.",
+        "translationFa": "اتاق بوی قهوهٔ تازه می‌دهد.",
+        "translationEn": "The room smells of fresh coffee."
+      }
+    },
+    {
+      "lexemeId": "en:ten",
+      "lemma": "ten",
+      "normalizedKey": "ten",
+      "translationFa": "ده",
+      "translationEn": "the number 10",
+      "ipa": "/ten/",
+      "faReading": "تِن",
+      "partFa": "عدد",
+      "partEn": "numeral",
+      "tone": "apricot",
+      "example": {
+        "text": "The shop closes at ten.",
+        "translationFa": "مغازه ساعت ده بسته می‌شود.",
+        "translationEn": "The shop closes at ten."
+      }
+    },
+    {
+      "lexemeId": "en:bring",
+      "lemma": "bring",
+      "normalizedKey": "bring",
+      "translationFa": "آوردن، همراه آوردن",
+      "translationEn": "carry or lead to here",
+      "ipa": "/brɪŋ/",
+      "faReading": "برینگ",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "Bring your passport.",
+        "translationFa": "پاسپورتت را بیاور.",
+        "translationEn": "Bring your passport."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف bring در حال ساده",
+          "titleEn": "bring — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "bring",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "bring",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "brings",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "bring",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "bring",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "bring",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ bring",
+          "titleEn": "bring — Simple past",
+          "introFa": "The simple past of bring is brought.",
+          "introEn": "The simple past of bring is brought.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "brought",
+              {
+                "fa": "گذشتهٔ bring برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "brought",
+              {
+                "fa": "گذشتهٔ bring برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "brought",
+              {
+                "fa": "گذشتهٔ bring برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "brought",
+              {
+                "fa": "گذشتهٔ bring برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "brought",
+              {
+                "fa": "گذشتهٔ bring برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "brought",
+              {
+                "fa": "گذشتهٔ bring برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:lemon",
+      "lemma": "lemon",
+      "normalizedKey": "lemon",
+      "translationFa": "لیمو",
+      "translationEn": "a sour yellow fruit",
+      "ipa": "/ˈlemən/",
+      "faReading": "لِمِن",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Add a slice of lemon.",
+        "translationFa": "یک برش لیمو اضافه کن.",
+        "translationEn": "Add a slice of lemon."
+      }
+    },
+    {
+      "lexemeId": "en:gin",
+      "lemma": "gin",
+      "normalizedKey": "gin",
+      "translationFa": "جین (نوشیدنی)",
+      "translationEn": "a clear spirit drink",
+      "ipa": "/dʒɪn/",
+      "faReading": "جین",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "She ordered a gin and tonic.",
+        "translationFa": "یک جین‌تونیک سفارش داد.",
+        "translationEn": "She ordered a gin and tonic."
+      }
+    },
+    {
+      "lexemeId": "en:see",
+      "lemma": "see",
+      "normalizedKey": "see",
+      "translationFa": "دیدن",
+      "translationEn": "notice with the eyes",
+      "ipa": "/siː/",
+      "faReading": "سی",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "I see birds on the roof.",
+        "translationFa": "روی بام پرنده می‌بینم.",
+        "translationEn": "I see birds on the roof."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف see در حال ساده",
+          "titleEn": "see — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "see",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "see",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "sees",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "see",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "see",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "see",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ see",
+          "titleEn": "see — Simple past",
+          "introFa": "The simple past of see is saw.",
+          "introEn": "The simple past of see is saw.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "saw",
+              {
+                "fa": "گذشتهٔ see برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "saw",
+              {
+                "fa": "گذشتهٔ see برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "saw",
+              {
+                "fa": "گذشتهٔ see برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "saw",
+              {
+                "fa": "گذشتهٔ see برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "saw",
+              {
+                "fa": "گذشتهٔ see برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "saw",
+              {
+                "fa": "گذشتهٔ see برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:pizza",
+      "lemma": "pizza",
+      "normalizedKey": "pizza",
+      "translationFa": "پیتزا",
+      "translationEn": "an Italian baked dish",
+      "ipa": "/ˈpiːtsə/",
+      "faReading": "پیتسا",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "We ordered a large pizza.",
+        "translationFa": "یک پیتزا بزرگ سفارش دادیم.",
+        "translationEn": "We ordered a large pizza."
+      }
+    },
+    {
+      "lexemeId": "en:text",
+      "lemma": "text",
+      "normalizedKey": "text",
+      "translationFa": "متن؛ پیام دادن",
+      "translationEn": "written words; to message",
+      "ipa": "/tekst/",
+      "faReading": "تِکست",
+      "partFa": "اسم / فعل",
+      "partEn": "noun / verb",
+      "tone": "amber",
+      "example": {
+        "text": "Send me the text.",
+        "translationFa": "متن را برایم بفرست.",
+        "translationEn": "Send me the text."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف text در حال ساده",
+          "titleEn": "text — Simple present",
+          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introEn": "In the simple present, add -s or -es with he, she, or it.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "text",
+              {
+                "fa": "صورت فعل برای I",
+                "en": "verb form with I"
+              }
+            ],
+            [
+              "you",
+              "text",
+              {
+                "fa": "صورت فعل برای you",
+                "en": "verb form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "texts",
+              {
+                "fa": "صورت فعل برای he / she / it",
+                "en": "verb form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "text",
+              {
+                "fa": "صورت فعل برای we",
+                "en": "verb form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "text",
+              {
+                "fa": "صورت فعل برای you (plural)",
+                "en": "verb form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "text",
+              {
+                "fa": "صورت فعل برای they",
+                "en": "verb form with they"
+              }
+            ]
+          ]
+        },
+        {
+          "titleFa": "گذشتهٔ سادهٔ text",
+          "titleEn": "text — Simple past",
+          "introFa": "The simple past of text is texted.",
+          "introEn": "The simple past of text is texted.",
+          "columns": [
+            {
+              "fa": "فاعل",
+              "en": "Subject"
+            },
+            {
+              "fa": "صورت فعل",
+              "en": "Verb form"
+            },
+            {
+              "fa": "یادداشت",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "texted",
+              {
+                "fa": "گذشتهٔ text برای I",
+                "en": "past form with I"
+              }
+            ],
+            [
+              "you",
+              "texted",
+              {
+                "fa": "گذشتهٔ text برای you",
+                "en": "past form with you"
+              }
+            ],
+            [
+              "he / she / it",
+              "texted",
+              {
+                "fa": "گذشتهٔ text برای he / she / it",
+                "en": "past form with he / she / it"
+              }
+            ],
+            [
+              "we",
+              "texted",
+              {
+                "fa": "گذشتهٔ text برای we",
+                "en": "past form with we"
+              }
+            ],
+            [
+              "you (plural)",
+              "texted",
+              {
+                "fa": "گذشتهٔ text برای you (plural)",
+                "en": "past form with you (plural)"
+              }
+            ],
+            [
+              "they",
+              "texted",
+              {
+                "fa": "گذشتهٔ text برای they",
+                "en": "past form with they"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ],
   "grammar": [
@@ -10597,66 +13987,6 @@
       ]
     },
     {
-      "id": "meaning-s6",
-      "type": "choice",
-      "skillFa": "معنای عبارت",
-      "skillEn": "Phrase meaning",
-      "promptFa": "«Ah-lah-m-lah-lah» یعنی چه؟",
-      "promptEn": "What does “Ah-lah-m-lah-lah” mean?",
-      "explanationFa": "رابطه، حسادت و اعتماد؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
-      "explanationEn": "This line contributes to the song’s theme of relationship conflict.",
-      "options": [
-        {
-          "id": "o-1",
-          "fa": "آه-لا-م-لا-لا",
-          "en": "Ah-lah-m-lah-lah"
-        },
-        {
-          "id": "o-2",
-          "fa": "ترجمهٔ لغت‌به‌لغتِ خشک",
-          "en": "A stiff word-for-word gloss"
-        },
-        {
-          "id": "o-3",
-          "fa": "معنایی کاملاً متفاوت",
-          "en": "Something entirely different"
-        }
-      ],
-      "correctId": "o-1",
-      "lineId": "line-75",
-      "relatedLexemeIds": []
-    },
-    {
-      "id": "meaning-s7",
-      "type": "choice",
-      "skillFa": "معنای عبارت",
-      "skillEn": "Phrase meaning",
-      "promptFa": "«Ah-lah-m-lah-lah» یعنی چه؟",
-      "promptEn": "What does “Ah-lah-m-lah-lah” mean?",
-      "explanationFa": "رابطه، حسادت و اعتماد؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
-      "explanationEn": "This line contributes to the song’s theme of relationship conflict.",
-      "options": [
-        {
-          "id": "o-1",
-          "fa": "آه-لا-م-لا-لا",
-          "en": "Ah-lah-m-lah-lah"
-        },
-        {
-          "id": "o-2",
-          "fa": "ترجمهٔ لغت‌به‌لغتِ خشک",
-          "en": "A stiff word-for-word gloss"
-        },
-        {
-          "id": "o-3",
-          "fa": "معنایی کاملاً متفاوت",
-          "en": "Something entirely different"
-        }
-      ],
-      "correctId": "o-1",
-      "lineId": "line-90",
-      "relatedLexemeIds": []
-    },
-    {
       "id": "order-line-11",
       "type": "order",
       "skillFa": "ترتیب جمله",
@@ -10847,32 +14177,6 @@
       "explanationFa": "رابطه، حسادت و اعتماد؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
       "explanationEn": "Correct order: Don't - + with my love",
       "lineId": "line-71",
-      "chunks": [
-        {
-          "id": "c-1",
-          "text": "Don't -"
-        },
-        {
-          "id": "c-2",
-          "text": "with my love"
-        }
-      ],
-      "presentationOrder": [
-        "c-2",
-        "c-1"
-      ],
-      "translationFa": "Don't - با ـم دوست داشتن"
-    },
-    {
-      "id": "order-line-81",
-      "type": "order",
-      "skillFa": "ترتیب جمله",
-      "skillEn": "Sentence order",
-      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
-      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "رابطه، حسادت و اعتماد؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
-      "explanationEn": "Correct order: Don't - + with my love",
-      "lineId": "line-81",
       "chunks": [
         {
           "id": "c-1",
@@ -11422,17 +14726,274 @@
           "text": "خوش‌گذرانی"
         }
       ]
+    },
+    {
+      "id": "gen-conj-love",
+      "type": "choice",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "برای he در حال ساده، شکل love کدام است؟",
+      "promptEn": "Which is the third-person singular present of love?",
+      "explanationFa": "«Don't - with my love» شکل «love» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+      "explanationEn": "“love” in «Don't - with my love» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "loves",
+          "en": "loves"
+        },
+        {
+          "id": "o2",
+          "fa": "love",
+          "en": "love"
+        },
+        {
+          "id": "o3",
+          "fa": "loved",
+          "en": "loved"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:love"
+      ]
+    },
+    {
+      "id": "gen-conj-know",
+      "type": "choice",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "برای he در حال ساده، شکل know کدام است؟",
+      "promptEn": "Which is the third-person singular present of know?",
+      "explanationFa": "«I told her, she knows» شکل «knows» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+      "explanationEn": "“knows” in «I told her, she knows» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "knows",
+          "en": "knows"
+        },
+        {
+          "id": "o2",
+          "fa": "know",
+          "en": "know"
+        },
+        {
+          "id": "o3",
+          "fa": "knowed",
+          "en": "knowed"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:know"
+      ]
+    },
+    {
+      "id": "gen-conj-babe",
+      "type": "choice",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "برای he در حال ساده، شکل babe کدام است؟",
+      "promptEn": "Which is the third-person singular present of babe?",
+      "explanationFa": "«I don't wanna know that, babe» شکل «babe» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+      "explanationEn": "“babe” in «I don't wanna know that, babe» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "babes",
+          "en": "babes"
+        },
+        {
+          "id": "o2",
+          "fa": "babe",
+          "en": "babe"
+        },
+        {
+          "id": "o3",
+          "fa": "babed",
+          "en": "babed"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:babe"
+      ]
+    },
+    {
+      "id": "gen-syn-love",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms & antonyms",
+      "promptFa": "کدام واژه به love نزدیک‌تر است؟",
+      "promptEn": "Which word is closest to love?",
+      "explanationFa": "«adore» در این معنا یعنی عشق ورزیدن، پرستیدن.",
+      "explanationEn": "“adore” means love deeply.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "adore",
+          "en": "adore"
+        },
+        {
+          "id": "o2",
+          "fa": "bed",
+          "en": "bed"
+        },
+        {
+          "id": "o3",
+          "fa": "it's",
+          "en": "it's"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:love"
+      ]
+    },
+    {
+      "id": "gen-syn-know",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms & antonyms",
+      "promptFa": "کدام واژه به know نزدیک‌تر است؟",
+      "promptEn": "Which word is closest to know?",
+      "explanationFa": "«understand» در این معنا یعنی فهمیدن، دانستن.",
+      "explanationEn": "“understand” means grasp the meaning of.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "understand",
+          "en": "understand"
+        },
+        {
+          "id": "o2",
+          "fa": "make",
+          "en": "make"
+        },
+        {
+          "id": "o3",
+          "fa": "again",
+          "en": "again"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:know"
+      ]
+    },
+    {
+      "id": "gen-match-1",
+      "type": "match",
+      "skillFa": "تطبیق عبارت و معنی",
+      "skillEn": "Expression matching",
+      "promptFa": "عبارت‌ها را به معنی درست وصل کن.",
+      "promptEn": "Match the expressions to their meanings.",
+      "explanationFa": "love، don't، know، babe را با معنی درستش جفت کن.",
+      "explanationEn": "Pair each word with its correct meaning.",
+      "pairs": [
+        {
+          "id": "love",
+          "text": "love",
+          "fa": "دوست داشتن",
+          "en": "love",
+          "lexemeId": "en:love"
+        },
+        {
+          "id": "don-t",
+          "text": "don't",
+          "fa": "نکن؛ نمی‌ (بسته به بافت)",
+          "en": "don't",
+          "lexemeId": "en:don-t"
+        },
+        {
+          "id": "know",
+          "text": "know",
+          "fa": "دانستن",
+          "en": "know",
+          "lexemeId": "en:know"
+        },
+        {
+          "id": "babe",
+          "text": "babe",
+          "fa": "عزیزم",
+          "en": "babe",
+          "lexemeId": "en:babe"
+        }
+      ],
+      "meaningOrder": [
+        "babe",
+        "know",
+        "love",
+        "don-t"
+      ],
+      "relatedLexemeIds": [
+        "en:love",
+        "en:don-t",
+        "en:know",
+        "en:babe"
+      ]
+    },
+    {
+      "id": "gen-speak-line-32",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را با اتصال طبیعی واژه‌ها بگو.",
+      "promptEn": "Say the line with natural linking.",
+      "text": "Now she's staying at my place, and loves the way I treat her",
+      "minScore": 70,
+      "lineId": "line-32",
+      "relatedLexemeIds": [
+        "en:now",
+        "en:she-s",
+        "en:staying",
+        "en:at",
+        "en:my",
+        "en:place",
+        "en:and",
+        "en:love",
+        "en:the",
+        "en:way",
+        "en:i",
+        "en:her"
+      ],
+      "translationFa": "حالا خانهٔ من می‌ماند و از رفتارم با خودش خوشش می‌آید",
+      "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
+      "explanationEn": "Link the words naturally; stress the key words of the line."
+    },
+    {
+      "id": "gen-speak-line-8",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را با اتصال طبیعی واژه‌ها بگو.",
+      "promptEn": "Say the line with natural linking.",
+      "text": "I reckon she was only looking for a lover to burn",
+      "minScore": 70,
+      "lineId": "line-8",
+      "relatedLexemeIds": [
+        "en:i",
+        "en:reckon",
+        "en:she",
+        "en:be",
+        "en:only",
+        "en:looking",
+        "en:for",
+        "en:a",
+        "en:lover",
+        "en:to",
+        "en:burn"
+      ],
+      "translationFa": "فکر می‌کنم او فقط دنبالِ معشوقی بود که بسوزاند",
+      "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
+      "explanationEn": "Link the words naturally; stress the key words of the line."
     }
   ],
   "highlights": {
     "vocabulary": [
       {
         "lexemeId": "en:love",
-        "reasonFa": "واژهٔ محوری",
-        "reasonEn": "key word"
-      },
-      {
-        "lexemeId": "en:lah",
         "reasonFa": "واژهٔ محوری",
         "reasonEn": "key word"
       },
@@ -11448,6 +15009,11 @@
       },
       {
         "lexemeId": "en:babe",
+        "reasonFa": "واژهٔ محوری",
+        "reasonEn": "key word"
+      },
+      {
+        "lexemeId": "en:away",
         "reasonFa": "واژهٔ محوری",
         "reasonEn": "key word"
       }

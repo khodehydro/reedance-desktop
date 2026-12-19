@@ -53,7 +53,8 @@
         {
           "surface": "don't",
           "translationFa": "انجام دادن / نفی‌ساز",
-          "translationEn": "to do"
+          "translationEn": "to do",
+          "lexemeId": "en:do"
         },
         {
           "surface": "work",
@@ -112,7 +113,8 @@
         {
           "surface": "can't",
           "translationFa": "می‌تونه، توانستن",
-          "translationEn": "can"
+          "translationEn": "can",
+          "lexemeId": "en:can"
         },
         {
           "surface": "sweep",
@@ -340,7 +342,8 @@
         {
           "surface": "we're",
           "translationFa": "ما",
-          "translationEn": "we"
+          "translationEn": "we",
+          "lexemeId": "en:we"
         },
         {
           "surface": "70",
@@ -444,7 +447,8 @@
         {
           "surface": "I'm",
           "translationFa": "من",
-          "translationEn": "I"
+          "translationEn": "I",
+          "lexemeId": "en:i"
         },
         {
           "surface": "thinking",
@@ -509,7 +513,8 @@
         {
           "surface": "ways",
           "translationFa": "راه‌ها (جمع way)",
-          "translationEn": "ways"
+          "translationEn": "ways",
+          "lexemeId": "en:ways"
         }
       ]
     },
@@ -685,7 +690,8 @@
         {
           "surface": "am",
           "translationFa": "بودن، شدن",
-          "translationEn": "to be"
+          "translationEn": "to be",
+          "lexemeId": "en:be"
         }
       ]
     },
@@ -880,7 +886,8 @@
         {
           "surface": "I'm",
           "translationFa": "من",
-          "translationEn": "I"
+          "translationEn": "I",
+          "lexemeId": "en:i"
         },
         {
           "surface": "thinking",
@@ -922,7 +929,8 @@
         {
           "surface": "found",
           "translationFa": "پیدا کردن",
-          "translationEn": "to find"
+          "translationEn": "to find",
+          "lexemeId": "en:find"
         },
         {
           "surface": "love",
@@ -950,7 +958,8 @@
         {
           "surface": "are",
           "translationFa": "بودن، شدن",
-          "translationEn": "to be"
+          "translationEn": "to be",
+          "lexemeId": "en:be"
         }
       ]
     },
@@ -1049,7 +1058,8 @@
         {
           "surface": "don't",
           "translationFa": "انجام دادن / نفی‌ساز",
-          "translationEn": "to do"
+          "translationEn": "to do",
+          "lexemeId": "en:do"
         },
         {
           "surface": "remember",
@@ -1091,12 +1101,14 @@
         {
           "surface": "hands",
           "translationFa": "دست‌ها (جمع hand)",
-          "translationEn": "hands"
+          "translationEn": "hands",
+          "lexemeId": "en:hands"
         },
         {
           "surface": "don't",
           "translationFa": "انجام دادن / نفی‌ساز",
-          "translationEn": "to do"
+          "translationEn": "to do",
+          "lexemeId": "en:do"
         },
         {
           "surface": "play",
@@ -1211,7 +1223,8 @@
         {
           "surface": "'Cause,",
           "translationFa": "چون، چون",
-          "translationEn": "because"
+          "translationEn": "because",
+          "lexemeId": "en:because"
         },
         {
           "surface": "honey,",
@@ -1361,7 +1374,8 @@
         {
           "surface": "I'm",
           "translationFa": "من",
-          "translationEn": "I"
+          "translationEn": "I",
+          "lexemeId": "en:i"
         },
         {
           "surface": "thinking",
@@ -1426,7 +1440,8 @@
         {
           "surface": "ways",
           "translationFa": "راه‌ها (جمع way)",
-          "translationEn": "ways"
+          "translationEn": "ways",
+          "lexemeId": "en:ways"
         }
       ]
     },
@@ -1500,7 +1515,8 @@
         {
           "surface": "I'll",
           "translationFa": "من",
-          "translationEn": "I"
+          "translationEn": "I",
+          "lexemeId": "en:i"
         },
         {
           "surface": "just",
@@ -1567,7 +1583,8 @@
         {
           "surface": "you'll",
           "translationFa": "تو، شما",
-          "translationEn": "you"
+          "translationEn": "you",
+          "lexemeId": "en:you"
         },
         {
           "surface": "understand",
@@ -1768,7 +1785,8 @@
         {
           "surface": "I'm",
           "translationFa": "من",
-          "translationEn": "I"
+          "translationEn": "I",
+          "lexemeId": "en:i"
         },
         {
           "surface": "thinking",
@@ -1816,7 +1834,8 @@
         {
           "surface": "found",
           "translationFa": "پیدا کردن",
-          "translationEn": "to find"
+          "translationEn": "to find",
+          "lexemeId": "en:find"
         },
         {
           "surface": "love",
@@ -1844,7 +1863,8 @@
         {
           "surface": "are,",
           "translationFa": "بودن، شدن",
-          "translationEn": "to be"
+          "translationEn": "to be",
+          "lexemeId": "en:be"
         },
         {
           "surface": "oh-oh",
@@ -2057,7 +2077,8 @@
         {
           "surface": "I'm",
           "translationFa": "من",
-          "translationEn": "I"
+          "translationEn": "I",
+          "lexemeId": "en:i"
         },
         {
           "surface": "thinking",
@@ -2105,7 +2126,8 @@
         {
           "surface": "found",
           "translationFa": "پیدا کردن",
-          "translationEn": "to find"
+          "translationEn": "to find",
+          "lexemeId": "en:find"
         },
         {
           "surface": "love",
@@ -2133,7 +2155,8 @@
         {
           "surface": "are",
           "translationFa": "بودن، شدن",
-          "translationEn": "to be"
+          "translationEn": "to be",
+          "lexemeId": "en:be"
         }
       ]
     },
@@ -2164,7 +2187,8 @@
         {
           "surface": "found",
           "translationFa": "پیدا کردن",
-          "translationEn": "to find"
+          "translationEn": "to find",
+          "lexemeId": "en:find"
         },
         {
           "surface": "love",
@@ -2192,7 +2216,8 @@
         {
           "surface": "are",
           "translationFa": "بودن، شدن",
-          "translationEn": "to be"
+          "translationEn": "to be",
+          "lexemeId": "en:be"
         }
       ]
     },
@@ -2217,7 +2242,8 @@
         {
           "surface": "found",
           "translationFa": "پیدا کردن",
-          "translationEn": "to find"
+          "translationEn": "to find",
+          "lexemeId": "en:find"
         },
         {
           "surface": "love",
@@ -2245,7 +2271,8 @@
         {
           "surface": "are",
           "translationFa": "بودن، شدن",
-          "translationEn": "to be"
+          "translationEn": "to be",
+          "lexemeId": "en:be"
         }
       ]
     }
@@ -3031,6 +3058,20 @@
           "footerFa": "have – had – had.",
           "footerEn": "Principal parts: have – had – had."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "possess",
+          "translationFa": "داشتن، مالکیت",
+          "translationEn": "own or hold",
+          "faReading": "اون ار هالد"
+        },
+        {
+          "text": "own",
+          "translationFa": "مالکیت داشتن",
+          "translationEn": "have as property",
+          "faReading": "هاوا اس پراپارتی"
+        }
       ]
     },
     {
@@ -3167,7 +3208,21 @@
         "text": "Well, let us go.",
         "translationFa": "خب، بیا بریم.",
         "translationEn": "Well, let us go."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "properly",
+          "translationFa": "به‌درستی",
+          "translationEn": "in a correct way",
+          "faReading": "ین ا کارراکت وای"
+        },
+        {
+          "text": "smoothly",
+          "translationFa": "بدون مشکل",
+          "translationEn": "without difficulty",
+          "faReading": "ویتهااوت دیففیکاولتی"
+        }
+      ]
     },
     {
       "lexemeId": "en:so",
@@ -3184,7 +3239,21 @@
         "text": "So kind.",
         "translationFa": "این‌قدر مهربون.",
         "translationEn": "So kind."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "thus",
+          "translationFa": "بنابراین",
+          "translationEn": "for that reason",
+          "faReading": "فار تهات رااسان"
+        },
+        {
+          "text": "therefore",
+          "translationFa": "پس، از این رو",
+          "translationEn": "for that reason",
+          "faReading": "فار تهات رااسان"
+        }
+      ]
     },
     {
       "lexemeId": "en:just",
@@ -3201,7 +3270,21 @@
         "text": "Just a moment.",
         "translationFa": "فقط یه لحظه.",
         "translationEn": "Just a moment."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "merely",
+          "translationFa": "صرفاً",
+          "translationEn": "only — nothing more",
+          "faReading": "انلی ناتهینگ مارا"
+        },
+        {
+          "text": "simply",
+          "translationFa": "ساده، فقط",
+          "translationEn": "only, nothing more",
+          "faReading": "انلی ناتهینگ مارا"
+        }
+      ]
     },
     {
       "lexemeId": "en:now",
@@ -3218,7 +3301,21 @@
         "text": "Now we go.",
         "translationFa": "حالا می‌ریم.",
         "translationEn": "Now we go."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "currently",
+          "translationFa": "در حال حاضر",
+          "translationEn": "at the present time",
+          "faReading": "ات تها پراسانت تیما"
+        },
+        {
+          "text": "presently",
+          "translationFa": "هم‌اکنون",
+          "translationEn": "soon or now",
+          "faReading": "ساان ار ناو"
+        }
+      ]
     },
     {
       "lexemeId": "en:when",
@@ -3422,7 +3519,21 @@
         "text": "More time.",
         "translationFa": "وقتِ بیشتر.",
         "translationEn": "More time."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "additional",
+          "translationFa": "بیشتر، افزوده",
+          "translationEn": "extra, further",
+          "faReading": "اکسترا فاورتهار"
+        },
+        {
+          "text": "extra",
+          "translationFa": "اضافی",
+          "translationEn": "more than needed",
+          "faReading": "مارا تهان نااداد"
+        }
+      ]
     },
     {
       "lexemeId": "en:very",
@@ -3439,7 +3550,21 @@
         "text": "Very good.",
         "translationFa": "خیلی خوب.",
         "translationEn": "Very good."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "extremely",
+          "translationFa": "به‌شدت",
+          "translationEn": "to a high degree",
+          "faReading": "تا ا هیگه داگراا"
+        },
+        {
+          "text": "highly",
+          "translationFa": "بسیار",
+          "translationEn": "to a great degree",
+          "faReading": "تا ا گراات داگراا"
+        }
+      ]
     },
     {
       "lexemeId": "en:too",
@@ -3456,7 +3581,22 @@
         "text": "Me too.",
         "translationFa": "منم همین‌طور.",
         "translationEn": "Me too."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "also",
+          "translationFa": "نیز، همچنین",
+          "translationEn": "in addition",
+          "faReading": "ین اددیتیان",
+          "lexemeId": "en:also"
+        },
+        {
+          "text": "excessively",
+          "translationFa": "بیش از حد",
+          "translationEn": "more than enough",
+          "faReading": "مارا تهان انااوگه"
+        }
+      ]
     },
     {
       "lexemeId": "en:also",
@@ -3473,7 +3613,21 @@
         "text": "I also like it.",
         "translationFa": "منم دوستش دارم.",
         "translationEn": "I also like it."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "besides",
+          "translationFa": "علاوه بر این",
+          "translationEn": "in addition",
+          "faReading": "ین اددیتیان"
+        },
+        {
+          "text": "as well",
+          "translationFa": "همچنین",
+          "translationEn": "too, in addition",
+          "faReading": "تاا ین اددیتیان"
+        }
+      ]
     },
     {
       "lexemeId": "en:only",
@@ -3490,7 +3644,21 @@
         "text": "Only you.",
         "translationFa": "فقط تو.",
         "translationEn": "Only you."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "solely",
+          "translationFa": "فقط، تنها",
+          "translationEn": "nothing more than",
+          "faReading": "ناتهینگ مارا تهان"
+        },
+        {
+          "text": "merely",
+          "translationFa": "صرفاً",
+          "translationEn": "just, nothing more",
+          "faReading": "جاوست ناتهینگ مارا"
+        }
+      ]
     },
     {
       "lexemeId": "en:still",
@@ -3507,7 +3675,21 @@
         "text": "Still here.",
         "translationFa": "هنوز اینجا.",
         "translationEn": "Still here."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "yet",
+          "translationFa": "هنوز",
+          "translationEn": "up to now",
+          "faReading": "اوپ تا ناو"
+        },
+        {
+          "text": "yet again",
+          "translationFa": "باز هم",
+          "translationEn": "once more",
+          "faReading": "انکا مارا"
+        }
+      ]
     },
     {
       "lexemeId": "en:up",
@@ -3524,7 +3706,21 @@
         "text": "Pick up the pen.",
         "translationFa": "خودکار رو بردار.",
         "translationEn": "Pick up the pen."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "upward",
+          "translationFa": "به سمت بالا",
+          "translationEn": "toward a higher place",
+          "faReading": "تاوارد ا هیگهار پلاکا"
+        },
+        {
+          "text": "aloft",
+          "translationFa": "در هوا، بالا",
+          "translationEn": "in the air",
+          "faReading": "ین تها ایر"
+        }
+      ]
     },
     {
       "lexemeId": "en:down",
@@ -3541,7 +3737,21 @@
         "text": "Sit down.",
         "translationFa": "بشین.",
         "translationEn": "Sit down."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "downward",
+          "translationFa": "به سمت پایین",
+          "translationEn": "toward a lower place",
+          "faReading": "تاوارد ا لاوار پلاکا"
+        },
+        {
+          "text": "below",
+          "translationFa": "پایین‌تر",
+          "translationEn": "at a lower level",
+          "faReading": "ات ا لاوار لاوال"
+        }
+      ]
     },
     {
       "lexemeId": "en:out",
@@ -3558,7 +3768,21 @@
         "text": "Go out.",
         "translationFa": "بیرون برو.",
         "translationEn": "Go out."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "outside",
+          "translationFa": "بیرون",
+          "translationEn": "not inside",
+          "faReading": "نات ینسیدا"
+        },
+        {
+          "text": "away",
+          "translationFa": "دور",
+          "translationEn": "at a distance",
+          "faReading": "ات ا دیستانکا"
+        }
+      ]
     },
     {
       "lexemeId": "en:about",
@@ -3609,7 +3833,21 @@
         "text": "Over the hill.",
         "translationFa": "رویِ تپه.",
         "translationEn": "Over the hill."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "above",
+          "translationFa": "بالای، بر فراز",
+          "translationEn": "at a higher level",
+          "faReading": "ات ا هیگهار لاوال"
+        },
+        {
+          "text": "across",
+          "translationFa": "از سر تا سر",
+          "translationEn": "from one side to the other",
+          "faReading": "فرام انا سیدا تا تها اتهار"
+        }
+      ]
     },
     {
       "lexemeId": "en:under",
@@ -3643,7 +3881,21 @@
         "text": "Eat, then sleep.",
         "translationFa": "بخور، بعد بخواب.",
         "translationEn": "Eat, then sleep."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "next",
+          "translationFa": "سپس، بعد",
+          "translationEn": "after that",
+          "faReading": "افتار تهات"
+        },
+        {
+          "text": "afterwards",
+          "translationFa": "بعداً",
+          "translationEn": "later on",
+          "faReading": "لاتار ان"
+        }
+      ]
     },
     {
       "lexemeId": "en:there",
@@ -3660,7 +3912,21 @@
         "text": "There it is.",
         "translationFa": "اونجاست.",
         "translationEn": "There it is."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "over there",
+          "translationFa": "آنجا، اون‌طرف",
+          "translationEn": "in that place",
+          "faReading": "ین تهات پلاکا"
+        },
+        {
+          "text": "in that place",
+          "translationFa": "در آن مکان",
+          "translationEn": "at that location",
+          "faReading": "ات تهات لاکاتیان"
+        }
+      ]
     },
     {
       "lexemeId": "en:here",
@@ -3677,7 +3943,21 @@
         "text": "Come here.",
         "translationFa": "بیا اینجا.",
         "translationEn": "Come here."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "in this place",
+          "translationFa": "در این مکان",
+          "translationEn": "at this spot",
+          "faReading": "ات تهیس سپات"
+        },
+        {
+          "text": "around here",
+          "translationFa": "این‌جا، اطراف اینجا",
+          "translationEn": "near this place",
+          "faReading": "ناار تهیس پلاکا"
+        }
+      ]
     },
     {
       "lexemeId": "en:love",
@@ -3779,6 +4059,20 @@
           "footerFa": "love – loved – loved.",
           "footerEn": "Principal parts: love – loved – loved."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "adore",
+          "translationFa": "عشق ورزیدن، پرستیدن",
+          "translationEn": "love deeply",
+          "faReading": "لاوا دااپلی"
+        },
+        {
+          "text": "cherish",
+          "translationFa": "گرامی داشتن",
+          "translationEn": "hold dear",
+          "faReading": "هالد داار"
+        }
       ]
     },
     {
@@ -3830,7 +4124,21 @@
         "text": "I am going home.",
         "translationFa": "دارم می‌رم خونه.",
         "translationEn": "I am going home."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "house",
+          "translationFa": "خانه، منزل",
+          "translationEn": "where one lives",
+          "faReading": "وهارا انا لیواس"
+        },
+        {
+          "text": "at home",
+          "translationFa": "در خانه",
+          "translationEn": "inside one's house",
+          "faReading": "ینسیدا اناس هااوسا"
+        }
+      ]
     },
     {
       "lexemeId": "en:light",
@@ -3847,7 +4155,21 @@
         "text": "The light is soft.",
         "translationFa": "نور ملایمه.",
         "translationEn": "The light is soft."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "bright",
+          "translationFa": "روشن، پرنور",
+          "translationEn": "giving much light",
+          "faReading": "گیوینگ ماوکه لیگهت"
+        },
+        {
+          "text": "pale",
+          "translationFa": "کم‌رنگ، رنگ‌پریده",
+          "translationEn": "not deep in color",
+          "faReading": "نات دااپ ین کالار"
+        }
+      ]
     },
     {
       "lexemeId": "en:day",
@@ -4068,6 +4390,20 @@
           "footerFa": "live – lived – lived.",
           "footerEn": "Principal parts: live – lived – lived."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "reside",
+          "translationFa": "زندگی کردن، سکونت داشتن",
+          "translationEn": "make one's home",
+          "faReading": "ماکا اناس هاما"
+        },
+        {
+          "text": "dwell",
+          "translationFa": "مسکن گزیدن",
+          "translationEn": "live in a place",
+          "faReading": "لیوا ین ا پلاکا"
+        }
       ]
     },
     {
@@ -4136,7 +4472,21 @@
         "text": "An old book.",
         "translationFa": "یه کتابِ قدیمی.",
         "translationEn": "An old book."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "aged",
+          "translationFa": "کهنه، قدیمی",
+          "translationEn": "having existed long",
+          "faReading": "هاوینگ اکسیستاد لانگ"
+        },
+        {
+          "text": "former",
+          "translationFa": "پیشین، سابق",
+          "translationEn": "of an earlier time",
+          "faReading": "اف ان اارلیار تیما"
+        }
+      ]
     },
     {
       "lexemeId": "en:man",
@@ -4289,6 +4639,20 @@
           "footerFa": "play – played – played.",
           "footerEn": "Principal parts: play – played – played."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "engage",
+          "translationFa": "درگیر شدن، بازی کردن",
+          "translationEn": "take part in",
+          "faReading": "تاکا پارت ین"
+        },
+        {
+          "text": "perform",
+          "translationFa": "اجرا کردن",
+          "translationEn": "play music or a role",
+          "faReading": "پلای ماوسیک ار ا رالا"
+        }
       ]
     },
     {
@@ -4390,6 +4754,20 @@
           "introEn": "“found” in «Maybe we found love right where we are» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "find – found – found.",
           "footerEn": "Principal parts: find – found – found."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "discover",
+          "translationFa": "کشف کردن، یافتن",
+          "translationEn": "come upon by chance",
+          "faReading": "کاما اوپان بی کهانکا"
+        },
+        {
+          "text": "locate",
+          "translationFa": "مکان‌یابی کردن",
+          "translationEn": "find the place of",
+          "faReading": "فیند تها پلاکا اف"
         }
       ]
     },
@@ -4510,6 +4888,20 @@
           "footerFa": "take – took – taken.",
           "footerEn": "Principal parts: take – took – taken."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "grab",
+          "translationFa": "گرفتن، چنگ زدن",
+          "translationEn": "take hold of",
+          "faReading": "تاکا هالد اف"
+        },
+        {
+          "text": "seize",
+          "translationFa": "تصاحب کردن",
+          "translationEn": "grab firmly",
+          "faReading": "گراب فیرملی"
+        }
       ]
     },
     {
@@ -4628,6 +5020,20 @@
           "introEn": "“kiss” in «Kiss me under the light of a thousand stars» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "kiss – kissed – kissed.",
           "footerEn": "Principal parts: kiss – kissed – kissed."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "peck",
+          "translationFa": "بوس کوچک زدن",
+          "translationEn": "a quick kiss",
+          "faReading": "ا کاویکک کیسس"
+        },
+        {
+          "text": "caress",
+          "translationFa": "نوازش کردن",
+          "translationEn": "touch lovingly",
+          "faReading": "تااوکه لاوینگلی"
         }
       ]
     },
@@ -4782,6 +5188,20 @@
           "footerFa": "back – backed – backed.",
           "footerEn": "Principal parts: back – backed – backed."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "backward",
+          "translationFa": "به عقب، رو به پس",
+          "translationEn": "toward the rear",
+          "faReading": "تاوارد تها راار"
+        },
+        {
+          "text": "behind",
+          "translationFa": "عقب، پشت",
+          "translationEn": "at the rear",
+          "faReading": "ات تها راار"
+        }
       ]
     },
     {
@@ -4883,6 +5303,20 @@
           "introEn": "“work” in «When your legs don't work like they used to before» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "work – worked – worked.",
           "footerEn": "Principal parts: work – worked – worked."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "labor",
+          "translationFa": "کار کردن، زحمت کشیدن",
+          "translationEn": "do physical or mental work",
+          "faReading": "دا پهیسیکال ار مانتال وارک"
+        },
+        {
+          "text": "toil",
+          "translationFa": "سخت کار کردن، رنج کشیدن",
+          "translationEn": "work hard with effort",
+          "faReading": "وارک هارد ویته اففارت"
         }
       ]
     },
@@ -5122,6 +5556,20 @@
           "footerFa": "tell – told – told.",
           "footerEn": "Principal parts: tell – told – told."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "inform",
+          "translationFa": "خبر دادن، آگاه ساختن",
+          "translationEn": "let someone know",
+          "faReading": "لات ساماانا کناو"
+        },
+        {
+          "text": "relate",
+          "translationFa": "بازگو کردن، روایت کردن",
+          "translationEn": "tell a story",
+          "faReading": "تالل ا ستاری"
+        }
       ]
     },
     {
@@ -5258,6 +5706,20 @@
           "footerFa": "keep – kept – kept.",
           "footerEn": "Principal parts: keep – kept – kept."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "retain",
+          "translationFa": "نگه داشتن، حفظ کردن",
+          "translationEn": "continue to have",
+          "faReading": "کانتیناوا تا هاوا"
+        },
+        {
+          "text": "preserve",
+          "translationFa": "حفظ کردن",
+          "translationEn": "keep safe",
+          "faReading": "کااپ سافا"
+        }
       ]
     },
     {
@@ -5359,6 +5821,20 @@
           "introEn": "“making” in «Well, I'll just keep on making the same mistakes» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "make – made – made.",
           "footerEn": "Principal parts: make – made – made."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "create",
+          "translationFa": "ساختن، آفریدن",
+          "translationEn": "bring into existence",
+          "faReading": "برینگ ینتا اکسیستانکا"
+        },
+        {
+          "text": "build",
+          "translationFa": "بنا کردن",
+          "translationEn": "construct",
+          "faReading": "کانستراوکت"
         }
       ]
     },
@@ -5462,6 +5938,20 @@
           "footerFa": "hope – hoped – hoped.",
           "footerEn": "Principal parts: hope – hoped – hoped."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "wish",
+          "translationFa": "آرزو کردن، امید داشتن",
+          "translationEn": "want something to happen",
+          "faReading": "وانت ساماتهینگ تا هاپپان"
+        },
+        {
+          "text": "expect",
+          "translationFa": "انتظار داشتن",
+          "translationEn": "look forward to",
+          "faReading": "لااک فاروارد تا"
+        }
       ]
     },
     {
@@ -5564,6 +6054,20 @@
           "footerFa": "think – thought – thought.",
           "footerEn": "Principal parts: think – thought – thought."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "believe",
+          "translationFa": "باور کردن، پنداشتن",
+          "translationEn": "hold as true",
+          "faReading": "هالد اس تراوا"
+        },
+        {
+          "text": "reckon",
+          "translationFa": "گمان کردن",
+          "translationEn": "suppose, think",
+          "faReading": "ساوپپاسا تهینک"
+        }
       ]
     },
     {
@@ -5615,7 +6119,21 @@
         "text": "Speak loud and clear.",
         "translationFa": "بلند و واضح حرف بزن.",
         "translationEn": "Speak loud and clear."
-      }
+      },
+      "synonyms": [
+        {
+          "text": "noisy",
+          "translationFa": "پرسروصدا",
+          "translationEn": "full of noise",
+          "faReading": "فاولل اف نایسا"
+        },
+        {
+          "text": "deafening",
+          "translationFa": "گوش‌خراش",
+          "translationEn": "very loud",
+          "faReading": "واری لااود"
+        }
+      ]
     },
     {
       "lexemeId": "en:baby",
@@ -5785,6 +6303,20 @@
           "footerFa": "sweep – sweeped – sweeped.",
           "footerEn": "Principal parts: sweep – sweeped – sweeped."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "brush",
+          "translationFa": "جارو کردن، زمین را جارو",
+          "translationEn": "clean with a broom",
+          "faReading": "کلاان ویته ا براام"
+        },
+        {
+          "text": "glide",
+          "translationFa": "سر خوردن، حرکت نرم",
+          "translationEn": "move smoothly",
+          "faReading": "ماوا سمااتهلی"
+        }
       ]
     },
     {
@@ -5921,6 +6453,20 @@
           "footerFa": "taste – tasted – tasted.",
           "footerEn": "Principal parts: taste – tasted – tasted."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "savor",
+          "translationFa": "مزه کردن، چشیدن",
+          "translationEn": "try the flavor of",
+          "faReading": "تری تها فلاوار اف"
+        },
+        {
+          "text": "sample",
+          "translationFa": "نمونه چشیدن",
+          "translationEn": "try a small amount",
+          "faReading": "تری ا سمالل امااونت"
+        }
       ]
     },
     {
@@ -6022,6 +6568,20 @@
           "introEn": "“smile” in «Will your eyes still smile from your cheeks?» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "smile – smiled – smiled.",
           "footerEn": "Principal parts: smile – smiled – smiled."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "grin",
+          "translationFa": "لبخند زدن، گرد کردن",
+          "translationEn": "smile broadly",
+          "faReading": "سمیلا براادلی"
+        },
+        {
+          "text": "beam",
+          "translationFa": "بدرخشیدن از خوشحالی",
+          "translationEn": "smile brightly",
+          "faReading": "سمیلا بریگهتلی"
         }
       ]
     },
@@ -6261,6 +6821,20 @@
           "footerFa": "touch – touched – touched.",
           "footerEn": "Principal parts: touch – touched – touched."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "feel",
+          "translationFa": "لمس کردن، دست زدن",
+          "translationEn": "put a hand on",
+          "faReading": "پاوت ا هاند ان"
+        },
+        {
+          "text": "stroke",
+          "translationFa": "نوازش کردن",
+          "translationEn": "touch gently",
+          "faReading": "تااوکه گانتلی"
+        }
       ]
     },
     {
@@ -6428,9 +7002,9 @@
       "partEn": "adjective / verbal noun",
       "tone": "mint",
       "example": {
-        "text": "My beating heart.",
-        "translationFa": "قلبِ تپنده‌ام.",
-        "translationEn": "My beating heart."
+        "text": "My heart was beating fast.",
+        "translationFa": "قلبم تند می‌زد.",
+        "translationEn": "My heart was beating fast."
       }
     },
     {
@@ -6703,6 +7277,20 @@
           "footerFa": "grow – grew – grown.",
           "footerEn": "Principal parts: grow – grew – grown."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "flourish",
+          "translationFa": "شکوفا شدن، رشد کردن",
+          "translationEn": "develop well",
+          "faReading": "داوالاپ والل"
+        },
+        {
+          "text": "expand",
+          "translationFa": "گسترش یافتن",
+          "translationEn": "become larger",
+          "faReading": "باکاما لارگار"
+        }
       ]
     },
     {
@@ -6856,6 +7444,20 @@
           "footerFa": "plan – planned – planned.",
           "footerEn": "Principal parts: plan – planned – planned."
         }
+      ],
+      "synonyms": [
+        {
+          "text": "scheme",
+          "translationFa": "نقشه کشیدن، برنامه ریزی",
+          "translationEn": "make a scheme",
+          "faReading": "ماکا ا سکهاما"
+        },
+        {
+          "text": "intend",
+          "translationFa": "قصد کردن",
+          "translationEn": "mean to do",
+          "faReading": "ماان تا دا"
+        }
       ]
     },
     {
@@ -6974,6 +7576,20 @@
           "introEn": "“understand” in «Hoping that you'll understand» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
           "footerFa": "understand – understood – understood.",
           "footerEn": "Principal parts: understand – understood – understood."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "grasp",
+          "translationFa": "درک کردن، فهمیدن",
+          "translationEn": "see the meaning of",
+          "faReading": "ساا تها ماانینگ اف"
+        },
+        {
+          "text": "comprehend",
+          "translationFa": "دریافتن، فهمیدن",
+          "translationEn": "understand fully",
+          "faReading": "اوندارستاند فاوللی"
         }
       ]
     },
@@ -9045,36 +9661,6 @@
       "translationFa": "معنای این سطر"
     },
     {
-      "id": "order-line-55",
-      "type": "order",
-      "skillFa": "ترتیب جمله",
-      "skillEn": "Sentence order",
-      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
-      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "ترتیب درست: Kiss me under + the light of + a thousand stars",
-      "explanationEn": "Correct order: Kiss me under + the light of + a thousand stars",
-      "chunks": [
-        {
-          "id": "c-1",
-          "text": "Kiss me under"
-        },
-        {
-          "id": "c-2",
-          "text": "the light of"
-        },
-        {
-          "id": "c-3",
-          "text": "a thousand stars"
-        }
-      ],
-      "presentationOrder": [
-        "c-1",
-        "c-3",
-        "c-2"
-      ],
-      "translationFa": "معنای این سطر"
-    },
-    {
       "id": "typing-line-8-we-re",
       "type": "typing",
       "skillFa": "تکمیل شکل واژه",
@@ -9603,6 +10189,356 @@
           "text": "روش‌های"
         }
       ]
+    },
+    {
+      "id": "gen-conj-love",
+      "type": "choice",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "برای he در حال ساده، شکل love کدام است؟",
+      "promptEn": "Which is the third-person singular present of love?",
+      "explanationFa": "«Will your mouth still remember the taste of my love?» شکل «love» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+      "explanationEn": "“love” in «Will your mouth still remember the taste of my love?» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "loves",
+          "en": "loves"
+        },
+        {
+          "id": "o2",
+          "fa": "love",
+          "en": "love"
+        },
+        {
+          "id": "o3",
+          "fa": "loved",
+          "en": "loved"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:love"
+      ]
+    },
+    {
+      "id": "gen-conj-smile",
+      "type": "choice",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "برای he در حال ساده، شکل smile کدام است؟",
+      "promptEn": "Which is the third-person singular present of smile?",
+      "explanationFa": "«Will your eyes still smile from your cheeks?» شکل «smile» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+      "explanationEn": "“smile” in «Will your eyes still smile from your cheeks?» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "smiles",
+          "en": "smiles"
+        },
+        {
+          "id": "o2",
+          "fa": "smile",
+          "en": "smile"
+        },
+        {
+          "id": "o3",
+          "fa": "smiled",
+          "en": "smiled"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:smile"
+      ]
+    },
+    {
+      "id": "gen-conj-touch",
+      "type": "choice",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "برای he در حال ساده، شکل touch کدام است؟",
+      "promptEn": "Which is the third-person singular present of touch?",
+      "explanationFa": "«Maybe just the touch of a hand» شکل «touch» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+      "explanationEn": "“touch” in «Maybe just the touch of a hand» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "touches",
+          "en": "touches"
+        },
+        {
+          "id": "o2",
+          "fa": "touch",
+          "en": "touch"
+        },
+        {
+          "id": "o3",
+          "fa": "touched",
+          "en": "touched"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:touch"
+      ]
+    },
+    {
+      "id": "gen-syn-love",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms & antonyms",
+      "promptFa": "کدام واژه به love نزدیک‌تر است؟",
+      "promptEn": "Which word is closest to love?",
+      "explanationFa": "«adore» در این معنا یعنی عشق ورزیدن، پرستیدن.",
+      "explanationEn": "“adore” means love deeply.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "adore",
+          "en": "adore"
+        },
+        {
+          "id": "o2",
+          "fa": "off",
+          "en": "off"
+        },
+        {
+          "id": "o3",
+          "fa": "home",
+          "en": "home"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:love"
+      ]
+    },
+    {
+      "id": "gen-syn-smile",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms & antonyms",
+      "promptFa": "کدام واژه به smile نزدیک‌تر است؟",
+      "promptEn": "Which word is closest to smile?",
+      "explanationFa": "«grin» در این معنا یعنی لبخند زدن، گرد کردن.",
+      "explanationEn": "“grin” means smile broadly.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "grin",
+          "en": "grin"
+        },
+        {
+          "id": "o2",
+          "fa": "me",
+          "en": "me"
+        },
+        {
+          "id": "o3",
+          "fa": "friends",
+          "en": "friends"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:smile"
+      ]
+    },
+    {
+      "id": "gen-match-1",
+      "type": "match",
+      "skillFa": "تطبیق عبارت و معنی",
+      "skillEn": "Expression matching",
+      "promptFa": "عبارت‌ها را به معنی درست وصل کن.",
+      "promptEn": "Match the expressions to their meanings.",
+      "explanationFa": "love، heart، soul، stars را با معنی درستش جفت کن.",
+      "explanationEn": "Pair each word with its correct meaning.",
+      "pairs": [
+        {
+          "id": "love",
+          "text": "love",
+          "fa": "عشق / دوست داشتن",
+          "en": "love",
+          "lexemeId": "en:love"
+        },
+        {
+          "id": "heart",
+          "text": "heart",
+          "fa": "قلب",
+          "en": "heart",
+          "lexemeId": "en:heart"
+        },
+        {
+          "id": "soul",
+          "text": "soul",
+          "fa": "روح، جان",
+          "en": "soul",
+          "lexemeId": "en:soul"
+        },
+        {
+          "id": "stars",
+          "text": "stars",
+          "fa": "ستاره‌ها",
+          "en": "stars",
+          "lexemeId": "en:stars"
+        }
+      ],
+      "meaningOrder": [
+        "stars",
+        "soul",
+        "love",
+        "heart"
+      ],
+      "relatedLexemeIds": [
+        "en:love",
+        "en:heart",
+        "en:soul",
+        "en:stars"
+      ]
+    },
+    {
+      "id": "gen-speak-line-20",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را با اتصال طبیعی واژه‌ها بگو.",
+      "promptEn": "Say the line with natural linking.",
+      "text": "When my hair's all but gone and my memory fades",
+      "minScore": 70,
+      "lineId": "line-20",
+      "relatedLexemeIds": [
+        "en:when",
+        "en:my",
+        "en:hair",
+        "en:all",
+        "en:but",
+        "en:gone",
+        "en:and",
+        "en:memory",
+        "en:fades"
+      ],
+      "translationFa": "وقتی موهام کلاً ریخته و حافظم کم‌کم می‌ره",
+      "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
+      "explanationEn": "Link the words naturally; stress the key words of the line."
+    },
+    {
+      "id": "gen-speak-line-22",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را با اتصال طبیعی واژه‌ها بگو.",
+      "promptEn": "Say the line with natural linking.",
+      "text": "When my hands don't play the strings the same way, mhm",
+      "minScore": 70,
+      "lineId": "line-22",
+      "relatedLexemeIds": [
+        "en:when",
+        "en:my",
+        "en:hands",
+        "en:do",
+        "en:play",
+        "en:the",
+        "en:strings",
+        "en:same",
+        "en:way"
+      ],
+      "translationFa": "وقتی دستام مثلِ قبل سیم‌ها رو نمی‌زنن، هِم",
+      "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
+      "explanationEn": "Link the words naturally; stress the key words of the line."
+    },
+    {
+      "id": "gen-mean-darling",
+      "type": "choice",
+      "skillFa": "معنای واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«darling» در این آهنگ یعنی چه؟",
+      "promptEn": "What does “darling” mean here?",
+      "explanationFa": "«darling» یعنی عزیزم، دلبندم.",
+      "explanationEn": "“darling” means darling.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "عزیزم، دلبندم",
+          "en": "darling"
+        },
+        {
+          "id": "o2",
+          "fa": "به داخل",
+          "en": "into"
+        },
+        {
+          "id": "o3",
+          "fa": "اونا",
+          "en": "they"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:darling"
+      ]
+    },
+    {
+      "id": "gen-mean-mysterious",
+      "type": "choice",
+      "skillFa": "معنای واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«mysterious» در این آهنگ یعنی چه؟",
+      "promptEn": "What does “mysterious” mean here?",
+      "explanationFa": "«mysterious» یعنی مرموز، عجیب.",
+      "explanationEn": "“mysterious” means mysterious.",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "مرموز، عجیب",
+          "en": "mysterious"
+        },
+        {
+          "id": "o2",
+          "fa": "فقط، تنها",
+          "en": "only"
+        },
+        {
+          "id": "o3",
+          "fa": "بلند فکر کردن (به‌زبون آوردنِ فکر)",
+          "en": "thinking out loud"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:mysterious"
+      ]
+    },
+    {
+      "id": "gen-mean-wanna",
+      "type": "choice",
+      "skillFa": "معنای واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«wanna» در این آهنگ یعنی چه؟",
+      "promptEn": "What does “wanna” mean here?",
+      "explanationFa": "«wanna» یعنی می‌خوام (مخفف want to).",
+      "explanationEn": "“wanna” means wanna (want to).",
+      "options": [
+        {
+          "id": "o1",
+          "fa": "می‌خوام (مخفف want to)",
+          "en": "wanna (want to)"
+        },
+        {
+          "id": "o2",
+          "fa": "تا (مخفف until)",
+          "en": "till; until"
+        },
+        {
+          "id": "o3",
+          "fa": "پیدا کردن",
+          "en": "to find"
+        }
+      ],
+      "correctId": "o1",
+      "relatedLexemeIds": [
+        "en:wanna"
+      ]
     }
   ],
   "highlights": {
@@ -9636,16 +10572,6 @@
         "lexemeId": "en:smile",
         "reasonFa": "اصل ۲٫۱: تصویرِ شاعرانهٔ چشم/لبخند.",
         "reasonEn": "§2.1: the poetic eyes/smile image."
-      },
-      {
-        "lexemeId": "en:used-to",
-        "reasonFa": "اصل ۲٫۱: ساختارِ گذشتهٔ پُرتکرار.",
-        "reasonEn": "§2.1: a frequent past-habit structure."
-      },
-      {
-        "lexemeId": "en:thinking-out-loud",
-        "reasonFa": "اصل ۲٫۱: عنوان‌وار و بارها تکرار می‌شه.",
-        "reasonEn": "§2.1: title-like, repeated many times."
       },
       {
         "lexemeId": "en:darling",

@@ -1,0 +1,6842 @@
+{
+ "have": [
+  {
+   "text": "possess",
+   "fa": "داشتن، مالکیت",
+   "en": "own or hold"
+  },
+  {
+   "text": "own",
+   "fa": "مالکیت داشتن",
+   "en": "have as property"
+  }
+ ],
+ "well": [
+  {
+   "text": "properly",
+   "fa": "به‌درستی",
+   "en": "in a correct way"
+  },
+  {
+   "text": "smoothly",
+   "fa": "بدون مشکل",
+   "en": "without difficulty"
+  }
+ ],
+ "so": [
+  {
+   "text": "thus",
+   "fa": "بنابراین",
+   "en": "for that reason"
+  },
+  {
+   "text": "therefore",
+   "fa": "پس، از این رو",
+   "en": "for that reason"
+  }
+ ],
+ "just": [
+  {
+   "text": "merely",
+   "fa": "صرفاً",
+   "en": "only — nothing more"
+  },
+  {
+   "text": "simply",
+   "fa": "ساده، فقط",
+   "en": "only, nothing more"
+  }
+ ],
+ "now": [
+  {
+   "text": "currently",
+   "fa": "در حال حاضر",
+   "en": "at the present time"
+  },
+  {
+   "text": "presently",
+   "fa": "هم‌اکنون",
+   "en": "soon or now"
+  }
+ ],
+ "more": [
+  {
+   "text": "additional",
+   "fa": "بیشتر، افزوده",
+   "en": "extra, further"
+  },
+  {
+   "text": "extra",
+   "fa": "اضافی",
+   "en": "more than needed"
+  }
+ ],
+ "very": [
+  {
+   "text": "extremely",
+   "fa": "به‌شدت",
+   "en": "to a high degree"
+  },
+  {
+   "text": "highly",
+   "fa": "بسیار",
+   "en": "to a great degree"
+  }
+ ],
+ "too": [
+  {
+   "text": "also",
+   "fa": "نیز، همچنین",
+   "en": "in addition"
+  },
+  {
+   "text": "excessively",
+   "fa": "بیش از حد",
+   "en": "more than enough"
+  }
+ ],
+ "also": [
+  {
+   "text": "besides",
+   "fa": "علاوه بر این",
+   "en": "in addition"
+  },
+  {
+   "text": "as well",
+   "fa": "همچنین",
+   "en": "too, in addition"
+  }
+ ],
+ "only": [
+  {
+   "text": "solely",
+   "fa": "فقط، تنها",
+   "en": "nothing more than"
+  },
+  {
+   "text": "merely",
+   "fa": "صرفاً",
+   "en": "just, nothing more"
+  }
+ ],
+ "still": [
+  {
+   "text": "yet",
+   "fa": "هنوز",
+   "en": "up to now"
+  },
+  {
+   "text": "yet again",
+   "fa": "باز هم",
+   "en": "once more"
+  }
+ ],
+ "up": [
+  {
+   "text": "upward",
+   "fa": "به سمت بالا",
+   "en": "toward a higher place"
+  },
+  {
+   "text": "aloft",
+   "fa": "در هوا، بالا",
+   "en": "in the air"
+  }
+ ],
+ "down": [
+  {
+   "text": "downward",
+   "fa": "به سمت پایین",
+   "en": "toward a lower place"
+  },
+  {
+   "text": "below",
+   "fa": "پایین‌تر",
+   "en": "at a lower level"
+  }
+ ],
+ "out": [
+  {
+   "text": "outside",
+   "fa": "بیرون",
+   "en": "not inside"
+  },
+  {
+   "text": "away",
+   "fa": "دور",
+   "en": "at a distance"
+  }
+ ],
+ "over": [
+  {
+   "text": "above",
+   "fa": "بالای، بر فراز",
+   "en": "at a higher level"
+  },
+  {
+   "text": "across",
+   "fa": "از سر تا سر",
+   "en": "from one side to the other"
+  }
+ ],
+ "then": [
+  {
+   "text": "next",
+   "fa": "سپس، بعد",
+   "en": "after that"
+  },
+  {
+   "text": "afterwards",
+   "fa": "بعداً",
+   "en": "later on"
+  }
+ ],
+ "there": [
+  {
+   "text": "over there",
+   "fa": "آنجا، اون‌طرف",
+   "en": "in that place"
+  },
+  {
+   "text": "in that place",
+   "fa": "در آن مکان",
+   "en": "at that location"
+  }
+ ],
+ "again": [
+  {
+   "text": "once more",
+   "fa": "یک بار دیگر",
+   "en": "another time"
+  },
+  {
+   "text": "anew",
+   "fa": "از نو",
+   "en": "in a new way"
+  }
+ ],
+ "never": [
+  {
+   "text": "at no time",
+   "fa": "هرگز، در هیچ زمان",
+   "en": "not ever"
+  },
+  {
+   "text": "hardly ever",
+   "fa": "تقریباً هرگز",
+   "en": "almost not at any time"
+  }
+ ],
+ "always": [
+  {
+   "text": "constantly",
+   "fa": "پیوسته",
+   "en": "all the time"
+  },
+  {
+   "text": "forever",
+   "fa": "همیشه، تا ابد",
+   "en": "for all time"
+  }
+ ],
+ "together": [
+  {
+   "text": "alongside",
+   "fa": "در کنار هم",
+   "en": "side by side"
+  },
+  {
+   "text": "jointly",
+   "fa": "مشترکاً",
+   "en": "with each other"
+  }
+ ],
+ "again2": [],
+ "happy": [
+  {
+   "text": "glad",
+   "fa": "خوشحال، خرسند",
+   "en": "pleased"
+  },
+  {
+   "text": "cheerful",
+   "fa": "شاد، خندان",
+   "en": "in good spirits"
+  }
+ ],
+ "sad": [
+  {
+   "text": "unhappy",
+   "fa": "ناراحت، غمگین",
+   "en": "not happy"
+  },
+  {
+   "text": "sorrowful",
+   "fa": "اندوهگین",
+   "en": "full of grief"
+  }
+ ],
+ "big": [
+  {
+   "text": "large",
+   "fa": "بزرگ، عظیم",
+   "en": "of great size"
+  },
+  {
+   "text": "huge",
+   "fa": "غرام، بسیار بزرگ",
+   "en": "extremely big"
+  }
+ ],
+ "small": [
+  {
+   "text": "little",
+   "fa": "کوچک، اندک",
+   "en": "of little size"
+  },
+  {
+   "text": "tiny",
+   "fa": "ریز، بسیار کوچک",
+   "en": "very small"
+  }
+ ],
+ "good": [
+  {
+   "text": "fine",
+   "fa": "خوب، عالی",
+   "en": "of high quality"
+  },
+  {
+   "text": "nice",
+   "fa": "خوشایند",
+   "en": "pleasant"
+  }
+ ],
+ "bad": [
+  {
+   "text": "poor",
+   "fa": "بد، نامناسب",
+   "en": "of low quality"
+  },
+  {
+   "text": "awful",
+   "fa": "وحشتناک، بد",
+   "en": "very bad"
+  }
+ ],
+ "new": [
+  {
+   "text": "fresh",
+   "fa": "تازه، نو",
+   "en": "recently made"
+  },
+  {
+   "text": "modern",
+   "fa": "مدرن، جدید",
+   "en": "of the present time"
+  }
+ ],
+ "old": [
+  {
+   "text": "aged",
+   "fa": "کهنه، قدیمی",
+   "en": "having existed long"
+  },
+  {
+   "text": "former",
+   "fa": "پیشین، سابق",
+   "en": "of an earlier time"
+  }
+ ],
+ "young": [
+  {
+   "text": "youthful",
+   "fa": "جوان‌سال",
+   "en": "of a young age"
+  },
+  {
+   "text": "teenage",
+   "fa": "نوجوان",
+   "en": "in the teens"
+  }
+ ],
+ "beautiful": [
+  {
+   "text": "pretty",
+   "fa": "زیبا، خوشگل",
+   "en": "pleasant to look at"
+  },
+  {
+   "text": "lovely",
+   "fa": "دل‌انگیز",
+   "en": "charming"
+  }
+ ],
+ "dark": [
+  {
+   "text": "dim",
+   "fa": "تاریک، کم‌نور",
+   "en": "not bright"
+  },
+  {
+   "text": "gloomy",
+   "fa": "تیره، ابری",
+   "en": "dark and sad"
+  }
+ ],
+ "light": [
+  {
+   "text": "bright",
+   "fa": "روشن، پرنور",
+   "en": "giving much light"
+  },
+  {
+   "text": "pale",
+   "fa": "کم‌رنگ، رنگ‌پریده",
+   "en": "not deep in color"
+  }
+ ],
+ "cold": [
+  {
+   "text": "chilly",
+   "fa": "سرد، خنک",
+   "en": "uncomfortably cool"
+  },
+  {
+   "text": "freezing",
+   "fa": "یخ‌زده، بسیار سرد",
+   "en": "extremely cold"
+  }
+ ],
+ "hot": [
+  {
+   "text": "warm",
+   "fa": "گرم",
+   "en": "at a high temperature"
+  },
+  {
+   "text": "burning",
+   "fa": "سوزان، داغ",
+   "en": "on fire"
+  }
+ ],
+ "fast": [
+  {
+   "text": "quick",
+   "fa": "سریع، تند",
+   "en": "moving with speed"
+  },
+  {
+   "text": "rapid",
+   "fa": "شتابان",
+   "en": "happening quickly"
+  }
+ ],
+ "slow": [
+  {
+   "text": "sluggish",
+   "fa": "کند، کم‌حرکت",
+   "en": "moving slowly"
+  },
+  {
+   "text": "gentle",
+   "fa": "ملایم، آرام",
+   "en": "not fast, soft"
+  }
+ ],
+ "long": [
+  {
+   "text": "lengthy",
+   "fa": "طولانی، بلندمدت",
+   "en": "of great length"
+  },
+  {
+   "text": "extended",
+   "fa": "گسترده، کشیده",
+   "en": "made longer"
+  }
+ ],
+ "short": [
+  {
+   "text": "brief",
+   "fa": "کوتاه، مختصر",
+   "en": "not long"
+  },
+  {
+   "text": "small",
+   "fa": "کوچک، اندک",
+   "en": "not big"
+  }
+ ],
+ "strong": [
+  {
+   "text": "powerful",
+   "fa": "قوی، نیرومند",
+   "en": "having great force"
+  },
+  {
+   "text": "tough",
+   "fa": "سخت، مقاوم",
+   "en": "hard to break"
+  }
+ ],
+ "weak": [
+  {
+   "text": "feeble",
+   "fa": "ضعیف، ناتوان",
+   "en": "lacking strength"
+  },
+  {
+   "text": "fragile",
+   "fa": "شکننده",
+   "en": "easily broken"
+  }
+ ],
+ "high": [
+  {
+   "text": "elevated",
+   "fa": "مرتفع، بالا",
+   "en": "raised up"
+  },
+  {
+   "text": "lofty",
+   "fa": "سر به فلک کشیده",
+   "en": "very high"
+  }
+ ],
+ "kind": [
+  {
+   "text": "gentle",
+   "fa": "مهربان، ملایم",
+   "en": "soft and caring"
+  },
+  {
+   "text": "caring",
+   "fa": "دلسوز",
+   "en": "showing concern"
+  }
+ ],
+ "real": [
+  {
+   "text": "true",
+   "fa": "واقعی، درست",
+   "en": "actually existing"
+  },
+  {
+   "text": "genuine",
+   "fa": "اصل، واقعی",
+   "en": "not fake"
+  }
+ ],
+ "fake": [
+  {
+   "text": "false",
+   "fa": "جعلی، نادرست",
+   "en": "not true"
+  },
+  {
+   "text": "plastic",
+   "fa": "مصنوعی",
+   "en": "not real, artificial"
+  }
+ ],
+ "sure": [
+  {
+   "text": "certain",
+   "fa": "مطمئن، یقینی",
+   "en": "having no doubt"
+  },
+  {
+   "text": "confident",
+   "fa": "مطمئن به خود",
+   "en": "sure of oneself"
+  }
+ ],
+ "clear": [
+  {
+   "text": "obvious",
+   "fa": "واضح، آشکار",
+   "en": "easy to see"
+  },
+  {
+   "text": "plain",
+   "fa": "ساده، روشن",
+   "en": "easy to understand"
+  }
+ ],
+ "quiet": [
+  {
+   "text": "silent",
+   "fa": "بی‌صدا، خاموش",
+   "en": "making no sound"
+  },
+  {
+   "text": "calm",
+   "fa": "آرام، ساکت",
+   "en": "peaceful"
+  }
+ ],
+ "loud": [
+  {
+   "text": "noisy",
+   "fa": "پرسروصدا",
+   "en": "full of noise"
+  },
+  {
+   "text": "deafening",
+   "fa": "گوش‌خراش",
+   "en": "very loud"
+  }
+ ],
+ "empty": [
+  {
+   "text": "blank",
+   "fa": "خالی، تهی",
+   "en": "with nothing inside"
+  },
+  {
+   "text": "hollow",
+   "fa": "توخالی",
+   "en": "with a void inside"
+  }
+ ],
+ "full": [
+  {
+   "text": "filled",
+   "fa": "پر، پر‌شده",
+   "en": "containing as much as possible"
+  },
+  {
+   "text": "packed",
+   "fa": "ملأ، انبوه",
+   "en": "crowded full"
+  }
+ ],
+ "lonely": [
+  {
+   "text": "alone",
+   "fa": "تنها، ایزوله",
+   "en": "without others"
+  },
+  {
+   "text": "isolated",
+   "fa": "منزوی",
+   "en": "kept apart"
+  }
+ ],
+ "beautiful2": [],
+ "love": [
+  {
+   "text": "adore",
+   "fa": "عشق ورزیدن، پرستیدن",
+   "en": "love deeply"
+  },
+  {
+   "text": "cherish",
+   "fa": "گرامی داشتن",
+   "en": "hold dear"
+  }
+ ],
+ "like": [
+  {
+   "text": "enjoy",
+   "fa": "لذت بردن، پسندیدن",
+   "en": "find pleasant"
+  },
+  {
+   "text": "fancy",
+   "fa": "خوش آمدن",
+   "en": "be attracted to"
+  }
+ ],
+ "want": [
+  {
+   "text": "desire",
+   "fa": "میل، خواستن",
+   "en": "wish for"
+  },
+  {
+   "text": "crave",
+   "fa": "شدیداً خواستن",
+   "en": "want strongly"
+  }
+ ],
+ "need": [
+  {
+   "text": "require",
+   "fa": "نیاز داشتن، ایجاب کردن",
+   "en": "must have"
+  },
+  {
+   "text": "lack",
+   "fa": "محروم بودن از",
+   "en": "be without"
+  }
+ ],
+ "know": [
+  {
+   "text": "understand",
+   "fa": "فهمیدن، دانستن",
+   "en": "grasp the meaning of"
+  },
+  {
+   "text": "recognize",
+   "fa": "شناختن",
+   "en": "know who or what"
+  }
+ ],
+ "think": [
+  {
+   "text": "believe",
+   "fa": "باور کردن، پنداشتن",
+   "en": "hold as true"
+  },
+  {
+   "text": "reckon",
+   "fa": "گمان کردن",
+   "en": "suppose, think"
+  }
+ ],
+ "see": [
+  {
+   "text": "observe",
+   "fa": "دیدن، مشاهده کردن",
+   "en": "notice with the eyes"
+  },
+  {
+   "text": "notice",
+   "fa": "متوجه شدن",
+   "en": "become aware of"
+  }
+ ],
+ "hear": [
+  {
+   "text": "perceive",
+   "fa": "شنیدن، دریافت کردن",
+   "en": "bec aware of by ear"
+  },
+  {
+   "text": "listen to",
+   "fa": "گوش دادن به",
+   "en": "give attention to sound"
+  }
+ ],
+ "say": [
+  {
+   "text": "tell",
+   "fa": "گفتن، بازگو کردن",
+   "en": "speak to someone"
+  },
+  {
+   "text": "state",
+   "fa": "بیان کردن",
+   "en": "express plainly"
+  }
+ ],
+ "speak": [
+  {
+   "text": "talk",
+   "fa": "صحبت کردن، حرف زدن",
+   "en": "say words"
+  },
+  {
+   "text": "utter",
+   "fa": "بیان کردن، گفتن",
+   "en": "say, produce words"
+  }
+ ],
+ "go": [
+  {
+   "text": "leave",
+   "fa": "رفتن، ترک کردن",
+   "en": "move away from"
+  },
+  {
+   "text": "move",
+   "fa": "حرکت کردن",
+   "en": "change position"
+  }
+ ],
+ "come": [
+  {
+   "text": "arrive",
+   "fa": "رسیدن، آمدن",
+   "en": "reach a place"
+  },
+  {
+   "text": "approach",
+   "fa": "نزدیک شدن",
+   "en": "come nearer"
+  }
+ ],
+ "get": [
+  {
+   "text": "obtain",
+   "fa": "به دست آوردن",
+   "en": "come to have"
+  },
+  {
+   "text": "receive",
+   "fa": "دریافت کردن",
+   "en": "be given"
+  }
+ ],
+ "make": [
+  {
+   "text": "create",
+   "fa": "ساختن، آفریدن",
+   "en": "bring into existence"
+  },
+  {
+   "text": "build",
+   "fa": "بنا کردن",
+   "en": "construct"
+  }
+ ],
+ "take": [
+  {
+   "text": "grab",
+   "fa": "گرفتن، چنگ زدن",
+   "en": "take hold of"
+  },
+  {
+   "text": "seize",
+   "fa": "تصاحب کردن",
+   "en": "grab firmly"
+  }
+ ],
+ "give": [
+  {
+   "text": "offer",
+   "fa": "پیشنهاد دادن، بخشیدن",
+   "en": "hand over, present"
+  },
+  {
+   "text": "provide",
+   "fa": "فراهم کردن",
+   "en": "supply"
+  }
+ ],
+ "do": [
+  {
+   "text": "perform",
+   "fa": "انجام دادن، اجرا کردن",
+   "en": "carry out"
+  },
+  {
+   "text": "accomplish",
+   "fa": "به سرانجام رساندن",
+   "en": "achieve"
+  }
+ ],
+ "feel": [
+  {
+   "text": "sense",
+   "fa": "احساس کردن، دریافت کردن",
+   "en": "bec aware of by feeling"
+  },
+  {
+   "text": "experience",
+   "fa": "تجربه کردن",
+   "en": "undergo"
+  }
+ ],
+ "look": [
+  {
+   "text": "glance",
+   "fa": "نگاه کردن، خیره شدن",
+   "en": "look quickly"
+  },
+  {
+   "text": "gaze",
+   "fa": "خیره شدن",
+   "en": "look steadily"
+  }
+ ],
+ "watch": [
+  {
+   "text": "observe",
+   "fa": "تماشا کردن، نظارت",
+   "en": "look at attentively"
+  },
+  {
+   "text": "view",
+   "fa": "دیدن، تماشا",
+   "en": "look at"
+  }
+ ],
+ "find": [
+  {
+   "text": "discover",
+   "fa": "کشف کردن، یافتن",
+   "en": "come upon by chance"
+  },
+  {
+   "text": "locate",
+   "fa": "مکان‌یابی کردن",
+   "en": "find the place of"
+  }
+ ],
+ "lose": [
+  {
+   "text": "misplace",
+   "fa": "گم کردن",
+   "en": "be unable to find"
+  },
+  {
+   "text": "forfeit",
+   "fa": "از دست دادن",
+   "en": "lose the right to"
+  }
+ ],
+ "keep": [
+  {
+   "text": "retain",
+   "fa": "نگه داشتن، حفظ کردن",
+   "en": "continue to have"
+  },
+  {
+   "text": "preserve",
+   "fa": "حفظ کردن",
+   "en": "keep safe"
+  }
+ ],
+ "hold": [
+  {
+   "text": "grasp",
+   "fa": "در دست گرفتن، چنگ زدن",
+   "en": "hold firmly"
+  },
+  {
+   "text": "clutch",
+   "fa": "محکم گرفتن",
+   "en": "hold tightly"
+  }
+ ],
+ "put": [
+  {
+   "text": "place",
+   "fa": "قرار دادن، گذاشتن",
+   "en": "put in a place"
+  },
+  {
+   "text": "set",
+   "fa": "نهادن",
+   "en": "put in position"
+  }
+ ],
+ "run": [
+  {
+   "text": "sprint",
+   "fa": "دویدن با سرعت",
+   "en": "run fast"
+  },
+  {
+   "text": "dash",
+   "fa": "تند دویدن",
+   "en": "run suddenly"
+  }
+ ],
+ "walk": [
+  {
+   "text": "stroll",
+   "fa": "قدم زدن، پیاده روی",
+   "en": "walk leisurely"
+  },
+  {
+   "text": "stride",
+   "fa": "گام بلند برداشتن",
+   "en": "walk with long steps"
+  }
+ ],
+ "turn": [
+  {
+   "text": "rotate",
+   "fa": "چرخاندن، چرخش",
+   "en": "spin around"
+  },
+  {
+   "text": "bend",
+   "fa": "پیچ خوردن، خم شدن",
+   "en": "change direction"
+  }
+ ],
+ "start": [
+  {
+   "text": "begin",
+   "fa": "شروع کردن، آغاز کردن",
+   "en": "do the first part"
+  },
+  {
+   "text": "commence",
+   "fa": "آغازیدن",
+   "en": "begin formally"
+  }
+ ],
+ "stop": [
+  {
+   "text": "halt",
+   "fa": "توقف کردن، ایستادن",
+   "en": "come to a stop"
+  },
+  {
+   "text": "pause",
+   "fa": "مکث کردن",
+   "en": "stop briefly"
+  }
+ ],
+ "open": [
+  {
+   "text": "unlock",
+   "fa": "باز کردن، گشودن",
+   "en": "make open"
+  },
+  {
+   "text": "reveal",
+   "fa": "آشکار کردن",
+   "en": "make known"
+  }
+ ],
+ "close": [
+  {
+   "text": "shut",
+   "fa": "بستن، مسدود کردن",
+   "en": "move to cover an opening"
+  },
+  {
+   "text": "seal",
+   "fa": "مهر و موم کردن",
+   "en": "close tightly"
+  }
+ ],
+ "help": [
+  {
+   "text": "assist",
+   "fa": "کمک کردن، یاری رساندن",
+   "en": "give support"
+  },
+  {
+   "text": "aid",
+   "fa": "یاری کردن",
+   "en": "help in need"
+  }
+ ],
+ "try": [
+  {
+   "text": "attempt",
+   "fa": "تلاش کردن، کوشیدن",
+   "en": "make an effort"
+  },
+  {
+   "text": "strive",
+   "fa": "جدی کوشیدن",
+   "en": "try hard"
+  }
+ ],
+ "call": [
+  {
+   "text": "phone",
+   "fa": "تماس گرفتن، زنگ زدن",
+   "en": "telephone"
+  },
+  {
+   "text": "ring",
+   "fa": "زنگ زدن",
+   "en": "make a call"
+  }
+ ],
+ "change": [
+  {
+   "text": "alter",
+   "fa": "تغییر دادن، عوض کردن",
+   "en": "make different"
+  },
+  {
+   "text": "shift",
+   "fa": "جابه‌جا کردن",
+   "en": "move to another"
+  }
+ ],
+ "break": [
+  {
+   "text": "shatter",
+   "fa": "شکستن، خرد کردن",
+   "en": "break into pieces"
+  },
+  {
+   "text": "snap",
+   "fa": "ترک خوردن، شکستن",
+   "en": "break suddenly"
+  }
+ ],
+ "follow": [
+  {
+   "text": "pursue",
+   "fa": "دنبال کردن، تعقیب",
+   "en": "chase after"
+  },
+  {
+   "text": "trail",
+   "fa": "در پی رفتن",
+   "en": "follow behind"
+  }
+ ],
+ "remember": [
+  {
+   "text": "recall",
+   "fa": "به یاد آوردن",
+   "en": "bring back to mind"
+  },
+  {
+   "text": "recollect",
+   "fa": "یادآوری کردن",
+   "en": "remember again"
+  }
+ ],
+ "wait": [
+  {
+   "text": "pause",
+   "fa": "صبر کردن، مکث",
+   "en": "stay until something happens"
+  },
+  {
+   "text": "linger",
+   "fa": "درنگ کردن",
+   "en": "stay longer"
+  }
+ ],
+ "stay": [
+  {
+   "text": "remain",
+   "fa": "ماندن، باقی ماندن",
+   "en": "continue to be"
+  },
+  {
+   "text": "linger",
+   "fa": "درنگ کردن، ماندن",
+   "en": "stay a while"
+  }
+ ],
+ "live": [
+  {
+   "text": "reside",
+   "fa": "زندگی کردن، سکونت داشتن",
+   "en": "make one's home"
+  },
+  {
+   "text": "dwell",
+   "fa": "مسکن گزیدن",
+   "en": "live in a place"
+  }
+ ],
+ "play": [
+  {
+   "text": "engage",
+   "fa": "درگیر شدن، بازی کردن",
+   "en": "take part in"
+  },
+  {
+   "text": "perform",
+   "fa": "اجرا کردن",
+   "en": "play music or a role"
+  }
+ ],
+ "dream": [
+  {
+   "text": "imagine",
+   "fa": "تصور کردن، خیال کردن",
+   "en": "picture in the mind"
+  },
+  {
+   "text": "fantasize",
+   "fa": "رویا پرداختن",
+   "en": "daydream"
+  }
+ ],
+ "hope": [
+  {
+   "text": "wish",
+   "fa": "آرزو کردن، امید داشتن",
+   "en": "want something to happen"
+  },
+  {
+   "text": "expect",
+   "fa": "انتظار داشتن",
+   "en": "look forward to"
+  }
+ ],
+ "wish": [
+  {
+   "text": "hope",
+   "fa": "امیدوار بودن، آرزو",
+   "en": "want very much"
+  },
+  {
+   "text": "desire",
+   "fa": "میل داشتن",
+   "en": "want"
+  }
+ ],
+ "believe": [
+  {
+   "text": "trust",
+   "fa": "اعتماد کردن، باور داشتن",
+   "en": "have faith in"
+  },
+  {
+   "text": "doubt",
+   "fa": "شک کردن",
+   "en": "antonym: question something",
+   "antonym": true
+  }
+ ],
+ "cry": [
+  {
+   "text": "weep",
+   "fa": "گریه کردن، اشک ریختن",
+   "en": "shed tears"
+  },
+  {
+   "text": "sob",
+   "fa": "زاری کردن",
+   "en": "cry with short breaths"
+  }
+ ],
+ "laugh": [
+  {
+   "text": "giggle",
+   "fa": "خندیدن قهقهه‌ای",
+   "en": "laugh lightly"
+  },
+  {
+   "text": "chuckle",
+   "fa": "زیرخنده زدن",
+   "en": "laugh quietly"
+  }
+ ],
+ "sing": [
+  {
+   "text": "chant",
+   "fa": "سرود خواندن",
+   "en": "sing in a rhythm"
+  },
+  {
+   "text": "hum",
+   "fa": "آهسته زمزمه کردن",
+   "en": "sing softly"
+  }
+ ],
+ "dance": [
+  {
+   "text": "sway",
+   "fa": "تلو تلو خوردن، رقصیدن",
+   "en": "move rhythmically"
+  },
+  {
+   "text": "move to music",
+   "fa": "همراه موسیقی حرکت کردن",
+   "en": "step to the beat"
+  }
+ ],
+ "buy": [
+  {
+   "text": "purchase",
+   "fa": "خریدن، خریداری کردن",
+   "en": "pay for and get"
+  },
+  {
+   "text": "acquire",
+   "fa": "به دست آوردن",
+   "en": "come to own"
+  }
+ ],
+ "sell": [
+  {
+   "text": "trade",
+   "fa": "معامله کردن، فروختن",
+   "en": "exchange for money"
+  },
+  {
+   "text": "market",
+   "fa": "عرضه کردن",
+   "en": "offer for sale"
+  }
+ ],
+ "wear": [
+  {
+   "text": "dress in",
+   "fa": "پوشیدن",
+   "en": "have clothes on"
+  },
+  {
+   "text": "don",
+   "fa": "به تن کردن",
+   "en": "put on clothes"
+  }
+ ],
+ "drink": [
+  {
+   "text": "sip",
+   "fa": "جرعه‌ای نوشیدن",
+   "en": "drink in small sips"
+  },
+  {
+   "text": "gulp",
+   "fa": "سرکشیدن",
+   "en": "drink quickly"
+  }
+ ],
+ "eat": [
+  {
+   "text": "devour",
+   "fa": "بلعیدن، با ولع خوردن",
+   "en": "eat eagerly"
+  },
+  {
+   "text": "taste",
+   "fa": "مزه کردن",
+   "en": "try food"
+  }
+ ],
+ "sleep": [
+  {
+   "text": "rest",
+   "fa": "استراحت کردن",
+   "en": "be at rest"
+  },
+  {
+   "text": "doze",
+   "fa": "چرت زدن",
+   "en": "sleep lightly"
+  }
+ ],
+ "fight": [
+  {
+   "text": "struggle",
+   "fa": "جنگیدن، کلنجار رفتن",
+   "en": "try hard against"
+  },
+  {
+   "text": "battle",
+   "fa": "نبرد کردن",
+   "en": "fight a battle"
+  }
+ ],
+ "win": [
+  {
+   "text": "triumph",
+   "fa": "پیروز شدن، غلبه کردن",
+   "en": "be victorious"
+  },
+  {
+   "text": "prevail",
+   "fa": "غالب شدن",
+   "en": "gain victory"
+  }
+ ],
+ "grow": [
+  {
+   "text": "flourish",
+   "fa": "شکوفا شدن، رشد کردن",
+   "en": "develop well"
+  },
+  {
+   "text": "expand",
+   "fa": "گسترش یافتن",
+   "en": "become larger"
+  }
+ ],
+ "shine": [
+  {
+   "text": "glow",
+   "fa": "درخشیدن، برق زدن",
+   "en": "give off light"
+  },
+  {
+   "text": "sparkle",
+   "fa": "چشمک زدن",
+   "en": "twinkle"
+  }
+ ],
+ "burn": [
+  {
+   "text": "blaze",
+   "fa": "شعله ور شدن، سوختن",
+   "en": "be on fire"
+  },
+  {
+   "text": "scorch",
+   "fa": "سوختن، داغ کردن",
+   "en": "burn slightly"
+  }
+ ],
+ "fall": [
+  {
+   "text": "drop",
+   "fa": "افتادن، سقوط کردن",
+   "en": "fall downward"
+  },
+  {
+   "text": "tumble",
+   "fa": "غل خوردن، افتادن",
+   "en": "fall suddenly"
+  }
+ ],
+ "rise": [
+  {
+   "text": "soar",
+   "fa": "بالا رفتن، اوج گرفتن",
+   "en": "rise high"
+  },
+  {
+   "text": "climb",
+   "fa": "بالا رفتن",
+   "en": "go up"
+  }
+ ],
+ "fly": [
+  {
+   "text": "soar",
+   "fa": "پرواز کردن، اوج گرفتن",
+   "en": "glide in the air"
+  },
+  {
+   "text": "glide",
+   "fa": "سر خوردن در هوا",
+   "en": "fly smoothly"
+  }
+ ],
+ "swim": [
+  {
+   "text": "float",
+   "fa": "شناور شدن",
+   "en": "stay on the surface"
+  },
+  {
+   "text": "dive",
+   "fa": "شیرجه رفتن",
+   "en": "go under water"
+  }
+ ],
+ "shout": [
+  {
+   "text": "yell",
+   "fa": "فریاد زدن",
+   "en": "shout loudly"
+  },
+  {
+   "text": "scream",
+   "fa": "جیغ زدن",
+   "en": "shout in fear or pain"
+  }
+ ],
+ "whisper": [
+  {
+   "text": "murmur",
+   "fa": "زیر لب حرف زدن، نجوا",
+   "en": "speak softly"
+  },
+  {
+   "text": "mutter",
+   "fa": "غریدن زیر لب",
+   "en": "speak low"
+  }
+ ],
+ "ask": [
+  {
+   "text": "inquire",
+   "fa": "پرسیدن، جستجو کردن",
+   "en": "seek information"
+  },
+  {
+   "text": "request",
+   "fa": "درخواست کردن",
+   "en": "ask for something"
+  }
+ ],
+ "answer": [
+  {
+   "text": "reply",
+   "fa": "پاسخ دادن، جواب دادن",
+   "en": "say back"
+  },
+  {
+   "text": "respond",
+   "fa": "واکنش نشان دادن",
+   "en": "act in answer"
+  }
+ ],
+ "learn": [
+  {
+   "text": "study",
+   "fa": "درس خواندن، مطالعه کردن",
+   "en": "give time to learning"
+  },
+  {
+   "text": "absorb",
+   "fa": "جذب کردن",
+   "en": "take in knowledge"
+  }
+ ],
+ "teach": [
+  {
+   "text": "instruct",
+   "fa": "آموزش دادن، تعلیم",
+   "en": "give lessons"
+  },
+  {
+   "text": "educate",
+   "fa": "تحصیل دادن",
+   "en": "school someone"
+  }
+ ],
+ "show": [
+  {
+   "text": "display",
+   "fa": "نمایش دادن، به نمایش گذاشتن",
+   "en": "put in view"
+  },
+  {
+   "text": "reveal",
+   "fa": "آشکار کردن",
+   "en": "make visible"
+  }
+ ],
+ "hide": [
+  {
+   "text": "conceal",
+   "fa": "پنهان کردن، مخفی کردن",
+   "en": "keep out of sight"
+  },
+  {
+   "text": "cover",
+   "fa": "پوشاندن",
+   "en": "put something over"
+  }
+ ],
+ "buy2": [],
+ "meet": [
+  {
+   "text": "encounter",
+   "fa": "ملاقات کردن، برخورد کردن",
+   "en": "come across"
+  },
+  {
+   "text": "gather",
+   "fa": "گرد هم آمدن",
+   "en": "come together"
+  }
+ ],
+ "leave": [
+  {
+   "text": "depart",
+   "fa": "جدایی گزیدن، رفتن",
+   "en": "go away"
+  },
+  {
+   "text": "abandon",
+   "fa": "رها کردن، ترک کردن",
+   "en": "leave behind"
+  }
+ ],
+ "stay2": [],
+ "talk": [
+  {
+   "text": "chat",
+   "fa": "گپ زدن، صحبت کردن",
+   "en": "talk casually"
+  },
+  {
+   "text": "converse",
+   "fa": "گفتگو کردن",
+   "en": "talk with others"
+  }
+ ],
+ "move": [
+  {
+   "text": "shift",
+   "fa": "جابه‌جا شدن",
+   "en": "change place"
+  },
+  {
+   "text": "budge",
+   "fa": "کنار رفتن، تکان خوردن",
+   "en": "move a little"
+  }
+ ],
+ "touch": [
+  {
+   "text": "feel",
+   "fa": "لمس کردن، دست زدن",
+   "en": "put a hand on"
+  },
+  {
+   "text": "stroke",
+   "fa": "نوازش کردن",
+   "en": "touch gently"
+  }
+ ],
+ "kiss": [
+  {
+   "text": "peck",
+   "fa": "بوس کوچک زدن",
+   "en": "a quick kiss"
+  },
+  {
+   "text": "caress",
+   "fa": "نوازش کردن",
+   "en": "touch lovingly"
+  }
+ ],
+ "hug": [
+  {
+   "text": "embrace",
+   "fa": "در آغوش گرفتن",
+   "en": "hold in one's arms"
+  },
+  {
+   "text": "clasp",
+   "fa": "محکم گرفتن",
+   "en": "hold tightly"
+  }
+ ],
+ "smile": [
+  {
+   "text": "grin",
+   "fa": "لبخند زدن، گرد کردن",
+   "en": "smile broadly"
+  },
+  {
+   "text": "beam",
+   "fa": "بدرخشیدن از خوشحالی",
+   "en": "smile brightly"
+  }
+ ],
+ "worry": [
+  {
+   "text": "fret",
+   "fa": "دلواشی کردن، نگران بودن",
+   "en": "be anxious"
+  },
+  {
+   "text": "stress",
+   "fa": "استرس داشتن",
+   "en": "feel pressure"
+  }
+ ],
+ "relax": [
+  {
+   "text": "unwind",
+   "fa": "آرام گرفتن، ریلکس کردن",
+   "en": "rest and calm down"
+  },
+  {
+   "text": "rest",
+   "fa": "استراحت کردن",
+   "en": "stop working"
+  }
+ ],
+ "enjoy": [
+  {
+   "text": "relish",
+   "fa": "لذت بردن، کیف کردن",
+   "en": "get pleasure from"
+  },
+  {
+   "text": "savor",
+   "fa": "چشیدن و لذت بردن",
+   "en": "enjoy slowly"
+  }
+ ],
+ "miss": [
+  {
+   "text": "long for",
+   "fa": "دلتنگ بودن برای",
+   "en": "wish someone were here"
+  },
+  {
+   "text": "crave",
+   "fa": "دچار دلتنگی شدن",
+   "en": "want strongly"
+  }
+ ],
+ "promise": [
+  {
+   "text": "swear",
+   "fa": "قسم خوردن، قول دادن",
+   "en": "declare firmly"
+  },
+  {
+   "text": "vow",
+   "fa": "سوگند یاد کردن",
+   "en": "make a solemn promise"
+  }
+ ],
+ "pretend": [
+  {
+   "text": "fake",
+   "fa": "وانمود کردن، تظاهر کردن",
+   "en": "act falsely"
+  },
+  {
+   "text": "feign",
+   "fa": "جعلی نشان دادن",
+   "en": "put on falsely"
+  }
+ ],
+ "imagine": [
+  {
+   "text": "picture",
+   "fa": "تصور کردن، مجسم کردن",
+   "en": "see in the mind"
+  },
+  {
+   "text": "envision",
+   "fa": "در ذهن دیدن",
+   "en": "imagine clearly"
+  }
+ ],
+ "notice": [
+  {
+   "text": "spot",
+   "fa": "دیدن، متوجه شدن",
+   "en": "see suddenly"
+  },
+  {
+   "text": "observe",
+   "fa": "مشاهده کردن",
+   "en": "watch carefully"
+  }
+ ],
+ "choose": [
+  {
+   "text": "pick",
+   "fa": "انتخاب کردن، برگزیدن",
+   "en": "select"
+  },
+  {
+   "text": "select",
+   "fa": "گزینش کردن",
+   "en": "choose carefully"
+  }
+ ],
+ "explain": [
+  {
+   "text": "clarify",
+   "fa": "توضیح دادن، روشن کردن",
+   "en": "make clear"
+  },
+  {
+   "text": "describe",
+   "fa": "توصیف کردن",
+   "en": "give details"
+  }
+ ],
+ "agree": [
+  {
+   "text": "consent",
+   "fa": "موافقت کردن، رضایت دادن",
+   "en": "say yes to"
+  },
+  {
+   "text": "concur",
+   "fa": "هم‌نظر بودن",
+   "en": "agree with"
+  }
+ ],
+ "complain": [
+  {
+   "text": "grumble",
+   "fa": "نق زدن، گله کردن",
+   "en": "complain softly"
+  },
+  {
+   "text": "moan",
+   "fa": "ناله کردن",
+   "en": "complain with a groan"
+  }
+ ],
+ "forgive": [
+  {
+   "text": "pardon",
+   "fa": "بخشیدن، عفو کردن",
+   "en": "excuse a fault"
+  },
+  {
+   "text": "excuse",
+   "fa": "چشم پوشی کردن",
+   "en": "overlook"
+  }
+ ],
+ "regret": [
+  {
+   "text": "repent",
+   "fa": "پشیمان شدن",
+   "en": "feel sorry for"
+  },
+  {
+   "text": "lament",
+   "fa": "مویه کردن، زاری",
+   "en": "mourn a loss"
+  }
+ ],
+ "survive": [
+  {
+   "text": "endure",
+   "fa": "دوام آوردن، تحمل کردن",
+   "en": "carry on through hardship"
+  },
+  {
+   "text": "persist",
+   "fa": "پافشاری کردن، ادامه دادن",
+   "en": "keep going"
+  }
+ ],
+ "belong": [
+  {
+   "text": "fit in",
+   "fa": "جا افتادن، متعلق بودن",
+   "en": "be in the right place"
+  },
+  {
+   "text": "relate to",
+   "fa": "مرتبط بودن با",
+   "en": "be connected to"
+  }
+ ],
+ "deserve": [
+  {
+   "text": "merit",
+   "fa": "شایسته بودن، سزاوار",
+   "en": "be worthy of"
+  },
+  {
+   "text": "earn",
+   "fa": "به دست آوردن لایقانه",
+   "en": "gain by effort"
+  }
+ ],
+ "confuse": [
+  {
+   "text": "puzzle",
+   "fa": "سردرگم کردن",
+   "en": "baffle"
+  },
+  {
+   "text": "mix up",
+   "fa": "به هم ریختن",
+   "en": "jumble together"
+  }
+ ],
+ "protect": [
+  {
+   "text": "shield",
+   "fa": "حفاظت کردن، پناه دادن",
+   "en": "keep from harm"
+  },
+  {
+   "text": "guard",
+   "fa": "نگهبانی کردن",
+   "en": "watch over"
+  }
+ ],
+ "destroy": [
+  {
+   "text": "ruin",
+   "fa": "نابود کردن، خراب کردن",
+   "en": "damage beyond repair"
+  },
+  {
+   "text": "wreck",
+   "fa": "خراب کردن",
+   "en": "smash up"
+  }
+ ],
+ "create": [
+  {
+   "text": "invent",
+   "fa": "اختراع کردن",
+   "en": "think up something new"
+  },
+  {
+   "text": "produce",
+   "fa": "تولید کردن",
+   "en": "make, bring about"
+  }
+ ],
+ "improve": [
+  {
+   "text": "enhance",
+   "fa": "بهبود بخشیدن، ارتقا",
+   "en": "make better"
+  },
+  {
+   "text": "refine",
+   "fa": "پالایش کردن، ظریف کردن",
+   "en": "make polished"
+  }
+ ],
+ "believe2": [],
+ "trust": [
+  {
+   "text": "rely on",
+   "fa": "تکیه کردن بر، اعتماد",
+   "en": "depend on"
+  },
+  {
+   "text": "count on",
+   "fa": "حساب کردن روی",
+   "en": "expect with confidence"
+  }
+ ],
+ "dare": [
+  {
+   "text": "challenge",
+   "fa": "به چالش کشیدن",
+   "en": "dare someone"
+  },
+  {
+   "text": "risk",
+   "fa": "به خطر انداختن",
+   "en": "take a chance"
+  }
+ ],
+ "care": [
+  {
+   "text": "mind",
+   "fa": "اهمیت دادن",
+   "en": "be concerned"
+  },
+  {
+   "text": "bother",
+   "fa": "زحمت کشیدن، اهمیت دادن",
+   "en": "take trouble"
+  }
+ ],
+ "lie": [
+  {
+   "text": "recline",
+   "fa": "دراز کشیدن، لم دادن",
+   "en": "lie down"
+  },
+  {
+   "text": "rest",
+   "fa": "استراحت کردن",
+   "en": "be at rest"
+  }
+ ],
+ "stand": [
+  {
+   "text": "rise",
+   "fa": "ایستادن، بلند شدن",
+   "en": "be on one's feet"
+  },
+  {
+   "text": "endure",
+   "fa": "تحمل کردن",
+   "en": "bear with patience"
+  }
+ ],
+ "sit": [
+  {
+   "text": "perch",
+   "fa": "نیم‌نشستن، لم دادن",
+   "en": "sit on a narrow surface"
+  },
+  {
+   "text": "settle",
+   "fa": "جا گرفتن، نشستن",
+   "en": "sit comfortably"
+  }
+ ],
+ "bring": [
+  {
+   "text": "carry",
+   "fa": "حمل کردن، آوردن",
+   "en": "take with you"
+  },
+  {
+   "text": "fetch",
+   "fa": "رفتن و آوردن",
+   "en": "go and get"
+  }
+ ],
+ "send": [
+  {
+   "text": "deliver",
+   "fa": "تحویل دادن، فرستادن",
+   "en": "take to a place"
+  },
+  {
+   "text": "dispatch",
+   "fa": "ارسال کردن",
+   "en": "send off quickly"
+  }
+ ],
+ "meet2": [],
+ "talk2": [],
+ "hate": [
+  {
+   "text": "despise",
+   "fa": "نفرت داشتن، انزجار",
+   "en": "feel strong dislike"
+  },
+  {
+   "text": "loathe",
+   "fa": "متنفر بودن",
+   "en": "hate strongly"
+  }
+ ],
+ "admire": [
+  {
+   "text": "esteem",
+   "fa": "ارج نهادن، تحسین",
+   "en": "respect greatly"
+  },
+  {
+   "text": "appreciate",
+   "fa": "قدردانی کردن",
+   "en": "value highly"
+  }
+ ],
+ "thank": [
+  {
+   "text": "appreciate",
+   "fa": "قدردانی کردن، سپاس",
+   "en": "be grateful for"
+  },
+  {
+   "text": "credit",
+   "fa": "سپاسگزار بودن",
+   "en": "give credit to"
+  }
+ ],
+ "invite": [
+  {
+   "text": "request",
+   "fa": "دعوت کردن، درخواست",
+   "en": "ask to come"
+  },
+  {
+   "text": "welcome",
+   "fa": "خوش‌آمد گفتن",
+   "en": "receive warmly"
+  }
+ ],
+ "forgive2": [],
+ "forget": [
+  {
+   "text": "overlook",
+   "fa": "فراموش کردن، چشم پوشی",
+   "en": "fail to remember"
+  },
+  {
+   "text": "disregard",
+   "fa": "نادیده گرفتن",
+   "en": "pay no attention to"
+  }
+ ],
+ "decide": [
+  {
+   "text": "determine",
+   "fa": "تعیین کردن، تصمیم گرفتن",
+   "en": "make up one's mind"
+  },
+  {
+   "text": "resolve",
+   "fa": "اراده کردن، تصمیم",
+   "en": "decide firmly"
+  }
+ ],
+ "promise2": [],
+ "pretend2": [],
+ "wonder": [
+  {
+   "text": "ponder",
+   "fa": "اندیشیدن، تأمل کردن",
+   "en": "think over"
+  },
+  {
+   "text": "question",
+   "fa": "زیر سؤال بردن",
+   "en": "ask oneself"
+  }
+ ],
+ "realize": [
+  {
+   "text": "understand",
+   "fa": "فهمیدن، دریافتن",
+   "en": "come to know"
+  },
+  {
+   "text": "grasp",
+   "fa": "درک کردن، چنگ زدن",
+   "en": "understand fully"
+  }
+ ],
+ "recognize": [
+  {
+   "text": "identify",
+   "fa": "شناسایی کردن",
+   "en": "know who it is"
+  },
+  {
+   "text": "acknowledge",
+   "fa": "به رسمیت شناختن",
+   "en": "accept as true"
+  }
+ ],
+ "suggest": [
+  {
+   "text": "propose",
+   "fa": "پیشنهاد کردن، مطرح کردن",
+   "en": "put forward an idea"
+  },
+  {
+   "text": "recommend",
+   "fa": "توصیه کردن",
+   "en": "advise as good"
+  }
+ ],
+ "admit": [
+  {
+   "text": "confess",
+   "fa": "اعتراف کردن",
+   "en": "admit a fault"
+  },
+  {
+   "text": "acknowledge",
+   "fa": "پذیرفتن",
+   "en": "accept as fact"
+  }
+ ],
+ "deny": [
+  {
+   "text": "refuse",
+   "fa": "رد کردن، امتناع",
+   "en": "say no to"
+  },
+  {
+   "text": "reject",
+   "fa": "رد کردن",
+   "en": "refuse to accept"
+  }
+ ],
+ "allow": [
+  {
+   "text": "permit",
+   "fa": "اجازه دادن، مجاز شمردن",
+   "en": "let someone do"
+  },
+  {
+   "text": "let",
+   "fa": "گذاشتن، اجازه",
+   "en": "allow to"
+  }
+ ],
+ "avoid": [
+  {
+   "text": "evade",
+   "fa": "طفره رفتن، اجتناب",
+   "en": "get away from"
+  },
+  {
+   "text": "shun",
+   "fa": "دوری کردن از",
+   "en": "deliberately avoid"
+  }
+ ],
+ "achieve": [
+  {
+   "text": "accomplish",
+   "fa": "انجام دادن، به سرانجام رساندن",
+   "en": "succeed in doing"
+  },
+  {
+   "text": "attain",
+   "fa": "دست یافتن به",
+   "en": "gain a goal"
+  }
+ ],
+ "behave": [
+  {
+   "text": "act",
+   "fa": "رفتار کردن، عمل کردن",
+   "en": "conduct oneself"
+  },
+  {
+   "text": "conduct",
+   "fa": "عمل کردن",
+   "en": "behave in a way"
+  }
+ ],
+ "belong2": [],
+ "borrow": [
+  {
+   "text": "take on loan",
+   "fa": "قرض گرفتن",
+   "en": "use and give back"
+  },
+  {
+   "text": "lend",
+   "fa": "قرض دادن",
+   "en": "give on loan"
+  }
+ ],
+ "celebrate": [
+  {
+   "text": "commemorate",
+   "fa": "گرامی داشتن، جشن گرفتن",
+   "en": "mark a special day"
+  },
+  {
+   "text": "rejoice",
+   "fa": "شادمانی کردن",
+   "en": "be very happy"
+  }
+ ],
+ "complain2": [],
+ "contain": [
+  {
+   "text": "hold",
+   "fa": "در بر داشتن، شامل شدن",
+   "en": "have inside"
+  },
+  {
+   "text": "include",
+   "fa": "شامل شدن، در بر گرفتن",
+   "en": "have as part"
+  }
+ ],
+ "delay": [
+  {
+   "text": "postpone",
+   "fa": "به تعویق انداختن",
+   "en": "put off to later"
+  },
+  {
+   "text": "stall",
+   "fa": "معطل کردن",
+   "en": "stop for a time"
+  }
+ ],
+ "deliver": [
+  {
+   "text": "bring",
+   "fa": "رساندن، آوردن",
+   "en": "take to someone"
+  },
+  {
+   "text": "hand over",
+   "fa": "تحویل دادن",
+   "en": "give in hand"
+  }
+ ],
+ "depend": [
+  {
+   "text": "rely",
+   "fa": "اتکا کردن، تکیه داشتن",
+   "en": "count on"
+  },
+  {
+   "text": "count on",
+   "fa": "حساب کردن روی",
+   "en": "be sure of"
+  }
+ ],
+ "desire2": [],
+ "develop": [
+  {
+   "text": "evolve",
+   "fa": "تکامل یافتن، رشد کردن",
+   "en": "grow gradually"
+  },
+  {
+   "text": "cultivate",
+   "fa": "پرورش دادن",
+   "en": "help grow"
+  }
+ ],
+ "disappear": [
+  {
+   "text": "vanish",
+   "fa": "ناپدید شدن",
+   "en": "fade from sight"
+  },
+  {
+   "text": "fade",
+   "fa": "محو شدن، کم رنگ شدن",
+   "en": "disappear gradually"
+  }
+ ],
+ "disturb": [
+  {
+   "text": "bother",
+   "fa": "مزاحم شدن، آزردن",
+   "en": "interrupt, trouble"
+  },
+  {
+   "text": "unsettle",
+   "fa": "ناآرام کردن",
+   "en": "make uneasy"
+  }
+ ],
+ "divide": [
+  {
+   "text": "split",
+   "fa": "تقسیم کردن، شکافتن",
+   "en": "separate into parts"
+  },
+  {
+   "text": "share",
+   "fa": "تقسیم کردن با",
+   "en": "give a part to each"
+  }
+ ],
+ "doubt": [
+  {
+   "text": "question",
+   "fa": "تردید کردن، زیر سؤال",
+   "en": "feel uncertain"
+  },
+  {
+   "text": "distrust",
+   "fa": "بی‌اعتماد بودن",
+   "en": "not trust"
+  }
+ ],
+ "drag": [
+  {
+   "text": "pull",
+   "fa": "کشیدن",
+   "en": "pull along"
+  },
+  {
+   "text": "haul",
+   "fa": "هل دادن، کشاندن",
+   "en": "drag with effort"
+  }
+ ],
+ "drop": [
+  {
+   "text": "let fall",
+   "fa": "رها کردن و انداختن",
+   "en": "release to fall"
+  },
+  {
+   "text": "shed",
+   "fa": "ریختن، افتادن",
+   "en": "let fall naturally"
+  }
+ ],
+ "earn": [
+  {
+   "text": "make",
+   "fa": "درآمد داشتن، به دست آوردن",
+   "en": "get paid for work"
+  },
+  {
+   "text": "gain",
+   "fa": "به دست آوردن",
+   "en": "acquire more of"
+  }
+ ],
+ "embarrass": [
+  {
+   "text": "fluster",
+   "fa": "خجالت زده کردن",
+   "en": "make self-conscious"
+  },
+  {
+   "text": "shame",
+   "fa": "شرمنده کردن",
+   "en": "cause shame"
+  }
+ ],
+ "escape": [
+  {
+   "text": "flee",
+   "fa": "گریختن، فرار کردن",
+   "en": "run away"
+  },
+  {
+   "text": "break free",
+   "fa": "رهایی یافتن",
+   "en": "get free"
+  }
+ ],
+ "excite": [
+  {
+   "text": "thrill",
+   "fa": "هیجان زده کردن",
+   "en": "give a thrill"
+  },
+  {
+   "text": "stimulate",
+   "fa": "تحریک کردن",
+   "en": "spark interest"
+  }
+ ],
+ "excuse2": [],
+ "expand": [
+  {
+   "text": "enlarge",
+   "fa": "بزرگ کردن، گسترش",
+   "en": "make larger"
+  },
+  {
+   "text": "extend",
+   "fa": "تمدید کردن، کش دادن",
+   "en": "make longer or wider"
+  }
+ ],
+ "fail": [
+  {
+   "text": "fall short",
+   "fa": "نرسیدن به هدف، شکست",
+   "en": "not succeed"
+  },
+  {
+   "text": "falter",
+   "fa": "لنگیدن، وقفه افتادن",
+   "en": "lose strength"
+  }
+ ],
+ "fancy2": [],
+ "fetch": [
+  {
+   "text": "bring",
+   "fa": "آوردن، رفتن و آوردن",
+   "en": "go and bring back"
+  },
+  {
+   "text": "retrieve",
+   "fa": "بازیابی کردن",
+   "en": "get back"
+  }
+ ],
+ "fix": [
+  {
+   "text": "repair",
+   "fa": "تعمیر کردن، درست کردن",
+   "en": "mend"
+  },
+  {
+   "text": "mend",
+   "fa": "وصله کردن، ترمیم",
+   "en": "repair clothing"
+  }
+ ],
+ "float": [
+  {
+   "text": "drift",
+   "fa": "شناور بودن، سُر خوردن",
+   "en": "be carried by water or air"
+  },
+  {
+   "text": "hover",
+   "fa": "در هوا معلق بودن",
+   "en": "stay in the air"
+  }
+ ],
+ "flow": [
+  {
+   "text": "stream",
+   "fa": "جاری شدن، جریان داشتن",
+   "en": "move smoothly like water"
+  },
+  {
+   "text": "pour",
+   "fa": "ریختن، سرازیر شدن",
+   "en": "flow heavily"
+  }
+ ],
+ "focus": [
+  {
+   "text": "concentrate",
+   "fa": "تمرکز کردن، توجه کردن",
+   "en": "give all attention"
+  },
+  {
+   "text": "center on",
+   "fa": "متمرکز بودن روی",
+   "en": "be centered on"
+  }
+ ],
+ "force": [
+  {
+   "text": "compel",
+   "fa": "مجبور کردن، وادار کردن",
+   "en": "make do something"
+  },
+  {
+   "text": "urge",
+   "fa": "تشویق و فشار آوردن",
+   "en": "push to act"
+  }
+ ],
+ "forgive3": [],
+ "free": [
+  {
+   "text": "release",
+   "fa": "آزاد کردن، رها کردن",
+   "en": "set free"
+  },
+  {
+   "text": "liberate",
+   "fa": "رهانیدن، آزاد ساختن",
+   "en": "free from prison"
+  }
+ ],
+ "gather": [
+  {
+   "text": "collect",
+   "fa": "جمع کردن، گرد آوردن",
+   "en": "bring together"
+  },
+  {
+   "text": "assemble",
+   "fa": "گرد هم آمدن",
+   "en": "come together"
+  }
+ ],
+ "glow": [
+  {
+   "text": "shine",
+   "fa": "درخشیدن، تابیدن",
+   "en": "give off a soft light"
+  },
+  {
+   "text": "radiate",
+   "fa": "تابش کردن",
+   "en": "send out light or heat"
+  }
+ ],
+ "grab": [
+  {
+   "text": "snatch",
+   "fa": "قاپیدن، چنگ زدن",
+   "en": "seize quickly"
+  },
+  {
+   "text": "clutch",
+   "fa": "محکم چسبیدن",
+   "en": "hold tightly"
+  }
+ ],
+ "guide": [
+  {
+   "text": "lead",
+   "fa": "هدایت کردن، راهنمایی",
+   "en": "show the way"
+  },
+  {
+   "text": "direct",
+   "fa": "راهنمایی کردن، هدایت",
+   "en": "show how to go"
+  }
+ ],
+ "harm": [
+  {
+   "text": "hurt",
+   "fa": "آسیب زدن، صدمه زدن",
+   "en": "cause injury"
+  },
+  {
+   "text": "injure",
+   "fa": "زخمی کردن",
+   "en": "wound"
+  }
+ ],
+ "heat": [
+  {
+   "text": "warm up",
+   "fa": "گرم کردن",
+   "en": "make warm"
+  },
+  {
+   "text": "burn",
+   "fa": "داغ کردن، سوزاندن",
+   "en": "make hot"
+  }
+ ],
+ "hide2": [],
+ "hunt": [
+  {
+   "text": "search",
+   "fa": "جستجو کردن، دنبال گشتن",
+   "en": "look for carefully"
+  },
+  {
+   "text": "chase",
+   "fa": "تعقیب کردن",
+   "en": "run after"
+  }
+ ],
+ "hurry": [
+  {
+   "text": "rush",
+   "fa": "عجله کردن، شتابیدن",
+   "en": "go fast"
+  },
+  {
+   "text": "hasten",
+   "fa": "شتاب گرفتن",
+   "en": "speed up"
+  }
+ ],
+ "identify": [
+  {
+   "text": "recognize",
+   "fa": "شناختن، تشخیص دادن",
+   "en": "know who or what"
+  },
+  {
+   "text": "name",
+   "fa": "نام بردن",
+   "en": "say the name of"
+  }
+ ],
+ "illustrate": [
+  {
+   "text": "demonstrate",
+   "fa": "نشان دادن، اثبات کردن",
+   "en": "show clearly"
+  },
+  {
+   "text": "exemplify",
+   "fa": "مثال زدن",
+   "en": "give an example of"
+  }
+ ],
+ "impress": [
+  {
+   "text": "strike",
+   "fa": "تأثیر گذاشتن",
+   "en": "make a strong effect"
+  },
+  {
+   "text": "affect",
+   "fa": "تأثیر گذاشتن بر",
+   "en": "have an effect on"
+  }
+ ],
+ "indicate": [
+  {
+   "text": "suggest",
+   "fa": "نشان دادن، اشاره کردن",
+   "en": "point to"
+  },
+  {
+   "text": "signal",
+   "fa": "علامت دادن",
+   "en": "give a sign"
+  }
+ ],
+ "inform": [
+  {
+   "text": "notify",
+   "fa": "اطلاع دادن، خبر دادن",
+   "en": "tell officially"
+  },
+  {
+   "text": "tell",
+   "fa": "خبر دادن",
+   "en": "let know"
+  }
+ ],
+ "involve": [
+  {
+   "text": "entail",
+   "fa": "در بر داشتن، ملزم کردن",
+   "en": "require as part"
+  },
+  {
+   "text": "include",
+   "fa": "شامل شدن",
+   "en": "have as a part"
+  }
+ ],
+ "join": [
+  {
+   "text": "combine",
+   "fa": "پیوستن، ترکیب شدن",
+   "en": "come together with"
+  },
+  {
+   "text": "unite",
+   "fa": "متحد شدن",
+   "en": "bring together"
+  }
+ ],
+ "label": [
+  {
+   "text": "tag",
+   "fa": "برچسب زدن",
+   "en": "put a label on"
+  },
+  {
+   "text": "mark",
+   "fa": "نشانه گذاری کردن",
+   "en": "put a mark on"
+  }
+ ],
+ "lack": [
+  {
+   "text": "miss",
+   "fa": "نداشتن، کمبود",
+   "en": "be without"
+  },
+  {
+   "text": "need",
+   "fa": "نیازمند بودن",
+   "en": "require"
+  }
+ ],
+ "launch": [
+  {
+   "text": "initiate",
+   "fa": "آغاز کردن، راه اندازی",
+   "en": "start off"
+  },
+  {
+   "text": "start",
+   "fa": "شروع کردن",
+   "en": "begin"
+  }
+ ],
+ "lean": [
+  {
+   "text": "tilt",
+   "fa": "کج شدن، مایل شدن",
+   "en": "slant"
+  },
+  {
+   "text": "recline",
+   "fa": "تکیه دادن، لم دادن",
+   "en": "rest back"
+  }
+ ],
+ "lend": [
+  {
+   "text": "loan",
+   "fa": "قرض دادن",
+   "en": "give for a time"
+  },
+  {
+   "text": "advance",
+   "fa": "پیش پرداخت کردن",
+   "en": "give ahead of time"
+  }
+ ],
+ "limit": [
+  {
+   "text": "restrict",
+   "fa": "محدود کردن، کنترل",
+   "en": "keep within bounds"
+  },
+  {
+   "text": "cap",
+   "fa": "سقف گذاشتن",
+   "en": "set a maximum"
+  }
+ ],
+ "listen": [
+  {
+   "text": "heed",
+   "fa": "گوش فرا دادن، توجه کردن",
+   "en": "listen carefully"
+  },
+  {
+   "text": "hark",
+   "fa": "گوش کردن",
+   "en": "listen closely"
+  }
+ ],
+ "lock": [
+  {
+   "text": "bolt",
+   "fa": "قفل کردن، کلید انداختن",
+   "en": "fasten with a lock"
+  },
+  {
+   "text": "seal",
+   "fa": "محکم بستن",
+   "en": "close tightly"
+  }
+ ],
+ "lower": [
+  {
+   "text": "reduce",
+   "fa": "کاهش دادن، پایین آوردن",
+   "en": "make less"
+  },
+  {
+   "text": "lessen",
+   "fa": "کم کردن",
+   "en": "make smaller"
+  }
+ ],
+ "manage": [
+  {
+   "text": "handle",
+   "fa": "مدیریت کردن، از پس برآمدن",
+   "en": "deal with"
+  },
+  {
+   "text": "cope",
+   "fa": "کنار آمدن",
+   "en": "deal with difficulty"
+  }
+ ],
+ "matter": [
+  {
+   "text": "count",
+   "fa": "اهمیت داشتن، حساب شدن",
+   "en": "be important"
+  },
+  {
+   "text": "signify",
+   "fa": "معنا داشتن",
+   "en": "mean something"
+  }
+ ],
+ "measure": [
+  {
+   "text": "gauge",
+   "fa": "اندازه گیری کردن، سنجیدن",
+   "en": "find the size of"
+  },
+  {
+   "text": "assess",
+   "fa": "ارزیابی کردن",
+   "en": "judge the value of"
+  }
+ ],
+ "mention": [
+  {
+   "text": "note",
+   "fa": "اشاره کردن، یادآوری",
+   "en": "refer to briefly"
+  },
+  {
+   "text": "cite",
+   "fa": "نام بردن",
+   "en": "quote as an example"
+  }
+ ],
+ "mix": [
+  {
+   "text": "blend",
+   "fa": "آمیختن، مخلوط کردن",
+   "en": "combine together"
+  },
+  {
+   "text": "stir",
+   "fa": "هم زدن",
+   "en": "move a spoon round"
+  }
+ ],
+ "offer": [
+  {
+   "text": "provide",
+   "fa": "ارائه دادن، پیشنهاد",
+   "en": "give for acceptance"
+  },
+  {
+   "text": "propose",
+   "fa": "پیشنهاد کردن",
+   "en": "put forward"
+  }
+ ],
+ "order": [
+  {
+   "text": "command",
+   "fa": "فرمان دادن، دستور",
+   "en": "tell to do"
+  },
+  {
+   "text": "request",
+   "fa": "درخواست کردن",
+   "en": "ask for"
+  }
+ ],
+ "pack": [
+  {
+   "text": "bundle",
+   "fa": "بسته بندی کردن، جمع کردن",
+   "en": "put things together"
+  },
+  {
+   "text": "stuff",
+   "fa": "چپاندن، پر کردن",
+   "en": "fill tightly"
+  }
+ ],
+ "paint": [
+  {
+   "text": "coat",
+   "fa": "رنگ زدن، پوشاندن",
+   "en": "cover with paint"
+  },
+  {
+   "text": "color",
+   "fa": "رنگ آمیزی کردن",
+   "en": "add color to"
+  }
+ ],
+ "pass": [
+  {
+   "text": "go by",
+   "fa": "عبور کردن، گذشتن",
+   "en": "move past"
+  },
+  {
+   "text": "elapse",
+   "fa": "سپری شدن",
+   "en": "of time, go by"
+  }
+ ],
+ "perform": [
+  {
+   "text": "execute",
+   "fa": "اجرا کردن، انجام دادن",
+   "en": "carry out a plan"
+  },
+  {
+   "text": "stage",
+   "fa": "روی صحنه بردن",
+   "en": "put on a show"
+  }
+ ],
+ "permit": [
+  {
+   "text": "allow",
+   "fa": "اجازه دادن",
+   "en": "let it happen"
+  },
+  {
+   "text": "authorize",
+   "fa": "مجاز دانستن",
+   "en": "give official permission"
+  }
+ ],
+ "persuade": [
+  {
+   "text": "convince",
+   "fa": "قانع کردن، متقاعد ساختن",
+   "en": "win over"
+  },
+  {
+   "text": "sway",
+   "fa": "تاثیر گذاشتن بر",
+   "en": "influence"
+  }
+ ],
+ "pick": [
+  {
+   "text": "choose",
+   "fa": "انتخاب کردن، برگزیدن",
+   "en": "select"
+  },
+  {
+   "text": "select",
+   "fa": "گزینش کردن",
+   "en": "pick out"
+  }
+ ],
+ "plan": [
+  {
+   "text": "scheme",
+   "fa": "نقشه کشیدن، برنامه ریزی",
+   "en": "make a scheme"
+  },
+  {
+   "text": "intend",
+   "fa": "قصد کردن",
+   "en": "mean to do"
+  }
+ ],
+ "point": [
+  {
+   "text": "indicate",
+   "fa": "اشاره کردن، نشان دادن",
+   "en": "show with a finger"
+  },
+  {
+   "text": "aim",
+   "fa": "نشانه گرفتن",
+   "en": "direct toward"
+  }
+ ],
+ "prefer": [
+  {
+   "text": "favor",
+   "fa": "ترجیح دادن، طرفداری",
+   "en": "like better"
+  },
+  {
+   "text": "opt for",
+   "fa": "انتخاب کردن",
+   "en": "choose rather"
+  }
+ ],
+ "pretend2b": [],
+ "prevent": [
+  {
+   "text": "stop",
+   "fa": "جلوگیری کردن، متوقف ساختن",
+   "en": "keep from happening"
+  },
+  {
+   "text": "block",
+   "fa": "سد کردن، مانع شدن",
+   "en": "be in the way of"
+  }
+ ],
+ "produce": [
+  {
+   "text": "manufacture",
+   "fa": "تولید کردن، ساختن",
+   "en": "make goods"
+  },
+  {
+   "text": "yield",
+   "fa": "محصول دادن، عاید کردن",
+   "en": "bring forth"
+  }
+ ],
+ "promise3": [],
+ "protect2": [],
+ "prove": [
+  {
+   "text": "verify",
+   "fa": "تأیید کردن، اثبات",
+   "en": "show is true"
+  },
+  {
+   "text": "confirm",
+   "fa": "تأیید کردن",
+   "en": "establish as true"
+  }
+ ],
+ "pull": [
+  {
+   "text": "tug",
+   "fa": "کشیدن، محکم کشیدن",
+   "en": "pull hard"
+  },
+  {
+   "text": "drag",
+   "fa": "کشاندن",
+   "en": "pull along the ground"
+  }
+ ],
+ "punish": [
+  {
+   "text": "scold",
+   "fa": "سرزنش کردن، توبیخ",
+   "en": "tell off sharply"
+  },
+  {
+   "text": "penalize",
+   "fa": "جریمه کردن",
+   "en": "impose a penalty"
+  }
+ ],
+ "push": [
+  {
+   "text": "shove",
+   "fa": "هل دادن، پرت کردن",
+   "en": "push roughly"
+  },
+  {
+   "text": "propel",
+   "fa": "به حرکت درآوردن",
+   "en": "drive forward"
+  }
+ ],
+ "quit": [
+  {
+   "text": "resign",
+   "fa": "استعفا دادن، کناره گیری",
+   "en": "leave a job"
+  },
+  {
+   "text": "abandon",
+   "fa": "رها کردن",
+   "en": "give up completely"
+  }
+ ],
+ "raise": [
+  {
+   "text": "lift",
+   "fa": "بلند کردن، بالا بردن",
+   "en": "move upward"
+  },
+  {
+   "text": "elevate",
+   "fa": "ارتقا دادن، بالا بردن",
+   "en": "raise higher"
+  }
+ ],
+ "reach": [
+  {
+   "text": "arrive at",
+   "fa": "رسیدن به",
+   "en": "get to a place"
+  },
+  {
+   "text": "attain",
+   "fa": "دست یافتن به",
+   "en": "manage to reach"
+  }
+ ],
+ "realize2": [],
+ "receive": [
+  {
+   "text": "get",
+   "fa": "دریافت کردن، گرفتن",
+   "en": "be given"
+  },
+  {
+   "text": "obtain",
+   "fa": "به دست آوردن",
+   "en": "acquire"
+  }
+ ],
+ "recognize2": [],
+ "record": [
+  {
+   "text": "log",
+   "fa": "ثبت کردن، ضبط",
+   "en": "write down a record"
+  },
+  {
+   "text": "document",
+   "fa": "مستندسازی کردن",
+   "en": "record in detail"
+  }
+ ],
+ "reduce": [
+  {
+   "text": "diminish",
+   "fa": "کاهش یافتن، کم شدن",
+   "en": "make less"
+  },
+  {
+   "text": "cut",
+   "fa": "کاهش دادن، بریدن",
+   "en": "reduce by cutting"
+  }
+ ],
+ "refuse": [
+  {
+   "text": "decline",
+   "fa": "رد کردن، امتناع ورزیدن",
+   "en": "say no politely"
+  },
+  {
+   "text": "reject",
+   "fa": "نپذیرفتن",
+   "en": "refuse to accept"
+  }
+ ],
+ "relate": [
+  {
+   "text": "connect",
+   "fa": "مرتبط کردن، وصل کردن",
+   "en": "bring into relation"
+  },
+  {
+   "text": "associate",
+   "fa": "پیوند زدن",
+   "en": "link in the mind"
+  }
+ ],
+ "remain": [
+  {
+   "text": "stay",
+   "fa": "باقی ماندن، ماندن",
+   "en": "continue to be"
+  },
+  {
+   "text": "linger",
+   "fa": "درنگ کردن",
+   "en": "stay longer"
+  }
+ ],
+ "remind": [
+  {
+   "text": "prompt",
+   "fa": "یادآوری کردن، وادار کردن",
+   "en": "cause to remember"
+  },
+  {
+   "text": "cue",
+   "fa": "سیگنال دادن",
+   "en": "give a hint"
+  }
+ ],
+ "remove": [
+  {
+   "text": "eliminate",
+   "fa": "حذف کردن، از میان برداشتن",
+   "en": "get rid of"
+  },
+  {
+   "text": "extract",
+   "fa": "بیرون کشیدن",
+   "en": "pull out"
+  }
+ ],
+ "repeat": [
+  {
+   "text": "reiterate",
+   "fa": "تکرار کردن، بازگویی",
+   "en": "say again"
+  },
+  {
+   "text": "redo",
+   "fa": "از نو انجام دادن",
+   "en": "do again"
+  }
+ ],
+ "replace": [
+  {
+   "text": "substitute",
+   "fa": "جایگزین کردن",
+   "en": "put another in place of"
+  },
+  {
+   "text": "swap",
+   "fa": "معاوضه کردن",
+   "en": "exchange"
+  }
+ ],
+ "reply": [
+  {
+   "text": "respond",
+   "fa": "پاسخ دادن، واکنش نشان دادن",
+   "en": "answer back"
+  },
+  {
+   "text": "retort",
+   "fa": "تند پاسخ دادن",
+   "en": "answer sharply"
+  }
+ ],
+ "rescue": [
+  {
+   "text": "save",
+   "fa": "نجات دادن، رهانیدن",
+   "en": "bring out of danger"
+  },
+  {
+   "text": "deliver",
+   "fa": "رهانیدن، نجات",
+   "en": "set free"
+  }
+ ],
+ "respect": [
+  {
+   "text": "esteem",
+   "fa": "احترام گذاشتن، ارج نهادن",
+   "en": "admire"
+  },
+  {
+   "text": "honor",
+   "fa": "پاس داشتن",
+   "en": "show great respect"
+  }
+ ],
+ "rest": [
+  {
+   "text": "relax",
+   "fa": "استراحت کردن، آرام گرفتن",
+   "en": "stop working"
+  },
+  {
+   "text": "recline",
+   "fa": "تکیه دادن",
+   "en": "lie back"
+  }
+ ],
+ "retire": [
+  {
+   "text": "withdraw",
+   "fa": "کناره گیری کردن، بازنشستگی",
+   "en": "leave one's job"
+  },
+  {
+   "text": "retreat",
+   "fa": "عقب نشینی کردن",
+   "en": "go back"
+  }
+ ],
+ "reveal": [
+  {
+   "text": "disclose",
+   "fa": "افشا کردن، آشکار ساختن",
+   "en": "make known"
+  },
+  {
+   "text": "unveil",
+   "fa": "پرده برداشتن",
+   "en": "remove a cover from"
+  }
+ ],
+ "reward": [
+  {
+   "text": "recompense",
+   "fa": "پاداش دادن، جبران",
+   "en": "pay back for effort"
+  },
+  {
+   "text": "compensate",
+   "fa": "جبران کردن",
+   "en": "make up for"
+  }
+ ],
+ "ring": [
+  {
+   "text": "chime",
+   "fa": "زنگ زدن، نواختن",
+   "en": "make a ringing sound"
+  },
+  {
+   "text": "circle",
+   "fa": "دایره زدن، حلقه زدن",
+   "en": "form a circle"
+  }
+ ],
+ "roll": [
+  {
+   "text": "tumble",
+   "fa": "غل خوردن، چرخیدن",
+   "en": "turn over and over"
+  },
+  {
+   "text": "spin",
+   "fa": "چرخیدن",
+   "en": "turn around fast"
+  }
+ ],
+ "rot": [
+  {
+   "text": "decay",
+   "fa": "پوسیدن، فساد",
+   "en": "break down naturally"
+  },
+  {
+   "text": "spoil",
+   "fa": "خراب شدن، فاسد شدن",
+   "en": "go bad"
+  }
+ ],
+ "rule": [
+  {
+   "text": "govern",
+   "fa": "حاکم بودن، فرمانروایی",
+   "en": "control a country"
+  },
+  {
+   "text": "dominate",
+   "fa": "غالب بودن",
+   "en": "have power over"
+  }
+ ],
+ "rush": [
+  {
+   "text": "hurry",
+   "fa": "عجله کردن، شتابیدن",
+   "en": "go fast"
+  },
+  {
+   "text": "dash",
+   "fa": "دوان دوان رفتن",
+   "en": "run quickly"
+  }
+ ],
+ "save": [
+  {
+   "text": "rescue",
+   "fa": "نجات دادن",
+   "en": "save from danger"
+  },
+  {
+   "text": "preserve",
+   "fa": "حفظ کردن، نگه داشتن",
+   "en": "keep for later"
+  }
+ ],
+ "scare": [
+  {
+   "text": "frighten",
+   "fa": "ترساندن، وحشت زده کردن",
+   "en": "make afraid"
+  },
+  {
+   "text": "startle",
+   "fa": "از جا پراندن",
+   "en": "surprise with fear"
+  }
+ ],
+ "search": [
+  {
+   "text": "seek",
+   "fa": "جستجو کردن، دنبال گشتن",
+   "en": "look for"
+  },
+  {
+   "text": "hunt",
+   "fa": "شکار کردن، گشتن",
+   "en": "search for game or a thing"
+  }
+ ],
+ "seem": [
+  {
+   "text": "appear",
+   "fa": "به نظر رسیدن، ظاهر شدن",
+   "en": "give the impression"
+  },
+  {
+   "text": "look like",
+   "fa": "شبیه بودن به",
+   "en": "appear to be"
+  }
+ ],
+ "sense": [
+  {
+   "text": "feel",
+   "fa": "احساس کردن، دریافتن",
+   "en": "bec aware of"
+  },
+  {
+   "text": "intuit",
+   "fa": "شهود کردن",
+   "en": "know by instinct"
+  }
+ ],
+ "separate": [
+  {
+   "text": "divide",
+   "fa": "جدا کردن، تقسیم",
+   "en": "set apart"
+  },
+  {
+   "text": "split",
+   "fa": "جدا شدن، شکافتن",
+   "en": "come apart"
+  }
+ ],
+ "settle": [
+  {
+   "text": "resolve",
+   "fa": "حل کردن، فیصله دادن",
+   "en": "settle a dispute"
+  },
+  {
+   "text": "establish",
+   "fa": "برقرار کردن، بنیان نهادن",
+   "en": "set up firmly"
+  }
+ ],
+ "shake": [
+  {
+   "text": "tremble",
+   "fa": "لرزیدن، تکان خوردن",
+   "en": "shake with cold or fear"
+  },
+  {
+   "text": "shiver",
+   "fa": "لرزیدن، مورمور کردن",
+   "en": "shake from cold"
+  }
+ ],
+ "share": [
+  {
+   "text": "split",
+   "fa": "تقسیم کردن با",
+   "en": "divide and give part"
+  },
+  {
+   "text": "distribute",
+   "fa": "توزیع کردن",
+   "en": "hand out to each"
+  }
+ ],
+ "shelter": [
+  {
+   "text": "shield",
+   "fa": "پناه دادن، پوشش",
+   "en": "give protection"
+  },
+  {
+   "text": "protect",
+   "fa": "حفاظت کردن",
+   "en": "keep safe"
+  }
+ ],
+ "shift": [
+  {
+   "text": "move",
+   "fa": "جابه جا کردن، جابه‌جایی",
+   "en": "change position"
+  },
+  {
+   "text": "transfer",
+   "fa": "انتقال دادن",
+   "en": "move from one to another"
+  }
+ ],
+ "shine2": [],
+ "shiver": [
+  {
+   "text": "tremble",
+   "fa": "لرزیدن، تکان خوردن",
+   "en": "shake slightly"
+  },
+  {
+   "text": "quiver",
+   "fa": "موج زدن، لرزیدن",
+   "en": "shake with small movements"
+  }
+ ],
+ "sign": [
+  {
+   "text": "autograph",
+   "fa": "امضا کردن",
+   "en": "write one's name on"
+  },
+  {
+   "text": "indicate",
+   "fa": "اشاره کردن، نشان دادن",
+   "en": "point out"
+  }
+ ],
+ "sink": [
+  {
+   "text": "drown",
+   "fa": "غرق شدن، فرو رفتن",
+   "en": "go under water"
+  },
+  {
+   "text": "submerge",
+   "fa": "زیر آب رفتن",
+   "en": "go below the surface"
+  }
+ ],
+ "smell": [
+  {
+   "text": "sniff",
+   "fa": "بو کشیدن",
+   "en": "draw air through the nose"
+  },
+  {
+   "text": "stink",
+   "fa": "بد بو بودن",
+   "en": "smell bad"
+  }
+ ],
+ "smoke": [
+  {
+   "text": "puff",
+   "fa": "پک زدن، دود کشیدن",
+   "en": "smoke in puffs"
+  },
+  {
+   "text": "inhale",
+   "fa": "دود را به ریه کشیدن",
+   "en": "breathe in smoke"
+  }
+ ],
+ "solve": [
+  {
+   "text": "resolve",
+   "fa": "حل کردن، فیصله دادن",
+   "en": "find the answer to"
+  },
+  {
+   "text": "work out",
+   "fa": "درآوردن، حل کردن",
+   "en": "figure out"
+  }
+ ],
+ "sound": [
+  {
+   "text": "seem",
+   "fa": "به نظر رسیدن",
+   "en": "give an impression"
+  },
+  {
+   "text": "ring",
+   "fa": "به گوش رسیدن، صدا دادن",
+   "en": "have a particular sound"
+  }
+ ],
+ "spell": [
+  {
+   "text": "write",
+   "fa": "هجی کردن، نوشتن",
+   "en": "write the letters of"
+  },
+  {
+   "text": "name",
+   "fa": "نام بردن حروف",
+   "en": "say letter by letter"
+  }
+ ],
+ "spill": [
+  {
+   "text": "overflow",
+   "fa": "سرریز شدن، جاری شدن",
+   "en": "flow over the edge"
+  },
+  {
+   "text": "scatter",
+   "fa": "پراکنده کردن",
+   "en": "spread in all directions"
+  }
+ ],
+ "split": [
+  {
+   "text": "divide",
+   "fa": "تقسیم کردن، شکافتن",
+   "en": "separate into parts"
+  },
+  {
+   "text": "separate",
+   "fa": "جدا کردن",
+   "en": "set apart"
+  }
+ ],
+ "spoil": [
+  {
+   "text": "ruin",
+   "fa": "خراب کردن، تباه ساختن",
+   "en": "damage completely"
+  },
+  {
+   "text": "rot",
+   "fa": "فاسد کردن، پوسیدن",
+   "en": "go bad"
+  }
+ ],
+ "spread": [
+  {
+   "text": "scatter",
+   "fa": "پراکنده کردن، پخش کردن",
+   "en": "throw in all directions"
+  },
+  {
+   "text": "distribute",
+   "fa": "توزیع کردن",
+   "en": "hand out widely"
+  }
+ ],
+ "stare": [
+  {
+   "text": "gaze",
+   "fa": "خیره شدن، زل زدن",
+   "en": "look long and hard"
+  },
+  {
+   "text": "gawk",
+   "fa": "نگاه احمقانه کردن",
+   "en": "stare rudely"
+  }
+ ],
+ "state": [
+  {
+   "text": "declare",
+   "fa": "اعلام کردن، بیان",
+   "en": "say firmly"
+  },
+  {
+   "text": "announce",
+   "fa": "خبر دادن، اعلام",
+   "en": "make known publicly"
+  }
+ ],
+ "steal": [
+  {
+   "text": "snatch",
+   "fa": "دزدیدن، قاپیدن",
+   "en": "take without asking"
+  },
+  {
+   "text": "pilfer",
+   "fa": "مفقود کردن، دزدی کوچک",
+   "en": "steal small things"
+  }
+ ],
+ "stick": [
+  {
+   "text": "attach",
+   "fa": "چسباندن، وصل کردن",
+   "en": "fix in place"
+  },
+  {
+   "text": "cling",
+   "fa": "چسبیدن، آویزان شدن",
+   "en": "hold on tightly"
+  }
+ ],
+ "store": [
+  {
+   "text": "stock",
+   "fa": "انبار کردن، ذخیره",
+   "en": "keep a supply of"
+  },
+  {
+   "text": "stockpile",
+   "fa": "انباشتن",
+   "en": "accumulate"
+  }
+ ],
+ "strengthen": [
+  {
+   "text": "reinforce",
+   "fa": "تقویت کردن، مستحکم ساختن",
+   "en": "make stronger"
+  },
+  {
+   "text": "brace",
+   "fa": "محکم کردن",
+   "en": "make firm"
+  }
+ ],
+ "stretch": [
+  {
+   "text": "extend",
+   "fa": "کش آمدن، کش دادن",
+   "en": "make longer or wider"
+  },
+  {
+   "text": "reach",
+   "fa": "دست دراز کردن",
+   "en": "reach out"
+  }
+ ],
+ "strike": [
+  {
+   "text": "hit",
+   "fa": "زدن، ضربه زدن",
+   "en": "deliver a blow"
+  },
+  {
+   "text": "thump",
+   "fa": "کوبیدن",
+   "en": "hit with a thud"
+  }
+ ],
+ "struggle": [
+  {
+   "text": "strive",
+   "fa": "کوشیدن، جنگیدن",
+   "en": "try hard with effort"
+  },
+  {
+   "text": "wrestle",
+   "fa": "کشتی گرفتن، درگیر شدن",
+   "en": "fight by grappling"
+  }
+ ],
+ "study": [
+  {
+   "text": "learn",
+   "fa": "درس خواندن، یاد گرفتن",
+   "en": "gain knowledge"
+  },
+  {
+   "text": "examine",
+   "fa": "بررسی کردن، مطالعه",
+   "en": "look at closely"
+  }
+ ],
+ "submit": [
+  {
+   "text": "surrender",
+   "fa": "تسلیم شدن، واگذاری",
+   "en": "give in"
+  },
+  {
+   "text": "yield",
+   "fa": "کنار آمدن، واگذار کردن",
+   "en": "give way"
+  }
+ ],
+ "succeed": [
+  {
+   "text": "triumph",
+   "fa": "موفق شدن، پیروزی",
+   "en": "manage to do it"
+  },
+  {
+   "text": "prevail",
+   "fa": "غالب شدن",
+   "en": "gain the upper hand"
+  }
+ ],
+ "suffer": [
+  {
+   "text": "endure",
+   "fa": "تحمل کردن، رنج کشیدن",
+   "en": "bear pain"
+  },
+  {
+   "text": "tolerate",
+   "fa": "تحمل کردن، صبر کردن",
+   "en": "put up with"
+  }
+ ],
+ "supply": [
+  {
+   "text": "provide",
+   "fa": "تأمین کردن، فراهم ساختن",
+   "en": "give what is needed"
+  },
+  {
+   "text": "furnish",
+   "fa": "مجهز کردن",
+   "en": "provide with furniture or goods"
+  }
+ ],
+ "support": [
+  {
+   "text": "back up",
+   "fa": "حمایت کردن، پشتیبانی",
+   "en": "be behind someone"
+  },
+  {
+   "text": "sustain",
+   "fa": "سرپا نگه داشتن، دوام",
+   "en": "keep going"
+  }
+ ],
+ "suppose": [
+  {
+   "text": "assume",
+   "fa": "فرض کردن، پنداشتن",
+   "en": "take as true without proof"
+  },
+  {
+   "text": "guess",
+   "fa": "حدس زدن",
+   "en": "think without being sure"
+  }
+ ],
+ "surround": [
+  {
+   "text": "encircle",
+   "fa": "محاصره کردن، دور تا دور",
+   "en": "form a circle around"
+  },
+  {
+   "text": "envelop",
+   "fa": "فرا گرفتن، در بر گرفتن",
+   "en": "wrap around completely"
+  }
+ ],
+ "suspend": [
+  {
+   "text": "postpone",
+   "fa": "به تعویق انداختن، تعلیق",
+   "en": "put off for now"
+  },
+  {
+   "text": "halt",
+   "fa": "متوقف کردن",
+   "en": "bring to a stop"
+  }
+ ],
+ "sweep": [
+  {
+   "text": "brush",
+   "fa": "جارو کردن، زمین را جارو",
+   "en": "clean with a broom"
+  },
+  {
+   "text": "glide",
+   "fa": "سر خوردن، حرکت نرم",
+   "en": "move smoothly"
+  }
+ ],
+ "switch": [
+  {
+   "text": "swap",
+   "fa": "عوض کردن، معاوضه",
+   "en": "change one for another"
+  },
+  {
+   "text": "trade",
+   "fa": "معامله کردن",
+   "en": "exchange"
+  }
+ ],
+ "taste": [
+  {
+   "text": "savor",
+   "fa": "مزه کردن، چشیدن",
+   "en": "try the flavor of"
+  },
+  {
+   "text": "sample",
+   "fa": "نمونه چشیدن",
+   "en": "try a small amount"
+  }
+ ],
+ "tear": [
+  {
+   "text": "rip",
+   "fa": "پاره کردن، دریدن",
+   "en": "pull apart roughly"
+  },
+  {
+   "text": "shred",
+   "fa": "ریز ریز کردن",
+   "en": "tear into strips"
+  }
+ ],
+ "thank2": [],
+ "threaten": [
+  {
+   "text": "intimidate",
+   "fa": "ترساندن، ارعاب کردن",
+   "en": "frighten into doing"
+  },
+  {
+   "text": "menace",
+   "fa": "تهدید کردن",
+   "en": "be a threat to"
+  }
+ ],
+ "throw": [
+  {
+   "text": "toss",
+   "fa": "پرتاب کردن، انداختن",
+   "en": "throw lightly"
+  },
+  {
+   "text": "hurl",
+   "fa": "محکم پرت کردن",
+   "en": "throw with force"
+  }
+ ],
+ "tie": [
+  {
+   "text": "bind",
+   "fa": "بستن، گره زدن",
+   "en": "fasten with a knot"
+  },
+  {
+   "text": "fasten",
+   "fa": "محکم بستن",
+   "en": "fix firmly"
+  }
+ ],
+ "trade": [
+  {
+   "text": "exchange",
+   "fa": "مبادله کردن، تعویض",
+   "en": "give one thing for another"
+  },
+  {
+   "text": "swap",
+   "fa": "معاوضه کردن",
+   "en": "switch with someone"
+  }
+ ],
+ "transfer": [
+  {
+   "text": "move",
+   "fa": "انتقال دادن، جابه‌جایی",
+   "en": "move from one place to another"
+  },
+  {
+   "text": "convey",
+   "fa": "رساندن، انتقال",
+   "en": "carry from one to another"
+  }
+ ],
+ "travel": [
+  {
+   "text": "journey",
+   "fa": "سفر کردن، مسافرت",
+   "en": "go from place to place"
+  },
+  {
+   "text": "wander",
+   "fa": "سرگردانی کردن، پرسه زدن",
+   "en": "travel without a plan"
+  }
+ ],
+ "treat": [
+  {
+   "text": "handle",
+   "fa": "رفتار کردن، برخورد",
+   "en": "act toward someone"
+  },
+  {
+   "text": "cure",
+   "fa": "درمان کردن",
+   "en": "give medical care to"
+  }
+ ],
+ "trick": [
+  {
+   "text": "deceive",
+   "fa": "فریب دادن، کلک زدن",
+   "en": "make believe falsely"
+  },
+  {
+   "text": "fool",
+   "fa": "دست انداختن، گول زدن",
+   "en": "make a fool of"
+  }
+ ],
+ "twist": [
+  {
+   "text": "curl",
+   "fa": "پیچ خوردن، تاب دادن",
+   "en": "wind into curves"
+  },
+  {
+   "text": "wring",
+   "fa": "چلاندن، پیچاندن",
+   "en": "twist to squeeze"
+  }
+ ],
+ "unlock": [
+  {
+   "text": "open",
+   "fa": "باز کردن قفل",
+   "en": "undo a lock"
+  },
+  {
+   "text": "unfasten",
+   "fa": "باز کردن، آزاد کردن",
+   "en": "undo"
+  }
+ ],
+ "upset": [
+  {
+   "text": "distress",
+   "fa": "ناراحت کردن، آزردن",
+   "en": "make unhappy"
+  },
+  {
+   "text": "agitate",
+   "fa": "آشفته کردن، برهم زدن",
+   "en": "shake up, disturb"
+  }
+ ],
+ "validate": [
+  {
+   "text": "confirm",
+   "fa": "تأیید کردن، درستی سنجی",
+   "en": "confirm as valid"
+  },
+  {
+   "text": "verify",
+   "fa": "تأیید صحت کردن",
+   "en": "check is true"
+  }
+ ],
+ "visit": [
+  {
+   "text": "call on",
+   "fa": "دیدن کردن، سر زدن",
+   "en": "go to see someone"
+  },
+  {
+   "text": "tour",
+   "fa": "گردش کردن، بازدید",
+   "en": "travel around a place"
+  }
+ ],
+ "vote": [
+  {
+   "text": "ballot",
+   "fa": "رأی دادن، رأی‌گیری",
+   "en": "cast a vote"
+  },
+  {
+   "text": "elect",
+   "fa": "انتخاب کردن با رأی",
+   "en": "choose by vote"
+  }
+ ],
+ "wander": [
+  {
+   "text": "roam",
+   "fa": "پرسه زدن، ول زدن",
+   "en": "move around with no aim"
+  },
+  {
+   "text": "drift",
+   "fa": "سرگردانی کردن، سُر خوردن",
+   "en": "move aimlessly"
+  }
+ ],
+ "warn": [
+  {
+   "text": "caution",
+   "fa": "هشدار دادن، انذار",
+   "en": "tell of danger"
+  },
+  {
+   "text": "alert",
+   "fa": "هشدار دادن، آگاه کردن",
+   "en": "give an alert"
+  }
+ ],
+ "waste": [
+  {
+   "text": "squander",
+   "fa": "هدر دادن، تلف کردن",
+   "en": "use carelessly"
+  },
+  {
+   "text": "squander2",
+   "fa": "بیهوده مصرف کردن",
+   "en": "use up for nothing"
+  }
+ ],
+ "wave": [
+  {
+   "text": "sway",
+   "fa": "تلو تلو خوردن، موج زدن",
+   "en": "move gently back and forth"
+  },
+  {
+   "text": "flutter",
+   "fa": "بال زدن، بر‌و‌‌خوردن",
+   "en": "move with quick light movements"
+  }
+ ],
+ "welcome": [
+  {
+   "text": "greet",
+   "fa": "خوش‌آمد گفتن، استقبال",
+   "en": "say hello to"
+  },
+  {
+   "text": "receive",
+   "fa": "پذیرایی کردن، دریافت",
+   "en": "take in as a guest"
+  }
+ ],
+ "whistle": [
+  {
+   "text": "hiss",
+   "fa": "سوت زدن، فیس کردن",
+   "en": "make a sharp sound"
+  },
+  {
+   "text": "toot",
+   "fa": "بوق زدن، سوت زدن",
+   "en": "short whistle sound"
+  }
+ ],
+ "wonder2": [],
+ "worry2": [],
+ "wreck": [
+  {
+   "text": "ruin",
+   "fa": "خراب کردن، نابود کردن",
+   "en": "damage completely"
+  },
+  {
+   "text": "smash",
+   "fa": "شکستن، خرد کردن",
+   "en": "break into pieces"
+  }
+ ],
+ "wrap": [
+  {
+   "text": "cover",
+   "fa": "پیچیدن، پوشاندن",
+   "en": "cover by folding"
+  },
+  {
+   "text": "package",
+   "fa": "بسته بندی کردن",
+   "en": "put in a package"
+  }
+ ],
+ "yell": [
+  {
+   "text": "shout",
+   "fa": "فریاد زدن، داد زدن",
+   "en": "cry out loudly"
+  },
+  {
+   "text": "scream",
+   "fa": "جیغ کشیدن",
+   "en": "shrink with a scream"
+  }
+ ],
+ "yield": [
+  {
+   "text": "give in",
+   "fa": "کوتاه آمدن، تسلیم شدن",
+   "en": "stop resisting"
+  },
+  {
+   "text": "surrender",
+   "fa": "تسلیم شدن",
+   "en": "give up control"
+  }
+ ],
+ "belong3": [],
+ "act": [
+  {
+   "text": "behave",
+   "fa": "رفتار کردن، عمل کردن",
+   "en": "conduct oneself"
+  },
+  {
+   "text": "perform",
+   "fa": "اجرا کردن، نقش بازی کردن",
+   "en": "play a role"
+  }
+ ],
+ "aim": [
+  {
+   "text": "target",
+   "fa": "نشانه گرفتن، هدف گرفتن",
+   "en": "point at a target"
+  },
+  {
+   "text": "intend",
+   "fa": "قصد کردن، نیت داشتن",
+   "en": "plan to do"
+  }
+ ],
+ "appear": [
+  {
+   "text": "emerge",
+   "fa": "پدیدار شدن، ظاهر شدن",
+   "en": "come into view"
+  },
+  {
+   "text": "show up",
+   "fa": "سررسیدن، ظاهر شدن",
+   "en": "arrive, appear"
+  }
+ ],
+ "arrive": [
+  {
+   "text": "reach",
+   "fa": "رسیدن به مقصد",
+   "en": "get to a destination"
+  },
+  {
+   "text": "come",
+   "fa": "آمدن",
+   "en": "come to a place"
+  }
+ ],
+ "attack": [
+  {
+   "text": "assault",
+   "fa": "حمله کردن، تهاجم",
+   "en": "attack suddenly"
+  },
+  {
+   "text": "strike",
+   "fa": "ضربه زدن، حمله",
+   "en": "hit with force"
+  }
+ ],
+ "attempt": [
+  {
+   "text": "try",
+   "fa": "تلاش کردن، کوشش",
+   "en": "make an effort"
+  },
+  {
+   "text": "endeavor",
+   "fa": "کوشش کردن، جهد",
+   "en": "try hard"
+  }
+ ],
+ "avoid2": [],
+ "bake": [
+  {
+   "text": "roast",
+   "fa": "بریان کردن، کباب کردن",
+   "en": "cook with dry heat"
+  },
+  {
+   "text": "toast",
+   "fa": "تست کردن، برشته کردن",
+   "en": "brown bread"
+  }
+ ],
+ "ban": [
+  {
+   "text": "prohibit",
+   "fa": "ممنوع کردن، منع",
+   "en": "forbid officially"
+  },
+  {
+   "text": "forbid",
+   "fa": "ممنوع دانستن، نهی",
+   "en": "not allow"
+  }
+ ],
+ "beat": [
+  {
+   "text": "thrash",
+   "fa": "کتک زدن، زدن",
+   "en": "hit repeatedly"
+  },
+  {
+   "text": "defeat",
+   "fa": "شکست دادن، مغلوب کردن",
+   "en": "win against"
+  }
+ ],
+ "bend": [
+  {
+   "text": "curve",
+   "fa": "خم کردن، خمیده شدن",
+   "en": "make or go into a curve"
+  },
+  {
+   "text": "fold",
+   "fa": "تاخ کردن، خم کردن",
+   "en": "bend over"
+  }
+ ],
+ "blow": [
+  {
+   "text": "gust",
+   "fa": "وزیدن، باد آمدن",
+   "en": "of wind, blow hard"
+  },
+  {
+   "text": "exhale",
+   "fa": "بازدم کردن، نفس کشیدن",
+   "en": "breathe out"
+  }
+ ],
+ "bother": [
+  {
+   "text": "annoy",
+   "fa": "آزار دادن، اذیت کردن",
+   "en": "make slightly angry"
+  },
+  {
+   "text": "disturb",
+   "fa": "مزاحم شدن، برهم زدن",
+   "en": "interrupt"
+  }
+ ],
+ "bounce": [
+  {
+   "text": "spring",
+   "fa": "جاپریدن، بپریدن",
+   "en": "jump back up"
+  },
+  {
+   "text": "rebound",
+   "fa": "بازگشت کردن، جهش",
+   "en": "bounce back"
+  }
+ ],
+ "breathe": [
+  {
+   "text": "inhale",
+   "fa": "دم کردن، نفس کشیدن",
+   "en": "breathe in"
+  },
+  {
+   "text": "exhale",
+   "fa": "بازدم کردن",
+   "en": "breathe out"
+  }
+ ],
+ "bury": [
+  {
+   "text": "inter",
+   "fa": "دفن کردن، خاک سپاری",
+   "en": "put in the ground"
+  },
+  {
+   "text": "entomb",
+   "fa": "در مقبره گذاردن",
+   "en": "place in a tomb"
+  }
+ ],
+ "calculate": [
+  {
+   "text": "compute",
+   "fa": "محاسبه کردن، حساب کردن",
+   "en": "work out mathematically"
+  },
+  {
+   "text": "figure out",
+   "fa": "درآوردن، حساب کردن",
+   "en": "determine by reasoning"
+  }
+ ],
+ "capture": [
+  {
+   "text": "catch",
+   "fa": "گرفتن، دستگیر کردن",
+   "en": "take hold of"
+  },
+  {
+   "text": "seize",
+   "fa": "تصاحب کردن، چنگ زدن",
+   "en": "grab suddenly"
+  }
+ ],
+ "chase": [
+  {
+   "text": "pursue",
+   "fa": "تعقیب کردن، دنبال کردن",
+   "en": "run after"
+  },
+  {
+   "text": "hunt",
+   "fa": "شکار کردن",
+   "en": "search for and chase"
+  }
+ ],
+ "chat": [
+  {
+   "text": "talk",
+   "fa": "گپ زدن، صحبت",
+   "en": "talk informally"
+  },
+  {
+   "text": "chatter",
+   "fa": "پرحرفی کردن، پچ پچ",
+   "en": "talk a lot"
+  }
+ ],
+ "check": [
+  {
+   "text": "verify",
+   "fa": "بررسی کردن، کنترل",
+   "en": "make sure of"
+  },
+  {
+   "text": "inspect",
+   "fa": "بازرسی کردن، تفتیش",
+   "en": "look at closely"
+  }
+ ],
+ "claim": [
+  {
+   "text": "assert",
+   "fa": "ادعا کردن، اظهار",
+   "en": "state as true"
+  },
+  {
+   "text": "declare",
+   "fa": "اعلام کردن، بیان",
+   "en": "say firmly"
+  }
+ ],
+ "collapse": [
+  {
+   "text": "crumple",
+   "fa": "فرو ریختن، تا شدن",
+   "en": "fall down folded"
+  },
+  {
+   "text": "cave in",
+   "fa": "ریزش کردن، فروکش کردن",
+   "en": "fall inward"
+  }
+ ],
+ "combine": [
+  {
+   "text": "merge",
+   "fa": "ادغام کردن، ترکیب",
+   "en": "join into one"
+  },
+  {
+   "text": "unite",
+   "fa": "متحد کردن، یکی کردن",
+   "en": "bring together"
+  }
+ ],
+ "complain3": [],
+ "concern": [
+  {
+   "text": "worry",
+   "fa": "نگران کردن، دلواشی",
+   "en": "be a matter of worry"
+  },
+  {
+   "text": "bother",
+   "fa": "مزاحم شدن، آزردن",
+   "en": "trouble someone"
+  }
+ ],
+ "confess": [
+  {
+   "text": "admit",
+   "fa": "اعتراف کردن، اقرار",
+   "en": "say one did wrong"
+  },
+  {
+   "text": "own up",
+   "fa": "اعتراف کردن صریح",
+   "en": "admit openly"
+  }
+ ],
+ "confuse2": [],
+ "connect": [
+  {
+   "text": "link",
+   "fa": "وصل کردن، پیوند زدن",
+   "en": "join together"
+  },
+  {
+   "text": "attach",
+   "fa": "متصل کردن، وصل کردن",
+   "en": "fix to something"
+  }
+ ],
+ "consider": [
+  {
+   "text": "contemplate",
+   "fa": "تأمل کردن، اندیشیدن",
+   "en": "think about carefully"
+  },
+  {
+   "text": "weigh",
+   "fa": "سنجیدن، ترازو انداختن",
+   "en": "consider both sides"
+  }
+ ],
+ "convince": [
+  {
+   "text": "persuade",
+   "fa": "قانع کردن، متقاعد ساختن",
+   "en": "win over to an idea"
+  },
+  {
+   "text": "sway",
+   "fa": "متمایل کردن، تاثیر گذاشتن",
+   "en": "influence a decision"
+  }
+ ],
+ "cook": [
+  {
+   "text": "prepare",
+   "fa": "آماده کردن، پختن",
+   "en": "get food ready"
+  },
+  {
+   "text": "bake",
+   "fa": "تنوری کردن، پختن",
+   "en": "cook in an oven"
+  }
+ ],
+ "copy": [
+  {
+   "text": "duplicate",
+   "fa": "کپی کردن، تکثیر",
+   "en": "make an exact copy"
+  },
+  {
+   "text": "imitate",
+   "fa": "تقلید کردن، شبیه سازی",
+   "en": "copy the behaviour of"
+  }
+ ],
+ "correct": [
+  {
+   "text": "fix",
+   "fa": "اصلاح کردن، درست کردن",
+   "en": "make right"
+  },
+  {
+   "text": "amend",
+   "fa": "تغییر دادن، اصلاح",
+   "en": "change for the better"
+  }
+ ],
+ "count": [
+  {
+   "text": "tally",
+   "fa": "شمردن، جمع زدن",
+   "en": "add up the numbers"
+  },
+  {
+   "text": "rely",
+   "fa": "تکیه کردن، حساب کردن",
+   "en": "depend on"
+  }
+ ],
+ "crash": [
+  {
+   "text": "smash",
+   "fa": "کوبیدن، شکستن",
+   "en": "hit and break"
+  },
+  {
+   "text": "plunge",
+   "fa": "سقوط کردن، شیرجه",
+   "en": "fall sharply"
+  }
+ ],
+ "crawl": [
+  {
+   "text": "creep",
+   "fa": "خزیدن، آرام رفتن",
+   "en": "move slowly on hands and knees"
+  },
+  {
+   "text": "slither",
+   "fa": "سر خوردن مثل مار",
+   "en": "slide like a snake"
+  }
+ ],
+ "cross": [
+  {
+   "text": "traverse",
+   "fa": "عبور کردن از، طی کردن",
+   "en": "go across"
+  },
+  {
+   "text": "pass over",
+   "fa": "گذشتن از روی",
+   "en": "go over"
+  }
+ ],
+ "crowd": [
+  {
+   "text": "throng",
+   "fa": "انبوه جمعیت، هجوم",
+   "en": "a large crowd"
+  },
+  {
+   "text": "mob",
+   "fa": "غوغاسالاری، جمعیت",
+   "en": "a noisy crowd"
+  }
+ ],
+ "dance2": [],
+ "declare": [
+  {
+   "text": "announce",
+   "fa": "اعلام کردن، خبر دادن",
+   "en": "make known publicly"
+  },
+  {
+   "text": "proclaim",
+   "fa": "اطلاعیه دادن، اعلام",
+   "en": "declare officially"
+  }
+ ],
+ "defeat": [
+  {
+   "text": "beat",
+   "fa": "شکست دادن، مغلوب کردن",
+   "en": "win against"
+  },
+  {
+   "text": "conquer",
+   "fa": "فتح کردن، غلبه کردن",
+   "en": "defeat completely"
+  }
+ ],
+ "defend": [
+  {
+   "text": "protect",
+   "fa": "دفاع کردن، محافظت",
+   "en": "keep from harm"
+  },
+  {
+   "text": "guard",
+   "fa": "نگهبانی کردن",
+   "en": "watch over"
+  }
+ ],
+ "demand": [
+  {
+   "text": "require",
+   "fa": "تقاضا کردن، مطالبه",
+   "en": "ask for firmly"
+  },
+  {
+   "text": "insist",
+   "fa": "اصرار کردن",
+   "en": "demand strongly"
+  }
+ ],
+ "depend2": [],
+ "describe": [
+  {
+   "text": "depict",
+   "fa": "توصیف کردن، تصویر کردن",
+   "en": "portray in words"
+  },
+  {
+   "text": "outline",
+   "fa": "طرح کردن، خلاصه گفتن",
+   "en": "describe briefly"
+  }
+ ],
+ "deserve2": [],
+ "destroy2": [],
+ "determine": [
+  {
+   "text": "decide",
+   "fa": "تعیین کردن، تصمیم گرفتن",
+   "en": "settle firmly"
+  },
+  {
+   "text": "establish",
+   "fa": "بررسی و تعیین کردن",
+   "en": "find out for sure"
+  }
+ ],
+ "develop2": [],
+ "differ": [
+  {
+   "text": "vary",
+   "fa": "متفاوت بودن، فرق کردن",
+   "en": "be different"
+  },
+  {
+   "text": "disagree",
+   "fa": "متفاوت فکر کردن، اختلاف",
+   "en": "not agree"
+  }
+ ],
+ "dig": [
+  {
+   "text": "excavate",
+   "fa": "کندن، حفاری کردن",
+   "en": "make a hole in the ground"
+  },
+  {
+   "text": "burrow",
+   "fa": "سوراخ کردن، تونل زدن",
+   "en": "dig a tunnel"
+  }
+ ],
+ "direct": [
+  {
+   "text": "guide",
+   "fa": "هدایت کردن، راهنمایی",
+   "en": "show the way"
+  },
+  {
+   "text": "conduct",
+   "fa": "راهنمایی کردن، اداره",
+   "en": "lead or manage"
+  }
+ ],
+ "disagree": [
+  {
+   "text": "differ",
+   "fa": "اختلاف نظر داشتن",
+   "en": "have a different opinion"
+  },
+  {
+   "text": "object",
+   "fa": "اعتراض کردن، مخالفت",
+   "en": "say one is against"
+  }
+ ],
+ "disappear2": [],
+ "discuss": [
+  {
+   "text": "debate",
+   "fa": "بحث کردن، مناظره",
+   "en": "talk about a subject"
+  },
+  {
+   "text": "talk over",
+   "fa": "در موردش صحبت کردن",
+   "en": "discuss in detail"
+  }
+ ],
+ "dismiss": [
+  {
+   "text": "reject",
+   "fa": "رد کردن، طرد کردن",
+   "en": "refuse to consider"
+  },
+  {
+   "text": "fire",
+   "fa": "اخراج کردن",
+   "en": "send away from a job"
+  }
+ ],
+ "display": [
+  {
+   "text": "exhibit",
+   "fa": "به نمایش گذاشتن، عرضه",
+   "en": "put on show"
+  },
+  {
+   "text": "show",
+   "fa": "نشان دادن",
+   "en": "let be seen"
+  }
+ ],
+ "disturb2": [],
+ "dive": [
+  {
+   "text": "plunge",
+   "fa": "شیرجه رفتن، سقوط کردن",
+   "en": "jump headfirst into water"
+  },
+  {
+   "text": "submerge",
+   "fa": "زیر آب رفتن",
+   "en": "go under water"
+  }
+ ],
+ "divide2": [],
+ "doubt2": [],
+ "drag2": [],
+ "dress": [
+  {
+   "text": "clothe",
+   "fa": "پوشاندن، لباس پوشاندن",
+   "en": "put clothes on"
+  },
+  {
+   "text": "attire",
+   "fa": "لباس پوشیدن، ملبس شدن",
+   "en": "dress up"
+  }
+ ],
+ "drop2": [],
+ "earn2": [],
+ "edit": [
+  {
+   "text": "revise",
+   "fa": "بازنویسی کردن، ویرایش",
+   "en": "go over and improve"
+  },
+  {
+   "text": "trim",
+   "fa": "حذف و کوتاه کردن",
+   "en": "cut down a text"
+  }
+ ],
+ "elect": [
+  {
+   "text": "choose",
+   "fa": "انتخاب کردن با رأی",
+   "en": "vote into office"
+  },
+  {
+   "text": "appoint",
+   "fa": "منصوب کردن، گماشتن",
+   "en": "assign to a post"
+  }
+ ],
+ "embrace": [
+  {
+   "text": "hug",
+   "fa": "در آغوش گرفتن",
+   "en": "hold in one's arms"
+  },
+  {
+   "text": "adopt",
+   "fa": "پذیرفتن، به کار بستن",
+   "en": "take up an idea"
+  }
+ ],
+ "employ": [
+  {
+   "text": "hire",
+   "fa": "به کار گرفتن، استخدام",
+   "en": "pay to work"
+  },
+  {
+   "text": "use",
+   "fa": "استفاده کردن، به کار بردن",
+   "en": "make use of"
+  }
+ ],
+ "enable": [
+  {
+   "text": "allow",
+   "fa": "ممکن ساختن، اجازه دادن",
+   "en": "make possible"
+  },
+  {
+   "text": "empower",
+   "fa": "توانمند ساختن، اختیار دادن",
+   "en": "give power to"
+  }
+ ],
+ "encourage": [
+  {
+   "text": "urge",
+   "fa": "تشویق کردن، ترغیب",
+   "en": "give support to"
+  },
+  {
+   "text": "inspire",
+   "fa": "الهام بخشیدن، انگیزه دادن",
+   "en": "give hope and courage"
+  }
+ ],
+ "engage": [
+  {
+   "text": "involve",
+   "fa": "درگیر کردن، مشغول ساختن",
+   "en": "draw into an activity"
+  },
+  {
+   "text": "participate",
+   "fa": "شرکت کردن، مشارکت",
+   "en": "take part in"
+  }
+ ],
+ "ensure": [
+  {
+   "text": "guarantee",
+   "fa": "تضمین کردن، اطمینان دادن",
+   "en": "make certain"
+  },
+  {
+   "text": "secure",
+   "fa": "محکم کردن، تأمین",
+   "en": "make safe or sure"
+  }
+ ],
+ "establish": [
+  {
+   "text": "found",
+   "fa": "بنیان نهادن، تأسیس",
+   "en": "set up for the first time"
+  },
+  {
+   "text": "set up",
+   "fa": "راه اندازی کردن",
+   "en": "create and organize"
+  }
+ ],
+ "evaluate": [
+  {
+   "text": "assess",
+   "fa": "ارزیابی کردن، سنجیدن",
+   "en": "judge the value of"
+  },
+  {
+   "text": "appraise",
+   "fa": "قیمت گذاری، ارزیابی",
+   "en": "estimate the worth of"
+  }
+ ],
+ "examine": [
+  {
+   "text": "inspect",
+   "fa": "بازرسی کردن، بررسی دقیق",
+   "en": "look at carefully"
+  },
+  {
+   "text": "scan",
+   "fa": "اسکن کردن، مرور",
+   "en": "look over quickly"
+  }
+ ],
+ "exceed": [
+  {
+   "text": "surpass",
+   "fa": "فراتر رفتن، پیشی گرفتن",
+   "en": "go beyond a limit"
+  },
+  {
+   "text": "outdo",
+   "fa": "بهتر عمل کردن از",
+   "en": "do better than"
+  }
+ ],
+ "exchange": [
+  {
+   "text": "swap",
+   "fa": "معاوضه کردن، تعویض",
+   "en": "give one thing for another"
+  },
+  {
+   "text": "trade",
+   "fa": "معامله کردن",
+   "en": "buy and sell"
+  }
+ ],
+ "excite2": [],
+ "excuse3": [],
+ "execute": [
+  {
+   "text": "perform",
+   "fa": "اجرا کردن، انجام دادن",
+   "en": "carry out a plan"
+  },
+  {
+   "text": "accomplish",
+   "fa": "انجام دادن، به سرانجام رساندن",
+   "en": "succeed in doing"
+  }
+ ],
+ "exist": [
+  {
+   "text": "be",
+   "fa": "وجود داشتن، هستی",
+   "en": "have being"
+  },
+  {
+   "text": "live",
+   "fa": "زیستن، زندگی کردن",
+   "en": "be alive"
+  }
+ ],
+ "experience": [
+  {
+   "text": "undergo",
+   "fa": "تجربه کردن، از سر گذراندن",
+   "en": "go through"
+  },
+  {
+   "text": "encounter",
+   "fa": "رو به رو شدن، ملاقات",
+   "en": "come across"
+  }
+ ],
+ "explain2": [],
+ "explode": [
+  {
+   "text": "detonate",
+   "fa": "منفجر کردن، انفجار",
+   "en": "blow up"
+  },
+  {
+   "text": "burst",
+   "fa": "ترکیدن، منفجر شدن",
+   "en": "break open violently"
+  }
+ ],
+ "export": [
+  {
+   "text": "ship abroad",
+   "fa": "صادر کردن، به خارج فرستادن",
+   "en": "send goods to another country"
+  },
+  {
+   "text": "send out",
+   "fa": "بیرون فرستادن، ارسال",
+   "en": "send out of a country"
+  }
+ ],
+ "express": [
+  {
+   "text": "voice",
+   "fa": "بیان کردن، اظهار کردن",
+   "en": "say one's feelings"
+  },
+  {
+   "text": "articulate",
+   "fa": "شفاف بیان کردن",
+   "en": "express clearly"
+  }
+ ],
+ "extend": [
+  {
+   "text": "stretch",
+   "fa": "کش دادن، تمدید کردن",
+   "en": "make longer"
+  },
+  {
+   "text": "lengthen",
+   "fa": "بلندتر کردن، تمدید",
+   "en": "make greater in length"
+  }
+ ],
+ "face": [
+  {
+   "text": "confront",
+   "fa": "رو به رو شدن، مقابله",
+   "en": "deal with a problem"
+  },
+  {
+   "text": "encounter",
+   "fa": "مواجه شدن با",
+   "en": "come face to face with"
+  }
+ ],
+ "fade": [
+  {
+   "text": "dim",
+   "fa": "کم رنگ شدن، محو شدن",
+   "en": "lose brightness"
+  },
+  {
+   "text": "wither",
+   "fa": "پژمرده شدن، پژمردن",
+   "en": "shrivel and die"
+  }
+ ],
+ "fail2": [],
+ "fancy3": [],
+ "fasten": [
+  {
+   "text": "secure",
+   "fa": "محکم کردن، ثابت کردن",
+   "en": "fix firmly in place"
+  },
+  {
+   "text": "buckle",
+   "fa": "قلاب زدن، بستن کمربند",
+   "en": "fasten with a buckle"
+  }
+ ],
+ "fear": [
+  {
+   "text": "dread",
+   "fa": "هراسیدن، وحشت داشتن",
+   "en": "be very afraid of"
+  },
+  {
+   "text": "frighten",
+   "fa": "ترساندن",
+   "en": "make afraid"
+  }
+ ],
+ "feed": [
+  {
+   "text": "nourish",
+   "fa": "تغذیه کردن، پرورش دادن",
+   "en": "give food to"
+  },
+  {
+   "text": "nurse",
+   "fa": "شیر دادن، پرورش",
+   "en": "feed and care for"
+  }
+ ],
+ "fetch2": [],
+ "fight2": [],
+ "fill": [
+  {
+   "text": "stuff",
+   "fa": "پر کردن، چپاندن",
+   "en": "put as much as will fit"
+  },
+  {
+   "text": "load",
+   "fa": "بارگذاری کردن، پر کردن",
+   "en": "put a load into"
+  }
+ ],
+ "film": [
+  {
+   "text": "shoot",
+   "fa": "فیلمبرداری کردن، گرفتن",
+   "en": "record on camera"
+  },
+  {
+   "text": "record",
+   "fa": "ضبط کردن، ثبت",
+   "en": "capture on video"
+  }
+ ],
+ "finish": [
+  {
+   "text": "complete",
+   "fa": "تمام کردن، کامل ساختن",
+   "en": "bring to an end"
+  },
+  {
+   "text": "conclude",
+   "fa": "پایان دادن، نتیجه گیری",
+   "en": "bring to a close"
+  }
+ ],
+ "fit": [
+  {
+   "text": "suit",
+   "fa": "به درد خوردن، مناسب بودن",
+   "en": "be right for"
+  },
+  {
+   "text": "match",
+   "fa": "هماهنگ بودن، جور درآمدن",
+   "en": "go well with"
+  }
+ ],
+ "fix2": [],
+ "flip": [
+  {
+   "text": "toss",
+   "fa": "پرتاب کردن، ورق زدن",
+   "en": "throw and turn over"
+  },
+  {
+   "text": "turn over",
+   "fa": "برگرداندن، ورق زدن",
+   "en": "turn to the other side"
+  }
+ ],
+ "flow2": [],
+ "focus2": [],
+ "follow2": [],
+ "force2": [],
+ "form": [
+  {
+   "text": "shape",
+   "fa": "شکل دادن، قالب",
+   "en": "give a shape to"
+  },
+  {
+   "text": "constitute",
+   "fa": "تشکیل دادن، شامل شدن",
+   "en": "make up as a whole"
+  }
+ ],
+ "fracture": [
+  {
+   "text": "crack",
+   "fa": "ترک خوردن، شکستن",
+   "en": "break without complete separation"
+  },
+  {
+   "text": "split",
+   "fa": "شکافتن، جدا شدن",
+   "en": "break into parts"
+  }
+ ],
+ "frame": [
+  {
+   "text": "border",
+   "fa": "قاب گرفتن، حاشیه زدن",
+   "en": "put in a frame"
+  },
+  {
+   "text": "construct",
+   "fa": "ساختن، بنا کردن",
+   "en": "build up an argument"
+  }
+ ],
+ "free2": [],
+ "freeze": [
+  {
+   "text": "chill",
+   "fa": "یخ زدن، سرد کردن",
+   "en": "become very cold"
+  },
+  {
+   "text": "solidify",
+   "fa": "جامد شدن، منجمد شدن",
+   "en": "become solid"
+  }
+ ],
+ "frighten": [
+  {
+   "text": "scare",
+   "fa": "ترساندن، وحشت زده کردن",
+   "en": "make afraid"
+  },
+  {
+   "text": "alarm",
+   "fa": "هشدار دادن، نگران کردن",
+   "en": "fill with alarm"
+  }
+ ],
+ "gather2": [],
+ "glow2": [],
+ "go2": [],
+ "grant": [
+  {
+   "text": "give",
+   "fa": "اعطا کردن، بخشیدن",
+   "en": "give formally"
+  },
+  {
+   "text": "allow",
+   "fa": "اجازه دادن، مجاز دانستن",
+   "en": "permit"
+  }
+ ],
+ "grieve": [
+  {
+   "text": "mourn",
+   "fa": "سوگواری کردن، عزاداری",
+   "en": "feel deep sorrow for"
+  },
+  {
+   "text": "lament",
+   "fa": "مویه کردن، زاری",
+   "en": "express grief aloud"
+  }
+ ],
+ "guard": [
+  {
+   "text": "protect",
+   "fa": "نگهبانی کردن، حفاظت",
+   "en": "keep safe from harm"
+  },
+  {
+   "text": "watch over",
+   "fa": "مواظبت کردن، مراقبت",
+   "en": "keep an eye on"
+  }
+ ],
+ "guess": [
+  {
+   "text": "suppose",
+   "fa": "حدس زدن، گمان کردن",
+   "en": "think without knowing"
+  },
+  {
+   "text": "estimate",
+   "fa": "تقریب زدن، برآورد",
+   "en": "roughly calculate"
+  }
+ ],
+ "guide2": [],
+ "handle": [
+  {
+   "text": "manage",
+   "fa": "مدیریت کردن، از پس برآمدن",
+   "en": "deal with"
+  },
+  {
+   "text": "cope with",
+   "fa": "کنار آمدن با",
+   "en": "manage a difficulty"
+  }
+ ],
+ "happen": [
+  {
+   "text": "occur",
+   "fa": "روی دادن، اتفاق افتادن",
+   "en": "take place"
+  },
+  {
+   "text": "transpire",
+   "fa": "واقع شدن، آشکار شدن",
+   "en": "come to light"
+  }
+ ],
+ "harm2": [],
+ "heal": [
+  {
+   "text": "mend",
+   "fa": "خوب شدن، ترمیم شدن",
+   "en": "get better"
+  },
+  {
+   "text": "cure",
+   "fa": "درمان کردن، شفا دادن",
+   "en": "make healthy again"
+  }
+ ],
+ "help2": [],
+ "hire": [
+  {
+   "text": "employ",
+   "fa": "استخدام کردن، به کار گرفتن",
+   "en": "pay to work for you"
+  },
+  {
+   "text": "rent",
+   "fa": "اجاره کردن",
+   "en": "hire for a time"
+  }
+ ],
+ "hope2": [],
+ "hunt2": [],
+ "hurry2": [],
+ "hurt": [
+  {
+   "text": "wound",
+   "fa": "زخمی کردن، آسیب زدن",
+   "en": "cause an injury"
+  },
+  {
+   "text": "injure",
+   "fa": "مجروح کردن، صدمه زدن",
+   "en": "cause physical harm"
+  }
+ ],
+ "identify2": [],
+ "ignore": [
+  {
+   "text": "overlook",
+   "fa": "نادیده گرفتن، چشم پوشی",
+   "en": "pay no attention to"
+  },
+  {
+   "text": "disregard",
+   "fa": "بی اعتنایی کردن",
+   "en": "treat as unimportant"
+  }
+ ],
+ "illustrate2": [],
+ "imagine2": [],
+ "impress2": [],
+ "improve2": [],
+ "include": [
+  {
+   "text": "contain",
+   "fa": "شامل شدن، در بر داشتن",
+   "en": "have as a part"
+  },
+  {
+   "text": "involve",
+   "fa": "شامل شدن، در بر گرفتن",
+   "en": "have as a necessary part"
+  }
+ ],
+ "indicate2": [],
+ "influence": [
+  {
+   "text": "affect",
+   "fa": "تأثیر گذاشتن بر",
+   "en": "have an effect on"
+  },
+  {
+   "text": "shape",
+   "fa": "شکل دادن به",
+   "en": "influence the form of"
+  }
+ ],
+ "inform2": [],
+ "inject": [
+  {
+   "text": "insert",
+   "fa": "تزریق کردن، وارد کردن",
+   "en": "put in with a needle"
+  },
+  {
+   "text": "introduce",
+   "fa": "معرفی کردن، وارد کردن",
+   "en": "bring into use"
+  }
+ ],
+ "injure2": [],
+ "install": [
+  {
+   "text": "set up",
+   "fa": "نصب کردن، راه اندازی",
+   "en": "put in place and ready"
+  },
+  {
+   "text": "establish",
+   "fa": "برقرار کردن، تأسیس",
+   "en": "set up formally"
+  }
+ ],
+ "involve2": [],
+ "join2": [],
+ "judge": [
+  {
+   "text": "evaluate",
+   "fa": "قضاوت کردن، ارزیابی",
+   "en": "form an opinion of"
+  },
+  {
+   "text": "decide",
+   "fa": "تصمیم گرفتن، حکم دادن",
+   "en": "decide as a judge"
+  }
+ ],
+ "knock": [
+  {
+   "text": "tap",
+   "fa": "زدن در، ضربه زدن",
+   "en": "strike with a knock"
+  },
+  {
+   "text": "rap",
+   "fa": "قابلمه زدن، ضربه کوبیدن",
+   "en": "knock sharply"
+  }
+ ],
+ "label2": [],
+ "lack2": [],
+ "land": [
+  {
+   "text": "alight",
+   "fa": "فرود آمدن، نشستن",
+   "en": "come down to the ground"
+  },
+  {
+   "text": "touch down",
+   "fa": "فرود آمدن هواپیما",
+   "en": "land an aircraft"
+  }
+ ],
+ "laugh2": [],
+ "launch2": [],
+ "lay": [
+  {
+   "text": "place",
+   "fa": "گذاشتن، نهادن",
+   "en": "put down in a position"
+  },
+  {
+   "text": "deposit",
+   "fa": "سپردن، گذاردن",
+   "en": "put down carefully"
+  }
+ ],
+ "lead": [
+  {
+   "text": "guide",
+   "fa": "هدایت کردن، پیش رفتن",
+   "en": "show the way"
+  },
+  {
+   "text": "head",
+   "fa": "سرپرستی کردن، پیشی گرفتن",
+   "en": "be in charge of"
+  }
+ ],
+ "lean2": [],
+ "lend2": [],
+ "lie2": [],
+ "light2": [],
+ "like2": [],
+ "limit2": [],
+ "listen2": [],
+ "live2": [],
+ "lock2": [],
+ "look2": [],
+ "lose2": [],
+ "love2": [],
+ "lower2": [],
+ "make2": [],
+ "manage2": [],
+ "mark": [
+  {
+   "text": "label",
+   "fa": "نشانه گذاری کردن، برچسب",
+   "en": "put a mark on"
+  },
+  {
+   "text": "indicate",
+   "fa": "اشاره کردن، نشان دادن",
+   "en": "point out"
+  }
+ ],
+ "marry": [
+  {
+   "text": "wed",
+   "fa": "ازدواج کردن، همسر شدن",
+   "en": "take as a husband or wife"
+  },
+  {
+   "text": "unite",
+   "fa": "پیوند زدن، یکی کردن",
+   "en": "join in marriage"
+  }
+ ],
+ "matter2": [],
+ "mean2": [],
+ "measure2": [],
+ "meet3": [],
+ "melt": [
+  {
+   "text": "thaw",
+   "fa": "آب شدن، ذوب شدن",
+   "en": "turn from ice to water"
+  },
+  {
+   "text": "dissolve",
+   "fa": "حل شدن، محو شدن",
+   "en": "break up in liquid"
+  }
+ ],
+ "mention2": [],
+ "mind": [
+  {
+   "text": "care",
+   "fa": "اهمیت دادن، افتادن",
+   "en": "object to, care about"
+  },
+  {
+   "text": "notice",
+   "fa": "متوجه شدن، دیدن",
+   "en": "bec aware of"
+  }
+ ],
+ "miss2": [],
+ "mix2": [],
+ "monitor": [
+  {
+   "text": "watch",
+   "fa": "نظارت کردن، پایش",
+   "en": "keep watch on"
+  },
+  {
+   "text": "track",
+   "fa": "ردیابی کردن، دنبال کردن",
+   "en": "follow the progress of"
+  }
+ ],
+ "motivate": [
+  {
+   "text": "inspire",
+   "fa": "انگیزه دادن، الهام بخشیدن",
+   "en": "give a reason to act"
+  },
+  {
+   "text": "drive",
+   "fa": "به حرکت واداشتن",
+   "en": "push to act"
+  }
+ ],
+ "murder": [
+  {
+   "text": "kill",
+   "fa": "کشتن، به قتل رساندن",
+   "en": "cause the death of"
+  },
+  {
+   "text": "assassinate",
+   "fa": "ترور کردن",
+   "en": "murder a public figure"
+  }
+ ],
+ "need2": [],
+ "notice2": [],
+ "occur": [
+  {
+   "text": "happen",
+   "fa": "روی دادن، اتفاق افتادن",
+   "en": "take place"
+  },
+  {
+   "text": "arise",
+   "fa": "پیش آمدن، برخاستن",
+   "en": "come into being"
+  }
+ ],
+ "offer2": [],
+ "open2": [],
+ "order2": [],
+ "own": [
+  {
+   "text": "possess",
+   "fa": "مالکیت داشتن، داشتن",
+   "en": "have as property"
+  },
+  {
+   "text": "hold",
+   "fa": "در اختیار داشتن",
+   "en": "have in one's hands"
+  }
+ ],
+ "pack2": [],
+ "paint2": [],
+ "park": [
+  {
+   "text": "park up",
+   "fa": "پارک کردن، متوقف ساختن",
+   "en": "leave a vehicle standing"
+  },
+  {
+   "text": "station",
+   "fa": "مستقر کردن، پارک",
+   "en": "put in a position"
+  }
+ ],
+ "pass2": [],
+ "perform2": [],
+ "permit2": [],
+ "pick2": [],
+ "pin": [
+  {
+   "text": "fasten with a pin",
+   "fa": "سنجاق زدن، وصل کردن",
+   "en": "fix with a pin"
+  },
+  {
+   "text": "hold down",
+   "fa": "نگه داشتن، ثابت کردن",
+   "en": "keep in one place"
+  }
+ ],
+ "plan2": [],
+ "plant": [
+  {
+   "text": "grow",
+   "fa": "کاشتن، پرورش دادن",
+   "en": "put in the ground to grow"
+  },
+  {
+   "text": "place",
+   "fa": "گذاشتن، قرار دادن",
+   "en": "put in a place"
+  }
+ ],
+ "please": [
+  {
+   "text": "delight",
+   "fa": "خوشحال کردن، لذت دادن",
+   "en": "give pleasure to"
+  },
+  {
+   "text": "satisfy",
+   "fa": "رضایت دادن، ارضا کردن",
+   "en": "meet the needs of"
+  }
+ ],
+ "point2": [],
+ "polish": [
+  {
+   "text": "buff",
+   "fa": "واکس زدن، برق انداختن",
+   "en": "make shiny by rubbing"
+  },
+  {
+   "text": "refine",
+   "fa": "پالایش کردن، صیقل دادن",
+   "en": "make smoother"
+  }
+ ],
+ "pour": [
+  {
+   "text": "spill",
+   "fa": "ریختن، جاری شدن",
+   "en": "flow out of a container"
+  },
+  {
+   "text": "stream",
+   "fa": "سرازیر شدن، جاری شدن",
+   "en": "flow in a stream"
+  }
+ ],
+ "practice": [
+  {
+   "text": "rehearse",
+   "fa": "تمرین کردن، تکرار",
+   "en": "practise for a performance"
+  },
+  {
+   "text": "drill",
+   "fa": "تمرین دادن، ورزش",
+   "en": "practise repeatedly"
+  }
+ ],
+ "praise": [
+  {
+   "text": "commend",
+   "fa": "ستایش کردن، تحسین",
+   "en": "speak well of"
+  },
+  {
+   "text": "applaud",
+   "fa": "تحسین کردن، دست زدن",
+   "en": "clap in approval"
+  }
+ ],
+ "pray": [
+  {
+   "text": "worship",
+   "fa": "عبادت کردن، پرستش",
+   "en": "show religious devotion"
+  },
+  {
+   "text": "plead",
+   "fa": "التماس کردن، التماس",
+   "en": "beg earnestly"
+  }
+ ],
+ "predict": [
+  {
+   "text": "foretell",
+   "fa": "پیشگویی کردن، طالع بینی",
+   "en": "say what will happen"
+  },
+  {
+   "text": "forecast",
+   "fa": "پیش بینی کردن",
+   "en": "predict a future event"
+  }
+ ],
+ "prefer2": [],
+ "press": [
+  {
+   "text": "push",
+   "fa": "فشردن، فشار دادن",
+   "en": "push firmly"
+  },
+  {
+   "text": "squeeze",
+   "fa": "چلاندن، فشردن",
+   "en": "press closely"
+  }
+ ],
+ "pretend3": [],
+ "prevent2": [],
+ "promise4": [],
+ "promote": [
+  {
+   "text": "advance",
+   "fa": "ارتقا دادن، پیش برد",
+   "en": "move up in rank"
+  },
+  {
+   "text": "encourage",
+   "fa": "تشویق کردن، ترویج",
+   "en": "support and encourage"
+  }
+ ],
+ "protect3": [],
+ "prove2": [],
+ "pull2": [],
+ "punch": [
+  {
+   "text": "hit",
+   "fa": "مشت زدن، کوبیدن",
+   "en": "strike with a fist"
+  },
+  {
+   "text": "jab",
+   "fa": "زدن با مشت کوتاه",
+   "en": "punch with a short blow"
+  }
+ ],
+ "push2": [],
+ "question": [
+  {
+   "text": "query",
+   "fa": "سؤال کردن، پرسیدن",
+   "en": "ask a question of"
+  },
+  {
+   "text": "challenge",
+   "fa": "به چالش کشیدن",
+   "en": "question whether it is right"
+  }
+ ],
+ "rage": [
+  {
+   "text": "fume",
+   "fa": "خشمگین شدن، غریدن",
+   "en": "be very angry"
+  },
+  {
+   "text": "boil",
+   "fa": "جوش آمدن از عصبانیت",
+   "en": "be filled with rage"
+  }
+ ],
+ "rain": [
+  {
+   "text": "drizzle",
+   "fa": "باریدن نم نم، نم‌باران",
+   "en": "rain lightly"
+  },
+  {
+   "text": "pour down",
+   "fa": "باریدن تند، سیل آسا",
+   "en": "rain heavily"
+  }
+ ],
+ "raise2": [],
+ "reach2": [],
+ "realize3": [],
+ "recall": [
+  {
+   "text": "remember",
+   "fa": "به یاد آوردن، یادآوری",
+   "en": "bring back to mind"
+  },
+  {
+   "text": "recollect",
+   "fa": "یادآوری کردن",
+   "en": "remember clearly"
+  }
+ ],
+ "receive2": [],
+ "recognize3": [],
+ "record2": [],
+ "reduce2": [],
+ "refuse2": [],
+ "regret2": [],
+ "relax2": [],
+ "release": [
+  {
+   "text": "free",
+   "fa": "آزاد کردن، رها کردن",
+   "en": "set free"
+  },
+  {
+   "text": "discharge",
+   "fa": "تخلیه کردن، آزاد ساختن",
+   "en": "let go from duty"
+  }
+ ],
+ "rely": [
+  {
+   "text": "depend",
+   "fa": "اتکا کردن، تکیه کردن",
+   "en": "count on"
+  },
+  {
+   "text": "trust",
+   "fa": "اعتماد کردن",
+   "en": "have confidence in"
+  }
+ ],
+ "remain2": [],
+ "remember2": [],
+ "remind2": [],
+ "remove2": [],
+ "rent": [
+  {
+   "text": "hire",
+   "fa": "اجاره کردن، کرایه",
+   "en": "pay to use for a time"
+  },
+  {
+   "text": "lease",
+   "fa": "اجاره بلندمدت دادن",
+   "en": "rent for a long period"
+  }
+ ],
+ "repair": [
+  {
+   "text": "mend",
+   "fa": "تعمیر کردن، وصله کردن",
+   "en": "fix something broken"
+  },
+  {
+   "text": "fix",
+   "fa": "درست کردن، ترمیم",
+   "en": "put right"
+  }
+ ],
+ "repeat2": [],
+ "replace2": [],
+ "reply2": [],
+ "report": [
+  {
+   "text": "announce",
+   "fa": "گزارش دادن، اعلام",
+   "en": "give an account of"
+  },
+  {
+   "text": "describe",
+   "fa": "شرح دادن، توصیف",
+   "en": "give details of"
+  }
+ ],
+ "require2": [],
+ "rescue2": [],
+ "resist": [
+  {
+   "text": "withstand",
+   "fa": "در برابر ایستادن، مقاومت",
+   "en": "hold out against"
+  },
+  {
+   "text": "oppose",
+   "fa": "مخالفت کردن، معارضه",
+   "en": "be against"
+  }
+ ],
+ "respect2": [],
+ "rest2": [],
+ "result": [
+  {
+   "text": "ensue",
+   "fa": "نتیجه گرفتن، حاصل شدن",
+   "en": "be the outcome of"
+  },
+  {
+   "text": "follow",
+   "fa": "نتیجه شدن، دنبال آمدن",
+   "en": "come after as a result"
+  }
+ ],
+ "retire2": [],
+ "reveal2": [],
+ "reward2": [],
+ "ride": [
+  {
+   "text": "mount",
+   "fa": "سوار شدن، سواری کردن",
+   "en": "get on a horse or bike"
+  },
+  {
+   "text": "cycle",
+   "fa": "دوچرخه سواری کردن",
+   "en": "ride a bicycle"
+  }
+ ],
+ "ring2": [],
+ "rise2": [],
+ "roll2": [],
+ "rot2": [],
+ "rule2": [],
+ "run2": [],
+ "sail": [
+  {
+   "text": "cruise",
+   "fa": "کروز کردن، دریانوردی",
+   "en": "sail for pleasure"
+  },
+  {
+   "text": "glide",
+   "fa": "سر خوردن، حرکت نرم",
+   "en": "move smoothly over water"
+  }
+ ],
+ "save2": [],
+ "scan": [
+  {
+   "text": "skim",
+   "fa": "مرور سریع، تورق",
+   "en": "read quickly"
+  },
+  {
+   "text": "sweep",
+   "fa": "پوشش دادن، جارو کردن",
+   "en": "pass a beam over"
+  }
+ ],
+ "scare2": [],
+ "scatter": [
+  {
+   "text": "disperse",
+   "fa": "پراکنده کردن، متفرق ساختن",
+   "en": "spread in all directions"
+  },
+  {
+   "text": "strew",
+   "fa": "پراکنده پاشیدن",
+   "en": "throw here and there"
+  }
+ ],
+ "search2": [],
+ "seat": [
+  {
+   "text": "sit",
+   "fa": "نشاندن، جای دادن",
+   "en": "give a seat to"
+  },
+  {
+   "text": "perch",
+   "fa": "نشاندن روی سطح باریک",
+   "en": "place on a narrow surface"
+  }
+ ],
+ "seem2": [],
+ "sense2": [],
+ "separate2": [],
+ "serve": [
+  {
+   "text": "wait on",
+   "fa": "پیشخدمتی کردن، سرویس دادن",
+   "en": "help at a table"
+  },
+  {
+   "text": "provide",
+   "fa": "فراهم کردن، تأمین",
+   "en": "supply with food or drink"
+  }
+ ],
+ "settle2": [],
+ "shape": [
+  {
+   "text": "mold",
+   "fa": "شکل دادن، قالب ریختن",
+   "en": "give a shape to"
+  },
+  {
+   "text": "form",
+   "fa": "تشکیل دادن، شکل گرفتن",
+   "en": "come to have a shape"
+  }
+ ],
+ "share2": [],
+ "shed": [
+  {
+   "text": "drop",
+   "fa": "ریختن، افتادن",
+   "en": "let fall"
+  },
+  {
+   "text": "cast off",
+   "fa": "انداختن، رها شدن از",
+   "en": "get rid of"
+  }
+ ],
+ "shine3": [],
+ "shoot": [
+  {
+   "text": "fire",
+   "fa": "شلیک کردن، تیر انداختن",
+   "en": "fire a gun"
+  },
+  {
+   "text": "film",
+   "fa": "فیلمبرداری کردن",
+   "en": "record with a camera"
+  }
+ ],
+ "shop": [
+  {
+   "text": "browse",
+   "fa": "گشت و گذار در مغازه، تماشا",
+   "en": "look around shops"
+  },
+  {
+   "text": "buy",
+   "fa": "خرید کردن، خریدن",
+   "en": "purchase goods"
+  }
+ ],
+ "shout2": [],
+ "show2": [],
+ "sign2": [],
+ "sing2": [],
+ "sink2": [],
+ "sit2": [],
+ "sleep2": [],
+ "slide": [
+  {
+   "text": "slip",
+   "fa": "سر خوردن، لیز خوردن",
+   "en": "slide accidentally"
+  },
+  {
+   "text": "glide",
+   "fa": "سر خوردن نرم",
+   "en": "move smoothly"
+  }
+ ],
+ "slip": [
+  {
+   "text": "slide",
+   "fa": "سر خوردن، لغزیدن",
+   "en": "slide out of place"
+  },
+  {
+   "text": "elude",
+   "fa": "گریختن از دست، فرار کردن",
+   "en": "escape from"
+  }
+ ],
+ "smell2": [],
+ "smile2": [],
+ "smoke2": [],
+ "solve2": [],
+ "sound2": [],
+ "sow": [
+  {
+   "text": "plant",
+   "fa": "بذر پاشیدن، کاشتن",
+   "en": "scatter seed"
+  },
+  {
+   "text": "seed",
+   "fa": "بذار کاشتن، بذر دادن",
+   "en": "put seed in the ground"
+  }
+ ],
+ "speak2": [],
+ "spell2": [],
+ "spend": [
+  {
+   "text": "expend",
+   "fa": "صرف کردن، خرج کردن",
+   "en": "use up money or time"
+  },
+  {
+   "text": "squander",
+   "fa": "هدر دادن، تلف کردن",
+   "en": "waste carelessly"
+  }
+ ],
+ "spill2": [],
+ "split2": [],
+ "spoil2": [],
+ "spread2": [],
+ "stare2": [],
+ "state2": [],
+ "stay3": [],
+ "steal2": [],
+ "stick2": [],
+ "store2": [],
+ "strength": [
+  {
+   "text": "power",
+   "fa": "قدرت، نیرو",
+   "en": "physical or mental force"
+  },
+  {
+   "text": "force",
+   "fa": "نیرو، زور",
+   "en": "power to act"
+  }
+ ],
+ "stress": [
+  {
+   "text": "strain",
+   "fa": "فشار، استرس",
+   "en": "pressure of work or worry"
+  },
+  {
+   "text": "pressure",
+   "fa": "فشار، اضطراب",
+   "en": "strong demand on the mind"
+  }
+ ],
+ "stretch2": [],
+ "strike2": [],
+ "struggle2": [],
+ "study2": [],
+ "submit2": [],
+ "succeed2": [],
+ "suffer2": [],
+ "suggest2": [],
+ "supply2": [],
+ "support2": [],
+ "suppose2": [],
+ "surround2": [],
+ "survive2": [],
+ "suspend2": [],
+ "swear": [
+  {
+   "text": "vow",
+   "fa": "سوگند یاد کردن، قسم خوردن",
+   "en": "promise solemnly"
+  },
+  {
+   "text": "curse",
+   "fa": "ناسزا گفتن، لعنت کردن",
+   "en": "use bad words"
+  }
+ ],
+ "sweep2": [],
+ "swim2": [],
+ "switch2": [],
+ "talk3": [],
+ "taste2": [],
+ "tell": [
+  {
+   "text": "inform",
+   "fa": "خبر دادن، آگاه ساختن",
+   "en": "let someone know"
+  },
+  {
+   "text": "relate",
+   "fa": "بازگو کردن، روایت کردن",
+   "en": "tell a story"
+  }
+ ],
+ "tend": [
+  {
+   "text": "be inclined",
+   "fa": "میل داشتن، گرایش",
+   "en": "have a tendency to"
+  },
+  {
+   "text": "care for",
+   "fa": "رسیدگی کردن، نگهداری",
+   "en": "look after"
+  }
+ ],
+ "thank3": [],
+ "threaten2": [],
+ "throw2": [],
+ "tie2": [],
+ "touch2": [],
+ "trade2": [],
+ "transfer2": [],
+ "travel2": [],
+ "treat2": [],
+ "trick2": [],
+ "try2": [],
+ "turn2": [],
+ "twist2": [],
+ "understand": [
+  {
+   "text": "grasp",
+   "fa": "درک کردن، فهمیدن",
+   "en": "see the meaning of"
+  },
+  {
+   "text": "comprehend",
+   "fa": "دریافتن، فهمیدن",
+   "en": "understand fully"
+  }
+ ],
+ "unlock2": [],
+ "upset2": [],
+ "use": [
+  {
+   "text": "utilize",
+   "fa": "استفاده کردن، به کار بردن",
+   "en": "make use of"
+  },
+  {
+   "text": "employ",
+   "fa": "استعمال کردن، به کار گرفتن",
+   "en": "put to use"
+  }
+ ],
+ "validate2": [],
+ "visit2": [],
+ "vote2": [],
+ "wait2": [],
+ "walk2": [],
+ "want2": [],
+ "warn2": [],
+ "waste2": [],
+ "watch2": [],
+ "wave2": [],
+ "wear2": [],
+ "welcome2": [],
+ "whisper2": [],
+ "win2": [],
+ "wind": [
+  {
+   "text": "coil",
+   "fa": "پیچیدن، حلقه زدن",
+   "en": "wind into rings"
+  },
+  {
+   "text": "blow",
+   "fa": "وزیدن، باد آمدن",
+   "en": "of wind, blow"
+  }
+ ],
+ "wish3": [],
+ "wonder3": [],
+ "work": [
+  {
+   "text": "labor",
+   "fa": "کار کردن، زحمت کشیدن",
+   "en": "do physical or mental work"
+  },
+  {
+   "text": "toil",
+   "fa": "سخت کار کردن، رنج کشیدن",
+   "en": "work hard with effort"
+  }
+ ],
+ "worry3": [],
+ "wrap2": [],
+ "yell2": [],
+ "yield2": [],
+ "here": [
+  {
+   "text": "in this place",
+   "fa": "در این مکان",
+   "en": "at this spot"
+  },
+  {
+   "text": "around here",
+   "fa": "این‌جا، اطراف اینجا",
+   "en": "near this place"
+  }
+ ],
+ "right": [
+  {
+   "text": "correct",
+   "fa": "درست، صحیح",
+   "en": "true, not wrong"
+  },
+  {
+   "text": "proper",
+   "fa": "مناسب، شایسته",
+   "en": "of the right kind"
+  }
+ ],
+ "home": [
+  {
+   "text": "house",
+   "fa": "خانه، منزل",
+   "en": "where one lives"
+  },
+  {
+   "text": "at home",
+   "fa": "در خانه",
+   "en": "inside one's house"
+  }
+ ],
+ "before": [
+  {
+   "text": "earlier",
+   "fa": "پیش‌تر، زودتر",
+   "en": "at an earlier time"
+  },
+  {
+   "text": "previously",
+   "fa": "قبلاً، پیش از این",
+   "en": "in a past time"
+  }
+ ],
+ "off": [
+  {
+   "text": "away",
+   "fa": "دور، کنار",
+   "en": "at a distance"
+  },
+  {
+   "text": "out",
+   "fa": "بیرون، قطع",
+   "en": "no longer on or working"
+  }
+ ],
+ "same": [
+  {
+   "text": "identical",
+   "fa": "یکسان، عین هم",
+   "en": "exactly alike"
+  },
+  {
+   "text": "similar",
+   "fa": "مشابه، مانند",
+   "en": "alike in some ways"
+  }
+ ],
+ "hard": [
+  {
+   "text": "difficult",
+   "fa": "سخت، دشوار",
+   "en": "not easy"
+  },
+  {
+   "text": "firm",
+   "fa": "محکم، سفت",
+   "en": "not soft"
+  }
+ ],
+ "place": [
+  {
+   "text": "spot",
+   "fa": "جا، نقطه",
+   "en": "a particular spot"
+  },
+  {
+   "text": "location",
+   "fa": "مکان، محل",
+   "en": "where something is"
+  }
+ ],
+ "back": [
+  {
+   "text": "backward",
+   "fa": "به عقب، رو به پس",
+   "en": "toward the rear"
+  },
+  {
+   "text": "behind",
+   "fa": "عقب، پشت",
+   "en": "at the rear"
+  }
+ ],
+ "cause": [
+  {
+   "text": "reason",
+   "fa": "دلیل، علت",
+   "en": "why something happens"
+  },
+  {
+   "text": "because of",
+   "fa": "به خاطر، به واسطه",
+   "en": "as a result of"
+  }
+ ],
+ "away": [
+  {
+   "text": "elsewhere",
+   "fa": "جای دیگر، دور",
+   "en": "in another place"
+  },
+  {
+   "text": "far off",
+   "fa": "دور، مدور",
+   "en": "at a distance"
+  }
+ ],
+ "got": [
+  {
+   "text": "received",
+   "fa": "دریافت شده، گرفته",
+   "en": "been given"
+  },
+  {
+   "text": "obtained",
+   "fa": "به دست آورده",
+   "en": "come to have"
+  }
+ ],
+ "tonight": [
+  {
+   "text": "this evening",
+   "fa": "امشب، امشب",
+   "en": "on this evening"
+  },
+  {
+   "text": "on this night",
+   "fa": "در این شب",
+   "en": "during this night"
+  }
+ ],
+ "alone": [
+  {
+   "text": "by oneself",
+   "fa": "تنها، به تنهایی",
+   "en": "without anyone else"
+  },
+  {
+   "text": "on one's own",
+   "fa": "به تنهایی، مستقل",
+   "en": "without help"
+  }
+ ],
+ "another": [
+  {
+   "text": "one more",
+   "fa": "یکی دیگر، دیگر",
+   "en": "one more of the same kind"
+  },
+  {
+   "text": "a different",
+   "fa": "دیگر، متفاوت",
+   "en": "a different one"
+  }
+ ],
+ "wanna": [
+  {
+   "text": "want to",
+   "fa": "می‌خواهم",
+   "en": "wish to"
+  },
+  {
+   "text": "would like to",
+   "fa": "دوست دارم",
+   "en": "would care to"
+  }
+ ],
+ "around": [
+  {
+   "text": "about",
+   "fa": "در اطراف، حدود",
+   "en": "here and there"
+  },
+  {
+   "text": "near",
+   "fa": "نزدیک، اطراف",
+   "en": "not far away"
+  }
+ ],
+ "ever": [
+  {
+   "text": "at any time",
+   "fa": "هرگز، تا به حال",
+   "en": "at any time"
+  },
+  {
+   "text": "always",
+   "fa": "همیشه، پیوسته",
+   "en": "at all times"
+  }
+ ],
+ "much": [
+  {
+   "text": "a great deal",
+   "fa": "زیاد، بسیار",
+   "en": "a large amount"
+  },
+  {
+   "text": "plenty",
+   "fa": "فراوانی، کفایت",
+   "en": "enough or more"
+  }
+ ],
+ "lost": [
+  {
+   "text": "missing",
+   "fa": "مفقود، گم شده",
+   "en": "not to be found"
+  },
+  {
+   "text": "gone astray",
+   "fa": "سرگشته، گم شده",
+   "en": "off the right path"
+  }
+ ],
+ "found": [
+  {
+   "text": "discovered",
+   "fa": "کشف شده، یافته",
+   "en": "come upon"
+  },
+  {
+   "text": "located",
+   "fa": "یافته شده",
+   "en": "found in a place"
+  }
+ ],
+ "end": [
+  {
+   "text": "finish",
+   "fa": "پایان، خاتمه",
+   "en": "the final part"
+  },
+  {
+   "text": "conclusion",
+   "fa": "نتیجه، جمع‌بندی",
+   "en": "the last part"
+  }
+ ],
+ "gone": [
+  {
+   "text": "left",
+   "fa": "رفته، جامانده",
+   "en": "having gone away"
+  },
+  {
+   "text": "departed",
+   "fa": "با رفته، رخت بسته",
+   "en": "having left"
+  }
+ ],
+ "singing": [
+  {
+   "text": "vocalizing",
+   "fa": "آواز خواندن",
+   "en": "making music with the voice"
+  },
+  {
+   "text": "chanting",
+   "fa": "سرود خواندن",
+   "en": "singing rhythmically"
+  }
+ ],
+ "forever": [
+  {
+   "text": "eternally",
+   "fa": "ابدی، همیشگی",
+   "en": "for all time"
+  },
+  {
+   "text": "for good",
+   "fa": "برای همیشه",
+   "en": "permanently"
+  }
+ ],
+ "better": [
+  {
+   "text": "improved",
+   "fa": "بهتر، بهبود یافته",
+   "en": "of a higher quality"
+  },
+  {
+   "text": "finer",
+   "fa": "نیکوتر، بهتر",
+   "en": "of finer quality"
+  }
+ ],
+ "even": [
+  {
+   "text": "level",
+   "fa": "صاف، هموار",
+   "en": "flat and smooth"
+  },
+  {
+   "text": "steady",
+   "fa": "ثابت، پیوسته",
+   "en": "not changing"
+  }
+ ],
+ "falling": [
+  {
+   "text": "dropping",
+   "fa": "افتادن، سقوط",
+   "en": "going down"
+  },
+  {
+   "text": "plummeting",
+   "fa": "سقوط کردن، تند رفتن",
+   "en": "falling sharply"
+  }
+ ],
+ "broken": [
+  {
+   "text": "shattered",
+   "fa": "شکسته، خرد شده",
+   "en": "in pieces"
+  },
+  {
+   "text": "damaged",
+   "fa": "آسیب دیده، خراب",
+   "en": "not working properly"
+  }
+ ],
+ "enough": [
+  {
+   "text": "sufficient",
+   "fa": "کافی، بس",
+   "en": "as much as needed"
+  },
+  {
+   "text": "adequate",
+   "fa": "مناسب، کفایت‌کننده",
+   "en": "good enough"
+  }
+ ],
+ "barely": [
+  {
+   "text": "hardly",
+   "fa": "به‌سختی، کم",
+   "en": "only just"
+  },
+  {
+   "text": "scarcely",
+   "fa": "تقریباً نه، به ندرت",
+   "en": "almost not"
+  }
+ ],
+ "closed": [
+  {
+   "text": "shut",
+   "fa": "بسته، مسدود",
+   "en": "not open"
+  },
+  {
+   "text": "sealed",
+   "fa": "مهر شده، بسته",
+   "en": "firmly closed"
+  }
+ ],
+ "last": [
+  {
+   "text": "final",
+   "fa": "آخرین، نهایی",
+   "en": "coming at the end"
+  },
+  {
+   "text": "previous",
+   "fa": "پیشین، قبلی",
+   "en": "the one before this"
+  }
+ ],
+ "let's": [
+  {
+   "text": "let us",
+   "fa": "بگذار ما را",
+   "en": "allow us to"
+  },
+  {
+   "text": "allow us",
+   "fa": "اجازه بده",
+   "en": "give us permission"
+  }
+ ],
+ "alright": [
+  {
+   "text": "fine",
+   "fa": "خوب، مشکلی نیست",
+   "en": "acceptable"
+  },
+  {
+   "text": "okay",
+   "ja": "",
+   "fa": "بسیار خوب",
+   "en": "all right"
+  }
+ ],
+ "done": [
+  {
+   "text": "finished",
+   "fa": "تمام شده، انجام شده",
+   "en": "completed"
+  },
+  {
+   "text": "completed",
+   "fa": "کامل شده",
+   "en": "brought to an end"
+  }
+ ],
+ "carry": [
+  {
+   "text": "transport",
+   "fa": "حمل کردن، انتقال",
+   "en": "carry from place to place"
+  },
+  {
+   "text": "hold",
+   "fa": "نگه داشتن، حمل",
+   "en": "keep in one's hands"
+  }
+ ],
+ "maybe": [
+  {
+   "text": "perhaps",
+   "fa": "شاید، ممکن است",
+   "en": "possibly"
+  },
+  {
+   "text": "possibly",
+   "fa": "احتمالاً",
+   "en": "it may be"
+  }
+ ],
+ "every": [
+  {
+   "text": "each",
+   "fa": "هر، همه",
+   "en": "each one of a group"
+  },
+  {
+   "text": "all",
+   "fa": "همه، تمام",
+   "en": "the whole of"
+  }
+ ],
+ "best": [
+  {
+   "text": "finest",
+   "fa": "بهترین، عالی",
+   "en": "of the highest quality"
+  },
+  {
+   "text": "top",
+   "fa": "برتر، نخست",
+   "en": "of the highest rank"
+  }
+ ],
+ "crazy": [
+  {
+   "text": "wild",
+   "fa": "دیوانه، وحشی",
+   "en": "out of control"
+  },
+  {
+   "text": "mad",
+   "fa": "دیوانه، عصبانی",
+   "en": "insane or angry"
+  }
+ ],
+ "perfect": [
+  {
+   "text": "flawless",
+   "fa": "بی‌نقص، عالی",
+   "en": "without any faults"
+  },
+  {
+   "text": "ideal",
+   "fa": "ایده‌آل، مطلوب",
+   "en": "just right"
+  }
+ ]
+}

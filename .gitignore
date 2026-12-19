@@ -25,3 +25,6 @@ vendor/
 e2e/reels/
 release-operator/
 .cache/
+
+# session scratch: validation logs, baselines, fix working files
+.content-review/

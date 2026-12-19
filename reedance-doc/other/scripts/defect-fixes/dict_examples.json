@@ -1,0 +1,2927 @@
+{
+ "i'm": {
+  "text": "I'm glad you came to see us.",
+  "fa": "خوشحالم که آمدی ما را ببینی.",
+  "en": "I'm glad you came to see us."
+ },
+ "don't": {
+  "text": "Don't leave your keys on the table.",
+  "fa": "کلیدهایت را روی میز جا نگذار.",
+  "en": "Don't leave your keys on the table."
+ },
+ "it's": {
+  "text": "It's too early for breakfast.",
+  "fa": "هنوز برای صبحانه زود است.",
+  "en": "It's too early for breakfast."
+ },
+ "cause": {
+  "text": "The cause of the fire is still unknown.",
+  "fa": "علت آتش‌سوزی هنوز نامعلوم است.",
+  "en": "The cause of the fire is still unknown."
+ },
+ "you're": {
+  "text": "You're taller than I remembered.",
+  "fa": "تو بلندقدتر از چیزی هستی که یادم بود.",
+  "en": "You're taller than I remembered."
+ },
+ "can't": {
+  "text": "I can't read this handwriting.",
+  "fa": "نمی‌توانم این دست‌خط را بخوانم.",
+  "en": "I can't read this handwriting."
+ },
+ "i'll": {
+  "text": "I'll call you when I arrive.",
+  "fa": "وقتی رسیدم بهت زنگ می‌زنم.",
+  "en": "I'll call you when I arrive."
+ },
+ "got": {
+  "text": "She got a new job at the hospital.",
+  "fa": "او شغل جدیدی در بیمارستان گرفت.",
+  "en": "She got a new job at the hospital."
+ },
+ "we're": {
+  "text": "We're running late for the train.",
+  "fa": "ما برای قطار دیرمان شده.",
+  "en": "We're running late for the train."
+ },
+ "we'll": {
+  "text": "We'll meet you outside the cinema.",
+  "fa": "بیرون سینما با هم قرار می‌گذاریم.",
+  "en": "We'll meet you outside the cinema."
+ },
+ "bottle": {
+  "text": "He filled the bottle with cold water.",
+  "fa": "او بطری را با آب سرد پر کرد.",
+  "en": "He filled the bottle with cold water."
+ },
+ "that's": {
+  "text": "That's the best soup I've tasted.",
+  "fa": "این بهترین سوپی است که چشیده‌ام.",
+  "en": "That's the best soup I've tasted."
+ },
+ "cold": {
+  "text": "The coffee is cold already.",
+  "fa": "قهوه از قبل سرد شده است.",
+  "en": "The coffee is cold already."
+ },
+ "better": {
+  "text": "You'd better take an umbrella.",
+  "fa": "بهتر است چتر با خودت ببری.",
+  "en": "You'd better take an umbrella."
+ },
+ "ooh": {
+  "text": "Ooh, what a lovely surprise!",
+  "fa": "اوه، چه سورپرایز قشنگی!",
+  "en": "Ooh, what a lovely surprise!"
+ },
+ "falling": {
+  "text": "The leaves are falling from the trees.",
+  "fa": "برگ‌ها از درخت‌ها در حال ریختن هستند.",
+  "en": "The leaves are falling from the trees."
+ },
+ "i've": {
+  "text": "I've never been to Italy.",
+  "fa": "هرگز به ایتالیا نرفته‌ام.",
+  "en": "I've never been to Italy."
+ },
+ "fade": {
+  "text": "The paint will fade in the sun.",
+  "fa": "رنگ زیر آفتاب محو می‌شود.",
+  "en": "The paint will fade in the sun."
+ },
+ "things": {
+  "text": "She packed her things in a small bag.",
+  "fa": "وسایلش را در کیف کوچکی چید.",
+  "en": "She packed her things in a small bag."
+ },
+ "let's": {
+  "text": "Let's order a pizza tonight.",
+  "fa": "بیا امشب پیتزا سفارش بدهیم.",
+  "en": "Let's order a pizza tonight."
+ },
+ "tears": {
+  "text": "Tears rolled down her cheeks.",
+  "fa": "اشک‌هایش روی گونه‌هایش غلطید.",
+  "en": "Tears rolled down her cheeks."
+ },
+ "won't": {
+  "text": "The door won't close properly.",
+  "fa": "در درست بسته نمی‌شود.",
+  "en": "The door won't close properly."
+ },
+ "long": {
+  "text": "It was a long journey home.",
+  "fa": "سفرِ برگشت طولانی بود.",
+  "en": "It was a long journey home."
+ },
+ "singing": {
+  "text": "The birds are singing in the garden.",
+  "fa": "پرندگان در باغ آواز می‌خوانند.",
+  "en": "The birds are singing in the garden."
+ },
+ "there's": {
+  "text": "There's a new café near the station.",
+  "fa": "کنار ایستگاه یک کافهٔ تازه هست.",
+  "en": "There's a new café near the station."
+ },
+ "since": {
+  "text": "I haven't seen her since Monday.",
+  "fa": "دوشنبه تا حالا اش را ندیده‌ام.",
+  "en": "I haven't seen her since Monday."
+ },
+ "bar": {
+  "text": "We waited outside the bar for an hour.",
+  "fa": "یک ساعت بیرون بار صبر کردیم.",
+  "en": "We waited outside the bar for an hour."
+ },
+ "drink": {
+  "text": "Can I have a drink of water?",
+  "fa": "می‌شود یک لیوان آب بدهید؟",
+  "en": "Can I have a drink of water?"
+ },
+ "best": {
+  "text": "Her best friend lives in Berlin.",
+  "fa": "بهترین دوستش در برلین زندگی می‌کند.",
+  "en": "Her best friend lives in Berlin."
+ },
+ "couple": {
+  "text": "A couple of days ago it rained.",
+  "fa": "چند روز پیش باران بارید.",
+  "en": "A couple of days ago it rained."
+ },
+ "wine": {
+  "text": "This wine tastes quite sweet.",
+  "fa": "این شراب طعم نسبتاً شیرینی دارد.",
+  "en": "This wine tastes quite sweet."
+ },
+ "colour": {
+  "text": "What colour is your new car?",
+  "fa": "ماشین نوتو چه رنگی است؟",
+  "en": "What colour is your new car?"
+ },
+ "dancing": {
+  "text": "They were dancing in the street.",
+  "fa": "در خیابان می‌رقصیدند.",
+  "en": "They were dancing in the street."
+ },
+ "found": {
+  "text": "I found my glasses under the sofa.",
+  "fa": "عینکم را زیر مبل پیدا کردم.",
+  "en": "I found my glasses under the sofa."
+ },
+ "ask": {
+  "text": "Don't be afraid to ask questions.",
+  "fa": "از پرسیدن سؤال نترس.",
+  "en": "Don't be afraid to ask questions."
+ },
+ "believe": {
+  "text": "I believe every word you say.",
+  "fa": "به هر حرفی که می‌زنی باور دارم.",
+  "en": "I believe every word you say."
+ },
+ "carry": {
+  "text": "Can you carry this box upstairs?",
+  "fa": "می‌توانی این جعبه را ببری طبقهٔ بالا؟",
+  "en": "Can you carry this box upstairs?"
+ },
+ "i'd": {
+  "text": "I'd like a cup of tea, please.",
+  "fa": "یک فنجان چای می‌خواهم، لطفاً.",
+  "en": "I'd like a cup of tea, please."
+ },
+ "said": {
+  "text": "He said he would come later.",
+  "fa": "گفت بعداً می‌آید.",
+  "en": "He said he would come later."
+ },
+ "she's": {
+  "text": "She's studying medicine at university.",
+  "fa": "او در دانشگاه پزشکی می‌خواند.",
+  "en": "She's studying medicine at university."
+ },
+ "bed": {
+  "text": "The children are already in bed.",
+  "fa": "بچه‌ها قبلاً خوابیده‌اند.",
+  "en": "The children are already in bed."
+ },
+ "heaven": {
+  "text": "The view from the top was pure heaven.",
+  "fa": "منظرهٔ از بالا محض بهشت بود.",
+  "en": "The view from the top was pure heaven."
+ },
+ "left": {
+  "text": "He left his phone in the taxi.",
+  "fa": "گوشی‌اش را در تاکسی جا گذاشت.",
+  "en": "He left his phone in the taxi."
+ },
+ "apart": {
+  "text": "The two sisters live far apart.",
+  "fa": "دو خواهر دور از هم زندگی می‌کنند.",
+  "en": "The two sisters live far apart."
+ },
+ "everything's": {
+  "text": "Everything's ready for the party.",
+  "fa": "همه‌چیز برای مهمانی آماده است.",
+  "en": "Everything's ready for the party."
+ },
+ "pain": {
+  "text": "The medicine eased the pain.",
+  "fa": "دارو درد را تسکین داد.",
+  "en": "The medicine eased the pain."
+ },
+ "blue": {
+  "text": "She wore a blue scarf around her neck.",
+  "fa": "روی گردنش شال آبی پیچیده بود.",
+  "en": "She wore a blue scarf around her neck."
+ },
+ "knew": {
+  "text": "I knew the answer straight away.",
+  "fa": "جواب را همان لحظه می‌دانستم.",
+  "en": "I knew the answer straight away."
+ },
+ "neck": {
+  "text": "He wore a silver chain around his neck.",
+  "fa": "زنجیر نقره‌ای به گردنش انداخته بود.",
+  "en": "He wore a silver chain around his neck."
+ },
+ "room": {
+  "text": "The room smells of fresh coffee.",
+  "fa": "اتاق بوی قهوهٔ تازه می‌دهد.",
+  "en": "The room smells of fresh coffee."
+ },
+ "after": {
+  "text": "We'll go for a walk after lunch.",
+  "fa": "بعد از ناهار می‌رویم پیاده‌روی.",
+  "en": "We'll go for a walk after lunch."
+ },
+ "changed": {
+  "text": "He changed his mind at the last moment.",
+  "fa": "در آخرین لحظه نظرش را عوض کرد.",
+  "en": "He changed his mind at the last moment."
+ },
+ "everyone": {
+  "text": "Everyone enjoyed the concert.",
+  "fa": "همه از کنسرت لذت بردند.",
+  "en": "Everyone enjoyed the concert."
+ },
+ "comes": {
+  "text": "The train comes every ten minutes.",
+  "fa": "قطار هر ده دقیقه یک‌بار می‌آید.",
+  "en": "The train comes every ten minutes."
+ },
+ "gonna": {
+  "text": "I'm gonna start the meeting now.",
+  "fa": "می‌خوام الان جلسه را شروع کنم.",
+  "en": "I'm gonna start the meeting now."
+ },
+ "darkness": {
+  "text": "The darkness fell quickly after sunset.",
+  "fa": "تاریکی بعد از غروب خورشید زود فرا رسید.",
+  "en": "The darkness fell quickly after sunset."
+ },
+ "spin": {
+  "text": "Give the wheel a slow spin.",
+  "fa": "چرخ را آرام بچرخان.",
+  "en": "Give the wheel a slow spin."
+ },
+ "sin": {
+  "text": "The preacher spoke about greed and sin.",
+  "fa": "وعده‌گو دربارهٔ طمع و گناه سخن گفت.",
+  "en": "The preacher spoke about greed and sin."
+ },
+ "rip": {
+  "text": "Be careful not to rip the paper.",
+  "fa": "مواظب باش کاغذ را پاره نکنی.",
+  "en": "Be careful not to rip the paper."
+ },
+ "learn": {
+  "text": "Children learn languages very quickly.",
+  "fa": "بچه‌ها زبان‌ها را خیلی سریع یاد می‌گیرند.",
+  "en": "Children learn languages very quickly."
+ },
+ "kick": {
+  "text": "He gave the ball a hard kick.",
+  "fa": "توپ را محکم لگد زد.",
+  "en": "He gave the ball a hard kick."
+ },
+ "miles": {
+  "text": "We walked for miles along the coast.",
+  "fa": "کنار ساحل کیلومترها پیاده رفتیم.",
+  "en": "We walked for miles along the coast."
+ },
+ "really": {
+  "text": "I really enjoyed the film.",
+  "fa": "واقعاً از فیلم لذت بردم.",
+  "en": "I really enjoyed the film."
+ },
+ "space": {
+  "text": "There isn't enough space for a desk.",
+  "fa": "جای کافی برای میز نیست.",
+  "en": "There isn't enough space for a desk."
+ },
+ "going": {
+  "text": "The meeting is going well so far.",
+  "fa": "جلسه تا اینجا خوب پیش می‌رود.",
+  "en": "The meeting is going well so far."
+ },
+ "colours": {
+  "text": "The market is full of bright colours.",
+  "fa": "بازار پر از رنگ‌های شاد است.",
+  "en": "The market is full of bright colours."
+ },
+ "hearts": {
+  "text": "The charity warmed many hearts.",
+  "fa": "کار خیر دل‌های بسیاری را گرم کرد.",
+  "en": "The charity warmed many hearts."
+ },
+ "shine": {
+  "text": "Polish the silver until it shines.",
+  "fa": "نقره را بساب تا بدرخشد.",
+  "en": "Polish the silver until it shines."
+ },
+ "anyway": {
+  "text": "Let's walk home, it's nice anyway.",
+  "fa": "بیا پیاده برویم خانه، به هر حال قشنگ است.",
+  "en": "Let's walk home, it's nice anyway."
+ },
+ "hiding": {
+  "text": "The cat is hiding under the bed.",
+  "fa": "گربه زیر تخت پنهان شده.",
+  "en": "The cat is hiding under the bed."
+ },
+ "seek": {
+  "text": "They seek advice from experienced teachers.",
+  "fa": "از معلمان باتجربه مشورت می‌جویند.",
+  "en": "They seek advice from experienced teachers."
+ },
+ "babe": {
+  "text": "Babe, could you close the window?",
+  "fa": "عزیزم، می‌شود پنجره را ببندی؟",
+  "en": "Babe, could you close the window?"
+ },
+ "told": {
+  "text": "I told you to bring a jacket.",
+  "fa": "بهت گفتم کت بیاور.",
+  "en": "I told you to bring a jacket."
+ },
+ "knows": {
+  "text": "Nobody knows the real story.",
+  "fa": "هیچ‌کس داستان واقعی را نمی‌داند.",
+  "en": "Nobody knows the real story."
+ },
+ "fell": {
+  "text": "The old tree fell in the storm.",
+  "fa": "درخت کهنه در طوفان افتاد.",
+  "en": "The old tree fell in the storm."
+ },
+ "broken": {
+  "text": "The mirror is broken; be careful.",
+  "fa": "آینه شکسته؛ مواظب باش.",
+  "en": "The mirror is broken; be careful."
+ },
+ "burning": {
+  "text": "Something is burning in the kitchen.",
+  "fa": "چیزی در آشپزخانه دارد می‌سوزد.",
+  "en": "Something is burning in the kitchen."
+ },
+ "ending": {
+  "text": "The film has a surprising ending.",
+  "fa": "فیلم پایان شگفت‌انگیزی دارد.",
+  "en": "The film has a surprising ending."
+ },
+ "holding": {
+  "text": "She is holding a bunch of flowers.",
+  "fa": "دسته‌گلی در دست دارد.",
+  "en": "She is holding a bunch of flowers."
+ },
+ "pause": {
+  "text": "The speaker paused for a moment.",
+  "fa": "سخنران لحظه‌ای مکث کرد.",
+  "en": "The speaker paused for a moment."
+ },
+ "smell": {
+  "text": "I love the smell of fresh bread.",
+  "fa": "بوی نان تازه را دوست دارم.",
+  "en": "I love the smell of fresh bread."
+ },
+ "storm": {
+  "text": "The storm knocked down the power lines.",
+  "fa": "طوفان سیم‌های برق را انداخت.",
+  "en": "The storm knocked down the power lines."
+ },
+ "turning": {
+  "text": "The roads are turning icy tonight.",
+  "fa": "جاده‌ها امشب یخ‌زده می‌شوند.",
+  "en": "The roads are turning icy tonight."
+ },
+ "gets": {
+  "text": "It gets cold in winter here.",
+  "fa": "زمستان‌ها هوا اینجا سرد می‌شود.",
+  "en": "It gets cold in winter here."
+ },
+ "advice": {
+  "text": "She gave me useful advice about the job.",
+  "fa": "راجع به کار مشاورهٔ مفیدی بهم داد.",
+  "en": "She gave me useful advice about the job."
+ },
+ "movin": {
+  "text": "We're movin' to a bigger apartment.",
+  "fa": "داریم می‌ریم آپارتمان بزرگ‌تر.",
+  "en": "We're movin' to a bigger apartment."
+ },
+ "brings": {
+  "text": "The post brings good news sometimes.",
+  "fa": "گاهی پست خبر خوب می‌آورد.",
+  "en": "The post brings good news sometimes."
+ },
+ "brother": {
+  "text": "My brother works as an engineer.",
+  "fa": "برادرم مهندس کار می‌کند.",
+  "en": "My brother works as an engineer."
+ },
+ "saw": {
+  "text": "We saw a deer near the river.",
+  "fa": "کنار رودخانه یک آهو دیدیم.",
+  "en": "We saw a deer near the river."
+ },
+ "known": {
+  "text": "She has been known for her kindness.",
+  "fa": "او به مهربانی‌اش شناخته شده است.",
+  "en": "She has been known for her kindness."
+ },
+ "you'd": {
+  "text": "You'd better hurry, the bus is coming.",
+  "fa": "بهتره عجله کنی، اتوبوس داره میاد.",
+  "en": "You'd better hurry, the bus is coming."
+ },
+ "conversations": {
+  "text": "Their conversations last for hours.",
+  "fa": "صحبت‌هایشان ساعت‌ها طول می‌کشد.",
+  "en": "Their conversations last for hours."
+ },
+ "met": {
+  "text": "We met at a friend's wedding.",
+  "fa": "در عروسی یک دوست با هم آشنا شدیم.",
+  "en": "We met at a friend's wedding."
+ },
+ "nights": {
+  "text": "The city is warm on summer nights.",
+  "fa": "شهر در شب‌های تابستان گرم است.",
+  "en": "The city is warm on summer nights."
+ },
+ "angels": {
+  "text": "The children dressed as angels.",
+  "fa": "بچه‌ها لباس فرشته پوشیده بودند.",
+  "en": "The children dressed as angels."
+ },
+ "cracks": {
+  "text": "There are cracks in the old wall.",
+  "fa": "در دیوار کهنه ترک افتاده.",
+  "en": "There are cracks in the old wall."
+ },
+ "glowing": {
+  "text": "The embers are still glowing.",
+  "fa": "ذغال‌ها هنوز سرخ و درخشان‌اند.",
+  "en": "The embers are still glowing."
+ },
+ "took": {
+  "text": "The flight took six hours.",
+  "fa": "پرواز شش ساعت طول کشید.",
+  "en": "The flight took six hours."
+ },
+ "lips": {
+  "text": "Her lips were dry in the cold.",
+  "fa": "لبهایش در سرما خشک شده بود.",
+  "en": "Her lips were dry in the cold."
+ },
+ "may": {
+  "text": "It may rain this afternoon.",
+  "fa": "شاید بعدازظهر باران بیاید.",
+  "en": "It may rain this afternoon."
+ },
+ "blood": {
+  "text": "The cut stopped bleeding quickly.",
+  "fa": "زود خون‌ریزی بُرش قطع شد.",
+  "en": "The cut stopped bleeding quickly."
+ },
+ "corner": {
+  "text": "The bakery is on the corner.",
+  "fa": "نانوایی سر گوشه است.",
+  "en": "The bakery is on the corner."
+ },
+ "fill": {
+  "text": "Fill the jug with fresh juice.",
+  "fa": "قوری را با آبمیوهٔ تازه پر کن.",
+  "en": "Fill the jug with fresh juice."
+ },
+ "nobody": {
+  "text": "Nobody answered the door.",
+  "fa": "هیچ‌کس در را باز نکرد.",
+  "en": "Nobody answered the door."
+ },
+ "breaks": {
+  "text": "He never breaks a promise.",
+  "fa": "هرگز زیر حرفش نمی‌زند.",
+  "en": "He never breaks a promise."
+ },
+ "laugh": {
+  "text": "His joke made everyone laugh.",
+  "fa": "شوخی‌اش همه را خنداند.",
+  "en": "His joke made everyone laugh."
+ },
+ "ours": {
+  "text": "That house on the left is ours.",
+  "fa": "آن خانه سمت چپ مال ماست.",
+  "en": "That house on the left is ours."
+ },
+ "silence": {
+  "text": "A heavy silence filled the room.",
+  "fa": "سکوت سنگینی اتاق را فرا گرفت.",
+  "en": "A heavy silence filled the room."
+ },
+ "climb": {
+  "text": "We climbed the hill before sunrise.",
+  "fa": "قبل از طلوع خورشید از تپه بالا رفتیم.",
+  "en": "We climbed the hill before sunrise."
+ },
+ "exploding": {
+  "text": "The crowd was exploding with joy.",
+  "fa": "جمعیت از شادی منفجر می‌شد.",
+  "en": "The crowd was exploding with joy."
+ },
+ "near": {
+  "text": "The hospital is near the station.",
+  "fa": "بیمارستان نزدیک ایستگاه است.",
+  "en": "The hospital is near the station."
+ },
+ "anywhere": {
+  "text": "We couldn't find the file anywhere.",
+  "fa": "هر جایی که گشتیم فایل را پیدا نکردیم.",
+  "en": "We couldn't find the file anywhere."
+ },
+ "filled": {
+  "text": "The hall was filled with people.",
+  "fa": "سالن پر از جمعیت بود.",
+  "en": "The hall was filled with people."
+ },
+ "flame": {
+  "text": "Hold the match to the flame.",
+  "fa": "کبریت را نزدیک شعله بگیر.",
+  "en": "Hold the match to the flame."
+ },
+ "couldn't": {
+  "text": "I couldn't hear you over the music.",
+  "fa": "با صدای موزیک صدایت را نمی‌شنیدم.",
+  "en": "I couldn't hear you over the music."
+ },
+ "hidden": {
+  "text": "The answer is hidden in the text.",
+  "fa": "جواب در متن پنهان است.",
+  "en": "The answer is hidden in the text."
+ },
+ "house": {
+  "text": "Their house has a small garden.",
+  "fa": "خانه‌شان باغچهٔ کوچکی دارد.",
+  "en": "Their house has a small garden."
+ },
+ "getting": {
+  "text": "I'm getting better at swimming.",
+  "fa": "شناکردنم دارد بهتر می‌شود.",
+  "en": "I'm getting better at swimming."
+ },
+ "december": {
+  "text": "December is the coldest month here.",
+  "fa": "دسامبر سردترین ماه اینجاست.",
+  "en": "December is the coldest month here."
+ },
+ "build": {
+  "text": "They plan to build a new school.",
+  "fa": "قصد دارند مدرسهٔ جدیدی بسازند.",
+  "en": "They plan to build a new school."
+ },
+ "begin": {
+  "text": "The lesson will begin at nine.",
+  "fa": "درس ساعت نه شروع می‌شود.",
+  "en": "The lesson will begin at nine."
+ },
+ "skin": {
+  "text": "The lotion is gentle on the skin.",
+  "fa": "لوسیون برای پوست ملایم است.",
+  "en": "The lotion is gentle on the skin."
+ },
+ "glow": {
+  "text": "The candles gave the room a warm glow.",
+  "fa": "شمع‌ها به اتاق درخشش گرمی دادند.",
+  "en": "The candles gave the room a warm glow."
+ },
+ "family": {
+  "text": "We celebrate together as a family.",
+  "fa": "ما به‌عنوان یک خانواده با هم جشن می‌گیریم.",
+  "en": "We celebrate together as a family."
+ },
+ "came": {
+  "text": "She came to the party with a friend.",
+  "fa": "با یک دوست به مهمانی آمد.",
+  "en": "She came to the party with a friend."
+ },
+ "touching": {
+  "text": "It was a touching moment for everyone.",
+  "fa": "لحظهٔ تأثیرگذاری برای همه بود.",
+  "en": "It was a touching moment for everyone."
+ },
+ "hours": {
+  "text": "The shop is open for eight hours.",
+  "fa": "مغازه هشت ساعت باز است.",
+  "en": "The shop is open for eight hours."
+ },
+ "waist": {
+  "text": "He tied the rope around his waist.",
+  "fa": "طناب را دور کمرش بست.",
+  "en": "He tied the rope around his waist."
+ },
+ "anything": {
+  "text": "You can ask me anything.",
+  "fa": "هر چیزی می‌توانی از من بپرسی.",
+  "en": "You can ask me anything."
+ },
+ "makin": {
+  "text": "She's makin' a cake for tomorrow.",
+  "fa": "داره برای فردا کیک درست می‌کنه.",
+  "en": "She's makin' a cake for tomorrow."
+ },
+ "you've": {
+  "text": "You've done a great job here.",
+  "fa": "اینجا کار عالی‌ای کردی.",
+  "en": "You've done a great job here."
+ },
+ "seems": {
+  "text": "It seems like a good plan.",
+  "fa": "به نظر برنامهٔ خوبی می‌رسد.",
+  "en": "It seems like a good plan."
+ },
+ "red": {
+  "text": "She painted the door bright red.",
+  "fa": "در را قرمز تند زد.",
+  "en": "She painted the door bright red."
+ },
+ "age": {
+  "text": "What is the age of this bridge?",
+  "fa": "قدمت این پل چند سال است؟",
+  "en": "What is the age of this bridge?"
+ },
+ "page": {
+  "text": "Turn to the first page of the book.",
+  "fa": "به صفحهٔ اول کتاب برو.",
+  "en": "Turn to the first page of the book."
+ },
+ "lonely": {
+  "text": "The old man felt lonely at night.",
+  "fa": "پیرمرد شب‌ها احساس تنهایی می‌کرد.",
+  "en": "The old man felt lonely at night."
+ },
+ "crimson": {
+  "text": "The sky turned crimson at sunset.",
+  "fa": "آسمان غروب یاقوتی شد.",
+  "en": "The sky turned crimson at sunset."
+ },
+ "chemical": {
+  "text": "This chemical must be handled carefully.",
+  "fa": "این مادهٔ شیمیایی باید با احتیاط حمل شود.",
+  "en": "This chemical must be handled carefully."
+ },
+ "bloodstream": {
+  "text": "The medicine enters the bloodstream quickly.",
+  "fa": "دارو سریع وارد جریان خون می‌شود.",
+  "en": "The medicine enters the bloodstream quickly."
+ },
+ "tomorrow": {
+  "text": "I have a meeting tomorrow morning.",
+  "fa": "فردا صبح یک جلسه دارم.",
+  "en": "I have a meeting tomorrow morning."
+ },
+ "forgive": {
+  "text": "Please forgive my mistake.",
+  "fa": "لطفاً اشتباهم را ببخش.",
+  "en": "Please forgive my mistake."
+ },
+ "scar": {
+  "text": "The scar on his arm is from childhood.",
+  "fa": "جای زخم روی بازویش مال بچگی است.",
+  "en": "The scar on his arm is from childhood."
+ },
+ "broken-hearted": {
+  "text": "She was broken-hearted after the farewell.",
+  "fa": "بعد از خداحافظی دل‌شکسته بود.",
+  "en": "She was broken-hearted after the farewell."
+ },
+ "across": {
+  "text": "We swam across the lake.",
+  "fa": "از وسط دریاچه شنا کردیم.",
+  "en": "We swam across the lake."
+ },
+ "celestial": {
+  "text": "The telescope shows celestial objects.",
+  "fa": "تلسکوپ اجرام آسمانی را نشان می‌دهد.",
+  "en": "The telescope shows celestial objects."
+ },
+ "finding": {
+  "text": "Finding a parking spot took ages.",
+  "fa": "پیدا کردن جای پارک کلی طول کشید.",
+  "en": "Finding a parking spot took ages."
+ },
+ "made": {
+  "text": "She made breakfast for everyone.",
+  "fa": "صبحانه برای همه درست کرد.",
+  "en": "She made breakfast for everyone."
+ },
+ "magic": {
+  "text": "The magician performed real magic.",
+  "fa": "شعبده‌باز واقعاً جادو کرد.",
+  "en": "The magician performed real magic."
+ },
+ "matters": {
+  "text": "Your health matters more than money.",
+  "fa": "سلامتی‌ات مهم‌تر از پول است.",
+  "en": "Your health matters more than money."
+ },
+ "million": {
+  "text": "The city has over a million people.",
+  "fa": "شهر بیش از یک میلیون نفر جمعیت دارد.",
+  "en": "The city has over a million people."
+ },
+ "notice": {
+  "text": "Did you notice the new sign?",
+  "fa": "تابلوی جدید را دیدی؟",
+  "en": "Did you notice the new sign?"
+ },
+ "smallest": {
+  "text": "This is the smallest room in the house.",
+  "fa": "این کوچک‌ترین اتاق خانه است.",
+  "en": "This is the smallest room in the house."
+ },
+ "troubled": {
+  "text": "He looked troubled by the news.",
+  "fa": "از خبر پریشان به نظر می‌رسید.",
+  "en": "He looked troubled by the news."
+ },
+ "beyond": {
+  "text": "The truth lies beyond this point.",
+  "fa": "حقیقت فراتر از این نقطه است.",
+  "en": "The truth lies beyond this point."
+ },
+ "clouds": {
+  "text": "Dark clouds covered the mountains.",
+  "fa": "ابرهای تیره کوه‌ها را پوشاند.",
+  "en": "Dark clouds covered the mountains."
+ },
+ "reaching": {
+  "text": "Reaching the summit took all day.",
+  "fa": "رسیدن به قله تمام روز طول کشید.",
+  "en": "Reaching the summit took all day."
+ },
+ "balanced": {
+  "text": "A balanced diet keeps you healthy.",
+  "fa": "تغذیهٔ متعادل سالم نگهت می‌دارد.",
+  "en": "A balanced diet keeps you healthy."
+ },
+ "blade": {
+  "text": "The blade of the knife was sharp.",
+  "fa": "تیغهٔ چاقو تیز بود.",
+  "en": "The blade of the knife was sharp."
+ },
+ "brighter": {
+  "text": "The new lamp is much brighter.",
+  "fa": "چراغ نو خیلی پرنورتر است.",
+  "en": "The new lamp is much brighter."
+ },
+ "designed": {
+  "text": "The chair was designed for comfort.",
+  "fa": "این صندلی برای راحتی طراحی شده.",
+  "en": "The chair was designed for comfort."
+ },
+ "either": {
+  "text": "You can sit on either side.",
+  "fa": "هر طرف که بخواهی می‌توانی بنشینی.",
+  "en": "You can sit on either side."
+ },
+ "grey": {
+  "text": "He wore a grey sweater to work.",
+  "fa": "برای سر کار پلیور خاکستری پوشید.",
+  "en": "He wore a grey sweater to work."
+ },
+ "curtains": {
+  "text": "Open the curtains; it's morning.",
+  "fa": "پرده‌ها را بکش، صبح شده.",
+  "en": "Open the curtains; it's morning."
+ },
+ "feelin": {
+  "text": "I'm feelin' much better today.",
+  "fa": "امروز خیلی بهتر احساس می‌کنم.",
+  "en": "I'm feelin' much better today."
+ },
+ "tomorrow's": {
+  "text": "Tomorrow's forecast calls for sun.",
+  "fa": "پیش‌بینی هواشناسی فردا آفتابی است.",
+  "en": "Tomorrow's forecast calls for sun."
+ },
+ "trace": {
+  "text": "The police found no trace of the thief.",
+  "fa": "پلیس هیچ اثری از دزد پیدا نکرد.",
+  "en": "The police found no trace of the thief."
+ },
+ "okay": {
+  "text": "That's okay; nobody is perfect.",
+  "fa": "اشکالی نداره؛ هیچ‌کس کامل نیست.",
+  "en": "That's okay; nobody is perfect."
+ },
+ "childhood": {
+  "text": "She spent her childhood by the sea.",
+  "fa": "کودکی‌اش را کنار دریا گذراند.",
+  "en": "She spent her childhood by the sea."
+ },
+ "lah": {
+  "text": "The singer ended with a la-la refrain.",
+  "fa": "خواننده با تک‌گویی لالا تمام کرد.",
+  "en": "The singer ended with a la-la refrain."
+ },
+ "aim": {
+  "text": "Aim carefully before you shoot.",
+  "fa": "قبل از شلیک خوب نشانه بگیر.",
+  "en": "Aim carefully before you shoot."
+ },
+ "looking": {
+  "text": "I'm looking for my passport.",
+  "fa": "دارم دنبال پاسپورتم می‌گردم.",
+  "en": "I'm looking for my passport."
+ },
+ "reload": {
+  "text": "The printer needs a reload of paper.",
+  "fa": "پرینتر دوباره به کاغذ نیاز دارد.",
+  "en": "The printer needs a reload of paper."
+ },
+ "figure": {
+  "text": "Can you figure out this puzzle?",
+  "fa": "می‌توانی این معما را حل کنی؟",
+  "en": "Can you figure out this puzzle?"
+ },
+ "hotel": {
+  "text": "The hotel overlooks the bay.",
+  "fa": "هتل روی خلیج مشرف است.",
+  "en": "The hotel overlooks the bay."
+ },
+ "staying": {
+  "text": "We're staying with relatives this week.",
+  "fa": "این هفته پیش اقوام می‌مانیم.",
+  "en": "We're staying with relatives this week."
+ },
+ "wanted": {
+  "text": "He wanted a quiet place to read.",
+  "fa": "جای ساکتی برای خواندن می‌خواست.",
+  "en": "He wanted a quiet place to read."
+ },
+ "aretha": {
+  "text": "Aretha sang with incredible power.",
+  "fa": "آرتا با قدرت باورنکردنی خواند.",
+  "en": "Aretha sang with incredible power."
+ },
+ "grip": {
+  "text": "Keep a firm grip on the rope.",
+  "fa": "محکم به طناب چنگ بزن.",
+  "en": "Keep a firm grip on the rope."
+ },
+ "speeding": {
+  "text": "The car was speeding on the highway.",
+  "fa": "ماشین در اتوبان با سرعت می‌رفت.",
+  "en": "The car was speeding on the highway."
+ },
+ "used": {
+  "text": "I used to play the piano.",
+  "fa": "قبلاً پیانو می‌زدم.",
+  "en": "I used to play the piano."
+ },
+ "calm": {
+  "text": "Stay calm during the exam.",
+  "fa": "موقع امتحان آرام باش.",
+  "en": "Stay calm during the exam."
+ },
+ "cost": {
+  "text": "The cost of living keeps rising.",
+  "fa": "هزینهٔ زندگی همچنان بالا می‌رود.",
+  "en": "The cost of living keeps rising."
+ },
+ "imploding": {
+  "text": "The old theatre was imploding slowly.",
+  "fa": "تئاتر کهنه آرام در حال فروپاشی بود.",
+  "en": "The old theatre was imploding slowly."
+ },
+ "message": {
+  "text": "I received your message last night.",
+  "fa": "پیامت را دیشب دریافت کردم.",
+  "en": "I received your message last night."
+ },
+ "ourselves": {
+  "text": "We taught ourselves to cook.",
+  "fa": "به‌خودمان یاد دادیم آشپزی کنیم.",
+  "en": "We taught ourselves to cook."
+ },
+ "pages": {
+  "text": "The book has three hundred pages.",
+  "fa": "کتاب سیصد صفحه دارد.",
+  "en": "The book has three hundred pages."
+ },
+ "roses": {
+  "text": "She planted red roses in the garden.",
+  "fa": "گل‌های سرخ در باغچه کاشت.",
+  "en": "She planted red roses in the garden."
+ },
+ "scars": {
+  "text": "The old walls bore scars of war.",
+  "fa": "دیوارهای کهنه جنگ را به یاد می‌آوردند.",
+  "en": "The old walls bore scars of war."
+ },
+ "second": {
+  "text": "Wait a second, I'm not ready.",
+  "fa": "یک صبر کن، آماده نیستم.",
+  "en": "Wait a second, I'm not ready."
+ },
+ "unfolding": {
+  "text": "A beautiful story is unfolding.",
+  "fa": "داستان زیبایی در حال شکل‌گیری است.",
+  "en": "A beautiful story is unfolding."
+ },
+ "youth": {
+  "text": "He spent his youth in a small village.",
+  "fa": "جوانی‌اش را در روستای کوچکی گذراند.",
+  "en": "He spent his youth in a small village."
+ },
+ "low": {
+  "text": "The battery is running low.",
+  "fa": "باتری رو به اتمام است.",
+  "en": "The battery is running low."
+ },
+ "spend": {
+  "text": "We spend summers at the coast.",
+  "fa": "تابستان‌ها را کنار ساحل می‌گذرانیم.",
+  "en": "We spend summers at the coast."
+ },
+ "wide": {
+  "text": "The door is two metres wide.",
+  "fa": "عرض در دو متر است.",
+  "en": "The door is two metres wide."
+ },
+ "closure": {
+  "text": "The closure of the factory shocked the town.",
+  "fa": "تعطیلی کارخانه شهر را تکان داد.",
+  "en": "The closure of the factory shocked the town."
+ },
+ "halfway": {
+  "text": "We stopped halfway up the hill.",
+  "fa": "وسط تپه توقف کردیم.",
+  "en": "We stopped halfway up the hill."
+ },
+ "starts": {
+  "text": "The film starts at eight sharp.",
+  "fa": "فیلم ساعت هشت دقیقه شروع می‌شود.",
+  "en": "The film starts at eight sharp."
+ },
+ "taking": {
+  "text": "Taking notes helps you remember.",
+  "fa": "یادداشت برداشتن به یادآوری کمک می‌کند.",
+  "en": "Taking notes helps you remember."
+ },
+ "led": {
+  "text": "The guide led us through the old town.",
+  "fa": "راهنما ما را از میان شهر قدیمی برد.",
+  "en": "The guide led us through the old town."
+ },
+ "tried": {
+  "text": "I tried calling, but no answer.",
+  "fa": "زنگ زدم ولی جوابی نداد.",
+  "en": "I tried calling, but no answer."
+ },
+ "dancin": {
+  "text": "We were dancin' till midnight.",
+  "fa": "تا نیمه‌شب می‌رقصیدیم.",
+  "en": "We were dancin' till midnight."
+ },
+ "everywhere": {
+  "text": "There were flowers everywhere in spring.",
+  "fa": "بهار همه‌جا گل بود.",
+  "en": "There were flowers everywhere in spring."
+ },
+ "bit": {
+  "text": "Just a bit of salt, please.",
+  "fa": "فقط یک ذره نمک، لطفاً.",
+  "en": "Just a bit of salt, please."
+ },
+ "heavy": {
+  "text": "This suitcase is too heavy for me.",
+  "fa": "این چمدان برای من خیلی سنگین است.",
+  "en": "This suitcase is too heavy for me."
+ },
+ "pictured": {
+  "text": "I pictured a quiet village.",
+  "fa": "روستای ساکتی را در ذهن تصور کردم.",
+  "en": "I pictured a quiet village."
+ },
+ "they're": {
+  "text": "They're coming to dinner tonight.",
+  "fa": "امشب برای شام می‌آیند.",
+  "en": "They're coming to dinner tonight."
+ },
+ "cards": {
+  "text": "We played cards until midnight.",
+  "fa": "تا نیمه‌شب ورق بازی کردیم.",
+  "en": "We played cards until midnight."
+ },
+ "changes": {
+  "text": "The seasons bring many changes.",
+  "fa": "فصل‌ها تغییرات زیادی می‌آورند.",
+  "en": "The seasons bring many changes."
+ },
+ "cleanin": {
+  "text": "She's cleanin' the kitchen now.",
+  "fa": "الان داره آشپزخانه را تمیز می‌کنه.",
+  "en": "She's cleanin' the kitchen now."
+ },
+ "dealin": {
+  "text": "He's dealin' with a difficult client.",
+  "fa": "داره با مشتری سختی سر و کله می‌زنه.",
+  "en": "He's dealin' with a difficult client."
+ },
+ "dealt": {
+  "text": "She dealt the cards quickly.",
+  "fa": "زود ورق‌ها را پخش کرد.",
+  "en": "She dealt the cards quickly."
+ },
+ "dear": {
+  "text": "Dear friend, thank you for everything.",
+  "fa": "دوست عزیزم، بابت همه‌چیز ممنونم.",
+  "en": "Dear friend, thank you for everything."
+ },
+ "delusion": {
+  "text": "Living in delusion won't help.",
+  "fa": "زندگی در توهم کمکی نمی‌کند.",
+  "en": "Living in delusion won't help."
+ },
+ "drinks": {
+  "text": "They ordered drinks for the table.",
+  "fa": "برای میز نوشیدنی سفارش دادند.",
+  "en": "They ordered drinks for the table."
+ },
+ "cry": {
+  "text": "Don't cry over small problems.",
+  "fa": "سر مسائل کوچک گریه نکن.",
+  "en": "Don't cry over small problems."
+ },
+ "cried": {
+  "text": "The baby cried all night.",
+  "fa": "نوزاد تمام شب گریه کرد.",
+  "en": "The baby cried all night."
+ },
+ "gave": {
+  "text": "He gave her a book for her birthday.",
+  "fa": "برای تولدش یک کتاب بهش داد.",
+  "en": "He gave her a book for her birthday."
+ },
+ "hits": {
+  "text": "The song has a million hits online.",
+  "fa": "این آهنگ میلیون‌ها بازدید آنلاین دارد.",
+  "en": "The song has a million hits online."
+ },
+ "mother": {
+  "text": "Her mother works at the library.",
+  "fa": "مادرش در کتابخانه کار می‌کند.",
+  "en": "Her mother works at the library."
+ },
+ "sis": {
+  "text": "My sis is visiting next week.",
+  "fa": "خواهرم هفتهٔ دیگر مهمانی می‌آید.",
+  "en": "My sis is visiting next week."
+ },
+ "freedom": {
+  "text": "They fought for their freedom.",
+  "fa": "برای آزادی‌شان جنگیدند.",
+  "en": "They fought for their freedom."
+ },
+ "loving": {
+  "text": "She has a loving family.",
+  "fa": "خانواده‌ای مهربان و دوست‌داشتنی دارد.",
+  "en": "She has a loving family."
+ },
+ "knowing": {
+  "text": "Knowing the truth changed everything.",
+  "fa": "دانستن حقیقت همه‌چیز را عوض کرد.",
+  "en": "Knowing the truth changed everything."
+ },
+ "whatever": {
+  "text": "Take whatever you need.",
+  "fa": "هر چیزی که لازم داری بردار.",
+  "en": "Take whatever you need."
+ },
+ "confusion": {
+  "text": "There was confusion at the airport.",
+  "fa": "فرودگاه پر از آشوب و سردرگمی بود.",
+  "en": "There was confusion at the airport."
+ },
+ "demons": {
+  "text": "He faced his inner demons.",
+  "fa": "با شیاطین درونش روبه‌رو شد.",
+  "en": "He faced his inner demons."
+ },
+ "lean": {
+  "text": "Don't lean on the railing.",
+  "fa": "به نرده تکیه نده.",
+  "en": "Don't lean on the railing."
+ },
+ "loves": {
+  "text": "He loves old jazz records.",
+  "fa": "علاقهٔ شدیدی به صفحه‌های جاز قدیمی دارد.",
+  "en": "He loves old jazz records."
+ },
+ "meaning": {
+  "text": "What is the meaning of this word?",
+  "fa": "معنی این کلمه چیست؟",
+  "en": "What is the meaning of this word?"
+ },
+ "dreaming": {
+  "text": "She was dreaming about the sea.",
+  "fa": "دربارهٔ دریا خواب می‌دید.",
+  "en": "She was dreaming about the sea."
+ },
+ "safe": {
+  "text": "Keep the documents in a safe place.",
+  "fa": "اسناد را در جای امنی نگه دار.",
+  "en": "Keep the documents in a safe place."
+ },
+ "trusting": {
+  "text": "Trusting strangers can be risky.",
+  "fa": "اعتماد به غریبه‌ها می‌تواند خطرناک باشد.",
+  "en": "Trusting strangers can be risky."
+ },
+ "wherever": {
+  "text": "Sit wherever you like.",
+  "fa": "هر جایی که دوست داری بنشین.",
+  "en": "Sit wherever you like."
+ },
+ "answer": {
+  "text": "The answer is on page ten.",
+  "fa": "جواب در صفحهٔ ده است.",
+  "en": "The answer is on page ten."
+ },
+ "being": {
+  "text": "Thanks for being so patient.",
+  "fa": "بابت صبور بودنت ممنونم.",
+  "en": "Thanks for being so patient."
+ },
+ "closer": {
+  "text": "Come closer so I can hear you.",
+  "fa": "نزدیک‌تر بیا تا صدایت را بشنوم.",
+  "en": "Come closer so I can hear you."
+ },
+ "complicated": {
+  "text": "The instructions are too complicated.",
+  "fa": "دستورالعمل‌ها خیلی پیچیده‌اند.",
+  "en": "The instructions are too complicated."
+ },
+ "darkest": {
+  "text": "In the darkest hour help arrived.",
+  "fa": "در سیاه‌ترین ساعت کمک رسید.",
+  "en": "In the darkest hour help arrived."
+ },
+ "direction": {
+  "text": "Ask someone for directions.",
+  "fa": "از کسی آدرس بپرس.",
+  "en": "Ask someone for directions."
+ },
+ "healing": {
+  "text": "The healing process takes time.",
+  "fa": "فرایند خوب شدن زمان می‌برد.",
+  "en": "The healing process takes time."
+ },
+ "journey": {
+  "text": "The journey took two days by train.",
+  "fa": "سفر با قطار دو روز طول کشید.",
+  "en": "The journey took two days by train."
+ },
+ "galway": {
+  "text": "Galway is a lively city in Ireland.",
+  "fa": "گالوی شهری پرجنب‌وجوش در ایرلند است.",
+  "en": "Galway is a lively city in Ireland."
+ },
+ "kissed": {
+  "text": "She kissed the baby on the cheek.",
+  "fa": "نوزاد را بوسید روی گونه.",
+  "en": "She kissed the baby on the cheek."
+ },
+ "played": {
+  "text": "The children played in the yard.",
+  "fa": "بچه‌ها در حیاط بازی کردند.",
+  "en": "The children played in the yard."
+ },
+ "band": {
+  "text": "The band played old rock songs.",
+  "fa": "گروه موسیقی ترانه‌های قدیمی راک زد.",
+  "en": "The band played old rock songs."
+ },
+ "english": {
+  "text": "She teaches English at a school.",
+  "fa": "او انگلیسی در مدرسه تدریس می‌کند.",
+  "en": "She teaches English at a school."
+ },
+ "fiddle": {
+  "text": "He plays the fiddle at weddings.",
+  "fa": "در عروسی‌ها ویولن می‌زند.",
+  "en": "He plays the fiddle at weddings."
+ },
+ "irish": {
+  "text": "They enjoy Irish folk music.",
+  "fa": "از موسیقی فولکلور ایرلندی لذت می‌برند.",
+  "en": "They enjoy Irish folk music."
+ },
+ "beat": {
+  "text": "Feel the beat of the drums.",
+  "fa": "ضربهٔ طبل را حس کن.",
+  "en": "Feel the beat of the drums."
+ },
+ "swear": {
+  "text": "I swear I locked the door.",
+  "fa": "قسم می‌خورم در را قفل کردم.",
+  "en": "I swear I locked the door."
+ },
+ "air": {
+  "text": "The mountain air feels fresh.",
+  "fa": "هوای کوهستان تازه است.",
+  "en": "The mountain air feels fresh."
+ },
+ "arthur": {
+  "text": "Arthur finished his homework early.",
+  "fa": "آرتور زود تکالیفش را تمام کرد.",
+  "en": "Arthur finished his homework early."
+ },
+ "asked": {
+  "text": "She asked a clever question.",
+  "fa": "سؤال هوشمندانه‌ای پرسید.",
+  "en": "She asked a clever question."
+ },
+ "called": {
+  "text": "He called his mother every Sunday.",
+  "fa": "هر یکشنبه به مادرش زنگ می‌زد.",
+  "en": "He called his mother every Sunday."
+ },
+ "capella": {
+  "text": "They sang the hymn a cappella.",
+  "fa": "سرود را بدون ساز خواندند.",
+  "en": "They sang the hymn a cappella."
+ },
+ "carrickfergus": {
+  "text": "Carrickfergus is an old harbour town.",
+  "fa": "کریکفرگوس بندر قدیمی است.",
+  "en": "Carrickfergus is an old harbour town."
+ },
+ "chaser": {
+  "text": "He ordered a coffee as a chaser.",
+  "fa": "بعد از نوشیدنی یک قهوه سفارش داد.",
+  "en": "He ordered a coffee as a chaser."
+ },
+ "chatted": {
+  "text": "We chatted about old memories.",
+  "fa": "دربارهٔ خاطرات قدیمی گپ زدیم.",
+  "en": "We chatted about old memories."
+ },
+ "cigarette": {
+  "text": "He put out his cigarette quietly.",
+  "fa": "سیگارش را آرام خاموش کرد.",
+  "en": "He put out his cigarette quietly."
+ },
+ "closing": {
+  "text": "The shop is closing in five minutes.",
+  "fa": "مغازه تا پنج دقیقهٔ دیگر بسته می‌شود.",
+  "en": "The shop is closing in five minutes."
+ },
+ "coats": {
+  "text": "Hang your coats on the hook.",
+  "fa": "کت‌هایتان را به آویز بیاویزید.",
+  "en": "Hang your coats on the hook."
+ },
+ "e'er": {
+  "text": "No sweeter voice was heard e'er.",
+  "fa": "زیباترین صدایی که تاکنون شنیده شد.",
+  "en": "No sweeter voice was heard e'er."
+ },
+ "joy": {
+  "text": "The news filled us with joy.",
+  "fa": "این خبر ما را از شادی لبریز کرد.",
+  "en": "The news filled us with joy."
+ },
+ "allow": {
+  "text": "They don't allow pets here.",
+  "fa": "اینجا حیوانات خانگی مجاز نیستند.",
+  "en": "They don't allow pets here."
+ },
+ "rise": {
+  "text": "The sun rises early in summer.",
+  "fa": "تابستان‌ها خورشید زود طلوع می‌کند.",
+  "en": "The sun rises early in summer."
+ },
+ "alcohol": {
+  "text": "This cream contains no alcohol.",
+  "fa": "این کرم الکل ندارد.",
+  "en": "This cream contains no alcohol."
+ },
+ "parting": {
+  "text": "Their parting was full of tears.",
+  "fa": "خداحافظی‌شان پر از اشک بود.",
+  "en": "Their parting was full of tears."
+ },
+ "alas": {
+  "text": "Alas, the plan failed again.",
+  "fa": "متأسفانه باز هم نقشه شکست خورد.",
+  "en": "Alas, the plan failed again."
+ },
+ "company": {
+  "text": "I enjoy her company.",
+  "fa": "همراهی‌اش را دوست دارم.",
+  "en": "I enjoy her company."
+ },
+ "happier": {
+  "text": "You look happier these days.",
+  "fa": "این روزها شادتر به نظر می‌رسی.",
+  "en": "You look happier these days."
+ },
+ "ain't": {
+  "text": "It ain't easy being away from home.",
+  "fa": "دور از خانه بودن آسان نیست.",
+  "en": "It ain't easy being away from home."
+ },
+ "another's": {
+  "text": "Never laugh at another's misfortune.",
+  "fa": "هرگز به بدبختی دیگری نخند.",
+  "en": "Never laugh at another's misfortune."
+ },
+ "aren't": {
+  "text": "These shoes aren't comfortable.",
+  "fa": "این کفش‌ها راحت نیستند.",
+  "en": "These shoes aren't comfortable."
+ },
+ "lovers": {
+  "text": "The café is popular with young lovers.",
+  "fa": "این کافه محبوب عاشق‌های جوان است.",
+  "en": "The café is popular with young lovers."
+ },
+ "moving": {
+  "text": "We're moving to a new city.",
+  "fa": "داریم می‌رویم شهر جدید.",
+  "en": "We're moving to a new city."
+ },
+ "nursing": {
+  "text": "She is nursing her sick cat.",
+  "fa": "دارد از گربهٔ بیمارش پرستاری می‌کند.",
+  "en": "She is nursing her sick cat."
+ },
+ "others": {
+  "text": "Some people think differently than others.",
+  "fa": "بعضی‌ها با بقیه فرق دارند.",
+  "en": "Some people think differently than others."
+ },
+ "park": {
+  "text": "Park the car behind the building.",
+  "fa": "ماشین را پشت ساختمان پارک کن.",
+  "en": "Park the car behind the building."
+ },
+ "personal": {
+  "text": "This is a personal matter.",
+  "fa": "این یک موضوع شخصی است.",
+  "en": "This is a personal matter."
+ },
+ "closes": {
+  "text": "The museum closes at six.",
+  "fa": "موزه ساعت شش بسته می‌شود.",
+  "en": "The museum closes at six."
+ },
+ "sway": {
+  "text": "The trees sway in the wind.",
+  "fa": "درخت‌ها در باد تاب می‌خورند.",
+  "en": "The trees sway in the wind."
+ },
+ "though": {
+  "text": "It was hard, though we never gave up.",
+  "fa": "سخت بود، هرچند هرگز تسلیم نشدیم.",
+  "en": "It was hard, though we never gave up."
+ },
+ "higher": {
+  "text": "Prices are getting higher every year.",
+  "fa": "قیمت‌ها هر سال بالاتر می‌رود.",
+  "en": "Prices are getting higher every year."
+ },
+ "burned": {
+  "text": "The toast burned while I was on the phone.",
+  "fa": "موقع تلفن نان تست سوخت.",
+  "en": "The toast burned while I was on the phone."
+ },
+ "bursting": {
+  "text": "The bag was bursting with fruit.",
+  "fa": "کیسه از میوه پر و در حال ترکیدن بود.",
+  "en": "The bag was bursting with fruit."
+ },
+ "caught": {
+  "text": "He caught the ball with one hand.",
+  "fa": "توپ را با یک دست گرفت.",
+  "en": "He caught the ball with one hand."
+ },
+ "chemicals": {
+  "text": "Avoid harsh chemicals on your skin.",
+  "fa": "از مواد شیمیایی قوی روی پوستت پرهیز کن.",
+  "en": "Avoid harsh chemicals on your skin."
+ },
+ "clay": {
+  "text": "The pot was shaped from wet clay.",
+  "fa": "ظرف از گِل خیس شکل گرفت.",
+  "en": "The pot was shaped from wet clay."
+ },
+ "desire": {
+  "text": "A strong desire to travel grew in her.",
+  "fa": "اشتیاق شدیدی به سفر در او شکل گرفت.",
+  "en": "A strong desire to travel grew in her."
+ },
+ "doubted": {
+  "text": "Nobody doubted his honesty.",
+  "fa": "هیچ‌کس صداقت او را زیر سؤال نبرد.",
+  "en": "Nobody doubted his honesty."
+ },
+ "explained": {
+  "text": "The teacher explained the rule again.",
+  "fa": "معلم قانون را دوباره توضیح داد.",
+  "en": "The teacher explained the rule again."
+ },
+ "frozen": {
+  "text": "The lake is frozen solid.",
+  "fa": "دریاچه کاملاً یخ بسته.",
+  "en": "The lake is frozen solid."
+ },
+ "furnace": {
+  "text": "The furnace heats the whole building.",
+  "fa": "بخاری کل ساختمان را گرم می‌کند.",
+  "en": "The furnace heats the whole building."
+ },
+ "held": {
+  "text": "She held the door open for us.",
+  "fa": "در را برایمان باز نگه داشت.",
+  "en": "She held the door open for us."
+ },
+ "peak": {
+  "text": "Tourists crowded the peak at noon.",
+  "fa": "ظهر گردشگران قله را پر کرده بودند.",
+  "en": "Tourists crowded the peak at noon."
+ },
+ "porcelain": {
+  "text": "A porcelain vase stood on the shelf.",
+  "fa": "یک گلدان چینی روی قفسه بود.",
+  "en": "A porcelain vase stood on the shelf."
+ },
+ "reach": {
+  "text": "The shelf is too high to reach.",
+  "fa": "قفسه آن‌قدر بالاست که دست نمی‌رسد.",
+  "en": "The shelf is too high to reach."
+ },
+ "sail": {
+  "text": "We'll sail to the island at dawn.",
+  "fa": "سپیده‌دم با کشتی به جزیره می‌رویم.",
+  "en": "We'll sail to the island at dawn."
+ },
+ "science": {
+  "text": "She wants to study science at university.",
+  "fa": "می‌خواهد در دانشگاه علوم طبیعی بخواند.",
+  "en": "She wants to study science at university."
+ },
+ "deal": {
+  "text": "This price is a real deal.",
+  "fa": "این قیمت واقعاً به‌صرفه است.",
+  "en": "This price is a real deal."
+ },
+ "making": {
+  "text": "Making friends abroad is exciting.",
+  "fa": "دوست پیدا کردن در خارج هیجان‌انگیز است.",
+  "en": "Making friends abroad is exciting."
+ },
+ "loved": {
+  "text": "The book was loved by readers.",
+  "fa": "این کتاب محبوب خوانندگان بود.",
+  "en": "The book was loved by readers."
+ },
+ "fit": {
+  "text": "This key doesn't fit the lock.",
+  "fa": "این کلید در قفل نمی‌رود.",
+  "en": "This key doesn't fit the lock."
+ },
+ "everyone's": {
+  "text": "Everyone's opinion matters here.",
+  "fa": "نظر همه اینجا اهمیت دارد.",
+  "en": "Everyone's opinion matters here."
+ },
+ "anxiety": {
+  "text": "Breathing exercises reduce anxiety.",
+  "fa": "تمرینات تنفسی اضطراب را کم می‌کند.",
+  "en": "Breathing exercises reduce anxiety."
+ },
+ "crippled": {
+  "text": "The storm crippled the power grid.",
+  "fa": "طوفان شبکهٔ برق را فلج کرد.",
+  "en": "The storm crippled the power grid."
+ },
+ "finish": {
+  "text": "Finish your homework before dinner.",
+  "fa": "تکالیفت را قبل از شام تمام کن.",
+  "en": "Finish your homework before dinner."
+ },
+ "mountain": {
+  "text": "The mountain is covered with snow.",
+  "fa": "کوه پر از برف است.",
+  "en": "The mountain is covered with snow."
+ },
+ "flames": {
+  "text": "The flames lit up the night sky.",
+  "fa": "شعله‌ها آسمان شب را روشن کردند.",
+  "en": "The flames lit up the night sky."
+ },
+ "souls": {
+  "text": "The music touched our souls.",
+  "fa": "موسیقی به جانمان نشست.",
+  "en": "The music touched our souls."
+ },
+ "upon": {
+  "text": "Once upon a time there was a king.",
+  "fa": "روزی روزگاری پادشاهی بود.",
+  "en": "Once upon a time there was a king."
+ },
+ "auburn": {
+  "text": "She has long auburn hair.",
+  "fa": "موهای بلند حنایی دارد.",
+  "en": "She has long auburn hair."
+ },
+ "breeze": {
+  "text": "A cool breeze came from the sea.",
+  "fa": "نسیم خنکی از دریا آمد.",
+  "en": "A cool breeze came from the sea."
+ },
+ "calling": {
+  "text": "I could hear someone calling my name.",
+  "fa": "می‌شنیدم کسی اسمم را صدا می‌زند.",
+  "en": "I could hear someone calling my name."
+ },
+ "father": {
+  "text": "Her father repairs old clocks.",
+  "fa": "پدرش ساعت‌های قدیمی تعمیر می‌کند.",
+  "en": "Her father repairs old clocks."
+ },
+ "hollowing": {
+  "text": "The wind was hollowing through the trees.",
+  "fa": "باد از لای درخت‌ها صدای توخالی می‌داد.",
+  "en": "The wind was hollowing through the trees."
+ },
+ "trees": {
+  "text": "Tall trees line the street.",
+  "fa": "درخت‌های بلند دور تا دور خیابان هستند.",
+  "en": "Tall trees line the street."
+ },
+ "brothers": {
+  "text": "The two brothers started a business.",
+  "fa": "دو برادر با هم کسب‌وکاری راه انداختند.",
+  "en": "The two brothers started a business."
+ },
+ "desolation": {
+  "text": "The ruins stood in complete desolation.",
+  "fa": "ویرانه‌ها در میان کاملِ ویرانی ایستاده بودند.",
+  "en": "The ruins stood in complete desolation."
+ },
+ "remember": {
+  "text": "Remember to lock the back door.",
+  "fa": "یادت باشد در پشتی را قفل کنی.",
+  "en": "Remember to lock the back door."
+ },
+ "together": {
+  "text": "We worked together on the project.",
+  "fa": "روی پروژه با هم کار کردیم.",
+  "en": "We worked together on the project."
+ },
+ "below": {
+  "text": "The temperature dropped below zero.",
+  "fa": "دما زیر صفر رفت.",
+  "en": "The temperature dropped below zero."
+ },
+ "careful": {
+  "text": "Be careful on the icy road.",
+  "fa": "روی جادهٔ یخ‌زده مواظب باش.",
+  "en": "Be careful on the icy road."
+ },
+ "city": {
+  "text": "The city looks beautiful at night.",
+  "fa": "شهر شب‌ها قشنگ به نظر می‌رسد.",
+  "en": "The city looks beautiful at night."
+ },
+ "confined": {
+  "text": "The patients are confined to bed.",
+  "fa": "بیماران به تخت محدود شده‌اند.",
+  "en": "The patients are confined to bed."
+ },
+ "cover": {
+  "text": "Cover the food to keep it warm.",
+  "fa": "غذا را بپوشان تا گرم بماند.",
+  "en": "Cover the food to keep it warm."
+ },
+ "crashed": {
+  "text": "My computer crashed during the exam.",
+  "fa": "کامپیوترم موقع امتحان از کار افتاد.",
+  "en": "My computer crashed during the exam."
+ },
+ "durin's": {
+  "text": "The bells ring durin' the festival.",
+  "fa": "زنگ‌ها در طول جشن نواخته می‌شوند.",
+  "en": "The bells ring durin' the festival."
+ },
+ "halls": {
+  "text": "Echoes filled the empty halls.",
+  "fa": "پژواک راهروهای خالی را پر کرده بود.",
+  "en": "Echoes filled the empty halls."
+ },
+ "words": {
+  "text": "Kind words cost nothing.",
+  "fa": "حرف‌های مهربان هزینه‌ای ندارد.",
+  "en": "Kind words cost nothing."
+ },
+ "blues": {
+  "text": "He learned the blues on guitar.",
+  "fa": "سبک بلوز را با گیتار یاد گرفت.",
+  "en": "He learned the blues on guitar."
+ },
+ "braid": {
+  "text": "She wore her hair in a braid.",
+  "fa": "موهایش را بافته بود.",
+  "en": "She wore her hair in a braid."
+ },
+ "breakfast": {
+  "text": "Breakfast is served until ten.",
+  "fa": "صبحانه تا ساعت ده سرو می‌شود.",
+  "en": "Breakfast is served until ten."
+ },
+ "bringing": {
+  "text": "Bringing dessert was a nice idea.",
+  "fa": "دسر آوردن فکر خوبی بود.",
+  "en": "Bringing dessert was a nice idea."
+ },
+ "chance": {
+  "text": "This is your chance to prove yourself.",
+  "fa": "این فرصت توست برای اثبات خودت.",
+  "en": "This is your chance to prove yourself."
+ },
+ "checks": {
+  "text": "The bank checks the documents daily.",
+  "fa": "بانک هر روز اسناد را بررسی می‌کند.",
+  "en": "The bank checks the documents daily."
+ },
+ "clothes": {
+  "text": "Fold your clothes after washing.",
+  "fa": "بعد از شستن لباس‌هایت را تا بزن.",
+  "en": "Fold your clothes after washing."
+ },
+ "corners": {
+  "text": "The room has plants in every corner.",
+  "fa": "گوشهٔ گوشهٔ اتاق گیاه هست.",
+  "en": "The room has plants in every corner."
+ },
+ "dates": {
+  "text": "Mark the important dates on the calendar.",
+  "fa": "تاریخ‌های مهم را در تقویم علامت بزن.",
+  "en": "Mark the important dates on the calendar."
+ },
+ "days": {
+  "text": "Those were happy days.",
+  "fa": "روزهای خوشی بودند.",
+  "en": "Those were happy days."
+ },
+ "doubts": {
+  "text": "I have doubts about the plan.",
+  "fa": "راجع به نقشه شک دارم.",
+  "en": "I have doubts about the plan."
+ },
+ "dreams": {
+  "text": "She believes dreams can come true.",
+  "fa": "باور دارد رویاها می‌توانند تحقق یابند.",
+  "en": "She believes dreams can come true."
+ },
+ "eat": {
+  "text": "Let's eat at seven.",
+  "fa": "بیا ساعت هفت غذا بخوریم.",
+  "en": "Let's eat at seven."
+ },
+ "fears": {
+  "text": "He faced his fears one by one.",
+  "fa": "ترس‌هایش را یکی‌یکی پذیرفت.",
+  "en": "He faced his fears one by one."
+ },
+ "flaws": {
+  "text": "Nobody is without flaws.",
+  "fa": "هیچ‌کس بی‌عیب نیست.",
+  "en": "Nobody is without flaws."
+ },
+ "here's": {
+  "text": "Here's the document you asked for.",
+  "fa": "این هم سندی که خواسته بودی.",
+  "en": "Here's the document you asked for."
+ },
+ "hopes": {
+  "text": "She holds high hopes for the exam.",
+  "fa": "امید زیادی به امتحان دارد.",
+  "en": "She holds high hopes for the exam."
+ },
+ "ideas": {
+  "text": "The team shared new ideas.",
+  "fa": "تیم ایده‌های تازه‌ای مطرح کرد.",
+  "en": "The team shared new ideas."
+ },
+ "incomplete": {
+  "text": "Your application is incomplete.",
+  "fa": "درخواستت ناقص است.",
+  "en": "Your application is incomplete."
+ },
+ "logs": {
+  "text": "They gathered logs for the fire.",
+  "fa": "هیزم برای آتش جمع کردند.",
+  "en": "They gathered logs for the fire."
+ },
+ "match": {
+  "text": "The match starts at nine.",
+  "fa": "مسابقه ساعت نه شروع می‌شود.",
+  "en": "The match starts at nine."
+ },
+ "moonlit": {
+  "text": "We walked along the moonlit beach.",
+  "fa": "کنار ساحل ماه‌تاب قدم زدیم.",
+  "en": "We walked along the moonlit beach."
+ },
+ "lego": {
+  "text": "The child built a tower with lego.",
+  "fa": "بچه با لگو برج ساخت.",
+  "en": "The child built a tower with lego."
+ },
+ "sight": {
+  "text": "The view was a wonderful sight.",
+  "fa": "منظره دیدنی فوق‌العاده‌ای بود.",
+  "en": "The view was a wonderful sight."
+ },
+ "mend": {
+  "text": "She mend the tear with a needle.",
+  "fa": "پارگی را با سوزن دوخت.",
+  "en": "She mend the tear with a needle."
+ },
+ "raging": {
+  "text": "A raging fire threatened the forest.",
+  "fa": "آتش سهمگین جنگل را تهدید می‌کرد.",
+  "en": "A raging fire threatened the forest."
+ },
+ "sheltered": {
+  "text": "We sheltered from the rain under a tree.",
+  "fa": "زیر درخت از باران پناه گرفتیم.",
+  "en": "We sheltered from the rain under a tree."
+ },
+ "warm": {
+  "text": "The soup is still warm.",
+  "fa": "سوپ هنوز گرم است.",
+  "en": "The soup is still warm."
+ },
+ "braces": {
+  "text": "The old bridge needs metal braces.",
+  "fa": "پل کهنه به براکت فلزی نیاز دارد.",
+  "en": "The old bridge needs metal braces."
+ },
+ "breaking": {
+  "text": "Breaking a bad habit takes time.",
+  "fa": "ترک عادت بد زمان می‌برد.",
+  "en": "Breaking a bad habit takes time."
+ },
+ "frame": {
+  "text": "Put the photo in a wooden frame.",
+  "fa": "عکس را در قاب چوبی بگذار.",
+  "en": "Put the photo in a wooden frame."
+ },
+ "meanings": {
+  "text": "Some words have several meanings.",
+  "fa": "بعضی کلمات چند معنی دارند.",
+  "en": "Some words have several meanings."
+ },
+ "numbers": {
+  "text": "Write the numbers in order.",
+  "fa": "اعداد را به ترتیب بنویس.",
+  "en": "Write the numbers in order."
+ },
+ "paint": {
+  "text": "We'll paint the walls white.",
+  "fa": "دیوارها را سفید می‌زنیم.",
+  "en": "We'll paint the walls white."
+ },
+ "pieces": {
+  "text": "The puzzle is missing two pieces.",
+  "fa": "پازل دو تکه کم دارد.",
+  "en": "The puzzle is missing two pieces."
+ },
+ "surrender": {
+  "text": "They refused to surrender.",
+  "fa": "از تسلیم شدن امتناع کردند.",
+  "en": "They refused to surrender."
+ },
+ "swap": {
+  "text": "Let's swap seats so you can see better.",
+  "fa": "بیا جا عوض کنیم تا بهتر ببینی.",
+  "en": "Let's swap seats so you can see better."
+ },
+ "magical": {
+  "text": "The garden felt magical at night.",
+  "fa": "باغ شب‌ها جادویی به نظر می‌رسید.",
+  "en": "The garden felt magical at night."
+ },
+ "feels": {
+  "text": "The silk feels soft.",
+  "fa": "ابریشم نرم است.",
+  "en": "The silk feels soft."
+ },
+ "barely": {
+  "text": "I could barely hear her whisper.",
+  "fa": "به‌زحمت نجواهایش را می‌شنیدم.",
+  "en": "I could barely hear her whisper."
+ },
+ "brushed": {
+  "text": "She brushed the dust off her coat.",
+  "fa": "گرد و خاک کتش را تکاند.",
+  "en": "She brushed the dust off her coat."
+ },
+ "covers": {
+  "text": "The covers kept us warm all night.",
+  "fa": "روتشب‌تمان را تمام شب گرم نگه داشت.",
+  "en": "The covers kept us warm all night."
+ },
+ "delicate": {
+  "text": "Handle the delicate glass carefully.",
+  "fa": "لیوان ظریف را با احتیاط بگیر.",
+  "en": "Handle the delicate glass carefully."
+ },
+ "distills": {
+  "text": "The still distills pure water.",
+  "fa": "دستگاه آب مقطر تقطیر می‌کند.",
+  "en": "The still distills pure water."
+ },
+ "dots": {
+  "text": "Connect the dots to see the picture.",
+  "fa": "نقاط را به هم وصل کن تا تصویر را ببینی.",
+  "en": "Connect the dots to see the picture."
+ },
+ "electric": {
+  "text": "The city switched to electric buses.",
+  "fa": "شهر به اتوبوس‌های برقی روی آورد.",
+  "en": "The city switched to electric buses."
+ },
+ "fingertips": {
+  "text": "The answer was at her fingertips.",
+  "fa": "جواب در دسترسش بود.",
+  "en": "The answer was at her fingertips."
+ },
+ "inch": {
+  "text": "The water rose by an inch.",
+  "fa": "آب یک اینچ بالا آمد.",
+  "en": "The water rose by an inch."
+ },
+ "lay": {
+  "text": "The book lay open on the desk.",
+  "fa": "کتاب باز روی میز افتاده بود.",
+  "en": "The book lay open on the desk."
+ },
+ "locked": {
+  "text": "I locked the bike to the fence.",
+  "fa": "دوچرخه را به نرده قفل کردم.",
+  "en": "I locked the bike to the fence."
+ },
+ "mist": {
+  "text": "A thick mist covered the valley.",
+  "fa": "مه غلیظی دره را فرا گرفت.",
+  "en": "A thick mist covered the valley."
+ },
+ "mornings": {
+  "text": "I run on cold winter mornings.",
+  "fa": "صبح‌های سرد زمستان می‌دوم.",
+  "en": "I run on cold winter mornings."
+ },
+ "shock": {
+  "text": "The news was a terrible shock.",
+  "fa": "این خبر شوک وحشتناکی بود.",
+  "en": "The news was a terrible shock."
+ },
+ "stands": {
+  "text": "The old clock still stands in the hall.",
+  "fa": "ساعت کهنه هنوز در تالار ایستاده.",
+  "en": "The old clock still stands in the hall."
+ },
+ "stops": {
+  "text": "The bus stops right outside.",
+  "fa": "اتوبوس درست بیرون توقف می‌کند.",
+  "en": "The bus stops right outside."
+ },
+ "thoughts": {
+  "text": "Write your thoughts in a journal.",
+  "fa": "فکرهایت را در دفتر بنویس.",
+  "en": "Write your thoughts in a journal."
+ },
+ "view": {
+  "text": "The view from the balcony is amazing.",
+  "fa": "منظرهٔ از بالکن فوق‌العاده است.",
+  "en": "The view from the balcony is amazing."
+ },
+ "christmas": {
+  "text": "We decorate the tree before Christmas.",
+  "fa": "قبل از کریسمس درخت را تزئین می‌کنیم.",
+  "en": "We decorate the tree before Christmas."
+ },
+ "merry": {
+  "text": "They sang merry songs at the party.",
+  "fa": "در مهمانی ترانه‌های شاد خواندند.",
+  "en": "They sang merry songs at the party."
+ },
+ "christmastime": {
+  "text": "Christmastime brings the family together.",
+  "fa": "ایام کریسمس خانواده را دور هم جمع می‌کند.",
+  "en": "Christmastime brings the family together."
+ },
+ "embers": {
+  "text": "The embers glowed in the fireplace.",
+  "fa": "ذغال‌ها در شومینه سرخ می‌سوختند.",
+  "en": "The embers glowed in the fireplace."
+ },
+ "kitchen": {
+  "text": "The kitchen smells of cinnamon.",
+  "fa": "آشپزخانه بوی دارچین می‌دهد.",
+  "en": "The kitchen smells of cinnamon."
+ },
+ "mistletoe": {
+  "text": "They kissed under the mistletoe.",
+  "fa": "زیر دارواش بوسیدند.",
+  "en": "They kissed under the mistletoe."
+ },
+ "pour": {
+  "text": "Pour the tea into the cups.",
+  "fa": "چای را در لیوان‌ها بریز.",
+  "en": "Pour the tea into the cups."
+ },
+ "pray": {
+  "text": "They pray together every evening.",
+  "fa": "هر عصر با هم دعا می‌کنند.",
+  "en": "They pray together every evening."
+ },
+ "snow": {
+  "text": "The snow covered the rooftops.",
+  "fa": "برف بام‌ها را پوشاند.",
+  "en": "The snow covered the rooftops."
+ },
+ "we've": {
+  "text": "We've been friends since school.",
+  "fa": "ما از دوران مدرسه دوستیم.",
+  "en": "We've been friends since school."
+ },
+ "belong": {
+  "text": "You belong with your family.",
+  "fa": "جایت پیش خانواده‌ات است.",
+  "en": "You belong with your family."
+ },
+ "today": {
+  "text": "The weather is lovely today.",
+  "fa": "امروز هوا قشنگ است.",
+  "en": "The weather is lovely today."
+ },
+ "belongs": {
+  "text": "This seat belongs to my friend.",
+  "fa": "این صندلی مال دوستم است.",
+  "en": "This seat belongs to my friend."
+ },
+ "dead": {
+  "text": "The battery in the remote is dead.",
+  "fa": "باتری ریموت مرده.",
+  "en": "The battery in the remote is dead."
+ },
+ "exes": {
+  "text": "She avoids bumping into her exes.",
+  "fa": "از برخورد با شریک‌های سابقش دوری می‌کند.",
+  "en": "She avoids bumping into her exes."
+ },
+ "fractured": {
+  "text": "He fractured his arm skating.",
+  "fa": "موقع اسکیت بازویش شکست.",
+  "en": "He fractured his arm skating."
+ },
+ "growin": {
+  "text": "The city is growin' too fast.",
+  "fa": "شهر خیلی سریع داره بزرگ می‌شه.",
+  "en": "The city is growin' too fast."
+ },
+ "kinda": {
+  "text": "The soup is kinda salty.",
+  "fa": "سوپ یه جورایی شوره.",
+  "en": "The soup is kinda salty."
+ },
+ "messages": {
+  "text": "My messages aren't sending.",
+  "fa": "پیام‌هایم ارسال نمی‌شود.",
+  "en": "My messages aren't sending."
+ },
+ "overwhelming": {
+  "text": "The support was overwhelming.",
+  "fa": "حمایت‌ها سراپا غرق‌کننده بود.",
+  "en": "The support was overwhelming."
+ },
+ "past": {
+  "text": "Let the past stay in the past.",
+  "fa": "بگذار گذشته در گذشته بماند.",
+  "en": "Let the past stay in the past."
+ },
+ "sadness": {
+  "text": "A hint of sadness filled her voice.",
+  "fa": "کمی اندوه در صدایش بود.",
+  "en": "A hint of sadness filled her voice."
+ },
+ "seeing": {
+  "text": "Seeing you again made my day.",
+  "fa": "دیدارت روزم را ساخت.",
+  "en": "Seeing you again made my day."
+ },
+ "full": {
+  "text": "The glass is full to the brim.",
+  "fa": "لیوان تا لبه پر است.",
+  "en": "The glass is full to the brim."
+ },
+ "arguments": {
+  "text": "Their arguments lasted for hours.",
+  "fa": "دعواهایشان ساعت‌ها طول کشید.",
+  "en": "Their arguments lasted for hours."
+ },
+ "astray": {
+  "text": "The hikers lost the path and went astray.",
+  "fa": "کوهنوردان مسیر را گم کردند و گمراه شدند.",
+  "en": "The hikers lost the path and went astray."
+ },
+ "battery": {
+  "text": "Charge the battery overnight.",
+  "fa": "باتری را یک‌شبه شارژ کن.",
+  "en": "Charge the battery overnight."
+ },
+ "bay": {
+  "text": "Boats rested in the quiet bay.",
+  "fa": "قایق‌ها در خلیج آرام پهلو گرفته بودند.",
+  "en": "Boats rested in the quiet bay."
+ },
+ "box": {
+  "text": "Put the books back in the box.",
+  "fa": "کتاب‌ها را برگردان داخل جعبه.",
+  "en": "Put the books back in the box."
+ },
+ "charged": {
+  "text": "They charged my phone quickly.",
+  "fa": "گوشی‌ام را زود شارژ کردند.",
+  "en": "They charged my phone quickly."
+ },
+ "combinations": {
+  "text": "The lock needs three number combinations.",
+  "fa": "قفل به سه ترکیب عددی نیاز دارد.",
+  "en": "The lock needs three number combinations."
+ },
+ "difference": {
+  "text": "Can you spot the difference?",
+  "fa": "می‌توانی تفاوت را پیدا کنی؟",
+  "en": "Can you spot the difference?"
+ },
+ "familiar": {
+  "text": "Her face looks familiar to me.",
+  "fa": "صورتش برایم آشنا می‌آید.",
+  "en": "Her face looks familiar to me."
+ },
+ "sapphire": {
+  "text": "She wore a sapphire ring.",
+  "fa": "انگشتر یاقوت کبود داشت.",
+  "en": "She wore a sapphire ring."
+ },
+ "cham": {
+  "text": "The cham of tea warmed the evening.",
+  "fa": "فنجان چای عصر را گرم کرد.",
+  "en": "The cham of tea warmed the evening."
+ },
+ "chamke": {
+  "text": "The stars chamke brightly tonight.",
+  "fa": "ستاره‌ها امشب درخشان می‌درخشند.",
+  "en": "The stars chamke brightly tonight."
+ },
+ "sitare": {
+  "text": "The poem calls the moon sitare.",
+  "fa": "شعر ماه را ستاره می‌خواند.",
+  "en": "The poem calls the moon sitare."
+ },
+ "till": {
+  "text": "We waited till the rain stopped.",
+  "fa": "تا باران بند بیاید صبر کردیم.",
+  "en": "We waited till the rain stopped."
+ },
+ "wargi": {
+  "text": "They sang a wargi verse together.",
+  "fa": "با هم یک بیت وارگی خواندند.",
+  "en": "They sang a wargi verse together."
+ },
+ "pushing": {
+  "text": "Stop pushing; there is room.",
+  "fa": " هل نده؛ جا هست.",
+  "en": "Stop pushing; there is room."
+ },
+ "sleep": {
+  "text": "I need eight hours of sleep.",
+  "fa": "به هشت ساعت خواب نیاز دارم.",
+  "en": "I need eight hours of sleep."
+ },
+ "week": {
+  "text": "The course lasts three weeks.",
+  "fa": "دوره سه هفته طول می‌کشد.",
+  "en": "The course lasts three weeks."
+ },
+ "fireworks": {
+  "text": "The fireworks lit up the harbour.",
+  "fa": "آتش‌بازی بندر را روشن کرد.",
+  "en": "The fireworks lit up the harbour."
+ },
+ "lights": {
+  "text": "Turn off the lights before leaving.",
+  "fa": "قبل از رفتن چراغ‌ها را خاموش کن.",
+  "en": "Turn off the lights before leaving."
+ },
+ "ban": {
+  "text": "The city placed a ban on parking.",
+  "fa": "شهر پارک ممنوع اعلام کرد.",
+  "en": "The city placed a ban on parking."
+ },
+ "fracture": {
+  "text": "The fracture needs six weeks to heal.",
+  "fa": "این شکستگی شش هفته برای خوب شدن وقت می‌خواهد.",
+  "en": "The fracture needs six weeks to heal."
+ },
+ "jaaye": {
+  "text": "They gathered at the jaaye each spring.",
+  "fa": "هر بهار در آن جا گرد هم می‌آمدند.",
+  "en": "They gathered at the jaaye each spring."
+ },
+ "ambaraan": {
+  "text": "The ambaraan glowed under the lamps.",
+  "fa": "زیر چراغ‌ها درخشید.",
+  "en": "The ambaraan glowed under the lamps."
+ },
+ "badlaan": {
+  "text": "The badlaan changed with the season.",
+  "fa": "با فصل عوض شد.",
+  "en": "The badlaan changed with the season."
+ },
+ "banaaye": {
+  "text": "Grandmother banaaye a sweet dish.",
+  "fa": "مادربزرگ شیرینی درست کرد.",
+  "en": "Grandmother banaaye a sweet dish."
+ },
+ "bloom": {
+  "text": "The roses bloom in May.",
+  "fa": "گل‌های رز در می شکوفه می‌دهند.",
+  "en": "The roses bloom in May."
+ },
+ "chaandni": {
+  "text": "The chaandni lit the courtyard.",
+  "fa": "مهتاب حیاط را روشن کرد.",
+  "en": "The chaandni lit the courtyard."
+ },
+ "chamkaaye": {
+  "text": "She chamkaaye the silver plate.",
+  "fa": "ظرف نقره را برق انداخت.",
+  "en": "She chamkaaye the silver plate."
+ },
+ "chhadaaye": {
+  "text": "He chhadaaye the old burden at last.",
+  "fa": "بالاخره از بار کهنه خلاص شد.",
+  "en": "He chhadaaye the old burden at last."
+ },
+ "dhanak": {
+  "text": "A dhanak appeared after the rain.",
+  "fa": "بعد از باران رنگین‌کمان آمد.",
+  "en": "A dhanak appeared after the rain."
+ },
+ "dies": {
+  "text": "The engine dies without fuel.",
+  "fa": "موتور بدون سوخت خاموش می‌شود.",
+  "en": "The engine dies without fuel."
+ },
+ "satellite": {
+  "text": "The satellite orbits the earth.",
+  "fa": "ماهواره به دور زمین می‌چرخد.",
+  "en": "The satellite orbits the earth."
+ },
+ "orbit": {
+  "text": "The spacecraft entered orbit.",
+  "fa": "فضانورد وارد مدار شد.",
+  "en": "The spacecraft entered orbit."
+ },
+ "weight": {
+  "text": "Reduce the weight in your bag.",
+  "fa": "از وزن کیفت کم کن.",
+  "en": "Reduce the weight in your bag."
+ },
+ "whoa": {
+  "text": "Whoa, that was a close call!",
+  "fa": "وای، خیلی خطرناک بود!",
+  "en": "Whoa, that was a close call!"
+ },
+ "blinding": {
+  "text": "A blinding light filled the room.",
+  "fa": "نور خیره‌کننده‌ای اتاق را پر کرد.",
+  "en": "A blinding light filled the room."
+ },
+ "blinds": {
+  "text": "Close the blinds; the sun is strong.",
+  "fa": "کرکره‌ها را بکش، آفتاب تند است.",
+  "en": "Close the blinds; the sun is strong."
+ },
+ "bright": {
+  "text": "The future looks bright for her.",
+  "fa": "آینده برایش روشن به نظر می‌رسد.",
+  "en": "The future looks bright for her."
+ },
+ "drifting": {
+  "text": "The boat is drifting toward the rocks.",
+  "fa": "قایق به سمت صخره‌ها سُر می‌خورد.",
+  "en": "The boat is drifting toward the rocks."
+ },
+ "impeccable": {
+  "text": "Her manners were impeccable.",
+  "fa": "رفتارش بی‌نقص بود.",
+  "en": "Her manners were impeccable."
+ },
+ "replies": {
+  "text": "His replies always come quickly.",
+  "fa": "جواب‌هایش همیشه سریع می‌رسد.",
+  "en": "His replies always come quickly."
+ },
+ "signing": {
+  "text": "The signing ceremony starts at noon.",
+  "fa": "مراسم امضا ساعت ظهر است.",
+  "en": "The signing ceremony starts at noon."
+ },
+ "sliding": {
+  "text": "The children love sliding in the snow.",
+  "fa": "بچه‌ها سُر خوردن در برف را دوست دارند.",
+  "en": "The children love sliding in the snow."
+ },
+ "timing": {
+  "text": "Your timing was perfect.",
+  "fa": "زمان‌بندی‌ات عالی بود.",
+  "en": "Your timing was perfect."
+ },
+ "alive": {
+  "text": "The city feels alive at night.",
+  "fa": "شهر شب‌ها جان می‌گیرد.",
+  "en": "The city feels alive at night."
+ },
+ "arguin": {
+  "text": "They're arguin' about the bill again.",
+  "fa": "دوباره سر حساب دارن بحث می‌کنن.",
+  "en": "They're arguin' about the bill again."
+ },
+ "shape": {
+  "text": "Draw a circle in that shape.",
+  "fa": "به آن شکل دایره بکش.",
+  "en": "Draw a circle in that shape."
+ },
+ "brand": {
+  "text": "This brand makes durable shoes.",
+  "fa": "این برند کفش‌های بادوام می‌سازد.",
+  "en": "This brand makes durable shoes."
+ },
+ "discovering": {
+  "text": "Discovering new music is a joy.",
+  "fa": "کشف موزیک تازه لذت دارد.",
+  "en": "Discovering new music is a joy."
+ },
+ "although": {
+  "text": "Although it rained, we went out.",
+  "fa": "با اینکه باران می‌بارید، بیرون رفتیم.",
+  "en": "Although it rained, we went out."
+ },
+ "magnet": {
+  "text": "The magnet stuck to the fridge.",
+  "fa": "آهنربا به یخچال چسبید.",
+  "en": "The magnet stuck to the fridge."
+ },
+ "sheets": {
+  "text": "Fresh sheets smell wonderful.",
+  "fa": "ملحفهٔ تازه بوی فوق‌العاده‌ای می‌دهد.",
+  "en": "Fresh sheets smell wonderful."
+ },
+ "doing": {
+  "text": "How are you doing today?",
+  "fa": "امروز حال‌وت‌و‌ات چطور است؟",
+  "en": "How are you doing today?"
+ },
+ "grab": {
+  "text": "Grab your coat; we're leaving.",
+  "fa": "کتت را بردار، داریم می‌رویم.",
+  "en": "Grab your coat; we're leaving."
+ },
+ "handmade": {
+  "text": "She sells handmade jewellery.",
+  "fa": "زیورآلات دست‌ساز می‌فروشد.",
+  "en": "She sells handmade jewellery."
+ },
+ "start": {
+  "text": "The film will start in five minutes.",
+  "fa": "فیلم تا پنج دقیقهٔ دیگر شروع می‌شود.",
+  "en": "The film will start in five minutes."
+ },
+ "bag": {
+  "text": "Pack a bag for the weekend.",
+  "fa": "برای آخر هفته چمدان ببند.",
+  "en": "Pack a bag for the weekend."
+ },
+ "shivers": {
+  "text": "The cold gave me shivers.",
+  "fa": "سرما تا استخوانم لرزاند.",
+  "en": "The cold gave me shivers."
+ },
+ "party's": {
+  "text": "The party's over by midnight.",
+  "fa": "مهمانی تا نیمه‌شب تمام است.",
+  "en": "The party's over by midnight."
+ },
+ "sunlight": {
+  "text": "Sunlight came through the curtains.",
+  "fa": "نور خورشید از پرده‌ها می‌تابید.",
+  "en": "Sunlight came through the curtains."
+ },
+ "shiver": {
+  "text": "A shiver ran down my spine.",
+  "fa": "لرزی بر تنم نشست.",
+  "en": "A shiver ran down my spine."
+ },
+ "guy": {
+  "text": "That guy helped me carry the bags.",
+  "fa": "اون آقا بهم کمک کرد کیسه‌ها را ببرم.",
+  "en": "That guy helped me carry the bags."
+ },
+ "hmm": {
+  "text": "Hmm, that's an interesting idea.",
+  "fa": "هوم، ایدهٔ جالبی است.",
+  "en": "Hmm, that's an interesting idea."
+ },
+ "soul's": {
+  "text": "The soul's peace matters most.",
+  "fa": "آرامش روح بیش از همه اهمیت دارد.",
+  "en": "The soul's peace matters most."
+ },
+ "started": {
+  "text": "The lesson started late today.",
+  "fa": "درس امروز دیر شروع شد.",
+  "en": "The lesson started late today."
+ },
+ "arrow": {
+  "text": "The arrow hit the centre.",
+  "fa": "پیکان به وسط خورد.",
+  "en": "The arrow hit the centre."
+ },
+ "louder": {
+  "text": "Speak louder; the music is noisy.",
+  "fa": "بلندتر حرف بزن، موزیک اذیت می‌کند.",
+  "en": "Speak louder; the music is noisy."
+ },
+ "involved": {
+  "text": "Everyone got involved in the project.",
+  "fa": "همه درگیر پروژه شدند.",
+  "en": "Everyone got involved in the project."
+ },
+ "rushing": {
+  "text": "Stop rushing and enjoy the moment.",
+  "fa": "عجله نکن و لحظه را دریاب.",
+  "en": "Stop rushing and enjoy the moment."
+ },
+ "toe": {
+  "text": "I stubbed my toe on the chair.",
+  "fa": "پنجه‌ام به صندلی گرفت.",
+  "en": "I stubbed my toe on the chair."
+ },
+ "tone": {
+  "text": "Her tone sounded upset.",
+  "fa": "لحن صدایش ناراحت بود.",
+  "en": "Her tone sounded upset."
+ },
+ "lady": {
+  "text": "The lady offered me her seat.",
+  "fa": "خانم صندلی‌اش را به من داد.",
+  "en": "The lady offered me her seat."
+ },
+ "beats": {
+  "text": "The drummer keeps strong beats.",
+  "fa": "نوازندهٔ طبل ضربه‌های محکمی می‌زند.",
+  "en": "The drummer keeps strong beats."
+ },
+ "blaze": {
+  "text": "The fire grew into a blaze.",
+  "fa": "آتش به شعلهٔ سهمگین تبدیل شد.",
+  "en": "The fire grew into a blaze."
+ },
+ "brigade": {
+  "text": "The fire brigade arrived quickly.",
+  "fa": "آتش‌نشانی زود رسید.",
+  "en": "The fire brigade arrived quickly."
+ },
+ "couch": {
+  "text": "The cat sleeps on the couch.",
+  "fa": "گربه روی مبل می‌خوابد.",
+  "en": "The cat sleeps on the couch."
+ },
+ "skeletons": {
+  "text": "The skeletons danced in the cartoon.",
+  "fa": "اسکلت‌ها در کارتون می‌رقصیدند.",
+  "en": "The skeletons danced in the cartoon."
+ },
+ "ight": {
+  "text": "The ight was bright that night.",
+  "fa": "آن شب هوا روشن بود.",
+  "en": "The ight was bright that night."
+ },
+ "mornin": {
+  "text": "Good mornin', sleep well?",
+  "fa": "صبح بخیر، خوب خوابیدی؟",
+  "en": "Good mornin', sleep well?"
+ },
+ "bedroom": {
+  "text": "The bedroom faces the garden.",
+  "fa": "اتاق خواب رو به باغ است.",
+  "en": "The bedroom faces the garden."
+ },
+ "bodies": {
+  "text": "The swimmers' bodies ached after the race.",
+  "fa": "بدن شناگران بعد از مسابقه درد می‌گرفت.",
+  "en": "The swimmers' bodies ached after the race."
+ },
+ "diggin": {
+  "text": "They're diggin' near the old wall.",
+  "fa": "دارن کنار دیوار قدیمی می‌کنند.",
+  "en": "They're diggin' near the old wall."
+ },
+ "distorted": {
+  "text": "The signal sounded distorted.",
+  "fa": "سیگنال کشدار به گوش می‌رسید.",
+  "en": "The signal sounded distorted."
+ },
+ "enemy": {
+  "text": "Know your enemy before the battle.",
+  "fa": "قبل از نبرد دشمنت را بشناس.",
+  "en": "Know your enemy before the battle."
+ },
+ "forget": {
+  "text": "Don't forget your umbrella.",
+  "fa": "چترت را فراموش نکن.",
+  "en": "Don't forget your umbrella."
+ },
+ "important": {
+  "text": "Punctuality is important here.",
+  "fa": "ساعت‌شناسی اینجا مهم است.",
+  "en": "Punctuality is important here."
+ },
+ "most": {
+  "text": "Most students passed the exam.",
+  "fa": "بیشتر دانش‌آموزان قبول شدند.",
+  "en": "Most students passed the exam."
+ },
+ "pin": {
+  "text": "Pin the note to the board.",
+  "fa": "یادداشت را به تخته سنجاق کن.",
+  "en": "Pin the note to the board."
+ },
+ "what's": {
+  "text": "What's the weather like today?",
+  "fa": "هوا امروز چطور است؟",
+  "en": "What's the weather like today?"
+ },
+ "afterparty": {
+  "text": "The afterparty lasted till dawn.",
+  "fa": "حاشیهٔ مهمانی تا سپیده‌دم ادامه داشت.",
+  "en": "The afterparty lasted till dawn."
+ },
+ "cliff": {
+  "text": "They watched the sunset from the cliff.",
+  "fa": "غروب را از لبهٔ پرتگاه تماشا کردند.",
+  "en": "They watched the sunset from the cliff."
+ },
+ "drivin": {
+  "text": "He's drivin' across the country.",
+  "fa": "داره از این طرف کشور رانندگی می‌کنه.",
+  "en": "He's drivin' across the country."
+ },
+ "gasoline": {
+  "text": "The tank needs more gasoline.",
+  "fa": "باک به بنزین بیشتری نیاز دارد.",
+  "en": "The tank needs more gasoline."
+ },
+ "kept": {
+  "text": "She kept her promise to call.",
+  "fa": "زیر قولش زد و زنگ زد.",
+  "en": "She kept her promise to call."
+ },
+ "knife": {
+  "text": "Cut the bread with a sharp knife.",
+  "fa": "نان را با چاقوی تیز ببر.",
+  "en": "Cut the bread with a sharp knife."
+ },
+ "onto": {
+  "text": "The cat jumped onto the roof.",
+  "fa": "گربه روی بام پرید.",
+  "en": "The cat jumped onto the roof."
+ },
+ "pouring": {
+  "text": "It's pouring; take the umbrella.",
+  "fa": "باران تند می‌بارد؛ چتر را بردار.",
+  "en": "It's pouring; take the umbrella."
+ },
+ "symmetry": {
+  "text": "The design shows perfect symmetry.",
+  "fa": "طرح نماد کاملِ تقارن است.",
+  "en": "The design shows perfect symmetry."
+ },
+ "ceiling": {
+  "text": "Stars were painted on the ceiling.",
+  "fa": "ستاره‌ها روی سقف نقاشی شده بودند.",
+  "en": "Stars were painted on the ceiling."
+ },
+ "awake": {
+  "text": "I stayed awake all night.",
+  "fa": "تمام شب بیدار ماندم.",
+  "en": "I stayed awake all night."
+ },
+ "candlestick": {
+  "text": "An old candlestick stood on the desk.",
+  "fa": "شمعدان کهنه‌ای روی میز بود.",
+  "en": "An old candlestick stood on the desk."
+ },
+ "faces": {
+  "text": "Familiar faces filled the room.",
+  "fa": "صورت‌های آشنا اتاق را پر کرده بود.",
+  "en": "Familiar faces filled the room."
+ },
+ "painting": {
+  "text": "She is painting a landscape.",
+  "fa": "دارد منظره می‌کشد.",
+  "en": "She is painting a landscape."
+ },
+ "turns": {
+  "text": "The road turns sharply left.",
+  "fa": "جاده تند به چپ می‌پیچد.",
+  "en": "The road turns sharply left."
+ },
+ "begins": {
+  "text": "The show begins at seven.",
+  "fa": "برنامه ساعت هفت شروع می‌شود.",
+  "en": "The show begins at seven."
+ },
+ "code": {
+  "text": "Enter the code on the keypad.",
+  "fa": "کد را روی صفحهٔ کلید وارد کن.",
+  "en": "Enter the code on the keypad."
+ },
+ "control": {
+  "text": "Keep control of the steering wheel.",
+  "fa": "فرمان را در کنترل خودت نگه دار.",
+  "en": "Keep control of the steering wheel."
+ },
+ "cracked": {
+  "text": "The mirror cracked during the move.",
+  "fa": "آینه موقع اثاث‌کشی ترک خورد.",
+  "en": "The mirror cracked during the move."
+ },
+ "explode": {
+  "text": "Do not heat the can; it may explode.",
+  "fa": "قوطی را گرم نکن؛ ممکن است منفجر شود.",
+  "en": "Do not heat the can; it may explode."
+ },
+ "roads": {
+  "text": "The roads were closed by snow.",
+  "fa": "جاده‌ها با برف بسته شدند.",
+  "en": "The roads were closed by snow."
+ },
+ "silhouettes": {
+  "text": "Silhouettes moved behind the screen.",
+  "fa": "سایه‌ها پشت پرده حرکت می‌کردند.",
+  "en": "Silhouettes moved behind the screen."
+ },
+ "straight": {
+  "text": "Walk straight until the corner.",
+  "fa": "مستقیم برو تا سر گوشه.",
+  "en": "Walk straight until the corner."
+ },
+ "tracing": {
+  "text": "She was tracing the map with her finger.",
+  "fa": "با انگشتش نقشه را دنبال می‌کرد.",
+  "en": "She was tracing the map with her finger."
+ },
+ "tenerife": {
+  "text": "Tenerife is known for its beaches.",
+  "fa": "تنریف به ساحل‌هایش معروف است.",
+  "en": "Tenerife is known for its beaches."
+ },
+ "lumiere": {
+  "text": "The lumiere of the candles softened the room.",
+  "fa": "نور شمع‌ها اتاق را ملایم کرد.",
+  "en": "The lumiere of the candles softened the room."
+ },
+ "wonderful": {
+  "text": "We had a wonderful time in Vienna.",
+  "fa": "در وین وقت فوق‌العاده‌ای گذراندیم.",
+  "en": "We had a wonderful time in Vienna."
+ },
+ "beth": {
+  "text": "Beth plays the violin beautifully.",
+  "fa": "بت عالی ویولن می‌زند.",
+  "en": "Beth plays the violin beautifully."
+ },
+ "falls": {
+  "text": "The village lies where the river falls.",
+  "fa": "روستا آنجاست که رودخانه سرازیر می‌شود.",
+  "en": "The village lies where the river falls."
+ },
+ "lies": {
+  "text": "The truth lies somewhere in between.",
+  "fa": "حقیقت جایی میان این دو است.",
+  "en": "The truth lies somewhere in between."
+ },
+ "sea": {
+  "text": "The sea was calm this morning.",
+  "fa": "دریا امروز صبح آرام بود.",
+  "en": "The sea was calm this morning."
+ },
+ "shoulders": {
+  "text": "She carried a bag on her shoulders.",
+  "fa": "کیفی روی شانه‌هایش حمل می‌کرد.",
+  "en": "She carried a bag on her shoulders."
+ },
+ "silhouette": {
+  "text": "His silhouette appeared at the door.",
+  "fa": "سایهٔ او در در پدیدار شد.",
+  "en": "His silhouette appeared at the door."
+ },
+ "surrounded": {
+  "text": "The house was surrounded by trees.",
+  "fa": "خانه از هر طرف درخت بود.",
+  "en": "The house was surrounded by trees."
+ },
+ "surrounding": {
+  "text": "The surrounding hills are green.",
+  "fa": "تپه‌های اطراف سرسبز هستند.",
+  "en": "The surrounding hills are green."
+ },
+ "team": {
+  "text": "Our team won the final match.",
+  "fa": "تیم ما فینال را برد.",
+  "en": "Our team won the final match."
+ },
+ "class": {
+  "text": "The class starts with a review.",
+  "fa": "درس با مرور شروع می‌شود.",
+  "en": "The class starts with a review."
+ },
+ "crumbling": {
+  "text": "The crumbling wall needs repair.",
+  "fa": "دیوار فروریخته به ترمیم نیاز دارد.",
+  "en": "The crumbling wall needs repair."
+ },
+ "daydream": {
+  "text": "Stop daydreaming and focus.",
+  "fa": "رویاپردازی را کنار بگذار و تمرکز کن.",
+  "en": "Stop daydreaming and focus."
+ },
+ "eighteen": {
+  "text": "She left home at eighteen.",
+  "fa": "هجده سالگی از خانه رفت.",
+  "en": "She left home at eighteen."
+ },
+ "grams": {
+  "text": "Add twenty grams of sugar.",
+  "fa": "بیست گرم شکر اضافه کن.",
+  "en": "Add twenty grams of sugar."
+ },
+ "mad": {
+  "text": "He was mad about the delay.",
+  "fa": "از تأخیر عصبانی بود.",
+  "en": "He was mad about the delay."
+ },
+ "motherland": {
+  "text": "They sang for their motherland.",
+  "fa": "برای میهن‌شان خواندند.",
+  "en": "They sang for their motherland."
+ },
+ "pastries": {
+  "text": "The bakery sells fresh pastries.",
+  "fa": "نانوایی شیرینی تازه می‌فروشد.",
+  "en": "The bakery sells fresh pastries."
+ },
+ "pipe": {
+  "text": "Water dripped from the old pipe.",
+  "fa": "آب از لولهٔ کهنه چکه می‌کرد.",
+  "en": "Water dripped from the old pipe."
+ },
+ "scream": {
+  "text": "The thrill made her scream.",
+  "fa": "هیجانش را وادار به جیغ کرد.",
+  "en": "The thrill made her scream."
+ },
+ "sinking": {
+  "text": "The ship is sinking slowly.",
+  "fa": "کشتی آرام دارد غرق می‌شود.",
+  "en": "The ship is sinking slowly."
+ },
+ "slowly": {
+  "text": "Read the text slowly and clearly.",
+  "fa": "متن را آرام و شمرده بخوان.",
+  "en": "Read the text slowly and clearly."
+ },
+ "stuck": {
+  "text": "The window is stuck shut.",
+  "fa": "پنجره گیر کرده و باز نمی‌شود.",
+  "en": "The window is stuck shut."
+ },
+ "upper": {
+  "text": "The upper floor is still empty.",
+  "fa": "طبقهٔ بالا هنوز خالی است.",
+  "en": "The upper floor is still empty."
+ },
+ "wasting": {
+  "text": "Stop wasting time on this.",
+  "fa": "دست از تلف کردن وقت بردار.",
+  "en": "Stop wasting time on this."
+ },
+ "worst": {
+  "text": "That was the worst storm in years.",
+  "fa": "بدترین طوفان سال‌ها بود.",
+  "en": "That was the worst storm in years."
+ },
+ "flies": {
+  "text": "Flies buzz around the fruit.",
+  "fa": "مگس‌ها دور میوه می‌چرخند.",
+  "en": "Flies buzz around the fruit."
+ },
+ "sells": {
+  "text": "The stall sells fresh herbs.",
+  "fa": "بقالی سبزی تازه می‌فروشد.",
+  "en": "The stall sells fresh herbs."
+ },
+ "afloat": {
+  "text": "The raft stayed afloat somehow.",
+  "fa": "به هر طریق شناور ماند.",
+  "en": "The raft stayed afloat somehow."
+ },
+ "bank": {
+  "text": "The bank closes at four.",
+  "fa": "بانک ساعت چهار بسته می‌شود.",
+  "en": "The bank closes at four."
+ },
+ "beating": {
+  "text": "My heart was beating fast.",
+  "fa": "قلبم تند می‌زد.",
+  "en": "My heart was beating fast."
+ },
+ "visiting": {
+  "text": "We enjoy visiting museums.",
+  "fa": "از بازدید موزه لذت می‌بریم.",
+  "en": "We enjoy visiting museums."
+ },
+ "answer's": {
+  "text": "The answer's at the back of the book.",
+  "fa": "جواب انتهای کتاب است.",
+  "en": "The answer's at the back of the book."
+ },
+ "clue": {
+  "text": "The detective found an important clue.",
+  "fa": "کارآگاه سرنخ مهمی پیدا کرد.",
+  "en": "The detective found an important clue."
+ },
+ "create": {
+  "text": "Artists create beauty from nothing.",
+  "fa": "هنرمندان از هیچ زیبایی می‌آفرینند.",
+  "en": "Artists create beauty from nothing."
+ },
+ "door": {
+  "text": "Someone is at the door.",
+  "fa": "کسی پشت در است.",
+  "en": "Someone is at the door."
+ },
+ "exactly": {
+  "text": "That's exactly what I needed.",
+  "fa": "دقیقاً همان چیزی بود که می‌خواستم.",
+  "en": "That's exactly what I needed."
+ },
+ "failure": {
+  "text": "Failure teaches valuable lessons.",
+  "fa": "شکست درس‌های ارزشمندی دارد.",
+  "en": "Failure teaches valuable lessons."
+ },
+ "favourite": {
+  "text": "What's your favourite season?",
+  "fa": "فصل مورد علاقه‌ات چیست؟",
+  "en": "What's your favourite season?"
+ },
+ "haven't": {
+  "text": "I haven't heard from her lately.",
+  "fa": "اخیراً خبری ازش ندارم.",
+  "en": "I haven't heard from her lately."
+ },
+ "meet": {
+  "text": "Let's meet at the station at six.",
+  "fa": "ساعت شش ایستگاه قرار بگذاریم.",
+  "en": "Let's meet at the station at six."
+ },
+ "aiming": {
+  "text": "She is aiming for a higher score.",
+  "fa": "دارد برای نمرهٔ بالاتر تلاش می‌کند.",
+  "en": "She is aiming for a higher score."
+ },
+ "singer": {
+  "text": "The singer has a powerful voice.",
+  "fa": "خواننده صدای قدرتمندی دارد.",
+  "en": "The singer has a powerful voice."
+ },
+ "write": {
+  "text": "Write your name on the form.",
+  "fa": "نامت را روی فرم بنویس.",
+  "en": "Write your name on the form."
+ },
+ "cds": {
+  "text": "The band still sells its old cds.",
+  "fa": "گروه هنوز سی‌دی‌های قدیمی‌اش را می‌فروشد.",
+  "en": "The band still sells its old cds."
+ },
+ "didn't": {
+  "text": "I didn't expect this surprise.",
+  "fa": "این سورپرایز را انتظار نداشتم.",
+  "en": "I didn't expect this surprise."
+ },
+ "fake": {
+  "text": "The ticket turned out to be fake.",
+  "fa": "بلیط از آب درآمد جعلی باشد.",
+  "en": "The ticket turned out to be fake."
+ },
+ "genre": {
+  "text": "Jazz is my favourite genre.",
+  "fa": "جاز ژانر مورد علاقه‌ام است.",
+  "en": "Jazz is my favourite genre."
+ },
+ "lyrics": {
+  "text": "The lyrics of this song are deep.",
+  "fa": "متن این ترانه عمیق است.",
+  "en": "The lyrics of this song are deep."
+ },
+ "name's": {
+  "text": "My name's Sara; nice to meet you.",
+  "fa": "اسمم ساراست؛ خوشبختم.",
+  "en": "My name's Sara; nice to meet you."
+ },
+ "papers": {
+  "text": "Sign the papers before Friday.",
+  "fa": "قبل از جمعه اسناد را امضا کن.",
+  "en": "Sign the papers before Friday."
+ },
+ "plus": {
+  "text": "The bill was fifty plus tax.",
+  "fa": "حساب پنجاه به‌علاوهٔ مالیات بود.",
+  "en": "The bill was fifty plus tax."
+ },
+ "selling": {
+  "text": "They are selling old furniture.",
+  "fa": "دارند مبلمان کهنه می‌فروشند.",
+  "en": "They are selling old furniture."
+ },
+ "shows": {
+  "text": "The museum shows ancient coins.",
+  "fa": "موزه سکه‌های کهن را به نمایش می‌گذارد.",
+  "en": "The museum shows ancient coins."
+ },
+ "songs": {
+  "text": "These songs remind me of summer.",
+  "fa": "این ترانه‌ها یاد تابستان را زنده می‌کنند.",
+  "en": "These songs remind me of summer."
+ },
+ "tune": {
+  "text": "Whistle this tune for me.",
+  "fa": "این آهنگ را برایم سوت بزن.",
+  "en": "Whistle this tune for me."
+ },
+ "Lord": {
+  "text": "The lord of the manor welcomed the guests.",
+  "fa": "ارباب قلعه از مهمانان استقبال کرد.",
+  "en": "The lord of the manor welcomed the guests."
+ },
+ "rucksack": {
+  "text": "He packed a rucksack for the hike.",
+  "fa": "برای کوهنوردی کوله بست.",
+  "en": "He packed a trucksack for the hike."
+ }
+}
