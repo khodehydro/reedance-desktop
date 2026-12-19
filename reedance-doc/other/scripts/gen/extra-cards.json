@@ -3607,5 +3607,201 @@
       "translationFa": "آقای اسمیت همسایهٔ جدید ماست.",
       "translationEn": "Mr. Smith is the new neighbour."
     }
+  },
+  "en:mistakes": {
+    "lexemeId": "en:mistakes",
+    "lemma": "mistakes",
+    "normalizedKey": "mistakes",
+    "translationFa": "اشتباه‌ها",
+    "translationEn": "mistakes",
+    "ipa": "/mɪˈsteɪks/",
+    "faReading": "میستِیکس",
+    "partFa": "اسم (جمع)",
+    "partEn": "noun (plural)",
+    "tone": "amber",
+    "example": {
+      "text": "We learned from our mistakes.",
+      "translationFa": "از اشتباه‌هامون درس گرفتیم.",
+      "translationEn": "Our errors taught us something."
+    }
+  },
+  "en:mention": {
+    "lexemeId": "en:mention",
+    "lemma": "mention",
+    "normalizedKey": "mention",
+    "translationFa": "نام بردن؛ اشاره کردن",
+    "translationEn": "to speak about something briefly",
+    "ipa": "/ˈmenʃn/",
+    "faReading": "منشن",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "She mentioned your name at dinner.",
+      "translationFa": "او اسم تو رو شام گفت.",
+      "translationEn": "She brought up your name during the meal."
+    },
+    "synonyms": [
+      {
+        "text": "say",
+        "translationFa": "گفتن",
+        "translationEn": "to speak"
+      },
+      {
+        "text": "name",
+        "translationFa": "نام بردن",
+        "translationEn": "to call by name"
+      }
+    ]
+  },
+  "en:filter": {
+    "lexemeId": "en:filter",
+    "lemma": "filter",
+    "normalizedKey": "filter",
+    "translationFa": "فیلتر (عکس یا پالایش)",
+    "translationEn": "a screen that removes what you do not want",
+    "ipa": "/ˈfɪltər/",
+    "faReading": "فیلتر",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "She applied a soft filter to the photo.",
+      "translationFa": "یه فیلتر ملایم روی عکس انداخت.",
+      "translationEn": "She put a gentle filter on the picture."
+    }
+  },
+  "en:attention": {
+    "lexemeId": "en:attention",
+    "lemma": "attention",
+    "normalizedKey": "attention",
+    "translationFa": "توجّه؛ تمرکز",
+    "translationEn": "the act of concentrating on someone or something",
+    "ipa": "/əˈtenʃn/",
+    "faReading": "اَتِنشن",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "apricot",
+    "example": {
+      "text": "The baby needs your attention now.",
+      "translationFa": "بچه الان به توجهت نیاز داره.",
+      "translationEn": "The child needs your focus right now."
+    }
+  },
+  "en:asset": {
+    "lexemeId": "en:asset",
+    "lemma": "asset",
+    "normalizedKey": "asset",
+    "translationFa": "دارایی؛ سرمایه",
+    "translationEn": "something valuable that you own",
+    "ipa": "/ˈæset/",
+    "faReading": " اَسِت",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "A house is a long-term asset.",
+      "translationFa": "خانه یه دارایی بلندمدته.",
+      "translationEn": "Property is a long-term possession."
+    }
+  },
+  "en:gorgeous": {
+    "lexemeId": "en:gorgeous",
+    "lemma": "gorgeous",
+    "normalizedKey": "gorgeous",
+    "translationFa": "بسیار قشنگ؛ خیره‌کننده",
+    "translationEn": "very beautiful and attractive",
+    "ipa": "/ˈɡɔːrdʒəs/",
+    "faReading": "گورجِس",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "rose",
+    "example": {
+      "text": "The sunset over the lake was gorgeous.",
+      "translationFa": "غروبِ روی دریاچه خیره‌کننده بود.",
+      "translationEn": "The evening view by the lake was stunning."
+    },
+    "synonyms": [
+      {
+        "text": "beautiful",
+        "translationFa": "قشنگ",
+        "translationEn": "pleasing to look at"
+      },
+      {
+        "text": "stunning",
+        "translationFa": "خیره‌کننده",
+        "translationEn": "extremely impressive"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "ugly",
+        "translationFa": "زشت",
+        "translationEn": "unpleasant to look at"
+      }
+    ]
+  },
+  "en:cookin": {
+    "lexemeId": "en:cookin",
+    "lemma": "cookin'",
+    "normalizedKey": "cookin'",
+    "translationFa": "پختن (شکل کشیدهٔ گفتاری cook+in')",
+    "translationEn": "cooking — the spoken -ing form of cook",
+    "ipa": "/ˈkʊkɪn/",
+    "faReading": "کوکین",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "She was cookin' dinner when I arrived.",
+      "translationFa": "وقتی رسیدم داشت شام می‌پخت.",
+      "translationEn": "She was preparing the meal when I got there."
+    },
+    "synonyms": [
+      {
+        "text": "cook",
+        "translationFa": "پختن",
+        "translationEn": "to prepare food"
+      },
+      {
+        "text": "prepare",
+        "translationFa": "آماده کردن",
+        "translationEn": "to get ready"
+      }
+    ]
+  },
+  "en:bread": {
+    "lexemeId": "en:bread",
+    "lemma": "bread",
+    "normalizedKey": "bread",
+    "translationFa": "نان؛ پول (عامیانه)",
+    "translationEn": "loaf of food; slang for money",
+    "ipa": "/bred/",
+    "faReading": "برِد",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "We bought fresh bread from the bakery.",
+      "translationFa": "نان تازه از نانوایی خریدیم.",
+      "translationEn": "We got fresh loaves from the bakery."
+    }
+  },
+  "en:equity": {
+    "lexemeId": "en:equity",
+    "lemma": "equity",
+    "normalizedKey": "equity",
+    "translationFa": "سهم؛ برابریِ ارزش",
+    "translationEn": "the value of something minus what you owe",
+    "ipa": "/ˈekwəti/",
+    "faReading": "اِکویتی",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "She built equity in her first home.",
+      "translationFa": "اولین خونه‌اش براش سهم ساخت.",
+      "translationEn": "Her first house gained value for her."
+    }
   }
 }

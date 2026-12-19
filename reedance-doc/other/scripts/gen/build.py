@@ -906,7 +906,9 @@ def main() -> int:
         [lex for lex in used_order if freq.get(lex, 0) > 0],
         key=lambda lex: (-(content_weight(lex)), -freq[lex], used_order.index(lex)),
     )
-    hl_vocab = [lex for lex in ranked_vocab if content_weight(lex) > -100][: spec.get("highlightVocabCount", 8)]
+    # validator share caps: vocab max(3, ceil(total*0.4)), grammar max(1, ceil(total*0.5))
+    hl_vocab_cap = max(3, (2 * len(vocabulary) + 4) // 5)
+    hl_vocab = [lex for lex in ranked_vocab if content_weight(lex) > -100][: min(spec.get("highlightVocabCount", 8), hl_vocab_cap)]
     # keep only linked everywhere (they are, by construction)
 
     grammar_rank = sorted(grammar, key=lambda g: (
@@ -915,7 +917,7 @@ def main() -> int:
         2 if g["tagEn"] not in ("Articles", "Pronouns", "Conjunction", "Preposition") else 3,
         g["id"],
     ))
-    hl_grammar = grammar_rank[:3]
+    hl_grammar = grammar_rank[: max(1, (len(grammar) + 1) // 2)][:3]
     sentence_rank = sorted(sentences, key=lambda s: 0 if s["kind"] in ("idiom", "phrasalVerb") else 1)
     hl_sentences = sentence_rank[:5]
 
