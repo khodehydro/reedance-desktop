@@ -19883,11 +19883,6 @@
         "grammarId": "g-phrase",
         "reasonFa": "Key phrase",
         "reasonEn": "Key phrase"
-      },
-      {
-        "grammarId": "g-imagery",
-        "reasonFa": "Imagery and mood",
-        "reasonEn": "Imagery and mood"
       }
     ],
     "sentences": [

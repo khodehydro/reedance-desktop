@@ -1906,7 +1906,7 @@
       "translationEn": "(Mehruni do nain lubhaaye)",
       "tokens": [
         {
-          "surface": "(Mehruni",
+          "surface": "Mehruni",
           "translationFa": "واژهٔ «(Mehruni»",
           "translationEn": "(mehruni"
         },
@@ -1922,7 +1922,7 @@
           "translationEn": "nain"
         },
         {
-          "surface": "lubhaaye)",
+          "surface": "lubhaaye",
           "translationFa": "واژهٔ «lubhaaye)»",
           "translationEn": "lubhaaye)"
         }
@@ -1972,7 +1972,7 @@
       "translationEn": "(Noor da mainu ghutt pilaaye)",
       "tokens": [
         {
-          "surface": "(Noor",
+          "surface": "Noor",
           "translationFa": "واژهٔ «(Noor»",
           "translationEn": "(noor"
         },
@@ -1992,7 +1992,7 @@
           "translationEn": "ghutt"
         },
         {
-          "surface": "pilaaye)",
+          "surface": "pilaaye",
           "translationFa": "واژهٔ «pilaaye)»",
           "translationEn": "pilaaye)"
         }
@@ -2005,7 +2005,7 @@
       "translationEn": "(Jindri ban jaaye)",
       "tokens": [
         {
-          "surface": "(Jindri",
+          "surface": "Jindri",
           "translationFa": "واژهٔ «(Jindri»",
           "translationEn": "(jindri"
         },
@@ -2016,7 +2016,7 @@
           "lexemeId": "en:ban"
         },
         {
-          "surface": "jaaye)",
+          "surface": "jaaye",
           "translationFa": "jaaye",
           "translationEn": "jaaye",
           "lexemeId": "en:jaaye"
@@ -11348,11 +11348,6 @@
         "grammarId": "g-phrase",
         "reasonFa": "Key phrase",
         "reasonEn": "Key phrase"
-      },
-      {
-        "grammarId": "g-imagery",
-        "reasonFa": "Imagery and mood",
-        "reasonEn": "Imagery and mood"
       }
     ],
     "sentences": [
@@ -13406,7 +13401,6 @@
   "echo": {
     "version": 1,
     "lineIds": [
-      "line-1",
       "line-7",
       "line-13",
       "line-19",

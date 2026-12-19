@@ -2387,7 +2387,7 @@
       "translationEn": "(Put it off)",
       "tokens": [
         {
-          "surface": "(Put",
+          "surface": "Put",
           "translationFa": "put",
           "translationEn": "put",
           "lexemeId": "en:put"
@@ -2399,7 +2399,7 @@
           "lexemeId": "en:it"
         },
         {
-          "surface": "off)",
+          "surface": "off",
           "translationFa": "off",
           "translationEn": "off",
           "lexemeId": "en:off"
@@ -2413,7 +2413,7 @@
       "translationEn": "(Put it off)",
       "tokens": [
         {
-          "surface": "(Put",
+          "surface": "Put",
           "translationFa": "put",
           "translationEn": "put",
           "lexemeId": "en:put"
@@ -2425,7 +2425,7 @@
           "lexemeId": "en:it"
         },
         {
-          "surface": "off)",
+          "surface": "off",
           "translationFa": "off",
           "translationEn": "off",
           "lexemeId": "en:off"
@@ -2439,7 +2439,7 @@
       "translationEn": "(Put it off)",
       "tokens": [
         {
-          "surface": "(Put",
+          "surface": "Put",
           "translationFa": "put",
           "translationEn": "put",
           "lexemeId": "en:put"
@@ -2451,7 +2451,7 @@
           "lexemeId": "en:it"
         },
         {
-          "surface": "off)",
+          "surface": "off",
           "translationFa": "off",
           "translationEn": "off",
           "lexemeId": "en:off"
@@ -10900,11 +10900,6 @@
         "grammarId": "g-phrase",
         "reasonFa": "Key phrase",
         "reasonEn": "Key phrase"
-      },
-      {
-        "grammarId": "g-imagery",
-        "reasonFa": "Imagery and mood",
-        "reasonEn": "Imagery and mood"
       }
     ],
     "sentences": [

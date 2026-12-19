@@ -2391,7 +2391,7 @@
       "translationEn": "(Get up, get up)",
       "tokens": [
         {
-          "surface": "(Get",
+          "surface": "Get",
           "translationFa": "بلند شو، برخیز",
           "translationEn": "to get up",
           "lexemeId": "en:get"
@@ -2409,7 +2409,7 @@
           "lexemeId": "en:get"
         },
         {
-          "surface": "up)",
+          "surface": "up",
           "translationFa": "بلند شو، برخیز",
           "translationEn": "to get up",
           "lexemeId": "en:up"
@@ -2423,7 +2423,7 @@
       "translationEn": "(Get up, get up)",
       "tokens": [
         {
-          "surface": "(Get",
+          "surface": "Get",
           "translationFa": "بلند شو، برخیز",
           "translationEn": "to get up",
           "lexemeId": "en:get"
@@ -2441,7 +2441,7 @@
           "lexemeId": "en:get"
         },
         {
-          "surface": "up)",
+          "surface": "up",
           "translationFa": "بلند شو، برخیز",
           "translationEn": "to get up",
           "lexemeId": "en:up"
@@ -2455,7 +2455,7 @@
       "translationEn": "(Get up, get up)",
       "tokens": [
         {
-          "surface": "(Get",
+          "surface": "Get",
           "translationFa": "بلند شو، برخیز",
           "translationEn": "to get up",
           "lexemeId": "en:get"
@@ -2473,7 +2473,7 @@
           "lexemeId": "en:get"
         },
         {
-          "surface": "up)",
+          "surface": "up",
           "translationFa": "بلند شو، برخیز",
           "translationEn": "to get up",
           "lexemeId": "en:up"
@@ -13159,7 +13159,6 @@
       "line-9",
       "line-13",
       "line-17",
-      "line-21",
       "line-25",
       "line-29",
       "line-33",

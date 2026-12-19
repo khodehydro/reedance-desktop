@@ -849,7 +849,7 @@
       "translationEn": "(Pa-pa-pa-pa-pa-pa)",
       "tokens": [
         {
-          "surface": "(Pa-pa-pa-pa-pa-pa)",
+          "surface": "Pa-pa-pa-pa-pa-pa",
           "translationFa": "آوای ریتمیک",
           "translationEn": "rhythmic vocalization"
         }
@@ -862,7 +862,7 @@
       "translationEn": "(Pa-pa-pa-pa-pa-pa)",
       "tokens": [
         {
-          "surface": "(Pa-pa-pa-pa-pa-pa)",
+          "surface": "Pa-pa-pa-pa-pa-pa",
           "translationFa": "آوای ریتمیک",
           "translationEn": "rhythmic vocalization"
         }
@@ -8732,11 +8732,6 @@
         "grammarId": "g-phrase",
         "reasonFa": "Key phrase",
         "reasonEn": "Key phrase"
-      },
-      {
-        "grammarId": "g-imagery",
-        "reasonFa": "Imagery and mood",
-        "reasonEn": "Imagery and mood"
       }
     ],
     "sentences": [
@@ -9810,8 +9805,7 @@
       "line-11",
       "line-13",
       "line-15",
-      "line-17",
-      "line-19"
+      "line-17"
     ]
   }
 }

@@ -10328,11 +10328,6 @@
         "grammarId": "g-phrase",
         "reasonFa": "Key phrase",
         "reasonEn": "Key phrase"
-      },
-      {
-        "grammarId": "g-imagery",
-        "reasonFa": "Imagery and mood",
-        "reasonEn": "Imagery and mood"
       }
     ],
     "sentences": [
@@ -11810,10 +11805,8 @@
       "line-1",
       "line-6",
       "line-11",
-      "line-16",
       "line-21",
       "line-26",
-      "line-31",
       "line-36",
       "line-41",
       "line-46"

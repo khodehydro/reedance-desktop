@@ -939,7 +939,7 @@
       "translationEn": "(Ooh, ooh, ooh, ooh, ooh, ooh)",
       "tokens": [
         {
-          "surface": "(Ooh,",
+          "surface": "Ooh,",
           "translationFa": "ooh",
           "translationEn": "ooh",
           "lexemeId": "en:ooh"
@@ -969,7 +969,7 @@
           "lexemeId": "en:ooh"
         },
         {
-          "surface": "ooh)",
+          "surface": "ooh",
           "translationFa": "ooh",
           "translationEn": "ooh",
           "lexemeId": "en:ooh"
@@ -1263,7 +1263,7 @@
       "translationEn": "(Ooh, ooh, ooh, ooh, ooh, ooh)",
       "tokens": [
         {
-          "surface": "(Ooh,",
+          "surface": "Ooh,",
           "translationFa": "ooh",
           "translationEn": "ooh",
           "lexemeId": "en:ooh"
@@ -1293,7 +1293,7 @@
           "lexemeId": "en:ooh"
         },
         {
-          "surface": "ooh)",
+          "surface": "ooh",
           "translationFa": "ooh",
           "translationEn": "ooh",
           "lexemeId": "en:ooh"
@@ -3658,7 +3658,7 @@
       "translationEn": "(Ooh, ooh, ooh, ooh, ooh, ooh)",
       "tokens": [
         {
-          "surface": "(Ooh,",
+          "surface": "Ooh,",
           "translationFa": "ooh",
           "translationEn": "ooh",
           "lexemeId": "en:ooh"
@@ -3688,7 +3688,7 @@
           "lexemeId": "en:ooh"
         },
         {
-          "surface": "ooh)",
+          "surface": "ooh",
           "translationFa": "ooh",
           "translationEn": "ooh",
           "lexemeId": "en:ooh"
@@ -11711,11 +11711,6 @@
         "grammarId": "g-phrase",
         "reasonFa": "Key phrase",
         "reasonEn": "Key phrase"
-      },
-      {
-        "grammarId": "g-imagery",
-        "reasonFa": "Imagery and mood",
-        "reasonEn": "Imagery and mood"
       }
     ],
     "sentences": [

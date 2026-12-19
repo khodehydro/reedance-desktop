@@ -1731,7 +1731,7 @@
       "translationEn": "(No, no, no)",
       "tokens": [
         {
-          "surface": "(No,",
+          "surface": "No,",
           "translationFa": "نه، نه",
           "translationEn": "no",
           "lexemeId": "en:no"
@@ -1743,7 +1743,7 @@
           "lexemeId": "en:no"
         },
         {
-          "surface": "no)",
+          "surface": "no",
           "translationFa": "نه، نه",
           "translationEn": "no",
           "lexemeId": "en:no"
