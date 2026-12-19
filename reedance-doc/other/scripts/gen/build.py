@@ -1179,9 +1179,10 @@ def main() -> int:
                     break
         if not ctx or not answer or len(ctx) > 200:
             continue
-        if ctx in typing_ctx_seen:
+        ctx_key = re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", ctx.lower())).strip()
+        if ctx_key in typing_ctx_seen:
             continue
-        typing_ctx_seen.add(ctx)
+        typing_ctx_seen.add(ctx_key)
         conj_used.add(lemma)
         questions.append({
             "id": qid(f"q-conj-{surface_key(lemma)}"),
@@ -1396,10 +1397,11 @@ def main() -> int:
             (t["surface"].replace(tok["surface"], "____", 1) if i == idx else t["surface"])
             for i, t in enumerate(e["tokens"])
         )
-        if context in typing_ctx_seen:
+        context_key = re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", context.lower())).strip()
+        if context_key in typing_ctx_seen:
             used_gap_lines.add(e["id"])
             continue
-        typing_ctx_seen.add(context)
+        typing_ctx_seen.add(context_key)
         used_gap_lines.add(e["id"])
         questions.append({
             "id": qid(f"q-gap-{e['id']}"),

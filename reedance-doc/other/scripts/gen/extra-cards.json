@@ -4721,5 +4721,293 @@
         "faReading": "اکروس"
       }
     ]
+  },
+  "en:whole": {
+    "lexemeId": "en:whole",
+    "lemma": "whole",
+    "normalizedKey": "whole",
+    "translationFa": "کل، تمام",
+    "translationEn": "whole; complete",
+    "ipa": "/hoʊl/",
+    "faReading": "هول",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "example": {
+      "text": "I ate the whole pizza by myself.",
+      "translationFa": "کل پیتزا رو خودم خوردم.",
+      "translationEn": "I ate the whole pizza by myself."
+    },
+    "synonyms": [
+      {
+        "text": "entire",
+        "translationFa": "کل، تمام",
+        "translationEn": "entire",
+        "faReading": "انتایر"
+      }
+    ]
+  },
+  "en:spare": {
+    "lexemeId": "en:spare",
+    "lemma": "spare",
+    "normalizedKey": "spare",
+    "translationFa": "اضافه ماندن؛ دریغ کردن",
+    "translationEn": "to free; to have left over",
+    "ipa": "/sper/",
+    "faReading": "سپِر",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "example": {
+      "text": "Do you have any spare time this week?",
+      "translationFa": "این هفته وقتِ اضافه‌ای داری؟",
+      "translationEn": "Do you have any spare time this week?"
+    },
+    "synonyms": [
+      {
+        "text": "free",
+        "translationFa": "آزاد کردن",
+        "translationEn": "to free",
+        "faReading": "فری"
+      }
+    ]
+  },
+  "en:point": {
+    "lexemeId": "en:point",
+    "lemma": "point",
+    "normalizedKey": "point",
+    "translationFa": "نکته، نقطه",
+    "translationEn": "an idea or detail",
+    "ipa": "/pɔɪnt/",
+    "faReading": "پوینت",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "She made a good point in the meeting.",
+      "translationFa": "توی جلسه یه نکتهٔ خوب گفت.",
+      "translationEn": "She made a good point in the meeting."
+    },
+    "synonyms": [
+      {
+        "text": "detail",
+        "translationFa": "جزئیات",
+        "translationEn": "detail",
+        "faReading": "دیتیل"
+      }
+    ]
+  },
+  "en:princess": {
+    "lexemeId": "en:princess",
+    "lemma": "princess",
+    "normalizedKey": "princess",
+    "translationFa": "شاهدخت",
+    "translationEn": "a king's daughter",
+    "ipa": "/ˈprɪnsəs/",
+    "faReading": "پرنسِس",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "The princess waved from the balcony.",
+      "translationFa": "شاهدخت از بالکن دست تکون داد.",
+      "translationEn": "The princess waved from the balcony."
+    },
+    "synonyms": [
+      {
+        "text": "royal",
+        "translationFa": "خاندانِ سلطنتی",
+        "translationEn": "royal",
+        "faReading": "رویال"
+      }
+    ]
+  },
+  "en:carpet": {
+    "lexemeId": "en:carpet",
+    "lemma": "carpet",
+    "normalizedKey": "carpet",
+    "translationFa": "فرش، قالیچه",
+    "translationEn": "a floor covering",
+    "ipa": "/ˈkɑːrpɪt/",
+    "faReading": "کارپِت",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "They bought a new carpet for the living room.",
+      "translationFa": "یه فرش تازه برای پذیرایی خریدن.",
+      "translationEn": "They bought a new carpet for the living room."
+    },
+    "synonyms": [
+      {
+        "text": "rug",
+        "translationFa": "گلیمِ کوچک",
+        "translationEn": "rug",
+        "faReading": "رَگ"
+      }
+    ]
+  },
+  "en:shooting": {
+    "lexemeId": "en:shooting",
+    "lemma": "shooting",
+    "normalizedKey": "shooting",
+    "translationFa": "تیراندازی؛ دنباله‌دار",
+    "translationEn": "moving fast; firing",
+    "ipa": "/ˈʃuːtɪŋ/",
+    "faReading": "شوتینگ",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "example": {
+      "text": "A shooting star crossed the sky.",
+      "translationFa": "یه ستارهٔ دنباله‌دار از آسمون رد شد.",
+      "translationEn": "A shooting star crossed the sky."
+    },
+    "synonyms": [
+      {
+        "text": "rapid",
+        "translationFa": "سریع",
+        "translationEn": "rapid",
+        "faReading": "رَپید"
+      }
+    ]
+  },
+  "en:thrilling": {
+    "lexemeId": "en:thrilling",
+    "lemma": "thrilling",
+    "normalizedKey": "thrilling",
+    "translationFa": "هیجان‌انگیز",
+    "translationEn": "exciting intensely",
+    "ipa": "/ˈθrɪlɪŋ/",
+    "faReading": "ثریلینگ",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "example": {
+      "text": "The roller coaster was a thrilling ride.",
+      "translationFa": "سواریِ ترن هوایی هیجان‌انگیز بود.",
+      "translationEn": "The roller coaster was a thrilling ride."
+    },
+    "synonyms": [
+      {
+        "text": "exciting",
+        "translationFa": "هیجان‌انگیز",
+        "translationEn": "exciting",
+        "faReading": "اِکسایتینگ"
+      }
+    ]
+  },
+  "en:dazzling": {
+    "lexemeId": "en:dazzling",
+    "lemma": "dazzling",
+    "normalizedKey": "dazzling",
+    "translationFa": "خیره‌کننده",
+    "translationEn": "very impressive",
+    "ipa": "/ˈdæzlɪŋ/",
+    "faReading": "دَزلینگ",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "example": {
+      "text": "Her dazzling smile lit up the room.",
+      "translationFa": "لبخندِ خیره‌کننده‌اش اتاق رو روشن کرد.",
+      "translationEn": "Her dazzling smile lit up the room."
+    },
+    "synonyms": [
+      {
+        "text": "stunning",
+        "translationFa": "حیرت‌انگیز",
+        "translationEn": "stunning",
+        "faReading": "استَنینگ"
+      }
+    ]
+  },
+  "en:wondrous": {
+    "lexemeId": "en:wondrous",
+    "lemma": "wondrous",
+    "normalizedKey": "wondrous",
+    "translationFa": "شگفت‌انگیز",
+    "translationEn": "amazing; wonderful",
+    "ipa": "/ˈwʌndərəs/",
+    "faReading": "وَندرِس",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "example": {
+      "text": "We watched the wondrous northern lights.",
+      "translationFa": "شفقِ شمالیِ شگفت‌انگیز رو تماشا کردیم.",
+      "translationEn": "We watched the wondrous northern lights."
+    },
+    "synonyms": [
+      {
+        "text": "marvelous",
+        "translationFa": "شگفت‌انگیز",
+        "translationEn": "marvelous",
+        "faReading": "ماروِلَس"
+      }
+    ]
+  },
+  "en:unbelievable": {
+    "lexemeId": "en:unbelievable",
+    "lemma": "unbelievable",
+    "normalizedKey": "unbelievable",
+    "translationFa": "باورنکردنی",
+    "translationEn": "hard to believe",
+    "ipa": "/ˌʌnbɪˈliːvəbl/",
+    "faReading": "آنبلیوِیبل",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "example": {
+      "text": "The team scored an unbelievable goal.",
+      "translationFa": "تیم یه گلِ باورنکردنی زد.",
+      "translationEn": "The team scored an unbelievable goal."
+    },
+    "synonyms": [
+      {
+        "text": "incredible",
+        "translationFa": "باورنکردنی",
+        "translationEn": "incredible",
+        "faReading": "اِنکرِدیبل"
+      }
+    ]
+  },
+  "en:endless": {
+    "lexemeId": "en:endless",
+    "lemma": "endless",
+    "normalizedKey": "endless",
+    "translationFa": "بی‌انتها",
+    "translationEn": "having no end",
+    "ipa": "/ˈendləs/",
+    "faReading": "اِندلِس",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "example": {
+      "text": "The desert seemed endless.",
+      "translationFa": "بیابون بی‌انتها به نظر می‌رسید.",
+      "translationEn": "The desert seemed endless."
+    },
+    "synonyms": [
+      {
+        "text": "limitless",
+        "translationFa": "بی‌کران",
+        "translationEn": "limitless",
+        "faReading": "لیمِتلِس"
+      }
+    ]
+  },
+  "en:fantastic": {
+    "lexemeId": "en:fantastic",
+    "lemma": "fantastic",
+    "normalizedKey": "fantastic",
+    "translationFa": "شگفت‌انگیز، عالی",
+    "translationEn": "excellent; wonderful",
+    "ipa": "/fænˈtæstɪk/",
+    "faReading": "فَنتاستیک",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "example": {
+      "text": "We had a fantastic time in Paris.",
+      "translationFa": "وقتِ شگفت‌انگیزی در پاریس داشتیم.",
+      "translationEn": "We had a fantastic time in Paris."
+    },
+    "synonyms": [
+      {
+        "text": "excellent",
+        "translationFa": "عالی",
+        "translationEn": "excellent",
+        "faReading": "اِکسِلِنت"
+      }
+    ]
   }
 }
