@@ -62,55 +62,6 @@
       ]
     }
   ],
-  "story": {
-    "title": "Night on the avenue",
-    "pages": [
-      {
-        "id": "night-page-1",
-        "lines": [
-          {
-            "id": "night-line-1",
-            "text": "The street is empty after midnight.",
-            "translationFa": "بعد از نیمه‌شب خیابان خالی است.",
-            "translationEn": "The street is empty after midnight.",
-            "tokens": [
-              {
-                "surface": "The",
-                "translationFa": "—",
-                "translationEn": "the"
-              },
-              {
-                "surface": "street",
-                "translationFa": "خیابان",
-                "translationEn": "street"
-              },
-              {
-                "surface": "is",
-                "translationFa": "است",
-                "translationEn": "is"
-              },
-              {
-                "surface": "empty",
-                "translationFa": "خالی",
-                "translationEn": "empty",
-                "lexemeId": "en:quiet"
-              },
-              {
-                "surface": "after",
-                "translationFa": "بعد از",
-                "translationEn": "after"
-              },
-              {
-                "surface": "midnight.",
-                "translationFa": "نیمه‌شب.",
-                "translationEn": "midnight"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
   "vocabulary": [
     {
       "lexemeId": "en:quiet",

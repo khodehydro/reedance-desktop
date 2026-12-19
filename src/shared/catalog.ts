@@ -120,7 +120,7 @@ export interface SongCatalog extends CatalogBase {
   displayVersion: string;
   durationMs: number;
   credits: { audio: string; lyrics: string; cover?: string };
-  has: { story: boolean; storyAudio: boolean; voices: boolean; gapFill: boolean; echo: boolean; highlights: boolean; cover: boolean };
+  has: { voices: boolean; gapFill: boolean; echo: boolean; highlights: boolean; cover: boolean };
   counts: {
     lyricLines: number;
     vocabulary: number;
@@ -129,8 +129,6 @@ export interface SongCatalog extends CatalogBase {
     notes: CatalogKindCounts<NoteKind>;
     vocabularyTables: number;
     questions: CatalogQuestionCounts;
-    storyPages: number;
-    storyLines: number;
     voiceBoxes: number;
     voiceChecks: number;
     gapFill: { easy: number; medium: number; hard: number };
@@ -140,7 +138,6 @@ export interface SongCatalog extends CatalogBase {
   grammar: CatalogGrammar[];
   sentences: CatalogSentence[];
   notes: CatalogNote[];
-  story: { title: string; pages: number; lines: number; audioDurationMs: number | null } | null;
   voices: {
     teacher: { nameFa: string | null; gender: VoiceGender | null };
     totalDurationMs: number;
@@ -302,7 +299,6 @@ function packagePart(facts: PackFacts): { package: CatalogPackage; cover: Catalo
 
 export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
   if (!lesson.release) throw new Error("lesson.json has no release block");
-  const storyLines = lesson.story?.pages.reduce((sum, page) => sum + page.lines.length, 0) ?? 0;
   const gapLevel = (level: "easy" | "medium" | "hard"): number => lesson.gapFill?.levels?.[level]?.filter((row) => row.tokens.length > 0).length ?? 0;
   const boxes = lesson.voices?.boxes ?? [];
   return {
@@ -314,8 +310,6 @@ export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
     durationMs: lesson.media.audio.durationMs,
     credits: { audio: lesson.credits.audio, lyrics: lesson.credits.lyrics, ...(lesson.credits.cover ? { cover: lesson.credits.cover } : {}) },
     has: {
-      story: !!lesson.story,
-      storyAudio: !!lesson.media.storyAudio,
       voices: boxes.length > 0,
       gapFill: !!lesson.gapFill,
       echo: (lesson.echo?.lineIds.length ?? 0) > 0,
@@ -330,8 +324,6 @@ export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
       notes: kindCounts(NOTE_KINDS, lesson.notes),
       vocabularyTables: lesson.vocabularyTables.length,
       questions: questionCounts(lesson.questions),
-      storyPages: lesson.story?.pages.length ?? 0,
-      storyLines,
       voiceBoxes: boxes.length,
       voiceChecks: boxes.reduce((sum, box) => sum + box.checks.length, 0),
       gapFill: { easy: gapLevel("easy"), medium: gapLevel("medium"), hard: gapLevel("hard") },
@@ -341,14 +333,11 @@ export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
     grammar: lesson.grammar.map(grammar),
     sentences: lesson.sentences.map(sentence),
     notes: lesson.notes.map(note),
-    story: lesson.story
-      ? { title: lesson.story.title, pages: lesson.story.pages.length, lines: storyLines, audioDurationMs: lesson.media.storyAudio?.durationMs ?? null }
-      : null,
     voices: boxes.length
       ? {
           teacher: { nameFa: lesson.voices?.teacher?.nameFa ?? null, gender: lesson.voices?.teacher?.gender ?? null },
-          totalDurationMs: boxes.reduce((sum, box) => sum + (box.audio?.durationMs ?? 0), 0),
-          boxes: boxes.map((box) => ({ id: box.id, titleFa: box.titleFa, focus: box.focus, durationMs: box.audio?.durationMs ?? 0, checks: box.checks.length })),
+          totalDurationMs: lesson.voices?.audio?.durationMs ?? 0,
+          boxes: boxes.map((box) => ({ id: box.id, titleFa: box.titleFa, focus: box.focus, durationMs: 0, checks: box.checks.length })),
         }
       : null,
     highlights: lesson.highlights

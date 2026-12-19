@@ -26,7 +26,6 @@ import {
   readPayload,
   readProjectContent,
   readRights,
-  readStoryMarks,
 } from "./projects";
 import { assembleLesson } from "./lesson";
 import { languageProblems, readLanguageContents } from "./languages";
@@ -295,7 +294,6 @@ function buildLanguageEntries(input: {
   const stored = readLanguageContents(input.projectId);
   if (!stored.length) return parts;
   const marks = readMarks(input.projectId);
-  const storyMarks = readStoryMarks(input.projectId, input.media);
   const rights = readRights(loadProject(input.projectId));
   for (const { language, content } of stored) {
     const check = languageProblems(input.base, content);
@@ -308,7 +306,6 @@ function buildLanguageEntries(input: {
       const assembled = assembleLesson({
         content,
         marks,
-        storyMarks,
         media: input.media,
         rights,
         release: input.release,
@@ -431,17 +428,6 @@ function runSongExport(projectId: string, options: ExportOptions, context: Expor
     entries.push({
       name: `cover.${media.coverExtension}` as "cover.jpg" | "cover.png" | "cover.webp",
       data: coverBytes,
-      compress: true,
-    });
-  }
-  if (media.storyAudioPath && media.storyAudioExtension && media.storyAudioSha256) {
-    const storyBytes = fs.readFileSync(media.storyAudioPath);
-    if (sha256Hex(storyBytes) !== media.storyAudioSha256) {
-      throw new Error("the project story audio copy changed after import; re-select the story audio");
-    }
-    entries.push({
-      name: `story.${media.storyAudioExtension}` as "story.mp3" | "story.m4a" | "story.wav",
-      data: storyBytes,
       compress: true,
     });
   }
@@ -898,22 +884,17 @@ export function verifyArtifacts(input: VerifyInput) {
       if (sha256Hex(coverBytes) !== lesson.media.cover.sha256) throw new Error("cover hash mismatch inside the pack");
       detail.push("cover sha256 ok");
     }
-    if (lesson.media.storyAudio) {
-      const storyBytes = zip.files[lesson.media.storyAudio.path];
-      if (!storyBytes) throw new Error("pack is missing the story audio referenced by lesson.json");
-      if (sha256Hex(storyBytes) !== lesson.media.storyAudio.sha256) throw new Error("story audio hash mismatch inside the pack");
-      detail.push("story audio sha256 ok");
-    }
     const declaredVoices = new Set<string>();
-    for (const box of lesson.voices?.boxes ?? []) {
-      if (!box.audio) throw new Error(`voice box ${box.id} has no audio in lesson.json`);
-      const bytes = zip.files[box.audio.path];
-      if (!bytes) throw new Error(`pack is missing ${box.audio.path} referenced by lesson.json`);
-      if (sha256Hex(bytes) !== box.audio.sha256) throw new Error(`${box.audio.path} hash mismatch inside the pack`);
-      declaredVoices.add(box.audio.path);
-      detail.push(`${box.audio.path} sha256 ok`);
+    const voiceTake = lesson.voices?.audio;
+    if (lesson.voices) {
+      if (!voiceTake) throw new Error("lesson.json voices have no take in lesson.json");
+      const bytes = zip.files[voiceTake.path];
+      if (!bytes) throw new Error(`pack is missing ${voiceTake.path} referenced by lesson.json`);
+      if (sha256Hex(bytes) !== voiceTake.sha256) throw new Error(`${voiceTake.path} hash mismatch inside the pack`);
+      declaredVoices.add(voiceTake.path);
+      detail.push(`${voiceTake.path} sha256 ok`);
     }
-    const strayVoice = zip.entries.find((entry) => entry.name.startsWith("voice-") && !declaredVoices.has(entry.name));
+    const strayVoice = zip.entries.find((entry) => entry.name.startsWith("voice") && !declaredVoices.has(entry.name));
     if (strayVoice) throw new Error(`pack holds ${strayVoice.name} that lesson.json does not declare`);
     // Teaching languages (1.0.75): every lang-XX.json must be a lesson of this same song.
     for (const [name, bytes] of Object.entries(zip.files)) {

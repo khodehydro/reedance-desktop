@@ -8,7 +8,7 @@
   "access": "free",
   "accessTier": "free",
   "packageVersion": 3,
-  "packageSizeBytes": 4486,
+  "packageSizeBytes": 4148,
   "songId": "quiet-step",
   "title": "Quiet Step (test only)",
   "artist": "Reedance Contract Tests",
@@ -20,8 +20,6 @@
     "cover": "Fixture cover"
   },
   "has": {
-    "story": true,
-    "storyAudio": false,
     "voices": false,
     "gapFill": false,
     "echo": false,
@@ -68,8 +66,6 @@
         "speak": 0
       }
     },
-    "storyPages": 1,
-    "storyLines": 2,
     "voiceBoxes": 0,
     "voiceChecks": 0,
     "gapFill": {
@@ -159,23 +155,17 @@
       "titleEn": "Stress on quiet and step"
     }
   ],
-  "story": {
-    "title": "The quiet step",
-    "pages": 1,
-    "lines": 2,
-    "audioDurationMs": null
-  },
   "voices": null,
   "highlights": null,
   "package": {
     "fileName": "v000003.rdpack",
-    "sizeBytes": 4486,
-    "sha256": "5f76e65024620bc0e2cb4a970e0e66498d4b51595211cbaef7c59c64a3851e6b",
+    "sizeBytes": 4148,
+    "sha256": "a144d1d4f590e595b7b1704674b40b0b46296506c2de26ef3fd76504ac0c671a",
     "encryptionKeyId": "enc-main",
     "entries": [
       {
         "name": "lesson.json",
-        "sizeBytes": 15721
+        "sizeBytes": 13258
       },
       {
         "name": "audio.wav",
@@ -187,7 +177,7 @@
       }
     ],
     "storage": {
-      "keptBytes": 15821,
+      "keptBytes": 13358,
       "removableBytes": 64044
     }
   },

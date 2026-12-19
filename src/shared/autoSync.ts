@@ -674,7 +674,7 @@ function offsetIn(envelope: Float32Array, threshold: number, fromMs: number, toM
 
 /** Start a little before the voice onset so the first consonant is not clipped. */
 export const PRE_ROLL_MS = 80;
-/** Pauses up to this long keep the previous line highlighted until the next one starts (story mode). */
+/** Pauses up to this long keep the previous line highlighted until the next one starts (narration mode). */
 export const HOLD_GAP_MS = 1500;
 /** Kept after the last voiced frame so the decay of the final syllable is not cut. */
 export const TAIL_MS = 220;
@@ -683,8 +683,8 @@ export const TAIL_MS = 220;
 export const LYRICS_HOLD_GAP_MS = 2500;
 
 /**
- * `story`: narration read by one voice; short pauses are bridged so the
- * reader's highlight does not flicker between sentences.
+ * `story`: narration read by one voice (teacher voice boxes); short pauses are
+ * bridged so the reader's highlight does not flicker between sentences.
  * `dialogue`: ReeTalk turns; every turn ends where its speaker stops (plus
  * the tail), so "play this turn" never runs into the other speaker's reply.
  * `lyrics`: the sung lyric lines of a song (1.0.36), recognised on the
@@ -797,7 +797,7 @@ const MIN_LINE_MS = 200;
 const OFF_VOICE_SLACK_MS = 350;
 
 /**
- * Make the times valid for the `story-timed` gate: integer ms, starts strictly
+ * Make the times valid: integer ms, starts strictly
  * rising (≥ MIN_LINE_MS apart when the audio allows), start < duration,
  * end > start, end ≤ next start, end ≤ duration.
  */
@@ -873,11 +873,11 @@ export interface ProposeTimingsInput {
   durationMs: number;
   envelope?: Float32Array | null;
   hopMs?: number;
-  /** Default `story`. */
+  /** Default `story` (narration). */
   mode?: AutoSyncMode;
 }
 
-/** Story narration (one voice): short pauses are held by the previous line. */
+/** Narration (one voice): short pauses are held by the previous line. */
 export function proposeStoryTimings(input: Omit<ProposeTimingsInput, "mode">): AutoSyncProposal {
   return proposeTimings({ ...input, mode: "story" });
 }

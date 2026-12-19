@@ -11,7 +11,6 @@ import {
 import {
   ArrowLeft,
   AudioWaveform,
-  BookOpen,
   Clapperboard,
   FileAudio,
   FileText,
@@ -34,7 +33,6 @@ import { ReeTalkDialogueTab, ReeTalkLearningTab, type UpdateReeTalk } from "./Re
 import { SegmentAudioProvider, type SegmentUnit } from "./SegmentAudio";
 import { languageName } from "../lineLanguage";
 import { LyricsTab } from "./LyricsTab";
-import { StoryTab } from "./StoryTab";
 import { TimelineTab, type TimelineLine } from "./TimelineTab";
 import { LearningTab } from "./LearningTab";
 import { QuizTab } from "./QuizTab";
@@ -61,13 +59,12 @@ const STATE_LABEL: Record<string, { fa: string; en: string; tone: "muted" | "inf
 };
 
 type TabId =
-  "overview" | "timeline" | "lyrics" | "story" | "learning" | "quiz" | "voices" | "dialogue" | "talk-learning" | "preview" | "reels" | "review";
+  "overview" | "timeline" | "lyrics" | "learning" | "quiz" | "voices" | "dialogue" | "talk-learning" | "preview" | "reels" | "review";
 
 const TAB_NAME: Record<TabId, { fa: string; en: string }> = {
   overview: { fa: "نمای کلی", en: "Overview" },
   timeline: { fa: "تایم‌لاین", en: "Timeline" },
   lyrics: { fa: "متن و واژه", en: "Lyrics" },
-  story: { fa: "داستان", en: "Story" },
   learning: { fa: "آموزش", en: "Learning" },
   quiz: { fa: "آزمون", en: "Quiz" },
   voices: { fa: "ویس‌ها", en: "Voices" },
@@ -91,7 +88,6 @@ type HistoryStep = { kind: "content"; content: ProjectContent } | { kind: "media
 const SLOT_NAME: Record<MediaSlot, { fa: string; en: string }> = {
   audio: { fa: "فایل صوت", en: "audio file" },
   cover: { fa: "کاور", en: "cover" },
-  story: { fa: "صوت داستان", en: "story audio" },
 };
 
 export function ProjectPage({
@@ -153,7 +149,7 @@ export function ProjectPage({
 
   /**
    * Every project detail from the server passes here. A replaced, removed or
-   * added cover / audio / story audio — from the picker, drag and drop, TTS,
+   * added cover / audio — from the picker, drag and drop, TTS,
    * WAV conversion or a generated cover — becomes one undo step.
    */
   const acceptDetail = useCallback((next: ProjectDetail) => {
@@ -164,7 +160,7 @@ export function ProjectPage({
     filesRef.current = files;
     if (!before || restoringRef.current || !restorableMediaStep(before, files)) return;
     const slots = changedMediaSlots(before, files);
-    historyRef.current.record({ kind: "media", files: before }, slots.length === 1 && slots[0] === "story" ? "story" : "overview", Date.now(), false);
+    historyRef.current.record({ kind: "media", files: before }, "overview", Date.now(), false);
     setHistoryTick((value) => value + 1);
   }, []);
 
@@ -558,12 +554,6 @@ export function ProjectPage({
                 { id: "overview", label: t("نمای کلی و صوت", "Overview & audio"), icon: FileAudio },
                 { id: "timeline", label: t("تایم‌لاین", "Timeline"), badge: `${summary.timedCount}/${summary.lineCount}`, icon: AudioWaveform },
                 { id: "lyrics", label: t("متن و واژه", "Lyrics"), icon: FileText },
-                {
-                  id: "story",
-                  icon: BookOpen,
-                  label: t("داستان", "Story"),
-                  badge: isReeTalkContent(content) ? 0 : (content.story?.pages.reduce((sum, page) => sum + page.lines.length, 0) ?? 0),
-                },
                 { id: "learning", label: t("آموزش", "Learning"), icon: GraduationCap },
                 { id: "quiz", label: t("آزمون", "Quiz"), badge: isReeTalkContent(content) ? 0 : content.questions.length, icon: ListChecks },
                 {
@@ -599,8 +589,6 @@ export function ProjectPage({
           <TimelineTab detail={detail} content={reetalk ? null : (content as DraftContent)} lines={reetalk ? turnLines : undefined} onChanged={reload} />
         ) : tab === "lyrics" ? (
           <LyricsTab content={content as DraftContent} update={update} />
-        ) : tab === "story" ? (
-          <StoryTab projectId={projectId} content={content as DraftContent} update={update} media={detail.media} detail={detail} onChanged={reload} />
         ) : tab === "learning" ? (
           <LearningTab content={content as DraftContent} update={update} />
         ) : tab === "quiz" ? (
@@ -695,26 +683,6 @@ export function ProjectPage({
                 <span>{t("زمان کنار گذاشته شد", "timings parked")}</span>
               </div>
             </div>
-            {replaced.story.total > 0 || replaced.story.parked > 0 ? (
-              <div className="replace-stats">
-                <div>
-                  <b>{replaced.story.total}</b>
-                  <span>{t("سطر داستان", "story lines")}</span>
-                </div>
-                <div className="is-ok">
-                  <b>{replaced.story.kept + replaced.story.moved + replaced.story.restored}</b>
-                  <span>{t("زمان داستان حفظ شد", "story timings kept")}</span>
-                </div>
-                <div className={replaced.story.needTiming ? "is-warn" : ""}>
-                  <b>{replaced.story.needTiming}</b>
-                  <span>{t("نیاز به زمان", "need timing")}</span>
-                </div>
-                <div>
-                  <b>{replaced.story.parked}</b>
-                  <span>{t("کنار گذاشته شد", "parked")}</span>
-                </div>
-              </div>
-            ) : null}
             <Callout tone="ok" title={t("سینک‌ها به متن وصل‌اند", "Timings follow the text")}>
               {t(
                 "تغییر ترجمه، توکن‌ها، لغات، گرامر و بقیهٔ بخش آموزشی هیچ اثری روی سینک ندارد. اگر شناسهٔ سطرها عوض شده یا سطری اضافه شده باشد، زمان هر سطر با متن خودش جابه‌جا می‌شود. زمان سطرهایی که در فایل تازه نیستند پاک نمی‌شود؛ کنار گذاشته می‌شود و اگر همان سطر دوباره بیاید، خودکار برمی‌گردد.",

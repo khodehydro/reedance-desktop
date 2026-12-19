@@ -6,9 +6,9 @@ import test, { after, before } from "node:test";
 import { closeDatabase, openDatabase } from "../src/main/db";
 import { encodePng } from "../src/main/imageCodec";
 import { importDraftFile } from "../src/main/import";
-import { hashFile, importAudio, importCover, importStoryAudio, keepMediaFile, keptMediaPath, KEEP_PER_SLOT, mediaHistoryDir } from "../src/main/media";
-import { mediaFileRef, removeCoverKept, removeStoryAudioKept, restoreMedia } from "../src/main/mediaRestore";
-import { distributeMarks, distributeStoryMarks, readMarks, readMedia, readStoryMarks, saveMedia } from "../src/main/projects";
+import { hashFile, importAudio, importCover, keepMediaFile, keptMediaPath, KEEP_PER_SLOT, mediaHistoryDir } from "../src/main/media";
+import { mediaFileRef, removeCoverKept, restoreMedia } from "../src/main/mediaRestore";
+import { distributeMarks, readMarks, readMedia, saveMedia } from "../src/main/projects";
 import { packageDirFor } from "../src/main/paths";
 
 /**
@@ -117,27 +117,6 @@ test("cover: removal and replacement can be undone and redone; the package cover
   assert.equal(undone.coverSha256, refA.sha256, "undo of a replacement");
   assert.equal(hashFile(fs.readFileSync(path.join(packageDir, "cover.png"))), refA.sha256, "the package folder cover follows");
   assert.equal(restoreMedia(projectId, "cover", mediaFileRef(coverB, "cover"), archiveRoot).coverSha256, coverB.coverSha256, "redo of the replacement");
-});
-
-test("story audio: removing it (and its timings) can be undone", () => {
-  const story = importStoryAudio(projectId, audioB, readMedia(projectId)!.media);
-  saveMedia(projectId, story, false);
-  const detail = distributeStoryMarks(projectId);
-  const storyTimings = detail.storyMarks.filter((mark) => mark.startMs !== null).map(({ lineId, startMs }) => ({ lineId, startMs }));
-  assert.ok(storyTimings.length > 0, "the story is synced");
-  const ref = mediaFileRef(story, "story")!;
-
-  const removed = removeStoryAudioKept(projectId);
-  assert.equal(removed.storyAudioSha256, undefined);
-  assert.equal(readStoryMarks(projectId).length, 0);
-  const back = restoreMedia(projectId, "story", ref, archiveRoot);
-  assert.equal(back.storyAudioSha256, ref.sha256);
-  assert.equal(back.storyAudioDurationMs, story.storyAudioDurationMs);
-  assert.deepEqual(
-    readStoryMarks(projectId).filter((mark) => mark.startMs !== null).map(({ lineId, startMs }) => ({ lineId, startMs })),
-    storyTimings,
-    "the story timings are back",
-  );
 });
 
 test("kept files: unknown or damaged files are refused; only the newest per slot stay", () => {

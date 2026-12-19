@@ -466,7 +466,6 @@
         "grammar",
         "sentences",
         "notes",
-        "story",
         "voices",
         "highlights"
       ],
@@ -574,8 +573,6 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "story",
-            "storyAudio",
             "voices",
             "gapFill",
             "echo",
@@ -583,12 +580,6 @@
             "cover"
           ],
           "properties": {
-            "story": {
-              "type": "boolean"
-            },
-            "storyAudio": {
-              "type": "boolean"
-            },
             "voices": {
               "type": "boolean"
             },
@@ -617,8 +608,6 @@
             "notes",
             "vocabularyTables",
             "questions",
-            "storyPages",
-            "storyLines",
             "voiceBoxes",
             "voiceChecks",
             "gapFill",
@@ -649,14 +638,6 @@
             },
             "questions": {
               "$ref": "#/$defs/questionCounts"
-            },
-            "storyPages": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "storyLines": {
-              "type": "integer",
-              "minimum": 0
             },
             "voiceBoxes": {
               "type": "integer",
@@ -718,43 +699,6 @@
           "items": {
             "$ref": "#/$defs/note"
           }
-        },
-        "story": {
-          "oneOf": [
-            {
-              "type": "null"
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "title",
-                "pages",
-                "lines",
-                "audioDurationMs"
-              ],
-              "properties": {
-                "title": {
-                  "type": "string"
-                },
-                "pages": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "lines": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "audioDurationMs": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ],
-                  "minimum": 0
-                }
-              }
-            }
-          ]
         },
         "voices": {
           "oneOf": [

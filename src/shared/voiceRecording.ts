@@ -13,12 +13,12 @@ import { VOICE_TARGET } from "./songVoices";
 export const RECORD_SAMPLE_RATE = 24000;
 
 /** Longest take: a box may be 15 min in the contract; one recording of every box up to 40 min. */
-export const RECORD_MAX_MS = { box: 15 * 60_000, source: 40 * 60_000 } as const;
+/** Longest take of every box in one go (the whole narration). */
+export const RECORD_MAX_MS = 40 * 60_000;
 
 /** A take shorter than this is not saved (an accidental click). */
 export const RECORD_MIN_MS = 1000;
 
-export type RecordTarget = { kind: "box"; boxId: string } | { kind: "source" };
 
 const FRAME_MS = 20;
 const INT16_FULL = 32768;
@@ -112,7 +112,7 @@ export interface RecordingWarning {
 }
 
 /** What to tell the teacher about a take before it is saved. A "bad" one blocks saving. */
-export function recordingWarnings(stats: RecordingStats, target: RecordTarget, boxCount = 1): RecordingWarning[] {
+export function recordingWarnings(stats: RecordingStats, boxCount = 1): RecordingWarning[] {
   const out: RecordingWarning[] = [];
   if (stats.durationMs < RECORD_MIN_MS) {
     out.push({ tone: "bad", fa: "ضبط کوتاه‌تر از یک ثانیه است.", en: "The take is shorter than one second." });
@@ -138,14 +138,7 @@ export function recordingWarnings(stats: RecordingStats, target: RecordTarget, b
       fa: "صدا جاهایی دیستورت (بیش از حد بلند) شده: کمی دورتر شوید یا بلندی میکروفون را کم کنید.",
       en: "The voice clips in places: move back a little or lower the microphone level.",
     });
-  if (target.kind === "box") {
-    if (stats.durationMs < VOICE_TARGET.boxWarnLowMs || stats.durationMs > VOICE_TARGET.boxWarnHighMs)
-      out.push({
-        tone: "warn",
-        fa: "طول باکس بیرون از ۱ تا ۴ دقیقه است (هدف ۱٫۵ تا ۳ دقیقه).",
-        en: "The box is outside 1–4 minutes (target 1.5–3).",
-      });
-  } else if (stats.durationMs < boxCount * VOICE_TARGET.boxWarnLowMs) {
+  if (stats.durationMs < boxCount * VOICE_TARGET.boxWarnLowMs) {
     out.push({
       tone: "warn",
       fa: `برای ${boxCount} باکس کوتاه است (کمتر از یک دقیقه برای هر باکس).`,
@@ -194,8 +187,15 @@ export function meterFraction(levelDb: number): number {
   return Math.max(0, Math.min(1, (levelDb + 60) / 60));
 }
 
-/** The text shown while recording: one box's script, or every box in order with the pause cue. */
-export function teleprompterText(boxes: readonly { id: string; titleFa: string; scriptFa?: string }[], target: RecordTarget): string {
-  if (target.kind === "box") return (boxes.find((box) => box.id === target.boxId)?.scriptFa ?? "").trim();
-  return boxes.map((box, index) => `${index + 1}. ${box.titleFa}\n\n${(box.scriptFa ?? "").trim() || "(متن ندارد)"}`).join("\n\n— مکث دو ثانیه —\n\n");
+/**
+ * The text shown while recording: every box in order, in ONE take — the
+ * transition phrase between boxes is part of the take, not a silence.
+ */
+export function teleprompterText(boxes: readonly { id: string; titleFa: string; scriptFa?: string }[]): string {
+  return boxes
+    .map((box, index) => {
+      const next = index + 1 < boxes.length ? `\n\n«باکس ${index + 1} را گفتیم، می‌رویم سراغ باکس ${index + 2}:»\n\n` : "";
+      return `${index + 1}. ${box.titleFa}\n\n${(box.scriptFa ?? "").trim() || "(متن ندارد)"}${next}`;
+    })
+    .join("");
 }

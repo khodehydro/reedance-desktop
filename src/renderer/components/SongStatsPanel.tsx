@@ -40,7 +40,7 @@ export function SongStatsPanel({ detail, content }: { detail: ProjectDetail; con
     void api.voices
       .state(projectId)
       .then((state) => {
-        if (alive) setVoiceFiles(state.doc.files ?? {});
+        if (alive) setVoiceFiles(state.doc.take ? { take: state.doc.take } : {});
       })
       .catch(() => undefined);
     return () => {
@@ -53,12 +53,11 @@ export function SongStatsPanel({ detail, content }: { detail: ProjectDetail; con
       songStats({
         content,
         marks: detail.marks,
-        storyMarks: detail.storyMarks,
         media: detail.media,
         revisionCount: detail.revisionCount,
         voiceFiles,
       }),
-    [content, detail.marks, detail.storyMarks, detail.media, detail.revisionCount, voiceFiles],
+    [content, detail.marks, detail.media, detail.revisionCount, voiceFiles],
   );
 
   const format = useCallback(

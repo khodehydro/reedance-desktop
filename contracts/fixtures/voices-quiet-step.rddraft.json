@@ -236,9 +236,18 @@
             }
           ],
           "rows": [
-            ["فاعل", "I"],
-            ["فعل", "keep"],
-            ["مفعول + صفت", "hope alive"]
+            [
+              "فاعل",
+              "I"
+            ],
+            [
+              "فعل",
+              "keep"
+            ],
+            [
+              "مفعول + صفت",
+              "hope alive"
+            ]
           ]
         }
       ],
@@ -290,7 +299,9 @@
       "titleEn": "keep something alive in everyday speech",
       "bodyFa": "keep … alive فقط برای امید نیست؛ برای یک سنت، یک دوستی یا یک خاطره هم به کار می‌رود.",
       "bodyEn": "keep … alive is not only for hope; people also say it about a tradition, a friendship or a memory.",
-      "lineIds": ["line-2"]
+      "lineIds": [
+        "line-2"
+      ]
     },
     {
       "id": "note-one-step-stress",
@@ -299,7 +310,9 @@
       "titleEn": "Stress on quiet and step",
       "bodyFa": "در One quiet step تکیهٔ اصلی روی quiet و step است و one کوتاه و سبک گفته می‌شود.",
       "bodyEn": "In One quiet step the main stress falls on quiet and step; one is short and light.",
-      "lineIds": ["line-1"]
+      "lineIds": [
+        "line-1"
+      ]
     }
   ],
   "vocabularyTables": [
@@ -345,7 +358,9 @@
       "explanationFa": "quiet یعنی آرام.",
       "explanationEn": "Quiet means calm.",
       "lineId": "line-1",
-      "relatedLexemeIds": ["en:quiet"],
+      "relatedLexemeIds": [
+        "en:quiet"
+      ],
       "options": [
         {
           "id": "fast",
@@ -390,7 +405,10 @@
           "lexemeId": "en:hope"
         }
       ],
-      "meaningOrder": ["hope", "quiet"]
+      "meaningOrder": [
+        "hope",
+        "quiet"
+      ]
     },
     {
       "id": "line-order",
@@ -402,7 +420,9 @@
       "explanationFa": "ترتیب: I keep + hope + alive.",
       "explanationEn": "The line is I keep hope alive.",
       "lineId": "line-2",
-      "relatedLexemeIds": ["en:hope"],
+      "relatedLexemeIds": [
+        "en:hope"
+      ],
       "chunks": [
         {
           "id": "i-keep",
@@ -417,7 +437,11 @@
           "text": "alive."
         }
       ],
-      "presentationOrder": ["alive", "i-keep", "hope"],
+      "presentationOrder": [
+        "alive",
+        "i-keep",
+        "hope"
+      ],
       "translationFa": "من امید را زنده نگه می‌دارم."
     },
     {
@@ -430,100 +454,15 @@
       "explanationFa": "واژه hope است.",
       "explanationEn": "The missing word is hope.",
       "lineId": "line-2",
-      "relatedLexemeIds": ["en:hope"],
+      "relatedLexemeIds": [
+        "en:hope"
+      ],
       "context": "I keep ____ alive.",
-      "accepted": ["hope"]
+      "accepted": [
+        "hope"
+      ]
     }
   ],
-  "story": {
-    "title": "The quiet step",
-    "pages": [
-      {
-        "id": "page-1",
-        "lines": [
-          {
-            "id": "story-line-1",
-            "text": "One quiet step starts the night.",
-            "translationFa": "یک قدم آرام شب را شروع می‌کند.",
-            "translationEn": "One calm step begins the night.",
-            "tokens": [
-              {
-                "surface": "One",
-                "translationFa": "یک",
-                "translationEn": "one"
-              },
-              {
-                "surface": "quiet",
-                "translationFa": "آرام",
-                "translationEn": "calm",
-                "lexemeId": "en:quiet"
-              },
-              {
-                "surface": "step",
-                "translationFa": "قدم",
-                "translationEn": "step",
-                "lexemeId": "en:step"
-              },
-              {
-                "surface": "starts",
-                "translationFa": "شروع می‌کند",
-                "translationEn": "begins"
-              },
-              {
-                "surface": "the",
-                "translationFa": "—",
-                "translationEn": "the"
-              },
-              {
-                "surface": "night.",
-                "translationFa": "شب.",
-                "translationEn": "night"
-              }
-            ]
-          },
-          {
-            "id": "story-line-2",
-            "text": "Hope stays alive in the dark.",
-            "translationFa": "امید در تاریکی زنده می‌ماند.",
-            "translationEn": "Hope remains alive in the dark.",
-            "tokens": [
-              {
-                "surface": "Hope",
-                "translationFa": "امید",
-                "translationEn": "hope",
-                "lexemeId": "en:hope"
-              },
-              {
-                "surface": "stays",
-                "translationFa": "می‌ماند",
-                "translationEn": "remains"
-              },
-              {
-                "surface": "alive",
-                "translationFa": "زنده",
-                "translationEn": "alive"
-              },
-              {
-                "surface": "in",
-                "translationFa": "در",
-                "translationEn": "in"
-              },
-              {
-                "surface": "the",
-                "translationFa": "—",
-                "translationEn": "the"
-              },
-              {
-                "surface": "dark.",
-                "translationFa": "تاریکی.",
-                "translationEn": "the dark"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
   "voices": {
     "version": 1,
     "teacher": {
@@ -535,7 +474,9 @@
         "id": "v-1",
         "titleFa": "keep … alive — زنده نگه داشتن چیزی",
         "focus": "usage",
-        "lineIds": ["line-2"],
+        "lineIds": [
+          "line-2"
+        ],
         "noteFa": "keep + چیز + صفت یعنی «چیزی را در یک حالت نگه داشتن». I keep hope alive = امید را زنده نگه می‌دارم.",
         "examples": [
           {
@@ -548,8 +489,13 @@
           }
         ],
         "links": {
-          "lexemeIds": ["en:keep", "en:hope"],
-          "grammarIds": ["keep-object"]
+          "lexemeIds": [
+            "en:keep",
+            "en:hope"
+          ],
+          "grammarIds": [
+            "keep-object"
+          ]
         },
         "scriptFa": "سلام! بیا خط دوم آهنگ رو با هم ببینیم: I keep hope alive. اینجا keep فقط «نگه داشتن» ساده نیست؛ بعدش یک چیز می‌آد و بعد یک صفت. یعنی اون چیز رو توی اون حالت نگه می‌داری. مثلاً Keep the door open یعنی در رو باز نگه دار.",
         "checks": [
@@ -598,7 +544,9 @@
         "id": "v-2",
         "titleFa": "quiet و quite را قاطی نکن",
         "focus": "mistake",
-        "lineIds": ["line-1"],
+        "lineIds": [
+          "line-1"
+        ],
         "noteFa": "quiet (کوایِت) = آرام. quite (کوایت) = کاملاً، نسبتاً. یک حرف جابه‌جا، معنی عوض.",
         "examples": [
           {
@@ -611,7 +559,9 @@
           }
         ],
         "links": {
-          "lexemeIds": ["en:quiet"]
+          "lexemeIds": [
+            "en:quiet"
+          ]
         },
         "checks": [
           {
@@ -644,8 +594,13 @@
             "questionFa": "جای خالی را پر کن.",
             "explainFa": "اینجا «آرام» لازم است: quiet.",
             "text": "Please be ___ in the library.",
-            "answers": ["quiet"],
-            "options": ["quiet", "quite"]
+            "answers": [
+              "quiet"
+            ],
+            "options": [
+              "quiet",
+              "quite"
+            ]
           }
         ]
       },
@@ -653,7 +608,10 @@
         "id": "v-3",
         "titleFa": "One quiet step — چرا «یک قدم»؟",
         "focus": "meaning",
-        "lineIds": ["line-1", "line-2"],
+        "lineIds": [
+          "line-1",
+          "line-2"
+        ],
         "noteFa": "خواننده از شروع کوچک حرف می‌زند: هر تغییر بزرگ با یک قدم آرام شروع می‌شود.",
         "examples": [
           {
@@ -662,7 +620,10 @@
           }
         ],
         "links": {
-          "sentenceIds": ["hope-sentence", "one-step"]
+          "sentenceIds": [
+            "hope-sentence",
+            "one-step"
+          ]
         },
         "checks": [
           {

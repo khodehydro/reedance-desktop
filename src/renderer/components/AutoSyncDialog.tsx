@@ -99,7 +99,7 @@ function remember(key: string, value: string): void {
 }
 
 /**
- * Automatic sync dialog (story narration or ReeTalk turns, see `mode`):
+ * Automatic sync dialog (ReeTalk turns or song lyrics, see `mode`):
  * engine/model status, one-time model download
  * (resumable, verified), recognition + alignment with live progress, and a
  * summary of the proposal with the lines worth checking by ear. "Apply"
@@ -114,15 +114,15 @@ export function AutoSyncDialog({
   lineText,
   onClose,
   onApply,
-  mode = "story",
+  mode = "lyrics",
 }: {
   open: boolean;
   projectId: string;
   /**
-   * `story`: the story narration of a song project. `dialogue`: the recording
-   * of a ReeTalk project. `lyrics`: the sung lyric lines of a song (1.0.36).
+   * `dialogue`: the recording of a ReeTalk project. `lyrics`: the sung lyric
+   * lines of a song (1.0.36).
    */
-  mode?: "story" | "dialogue" | "lyrics";
+  mode?: "dialogue" | "lyrics";
   lineCount: number;
   timedCount: number;
   lineNumber: (lineId: string) => number;
@@ -273,14 +273,12 @@ export function AutoSyncDialog({
     const useVocals = lyrics && method !== "off";
     let vocalSource: string | undefined;
     try {
-      const bytes = await api.media.bytes(projectId, dialogue || lyrics ? "audio" : "story-audio");
+      const bytes = await api.media.bytes(projectId, "audio");
       if (!bytes)
         throw new Error(
           dialogue
             ? t("صوت مکالمه پیدا نشد.", "The dialogue audio was not found.")
-            : lyrics
-              ? t("صوت آهنگ پیدا نشد.", "The song audio was not found.")
-              : t("صوت داستان پیدا نشد.", "The story audio was not found."),
+            : t("صوت آهنگ پیدا نشد.", "The song audio was not found."),
         );
       let pcm: Int16Array;
       if (lyrics && method === "ai") {

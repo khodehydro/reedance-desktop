@@ -11,17 +11,16 @@ import { VoiceCheckCard } from "./VoiceCheckCard";
 /**
  * Voices simulator (voices guide §6): behaves like the Android tab.
  *  - Teacher on top, «پخش همه» and «۲ از ۴ باکس».
- *  - A box: lines (▶ plays the song line), key point, examples, the teacher
- *    voice and a bookmark. «متوجه شدم» is there from the start.
- *  - When the voice ends or «متوجه شدم» is tapped, the 1–3 questions open one
- *    by one. Right: short praise. Wrong: «بیشتر دقت کن», the right answer
- *    with its line and «دوباره گوش بده» (box voice from its start). A
- *    question is never asked again.
+ *  - ONE take on top plays every box in order; the boxes are below with
+ *    lines (▶ plays the song line), key point, examples and a bookmark.
+ *  - «متوجه شدم» per box opens its 1–3 questions one by one. Right: short
+ *    praise. Wrong: «بیشتر دقت کن», the right answer with its line and
+ *    «دوباره گوش بده» (the take from replayFromMs). A question is never
+ *    asked again.
  *  - After the last question the box folds with «۲ از ۳ درست» and «باکس بعدی».
- *  - «پخش همه» plays only the voices; their questions wait with
+ *  - «پخش همه» plays the whole take; the questions wait with
  *    «سؤال‌ها منتظر تو هستند».
  *  - «پریمیوم بدون اشتراک»: every box is locked (premium guide P10; no free box).
- * Boxes without audio play silently for their estimated length.
  */
 
 type Phase = "idle" | "checks" | "done";
@@ -71,14 +70,15 @@ const PRAISE = ["آفرین!", "عالی بود!", "دقیقاً همین!", "د
 export function VoicesSimulator({
   content,
   voices,
-  urls,
-  durations,
+  takeUrl,
+  takeDurationMs,
 }: {
   content: DraftContent;
   voices: SongVoices;
-  /** rdmedia URL of every box file. */
-  urls: Readonly<Record<string, string>>;
-  durations: Readonly<Record<string, number>>;
+  /** rdmedia URL of the single take (undefined = none yet). */
+  takeUrl?: string;
+  /** Length of the single take. */
+  takeDurationMs: number;
 }): React.ReactElement {
   const { t } = useLang();
   const song = useSegmentAudio();
@@ -121,12 +121,12 @@ export function VoicesSimulator({
   const updateRun = (box: VoiceBox, patch: Partial<BoxRun>): void =>
     setRuns((current) => ({ ...current, [box.id]: { ...(current[box.id] ?? freshRun(box)), ...patch } }));
 
-  /** Plays the voice of a box (or its silent stand-in) from `fromMs`; `onEnd` when it reaches the end. */
+  /** Plays the single take from `fromMs` (or its silent stand-in); `onEnd` at the end. */
   const playVoice = (box: VoiceBox, fromMs: number, onEnd: () => void): void => {
     stopVoice();
     song.stop();
-    const url = urls[box.id];
-    const durationMs = durations[box.id] || Math.max(5000, estimateBoxMs(box));
+    const url = takeUrl;
+    const durationMs = takeDurationMs || Math.max(5000, estimateBoxMs(box) * boxes.length);
     onEndRef.current = onEnd;
     const finish = (): void => {
       const callback = onEndRef.current;
@@ -165,7 +165,7 @@ export function VoicesSimulator({
   const togglePause = (): void => {
     if (!playing) return;
     const audio = audioRef.current;
-    if (urls[playing.boxId] && audio) {
+    if (takeUrl && audio) {
       if (audio.paused) void audio.play();
       else audio.pause();
     }
@@ -189,22 +189,20 @@ export function VoicesSimulator({
     );
   };
 
-  const startPlayAll = (fromIndex = 0): void => {
-    const order = boxes.map((box, index) => ({ box, index })).filter(({ index }) => index >= fromIndex && !locked(index));
-    const step = (position: number): void => {
-      const entry = order[position];
-      if (!entry) {
-        setPlayAll(false);
-        return;
-      }
-      setOpenId(entry.box.id);
-      playVoice(entry.box, 0, () => {
-        setRuns((current) => ({ ...current, [entry.box.id]: { ...(current[entry.box.id] ?? freshRun(entry.box)), heard: true } }));
-        step(position + 1);
-      });
-    };
+  const startPlayAll = (): void => {
+    const order = boxes.filter((box, index) => !locked(index));
+    if (!order.length) return;
     setPlayAll(true);
-    step(0);
+    setOpenId(order[0].id);
+    playVoice(order[0], 0, () => {
+      // One take covers every box: when it ends, every unlocked box has been heard.
+      setRuns((current) => {
+        const next = { ...current };
+        for (const box of order) next[box.id] = { ...(next[box.id] ?? freshRun(box)), heard: true };
+        return next;
+      });
+      setPlayAll(false);
+    });
   };
 
   const answer = (box: VoiceBox, value: VoiceAnswer | null): void => {
@@ -267,7 +265,7 @@ export function VoicesSimulator({
     const isLocked = locked(index);
     const correct = run.results.filter((result) => result?.correct).length;
     const isPlaying = playing?.boxId === box.id;
-    const durationMs = durations[box.id] || estimateBoxMs(box);
+    const durationMs = takeDurationMs || estimateBoxMs(box) * boxes.length;
     const waiting = run.heard && run.phase === "idle";
     const result = run.results[run.checkIndex] ?? null;
     const check = box.checks[run.checkIndex];
@@ -277,9 +275,7 @@ export function VoicesSimulator({
           <span className="vs-box-num">{index + 1}</span>
           <span className="vs-box-title">
             <strong>{box.titleFa || box.id}</strong>
-            <small>
-              {VOICE_FOCUS_LABELS[box.focus]?.fa} · {formatDuration(durationMs)}
-            </small>
+            <small>{VOICE_FOCUS_LABELS[box.focus]?.fa}</small>
           </span>
           {isLocked ? (
             <Lock size={16} aria-label={t("با اشتراک", "subscribers")} />
@@ -373,9 +369,9 @@ export function VoicesSimulator({
                   {bookmarks.has(box.id) ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
                 </button>
               </div>
-              {!urls[box.id] ? (
+              {!takeUrl ? (
                 <p className="vs-silent">
-                  {t("این باکس هنوز صدا ندارد؛ با مدت تخمینی و بی‌صدا پخش می‌شود.", "No audio yet; plays silently for its estimated length.")}
+                  {t("ویس یکتیکه هنوز نیست؛ با مدت تخمینی و بی‌صدا پخش می‌شود.", "No take yet; plays silently for its estimated length.")}
                 </p>
               ) : null}
               {run.phase === "idle" ? (
@@ -418,8 +414,8 @@ export function VoicesSimulator({
     );
   };
 
-  const totalMs = boxes.reduce((sum, box) => sum + (durations[box.id] || estimateBoxMs(box)), 0);
-  const withAudio = boxes.filter((box) => urls[box.id]).length;
+  const totalMs = takeDurationMs || boxes.reduce((sum, box) => sum + estimateBoxMs(box), 0);
+  const withAudio = takeUrl ? boxes.length : 0;
 
   return (
     <div className="preview-layout cs-layout">
@@ -441,7 +437,7 @@ export function VoicesSimulator({
                   {doneCount} از {boxes.length} باکس · {formatDuration(totalMs)}
                 </small>
               </div>
-              <button type="button" className="vs-primary" onClick={() => (playAll ? (stopVoice(), setPlayAll(false)) : startPlayAll(0))}>
+              <button type="button" className="vs-primary" onClick={() => (playAll ? (stopVoice(), setPlayAll(false)) : startPlayAll())}>
                 {playAll ? <Pause size={14} /> : <Play size={14} />} {playAll ? "توقف" : "پخش همه"}
               </button>
             </header>
@@ -476,7 +472,7 @@ export function VoicesSimulator({
           <h3>{t("وضعیت", "Status")}</h3>
           <ul className="preview-list">
             <li>
-              {t("باکس با صدا", "Boxes with audio")}: <b>{withAudio}</b> / {boxes.length}
+              {t("ویس یکتیکه", "Single take")}: {takeUrl ? <Badge tone="ok">{t("هست", "yes")}</Badge> : <Badge tone="muted">{t("ندارد", "none")}</Badge>}
             </li>
             <li>
               {t("مدت کل", "Total")}: <b>{formatDuration(totalMs)}</b>
@@ -506,8 +502,8 @@ export function VoicesSimulator({
           </ul>
           <Callout tone="info">
             {t(
-              "رفتار همان اپ است: سؤال‌ها بعد از پایان صدا یا «متوجه شدم» باز می‌شوند، سؤال غلط تکرار نمی‌شود و «دوباره گوش بده» صدای باکس را از اول پخش می‌کند. نشان‌ها فقط در همین شبیه‌ساز نگه داشته می‌شوند.",
-              "Behaves like the app: questions open after the voice or «متوجه شدم», a wrong question is not asked again and «دوباره گوش بده» replays the box voice from its start. Bookmarks are kept in this simulator only.",
+              "رفتار همان اپ است: یک ویس یکتیکه در بالا همهٔ باکس‌ها را پشت سر هم می‌خواند؛ سؤال‌های هر باکس با «متوجه شدم» باز می‌شوند، سؤال غلط تکرار نمی‌شود و «دوباره گوش بده» ویس را از جای replayFromMs پخش می‌کند. نشان‌ها فقط در همین شبیه‌ساز نگه داشته می‌شوند.",
+              "Behaves like the app: one take on top narrates every box in order; each box's questions open with «متوجه شدم», a wrong question is not asked again and «دوباره گوش بده» plays the take from replayFromMs. Bookmarks are kept in this simulator only.",
             )}
           </Callout>
         </div>

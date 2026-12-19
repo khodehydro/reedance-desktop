@@ -5,7 +5,7 @@ import type { TargetLanguage } from "./types";
  * Work package (`.rdwork`, 1.0.55): how a song travels between Reedance
  * Operator and Reedance Studio, in both directions.
  *
- * The operator finishes a song (content, audio, cover, story audio, timings,
+ * The operator finishes a song (content, audio, cover, timings,
  * line reviews, teacher-voice recordings) and builds one `.rdwork`; the owner
  * drops it on the studio, checks it and builds the real `.rdpack` there. The
  * studio can send a song back the same way. A work package is never read by
@@ -33,10 +33,9 @@ import type { TargetLanguage } from "./types";
  *
  *   work.json            WorkManifest (below)
  *   draft.json           the song content exactly as the project stores it
- *   timing.json          WorkTiming (lyric and story timings, reviews)
+ *   timing.json          WorkTiming (lyric timings, reviews)
  *   media/audio.<ext>    the song audio            (optional)
  *   media/cover.<ext>    the cover                 (optional)
- *   media/story.<ext>    the story narration audio (optional)
  *   voices/store.json    the teacher-voices store  (optional)
  *   voices/<asset>       each recording it points at
  *
@@ -59,7 +58,7 @@ export const WORK_FORMAT = "reedance-work";
 export const WORK_FORMAT_VERSION = 2;
 /** Manifest versions this app reads (1 = 1.0.55 packages). */
 export const WORK_FORMAT_VERSIONS = [1, 2] as const;
-/** Whole file. Audio is capped at 240 MiB per file; a song with story and voices stays far below. */
+/** Whole file. Audio is capped at 240 MiB per file; a song with voices stays far below. */
 export const WORK_MAX_BYTES = 1024 * 1024 * 1024;
 export const WORK_NOTE_MAX = 2000;
 export const OPERATOR_NAME_MAX = 80;
@@ -163,7 +162,7 @@ export function checkWorkContent(raw: unknown, where: string): WorkContent {
   return { section: section as WorkSection, type, schema };
 }
 
-export const WORK_ENTRY = /^(work\.json|draft\.json|timing\.json|media\/(audio|story)\.(mp3|m4a|wav)|media\/cover\.(jpg|png|webp)|voices\/store\.json|voices\/[a-f0-9]{24}\.(mp3|m4a|wav))$/;
+export const WORK_ENTRY = /^(work\.json|draft\.json|timing\.json|media\/audio\.(mp3|m4a|wav)|media\/cover\.(jpg|png|webp)|voices\/store\.json|voices\/[a-f0-9]{24}\.(mp3|m4a|wav))$/;
 
 export interface WorkFileRef {
   sha256: string;
@@ -183,8 +182,6 @@ export interface WorkSummary {
   lines: number;
   timed: number;
   reviewed: number;
-  storyLines: number;
-  storyTimed: number;
   voiceBoxes: number;
   voiceFiles: number;
   errors: number;
@@ -214,7 +211,7 @@ export interface WorkManifest {
     artist: string;
     level: string;
   };
-  media: { audio?: WorkMediaRef; cover?: WorkMediaRef; story?: WorkMediaRef };
+  media: { audio?: WorkMediaRef; cover?: WorkMediaRef };
   /** Every other entry with its SHA-256 (the manifest itself excluded). */
   files: Record<string, WorkFileRef>;
   summary: WorkSummary;
@@ -229,18 +226,10 @@ export interface WorkLyricTiming {
   reviewed: boolean;
 }
 
-export interface WorkStoryTiming {
-  lineId: string;
-  startMs: number | null;
-  endMs: number | null;
-}
-
 export interface WorkTiming {
   /** The audio these lyric timings belong to (null = no audio, no timings). */
   audioSha256: string | null;
   lyric: WorkLyricTiming[];
-  storyAudioSha256: string | null;
-  story: WorkStoryTiming[];
 }
 
 /** What the studio shows before it imports a work package. */
@@ -347,7 +336,7 @@ export interface WorkImportOutcome {
   note: string;
   summary: WorkSummary;
   /** Media actually taken from the package. */
-  applied: { audio: boolean; cover: boolean; story: boolean; voices: number; lyricTimings: number; storyTimings: number; reviewed: number };
+  applied: { audio: boolean; cover: boolean; voices: number; lyricTimings: number; reviewed: number };
   warnings: string[];
 }
 
@@ -489,8 +478,6 @@ export function parseWorkManifest(value: unknown, languages: readonly string[]):
       lines: count(summary.lines, "summary.lines"),
       timed: count(summary.timed, "summary.timed"),
       reviewed: count(summary.reviewed, "summary.reviewed"),
-      storyLines: count(summary.storyLines, "summary.storyLines"),
-      storyTimed: count(summary.storyTimed, "summary.storyTimed"),
       voiceBoxes: count(summary.voiceBoxes, "summary.voiceBoxes"),
       voiceFiles: count(summary.voiceFiles, "summary.voiceFiles"),
       errors: count(summary.errors, "summary.errors"),
@@ -499,23 +486,20 @@ export function parseWorkManifest(value: unknown, languages: readonly string[]):
   };
   const audio = mediaRef(media.audio, "media.audio", /^media\/audio\.(mp3|m4a|wav)$/);
   const cover = mediaRef(media.cover, "media.cover", /^media\/cover\.(jpg|png|webp)$/);
-  const story = mediaRef(media.story, "media.story", /^media\/story\.(mp3|m4a|wav)$/);
   for (const [name, ref] of [
     ["audio", audio],
     ["cover", cover],
-    ["story", story],
   ] as const) {
     if (!ref) continue;
     const file = cleanFiles[ref.entry];
     if (!file || file.sha256 !== ref.sha256) fail(`media.${name} does not match its file`);
     manifest.media[name] = ref;
   }
-  if (story && !audio) fail("a story audio needs the song audio");
   return manifest;
 }
 
 /** Strict check of `timing.json` against the draft's line ids. */
-export function parseWorkTiming(value: unknown, lineIds: ReadonlySet<string>, storyIds: ReadonlySet<string>): WorkTiming {
+export function parseWorkTiming(value: unknown, lineIds: ReadonlySet<string>): WorkTiming {
   const raw = record(value, "timing.json");
   const ms = (input: unknown, name: string): number | null => {
     if (input === null) return null;
@@ -528,7 +512,6 @@ export function parseWorkTiming(value: unknown, lineIds: ReadonlySet<string>, st
     return input;
   };
   const lyricRaw = Array.isArray(raw.lyric) ? raw.lyric : fail("timing.lyric must be a list");
-  const storyRaw = Array.isArray(raw.story) ? raw.story : fail("timing.story must be a list");
   const seen = new Set<string>();
   const lyric: WorkLyricTiming[] = lyricRaw.map((item, index) => {
     const entry = record(item, `timing.lyric[${index}]`);
@@ -543,17 +526,5 @@ export function parseWorkTiming(value: unknown, lineIds: ReadonlySet<string>, st
     const confidence = typeof entry.confidence === "number" && Number.isFinite(entry.confidence) ? Math.max(0, Math.min(1, entry.confidence)) : null;
     return { lineId, startMs, endMs, source, confidence, reviewed: entry.reviewed === true && startMs !== null };
   });
-  const storySeen = new Set<string>();
-  const story: WorkStoryTiming[] = storyRaw.map((item, index) => {
-    const entry = record(item, `timing.story[${index}]`);
-    const lineId = text(entry.lineId, `timing.story[${index}].lineId`, 120);
-    if (!storyIds.has(lineId)) fail(`timing for unknown story line "${lineId}"`);
-    if (storySeen.has(lineId)) fail(`two timings for story line "${lineId}"`);
-    storySeen.add(lineId);
-    const startMs = ms(entry.startMs, `${lineId}.startMs`);
-    const endMs = ms(entry.endMs, `${lineId}.endMs`);
-    if (startMs !== null && endMs !== null && endMs <= startMs) fail(`${lineId}: the end is not after the start`);
-    return { lineId, startMs, endMs };
-  });
-  return { audioSha256: sha(raw.audioSha256, "timing.audioSha256"), lyric, storyAudioSha256: sha(raw.storyAudioSha256, "timing.storyAudioSha256"), story };
+  return { audioSha256: sha(raw.audioSha256, "timing.audioSha256"), lyric };
 }

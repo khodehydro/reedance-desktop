@@ -58,7 +58,7 @@ test("planMediaRestore restores only the removed groups of the installed JSON", 
   if (plan.action === "restore-media")
     assert.deepEqual(
       plan.files.map((file) => file.path),
-      ["voice-v-1.mp3", "voice-v-2.mp3", "voice-v-3.mp3"],
+      ["voice.mp3"],
     );
 });
 
@@ -70,7 +70,7 @@ test("offline features: text always stays, voice listen checks need the song", (
   assert.equal(noVoiceAudio.voicesListenChecks, true);
   assert.equal(offlineFeatures("song", voices, ["song"]).voicesListenChecks, false);
   for (const item of committed.features) assert.equal(item.expect.text, true);
-  assert.equal(MEDIA_GROUPS.length, 5);
+  assert.equal(MEDIA_GROUPS.length, 4);
   assert.deepEqual(removableMedia("song", null), []);
 });
 

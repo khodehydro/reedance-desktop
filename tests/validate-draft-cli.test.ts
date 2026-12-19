@@ -17,7 +17,7 @@ test("validate:draft accepts a contract-valid draft and flags editorial gaps onl
   const normal = run(fixture);
   assert.equal(normal.code, 0, normal.out);
   assert.match(normal.out, /✓ .*quiet-step/);
-  assert.match(normal.out, /story has 2 lines \(minimum 25\)/);
+  assert.match(normal.out, /quality  lyrics: only 57%/);
   const strict = run(fixture, "--strict");
   assert.equal(strict.code, 1, "quality rules block in strict mode");
 });
@@ -147,7 +147,6 @@ test("1.0.67: validate:draft --strict checks the whole question bank and the Per
   const out = run(file, "--strict").out;
   assert.match(out, /only 6 questions \(minimum 30\)/);
   assert.match(out, /no speak question — the bank has every type/);
-  assert.match(out, /0 "Story comprehension" question\(s\) \(skillEn\), at least 3/);
   assert.match(out, /0 "Conjugation" question\(s\)/);
   assert.match(out, /"line-order-again" asks the same as "line-order"/);
   assert.match(out, /a listening question's lineId is the first line it plays \("line-2"\)/);

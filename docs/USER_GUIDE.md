@@ -15,7 +15,7 @@
 
 ## زبان‌ها
 
-پیش‌نویس‌های **انگلیسی (`en`)، اسپانیایی (`es`)، کره‌ای (`ko`)، ترکی (`tr`)، آلمانی (`de`)، فرانسوی (`fr`) و روسی (`ru`)** پذیرفته می‌شوند (از نسخهٔ 1.0.17). همهٔ امکانات (ویرایش، تایم‌لاین، سینک خودکار داستان، شبیه‌ساز و خروجی) برای هر هفت زبان یکسان است.
+پیش‌نویس‌های **انگلیسی (`en`)، اسپانیایی (`es`)، کره‌ای (`ko`)، ترکی (`tr`)، آلمانی (`de`)، فرانسوی (`fr`) و روسی (`ru`)** پذیرفته می‌شوند (از نسخهٔ 1.0.17). همهٔ امکانات (ویرایش، تایم‌لاین، سینک خودکار، شبیه‌ساز و خروجی) برای هر هفت زبان یکسان است.
 
 - ⚠️ **آلمانی، فرانسوی و روسی هنوز در اپ اندروید نیستند.** اندروید 0.1.3 فقط بسته‌های en/es/ko/tr را نصب می‌کند، بنابراین پروژه‌های de/fr/ru یک هشدار زرد «needs the Android language update» دارند. خروجی گرفته می‌شود، ولی این بسته‌ها را تا انتشار آپدیت زبان اندروید منتشر نکنید. راهنمای ایجنت اندروید: [`docs/prompts/ANDROID_DE_FR_RU_PROMPT_FA.md`](prompts/ANDROID_DE_FR_RU_PROMPT_FA.md).
 - `lexemeId` در همهٔ زبان‌ها اسلاگ لاتین است (روسی با آوانویسی، مثل `ru:lyubov`؛ آلمانی `ä→ae`؛ فرانسوی بدون اعراب). قواعد کامل در پرامپت ایجنت محتوا آمده است.
@@ -69,7 +69,7 @@
 - نرم‌افزار اپراتور هم «حذف» دارد ولی گزینهٔ پوشهٔ بسته‌ها را ندارد (اپراتور بسته نمی‌سازد).
 
 **`catalog.json` کنار هر بسته:** استودیو کنار هر بسته (آهنگ، ری‌تاک، ری‌ویو) یک `catalog.json` می‌نویسد که همهٔ اطلاعات بسته را برای پنل مدیریت محتوا دارد، تا دیگر چیزی دستی وارد نشود:
-- **آهنگ:** نام آهنگ، خواننده، سطح، زبان، نوع دسترسی (`free`/`paid`)، نسخه، حجم، SHA-256، فایل‌های داخل بسته، کاور، همهٔ واژه‌ها (با معنی، نقش و IPA)، گرامرها، جمله‌ها و اصطلاحات، نکته‌ها، تعداد سؤال‌ها (کل، شنیداری، گفتاری، هر نوع)، داستان، صداهای معلم، «بشنو و پر کن» و «بشنو و بگو».
+- **آهنگ:** نام آهنگ، خواننده، سطح، زبان، نوع دسترسی (`free`/`paid`)، نسخه، حجم، SHA-256، فایل‌های داخل بسته، کاور، همهٔ واژه‌ها (با معنی، نقش و IPA)، گرامرها، جمله‌ها و اصطلاحات، نکته‌ها، تعداد سؤال‌ها (کل، شنیداری، گفتاری، هر نوع)، تیک ویس مدرس، «بشنو و پر کن» و «بشنو و بگو».
 - **ری‌تاک:** عنوان، هدف، دسته، گویندگان، تعداد نوبت‌ها، واژه‌ها، گرامر، عبارت‌ها و سؤال‌ها.
 - **ری‌ویو:** عنوان، نوع اثر (فیلم/انیمیشن/سریال)، سال، خلاصه، گویندگان، تعداد کارت‌ها، جمع طول کلیپ‌ها، مشخصات هر کارت، و فهرست واژه‌ها، گرامر، جمله‌ها و اصطلاحات و نکته‌های کل فیلم.
 - از خود بسته خوانده می‌شود و روی هر کامپیوتری برای همان بسته دقیقاً همان فایل است. همیشه جدیدترین نسخهٔ پوشه را توصیف می‌کند. لینک دانلود ندارد: پنل بعد از آپلود اضافه‌اش می‌کند.
@@ -110,7 +110,6 @@
 - **لیریک:** سطر، کلمه، کلمهٔ یکتا، کلمهٔ وصل به کارت، ترجمه‌ها، سطرهای زمان‌دار و بازبینی‌شده.
 - **واژه‌ها:** به تفکیک نقش، تلفظ، مثال، مترادف، متضاد و جدول.
 - **گرامر، جمله‌ها و اصطلاحات (به تفکیک نوع) و نکته‌ها (به تفکیک نوع).**
-- **داستان:** صفحه، سطر نسبت به ۲۵، کلمه، واژه‌های آهنگ و سطرهای زمان‌دار روایت.
 - **سؤال‌ها:** کل نسبت به ۳۰، شنیداری نسبت به ۸، هر نوع، وصل به سطر یا کارت، و با توضیح.
 - **تمرین‌ها:** «گوش بده و پر کن» در هر سطح و «گوش بده و بخون».
 - **ویس‌ها:** باکس به تفکیک موضوع، سؤال باکس‌ها به تفکیک نوع، مثال، کلمه‌های متن گفتار، باکس‌های صدادار و مدت کل صدا.
@@ -174,11 +173,11 @@
 
 ## حذف صوت در گوشی بدون حذف درس (از نسخهٔ 1.0.60)
 
-بسته‌ها دانلودی‌اند و بیشتر حجمشان صوت (یا ویدئوی ReeView) است. در اپ اندروید کاربر می‌تواند **صوت یک بسته را پاک کند** تا حافظه آزاد شود. متن، ترجمه، واژه‌ها، گرامر، سؤال‌ها، داستان، یادداشت ویس‌ها، کارت‌های مرور، واژه‌های نشان‌دار و پیشرفتش **همه می‌مانند**. هر وقت صوت را خواست، همان بسته را دوباره دانلود می‌کند و **فقط صوت برمی‌گردد**؛ چیز دیگری عوض نمی‌شود. اگر در این فاصله نسخهٔ تازه‌تری منتشر کرده باشید، دانلود همان به‌روزرسانی عادی است و نسخهٔ تازه با صوت کامل نصب می‌شود.
+بسته‌ها دانلودی‌اند و بیشتر حجمشان صوت (یا ویدئوی ReeView) است. در اپ اندروید کاربر می‌تواند **صوت یک بسته را پاک کند** تا حافظه آزاد شود. متن، ترجمه، واژه‌ها، گرامر، سؤال‌ها، یادداشت ویس‌ها، کارت‌های مرور، واژه‌های نشان‌دار و پیشرفتش **همه می‌مانند**. هر وقت صوت را خواست، همان بسته را دوباره دانلود می‌کند و **فقط صوت برمی‌گردد**؛ چیز دیگری عوض نمی‌شود. اگر در این فاصله نسخهٔ تازه‌تری منتشر کرده باشید، دانلود همان به‌روزرسانی عادی است و نسخهٔ تازه با صوت کامل نصب می‌شود.
 
 - **قالب بسته برای این کار عوض نشده است.** هر فایل صوت جدا و با هش خودش داخل بسته است.
-- **پس از خروجی**، کارت نتیجه («بازبینی و خروجی»، و برای ReeView «برش و بسته») سطر «حجم در گوشی» دارد: چقدر محتوای آموزشی همیشه می‌ماند و کاربر چقدر صوت (به تفکیک صوت آهنگ، داستان و ویس‌ها، یا ویدئوی کارت‌ها) می‌تواند پاک کند.
-- **شبیه‌ساز:** در زبانهٔ «پیش‌نمایش» آهنگ، کلید **«شبیه‌سازی: صوت از گوشی حذف شده»** نشان می‌دهد کاربر بدون صوت چه می‌بیند. نوار پخش جایش را به «دانلود صوت» می‌دهد، دکمه‌های ▶ و «شنیدن» نیستند، داستان خوانندهٔ ساده است و همهٔ متن‌ها و کارت‌ها هستند.
+- **پس از خروجی**، کارت نتیجه («بازبینی و خروجی»، و برای ReeView «برش و بسته») سطر «حجم در گوشی» دارد: چقدر محتوای آموزشی همیشه می‌ماند و کاربر چقدر صوت (به تفکیک صوت آهنگ و تیک ویس، یا ویدئوی کارت‌ها) می‌تواند پاک کند.
+- **شبیه‌ساز:** در زبانهٔ «پیش‌نمایش» آهنگ، کلید **«شبیه‌سازی: صوت از گوشی حذف شده»** نشان می‌دهد کاربر بدون صوت چه می‌بیند. نوار پخش جایش را به «دانلود صوت» می‌دهد، دکمه‌های ▶ و «شنیدن» نیستند و همهٔ متن‌ها و کارت‌ها هستند.
 - **نکته برای انتشار:** فایل نسخه‌ای را که کاربران نصب دارند تا وقتی نسخهٔ تازه‌تری جایش نیامده روی هاست نگه دارید. برگرداندن صوت همان فایل را دوباره دانلود می‌کند.
 
 راهنمای کامل اپ: [`docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md`](interop/MEDIA_OFFLOAD_ANDROID_FA.md).
@@ -188,7 +187,7 @@
 هر آهنگ، دیالوگ ری‌تاک و فیلم ReeView پیش از خروجی نهایی یک **نوع دسترسی** می‌گیرد:
 
 - **رایگان:** برای همه باز است و هیچ‌وقت قفل نمی‌شود.
-- **پریمیوم (اشتراکی):** فقط با اشتراک فعال باز است. وقتی اشتراک کاربر تمام شود، **همهٔ** محتوای آن بسته در اپ اندروید قفل می‌شود (درس، متن، صدا، داستان، ویس‌ها، واژه‌ها، کارت‌های مرور و نشان‌ها)، حتی اگر بسته را دانلود کرده و آفلاین باشد. با تمدید، همه با همان پیشرفت برمی‌گردند.
+- **پریمیوم (اشتراکی):** فقط با اشتراک فعال باز است. وقتی اشتراک کاربر تمام شود، **همهٔ** محتوای آن بسته در اپ اندروید قفل می‌شود (درس، متن، صدا، ویس‌ها، واژه‌ها، کارت‌های مرور و نشان‌ها)، حتی اگر بسته را دانلود کرده و آفلاین باشد. با تمدید، همه با همان پیشرفت برمی‌گردند.
 
 **کجا انتخاب می‌شود:**
 
@@ -210,7 +209,7 @@
 | | **Reedance Studio** (فقط صاحب کار) | **Reedance Operator** (اپراتورهای بخش آهنگ) |
 | --- | --- | --- |
 | نصب‌کننده | `Reedance-Studio-Setup-…exe` | `Reedance-Operator-Setup-…exe` |
-| آهنگ: تایم‌لاین، متن و واژه، داستان، آموزش، آزمون، ویس‌ها، شبیه‌ساز اندروید | ✓ | ✓ |
+| آهنگ: تایم‌لاین، متن و واژه، آموزش، آزمون، ویس‌ها، شبیه‌ساز اندروید | ✓ | ✓ |
 | سینک خودکار Whisper، LRCLIB، جداکنندهٔ صدا، Gemini (صدا و تصویر) | ✓ | ✓ (هر اپراتور کلید Gemini خودش را می‌گذارد) |
 | ری‌تاک، ReeView، ریلز، آمار | ✓ | — |
 | بازبینی و خروجی `.rdpack`، انتشار، کلیدهای بسته | ✓ | — |
@@ -224,7 +223,7 @@
 
 1. **تنظیمات ← اپراتور:** نام خود را یک بار وارد کنید. این نام با تاریخ و ساعت در هر بستهٔ کار ثبت می‌شود. اگر خالی باشد، اولین خروجی آن را می‌پرسد.
 2. **تنظیمات ← ساخت صدا با Gemini TTS:** کلیدهای Gemini خودتان را بگذارید. کلیدها فقط روی کامپیوتر خودتان و رمزگذاری‌شده با ویندوز می‌مانند و داخل بستهٔ کار نمی‌روند.
-3. جیسون آهنگ (`.rddraft.json`) را رها کنید. اپراتور فقط آهنگ را می‌پذیرد و پیش‌نویس ری‌تاک یا ReeView را با پیام روشن رد می‌کند. بعد صوت و کاور را اضافه کنید، خطوط را سینک و بازبینی کنید، داستان و ویس‌ها را بسازید و در شبیه‌ساز ببینید. همهٔ این کارها مثل استودیوست.
+3. جیسون آهنگ (`.rddraft.json`) را رها کنید. اپراتور فقط آهنگ را می‌پذیرد و پیش‌نویس ری‌تاک یا ReeView را با پیام روشن رد می‌کند. بعد صوت و کاور را اضافه کنید، خطوط را سینک و بازبینی کنید، تیک ویس مدرس را بسازید و در شبیه‌ساز ببینید. همهٔ این کارها مثل استودیوست.
 4. در سربرگ پروژه **«خروجی بستهٔ کار»** را بزنید. یک یادداشت اختیاری برای بازبین بنویسید (مثلاً «کورس دوم را دو بار چک کردم») و **«ذخیرهٔ بستهٔ کار…»** را بزنید.
 5. فایل `‎<شناسهٔ آهنگ>-<زبان>-YYYY-MM-DD-HHMM.rdwork` را برای صاحب کار بفرستید (تلگرام، درایو، فلش و…).
 6. **اولین بار (از 1.0.57):** در **تنظیمات ← هویت بستهٔ کار** اثر انگشت خود را می‌بینید، مثل `7F3A-91C2-0B5E-…`. وقتی صاحب کار پرسید، آن را **تلفنی یا حضوری** برایش بخوانید. اگر می‌خواهید استودیو بتواند پیش از اولین بستهٔ شما برایتان بسته بفرستد، **«ذخیرهٔ کارت هویت (.rdid)…»** را بزنید و فایل را برایش بفرستید.
@@ -675,19 +674,13 @@
 
 ## همه‌چیز همیشه در بستهٔ آهنگ منتشر می‌شود (از نسخهٔ 1.0.31)
 
-- گزینه‌های «انتشار «مهم‌ها»»، «نسخه داخل lesson.json» و «واژه‌های آهنگ در داستان» از تنظیمات **حذف شدند**. بستهٔ هر آهنگ همیشه «مهم‌ها»، `release` و `lexemeId` واژه‌های آهنگ در داستان را دارد.
+- گزینه‌های «انتشار «مهم‌ها»»، «نسخه داخل lesson.json» و «واژه‌های آهنگ در داستان» از تنظیمات **حذف شدند**. بستهٔ هر آهنگ همیشه «مهم‌ها» و `release` را دارد.
 - **اندروید:** نسخه‌های تا 0.1.6 بسته‌های تازه را نصب نمی‌کنند. اول اندروید 0.1.7 را منتشر و **حداقل نسخهٔ لازم** کنید، بعد بسته‌های تازه را در پنل بگذارید.
 - **راهنمای ایجنت‌ها:** محتوا `docs/prompts/CONTENT_SONG_UPDATE_PROMPT_FA.md`، اندروید `docs/prompts/ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md`، فهرست کارها `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
-## واژه‌های آهنگ در داستان Bold می‌شوند (از نسخهٔ 1.0.30)
+## واژه‌های آهنگ در داستان Bold می‌شوند — حذف شده (1.0.76)
 
-هر واژهٔ داستان که از متن آهنگ آمده، در داستان **Bold** نمایش داده می‌شود تا زبان‌آموز آن را به آهنگ ربط بدهد.
-
-- **قاعده:** یک واژهٔ داستان Bold است اگر توکنش `lexemeId` داشته باشد و همان واژه در لیریک (سطرهای زبان آهنگ) هم به توکنی وصل باشد. همهٔ واژه‌های لیریک حساب‌اند، نه فقط «مهم‌ها». مترادف حساب نمی‌شود.
-- **زبانهٔ «داستان»:** زیر عنوان هر صفحه پیش‌نمایش Bold آن می‌آید و هر سطر باز هم پیش‌نمایش خودش را دارد. کادر بالای فهرست می‌گوید چند واژه از واژه‌های آهنگ در داستان آمده و در چند جا Bold است. اگر واژه‌ای دقیقاً هم‌متن با واژهٔ آهنگ ولی بدون `lexemeId` باشد، فهرستش را می‌آورد و **«وصل کردن همه»** وصلشان می‌کند. شکل‌های صرف‌شده را با انتخاب واژه در ستون آخر توکن وصل کنید.
-- **شبیه‌ساز اندروید:** داستان با واژه‌های Bold.
-- **انتشار:** همیشه (از 1.0.31 گزینه‌ای در کار نیست). اندروید تا 0.1.6 بستهٔ دارای این فیلد را نصب نمی‌کند؛ بسته‌های تازه به اندروید 0.1.7 نیاز دارند.
-- **پرامپت‌ها:** ایجنت محتوا `docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`، ایجنت اندروید `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`، فهرست کارها `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
+**بخش «داستان» آهنگ به‌کلی حذف شده است** (کلید `story`، فایل روایت، تب «داستان» و سؤال «درک داستان»). این امکان دیگر وجود ندارد و هیچ کار تازه‌ای روی آن انجام نمی‌شود؛ فقط برای فهم پروژه‌های قدیمی مانده است.
 
 ## بستهٔ آهنگ بدون latest.json (از نسخهٔ 1.0.28)
 
@@ -818,42 +811,11 @@
 
 اگر ۴۰ سطر یا بیشتر دارید، از دکمهٔ «توزیع یکنواخت N سطر» (در تایم‌لاین یا در تب خروجی) استفاده کنید: زمان شروع همهٔ سطرها به‌طور یکنواخت روی مدت صوت پخش می‌شود و بعد فقط سطرهایی که دقیق نیستند را اصلاح می‌کنید.
 
-## بخش داستان
+## بخش داستان — حذف شده (استودیو 1.0.76)
 
-هر آهنگ می‌تواند بخش داستان هم داشته باشد. در تب **«داستان»**:
+**بخش داستان دیگر وجود ندارد:** نه تب «داستان» هست، نه صوت روایت، نه سینک خط‌به‌خط یا سینک خودکار داستان، و نه صفحهٔ «داستان» در شبیه‌ساز. پیش‌نویس یا درسی که کلید `story` دارد هنگام ورود پاک می‌شود. تصمیم صاحب پروژه: بدون backward-compat (بخش «داستان» از اول وجود نداشته).
 
-- **نام داستان** و **صفحات** داستان را می‌نویسید؛ صفحات را ↑/↓ جابه‌جا و حذف می‌کنید.
-- هر سطر داستان همان چهار بخش لیریک دارد: **متن**، **ترجمهٔ فارسی**، **ترجمهٔ انگلیسی** و **توکن‌های کلمه‌به‌کلمه** (با دکمهٔ «ساخت خودکار از متن»).
-- **صدای متن داستان**: یک فایل صوتی از روی کامپیوتر خودتان (**mp3، m4a یا wav**) را هم مثل صوت آهنگ به پروژه اضافه می‌کنید؛ می‌توانید آن را پخش کنید، حذف کنید یا با دکمهٔ «انتخاب صوت دیگر» عوض کنید. این صدا در خروجی به صورت `story.<نوع>` و در `lesson.json` با شناسه و مدت آن ثبت می‌شود.
-- دکمهٔ **صدای صفحه / صدایی این سطر** متن را با صدای سیستم می‌خواند، تا روایت را أثناء نویسه‌کشی بررسی کنید (این فقط پیش‌نمایش است؛ صدایی که در بسته می‌رود، همان فایل انتخابی شماست).
-- در خروجی، داستان به شکلی که اپ اندروید می‌خواند (`story.title` + `story.pages` با ترجمه هر سطر و کلمه‌به‌کلمه) وارد `lesson.json` می‌شود. داستانی که هیچ سطری ندارد خارج می‌شود. صفحه‌های بلندتر از ۱۲ سطر خودکار به چند صفحهٔ پشت‌سرهم تقسیم می‌شوند (قرارداد بسته حداکثر ۱۲ سطر در هر صفحه می‌پذیرد).
-
-### سینک خط‌به‌خط داستان با صوت روایت (از نسخهٔ 1.0.15)
-
-وقتی صوت داستان را اضافه کنید، بالای صفحات داستان دو نما ظاهر می‌شود: **«متن داستان»** (همان ویرایشگر قبلی) و **«سینک با صوت»** (با شمارندهٔ زمان‌دار/کل).
-
-- **«سینک با صوت»** دقیقاً همان تایم‌لاین آهنگ است (مثل CapCut/InShot)، فقط با صوت روایت و سطرهای داستان: سطر را از فهرست بگیرید و روی تایم‌لاین رها کنید، فقط باکس انتخاب‌شده قابل جابه‌جایی و کشیدن لبه‌هاست و بقیه قفل‌اند، با Ctrl + چرخ ماوس تا میلی‌ثانیه زوم کنید، یا با گوش‌دادن M (شروع) و E (پایان) بزنید. واگرد/ازنو، «پخش همین سطر» و «توزیع یکنواخت» هم هست.
-- کنار هر سطر برچسب صفحه‌اش (مثل «ص۲») آمده است. فقط سطرهایی که متن دارند زمان می‌گیرند.
-- **سینک اجباری است:** تا وقتی صوت داستان هست و حتی یک سطر داستان زمان ندارد (یا زمان‌ها نامرتب‌اند، از صوت بیرون می‌زنند یا هم‌پوشانی دارند)، دروازهٔ «سطرهای داستان با صوت داستان سینک شده‌اند» بسته است و خروجی گرفته نمی‌شود. داستان بدون صوت مثل قبل بدون زمان خارج می‌شود.
-- **عوض‌کردن یا حذف صوت داستان همهٔ زمان‌های داستان را پاک می‌کند**؛ دوباره انتخاب‌کردن همان فایل زمان‌ها را نگه می‌دارد. حذف یک سطر از داستان فقط زمان همان سطر را پاک می‌کند. زمان‌های داستان جزء هش تایم‌لاین‌اند، پس هر تغییرشان تأیید قبلی را باطل می‌کند.
-- در خروجی هر سطر داستان `startMs` و `endMs` می‌گیرد (پایانِ ثبت‌نشده = شروع سطر بعد، سطر آخر = پایان صوت داستان). قرارداد: [`docs/interop/STORY_AUDIO_SYNC_FA.md`](interop/STORY_AUDIO_SYNC_FA.md).
-- **شبیه‌ساز اندروید:** در صفحهٔ آهنگ دکمهٔ **«داستان»** کتاب‌خوان داستان را باز می‌کند: سطر در حال خواندن برجسته می‌شود، صفحه هنگام پخش خودش ورق می‌خورد، و با زدن روی هر سطر زمان‌دار پخش از همان‌جا ادامه می‌یابد.
-- ⚠️ **ترتیب انتشار:** اپ اندرویدِ فعلی فیلد ناشناخته را رد می‌کند؛ پس بستهٔ داستانِ زمان‌دار فقط روی نسخه‌ای از اندروید نصب می‌شود که این قرارداد را پیاده کرده باشد. پرامپت ایجنت اندروید: [`docs/prompts/ANDROID_STORY_SYNC_PROMPT_FA.md`](prompts/ANDROID_STORY_SYNC_PROMPT_FA.md).
-
-### سینک خودکار داستان با هوش مصنوعی (از نسخهٔ 1.0.16)
-
-در نمای **«سینک با صوت»** دکمهٔ **«✨ سینک خودکار با هوش مصنوعی»** همهٔ سطرهای داستان را خودکار سینک می‌کند. کار روی همین کامپیوتر و با **Whisper large-v3** (بهترین مدل Whisper) انجام می‌شود؛ هیچ صدایی به اینترنت فرستاده نمی‌شود و کلید API لازم نیست.
-
-1. **بار اول:** در پنجرهٔ سینک خودکار «دانلود مدل» را بزنید (حدود **۳٫۱ گیگابایت**، فقط یک بار). اگر اینترنت قطع شد یا «توقف دانلود» را زدید، دفعهٔ بعد از همان‌جا ادامه می‌دهد. فایل بعد از دانلود با SHA-256 رسمی چک می‌شود و در پوشهٔ دادهٔ استودیو (`studio/whisper/models`) می‌ماند.
-2. **«شروع سینک خودکار»:** Whisper صدای راوی را گوش می‌دهد، متن سطرهای داستان را با آن جور می‌کند (اشتباه‌شنیدن چند کلمه، جاافتادن یا اضافه‌شدن کلمه مشکلی ایجاد نمی‌کند) و بعد مرز هر سطر را روی **مکث واقعی** موج صدا می‌گذارد؛ شروع هر سطر کمی (۸۰ میلی‌ثانیه) قبل از شروع صدای آن است تا اولین حرف بریده نشود. اگر مکث بین دو سطر کوتاه باشد (تا ۱٫۵ ثانیه)، سطر قبلی تا شروع سطر بعد برجسته می‌ماند تا هایلایت در اندروید چشمک نزند.
-3. **نتیجه:** تعداد سطرهای مطمئن و سطرهای «برای بازبینی» نشان داده می‌شود. **«اعمال روی تایم‌لاین»** همهٔ زمان‌ها را یک‌جا می‌گذارد (با Ctrl+Z برمی‌گردد). سطرهای نامطمئن روی تایم‌لاین و در فهرست **زرد** می‌شوند و فیلتر «بازبینی» و دکمهٔ **«سطر بعدیِ بازبینی»** شما را مستقیم به آن‌ها می‌برد. سطر زرد را گوش کنید؛ اگر درست بود «✓ درست است» را بزنید، اگر نه باکس را جابه‌جا کنید (با جابه‌جاکردن، زردی خودش برداشته می‌شود).
-4. دروازهٔ خروجی همان قبلی است؛ نتیجهٔ سینک خودکار همیشه با قواعد `story-timed` سازگار است.
-
-- **زبان‌ها:** انگلیسی، ترکی استانبولی، اسپانیایی، آلمانی، روسی، فرانسوی و کره‌ای (و بقیهٔ زبان‌های Whisper). زبان از خود پروژه برداشته می‌شود. حروف ترکی (I/ı، İ/i)، ß آلمانی، ё روسی، آپاستروف فرانسوی و علائم اسپانیایی درست مقایسه می‌شوند؛ کره‌ای هجابه‌هجا جور می‌شود تا فاصله‌گذاری متفاوت Whisper مهم نباشد.
-- **سرعت:** مدل روی پردازنده اجرا می‌شود. برای داستان ۲ دقیقه‌ای بسته به CPU چند دقیقه طول می‌کشد. نتیجهٔ تشخیص گفتار برای همان فایل صوتی ذخیره می‌شود، پس اگر بعداً متن داستان را اصلاح کنید و دوباره سینک خودکار بزنید، فوری است («اجرای دوباره» تشخیص را از اول انجام می‌دهد). مدل **large-v3-turbo** (۱٫۶ گیگابایت، حدود ۴ برابر سریع‌تر، کیفیت کمی پایین‌تر) هم در همان پنجره قابل انتخاب است.
-- مدل را هر وقت خواستید از پایین همان پنجره («پاک‌کردن این مدل از دیسک») پاک کنید.
-
-### سینک خودکار مکالمهٔ ReeTalk با هوش مصنوعی (از نسخهٔ 1.0.18)
+## سینک خودکار مکالمهٔ ReeTalk با هوش مصنوعی (از نسخهٔ 1.0.18)
 
 همان دکمهٔ **«✨ سینک خودکار با هوش مصنوعی»** حالا در **تایم‌لاین ReeTalk** هم هست و همهٔ نوبت‌های مکالمه را با صوت اصلی مکالمه سینک می‌کند — همان مدل Whisper large-v3، روی همین کامپیوتر، بدون اینترنت (اگر مدل را برای داستان دانلود کرده‌اید، دوباره دانلود نمی‌شود).
 
@@ -900,7 +862,7 @@
 
 Install `Reedance-Studio-Setup-1.0.75-x64.exe`, accept the SmartScreen warning (**More info → Run anyway**) because the build is not code-signed, and launch *Reedance Studio*.
 
-The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover, story audio) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
+The pipeline is deliberately linear: import a content-only `.rddraft.json`, pick the audio from your machine, mark every lyric line on the waveform, then press **Get the output file**. Keys are generated and protected by the app; there is no key picker and no approval ceremony. Export is only blocked by a missing audio file, an unmeasured duration or untimed lines. Replacing the audio clears the marks so stale timings can never be exported. Every byte inside the pack (lesson.json, song audio, cover) is written with maximum-level DEFLATE, so the `.rdpack` is tighter than a standard ZIP of the same content. Theme: ☾/☀ in the top bar (dark, light, system).
 
 **Sentences & expressions, grammar only, and notes (1.0.74).** Idioms and sentences are now one list, `sentences`, and every item has a `kind`: `sentence`, `idiom`, `expression`, `phrasalVerb` or `slang` (optional `literalFa`/`literalEn` for the word-for-word meaning). The separate `idioms` list is gone. Grammar cards are grammar only. A new `notes` list holds short lessons about the language itself that are not grammar: pronunciation, listening, colloquial speech, real usage (e.g. regional differences), common mistakes, the culture of using the language, and humor. Notes are educational and certain only: nothing about the artist, the story of the song, albums, films, dates or statistics. The `background` kind stays in the contract for old files but is no longer offered, and the strict validator flags it, the artist name, years and percentages in notes; each note has Persian and English title and body and optional `lineIds`. Every song needs at least 3 notes (strict validator). The old internal notes string is now `authorNotes`. The Learning tab has separate Grammar, Sentences & expressions (with kind filters) and Notes tabs; the "Learn this line" sheet shows Grammar | Notes | Sentences & expressions | Words; ReeTalk `phrases` became `sentences` plus `notes`; a ReeView card has separate grammar, sentences and notes. Highlights: words max 12, grammar max 5, sentences & expressions max 8. `catalog.json` lists sentences and notes with counts per kind. Stored projects (and old JSON with `idioms`) are moved automatically on first start (database v11). ⚠️ Android must ship the matching update before 1.0.74 packs are published.
 
@@ -908,12 +870,12 @@ There is no password to create or copy: the studio seals packs with the fixed `e
 
 **Reedance Operator and work packages (1.0.55).** The same code now builds two apps. **Reedance Studio** stays with the owner. **Reedance Operator** (`Reedance-Operator-Setup-…exe`) is for the song operators.
 
-- **What the operator app has:** songs only. That covers the timeline, text and words, story, learning, quiz, teacher voices, the Android simulator, Whisper sync, LRCLIB, the voice separator and Gemini voice and image. Each operator enters their own Gemini keys.
+- **What the operator app has:** songs only. That covers the timeline, text and words, learning, quiz, teacher voices, the Android simulator, Whisper sync, LRCLIB, the voice separator and Gemini voice and image. Each operator enters their own Gemini keys.
 - **What it leaves out:** ReeTalk, ReeView, reels, statistics, review and export, `.rdpack`, publishing and the pack keys.
 - **Why it is safe:** the operator build swaps every studio-only module for a stub. `scripts/check-edition.mjs` then fails the build if any studio source file, the pack key or the signing key is inside. The main process refuses every studio-only IPC channel as well.
 - **Side by side:** the two apps install next to each other, each with its own appId, shortcut and data folder.
 
-The operator sets their name once in **Settings → Operator**, does the song, and presses **Export work package** in the project header (an optional note goes to the reviewer). The result is one `<songId>-<lang>-YYYY-MM-DD-HHMM.rdwork` file. It holds the full JSON, every lyric timing and review mark, the story timings, the song audio, the cover, the story audio, the teacher voices with their recordings, and the operator name, date, note and app version. From 1.0.57 the package is sealed for the Studio and the operator who made it only, with post-quantum hybrid encryption (X-Wing: ML-KEM-768 + X25519, AES-256-GCM in 1 MiB segments). It is also signed with the operator's own private key, which is made on first start, locked to their Windows account, and shown in Settings as a fingerprint. Another operator cannot open it, nobody can make a package in someone else's name, and any changed byte makes it refuse to open.
+The operator sets their name once in **Settings → Operator**, does the song, and presses **Export work package** in the project header (an optional note goes to the reviewer). The result is one `<songId>-<lang>-YYYY-MM-DD-HHMM.rdwork` file. It holds the full JSON, every lyric timing and review mark, the song audio, the cover, the single teacher-voice take with their recordings, and the operator name, date, note and app version. From 1.0.57 the package is sealed for the Studio and the operator who made it only, with post-quantum hybrid encryption (X-Wing: ML-KEM-768 + X25519, AES-256-GCM in 1 MiB segments). It is also signed with the operator's own private key, which is made on first start, locked to their Windows account, and shown in Settings as a fingerprint. Another operator cannot open it, nobody can make a package in someone else's name, and any changed byte makes it refuse to open.
 
 In the Studio, drop the `.rdwork` on the window, or use **Work package** in the sidebar. A preview shows the song, operator, date, note, timed and reviewed lines, media, voices and content issues. Then press **Create project** or **Update project**. An update replaces the JSON, changes only the media that differs, and takes the package's timings, reviews and voices. The project header then shows **"From work package: operator · date"**. Review it and make the final `.rdpack` with **Review & export**, which exists only in the Studio. The preview first shows who signed the package: **Trusted operator**, **Unknown operator**, **Blocked operator** or **Old format, unsigned** (1.0.55).
 - For an unknown key, compare the fingerprint with the operator by phone or in person, then tick "I compared it and it matches". The key is trusted from then on.
@@ -1051,11 +1013,7 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 
 **Android simulator.** The **📱 Android simulator** tab replays the project the way the phone shows it, using the exact export timings: the song player (cover, auto-scrolling active lyric, original / sentence / word-by-word modes, per-line ▶) or the ReeTalk chat (cover before playback, bubbles revealed at each turn start, speaker modes both / mute / listen / role-play, list or last-two view, hide-all, translations, text size and paper colours, plus the words / grammar / phrases / questions pages). A side panel lists export readiness and timing problems with a jump to the timeline.
 
-**Story section.** Every song can also carry a story. In the **Story** tab you write the story title and pages; each page holds lines with the same four fields a lyric line has — text, FA translation, EN translation and word-by-word tokens (use *Rebuild from text*). **Story narration audio**: add an audio file from your own computer (**mp3, m4a or wav**) exactly like the song audio — play, remove or replace it with *Choose another audio*. At export it ships in the pack as `story.<ext>` and is referenced from `lesson.json` with its hash and duration. The **Speak page / Speak line** buttons read the text with the system voice so you can check the narration while authoring (that is only a preview — the audio that ships is the file you selected). At export the story enters `lesson.json` in the shape the Android app reads (`story.title` + `story.pages` with per-line and per-word translations); a story with no lines is left out, and draft pages longer than 12 lines are split into consecutive pages (the pack contract allows 12 per page).
-
-**Story narration sync (1.0.15).** Once a story audio is added, the Story tab gains two views: *Story text* (the editor) and *Sync with audio* (with a timed/total counter). *Sync with audio* is the same CapCut-style timeline as the song — drag a line from the list onto the timeline, only the selected clip is editable, Ctrl + wheel zooms to milliseconds, M/E capture by ear, undo/redo, *Play this line* and *Distribute*. Each line shows its page badge (p2…); only lines with text are timed. **Sync is mandatory:** while a story audio exists, the `story-timed` gate blocks the export until every story line is timed, in order, inside the narration and without overlaps. Replacing or removing the story audio clears all story timings (re-selecting the same file keeps them); deleting a story line drops only its timing; story timings are part of the approval hash. Every exported story line carries `startMs`/`endMs` (missing end = next line's start, last line = end of the narration) — contract: [`docs/interop/STORY_AUDIO_SYNC_FA.md`](interop/STORY_AUDIO_SYNC_FA.md). The simulator's **Story** page highlights the line being read, turns the page by itself while playing and seeks when a timed line is clicked. ⚠️ Current Android rejects unknown fields, so a timed story pack installs only on an Android build that implements the contract — agent prompt: [`docs/prompts/ANDROID_STORY_SYNC_PROMPT_FA.md`](prompts/ANDROID_STORY_SYNC_PROMPT_FA.md).
-
-**Automatic story sync with AI (1.0.16).** *Sync with audio* has a **✨ Auto-sync with AI** button. It runs **Whisper large-v3** (whisper.cpp, shipped with the installer) on this computer — no audio leaves the machine, no API key. First use downloads the model once (3.1 GB, resumable, SHA-256 verified, stored in `studio/whisper/models`). Whisper recognises the narration, the known story text is aligned to it (tolerant to misheard, skipped, merged/split and hallucinated words; Korean per syllable; Turkish I/ı/İ/i, German ß, Russian ё, French apostrophes and Spanish accents normalised), and every boundary is snapped to the real pause in the waveform (start = voice onset − 80 ms; pauses up to 1.5 s keep the previous line highlighted). *Apply to the timeline* sets every line as one undoable edit; doubtful lines turn **yellow** (filter *Review*, *Next to review*, ✓ *OK* or move the clip to clear). The recognition is cached per narration + model, so re-aligning after text edits is instant; *Run again* re-recognises. **large-v3-turbo** (1.6 GB, ~4× faster) can be chosen in the same dialog. The output always satisfies the `story-timed` gate.
+**Story section — removed (Studio 1.0.76).** The whole story feature is gone: no **Story** tab, no story narration audio, no line-by-line story sync, no AI story sync and no Story page in the simulator. A draft or lesson carrying `story` is stripped on import. Decision of the project owner: no backward compatibility.
 
 **Automatic ReeTalk dialogue sync with AI (1.0.18).** The ReeTalk timeline has the same **✨ Auto-sync with AI** button: Whisper large-v3 (same local model, no re-download) aligns every turn to the dialogue audio. In dialogue mode **a turn ends where its own speaker stops** (voice offset + 220 ms tail), not where the reply starts, so ▶ on a turn (and the evidence turns of cards/questions) never plays the other speaker; starts are the voice onset − 80 ms. One-word turns ("Yes.", "Okay!") are never mistaken for a breath. *Apply* is one undoable edit; doubtful turns turn yellow (*Review* filter, *Next turn to review*). New flag reason **off-voice**: a cut that does not contain the words Whisper heard (the waveform snapped to the wrong pause) is always shown yellow. Real-engine check (Windows CI, whisper.cpp + large-v3): a 30-turn, 1 min 41 s dialogue with **two SAPI voices (female/male)** and short replies — **30/30 turn starts within 100 ms** of the true voice onset (median 5 ms, max 35 ms), **30/30 turn ends within 100 ms** of the speaker's offset + tail (median 11 ms, max 17 ms), no turn reaching into the reply (Whisper alone: median 1.2 s off). ~140 s on a 4-thread runner; turbo ~90 s with the same accuracy.
 
@@ -1065,7 +1023,7 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 
 **Unlimited keys in two lists, and Gemini cover images (1.0.22).** Each key list now holds any number of keys (paste several at once, one per line; numbered by position; 1.0.21 keys carry over). Speech keys and image keys are separate lists with separate quota state. ReeTalk *Overview* → **Generate cover with Gemini**: *Write the scene from the dialogue* (free `gemini-3.8-flash`; only the two speakers, a venue only when established, people merely discussed never drawn; editable and remembered per dialogue), then *Generate image* sends the fixed house-style prompt (angular gouache / cel-shading, no text, landscape 5:3) to Nano Banana 2.1 (or Flash-Lite Image / 3 Pro Image). The 16:9 result is cut to an exact 5:3 JPEG and previewed; the current cover is kept until *Use as cover*. Image models have no free tier — the image key's project needs billing (~$0.034 per 1K, ~$0.050 per 2K image). **Since 1.0.23** every generated image is saved in the dialogue's package folder (`<archive>/<lang>/<dialogueId>/generated-covers/cover-YYYYMMDD-HHMMSS-<id>.jpg`, kept, never pruned), and a readable `cover.jpg` sits next to the `.rdpack` files and `latest.json` — updated when a cover is applied and on every export. *Show in folder* in the dialog opens it. **Since 1.0.24 the cover is optional in ReeTalk packs:** without one the pack is `dialogue.json + audio` (no `media.cover`), the *Cover (optional)* readiness row never blocks the export, and a selected cover still ships inside the pack. Android 0.1.5 and later install cover-less ReeTalk packs and show the catalog `coverUrl`; 0.1.4 and older still require the cover (`docs/prompts/ANDROID_REETALK_OPTIONAL_COVER_PROMPT_FA.md`).
 
-**Drag & drop and remembered folders (1.0.19).** Files can be dragged from Explorer straight onto their zone instead of using the file dialog: song / ReeTalk audio onto the *Audio* section of *Overview*, the cover onto the cover box, the story audio onto the *Story narration audio* box, and a `.rddraft.json` anywhere on the *Library* page. While dragging, every zone is outlined and the one under the pointer says what the drop will do; wrong file types are shown red and refused; with several files the first allowed one is used. The import is exactly the same as from the dialog (byte-for-byte copy, same checks). Every file dialog now **opens in the folder you last picked (or dropped) that kind of file from**, across restarts: audio, cover and story audio share one folder, drafts, output folders and saved reports each remember their own; a folder that no longer exists falls back to the last one that does. The **✨ Auto-sync with AI** button was redesigned and shows the model state (green *Ready*, or the one-time download size).
+**Drag & drop and remembered folders (1.0.19).** Files can be dragged from Explorer straight onto their zone instead of using the file dialog: song / ReeTalk audio onto the *Audio* section of *Overview*, the cover onto the cover box, and a `.rddraft.json` anywhere on the *Library* page. While dragging, every zone is outlined and the one under the pointer says what the drop will do; wrong file types are shown red and refused; with several files the first allowed one is used. The import is exactly the same as from the dialog (byte-for-byte copy, same checks). Every file dialog now **opens in the folder you last picked (or dropped) that kind of file from**, across restarts: audio and cover share one folder, drafts, output folders and saved reports each remember their own; a folder that no longer exists falls back to the last one that does. The **✨ Auto-sync with AI** button was redesigned and shows the model state (green *Ready*, or the one-time download size).
 
 **Song highlights (1.0.26).** Each song can carry a short, ordered list of its most useful items: words (max 12), grammar (max 5) and sentences & expressions (max 8, from 1.0.74; idioms are one kind of sentence item). A learner with little energy can study just those.
 - **Editing:** use *Learning → ★ Highlights* to add, reorder, remove, and give each entry an optional Persian and English reason. The ☆/★ star on every card does the same.
@@ -1081,15 +1039,11 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - **Android:** highlights are always published (1.0.31); until Android 0.1.7 the app shows a dotted underline instead of bold. Prompts: `docs/prompts/CONTENT_LYRIC_BOLD_PROMPT_FA.md`, `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md`.
 
 **Every song pack publishes everything (1.0.31).**
-- The switches *Publish highlights*, *Version inside lesson.json* and *Song words in the story* are gone. Song packs always carry highlights, `release` and the story song-word links.
+- The switches *Publish highlights*, *Version inside lesson.json* and *Song words in the story* are gone. Song packs always carry highlights and `release`.
 - New song packs need Android 0.1.7: make it the minimum app version before publishing them.
 - Agent guides: `docs/prompts/CONTENT_SONG_UPDATE_PROMPT_FA.md`, `docs/prompts/ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md`; task list `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
 
-**Song words are bold in the story (1.0.30).**
-- **Rule:** a story word is bold when its token has a `lexemeId` that is also linked from a lyric token on a song-language line. All song words count, not only highlights; synonyms never do.
-- **Story tab and simulator:** previews per page and per line show the bold words; the box counts them, lists exact repeats without a `lexemeId` and links them with *Link them all*.
-- **Publishing:** always (no switch since 1.0.31): `words[].lexemeId` is written into the pack's story. Android ≤ 0.1.6 rejects it, so new song packs need Android 0.1.7.
-- **Prompts:** `docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`, `docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list `docs/prompts/SONG_UPDATE_TASKS_FA.md`.
+**Song words are bold in the story (1.0.30) — removed (1.0.76).** The story feature is gone; no story words, no bold-in-story, no related prompts. Nothing to do here for new work.
 
 **Song packs without latest.json (1.0.28).**
 - **Output:** a song release is just `<archive>/<lang>/<songId>/v<code>-<sha256>.rdpack` plus a readable `cover.*` next to it for the panel's image link. No `latest.json`, no `manifests/`.
@@ -1099,8 +1053,8 @@ Keyboard: `Space` play/pause, `M` capture the selected line's start and advance,
 - **Android spec:** `docs/prompts/ANDROID_PACK_ONLY_SONGS_PROMPT_FA.md`.
 
 **Syncs survive JSON changes (1.0.27).**
-- **Timings follow the text.** Translations, tokens, vocabulary, grammar and the rest of the learning layer never touch song, story or ReeTalk timings or reviews.
+- **Timings follow the text.** Translations, tokens, vocabulary, grammar and the rest of the learning layer never touch song or ReeTalk timings or reviews.
 - **New ids or inserted lines:** renumbered or inserted lines keep each timing on its own text, and repeated choruses pair up in order.
 - **Typo fixes:** a same-id typo fix keeps its timing but needs review again.
 - **Removed lines:** timings of vanished lines are parked, not deleted, and return when the same line (same id or same text) comes back. Deleting a line in the editor and restoring it works the same way.
-- **Audio changes:** choosing another song or story audio parks the timings with the old file, and picking that file again restores them.
+- **Audio changes:** choosing another song audio parks the timings with the old file, and picking that file again restores them.

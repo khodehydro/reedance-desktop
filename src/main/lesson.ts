@@ -2,17 +2,11 @@ import type {
   LessonRelease,
   DraftContent,
   Lesson,
-  LessonStoryGloss,
-  LessonStoryLine,
   LyricMark,
   MediaInfo,
   RightsChecklist,
-  StoryMark,
-  Token,
 } from "../shared/types";
-import { resolveStoryTimings, storyTimingLines } from "../shared/storyTiming";
 import { compactHighlights } from "../shared/highlights";
-import { isSongWord, songLexemes } from "../shared/storyWords";
 import { publishEcho, publishGapFill, publishQuestions } from "../shared/practice";
 import type { ContentAccessTier } from "../shared/access";
 
@@ -27,13 +21,11 @@ import type { ContentAccessTier } from "../shared/access";
 export function assembleLesson(input: {
   content: DraftContent;
   marks: LyricMark[];
-  /** Story narration timing; required for every story line once a story audio ships. */
-  storyMarks?: StoryMark[];
   media: MediaInfo;
   rights: RightsChecklist;
   /**
    * Pack version written into lesson.json (pack-only song export, 1.0.28).
-   * Highlights, `release` and the story song-word links are always published
+   * Highlights and `release` are always published
    * since 1.0.31; the target Android build accepts all three.
    */
   release?: LessonRelease;
@@ -42,9 +34,6 @@ export function assembleLesson(input: {
 }): Lesson {
   const { content, marks, media, rights } = input;
   const highlights = compactHighlights(content.highlights);
-  const storyTimes = storyLineTimes(content, input.storyMarks ?? [], media);
-  // Only song words keep their link: lexemes heard on a song-language lyric line.
-  const songWords = songLexemes(content);
   const credits = content.credits ?? {};
   const byLine = new Map(marks.map((mark) => [mark.lineId, mark]));
 
@@ -81,16 +70,6 @@ export function assembleLesson(input: {
             },
           }
         : {}),
-      ...(media.storyAudioPath && media.storyAudioSha256 && media.storyAudioMimeType && media.storyAudioExtension
-        ? {
-            storyAudio: {
-              path: `story.${media.storyAudioExtension}` as NonNullable<Lesson["media"]["storyAudio"]>["path"],
-              mimeType: media.storyAudioMimeType as NonNullable<Lesson["media"]["storyAudio"]>["mimeType"],
-              durationMs: Math.round(media.storyAudioDurationMs ?? 0),
-              sha256: media.storyAudioSha256,
-            },
-          }
-        : {}),
     },
     lyrics: content.lyrics.map((line, index) => {
       const mark = byLine.get(line.id);
@@ -115,24 +94,6 @@ export function assembleLesson(input: {
         tokens: line.tokens,
       };
     }),
-    ...(content.story && content.story.pages.length > 0
-      ? {
-          story: {
-            title: content.story.title.trim(),
-            // lesson v1 allows 12 lines per page while drafts may hold up to
-            // 50: long draft pages are split into consecutive ≤12-line pages
-            // (Android repaginates by screen size anyway, line order is kept).
-            pages: content.story.pages.flatMap((page) =>
-              chunk(
-                (page.lines ?? [])
-                  .filter((line) => line.text.trim().length > 0)
-                  .map((line) => storyLineToLessonLine(line, storyTimes?.get(line.id), songWords)),
-                STORY_LINES_PER_PAGE,
-              ).map((lines) => ({ lines })),
-            ),
-          },
-        }
-      : {}),
     // Synonyms/antonyms: empty lists stay in the draft, never in lesson.json.
     vocabulary: content.vocabulary.map(({ synonyms, antonyms, ...word }) => ({
       ...word,
@@ -163,71 +124,4 @@ export function assembleLesson(input: {
   if (echo) lesson.echo = echo;
   // Access tier (1.0.59): the last root field; the exporter keeps it last after the voices block.
   return { ...lesson, access: { tier: input.access } };
-}
-
-/**
- * Published story lines use the Android contract shape: `meaning` translations
- * are named `meaningFa`/`meaningEn` and the word glosses keep their own
- * two translations, mirroring `contracts/v1/lesson.schema.json#/$defs/storyLine`.
- */
-function storyGlossToLessonGloss(token: Token, songWords: ReadonlySet<string> | null): LessonStoryGloss {
-  return {
-    text: token.surface,
-    meaningFa: token.translationFa,
-    meaningEn: token.translationEn,
-    ...(songWords && isSongWord(songWords, token) ? { lexemeId: token.lexemeId } : {}),
-  };
-}
-
-function storyLineToLessonLine(
-  line: {
-    text: string;
-    translationFa: string;
-    translationEn: string;
-    tokens?: Token[];
-  },
-  time?: { startMs: number; endMs: number },
-  songWords: ReadonlySet<string> | null = null,
-): LessonStoryLine {
-  return {
-    text: line.text,
-    meaningFa: line.translationFa,
-    meaningEn: line.translationEn,
-    words: (line.tokens ?? []).map((token) => storyGlossToLessonGloss(token, songWords)),
-    ...(time ? { startMs: time.startMs, endMs: time.endMs } : {}),
-  };
-}
-
-const STORY_LINES_PER_PAGE = 12;
-
-function chunk<T>(items: T[], size: number): T[][] {
-  const out: T[][] = [];
-  for (let index = 0; index < items.length; index += size) out.push(items.slice(index, index + size));
-  return out;
-}
-
-/**
- * Narration time of every published story line, or null when no story audio
- * ships (then no line carries a time — the all-or-nothing contract rule).
- * Same derivation as the lyrics: recorded end, else the next line's start,
- * else the end of the story audio.
- */
-function storyLineTimes(
-  content: DraftContent,
-  storyMarks: StoryMark[],
-  media: MediaInfo,
-): Map<string, { startMs: number; endMs: number }> | null {
-  const hasStoryAudio = !!(media.storyAudioPath && media.storyAudioSha256 && media.storyAudioMimeType && media.storyAudioExtension);
-  const lines = storyTimingLines(content);
-  if (!hasStoryAudio || lines.length === 0) return null;
-  const duration = Math.round(media.storyAudioDurationMs ?? 0);
-  const timings = resolveStoryTimings(content, storyMarks, duration);
-  const times = new Map<string, { startMs: number; endMs: number }>();
-  for (const timing of timings) {
-    if (timing.startMs === null || timing.endMs === null) {
-      throw new Error(`story line "${timing.id}" has no start time: sync the story to its audio first`);
-    }
-    times.set(timing.id, { startMs: timing.startMs, endMs: timing.endMs });
-  }
-  return times;
 }

@@ -20,7 +20,7 @@ import type { SeparatorQuality } from "./vocalSeparator";
 import type { ReelAssetKind, ReelsDoc } from "./reels";
 import type { RvReelsDoc } from "./reeviewReels";
 import type { SongVoices } from "./songVoices";
-import type { VoiceBoundSource, VoicesState } from "./voicesStore";
+import type { VoicesState } from "./voicesStore";
 import type { LyricSyncPlan, LyricSyncSkipReason } from "./lyricsync";
 import type { ContentAccess, ContentAccessTier } from "./access";
 import type { PackStorage } from "./packMedia";
@@ -126,63 +126,6 @@ export interface LyricLine {
 export function alternateLineLanguage(songLanguage: string, line: { language?: string }): string | null {
   const code = line.language;
   return code && /^[a-z]{2,3}$/.test(code) && code !== songLanguage ? code : null;
-}
-
-/**
- * A story is a second, shorter text that ships with every song. It mirrors the
- * Android story reader (`SongStory.kt`): title + pages, and every line carries
- * its own line translation plus word-by-word glosses. The studio edits the
- * same four things a lyric line has (text / translation FA / translation EN /
- * tokens) and additionally can speak the page text with the OS voice.
- */
-export interface StoryLine {
-  id: string;
-  text: string;
-  translationFa: string;
-  translationEn: string;
-  tokens: Token[];
-}
-
-export interface StoryPage {
-  id: string;
-  lines: StoryLine[];
-}
-
-export interface StoryDraft {
-  title: string;
-  pages: StoryPage[];
-}
-
-/** Story shape written into the published `lesson.json` (read by Android). */
-export interface LessonStoryGloss {
-  text: string;
-  meaningFa: string;
-  meaningEn: string;
-  /**
-   * 1.0.30: present only on a word borrowed from the song lyrics (its lexeme
-   * is heard on a song-language lyric line); Android draws it bold. Always
-   * written since 1.0.31.
-   */
-  lexemeId?: string;
-}
-
-export interface LessonStoryLine {
-  text: string;
-  meaningFa: string;
-  meaningEn: string;
-  words: LessonStoryGloss[];
-  /** Narration timing (only when `media.storyAudio` ships; then on every line). */
-  startMs?: number;
-  endMs?: number;
-}
-
-export interface LessonStoryPage {
-  lines: LessonStoryLine[];
-}
-
-export interface LessonStory {
-  title: string;
-  pages: LessonStoryPage[];
 }
 
 export interface CellObject {
@@ -542,7 +485,6 @@ export interface DraftContent {
   disclaimerFa?: string;
   disclaimerEn?: string;
   lyrics: LyricLine[];
-  story?: StoryDraft;
   vocabulary: Word[];
   grammar: GrammarItem[];
   sentences: Sentence[];
@@ -754,13 +696,6 @@ export interface MediaInfo {
   coverMimeType?: string;
   coverExtension?: "jpg" | "png" | "webp";
   coverBytes?: number;
-  storyAudioPath?: string;
-  storyAudioFileName?: string;
-  storyAudioSha256?: string;
-  storyAudioMimeType?: string;
-  storyAudioExtension?: "mp3" | "m4a" | "wav";
-  storyAudioDurationMs?: number;
-  storyAudioBytes?: number;
 }
 
 export interface LessonCredits {
@@ -772,7 +707,7 @@ export interface LessonCredits {
 }
 
 export interface LessonAudio {
-  path: "audio.mp3" | "audio.m4a" | "audio.wav" | "story.mp3" | "story.m4a" | "story.wav";
+  path: "audio.mp3" | "audio.m4a" | "audio.wav";
   mimeType: "audio/mpeg" | "audio/mp4" | "audio/wav";
   durationMs: number;
   sha256: string;
@@ -796,9 +731,8 @@ export interface Lesson {
   disclaimerFa?: string;
   disclaimerEn?: string;
   credits: LessonCredits;
-  media: { audio: LessonAudio; cover?: LessonCover; storyAudio?: LessonAudio };
+  media: { audio: LessonAudio; cover?: LessonCover };
   lyrics: (Omit<LyricLine, never> & { startMs: number; endMs?: number })[];
-  story?: LessonStory;
   vocabulary: Word[];
   grammar: GrammarItem[];
   sentences: Sentence[];
@@ -913,18 +847,6 @@ export interface LrclibRecord {
   hasPlainLyrics: boolean;
   /** LRC text (line timestamps); null = the record has no synced lyrics. */
   syncedLyrics: string | null;
-}
-
-/**
- * Story narration timing (1.0.15): one row per published story line, keyed by
- * the draft line id. Stored apart from the lyric marks and valid only for the
- * story audio it was made against (`audioSha`).
- */
-export interface StoryMark {
-  lineId: string;
-  startMs: number | null;
-  endMs: number | null;
-  audioSha: string | null;
 }
 
 export interface Issue {
@@ -1052,8 +974,6 @@ export interface ProjectDetail {
   /** Translated teaching-language files stored for this project (1.0.75); empty for ReeTalk. */
   languages: ProjectLanguage[];
   marks: LyricMark[];
-  /** Story narration timing (song projects with a story audio; empty otherwise). */
-  storyMarks: StoryMark[];
   media: MediaInfo | null;
   rights: RightsChecklist;
   rawSha256: string;
@@ -1184,8 +1104,6 @@ export interface ReplaceDraftOutcome {
   timingsRestored: number;
   /** Timings whose line is gone: parked, not deleted; they return with the line. */
   timingsParked: number;
-  /** Story narration sync (songs; zeros for ReeTalk). */
-  story: { total: number; kept: number; moved: number; restored: number; parked: number; needTiming: number };
   nextVersionCode: number;
   warnings: number;
   /** Present when the new draft carried timings on its lines (`lyrics[].sync`). */
@@ -1198,7 +1116,7 @@ export interface MediaFileRef {
   extension: string;
 }
 
-export type MediaSlot = "audio" | "cover" | "story";
+export type MediaSlot = "audio" | "cover";
 
 export interface MediaOutcome {
   media: MediaInfo;
@@ -1377,7 +1295,7 @@ export interface Settings {
   complianceAckAt?: string;
 }
 
-/* ---- Automatic sync: story narration (1.0.16) and ReeTalk turns (1.0.18) ---- */
+/* ---- Automatic sync: lyrics / voices (songs) and ReeTalk turns (1.0.18) ---- */
 
 export interface AutoSyncModelStatus {
   id: AutoSyncModelId;
@@ -1429,17 +1347,17 @@ export interface AutoSyncProgressEvent {
 }
 
 export interface AutoSyncRunInput {
-  /** 16-bit mono PCM: the story narration (song project) or the dialogue recording (ReeTalk). */
+  /** 16-bit mono PCM: the lyric / voice narration (song project) or the dialogue recording (ReeTalk). */
   pcm: Uint8Array;
   sampleRate: number;
   modelId: AutoSyncModelId;
   /** Ignore the cached recognition of this narration and run whisper again. */
   fresh?: boolean;
   /**
-   * Song projects: what to sync. `story` (default) = the story narration,
-   * `lyrics` = the sung lyric lines on the song audio (1.0.36). Ignored for ReeTalk.
+   * Song projects: what to sync. `lyrics` (default) = the sung lyric lines on
+   * the song audio (1.0.36), `voices` = the single voice take. Ignored for ReeTalk.
    */
-  target?: "story" | "lyrics" | "voices";
+  target?: "lyrics";
   /** The PCM is the isolated vocal of the song (kept apart in the recognition cache). */
   vocals?: boolean;
   /**
@@ -1471,7 +1389,7 @@ export interface AutoSyncSeparateResult {
 }
 
 export interface AutoSyncRunResult extends AutoSyncProposal {
-  /** `story` / `lyrics` for a song project, `dialogue` for a ReeTalk project. */
+  /** `lyrics` / `voices` for a song project, `dialogue` for a ReeTalk project. */
   mode: AutoSyncMode;
   modelId: AutoSyncModelId;
   language: string;
@@ -1566,22 +1484,15 @@ export interface StudioApi {
     removeCover(projectId: string): Promise<MediaOutcome>;
     /** «کاور از فایل آهنگ» (1.0.63): the picture in the song file's metadata becomes the cover. */
     coverFromAudio(projectId: string): Promise<MediaOutcome>;
-    selectStoryAudio(projectId: string, file?: File): Promise<MediaOutcome | null>;
-    removeStoryAudio(projectId: string): Promise<MediaOutcome>;
     /**
      * Undo / redo of a media change: put an earlier file back into `slot`
-     * (`null` empties the cover / story slot). Earlier files are kept in the
+     * (`null` empties the cover slot). Earlier files are kept in the
      * project's media-history folder whenever a file is replaced or removed.
      */
     restore(projectId: string, slot: MediaSlot, target: MediaFileRef | null): Promise<MediaOutcome>;
-    reportDuration(projectId: string, durationMs: number, kind?: "audio" | "story-audio"): Promise<MediaOutcome>;
-    playUrl(projectId: string, kind: "audio" | "cover" | "story-audio"): Promise<string | null>;
-    bytes(projectId: string, kind: "audio" | "cover" | "story-audio"): Promise<ArrayBuffer | null>;
-    /**
-     * Speak `text` with the OS voice. Used by the story editor to preview the
-     * narration of a story page; never writes or transmits anything.
-     */
-    speak(input: { text: string; lang: string }): Promise<boolean>;
+    reportDuration(projectId: string, durationMs: number, kind?: "audio"): Promise<MediaOutcome>;
+    playUrl(projectId: string, kind: "audio" | "cover"): Promise<string | null>;
+    bytes(projectId: string, kind: "audio" | "cover"): Promise<ArrayBuffer | null>;
   };
   marks: {
     save(projectId: string, marks: MarkPatch[]): Promise<ProjectDetail>;
@@ -1592,12 +1503,7 @@ export interface StudioApi {
     /** Search synced lyrics on LRCLIB (online, only on request). Only the timestamps are used. */
     searchLrclib(query: LrclibQuery): Promise<LrclibRecord[]>;
   };
-  /** Story narration sync: same shape as `marks`, timed against `media.storyAudio`. */
-  storyMarks: {
-    save(projectId: string, marks: { lineId: string; startMs: number | null; endMs: number | null }[]): Promise<ProjectDetail>;
-    distribute(projectId: string): Promise<ProjectDetail>;
-  };
-  /** Automatic story sync with local Whisper (1.0.16). */
+  /** Automatic sync with local Whisper (lyrics / voices; 1.0.16). */
   autoSync: {
     status(): Promise<AutoSyncStatus>;
     downloadModel(modelId: AutoSyncModelId): Promise<AutoSyncStatus>;
@@ -1619,8 +1525,8 @@ export interface StudioApi {
     cancel(): Promise<void>;
     /** Short MP3 sample of one studio voice (cached after the first time). */
     voiceSample(voice: TtsVoiceName): Promise<ArrayBuffer>;
-    /** Re-encode the project's WAV audio / story audio as MP3 128 kbps. */
-    convertWav(projectId: string, kind: "audio" | "story-audio"): Promise<Mp3ConvertResult>;
+    /** Re-encode the project's WAV audio as MP3 128 kbps. */
+    convertWav(projectId: string, kind: "audio"): Promise<Mp3ConvertResult>;
     onProgress(callback: (event: TtsProgressEvent) => void): () => void;
   };
   /** Google AI Studio keys, any number per kind: speech (TTS) and cover images (1.0.22). */
@@ -1698,21 +1604,14 @@ export interface StudioApi {
     /** Save dialog for a rendered video / frame; returns the path or null. */
     saveOutput(input: { bytes: ArrayBuffer; defaultName: string; kind: "mp4" | "png" }): Promise<string | null>;
   };
-  /** Teacher voices (1.0.48): box recordings, the single recording and its bounds (the box texts live in the content). */
+  /** Teacher voices (1.0.76): ONE take for every box — no per-box files, no bounds, no cutting (the box texts live in the content). */
   voices: {
     state(projectId: string): Promise<VoicesState>;
-    /** A separate recording for one box: open dialog (or the dropped file); null when cancelled. */
-    importBox(projectId: string, boxId: string, file?: File): Promise<VoicesState | null>;
-    removeBox(projectId: string, boxId: string): Promise<VoicesState>;
-    /** The single recording of all boxes; null when cancelled. */
-    importSource(projectId: string, file?: File): Promise<VoicesState | null>;
-    removeSource(projectId: string): Promise<VoicesState>;
-    /** Box boundaries in the single recording; confirmed and manual ones are only replaced with `overwrite`. */
-    saveBounds(projectId: string, entries: VoiceBoundInput[], overwrite?: boolean): Promise<{ applied: number; kept: number; state: VoicesState }>;
-    /** Box slices of the single recording (16-bit mono PCM), each stored as the box's own MP3. */
-    cut(projectId: string, input: { sampleRate: number; slices: { boxId: string; pcm: Uint8Array }[] }): Promise<VoicesState>;
-    /** A take recorded in the Studio (16-bit mono PCM): one box's voice, or the single recording of every box (1.0.49). */
-    record(projectId: string, input: { target: "source" | string; sampleRate: number; pcm: Uint8Array }): Promise<VoicesState>;
+    /** The single take: open dialog (or the dropped file); null when cancelled. */
+    importTake(projectId: string, file?: File): Promise<VoicesState | null>;
+    removeTake(projectId: string): Promise<VoicesState>;
+    /** A take recorded in the Studio (16-bit mono PCM) — one take for every box. */
+    record(projectId: string, input: { sampleRate: number; pcm: Uint8Array }): Promise<VoicesState>;
     setVoice(projectId: string, voice: TtsVoiceName | null): Promise<VoicesState>;
     ttsPlan(projectId: string, voice?: TtsVoiceName): Promise<VoicesTtsPlan>;
     /** One Gemini request for every box; progress on `tts.onProgress`, `tts.cancel` stops it. */
@@ -1770,15 +1669,6 @@ export interface StudioApi {
     saveReels(projectId: string, doc: RvReelsDoc): Promise<RvReelsDoc>;
     onProgress(callback: (progress: ReeviewFfProgress) => void): () => void;
   };
-}
-
-export interface VoiceBoundInput {
-  boxId: string;
-  startMs: number;
-  endMs: number;
-  source: VoiceBoundSource;
-  confidence?: number;
-  confirmed?: boolean;
 }
 
 /** A video or image in the reels store (`url` loads it in the renderer). */

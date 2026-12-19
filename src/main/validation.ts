@@ -4,7 +4,6 @@ import Ajv2020, { type ErrorObject, type ValidateFunction } from "ajv/dist/2020"
 import addFormats from "ajv-formats";
 import { SUPPORTED_LANGUAGES, type DraftContent, type Issue, type Lesson, type Question } from "../shared/types";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_REF, boldGaps, highlightRef, itemIds, type HighlightEntry } from "../shared/highlights";
-import { songLexemes, storyWordGaps, storyWordProblems } from "../shared/storyWords";
 import { VOICE_CHECK_TYPES, ruleContext, validateVoicesSemantics, type SongVoices } from "../shared/songVoices";
 import { practiceIssues, publishedPracticeIssues } from "../shared/practice";
 
@@ -138,31 +137,6 @@ export function extendRelease(lessonSchema: Record<string, unknown>): Record<str
  */
 export function extendAccess(lessonSchema: Record<string, unknown>): Record<string, unknown> {
   return mergeFragment(lessonSchema, "access", "lesson-access.fragment.json");
-}
-
-/**
- * Song words in the story (1.0.30): optional `lexemeId` on a published story
- * word (`$defs/storyGloss`). A vendored copy that already has it wins.
- */
-export function extendStoryWords(lessonSchema: Record<string, unknown>): Record<string, unknown> {
-  return mergeDefProperties(lessonSchema, "lesson-story-words.fragment.json");
-}
-
-/** Add the missing properties of `fragment.defs.<name>` to `$defs.<name>.properties`. */
-function mergeDefProperties(lessonSchema: Record<string, unknown>, fileName: string): Record<string, unknown> {
-  const file = path.join(contractsDir(), fileName);
-  const defs = lessonSchema.$defs as Record<string, { properties?: Record<string, unknown> }> | undefined;
-  if (!defs || !fs.existsSync(file)) return lessonSchema;
-  const fragment = JSON.parse(fs.readFileSync(file, "utf8")) as { defs: Record<string, { properties: Record<string, unknown> }> };
-  for (const [name, patch] of Object.entries(fragment.defs)) {
-    const target = defs[name];
-    if (!target) continue;
-    const properties = (target.properties ??= {});
-    for (const [key, value] of Object.entries(patch.properties)) {
-      if (!(key in properties)) properties[key] = value;
-    }
-  }
-  return lessonSchema;
 }
 
 function mergeFragment(lessonSchema: Record<string, unknown>, key: string, fileName: string): Record<string, unknown> {
@@ -299,7 +273,7 @@ function ensureAjv(): void {
   if (ajv) return;
   // Published lesson: the pinned v1 contract plus the optional `highlights`.
   const lessonInstance = newAjv();
-  const lessonSchema = extendPractice(extendAccess(extendVoices(extendStoryWords(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json"))))))));
+  const lessonSchema = extendPractice(extendAccess(extendVoices(extendRelease(extendHighlights(extendContractLanguages(loadSchema("lesson.schema.json")))))));
   lessonInstance.addSchema(lessonSchema, "urn:reedance:lesson:v1");
   lessonValidator = lessonInstance.getSchema("urn:reedance:lesson:v1") ?? lessonInstance.compile(lessonSchema);
   // Draft: same definitions, but an emptied grammar link list is tolerated.
@@ -540,76 +514,6 @@ export function validateContentSemantics(content: DraftContent, options: { publi
       });
     }
   });
-
-  if (content.story) {
-    const draftPages = content.story.pages as {
-      id?: string;
-      lines: { id?: string; text: string; tokens?: { surface: string }[]; words?: { text: string }[] }[];
-    }[];
-    // Narration sync (1.0.15) keys story timing by line id: an id reused on
-    // another page cannot be timed apart (the story-timed gate then blocks).
-    const storySeen = new Map<string, number>();
-    draftPages.forEach((page, pageIndex) =>
-      (Array.isArray(page.lines) ? page.lines : []).forEach((line) => {
-        if (typeof line.id !== "string") return;
-        const first = storySeen.get(line.id);
-        if (first !== undefined && first !== pageIndex) {
-          issues.push({
-            path: `story.pages[${pageIndex}]`,
-            message: `story line id "${line.id}" is also used on page ${first + 1}; story line ids must be unique across the story for narration sync`,
-            severity: "warning",
-          });
-        } else if (first === undefined) storySeen.set(line.id, pageIndex);
-      }),
-    );
-    draftPages.forEach((page, pageIndex) => {
-      if (page.id !== undefined && !ID_RE.test(page.id)) {
-        issues.push({ path: `story.pages[${pageIndex}].id`, message: `page id "${page.id}" is not a valid slug`, severity: "error" });
-      }
-      const namedLines = page.lines.filter((line) => line.id !== undefined) as { id: string }[];
-      issues.push(...duplicateIds(`story.pages[${pageIndex}].lines`, namedLines));
-      page.lines.forEach((line, lineIndex) => {
-        const path = `story.pages[${pageIndex}].lines[${lineIndex}]`;
-        if (line.id !== undefined && !ID_RE.test(line.id)) {
-          issues.push({ path: `${path}.id`, message: `story line id "${line.id}" is not a valid slug`, severity: "error" });
-        }
-        const glosses = (line.tokens ?? line.words ?? []) as { surface?: string; text?: string }[];
-        const joined = glosses
-          .map((gloss) => gloss.surface ?? gloss.text ?? "")
-          .join(" ")
-          .replace(/\s+/g, " ")
-          .trim();
-        const text = line.text.replace(/\s+/g, " ").trim();
-        if (joined && text && joined.toLocaleLowerCase() !== text.toLocaleLowerCase()) {
-          issues.push({
-            path: `${path}.tokens`,
-            message: "token surfaces do not reconstruct the story line text; check for a missing or extra token",
-            severity: "warning",
-          });
-        }
-      });
-    });
-    // Song words in the story (1.0.30): links that can be bold, and song words left unlinked.
-    for (const problem of storyWordProblems(content)) {
-      const at = `story.pages[${problem.pageIndex}].lines[${problem.lineIndex}].tokens[${problem.tokenIndex}].lexemeId`;
-      issues.push(
-        problem.reason === "unknown"
-          ? { path: at, message: `story token links "${problem.lexemeId}", which is not in vocabulary[]; it is dropped from the pack`, severity: "warning" }
-          : {
-              path: at,
-              message: `story token "${problem.surface}" links "${problem.lexemeId}", which no song-language lyric token uses; it is not bold in the story`,
-              severity: "warning",
-            },
-      );
-    }
-    for (const gap of storyWordGaps(content)) {
-      issues.push({
-        path: `story.pages[${gap.pageIndex}].lines[${gap.lineIndex}].tokens[${gap.tokenIndex}].lexemeId`,
-        message: `story word "${gap.surface}" (${gap.lineId}) is the song word "${gap.lexemeId}" but has no lexemeId, so it is not bold`,
-        severity: "warning",
-      });
-    }
-  }
 
   content.vocabulary.forEach((word, index) => {
     if (!LEXEME_RE.test(word.lexemeId)) {
@@ -1022,33 +926,8 @@ export function findForbiddenKeys(value: unknown, prefix = "$"): Issue[] {
 }
 
 /** Timing + reference checks that only apply to the published lesson. */
-/**
- * Published story words (1.0.30): a `lexemeId` is only allowed on a word
- * borrowed from the song, i.e. a vocabulary card heard on a song-language lyric line.
- */
-function validatePublishedStoryWords(lesson: Lesson): Issue[] {
-  const issues: Issue[] = [];
-  const known = new Set(lesson.vocabulary.map((word) => word.lexemeId));
-  const heard = songLexemes(lesson as unknown as DraftContent);
-  (lesson.story?.pages ?? []).forEach((page, pageIndex) => {
-    if (typeof page === "string" || !Array.isArray(page?.lines)) return;
-    page.lines.forEach((line, lineIndex) => {
-      (line.words ?? []).forEach((word, wordIndex) => {
-        if (word.lexemeId === undefined) return;
-        const at = `story.pages[${pageIndex}].lines[${lineIndex}].words[${wordIndex}].lexemeId`;
-        if (!known.has(word.lexemeId))
-          issues.push({ path: at, message: `story word links "${word.lexemeId}", which is not in vocabulary[]`, severity: "error" });
-        else if (!heard.has(word.lexemeId))
-          issues.push({ path: at, message: `story word links "${word.lexemeId}", which is not heard in the song lyrics`, severity: "error" });
-      });
-    });
-  });
-  return issues;
-}
-
 export function validateLessonSemantics(lesson: Lesson, mediaDurationMs: number, audioSha256: string): Issue[] {
   const issues = validateContentSemantics(lesson as unknown as DraftContent, { published: true });
-  issues.push(...validatePublishedStoryWords(lesson));
   issues.push(...publishedPracticeIssues(lesson));
   const seen = new Set<number>();
   lesson.lyrics.forEach((line, index) => {
@@ -1095,79 +974,8 @@ export function validateLessonSemantics(lesson: Lesson, mediaDurationMs: number,
   if (lesson.media.cover && !lesson.credits?.cover?.trim()) {
     issues.push({ path: "credits.cover", message: "a cover is included but credits.cover is empty", severity: "error" });
   }
-  if (lesson.media.storyAudio) {
-    const story = lesson.media.storyAudio;
-    if (!Number.isInteger(story.durationMs) || story.durationMs < 1 || story.durationMs > 86400000) {
-      issues.push({ path: "media.storyAudio.durationMs", message: "story audio duration must be between 1 ms and 24 h", severity: "error" });
-    }
-    if (!/^story\.(mp3|m4a|wav)$/.test(story.path)) {
-      issues.push({ path: "media.storyAudio.path", message: "story audio path must be story.mp3, story.m4a or story.wav", severity: "error" });
-    }
-  }
-  issues.push(...validateStoryTiming(lesson));
-  issues.push(...validatePublishedVoices(lesson));
-  return issues;
-}
 
-/**
- * Story narration timing (1.0.15): all-or-nothing. With `media.storyAudio`
- * every story line carries `startMs`/`endMs`; without it no line does. Starts
- * strictly increase in reading order, ends follow their start, never pass the
- * next line's start and stay inside the narration.
- */
-export function validateStoryTiming(lesson: Lesson): Issue[] {
-  const issues: Issue[] = [];
-  const pages = lesson.story?.pages ?? [];
-  const lines: { path: string; startMs?: number; endMs?: number }[] = [];
-  pages.forEach((page, pageIndex) => {
-    if (typeof page === "string") {
-      if (lesson.media.storyAudio) {
-        issues.push({
-          path: `story.pages[${pageIndex}]`,
-          message: "a story with story audio must use line pages so every line can be timed",
-          severity: "error",
-        });
-      }
-      return;
-    }
-    (page.lines ?? []).forEach((line, lineIndex) => {
-      lines.push({ path: `story.pages[${pageIndex}].lines[${lineIndex}]`, startMs: line.startMs, endMs: line.endMs });
-    });
-  });
-  const audio = lesson.media.storyAudio;
-  if (!audio) {
-    const timed = lines.find((line) => line.startMs !== undefined || line.endMs !== undefined);
-    if (timed) issues.push({ path: `${timed.path}.startMs`, message: "story line timing needs media.storyAudio", severity: "error" });
-    return issues;
-  }
-  let previousStart = -1;
-  lines.forEach((line, index) => {
-    if (line.startMs === undefined || line.endMs === undefined) {
-      issues.push({ path: line.path, message: "with media.storyAudio every story line needs startMs and endMs", severity: "error" });
-      return;
-    }
-    if (!Number.isInteger(line.startMs) || !Number.isInteger(line.endMs)) {
-      issues.push({ path: line.path, message: "story timing must be integer milliseconds", severity: "error" });
-      return;
-    }
-    if (line.startMs <= previousStart) {
-      issues.push({ path: `${line.path}.startMs`, message: "story line starts must strictly increase in reading order", severity: "error" });
-    }
-    previousStart = line.startMs;
-    if (line.startMs >= audio.durationMs) {
-      issues.push({ path: `${line.path}.startMs`, message: `startMs ${line.startMs} is outside the ${audio.durationMs} ms story audio`, severity: "error" });
-    }
-    if (line.endMs <= line.startMs) {
-      issues.push({ path: `${line.path}.endMs`, message: "endMs must be after startMs", severity: "error" });
-    }
-    if (line.endMs > audio.durationMs) {
-      issues.push({ path: `${line.path}.endMs`, message: `endMs ${line.endMs} is past the ${audio.durationMs} ms story audio`, severity: "error" });
-    }
-    const next = lines[index + 1];
-    if (next?.startMs !== undefined && line.endMs > next.startMs) {
-      issues.push({ path: `${line.path}.endMs`, message: "endMs overlaps the next story line", severity: "error" });
-    }
-  });
+  issues.push(...validatePublishedVoices(lesson));
   return issues;
 }
 

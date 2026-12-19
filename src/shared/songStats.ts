@@ -1,9 +1,9 @@
 /**
  * Exact numbers of a song project for the overview tab (1.0.68): lyrics,
- * words, grammar, sentences & expressions, notes, story, questions, practice, teacher voices and media.
+ * words, grammar, sentences & expressions, notes, questions, practice, teacher voices and media.
  * Pure — the renderer formats and copies them.
  */
-import { NOTE_KIND_LABELS, NOTE_KINDS, SENTENCE_KIND_LABELS, SENTENCE_KINDS, type DraftContent, type LyricMark, type MediaInfo, type NoteKind, type SentenceKind, type StoryMark, type Token } from "./types";
+import { NOTE_KIND_LABELS, NOTE_KINDS, SENTENCE_KIND_LABELS, SENTENCE_KINDS, type DraftContent, type LyricMark, type MediaInfo, type NoteKind, type SentenceKind, type Token } from "./types";
 import { VOICE_CHECK_LABELS, VOICE_FOCUS_LABELS, type VoiceCheckType, type VoiceFocus } from "./songVoices";
 
 export type StatValue = { kind: "count"; value: number; of?: number; target?: number } | { kind: "ms"; value: number } | { kind: "bytes"; value: number } | { kind: "text"; value: string };
@@ -19,7 +19,7 @@ export interface StatRow {
 }
 
 export interface StatGroup {
-  id: "lyrics" | "vocabulary" | "grammar" | "sentences" | "notes" | "story" | "questions" | "practice" | "voices" | "media";
+  id: "lyrics" | "vocabulary" | "grammar" | "sentences" | "notes" | "questions" | "practice" | "voices" | "media";
   fa: string;
   en: string;
   rows: StatRow[];
@@ -28,7 +28,6 @@ export interface StatGroup {
 export interface SongStatsInput {
   content: DraftContent;
   marks?: readonly LyricMark[];
-  storyMarks?: readonly StoryMark[];
   media?: MediaInfo | null;
   revisionCount?: number;
   /** Recorded teacher voices, per box id (from the voices store). */
@@ -36,7 +35,7 @@ export interface SongStatsInput {
 }
 
 /** Strict song targets (validator `--strict`), shown as "x / target". */
-export const SONG_TARGETS = { questions: 30, listening: 8, storyLines: 25, speakMin: 2 } as const;
+export const SONG_TARGETS = { questions: 30, listening: 8, speakMin: 2 } as const;
 
 const LETTER = /\p{L}/u;
 
@@ -203,26 +202,6 @@ export function songStats(input: SongStatsInput): StatGroup[] {
     ],
   };
 
-  const pages = content.story?.pages ?? [];
-  const storyLines = pages.flatMap((page) => page.lines);
-  const storyTokens = storyLines.flatMap((line) => wordTokens(line.tokens));
-  const storyTimed = (input.storyMarks ?? []).filter((mark) => mark.startMs !== null).length;
-  const storyGroup: StatGroup = {
-    id: "story",
-    fa: "داستان",
-    en: "Story",
-    rows: content.story
-      ? [
-          { id: "title", fa: "عنوان", en: "Title", value: { kind: "text", value: content.story.title || "—" } },
-          { id: "pages", fa: "صفحه‌ها", en: "Pages", value: count(pages.length) },
-          { id: "lines", fa: "سطرها", en: "Lines", value: count(storyLines.length, { target: SONG_TARGETS.storyLines }) },
-          { id: "words", fa: "کلمه‌ها (کل / یکتا)", en: "Words (total / unique)", value: { kind: "text", value: `${storyTokens.length} / ${uniqueSurfaces(storyTokens)}` } },
-          { id: "song-words", fa: "کلمه‌های آهنگ در داستان", en: "Song words in the story", value: count(new Set(storyTokens.map((token) => token.lexemeId).filter(Boolean)).size, { of: vocab.length }) },
-          { id: "timed", fa: "سطرهای زمان‌دار روایت", en: "Narration-timed lines", value: count(storyTimed, { of: storyLines.length }) },
-        ]
-      : [{ id: "none", fa: "داستان", en: "Story", value: { kind: "text", value: "—" } }],
-  };
-
   const questions = content.questions;
   const listening = questions.filter((question) => question.listen?.lineIds.length);
   const types = tally(
@@ -336,7 +315,7 @@ export function songStats(input: SongStatsInput): StatGroup[] {
     ],
   };
 
-  return [lyricsGroup, vocabularyGroup, grammarGroup, sentencesGroup, notesGroup, storyGroup, questionsGroup, practiceGroup, voicesGroup, mediaGroup];
+  return [lyricsGroup, vocabularyGroup, grammarGroup, sentencesGroup, notesGroup, questionsGroup, practiceGroup, voicesGroup, mediaGroup];
 }
 
 /** "x", "x / of" or "x / target" (plain digits; the renderer may localise). */

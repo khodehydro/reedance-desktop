@@ -14,7 +14,7 @@ import { buildIdentityCard, identityInfo, parseIdentityCard, resetOperatorIdenti
 import { findOperator, listOperators, rememberOperator, removeOperator, setOperatorStatus } from "./workTrust";
 import type { WorkReader } from "./workSeal";
 import { all, audit, flushNow, getSetting, setSetting } from "./db";
-import { removeCoverKept, removeStoryAudioKept, restoreMedia } from "./mediaRestore";
+import { removeCoverKept, restoreMedia } from "./mediaRestore";
 import {
   AUDIO_EXTENSIONS,
   DRAFT_EXTENSIONS,
@@ -31,7 +31,7 @@ import { rescanArchive, stageExport } from "./archive";
 import { projectPackVersionInfo, runExport, runQuickExport, verifyExportReport } from "./exporter";
 import { addLanguageFile, createEmptyDraft, importDraftFile, loadLyricSyncFor, removeProjectLanguage, replaceDraftFile } from "./import";
 import { ensureStudioKeys } from "./keys";
-import { COVER_LIMITS, importAudio, importCover, importStoryAudio, reconcileDecodedDuration } from "./media";
+import { COVER_LIMITS, importAudio, importCover, reconcileDecodedDuration } from "./media";
 import { applyEmbeddedCover, embeddedCoverSha } from "./songCover";
 import { publishExport } from "./publication";
 import {
@@ -51,8 +51,6 @@ import {
   saveRights,
   saveMedia,
   setReviewed,
-  saveStoryMarks,
-  distributeStoryMarks,
 } from "./projects";
 import { getSettings, updateSettings } from "./settings";
 import {
@@ -105,16 +103,13 @@ import { setHostFileName } from "./hostCopy";
 import { setContentAccess } from "./contentAccess";
 import { cleanAccessTier, type ContentAccessTier } from "../shared/access";
 import {
-  importVoiceBoxFile,
-  importVoiceSource,
-  removeVoiceBoxFile,
-  removeVoiceSource,
+  importVoiceTake,
+  removeVoiceTake,
   removeVoicesStore,
-  saveVoiceBounds,
   setVoicesVoice,
   voicesState,
 } from "./voicesStore";
-import { storeVoiceCuts, storeVoiceRecording } from "./voices";
+import { storeVoiceRecording } from "./voices";
 import {
   deleteReeviewProject,
   importReeviewBytes,
@@ -254,29 +249,6 @@ function notifyChanged(): void {
 
 function mainWindow(): BrowserWindow | null {
   return BrowserWindow.getAllWindows()[0] ?? null;
-}
-
-/**
- * Speak `text` with the OS voice through Chromium's speech synthesis, which
- * is available as a global in the Electron main process. The voice list is
- * loaded asynchronously, so an exact language match is tried first and the
- * default voice is used as a fallback.
- */
-function speak(text: string, lang: string): boolean {
-  try {
-    speechSynthesis.cancel();
-    const wanted = lang.toLowerCase();
-    const voices = speechSynthesis.getVoices();
-    const match =
-      voices.find((voice) => voice.lang.toLowerCase().startsWith(wanted)) ?? voices.find((voice) => wanted.startsWith(voice.lang.toLowerCase())) ?? null;
-    const utterance = new SpeechSynthesisUtterance(text);
-    if (match) utterance.voice = match;
-    utterance.lang = lang;
-    speechSynthesis.speak(utterance);
-    return true;
-  } catch {
-    return false;
-  }
 }
 
 /** Settings-table store for the remembered dialog folders. */
@@ -706,27 +678,6 @@ export function registerIpc(): void {
     return { media: updated, warnings: [], durationSource: "container" as const };
   });
 
-  handle(CH.mediaSelectStoryAudio, async (_event, projectId: unknown, dropped: unknown) => {
-    const project = id(projectId, "projectId");
-    const media = readMedia(project)?.media;
-    if (!media) throw new Error("select the song audio before the story audio");
-    const file = await fileFromDropOrDialog(
-      dropped,
-      AUDIO_EXTENSIONS,
-      "media",
-      [{ name: "Story audio", extensions: [...AUDIO_EXTENSIONS] }],
-      "Select the story narration audio from this computer",
-    );
-    if (!file) return null;
-    loadProject(project);
-    const updated = importStoryAudio(project, file, media);
-    saveMedia(project, updated, false);
-    audit(project, "story-audio-import", "operator", { file: path.basename(file) });
-    flushNow();
-    notifyChanged();
-    return { media: updated, warnings: [], durationSource: "container" as const };
-  });
-
   handle(CH.mediaRemoveCover, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
     // Kept in media-history first: the removal can be undone.
@@ -735,17 +686,10 @@ export function registerIpc(): void {
     return { media: updated, warnings: [], durationSource: "container" as const };
   });
 
-  handle(CH.mediaRemoveStoryAudio, (_event, projectId: unknown) => {
-    // Kept in media-history first: the removal (and the story timings) can be undone.
-    const updated = removeStoryAudioKept(id(projectId, "projectId"));
-    notifyChanged();
-    return { media: updated, warnings: [], durationSource: "container" as const };
-  });
-
   // Undo / redo of a media change (1.0.39).
   handle(CH.mediaRestore, (_event, projectId: unknown, slot: unknown, target: unknown) => {
     const project = id(projectId, "projectId");
-    if (slot !== "audio" && slot !== "cover" && slot !== "story") throw new Error("slot must be audio, cover or story");
+    if (slot !== "audio" && slot !== "cover") throw new Error("slot must be audio or cover");
     let ref: MediaFileRef | null = null;
     if (target !== null && target !== undefined) {
       const value = obj(target, "target");
@@ -760,10 +704,9 @@ export function registerIpc(): void {
     const project = id(projectId, "projectId");
     const media = readMedia(project)?.media;
     if (!media) throw new Error("no audio selected");
-    const which = kind === "story-audio" ? "story-audio" : "audio";
     // The decoder measurement wins over a wrong container header (see
     // reconcileDecodedDuration); within tolerance nothing changes.
-    const updated = reconcileDecodedDuration(media, num(durationMs, "durationMs", 1), which);
+    const updated = reconcileDecodedDuration(media, num(durationMs, "durationMs", 1), "audio");
     if (!updated) return { media, warnings: [], durationSource: "container" as const };
     saveMedia(project, updated, false);
     notifyChanged();
@@ -775,7 +718,6 @@ export function registerIpc(): void {
     const media = readMedia(project)?.media;
     if (!media) return null;
     if (kind === "cover") return media.coverPath ? `rdmedia://media/cover/${project}` : null;
-    if (kind === "story-audio") return media.storyAudioPath ? `rdmedia://media/story-audio/${project}` : null;
     return `rdmedia://media/audio/${project}`;
   });
 
@@ -788,25 +730,12 @@ export function registerIpc(): void {
       const cover = fs.readFileSync(media.coverPath);
       return cover.buffer.slice(cover.byteOffset, cover.byteOffset + cover.byteLength);
     }
-    if (kind === "story-audio") {
-      if (!media.storyAudioPath || !fs.existsSync(media.storyAudioPath)) return null;
-      const story = fs.readFileSync(media.storyAudioPath);
-      return story.buffer.slice(story.byteOffset, story.byteOffset + story.byteLength);
-    }
     const file = media.audioPath;
     if (!file || !fs.existsSync(file)) return null;
     const stat = fs.statSync(file);
     if (stat.size > 256 * 1024 * 1024) throw new Error("media file is too large for waveform analysis");
     const bytes = fs.readFileSync(file);
     return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  });
-
-  handle(CH.mediaSpeak, (_event, input: unknown): boolean => {
-    const value = obj(input, "input");
-    const text = str(value.text, "text", 20_000);
-    const lang = str(value.lang, "lang", 32);
-    if (!text.trim()) return false;
-    return speak(text, lang);
   });
 
   handle(CH.marksSave, (_event, projectId: unknown, marks: unknown) => {
@@ -861,28 +790,7 @@ export function registerIpc(): void {
     return detail;
   });
 
-  handle(CH.storyMarksSave, (_event, projectId: unknown, marks: unknown) => {
-    const project = id(projectId, "projectId");
-    if (!Array.isArray(marks)) throw new Error("marks must be an array");
-    if (marks.length > 1500) throw new Error("too many marks in one call");
-    const patch = marks.map((raw) => {
-      const value = obj(raw, "mark");
-      const startMs = value.startMs === null ? null : num(value.startMs, "startMs", 0);
-      const endMs = value.endMs === null || value.endMs === undefined ? null : num(value.endMs, "endMs", 0);
-      return { lineId: id(value.lineId, "lineId"), startMs, endMs };
-    });
-    saveStoryMarks(project, patch);
-    notifyChanged();
-    return getProjectDetail(project);
-  });
-
-  handle(CH.storyMarksDistribute, (_event, projectId: unknown) => {
-    const detail = distributeStoryMarks(id(projectId, "projectId"));
-    notifyChanged();
-    return detail;
-  });
-
-  /* ---- Automatic story sync (1.0.16) ---- */
+  /* ---- Automatic sync (1.0.16) ---- */
   const modelId = (value: unknown): AutoSyncModelId => {
     const text = str(value, "modelId", 40);
     if (!autoSyncModel(text)) throw new Error(`unknown model ${text}`);
@@ -911,10 +819,10 @@ export function registerIpc(): void {
     if (raw.byteLength > sampleRate * 2 * 60 * 30) throw new Error("the recording is longer than 30 minutes");
     const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
     const fresh = value.fresh === undefined ? false : bool(value.fresh, "fresh");
-    if (value.target !== undefined && !["story", "lyrics", "voices"].includes(value.target as string)) {
-      throw new Error("target must be story, lyrics or voices");
+    if (value.target !== undefined && value.target !== "lyrics") {
+      throw new Error("target must be lyrics");
     }
-    const target = value.target as "story" | "lyrics" | "voices" | undefined;
+    const target = value.target as "lyrics" | undefined;
     const vocals = value.vocals === undefined ? false : bool(value.vocals, "vocals");
     let vocalSource: string | undefined;
     if (value.vocalSource !== undefined) {
@@ -1027,7 +935,7 @@ export function registerIpc(): void {
     return ttsStatus();
   });
   handle(CH.ttsPlan, (_event, projectId: unknown, target: unknown) => {
-    if (target !== "dialogue" && target !== "story") throw new Error("target must be dialogue or story");
+    if (target !== "dialogue") throw new Error("target must be dialogue");
     return planForProject(id(projectId, "projectId"), target);
   });
   handle(CH.ttsGenerate, async (event, projectId: unknown, input: unknown) => {
@@ -1036,7 +944,7 @@ export function registerIpc(): void {
     const target = value.target;
     const mode = value.mode;
     const pace = value.pace ?? "natural";
-    if (target !== "dialogue" && target !== "story") throw new Error("target must be dialogue or story");
+    if (target !== "dialogue") throw new Error("target must be dialogue");
     if (mode !== "together" && mode !== "per-line") throw new Error("mode must be together or per-line");
     if (pace !== "natural" && pace !== "slow") throw new Error("pace must be natural or slow");
     const rawVoices = obj(value.voices ?? {}, "voices");
@@ -1074,7 +982,7 @@ export function registerIpc(): void {
     return mp3.buffer.slice(mp3.byteOffset, mp3.byteOffset + mp3.byteLength);
   });
   handle(CH.ttsConvertWav, (_event, projectId: unknown, kind: unknown) => {
-    if (kind !== "audio" && kind !== "story-audio") throw new Error("kind must be audio or story-audio");
+    if (kind !== "audio") throw new Error("kind must be audio");
     const result = convertProjectWavToMp3(id(projectId, "projectId"), kind);
     notifyChanged();
     return result;
@@ -1305,32 +1213,7 @@ export function registerIpc(): void {
     const project = id(projectId, "projectId");
     return voicesState(project, songContent(project));
   });
-  handle(CH.voicesImportBox, async (_event, projectId: unknown, box: unknown, dropped: unknown) => {
-    const project = id(projectId, "projectId");
-    const which = boxIdOf(box);
-    const content = voicesContent(project);
-    const file = await fileFromDropOrDialog(
-      dropped,
-      AUDIO_EXTENSIONS,
-      "media",
-      [{ name: "Voice", extensions: [...AUDIO_EXTENSIONS] }],
-      `Select the voice of ${which}`,
-    );
-    if (!file) return null;
-    importVoiceBoxFile(project, which, file);
-    audit(project, "voices-import-box", "operator", { box: which, file: path.basename(file) });
-    flushNow();
-    notifyChanged();
-    return voicesState(project, content);
-  });
-  handle(CH.voicesRemoveBox, (_event, projectId: unknown, box: unknown) => {
-    const project = id(projectId, "projectId");
-    const which = boxIdOf(box);
-    removeVoiceBoxFile(project, which);
-    audit(project, "voices-remove-box", "operator", { box: which });
-    return voicesState(project, songContent(project));
-  });
-  handle(CH.voicesImportSource, async (_event, projectId: unknown, dropped: unknown) => {
+  handle(CH.voicesImportTake, async (_event, projectId: unknown, dropped: unknown) => {
     const project = id(projectId, "projectId");
     const content = voicesContent(project);
     const file = await fileFromDropOrDialog(
@@ -1338,59 +1221,20 @@ export function registerIpc(): void {
       AUDIO_EXTENSIONS,
       "media",
       [{ name: "Recording", extensions: [...AUDIO_EXTENSIONS] }],
-      "Select the single recording of all boxes",
+      "Select the single take of all boxes",
     );
     if (!file) return null;
-    importVoiceSource(project, file);
-    audit(project, "voices-import-source", "operator", { file: path.basename(file) });
+    importVoiceTake(project, file);
+    audit(project, "voices-import-take", "operator", { file: path.basename(file) });
     flushNow();
     notifyChanged();
     return voicesState(project, content);
   });
-  handle(CH.voicesRemoveSource, (_event, projectId: unknown) => {
+  handle(CH.voicesRemoveTake, (_event, projectId: unknown) => {
     const project = id(projectId, "projectId");
-    removeVoiceSource(project);
-    audit(project, "voices-remove-source", "operator", {});
+    removeVoiceTake(project);
+    audit(project, "voices-remove-take", "operator", {});
     return voicesState(project, songContent(project));
-  });
-  handle(CH.voicesSaveBounds, (_event, projectId: unknown, entries: unknown, overwrite: unknown) => {
-    const project = id(projectId, "projectId");
-    const content = voicesContent(project);
-    if (!Array.isArray(entries) || entries.length > 6) throw new Error("entries must be a list of at most 6 bounds");
-    const sources = ["tts", "silence", "whisper", "manual"] as const;
-    const parsed = entries.map((entry) => {
-      const value = obj(entry, "bound");
-      const source = value.source;
-      if (!sources.includes(source as (typeof sources)[number])) throw new Error("source must be tts, silence, whisper or manual");
-      return {
-        boxId: boxIdOf(value.boxId),
-        startMs: num(value.startMs, "startMs", 0, 86_400_000),
-        endMs: num(value.endMs, "endMs", 1, 86_400_000),
-        source: source as (typeof sources)[number],
-        ...(value.confidence !== undefined ? { confidence: num(value.confidence, "confidence", 0, 1) } : {}),
-        ...(value.confirmed === true ? { confirmed: true } : {}),
-      };
-    });
-    const result = saveVoiceBounds(project, parsed, overwrite === true);
-    return { applied: result.applied, kept: result.kept, state: voicesState(project, content) };
-  });
-  handle(CH.voicesCut, (_event, projectId: unknown, input: unknown) => {
-    const project = id(projectId, "projectId");
-    const content = voicesContent(project);
-    const value = obj(input, "input");
-    const sampleRate = num(value.sampleRate, "sampleRate", 8000, 48000);
-    if (!Number.isInteger(sampleRate)) throw new Error("sampleRate must be an integer");
-    if (!Array.isArray(value.slices) || value.slices.length === 0 || value.slices.length > 6) throw new Error("slices must be a list of 1-6 boxes");
-    const slices = value.slices.map((entry) => {
-      const slice = obj(entry, "slice");
-      const raw = slice.pcm;
-      if (!(raw instanceof Uint8Array) || raw.byteLength % 2 !== 0 || raw.byteLength === 0) throw new Error("pcm must be 16-bit bytes");
-      return { boxId: boxIdOf(slice.boxId), pcm: new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)) };
-    });
-    storeVoiceCuts(project, sampleRate, slices);
-    flushNow();
-    notifyChanged();
-    return voicesState(project, content);
   });
   handle(CH.voicesRecord, (_event, projectId: unknown, input: unknown) => {
     const project = id(projectId, "projectId");
@@ -1401,8 +1245,7 @@ export function registerIpc(): void {
     const raw = value.pcm;
     if (!(raw instanceof Uint8Array) || raw.byteLength % 2 !== 0 || raw.byteLength === 0) throw new Error("pcm must be 16-bit bytes");
     const pcm = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
-    const target = value.target === "source" ? ({ kind: "source" } as const) : ({ kind: "box", boxId: boxIdOf(value.target) } as const);
-    storeVoiceRecording(project, content.voices!, target, sampleRate, pcm);
+    storeVoiceRecording(project, content.voices!, sampleRate, pcm);
     flushNow();
     notifyChanged();
     return voicesState(project, content);

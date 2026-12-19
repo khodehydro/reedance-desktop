@@ -126,7 +126,7 @@ test("1.0.55: Reedance Operator — songs only, no studio pages, and the song en
   (Array.from(card.querySelectorAll("button")).find((button) => /باز کردن|بازکردن|Open/.test(button.textContent ?? "")) as unknown as HTMLElement).click();
   await pause(250);
   const tabs = Array.from(doc.querySelectorAll(".tab")).map((tab) => (tab.textContent ?? "").trim());
-  for (const name of ["تایم‌لاین", "متن و واژه", "داستان", "آموزش", "آزمون", "ویس‌ها", "شبیه‌ساز اندروید"]) {
+  for (const name of ["تایم‌لاین", "متن و واژه", "آموزش", "آزمون", "ویس‌ها", "شبیه‌ساز اندروید"]) {
     assert.ok(tabs.some((tab) => tab.startsWith(name)), `the ${name} tab is there`);
   }
   for (const name of ["کلاس", "ریلز", "خروجی"]) assert.ok(!tabs.some((tab) => tab.startsWith(name)), `no ${name} tab`);

@@ -12,7 +12,6 @@ import {
   whisperWords,
   type WhisperWord,
 } from "../shared/autoSync";
-import { storyTimingLines } from "../shared/storyTiming";
 import { SEPARATOR_ENGINE_BUILD, SEPARATOR_MODEL, wavInterleaved, type SeparatorQuality } from "../shared/vocalSeparator";
 import {
   cancelSeparation,
@@ -43,11 +42,9 @@ import {
 /**
  * Orchestration of the automatic sync for the IPC layer: model download with
  * progress, recognition, alignment. What is synced follows from the project:
- *   - song project   → the story narration (`media.storyAudio*`) against the
- *                      story lines (1.0.16);
  *   - ReeTalk project → the dialogue recording (`media.audio*`) against the
  *                      turns (1.0.18), with every turn ending on its speaker;
- *   - song project, target `lyrics` → the song audio (`media.audio*`) against
+ *   - song project, target `lyrics` → the song audio (`media.audio*) against
  *                      the lyric lines (1.0.36); the renderer sends the
  *                      isolated vocal (see shared/vocalIsolation.ts).
  * The renderer only receives a proposal; it applies it to the timeline as one
@@ -238,7 +235,7 @@ export async function autoSyncRun(
     sampleRate: number;
     modelId: AutoSyncModelId;
     fresh: boolean;
-    target?: "story" | "lyrics" | "voices";
+    target?: "lyrics";
     vocals?: boolean;
     vocalSource?: string;
   },
@@ -263,19 +260,6 @@ export async function autoSyncRun(
     declaredMs = media.durationMs;
     lines = content.turns.filter((turn) => turn.text.trim()).map((turn) => ({ id: turn.id, text: turn.text }));
     if (lines.length === 0) throw new Error("the dialogue has no turns to sync / مکالمه نوبتی برای سینک ندارد");
-  } else if (input.target === "voices") {
-    // Teacher voices (1.0.48): the single recording; every box script is one "line" (only box start/end are used).
-    mode = "story";
-    if (!content.voices) throw new Error("this project has no voices / این پروژه ویس ندارد");
-    const source = readVoicesStore(projectId).source;
-    if (!source) throw new Error("add the single recording first / اول فایل یکجای صدا را اضافه کنید");
-    audioSha = source.sha256;
-    declaredMs = source.durationMs;
-    const missing = content.voices.boxes.filter((box) => !box.scriptFa?.trim()).map((box) => box.id);
-    if (missing.length)
-      throw new Error(`Whisper needs the teacher text of every box; missing: ${missing.join(", ")} / Whisper متن معلم همهٔ باکس‌ها را لازم دارد`);
-    lines = content.voices.boxes.map((box) => ({ id: box.id, text: box.scriptFa!.trim() }));
-    speechLanguage = "fa";
   } else if (input.target === "lyrics") {
     mode = "lyrics";
     if (!media?.audioSha256) throw new Error("add the song audio first / اول صوت آهنگ را اضافه کنید");
@@ -285,12 +269,7 @@ export async function autoSyncRun(
     lines = content.lyrics.filter((line) => line.text.trim()).map((line) => ({ id: line.id, text: line.text }));
     if (lines.length === 0) throw new Error("the song has no lyric lines to sync / آهنگ سطری برای سینک ندارد");
   } else {
-    mode = "story";
-    if (!media?.storyAudioSha256) throw new Error("add the story audio first / اول صوت داستان را اضافه کنید");
-    audioSha = media.storyAudioSha256;
-    declaredMs = media.storyAudioDurationMs;
-    lines = storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
-    if (lines.length === 0) throw new Error("the story has no lines to sync / داستان سطری برای سینک ندارد");
+    throw new Error("target must be lyrics / هدف باید متن باشد");
   }
   const language = whisperLanguage(speechLanguage ?? content.targetLanguage);
   const durationMs = declaredMs && declaredMs > 0 ? declaredMs : pcmDurationMs;
@@ -325,16 +304,10 @@ export async function autoSyncRun(
     const elapsedMs = Date.now() - started;
     audit(
       projectId,
-      input.target === "voices"
-        ? "voices-auto-sync"
-        : mode === "dialogue"
-            ? "reetalk-auto-sync"
-            : mode === "lyrics"
-              ? "lyrics-auto-sync"
-              : "story-auto-sync",
+      mode === "dialogue" ? "reetalk-auto-sync" : "lyrics-auto-sync",
       "operator",
       {
-        ...(input.target === "voices" ? { target: input.target } : {}),
+
         mode,
         vocals,
         vocalSource: vocalSource ?? (vocals ? "dsp" : null),

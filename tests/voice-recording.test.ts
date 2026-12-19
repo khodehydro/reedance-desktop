@@ -68,13 +68,13 @@ test("silence trim keeps the speech with 300 ms of room and ignores room noise",
   assert.deepEqual(silenceTrim(quiet, RATE), { start: 0, end: quiet.length });
 });
 
-test("stats and warnings: good take, quiet take, clipping, nothing recorded, too short, box length, all-boxes length", () => {
+test("stats and warnings: good take, quiet take, clipping, nothing recorded, too short, all-boxes length", () => {
   const good = recordingStats(tone(120_000, 8000), RATE);
   assert.equal(good.durationMs, 120_000);
-  assert.deepEqual(recordingWarnings(good, { kind: "box", boxId: "v-1" }), []);
+  assert.deepEqual(recordingWarnings(good), []);
 
   const quiet = recordingStats(tone(120_000, 1000), RATE);
-  const quietWarnings = recordingWarnings(quiet, { kind: "box", boxId: "v-1" });
+  const quietWarnings = recordingWarnings(quiet);
   assert.deepEqual(
     quietWarnings.map((item) => item.tone),
     ["warn"],
@@ -83,21 +83,21 @@ test("stats and warnings: good take, quiet take, clipping, nothing recorded, too
 
   const clipped = recordingStats(tone(120_000, 32767), RATE);
   assert.ok(clipped.clipRatio > 0.001);
-  assert.ok(recordingWarnings(clipped, { kind: "box", boxId: "v-1" }).some((item) => /clips/.test(item.en)));
+  assert.ok(recordingWarnings(clipped).some((item) => /clips/.test(item.en)));
 
-  const silent = recordingWarnings(recordingStats(noise(5000, 10), RATE), { kind: "box", boxId: "v-1" });
+  const silent = recordingWarnings(recordingStats(noise(5000, 10), RATE));
   assert.equal(silent.length, 1);
   assert.equal(silent[0].tone, "bad");
 
-  const short = recordingWarnings(recordingStats(tone(600), RATE), { kind: "box", boxId: "v-1" });
+  const short = recordingWarnings(recordingStats(tone(600), RATE));
   assert.equal(short[0].tone, "bad");
 
-  const longBox = recordingWarnings(recordingStats(tone(30_000), RATE), { kind: "box", boxId: "v-1" });
-  assert.ok(longBox.some((item) => item.tone === "warn" && /1–4 minutes/.test(item.en)));
+  const longBox = recordingWarnings(recordingStats(tone(30_000), RATE), 3);
+  assert.ok(longBox.some((item) => item.tone === "warn" && /3 boxes/.test(item.en)));
 
-  const allBoxes = recordingWarnings(recordingStats(tone(90_000), RATE), { kind: "source" }, 3);
+  const allBoxes = recordingWarnings(recordingStats(tone(90_000), RATE), 3);
   assert.ok(allBoxes.some((item) => /3 boxes/.test(item.en)));
-  assert.deepEqual(recordingWarnings(recordingStats(tone(200_000), RATE), { kind: "source" }, 3), []);
+  assert.deepEqual(recordingWarnings(recordingStats(tone(200_000), RATE), 3), []);
 });
 
 test("float → 16-bit and the preview WAV header", () => {
@@ -121,10 +121,8 @@ test("meter and teleprompter", () => {
     { id: "v-1", titleFa: "اول", scriptFa: " متن یک " },
     { id: "v-2", titleFa: "دوم" },
   ];
-  assert.equal(teleprompterText(boxes, { kind: "box", boxId: "v-1" }), "متن یک");
-  assert.equal(teleprompterText(boxes, { kind: "box", boxId: "v-2" }), "");
-  const all = teleprompterText(boxes, { kind: "source" });
-  assert.match(all, /^1\. اول\n\nمتن یک\n\n— مکث دو ثانیه —\n\n2\. دوم\n\n\(متن ندارد\)$/);
+  const all = teleprompterText(boxes);
+  assert.match(all, /^1\. اول\n\nمتن یک\n\n«باکس 1 را گفتیم، می‌رویم سراغ باکس 2:»\n\n2\. دوم\n\n\(متن ندارد\)$/);
 });
 
 test("permissions: only the microphone, only for the Studio page; never the camera or anything else", () => {

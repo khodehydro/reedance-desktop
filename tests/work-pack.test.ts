@@ -1,7 +1,7 @@
 /**
  * Work package (.rdwork, 1.0.55; format 2 sealed + signed from 1.0.57): the
  * operator's hand-off to the studio. Round trip of content, audio, cover,
- * story audio, timings, reviews and teacher voices; update of an existing
+ * timings, reviews and teacher voices; update of an existing
  * project; tamper / wrong-file refusal; trust (new, trusted, blocked, name
  * clash, duplicate), the studio's package back to an operator, 1.0.55 packages.
  */
@@ -14,9 +14,9 @@ import { zipSync } from "fflate";
 import type { DraftContent } from "../src/shared/types";
 import { checkWorkContent, parseWorkManifest, workFileName, WORK_FORMAT, WORK_SECTION_INFO, WORK_SECTIONS } from "../src/shared/work";
 import { importDraftFile } from "../src/main/import";
-import { importAudio, importCover, importStoryAudio } from "../src/main/media";
-import { getProjectDetail, readMedia, removeProject, saveMarks, saveMedia, saveStoryMarks, setReviewed } from "../src/main/projects";
-import { readVoicesStore, setVoiceBoxFile, storeVoiceAsset } from "../src/main/voicesStore";
+import { importAudio, importCover } from "../src/main/media";
+import { getProjectDetail, readMedia, removeProject, saveMarks, saveMedia, setReviewed } from "../src/main/projects";
+import { readVoicesStore, setVoiceTake, storeVoiceAsset } from "../src/main/voicesStore";
 import { closeDatabase, openDatabase } from "../src/main/db";
 import { encodePng } from "../src/main/imageCodec";
 import {
@@ -78,9 +78,6 @@ test("an operator project with everything goes into one encrypted .rdwork", () =
   saveMedia(projectId, media, true);
   media = importCover(projectId, coverPng(), media);
   saveMedia(projectId, media, false);
-  media = importStoryAudio(projectId, audioFile, media);
-  media = { ...media, storyAudioDurationMs: media.storyAudioDurationMs || 4000 };
-  saveMedia(projectId, media, false);
   saveMarks(
     projectId,
     [
@@ -91,12 +88,8 @@ test("an operator project with everything goes into one encrypted .rdwork", () =
     getProjectDetail(projectId).content,
   );
   setReviewed(projectId, ["line-1"], true);
-  saveStoryMarks(projectId, [
-    { lineId: "story-line-1", startMs: 0, endMs: null },
-    { lineId: "story-line-2", startMs: 1200, endMs: 2500 },
-  ]);
   const asset = storeVoiceAsset(fs.readFileSync(audioFile), "teacher box 1.wav", 1000);
-  setVoiceBoxFile(projectId, "v-1", { ...asset, origin: "record" });
+  setVoiceTake(projectId, { ...asset, origin: "record" });
 
   workFile = path.join(workspace, workFileName(draft.songId, draft.targetLanguage, new Date(2026, 11, 14, 9, 30)));
   assert.equal(path.basename(workFile), "quiet-step-en-2026-12-14-0930.rdwork");
@@ -112,12 +105,12 @@ test("an operator project with everything goes into one encrypted .rdwork", () =
   assert.equal(manifest.operator.fingerprint, sara.fingerprint);
   assert.equal(manifest.note, "Chorus checked twice");
   assert.equal(manifest.app.edition, "operator");
-  assert.deepEqual(Object.keys(manifest.media).sort(), ["audio", "cover", "story"]);
+  assert.deepEqual(Object.keys(manifest.media).sort(), ["audio", "cover"]);
   assert.equal(manifest.media.cover?.entry, "media/cover.png");
   assert.equal(manifest.media.cover?.fileName, "cover.png");
   assert.deepEqual(
-    { lines: manifest.summary.lines, timed: manifest.summary.timed, reviewed: manifest.summary.reviewed, storyLines: manifest.summary.storyLines, storyTimed: manifest.summary.storyTimed, voiceFiles: manifest.summary.voiceFiles, voiceBoxes: manifest.summary.voiceBoxes },
-    { lines: 2, timed: 2, reviewed: 1, storyLines: 2, storyTimed: 2, voiceFiles: 1, voiceBoxes: 3 },
+    { lines: manifest.summary.lines, timed: manifest.summary.timed, reviewed: manifest.summary.reviewed, voiceFiles: manifest.summary.voiceFiles, voiceBoxes: manifest.summary.voiceBoxes },
+    { lines: 2, timed: 2, reviewed: 1, voiceFiles: 1, voiceBoxes: 3 },
   );
   const opened = readWorkPackage(bytes);
   assert.equal(opened.envelope?.signer.fingerprint, sara.fingerprint);
@@ -175,21 +168,16 @@ test("on a studio without the song the package creates the full project", () => 
   const outcome = importWorkPackage(workFile);
   assert.equal(outcome.created, true);
   assert.notEqual(outcome.projectId, projectId);
-  assert.deepEqual(outcome.applied, { audio: true, cover: true, story: true, voices: 1, lyricTimings: 2, storyTimings: 2, reviewed: 1 });
+  assert.deepEqual(outcome.applied, { audio: true, cover: true, voices: 1, lyricTimings: 2, reviewed: 1 });
   const detail = getProjectDetail(outcome.projectId);
   assert.deepEqual(detail.content, before.content);
   assert.equal(detail.media?.audioSha256, before.media?.audioSha256);
   assert.equal(detail.media?.coverSha256, before.media?.coverSha256);
-  assert.equal(detail.media?.storyAudioSha256, before.media?.storyAudioSha256);
   assert.equal(detail.media?.sourceName, "audio.wav", "the original file name travels");
   const strip = (marks: typeof before.marks) =>
     marks.map(({ lineId, startMs, endMs, reviewed, source }) => ({ lineId, startMs, endMs, reviewed, source })).sort((a, b) => a.lineId.localeCompare(b.lineId));
   assert.deepEqual(strip(detail.marks), strip(before.marks));
-  assert.deepEqual(
-    detail.storyMarks.map(({ lineId, startMs, endMs }) => ({ lineId, startMs, endMs })).sort((a, b) => a.lineId.localeCompare(b.lineId)),
-    before.storyMarks.map(({ lineId, startMs, endMs }) => ({ lineId, startMs, endMs })).sort((a, b) => a.lineId.localeCompare(b.lineId)),
-  );
-  assert.equal(readVoicesStore(outcome.projectId).files["v-1"]?.origin, "record");
+  assert.equal(readVoicesStore(outcome.projectId).take?.origin, "record");
   projectId = outcome.projectId;
 });
 
@@ -225,7 +213,7 @@ test("an entry outside the list or not matching work.json is refused", () => {
   const extra = sealWork(Buffer.from(zipSync({ "work.json": new Uint8Array(Buffer.from("{}")), "lesson.json": new Uint8Array(Buffer.from("{}")) })), { signer: sara });
   assert.throws(() => readWorkPackage(extra), /unexpected file "lesson\.json"/);
   const files = entriesOf(sealWork(plain, same));
-  files["timing.json"] = new Uint8Array(Buffer.from("{\"lyric\":[],\"story\":[]}"));
+  files["timing.json"] = new Uint8Array(Buffer.from("{\"lyric\":[]}"));
   assert.throws(() => readWorkPackage(sealWork(Buffer.from(zipSync(files)), same)), /timing\.json does not match work\.json/);
 });
 

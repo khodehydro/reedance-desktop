@@ -80,6 +80,6 @@ test("target lyrics: the lyric lines are synced on the song audio; the vocal rec
     autoSyncRun(projectId, { pcm, sampleRate: 16000, modelId: "large-v3", fresh: false, target: "lyrics", vocals: false }, () => undefined),
     /model|engine|whisper/i,
   );
-  // Without a target a song project still syncs its story (none here).
-  await assert.rejects(autoSyncRun(projectId, { pcm, sampleRate: 16000, modelId: "large-v3", fresh: false }, () => undefined), /story audio/);
+  // Without a target a song project refuses: the story path is gone (Studio 1.0.76).
+  await assert.rejects(autoSyncRun(projectId, { pcm, sampleRate: 16000, modelId: "large-v3", fresh: false }, () => undefined), /target must be lyrics/);
 });

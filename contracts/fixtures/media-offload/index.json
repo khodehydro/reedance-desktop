@@ -10,10 +10,10 @@
       "contentId": "quiet-step",
       "language": "en",
       "version": 1,
-      "sha256": "2dd1e2a56e39c797fc5233be0ec429db59276ecf7ff6fedb9fd189d2a3f35994",
-      "sizeBytes": 4542,
+      "sha256": "93aab8a361addd04226270b895606a749a85a40503ca451419a48359202b510f",
+      "sizeBytes": 4205,
       "contentEntry": "lesson.json",
-      "contentSha256": "9b67726c431aab320f25fd4653c2e69710261d27bcd1ba5029767e54a02e1a46",
+      "contentSha256": "9237a88182ca234dbfc51383c86d3b650e8d38013f2895ac7b8cd8e96b16c62c",
       "kept": [
         {
           "path": "cover.png",
@@ -21,7 +21,7 @@
         },
         {
           "path": "lesson.json",
-          "bytes": 15726
+          "bytes": 13263
         }
       ],
       "removable": [
@@ -35,7 +35,7 @@
       "groups": [
         "song"
       ],
-      "keptBytes": 16380,
+      "keptBytes": 13917,
       "removableBytes": 64044
     },
     {
@@ -45,10 +45,10 @@
       "contentId": "quiet-step",
       "language": "en",
       "version": 2,
-      "sha256": "cdd9b483f61d82ec0ce72dd233131dfe102aea4cbf30636bcabd55d61d0bb901",
-      "sizeBytes": 4562,
+      "sha256": "af3028ef29bc792f47ec466a134cc003e443cc8ff54ee2d93d8238649326f1e1",
+      "sizeBytes": 4224,
       "contentEntry": "lesson.json",
-      "contentSha256": "0e20fea4a9226a2aa9b237ee1f38ca63b3c5a55b4eebe6f013441eb1a658060f",
+      "contentSha256": "b458c893937196eab7c8b1c293215c1827868e4ec61fccdf4bfce4cc92338562",
       "kept": [
         {
           "path": "cover.png",
@@ -56,7 +56,7 @@
         },
         {
           "path": "lesson.json",
-          "bytes": 15744
+          "bytes": 13281
         }
       ],
       "removable": [
@@ -70,7 +70,7 @@
       "groups": [
         "song"
       ],
-      "keptBytes": 16398,
+      "keptBytes": 13935,
       "removableBytes": 64044
     },
     {
@@ -266,18 +266,8 @@
         },
         {
           "group": "voices",
-          "path": "voice-v-1.mp3",
+          "path": "voice.mp3",
           "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
-        },
-        {
-          "group": "voices",
-          "path": "voice-v-2.mp3",
-          "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
-        },
-        {
-          "group": "voices",
-          "path": "voice-v-3.mp3",
-          "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
         }
       ]
     }
@@ -295,7 +285,7 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 1,
-        "packageSizeBytes": 4542,
+        "packageSizeBytes": 4205,
         "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001.rdpack",
         "access": "free"
       },
@@ -312,7 +302,7 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 1,
-        "packageSizeBytes": 4542,
+        "packageSizeBytes": 4205,
         "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001.rdpack",
         "access": "free"
       },
@@ -330,7 +320,7 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSizeBytes": 4562,
+        "packageSizeBytes": 4224,
         "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000002.rdpack",
         "access": "free"
       },
@@ -348,7 +338,7 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 1,
-        "packageSizeBytes": 4542,
+        "packageSizeBytes": 4205,
         "packageUrl": "https://dl.reedance.ir/song/quiet-step/v000001.rdpack",
         "access": "free"
       },
@@ -366,7 +356,7 @@
         "songId": "quiet-step",
         "language": "en",
         "packageVersion": 2,
-        "packageSizeBytes": 4562,
+        "packageSizeBytes": 4224,
         "packageUrl": "https://dl.reedance.ir/songs/en/quiet-step/01.rdpack",
         "access": "free"
       },
@@ -537,7 +527,6 @@
       "removed": [],
       "expect": {
         "songAudio": true,
-        "storyNarration": false,
         "voicesAudio": false,
         "voicesListenChecks": false,
         "dialogueAudio": false,
@@ -554,7 +543,6 @@
       ],
       "expect": {
         "songAudio": false,
-        "storyNarration": false,
         "voicesAudio": false,
         "voicesListenChecks": false,
         "dialogueAudio": false,
@@ -571,7 +559,6 @@
       ],
       "expect": {
         "songAudio": true,
-        "storyNarration": false,
         "voicesAudio": false,
         "voicesListenChecks": true,
         "dialogueAudio": false,
@@ -588,7 +575,6 @@
       ],
       "expect": {
         "songAudio": false,
-        "storyNarration": false,
         "voicesAudio": true,
         "voicesListenChecks": false,
         "dialogueAudio": false,
@@ -605,7 +591,6 @@
       ],
       "expect": {
         "songAudio": false,
-        "storyNarration": false,
         "voicesAudio": false,
         "voicesListenChecks": false,
         "dialogueAudio": false,
@@ -622,7 +607,6 @@
       ],
       "expect": {
         "songAudio": false,
-        "storyNarration": false,
         "voicesAudio": false,
         "voicesListenChecks": false,
         "dialogueAudio": false,

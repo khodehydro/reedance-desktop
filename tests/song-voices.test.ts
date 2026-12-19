@@ -26,17 +26,15 @@ import {
   type VoiceCheck,
   ruleContext,
 } from "../src/shared/songVoices";
-import { boundProblems, padBounds, voiceBoundsFromEnvelope, voicesReadiness, emptyVoicesStore, normalizeVoicesStore } from "../src/shared/voicesStore";
-import { ENVELOPE_HOP_MS, energyEnvelope } from "../src/shared/autoSync";
+import { voicesReadiness, emptyVoicesStore, normalizeVoicesStore } from "../src/shared/voicesStore";
 import { evaluateVoiceAnswer, type VoiceAnswer } from "../src/shared/voiceAnswer";
-import { splitBySilence } from "../src/shared/silenceSplit";
 import { closeDatabase, openDatabase } from "../src/main/db";
 import { importDraftFile } from "../src/main/import";
 import { importAudio } from "../src/main/media";
 import { getProjectDetail, saveMarks, saveMedia, saveRights } from "../src/main/projects";
-import { readVoicesStore, removeVoiceBoxFile, saveVoiceBounds, voicesState } from "../src/main/voicesStore";
+import { readVoicesStore, removeVoiceTake, voicesState } from "../src/main/voicesStore";
 import { generateVoicesForProject, voicesPlanForProject, type FetchLike, type TtsTransport } from "../src/main/tts";
-import { storeVoiceCuts, storeVoiceRecording } from "../src/main/voices";
+import { storeVoiceRecording } from "../src/main/voices";
 import { runExport } from "../src/main/exporter";
 import { decryptPack } from "../src/main/crypto/pack";
 import { buildZip, readZipStrict, type ZipEntryInput } from "../src/main/crypto/zip";
@@ -93,20 +91,26 @@ test("the voices draft fixture imports cleanly: schema, V1–V12, no errors", ()
   );
 });
 
-test("the published voices fixture passes the lesson schema and V1–V12 with the audio rules", () => {
+test("the published voices fixture passes the lesson schema and V1–V12 with the single-take audio rules", () => {
   assert.deepEqual(validateLessonStructure(publishedLesson), []);
   assert.deepEqual(validatePublishedVoices(publishedLesson), []);
+  // The schema (pattern / enum / required) refuses a wrong path, a wrong mime and a missing take.
   const broken = structuredClone(publishedLesson);
-  broken.voices!.boxes[1].audio!.path = "voice-v-1.mp3";
-  assert.deepEqual(codes(validatePublishedVoices(broken)), ["V11"]);
+  broken.voices!.audio!.path = "voice-v-1.mp3";
+  assert.ok(validatePublishedVoices(broken).length > 0, "a per-box path is refused");
   const wrongMime = structuredClone(publishedLesson);
-  wrongMime.voices!.boxes[0].audio!.mimeType = "audio/wav";
-  assert.deepEqual(codes(validatePublishedVoices(wrongMime)), ["V11"]);
+  wrongMime.voices!.audio!.mimeType = "audio/wav";
+  assert.ok(validatePublishedVoices(wrongMime).length > 0, "a wrong mime is refused");
+  const missing = structuredClone(publishedLesson);
+  delete missing.voices!.audio;
+  assert.ok(validatePublishedVoices(missing).length > 0, "a missing take is refused");
+  // The V-rules repeat the take check at the semantic level (lesson validation).
+  assert.ok(validateVoicesSemantics(missing.voices!, ruleContext(draft), { published: true }).some((issue) => /V11/.test(issue.message)));
   const replay = structuredClone(publishedLesson);
-  (replay.voices!.boxes[1].checks[0] as VoiceCheck).replayFromMs = replay.voices!.boxes[1].audio!.durationMs;
+  (replay.voices!.boxes[1].checks[0] as VoiceCheck).replayFromMs = replay.voices!.audio!.durationMs;
   assert.deepEqual(codes(validatePublishedVoices(replay)), ["V10"]);
-  // The lesson-level semantic run includes the voices.
-  assert.ok(validateLessonSemantics(broken, 4000, broken.media.audio.sha256).some((issue) => /V11/.test(issue.message)));
+  // The V-rules repeat the take check at the semantic level (lesson validation).
+  assert.ok(validateVoicesSemantics(broken.voices!, ruleContext(draft), { published: true }).some((issue) => /V11/.test(issue.message)));
 });
 
 test("every rule V1–V9 fires on its own mistake", () => {
@@ -170,9 +174,9 @@ test("every rule V1–V9 fires on its own mistake", () => {
     run((v) => (v.boxes[0].titleFa = "keep alive")),
     ["V9"],
   );
-  // V11 in a draft: audio belongs to the pack only.
+  // V11 in a draft: the take belongs to the pack only.
   assert.deepEqual(
-    run((v) => (v.boxes[0].audio = { path: "voice-v-1.mp3", mimeType: "audio/mpeg", durationMs: 1000, sha256: "a".repeat(64) })),
+    run((v) => (v.audio = { path: "voice.mp3", mimeType: "audio/mpeg", durationMs: 1000, sha256: "a".repeat(64) })),
     ["V11"],
   );
 });
@@ -214,21 +218,17 @@ test("warnings W1–W8 never block and name what to look at", () => {
   assert.ok(codes(voicesWarnings(draft, { "v-1": 239_000, "v-2": 239_000, "v-3": 239_000, "v-4": 239_000 })).includes("W3") === false);
 });
 
-test("publishedVoices drops the scripts, adds one audio per box and validates against the published shape", () => {
-  const audio = new Map<string, VoiceAudio>(
-    voices.boxes.map((box, index) => [
-      box.id,
-      { path: `voice-${box.id}.mp3`, mimeType: "audio/mpeg", durationMs: 90_000 + index, sha256: String(index).repeat(64) },
-    ]),
-  );
-  const out = publishedVoices(voices, audio);
-  assert.ok(out.boxes.every((box) => box.scriptFa === undefined && box.audio));
+test("publishedVoices drops the scripts, keeps the single take at the section and validates against the published shape", () => {
+  const take: VoiceAudio = { path: "voice.mp3", mimeType: "audio/mpeg", durationMs: 420_000, sha256: "a".repeat(64) };
+  const out = publishedVoices(voices, take);
+  assert.equal(out.audio?.path, "voice.mp3");
+  assert.ok(out.boxes.every((box) => box.scriptFa === undefined && !("audio" in box)));
   assert.deepEqual(validateVoicesStructure(out, true), []);
   assert.deepEqual(validateVoicesStructure(out, false).length > 0, true, "a published box is no draft box");
   const lesson = { ...publishedLesson, voices: out } as Lesson;
   assert.deepEqual(validatePublishedVoices(lesson), []);
-  const draftShape = cleanDraftVoices({ ...voices, boxes: voices.boxes.map((box) => ({ ...box, audio: audio.get(box.id) })) });
-  assert.ok(draftShape.boxes.every((box) => box.audio === undefined));
+  const draftShape = cleanDraftVoices({ ...voices, audio: take });
+  assert.equal(draftShape.audio, undefined, "a draft never carries the take");
 });
 
 test("evaluateVoiceAnswer works for every voice check type (right, wrong, don't know)", () => {
@@ -282,7 +282,7 @@ test("editor helpers: new boxes and checks, renumbering keeps the right answer",
 });
 
 /* ------------------------------------------------------------------ */
-/* Boundaries                                                           */
+/* Helpers (PCM for the fake Gemini answers and the Studio recorder)    */
 /* ------------------------------------------------------------------ */
 
 function tone(ms: number, rate = 24_000): Int16Array {
@@ -315,65 +315,18 @@ function speech(boxes: number[][], rate = 24_000, betweenMs = 2000): Int16Array 
   return join(parts);
 }
 
-test("the pause split finds the two-second pauses between boxes, not the sentence pauses inside them", () => {
-  const rate = 16_000;
-  const pcm = speech(
-    [
-      [4000, 3000, 5000],
-      [6000, 2000],
-      [3000, 3000, 3000, 3000],
-    ],
-    rate,
-  );
-  const durationMs = Math.round((pcm.length / rate) * 1000);
-  // Expected lengths are deliberately wrong: the long pauses still win.
-  const bounds = voiceBoundsFromEnvelope(["v-1", "v-2", "v-3"], energyEnvelope(pcm, rate), [10, 10, 10], durationMs);
-  assert.equal(bounds.length, 3);
-  const box1End = 300 + 4000 + 500 + 3000 + 500 + 5000;
-  const box2Start = box1End + 2000;
-  const box2End = box2Start + 6000 + 500 + 2000;
-  assert.ok(Math.abs(bounds[0].endMs - box1End) < 600, `v-1 ends at ${bounds[0].endMs}, speech ends at ${box1End}`);
-  assert.ok(Math.abs(bounds[1].startMs - box2Start) < 400, `v-2 starts at ${bounds[1].startMs}, speech at ${box2Start}`);
-  assert.ok(Math.abs(bounds[1].endMs - box2End) < 600);
-  assert.ok(bounds.every((bound) => bound.confidence === 0.8));
-  assert.deepEqual(boundProblems(["v-1", "v-2", "v-3"], Object.fromEntries(bounds.map((bound) => [bound.boxId, bound])), durationMs), []);
-  // Short pauses everywhere (no clear box pause): low confidence, still ordered.
-  const flat = speech([[4000], [4000], [4000]], rate, 600);
-  const guessed = voiceBoundsFromEnvelope(["v-1", "v-2", "v-3"], energyEnvelope(flat, rate), [1, 1, 1], Math.round((flat.length / rate) * 1000));
-  assert.ok(guessed.every((bound) => bound.confidence === 0.4));
-  assert.ok(guessed[0].endMs <= guessed[1].startMs && guessed[1].endMs <= guessed[2].startMs);
-});
-
-test("padBounds gives air around Whisper bounds but never crosses the middle of a gap", () => {
-  const padded = padBounds(
-    [
-      { id: "v-2", startMs: 10_000, endMs: 20_000 },
-      { id: "v-1", startMs: 1_000, endMs: 9_600 },
-    ],
-    21_000,
-  );
-  assert.deepEqual(
-    padded.map((entry) => entry.id),
-    ["v-1", "v-2"],
-  );
-  assert.equal(padded[0].startMs, 750);
-  assert.equal(padded[0].endMs, 9_800);
-  assert.equal(padded[1].startMs, 9_800);
-  assert.equal(padded[1].endMs, 20_450);
-  assert.match(
-    boundProblems(["v-1", "v-2"], { "v-1": { startMs: 0, endMs: 5000, source: "manual" }, "v-2": { startMs: 4000, endMs: 9000, source: "manual" } }, 9000)[0],
-    /overlaps/,
-  );
-});
-
-test("the store normalizer drops foreign keys and broken entries", () => {
+test("the store normalizer keeps only a valid take and drops foreign keys", () => {
   const doc = normalizeVoicesStore({
     version: 1,
-    bounds: { "v-1": { startMs: 0, endMs: 100, source: "whisper" }, "v-9": { startMs: 0, endMs: 1 }, "v-2": { startMs: 5, endMs: 1 } },
+    take: { assetId: `${"ab".repeat(12)}.mp3`, sha256: "a".repeat(64), durationMs: 1000, bytes: 10, label: "x", createdAt: "", origin: "import" },
+    bounds: { "v-1": { startMs: 0, endMs: 100, source: "whisper" } },
     files: { "v-1": { assetId: "zz.mp3", sha256: "x" } },
   });
-  assert.deepEqual(Object.keys(doc.bounds), ["v-1"]);
-  assert.deepEqual(doc.files, {});
+  assert.ok(doc.take, "the take survives");
+  assert.equal(doc.take?.origin, "import");
+  assert.ok(!("bounds" in doc) && !("files" in doc), "the old per-box shape is not read");
+  const broken = normalizeVoicesStore({ take: { assetId: "zz.mp3", sha256: "x" } });
+  assert.equal(broken.take, undefined);
 });
 
 /* ------------------------------------------------------------------ */
@@ -440,12 +393,12 @@ test("a draft with voices imports; the store starts empty and the readiness list
   assert.equal(state.readiness.hasVoices, true);
   assert.equal(state.readiness.complete, false);
   assert.ok(
-    state.readiness.blockersEn.some((line) => /3 box\(es\) have no audio/.test(line)),
+    state.readiness.blockersEn.some((line) => /no voice take yet/.test(line)),
     state.readiness.blockersEn.join("; "),
   );
 });
 
-test("voices TTS: every script in ONE request, cut into one file per box at the two-second pauses", async () => {
+test("voices TTS: every script in ONE request, one take for every box", async () => {
   const content = getProjectDetail(projectId).content as DraftContent;
   // v-2 and v-3 have no script in the fixture: the plan names them and generation refuses.
   const plan = voicesPlanForProject(projectId);
@@ -465,13 +418,18 @@ test("voices TTS: every script in ONE request, cut into one file per box at the 
   const result = await generateVoicesForProject(projectId, {}, "test-key", fake.transport, () => undefined, undefined, "gemini-3.8-flash-tts");
   assert.equal(fake.calls, 1, "one Gemini request for all boxes");
   assert.equal(result.boxes, 3);
-  assert.equal(result.lowConfidence, 0);
   assert.equal(result.suspectShort, false);
-  assert.equal(fake.texts[0].split(/\n\s*\n/).length, 3, "the boxes are separated by blank lines");
+  const spoken = fake.texts[0];
+  assert.ok(spoken.includes("باکس 1 را گفتیم، می‌رویم سراغ باکس 2:"), "the teacher says the bridge from box 1 to box 2");
+  assert.ok(spoken.includes("باکس 2 را گفتیم، می‌رویم سراغ باکس 3:"), "…and from box 2 to box 3");
+  assert.ok(!spoken.includes("باکس 3 را گفتیم"), "the last box has no bridge after it");
   const doc = readVoicesStore(projectId);
-  assert.equal(doc.source?.origin, "tts");
-  assert.deepEqual(Object.keys(doc.files).sort(), ["v-1", "v-2", "v-3"]);
-  assert.ok(Object.values(doc.files).every((file) => file.origin === "cut" && file.extension === "mp3" && file.durationMs > 2000));
+  assert.equal(doc.take?.origin, "tts");
+  assert.equal(doc.take?.extension, "mp3");
+  assert.ok((doc.take?.durationMs ?? 0) > 2000, String(doc.take?.durationMs));
+  assert.deepEqual(doc.take?.order, ["v-1", "v-2", "v-3"]);
+  const current = getProjectDetail(projectId).content as DraftContent;
+  assert.equal(doc.take?.scriptKeys?.["v-2"], scriptKey(current.voices!.boxes[1].scriptFa));
   const fresh = getProjectDetail(projectId).content as DraftContent;
   const readiness = voicesReadiness(fresh, doc, validateDraftVoices(fresh));
   assert.equal(readiness.complete, true, readiness.blockersEn.join("; "));
@@ -486,23 +444,6 @@ test("voices TTS: every script in ONE request, cut into one file per box at the 
   const staleness = voicesReadiness(edited, doc, []);
   assert.equal(staleness.complete, true);
   assert.ok(staleness.noticesEn.some((line) => /v-1/.test(line)));
-});
-
-test("moving a bound asks for a new cut; the renderer cut stores each slice as the box's own MP3", () => {
-  const content = getProjectDetail(projectId).content as DraftContent;
-  const bound = readVoicesStore(projectId).bounds["v-2"];
-  saveVoiceBounds(projectId, [{ boxId: "v-2", startMs: bound.startMs + 100, endMs: bound.endMs, source: "manual", confirmed: true }], false);
-  let readiness = voicesState(projectId, content).readiness;
-  assert.ok(readiness.boxes.find((box) => box.id === "v-2")?.recut);
-  // A later automatic split keeps the manual bound.
-  const kept = saveVoiceBounds(projectId, [{ boxId: "v-2", startMs: 0, endMs: 5000, source: "silence" }], false);
-  assert.equal(kept.kept, 1);
-  storeVoiceCuts(projectId, 24_000, [{ boxId: "v-2", pcm: tone(3000) }]);
-  readiness = voicesState(projectId, content).readiness;
-  const v2 = readiness.boxes.find((box) => box.id === "v-2")!;
-  assert.equal(v2.recut, false);
-  assert.ok(Math.abs((v2.file?.durationMs ?? 0) - 3000) < 100);
-  assert.throws(() => storeVoiceCuts(projectId, 24_000, [{ boxId: "v-5", pcm: tone(1000) }]), /boundary/);
 });
 
 function prepareSongExport(): void {
@@ -531,129 +472,79 @@ function exportPack(version: string): { outcome: ReturnType<typeof runExport>; l
   return { outcome, lesson: JSON.parse(zip.files["lesson.json"].toString("utf8")) as Lesson, names: zip.entries.map((entry) => entry.name), files: zip.files };
 }
 
-test("export: complete voices always ship one file per box and pass the published rules", () => {
+test("export: complete voices ship the single take and pass the published rules", () => {
   prepareSongExport();
   const gate = getProjectDetail(projectId).preflight.gates.find((entry) => entry.key === "voices");
   assert.ok(gate?.ok, "the voices gate never blocks");
   const { outcome, lesson, names, files } = exportPack("1.0.1");
   assert.equal(outcome.voicesPublished, true, outcome.voicesSkippedReason);
   assert.ok(lesson.voices);
-  assert.deepEqual(names.filter((name) => name.startsWith("voice-")).sort(), ["voice-v-1.mp3", "voice-v-2.mp3", "voice-v-3.mp3"]);
+  assert.deepEqual(names.filter((name) => name.startsWith("voice")), ["voice.mp3"]);
   const doc = readVoicesStore(projectId);
-  for (const box of lesson.voices!.boxes) {
-    assert.equal(box.scriptFa, undefined, "scripts never reach the pack");
-    assert.equal(box.audio?.sha256, doc.files[box.id].sha256);
-    assert.equal(files[box.audio!.path].length, doc.files[box.id].bytes);
-  }
+  assert.equal(lesson.voices!.audio?.sha256, doc.take?.sha256);
+  assert.equal(files[lesson.voices!.audio!.path].length, doc.take?.bytes);
+  for (const box of lesson.voices!.boxes) assert.equal(box.scriptFa, undefined, "scripts never reach the pack");
   assert.equal(lesson.voices!.teacher?.nameFa, "سارا");
   assert.deepEqual(validatePublishedVoices(lesson), []);
 });
 
 test("export: incomplete voices never block the song; the reason is reported in Persian too", () => {
-  removeVoiceBoxFile(projectId, "v-3");
+  removeVoiceTake(projectId);
   const { outcome, lesson, names } = exportPack("1.0.2");
   assert.equal(outcome.voicesPublished, false);
-  assert.match(outcome.voicesSkippedReason ?? "", /v-3/);
-  assert.match(outcome.voicesSkippedReasonFa ?? "", /باکس صدا ندارد/);
+  assert.match(outcome.voicesSkippedReason ?? "", /no voice take/);
+  assert.match(outcome.voicesSkippedReasonFa ?? "", /ویس ضبط\/ساخته نشده/);
   assert.equal(lesson.voices, undefined);
-  assert.ok(!names.some((name) => name.startsWith("voice-")));
-  assert.deepEqual(readVoicesStore(projectId).files["v-3"], undefined);
+  assert.ok(!names.some((name) => name.startsWith("voice")));
+  assert.equal(readVoicesStore(projectId).take, undefined);
   assert.equal(emptyVoicesStore().version, 1);
 });
 
-test("the pack ZIP takes up to six box voices, each at most once, and no unknown voice name", () => {
+test("the pack ZIP takes one voice file, at most once, and no unknown voice name", () => {
   const bytes = Buffer.alloc(16, 1);
   const json = Buffer.from("{}");
   const base: ZipEntryInput[] = [
     { name: "lesson.json", data: json, compress: true },
     { name: "audio.mp3", data: bytes, compress: true },
     { name: "cover.jpg", data: bytes, compress: true },
-    { name: "story.mp3", data: bytes, compress: true },
   ];
-  const all = [1, 2, 3, 4, 5, 6].map((index) => ({ name: `voice-v-${index}.mp3` as ZipEntryInput["name"], data: bytes, compress: true }));
-  assert.equal(readZipStrict(buildZip([...base, ...all])).entries.length, 10);
+  const take: ZipEntryInput = { name: "voice.mp3", data: bytes, compress: true };
+  assert.equal(readZipStrict(buildZip([...base, take])).entries.length, 4);
   assert.throws(
-    () => buildZip([...base, ...all, { name: "class-teacher.mp3" as ZipEntryInput["name"], data: bytes, compress: true }]),
+    () => buildZip([...base, take, { name: "class-teacher.mp3" as ZipEntryInput["name"], data: bytes, compress: true }]),
     /unknown ZIP entry class-teacher\.mp3/,
   );
-  assert.throws(() => buildZip([...base.slice(0, 2), all[0], { ...all[0], name: "voice-v-1.wav" }]), /at most one/);
-  assert.throws(() => buildZip([...base.slice(0, 2), { ...all[0], name: "voice-v-7.mp3" as ZipEntryInput["name"] }]), /unknown voice entry/);
+  assert.throws(() => buildZip([...base, take, { ...take, name: "voice.wav" }]), /at most one/);
+  assert.throws(() => buildZip([...base, { ...take, name: "voice-v-7.mp3" as ZipEntryInput["name"] }]), /unknown voice entry/);
 });
 
-test("recording in the Studio (1.0.49): a box take becomes that box's MP3; a take of every box becomes the single recording", () => {
+test("recording in the Studio: one take of every box, with the script fingerprints", () => {
   const content = getProjectDetail(projectId).content as DraftContent;
   const voices = content.voices!;
-  // One box: stored as the box's own file, marked as recorded, with the script fingerprint, and kept out of the cut.
-  storeVoiceRecording(projectId, voices, { kind: "box", boxId: "v-1" }, 24_000, tone(4000));
+  storeVoiceRecording(projectId, voices, 24_000, tone(4000));
   let doc = readVoicesStore(projectId);
-  const v1 = doc.files["v-1"];
-  assert.equal(v1.origin, "record");
-  assert.equal(v1.extension, "mp3");
-  assert.ok(Math.abs(v1.durationMs - 4000) < 100, String(v1.durationMs));
-  assert.equal(v1.scriptKey, scriptKey(voices.boxes[0].scriptFa));
-  assert.equal(normalizeVoicesStore(JSON.parse(JSON.stringify(doc))).files["v-1"].origin, "record", "the origin survives a reload");
+  const take = doc.take!;
+  assert.equal(take.origin, "record");
+  assert.equal(take.extension, "mp3");
+  assert.ok(Math.abs(take.durationMs - 4000) < 100, String(take.durationMs));
+  assert.equal(take.scriptKeys?.["v-1"], scriptKey(voices.boxes[0].scriptFa));
+  assert.deepEqual(take.order, ["v-1", "v-2", "v-3"]);
+  assert.equal(normalizeVoicesStore(JSON.parse(JSON.stringify(doc))).take?.origin, "record", "the origin survives a reload");
   let readiness = voicesState(projectId, content).readiness;
-  const status = readiness.boxes.find((box) => box.id === "v-1")!;
-  assert.equal(status.stale, false);
-  assert.equal(status.recut, false);
-  // Guards: unknown box, too short, too long.
-  assert.throws(() => storeVoiceRecording(projectId, voices, { kind: "box", boxId: "v-9" }, 24_000, tone(2000)), /unknown box/);
-  assert.throws(() => storeVoiceRecording(projectId, voices, { kind: "box", boxId: "v-1" }, 24_000, tone(500)), /shorter than one second/);
-  assert.throws(() => storeVoiceRecording(projectId, voices, { kind: "box", boxId: "v-1" }, 8000, new Int16Array(8000 * 60 * 16)), /longer than 15 minutes/);
-  // Every box in one take: the new single recording with the box order and fingerprints; the old bounds go.
-  storeVoiceRecording(projectId, voices, { kind: "source" }, 24_000, tone(6000));
+  assert.equal(readiness.boxes.find((box) => box.id === "v-1")?.stale, false);
+  // Guards: too short, too long.
+  assert.throws(() => storeVoiceRecording(projectId, voices, 24_000, tone(500)), /shorter than one second/);
+  assert.throws(() => storeVoiceRecording(projectId, voices, 8000, new Int16Array(8000 * 60 * 41)), /longer than 40 minutes/);
+  // A later script edit marks the take stale (notice, not a blocker).
+  const edited = structuredClone(content);
+  edited.voices!.boxes[0].scriptFa = `${edited.voices!.boxes[0].scriptFa} یک جملهٔ تازه.`;
+  readiness = voicesReadiness(edited, doc, []);
+  assert.equal(readiness.complete, true);
+  assert.ok(readiness.noticesEn.some((line) => /v-1/.test(line)));
+  // Re-recording replaces the take.
+  storeVoiceRecording(projectId, voices, 24_000, tone(6000));
   doc = readVoicesStore(projectId);
-  assert.equal(doc.source?.origin, "record");
-  assert.deepEqual(doc.source?.order, ["v-1", "v-2", "v-3"]);
-  assert.equal(doc.source?.scriptKeys?.["v-2"], scriptKey(voices.boxes[1].scriptFa));
-  assert.deepEqual(doc.bounds, {});
-  assert.equal(normalizeVoicesStore(JSON.parse(JSON.stringify(doc))).source?.origin, "record");
-  // Box files cut from the old recording now ask for a new cut (a notice); the recorded box is untouched.
-  readiness = voicesState(projectId, content).readiness;
-  assert.ok(readiness.boxes.find((box) => box.id === "v-2")?.recut, "v-2 was cut from the old recording");
-  assert.equal(readiness.boxes.find((box) => box.id === "v-1")?.recut, false);
-  // A cut of the recorded source carries its fingerprints like a Gemini one (v-3 was removed by the export test).
-  saveVoiceBounds(projectId, [{ boxId: "v-3", startMs: 3000, endMs: 6000, source: "manual", confirmed: true }], false);
-  storeVoiceCuts(projectId, 24_000, [{ boxId: "v-3", pcm: tone(3000) }]);
-  doc = readVoicesStore(projectId);
-  assert.equal(doc.files["v-3"].scriptKey, scriptKey(voices.boxes[2].scriptFa));
-  assert.equal(doc.files["v-3"].cutFrom?.sourceSha, doc.source?.sha256);
-  readiness = voicesState(projectId, content).readiness;
-  assert.equal(readiness.complete, true, readiness.blockersEn.join("; "));
-});
-
-test("splitBySilence finds the box boundaries at the pauses the text lengths predict", () => {
-  const hop = ENVELOPE_HOP_MS;
-  const frames = (ms: number): number => Math.round(ms / hop);
-  const parts: number[] = [];
-  const push = (ms: number, value: number): void => {
-    for (let index = 0; index < frames(ms); index += 1) parts.push(value);
-  };
-  // The envelope is in dB (energyEnvelope): speech about -12, pauses about -80.
-  push(300, -80);
-  push(2000, -12);
-  push(700, -80);
-  push(1000, -12);
-  push(700, -80);
-  push(3000, -12);
-  push(300, -80);
-  const pieces = splitBySilence(Float32Array.from(parts), [20, 10, 30]);
-  assert.equal(pieces.length, 3);
-  assert.ok(
-    pieces.every((piece) => piece.confidence >= 0.75),
-    "three clear pauses for three pieces",
-  );
-  const near = (value: number, expected: number): boolean => Math.abs(value - expected) <= 200;
-  assert.ok(near(pieces[0].startMs, 300), `first start ${pieces[0].startMs}`);
-  assert.ok(near(pieces[1].startMs, 3000), `second start ${pieces[1].startMs}`);
-  assert.ok(near(pieces[2].startMs, 4700), `third start ${pieces[2].startMs}`);
-  for (let index = 1; index < pieces.length; index += 1) assert.ok(pieces[index].startMs >= pieces[index - 1].endMs, "no overlap");
-  // Too few pauses: still one piece per box, flagged low.
-  const flat = splitBySilence(new Float32Array(frames(4000)).fill(-12), [1, 1, 1]);
-  assert.equal(flat.length, 3);
-  assert.ok(flat.every((piece) => piece.confidence < 0.6));
-  assert.ok(flat[2].startMs > 2000, "proportional split over the whole clip");
-  const silent = splitBySilence(new Float32Array(frames(3000)).fill(-90), [1, 1]);
-  assert.equal(silent.length, 2);
-  assert.ok(silent[1].startMs >= 1000 && silent[1].startMs <= 2000, `silent clip split ${JSON.stringify(silent)}`);
+  assert.ok(Math.abs((doc.take?.durationMs ?? 0) - 6000) < 100);
+  const final = voicesState(projectId, content).readiness;
+  assert.equal(final.complete, true, final.blockersEn.join("; "));
 });

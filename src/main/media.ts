@@ -55,7 +55,6 @@ export interface KeptMediaInfo {
 
 const SLOT_EXTENSIONS: Record<MediaSlot, readonly string[]> = {
   audio: ["mp3", "m4a", "wav"],
-  story: ["mp3", "m4a", "wav"],
   cover: ["jpg", "png", "webp"],
 };
 
@@ -440,15 +439,6 @@ export function importAudio(projectId: string, sourcePath: string, previous: Med
     coverMimeType: previous?.coverMimeType,
     coverExtension: previous?.coverExtension,
     coverBytes: previous?.coverBytes,
-    // The story narration is independent of the song audio: replacing the
-    // song must not drop it (nor its line-by-line story sync).
-    storyAudioPath: previous?.storyAudioPath,
-    storyAudioFileName: previous?.storyAudioFileName,
-    storyAudioSha256: previous?.storyAudioSha256,
-    storyAudioMimeType: previous?.storyAudioMimeType,
-    storyAudioExtension: previous?.storyAudioExtension,
-    storyAudioDurationMs: previous?.storyAudioDurationMs,
-    storyAudioBytes: previous?.storyAudioBytes,
   };
 
   return {
@@ -458,46 +448,6 @@ export function importAudio(projectId: string, sourcePath: string, previous: Med
       warnings,
       durationSource: probe.durationSource === "container" ? "container" : "unknown",
     },
-  };
-}
-
-/**
- * Copy the operator-selected story narration audio into the immutable project
- * folder as `story.<ext>`. Same rules as the song audio: the project copy is
- * what gets exported, the container is sniffed from magic bytes and the
- * duration comes from the container header when parseable.
- */
-export function importStoryAudio(projectId: string, sourcePath: string, previous: MediaInfo): MediaInfo {
-  const buffer = readFileLimited(sourcePath, AUDIO_MAX_BYTES);
-  const probe = probeAudio(buffer, path.basename(sourcePath));
-  const sha = hashFile(buffer);
-  const dir = projectDir(projectId);
-  fs.mkdirSync(dir, { recursive: true });
-  if (previous.storyAudioSha256 && previous.storyAudioSha256 !== sha) {
-    keepMediaFile(projectId, "story", previous.storyAudioPath, previous.storyAudioSha256, {
-      sourceName: previous.storyAudioFileName,
-      durationMs: previous.storyAudioDurationMs,
-    });
-  }
-  const target = assertInside(dir, path.join(dir, `story.${probe.extension}`));
-  writeFileAtomic(target, buffer, 0o444);
-  for (const extension of ["mp3", "m4a", "wav"] as const) {
-    if (extension === probe.extension) continue;
-    const stale = path.join(dir, `story.${extension}`);
-    if (fs.existsSync(stale)) fs.rmSync(stale, { force: true });
-  }
-  return {
-    ...previous,
-    storyAudioPath: target,
-    storyAudioFileName: `story.${probe.extension}`,
-    storyAudioSha256: sha,
-    storyAudioMimeType: probe.mimeType,
-    storyAudioExtension: probe.extension,
-    storyAudioDurationMs:
-      previous.storyAudioSha256 === sha && (previous.storyAudioDurationMs ?? 0) > 0
-        ? previous.storyAudioDurationMs
-        : (probe.durationMs ?? 0),
-    storyAudioBytes: buffer.length,
   };
 }
 
@@ -655,18 +605,12 @@ export const DURATION_TOLERANCE_MS = 250;
 export function reconcileDecodedDuration(
   media: MediaInfo,
   measuredMs: number,
-  kind: "audio" | "story-audio",
+  kind: "audio",
 ): MediaInfo | null {
   if (!Number.isFinite(measuredMs) || measuredMs <= 0 || measuredMs > 86_400_000) {
     throw new Error("measured duration is out of range");
   }
   const measured = Math.round(measuredMs);
-  if (kind === "story-audio") {
-    if (!media.storyAudioPath) throw new Error("no story audio selected");
-    const stored = media.storyAudioDurationMs ?? 0;
-    if (stored > 0 && Math.abs(stored - measured) <= DURATION_TOLERANCE_MS) return null;
-    return { ...media, storyAudioDurationMs: measured };
-  }
   if (media.durationMs > 0 && Math.abs(media.durationMs - measured) <= DURATION_TOLERANCE_MS) return null;
   return { ...media, durationMs: measured };
 }

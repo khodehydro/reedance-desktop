@@ -55,8 +55,8 @@ type MarkMap = Record<string, MarkDraft>;
 type BinFilter = "all" | "unplaced" | "placed" | "review";
 
 /**
- * Lines the automatic story sync was unsure about (1.0.16). Kept per project
- * and story audio in localStorage; a flag clears once the operator moves the
+ * Lines the automatic sync was unsure about (1.0.16). Kept per project
+ * and audio in localStorage; a flag clears once the operator moves the
  * line or confirms it.
  */
 interface ReviewFlag {
@@ -82,16 +82,9 @@ function loadReview(key: string): ReviewMap {
 
 const HISTORY_LIMIT = 200;
 
-/** Which audio the editor times: the song (lyrics / ReeTalk turns) or the story narration. */
-export type TimelineTrack = "lyrics" | "story";
-
-function marksFrom(lines: TimelineLine[], detail: ProjectDetail, track: TimelineTrack): MarkMap {
+function marksFrom(lines: TimelineLine[], detail: ProjectDetail): MarkMap {
   const map: MarkMap = {};
   for (const line of lines) map[line.id] = { startMs: null, endMs: null };
-  if (track === "story") {
-    for (const mark of detail.storyMarks ?? []) map[mark.lineId] = { startMs: mark.startMs, endMs: mark.endMs };
-    return map;
-  }
   for (const mark of detail.marks) {
     const source = mark.startMs !== null && (mark.source === "imported" || mark.source === "whisper") ? mark.source : undefined;
     map[mark.lineId] = source ? { startMs: mark.startMs, endMs: mark.endMs, source, confidence: mark.confidence ?? null } : { startMs: mark.startMs, endMs: mark.endMs };
@@ -120,24 +113,19 @@ export function TimelineTab({
   content,
   lines,
   onChanged,
-  track = "lyrics",
 }: {
   detail: ProjectDetail;
   content: DraftContent | null;
   lines?: TimelineLine[];
   onChanged: () => Promise<void>;
-  /** "story" times `lines` against the story narration audio (Studio 1.0.15). */
-  track?: TimelineTrack;
 }): React.ReactElement {
   const { t, lang } = useLang();
   const toast = useToast();
   const projectId = detail.summary.projectId;
-  const story = track === "story";
-  // Story narration follows the ReeTalk rule: an overlap blocks the export.
-  const projectKind = story || detail.summary.kind === "reetalk" ? "reetalk" : "song";
-  const storedDuration = (story ? detail.media?.storyAudioDurationMs : detail.media?.durationMs) ?? 0;
-  const hasAudio = story ? !!detail.media?.storyAudioFileName : !!detail.media;
-  const marksApi = story ? api.storyMarks : api.marks;
+  const projectKind = detail.summary.kind === "reetalk" ? "reetalk" : "song";
+  const storedDuration = detail.media?.durationMs ?? 0;
+  const hasAudio = !!detail.media;
+  const marksApi = api.marks;
   const timelineRef = useRef<AudioTimelineHandle>(null);
   const rowsRef = useRef<HTMLDivElement | null>(null);
   const ghostRef = useRef<HTMLDivElement | null>(null);
@@ -160,13 +148,13 @@ export function TimelineTab({
   );
   const lineIds = useMemo(() => lyricLines.map((line) => line.id), [lyricLines]);
 
-  const [marks, setMarksState] = useState<MarkMap>(() => marksFrom(lyricLines, detail, track));
+  const [marks, setMarksState] = useState<MarkMap>(() => marksFrom(lyricLines, detail));
   const marksRef = useRef(marks);
   const setMarks = useCallback((next: MarkMap) => {
     marksRef.current = next;
     setMarksState(next);
   }, []);
-  const savedRef = useRef<MarkMap>(marksFrom(lyricLines, detail, track));
+  const savedRef = useRef<MarkMap>(marksFrom(lyricLines, detail));
   const undoRef = useRef<MarkMap[]>([]);
   const redoRef = useRef<MarkMap[]>([]);
   const [, setHistoryTick] = useState(0);
@@ -180,11 +168,11 @@ export function TimelineTab({
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [autoSyncOpen, setAutoSyncOpen] = useState(false);
   const [lrclibOpen, setLrclibOpen] = useState(false);
-  /** Whisper auto-sync: the story narration (1.0.16), ReeTalk turns (1.0.18) and sung lyrics on the isolated vocal (1.0.36). */
-  const autoSyncMode: "story" | "dialogue" | "lyrics" = story ? "story" : detail.summary.kind === "reetalk" ? "dialogue" : "lyrics";
+  /** Whisper auto-sync: ReeTalk turns (1.0.18) and sung lyrics on the isolated vocal (1.0.36). */
+  const autoSyncMode: "dialogue" | "lyrics" = detail.summary.kind === "reetalk" ? "dialogue" : "lyrics";
   const dialogueMode = autoSyncMode === "dialogue";
   const lyricsMode = autoSyncMode === "lyrics";
-  const autoSyncAudioSha = story ? detail.media?.storyAudioSha256 : detail.media?.audioSha256;
+  const autoSyncAudioSha = detail.media?.audioSha256;
   const reviewStorageKey = reviewKey(projectId, autoSyncAudioSha);
   const [review, setReviewState] = useState<ReviewMap>(() => (autoSyncMode ? loadReview(reviewStorageKey) : {}));
   const setReview = useCallback(
@@ -207,17 +195,17 @@ export function TimelineTab({
 
   /* Resync with the stored marks whenever nothing local is pending. */
   useEffect(() => {
-    savedRef.current = marksFrom(lyricLines, detail, track);
+    savedRef.current = marksFrom(lyricLines, detail);
     if (dirty) return;
-    setMarks(marksFrom(lyricLines, detail, track));
+    setMarks(marksFrom(lyricLines, detail));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [detail.marks, detail.storyMarks, lyricLines, track]);
+  }, [detail.marks, lyricLines]);
 
   const timings = useMemo(() => resolveTimings(lineIds, marks, durationMs), [lineIds, marks, durationMs]);
   const timingById = useMemo(() => new Map(timings.map((timing) => [timing.id, timing])), [timings]);
-  /** Song lyrics only: dialogue turns and the story carry no imported timings. */
+  /** Song lyrics only: dialogue turns carry no imported timings. */
   const lyricSyncMode = lyricsMode;
-  const reviewedIds = useMemo(() => new Set(story ? [] : detail.marks.filter((mark) => mark.reviewed).map((mark) => mark.lineId)), [detail.marks, story]);
+  const reviewedIds = useMemo(() => new Set(detail.marks.filter((mark) => mark.reviewed).map((mark) => mark.lineId)), [detail.marks]);
   /** Imported timings nobody confirmed yet (moving a line by hand makes it the operator's own). */
   const importedPending = useMemo(
     () => (lyricSyncMode ? lineIds.filter((id) => marks[id]?.source === "imported" && marks[id]?.startMs !== null && !reviewedIds.has(id)) : []),
@@ -529,7 +517,7 @@ export function TimelineTab({
       const payload = Object.entries(marks)
         .filter(([lineId, mark]) => !sameMark(saved[lineId], mark))
         .map(([lineId, mark]) =>
-          !story && mark.source && mark.startMs !== null
+          mark.source && mark.startMs !== null
             ? { lineId, startMs: mark.startMs, endMs: mark.endMs, source: mark.source, confidence: mark.confidence ?? null }
             : { lineId, startMs: mark.startMs, endMs: mark.endMs },
         );
@@ -561,7 +549,7 @@ export function TimelineTab({
         });
     }, 600);
     return () => clearTimeout(timer);
-  }, [dirty, marks, onChanged, projectId, toast, t, lineNumber, marksApi, story]);
+  }, [dirty, marks, onChanged, projectId, toast, t, lineNumber, marksApi]);
 
   const distribute = async (): Promise<void> => {
     const timed = timings.filter((timing) => timing.startMs !== null).length;
@@ -659,7 +647,7 @@ export function TimelineTab({
         lines = lines.filter((line) => applied.has(line.lineId)).map((line) => ({ ...line, endMs: applied.get(line.lineId)!.endMs }));
       }
       for (const line of lines) {
-        next[line.lineId] = story ? { startMs: line.startMs, endMs: line.endMs } : { startMs: line.startMs, endMs: line.endMs, source: "whisper", confidence: line.confidence };
+        next[line.lineId] = { startMs: line.startMs, endMs: line.endMs, source: "whisper", confidence: line.confidence };
         if (line.flagged) flags[line.lineId] = { confidence: line.confidence, reasons: line.reasons, startMs: line.startMs, endMs: line.endMs ?? line.startMs };
       }
       if (options?.onlyUntimed && lines.length === 0) {
@@ -704,11 +692,11 @@ export function TimelineTab({
             ? t("سینک خودکار اعمال شد؛ همهٔ نوبت‌ها مطمئن بودند. یک بار مکالمه را پخش کنید.", "Automatic sync applied; every turn was confident. Play the dialogue once.")
             : lyricsResult
               ? t("سینک خودکار اعمال شد؛ همهٔ سطرها مطمئن بودند. یک بار آهنگ را پخش کنید.", "Automatic sync applied; every line was confident. Play the song once.")
-              : t("سینک خودکار اعمال شد؛ همهٔ سطرها مطمئن بودند. یک بار داستان را پخش کنید.", "Automatic sync applied; every line was confident. Play the story once."),
+              : t("سینک خودکار اعمال شد؛ همهٔ سطرها مطمئن بودند. یک بار متن را پخش کنید.", "Automatic sync applied; every line was confident. Play the lyrics once."),
         "ok",
       );
     },
-    [commit, lineIds, review, setReview, story, toast, t],
+    [commit, lineIds, review, setReview, toast, t],
   );
 
   const confirmReview = useCallback(
@@ -1027,14 +1015,12 @@ export function TimelineTab({
 
   if (!detail.media || !hasAudio) {
     return (
-      <div className={story ? "story-timeline" : "tab-body"}>
+      <div className="tab-body">
         <Callout tone="warn" title={t("تایم‌لاین بدون صوت قفل است", "The timeline needs audio")}>
-          {story
-            ? t("اول صوت روایت داستان را اضافه کنید؛ بعد سطرهای داستان را مثل لیریک‌ها روی تایم‌لاین بچینید.", "Add the story narration audio first, then place the story lines on the timeline like the lyrics.")
-            : t(
-                "ابتدا در تب «نمای کلی و صوت» فایل صوتی را از سیستم انتخاب کنید. فایل خام ایجنت هیچ صوت یا زمانی ندارد.",
-                "Choose the audio from this computer in the overview tab first. The agent draft contains no audio or timings.",
-              )}
+          {t(
+            "ابتدا در تب «نمای کلی و صوت» فایل صوتی را از سیستم انتخاب کنید. فایل خام ایجنت هیچ صوت یا زمانی ندارد.",
+            "Choose the audio from this computer in the overview tab first. The agent draft contains no audio or timings.",
+          )}
         </Callout>
       </div>
     );
@@ -1066,11 +1052,11 @@ export function TimelineTab({
   );
 
   return (
-    <div className={story ? "timeline-tab story-timeline" : "tab-body timeline-tab"} data-native-undo="">
+    <div className="tab-body timeline-tab" data-native-undo="">
       <AudioTimeline
         ref={timelineRef}
         projectId={projectId}
-        kind={story ? "story-audio" : "audio"}
+        kind="audio"
         durationMs={storedDuration}
         onTimeUpdate={onTimeUpdate}
         onDurationReported={(ms) => {
@@ -1386,8 +1372,8 @@ export function TimelineTab({
       </Callout>
 
       <div className="tiny muted">
-        {story ? t("مدت صوت داستان:", "story audio duration:") : t("مدت صوت:", "audio duration:")} <Mono>{formatMs(durationMs)}</Mono> ·{" "}
-        {t("هش صوت:", "audio sha256:")} <Mono>{(story ? detail.media.storyAudioSha256 ?? "" : detail.media.audioSha256).slice(0, 16)}…</Mono>
+        {t("مدت صوت:", "audio duration:")} <Mono>{formatMs(durationMs)}</Mono> ·{" "}
+        {t("هش صوت:", "audio sha256:")} <Mono>{(detail.media.audioSha256 ?? "").slice(0, 16)}…</Mono>
       </div>
 
       {autoSyncMode && (

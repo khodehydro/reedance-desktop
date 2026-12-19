@@ -47,23 +47,13 @@ lexemes, no card or question may link to it; enforced by validation).
 ▶ that plays its linked lines or turns from the earliest start to the latest
 end; ReeTalk cards gain optional `evidenceTurnIds`. Contract for Android:
 [`docs/interop/CARD_AUDIO_AND_LINE_LANGUAGE.md`](docs/interop/CARD_AUDIO_AND_LINE_LANGUAGE.md).
-**Story narration sync (1.0.15)** — once a story audio is added, every story
-line is synced line by line on the same CapCut-style timeline (Story ›
-*Sync with audio*); the export is gated until the whole story is timed, each
-story line ships `startMs`/`endMs`, and the simulator's story reader highlights
-the line being read and turns the page by itself. Contract for Android:
-[`docs/interop/STORY_AUDIO_SYNC_FA.md`](docs/interop/STORY_AUDIO_SYNC_FA.md),
-agent prompt: [`docs/prompts/ANDROID_STORY_SYNC_PROMPT_FA.md`](docs/prompts/ANDROID_STORY_SYNC_PROMPT_FA.md).
-**Automatic story sync (1.0.16)** — *Auto-sync with AI* on the story timeline
-runs Whisper large-v3 locally (pinned whisper.cpp build shipped in the
-installer; the 3.1 GB model is downloaded once, resumable and SHA-256
-verified), aligns the known story text to the recognised words and snaps every
-boundary to the pause in the waveform; doubtful lines are flagged yellow for a
-quick listen. Real-engine check: `.github/workflows/autosync-e2e.yml` — on a
-40-line, 2 min 43 s English narration with known word boundaries, large-v3
-matched 100 % of the lines and put every line start within 100 ms of the true
-voice onset (median 9 ms, max 85 ms; Whisper alone: median 95 ms, max 1.26 s);
-4-thread CI runner: 230 s with the BLAS build (shipped), 139 s with turbo.
+**Story removed (1.0.76)** — the whole story feature is gone: no `story` key in
+draft or lesson, no story narration audio, no line-by-line or AI story sync, no
+Story tab, no `<stem>.story.txt` and no `Story comprehension` questions. Drafts
+that still carry `story` are stripped on import; there is no backward
+compatibility (nothing was ever released). Former contracts:
+`docs/interop/STORY_AUDIO_SYNC_FA.md` (obsolete), prompts
+`docs/prompts/ANDROID_STORY_SYNC_PROMPT_FA.md` (historical).
 **Automatic ReeTalk dialogue sync (1.0.18)** — the same button on the ReeTalk
 timeline syncs every turn against the dialogue audio. Dialogue mode ends each
 turn at its own speaker's voice offset (+220 ms), never at the reply, so
@@ -71,16 +61,16 @@ playing a turn never plays the other speaker; cuts that miss the words Whisper
 heard are flagged (`off-voice`). Real-engine check with **two SAPI voices**
 (female/male), 30 turns incl. one-word replies: 30/30 starts within 100 ms
 (median 5 ms, max 35 ms) and 30/30 ends within 100 ms (median 11 ms, max
-17 ms), none reaching into the reply; story results unchanged (40/40).
+17 ms), none reaching into the reply.
 
-**Drag & drop (1.0.19)** — audio, covers, story audio and drafts can be
+**Drag & drop (1.0.19)** — audio, covers and drafts can be
 dropped onto their zones (validated again in the main process); every file
 dialog reopens in the last folder used for that kind of file.
 
 **Gemini voice generation (1.0.20)** — with the operator's own Google AI
 Studio API key (Settings → *Gemini voice generation*, encrypted with Windows
 DPAPI, plus a *Test connection* button that spends no quota) one click voices a
-ReeTalk dialogue or a song story with `gemini-3.8-flash-tts` (or Flash-Lite).
+a ReeTalk dialogue or the teacher-voice take with `gemini-3.8-flash-tts` (or Flash-Lite).
 Three male and three female prebuilt voices are cast automatically by speaker
 gender (stable per project, never the same voice twice). *All at once* is one
 multi-speaker request (then Whisper auto-sync); *Line by line* generates each
@@ -164,17 +154,19 @@ checks. Contract: `docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
 its own selection-principles doc) and
 `docs/prompts/ANDROID_SONG_HIGHLIGHTS_PROMPT_FA.md`.
 
-**Teacher voices (1.0.48)** — an optional `voices` key in the same
-`*.rddraft.json` / `lesson.json` (one JSON per song): a separate **Voices** tab
-with 1–6 boxes (usually 3–5), each a teaching point the other tabs do not give
-(colloquial forms, pronunciation/listening, meaning behind a line, real use, a
-common mistake of Persian speakers) with lines, a key point, examples, a 1.5–3 min
-teacher voice and 1–3 in-box checks (choice, true/false, blank, order, match,
-listen; wrong → answer + "listen again", never asked twice). The first box is free.
-Audio is **one file per box** (`voice-v-N.mp3`): recorded with the microphone in
-the Studio (1.0.49), uploaded or dropped on the box row, or cut from one recording
-(one Gemini request, a take recorded in the Studio or an imported teacher
-recording; pause/Whisper boundaries).
+**Teacher voices (1.0.48, one take since 1.0.76)** — an optional `voices` key
+in the same `*.rddraft.json` / `lesson.json` (one JSON per song): a separate
+**Voices** tab with 1–6 boxes (usually 3–5), each a teaching point the other
+tabs do not give (colloquial forms, pronunciation/listening, meaning behind a
+line, real use, a common mistake of Persian speakers) with lines, a key point,
+examples and 1–3 in-box checks (choice, true/false, blank, order, match, listen;
+wrong → answer + "listen again", never asked twice). The first box is free.
+Audio is **one single take for every box** (`voice.mp3` / `.m4a` / `.wav` in
+`voices.audio`): recorded with the microphone in the Studio, imported as a
+file, or generated by Gemini in one request that says the bridge between boxes
+(«باکس ۱ را گفتیم، می‌رویم سراغ باکس ۲»). No per-box files (`voice-v-*` are
+gone), no per-box timings, no cutting and no syncing — the player plays the
+take from the top and «متوجه شدم» opens each box's checks.
 Contract and full guide: `docs/interop/SONG_VOICES_FA.md`, schema
 `contracts/lesson-voices.fragment.json`, fixtures
 `contracts/fixtures/voices-quiet-step.rddraft.json` / `voices.lesson.json`, tests
@@ -194,22 +186,10 @@ already carry highlights need no re-export. Prompts:
 `docs/prompts/ANDROID_LYRIC_BOLD_PROMPT_FA.md` (dotted underline →
 `FontWeight.Bold`); contract: §6 of `docs/interop/SONG_HIGHLIGHTS_FA.md`.
 
-**Song words are bold in the story (1.0.30)** — a story word borrowed from
-the lyrics is drawn **bold**: a story token is a *song word* when its
-`lexemeId` is linked from at least one lyric token on a song-language line
-(all song words, not only highlights; same word incl. inflections, never
-synonyms). The draft already allows `lexemeId` on story tokens; the pack gains
-the optional `story.pages[].lines[].words[].lexemeId`, written only for song
-words and — since 1.0.31 — always (no switch; Android ≤ 0.1.6 rejects the
-key, so new song packs need Android 0.1.7). The Story tab and the
-simulator show the bold words; the Story tab counts them and links unlinked
-exact repeats in one click. Validation, `validate:draft --strict` and the pack
-validator check the links. Contract fragment:
-`contracts/lesson-story-words.fragment.json`, §7 of
-`docs/interop/SONG_HIGHLIGHTS_FA.md`; prompts:
-`docs/prompts/CONTENT_STORY_BOLD_PROMPT_FA.md`,
-`docs/prompts/ANDROID_STORY_BOLD_PROMPT_FA.md`; task list:
-`docs/prompts/SONG_UPDATE_TASKS_FA.md`.
+**Song words are bold in the story (1.0.30) — removed (1.0.76)** — the story
+feature is gone (no `story` key, no story words, no bold-in-story); nothing to
+do here for new work.
+
 
 **Simulator sync editor (1.0.43)**
 
@@ -232,7 +212,7 @@ validator check the links. Contract fragment:
     (play, lead-in, loop via `playRange(..., loop)`, + next, prev → next, speed), nudges,
     typed times, tap sync (M/E), ripple shift, confirm, the line list with
     filters and keyboard shortcuts.
-  - Works for song lines and ReeTalk turns; it is hidden on the story page.
+  - Works for song lines and ReeTalk turns.
   - **1.0.44:** `SyncScope` draws the selected line *with its neighbours*
     (waveform plus clip track). Every visible start is draggable through
     `moveBoundary` (a touching end follows, an overlap is cut, a gap stays),
@@ -247,7 +227,7 @@ validator check the links. Contract fragment:
 - **Templates (`src/shared/reels.ts`):** 30 templates in six categories (Learning, Lyrics, Aesthetic, Retro, Phone UI, Promo), from research of Instagram, TikTok, Pinterest and the lyric-video tools (visuals.fm, karaoke caption styles, Spotify/Apple Music lyric cards): karaoke, hook, word, flashcard, finish-the-lyrics quiz, gloss, bilingual, TikTok word-by-word, lyric sheet, poster, cinema, minimal, neon, highlighter, music player, vinyl, polaroid, dreamy, Nastaliq, cassette, VHS, arcade, typewriter, chat, lock-screen notification, phone notes, retro window, sticker, magazine cover, visualizer. Each is a patch over `baseLook()`; `apply` only changes the look (never the clip, the media or typed texts). The gallery draws each template live with the real compositor and this song's lines (`TemplateThumb.tsx`, 2× pixels, redrawn only when the format, clip, background or chip text changes).
 - **Settings:** 12 colour sets (`REEL_PALETTES`, `applyPalette`), 15 fonts (new: Anton, Bebas Neue, Poppins, Permanent Marker, Courier Prime, Pacifico, Luckiest Guy, Press Start 2P, Noto Nastaliq Urdu; a separate face for the meaning), layout (line, word groups of 1–6, lyric sheet with 0–3 lines around, poster), position/alignment/vertical shift/width, size, line height, letter spacing, case, six letter effects, six box styles (rows, card, band, marker, sticker) with colour/opacity/roundness, 11 entrances, 6 exits, 10 sung-word motions (estimated word timing by letters, `wordTimings`), 6 block motions, speed, lesson-word emphasis and a small meaning under them, finish-the-lyrics blanks, a karaoke bar; 12 scenes around the text (`decor.ts`: player, vinyl, cassette, polaroid, notes, chat, notification, window, paper, film, TV, magazine), particles, an audio-reactive visualizer (bars, wave, ring, dots) and beat pulse, grain, vignette, cinema bars, border, scan lines; background filter (8), duotone tint with blend, zoom/pan/mirror; card style (7), reveal (together, flip, typing), position, size and chip; hook style/position, title style, corner label, progress bar position, end-card style and button. Text variables `{title} {artist} {level} {language} {words} {lines} {seconds}` (`fillReelText`, Persian digits inside Persian text). **Saved styles:** the look of a reel can be saved by name (`ReelsDoc.styles`, at most 30, `normalizeReelStyle`) and put on any reel of the project with one click.
 - **Compositor:** rewritten around `canvasKit.ts` (text painting, colours, easing) and `decor.ts` (scenes, particles, visualizer, overlays); `exportReel.ts` and the MP4 pipeline are unchanged. A meaning on its own sticker or row box switches to a readable ink automatically.
-- **Exact song statistics (`src/shared/songStats.ts`, `components/SongStatsPanel.tsx`):** the overview tab (both apps) counts lyrics (lines, words, unique words, words linked to cards, Persian/English meanings, timed and reviewed lines), vocabulary (cards by part of speech, IPA, Persian reading, examples, synonyms, antonyms, tables, highlights), grammar, sentences & expressions and notes by kind, the story (pages, lines against the 25 target, words, song words used, narration timing), questions (total against 30, listening against 8 with their types, each type, tied to lines/cards, explained), practice (gap-fill per level and gaps, listen-and-say lines), teacher voices (boxes by focus, checks by type, examples, lines, script words, recorded boxes and total length from the voices store) and files. Click a row to copy it; each group and the whole report have copy buttons, and «Copy JSON» gives the numbers for tools. Targets not met are shown in amber.
+- **Exact song statistics (`src/shared/songStats.ts`, `components/SongStatsPanel.tsx`):** the overview tab (both apps) counts lyrics (lines, words, unique words, words linked to cards, Persian/English meanings, timed and reviewed lines), vocabulary (cards by part of speech, IPA, Persian reading, examples, synonyms, antonyms, tables, highlights), grammar, sentences & expressions and notes by kind, questions (total against 30, listening against 8 with their types, each type, tied to lines/cards, explained), practice (gap-fill per level and gaps, listen-and-say lines), teacher voices (boxes by focus, checks by type, examples, lines, script words, recorded boxes and total length from the voices store) and files. Click a row to copy it; each group and the whole report have copy buttons, and «Copy JSON» gives the numbers for tools. Targets not met are shown in amber.
 - **Operator size (1.0.69):** the reel faces moved from `main.tsx` to `src/renderer/reels/fonts.ts`, imported by the reels tab only, so the Operator installer no longer carries any reel font.
 - **Installer size (1.0.70):** every `@fontsource/*` package is a dev dependency now. Vite bundles the faces into `dist/`; as runtime dependencies electron-builder also copied the whole packages (all subsets, woff and woff2, ~15 MB) into `node_modules` of both installers.
 - **Also:** new reel/ReeView reel ids can no longer collide when two are made in the same millisecond. Tests: `tests/reels.test.ts` (word timing, case and variables, loudness, dragging, gallery/palettes/styles), `tests/song-stats.test.ts`, renderer smoke (30 templates, categories, palettes, handles + keyboard + undo, 8 stat groups).
@@ -272,7 +252,7 @@ validator check the links. Contract fragment:
 ### Project deletion, `catalog.json` next to every pack, no manifest or signing code (1.0.73)
 
 - **Delete projects (`DeleteProjectDialog.tsx`):** songs and ReeTalk dialogues from their library card («حذف»), ReeView films from the film list. The dialog lists what goes. `removeProject(projectId, {archiveRoot, deletePackages})` (`src/main/projects.ts`) deletes the project with its timings, revisions and media references and every export row of it (with `publications`, `export_lexemes`, `export_counts`); when no other project uses the content id, also `host_names`, `host_copies`, `content_access` and the `songs` row. The reels doc and voices store go as before. `deleteReeviewProject(projectId, {archiveRoot, deletePackages})` (`src/main/reeview.ts`) deletes the project file, previews and every cut clip no remaining film refers to (clips are content-addressed; with an unreadable project file around only the film's own clips go). The package folder `<archive>/<lang>/<id>/` (packs, `catalog.json`, cover, generated covers) is deleted only with «پوشهٔ بسته‌ها هم حذف شود» (off by default) and only for the last project of that id. The Operator has deletion without the package option. Both return `ProjectRemoveOutcome {exportsRemoved, packageDir, packagesDeleted, sharedWith}`.
-- **`catalog.json` (`src/shared/catalog.ts`, `src/main/packCatalog.ts`):** every song, ReeTalk and ReeView export writes `<archive>/<lang>/<id>/catalog.json`, the content panel's full record of the newest pack, built by decrypting and reading the written `.rdpack` (never the project): identity, title/artist or film/dialogue fields, level, `access` (`free`/`paid`) and `accessTier`, `packageVersion`, size, sha256, entries, storage, cover, the full word/grammar/sentence/note lists with counts by kind, question counts by type, story, voices, gap-fill and echo (songs), cards (ReeView), turns and phrases (ReeTalk). Deterministic (fixed key order, two-space JSON, no dates/paths/Studio version; unchanged bytes are not rewritten) and unsigned; no `packageUrl` (the panel adds it). `exports.payload_json` is the same record; `stageExport` copies the catalog when it matches the row; `verifyExport` checks its sha256. Shown with copy buttons in the export tab and under the ReeView pack. Contract `contracts/catalog.schema.json`; samples `contracts/fixtures/catalog/*.catalog.json` (the deterministic-pack test rebuilds the song and ReeTalk ones, the contract test the ReeView one from its pinned pack); guide `docs/interop/CATALOG_JSON_FA.md`.
+- **`catalog.json` (`src/shared/catalog.ts`, `src/main/packCatalog.ts`):** every song, ReeTalk and ReeView export writes `<archive>/<lang>/<id>/catalog.json`, the content panel's full record of the newest pack, built by decrypting and reading the written `.rdpack` (never the project): identity, title/artist or film/dialogue fields, level, `access` (`free`/`paid`) and `accessTier`, `packageVersion`, size, sha256, entries, storage, cover, the full word/grammar/sentence/note lists with counts by kind, question counts by type, voices, gap-fill and echo (songs), cards (ReeView), turns and phrases (ReeTalk). Deterministic (fixed key order, two-space JSON, no dates/paths/Studio version; unchanged bytes are not rewritten) and unsigned; no `packageUrl` (the panel adds it). `exports.payload_json` is the same record; `stageExport` copies the catalog when it matches the row; `verifyExport` checks its sha256. Shown with copy buttons in the export tab and under the ReeView pack. Contract `contracts/catalog.schema.json`; samples `contracts/fixtures/catalog/*.catalog.json` (the deterministic-pack test rebuilds the song and ReeTalk ones, the contract test the ReeView one from its pinned pack); guide `docs/interop/CATALOG_JSON_FA.md`.
 - **Manifest and signing code removed:** `crypto/sign.ts`, `songPacks.ts` (and its operator stub), the manifest/bootstrap schemas and fixtures (`latest.json`, `manifest-payload.json`, `bootstrap-catalog.test.json`), the Ed25519 Studio key and `sig-test-v1`, `signatureKeyId`/`manifestBaseUrl`/`usedTestKeys`/`manifestUrlHint`, the start-up purge, the test-keys badges and the retired settings `allowTestKeys`/`defaultManifestBaseUrl`. DB v10 drops `manifest_path`, `manifest_sha256`, `signature_key_id`, `used_test_keys` and `remote_manifest_sha256` and renames `publications.manifest_url` to `pack_url`. `publishExport(exportId, packUrl)` checks the hosted `.rdpack` only. ReeTalk stays in the Studio.
 
 ### Deterministic packs and brand reels (1.0.72)
@@ -292,7 +272,7 @@ validator check the links. Contract fragment:
 
 ### The song class is gone; a splash you actually see (1.0.67)
 
-- **Song class removed, completely:** the class tab, its editor/audio/review/simulator, the store and TTS (`songClass`, `classStore`, `classRunner`, the `class:*` channels), the export block (`class`, `media.classTeacher`/`classModel`, `class-teacher.*`/`class-model.*`), the schema fragment and fixtures, the `class` media group (five groups now), `validate:draft --require-class`, its tests and its guides (`SONG_CLASS_FA.md`, the two class prompts). A draft or lesson with `class` is refused by the schemas (`additionalProperties: false`). The pack ZIP holds at most 10 entries (lesson, audio, cover, story, six box voices). In both apps, the teacher voices and their questions are the song's audio lesson. What the voices reused now lives with them: `src/shared/voiceAnswer.ts` (grading and normalisation), `components/voices/VoiceCheckCard.tsx`, `src/shared/silenceSplit.ts` (pause split), `ruleContext` in `songVoices.ts` and the shared layout rules at the top of `styles/voices.css`. Android: `docs/interop/ANDROID_PACKS_HANDOFF_FA.md` part D lists every file to delete or move.
+- **Song class removed, completely:** the class tab, its editor/audio/review/simulator, the store and TTS (`songClass`, `classStore`, `classRunner`, the `class:*` channels), the export block (`class`, `media.classTeacher`/`classModel`, `class-teacher.*`/`class-model.*`), the schema fragment and fixtures, the `class` media group (media groups are now `song`, `voices`, `dialogue`, `clips`), `validate:draft --require-class`, its tests and its guides (`SONG_CLASS_FA.md`, the two class prompts). A draft or lesson with `class` is refused by the schemas (`additionalProperties: false`). The pack ZIP holds at most 14 real entries (lesson, audio, cover, one `voice.<ext>`, up to 10 `lang-XX.json`; hard cap 20). In both apps, the teacher voices and their questions are the song's audio lesson. What the voices reused now lives with them: `src/shared/voiceAnswer.ts` (grading and normalisation), `components/voices/VoiceCheckCard.tsx`, `ruleContext` in `songVoices.ts` and the shared layout rules at the top of `styles/voices.css`. Android: `docs/interop/ANDROID_PACKS_HANDOFF_FA.md` part D lists every file to delete or move.
 - **Splash (`src/renderer/index.html`, `public/boot-splash.js`):** the window is created hidden and shown on `ready-to-show`, so the old 900 ms counted from page start was mostly over before anyone saw it. Now nothing moves until the document is visible: `boot-splash.js` (a classic script, allowed by `script-src 'self'`) adds `is-running` and stores `data-shown-at`; App.tsx keeps the splash up at least `SPLASH_MIN_VISIBLE_MS` (2.2 s) from that moment, and longer while the library loads. New motion, flat colours only: a translucent disc with three sound rings pulsing out, the mascot springing in and then floating, «Reedance» letter by letter, the edition (`STUDIO`, or `OPERATOR` in the operator build via `vite.config.ts`), and a five-bar equalizer that keeps moving until it leaves (fade 460 ms, the stage grows 5 %). Reduced motion shows it still. The brand font subset is now `public/fonts/estedad-black-brand.woff2` (same Estedad Black source, the letters of «Reedance», «Studio», «Operator»). Test: `tests/boot-splash.test.ts`.
 
 ### The Android app's icon and splash; song download removed (1.0.66)
@@ -327,15 +307,15 @@ validator check the links. Contract fragment:
 
 ### Remove a pack's audio on the phone, keep the lesson (1.0.60)
 
-- **What:** packs are downloaded and stay on the phone, and the media is almost all of their size. The Android app lets the user delete the media of one pack (song audio, story, teacher voices; ReeTalk audio; ReeView clips) to free storage. The content JSON and cover stay, so every word, mark, review card, result and progress keyed by it is untouched. Downloading the *same* pack again (same version and sha256) puts back only the deleted files, each checked against the sha256 the installed JSON declares; a newer version in the catalog is a normal update. No pack format change.
-- **Reference (`src/shared/packMedia.ts`):** `removableMedia` / `mediaGroupsOf` (groups `song`, `story`, `voices`, `dialogue`, `clips`), `offlineFeatures` (what still works: text always; voice `listen` checks need the song), `planMediaRestore` (restore-media / update / nothing-removed / refuse), `packStorage`. `decideUpdate` in `src/main/packCheck.ts` returns `restore-media` for the same version and hash when `installed.mediaRemoved`.
-- **Studio:** every export outcome carries `storage {keptBytes, removableBytes, groups}`, shown as "size on the phone" in the song/ReeTalk export result and the ReeView build result (`PackStorageNote`). The song simulator has a "Simulate: audio removed from the phone" switch (no player, no line ▶ or card «hear», plain story reader, a «Get audio» bar).
+- **What:** packs are downloaded and stay on the phone, and the media is almost all of their size. The Android app lets the user delete the media of one pack (song audio, the teacher-voice take; ReeTalk audio; ReeView clips) to free storage. The content JSON and cover stay, so every word, mark, review card, result and progress keyed by it is untouched. Downloading the *same* pack again (same version and sha256) puts back only the deleted files, each checked against the sha256 the installed JSON declares; a newer version in the catalog is a normal update. No pack format change.
+- **Reference (`src/shared/packMedia.ts`):** `removableMedia` / `mediaGroupsOf` (groups `song`, `voices`, `dialogue`, `clips` — no `story` since 1.0.76), `offlineFeatures` (what still works: text always; voice `listen` checks need the song), `planMediaRestore` (restore-media / update / nothing-removed / refuse), `packStorage`. `decideUpdate` in `src/main/packCheck.ts` returns `restore-media` for the same version and hash when `installed.mediaRemoved`.
+- **Studio:** every export outcome carries `storage {keptBytes, removableBytes, groups}`, shown as "size on the phone" in the song/ReeTalk export result and the ReeView build result (`PackStorageNote`). The song simulator has a "Simulate: audio removed from the phone" switch (no player, no line ▶ or card «hear», a «Get audio» bar).
 - **Fixtures:** `npm run fixture:media` → `contracts/fixtures/media-offload/index.json`, computed from the committed `android-packs` (song, ReeTalk, ReeView) and the voices lesson: kept vs removable entries with sizes, 9 `decideUpdate`, 8 restore and 6 feature cases. Deterministic; `tests/media-offload.test.ts` recomputes and compares.
 - **Android guide:** `docs/interop/MEDIA_OFFLOAD_ANDROID_FA.md` (decisions, `MediaOffloadStore` and start-up reconcile, remove and restore algorithms with crash order, loaders with missing media, every screen without audio, storage screen, premium rules, edge cases, tests, file list, checklist, ready prompt).
 
 ### Free or premium: access tier inside the pack, offline subscription lock (1.0.59)
 
-- **What:** every song, ReeTalk dialogue and ReeView film is exported as **free** or **premium**. A premium pack opens in the Android app only while the user's subscription is active; when it ends, *everything* of that pack (lesson, audio, story, voices, words, review cards, bookmarks) locks — offline too — until renewal, with all progress kept.
+- **What:** every song, ReeTalk dialogue and ReeView film is exported as **free** or **premium**. A premium pack opens in the Android app only while the user's subscription is active; when it ends, *everything* of that pack (lesson, audio, voices, words, review cards, bookmarks) locks — offline too — until renewal, with all progress kept.
 - **Contract (`src/shared/access.ts`, `contracts/lesson-access.fragment.json`):** `"access": { "tier": "free" | "premium" }` at the root of `lesson.json` / `dialogue.json` / `reeview.json` (`$defs.contentAccess` in both ReeView schemas), nothing else. It sits inside the AES-GCM pack, so it cannot be edited. `premium` = catalog `access: "paid"`. Since 1.0.62 the block is required (a pack without it is refused, `ACCESS_MISSING`) and the catalog record must carry the same value. `packCheck.inspectPack(...).access` reads it and `checkAgainstCatalog` refuses a missing or different catalog value.
 - **Studio:** `AccessTierPicker` (two radio cards) in the song/ReeTalk **Review & export** tab and above **Build pack** in ReeView; the export button stays disabled until a tier is chosen. The tier is remembered per content id (`content_access` table, DB v9; `ReeviewProjectDoc.access`), every export records `access_tier` (versions table column, audit `access-tier-set`), IPC `project:set-access`, `reeview:set-access`.
 - **Always written (1.0.62; the 1.0.59 `publishAccess` switch is gone):** no tier = the export throws. After building, the pack is reopened and must carry exactly the chosen tier.
@@ -360,10 +340,10 @@ validator check the links. Contract fragment:
 ### Teacher voices (1.0.48)
 
 - **Model (`src/shared/songVoices.ts`):** types, focus labels, ids, the V1–V12 errors and W1–W8 quality warnings of guide §7, length estimates (13 chars/s), `publishedVoices` and the single-request TTS plan. Check answers: `src/shared/voiceAnswer.ts`; the check card: `components/voices/VoiceCheckCard.tsx`.
-- **Store (`src/shared/voicesStore.ts`, `src/main/voicesStore.ts`):** per-box files, the optional single recording and its per-box boundaries live in `<studio>/voices/projects/<projectId>.json` (audio content-addressed in `<studio>/voices/audio/`), never in the draft. Boundaries are confirmed/manual-safe: pause split and Whisper never replace them without `overwrite`.
-- **Audio (`src/main/voices.ts`, `src/main/tts.ts`):** upload per box, or one recording from **one Gemini request** (gender + voice picked first; `suspectShort` when the reply is far too short) or an imported teacher take; boundaries from pauses or Whisper (`autoSync` target `voices`); the renderer decodes and cuts mono 24 kHz slices and the main process encodes MP3 64 kbps per box.
-- **Export:** complete voices (`voicesReadiness().complete`) always go in (the `publishVoices` switch is gone since 1.0.62); each box file's SHA-256 is re-checked before writing; incomplete voices are dropped with `voicesSkippedReason`, never blocking the song. The pack ZIP may hold up to 10 entries (lesson, audio, cover, story, six box voices).
-- **Recording (1.0.49, `components/voices/VoiceRecorder.tsx`, `src/shared/voiceRecording.ts`):** a **Record** button on every box and **Record in one take** for the single recording. MediaRecorder (mono, optional noise suppression / auto gain, no echo cancellation), live level meter, teleprompter of `scriptFa`, 3 s count-in, pause/resume, max 15 min per box / 40 min in one take; review with playback, silence trim (300 ms pad) and level/clipping/length warnings (silent or <1 s blocks saving). The renderer decodes to mono 24 kHz PCM and `voices:record` encodes MP3 64 kbps (`storeVoiceRecording`, origin `record`, script fingerprint kept; a one-take recording replaces the source and its bounds). Per-row and single-recording drag & drop reuse `importBox` / `importSource`. `src/main/permissions.ts`: the session grants **only** `media` with audio, **only** to the Studio page (file:// or the dev server); everything else stays refused.
+- **Store (`src/shared/voicesStore.ts`, `src/main/voicesStore.ts`):** the single take (origin `record` / `import` / `tts`, `scriptKeys` per box) lives in `<studio>/voices/projects/<projectId>.json` (audio content-addressed in `<studio>/voices/audio/`), never in the draft.
+- **Audio (`src/main/voices.ts`, `src/main/tts.ts`):** the take is imported as a file, recorded in the Studio (up to 40 min, teleprompter with the box scripts and the bridge phrases), or generated from **one Gemini request** over all scripts joined with the spoken bridges (gender + voice picked first; `suspectShort` when the reply is far too short); mono, MP3 64 kbps.
+- **Export:** complete voices (`voicesReadiness().complete`) always go in (the `publishVoices` switch is gone since 1.0.62); the take's SHA-256 is re-checked before writing; incomplete voices are dropped with `voicesSkippedReason`, never blocking the song. The pack ZIP holds at most 14 real entries (lesson, audio, cover, one `voice.<ext>`, up to 10 `lang-XX.json`; hard cap 20).
+- **Recording (rewritten 1.0.76, `components/voices/VoiceRecorder.tsx`, `src/shared/voiceRecording.ts`):** one **Record the take** button (and *Replace*). MediaRecorder (mono, optional noise suppression / auto gain, no echo cancellation), live level meter, teleprompter of every `scriptFa` joined with the bridge phrases (`teleprompterText`), 3 s count-in, pause/resume, hard cap 40 min (`RECORD_MAX_MS`); review with playback, silence trim (300 ms pad) and level/clipping/length warnings (silent or <1 s blocks saving). The renderer decodes to mono 24 kHz PCM and `voices:record` encodes MP3 64 kbps (`storeVoiceRecording`, origin `record`, script keys kept). Drag & drop of an audio file imports it as the take. `src/main/permissions.ts`: the session grants **only** `media` with audio, **only** to the Studio page (file:// or the dev server); everything else stays refused.
 - **UI:** `components/voices/*` (editor, audio, recorder, simulator, tab), styles in `styles/voices.css`; the export tab shows whether the voices go in and why not.
 - **`validate:draft`:** a draft with `voices` gets the voices schema and V rules as errors and W rules as quality issues (blocking with `--strict`), plus `voices= voiceChecks=` in the stats; `--require-voices` makes a missing `voices` a quality issue.
 - **Tests:** `tests/song-voices.test.ts`, `tests/voices-contract.test.ts`, `tests/voice-recording.test.ts` and the voices and recorder smoke tests in `tests/renderer-smoke.test.ts`.
@@ -441,7 +421,7 @@ validator check the links. Contract fragment:
 
 **Undo / redo for media files (1.0.39)**
 
-- **Files are kept, not lost.** `importAudio` / `importStoryAudio` /
+- **Files are kept, not lost.** `importAudio` /
   `importCover` and the remove handlers first keep the outgoing project copy
   as `<project>/media-history/<sha256>.<ext>` (`keepMediaFile`: hard link,
   copy as fallback; a `.json` note keeps the source name and the measured
@@ -449,12 +429,12 @@ validator check the links. Contract fragment:
 - **`media.restore(projectId, slot, {sha256, extension} | null)`**
   (`src/main/mediaRestore.ts`) re-imports a kept file through the normal
   import path (sha re-checked) and `saveMedia`, so timings follow by
-  themselves: lyric and story timings are parked per audio sha and come
-  back with the earlier file. `null` empties the cover / story slot; the song
+  themselves: lyric timings are parked per audio sha and come
+  back with the earlier file. `null` empties the cover slot; the song
   audio can only be replaced. A cover restore also refreshes an existing
   readable `cover.*` in the package folder.
 - **Renderer:** every `ProjectDetail` from the server passes `acceptDetail`;
-  a changed audio/cover/story sha between two loads becomes one
+  a changed audio/cover sha between two loads becomes one
   non-mergeable step `{ kind: "media", files }` in the same `UndoHistory` as
   the content edits — whatever made the change (picker, drop, TTS, WAV
   conversion, generated cover). Undo/redo of such a step calls
@@ -632,10 +612,10 @@ project and going back returns to the same section
 
 **Every song pack publishes everything (1.0.31)** — the three "default off"
 publishing switches (*Publish highlights*, *Version inside lesson.json*, *Song
-words in the story*) are gone: song packs always carry `highlights`,
-`release` and the story song-word links (stale stored values are dropped).
-Android 0.1.6 rejects `release` and story `lexemeId`, so new song packs need
-Android 0.1.7. `contracts/fixtures/android-0.1.7-sample.lesson.json` is the
+words in the story*) are gone: song packs always carry `highlights` and
+`release` (stale stored values are dropped; the story song-word links left with
+the story feature in 1.0.76). Android 0.1.6 rejects `release`, so new song packs
+need Android 0.1.7. `contracts/fixtures/android-0.1.7-sample.lesson.json` is the
 golden lesson the exporter writes (a test keeps it in sync). Agent guides for
 this round: `docs/prompts/CONTENT_SONG_UPDATE_PROMPT_FA.md`,
 `docs/prompts/ANDROID_SONG_UPDATE_0.1.7_PROMPT_FA.md`; task list
@@ -665,7 +645,7 @@ sidebar mark, installer icon and start-up screen.
 One codebase builds two Windows apps:
 
 - **Reedance Studio** (`electron-builder.yml`, `com.hydroteam.reedance.studio`) is the owner's app. It is the only one that reviews, exports `.rdpack` files and publishes, and it is the only one that carries the pack key.
-- **Reedance Operator** (`electron-builder.operator.yml`, `com.hydroteam.reedance.operator`) is the song operator's app. It does songs only: timeline, text and words, story, learning, quiz, teacher voices, the Android simulator, Whisper sync, LRCLIB, stems and Gemini. Each operator uses their own Gemini keys. It hands the song over as an encrypted **work package** (`.rdwork`), and the Studio imports, reviews and finally exports that package.
+- **Reedance Operator** (`electron-builder.operator.yml`, `com.hydroteam.reedance.operator`) is the song operator's app. It does songs only: timeline, text and words, learning, quiz, teacher voices, the Android simulator, Whisper sync, LRCLIB, stems and Gemini. Each operator uses their own Gemini keys. It hands the song over as an encrypted **work package** (`.rdwork`), and the Studio imports, reviews and finally exports that package.
 
 How the operator build works:
 
@@ -784,7 +764,7 @@ npm run validate:draft -- path/to/drafts --strict --require-voices  # teacher vo
 Runs the exact checks the studio applies when it imports a draft: schema,
 token reconstruction, lexeme links, foreign lines, questions and forbidden keys.
 `--strict` also blocks on the editorial rules for generated content: no section
-labels, a story of 25+ lines with a matching `<stem>.story.txt`, examples taken
+labels, examples taken
 from outside the song, conjugation tables and lexeme coverage. Use it together
 with the content-agent prompt in
 [`docs/prompts/SONG_DRAFT_AGENT_PROMPT_FA.md`](docs/prompts/SONG_DRAFT_AGENT_PROMPT_FA.md).

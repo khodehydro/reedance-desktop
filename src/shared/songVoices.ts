@@ -6,14 +6,14 @@ import { normalizeVoiceAnswer } from "./voiceAnswer";
  * contracts/lesson-voices.fragment.json).
  *
  * A song gets a few (3–5, at most 6) teaching boxes. Each box is one point
- * the other tabs do not give (or give too briefly), a short note, examples,
- * its own teacher recording of 1.5–3 minutes and 1–3 questions that open
- * after the recording ends or after «متوجه شدم».
+ * the other tabs do not give (or give too briefly), a short note, examples
+ * and 1–3 questions that open after «متوجه شدم».
  *
  * The draft holds only text (`scriptFa` is the teacher's script, draft only).
- * The pack holds one audio file per box (`voice-v-N.<ext>`), whichever way the
- * Studio made it (uploaded per box, or one recording / one Gemini request cut
- * at the box boundaries). No sentence timings ever leave the Studio.
+ * ONE single take (`voice.<ext>`) narrates every box in order — no per-box
+ * files, no bounds, no cutting; whichever way the Studio made it (one
+ * recording, or one Gemini request over the box scripts with the transition
+ * phrases inside the take). The pack ships that one file next to lesson.json.
  *
  * Process independent: types, rules V1–V12, warnings and the published shape.
  */
@@ -134,13 +134,13 @@ export interface VoiceBox {
   checks: VoiceCheck[];
   /** Draft only: what the teacher says (Gemini text, recording sheet, Whisper reference). */
   scriptFa?: string;
-  /** Published only. */
-  audio?: VoiceAudio;
 }
 
 export interface SongVoices {
   version: 1;
   teacher?: VoiceTeacher;
+  /** Published only: the single take that narrates every box in order. */
+  audio?: VoiceAudio;
   boxes: VoiceBox[];
 }
 
@@ -279,8 +279,8 @@ export function voiceMimeFor(extension: VoiceAudioExtension): VoiceAudioMime {
   return MIME_BY_EXT[extension];
 }
 
-export function voiceAudioPath(boxId: string, extension: VoiceAudioExtension): string {
-  return `voice-${boxId}.${extension}`;
+export function voiceAudioPath(extension: VoiceAudioExtension): string {
+  return `voice.${extension}`;
 }
 
 function issue(path: string, message: string, severity: Issue["severity"] = "error"): Issue {
@@ -343,8 +343,8 @@ export interface VoiceRuleOptions {
  *  V7  match: pairs p-1… in order, distinct left and right sides
  *  V8  order: chunks c-1… in the correct order, distinct texts, at least two words in the result
  *  V9  Persian fields hold a Persian letter; example text is in the song language (no Persian letters)
- *  V10 replayFromMs is inside the box voice (published), or below 15 minutes (draft)
- *  V11 published: every box has audio voice-<id>.<ext> whose mimeType matches the extension
+ *  V10 replayFromMs is inside the single take (published), or below 15 minutes (draft)
+ *  V11 published: voices.audio is the single take voice.<ext> with a matching mimeType
  *  V12 published: teacher name and gender are set
  */
 export function validateVoicesSemantics(voices: SongVoices, ctx: VoiceRuleContext, options: VoiceRuleOptions = {}): Issue[] {
@@ -436,27 +436,28 @@ export function validateVoicesSemantics(voices: SongVoices, ctx: VoiceRuleContex
       }
       // V10
       if (check.replayFromMs !== undefined) {
-        const limit = options.published ? box.audio?.durationMs : 900_000;
+        const limit = options.published ? voices.audio?.durationMs : 900_000;
         if (limit !== undefined && check.replayFromMs >= limit)
-          out.push(issue(where, `V10 replayFromMs ${check.replayFromMs} is not inside the box voice (${limit} ms)`));
+          out.push(issue(where, `V10 replayFromMs ${check.replayFromMs} is not inside the voice take (${limit} ms)`));
       }
     });
 
-    // V11
-    if (options.published) {
-      const audio = box.audio;
-      if (!audio) out.push(issue(path, "V11 a published box needs its audio"));
-      else {
-        const match = /^voice-(v-[1-6])\.(mp3|m4a|wav)$/.exec(audio.path ?? "");
-        if (!match || match[1] !== box.id) out.push(issue(path, `V11 audio.path must be voice-${box.id}.mp3|m4a|wav (is ${audio.path})`));
-        else if (MIME_BY_EXT[match[2] as VoiceAudioExtension] !== audio.mimeType) out.push(issue(path, `V11 ${audio.path} does not match ${audio.mimeType}`));
-      }
-    } else if (box.audio !== undefined) out.push(issue(path, "V11 a draft box has no audio (the Studio adds it on export)"));
+    // V11: one take for the whole voices section, checked once below.
   }
 
-  // V12
-  if (options.published && (!voices.teacher?.nameFa?.trim() || !voices.teacher?.gender))
-    out.push(issue("voices.teacher", "V12 the published voices need the teacher name and gender"));
+  // V11 (once, for the section) + V12
+  if (options.published) {
+    const audio = voices.audio;
+    if (!audio) out.push(issue("voices.audio", "V11 the published voices need the single take voice.mp3|m4a|wav"));
+    else {
+      const match = /^voice\.(mp3|m4a|wav)$/.exec(audio.path ?? "");
+      if (!match) out.push(issue("voices.audio", `V11 audio.path must be voice.mp3|m4a|wav (is ${audio.path})`));
+      else if (MIME_BY_EXT[match[1] as VoiceAudioExtension] !== audio.mimeType)
+        out.push(issue("voices.audio", `V11 ${audio.path} does not match ${audio.mimeType}`));
+    }
+    if (!voices.teacher?.nameFa?.trim() || !voices.teacher?.gender)
+      out.push(issue("voices.teacher", "V12 the published voices need the teacher name and gender"));
+  } else if (voices.audio !== undefined) out.push(issue("voices.audio", "V11 a draft has no audio (the Studio adds the take on export)"));
   return out;
 }
 
@@ -492,12 +493,12 @@ export function voicesWarnings(content: DraftContent, durations: Readonly<Record
   const seen = new Map<string, string>();
   for (const box of boxes) {
     const path = boxPath(box.id);
-    const ms = durations[box.id] ?? box.audio?.durationMs ?? estimateBoxMs(box);
+    const ms = durations[box.id] ?? estimateBoxMs(box);
     total += ms;
     if (ms > 0 && (ms < VOICE_TARGET.boxWarnLowMs || ms > VOICE_TARGET.boxWarnHighMs))
       warn(path, `W2 the voice of ${box.id} is ${Math.round(ms / 1000)} s; a box is 90–180 s`);
     if (!(box.examples ?? []).length) warn(path, "W4 the box has no example");
-    if (!box.scriptFa?.trim() && !box.audio) warn(path, "W5 no scriptFa: Gemini, the recording sheet and Whisper need the teacher's text");
+    if (!box.scriptFa?.trim()) warn(path, "W5 no scriptFa: Gemini, the recording sheet and Whisper need the teacher's text");
     for (const [index, check] of (box.checks ?? []).entries()) {
       // A generic instruction («جای خالی را پر کن») is no copy; the question itself is compared from 25 characters on.
       const question = [...(check.questionFa ?? "").trim()].length >= 25 ? check.questionFa : "";
@@ -542,27 +543,23 @@ function clean<T>(value: T): T {
 
 /** Draft voices without empty optional fields and without audio. */
 export function cleanDraftVoices(voices: SongVoices): SongVoices {
-  const copy = clean(structuredClone(voices));
+  const copy = clean(structuredClone(voices)) as SongVoices;
   copy.version = 1;
-  copy.boxes = (copy.boxes ?? []).map((box) => {
-    const { audio: _audio, ...rest } = box;
-    void _audio;
-    return rest;
-  });
+  delete copy.audio;
   return copy;
 }
 
-/** The voices written into lesson.json: no scripts, one audio entry per box. */
-export function publishedVoices(voices: SongVoices, audio: ReadonlyMap<string, VoiceAudio>): SongVoices {
+/** The voices written into lesson.json: no scripts, the single take at the section. */
+export function publishedVoices(voices: SongVoices, take: VoiceAudio): SongVoices {
   const copy = cleanDraftVoices(voices);
   return {
     version: 1,
     teacher: { nameFa: copy.teacher?.nameFa?.trim() ?? "", gender: copy.teacher?.gender ?? "woman" },
+    audio: take,
     boxes: copy.boxes.map((box) => {
       const { scriptFa: _script, ...rest } = box;
       void _script;
-      const entry = audio.get(box.id);
-      return entry ? { ...rest, audio: entry } : rest;
+      return rest;
     }),
   };
 }
@@ -595,7 +592,7 @@ export function recordingSheet(content: DraftContent): string {
     `${content.title} — ${content.artist}`,
     `مدرس: ${voices.teacher?.nameFa ?? "—"}`,
     "",
-    "راهنما: هر باکس را جدا بخوانید و بین دو باکس حدود دو ثانیه سکوت بگذارید (یا هر باکس را جدا ضبط کنید). هر باکس ۱٫۵ تا ۳ دقیقه.",
+    "راهنما: همهٔ باکس‌ها را پشت سر هم و در یک برداشت بخوانید؛ بین دو باکس با یک جملهٔ انتقالی بروید سراغ باکس بعدی («باکس اول را گفتیم، می‌رویم سراغ باکس دوم»). هر باکس ۱٫۵ تا ۳ دقیقه.",
   ];
   for (const box of voices.boxes ?? []) {
     parts.push("", `— ${box.id} · ${box.titleFa} (حدود ${Math.round(estimateBoxMs(box) / 1000)} ثانیه) —`, (box.scriptFa ?? "").trim() || "(متن ندارد)");

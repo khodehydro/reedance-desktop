@@ -32,6 +32,11 @@ function withKind(item: Json, kind: string): Json {
 export function migrateSongContent(content: Json): boolean {
   if (content.contentType === "reetalk") return migrateReetalkContent(content);
   let changed = false;
+  // Story (removed in 1.0.76): older JSONs carry it; it is dropped on the way in.
+  if ("story" in content) {
+    delete content.story;
+    changed = true;
+  }
   if (typeof content.notes === "string" || content.notes === undefined || content.notes === null) {
     if (typeof content.notes === "string" && content.notes.trim() && content.authorNotes === undefined) content.authorNotes = content.notes;
     content.notes = [];

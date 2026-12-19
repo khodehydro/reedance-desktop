@@ -6,7 +6,6 @@ import {
   hashFile,
   importAudio,
   importCover,
-  importStoryAudio,
   keepMediaFile,
   keptMediaPath,
   readKeptInfo,
@@ -22,7 +21,7 @@ export function mediaFileRef(media: MediaInfo | null | undefined, slot: MediaSlo
   if (!media) return null;
   if (slot === "audio") return { sha256: media.audioSha256, extension: media.extension };
   if (slot === "cover") return media.coverSha256 && media.coverExtension ? { sha256: media.coverSha256, extension: media.coverExtension } : null;
-  return media.storyAudioSha256 && media.storyAudioExtension ? { sha256: media.storyAudioSha256, extension: media.storyAudioExtension } : null;
+  return null;
 }
 
 function keptFile(projectId: string, slot: MediaSlot, target: MediaFileRef): string {
@@ -37,15 +36,6 @@ function keptFile(projectId: string, slot: MediaSlot, target: MediaFileRef): str
 }
 
 const NO_COVER = { coverPath: undefined, coverSha256: undefined, coverMimeType: undefined, coverExtension: undefined, coverBytes: undefined };
-const NO_STORY = {
-  storyAudioPath: undefined,
-  storyAudioFileName: undefined,
-  storyAudioSha256: undefined,
-  storyAudioMimeType: undefined,
-  storyAudioExtension: undefined,
-  storyAudioDurationMs: undefined,
-  storyAudioBytes: undefined,
-};
 
 /** Remove the cover (kept first, so it can come back). */
 export function removeCoverKept(projectId: string): MediaInfo {
@@ -58,26 +48,12 @@ export function removeCoverKept(projectId: string): MediaInfo {
   return updated;
 }
 
-/** Remove the story narration (kept first, so it — and its timings — can come back). */
-export function removeStoryAudioKept(projectId: string): MediaInfo {
-  const media = readMedia(projectId)?.media;
-  if (!media) throw new Error("this project has no media yet");
-  keepMediaFile(projectId, "story", media.storyAudioPath, media.storyAudioSha256, {
-    sourceName: media.storyAudioFileName,
-    durationMs: media.storyAudioDurationMs,
-  });
-  if (media.storyAudioPath && fs.existsSync(media.storyAudioPath)) fs.rmSync(media.storyAudioPath, { force: true });
-  const updated: MediaInfo = { ...media, ...NO_STORY };
-  saveMedia(projectId, updated, false);
-  return updated;
-}
-
 /**
  * Undo / redo of a media change (1.0.39): put an earlier file back into its
- * slot — or empty the slot (`target` null; cover and story audio only). The
- * file that is replaced is kept, so the step can be redone. Timings follow
- * automatically: they are parked per audio file, so the earlier song audio or
- * story narration comes back with its own timings.
+ * slot — or empty the slot (`target` null; the cover only). The file that is
+ * replaced is kept, so the step can be redone. Timings follow automatically:
+ * they are parked per audio file, so the earlier song audio comes back with
+ * its own timings.
  */
 export function restoreMedia(projectId: string, slot: MediaSlot, target: MediaFileRef | null, archiveRoot: string): MediaInfo {
   const current = readMedia(projectId)?.media;
@@ -97,16 +73,6 @@ export function restoreMedia(projectId: string, slot: MediaSlot, target: MediaFi
       durationMs: note?.durationMs && note.durationMs > 0 ? note.durationMs : media.durationMs,
     };
     saveMedia(projectId, updated, true);
-  } else if (slot === "story") {
-    if (!target) return removeStoryAudioKept(projectId);
-    const file = keptFile(projectId, slot, target);
-    const note = readKeptInfo(projectId, slot, target.sha256, target.extension);
-    const story = importStoryAudio(projectId, file, current);
-    updated = {
-      ...story,
-      storyAudioDurationMs: note?.durationMs && note.durationMs > 0 ? note.durationMs : story.storyAudioDurationMs,
-    };
-    saveMedia(projectId, updated, false);
   } else {
     if (!target) return removeCoverKept(projectId);
     const file = keptFile(projectId, slot, target);

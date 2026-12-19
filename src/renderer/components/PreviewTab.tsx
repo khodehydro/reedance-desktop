@@ -24,8 +24,6 @@ import { languageName } from "../lineLanguage";
 import { alternateLineLanguage, NOTE_KIND_LABELS, SENTENCE_KIND_LABELS } from "@shared/types";
 import { lineSheet, lineSheetIndex, type LineSheetTab } from "@shared/lineLearning";
 import { boldLexemes, isBoldToken } from "@shared/highlights";
-import { resolveStoryTimings, storyTimingLines } from "@shared/storyTiming";
-import { songLexemes, storySegments } from "@shared/storyWords";
 import { formatMs } from "../format";
 import { Badge, Button, Toggle } from "./ui";
 import { SimSyncPanel, useSimSync, type SimSync, type SyncLine } from "./SimSyncPanel";
@@ -123,7 +121,7 @@ interface Player {
 }
 
 /** One page-owned player, like the Android reader: range playback stops exactly at the range end. */
-function usePlayer(projectId: string, storedDuration: number, onRangeEnd?: () => void, kind: "audio" | "story-audio" = "audio"): Player {
+function usePlayer(projectId: string, storedDuration: number, onRangeEnd?: () => void): Player {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const stopAtRef = useRef<number | null>(null);
   const loopRef = useRef<{ startMs: number; endMs: number } | null>(null);
@@ -140,13 +138,13 @@ function usePlayer(projectId: string, storedDuration: number, onRangeEnd?: () =>
 
   useEffect(() => {
     let active = true;
-    void api.media.playUrl(projectId, kind).then((value) => {
+    void api.media.playUrl(projectId, "audio").then((value) => {
       if (active) setUrl(value);
     });
     return () => {
       active = false;
     };
-  }, [projectId, kind]);
+  }, [projectId]);
 
   useEffect(() => {
     if (!playing) return undefined;
@@ -1016,8 +1014,7 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
   const bold = useMemo(() => boldLexemes(draft), [draft]);
   const active = audioRemoved ? -1 : activeIndexAt(timings, player.ms);
   const sheetLine = sheetLineId ? draft.lyrics.find((line) => line.id === sheetLineId) ?? null : null;
-  const hasStory = storyTimingLines(draft).length > 0 && !!draft.story?.title?.trim();
-  const pills = [t("متن اصلی", "Original"), t("ترجمهٔ جمله", "Sentence"), t("کلمه‌به‌کلمه", "Word by word"), t("کارت‌ها", "Cards"), ...(hasStory ? [t("داستان", "Story")] : [])];
+  const pills = [t("متن اصلی", "Original"), t("ترجمهٔ جمله", "Sentence"), t("کلمه‌به‌کلمه", "Word by word"), t("کارت‌ها", "Cards")];
 
   /* Auto-scroll the active line to the middle of the list. */
   useEffect(() => {
@@ -1046,19 +1043,13 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
               key={label}
               type="button"
               className={`ph-pill${mode === index ? " is-on" : ""}`}
-              onClick={() => {
-                // Android pauses the song when the story narration takes over.
-                if (index === 4) player.pause();
-                setMode(index);
-              }}
+              onClick={() => setMode(index)}
             >
               {label}
             </button>
           ))}
         </div>
-        {mode === 4 && hasStory ? (
-          <StoryReaderSim detail={detail} draft={draft} audioRemoved={audioRemoved} />
-        ) : mode === 3 ? (
+        {mode === 3 ? (
           <SongCards draft={draft} timings={soundTimings} onPlay={player.playRange} />
         ) : (
         <div className="ph-lyrics" ref={listRef}>
@@ -1128,7 +1119,7 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
           })}
         </div>
         )}
-        {mode === 4 && hasStory ? null : audioRemoved ? (
+        {audioRemoved ? (
           <div className="ph-mini ph-offloaded">
             <span>{t("صوت این آهنگ از گوشی حذف شده؛ متن و درس‌ها سر جایشان است.", "This song's audio was removed; the text and lessons are all here.")}</span>
             <button type="button" className="ph-control" onClick={() => setAudioRemoved(false)} title={t("دانلود دوبارهٔ همین بسته؛ فقط صوت برمی‌گردد", "Download the same pack again; only the audio comes back")}>
@@ -1162,7 +1153,7 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
           <LineLearningSheet key={sheetLine.id} draft={draft} line={sheetLine} timings={soundTimings} onPlay={player.playRange} onClose={() => setSheetLineId(null)} />
         ) : null}
       </PhoneFrame>
-      {editor.host && !audioRemoved && !(mode === 4 && hasStory)
+      {editor.host && !audioRemoved
         ? createPortal(
             <SimSyncPanel sync={editor.sync} player={player} lines={syncLines} kind="song" projectId={detail.summary.projectId} audioSha={detail.media?.audioSha256} />,
             editor.host,
@@ -1178,7 +1169,7 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
           label={t("شبیه‌سازی: صوت از گوشی حذف شده", "Simulate: audio removed from the phone")}
           hint={t(
             "کاربر می‌تواند صوت بسته را برای آزاد کردن حافظه پاک کند. متن، ترجمه، واژه‌ها، کارت‌ها، سؤال‌ها و داستان می‌مانند؛ پخش، ▶ سطرها و «شنیدن» کارت‌ها نیست. با دانلود دوبارهٔ همین بسته فقط صوت برمی‌گردد.",
-            "The user can delete the pack's audio to free storage. Text, translations, words, cards, questions and the story stay; playback, line ▶ and card «hear» buttons are gone. Downloading the same pack again brings back only the audio.",
+            "The user can delete the pack's audio to free storage. Text, translations, words, cards and questions stay; playback, line ▶ and card «hear» buttons are gone. Downloading the same pack again brings back only the audio.",
           )}
         />
       </div>
@@ -1191,131 +1182,6 @@ function SongSimulator({ detail, draft, timings, editor }: { detail: ProjectDeta
           {formatMs(player.ms)} / {formatMs(player.durationMs)}
         </span>
       </div>
-    </div>
-  );
-}
-
-/**
- * Android story reader (`SongStory.kt` StoryReader) with the 1.0.15 narration
- * sync: the line being read is highlighted, the page turns by itself while the
- * narration plays, and tapping a timed line seeks there. Without a story audio
- * it is the plain reader (text + meanings), like old packs on the phone.
- */
-function StoryReaderSim({ detail, draft, audioRemoved = false }: { detail: ProjectDetail; draft: DraftContent; audioRemoved?: boolean }): React.ReactElement {
-  const { t } = useLang();
-  // 1.0.60: with the pack's audio removed the phone shows the plain reader (no narration).
-  const hasAudio = !!detail.media?.storyAudioFileName && !audioRemoved;
-  const storyDuration = detail.media?.storyAudioDurationMs ?? 0;
-  const player = usePlayer(detail.summary.projectId, storyDuration, undefined, "story-audio");
-  const lines = useMemo(() => storyTimingLines(draft), [draft]);
-  /* 1.0.30: story words borrowed from the lyrics are bold, the same text walk Android uses. */
-  const heard = useMemo(() => songLexemes(draft), [draft]);
-  const tokensOf = (pageIndex: number, lineIndex: number) => draft.story?.pages[pageIndex]?.lines[lineIndex]?.tokens ?? [];
-  const timings = useMemo(() => resolveStoryTimings(draft, detail.storyMarks ?? [], storyDuration), [draft, detail.storyMarks, storyDuration]);
-  const pageIndexes = useMemo(() => [...new Set(lines.map((line) => line.pageIndex))], [lines]);
-  const [page, setPage] = useState(0);
-  const [paper, setPaper] = useState(0);
-  const [meaning, setMeaning] = useState(false);
-  const active = hasAudio ? activeIndexAt(timings, player.ms) : -1;
-  const activePage = active >= 0 ? pageIndexes.indexOf(lines[active].pageIndex) : -1;
-  const timedCount = timings.filter((timing) => timing.startMs !== null).length;
-
-  /* Auto page turn: while the narration plays, follow the line being read. */
-  useEffect(() => {
-    if (player.playing && activePage >= 0) setPage((current) => (current === activePage ? current : activePage));
-  }, [activePage, player.playing]);
-
-  const papers = ["#ffffff", "#f3e6c8", "#18191c"];
-  const ink = paper === 2 ? "#ffffff" : "#252322";
-  const current = pageIndexes[Math.min(page, pageIndexes.length - 1)] ?? 0;
-  const progress = player.durationMs > 0 ? Math.min(100, (player.ms / player.durationMs) * 100) : 0;
-
-  return (
-    <div className="ph-story" style={{ background: papers[paper], color: ink }}>
-      {hasAudio ? player.audio : null}
-      <div className="ph-story-title" dir="auto">
-        {draft.story?.title}
-      </div>
-      <div className="ph-story-page" dir="ltr">
-        {lines.map((line, index) => {
-          if (line.pageIndex !== current) return null;
-          const timing = timings[index];
-          const timed = timing?.startMs !== null && timing?.startMs !== undefined;
-          return (
-            <div
-              key={line.id}
-              className={`ph-story-line${index === active ? " is-active" : ""}${hasAudio && !timed ? " is-untimed" : ""}`}
-              role={hasAudio && timed ? "button" : undefined}
-              tabIndex={hasAudio && timed ? 0 : undefined}
-              onClick={() => {
-                if (!hasAudio || !timed) return;
-                player.seek(timing.startMs as number);
-                if (!player.playing) player.play();
-              }}
-              title={hasAudio ? (timed ? `${formatMs(timing.startMs)} → ${formatMs(timing.endMs)}` : t("زمان ندارد", "untimed")) : undefined}
-            >
-              <span className="ph-story-text">
-                {storySegments(line.text, tokensOf(line.pageIndex, line.lineIndex), heard).map((segment, segmentIndex) =>
-                  segment.bold ? (
-                    <strong key={segmentIndex} className="ph-story-key">
-                      {segment.text}
-                    </strong>
-                  ) : (
-                    <React.Fragment key={segmentIndex}>{segment.text}</React.Fragment>
-                  ),
-                )}
-              </span>
-              {meaning && line.translationFa ? (
-                <span className="ph-story-meaning" dir="rtl">
-                  {line.translationFa}
-                </span>
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
-      <div className="ph-story-nav">
-        <button type="button" onClick={() => setPage((value) => Math.max(0, value - 1))} disabled={page <= 0}>
-          {t("قبلی", "Previous")}
-        </button>
-        <span>
-          {Math.min(page, pageIndexes.length - 1) + 1} / {pageIndexes.length}
-        </span>
-        <button type="button" onClick={() => setPage((value) => Math.min(pageIndexes.length - 1, value + 1))} disabled={page >= pageIndexes.length - 1}>
-          {t("بعدی", "Next")}
-        </button>
-        <button type="button" onClick={() => setMeaning((value) => !value)} className={meaning ? "is-on" : ""} title={t("معنی سطرها", "Line meanings")}>
-          {t("معنی", "Meaning")}
-        </button>
-        <button type="button" onClick={() => setPaper((value) => (value + 1) % papers.length)} title={t("رنگ کاغذ", "Paper colour")}>
-          ◐
-        </button>
-      </div>
-      {hasAudio ? (
-        <div className="ph-mini ph-story-bar" dir="ltr">
-          <button type="button" className="ph-play small" onClick={player.toggle} aria-label={player.playing ? "pause" : "play"}>
-            {player.playing ? "❚❚" : "▶"}
-          </button>
-          <div
-            className="ph-progress"
-            onClick={(event) => {
-              const rect = event.currentTarget.getBoundingClientRect();
-              player.seek(((event.clientX - rect.left) / rect.width) * player.durationMs);
-            }}
-          >
-            <span style={{ width: `${progress}%` }} />
-          </div>
-          <span className="ph-time">{formatMs(player.ms).slice(0, 5)}</span>
-          <button type="button" className="ph-control" onClick={() => player.setSpeed(SPEEDS[(SPEEDS.indexOf(player.speed) + 1) % SPEEDS.length])}>
-            {player.speed}×
-          </button>
-        </div>
-      ) : null}
-      {hasAudio && timedCount < lines.length ? (
-        <div className="ph-warning ph-story-warning">
-          {t(`فقط ${timedCount} از ${lines.length} سطر داستان زمان دارد — در تب «داستان» › «سینک با صوت» کامل کنید.`, `Only ${timedCount} of ${lines.length} story lines are timed — finish them in Story › Sync with audio.`)}
-        </div>
-      ) : null}
     </div>
   );
 }

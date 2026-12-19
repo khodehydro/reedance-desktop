@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { AudioLines, CircleAlert, ClipboardCheck, Mic, PencilRuler, Smartphone } from "lucide-react";
 import { formatDuration, newVoicesSkeleton, voicesIssues, type SongVoices } from "@shared/songVoices";
 import type { DraftContent, Issue } from "@shared/types";
-import { voiceDurations, type VoicesState } from "@shared/voicesStore";
+import type { VoicesState } from "@shared/voicesStore";
 import { api } from "../../api";
 import { useLang } from "../../i18n";
 import { errorText } from "../ApiKeys";
@@ -15,10 +15,10 @@ import { VoicesSimulator } from "./VoicesSimulator";
 type View = "edit" | "audio" | "review" | "simulator";
 
 /**
- * «ویس‌ها» tab (Studio 1.0.48, docs/interop/SONG_VOICES_FA.md): a few teaching
- * boxes per song, each with its own teacher voice and 1–3 questions. Text
- * lives in this draft (`voices`); audio lives in the voices store and goes
- * into the pack as one file per box.
+ * «ویس‌ها» tab (Studio 1.0.76, docs/interop/SONG_VOICES_FA.md): a few teaching
+ * boxes per song, each with text and 1–3 questions; ONE single take narrates
+ * every box in order. Text lives in this draft (`voices`); the take lives in
+ * the voices store and goes into the pack as one `voice.<ext>` file.
  */
 export function VoicesTab({
   projectId,
@@ -57,8 +57,9 @@ export function VoicesTab({
     if (view !== "edit") void reload();
   }, [view, reload]);
 
-  const durations = useMemo(() => (state ? voiceDurations(state.doc) : {}), [state]);
-  const issues: Issue[] = useMemo(() => (voices ? voicesIssues(content, durations) : []), [voices, content, durations]);
+  const issues: Issue[] = useMemo(() => (voices ? voicesIssues(content) : []), [voices, content]);
+  // No per-box audio any more: the outline shows script estimates (prefixed with ~).
+  const durations: Record<string, number> = {};
   const mutate = useCallback(
     (mutator: (draft: SongVoices) => void) =>
       update((draft) => {
@@ -98,11 +99,11 @@ export function VoicesTab({
   const errors = issues.filter((item) => item.severity === "error");
   const warnings = issues.filter((item) => item.severity !== "error");
   const readiness = state?.readiness;
-  const totalMs = voices.boxes.reduce((sum, box) => sum + (durations[box.id] ?? 0), 0);
-  const withAudio = voices.boxes.filter((box) => state?.doc.files[box.id]).length;
+  const totalMs = state?.doc.take?.durationMs ?? 0;
+  const withAudio = state?.doc.take ? voices.boxes.length : 0;
   const views: { id: View; label: string; icon: typeof PencilRuler; badge?: string | number }[] = [
     { id: "edit", label: t("باکس‌ها و ویرایش", "Boxes & editing"), icon: PencilRuler },
-    { id: "audio", label: t("صدا و برش", "Audio & cutting"), icon: AudioLines, badge: `${withAudio}/${voices.boxes.length}` },
+    { id: "audio", label: t("ویس یکتیکه", "The single take"), icon: AudioLines, badge: `${withAudio}/${voices.boxes.length}` },
     { id: "review", label: t("بررسی و آمادگی", "Checks & readiness"), icon: ClipboardCheck, badge: errors.length || warnings.length || undefined },
     { id: "simulator", label: t("شبیه‌ساز", "Simulator"), icon: Smartphone },
   ];
@@ -311,7 +312,7 @@ export function VoicesTab({
           </Section>
         </div>
       ) : (
-        <VoicesSimulator content={content} voices={voices} urls={state?.urls.files ?? {}} durations={durations} />
+        <VoicesSimulator content={content} voices={voices} takeUrl={state?.urls.take} takeDurationMs={state?.doc.take?.durationMs ?? 0} />
       )}
 
       {view !== "review" && errors.length > 0 ? (

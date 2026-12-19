@@ -30,13 +30,11 @@ function SummaryList({ summary, manifest }: { summary: WorkSummary; manifest?: W
       items={[
         { label: t("خطوط تایم‌شده", "Timed lines"), value: `${summary.timed} / ${summary.lines}` },
         { label: t("خطوط بازبینی‌شده", "Reviewed lines"), value: `${summary.reviewed} / ${summary.lines}` },
-        { label: t("داستان تایم‌شده", "Story timed"), value: summary.storyLines ? `${summary.storyTimed} / ${summary.storyLines}` : "—" },
         { label: t("ویس‌های معلم", "Teacher voices"), value: summary.voiceBoxes ? `${summary.voiceFiles} / ${summary.voiceBoxes}` : "—" },
         ...(media
           ? [
               { label: t("صوت آهنگ", "Song audio"), value: media.audio ? media.audio.fileName : no },
               { label: t("کاور", "Cover"), value: media.cover ? yes : no },
-              { label: t("صوت داستان", "Story audio"), value: media.story ? media.story.fileName : no },
             ]
           : []),
         { label: t("خطا / هشدار", "Errors / warnings"), value: `${summary.errors} / ${summary.warnings}` },
@@ -293,7 +291,7 @@ export function WorkImportModal({
 export function workImportedMessage(outcome: WorkImportOutcome, t: (fa: string, en: string) => string): string {
   const what = outcome.created ? t("ساخته شد", "created") : t("به‌روز شد", "updated");
   return t(
-    `«${outcome.title}» از بستهٔ کار ${outcome.operator} ${what}: ${outcome.applied.lyricTimings} زمان خط، ${outcome.applied.storyTimings} زمان داستان، ${outcome.applied.voices} ویس.`,
-    `"${outcome.title}" ${what} from ${outcome.operator}'s work package: ${outcome.applied.lyricTimings} line timings, ${outcome.applied.storyTimings} story timings, ${outcome.applied.voices} voices.`,
+    `«${outcome.title}» از بستهٔ کار ${outcome.operator} ${what}: ${outcome.applied.lyricTimings} زمان خط، ${outcome.applied.voices} ویس.`,
+    `"${outcome.title}" ${what} from ${outcome.operator}'s work package: ${outcome.applied.lyricTimings} line timings, ${outcome.applied.voices} voices.`,
   );
 }

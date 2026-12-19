@@ -116,10 +116,6 @@ test("a decoder duration that disagrees with the container replaces it", () => {
   assert.equal(fixed?.durationMs, 74_321);
   assert.equal(reconcileDecodedDuration({ ...baseMedia, durationMs: 0 }, 5000, "audio")?.durationMs, 5000);
   assert.throws(() => reconcileDecodedDuration(baseMedia, Number.NaN, "audio"), /out of range/);
-  assert.throws(() => reconcileDecodedDuration(baseMedia, 1000, "story-audio"), /no story audio/);
-  const story = { ...baseMedia, storyAudioPath: "/tmp/story.mp3", storyAudioDurationMs: 9000 };
-  assert.equal(reconcileDecodedDuration(story, 12_000, "story-audio")?.storyAudioDurationMs, 12_000);
-  assert.equal(reconcileDecodedDuration(story, 9100, "story-audio"), null);
 });
 
 /* ------------------------------------------------------------------ */

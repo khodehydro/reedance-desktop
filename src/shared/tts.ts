@@ -2,7 +2,7 @@
  * Gemini speech generation (Studio 1.0.20).
  *
  * Pure, process-independent part of the feature: the model and voice
- * catalogue, the studio's automatic voice choice, how a dialogue or story is
+ * catalogue, the studio's automatic voice choice, how a dialogue is
  * split into requests, and how per-line clips are laid out on one audio track
  * with exact turn/line timings. The network, the key and the MP3 encoder live
  * in `src/main/tts.ts`.
@@ -92,27 +92,25 @@ export function narratorVoice(seed: string): TtsVoiceName {
 }
 
 /**
- * "together": the whole dialogue/story in as few requests as possible (the
+ * "together": the whole dialogue in as few requests as possible (the
  * most natural flow and the lightest on the free quota); the timeline is then
  * synced with Whisper. "per-line": one request per turn/line, joined with
  * fixed pauses — every timing is exact from the start, no Whisper needed.
  */
 export type TtsMode = "together" | "per-line";
 export type TtsPace = "natural" | "slow";
-export type TtsTarget = "dialogue" | "story";
+export type TtsTarget = "dialogue";
 
 export function paceStyle(pace: TtsPace): string {
   return pace === "slow" ? "speaking a little slowly and very clearly, for language learners" : "";
 }
 
-/** A line of the script: a ReeTalk turn or a story line. */
+/** A line of the script: a ReeTalk turn. */
 export interface TtsLine {
   id: string;
   text: string;
-  /** Speaker id (dialogue) — the narrator for a story. */
+  /** Speaker id. */
   speaker: string;
-  /** Story only: index of the page, so a page break gets a longer pause. */
-  page?: number;
 }
 
 /**
@@ -186,11 +184,10 @@ export interface LaidOutMark {
 /**
  * Join clips with pauses and return each line's exact interval in the final
  * MP3 (encoder delay included). Pause before a clip: lead-in for the first,
- * a page pause on a story page change, otherwise the turn/line pause.
+ * otherwise the turn pause.
  */
 export function layoutClips(
-  clips: readonly { id: string; samples: number; page?: number }[],
-  target: TtsTarget,
+  clips: readonly { id: string; samples: number }[],
   sampleRate = TTS_SAMPLE_RATE,
 ): { clips: LaidOutClip[]; marks: LaidOutMark[]; totalSamples: number } {
   const ms = (value: number): number => Math.round((value * sampleRate) / 1000);
@@ -199,14 +196,7 @@ export function layoutClips(
   let cursor = 0;
   clips.forEach((clip, index) => {
     const previous = clips[index - 1];
-    const pause =
-      index === 0
-        ? TTS_GAPS.leadIn
-        : target === "story" && previous && previous.page !== clip.page
-          ? TTS_GAPS.page
-          : target === "story"
-            ? TTS_GAPS.line
-            : TTS_GAPS.turn;
+    const pause = index === 0 ? TTS_GAPS.leadIn : TTS_GAPS.turn;
     cursor += ms(pause);
     laid.push({ id: clip.id, offset: cursor, samples: clip.samples });
     const startMs = Math.round(((cursor + MP3_ENCODER_DELAY) * 1000) / sampleRate);
@@ -323,7 +313,7 @@ export interface TtsGenerateInput {
   target: TtsTarget;
   mode: TtsMode;
   pace: TtsPace;
-  /** Voice per speaker id (dialogue) or `{ narrator }` (story). */
+  /** Voice per speaker id. */
   voices: Record<string, TtsVoiceName>;
 }
 
@@ -364,7 +354,7 @@ export interface TtsGenerateResult {
 }
 
 export interface Mp3ConvertResult {
-  kind: "audio" | "story-audio";
+  kind: "audio";
   beforeBytes: number;
   afterBytes: number;
   durationMs: number;
@@ -373,7 +363,7 @@ export interface Mp3ConvertResult {
 }
 
 /* ------------------------------------------------------------------ */
-/* Teacher voices (1.0.48): every box script in ONE Gemini request      */
+/* Teacher voices (1.0.76): every box script in ONE Gemini request      */
 /* ------------------------------------------------------------------ */
 
 /** Teacher voice recordings: mono 24 kHz, 64 kbps (speech only, half the size of the dialogue audio). */
@@ -391,7 +381,7 @@ export interface VoicesTtsPlan {
   voice: TtsVoiceName;
   /** Boxes without scriptFa: generation needs a script for every box. */
   missingScripts: string[];
-  /** A recording already exists (generation replaces it and every cut box file). */
+  /** A take already exists (generation replaces it). */
   replaces: boolean;
 }
 
@@ -406,12 +396,10 @@ export interface VoicesTtsResult {
   durationMs: number;
   bytes: number;
   voice: TtsVoiceName;
-  /** Boxes cut into their own file. */
+  /** Boxes narrated by the take. */
   boxes: number;
-  /** Boxes whose boundary was a guess (no clear two-second pause). */
-  lowConfidence: number;
   keySlots: number[];
   keySwitches: number;
-  /** Far shorter than the text needs: Gemini probably stopped early; listen to the last box. */
+  /** Far shorter than the text needs: Gemini probably stopped early; listen to the end. */
   suspectShort: boolean;
 }

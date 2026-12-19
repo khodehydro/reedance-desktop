@@ -6,7 +6,6 @@ import type {
   Lesson,
   LibraryData,
   LyricMark,
-  StoryMark,
   MediaInfo,
   PreflightGate,
   PreflightReport,
@@ -20,7 +19,6 @@ import type {
   StatsReport,
   StudioApi,
 } from "@shared/types";
-import { checkStorySync, storyTimingLines } from "@shared/storyTiming";
 import { highlightCount } from "@shared/highlights";
 import { workFileName } from "@shared/work";
 import { EDITION } from "@shared/edition";
@@ -216,64 +214,6 @@ export function makeDemoContent(): DraftContent {
     disclaimerFa: "صدای این نمونه تولیدشده و بی‌کلام است و متن آن خوانده نشده است.",
     disclaimerEn: "The demo audio is instrumental; the lyrics are not sung.",
     lyrics: lines,
-    story: {
-      title: "A quiet night on the avenue",
-      pages: [
-        {
-          id: "page-1",
-          lines: [
-            {
-              id: "page-1-line-1",
-              text: "The street is empty after midnight.",
-              translationFa: "بعد از نیمه‌شب خیابان خالی است.",
-              translationEn: "The street is empty after midnight.",
-              tokens: [
-                { surface: "The", translationFa: "—", translationEn: "the" },
-                { surface: "street", translationFa: "خیابان", translationEn: "street", lexemeId: "en:room" },
-                { surface: "is", translationFa: "است", translationEn: "is" },
-                { surface: "empty", translationFa: "خالی", translationEn: "empty", lexemeId: "en:empty" },
-                { surface: "after", translationFa: "بعد از", translationEn: "after" },
-                { surface: "midnight.", translationFa: "نیمه‌شب.", translationEn: "midnight", lexemeId: "en:midnight" },
-              ],
-            },
-            {
-              id: "page-1-line-2",
-              text: "A lone figure keeps the light on.",
-              translationFa: "شخصی تنها نور را روشن نگه می‌دارد.",
-              translationEn: "A lone figure keeps the light on.",
-              tokens: [
-                { surface: "A", translationFa: "یک", translationEn: "a" },
-                { surface: "lone", translationFa: "تنها", translationEn: "lone" },
-                { surface: "figure", translationFa: "شخص", translationEn: "figure" },
-                { surface: "keeps", translationFa: "نگه می‌دارد", translationEn: "keeps", lexemeId: "en:keep" },
-                { surface: "the", translationFa: "—", translationEn: "the" },
-                { surface: "light", translationFa: "نور", translationEn: "light", lexemeId: "en:light" },
-                { surface: "on.", translationFa: "روشن.", translationEn: "on" },
-              ],
-            },
-          ],
-        },
-        {
-          id: "page-2",
-          lines: [
-            {
-              id: "page-2-line-1",
-              text: "Every quiet step is a promise.",
-              translationFa: "هر قدم آرام یک وعده است.",
-              translationEn: "Every calm step is a promise.",
-              tokens: [
-                { surface: "Every", translationFa: "هر", translationEn: "every" },
-                { surface: "quiet", translationFa: "آرام", translationEn: "calm", lexemeId: "en:quiet" },
-                { surface: "step", translationFa: "قدم", translationEn: "step", lexemeId: "en:step" },
-                { surface: "is", translationFa: "است", translationEn: "is" },
-                { surface: "a", translationFa: "یک", translationEn: "a" },
-                { surface: "promise.", translationFa: "وعده.", translationEn: "promise", lexemeId: "en:promise" },
-              ],
-            },
-          ],
-        },
-      ],
-    },
     vocabulary: [
       {
         lexemeId: "en:quiet",
@@ -678,7 +618,7 @@ export function createMockBridge(): StudioApi {
   const mockVoicesState = (): VoicesState => ({
     doc: voicesDoc,
     readiness: voicesReadiness(content, voicesDoc, content.voices ? validateVoicesSemantics(content.voices, ruleContext(content)) : []),
-    urls: { files: {} },
+    urls: voicesDoc.take ? { take: `browser-preview://${voicesDoc.take.assetId}` } : {},
   });
   const mockAsset = (seed: string, durationMs: number) => ({
     assetId: `${mockHex(seed)}.mp3`,
@@ -748,16 +688,13 @@ export function createMockBridge(): StudioApi {
     reviewedAudioSha: index < 2 ? media.audioSha256 : null,
     reviewedLineSha: index < 2 ? "reviewed" : null,
   }));
-  let storyMarks: StoryMark[] = [];
   // Media undo in the preview: every replaced/removed slot is kept by sha (the app keeps the files).
   const SLOT_KEYS: Record<MediaSlot, (keyof MediaInfo)[]> = {
     audio: ["audioPath", "audioFileName", "audioSha256", "mimeType", "extension", "durationMs", "bytes", "importedAt", "sourceName"],
     cover: ["coverPath", "coverSha256", "coverMimeType", "coverExtension", "coverBytes"],
-    story: ["storyAudioPath", "storyAudioFileName", "storyAudioSha256", "storyAudioMimeType", "storyAudioExtension", "storyAudioDurationMs", "storyAudioBytes"],
   };
   const keptSlots = new Map<string, Partial<MediaInfo>>();
-  const slotSha = (slot: MediaSlot): string | undefined =>
-    slot === "audio" ? media.audioSha256 : slot === "cover" ? media.coverSha256 : media.storyAudioSha256;
+  const slotSha = (slot: MediaSlot): string | undefined => (slot === "audio" ? media.audioSha256 : media.coverSha256);
   const keepSlot = (slot: MediaSlot): void => {
     const sha = slotSha(slot);
     if (!sha) return;
@@ -796,7 +733,6 @@ export function createMockBridge(): StudioApi {
       threads: 4,
     },
   });
-  const storyIds = (): string[] => storyTimingLines(content).map((line) => line.id);
   let approvedAt: string | null = null;
   let approvedBy: string | null = null;
   let exportsList: ExportSummary[] = [];
@@ -823,12 +759,6 @@ export function createMockBridge(): StudioApi {
         detail: `${timed.length}/${content.lyrics.length}`,
       },
       { key: "timing", labelFa: "زمان‌ها صعودی‌اند", labelEn: "Timings ascending", ok: ascending, detail: ascending ? "ok" : "out of order" },
-      (() => {
-        const check = checkStorySync(content, storyMarks, media.storyAudioDurationMs ?? 0);
-        return media.storyAudioPath
-          ? { key: "story-timed", labelFa: "سطرهای داستان سینک شده‌اند", labelEn: "Story synced", ok: check.ok, detail: `${check.timed}/${check.total}` }
-          : { key: "story-timed", labelFa: "سطرهای داستان سینک شده‌اند", labelEn: "Story synced", ok: true, detail: "no story audio" };
-      })(),
       { key: "content", labelFa: "محتوا بدون خطاست", labelEn: "Content valid", ok: true, detail: "0" },
       {
         key: "highlights",
@@ -843,7 +773,7 @@ export function createMockBridge(): StudioApi {
   const preflight = (): PreflightReport => ({
     projectId: "prj-preview",
     canExport: gates()
-      .filter((gate) => ["audio", "duration", "timed", "timing", "story-timed", "content"].includes(gate.key))
+      .filter((gate) => ["audio", "duration", "timed", "timing", "content"].includes(gate.key))
       .every((gate) => gate.ok),
     gates: gates(),
     issues: [],
@@ -903,7 +833,6 @@ export function createMockBridge(): StudioApi {
     content: demoReetalk ? (JSON.parse(JSON.stringify(dialogue)) as ReetalkDraft) : (JSON.parse(JSON.stringify(content)) as DraftContent),
     languages: languages.map((item) => ({ ...item })),
     marks: marks.map((mark) => ({ ...mark })),
-    storyMarks: media.storyAudioPath ? storyMarks.map((mark) => ({ ...mark })) : [],
     media,
     rights,
     rawSha256: "preview",
@@ -1048,7 +977,7 @@ export function createMockBridge(): StudioApi {
       releaseEmbedded: true,
       access: { tier },
       practice: practiceSummary(content),
-      storage: { keptBytes: 96_000, removableBytes: 6_100_000, groups: [{ group: "song", bytes: 5_200_000 }, { group: "story", bytes: 900_000 }] },
+      storage: { keptBytes: 96_000, removableBytes: 6_100_000, groups: [{ group: "song", bytes: 5_200_000 }] },
       verification: {
         packLength: 412000,
         packSha256: sha,
@@ -1489,7 +1418,7 @@ export function createMockBridge(): StudioApi {
             project: { kind: "song", songId: content.songId, targetLanguage: content.targetLanguage, title: content.title, artist: content.artist ?? "", level: content.level ?? "" },
             media: {},
             files: {},
-            summary: { lines: content.lyrics.length, timed, reviewed: 0, storyLines: storyTimingLines(content).length, storyTimed: 0, voiceBoxes: content.voices?.boxes.length ?? 0, voiceFiles: 0, errors: 0, warnings: 0 },
+            summary: { lines: content.lyrics.length, timed, reviewed: 0, voiceBoxes: content.voices?.boxes.length ?? 0, voiceFiles: 0, errors: 0, warnings: 0 },
           },
         };
       },
@@ -1611,41 +1540,18 @@ export function createMockBridge(): StudioApi {
         };
         return { media, warnings: [], durationSource: "container" as const, cover: { status: "applied" as const, width: 1000, height: 1000, bytes: 184_320, extension: "jpg" as const } };
       },
-      selectStoryAudio: async (_projectId, file) => {
-        keepSlot("story");
-        storyMarks = [];
-        media = {
-          ...media,
-          storyAudioFileName: file?.name ?? "story.mp3",
-          storyAudioDurationMs: 42_000,
-          storyAudioBytes: 1_048_576,
-          storyAudioMimeType: "audio/mpeg",
-          storyAudioSha256: fakeSha(`story:${file?.name ?? "story.mp3"}:${file?.size ?? 0}`),
-          storyAudioExtension: "mp3",
-          storyAudioPath: media.audioPath,
-        };
-        return { media, warnings: [], durationSource: "container" as const };
-      },
-      removeStoryAudio: async () => {
-        keepSlot("story");
-        storyMarks = [];
-        media = { ...media, ...emptySlot("story") };
-        return { media, warnings: [], durationSource: "container" as const };
-      },
       // Undo / redo of media: the kept slot fields come back (like media-history/ in the app).
       restore: async (_projectId, slot, target) => {
         if (slot === "audio" && !target) throw new Error("the song audio can be replaced but not removed");
         const fields = target ? keptSlots.get(`${slot}:${target.sha256}`) : emptySlot(slot);
         if (!fields) throw new Error("the earlier file is no longer kept");
         keepSlot(slot);
-        if (slot === "story") storyMarks = [];
         media = { ...media, ...fields };
         return { media, warnings: [], durationSource: "container" as const };
       },
       reportDuration: async () => ({ media, warnings: [], durationSource: "container" }),
       playUrl: async (_projectId, kind) => (kind === "cover" ? (demoReetalk ? demoCoverUrl() : null) : audioUrl),
       bytes: async () => audioBlob.arrayBuffer(),
-      speak: async () => true,
     },
     marks: {
       distribute: async () => {
@@ -1749,52 +1655,22 @@ export function createMockBridge(): StudioApi {
         return detail();
       },
     },
-    storyMarks: {
-      distribute: async () => {
-        const ids = storyIds();
-        const duration = media.storyAudioDurationMs ?? 0;
-        const step = duration / Math.max(1, ids.length);
-        storyMarks = ids.map((lineId, index) => ({
-          lineId,
-          startMs: Math.min(duration - 1, Math.round(step * index)),
-          endMs: null,
-          audioSha: media.storyAudioSha256 ?? null,
-        }));
-        return detail();
-      },
-      save: async (_projectId, patch) => {
-        for (const item of patch) {
-          const existing = storyMarks.find((mark) => mark.lineId === item.lineId);
-          if (existing) {
-            existing.startMs = item.startMs;
-            existing.endMs = item.startMs === null ? null : item.endMs;
-          } else storyMarks.push({ lineId: item.lineId, startMs: item.startMs, endMs: item.endMs, audioSha: media.storyAudioSha256 ?? null });
-        }
-        return detail();
-      },
-    },
     tts: (() => {
       // Browser preview: nothing is sent to Google; generation is simulated.
       const keys = keyStore.tts.keys;
       const listeners = new Set<(event: TtsProgressEvent) => void>();
       const status = (): TtsStatus => ({ ...keyListStatus("tts"), model: ttsModelValue.current });
-      const scriptLines = (target: "dialogue" | "story") =>
-        target === "dialogue"
-          ? dialogue.turns.map((turn) => ({ id: turn.id, text: turn.text }))
-          : storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
+      const scriptLines = () => dialogue.turns.map((turn) => ({ id: turn.id, text: turn.text }));
       return {
         status: async () => status(),
         setModel: async (value: TtsModelId) => {
           ttsModelValue.current = value;
           return status();
         },
-        plan: async (_projectId: string, target: "dialogue" | "story") => {
-          const lines = scriptLines(target);
+        plan: async (_projectId: string, target: "dialogue") => {
+          const lines = scriptLines();
           const characters = lines.reduce((sum, line) => sum + ttsText(line.text).length, 0);
-          const speakers =
-            target === "dialogue"
-              ? dialogue.speakers.map((speaker) => ({ id: speaker.id, name: speaker.name, gender: speaker.gender }))
-              : [{ id: "narrator", name: "Narrator", gender: "woman" as const }];
+          const speakers = dialogue.speakers.map((speaker) => ({ id: speaker.id, name: speaker.name, gender: speaker.gender }));
           const picks = autoVoices(
             dialogue.dialogueId,
             speakers.map((speaker) => speaker.gender),
@@ -1802,21 +1678,18 @@ export function createMockBridge(): StudioApi {
           return {
             target,
             speakers,
-            voices:
-              target === "dialogue"
-                ? Object.fromEntries(speakers.map((speaker, index) => [speaker.id, picks[index]]))
-                : { narrator: narratorVoice(content.songId) },
+            voices: Object.fromEntries(speakers.map((speaker, index) => [speaker.id, picks[index]])),
             lines: lines.length,
             characters,
             requests: { together: ttsRequestCount(lines, "together"), "per-line": ttsRequestCount(lines, "per-line") },
             estimatedSeconds: estimateSeconds(characters, lines.length),
-            replaces: target === "dialogue" ? true : !!media.storyAudioSha256,
-            existingMarks: target === "dialogue" ? marks.filter((mark) => mark.startMs !== null).length : storyMarks.length,
+            replaces: true,
+            existingMarks: marks.filter((mark) => mark.startMs !== null).length,
           };
         },
         generate: async (_projectId, input) => {
           if (keys.size === 0) throw new Error("add your Google AI Studio API key in Settings first / اول کلید API را در تنظیمات وارد کنید");
-          const lines = scriptLines(input.target);
+          const lines = scriptLines();
           const total = ttsRequestCount(lines, input.mode);
           const slots = [...keys.keys()].sort((a, b) => a - b);
           let slot = status().activeSlot ?? slots[0];
@@ -1910,20 +1783,17 @@ export function createMockBridge(): StudioApi {
       },
       run: async (_projectId, input) => {
         // Browser preview: no whisper. Words are simulated by spreading the
-        // story text over the narration; the waveform refinement is real.
+        // text over the narration; the waveform refinement is real.
         for (let percent = 0; percent <= 100; percent += 20) {
           await new Promise((resolve) => setTimeout(resolve, 150));
           syncListeners.forEach((listener) => listener({ phase: "transcribe", percent }));
         }
-        const mode = demoReetalk ? "dialogue" : input.target === "lyrics" ? "lyrics" : "story";
+        const mode = demoReetalk ? "dialogue" : "lyrics";
         const lines = demoReetalk
           ? dialogue.turns.map((turn) => ({ id: turn.id, text: turn.text }))
-          : mode === "lyrics"
-            ? content.lyrics.map((line) => ({ id: line.id, text: line.text }))
-            : storyTimingLines(content).map((line) => ({ id: line.id, text: line.text }));
+          : content.lyrics.map((line) => ({ id: line.id, text: line.text }));
         const pcm = new Int16Array(input.pcm.buffer.slice(input.pcm.byteOffset, input.pcm.byteOffset + input.pcm.byteLength));
-        const durationMs =
-          (demoReetalk || mode === "lyrics" ? media.durationMs : media.storyAudioDurationMs) ?? Math.round((pcm.length / input.sampleRate) * 1000);
+        const durationMs = media.durationMs ?? Math.round((pcm.length / input.sampleRate) * 1000);
         const words: WhisperWord[] = [];
         const total = lines.reduce((sum, line) => sum + line.text.length + 8, 0);
         let cursor = 0;
@@ -2058,53 +1928,18 @@ export function createMockBridge(): StudioApi {
     },
     voices: {
       state: async () => mockVoicesState(),
-      importBox: async (_projectId, boxId) => {
-        voicesDoc.files[boxId] = { ...mockAsset(`voice-${boxId}`, 120_000), origin: "upload" };
-        return mockVoicesState();
-      },
-      removeBox: async (_projectId, boxId) => {
-        delete voicesDoc.files[boxId];
-        return mockVoicesState();
-      },
-      importSource: async () => {
+      importTake: async () => {
         const total = (content.voices?.boxes ?? []).reduce((sum, box) => sum + estimateBoxMs(box) + 2000, 500);
-        voicesDoc = { ...voicesDoc, source: { ...mockAsset("voices-source", total), origin: "import" }, bounds: {} };
+        voicesDoc = { ...voicesDoc, take: { ...mockAsset("voices-take", total), origin: "import" } };
         return mockVoicesState();
       },
-      removeSource: async () => {
-        delete voicesDoc.source;
-        voicesDoc.bounds = {};
-        return mockVoicesState();
-      },
-      saveBounds: async (_projectId, entries, overwrite) => {
-        let applied = 0;
-        let kept = 0;
-        for (const entry of entries) {
-          const existing = voicesDoc.bounds[entry.boxId];
-          if (existing && (existing.confirmed || existing.source === "manual") && !overwrite && entry.source !== "manual") {
-            kept += 1;
-            continue;
-          }
-          voicesDoc.bounds[entry.boxId] = { ...entry };
-          applied += 1;
-        }
-        return { applied, kept, state: mockVoicesState() };
-      },
-      cut: async (_projectId, input) => {
-        for (const slice of input.slices) {
-          const bound = voicesDoc.bounds[slice.boxId];
-          voicesDoc.files[slice.boxId] = {
-            ...mockAsset(`cut-${slice.boxId}`, Math.round((slice.pcm.byteLength / 2 / input.sampleRate) * 1000)),
-            origin: "cut",
-            ...(bound && voicesDoc.source ? { cutFrom: { sourceSha: voicesDoc.source.sha256, startMs: bound.startMs, endMs: bound.endMs } } : {}),
-          };
-        }
+      removeTake: async () => {
+        delete voicesDoc.take;
         return mockVoicesState();
       },
       record: async (_projectId, input) => {
         const ms = Math.round((input.pcm.byteLength / 2 / input.sampleRate) * 1000);
-        if (input.target === "source") voicesDoc = { ...voicesDoc, source: { ...mockAsset("voices-recorded", ms), origin: "record" }, bounds: {} };
-        else voicesDoc.files[input.target] = { ...mockAsset(`record-${input.target}`, ms), origin: "record" };
+        voicesDoc = { ...voicesDoc, take: { ...mockAsset("voices-recorded", ms), origin: "record" } };
         return mockVoicesState();
       },
       setVoice: async (_projectId, voice) => {
@@ -2124,26 +1959,14 @@ export function createMockBridge(): StudioApi {
           gender: content.voices?.teacher?.gender === "man" ? "man" : "woman",
           voice: voicesDoc.voice ?? (content.voices?.teacher?.gender === "man" ? "Puck" : "Kore"),
           missingScripts: boxes.filter((box) => !box.text).map((box) => box.id),
-          replaces: !!voicesDoc.source,
+          replaces: !!voicesDoc.take,
         };
       },
       ttsGenerate: async (_projectId, input) => {
-        // Browser preview: no speech; the "recording" and its box files are laid out from the script estimates.
+        // Browser preview: no speech; the take is laid out from the script estimates.
         const boxes = content.voices?.boxes ?? [];
-        let cursor = 300;
-        const bounds: VoicesStoreDoc["bounds"] = {};
-        const files: VoicesStoreDoc["files"] = {};
-        for (const box of boxes) {
-          const length = Math.max(4000, estimateBoxMs(box));
-          bounds[box.id] = { startMs: cursor, endMs: cursor + length, source: "tts", confidence: 0.8 };
-          files[box.id] = {
-            ...mockAsset(`tts-${box.id}`, length),
-            origin: "cut",
-            cutFrom: { sourceSha: fakeSha("voices-tts"), startMs: cursor, endMs: cursor + length },
-          };
-          cursor += length + 2000;
-        }
-        voicesDoc = { ...voicesDoc, source: { ...mockAsset("voices-tts", cursor), sha256: fakeSha("voices-tts"), origin: "tts" }, bounds, files };
+        const cursor = boxes.reduce((sum, box) => sum + Math.max(4000, estimateBoxMs(box)) + 2000, 300);
+        voicesDoc = { ...voicesDoc, take: { ...mockAsset("voices-tts", cursor), sha256: fakeSha("voices-tts"), origin: "tts" } };
         return {
           model: "gemini-3.8-flash-tts",
           requests: 0,
@@ -2152,7 +1975,6 @@ export function createMockBridge(): StudioApi {
           bytes: Math.round(cursor * 8),
           voice: input.voice ?? "Kore",
           boxes: boxes.length,
-          lowConfidence: 0,
           keySlots: [],
           keySwitches: 0,
           suspectShort: false,

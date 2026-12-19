@@ -8,8 +8,8 @@
  * and rules R1–R18 are blocking, W1–W11 are quality issues (blocking with --strict).
  * Song drafts also get W12 (practice v2, 1.0.61): at least MIN_LISTENING listening questions
  * (or one per teachable line) in all three forms, gapFill with all three levels and echo — the app no longer makes any.
- * Since 1.0.67 the question bank is checked as a whole (30+ questions, every type, 2–6 speak, the story /
- * conjugation / synonym skills, no duplicate, every key word practised, listening lineId on its first line,
+ * Since 1.0.67 the question bank is checked as a whole (30+ questions, every type, 2–6 speak, conjugation /
+ * synonym skills, no duplicate, every key word practised, listening lineId on its first line,
  * clips ≤ 30 s) and so is the Persian text (ی/ک, never the Arabic letters; a Persian translation on every line).
  *
  * Layer 1 (always blocking) runs the exact checks the studio runs on import:
@@ -22,7 +22,7 @@
  *
  * Layer 2 ("quality") encodes the editorial rules of
  * docs/prompts/SONG_DRAFT_AGENT_PROMPT_FA.md: no section labels in the
- * lyrics, a story of at least 25 lines plus its .story.txt twin, vocabulary
+ * lyrics, vocabulary
  * examples that are not copied from the song, pronunciation and part of
  * speech on every word, conjugation tables on verbs, noun gender/plural for
  * Spanish, lexeme coverage, and the Android per-line learning sheet
@@ -60,7 +60,6 @@ import type { DraftContent, Issue } from "../src/shared/types";
 import { lineKey, lineSheetStats } from "../src/shared/lineLearning";
 import { draftSyncIssues } from "../src/shared/lyricsync";
 import { HIGHLIGHT_KINDS, HIGHLIGHT_LIMITS, boldGaps, highlightRef, type HighlightEntry } from "../src/shared/highlights";
-import { storyWordGaps, storyWordMisses, storyWordProblems, storyWordStats } from "../src/shared/storyWords";
 import { GAP_LEVELS, GAP_MIN_DISTRACTORS, suggestEcho, suggestListeningQuestions } from "../src/shared/practice";
 import { validateReeviewDraft } from "../src/main/reeviewValidation";
 import { formatTimecode, ruleCode, type ReeviewDraft } from "../src/shared/reeview";
@@ -68,7 +67,6 @@ import { formatTimecode, ruleCode, type ReeviewDraft } from "../src/shared/reevi
 process.env.REEDANCE_CONTRACTS_DIR ??= path.join(__dirname, "..", "contracts");
 
 const DRAFT_MAX_BYTES = 4 * 1024 * 1024;
-const MIN_STORY_LINES = 25;
 /** Question bank (1.0.67, docs/prompts/SONG_DRAFT_AGENT_PROMPT_FA.md §13): 30+ questions of every type, from this JSON only. */
 const MIN_QUESTIONS = 30;
 const MIN_LISTENING = 8;
@@ -76,7 +74,6 @@ const SPEAK_RANGE = [2, 6] as const;
 const QUESTION_TYPES = ["choice", "match", "order", "typing", "speak"] as const;
 /** Skill groups the guide names with fixed skillEn labels, and how many questions each needs. */
 const SKILL_MINIMUMS: { label: string; pattern: RegExp; min: number }[] = [
-  { label: "Story comprehension", pattern: /\bstory\b/i, min: 3 },
   { label: "Conjugation", pattern: /\bconjugat/i, min: 3 },
   { label: "Synonyms & antonyms", pattern: /\b(synonym|antonym)/i, min: 2 },
 ];
@@ -498,60 +495,6 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
     if (!PERSIAN_LETTER.test(line.translationFa)) q(`lyrics[${index}].translationFa`, `"${line.id}" has no Persian translation`);
   });
 
-  // Story: present, long enough, mirrored in <stem>.story.txt.
-  const storyLines = draft.story?.pages.flatMap((page) => page.lines) ?? [];
-  const storyIds = new Set<string>();
-  for (const line of storyLines) {
-    if (storyIds.has(line.id)) q("story", `story line id "${line.id}" is used twice — Studio syncs the narration line by line by id, so every story line id must be unique`);
-    storyIds.add(line.id);
-  }
-  if (!draft.story) q("story", "story is missing");
-  else if (storyLines.length < MIN_STORY_LINES) q("story", `story has ${storyLines.length} lines (minimum ${MIN_STORY_LINES})`);
-  const stem = path.basename(file).replace(/\.rddraft\.json$/i, "").replace(/\.json$/i, "");
-  const txt = path.join(path.dirname(file), `${stem}.story.txt`);
-  if (draft.story) {
-    if (!fs.existsSync(txt)) {
-      q("story", `the story text file ${path.basename(txt)} is missing next to the draft`);
-    } else {
-      const body = fs.readFileSync(txt, "utf8").normalize("NFC");
-      const absent = storyLines.filter((line) => !body.includes(line.text.normalize("NFC")));
-      if (absent.length) q("story", `${absent.length} story line(s) are not in ${path.basename(txt)}, e.g. "${absent[0].text}"`);
-      if (!body.includes(draft.story.title)) q("story.title", `${path.basename(txt)} does not contain the story title`);
-    }
-  }
-
-  // Song words in the story (1.0.30): a story token that reuses a word heard
-  // in the lyrics carries that lyric lexemeId, and is drawn bold.
-  const storyWords = storyWordStats(draft);
-  if (draft.story && storyLines.length) {
-    for (const gap of storyWordGaps(draft)) {
-      q(
-        `story.pages[${gap.pageIndex}].lines[${gap.lineIndex}].tokens[${gap.tokenIndex}].lexemeId`,
-        `"${gap.surface}" (${gap.lineId}) is the song word "${gap.lexemeId}" but has no lexemeId — it will not be bold in the story`,
-      );
-    }
-    for (const problem of storyWordProblems(draft)) {
-      if (problem.reason !== "not-in-song") continue; // layer 1 reports unknown ids
-      q(
-        `story.pages[${problem.pageIndex}].lines[${problem.lineIndex}].tokens[${problem.tokenIndex}].lexemeId`,
-        `"${problem.surface}" (${problem.lineId}) links "${problem.lexemeId}", which no song-language lyric token links — it is not a song word, so it is not bold and is dropped from the pack; link the lyric occurrence too, or remove it`,
-      );
-    }
-    for (const miss of storyWordMisses(draft)) {
-      q(
-        `story.pages[${miss.pageIndex}].lines[${miss.lineIndex}].tokens[${miss.tokenIndex}].surface`,
-        `song word "${miss.surface}" (${miss.lineId}) is not found in the line text at its position — the app walks the tokens over the text in order, so it cannot be bold; make the surface match the text exactly`,
-      );
-    }
-    const wanted = Math.min(storyWords.songLexemes, Math.max(3, Math.ceil(storyWords.songLexemes * 0.25)));
-    if (storyWords.usedLexemes < wanted) {
-      q(
-        "story",
-        `the story reuses ${storyWords.usedLexemes} of the ${storyWords.songLexemes} words linked in the lyrics (at least ${wanted} expected) — retell the song with its own words and set lexemeId on those story tokens`,
-      );
-    }
-  }
-
   // W12 (1.0.61): every question and game the app shows comes from this JSON (practice v2).
   const listening = draft.questions.filter((question) => question.listen).length;
   const teachable = suggestListeningQuestions({ ...draft, questions: [] }, MIN_LISTENING).length;
@@ -588,8 +531,6 @@ function quality(file: string, draft: DraftContent): { issues: Issue[]; stats: R
       notes: (draft.notes ?? []).length,
       questions: draft.questions.length,
       practice: `${listening}L/${draft.questions.filter((question) => question.type === "speak").length}S/${gapLevels.length}lv/${draft.echo?.lineIds.length ?? 0}e`,
-      storyLines: storyLines.length,
-      storySongWords: `${storyWords.usedLexemes}/${storyWords.songLexemes} (${storyWords.boldTokens} bold)`,
       lexemeCoverage: `${(coverage * 100).toFixed(0)}%`,
       relatedWords: relatedTotal,
       lineSheets: `${(sheetCoverage * 100).toFixed(0)}%`,
@@ -676,6 +617,11 @@ function check(file: string, baselines?: Map<string, Baseline>, requireVoices = 
     return fail(`not valid JSON: ${error instanceof Error ? error.message : String(error)}`);
   }
   if ((parsed as { contentType?: unknown })?.contentType === "reeview") return checkReeview(parsed, report);
+  // Story (removed in 1.0.76): dropped on the way in, exactly like the studio import does.
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && "story" in parsed) {
+    delete (parsed as Record<string, unknown>).story;
+    report.notes.push({ path: "$", message: "story removed (the story section was removed in Studio 1.0.76; the studio import drops it the same way)", severity: "warning" });
+  }
   report.errors.push(...findForbiddenKeys(parsed));
   const structural = validateDraftStructure(parsed);
   report.errors.push(...structural);

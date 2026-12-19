@@ -165,9 +165,18 @@
             }
           ],
           "rows": [
-            ["فاعل", "I"],
-            ["فعل", "keep"],
-            ["مفعول + صفت", "hope alive"]
+            [
+              "فاعل",
+              "I"
+            ],
+            [
+              "فعل",
+              "keep"
+            ],
+            [
+              "مفعول + صفت",
+              "hope alive"
+            ]
           ]
         }
       ],
@@ -219,7 +228,9 @@
       "titleEn": "keep something alive in everyday speech",
       "bodyFa": "keep … alive فقط برای امید نیست؛ برای یک سنت، یک دوستی یا یک خاطره هم به کار می‌رود.",
       "bodyEn": "keep … alive is not only for hope; people also say it about a tradition, a friendship or a memory.",
-      "lineIds": ["line-2"]
+      "lineIds": [
+        "line-2"
+      ]
     },
     {
       "id": "note-one-step-stress",
@@ -228,7 +239,9 @@
       "titleEn": "Stress on quiet and step",
       "bodyFa": "در One quiet step تکیهٔ اصلی روی quiet و step است و one کوتاه و سبک گفته می‌شود.",
       "bodyEn": "In One quiet step the main stress falls on quiet and step; one is short and light.",
-      "lineIds": ["line-1"]
+      "lineIds": [
+        "line-1"
+      ]
     }
   ],
   "vocabularyTables": [
@@ -274,7 +287,9 @@
       "explanationFa": "quiet یعنی آرام.",
       "explanationEn": "Quiet means calm.",
       "lineId": "line-1",
-      "relatedLexemeIds": ["en:quiet"],
+      "relatedLexemeIds": [
+        "en:quiet"
+      ],
       "options": [
         {
           "id": "fast",
@@ -319,7 +334,10 @@
           "lexemeId": "en:hope"
         }
       ],
-      "meaningOrder": ["hope", "quiet"]
+      "meaningOrder": [
+        "hope",
+        "quiet"
+      ]
     },
     {
       "id": "line-order",
@@ -331,7 +349,9 @@
       "explanationFa": "ترتیب: I keep + hope + alive.",
       "explanationEn": "The line is I keep hope alive.",
       "lineId": "line-2",
-      "relatedLexemeIds": ["en:hope"],
+      "relatedLexemeIds": [
+        "en:hope"
+      ],
       "chunks": [
         {
           "id": "i-keep",
@@ -346,7 +366,11 @@
           "text": "alive."
         }
       ],
-      "presentationOrder": ["alive", "i-keep", "hope"],
+      "presentationOrder": [
+        "alive",
+        "i-keep",
+        "hope"
+      ],
       "translationFa": "من امید را زنده نگه می‌دارم."
     },
     {
@@ -359,9 +383,13 @@
       "explanationFa": "واژه hope است.",
       "explanationEn": "The missing word is hope.",
       "lineId": "line-2",
-      "relatedLexemeIds": ["en:hope"],
+      "relatedLexemeIds": [
+        "en:hope"
+      ],
       "context": "I keep ____ alive.",
-      "accepted": ["hope"]
+      "accepted": [
+        "hope"
+      ]
     }
   ],
   "disclaimerFa": "صدای این نمونه سکوت است و متن آن خوانده نشده؛ فقط برای آزمون قرارداد است.",
@@ -380,12 +408,20 @@
       "nameFa": "سارا",
       "gender": "woman"
     },
+    "audio": {
+      "path": "voice.mp3",
+      "mimeType": "audio/mpeg",
+      "durationMs": 231700,
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
     "boxes": [
       {
         "id": "v-1",
         "titleFa": "keep … alive — زنده نگه داشتن چیزی",
         "focus": "usage",
-        "lineIds": ["line-2"],
+        "lineIds": [
+          "line-2"
+        ],
         "noteFa": "keep + چیز + صفت یعنی «چیزی را در یک حالت نگه داشتن». I keep hope alive = امید را زنده نگه می‌دارم.",
         "examples": [
           {
@@ -398,8 +434,13 @@
           }
         ],
         "links": {
-          "lexemeIds": ["en:keep", "en:hope"],
-          "grammarIds": ["keep-object"]
+          "lexemeIds": [
+            "en:keep",
+            "en:hope"
+          ],
+          "grammarIds": [
+            "keep-object"
+          ]
         },
         "checks": [
           {
@@ -441,19 +482,15 @@
               }
             ]
           }
-        ],
-        "audio": {
-          "path": "voice-v-1.mp3",
-          "mimeType": "audio/mpeg",
-          "durationMs": 96000,
-          "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
-        }
+        ]
       },
       {
         "id": "v-2",
         "titleFa": "quiet و quite را قاطی نکن",
         "focus": "mistake",
-        "lineIds": ["line-1"],
+        "lineIds": [
+          "line-1"
+        ],
         "noteFa": "quiet (کوایِت) = آرام. quite (کوایت) = کاملاً، نسبتاً. یک حرف جابه‌جا، معنی عوض.",
         "examples": [
           {
@@ -466,7 +503,9 @@
           }
         ],
         "links": {
-          "lexemeIds": ["en:quiet"]
+          "lexemeIds": [
+            "en:quiet"
+          ]
         },
         "checks": [
           {
@@ -499,22 +538,24 @@
             "questionFa": "جای خالی را پر کن.",
             "explainFa": "اینجا «آرام» لازم است: quiet.",
             "text": "Please be ___ in the library.",
-            "answers": ["quiet"],
-            "options": ["quiet", "quite"]
+            "answers": [
+              "quiet"
+            ],
+            "options": [
+              "quiet",
+              "quite"
+            ]
           }
-        ],
-        "audio": {
-          "path": "voice-v-2.mp3",
-          "mimeType": "audio/mpeg",
-          "durationMs": 74500,
-          "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
-        }
+        ]
       },
       {
         "id": "v-3",
         "titleFa": "One quiet step — چرا «یک قدم»؟",
         "focus": "meaning",
-        "lineIds": ["line-1", "line-2"],
+        "lineIds": [
+          "line-1",
+          "line-2"
+        ],
         "noteFa": "خواننده از شروع کوچک حرف می‌زند: هر تغییر بزرگ با یک قدم آرام شروع می‌شود.",
         "examples": [
           {
@@ -523,7 +564,10 @@
           }
         ],
         "links": {
-          "sentenceIds": ["hope-sentence", "one-step"]
+          "sentenceIds": [
+            "hope-sentence",
+            "one-step"
+          ]
         },
         "checks": [
           {
@@ -548,13 +592,7 @@
               }
             ]
           }
-        ],
-        "audio": {
-          "path": "voice-v-3.mp3",
-          "mimeType": "audio/mpeg",
-          "durationMs": 61200,
-          "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
-        }
+        ]
       }
     ]
   },

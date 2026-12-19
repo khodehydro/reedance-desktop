@@ -71,14 +71,14 @@ test("voices contract: the draft fixture is a valid voicesDraft, and the two sha
   for (const type of ["choice", "listen", "truefalse", "blank", "match", "order"]) assert.ok(text.includes(`"type":"${type}"`), type);
 });
 
-test("voices contract: a check is exactly one type, and an audio path names its own box", () => {
+test("voices contract: a check is exactly one type, and the take is one voice.* file", () => {
   const schema = mergedLessonSchema();
   const evaluator = new AndroidEvaluator(schema);
   const truefalse = { type: "truefalse", questionFa: "؟", explainFa: "x", statement: "s", answer: true };
   evaluator.validate(truefalse as unknown as Json, { $ref: "#/$defs/voiceCheck" });
   assert.throws(() => evaluator.validate({ ...truefalse, type: "choice" } as unknown as Json, { $ref: "#/$defs/voiceCheck" }), Error);
-  const audio = { path: "voice-v-1.mp3", mimeType: "audio/mpeg", durationMs: 1000, sha256: "a".repeat(64) };
+  const audio = { path: "voice.mp3", mimeType: "audio/mpeg", durationMs: 1000, sha256: "a".repeat(64) };
   evaluator.validate(audio as unknown as Json, { $ref: "#/$defs/voiceAudio" });
-  for (const bad of ["voice-v-7.mp3", "voice-1.mp3", "../voice-v-1.mp3", "voice-v-1.ogg"])
+  for (const bad of ["voice-v-1.mp3", "voice-1.mp3", "../voice.mp3", "voice.ogg"])
     assert.throws(() => evaluator.validate({ ...audio, path: bad } as unknown as Json, { $ref: "#/$defs/voiceAudio" }), Error, bad);
 });

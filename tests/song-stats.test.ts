@@ -21,14 +21,14 @@ const plain = (value: StatValue): string =>
     (bytes) => `${bytes}B`,
   );
 
-test("song stats: lyrics, words, grammar, story and questions are counted exactly", () => {
+test("song stats: lyrics, words, grammar, notes and questions are counted exactly", () => {
   const content: DraftContent = structuredClone(base);
   content.questions[0] = { ...content.questions[0], listen: { lineIds: [content.lyrics[0].id] } } as DraftContent["questions"][number];
   const marks: LyricMark[] = [{ lineId: content.lyrics[0].id, startMs: 1000, endMs: 2000, reviewed: true, reviewedAudioSha: "x" }];
   const groups = songStats({ content, marks, revisionCount: 3 });
   assert.deepEqual(
     groups.map((group) => group.id),
-    ["lyrics", "vocabulary", "grammar", "sentences", "notes", "story", "questions", "practice", "voices", "media"],
+    ["lyrics", "vocabulary", "grammar", "sentences", "notes", "questions", "practice", "voices", "media"],
   );
   const tokens = content.lyrics.flatMap((line) => wordTokens(line.tokens));
   assert.deepEqual(row(groups, "lyrics", "lines"), { kind: "count", value: content.lyrics.length });
@@ -45,7 +45,6 @@ test("song stats: lyrics, words, grammar, story and questions are counted exactl
   assert.deepEqual(row(groups, "sentences", "kind-idiom"), { kind: "count", value: content.sentences.filter((item) => item.kind === "idiom").length });
   assert.deepEqual(row(groups, "notes", "total").value, content.notes.length);
   assert.deepEqual(row(groups, "notes", "kind-culture"), { kind: "count", value: content.notes.filter((item) => item.kind === "culture").length });
-  assert.deepEqual(row(groups, "story", "pages"), { kind: "count", value: content.story?.pages.length ?? 0 });
   assert.deepEqual(row(groups, "questions", "total"), { kind: "count", value: content.questions.length, target: SONG_TARGETS.questions });
   assert.deepEqual(row(groups, "questions", "listening"), { kind: "count", value: 1, target: SONG_TARGETS.listening });
   assert.deepEqual(row(groups, "questions", "type-choice"), { kind: "count", value: content.questions.filter((question) => question.type === "choice").length });

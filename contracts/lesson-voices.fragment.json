@@ -1,5 +1,5 @@
 {
-  "$comment": "Reedance lesson v1 extension (Studio 1.0.48, docs/interop/SONG_VOICES_FA.md): the teacher voices tab. Merge `properties` into the root properties of lesson.schema.json and `$defs` into its $defs. The draft accepts `voices` as `$defs/voicesDraft` (no audio, optional scriptFa). Every box ships its own file voice-<id>.<ext> in the pack; no timings. Only keywords the Android evaluator supports are used. Cross references and the rules below the schema are the semantic checks V1–V12 of the guide (§7), run by the studio and the app.",
+  "$comment": "Reedance lesson v1 extension (Studio 1.0.76, docs/interop/SONG_VOICES_FA.md): the teacher voices tab. Merge `properties` into the root properties of lesson.schema.json and `$defs` into its $defs. The draft accepts `voices` as `$defs/voicesDraft` (no audio, optional scriptFa). One single take `voice.mp3` (or .m4a/.wav) narrates every box in order — no per-box files, no timings, no cutting; the pack ships that one file next to lesson.json. Only keywords the Android evaluator supports are used. Cross references and the rules below the schema are the semantic checks of the guide, run by the studio and the app.",
   "properties": {
     "voices": {
       "$ref": "#/$defs/voices"
@@ -12,13 +12,22 @@
       "description": "Box id v-1 … v-6 (unique in the song)."
     },
     "voiceFocus": {
-      "enum": ["colloquial", "sound", "meaning", "usage", "mistake"],
+      "enum": [
+        "colloquial",
+        "sound",
+        "meaning",
+        "usage",
+        "mistake"
+      ],
       "description": "Why the point deserves a teacher (guide §3): colloquial grammar the dictionary misses, sound/pronunciation, meaning behind the line, using it in real talk, a typical mistake of Persian speakers."
     },
     "voiceTeacher": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["nameFa", "gender"],
+      "required": [
+        "nameFa",
+        "gender"
+      ],
       "properties": {
         "nameFa": {
           "type": "string",
@@ -28,7 +37,10 @@
           "description": "Teacher name as shown above the boxes."
         },
         "gender": {
-          "enum": ["woman", "man"]
+          "enum": [
+            "woman",
+            "man"
+          ]
         }
       }
     },
@@ -44,7 +56,10 @@
           "pattern": "\\S"
         },
         "gender": {
-          "enum": ["woman", "man"]
+          "enum": [
+            "woman",
+            "man"
+          ]
         }
       },
       "description": "Draft: both optional; the published pack needs both."
@@ -52,7 +67,10 @@
     "voiceExample": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["text", "meaningFa"],
+      "required": [
+        "text",
+        "meaningFa"
+      ],
       "properties": {
         "text": {
           "type": "string",
@@ -116,20 +134,29 @@
     "voiceAudio": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path", "mimeType", "durationMs", "sha256"],
+      "required": [
+        "path",
+        "mimeType",
+        "durationMs",
+        "sha256"
+      ],
       "properties": {
         "path": {
           "type": "string",
-          "pattern": "^voice-v-[1-6]\\.(mp3|m4a|wav)$",
-          "description": "voice-<box id>.<ext>, one file per box inside the pack."
+          "pattern": "^voice\\.(mp3|m4a|wav)$",
+          "description": "voice.<ext>: the single take that narrates every box, one file inside the pack."
         },
         "mimeType": {
-          "enum": ["audio/mpeg", "audio/mp4", "audio/wav"]
+          "enum": [
+            "audio/mpeg",
+            "audio/mp4",
+            "audio/wav"
+          ]
         },
         "durationMs": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 900000
+          "maximum": 1800000
         },
         "sha256": {
           "$ref": "#/$defs/sha256"
@@ -139,7 +166,10 @@
     "voiceOption": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "text"],
+      "required": [
+        "id",
+        "text"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -156,7 +186,13 @@
     "voiceChoiceCheck": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "questionFa", "explainFa", "options", "correctId"],
+      "required": [
+        "type",
+        "questionFa",
+        "explainFa",
+        "options",
+        "correctId"
+      ],
       "properties": {
         "type": {
           "const": "choice"
@@ -199,7 +235,14 @@
     "voiceListenCheck": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "questionFa", "explainFa", "lineId", "options", "correctId"],
+      "required": [
+        "type",
+        "questionFa",
+        "explainFa",
+        "lineId",
+        "options",
+        "correctId"
+      ],
       "properties": {
         "type": {
           "const": "listen"
@@ -245,7 +288,13 @@
     "voiceTrueFalseCheck": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "questionFa", "explainFa", "statement", "answer"],
+      "required": [
+        "type",
+        "questionFa",
+        "explainFa",
+        "statement",
+        "answer"
+      ],
       "properties": {
         "type": {
           "const": "truefalse"
@@ -285,7 +334,13 @@
     "voiceBlankCheck": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "questionFa", "explainFa", "text", "answers"],
+      "required": [
+        "type",
+        "questionFa",
+        "explainFa",
+        "text",
+        "answers"
+      ],
       "properties": {
         "type": {
           "const": "blank"
@@ -346,7 +401,12 @@
     "voiceMatchCheck": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "questionFa", "explainFa", "pairs"],
+      "required": [
+        "type",
+        "questionFa",
+        "explainFa",
+        "pairs"
+      ],
       "properties": {
         "type": {
           "const": "match"
@@ -378,7 +438,11 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "left", "right"],
+            "required": [
+              "id",
+              "left",
+              "right"
+            ],
             "properties": {
               "id": {
                 "type": "string",
@@ -405,7 +469,12 @@
     "voiceOrderCheck": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "questionFa", "explainFa", "chunks"],
+      "required": [
+        "type",
+        "questionFa",
+        "explainFa",
+        "chunks"
+      ],
       "properties": {
         "type": {
           "const": "order"
@@ -437,7 +506,10 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "text"],
+            "required": [
+              "id",
+              "text"
+            ],
             "properties": {
               "id": {
                 "type": "string",
@@ -480,7 +552,13 @@
     "voiceBoxDraft": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "titleFa", "focus", "noteFa", "checks"],
+      "required": [
+        "id",
+        "titleFa",
+        "focus",
+        "noteFa",
+        "checks"
+      ],
       "properties": {
         "id": {
           "$ref": "#/$defs/voiceBoxId"
@@ -540,12 +618,18 @@
           "description": "Draft only: what the teacher says (teacher sheet, or the text for generated speech). Never published."
         }
       },
-      "description": "A box in the draft: no audio yet (the studio adds it)."
+      "description": "A box in the draft: text and questions only; the studio records or generates the single take for the whole tab."
     },
     "voiceBox": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "titleFa", "focus", "noteFa", "checks", "audio"],
+      "required": [
+        "id",
+        "titleFa",
+        "focus",
+        "noteFa",
+        "checks"
+      ],
       "properties": {
         "id": {
           "$ref": "#/$defs/voiceBoxId"
@@ -596,23 +680,28 @@
             "$ref": "#/$defs/voiceCheck"
           },
           "description": "Shown inside the box when the voice ends or the learner taps «متوجه شدم». Each is asked once."
-        },
-        "audio": {
-          "$ref": "#/$defs/voiceAudio"
         }
       },
-      "description": "A published box: content + its own voice file + its questions."
+      "description": "A published box: content + its questions. Its narration lives in the single take voices.audio."
     },
     "voices": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["version", "teacher", "boxes"],
+      "required": [
+        "version",
+        "teacher",
+        "audio",
+        "boxes"
+      ],
       "properties": {
         "version": {
           "const": 1
         },
         "teacher": {
           "$ref": "#/$defs/voiceTeacher"
+        },
+        "audio": {
+          "$ref": "#/$defs/voiceAudio"
         },
         "boxes": {
           "type": "array",
@@ -623,12 +712,15 @@
           }
         }
       },
-      "description": "Teacher voices tab (Studio 1.0.48): a few teaching boxes, each with its own voice file and questions."
+      "description": "Teacher voices tab (Studio 1.0.76): teaching boxes with one single take narrating all of them in order."
     },
     "voicesDraft": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["version", "boxes"],
+      "required": [
+        "version",
+        "boxes"
+      ],
       "properties": {
         "version": {
           "const": 1

@@ -5,7 +5,6 @@ import path from "node:path";
 import { unzipSync, zipSync, type Zippable } from "fflate";
 import { EDITION } from "../shared/edition";
 import { SUPPORTED_LANGUAGES, isReeTalkContent, type DraftContent, type MarkPatch } from "../shared/types";
-import { storyTimingLines } from "../shared/storyTiming";
 import { normalizeVoicesStore, type VoiceAsset, type VoicesStoreDoc } from "../shared/voicesStore";
 import {
   WORK_ENTRY,
@@ -34,7 +33,7 @@ import {
 } from "../shared/work";
 import { all, audit, flushNow, get } from "./db";
 import { parseDraftBytes } from "./import";
-import { AUDIO_MAX_BYTES, COVER_LIMITS, COVER_MAX_BYTES, hashFile, importAudio, importCover, importStoryAudio, withMeasuredDuration } from "./media";
+import { AUDIO_MAX_BYTES, COVER_LIMITS, COVER_MAX_BYTES, hashFile, importAudio, importCover, withMeasuredDuration } from "./media";
 import { readFileLimited, writeFileAtomic } from "./paths";
 import {
   createProject,
@@ -42,12 +41,10 @@ import {
   loadProject,
   readMedia,
   readProjectContent,
-  readStoryMarks,
   replaceProjectDraft,
   saveMarks,
   saveMedia,
   saveRawSnapshot,
-  saveStoryMarks,
   setReviewed,
 } from "./projects";
 import { readVoiceAsset, readVoicesStore, storeVoiceAsset, writeVoicesStore } from "./voicesStore";
@@ -214,8 +211,7 @@ function lyricIds(content: DraftContent): string[] {
 
 function voiceAssets(doc: VoicesStoreDoc): VoiceAsset[] {
   const assets = new Map<string, VoiceAsset>();
-  if (doc.source) assets.set(doc.source.assetId, doc.source);
-  for (const file of Object.values(doc.files)) assets.set(file.assetId, file);
+  if (doc.take) assets.set(doc.take.assetId, doc.take);
   return [...assets.values()];
 }
 
@@ -267,15 +263,6 @@ export function buildWorkPackage(projectId: string, input: BuildWorkInput): { by
       const entry = `media/cover.${media.coverExtension}`;
       refs.cover = { entry, fileName: path.basename(media.coverPath), sha256: put(entry, mediaFile(media.coverPath, media.coverSha256, "cover", COVER_MAX_BYTES), false) };
     }
-    if (media.storyAudioPath && media.storyAudioSha256 && media.storyAudioExtension) {
-      const entry = `media/story.${media.storyAudioExtension}`;
-      refs.story = {
-        entry,
-        fileName: media.storyAudioFileName ?? path.basename(media.storyAudioPath),
-        sha256: put(entry, mediaFile(media.storyAudioPath, media.storyAudioSha256, "story audio", AUDIO_MAX_BYTES), false),
-        durationMs: Math.round(media.storyAudioDurationMs ?? 0),
-      };
-    }
   }
 
   const reviewed = new Set(detail.marks.filter((mark) => mark.reviewed).map((mark) => mark.lineId));
@@ -294,19 +281,16 @@ export function buildWorkPackage(projectId: string, input: BuildWorkInput): { by
             reviewed: reviewed.has(mark.lineId),
           }))
       : [],
-    storyAudioSha256: media?.storyAudioSha256 ?? null,
-    story: media?.storyAudioSha256 ? readStoryMarks(projectId, media).filter((mark) => mark.startMs !== null).map(({ lineId, startMs, endMs }) => ({ lineId, startMs, endMs })) : [],
   };
   put("timing.json", Buffer.from(`${JSON.stringify(timing, null, 2)}\n`, "utf8"), true);
 
   const voices = readVoicesStore(projectId);
   const assets = voiceAssets(voices);
   for (const asset of assets) put(`voices/${asset.assetId}`, readVoiceAsset(asset, `voice ${asset.label}`), false);
-  if (assets.length > 0 || voices.voice || Object.keys(voices.bounds).length > 0) {
+  if (assets.length > 0 || voices.voice) {
     put("voices/store.json", Buffer.from(`${JSON.stringify(voices, null, 2)}\n`, "utf8"), true);
   }
 
-  const storyLines = storyTimingLines(content).length;
   const signer = input.signer ?? myKeyPair();
   const packageId = crypto.randomBytes(16).toString("hex");
   const createdAt = (input.now ?? new Date()).toISOString();
@@ -333,10 +317,8 @@ export function buildWorkPackage(projectId: string, input: BuildWorkInput): { by
       lines: ids.size,
       timed: timing.lyric.length,
       reviewed: timing.lyric.filter((mark) => mark.reviewed).length,
-      storyLines,
-      storyTimed: timing.story.length,
       voiceBoxes: content.voices?.boxes.length ?? 0,
-      voiceFiles: Object.keys(voices.files).length,
+      voiceFiles: voices.take ? 1 : 0,
       errors: detail.issues.length,
       warnings: detail.warnings.length,
     },
@@ -546,8 +528,7 @@ export function importWorkPackage(filePath: string, confirm: WorkImportConfirm =
     throw new Error("work package: draft.json and work.json name different songs");
   }
   const lineIds = new Set(lyricIds(draft));
-  const storyIds = new Set(storyTimingLines(draft).map((line) => line.id));
-  const timing = parseWorkTiming(jsonEntry(entries, "timing.json"), lineIds, storyIds);
+  const timing = parseWorkTiming(jsonEntry(entries, "timing.json"), lineIds);
   const voicesRaw = entries.has("voices/store.json") ? normalizeVoicesStore(jsonEntry(entries, "voices/store.json")) : null;
   const warnings: string[] = parsed.warnings.map((issue) => `${issue.path}: ${issue.message}`);
 
@@ -563,11 +544,11 @@ export function importWorkPackage(filePath: string, confirm: WorkImportConfirm =
     projectId = createProject({ draft, rawPath, rawSha256: parsed.sha });
   }
 
-  const applied: WorkImportOutcome["applied"] = { audio: false, cover: false, story: false, voices: 0, lyricTimings: 0, storyTimings: 0, reviewed: 0 };
+  const applied: WorkImportOutcome["applied"] = { audio: false, cover: false, voices: 0, lyricTimings: 0, reviewed: 0 };
 
   // Media: only what differs from the project is replaced (the same file keeps every timing).
   let media = readMedia(projectId)?.media ?? null;
-  const { audio, cover, story } = manifest.media;
+  const { audio, cover } = manifest.media;
   if (audio) {
     if (media?.audioSha256 !== audio.sha256) {
       const imported = withTemp(audio, entries.get(audio.entry) as Buffer, (file) => importAudio(projectId, file, media));
@@ -583,14 +564,6 @@ export function importWorkPackage(filePath: string, confirm: WorkImportConfirm =
     media = withTemp(cover, entries.get(cover.entry) as Buffer, (file) => importCover(projectId, file, current, COVER_LIMITS.song));
     saveMedia(projectId, media, false);
     applied.cover = true;
-  }
-  if (media && story && media.storyAudioSha256 !== story.sha256) {
-    const current: typeof media = media;
-    let next = withTemp(story, entries.get(story.entry) as Buffer, (file) => importStoryAudio(projectId, file, current));
-    if ((next.storyAudioDurationMs ?? 0) <= 0 && story.durationMs && story.durationMs > 0) next = { ...next, storyAudioDurationMs: story.durationMs };
-    saveMedia(projectId, next, false);
-    media = next;
-    applied.story = true;
   }
   if (!audio && media) warnings.push("the package has no audio; the project keeps its own audio and timings");
 
@@ -617,20 +590,6 @@ export function importWorkPackage(filePath: string, confirm: WorkImportConfirm =
     warnings.push("the lyric timings belong to another audio and were not applied");
   }
 
-  if (media?.storyAudioSha256 && timing.storyAudioSha256 === media.storyAudioSha256) {
-    const byLine = new Map(timing.story.map((mark) => [mark.lineId, mark]));
-    saveStoryMarks(
-      projectId,
-      [...storyIds].map((lineId) => {
-        const mark = byLine.get(lineId);
-        return { lineId, startMs: mark?.startMs ?? null, endMs: mark?.startMs == null ? null : mark.endMs };
-      }),
-    );
-    applied.storyTimings = timing.story.filter((mark) => mark.startMs !== null).length;
-  } else if (timing.story.length > 0) {
-    warnings.push("the story timings belong to another story audio and were not applied");
-  }
-
   // Teacher voices: the package's store replaces the project's.
   if (voicesRaw) {
     const doc = voicesRaw;
@@ -647,10 +606,9 @@ export function importWorkPackage(filePath: string, confirm: WorkImportConfirm =
       stored.set(asset.assetId, asset);
       return true;
     };
-    if (doc.source && !keep(doc.source)) delete doc.source;
-    for (const [box, file] of Object.entries(doc.files)) if (!keep(file)) delete doc.files[box];
+    if (doc.take && !keep(doc.take)) delete doc.take;
     writeVoicesStore(projectId, doc);
-    applied.voices = Object.keys(doc.files).length;
+    applied.voices = doc.take ? 1 : 0;
   }
 
   if (envelope && envelope.signer.kind === "operator" && EDITION === "studio" && security.verdict !== "self") {

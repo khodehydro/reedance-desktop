@@ -42,9 +42,8 @@ import {
 } from "../src/main/tts";
 import { mp3DurationMs, parseMp3Frame, importAudio } from "../src/main/media";
 import { importDraftFile } from "../src/main/import";
-import { getProjectDetail, readMarks, readMedia, readStoryMarks, saveMarks, saveMedia } from "../src/main/projects";
+import { getProjectDetail, readMarks, readMedia, saveMarks, saveMedia } from "../src/main/projects";
 import { closeDatabase, openDatabase } from "../src/main/db";
-import { storyTimingLines } from "../src/shared/storyTiming";
 
 const repo = path.join(__dirname, "..");
 const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "reedance-tts-test-"));
@@ -171,19 +170,18 @@ test("per-line layout gives exact intervals including the MP3 encoder delay", ()
   const rate = 24_000;
   const layout = layoutClips(
     [
-      { id: "a", samples: rate, page: 0 },
-      { id: "b", samples: rate / 2, page: 0 },
-      { id: "c", samples: rate, page: 1 },
+      { id: "a", samples: rate },
+      { id: "b", samples: rate / 2 },
+      { id: "c", samples: rate },
     ],
-    "story",
     rate,
   );
   const delayMs = (MP3_ENCODER_DELAY * 1000) / rate;
   assert.equal(layout.marks[0].startMs, Math.round(TTS_GAPS.leadIn + delayMs));
   assert.equal(layout.marks[0].endMs, Math.round(TTS_GAPS.leadIn + 1000 + delayMs));
-  assert.equal(layout.marks[1].startMs, Math.round(TTS_GAPS.leadIn + 1000 + TTS_GAPS.line + delayMs));
-  assert.equal(layout.marks[2].startMs, Math.round(TTS_GAPS.leadIn + 1000 + TTS_GAPS.line + 500 + TTS_GAPS.page + delayMs), "a page change gets the longer pause");
-  assert.equal(layout.totalSamples, ((TTS_GAPS.leadIn + 1000 + TTS_GAPS.line + 500 + TTS_GAPS.page + 1000 + TTS_GAPS.tail) * rate) / 1000);
+  assert.equal(layout.marks[1].startMs, Math.round(TTS_GAPS.leadIn + 1000 + TTS_GAPS.turn + delayMs));
+  assert.equal(layout.marks[2].startMs, Math.round(TTS_GAPS.leadIn + 1000 + TTS_GAPS.turn + 500 + TTS_GAPS.turn + delayMs), "turn gaps are uniform");
+  assert.equal(layout.totalSamples, ((TTS_GAPS.leadIn + 1000 + TTS_GAPS.turn + 500 + TTS_GAPS.turn + 1000 + TTS_GAPS.tail) * rate) / 1000);
 });
 
 /* ---------------- audio ---------------- */
@@ -389,33 +387,6 @@ test("the two speakers may not share a voice", async () => {
     generateForProject(reetalkProject, { target: "dialogue", mode: "together", pace: "natural", voices: { [ids[0]]: "Kore", [ids[1]]: "Kore" } }, "k", transport, () => undefined, undefined, "gemini-3.8-flash-tts"),
     /different voices/,
   );
-});
-
-test("song story per-line: story audio becomes MP3 and every story line is timed", async () => {
-  const fixtures = path.join(repo, "contracts", "fixtures");
-  const projectId = importDraftFile(path.join(fixtures, "quiet-step.rddraft.json")).projectId;
-  const { transport: early } = fakeTransport(() => ({ status: 200, body: geminiResponse(tone(100)) }));
-  await assert.rejects(
-    generateForProject(projectId, { target: "story", mode: "per-line", pace: "natural", voices: {} }, "k", early, () => undefined, undefined, "gemini-3.8-flash-tts"),
-    /song audio/,
-  );
-  const imported = importAudio(projectId, path.join(fixtures, "audio.wav"), null).media;
-  saveMedia(projectId, imported.durationMs > 0 ? imported : { ...imported, durationMs: 4000 }, true);
-
-  const { transport, calls } = fakeTransport((call) => ({ status: 200, body: geminiResponse(speechFor(call)) }));
-  const result = await generateForProject(projectId, { target: "story", mode: "per-line", pace: "natural", voices: {} }, "k", transport, () => undefined, undefined, "gemini-3.8-flash-tts");
-  const detail = getProjectDetail(projectId);
-  const lines = storyTimingLines(detail.content as never);
-  assert.equal(calls.length, lines.length);
-  assert.equal(result.timed, true);
-  const media = readMedia(projectId)!.media;
-  assert.equal(media.storyAudioExtension, "mp3");
-  assert.equal(media.extension, "wav", "the song audio is untouched");
-  const marks = readStoryMarks(projectId);
-  assert.equal(marks.length, lines.length);
-  assert.ok(marks.every((mark) => mark.audioSha === media.storyAudioSha256 && mark.startMs !== null));
-  const narrator = (calls[0].body!.generationConfig as any).speechConfig.voiceConfig.voice;
-  assert.equal(result.voices.narrator, narrator);
 });
 
 test("an existing WAV converts to MP3 128 kbps and keeps its timings", () => {

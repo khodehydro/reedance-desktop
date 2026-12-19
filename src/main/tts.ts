@@ -4,7 +4,7 @@
  * - Talks to the Gemini REST API (`generateContent`) with the operator's own
  *   Google AI Studio key; the key is passed in by the caller and never logged.
  * - Turns the returned PCM/WAV into a 128 kbps MP3 (pure JS LAME encoder, no
- *   external tools) and imports it as the dialogue audio or the story audio.
+ *   external tools) and imports it as the dialogue audio.
  * - "per-line" mode writes exact timings for every turn/line at the same time.
  * - Every generated clip is cached on disk by a hash of (model, voice, style,
  *   text): re-running after a rate limit or a crash never spends quota twice.
@@ -27,7 +27,6 @@ import {
   isTtsModel,
   isTtsVoice,
   layoutClips,
-  narratorVoice,
   paceStyle,
   ttsText,
   SPEECH_MP3_KBPS,
@@ -42,6 +41,7 @@ import {
   type TtsLine,
   type TtsModelId,
   type TtsPlan,
+  type TtsTarget,
   type ApiKeyKind,
   type KeyListStatus,
   type TtsKeySlot,
@@ -50,18 +50,16 @@ import {
   type TtsTestResult,
   type TtsVoiceName,
 } from "../shared/tts";
-import { storyTimingLines } from "../shared/storyTiming";
 import { isReeTalkContent, type DraftContent, type MediaInfo, type ProjectContent, type ReetalkDraft } from "../shared/types";
 import { audit, flushNow, getSetting, setSetting } from "./db";
-import { importAudio, importStoryAudio } from "./media";
+import { importAudio } from "./media";
 import { studioRoot, writeFileAtomic } from "./paths";
-import { loadProject, readMarks, readMedia, readProjectContent, readStoryMarks, saveMarks, saveMedia, saveStoryMarks } from "./projects";
+import { loadProject, readMarks, readMedia, readProjectContent, saveMarks, saveMedia } from "./projects";
 import { keyFingerprint } from "./keyList";
 import { sha256Hex } from "./util";
 import { energyEnvelope } from "../shared/autoSync";
 import { scriptKey, voiceScriptBoxes } from "../shared/songVoices";
-import { VOICE_LOW_CONFIDENCE, voiceBoundsFromEnvelope, type VoiceBound } from "../shared/voicesStore";
-import { readVoicesStore, saveVoiceBounds, setVoiceBoxFile, setVoiceSource, setVoicesVoice, storeVoiceAsset } from "./voicesStore";
+import { readVoicesStore, setVoiceTake, setVoicesVoice, storeVoiceAsset } from "./voicesStore";
 
 export { keyFingerprint };
 
@@ -302,7 +300,7 @@ function metadata(style: string, speaker?: string): JsonObject | undefined {
   return Object.keys(value).length > 0 ? value : undefined;
 }
 
-/** One voice reading `text` (a story chunk, one line, or one turn). */
+/** One voice reading `text` (one line, or one turn). */
 export function singleSpeakerRequest(text: string, voice: TtsVoiceName, style: string, options = DEFAULT_REQUEST_OPTIONS): JsonObject {
   const part: JsonObject = { text };
   const meta = metadata(style);
@@ -1021,7 +1019,7 @@ export function pruneTtsCache(maxAgeDays = 30): void {
 /* ------------------------------------------------------------------ */
 
 export interface TtsScript {
-  target: "dialogue" | "story";
+  target: TtsTarget;
   seed: string;
   lines: TtsLine[];
   /** Speaker id → display label for the model + gender. */
@@ -1033,40 +1031,29 @@ function speakerLabel(name: string, fallback: string): string {
   return clean.length >= 2 ? clean.slice(0, 24) : fallback;
 }
 
-export function scriptOf(content: ProjectContent, target: "dialogue" | "story"): TtsScript {
-  if (target === "dialogue") {
-    if (!isReeTalkContent(content)) throw new Error("only ReeTalk projects have a dialogue / فقط پروژه‌های ReeTalk گفت‌وگو دارند");
-    const dialogue = content as ReetalkDraft;
-    const labels = dialogue.speakers.map((speaker, index) => speakerLabel(speaker.name, `Speaker${index + 1}`));
-    if (labels.length === 2 && labels[0] === labels[1]) {
-      labels[0] = "Speaker1";
-      labels[1] = "Speaker2";
-    }
-    return {
-      target,
-      seed: dialogue.dialogueId,
-      speakers: dialogue.speakers.map((speaker, index) => ({ id: speaker.id, label: labels[index], gender: speaker.gender })),
-      lines: dialogue.turns.filter((turn) => ttsText(turn.text).length > 0).map((turn) => ({ id: turn.id, text: turn.text, speaker: turn.speakerId })),
-    };
+export function scriptOf(content: ProjectContent, target: TtsTarget): TtsScript {
+  if (!isReeTalkContent(content)) throw new Error("only ReeTalk projects have a dialogue / فقط پروژه‌های ReeTalk گفت‌وگو دارند");
+  const dialogue = content as ReetalkDraft;
+  const labels = dialogue.speakers.map((speaker, index) => speakerLabel(speaker.name, `Speaker${index + 1}`));
+  if (labels.length === 2 && labels[0] === labels[1]) {
+    labels[0] = "Speaker1";
+    labels[1] = "Speaker2";
   }
-  if (isReeTalkContent(content)) throw new Error("ReeTalk dialogues have no story / گفت‌وگوهای ReeTalk داستان ندارند");
-  const lines = storyTimingLines(content)
-    .filter((line) => ttsText(line.text).length > 0)
-    .map((line) => ({ id: line.id, text: line.text, speaker: "narrator", page: line.pageIndex }));
-  if (lines.length === 0) throw new Error("this song has no story text yet / این آهنگ هنوز متن داستان ندارد");
-  return { target, seed: content.songId, speakers: [{ id: "narrator", label: "Narrator", gender: "woman" }], lines };
+  return {
+    target,
+    seed: dialogue.dialogueId,
+    speakers: dialogue.speakers.map((speaker, index) => ({ id: speaker.id, label: labels[index], gender: speaker.gender })),
+    lines: dialogue.turns.filter((turn) => ttsText(turn.text).length > 0).map((turn) => ({ id: turn.id, text: turn.text, speaker: turn.speakerId })),
+  };
 }
 
 /** Summary for the generate dialog. Sends nothing anywhere. */
-export function planForProject(projectId: string, target: "dialogue" | "story"): TtsPlan {
+export function planForProject(projectId: string, target: TtsTarget): TtsPlan {
   const content = readProjectContent(loadProject(projectId));
   const script = scriptOf(content, target);
   const media = readMedia(projectId)?.media ?? null;
   const characters = script.lines.reduce((sum, line) => sum + ttsText(line.text).length, 0);
-  const existingMarks =
-    target === "dialogue"
-      ? readMarks(projectId).filter((mark) => mark.startMs !== null).length
-      : readStoryMarks(projectId, media).filter((mark) => mark.startMs !== null).length;
+  const existingMarks = readMarks(projectId).filter((mark) => mark.startMs !== null).length;
   const names = isReeTalkContent(content) ? new Map(content.speakers.map((speaker) => [speaker.id, speaker.name])) : null;
   return {
     target,
@@ -1076,14 +1063,13 @@ export function planForProject(projectId: string, target: "dialogue" | "story"):
     characters,
     requests: { together: ttsRequestCount(script.lines, "together"), "per-line": ttsRequestCount(script.lines, "per-line") },
     estimatedSeconds: estimateSeconds(characters, script.lines.length),
-    replaces: target === "dialogue" ? !!media : !!media?.storyAudioSha256,
+    replaces: !!media,
     existingMarks,
   };
 }
 
 /** Voices the studio would choose for this project (the dialog shows and lets the operator change them). */
 export function defaultVoices(script: TtsScript): Record<string, TtsVoiceName> {
-  if (script.target === "story") return { narrator: narratorVoice(script.seed) };
   const picks = autoVoices(
     script.seed,
     script.speakers.map((speaker) => speaker.gender),
@@ -1099,7 +1085,7 @@ function checkVoices(script: TtsScript, voices: Record<string, TtsVoiceName>): R
     out[speaker.id] = isTtsVoice(chosen) ? chosen : fallback[speaker.id];
   }
   const used = Object.values(out);
-  if (script.target === "dialogue" && new Set(used).size !== used.length) {
+  if (new Set(used).size !== used.length) {
     throw new Error("the two speakers need two different voices / دو گوینده باید دو صدای متفاوت داشته باشند");
   }
   return out;
@@ -1139,29 +1125,26 @@ export async function synthesize(
   const labelOf = new Map(script.speakers.map((speaker) => [speaker.id, speaker.label]));
   const speakerVoices: SpeakerVoice[] = script.speakers.map((speaker) => ({ speaker: speaker.label, voice: voices[speaker.id] }));
 
-  type Job = { lineId: string; page?: number; build: (options: RequestOptions) => JsonObject };
+  type Job = { lineId: string; build: (options: RequestOptions) => JsonObject };
   const jobs: Job[] =
     input.mode === "per-line"
       ? script.lines.map((line) => ({
           lineId: line.id,
-          page: line.page,
           build: (options) => singleSpeakerRequest(ttsText(line.text), voices[line.speaker], style, options),
         }))
       : chunkLines(script.lines).map((group) => ({
           lineId: group[0].id,
           build: (options) =>
-            script.target === "dialogue"
-              ? multiSpeakerRequest(
-                  group.map((line) => ({ speaker: labelOf.get(line.speaker) ?? line.speaker, text: ttsText(line.text) })),
-                  speakerVoices,
-                  style,
-                  options,
-                )
-              : singleSpeakerRequest(joinStoryLines(group), voices.narrator, style, options),
+            multiSpeakerRequest(
+              group.map((line) => ({ speaker: labelOf.get(line.speaker) ?? line.speaker, text: ttsText(line.text) })),
+              speakerVoices,
+              style,
+              options,
+            ),
         }));
 
   let cached = 0;
-  const clips: { lineId: string; page?: number; audio: PcmAudio }[] = [];
+  const clips: { lineId: string; audio: PcmAudio }[] = [];
   onProgress({ phase: "prepare", done: 0, total: jobs.length });
   for (const [index, job] of jobs.entries()) {
     if (signal?.aborted) throw new Error("cancelled / لغو شد");
@@ -1192,7 +1175,7 @@ export async function synthesize(
       if (audio.samples.length === 0) throw new TtsError("Gemini returned empty audio / جمینی صدای خالی برگرداند", 502);
       writeCache(key0, audio);
     }
-    clips.push({ lineId: job.lineId, page: job.page, audio });
+    clips.push({ lineId: job.lineId, audio });
     onProgress({ phase: "request", done: index + 1, total: jobs.length, lineId: job.lineId, keySlot });
   }
 
@@ -1205,8 +1188,7 @@ export async function synthesize(
   if (input.mode === "per-line") {
     const trimmed = clips.map((clip) => ({ ...clip, samples: trimSilence(clip.audio.samples, sampleRate) }));
     const layout = layoutClips(
-      trimmed.map((clip) => ({ id: clip.lineId, samples: clip.samples.length, page: clip.page })),
-      script.target,
+      trimmed.map((clip) => ({ id: clip.lineId, samples: clip.samples.length })),
       sampleRate,
     );
     pcm = joinClips(
@@ -1230,16 +1212,6 @@ export async function synthesize(
   return { mp3, durationMs, marks, requests: jobs.length - cached, cached, keySlots: [...ring.used].sort((a, b) => a - b), keySwitches: ring.switches };
 }
 
-/** Story chunk text: lines in reading order, a blank line between pages. */
-function joinStoryLines(lines: TtsLine[]): string {
-  let out = "";
-  lines.forEach((line, index) => {
-    if (index > 0) out += lines[index - 1].page !== line.page ? "\n\n" : "\n";
-    out += ttsText(line.text);
-  });
-  return out;
-}
-
 function tempMp3(buffer: Buffer): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "reedance-tts-"));
   const file = path.join(dir, "generated.mp3");
@@ -1247,7 +1219,7 @@ function tempMp3(buffer: Buffer): string {
   return file;
 }
 
-/** Full flow for one project: generate, import as audio/story audio, write timings. */
+/** Full flow for one project: generate, import as audio, write timings. */
 export async function generateForProject(
   projectId: string,
   input: TtsGenerateInput,
@@ -1260,9 +1232,6 @@ export async function generateForProject(
   const row = loadProject(projectId);
   const content = readProjectContent(row);
   const script = scriptOf(content, input.target);
-  if (input.target === "story" && !readMedia(projectId)?.media) {
-    throw new Error("add the song audio before the story audio / اول صوت آهنگ را اضافه کنید");
-  }
   pruneTtsCache();
   const voices = checkVoices(script, input.voices);
   const generated = await synthesize(script, { ...input, voices }, keys, model, transport, onProgress, signal);
@@ -1271,22 +1240,15 @@ export async function generateForProject(
   onProgress({ phase: "save", done: 1, total: 1 });
   const file = tempMp3(generated.mp3);
   try {
-    if (input.target === "dialogue") {
-      const previous = readMedia(projectId)?.media ?? null;
-      const { media } = importAudio(projectId, file, previous);
-      const timed: MediaInfo = { ...media, durationMs: media.durationMs || generated.durationMs };
-      saveMedia(projectId, timed, true);
-      if (generated.marks) saveMarks(projectId, generated.marks, timed, content);
-    } else {
-      const media = readMedia(projectId)!.media;
-      const updated = importStoryAudio(projectId, file, media);
-      saveMedia(projectId, updated, false);
-      if (generated.marks) saveStoryMarks(projectId, generated.marks);
-    }
+    const previous = readMedia(projectId)?.media ?? null;
+    const { media } = importAudio(projectId, file, previous);
+    const timed: MediaInfo = { ...media, durationMs: media.durationMs || generated.durationMs };
+    saveMedia(projectId, timed, true);
+    if (generated.marks) saveMarks(projectId, generated.marks, timed, content);
   } finally {
     fs.rmSync(path.dirname(file), { recursive: true, force: true });
   }
-  audit(projectId, input.target === "dialogue" ? "tts-dialogue" : "tts-story", "operator", {
+  audit(projectId, "tts-dialogue", "operator", {
     model,
     mode: input.mode,
     pace: input.pace,
@@ -1338,17 +1300,17 @@ export async function voiceSample(
 /* ------------------------------------------------------------------ */
 
 /**
- * Re-encode the project's WAV (song/dialogue audio or story audio) as a
+ * Re-encode the project's WAV (song/dialogue audio) as a
  * 128 kbps MP3. Existing timings are kept, shifted by the encoder delay so
  * they stay on the same sound.
  */
-export function convertProjectWavToMp3(projectId: string, kind: "audio" | "story-audio"): Mp3ConvertResult {
+export function convertProjectWavToMp3(projectId: string, kind: "audio"): Mp3ConvertResult {
   const row = loadProject(projectId);
   const content = readProjectContent(row);
   const media = readMedia(projectId)?.media;
   if (!media) throw new Error("this project has no audio yet");
-  const source = kind === "audio" ? media.audioPath : media.storyAudioPath;
-  const extension = kind === "audio" ? media.extension : media.storyAudioExtension;
+  const source = media.audioPath;
+  const extension = media.extension;
   if (!source || extension !== "wav") throw new Error("only a WAV file can be converted / فقط فایل WAV تبدیل می‌شود");
   const wav = fs.readFileSync(source);
   const audio = parseWav(wav);
@@ -1368,22 +1330,13 @@ export function convertProjectWavToMp3(projectId: string, kind: "audio" | "story
   const file = tempMp3(mp3);
   let kept = 0;
   try {
-    if (kind === "audio") {
-      const previousMarks = moved(readMarks(projectId));
-      const { media: imported } = importAudio(projectId, file, media);
-      const updated = { ...imported, durationMs: imported.durationMs || durationMs };
-      saveMedia(projectId, updated, true);
-      const valid = previousMarks.filter((mark) => mark.startMs < durationMs);
-      if (valid.length > 0) saveMarks(projectId, valid, updated, content);
-      kept = valid.length;
-    } else {
-      const previousMarks = moved(readStoryMarks(projectId, media));
-      const story = importStoryAudio(projectId, file, media);
-      const updated = { ...story, storyAudioDurationMs: story.storyAudioDurationMs || durationMs };
-      saveMedia(projectId, updated, false);
-      if (previousMarks.length > 0) saveStoryMarks(projectId, previousMarks);
-      kept = previousMarks.length;
-    }
+    const previousMarks = moved(readMarks(projectId));
+    const { media: imported } = importAudio(projectId, file, media);
+    const updated = { ...imported, durationMs: imported.durationMs || durationMs };
+    saveMedia(projectId, updated, true);
+    const valid = previousMarks.filter((mark) => mark.startMs < durationMs);
+    if (valid.length > 0) saveMarks(projectId, valid, updated, content);
+    kept = valid.length;
   } finally {
     fs.rmSync(path.dirname(file), { recursive: true, force: true });
   }
@@ -1422,7 +1375,15 @@ function voicesVoice(content: DraftContent, chosen: TtsVoiceName | undefined): T
 
 /** The single request: all scripts in box order, a blank line between boxes. */
 export function voicesRequest(scripts: readonly string[], voice: TtsVoiceName, options: RequestOptions = DEFAULT_REQUEST_OPTIONS): JsonObject {
-  return singleSpeakerRequest(scripts.map((text) => ttsText(text)).join("\n\n"), voice, VOICES_STYLE, options);
+  // One take for every box: the boxes run in order and the teacher says the
+  // bridge between them out loud (same wording as the recording teleprompter).
+  const spoken = scripts
+    .map((text, index) => {
+      const bridge = index + 1 < scripts.length ? `\n\nباکس ${index + 1} را گفتیم، می‌رویم سراغ باکس ${index + 2}:\n\n` : "";
+      return `${ttsText(text)}${bridge}`;
+    })
+    .join("");
+  return singleSpeakerRequest(spoken, voice, VOICES_STYLE, options);
 }
 
 /** Rough spoken length: 13 Persian characters a second plus the two-second pauses. */
@@ -1452,16 +1413,14 @@ export function voicesPlanForProject(projectId: string, chosen?: TtsVoiceName, m
     gender: voicesGender(content),
     voice,
     missingScripts: missing,
-    replaces: !!doc.source || Object.keys(doc.files).length > 0,
+    replaces: !!doc.take,
   };
 }
 
 export interface GeneratedVoices {
-  /** The whole recording (lead-in + every box + tail), MP3. */
+  /** The whole take (lead-in + every box in order + tail), MP3. */
   mp3: Buffer;
   durationMs: number;
-  /** Per box: its own MP3, cut at the pauses, and where it sits in the whole recording. */
-  boxes: { boxId: string; mp3: Buffer; durationMs: number; startMs: number; endMs: number; confidence: number }[];
   cached: boolean;
   keySlots: number[];
   keySwitches: number;
@@ -1530,32 +1489,9 @@ export async function synthesizeVoices(
   const pcm = joinClips([{ offset: lead, samples }], lead + samples.length + tail);
   const mp3 = encodeMp3({ samples: pcm, sampleRate, channels: 1 }, SPEECH_MP3_KBPS);
   const durationMs = Math.round(((pcm.length + MP3_ENCODER_DELAY) * 1000) / sampleRate);
-  // Bounds on the whole recording's timeline (the MP3 shifts everything by the encoder delay).
-  const delayMs = Math.round((MP3_ENCODER_DELAY * 1000) / sampleRate);
-  const bounds = voiceBoundsFromEnvelope(
-    ids,
-    energyEnvelope(pcm, sampleRate),
-    scripts.map((text) => [...text.trim()].length),
-    durationMs,
-    undefined,
-    delayMs,
-  );
-  const boxes = bounds.map((bound) => {
-    const from = Math.max(0, Math.round(((bound.startMs - delayMs) * sampleRate) / 1000));
-    const to = Math.min(pcm.length, Math.round(((bound.endMs - delayMs) * sampleRate) / 1000));
-    const slice = encodeVoiceSlice(pcm.subarray(from, Math.max(from + 1, to)), sampleRate);
-    return {
-      boxId: bound.boxId,
-      mp3: slice.mp3,
-      durationMs: slice.durationMs,
-      startMs: bound.startMs,
-      endMs: bound.endMs,
-      confidence: bound.confidence ?? 0.4,
-    };
-  });
   const characters = scripts.reduce((sum, text) => sum + [...text.trim()].length, 0);
   const suspectShort = (samples.length * 1000) / sampleRate < voicesExpectedSeconds(characters, ids.length) * 1000 * TTS_SHORT_RATIO;
-  return { mp3, durationMs, boxes, cached, keySlots: [...ring.used].sort((a, b) => a - b), keySwitches: ring.switches, suspectShort };
+  return { mp3, durationMs, cached, keySlots: [...ring.used].sort((a, b) => a - b), keySwitches: ring.switches, suspectShort };
 }
 
 /** Full flow: generate, keep the whole recording and its bounds, store one file per box. */
@@ -1577,31 +1513,13 @@ export async function generateVoicesForProject(
   if (signal?.aborted) throw new Error("cancelled / لغو شد");
   onProgress({ phase: "save", done: 1, total: 1 });
   const keysByBox = Object.fromEntries((content.voices.boxes ?? []).map((box) => [box.id, scriptKey(box.scriptFa)]));
-  const source = storeVoiceAsset(generated.mp3, "Gemini TTS · voices.mp3", generated.durationMs);
-  const bounds: Record<string, VoiceBound> = {};
-  for (const box of generated.boxes) bounds[box.boxId] = { startMs: box.startMs, endMs: box.endMs, source: "tts", confidence: box.confidence };
-  // A new recording replaces every old bound, also confirmed ones: they were measured on other audio.
-  setVoiceSource(
+  const asset = storeVoiceAsset(generated.mp3, "Gemini TTS · voices.mp3", generated.durationMs);
+  // The whole take, in box order; a new take replaces the old one.
+  setVoiceTake(
     projectId,
-    { ...source, origin: "tts", voice, order: ids, scriptKeys: keysByBox, ...(generated.suspectShort ? { suspectShort: true } : {}) },
-    {},
+    { ...asset, origin: "tts", voice, order: ids, scriptKeys: keysByBox, ...(generated.suspectShort ? { suspectShort: true } : {}) },
   );
-  saveVoiceBounds(
-    projectId,
-    generated.boxes.map((box) => ({ boxId: box.boxId, ...bounds[box.boxId] })),
-    true,
-  );
-  for (const box of generated.boxes) {
-    const asset = storeVoiceAsset(box.mp3, `voice-${box.boxId}.mp3`, box.durationMs);
-    setVoiceBoxFile(projectId, box.boxId, {
-      ...asset,
-      origin: "cut",
-      cutFrom: { sourceSha: source.sha256, startMs: box.startMs, endMs: box.endMs },
-      scriptKey: keysByBox[box.boxId],
-    });
-  }
   setVoicesVoice(projectId, input.voice ?? readVoicesStore(projectId).voice ?? null);
-  const low = generated.boxes.filter((box) => box.confidence < VOICE_LOW_CONFIDENCE).length;
   audit(projectId, "tts-voices", "operator", {
     model,
     voice,
@@ -1609,8 +1527,7 @@ export async function generateVoicesForProject(
     cached: generated.cached,
     durationMs: generated.durationMs,
     bytes: generated.mp3.length,
-    boxes: generated.boxes.length,
-    lowConfidence: low,
+    boxes: ids.length,
     keySlots: generated.keySlots.map((slot) => slot + 1),
     keySwitches: generated.keySwitches,
     suspectShort: generated.suspectShort,
@@ -1623,8 +1540,7 @@ export async function generateVoicesForProject(
     durationMs: generated.durationMs,
     bytes: generated.mp3.length,
     voice,
-    boxes: generated.boxes.length,
-    lowConfidence: low,
+    boxes: ids.length,
     keySlots: generated.keySlots,
     keySwitches: generated.keySwitches,
     suspectShort: generated.suspectShort,

@@ -3,13 +3,10 @@ import path from "node:path";
 import {
   VOICE_ASSET_ID,
   emptyVoicesStore,
-  normalizeBound,
   normalizeVoicesStore,
   voicesReadiness,
   type VoiceAsset,
-  type VoiceBound,
-  type VoiceBoxFile,
-  type VoiceSourceAudio,
+  type VoiceTake,
   type VoicesState,
   type VoicesStoreDoc,
 } from "../shared/voicesStore";
@@ -19,9 +16,9 @@ import { assertInside, readFileLimited, studioRoot, writeFileAtomic } from "./pa
 import { validateDraftVoices } from "./validation";
 
 /**
- * Voices store (Studio 1.0.48): per-project box recordings, the optional
- * single recording and its box boundaries. Nothing here is part of the
- * draft; the pack gets the voices only through `voicesForExport`.
+ * Voices store (Studio 1.0.76): per-project THE single take that narrates
+ * every box in order. Nothing here is part of the draft; the pack gets the
+ * take only through `voicesForExport`.
  *
  *   <studio>/voices/projects/<projectId>.json   VoicesStoreDoc
  *   <studio>/voices/audio/<sha24>.<ext>         recordings, content-addressed
@@ -84,15 +81,10 @@ export function removeVoicesStore(projectId: string): void {
 export function voicesState(projectId: string, content: DraftContent): VoicesState {
   const doc = readVoicesStore(projectId);
   const errors = validateDraftVoices(content);
-  const files: Record<string, string> = {};
-  for (const [id, file] of Object.entries(doc.files)) if (voiceAssetPath(file.assetId)) files[id] = voiceAssetUrl(file.assetId);
   return {
     doc,
     readiness: voicesReadiness(content, doc, errors),
-    urls: {
-      ...(doc.source && voiceAssetPath(doc.source.assetId) ? { source: voiceAssetUrl(doc.source.assetId) } : {}),
-      files,
-    },
+    urls: doc.take && voiceAssetPath(doc.take.assetId) ? { take: voiceAssetUrl(doc.take.assetId) } : {},
   };
 }
 
@@ -118,83 +110,23 @@ export function storeVoiceAsset(buffer: Buffer, label: string, durationMs?: numb
   };
 }
 
-function boxId(value: string): string {
-  if (!/^v-[1-6]$/.test(value)) throw new Error("box id must be v-1 … v-6");
-  return value;
-}
-
-/** A separate recording for one box (upload path a). */
-export function importVoiceBoxFile(projectId: string, box: string, sourcePath: string): VoicesStoreDoc {
+/** The single take, imported from a file (path a). */
+export function importVoiceTake(projectId: string, sourcePath: string): VoicesStoreDoc {
   const buffer = readFileLimited(sourcePath, AUDIO_MAX_BYTES);
   const asset = storeVoiceAsset(buffer, path.basename(sourcePath));
-  return setVoiceBoxFile(projectId, boxId(box), { ...asset, origin: "upload" });
+  return setVoiceTake(projectId, { ...asset, origin: "import" });
 }
 
-export function setVoiceBoxFile(projectId: string, box: string, file: VoiceBoxFile): VoicesStoreDoc {
+export function setVoiceTake(projectId: string, take: VoiceTake): VoicesStoreDoc {
   const doc = readVoicesStore(projectId);
-  doc.files[boxId(box)] = file;
+  doc.take = take;
   return writeVoicesStore(projectId, doc);
 }
 
-export function removeVoiceBoxFile(projectId: string, box: string): VoicesStoreDoc {
+export function removeVoiceTake(projectId: string): VoicesStoreDoc {
   const doc = readVoicesStore(projectId);
-  delete doc.files[boxId(box)];
+  delete doc.take;
   return writeVoicesStore(projectId, doc);
-}
-
-/** The single recording of all boxes (path b, teacher recording). Old bounds belonged to the old recording. */
-export function importVoiceSource(projectId: string, sourcePath: string): VoicesStoreDoc {
-  const buffer = readFileLimited(sourcePath, AUDIO_MAX_BYTES);
-  const asset = storeVoiceAsset(buffer, path.basename(sourcePath));
-  return setVoiceSource(projectId, { ...asset, origin: "import" }, {});
-}
-
-export function setVoiceSource(projectId: string, source: VoiceSourceAudio, bounds: Record<string, VoiceBound>): VoicesStoreDoc {
-  const doc = readVoicesStore(projectId);
-  const same = doc.source?.sha256 === source.sha256;
-  doc.source = source;
-  doc.bounds = same ? { ...doc.bounds, ...bounds } : bounds;
-  return writeVoicesStore(projectId, doc);
-}
-
-export function removeVoiceSource(projectId: string): VoicesStoreDoc {
-  const doc = readVoicesStore(projectId);
-  delete doc.source;
-  doc.bounds = {};
-  return writeVoicesStore(projectId, doc);
-}
-
-/**
- * New boundaries (pause split, Whisper or by hand). Confirmed and manual ones
- * are only replaced by another manual edit or with `overwrite`.
- */
-export function saveVoiceBounds(
-  projectId: string,
-  entries: readonly ({ boxId: string } & VoiceBound)[],
-  overwrite: boolean,
-): { doc: VoicesStoreDoc; applied: number; kept: number } {
-  const doc = readVoicesStore(projectId);
-  if (!doc.source) throw new Error("add the single recording first / اول فایل یکجای صدا را اضافه کنید");
-  const duration = doc.source.durationMs;
-  let applied = 0;
-  let kept = 0;
-  for (const entry of entries) {
-    const id = boxId(entry.boxId);
-    const existing = doc.bounds[id];
-    if (existing && (existing.confirmed || existing.source === "manual") && !overwrite && entry.source !== "manual") {
-      kept += 1;
-      continue;
-    }
-    const bound = normalizeBound({
-      ...entry,
-      startMs: Math.max(0, Math.min(entry.startMs, Math.max(0, duration - 1))),
-      endMs: Math.max(1, Math.min(entry.endMs, duration)),
-    });
-    if (!bound) continue;
-    doc.bounds[id] = bound;
-    applied += 1;
-  }
-  return { doc: writeVoicesStore(projectId, doc), applied, kept };
 }
 
 export function setVoicesVoice(projectId: string, voice: VoicesStoreDoc["voice"] | null): VoicesStoreDoc {

@@ -1,7 +1,7 @@
 /**
  * Sync preservation (1.0.27): timings belong to the sung/spoken text. Replacing
  * the JSON or editing the learning layer must never drop or scramble song,
- * story or ReeTalk timings — renumbered/inserted lines keep theirs, vanished
+ * ReeTalk timings — renumbered/inserted lines keep theirs, vanished
  * lines are parked and come back, and a wrong audio pick is reversible.
  */
 import assert from "node:assert/strict";
@@ -13,8 +13,8 @@ import type { DraftContent, MediaInfo, ReetalkDraft } from "../src/shared/types"
 import { matchParked, planSyncCarry, syncTextKey } from "../src/shared/syncCarry";
 import { closeDatabase, openDatabase } from "../src/main/db";
 import { importDraftFile, replaceDraftFile } from "../src/main/import";
-import { importAudio, importStoryAudio } from "../src/main/media";
-import { getProjectDetail, parkedCounts, readStoryMarks, saveContent, saveMarks, saveMedia, saveStoryMarks, setReviewed } from "../src/main/projects";
+import { importAudio } from "../src/main/media";
+import { getProjectDetail, parkedCounts, saveContent, saveMarks, saveMedia, setReviewed } from "../src/main/projects";
 
 const repo = path.join(__dirname, "..");
 const fixtures = path.join(repo, "contracts", "fixtures");
@@ -178,53 +178,6 @@ test("song: picking a wrong audio and then the right one again restores the timi
   assert.deepEqual(startsOf(songId), {}, "other audio: timings are not valid there");
   saveMedia(songId, media, true);
   assert.deepEqual(startsOf(songId), before, "the original audio brings every timing back");
-});
-
-/* --------------------------------- story ---------------------------------- */
-
-test("story: renumbered story lines keep their narration timing; a dropped story returns with its timing", () => {
-  const content = structuredClone(getProjectDetail(songId).content as DraftContent);
-  const line = (id: string, text: string) => ({ id, text, translationFa: `ف ${id}`, translationEn: `e ${id}`, tokens: tokensFor(text) });
-  content.story = {
-    title: "Night walk",
-    pages: [{ id: "page-1", lines: [line("s-1", "One quiet step."), line("s-2", "The night begins."), line("s-3", "The end.")] }],
-  };
-  saveContent(songId, content);
-  let withStory = importStoryAudio(songId, path.join(fixtures, "audio.wav"), getProjectDetail(songId).media as MediaInfo);
-  if ((withStory.storyAudioDurationMs ?? 0) <= 0) withStory = { ...withStory, storyAudioDurationMs: 4000 };
-  saveMedia(songId, withStory, false);
-  saveStoryMarks(songId, [
-    { lineId: "s-1", startMs: 0, endMs: null },
-    { lineId: "s-2", startMs: 1000, endMs: null },
-    { lineId: "s-3", startMs: 2000, endMs: null },
-  ]);
-
-  const renumbered = structuredClone(content);
-  renumbered.story!.pages = [
-    { id: "page-1", lines: [line("story-1-1", "One quiet step."), line("story-1-2", "A new sentence."), line("story-1-3", "The night begins.")] },
-    { id: "page-2", lines: [line("story-2-1", "The end.")] },
-  ];
-  const outcome = replaceDraftFile(songId, writeDraft("quiet-story.rddraft.json", renumbered));
-  const starts = Object.fromEntries(readStoryMarks(songId).filter((mark) => mark.startMs !== null).map((mark) => [mark.lineId, mark.startMs]));
-  assert.deepEqual(starts, { "story-1-1": 0, "story-1-3": 1000, "story-2-1": 2000 });
-  assert.equal(outcome.story.moved, 3);
-  assert.equal(outcome.story.needTiming, 1);
-
-  // A JSON without the story parks everything; putting it back restores it.
-  const noStory = structuredClone(renumbered);
-  delete noStory.story;
-  const parked = replaceDraftFile(songId, writeDraft("quiet-nostory.rddraft.json", noStory));
-  assert.equal(parked.story.parked, 3);
-  assert.equal(readStoryMarks(songId).length, 0);
-  const back = replaceDraftFile(songId, writeDraft("quiet-story-back.rddraft.json", renumbered));
-  assert.equal(back.story.restored, 3);
-  assert.equal(readStoryMarks(songId).filter((mark) => mark.startMs !== null).length, 3);
-
-  // Another narration and back: the story timings return too.
-  saveMedia(songId, { ...withStory, storyAudioSha256: "c".repeat(64) }, false);
-  assert.equal(readStoryMarks(songId).length, 0);
-  saveMedia(songId, withStory, false);
-  assert.equal(readStoryMarks(songId).filter((mark) => mark.startMs !== null).length, 3);
 });
 
 /* -------------------------------- ReeTalk --------------------------------- */

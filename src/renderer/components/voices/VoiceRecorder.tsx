@@ -10,7 +10,6 @@ import {
   recordingWarnings,
   silenceTrim,
   teleprompterText,
-  type RecordTarget,
 } from "@shared/voiceRecording";
 import type { VoicesState } from "@shared/voicesStore";
 import { api } from "../../api";
@@ -89,7 +88,7 @@ function pickMimeType(): string | undefined {
 export function VoiceRecorder({
   projectId,
   voices,
-  target,
+  open,
   replaces,
   onClose,
   onSaved,
@@ -97,9 +96,8 @@ export function VoiceRecorder({
 }: {
   projectId: string;
   voices: SongVoices;
-  /** null = closed. */
-  target: RecordTarget | null;
-  /** The target already has audio (it is replaced on save). */
+  open: boolean;
+  /** A take already exists (it is replaced on save). */
   replaces: boolean;
   onClose: () => void;
   onSaved: (state: VoicesState) => void;
@@ -130,14 +128,9 @@ export function VoiceRecorder({
   const phaseRef = useRef<Phase>("setup");
   phaseRef.current = phase;
 
-  const open = target !== null;
-  const max = target?.kind === "source" ? RECORD_MAX_MS.source : RECORD_MAX_MS.box;
-  const box = target?.kind === "box" ? voices.boxes.find((item) => item.id === target.boxId) : undefined;
-  const script = useMemo(() => (target ? teleprompterText(voices.boxes, target) : ""), [target, voices.boxes]);
-  const title =
-    target?.kind === "source"
-      ? t("ضبط یکجای همهٔ باکس‌ها", "Record every box in one take")
-      : t(`ضبط صدای ${box?.titleFa || target?.boxId || ""}`, `Record ${target?.kind === "box" ? target.boxId : ""}`);
+  const max = RECORD_MAX_MS;
+  const script = useMemo(() => (open ? teleprompterText(voices.boxes) : ""), [open, voices.boxes]);
+  const title = t("ضبط یکتیکهٔ همهٔ باکس‌ها", "Record every box in one take");
 
   const updatePrefs = (patch: Partial<RecorderPrefs>): void =>
     setPrefs((current) => {
@@ -268,7 +261,7 @@ export function VoiceRecorder({
       recorderRef.current = null;
       releaseMic();
     };
-  }, [open, target?.kind, target?.kind === "box" ? target.boxId : ""]);
+  }, [open]);
 
   /* ---------------------------------------------------------------- recording */
 
@@ -362,7 +355,7 @@ export function VoiceRecorder({
   const bounds = useMemo(() => (take ? silenceTrim(take, RECORD_SAMPLE_RATE) : null), [take]);
   const finalPcm = useMemo(() => (take && bounds ? (trim ? take.slice(bounds.start, bounds.end) : take) : null), [take, bounds, trim]);
   const stats = useMemo(() => (finalPcm ? recordingStats(finalPcm, RECORD_SAMPLE_RATE) : null), [finalPcm]);
-  const warnings = useMemo(() => (stats && target ? recordingWarnings(stats, target, voices.boxes.length) : []), [stats, target, voices.boxes.length]);
+  const warnings = useMemo(() => (stats && open ? recordingWarnings(stats, voices.boxes.length) : []), [stats, open, voices.boxes.length]);
   const blocked = warnings.some((item) => item.tone === "bad");
   const trimmedMs = take && bounds ? Math.round(((take.length - (bounds.end - bounds.start)) * 1000) / RECORD_SAMPLE_RATE) : 0;
 
@@ -374,16 +367,14 @@ export function VoiceRecorder({
   }, [finalPcm]);
 
   const save = async (): Promise<void> => {
-    if (!finalPcm || !target || blocked) return;
+    if (!finalPcm || blocked) return;
     setPhase("saving");
     try {
       await beforeServer();
       const pcm = new Uint8Array(finalPcm.slice().buffer);
-      const next = await api.voices.record(projectId, { target: target.kind === "source" ? "source" : target.boxId, sampleRate: RECORD_SAMPLE_RATE, pcm });
+      const next = await api.voices.record(projectId, { sampleRate: RECORD_SAMPLE_RATE, pcm });
       toast.push(
-        target.kind === "source"
-          ? t("ضبط یکجا ذخیره شد. حالا مرزها را پیدا کنید و ببُرید.", "The single recording is saved. Now find the boundaries and cut.")
-          : t(`صدای ${target.boxId} ذخیره شد.`, `The voice of ${target.boxId} is saved.`),
+        t("ویس یکتیکه ذخیره شد. همهٔ باکس‌ها را همین یک ویس می‌خواند.", "The single take is saved. This one take narrates every box."),
         "ok",
       );
       resetTake();
@@ -404,7 +395,7 @@ export function VoiceRecorder({
     onClose();
   };
 
-  if (!open || !target) return null;
+  if (!open) return null;
 
   const live = phase === "recording" || phase === "paused";
   const meter = meterFraction(level);
@@ -421,7 +412,7 @@ export function VoiceRecorder({
           {t("ضبط دوباره", "Record again")}
         </Button>
         <Button variant="primary" icon={Save} disabled={blocked} onClick={() => void save()}>
-          {target.kind === "source" ? t("ذخیره به‌عنوان فایل یکجا", "Save as the single recording") : t("ذخیره برای این باکس", "Save for this box")}
+          {t("ذخیرهٔ ویس یکتیکه", "Save the single take")}
         </Button>
       </>
     ) : phase === "saving" ? (
@@ -437,12 +428,10 @@ export function VoiceRecorder({
       <div className="vr stack">
         {replaces && phase !== "review" ? (
           <Callout tone="warn">
-            {target.kind === "source"
-              ? t(
-                  "فایل یکجای فعلی و مرزهایش با این ضبط جایگزین می‌شوند (فایل‌های بریده‌شدهٔ باکس‌ها تا برش بعدی می‌مانند).",
-                  "The current single recording and its boundaries are replaced (cut box files stay until the next cut).",
-                )
-              : t("صدای فعلی این باکس با این ضبط جایگزین می‌شود.", "The current voice of this box is replaced by this take.")}
+            {t(
+              "ویس فعلی با این ضبط جایگزین می‌شود؛ همهٔ باکس‌ها از این به بعد همین یک ویس را می‌شنوند.",
+              "The current take is replaced by this recording; from now on every box hears this one take.",
+            )}
           </Callout>
         ) : null}
         {error ? (
@@ -518,9 +507,7 @@ export function VoiceRecorder({
                   <span className={`vr-dot${phase === "recording" ? " is-on" : ""}`} aria-hidden="true" />
                   <strong>{phase === "countdown" ? count : formatDuration(elapsed)}</strong>
                   <span className="tiny muted">
-                    {target.kind === "box"
-                      ? t("هدف ۱:۳۰ تا ۳:۰۰", "target 1:30–3:00")
-                      : t(`هدف حدود ${voices.boxes.length * 2} دقیقه`, `target about ${voices.boxes.length * 2} min`)}{" "}
+                    {t(`هدف حدود ${voices.boxes.length * 2} دقیقه`, `target about ${voices.boxes.length * 2} min`)}{" "}
                     · {t(`حداکثر ${Math.round(max / 60_000)} دقیقه`, `max ${Math.round(max / 60_000)} min`)}
                   </span>
                 </div>
@@ -552,9 +539,10 @@ export function VoiceRecorder({
             </div>
             <div className="vr-prompter-head row between">
               <span className="tiny muted">
-                {target.kind === "source"
-                  ? t("به ترتیب بخوانید و بین هر دو باکس حدود دو ثانیه ساکت بمانید.", "Read in order and stay silent about two seconds between boxes.")
-                  : t("متن معلم (scriptFa)", "Teacher script (scriptFa)")}
+                {t(
+                  "همهٔ باکس‌ها را پشت سر هم بخوانید؛ بین دو باکس با جملهٔ انتقالی بروید سراغ باکس بعدی.",
+                  "Read every box in order; move to the next box with a transition phrase, not a silence.",
+                )}
               </span>
               <span className="row gap-sm">
                 <Button

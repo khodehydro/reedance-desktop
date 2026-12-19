@@ -591,7 +591,7 @@ export function ConvertWavButton({
   onDone,
 }: {
   projectId: string;
-  kind: "audio" | "story-audio";
+  kind: "audio";
   onDone: () => Promise<void> | void;
 }): React.ReactElement {
   const { t } = useLang();

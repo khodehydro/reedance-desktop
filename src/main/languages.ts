@@ -38,7 +38,7 @@ export interface LanguageCheck {
   errors: string[];
   /** The translation is behind the base content; it ships as is. */
   warnings: string[];
-  /** Base ids the translation does not carry (notes, sentences, grammar, questions, vocabulary, story lines). */
+  /** Base ids the translation does not carry (notes, sentences, grammar, questions, vocabulary). */
   missing: number;
   /** Ids the translation carries that the base does not. */
   extra: number;
@@ -75,10 +75,6 @@ function questionIds(content: DraftContent): string[] {
 function lexemeIds(content: DraftContent): string[] {
   return content.vocabulary.map((word) => word.lexemeId);
 }
-function storyLineIds(content: DraftContent): string[] {
-  return (content.story?.pages ?? []).flatMap((page) => (page.lines ?? []).map((line) => line.id));
-}
-
 /**
  * The checks that decide whether a language file may enter this project and
  * whether it may still go into a pack:
@@ -89,7 +85,7 @@ function storyLineIds(content: DraftContent): string[] {
  * - lyric lines: the same ids in the same order as the base, because the
  *   published timings are the base's marks and Android highlights by line id;
  * - everything else (notes, sentences, grammar, questions, vocabulary,
- *   story lines): id sets are compared and reported as warnings — a
+ *   the base): id sets are compared and reported as warnings — a
  *   translation that is behind ships as it is, the app simply shows what it
  *   carries.
  */
@@ -129,7 +125,6 @@ export function languageProblems(base: DraftContent, language: DraftContent): La
   compareIds("grammar card", grammarIds(base), grammarIds(language), check);
   compareIds("question", questionIds(base), questionIds(language), check);
   compareIds("vocabulary word", lexemeIds(base), lexemeIds(language), check);
-  compareIds("story line", storyLineIds(base), storyLineIds(language), check);
   const baseTables = base.vocabularyTables.length;
   const langTables = language.vocabularyTables.length;
   if (baseTables !== langTables) {

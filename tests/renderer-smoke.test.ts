@@ -267,7 +267,7 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   assert.ok(projectText.includes("تایم‌لاین"), "the timeline tab is present");
   // 1.0.68: exact song statistics with copy (row, group, all).
   // 1.0.74: grammar, "sentences & expressions" and notes are three groups.
-  assert.equal(window.document.querySelectorAll(".stats-group").length, 10, "ten statistic groups");
+  assert.equal(window.document.querySelectorAll(".stats-group").length, 9, "nine statistic groups");
   assert.ok(window.document.querySelectorAll(".stats-row").length >= 40, "every number has its own row");
   assert.ok(/آمار دقیق آهنگ/.test(projectText) && /کپی همهٔ آمار/.test(projectText), "the stats panel and copy-all render");
 
@@ -605,92 +605,6 @@ test("the renderer mounts the app shell, splash and library in a browser-like en
   await wait(60);
   assert.ok(!doc.querySelector(".ph-line-sheet"), "the sheet closes");
 
-  // The story tab must mount its story-audio timeline once a story audio is
-  // added: same waveform/transport/capture-line toolkit as the lyric timeline.
-  const storyTab = Array.from(window.document.querySelectorAll(".tab")).find((element) =>
-    (element.textContent ?? "").includes("داستان"),
-  );
-  assert.ok(storyTab, "the story tab button exists");
-  (storyTab as unknown as HTMLElement).click();
-  await new Promise((resolve) => setTimeout(resolve, 160));
-  const addStoryAudio = Array.from(window.document.querySelectorAll("button")).find((button) =>
-    /افزودن صوت داستان|Add story audio/.test(button.textContent ?? ""),
-  );
-  assert.ok(addStoryAudio, "the story audio add button renders");
-  (addStoryAudio as unknown as HTMLElement).click();
-  await new Promise((resolve) => setTimeout(resolve, 250));
-  const storyText = window.document.body.textContent ?? "";
-  assert.ok(/story\.mp3/.test(storyText), "the added story audio is shown");
-  // 1.0.39: adding (or replacing, removing) a media file is an undo step too.
-  assert.match(historyButton("برگشت").getAttribute("title") ?? "", /تعویض صوت داستان/, "the undo step names the story audio");
-  historyButton("برگشت").click();
-  await wait(300);
-  // (the toast still mentions story.mp3; the sync view exists only while a story audio does)
-  assert.equal(doc.querySelectorAll(".story-view-switch").length, 0, "undo removes the added story audio");
-  assert.ok(
-    Array.from(doc.querySelectorAll("button")).some((button) => /افزودن صوت داستان|Add story audio/.test(button.textContent ?? "")),
-    "the story tab offers adding it again",
-  );
-  assert.match(historyButton("جلو").getAttribute("title") ?? "", /صوت داستان/);
-  historyButton("جلو").click();
-  await wait(300);
-  assert.equal(doc.querySelectorAll(".story-view-switch").length, 1, "redo brings the story audio back");
-  // 1.0.15: the story is synced line by line in the "Sync with audio" view —
-  // the same CapCut-style editor as the lyric timeline, fed with story lines.
-  const syncView = Array.from(doc.querySelectorAll(".story-view-switch .bin-filter")).find((element) =>
-    (element.textContent ?? "").includes("سینک با صوت"),
-  ) as unknown as HTMLElement;
-  assert.ok(syncView, "the story tab offers the sync view once a story audio exists");
-  assert.match(syncView.textContent ?? "", /0\/\d+/, "the sync view shows the timed/total count");
-  syncView.click();
-  await wait(200);
-  assert.ok(window.document.querySelector(".story-timeline .timeline-ltr .playhead"), "the story audio timeline mounts the playhead (capture position)");
-  assert.ok(window.document.querySelector(".story-timeline .timeline-ltr .wave-canvas"), "the story audio timeline mounts the waveform");
-  const storyRows = doc.querySelectorAll(".story-timeline .line-row");
-  assert.ok(storyRows.length >= 2, "the story lines are the drag source of the story timeline");
-  assert.match(storyRows[0]?.textContent ?? "", /ص1/, "each story line carries its page badge");
-  assert.match(doc.body.textContent ?? "", /سینک ناقص/, "an unsynced story is flagged as blocking the export");
-  // 1.0.16: the story timeline offers the automatic sync (local Whisper).
-  const autoSync = Array.from(doc.querySelectorAll(".story-timeline button")).find((button) =>
-    /سینک خودکار با هوش مصنوعی/.test(button.textContent ?? ""),
-  ) as unknown as HTMLElement;
-  assert.ok(autoSync, "the story timeline has the automatic sync button");
-  autoSync.click();
-  await wait(100);
-  assert.ok(doc.querySelector(".modal .autosync"), "the automatic sync dialog opens");
-  assert.equal(doc.querySelectorAll(".autosync-model").length, 2, "large-v3 and large-v3-turbo are offered");
-  assert.match(doc.querySelector(".autosync-model.is-on")?.textContent ?? "", /large-v3 — بهترین کیفیت/, "the best model is the default");
-  const downloadModel = Array.from(doc.querySelectorAll(".modal button")).find((button) => /دانلود مدل/.test(button.textContent ?? "")) as unknown as HTMLElement;
-  assert.ok(downloadModel, "the model can be downloaded from the dialog");
-  downloadModel.click();
-  await wait(1800);
-  assert.ok(
-    Array.from(doc.querySelectorAll(".modal button")).some((button) => /شروع سینک خودکار/.test(button.textContent ?? "")),
-    "after the download the sync can start",
-  );
-  (Array.from(doc.querySelectorAll(".modal button")).find((button) => /^بستن$/.test((button.textContent ?? "").trim())) as unknown as HTMLElement).click();
-  await wait(50);
-  assert.equal(doc.querySelector(".modal .autosync"), null, "the dialog closes");
-
-  const distributeStory = Array.from(doc.querySelectorAll(".story-timeline button")).find((button) =>
-    /توزیع یکنواخت/.test(button.textContent ?? ""),
-  ) as unknown as HTMLElement;
-  assert.ok(distributeStory, "the story timeline can spread the lines over the narration");
-  distributeStory.click();
-  await wait(250);
-  assert.match(doc.body.textContent ?? "", /داستان کامل سینک شده/, "after distributing, the story counts as synced");
-  assert.equal(doc.querySelectorAll(".story-timeline .line-row.is-placed").length, storyRows.length, "every story line is on the timeline");
-
-  // The simulator's story reader highlights the line under the narration playhead.
-  (Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("شبیه‌ساز اندروید")) as unknown as HTMLElement).click();
-  await wait(200);
-  const storyPill = Array.from(doc.querySelectorAll(".ph-pill")).find((element) => (element.textContent ?? "").includes("داستان")) as unknown as HTMLElement;
-  assert.ok(storyPill, "the song simulator has a Story page");
-  storyPill.click();
-  await wait(120);
-  assert.ok(doc.querySelector(".ph-story .ph-story-title"), "the story reader renders its title");
-  assert.ok(doc.querySelector(".ph-story-line.is-active"), "the line at the narration playhead is highlighted");
-  assert.ok(doc.querySelector(".ph-story-line[role=button]"), "timed story lines can be tapped to seek");
 
   // Every remaining project tab must mount too: the content editors, the quiz
   // editor and the review/export panel all read from the same bridge.
@@ -1182,7 +1096,7 @@ test("1.0.67: the song class is gone; a song has the voices tab and no class tab
   assert.deepEqual(errors, [], errors.join("; "));
 });
 
-test("1.0.48: the voices tab edits, cuts, reviews and plays the teacher boxes", async () => {
+test("1.0.76: the voices tab edits, reviews and plays the teacher boxes", async () => {
   const { window, errors } = await boot("http://localhost/");
   const doc = window.document;
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -1209,7 +1123,7 @@ test("1.0.48: the voices tab edits, cuts, reviews and plays the teacher boxes", 
     assert.ok(button, `voices view ${label}`);
     return button as unknown as HTMLElement;
   };
-  for (const label of ["صدا", "بررسی"]) {
+  for (const label of ["ویس یکتیکه", "بررسی"]) {
     view(label).click();
     await wait(150);
   }
@@ -1226,7 +1140,7 @@ test("1.0.48: the voices tab edits, cuts, reviews and plays the teacher boxes", 
   assert.deepEqual(errors, [], errors.join("; "));
 });
 
-test("1.0.49: every voice box can be recorded in the Studio, besides upload and drag & drop", async () => {
+test("1.0.76: the single take can be recorded, imported or generated in the Studio", async () => {
   const { window, errors } = await boot("http://localhost/");
   const doc = window.document;
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -1237,30 +1151,25 @@ test("1.0.49: every voice box can be recorded in the Studio, besides upload and 
   const tab = Array.from(doc.querySelectorAll(".tab")).find((element) => (element.textContent ?? "").includes("ویس‌ها"));
   (tab as unknown as HTMLElement).click();
   await wait(250);
-  const audioView = Array.from(doc.querySelectorAll(".voices-tab .ct-view")).find((element) => (element.textContent ?? "").includes("صدا"));
+  const audioView = Array.from(doc.querySelectorAll(".voices-tab .ct-view")).find((element) => (element.textContent ?? "").includes("ویس یکتیکه"));
+  assert.ok(audioView, "the single-take view exists");
   (audioView as unknown as HTMLElement).click();
   await wait(200);
 
-  const rows = Array.from(doc.querySelectorAll(".va-list .va-row"));
-  assert.ok(rows.length >= 3, "every box has a row");
-  assert.equal(doc.querySelectorAll(".va-list .va-drop.dropzone-audio").length, rows.length, "every box row is a drop target");
-  for (const row of rows) {
-    const labels = Array.from(row.querySelectorAll("button")).map((button) => button.textContent ?? "");
-    assert.ok(labels.some((label) => /^(ضبط|ضبط دوباره)$/.test(label.trim())), `record button in ${row.textContent}`);
-    assert.ok(labels.some((label) => /بارگذاری|جایگزینی/.test(label)), "upload stays");
-  }
-  assert.ok(
-    Array.from(doc.querySelectorAll(".voices-audio button")).some((button) => /ضبط یکجا|ضبط دوباره یکجا/.test(button.textContent ?? "")),
-    "the single recording can be recorded too",
-  );
+  // One take for every box: no per-box rows, three ways in (Gemini, record, import).
+  assert.equal(doc.querySelectorAll(".va-list .va-row").length, 0, "per-box rows are gone");
+  const labels = Array.from(doc.querySelectorAll(".voices-audio button")).map((button) => button.textContent ?? "");
+  assert.ok(labels.some((label) => /ساخت با Gemini/.test(label)), "generate with Gemini");
+  assert.ok(labels.some((label) => /ضبط با میکروفون|ضبط دوباره/.test(label)), "record with the microphone");
+  assert.ok(labels.some((label) => /وارد کردن فایل|جایگزینی با فایل/.test(label)), "import a file");
+  assert.ok(labels.some((label) => /برگهٔ ضبط/.test(label)), "the recording sheet");
 
   // jsdom has no microphone: the recorder opens and says so instead of failing.
-  const record = Array.from(rows[0].querySelectorAll("button")).find((button) => /^(ضبط|ضبط دوباره)$/.test((button.textContent ?? "").trim()));
+  const record = Array.from(doc.querySelectorAll(".voices-audio button")).find((button) => /ضبط با میکروفون|ضبط دوباره/.test(button.textContent ?? ""));
   (record as unknown as HTMLElement).click();
   await wait(150);
   assert.ok(doc.querySelector(".modal .vr"), "the recorder opens");
-  assert.ok(doc.querySelector(".modal .vr-prompter"), "the box script is shown while recording");
-  assert.match(doc.querySelector(".modal .callout")?.textContent ?? "", /در دسترس نیست|جایگزین می‌شود/);
+  assert.ok(doc.querySelector(".modal .vr-prompter"), "the box scripts are shown while recording");
   const start = Array.from(doc.querySelectorAll(".modal button")).find((button) => (button.textContent ?? "").includes("شروع ضبط")) as unknown as HTMLButtonElement;
   assert.ok(start?.disabled, "recording cannot start without a microphone");
   (doc.querySelector(".modal-close") as unknown as HTMLElement).click();

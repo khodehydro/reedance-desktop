@@ -21,7 +21,7 @@ import {
 } from "../timelineMath";
 import { Button, Mono } from "./ui";
 
-export type TimelineKind = "audio" | "story-audio";
+export type TimelineKind = "audio";
 
 /** A placed line, drawn as a clip on the clip track. */
 export interface TimelineClip {

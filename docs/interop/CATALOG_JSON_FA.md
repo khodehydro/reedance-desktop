@@ -59,13 +59,12 @@
 | `displayVersion` | نسخهٔ نمایشی (مثلاً `1.0.0`) |
 | `durationMs` | طول آهنگ |
 | `credits` | `{audio, lyrics, cover?}` |
-| `has` | `{story, storyAudio, voices, gapFill, echo, highlights, cover}` — چه بخش‌هایی دارد |
-| `counts` | `lyricLines`, `vocabulary`, `grammar`, `sentences {total, byKind}`, `notes {total, byKind}`, `vocabularyTables`, `questions {total, listening, speaking, byType {choice, match, order, typing, speak}}`, `storyPages`, `storyLines`, `voiceBoxes`, `voiceChecks`, `gapFill {easy, medium, hard}`, `echoLines` |
+| `has` | `{voices, gapFill, echo, highlights, cover}` — چه بخش‌هایی دارد (1.0.76: `story` و `storyAudio` حذف شدند) |
+| `counts` | `lyricLines`, `vocabulary`, `grammar`, `sentences {total, byKind}`, `notes {total, byKind}`, `vocabularyTables`, `questions {total, listening, speaking, byType {choice, match, order, typing, speak}}`, `voiceBoxes`, `voiceChecks`, `gapFill {easy, medium, hard}`, `echoLines` |
 | `vocabulary[]` | واژه‌ها: `{lexemeId, lemma, translationFa, translationEn, partFa?, partEn?, ipa?}` |
 | `grammar[]` | `{id, tagFa, tagEn, titleFa, titleEn}` |
 | `sentences[]` | «جمله‌ها و اصطلاحات»: `{id, kind, text, translationFa, translationEn}` |
 | `notes[]` | نکته‌ها: `{id, kind, titleFa, titleEn?}` |
-| `story` | `{title, pages, lines, audioDurationMs}` یا `null` |
 | `voices` | `{teacher {nameFa, gender}, totalDurationMs, boxes [{id, titleFa, focus, durationMs, checks}]}` یا `null` |
 | `highlights` | شناسه‌های برجسته: `{vocabulary, grammar, sentences}` یا `null` |
 
@@ -141,7 +140,6 @@
 | `duration` | `durationMs` |
 | `packageVersion`, `packageSizeBytes` | همان نام‌ها |
 | `vocabularyCount` / `grammarCount` / `questionCount` … | `counts.vocabulary` / `counts.grammar` / `counts.questions.total` … |
-| `hasStory` | `has.story` |
 | `packageUrl`, `coverUrl` | پنل |
 
 | کاتالوگ اپ (ری‌ویو) | از `catalog.json` |

@@ -1,34 +1,16 @@
 import type { DraftContent, Issue } from "./types";
 import type { TtsVoiceName } from "./tts";
 import { scriptKey, voicesWarnings, type VoiceAudioExtension, type VoiceAudioMime } from "./songVoices";
-import { splitBySilence } from "./silenceSplit";
-import { ENVELOPE_HOP_MS } from "./autoSync";
 
 /**
- * Studio-side voices state (1.0.48). Nothing here is part of the draft: the
+ * Studio-side voices state (1.0.76). Nothing here is part of the draft: the
  * draft (and a replaced JSON) holds only the box texts and scripts.
  *
- *  - `files[boxId]`: the audio of each box, the only thing the pack gets
- *    (`voice-<boxId>.<ext>`). Either uploaded for that box, or cut from the
- *    single recording.
- *  - `source`: the optional single recording (one Gemini request or one
- *    teacher recording) and `bounds[boxId]`: where each box starts and ends
- *    in it. Cutting turns source + bounds into `files`.
+ *  - `take`: THE one recording that narrates every box in order — the only
+ *    audio the pack gets (`voice.<ext>` next to lesson.json). One Gemini
+ *    request or one teacher recording; no per-box files, no bounds, no
+ *    cutting.
  */
-
-export type VoiceBoundSource = "tts" | "silence" | "whisper" | "manual";
-
-export interface VoiceBound {
-  startMs: number;
-  endMs: number;
-  source: VoiceBoundSource;
-  /** 0–1 (pause split, Whisper). */
-  confidence?: number;
-  /** The operator listened and accepted it, or moved it by hand. */
-  confirmed?: boolean;
-}
-
-export const VOICE_LOW_CONFIDENCE = 0.6;
 
 export interface VoiceAsset {
   /** File in the voices store: `<sha24>.<ext>`. */
@@ -43,59 +25,30 @@ export interface VoiceAsset {
   createdAt: string;
 }
 
-export interface VoiceSourceAudio extends VoiceAsset {
-  /** tts = Gemini, import = a file, record = recorded in the Studio (1.0.49). */
+export interface VoiceTake extends VoiceAsset {
+  /** tts = Gemini, import = a file, record = recorded in the Studio. */
   origin: "tts" | "import" | "record";
   /** Gemini voice (tts only). */
   voice?: TtsVoiceName;
-  /** Box ids in recording order and their script fingerprints at generation time (tts). */
+  /** Box ids in narration order and their script fingerprints at generation time (tts). */
   order?: string[];
   scriptKeys?: Record<string, string>;
   /** The Gemini reply was far shorter than the text: probably cut off at the end. */
   suspectShort?: boolean;
 }
 
-export interface VoiceBoxFile extends VoiceAsset {
-  /** upload = a file, cut = from the single recording, record = recorded in the Studio (1.0.49). */
-  origin: "upload" | "cut" | "record";
-  /** cut: the source and the range it came from (a later change of bounds asks for a new cut). */
-  cutFrom?: { sourceSha: string; startMs: number; endMs: number };
-  /** Script fingerprint the audio was made from (tts cut). */
-  scriptKey?: string;
-}
-
 export interface VoicesStoreDoc {
   version: 1;
   /** Voice chosen for the next generation (null = automatic for the teacher gender). */
   voice?: TtsVoiceName;
-  source?: VoiceSourceAudio;
-  bounds: Record<string, VoiceBound>;
-  files: Record<string, VoiceBoxFile>;
+  take?: VoiceTake;
 }
 
 export function emptyVoicesStore(): VoicesStoreDoc {
-  return { version: 1, bounds: {}, files: {} };
+  return { version: 1 };
 }
 
 export const VOICE_ASSET_ID = /^[a-f0-9]{24}\.(mp3|m4a|wav)$/;
-const BOX_ID = /^v-[1-6]$/;
-const SOURCES: readonly VoiceBoundSource[] = ["tts", "silence", "whisper", "manual"];
-
-export function normalizeBound(value: unknown): VoiceBound | null {
-  if (!value || typeof value !== "object") return null;
-  const raw = value as Record<string, unknown>;
-  const startMs = Number(raw.startMs);
-  const endMs = Number(raw.endMs);
-  if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs < 0 || endMs <= startMs) return null;
-  const out: VoiceBound = {
-    startMs: Math.round(startMs),
-    endMs: Math.round(endMs),
-    source: SOURCES.includes(raw.source as VoiceBoundSource) ? (raw.source as VoiceBoundSource) : "manual",
-  };
-  if (typeof raw.confidence === "number" && Number.isFinite(raw.confidence)) out.confidence = Math.max(0, Math.min(1, raw.confidence));
-  if (raw.confirmed === true) out.confirmed = true;
-  return out;
-}
 
 function normalizeAsset(value: unknown): VoiceAsset | null {
   if (!value || typeof value !== "object") return null;
@@ -115,51 +68,30 @@ function normalizeAsset(value: unknown): VoiceAsset | null {
   };
 }
 
-function stringRecord(value: unknown): Record<string, string> | undefined {
-  if (!value || typeof value !== "object") return undefined;
-  const out: Record<string, string> = {};
-  for (const [key, item] of Object.entries(value as Record<string, unknown>)) if (BOX_ID.test(key) && typeof item === "string") out[key] = item.slice(0, 64);
-  return out;
-}
-
 export function normalizeVoicesStore(value: unknown): VoicesStoreDoc {
   const out = emptyVoicesStore();
   if (!value || typeof value !== "object") return out;
   const raw = value as Record<string, unknown>;
   if (typeof raw.voice === "string" && raw.voice) out.voice = raw.voice as TtsVoiceName;
-  const source = normalizeAsset(raw.source);
-  if (source) {
-    const src = raw.source as Record<string, unknown>;
-    out.source = {
-      ...source,
+  const take = normalizeAsset(raw.take);
+  if (take) {
+    const src = raw.take as Record<string, unknown>;
+    out.take = {
+      ...take,
       origin: src.origin === "tts" ? "tts" : src.origin === "record" ? "record" : "import",
       ...(typeof src.voice === "string" ? { voice: src.voice as TtsVoiceName } : {}),
-      ...(Array.isArray(src.order) ? { order: src.order.filter((id): id is string => typeof id === "string" && BOX_ID.test(id)) } : {}),
-      ...(stringRecord(src.scriptKeys) ? { scriptKeys: stringRecord(src.scriptKeys) } : {}),
+      ...(Array.isArray(src.order) ? { order: src.order.filter((id): id is string => typeof id === "string" && /^v-[1-6]$/.test(id)) } : {}),
+      ...(src.scriptKeys && typeof src.scriptKeys === "object"
+        ? {
+            scriptKeys: Object.fromEntries(
+              Object.entries(src.scriptKeys as Record<string, unknown>).filter(
+                (entry): entry is [string, string] => /^v-[1-6]$/.test(entry[0]) && typeof entry[1] === "string",
+              ),
+            ),
+          }
+        : {}),
       ...(src.suspectShort === true ? { suspectShort: true } : {}),
     };
-  }
-  if (raw.bounds && typeof raw.bounds === "object") {
-    for (const [id, item] of Object.entries(raw.bounds as Record<string, unknown>)) {
-      const bound = BOX_ID.test(id) ? normalizeBound(item) : null;
-      if (bound) out.bounds[id] = bound;
-    }
-  }
-  if (raw.files && typeof raw.files === "object") {
-    for (const [id, item] of Object.entries(raw.files as Record<string, unknown>)) {
-      const asset = BOX_ID.test(id) ? normalizeAsset(item) : null;
-      if (!asset) continue;
-      const file = item as Record<string, unknown>;
-      const cut = file.cutFrom as Record<string, unknown> | undefined;
-      out.files[id] = {
-        ...asset,
-        origin: file.origin === "cut" ? "cut" : file.origin === "record" ? "record" : "upload",
-        ...(cut && typeof cut.sourceSha === "string" && Number.isFinite(Number(cut.startMs)) && Number.isFinite(Number(cut.endMs))
-          ? { cutFrom: { sourceSha: cut.sourceSha, startMs: Math.round(Number(cut.startMs)), endMs: Math.round(Number(cut.endMs)) } }
-          : {}),
-        ...(typeof file.scriptKey === "string" ? { scriptKey: file.scriptKey.slice(0, 64) } : {}),
-      };
-    }
   }
   return out;
 }
@@ -170,12 +102,8 @@ export function normalizeVoicesStore(value: unknown): VoicesStoreDoc {
 
 export interface VoiceBoxStatus {
   id: string;
-  file: VoiceBoxFile | null;
-  bound: VoiceBound | null;
-  /** The script changed after this voice was generated from it. */
+  /** The script changed after the take was generated from it. */
   stale: boolean;
-  /** Cut from the recording, but the boundaries (or the recording) changed since: cut again. */
-  recut: boolean;
 }
 
 export interface VoicesReadiness {
@@ -193,9 +121,9 @@ export interface VoicesReadiness {
   noticesEn: string[];
 }
 
-/** Durations by box id, from the box files. */
-export function voiceDurations(doc: VoicesStoreDoc): Record<string, number> {
-  return Object.fromEntries(Object.entries(doc.files).map(([id, file]) => [id, file.durationMs]));
+/** Fingerprint of every box script together: the take is stale when any box changed. */
+export function voicesScriptKey(voices: { boxes?: readonly { scriptFa?: string }[] } | undefined): string {
+  return scriptKey((voices?.boxes ?? []).map((box) => (box.scriptFa ?? "").trim()).join("\u0000"));
 }
 
 /**
@@ -219,17 +147,12 @@ export function voicesReadiness(content: DraftContent, doc: VoicesStoreDoc, erro
       noticesEn: [],
     };
   }
-  const boxes: VoiceBoxStatus[] = (voices.boxes ?? []).map((box) => {
-    const file = doc.files[box.id] ?? null;
-    const bound = doc.bounds[box.id] ?? null;
-    const stale = !!(file?.scriptKey && file.scriptKey !== scriptKey(box.scriptFa));
-    const recut =
-      !!file?.cutFrom &&
-      (!doc.source || file.cutFrom.sourceSha !== doc.source.sha256 || !bound || bound.startMs !== file.cutFrom.startMs || bound.endMs !== file.cutFrom.endMs);
-    return { id: box.id, file, bound, stale, recut };
-  });
-  const totalMs = boxes.reduce((sum, box) => sum + (box.file?.durationMs ?? 0), 0);
-  const warnings = voicesWarnings(content, voiceDurations(doc));
+  const staleIds = (voices.boxes ?? [])
+    .filter((box) => doc.take?.scriptKeys?.[box.id] !== undefined && doc.take.scriptKeys[box.id] !== scriptKey(box.scriptFa))
+    .map((box) => box.id);
+  const boxes: VoiceBoxStatus[] = (voices.boxes ?? []).map((box) => ({ id: box.id, stale: staleIds.includes(box.id) }));
+  const totalMs = doc.take?.durationMs ?? 0;
+  const warnings = voicesWarnings(content, {});
   const blockersFa: string[] = [];
   const blockersEn: string[] = [];
   const noticesFa: string[] = [];
@@ -242,24 +165,17 @@ export function voicesReadiness(content: DraftContent, doc: VoicesStoreDoc, erro
     blockersFa.push("نام مدرس یا جنسیت صدا تعیین نشده");
     blockersEn.push("teacher name or voice gender is not set");
   }
-  const missing = boxes.filter((box) => !box.file).map((box) => box.id);
-  if (missing.length) {
-    blockersFa.push(`${missing.length} باکس صدا ندارد (${missing.join("، ")})`);
-    blockersEn.push(`${missing.length} box(es) have no audio (${missing.join(", ")})`);
+  if (!doc.take) {
+    blockersFa.push("ویس ضبط/ساخته نشده (یک برداشت برای همهٔ باکس‌ها)");
+    blockersEn.push("no voice take yet (one take for every box)");
   }
-  const recut = boxes.filter((box) => box.recut).map((box) => box.id);
-  if (recut.length) {
-    noticesFa.push(`مرز ${recut.join("، ")} بعد از برش عوض شده؛ دوباره «برش به فایل باکس‌ها» را بزنید`);
-    noticesEn.push(`the boundaries of ${recut.join(", ")} changed after the cut; cut again`);
+  if (staleIds.length) {
+    noticesFa.push(`متن ${staleIds.join("، ")} بعد از ساخت ویس عوض شده؛ ویس با متن نمی‌خواند`);
+    noticesEn.push(`the script of ${staleIds.join(", ")} changed after the take was made`);
   }
-  const stale = boxes.filter((box) => box.stale).map((box) => box.id);
-  if (stale.length) {
-    noticesFa.push(`متن ${stale.join("، ")} بعد از ساخت صدا عوض شده؛ صدا با متن نمی‌خواند`);
-    noticesEn.push(`the script of ${stale.join(", ")} changed after its voice was made`);
-  }
-  if (doc.source?.suspectShort) {
-    noticesFa.push("پاسخ Gemini کوتاه‌تر از متن بود؛ احتمالاً آخر صدا بریده شده. باکس آخر را گوش کنید");
-    noticesEn.push("the Gemini reply was shorter than the text; the end may be cut off. Listen to the last box");
+  if (doc.take?.suspectShort) {
+    noticesFa.push("پاسخ Gemini کوتاه‌تر از متن بود؛ احتمالاً آخر ویس بریده شده. گوش کنید");
+    noticesEn.push("the Gemini reply was shorter than the text; the end may be cut off. Listen to the take");
   }
   return {
     hasVoices: true,
@@ -280,90 +196,5 @@ export interface VoicesState {
   doc: VoicesStoreDoc;
   readiness: VoicesReadiness;
   /** rdmedia://media/voices/<assetId> */
-  urls: { source?: string; files: Record<string, string> };
-}
-
-/* ------------------------------------------------------------------ */
-/* Boundaries                                                           */
-/* ------------------------------------------------------------------ */
-
-/**
- * Bounds from Whisper (or any per-box start/end): every box gets a little air
- * before and after its speech, never past the middle of the gap to its
- * neighbours, never outside the recording.
- */
-export function padBounds(
-  raw: readonly { id: string; startMs: number; endMs: number }[],
-  durationMs: number,
-  leadMs = 250,
-  tailMs = 450,
-): { id: string; startMs: number; endMs: number }[] {
-  const sorted = [...raw].sort((a, b) => a.startMs - b.startMs);
-  return sorted.map((entry, index) => {
-    const previous = sorted[index - 1];
-    const next = sorted[index + 1];
-    const floor = previous ? Math.round((previous.endMs + entry.startMs) / 2) : 0;
-    const ceiling = next ? Math.round((entry.endMs + next.startMs) / 2) : durationMs;
-    const startMs = Math.max(floor, Math.max(0, entry.startMs - leadMs));
-    const endMs = Math.min(ceiling, Math.min(durationMs, entry.endMs + tailMs));
-    return { id: entry.id, startMs, endMs: Math.max(startMs + 1, endMs) };
-  });
-}
-
-/** Bound problems that keep the cut from running: overlap, outside the recording, too short. */
-export function boundProblems(ids: readonly string[], bounds: Readonly<Record<string, VoiceBound>>, durationMs: number): string[] {
-  const out: string[] = [];
-  let previousEnd = -1;
-  for (const id of ids) {
-    const bound = bounds[id];
-    if (!bound) {
-      out.push(`${id}: no boundary`);
-      continue;
-    }
-    if (bound.endMs > durationMs + 50) out.push(`${id}: ends after the recording`);
-    if (bound.endMs - bound.startMs < 3000) out.push(`${id}: shorter than 3 s`);
-    if (bound.startMs < previousEnd) out.push(`${id}: overlaps the box before it`);
-    previousEnd = bound.endMs;
-  }
-  return out;
-}
-
-/** Boxes are read with a pause of about two seconds; a pause from 1.2 s on is a sure boundary. */
-export const VOICE_SPLIT = { clearPauseMs: 1200, distanceWeight: 0.02 } as const;
-
-/**
- * First boundaries of a single recording from its pauses (Gemini voice or a
- * teacher recording). `weights` are the expected lengths (script characters);
- * without scripts equal weights work too, because the two-second pauses are
- * what is searched for. Confidence 0.8 when exactly one clear pause was found
- * between every two boxes, else 0.4 (check by ear or run Whisper).
- */
-export function voiceBoundsFromEnvelope(
-  ids: readonly string[],
-  envelope: Float32Array,
-  weights: readonly number[],
-  durationMs: number,
-  hopMs = ENVELOPE_HOP_MS,
-  offsetMs = 0,
-): ({ boxId: string } & VoiceBound)[] {
-  if (ids.length === 0) return [];
-  const pieces = splitBySilence(
-    envelope,
-    ids.map((_, index) => Math.max(1, weights[index] ?? 1)),
-    hopMs,
-    VOICE_SPLIT,
-  );
-  const padded = padBounds(
-    pieces.map((piece, index) => ({ id: ids[index], startMs: piece.startMs + offsetMs, endMs: piece.endMs + offsetMs })),
-    durationMs,
-    200,
-    400,
-  );
-  return padded.map((entry, index) => ({
-    boxId: entry.id,
-    startMs: entry.startMs,
-    endMs: entry.endMs,
-    source: "silence" as const,
-    confidence: pieces[index].confidence > 0.7 ? 0.8 : 0.4,
-  }));
+  urls: { take?: string };
 }

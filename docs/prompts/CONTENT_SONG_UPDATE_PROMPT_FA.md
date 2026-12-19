@@ -1,5 +1,6 @@
 # پرامپت ایجنت محتوا: آماده‌سازی کامل جیسون‌های آهنگ برای Reedance Studio 1.0.31
 
+> ⚠️ **از Reedance Studio 1.0.76:** بخش «داستان» آهنگ به‌کلی حذف شده — نه `story` در جیسون هست، نه فایل `.story.txt`، نه Bold داستان. «مرحلهٔ ۳: Bold داستان» و هر ارجاع به `storyWords`/`CONTENT_STORY_BOLD` را **نادیده بگیر**؛ اگر جیسونی `story` دارد کل کلید را پاک کن. ویس‌ها هم از 1.0.76 «یک تیک برای همهٔ باکس‌ها»‌اند (`voice.mp3` واحد؛ `voice-v-*` حذف) — `docs/interop/SONG_VOICES_FA.md`.
 > ⚠️ **از Reedance Studio 1.0.74:** فهرست `idioms` حذف شد و اصطلاح‌ها با `kind` در `sentences` («جمله‌ها و اصطلاحات») هستند؛ `highlights.idioms` به `highlights.sentences` (سقف ۸) و `links.idiomIds` ویس‌ها به `sentenceIds` رفت؛ «نکتهٔ معنایی» و هر کارت غیرگرامری دیگر از `grammar` به فهرست تازهٔ `notes` (حداقل ۳) می‌رود؛ یادداشت متنی اپراتور `authorNotes` است. هر جا این سند از `idioms`، «اصطلاحات» یا «نکتهٔ معنایی» حرف می‌زند، طبق [`CONTENT_SENTENCES_NOTES_PROMPT_FA.md`](CONTENT_SENTENCES_NOTES_PROMPT_FA.md) عمل کن؛ آن سند بر این یکی مقدم است.
 
 > **راهنمای استفاده برای صاحب پروژه:**
