@@ -458,6 +458,8 @@ def main() -> int:
     raw_lines = [ln for ln in raw_lines if not re.match(r"^\[\d{1,2}:\d{2}(?:[.:]\d+)?\]", ln)]
     # §5: lone instrumental-note markers (♪ ♫ …) are editorial, not sung words
     raw_lines = [ln for ln in raw_lines if not re.fullmatch(r"[♪♫♬♩♯♭]+", ln)]
+    # §5: source-attribution watermarks ("{more … lyrics at lyricsify.com/…}") are not sung
+    raw_lines = [ln for ln in raw_lines if not re.search(r"lyricsify\.com|\{more .* lyrics at .*\}", ln, re.I)]
 
     authored_path = REVIEW / "authored" / artist_nn / f"{song}.json"
     if not authored_path.is_file():
