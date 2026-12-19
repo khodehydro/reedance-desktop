@@ -1,0 +1,626 @@
+[
+ {
+  "slug": "a-year-without-rain",
+  "title": "A Year Without Rain",
+  "audio_s": 234,
+  "candidates": [
+   {
+    "id": 3959552,
+    "album": "valingles",
+    "s": 234,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 2786976,
+    "album": "Love You Like a Love Song and More",
+    "s": 234,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 2206325,
+    "album": "A Year Without Rain",
+    "s": 234,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 29667076,
+    "album": "A Year Without Rain (Deluxe Edition)",
+    "s": 234,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "come-and-get-it",
+  "title": "Come & Get It",
+  "audio_s": 232,
+  "candidates": [
+   {
+    "id": 7796662,
+    "album": "Come & Get It - Single",
+    "s": 232,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 8493610,
+    "album": "Music For Malling",
+    "s": 232,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 7603188,
+    "album": "Drumless (From YouTube)",
+    "s": 232,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 7370041,
+    "album": "Essentials (2020)",
+    "s": 232,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "it-aint-me",
+  "title": "It Ain't Me",
+  "audio_s": 221,
+  "candidates": [
+   {
+    "id": 2337104,
+    "album": "Rare",
+    "s": 221,
+    "word": false,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 2735908,
+    "album": "Selena Gomez",
+    "s": 221,
+    "word": false,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 9292583,
+    "album": "It Ain't Me",
+    "s": 221,
+    "word": false,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 34737722,
+    "album": "Grandmix Special Edition",
+    "s": 221,
+    "word": false,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "kill-em-with-kindness",
+  "title": "Kill Em With Kindness",
+  "audio_s": 218,
+  "candidates": [
+   {
+    "id": 7370810,
+    "album": "Essentials (2020)",
+    "s": 218,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 7856401,
+    "album": "NOW The Biggest New Hits On One Album, Vol. 27",
+    "s": 218,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 7145006,
+    "album": "Kill Em With Kindness",
+    "s": 218,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 8184230,
+    "album": "Now That's What I Call Music! 94 - CD 2",
+    "s": 218,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "let-me-get-me",
+  "title": "Let Me Get Me",
+  "audio_s": 189,
+  "candidates": [
+   {
+    "id": 4781297,
+    "album": "Rare (Deluxe - Explicit) (Deluxe)",
+    "s": 189,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 5245830,
+    "album": "Rare (Explicit)",
+    "s": 189,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 4817801,
+    "album": "Rare (Target Edition)",
+    "s": 189,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 3004641,
+    "album": "Rare (deluxe album)",
+    "s": 189,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "look-at-her-now",
+  "title": "Look At Her Now",
+  "audio_s": 163,
+  "candidates": [
+   {
+    "id": 7370890,
+    "album": "Essentials (2020)",
+    "s": 163,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 4903843,
+    "album": "Rare (Deluxe - Explicit) (Deluxe)",
+    "s": 163,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 4818095,
+    "album": "Rare (Target Edition)",
+    "s": 163,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 5246273,
+    "album": "Rare (Explicit)",
+    "s": 163,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "lose-you-to-love-me",
+  "title": "Lose You To Love Me",
+  "audio_s": 206,
+  "candidates": [
+   {
+    "id": 7234768,
+    "album": "Songs to cry",
+    "s": 206,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 7859783,
+    "album": "NOW That's What I Call A Decade: 2010s",
+    "s": 206,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 8277452,
+    "album": "Happy Pop Hits",
+    "s": 206,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 8110187,
+    "album": "Chill Hits 2023",
+    "s": 206,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "my-mind-and-me",
+  "title": "My Mind & Me",
+  "audio_s": 148,
+  "candidates": [
+   {
+    "id": 8110435,
+    "album": "Chill Hits 2023",
+    "s": 148,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 8364406,
+    "album": "Happy Easter",
+    "s": 148,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 3365119,
+    "album": "Single Soon",
+    "s": 148,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 2162142,
+    "album": "My Mind & Me",
+    "s": 148,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "naturally",
+  "title": "Naturally",
+  "audio_s": 203,
+  "candidates": [
+   {
+    "id": 7865444,
+    "album": "Absolute Pop",
+    "s": 203,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 4425475,
+    "album": "2010 Best of by uDiscover",
+    "s": 203,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 3961054,
+    "album": "valingles",
+    "s": 203,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 3213889,
+    "album": "Kiss & Tell",
+    "s": 203,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "people-you-know",
+  "title": "People You Know",
+  "audio_s": 195,
+  "candidates": [
+   {
+    "id": 4781311,
+    "album": "Rare (Deluxe - Explicit) (Deluxe)",
+    "s": 195,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 5248617,
+    "album": "Rare (Explicit)",
+    "s": 195,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 4819596,
+    "album": "Rare (Target Edition)",
+    "s": 195,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 3927809,
+    "album": "Rare",
+    "s": 195,
+    "word": false,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "rare",
+  "title": "Rare",
+  "audio_s": 221,
+  "candidates": [
+   {
+    "id": 7371485,
+    "album": "Essentials (2020)",
+    "s": 221,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 8133288,
+    "album": "Now That's What I Call Music! 105 - CD 2",
+    "s": 221,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 7871153,
+    "album": "NOW That's What I Call Music! Vol. 74",
+    "s": 221,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 4781135,
+    "album": "Rare (Deluxe - Explicit) (Deluxe)",
+    "s": 221,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "round-and-round",
+  "title": "Round & Round",
+  "audio_s": 186,
+  "candidates": [
+   {
+    "id": 2268642,
+    "album": "A Year Without Rain",
+    "s": 186,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 2206610,
+    "album": "For You",
+    "s": 186,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 32644066,
+    "album": "A Year without Rain (Deluxe)",
+    "s": 186,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 32688839,
+    "album": "Misc Pop",
+    "s": 186,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "selfish-love",
+  "title": "Selfish Love",
+  "audio_s": 169,
+  "candidates": [
+   {
+    "id": 2211315,
+    "album": "Revelación",
+    "s": 169,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 1036047,
+    "album": "Revelación - EP",
+    "s": 169,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 17422438,
+    "album": "Selfish Love",
+    "s": 169,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 7170665,
+    "album": "Revelación EP",
+    "s": 169,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "single-soon",
+  "title": "Single Soon",
+  "audio_s": 172,
+  "candidates": [
+   {
+    "id": 40756736,
+    "album": "EP & Single Collections",
+    "s": 172,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 7521660,
+    "album": "Now That's What I Call Music 116",
+    "s": 172,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 8186200,
+    "album": "Now That's What I Call Music! 115",
+    "s": 172,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 5299502,
+    "album": "Bravo the Hits 2023",
+    "s": 172,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "who-says",
+  "title": "Who Says",
+  "audio_s": 196,
+  "candidates": [
+   {
+    "id": 7146705,
+    "album": "Who Says",
+    "s": 196,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 2847356,
+    "album": "Love You Like a Love Song and More",
+    "s": 196,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 3002502,
+    "album": "Selena Gomez",
+    "s": 196,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 2512971,
+    "album": "Now That's What I Call Music! 39",
+    "s": 196,
+    "word": true,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ },
+ {
+  "slug": "younger-and-hotter-than-me",
+  "title": "Younger And Hotter Than Me",
+  "audio_s": 189,
+  "candidates": [
+   {
+    "id": 18161230,
+    "album": "I Said I Love You First",
+    "s": 189,
+    "word": true,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 18621076,
+    "album": "I Said I Love You First...",
+    "s": 189,
+    "word": false,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 22355609,
+    "album": "I Said I Love You First... And You Said It Back",
+    "s": 189,
+    "word": false,
+    "lrc": true,
+    "file": true
+   },
+   {
+    "id": 37586022,
+    "album": "I Said I Love You First (Explicit)",
+    "s": 189,
+    "word": false,
+    "lrc": true,
+    "file": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,96 @@
+From dc06f1c90138ff2c4e4a8f25fcd549e67e2f0b21 Mon Sep 17 00:00:00 2001
+From: Arena Agent <agent@arena.ai>
+Date: Sat, 12 Dec 2026 09:48:32 +0000
+Subject: [PATCH] class v2: one short class (5-8 min), 2 checks per takeaway,
+ answer reasons
+
+The short-class framework (drafts/CLASS_FRAMEWORK_FA.md in reedance-doc) needs
+different numbers than the 15-20 minute design:
+- Q2: 5-8 min single class (no quick/full modes)
+- Q3: 8-13 checks, a repeated type after a takeaway is allowed
+- Q4: first check >= 1:30, max three checks in a row
+- Q5: 8-16 repeats
+- Q8: grammar, practice and recap; rewrite/pronunciation are optional now
+- Q9: model share 12-45%
+---
+ src/shared/songClass.ts          | 27 ++++++++++-----------------
+ tests/validate-draft-cli.test.ts |  2 +-
+ 2 files changed, 11 insertions(+), 18 deletions(-)
+
+diff --git a/src/shared/songClass.ts b/src/shared/songClass.ts
+index 925e426..f534738 100644
+--- a/src/shared/songClass.ts
++++ b/src/shared/songClass.ts
+@@ -1422,30 +1422,24 @@ export function validateClassQuality(cls: SongClass | undefined, content: DraftC
+   const out: Issue[] = [];
+   const estimate = estimateClass(cls, content.lyrics ?? []);
+   const minutes = (ms: number): string => (ms / 60000).toFixed(1);
+-  if (estimate.fullMs < 13 * 60000 || estimate.fullMs > 23 * 60000)
+-    out.push(warn("class", `Q2 the full class is about ${minutes(estimate.fullMs)} min (aim 15–20, allowed 13–23)`));
+-  if (estimate.quickMs < 7 * 60000 || estimate.quickMs > 13 * 60000)
+-    out.push(warn("class", `Q2 the quick class is about ${minutes(estimate.quickMs)} min (aim 8–12, allowed 7–13)`));
+-  if (estimate.checks < 8 || estimate.checks > 14) out.push(warn("class", `Q3 ${estimate.checks} checks (8–14)`));
++  // v2 framework (drafts/CLASS_FRAMEWORK_FA.md): one short class, 5–8 min, 2–3 checks per takeaway.
++  if (estimate.fullMs < 5 * 60000 || estimate.fullMs > 8 * 60000)
++    out.push(warn("class", `Q2 the class is about ${minutes(estimate.fullMs)} min (aim 6–7, allowed 5–8)`));
++  if (estimate.checks < 8 || estimate.checks > 13) out.push(warn("class", `Q3 ${estimate.checks} checks (8–13)`));
+   const missing = CHECK_TYPES.filter((type) => estimate.checkTypes[type] === 0);
+   if (missing.length) out.push(warn("class", `Q3 check types missing: ${missing.join(", ")}`));
+-  for (const type of CHECK_TYPES)
+-    if (estimate.checks > 0 && estimate.checkTypes[type] / estimate.checks > 0.4) out.push(warn("class", `Q3 more than 40% of the checks are ${type}`));
+-  if (estimate.quickChecks < 5) out.push(warn("class", `Q3 the quick class asks only ${estimate.quickChecks} checks (≥ 5)`));
++  // v2: a question cluster after each takeaway is the point, so a repeated type is fine.
+   const refs = allSteps(cls);
+-  let lastCheckEnd: number | null = null;
+   let firstCheck = true;
+   refs.forEach((ref, index) => {
+     if (!isCheckStep(ref.step)) return;
+     const start = estimate.stepStartMs.get(ref.step.id) ?? 0;
+-    if (index > 0 && isCheckStep(refs[index - 1].step)) out.push(warn(stepPath(ref.step.id), "Q4 two checks in a row"));
+-    if (firstCheck && start < 120_000) out.push(warn(stepPath(ref.step.id), `Q4 the first check comes at ${formatClock(start)} (≥ 2:00)`));
+-    if (lastCheckEnd !== null && start - lastCheckEnd < 60_000)
+-      out.push(warn(stepPath(ref.step.id), `Q4 only ${Math.round((start - lastCheckEnd) / 1000)} s of teaching since the previous check (≥ 60 s)`));
++    if (index >= 3 && isCheckStep(refs[index - 1].step) && isCheckStep(refs[index - 2].step) && isCheckStep(refs[index - 3].step))
++      out.push(warn(stepPath(ref.step.id), "Q4 more than three checks in a row"));
++    if (firstCheck && start < 90_000) out.push(warn(stepPath(ref.step.id), `Q4 the first check comes at ${formatClock(start)} (≥ 1:30)`));
+     firstCheck = false;
+-    lastCheckEnd = start + (estimate.stepMs.get(ref.step.id) ?? 0);
+   });
+-  if (estimate.pauseFor < 15 || estimate.pauseFor > 40) out.push(warn("class", `Q5 ${estimate.pauseFor} repeat-after-me pauses (15–40)`));
++  if (estimate.pauseFor < 8 || estimate.pauseFor > 16) out.push(warn("class", `Q5 ${estimate.pauseFor} repeat-after-me pauses (8–16)`));
+   for (const segment of cls.segments ?? []) {
+     if (segment.track === "teacher" && [...segment.text].length > 160)
+       out.push(warn(`class.segments.${segment.id}`, `Q7 teacher segment ${segment.id} is longer than 160 characters`));
+@@ -1455,7 +1449,6 @@ export function validateClassQuality(cls: SongClass | undefined, content: DraftC
+   const kinds = new Set(refs.map((ref) => ref.step.kind));
+   const needed: [string, boolean][] = [
+     ["grammar", kinds.has("grammar")],
+-    ["rewrite or pronunciation", kinds.has("rewrite") || kinds.has("pronunciation")],
+     ["practice", kinds.has("practice")],
+     ["recap", kinds.has("recap")],
+   ];
+@@ -1463,7 +1456,7 @@ export function validateClassQuality(cls: SongClass | undefined, content: DraftC
+   const totalChars = estimate.teacherChars + estimate.modelChars;
+   if (totalChars > 0) {
+     const share = estimate.modelChars / totalChars;
+-    if (share < 0.15 || share > 0.35) out.push(warn("class", `Q9 the model voice is ${Math.round(share * 100)}% of the text (15–35%)`));
++    if (share < 0.12 || share > 0.45) out.push(warn("class", `Q9 the model voice is ${Math.round(share * 100)}% of the text (12–45%)`));
+   }
+   const sung = new Set<string>();
+   const ids = (content.lyrics ?? []).map((line) => line.id);
+diff --git a/tests/validate-draft-cli.test.ts b/tests/validate-draft-cli.test.ts
+index cb4be66..e27e64c 100644
+--- a/tests/validate-draft-cli.test.ts
++++ b/tests/validate-draft-cli.test.ts
+@@ -99,7 +99,7 @@ test("validate:draft runs the song class rules: S1–S16 block, U/Q are quality,
+   const ok = run(classFixture);
+   assert.equal(ok.code, 0, ok.out);
+   assert.match(ok.out, /class=\d+:\d\d\/\d+:\d\d classChecks=\d+\(quick \d+\) pauseFor=\d+/);
+-  assert.match(ok.out, /quality +class: Q2 the full class is about/, "the short fixture class is reported by the Q rules");
++  assert.match(ok.out, /quality +class: Q3 6 checks \(8–13\)/, "the short fixture class is reported by the Q rules");
+   assert.equal(run(classFixture, "--strict").code, 1, "Q issues block in strict mode");
+ 
+   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rd-class-"));
+-- 
+2.39.5
+

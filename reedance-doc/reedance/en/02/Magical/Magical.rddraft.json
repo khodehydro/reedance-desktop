@@ -1,0 +1,6267 @@
+{
+  "draftSchemaVersion": 1,
+  "songId": "magical",
+  "targetLanguage": "en",
+  "locale": "en-US",
+  "title": "Magical",
+  "artist": "Ed Sheeran",
+  "level": "B1",
+  "createdAt": "2026-12-18T12:00:00Z",
+  "generator": "Arena Reedance content agent — Ed Sheeran lesson authoring",
+  "authorNotes": "Lesson on Magical; focus: the wonder of new love.",
+  "sources": {
+    "lyrics": {
+      "description": "Raw lyrics from https://github.com/khodehydro/reedance-doc / reedance/en/02/Magical/Magical.txt",
+      "rightsStatus": "unverified",
+      "sourceReference": "reedance/en/02/Magical/Magical.txt"
+    },
+    "lesson": {
+      "description": "Original educational content (translations, glosses, notes, questions, story) written for Reedance",
+      "rightsStatus": "documented"
+    }
+  },
+  "credits": {
+    "lyrics": "Ed Sheeran — Magical (lyrics © their respective owners)",
+    "noticeFa": "متن ترانه متعلق به صاحبان حقوق آن است و فقط برای آموزش زبان استفاده شده است.",
+    "noticeEn": "Lyrics belong to their respective owners and are used for language learning."
+  },
+  "lyrics": [
+    {
+      "id": "line-1",
+      "text": "One touch, electric shock",
+      "translationFa": "یک لمس، مثل شوک الکتریکی",
+      "translationEn": "One touch, electric shock",
+      "tokens": [
+        {
+          "surface": "One",
+          "translationFa": "یک (عدد)",
+          "translationEn": "one",
+          "lexemeId": "en:one"
+        },
+        {
+          "surface": "touch,",
+          "translationFa": "touch",
+          "translationEn": "touch",
+          "lexemeId": "en:touch"
+        },
+        {
+          "surface": "electric",
+          "translationFa": "electric",
+          "translationEn": "electric",
+          "lexemeId": "en:electric"
+        },
+        {
+          "surface": "shock",
+          "translationFa": "shock",
+          "translationEn": "shock",
+          "lexemeId": "en:shock"
+        }
+      ]
+    },
+    {
+      "id": "line-2",
+      "text": "Eyes locked, like, did you feel that too?",
+      "translationFa": "نگاه‌ها قفل شد؛ تو هم آن حس رو داشتی؟",
+      "translationEn": "Eyes locked, like, did you feel that too?",
+      "tokens": [
+        {
+          "surface": "Eyes",
+          "translationFa": "چشم‌ها",
+          "translationEn": "eyes",
+          "lexemeId": "en:eyes"
+        },
+        {
+          "surface": "locked,",
+          "translationFa": "locked",
+          "translationEn": "locked",
+          "lexemeId": "en:locked"
+        },
+        {
+          "surface": "like,",
+          "translationFa": "like",
+          "translationEn": "like",
+          "lexemeId": "en:like"
+        },
+        {
+          "surface": "did",
+          "translationFa": "انجام داد؛ فعل کمکی گذشته",
+          "translationEn": "do (past)"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "feel",
+          "translationFa": "احساس کردن",
+          "translationEn": "feel",
+          "lexemeId": "en:feel"
+        },
+        {
+          "surface": "that",
+          "translationFa": "آن / که",
+          "translationEn": "that",
+          "lexemeId": "en:that"
+        },
+        {
+          "surface": "too?",
+          "translationFa": "همچنین، بیش‌ازحد",
+          "translationEn": "too",
+          "lexemeId": "en:too"
+        }
+      ]
+    },
+    {
+      "id": "line-3",
+      "text": "World stops, just us",
+      "translationFa": "دنیا می‌ایستد؛ فقط من و تو",
+      "translationEn": "World stops, just us",
+      "tokens": [
+        {
+          "surface": "World",
+          "translationFa": "world",
+          "translationEn": "world",
+          "lexemeId": "en:world"
+        },
+        {
+          "surface": "stops,",
+          "translationFa": "stops",
+          "translationEn": "stops",
+          "lexemeId": "en:stops"
+        },
+        {
+          "surface": "just",
+          "translationFa": "just",
+          "translationEn": "just",
+          "lexemeId": "en:just"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-4",
+      "text": "Here under dots in the darkness",
+      "translationFa": "اینجا زیر نقطه‌نورها در تاریکی",
+      "translationEn": "Here under dots in the darkness",
+      "tokens": [
+        {
+          "surface": "Here",
+          "translationFa": "اینجا",
+          "translationEn": "here",
+          "lexemeId": "en:here"
+        },
+        {
+          "surface": "under",
+          "translationFa": "under",
+          "translationEn": "under",
+          "lexemeId": "en:under"
+        },
+        {
+          "surface": "dots",
+          "translationFa": "dots",
+          "translationEn": "dots",
+          "lexemeId": "en:dots"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، داخل",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the (definite article)",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "darkness",
+          "translationFa": "darkness",
+          "translationEn": "darkness",
+          "lexemeId": "en:darkness"
+        }
+      ]
+    },
+    {
+      "id": "line-5",
+      "text": "Of the blue, out of the blue",
+      "translationFa": "در آبیِ شب، ناگهان",
+      "translationEn": "Of the blue, out of the blue",
+      "tokens": [
+        {
+          "surface": "Of",
+          "translationFa": "از، ـِ",
+          "translationEn": "of",
+          "lexemeId": "en:of"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the (definite article)",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "blue,",
+          "translationFa": "آبی",
+          "translationEn": "blue",
+          "lexemeId": "en:blue"
+        },
+        {
+          "surface": "out",
+          "translationFa": "بیرون",
+          "translationEn": "out",
+          "lexemeId": "en:out"
+        },
+        {
+          "surface": "of",
+          "translationFa": "از، ـِ",
+          "translationEn": "of",
+          "lexemeId": "en:of"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the (definite article)",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "blue",
+          "translationFa": "آبی",
+          "translationEn": "blue",
+          "lexemeId": "en:blue"
+        }
+      ]
+    },
+    {
+      "id": "line-6",
+      "text": "Is this how it feels to be in love?",
+      "translationFa": "عاشق‌شدن همین حسی دارد؟",
+      "translationEn": "Is this how it feels to be in love?",
+      "tokens": [
+        {
+          "surface": "Is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "how",
+          "translationFa": "چطور، چقدر",
+          "translationEn": "how",
+          "lexemeId": "en:how"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        },
+        {
+          "surface": "feels",
+          "translationFa": "احساس کردن",
+          "translationEn": "feel"
+        },
+        {
+          "surface": "to",
+          "translationFa": "به، برای (نشانهٔ مصدر)",
+          "translationEn": "to; infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "be",
+          "translationFa": "بودن، شدن",
+          "translationEn": "to be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، داخل",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "love?",
+          "translationFa": "دوست داشتن",
+          "translationEn": "love",
+          "lexemeId": "en:love"
+        }
+      ]
+    },
+    {
+      "id": "line-7",
+      "text": "This is magical, this is magical",
+      "translationFa": "این جادویی است، واقعاً جادویی است",
+      "translationEn": "This is magical, this is magical",
+      "tokens": [
+        {
+          "surface": "This",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical,",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        }
+      ]
+    },
+    {
+      "id": "line-8",
+      "text": "Is this how it feels to be in love?",
+      "translationFa": "عاشق‌شدن همین حسی دارد؟",
+      "translationEn": "Is this how it feels to be in love?",
+      "tokens": [
+        {
+          "surface": "Is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "how",
+          "translationFa": "چطور، چقدر",
+          "translationEn": "how",
+          "lexemeId": "en:how"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        },
+        {
+          "surface": "feels",
+          "translationFa": "احساس کردن",
+          "translationEn": "feel"
+        },
+        {
+          "surface": "to",
+          "translationFa": "به، برای (نشانهٔ مصدر)",
+          "translationEn": "to; infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "be",
+          "translationFa": "بودن، شدن",
+          "translationEn": "to be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، داخل",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "love?",
+          "translationFa": "دوست داشتن",
+          "translationEn": "love",
+          "lexemeId": "en:love"
+        }
+      ]
+    },
+    {
+      "id": "line-9",
+      "text": "This is magical, this is magical",
+      "translationFa": "این جادویی است، واقعاً جادویی است",
+      "translationEn": "This is magical, this is magical",
+      "tokens": [
+        {
+          "surface": "This",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical,",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        }
+      ]
+    },
+    {
+      "id": "line-10",
+      "text": "Our lips barely one inch",
+      "translationFa": "لب‌هایمان فقط یک اینچ از هم فاصله دارند",
+      "translationEn": "Our lips barely one inch",
+      "tokens": [
+        {
+          "surface": "Our",
+          "translationFa": "مال ما، ـِ ما",
+          "translationEn": "our",
+          "lexemeId": "en:our"
+        },
+        {
+          "surface": "lips",
+          "translationFa": "lips",
+          "translationEn": "lips",
+          "lexemeId": "en:lips"
+        },
+        {
+          "surface": "barely",
+          "translationFa": "barely",
+          "translationEn": "barely",
+          "lexemeId": "en:barely"
+        },
+        {
+          "surface": "one",
+          "translationFa": "یک (عدد)",
+          "translationEn": "one",
+          "lexemeId": "en:one"
+        },
+        {
+          "surface": "inch",
+          "translationFa": "inch",
+          "translationEn": "inch",
+          "lexemeId": "en:inch"
+        }
+      ]
+    },
+    {
+      "id": "line-11",
+      "text": "Your skin brushed by my fingertips",
+      "translationFa": "نوک انگشتانم به پوستت می‌ساید",
+      "translationEn": "Your skin brushed by my fingertips",
+      "tokens": [
+        {
+          "surface": "Your",
+          "translationFa": "مال تو، ـِ تو",
+          "translationEn": "your",
+          "lexemeId": "en:your"
+        },
+        {
+          "surface": "skin",
+          "translationFa": "skin",
+          "translationEn": "skin",
+          "lexemeId": "en:skin"
+        },
+        {
+          "surface": "brushed",
+          "translationFa": "brushed",
+          "translationEn": "brushed",
+          "lexemeId": "en:brushed"
+        },
+        {
+          "surface": "by",
+          "translationFa": "توسط، کنار",
+          "translationEn": "by",
+          "lexemeId": "en:by"
+        },
+        {
+          "surface": "my",
+          "translationFa": "مال من، ـِ من",
+          "translationEn": "my",
+          "lexemeId": "en:my"
+        },
+        {
+          "surface": "fingertips",
+          "translationFa": "fingertips",
+          "translationEn": "fingertips",
+          "lexemeId": "en:fingertips"
+        }
+      ]
+    },
+    {
+      "id": "line-12",
+      "text": "Mornings, white mist",
+      "translationFa": "صبح‌ها، مهِ سفید",
+      "translationEn": "Mornings, white mist",
+      "tokens": [
+        {
+          "surface": "Mornings,",
+          "translationFa": "mornings",
+          "translationEn": "mornings",
+          "lexemeId": "en:mornings"
+        },
+        {
+          "surface": "white",
+          "translationFa": "white",
+          "translationEn": "white",
+          "lexemeId": "en:white"
+        },
+        {
+          "surface": "mist",
+          "translationFa": "mist",
+          "translationEn": "mist",
+          "lexemeId": "en:mist"
+        }
+      ]
+    },
+    {
+      "id": "line-13",
+      "text": "So delicate, covers as we begin",
+      "translationFa": "آن‌قدر لطیف که با آغازمان همه‌چیز رو می‌پوشاند",
+      "translationEn": "So delicate, covers as we begin",
+      "tokens": [
+        {
+          "surface": "So",
+          "translationFa": "این‌قدر، پس",
+          "translationEn": "so",
+          "lexemeId": "en:so"
+        },
+        {
+          "surface": "delicate,",
+          "translationFa": "delicate",
+          "translationEn": "delicate",
+          "lexemeId": "en:delicate"
+        },
+        {
+          "surface": "covers",
+          "translationFa": "covers",
+          "translationEn": "covers",
+          "lexemeId": "en:covers"
+        },
+        {
+          "surface": "as",
+          "translationFa": "مثل، وقتی که",
+          "translationEn": "as",
+          "lexemeId": "en:as"
+        },
+        {
+          "surface": "we",
+          "translationFa": "ما",
+          "translationEn": "we",
+          "lexemeId": "en:we"
+        },
+        {
+          "surface": "begin",
+          "translationFa": "begin",
+          "translationEn": "begin",
+          "lexemeId": "en:begin"
+        }
+      ]
+    },
+    {
+      "id": "line-14",
+      "text": "As we begin",
+      "translationFa": "همان‌طور که آغاز می‌کنیم",
+      "translationEn": "As we begin",
+      "tokens": [
+        {
+          "surface": "As",
+          "translationFa": "مثل، وقتی که",
+          "translationEn": "as",
+          "lexemeId": "en:as"
+        },
+        {
+          "surface": "we",
+          "translationFa": "ما",
+          "translationEn": "we",
+          "lexemeId": "en:we"
+        },
+        {
+          "surface": "begin",
+          "translationFa": "begin",
+          "translationEn": "begin",
+          "lexemeId": "en:begin"
+        }
+      ]
+    },
+    {
+      "id": "line-15",
+      "text": "Is this how it feels to be in love?",
+      "translationFa": "عاشق‌شدن همین حسی دارد؟",
+      "translationEn": "Is this how it feels to be in love?",
+      "tokens": [
+        {
+          "surface": "Is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "how",
+          "translationFa": "چطور، چقدر",
+          "translationEn": "how",
+          "lexemeId": "en:how"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        },
+        {
+          "surface": "feels",
+          "translationFa": "احساس کردن",
+          "translationEn": "feel"
+        },
+        {
+          "surface": "to",
+          "translationFa": "به، برای (نشانهٔ مصدر)",
+          "translationEn": "to; infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "be",
+          "translationFa": "بودن، شدن",
+          "translationEn": "to be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، داخل",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "love?",
+          "translationFa": "دوست داشتن",
+          "translationEn": "love",
+          "lexemeId": "en:love"
+        }
+      ]
+    },
+    {
+      "id": "line-16",
+      "text": "This is magical, this is magical",
+      "translationFa": "این جادویی است، واقعاً جادویی است",
+      "translationEn": "This is magical, this is magical",
+      "tokens": [
+        {
+          "surface": "This",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical,",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        }
+      ]
+    },
+    {
+      "id": "line-17",
+      "text": "Is this how it feels to be in love?",
+      "translationFa": "عاشق‌شدن همین حسی دارد؟",
+      "translationEn": "Is this how it feels to be in love?",
+      "tokens": [
+        {
+          "surface": "Is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "how",
+          "translationFa": "چطور، چقدر",
+          "translationEn": "how",
+          "lexemeId": "en:how"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        },
+        {
+          "surface": "feels",
+          "translationFa": "احساس کردن",
+          "translationEn": "feel"
+        },
+        {
+          "surface": "to",
+          "translationFa": "به، برای (نشانهٔ مصدر)",
+          "translationEn": "to; infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "be",
+          "translationFa": "بودن، شدن",
+          "translationEn": "to be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، داخل",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "love?",
+          "translationFa": "دوست داشتن",
+          "translationEn": "love",
+          "lexemeId": "en:love"
+        }
+      ]
+    },
+    {
+      "id": "line-18",
+      "text": "This is magical, this is magical",
+      "translationFa": "این جادویی است، واقعاً جادویی است",
+      "translationEn": "This is magical, this is magical",
+      "tokens": [
+        {
+          "surface": "This",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical,",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        }
+      ]
+    },
+    {
+      "id": "line-19",
+      "text": "Pa-pa-pa-pa-pa-pa",
+      "translationFa": "(پا-پا-پا-پا-پا-پا)",
+      "translationEn": "(Pa-pa-pa-pa-pa-pa)",
+      "tokens": [
+        {
+          "surface": "(Pa-pa-pa-pa-pa-pa)",
+          "translationFa": "آوای ریتمیک",
+          "translationEn": "rhythmic vocalization"
+        }
+      ]
+    },
+    {
+      "id": "line-20",
+      "text": "Pa-pa-pa-pa-pa-pa",
+      "translationFa": "(پا-پا-پا-پا-پا-پا)",
+      "translationEn": "(Pa-pa-pa-pa-pa-pa)",
+      "tokens": [
+        {
+          "surface": "(Pa-pa-pa-pa-pa-pa)",
+          "translationFa": "آوای ریتمیک",
+          "translationEn": "rhythmic vocalization"
+        }
+      ]
+    },
+    {
+      "id": "line-21",
+      "text": "Silence is filled as time stands still",
+      "translationFa": "سکوت پُر می‌شه و زمان از حرکت می‌ایستد",
+      "translationEn": "Silence is filled as time stands still",
+      "tokens": [
+        {
+          "surface": "Silence",
+          "translationFa": "سکوت",
+          "translationEn": "silence",
+          "lexemeId": "en:silence"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "filled",
+          "translationFa": "filled",
+          "translationEn": "filled",
+          "lexemeId": "en:filled"
+        },
+        {
+          "surface": "as",
+          "translationFa": "مثل، وقتی که",
+          "translationEn": "as",
+          "lexemeId": "en:as"
+        },
+        {
+          "surface": "time",
+          "translationFa": "زمان",
+          "translationEn": "time",
+          "lexemeId": "en:time"
+        },
+        {
+          "surface": "stands",
+          "translationFa": "stands",
+          "translationEn": "stands",
+          "lexemeId": "en:stands"
+        },
+        {
+          "surface": "still",
+          "translationFa": "still",
+          "translationEn": "still",
+          "lexemeId": "en:still"
+        }
+      ]
+    },
+    {
+      "id": "line-22",
+      "text": "Our thoughts in the open room",
+      "translationFa": "فکرهایمان در اتاقِ بی‌پرده",
+      "translationEn": "Our thoughts in the open room",
+      "tokens": [
+        {
+          "surface": "Our",
+          "translationFa": "مال ما، ـِ ما",
+          "translationEn": "our",
+          "lexemeId": "en:our"
+        },
+        {
+          "surface": "thoughts",
+          "translationFa": "thoughts",
+          "translationEn": "thoughts",
+          "lexemeId": "en:thoughts"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، داخل",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the (definite article)",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "open",
+          "translationFa": "open",
+          "translationEn": "open",
+          "lexemeId": "en:open"
+        },
+        {
+          "surface": "room",
+          "translationFa": "room",
+          "translationEn": "room",
+          "lexemeId": "en:room"
+        }
+      ]
+    },
+    {
+      "id": "line-23",
+      "text": "Lay here until the sun distills",
+      "translationFa": "اینجا دراز بکش تا خورشید بیرون بکشد",
+      "translationEn": "Lay here until the sun distills",
+      "tokens": [
+        {
+          "surface": "Lay",
+          "translationFa": "lay",
+          "translationEn": "lay",
+          "lexemeId": "en:lay"
+        },
+        {
+          "surface": "here",
+          "translationFa": "اینجا",
+          "translationEn": "here",
+          "lexemeId": "en:here"
+        },
+        {
+          "surface": "until",
+          "translationFa": "until",
+          "translationEn": "until",
+          "lexemeId": "en:until"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the (definite article)",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "sun",
+          "translationFa": "خورشید",
+          "translationEn": "sun",
+          "lexemeId": "en:sun"
+        },
+        {
+          "surface": "distills",
+          "translationFa": "distills",
+          "translationEn": "distills",
+          "lexemeId": "en:distills"
+        }
+      ]
+    },
+    {
+      "id": "line-24",
+      "text": "Its light for the perfect view",
+      "translationFa": "نورش رو برای منظره‌ای بی‌نقص",
+      "translationEn": "Its light for the perfect view",
+      "tokens": [
+        {
+          "surface": "Its",
+          "translationFa": "مال آن، ـِ آن",
+          "translationEn": "its",
+          "lexemeId": "en:its"
+        },
+        {
+          "surface": "light",
+          "translationFa": "نور",
+          "translationEn": "light",
+          "lexemeId": "en:light"
+        },
+        {
+          "surface": "for",
+          "translationFa": "برای، به‌خاطر",
+          "translationEn": "for",
+          "lexemeId": "en:for"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the (definite article)",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "perfect",
+          "translationFa": "perfect",
+          "translationEn": "perfect",
+          "lexemeId": "en:perfect"
+        },
+        {
+          "surface": "view",
+          "translationFa": "view",
+          "translationEn": "view",
+          "lexemeId": "en:view"
+        }
+      ]
+    },
+    {
+      "id": "line-25",
+      "text": "Now I'm with you",
+      "translationFa": "حالا من با توام",
+      "translationEn": "Now I'm with you",
+      "tokens": [
+        {
+          "surface": "Now",
+          "translationFa": "حالا، اکنون",
+          "translationEn": "now",
+          "lexemeId": "en:now"
+        },
+        {
+          "surface": "I'm",
+          "translationFa": "i'm",
+          "translationEn": "i'm",
+          "lexemeId": "en:i-m"
+        },
+        {
+          "surface": "with",
+          "translationFa": "با، به‌همراه",
+          "translationEn": "with",
+          "lexemeId": "en:with"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        }
+      ]
+    },
+    {
+      "id": "line-26",
+      "text": "Is this how it feels to be in love?",
+      "translationFa": "عاشق‌شدن همین حسی دارد؟",
+      "translationEn": "Is this how it feels to be in love?",
+      "tokens": [
+        {
+          "surface": "Is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "how",
+          "translationFa": "چطور، چقدر",
+          "translationEn": "how",
+          "lexemeId": "en:how"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        },
+        {
+          "surface": "feels",
+          "translationFa": "احساس کردن",
+          "translationEn": "feel"
+        },
+        {
+          "surface": "to",
+          "translationFa": "به، برای (نشانهٔ مصدر)",
+          "translationEn": "to; infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "be",
+          "translationFa": "بودن، شدن",
+          "translationEn": "to be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، داخل",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "love?",
+          "translationFa": "دوست داشتن",
+          "translationEn": "love",
+          "lexemeId": "en:love"
+        }
+      ]
+    },
+    {
+      "id": "line-27",
+      "text": "This is magical, this is magical",
+      "translationFa": "این جادویی است، واقعاً جادویی است",
+      "translationEn": "This is magical, this is magical",
+      "tokens": [
+        {
+          "surface": "This",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical,",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        }
+      ]
+    },
+    {
+      "id": "line-28",
+      "text": "Is this how it feels to be in love?",
+      "translationFa": "عاشق‌شدن همین حسی دارد؟",
+      "translationEn": "Is this how it feels to be in love?",
+      "tokens": [
+        {
+          "surface": "Is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "how",
+          "translationFa": "چطور، چقدر",
+          "translationEn": "how",
+          "lexemeId": "en:how"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        },
+        {
+          "surface": "feels",
+          "translationFa": "احساس کردن",
+          "translationEn": "feel"
+        },
+        {
+          "surface": "to",
+          "translationFa": "به، برای (نشانهٔ مصدر)",
+          "translationEn": "to; infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "be",
+          "translationFa": "بودن، شدن",
+          "translationEn": "to be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، داخل",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "love?",
+          "translationFa": "دوست داشتن",
+          "translationEn": "love",
+          "lexemeId": "en:love"
+        }
+      ]
+    },
+    {
+      "id": "line-29",
+      "text": "This is magical, this is magical",
+      "translationFa": "این جادویی است، واقعاً جادویی است",
+      "translationEn": "This is magical, this is magical",
+      "tokens": [
+        {
+          "surface": "This",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical,",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        },
+        {
+          "surface": "this",
+          "translationFa": "این",
+          "translationEn": "this",
+          "lexemeId": "en:this"
+        },
+        {
+          "surface": "is",
+          "translationFa": "است؛ هست",
+          "translationEn": "be (present)"
+        },
+        {
+          "surface": "magical",
+          "translationFa": "magical",
+          "translationEn": "magical",
+          "lexemeId": "en:magical"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "lexemeId": "en:the",
+      "lemma": "the",
+      "normalizedKey": "the",
+      "translationFa": "حرف تعریف معین، آنِ مشخص",
+      "translationEn": "the (definite article)",
+      "ipa": "/ðə/",
+      "faReading": "ذِ",
+      "partFa": "حرف تعریف",
+      "partEn": "article",
+      "tone": "apricot",
+      "example": {
+        "text": "The sun is bright.",
+        "translationFa": "خورشید روشنه.",
+        "translationEn": "The sun is bright."
+      }
+    },
+    {
+      "lexemeId": "en:a",
+      "lemma": "a",
+      "normalizedKey": "a",
+      "translationFa": "یک، حرف تعریف نکره",
+      "translationEn": "a (indefinite article)",
+      "ipa": "/ə/",
+      "faReading": "اِ",
+      "partFa": "حرف تعریف",
+      "partEn": "article",
+      "tone": "apricot",
+      "example": {
+        "text": "A dog barked.",
+        "translationFa": "یه سگ پارس کرد.",
+        "translationEn": "A dog barked."
+      }
+    },
+    {
+      "lexemeId": "en:an",
+      "lemma": "an",
+      "normalizedKey": "an",
+      "translationFa": "یک (پیش از حروف صدادار)",
+      "translationEn": "an (indefinite article)",
+      "ipa": "/æn/",
+      "faReading": "اَن",
+      "partFa": "حرف تعریف",
+      "partEn": "article",
+      "tone": "apricot",
+      "example": {
+        "text": "She is an artist.",
+        "translationFa": "اون یه هنرمنده.",
+        "translationEn": "She is an artist."
+      }
+    },
+    {
+      "lexemeId": "en:and",
+      "lemma": "and",
+      "normalizedKey": "and",
+      "translationFa": "و",
+      "translationEn": "and",
+      "ipa": "/ænd/",
+      "faReading": "اَند",
+      "partFa": "حرف ربط",
+      "partEn": "conjunction",
+      "tone": "apricot",
+      "example": {
+        "text": "Tea and coffee.",
+        "translationFa": "چای و قهوه.",
+        "translationEn": "Tea and coffee."
+      }
+    },
+    {
+      "lexemeId": "en:but",
+      "lemma": "but",
+      "normalizedKey": "but",
+      "translationFa": "ولی، اما",
+      "translationEn": "but",
+      "ipa": "/bʌt/",
+      "faReading": "بات",
+      "partFa": "حرف ربط",
+      "partEn": "conjunction",
+      "tone": "apricot",
+      "example": {
+        "text": "Tired but happy.",
+        "translationFa": "خسته ولی خوشحال.",
+        "translationEn": "Tired but happy."
+      }
+    },
+    {
+      "lexemeId": "en:or",
+      "lemma": "or",
+      "normalizedKey": "or",
+      "translationFa": "یا",
+      "translationEn": "or",
+      "ipa": "/ɔːr/",
+      "faReading": "اور",
+      "partFa": "حرف ربط",
+      "partEn": "conjunction",
+      "tone": "apricot",
+      "example": {
+        "text": "Tea or coffee?",
+        "translationFa": "چای یا قهوه؟",
+        "translationEn": "Tea or coffee?"
+      }
+    },
+    {
+      "lexemeId": "en:in",
+      "lemma": "in",
+      "normalizedKey": "in",
+      "translationFa": "در، داخل",
+      "translationEn": "in",
+      "ipa": "/ɪn/",
+      "faReading": "این",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "In the box.",
+        "translationFa": "توی جعبه.",
+        "translationEn": "In the box."
+      }
+    },
+    {
+      "lexemeId": "en:on",
+      "lemma": "on",
+      "normalizedKey": "on",
+      "translationFa": "روی، بر",
+      "translationEn": "on",
+      "ipa": "/ɒn/",
+      "faReading": "آن",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "On the table.",
+        "translationFa": "روی میز.",
+        "translationEn": "On the table."
+      }
+    },
+    {
+      "lexemeId": "en:at",
+      "lemma": "at",
+      "normalizedKey": "at",
+      "translationFa": "در (نقطه/زمان)",
+      "translationEn": "at",
+      "ipa": "/æt/",
+      "faReading": "اَت",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "At the door.",
+        "translationFa": "پشتِ در.",
+        "translationEn": "At the door."
+      }
+    },
+    {
+      "lexemeId": "en:to",
+      "lemma": "to",
+      "normalizedKey": "to",
+      "translationFa": "به، برای (نشانهٔ مصدر)",
+      "translationEn": "to; infinitive marker",
+      "ipa": "/tuː/",
+      "faReading": "تو",
+      "partFa": "حرف اضافه / نشانهٔ مصدر",
+      "partEn": "preposition / infinitive marker",
+      "tone": "apricot",
+      "example": {
+        "text": "Go to the park.",
+        "translationFa": "برو پارک.",
+        "translationEn": "Go to the park."
+      }
+    },
+    {
+      "lexemeId": "en:of",
+      "lemma": "of",
+      "normalizedKey": "of",
+      "translationFa": "از، ـِ",
+      "translationEn": "of",
+      "ipa": "/ʌv/",
+      "faReading": "آو",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "A cup of tea.",
+        "translationFa": "یه فنجون چای.",
+        "translationEn": "A cup of tea."
+      }
+    },
+    {
+      "lexemeId": "en:for",
+      "lemma": "for",
+      "normalizedKey": "for",
+      "translationFa": "برای، به‌خاطر",
+      "translationEn": "for",
+      "ipa": "/fɔːr/",
+      "faReading": "فور",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "This is for you.",
+        "translationFa": "این برای توئه.",
+        "translationEn": "This is for you."
+      }
+    },
+    {
+      "lexemeId": "en:with",
+      "lemma": "with",
+      "normalizedKey": "with",
+      "translationFa": "با، به‌همراه",
+      "translationEn": "with",
+      "ipa": "/wɪð/",
+      "faReading": "ویذ",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "With my friend.",
+        "translationFa": "با دوستم.",
+        "translationEn": "With my friend."
+      }
+    },
+    {
+      "lexemeId": "en:from",
+      "lemma": "from",
+      "normalizedKey": "from",
+      "translationFa": "از، از مبدأِ",
+      "translationEn": "from",
+      "ipa": "/frɒm/",
+      "faReading": "فرام",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "From home.",
+        "translationFa": "از خونه.",
+        "translationEn": "From home."
+      }
+    },
+    {
+      "lexemeId": "en:by",
+      "lemma": "by",
+      "normalizedKey": "by",
+      "translationFa": "توسط، کنار",
+      "translationEn": "by",
+      "ipa": "/baɪ/",
+      "faReading": "بای",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "By the window.",
+        "translationFa": "کنارِ پنجره.",
+        "translationEn": "By the window."
+      }
+    },
+    {
+      "lexemeId": "en:as",
+      "lemma": "as",
+      "normalizedKey": "as",
+      "translationFa": "مثل، وقتی که",
+      "translationEn": "as",
+      "ipa": "/æz/",
+      "faReading": "اَز",
+      "partFa": "حرف ربط / حرف اضافه",
+      "partEn": "conjunction / preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "As tall as you.",
+        "translationFa": "به قدِ تو.",
+        "translationEn": "As tall as you."
+      }
+    },
+    {
+      "lexemeId": "en:that",
+      "lemma": "that",
+      "normalizedKey": "that",
+      "translationFa": "آن / که",
+      "translationEn": "that",
+      "ipa": "/ðæt/",
+      "faReading": "ذَت",
+      "partFa": "اشاره‌گر / پیوند",
+      "partEn": "demonstrative / conjunction",
+      "tone": "apricot",
+      "example": {
+        "text": "I know that you care.",
+        "translationFa": "می‌دونم که برات مهمه.",
+        "translationEn": "I know that you care."
+      }
+    },
+    {
+      "lexemeId": "en:this",
+      "lemma": "this",
+      "normalizedKey": "this",
+      "translationFa": "این",
+      "translationEn": "this",
+      "faReading": "ذیس",
+      "partFa": "اشاره‌گر",
+      "partEn": "demonstrative",
+      "tone": "apricot",
+      "example": {
+        "text": "This book is mine.",
+        "translationFa": "این کتاب مالِ منه.",
+        "translationEn": "This book is mine."
+      },
+      "ipa": "/ðɪs/"
+    },
+    {
+      "lexemeId": "en:these",
+      "lemma": "these",
+      "normalizedKey": "these",
+      "translationFa": "اینا",
+      "translationEn": "these",
+      "ipa": "/ðiːz/",
+      "faReading": "ذیز",
+      "partFa": "اشاره‌گر",
+      "partEn": "demonstrative",
+      "tone": "apricot",
+      "example": {
+        "text": "These are ours.",
+        "translationFa": "اینا مالِ ماست.",
+        "translationEn": "These are ours."
+      }
+    },
+    {
+      "lexemeId": "en:those",
+      "lemma": "those",
+      "normalizedKey": "those",
+      "translationFa": "اونا",
+      "translationEn": "those",
+      "ipa": "/ðoʊz/",
+      "faReading": "ذوز",
+      "partFa": "اشاره‌گر",
+      "partEn": "demonstrative",
+      "tone": "apricot",
+      "example": {
+        "text": "Those are old.",
+        "translationFa": "اونا قدیمی‌ان.",
+        "translationEn": "Those are old."
+      }
+    },
+    {
+      "lexemeId": "en:i",
+      "lemma": "I",
+      "normalizedKey": "i",
+      "translationFa": "من",
+      "translationEn": "I",
+      "ipa": "/aɪ/",
+      "faReading": "آی",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "I live nearby.",
+        "translationFa": "نزدیک زندگی می‌کنم.",
+        "translationEn": "I live nearby."
+      }
+    },
+    {
+      "lexemeId": "en:you",
+      "lemma": "you",
+      "normalizedKey": "you",
+      "translationFa": "تو، شما",
+      "translationEn": "you",
+      "ipa": "/juː/",
+      "faReading": "یو",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "You are kind.",
+        "translationFa": "مهربونی.",
+        "translationEn": "You are kind."
+      }
+    },
+    {
+      "lexemeId": "en:he",
+      "lemma": "he",
+      "normalizedKey": "he",
+      "translationFa": "او (مرد)",
+      "translationEn": "he",
+      "ipa": "/hiː/",
+      "faReading": "هی",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "He is late.",
+        "translationFa": "دیر کرده.",
+        "translationEn": "He is late."
+      }
+    },
+    {
+      "lexemeId": "en:she",
+      "lemma": "she",
+      "normalizedKey": "she",
+      "translationFa": "او (زن)",
+      "translationEn": "she",
+      "ipa": "/ʃiː/",
+      "faReading": "شی",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "She smiled.",
+        "translationFa": "لبخند زد.",
+        "translationEn": "She smiled."
+      }
+    },
+    {
+      "lexemeId": "en:it",
+      "lemma": "it",
+      "normalizedKey": "it",
+      "translationFa": "آن، این موضوع",
+      "translationEn": "it",
+      "ipa": "/ɪt/",
+      "faReading": "اِت",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "It is cold.",
+        "translationFa": "سرده.",
+        "translationEn": "It is cold."
+      }
+    },
+    {
+      "lexemeId": "en:we",
+      "lemma": "we",
+      "normalizedKey": "we",
+      "translationFa": "ما",
+      "translationEn": "we",
+      "ipa": "/wiː/",
+      "faReading": "وی",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "We are ready.",
+        "translationFa": "آماده‌ایم.",
+        "translationEn": "We are ready."
+      }
+    },
+    {
+      "lexemeId": "en:they",
+      "lemma": "they",
+      "normalizedKey": "they",
+      "translationFa": "اونا",
+      "translationEn": "they",
+      "ipa": "/ðeɪ/",
+      "faReading": "ذِی",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "They left.",
+        "translationFa": "رفتن.",
+        "translationEn": "They left."
+      }
+    },
+    {
+      "lexemeId": "en:me",
+      "lemma": "me",
+      "normalizedKey": "me",
+      "translationFa": "مرا، به من",
+      "translationEn": "me",
+      "ipa": "/miː/",
+      "faReading": "می",
+      "partFa": "ضمیر مفعول",
+      "partEn": "object pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "Call me.",
+        "translationFa": "بهم زنگ بزن.",
+        "translationEn": "Call me."
+      }
+    },
+    {
+      "lexemeId": "en:him",
+      "lemma": "him",
+      "normalizedKey": "him",
+      "translationFa": "او رو (مرد)",
+      "translationEn": "him",
+      "ipa": "/hɪm/",
+      "faReading": "هیم",
+      "partFa": "ضمیر مفعول",
+      "partEn": "object pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "I saw him.",
+        "translationFa": "دیدمش.",
+        "translationEn": "I saw him."
+      }
+    },
+    {
+      "lexemeId": "en:her",
+      "lemma": "her",
+      "normalizedKey": "her",
+      "translationFa": "او رو / ـِ او (زن)",
+      "translationEn": "her",
+      "ipa": "/hɜːr/",
+      "faReading": "هِر",
+      "partFa": "ضمیر",
+      "partEn": "object pronoun / possessive",
+      "tone": "amber",
+      "example": {
+        "text": "Her cat is small.",
+        "translationFa": "گربه‌ش کوچیکه.",
+        "translationEn": "Her cat is small."
+      }
+    },
+    {
+      "lexemeId": "en:us",
+      "lemma": "us",
+      "normalizedKey": "us",
+      "translationFa": "ما رو",
+      "translationEn": "us",
+      "ipa": "/ʌs/",
+      "faReading": "آس",
+      "partFa": "ضمیر مفعول",
+      "partEn": "object pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "Come with us.",
+        "translationFa": "بیا با ما.",
+        "translationEn": "Come with us."
+      }
+    },
+    {
+      "lexemeId": "en:them",
+      "lemma": "them",
+      "normalizedKey": "them",
+      "translationFa": "اونا رو",
+      "translationEn": "them",
+      "ipa": "/ðɛm/",
+      "faReading": "ذِم",
+      "partFa": "ضمیر مفعول",
+      "partEn": "object pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "I called them.",
+        "translationFa": "بهمون زنگ زدم.",
+        "translationEn": "I called them."
+      }
+    },
+    {
+      "lexemeId": "en:my",
+      "lemma": "my",
+      "normalizedKey": "my",
+      "translationFa": "مال من، ـِ من",
+      "translationEn": "my",
+      "ipa": "/maɪ/",
+      "faReading": "مای",
+      "partFa": "صفت ملکی",
+      "partEn": "possessive determiner",
+      "tone": "apricot",
+      "example": {
+        "text": "My name.",
+        "translationFa": "اسمِ من.",
+        "translationEn": "My name."
+      }
+    },
+    {
+      "lexemeId": "en:your",
+      "lemma": "your",
+      "normalizedKey": "your",
+      "translationFa": "مال تو، ـِ تو",
+      "translationEn": "your",
+      "ipa": "/jɔːr/",
+      "faReading": "یور",
+      "partFa": "صفت ملکی",
+      "partEn": "possessive determiner",
+      "tone": "apricot",
+      "example": {
+        "text": "Your bag.",
+        "translationFa": "کیفِ تو.",
+        "translationEn": "Your bag."
+      }
+    },
+    {
+      "lexemeId": "en:his",
+      "lemma": "his",
+      "normalizedKey": "his",
+      "translationFa": "مال او (مرد)، ـِ او",
+      "translationEn": "his",
+      "ipa": "/hɪz/",
+      "faReading": "هیز",
+      "partFa": "صفت ملکی",
+      "partEn": "possessive determiner",
+      "tone": "apricot",
+      "example": {
+        "text": "His book.",
+        "translationFa": "کتابِ اون.",
+        "translationEn": "His book."
+      }
+    },
+    {
+      "lexemeId": "en:its",
+      "lemma": "its",
+      "normalizedKey": "its",
+      "translationFa": "مال آن، ـِ آن",
+      "translationEn": "its",
+      "ipa": "/ɪts/",
+      "faReading": "اِتس",
+      "partFa": "صفت ملکی",
+      "partEn": "possessive determiner",
+      "tone": "apricot",
+      "example": {
+        "text": "The cat licked its paw.",
+        "translationFa": "گربه پنجه‌اش رو لیسید.",
+        "translationEn": "The cat licked its paw."
+      }
+    },
+    {
+      "lexemeId": "en:our",
+      "lemma": "our",
+      "normalizedKey": "our",
+      "translationFa": "مال ما، ـِ ما",
+      "translationEn": "our",
+      "ipa": "/aʊər/",
+      "faReading": "اور",
+      "partFa": "صفت ملکی",
+      "partEn": "possessive determiner",
+      "tone": "apricot",
+      "example": {
+        "text": "Our house.",
+        "translationFa": "خونهٔ ما.",
+        "translationEn": "Our house."
+      }
+    },
+    {
+      "lexemeId": "en:their",
+      "lemma": "their",
+      "normalizedKey": "their",
+      "translationFa": "مال اونا، ـِ اونا",
+      "translationEn": "their",
+      "ipa": "/ðer/",
+      "faReading": "ذِر",
+      "partFa": "صفت ملکی",
+      "partEn": "possessive determiner",
+      "tone": "apricot",
+      "example": {
+        "text": "Their dog.",
+        "translationFa": "سگِ اونا.",
+        "translationEn": "Their dog."
+      }
+    },
+    {
+      "lexemeId": "en:be",
+      "lemma": "be",
+      "normalizedKey": "be",
+      "translationFa": "بودن، شدن",
+      "translationEn": "to be",
+      "ipa": "/biː/",
+      "faReading": "بی",
+      "partFa": "فعل کمکی / ربطی",
+      "partEn": "auxiliary / linking verb",
+      "tone": "blue",
+      "example": {
+        "text": "They were happy.",
+        "translationFa": "خوشحال بودن.",
+        "translationEn": "They were happy."
+      }
+    },
+    {
+      "lexemeId": "en:do",
+      "lemma": "do",
+      "normalizedKey": "do",
+      "translationFa": "انجام دادن / نفی‌ساز",
+      "translationEn": "to do",
+      "ipa": "/duː/",
+      "faReading": "دو",
+      "partFa": "فعل کمکی / فعل",
+      "partEn": "auxiliary / verb",
+      "tone": "blue",
+      "example": {
+        "text": "I do my work.",
+        "translationFa": "کارم رو می‌کنم.",
+        "translationEn": "I do my work."
+      }
+    },
+    {
+      "lexemeId": "en:have",
+      "lemma": "have",
+      "normalizedKey": "have",
+      "translationFa": "داشتن",
+      "translationEn": "to have",
+      "ipa": "/hæv/",
+      "faReading": "هَو",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "I have time.",
+        "translationFa": "وقت دارم.",
+        "translationEn": "I have time."
+      }
+    },
+    {
+      "lexemeId": "en:will",
+      "lemma": "will",
+      "normalizedKey": "will",
+      "translationFa": "خواهد (آینده)",
+      "translationEn": "will",
+      "ipa": "/wɪl/",
+      "faReading": "ویل",
+      "partFa": "فعل کمکی",
+      "partEn": "modal verb",
+      "tone": "blue",
+      "example": {
+        "text": "I will call.",
+        "translationFa": "زنگ می‌زنم.",
+        "translationEn": "I will call."
+      }
+    },
+    {
+      "lexemeId": "en:would",
+      "lemma": "would",
+      "normalizedKey": "would",
+      "translationFa": "می‌کرد / می‌کرد (شرطی)",
+      "translationEn": "would",
+      "ipa": "/wʊd/",
+      "faReading": "وود",
+      "partFa": "فعل کمکی",
+      "partEn": "modal verb",
+      "tone": "blue",
+      "example": {
+        "text": "I would go.",
+        "translationFa": "می‌رفتم.",
+        "translationEn": "I would go."
+      }
+    },
+    {
+      "lexemeId": "en:can",
+      "lemma": "can",
+      "normalizedKey": "can",
+      "translationFa": "می‌تونه، توانستن",
+      "translationEn": "can",
+      "ipa": "/kæn/",
+      "faReading": "کَن",
+      "partFa": "فعل کمکی",
+      "partEn": "modal verb",
+      "tone": "blue",
+      "example": {
+        "text": "I can swim.",
+        "translationFa": "می‌تونم شنا کنم.",
+        "translationEn": "I can swim."
+      }
+    },
+    {
+      "lexemeId": "en:not",
+      "lemma": "not",
+      "normalizedKey": "not",
+      "translationFa": "نه، نمی‌/ناـ",
+      "translationEn": "not",
+      "ipa": "/nɒt/",
+      "faReading": "نات",
+      "partFa": "نفی‌ساز",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Not here.",
+        "translationFa": "اینجا نیست.",
+        "translationEn": "Not here."
+      }
+    },
+    {
+      "lexemeId": "en:no",
+      "lemma": "no",
+      "normalizedKey": "no",
+      "translationFa": "نه، هیچ",
+      "translationEn": "no",
+      "ipa": "/noʊ/",
+      "faReading": "نو",
+      "partFa": "نفی / صوت‌واژه",
+      "partEn": "determiner / interjection",
+      "tone": "apricot",
+      "example": {
+        "text": "No, thanks.",
+        "translationFa": "نه، ممنون.",
+        "translationEn": "No, thanks."
+      }
+    },
+    {
+      "lexemeId": "en:yes",
+      "lemma": "yes",
+      "normalizedKey": "yes",
+      "translationFa": "بله",
+      "translationEn": "yes",
+      "ipa": "/jɛs/",
+      "faReading": "یِس",
+      "partFa": "صوت‌واژه",
+      "partEn": "interjection",
+      "tone": "apricot",
+      "example": {
+        "text": "Yes please.",
+        "translationFa": "آره لطفاً.",
+        "translationEn": "Yes please."
+      }
+    },
+    {
+      "lexemeId": "en:oh",
+      "lemma": "oh",
+      "normalizedKey": "oh",
+      "translationFa": "اوه",
+      "translationEn": "oh",
+      "ipa": "/oʊ/",
+      "faReading": "او",
+      "partFa": "صوت‌واژه",
+      "partEn": "interjection",
+      "tone": "apricot",
+      "example": {
+        "text": "Oh, I see.",
+        "translationFa": "اوه، فهمیدم.",
+        "translationEn": "Oh, I see."
+      }
+    },
+    {
+      "lexemeId": "en:well",
+      "lemma": "well",
+      "normalizedKey": "well",
+      "translationFa": "خب، خوب",
+      "translationEn": "well",
+      "ipa": "/wel/",
+      "faReading": "ول",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "apricot",
+      "example": {
+        "text": "Well, let us go.",
+        "translationFa": "خب، بیا بریم.",
+        "translationEn": "Well, let us go."
+      }
+    },
+    {
+      "lexemeId": "en:so",
+      "lemma": "so",
+      "normalizedKey": "so",
+      "translationFa": "این‌قدر، پس",
+      "translationEn": "so",
+      "ipa": "/soʊ/",
+      "faReading": "سو",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "So kind.",
+        "translationFa": "این‌قدر مهربون.",
+        "translationEn": "So kind."
+      }
+    },
+    {
+      "lexemeId": "en:just",
+      "lemma": "just",
+      "normalizedKey": "just",
+      "translationFa": "فقط، همین‌الآن",
+      "translationEn": "just",
+      "faReading": "جاست",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Just a moment.",
+        "translationFa": "فقط یه لحظه.",
+        "translationEn": "Just a moment."
+      },
+      "ipa": "/dʒʌst/"
+    },
+    {
+      "lexemeId": "en:now",
+      "lemma": "now",
+      "normalizedKey": "now",
+      "translationFa": "حالا، اکنون",
+      "translationEn": "now",
+      "ipa": "/naʊ/",
+      "faReading": "ناو",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Now we go.",
+        "translationFa": "حالا می‌ریم.",
+        "translationEn": "Now we go."
+      }
+    },
+    {
+      "lexemeId": "en:when",
+      "lemma": "when",
+      "normalizedKey": "when",
+      "translationFa": "وقتی که",
+      "translationEn": "when",
+      "ipa": "/wɛn/",
+      "faReading": "وِن",
+      "partFa": "حرف ربط / قید",
+      "partEn": "conjunction / adverb",
+      "tone": "apricot",
+      "example": {
+        "text": "When you arrive.",
+        "translationFa": "وقتی رسیدی.",
+        "translationEn": "When you arrive."
+      }
+    },
+    {
+      "lexemeId": "en:what",
+      "lemma": "what",
+      "normalizedKey": "what",
+      "translationFa": "چه، چی",
+      "translationEn": "what",
+      "ipa": "/wɒt/",
+      "faReading": "وات",
+      "partFa": "ضمیر پرسشی",
+      "partEn": "interrogative pronoun",
+      "tone": "apricot",
+      "example": {
+        "text": "What is this?",
+        "translationFa": "این چیه؟",
+        "translationEn": "What is this?"
+      }
+    },
+    {
+      "lexemeId": "en:who",
+      "lemma": "who",
+      "normalizedKey": "who",
+      "translationFa": "چه کسی، کی",
+      "translationEn": "who",
+      "ipa": "/huː/",
+      "faReading": "هو",
+      "partFa": "ضمیر پرسشی",
+      "partEn": "interrogative pronoun",
+      "tone": "apricot",
+      "example": {
+        "text": "Who is that?",
+        "translationFa": "اون کیه؟",
+        "translationEn": "Who is that?"
+      }
+    },
+    {
+      "lexemeId": "en:how",
+      "lemma": "how",
+      "normalizedKey": "how",
+      "translationFa": "چطور، چقدر",
+      "translationEn": "how",
+      "ipa": "/haʊ/",
+      "faReading": "هاو",
+      "partFa": "قید پرسشی",
+      "partEn": "interrogative adverb",
+      "tone": "apricot",
+      "example": {
+        "text": "How are you?",
+        "translationFa": "چطوری؟",
+        "translationEn": "How are you?"
+      }
+    },
+    {
+      "lexemeId": "en:if",
+      "lemma": "if",
+      "normalizedKey": "if",
+      "translationFa": "اگه",
+      "translationEn": "if",
+      "ipa": "/ɪf/",
+      "faReading": "ایف",
+      "partFa": "حرف ربط",
+      "partEn": "conjunction",
+      "tone": "apricot",
+      "example": {
+        "text": "If it rains, we stay.",
+        "translationFa": "اگه بارون بیاد، می‌مونیم.",
+        "translationEn": "If it rains, we stay."
+      }
+    },
+    {
+      "lexemeId": "en:because",
+      "lemma": "because",
+      "normalizedKey": "because",
+      "translationFa": "چون، چون",
+      "translationEn": "because",
+      "ipa": "/bɪˈkɒz/",
+      "faReading": "کاز",
+      "partFa": "حرف ربط",
+      "partEn": "conjunction",
+      "tone": "apricot",
+      "example": {
+        "text": "Late because of traffic.",
+        "translationFa": "بخاطر ترافیک دیر.",
+        "translationEn": "Late because of traffic."
+      }
+    },
+    {
+      "lexemeId": "en:than",
+      "lemma": "than",
+      "normalizedKey": "than",
+      "translationFa": "از (مقایسه)",
+      "translationEn": "than",
+      "ipa": "/ðæn/",
+      "faReading": "ذَن",
+      "partFa": "حرف ربط",
+      "partEn": "conjunction",
+      "tone": "apricot",
+      "example": {
+        "text": "Bigger than me.",
+        "translationFa": "از من بزرگ‌تر.",
+        "translationEn": "Bigger than me."
+      }
+    },
+    {
+      "lexemeId": "en:all",
+      "lemma": "all",
+      "normalizedKey": "all",
+      "translationFa": "همه، تمام",
+      "translationEn": "all",
+      "ipa": "/ɔːl/",
+      "faReading": "آل",
+      "partFa": "صفت / ضمیر",
+      "partEn": "determiner / pronoun",
+      "tone": "apricot",
+      "example": {
+        "text": "All done.",
+        "translationFa": "همه‌اش تموم.",
+        "translationEn": "All done."
+      }
+    },
+    {
+      "lexemeId": "en:any",
+      "lemma": "any",
+      "normalizedKey": "any",
+      "translationFa": "هر، هیچ",
+      "translationEn": "any",
+      "ipa": "/ɛni/",
+      "faReading": "اِنی",
+      "partFa": "صفت / ضمیر",
+      "partEn": "determiner / pronoun",
+      "tone": "apricot",
+      "example": {
+        "text": "Any questions?",
+        "translationFa": "سوالی؟",
+        "translationEn": "Any questions?"
+      }
+    },
+    {
+      "lexemeId": "en:some",
+      "lemma": "some",
+      "normalizedKey": "some",
+      "translationFa": "بعضی، یک‌سری",
+      "translationEn": "some",
+      "ipa": "/sʌm/",
+      "faReading": "سام",
+      "partFa": "صفت / ضمیر",
+      "partEn": "determiner / pronoun",
+      "tone": "apricot",
+      "example": {
+        "text": "Some water.",
+        "translationFa": "یکم آب.",
+        "translationEn": "Some water."
+      }
+    },
+    {
+      "lexemeId": "en:one",
+      "lemma": "one",
+      "normalizedKey": "one",
+      "translationFa": "یک (عدد)",
+      "translationEn": "one",
+      "ipa": "/wʌn/",
+      "faReading": "وان",
+      "partFa": "عدد / ضمیر",
+      "partEn": "numeral / pronoun",
+      "tone": "apricot",
+      "example": {
+        "text": "One more.",
+        "translationFa": "یکی دیگه.",
+        "translationEn": "One more."
+      }
+    },
+    {
+      "lexemeId": "en:more",
+      "lemma": "more",
+      "normalizedKey": "more",
+      "translationFa": "بیشتر",
+      "translationEn": "more",
+      "ipa": "/mɔːr/",
+      "faReading": "مور",
+      "partFa": "صفت / قید",
+      "partEn": "determiner / adverb",
+      "tone": "mint",
+      "example": {
+        "text": "More time.",
+        "translationFa": "وقتِ بیشتر.",
+        "translationEn": "More time."
+      }
+    },
+    {
+      "lexemeId": "en:very",
+      "lemma": "very",
+      "normalizedKey": "very",
+      "translationFa": "خیلی، بسیار",
+      "translationEn": "very",
+      "ipa": "/ˈvɛri/",
+      "faReading": "وِری",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Very good.",
+        "translationFa": "خیلی خوب.",
+        "translationEn": "Very good."
+      }
+    },
+    {
+      "lexemeId": "en:too",
+      "lemma": "too",
+      "normalizedKey": "too",
+      "translationFa": "همچنین، بیش‌ازحد",
+      "translationEn": "too",
+      "ipa": "/tuː/",
+      "faReading": "تو",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Me too.",
+        "translationFa": "منم همین‌طور.",
+        "translationEn": "Me too."
+      }
+    },
+    {
+      "lexemeId": "en:also",
+      "lemma": "also",
+      "normalizedKey": "also",
+      "translationFa": "همچنین، هم",
+      "translationEn": "also",
+      "ipa": "/ˈɔːlsoʊ/",
+      "faReading": "آلسو",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "I also like it.",
+        "translationFa": "منم دوستش دارم.",
+        "translationEn": "I also like it."
+      }
+    },
+    {
+      "lexemeId": "en:only",
+      "lemma": "only",
+      "normalizedKey": "only",
+      "translationFa": "فقط، تنها",
+      "translationEn": "only",
+      "ipa": "/ˈoʊnli/",
+      "faReading": "اونلی",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Only you.",
+        "translationFa": "فقط تو.",
+        "translationEn": "Only you."
+      }
+    },
+    {
+      "lexemeId": "en:still",
+      "lemma": "still",
+      "normalizedKey": "still",
+      "translationFa": "هنوز، باز هم",
+      "translationEn": "still",
+      "faReading": "استیل",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Still here.",
+        "translationFa": "هنوز اینجا.",
+        "translationEn": "Still here."
+      },
+      "ipa": "/stɪl/"
+    },
+    {
+      "lexemeId": "en:up",
+      "lemma": "up",
+      "normalizedKey": "up",
+      "translationFa": "بالا / در ترکیب‌ها",
+      "translationEn": "up",
+      "ipa": "/ʌp/",
+      "faReading": "آپ",
+      "partFa": "قید / حرف اضافه",
+      "partEn": "adverb / preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "Pick up the pen.",
+        "translationFa": "خودکار رو بردار.",
+        "translationEn": "Pick up the pen."
+      }
+    },
+    {
+      "lexemeId": "en:down",
+      "lemma": "down",
+      "normalizedKey": "down",
+      "translationFa": "پایین",
+      "translationEn": "down",
+      "ipa": "/daʊn/",
+      "faReading": "داون",
+      "partFa": "قید / حرف اضافه",
+      "partEn": "adverb / preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "Sit down.",
+        "translationFa": "بشین.",
+        "translationEn": "Sit down."
+      }
+    },
+    {
+      "lexemeId": "en:out",
+      "lemma": "out",
+      "normalizedKey": "out",
+      "translationFa": "بیرون",
+      "translationEn": "out",
+      "ipa": "/aʊt/",
+      "faReading": "اوت",
+      "partFa": "قید / حرف اضافه",
+      "partEn": "adverb / preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "Go out.",
+        "translationFa": "بیرون برو.",
+        "translationEn": "Go out."
+      }
+    },
+    {
+      "lexemeId": "en:about",
+      "lemma": "about",
+      "normalizedKey": "about",
+      "translationFa": "درباره، حدوداً",
+      "translationEn": "about",
+      "ipa": "/əˈbaʊt/",
+      "faReading": "اِبائوت",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "A book about birds.",
+        "translationFa": "کتابی دربارهٔ پرنده‌ها.",
+        "translationEn": "A book about birds."
+      }
+    },
+    {
+      "lexemeId": "en:into",
+      "lemma": "into",
+      "normalizedKey": "into",
+      "translationFa": "به داخل",
+      "translationEn": "into",
+      "ipa": "/ˈɪntuː/",
+      "faReading": "اینتو",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "Go into the room.",
+        "translationFa": "برو تو اتاق.",
+        "translationEn": "Go into the room."
+      }
+    },
+    {
+      "lexemeId": "en:over",
+      "lemma": "over",
+      "normalizedKey": "over",
+      "translationFa": "روی، تمام‌شده",
+      "translationEn": "over",
+      "ipa": "/ˈoʊvər/",
+      "faReading": "اُوِر",
+      "partFa": "حرف اضافه / قید",
+      "partEn": "preposition / adverb",
+      "tone": "apricot",
+      "example": {
+        "text": "Over the hill.",
+        "translationFa": "رویِ تپه.",
+        "translationEn": "Over the hill."
+      }
+    },
+    {
+      "lexemeId": "en:under",
+      "lemma": "under",
+      "normalizedKey": "under",
+      "translationFa": "زیر",
+      "translationEn": "under",
+      "faReading": "آندِر",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
+      },
+      "ipa": "/ˈʌndər/"
+    },
+    {
+      "lexemeId": "en:then",
+      "lemma": "then",
+      "normalizedKey": "then",
+      "translationFa": "آن‌وقت، بعد",
+      "translationEn": "then",
+      "ipa": "/ðɛn/",
+      "faReading": "ذِن",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Eat, then sleep.",
+        "translationFa": "بخور، بعد بخواب.",
+        "translationEn": "Eat, then sleep."
+      }
+    },
+    {
+      "lexemeId": "en:there",
+      "lemma": "there",
+      "normalizedKey": "there",
+      "translationFa": "آنجا، آن‌جا",
+      "translationEn": "there",
+      "ipa": "/ðer/",
+      "faReading": "ذِر",
+      "partFa": "قید / ضمیر",
+      "partEn": "adverb / pronoun",
+      "tone": "blue",
+      "example": {
+        "text": "There it is.",
+        "translationFa": "اونجاست.",
+        "translationEn": "There it is."
+      }
+    },
+    {
+      "lexemeId": "en:here",
+      "lemma": "here",
+      "normalizedKey": "here",
+      "translationFa": "اینجا",
+      "translationEn": "here",
+      "ipa": "/hɪr/",
+      "faReading": "هیر",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Come here.",
+        "translationFa": "بیا اینجا.",
+        "translationEn": "Come here."
+      }
+    },
+    {
+      "lexemeId": "en:love",
+      "lemma": "love",
+      "normalizedKey": "love",
+      "translationFa": "دوست داشتن",
+      "translationEn": "love",
+      "faReading": "لاو",
+      "partFa": "اسم / فعل",
+      "partEn": "noun / verb",
+      "tone": "rose",
+      "example": {
+        "text": "I love my family.",
+        "translationFa": "خانواده‌ام رو دوست دارم.",
+        "translationEn": "I love my family."
+      },
+      "ipa": "/lʌv/"
+    },
+    {
+      "lexemeId": "en:heart",
+      "lemma": "heart",
+      "normalizedKey": "heart",
+      "translationFa": "قلب",
+      "translationEn": "heart",
+      "ipa": "/hɑːrt/",
+      "faReading": "هارت",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "My heart is full.",
+        "translationFa": "قلبم پرِ مهره.",
+        "translationEn": "My heart is full."
+      }
+    },
+    {
+      "lexemeId": "en:eyes",
+      "lemma": "eyes",
+      "normalizedKey": "eyes",
+      "translationFa": "چشم‌ها",
+      "translationEn": "eyes",
+      "faReading": "آیز",
+      "partFa": "اسم (جمع)",
+      "partEn": "noun (plural)",
+      "tone": "amber",
+      "example": {
+        "text": "Her eyes are blue.",
+        "translationFa": "چشماش آبیه.",
+        "translationEn": "Her eyes are blue."
+      },
+      "ipa": "/aɪz/"
+    },
+    {
+      "lexemeId": "en:home",
+      "lemma": "home",
+      "normalizedKey": "home",
+      "translationFa": "خانه",
+      "translationEn": "home",
+      "ipa": "/hoʊm/",
+      "faReading": "هوم",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
+      "tone": "amber",
+      "example": {
+        "text": "I am going home.",
+        "translationFa": "دارم می‌رم خونه.",
+        "translationEn": "I am going home."
+      }
+    },
+    {
+      "lexemeId": "en:light",
+      "lemma": "light",
+      "normalizedKey": "light",
+      "translationFa": "نور",
+      "translationEn": "light",
+      "faReading": "لایت",
+      "partFa": "اسم / صفت",
+      "partEn": "noun / adjective",
+      "tone": "amber",
+      "example": {
+        "text": "The light is soft.",
+        "translationFa": "نور ملایمه.",
+        "translationEn": "The light is soft."
+      },
+      "ipa": "/laɪt/"
+    },
+    {
+      "lexemeId": "en:day",
+      "lemma": "day",
+      "normalizedKey": "day",
+      "translationFa": "روز",
+      "translationEn": "day",
+      "ipa": "/deɪ/",
+      "faReading": "دِی",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Have a good day.",
+        "translationFa": "روز خوبی داشته باش.",
+        "translationEn": "Have a good day."
+      }
+    },
+    {
+      "lexemeId": "en:way",
+      "lemma": "way",
+      "normalizedKey": "way",
+      "translationFa": "راه، طریق",
+      "translationEn": "way",
+      "ipa": "/weɪ/",
+      "faReading": "وِی",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "This is the way.",
+        "translationFa": "اینه راه.",
+        "translationEn": "This is the way."
+      }
+    },
+    {
+      "lexemeId": "en:ways",
+      "lemma": "ways",
+      "normalizedKey": "ways",
+      "translationFa": "راه‌ها",
+      "translationEn": "ways",
+      "ipa": "/weɪz/",
+      "faReading": "وِیز",
+      "partFa": "اسم (جمع)",
+      "partEn": "noun (plural)",
+      "tone": "amber",
+      "example": {
+        "text": "Many ways to learn.",
+        "translationFa": "راه‌های زیادی برای یادگیری.",
+        "translationEn": "Many ways to learn."
+      }
+    },
+    {
+      "lexemeId": "en:time",
+      "lemma": "time",
+      "normalizedKey": "time",
+      "translationFa": "زمان",
+      "translationEn": "time",
+      "faReading": "تایم",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Time flies.",
+        "translationFa": "زمان می‌گذره.",
+        "translationEn": "Time flies."
+      },
+      "ipa": "/taɪm/"
+    },
+    {
+      "lexemeId": "en:year",
+      "lemma": "year",
+      "normalizedKey": "year",
+      "translationFa": "سال",
+      "translationEn": "year",
+      "ipa": "/jɪər/",
+      "faReading": "ییر",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Happy new year.",
+        "translationFa": "سال نو مبارک.",
+        "translationEn": "Happy new year."
+      }
+    },
+    {
+      "lexemeId": "en:years",
+      "lemma": "years",
+      "normalizedKey": "years",
+      "translationFa": "سال‌ها",
+      "translationEn": "years",
+      "ipa": "/jɪərz/",
+      "faReading": "ییرز",
+      "partFa": "اسم (جمع)",
+      "partEn": "noun (plural)",
+      "tone": "amber",
+      "example": {
+        "text": "Ten years ago.",
+        "translationFa": "ده سال پیش.",
+        "translationEn": "Ten years ago."
+      }
+    },
+    {
+      "lexemeId": "en:life",
+      "lemma": "life",
+      "normalizedKey": "life",
+      "translationFa": "زندگی",
+      "translationEn": "life",
+      "ipa": "/laɪf/",
+      "faReading": "لایف",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Life is short.",
+        "translationFa": "زندگی کوتاهه.",
+        "translationEn": "Life is short."
+      }
+    },
+    {
+      "lexemeId": "en:live",
+      "lemma": "live",
+      "normalizedKey": "live",
+      "translationFa": "زندگی کردن",
+      "translationEn": "to live",
+      "ipa": "/lɪv/",
+      "faReading": "لیو",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "We live in a city.",
+        "translationFa": "تو شهر زندگی می‌کنیم.",
+        "translationEn": "We live in a city."
+      }
+    },
+    {
+      "lexemeId": "en:world",
+      "lemma": "world",
+      "normalizedKey": "world",
+      "translationFa": "دنیا، جهان",
+      "translationEn": "world",
+      "faReading": "وُرلد",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "The world is big.",
+        "translationFa": "دنیا بزرگه.",
+        "translationEn": "The world is big."
+      },
+      "ipa": "/wɜːrld/"
+    },
+    {
+      "lexemeId": "en:friend",
+      "lemma": "friend",
+      "normalizedKey": "friend",
+      "translationFa": "دوست",
+      "translationEn": "friend",
+      "ipa": "/frɛnd/",
+      "faReading": "فرِند",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "She is my friend.",
+        "translationFa": "اون دوستِ منه.",
+        "translationEn": "She is my friend."
+      }
+    },
+    {
+      "lexemeId": "en:friends",
+      "lemma": "friends",
+      "normalizedKey": "friends",
+      "translationFa": "دوستان",
+      "translationEn": "friends",
+      "ipa": "/frɛndz/",
+      "faReading": "فرِندز",
+      "partFa": "اسم (جمع)",
+      "partEn": "noun (plural)",
+      "tone": "amber",
+      "example": {
+        "text": "We are friends.",
+        "translationFa": "ما دوستیم.",
+        "translationEn": "We are friends."
+      }
+    },
+    {
+      "lexemeId": "en:old",
+      "lemma": "old",
+      "normalizedKey": "old",
+      "translationFa": "پیر، قدیمی",
+      "translationEn": "old",
+      "ipa": "/oʊld/",
+      "faReading": "اولد",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "mint",
+      "example": {
+        "text": "An old book.",
+        "translationFa": "یه کتابِ قدیمی.",
+        "translationEn": "An old book."
+      }
+    },
+    {
+      "lexemeId": "en:man",
+      "lemma": "man",
+      "normalizedKey": "man",
+      "translationFa": "مرد",
+      "translationEn": "man",
+      "ipa": "/mæn/",
+      "faReading": "مَن",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "A kind man.",
+        "translationFa": "یه مردِ مهربون.",
+        "translationEn": "A kind man."
+      }
+    },
+    {
+      "lexemeId": "en:hand",
+      "lemma": "hand",
+      "normalizedKey": "hand",
+      "translationFa": "دست",
+      "translationEn": "hand",
+      "ipa": "/hænd/",
+      "faReading": "هَند",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Give me your hand.",
+        "translationFa": "دستت رو بده به من.",
+        "translationEn": "Give me your hand."
+      }
+    },
+    {
+      "lexemeId": "en:hands",
+      "lemma": "hands",
+      "normalizedKey": "hands",
+      "translationFa": "دست‌ها",
+      "translationEn": "hands",
+      "ipa": "/hændz/",
+      "faReading": "هَندز",
+      "partFa": "اسم (جمع)",
+      "partEn": "noun (plural)",
+      "tone": "amber",
+      "example": {
+        "text": "Wash your hands.",
+        "translationFa": "دستات رو بشور.",
+        "translationEn": "Wash your hands."
+      }
+    },
+    {
+      "lexemeId": "en:play",
+      "lemma": "play",
+      "normalizedKey": "play",
+      "translationFa": "بازی کردن / نواختن",
+      "translationEn": "to play",
+      "ipa": "/pleɪ/",
+      "faReading": "پلِی",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "He plays guitar.",
+        "translationFa": "گیتار می‌زنه.",
+        "translationEn": "He plays guitar."
+      }
+    },
+    {
+      "lexemeId": "en:find",
+      "lemma": "find",
+      "normalizedKey": "find",
+      "translationFa": "پیدا کردن",
+      "translationEn": "to find",
+      "ipa": "/faɪnd/",
+      "faReading": "فایند",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "I find my keys.",
+        "translationFa": "کلیدم رو پیدا می‌کنم.",
+        "translationEn": "I find my keys."
+      }
+    },
+    {
+      "lexemeId": "en:name",
+      "lemma": "name",
+      "normalizedKey": "name",
+      "translationFa": "نام، اسم",
+      "translationEn": "name",
+      "ipa": "/neɪm/",
+      "faReading": "نِیم",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "What is your name?",
+        "translationFa": "اسمت چیه؟",
+        "translationEn": "What is your name?"
+      }
+    },
+    {
+      "lexemeId": "en:take",
+      "lemma": "take",
+      "normalizedKey": "take",
+      "translationFa": "بردن، گرفتن",
+      "translationEn": "to take",
+      "ipa": "/teɪk/",
+      "faReading": "تِیک",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "Take your bag.",
+        "translationFa": "کیفت رو بردار.",
+        "translationEn": "Take your bag."
+      }
+    },
+    {
+      "lexemeId": "en:arms",
+      "lemma": "arms",
+      "normalizedKey": "arms",
+      "translationFa": "بازوها",
+      "translationEn": "arms",
+      "ipa": "/ɑːrmz/",
+      "faReading": "آرمز",
+      "partFa": "اسم (جمع)",
+      "partEn": "noun (plural)",
+      "tone": "amber",
+      "example": {
+        "text": "Open your arms.",
+        "translationFa": "بازوهات رو باز کن.",
+        "translationEn": "Open your arms."
+      }
+    },
+    {
+      "lexemeId": "en:kiss",
+      "lemma": "kiss",
+      "normalizedKey": "kiss",
+      "translationFa": "بوسیدن / بوسه",
+      "translationEn": "to kiss; kiss",
+      "ipa": "/kɪs/",
+      "faReading": "کیس",
+      "partFa": "فعل / اسم",
+      "partEn": "verb / noun",
+      "tone": "amber",
+      "example": {
+        "text": "Kiss your mom.",
+        "translationFa": "مامانت رو ببوس.",
+        "translationEn": "Kiss your mom."
+      }
+    },
+    {
+      "lexemeId": "en:head",
+      "lemma": "head",
+      "normalizedKey": "head",
+      "translationFa": "سر",
+      "translationEn": "head",
+      "ipa": "/hɛd/",
+      "faReading": "هِد",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "My head hurts.",
+        "translationFa": "سرم درد می‌کنه.",
+        "translationEn": "My head hurts."
+      }
+    },
+    {
+      "lexemeId": "en:hair",
+      "lemma": "hair",
+      "normalizedKey": "hair",
+      "translationFa": "مو",
+      "translationEn": "hair",
+      "ipa": "/hɛr/",
+      "faReading": "هِر",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "She has long hair.",
+        "translationFa": "موی بلند داره.",
+        "translationEn": "She has long hair."
+      }
+    },
+    {
+      "lexemeId": "en:memory",
+      "lemma": "memory",
+      "normalizedKey": "memory",
+      "translationFa": "حافظه، خاطره",
+      "translationEn": "memory",
+      "ipa": "/ˈmɛməri/",
+      "faReading": "مِمُری",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Good memory.",
+        "translationFa": "حافظهٔ خوب.",
+        "translationEn": "Good memory."
+      }
+    },
+    {
+      "lexemeId": "en:back",
+      "lemma": "back",
+      "normalizedKey": "back",
+      "translationFa": "پشت / برگشتن",
+      "translationEn": "back",
+      "ipa": "/bæk/",
+      "faReading": "بَک",
+      "partFa": "اسم / قید / فعل",
+      "partEn": "noun / adverb / verb",
+      "tone": "apricot",
+      "example": {
+        "text": "Come back soon.",
+        "translationFa": "زود برگرد.",
+        "translationEn": "Come back soon."
+      }
+    },
+    {
+      "lexemeId": "en:work",
+      "lemma": "work",
+      "normalizedKey": "work",
+      "translationFa": "کار کردن / کار",
+      "translationEn": "to work; work",
+      "ipa": "/wɜːrk/",
+      "faReading": "وُرک",
+      "partFa": "فعل / اسم",
+      "partEn": "verb / noun",
+      "tone": "blue",
+      "example": {
+        "text": "I work at a school.",
+        "translationFa": "تو مدرسه کار می‌کنم.",
+        "translationEn": "I work at a school."
+      }
+    },
+    {
+      "lexemeId": "en:before",
+      "lemma": "before",
+      "normalizedKey": "before",
+      "translationFa": "قبل از، پیش از",
+      "translationEn": "before",
+      "ipa": "/bɪˈfɔːr/",
+      "faReading": "بیفور",
+      "partFa": "حرف اضافه / قید",
+      "partEn": "preposition / adverb",
+      "tone": "apricot",
+      "example": {
+        "text": "Wash before you eat.",
+        "translationFa": "قبل از خوردن دستت رو بشور.",
+        "translationEn": "Wash before you eat."
+      }
+    },
+    {
+      "lexemeId": "en:off",
+      "lemma": "off",
+      "normalizedKey": "off",
+      "translationFa": "از روی، دور",
+      "translationEn": "off",
+      "ipa": "/ɔːf/",
+      "faReading": "آف",
+      "partFa": "قید / حرف اضافه",
+      "partEn": "adverb / preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "Get off the bus.",
+        "translationFa": "از اتوبوس پیاده شو.",
+        "translationEn": "Get off the bus."
+      }
+    },
+    {
+      "lexemeId": "en:place",
+      "lemma": "place",
+      "normalizedKey": "place",
+      "translationFa": "گذاشتن / جا",
+      "translationEn": "to place; place",
+      "ipa": "/pleɪs/",
+      "faReading": "پلِیس",
+      "partFa": "فعل / اسم",
+      "partEn": "verb / noun",
+      "tone": "blue",
+      "example": {
+        "text": "Place it on the table.",
+        "translationFa": "بذارش روی میز.",
+        "translationEn": "Place it on the table."
+      }
+    },
+    {
+      "lexemeId": "en:tell",
+      "lemma": "tell",
+      "normalizedKey": "tell",
+      "translationFa": "گفتن، خبر دادن",
+      "translationEn": "to tell",
+      "ipa": "/tɛl/",
+      "faReading": "تِل",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "Tell me a story.",
+        "translationFa": "یه داستان برام بگو.",
+        "translationEn": "Tell me a story."
+      }
+    },
+    {
+      "lexemeId": "en:same",
+      "lemma": "same",
+      "normalizedKey": "same",
+      "translationFa": "یکسان، همان",
+      "translationEn": "same",
+      "ipa": "/seɪm/",
+      "faReading": "سِیم",
+      "partFa": "صفت / ضمیر",
+      "partEn": "adjective / pronoun",
+      "tone": "mint",
+      "example": {
+        "text": "We are the same age.",
+        "translationFa": "ما هم‌سنیم.",
+        "translationEn": "We are the same age."
+      }
+    },
+    {
+      "lexemeId": "en:part",
+      "lemma": "part",
+      "normalizedKey": "part",
+      "translationFa": "بخش، قسمت",
+      "translationEn": "part",
+      "ipa": "/pɑːrt/",
+      "faReading": "پارت",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "This is part of the plan.",
+        "translationFa": "این بخشی از نقشه‌ست.",
+        "translationEn": "This is part of the plan."
+      }
+    },
+    {
+      "lexemeId": "en:keep",
+      "lemma": "keep",
+      "normalizedKey": "keep",
+      "translationFa": "نگه داشتن، ادامه دادن",
+      "translationEn": "to keep",
+      "ipa": "/kiːp/",
+      "faReading": "کیپ",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "Keep the change.",
+        "translationFa": "بقیهٔ پول رو نگه دار.",
+        "translationEn": "Keep the change."
+      }
+    },
+    {
+      "lexemeId": "en:make",
+      "lemma": "make",
+      "normalizedKey": "make",
+      "translationFa": "ساختن، کردن",
+      "translationEn": "to make",
+      "ipa": "/meɪk/",
+      "faReading": "مِیک",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "She makes music.",
+        "translationFa": "موزیک می‌سازه.",
+        "translationEn": "She makes music."
+      }
+    },
+    {
+      "lexemeId": "en:hope",
+      "lemma": "hope",
+      "normalizedKey": "hope",
+      "translationFa": "امید / امیدوار بودن",
+      "translationEn": "hope",
+      "ipa": "/hoʊp/",
+      "faReading": "هوپ",
+      "partFa": "اسم / فعل",
+      "partEn": "noun / verb",
+      "tone": "amber",
+      "example": {
+        "text": "I hope you are well.",
+        "translationFa": "امیدوارم حالت خوب باشه.",
+        "translationEn": "I hope you are well."
+      }
+    },
+    {
+      "lexemeId": "en:think",
+      "lemma": "think",
+      "normalizedKey": "think",
+      "translationFa": "فکر کردن",
+      "translationEn": "to think",
+      "ipa": "/θɪŋk/",
+      "faReading": "ثینک",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "I think about you.",
+        "translationFa": "بهت فکر می‌کنم.",
+        "translationEn": "I think about you."
+      }
+    },
+    {
+      "lexemeId": "en:right",
+      "lemma": "right",
+      "normalizedKey": "right",
+      "translationFa": "درست، راست",
+      "translationEn": "right",
+      "ipa": "/raɪt/",
+      "faReading": "رایت",
+      "partFa": "صفت / قید",
+      "partEn": "adjective / adverb",
+      "tone": "mint",
+      "example": {
+        "text": "The right answer.",
+        "translationFa": "جوابِ درست.",
+        "translationEn": "The right answer."
+      }
+    },
+    {
+      "lexemeId": "en:hard",
+      "lemma": "hard",
+      "normalizedKey": "hard",
+      "translationFa": "سخت",
+      "translationEn": "hard",
+      "ipa": "/hɑːrd/",
+      "faReading": "هارد",
+      "partFa": "صفت / قید",
+      "partEn": "adjective / adverb",
+      "tone": "mint",
+      "example": {
+        "text": "A hard question.",
+        "translationFa": "سوالِ سخت.",
+        "translationEn": "A hard question."
+      }
+    },
+    {
+      "lexemeId": "en:loud",
+      "lemma": "loud",
+      "normalizedKey": "loud",
+      "translationFa": "بلند (صدایِ زیاد)",
+      "translationEn": "loud",
+      "ipa": "/laʊd/",
+      "faReading": "لائود",
+      "partFa": "صفت / قید",
+      "partEn": "adjective / adverb",
+      "tone": "mint",
+      "example": {
+        "text": "Speak loud and clear.",
+        "translationFa": "بلند و واضح حرف بزن.",
+        "translationEn": "Speak loud and clear."
+      }
+    },
+    {
+      "lexemeId": "en:baby",
+      "lemma": "baby",
+      "normalizedKey": "baby",
+      "translationFa": "عشقم، نوزاد",
+      "translationEn": "baby",
+      "ipa": "/ˈbeɪbi/",
+      "faReading": "بِیبی",
+      "partFa": "صداواژه / اسم",
+      "partEn": "term of endearment / noun",
+      "tone": "apricot",
+      "example": {
+        "text": "Hi baby, how are you?",
+        "translationFa": "سلام عشقم، چطوری؟",
+        "translationEn": "Hi baby, how are you?"
+      }
+    },
+    {
+      "lexemeId": "en:honey",
+      "lemma": "honey",
+      "normalizedKey": "honey",
+      "translationFa": "عسلم",
+      "translationEn": "honey",
+      "ipa": "/ˈhʌni/",
+      "faReading": "هانی",
+      "partFa": "صداواژه",
+      "partEn": "term of endearment",
+      "tone": "apricot",
+      "example": {
+        "text": "Thanks, honey.",
+        "translationFa": "ممنون عسلم.",
+        "translationEn": "Thanks, honey."
+      }
+    },
+    {
+      "lexemeId": "en:magical",
+      "lemma": "magical",
+      "normalizedKey": "magical",
+      "translationFa": "جادویی",
+      "translationEn": "magical",
+      "faReading": "mاَجاِkاَl",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "blue",
+      "example": {
+        "text": "This is magical, this is magical",
+        "translationFa": "این است magical , این است magical",
+        "translationEn": "This is magical, this is magical"
+      },
+      "ipa": "/mædʒɪkʌl/"
+    },
+    {
+      "lexemeId": "en:feels",
+      "lemma": "feels",
+      "normalizedKey": "feels",
+      "translationFa": "حس می‌شه",
+      "translationEn": "feels",
+      "faReading": "fایlz",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Is this how it feels to be in love?",
+        "translationFa": "است این چطور آن حس می‌شه به بودن در دوست داشتن ?",
+        "translationEn": "Is this how it feels to be in love?"
+      },
+      "ipa": "/fiːlz/"
+    },
+    {
+      "lexemeId": "en:begin",
+      "lemma": "begin",
+      "normalizedKey": "begin",
+      "translationFa": "آغازکردن",
+      "translationEn": "begin",
+      "faReading": "bاِɡاِn",
+      "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
+      "partEn": "verb (gerund/participle)",
+      "tone": "blue",
+      "example": {
+        "text": "So delicate, covers as we begin",
+        "translationFa": "So delicate , covers یک ما begin",
+        "translationEn": "So delicate, covers as we begin"
+      },
+      "ipa": "/bɪɡɪn/"
+    },
+    {
+      "lexemeId": "en:blue",
+      "lemma": "blue",
+      "normalizedKey": "blue",
+      "translationFa": "آبی",
+      "translationEn": "blue",
+      "faReading": "blاو",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "Of the blue, out of the blue",
+        "translationFa": "از آبی , بیرون از آبی",
+        "translationEn": "Of the blue, out of the blue"
+      },
+      "ipa": "/bluː/"
+    },
+    {
+      "lexemeId": "en:barely",
+      "lemma": "barely",
+      "normalizedKey": "barely",
+      "translationFa": "به‌سختی",
+      "translationEn": "barely",
+      "faReading": "bاِرlای",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "Our lips barely one inch",
+        "translationFa": "Our lips barely یک inch",
+        "translationEn": "Our lips barely one inch"
+      },
+      "ipa": "/bɛɹliː/"
+    },
+    {
+      "lexemeId": "en:brushed",
+      "lemma": "brushed",
+      "normalizedKey": "brushed",
+      "translationFa": "لمس‌کرد؛ برس‌کشید",
+      "translationEn": "brushed",
+      "faReading": "bراَشt",
+      "partFa": "چندکارکردی",
+      "partEn": "verb (past)/adjective",
+      "tone": "blue",
+      "example": {
+        "text": "Your skin brushed by my fingertips",
+        "translationFa": "ـت skin brushed by ـم fingertips",
+        "translationEn": "Your skin brushed by my fingertips"
+      },
+      "ipa": "/bɹʌʃt/"
+    },
+    {
+      "lexemeId": "en:covers",
+      "lemma": "covers",
+      "normalizedKey": "covers",
+      "translationFa": "پوشاندنها",
+      "translationEn": "covers",
+      "faReading": "kاَvاِرz",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "So delicate, covers as we begin",
+        "translationFa": "So delicate , covers یک ما begin",
+        "translationEn": "So delicate, covers as we begin"
+      },
+      "ipa": "/kʌvɝz/"
+    },
+    {
+      "lexemeId": "en:darkness",
+      "lemma": "darkness",
+      "normalizedKey": "darkness",
+      "translationFa": "تاریکی",
+      "translationEn": "darkness",
+      "faReading": "dآرknاَs",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "Here under dots in the darkness",
+        "translationFa": "Here under dots در darkness",
+        "translationEn": "Here under dots in the darkness"
+      },
+      "ipa": "/dɑːɹknʌs/"
+    },
+    {
+      "lexemeId": "en:delicate",
+      "lemma": "delicate",
+      "normalizedKey": "delicate",
+      "translationFa": "ظریف",
+      "translationEn": "delicate",
+      "faReading": "dاِlاَkاَt",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "blue",
+      "example": {
+        "text": "So delicate, covers as we begin",
+        "translationFa": "So delicate , covers یک ما begin",
+        "translationEn": "So delicate, covers as we begin"
+      },
+      "ipa": "/dɛlʌkʌt/"
+    },
+    {
+      "lexemeId": "en:distills",
+      "lemma": "distills",
+      "normalizedKey": "distills",
+      "translationFa": "تقطیر می‌کند",
+      "translationEn": "distills",
+      "faReading": "dاِstاِlz",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Lay here until the sun distills",
+        "translationFa": "Lay here until خورشید distills",
+        "translationEn": "Lay here until the sun distills"
+      },
+      "ipa": "/dɪstɪlz/"
+    },
+    {
+      "lexemeId": "en:dots",
+      "lemma": "dots",
+      "normalizedKey": "dots",
+      "translationFa": "نقطه‌ها",
+      "translationEn": "dots",
+      "faReading": "dآts",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Here under dots in the darkness",
+        "translationFa": "Here under dots در darkness",
+        "translationEn": "Here under dots in the darkness"
+      },
+      "ipa": "/dɑːts/"
+    },
+    {
+      "lexemeId": "en:electric",
+      "lemma": "electric",
+      "normalizedKey": "electric",
+      "translationFa": "الکتریکی",
+      "translationEn": "electric",
+      "faReading": "اِlاِktراِk",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "blue",
+      "example": {
+        "text": "One touch, electric shock",
+        "translationFa": "یک touch , electric shock",
+        "translationEn": "One touch, electric shock"
+      },
+      "ipa": "/ɪlɛktɹɪk/"
+    },
+    {
+      "lexemeId": "en:feel",
+      "lemma": "feel",
+      "normalizedKey": "feel",
+      "translationFa": "احساس کردن",
+      "translationEn": "feel",
+      "faReading": "fایl",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "She feels proud of her progress.",
+        "translationFa": "او از پیشرفتش احساس افتخار می‌کند.",
+        "translationEn": "She feels proud of her progress."
+      },
+      "ipa": "/fiːl/"
+    },
+    {
+      "lexemeId": "en:filled",
+      "lemma": "filled",
+      "normalizedKey": "filled",
+      "translationFa": "پُر شده",
+      "translationEn": "filled",
+      "faReading": "fاِld",
+      "partFa": "چندکارکردی",
+      "partEn": "verb (past)/adjective",
+      "tone": "blue",
+      "example": {
+        "text": "Silence is filled as time stands still",
+        "translationFa": "سکوت است filled یک زمان stands still",
+        "translationEn": "Silence is filled as time stands still"
+      },
+      "ipa": "/fɪld/"
+    },
+    {
+      "lexemeId": "en:fingertips",
+      "lemma": "fingertips",
+      "normalizedKey": "fingertips",
+      "translationFa": "نوک انگشتان",
+      "translationEn": "fingertips",
+      "faReading": "fاِنگɡاِرtاِps",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Your skin brushed by my fingertips",
+        "translationFa": "ـت skin brushed by ـم fingertips",
+        "translationEn": "Your skin brushed by my fingertips"
+      },
+      "ipa": "/fɪŋɡɝtɪps/"
+    },
+    {
+      "lexemeId": "en:i-m",
+      "lemma": "i'm",
+      "normalizedKey": "i'm",
+      "translationFa": "من هستم",
+      "translationEn": "i'm",
+      "faReading": "اِm",
+      "partFa": "ترکیب ضمیر و فعل",
+      "partEn": "pronoun + verb contraction",
+      "tone": "blue",
+      "example": {
+        "text": "Now I'm with you",
+        "translationFa": "حالا من با تو",
+        "translationEn": "Now I'm with you"
+      },
+      "ipa": "/ɪm/"
+    },
+    {
+      "lexemeId": "en:inch",
+      "lemma": "inch",
+      "normalizedKey": "inch",
+      "translationFa": "اینچ",
+      "translationEn": "inch",
+      "faReading": "اِnچ",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Our lips barely one inch",
+        "translationFa": "Our lips barely یک inch",
+        "translationEn": "Our lips barely one inch"
+      },
+      "ipa": "/ɪntʃ/"
+    },
+    {
+      "lexemeId": "en:lay",
+      "lemma": "lay",
+      "normalizedKey": "lay",
+      "translationFa": "درازکشیدن",
+      "translationEn": "lay",
+      "faReading": "lاِی",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Lay here until the sun distills",
+        "translationFa": "Lay here until خورشید distills",
+        "translationEn": "Lay here until the sun distills"
+      },
+      "ipa": "/leɪ/"
+    },
+    {
+      "lexemeId": "en:like",
+      "lemma": "like",
+      "normalizedKey": "like",
+      "translationFa": "پسندیدن؛ مثل",
+      "translationEn": "like",
+      "faReading": "lآیk",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "The lake looks like a mirror.",
+        "translationFa": "دریاچه مثل آینه به نظر می‌رسد.",
+        "translationEn": "The lake looks like a mirror."
+      },
+      "ipa": "/laɪk/"
+    },
+    {
+      "lexemeId": "en:lips",
+      "lemma": "lips",
+      "normalizedKey": "lips",
+      "translationFa": "لب‌ها",
+      "translationEn": "lips",
+      "faReading": "lاِps",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "Our lips barely one inch",
+        "translationFa": "Our lips barely یک inch",
+        "translationEn": "Our lips barely one inch"
+      },
+      "ipa": "/lɪps/"
+    },
+    {
+      "lexemeId": "en:locked",
+      "lemma": "locked",
+      "normalizedKey": "locked",
+      "translationFa": "قفل‌شده",
+      "translationEn": "locked",
+      "faReading": "lآkt",
+      "partFa": "چندکارکردی",
+      "partEn": "verb (past)/adjective",
+      "tone": "blue",
+      "example": {
+        "text": "Eyes locked, like, did you feel that too?",
+        "translationFa": "چشم‌ها locked , like , کرد تو احساس کردن آن too ?",
+        "translationEn": "Eyes locked, like, did you feel that too?"
+      },
+      "ipa": "/lɑːkt/"
+    },
+    {
+      "lexemeId": "en:mist",
+      "lemma": "mist",
+      "normalizedKey": "mist",
+      "translationFa": "مه",
+      "translationEn": "mist",
+      "faReading": "mاِst",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Mornings, white mist",
+        "translationFa": "Mornings , white mist",
+        "translationEn": "Mornings, white mist"
+      },
+      "ipa": "/mɪst/"
+    },
+    {
+      "lexemeId": "en:mornings",
+      "lemma": "mornings",
+      "normalizedKey": "mornings",
+      "translationFa": "صبح‌ها",
+      "translationEn": "mornings",
+      "faReading": "mآرnاِنگz",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Mornings, white mist",
+        "translationFa": "Mornings , white mist",
+        "translationEn": "Mornings, white mist"
+      },
+      "ipa": "/mɔːɹnɪŋz/"
+    },
+    {
+      "lexemeId": "en:open",
+      "lemma": "open",
+      "normalizedKey": "open",
+      "translationFa": "بازکردن",
+      "translationEn": "open",
+      "faReading": "اُوpاَn",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "The library is open until eight.",
+        "translationFa": "کتابخانه تا ساعت هشت باز است.",
+        "translationEn": "The library is open until eight."
+      },
+      "ipa": "/oʊpʌn/"
+    },
+    {
+      "lexemeId": "en:perfect",
+      "lemma": "perfect",
+      "normalizedKey": "perfect",
+      "translationFa": "بی‌نقص",
+      "translationEn": "perfect",
+      "faReading": "pاِرfاِkt",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "blue",
+      "example": {
+        "text": "The plan is perfect.",
+        "translationFa": "برنامه عالیه.",
+        "translationEn": "The plan is perfect."
+      },
+      "ipa": "/pɝfɛkt/"
+    },
+    {
+      "lexemeId": "en:room",
+      "lemma": "room",
+      "normalizedKey": "room",
+      "translationFa": "اتاق",
+      "translationEn": "room",
+      "faReading": "راوm",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "Our thoughts in the open room",
+        "translationFa": "Our thoughts در open room",
+        "translationEn": "Our thoughts in the open room"
+      },
+      "ipa": "/ɹuːm/"
+    },
+    {
+      "lexemeId": "en:shock",
+      "lemma": "shock",
+      "normalizedKey": "shock",
+      "translationFa": "شوک",
+      "translationEn": "shock",
+      "faReading": "شآk",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "One touch, electric shock",
+        "translationFa": "یک touch , electric shock",
+        "translationEn": "One touch, electric shock"
+      },
+      "ipa": "/ʃɑːk/"
+    },
+    {
+      "lexemeId": "en:silence",
+      "lemma": "silence",
+      "normalizedKey": "silence",
+      "translationFa": "سکوت",
+      "translationEn": "silence",
+      "faReading": "sآیlاَns",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "Silence is filled as time stands still",
+        "translationFa": "سکوت است filled یک زمان stands still",
+        "translationEn": "Silence is filled as time stands still"
+      },
+      "ipa": "/saɪlʌns/"
+    },
+    {
+      "lexemeId": "en:skin",
+      "lemma": "skin",
+      "normalizedKey": "skin",
+      "translationFa": "پوست",
+      "translationEn": "skin",
+      "faReading": "skاِn",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "Your skin brushed by my fingertips",
+        "translationFa": "ـت skin brushed by ـم fingertips",
+        "translationEn": "Your skin brushed by my fingertips"
+      },
+      "ipa": "/skɪn/"
+    },
+    {
+      "lexemeId": "en:stands",
+      "lemma": "stands",
+      "normalizedKey": "stands",
+      "translationFa": "می‌ایستد",
+      "translationEn": "stands",
+      "faReading": "stاَndz",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Silence is filled as time stands still",
+        "translationFa": "سکوت است filled یک زمان stands still",
+        "translationEn": "Silence is filled as time stands still"
+      },
+      "ipa": "/stændz/"
+    },
+    {
+      "lexemeId": "en:stops",
+      "lemma": "stops",
+      "normalizedKey": "stops",
+      "translationFa": "متوقف می‌کند",
+      "translationEn": "stops",
+      "faReading": "stآps",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "World stops, just us",
+        "translationFa": "World stops , just us",
+        "translationEn": "World stops, just us"
+      },
+      "ipa": "/stɑːps/"
+    },
+    {
+      "lexemeId": "en:sun",
+      "lemma": "sun",
+      "normalizedKey": "sun",
+      "translationFa": "خورشید",
+      "translationEn": "sun",
+      "faReading": "sاَn",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "The sun appeared behind the clouds.",
+        "translationFa": "خورشید از پشتِ ابرها پدیدار شد.",
+        "translationEn": "The sun appeared behind the clouds."
+      },
+      "ipa": "/sʌn/"
+    },
+    {
+      "lexemeId": "en:thoughts",
+      "lemma": "thoughts",
+      "normalizedKey": "thoughts",
+      "translationFa": "فکرها",
+      "translationEn": "thoughts",
+      "faReading": "ثآts",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "Our thoughts in the open room",
+        "translationFa": "Our thoughts در open room",
+        "translationEn": "Our thoughts in the open room"
+      },
+      "ipa": "/θɔːts/"
+    },
+    {
+      "lexemeId": "en:touch",
+      "lemma": "touch",
+      "normalizedKey": "touch",
+      "translationFa": "لمس‌کردن",
+      "translationEn": "touch",
+      "faReading": "tاَچ",
+      "partFa": "چندکارکردی",
+      "partEn": "noun/verb",
+      "tone": "blue",
+      "example": {
+        "text": "I feel the touch of rain.",
+        "translationFa": "لمسِ بارون رو حس می‌کنم.",
+        "translationEn": "I feel the touch of rain."
+      },
+      "ipa": "/tʌtʃ/"
+    },
+    {
+      "lexemeId": "en:until",
+      "lemma": "until",
+      "normalizedKey": "until",
+      "translationFa": "تا",
+      "translationEn": "until",
+      "faReading": "اَntاِl",
+      "partFa": "اسم / فعل؛ وابسته به بافت",
+      "partEn": "noun / verb (context-dependent)",
+      "tone": "blue",
+      "example": {
+        "text": "We waited until the office opened.",
+        "translationFa": "منتظر ماندیم تا اداره باز شد.",
+        "translationEn": "We waited until the office opened."
+      },
+      "ipa": "/ʌntɪl/"
+    },
+    {
+      "lexemeId": "en:view",
+      "lemma": "view",
+      "normalizedKey": "view",
+      "translationFa": "منظره",
+      "translationEn": "view",
+      "faReading": "vیاو",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "Its light for the perfect view",
+        "translationFa": "آن نور برای perfect view",
+        "translationEn": "Its light for the perfect view"
+      },
+      "ipa": "/vjuː/"
+    },
+    {
+      "lexemeId": "en:white",
+      "lemma": "white",
+      "normalizedKey": "white",
+      "translationFa": "سفید",
+      "translationEn": "white",
+      "faReading": "wآیt",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "blue",
+      "example": {
+        "text": "Please white out the wrong number before copying the form.",
+        "translationFa": "لطفاً پیش از کپی فرم، شمارهٔ اشتباه رو با لاک بپوشان.",
+        "translationEn": "Please white out the wrong number before copying the form."
+      },
+      "ipa": "/waɪt/"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g-magical",
+      "conceptId": "en:main-theme",
+      "tagFa": "مضمون و معنا",
+      "tagEn": "Meaning & use",
+      "titleFa": "مضمون و استعاره",
+      "titleEn": "Theme and metaphor",
+      "bodyFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "bodyEn": "The lyrics capture the delicate, almost unreal feeling of falling in love.",
+      "example": {
+        "text": "One touch, electric shock",
+        "translationFa": "یک لمس، مثل شوک الکتریکی",
+        "translationEn": "One touch, electric shock"
+      },
+      "lineIds": [
+        "line-1",
+        "line-2",
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-6",
+        "line-7",
+        "line-8",
+        "line-15",
+        "line-17",
+        "line-26",
+        "line-28",
+        "line-9",
+        "line-16",
+        "line-18",
+        "line-27",
+        "line-29"
+      ],
+      "takeawayFa": "به مضمون و تصویرهای اصلی ترانه توجه کن.",
+      "takeawayEn": "Theme and metaphor",
+      "check": {
+        "promptFa": "مضمون اصلی این بخش چیست؟",
+        "promptEn": "What role does Theme and metaphor play?",
+        "answerFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+        "answerEn": "the wonder of new love"
+      }
+    },
+    {
+      "id": "g-phrase",
+      "conceptId": "en:key-phrase",
+      "tagFa": "عبارت و کاربرد",
+      "tagEn": "Meaning & use",
+      "titleFa": "عبارتِ کلیدی در بافت",
+      "titleEn": "Key phrase",
+      "bodyFa": "عبارت «This is magical, this is magical» رو در بافتِ ترانه بخوان؛ معنی آن از واژه‌های اطراف و مضمون کلی روشن می‌شه.",
+      "bodyEn": "The song’s recurring phrase “This is magical” carries the central idea.",
+      "example": {
+        "text": "This is magical, this is magical",
+        "translationFa": "این جادویی است، واقعاً جادویی است",
+        "translationEn": "This is magical, this is magical"
+      },
+      "lineIds": [
+        "line-9",
+        "line-10",
+        "line-11",
+        "line-12",
+        "line-13",
+        "line-14",
+        "line-15",
+        "line-16",
+        "line-6",
+        "line-8",
+        "line-17",
+        "line-26",
+        "line-28",
+        "line-7",
+        "line-18",
+        "line-27",
+        "line-29"
+      ],
+      "takeawayFa": "عبارت رو همراه با بافت و ترجیع‌بند یاد بگیر.",
+      "takeawayEn": "Key phrase",
+      "check": {
+        "promptFa": "برای فهم این عبارت به چه چیزی توجه می‌کنیم؟",
+        "promptEn": "What role does Key phrase play?",
+        "answerFa": "به بافت و مضمون ترانه",
+        "answerEn": "the wonder of new love"
+      }
+    },
+    {
+      "id": "g-imagery",
+      "conceptId": "en:imagery",
+      "tagFa": "تصویرسازی",
+      "tagEn": "Meaning & use",
+      "titleFa": "تصویرسازی و حال‌وهوا",
+      "titleEn": "Imagery and mood",
+      "bodyFa": "به تصویرهای تکرارشونده و واژه‌های کلیدی توجه کن؛ اونا احساس و فضای ترانه رو می‌سازند.",
+      "bodyEn": "Notice how the imagery supports the theme of the wonder of new love.",
+      "example": {
+        "text": "Our thoughts in the open room",
+        "translationFa": "فکرهایمان در اتاقِ بی‌پرده",
+        "translationEn": "Our thoughts in the open room"
+      },
+      "lineIds": [
+        "line-22",
+        "line-23",
+        "line-24",
+        "line-25",
+        "line-26",
+        "line-27",
+        "line-28",
+        "line-29",
+        "line-6",
+        "line-8",
+        "line-15",
+        "line-17",
+        "line-7",
+        "line-9",
+        "line-16",
+        "line-18"
+      ],
+      "takeawayFa": "تصویرها رو به احساس و مضمون پیوند بده.",
+      "takeawayEn": "Imagery and mood",
+      "check": {
+        "promptFa": "تصویرهای ترانه چه چیزی می‌سازند؟",
+        "promptEn": "What role does Imagery and mood play?",
+        "answerFa": "حال‌وهوا و مضمون ترانه",
+        "answerEn": "the wonder of new love"
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "kind": "sentence",
+      "text": "One touch, electric shock",
+      "translationFa": "یک لمس، مثل شوک الکتریکی",
+      "translationEn": "One touch, electric shock",
+      "contextFa": "این سطر تصویری از شگفتیِ آغازِ عشق می‌سازد.",
+      "contextEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "lineId": "line-1"
+    },
+    {
+      "id": "s2",
+      "kind": "sentence",
+      "text": "Here under dots in the darkness",
+      "translationFa": "اینجا زیر نقطه‌نورها در تاریکی",
+      "translationEn": "Here under dots in the darkness",
+      "contextFa": "این سطر تصویری از شگفتیِ آغازِ عشق می‌سازد.",
+      "contextEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "lineId": "line-4"
+    },
+    {
+      "id": "s3",
+      "kind": "sentence",
+      "text": "This is magical, this is magical",
+      "translationFa": "این جادویی است، واقعاً جادویی است",
+      "translationEn": "This is magical, this is magical",
+      "contextFa": "این سطر تصویری از شگفتیِ آغازِ عشق می‌سازد.",
+      "contextEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "lineId": "line-9"
+    },
+    {
+      "id": "s4",
+      "kind": "sentence",
+      "text": "As we begin",
+      "translationFa": "همان‌طور که آغاز می‌کنیم",
+      "translationEn": "As we begin",
+      "contextFa": "این سطر تصویری از شگفتیِ آغازِ عشق می‌سازد.",
+      "contextEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "lineId": "line-14"
+    },
+    {
+      "id": "s5",
+      "kind": "sentence",
+      "text": "(Pa-pa-pa-pa-pa-pa)",
+      "translationFa": "(پا-پا-پا-پا-پا-پا)",
+      "translationEn": "(Pa-pa-pa-pa-pa-pa)",
+      "contextFa": "این سطر تصویری از شگفتیِ آغازِ عشق می‌سازد.",
+      "contextEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "lineId": "line-19"
+    },
+    {
+      "id": "s6",
+      "kind": "sentence",
+      "text": "Its light for the perfect view",
+      "translationFa": "نورش رو برای منظره‌ای بی‌نقص",
+      "translationEn": "Its light for the perfect view",
+      "contextFa": "این سطر تصویری از شگفتیِ آغازِ عشق می‌سازد.",
+      "contextEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "lineId": "line-24"
+    },
+    {
+      "id": "s7",
+      "kind": "sentence",
+      "text": "This is magical, this is magical",
+      "translationFa": "این جادویی است، واقعاً جادویی است",
+      "translationEn": "This is magical, this is magical",
+      "contextFa": "این سطر تصویری از شگفتیِ آغازِ عشق می‌سازد.",
+      "contextEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "lineId": "line-29"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n-theme",
+      "kind": "usage",
+      "titleFa": "تم و روایت",
+      "titleEn": "Theme and narrative",
+      "bodyFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "bodyEn": "the wonder of new love",
+      "lineIds": [
+        "line-1",
+        "line-2",
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-6",
+        "line-7",
+        "line-8",
+        "line-9",
+        "line-10",
+        "line-11",
+        "line-12",
+        "line-13",
+        "line-14",
+        "line-15",
+        "line-16",
+        "line-17",
+        "line-18",
+        "line-19",
+        "line-20",
+        "line-21",
+        "line-22",
+        "line-23",
+        "line-24",
+        "line-25",
+        "line-26",
+        "line-27",
+        "line-28",
+        "line-29"
+      ]
+    },
+    {
+      "id": "n-imagery",
+      "kind": "usage",
+      "titleFa": "تصویرهای ترانه",
+      "titleEn": "Song imagery",
+      "bodyFa": "به تصویرهای تکرارشونده و واژه‌های کلیدی توجه کن؛ اونا احساس و فضای ترانه رو می‌سازند.",
+      "bodyEn": "Notice recurring images and key words; they build the song’s emotional atmosphere.",
+      "lineIds": [
+        "line-9",
+        "line-10",
+        "line-11",
+        "line-12",
+        "line-13",
+        "line-14",
+        "line-15",
+        "line-16"
+      ]
+    },
+    {
+      "id": "n-listen",
+      "kind": "pronunciation",
+      "titleFa": "شنیدن و تلفظ",
+      "titleEn": "Listening and pronunciation",
+      "bodyFa": "در اجرای آوازی ممکن است بعضی هجاها کوتاه یا پیوسته شنیده شوند. متن رو یک‌بار آهسته و بار دیگر با ریتم گوش کن.",
+      "bodyEn": "Sung syllables may be reduced or linked. Listen once slowly and once with the song’s rhythm.",
+      "lineIds": [
+        "line-22",
+        "line-23",
+        "line-24",
+        "line-25",
+        "line-26",
+        "line-27",
+        "line-28",
+        "line-29"
+      ]
+    }
+  ],
+  "vocabularyTables": [
+    {
+      "titleFa": "واژه‌های کلیدی",
+      "titleEn": "Key vocabulary",
+      "columns": [
+        {
+          "fa": "واژه",
+          "en": "Word"
+        },
+        {
+          "fa": "معنی",
+          "en": "Meaning"
+        }
+      ],
+      "rows": [
+        [
+          "magical",
+          "magical"
+        ],
+        [
+          "feels",
+          "حس می‌شود"
+        ],
+        [
+          "love",
+          "دوست داشتن"
+        ],
+        [
+          "begin",
+          "begin"
+        ],
+        [
+          "blue",
+          "آبی"
+        ],
+        [
+          "barely",
+          "barely"
+        ],
+        [
+          "brushed",
+          "brushed"
+        ],
+        [
+          "covers",
+          "covers"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "meaning-s1",
+      "type": "choice",
+      "skillFa": "معنای عبارت",
+      "skillEn": "Phrase meaning",
+      "promptFa": "«One touch, electric shock» یعنی چه؟",
+      "promptEn": "What does “One touch, electric shock” mean?",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "options": [
+        {
+          "id": "o-1",
+          "fa": "یک لمس، مثل شوک الکتریکی",
+          "en": "One touch, electric shock"
+        },
+        {
+          "id": "o-2",
+          "fa": "ترجمهٔ لغت‌به‌لغتِ خشک",
+          "en": "A stiff word-for-word gloss"
+        },
+        {
+          "id": "o-3",
+          "fa": "معنایی کاملاً متفاوت",
+          "en": "Something entirely different"
+        }
+      ],
+      "correctId": "o-1",
+      "lineId": "line-1",
+      "relatedLexemeIds": [
+        "en:one",
+        "en:touch",
+        "en:electric",
+        "en:shock"
+      ]
+    },
+    {
+      "id": "meaning-s2",
+      "type": "choice",
+      "skillFa": "معنای عبارت",
+      "skillEn": "Phrase meaning",
+      "promptFa": "«Here under dots in the darkness» یعنی چه؟",
+      "promptEn": "What does “Here under dots in the darkness” mean?",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "options": [
+        {
+          "id": "o-1",
+          "fa": "اینجا زیر نقطه‌نورها در تاریکی",
+          "en": "Here under dots in the darkness"
+        },
+        {
+          "id": "o-2",
+          "fa": "ترجمهٔ لغت‌به‌لغتِ خشک",
+          "en": "A stiff word-for-word gloss"
+        },
+        {
+          "id": "o-3",
+          "fa": "معنایی کاملاً متفاوت",
+          "en": "Something entirely different"
+        }
+      ],
+      "correctId": "o-1",
+      "lineId": "line-4",
+      "relatedLexemeIds": [
+        "en:here",
+        "en:under",
+        "en:dots",
+        "en:in"
+      ]
+    },
+    {
+      "id": "meaning-s3",
+      "type": "choice",
+      "skillFa": "معنای عبارت",
+      "skillEn": "Phrase meaning",
+      "promptFa": "«This is magical, this is magical» یعنی چه؟",
+      "promptEn": "What does “This is magical, this is magical” mean?",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "options": [
+        {
+          "id": "o-1",
+          "fa": "این جادویی است، واقعاً جادویی است",
+          "en": "This is magical, this is magical"
+        },
+        {
+          "id": "o-2",
+          "fa": "ترجمهٔ لغت‌به‌لغتِ خشک",
+          "en": "A stiff word-for-word gloss"
+        },
+        {
+          "id": "o-3",
+          "fa": "معنایی کاملاً متفاوت",
+          "en": "Something entirely different"
+        }
+      ],
+      "correctId": "o-1",
+      "lineId": "line-9",
+      "relatedLexemeIds": [
+        "en:this",
+        "en:magical"
+      ]
+    },
+    {
+      "id": "meaning-s4",
+      "type": "choice",
+      "skillFa": "معنای عبارت",
+      "skillEn": "Phrase meaning",
+      "promptFa": "«As we begin» یعنی چه؟",
+      "promptEn": "What does “As we begin” mean?",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "options": [
+        {
+          "id": "o-1",
+          "fa": "همان‌طور که آغاز می‌کنیم",
+          "en": "As we begin"
+        },
+        {
+          "id": "o-2",
+          "fa": "ترجمهٔ لغت‌به‌لغتِ خشک",
+          "en": "A stiff word-for-word gloss"
+        },
+        {
+          "id": "o-3",
+          "fa": "معنایی کاملاً متفاوت",
+          "en": "Something entirely different"
+        }
+      ],
+      "correctId": "o-1",
+      "lineId": "line-14",
+      "relatedLexemeIds": [
+        "en:as",
+        "en:we",
+        "en:begin"
+      ]
+    },
+    {
+      "id": "meaning-s5",
+      "type": "choice",
+      "skillFa": "معنای عبارت",
+      "skillEn": "Phrase meaning",
+      "promptFa": "«(Pa-pa-pa-pa-pa-pa)» یعنی چه؟",
+      "promptEn": "What does “(Pa-pa-pa-pa-pa-pa)” mean?",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "options": [
+        {
+          "id": "o-1",
+          "fa": "(پا-پا-پا-پا-پا-پا)",
+          "en": "(Pa-pa-pa-pa-pa-pa)"
+        },
+        {
+          "id": "o-2",
+          "fa": "ترجمهٔ لغت‌به‌لغتِ خشک",
+          "en": "A stiff word-for-word gloss"
+        },
+        {
+          "id": "o-3",
+          "fa": "معنایی کاملاً متفاوت",
+          "en": "Something entirely different"
+        }
+      ],
+      "correctId": "o-1",
+      "lineId": "line-19",
+      "relatedLexemeIds": []
+    },
+    {
+      "id": "meaning-s6",
+      "type": "choice",
+      "skillFa": "معنای عبارت",
+      "skillEn": "Phrase meaning",
+      "promptFa": "«Its light for the perfect view» یعنی چه؟",
+      "promptEn": "What does “Its light for the perfect view” mean?",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "options": [
+        {
+          "id": "o-1",
+          "fa": "نورش رو برای منظره‌ای بی‌نقص",
+          "en": "Its light for the perfect view"
+        },
+        {
+          "id": "o-2",
+          "fa": "ترجمهٔ لغت‌به‌لغتِ خشک",
+          "en": "A stiff word-for-word gloss"
+        },
+        {
+          "id": "o-3",
+          "fa": "معنایی کاملاً متفاوت",
+          "en": "Something entirely different"
+        }
+      ],
+      "correctId": "o-1",
+      "lineId": "line-24",
+      "relatedLexemeIds": [
+        "en:its",
+        "en:light",
+        "en:for",
+        "en:the"
+      ]
+    },
+    {
+      "id": "meaning-s7",
+      "type": "choice",
+      "skillFa": "معنای عبارت",
+      "skillEn": "Phrase meaning",
+      "promptFa": "«This is magical, this is magical» یعنی چه؟",
+      "promptEn": "What does “This is magical, this is magical” mean?",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "This line contributes to the song’s theme of the wonder of new love.",
+      "options": [
+        {
+          "id": "o-1",
+          "fa": "این جادویی است، واقعاً جادویی است",
+          "en": "This is magical, this is magical"
+        },
+        {
+          "id": "o-2",
+          "fa": "ترجمهٔ لغت‌به‌لغتِ خشک",
+          "en": "A stiff word-for-word gloss"
+        },
+        {
+          "id": "o-3",
+          "fa": "معنایی کاملاً متفاوت",
+          "en": "Something entirely different"
+        }
+      ],
+      "correctId": "o-1",
+      "lineId": "line-29",
+      "relatedLexemeIds": [
+        "en:this",
+        "en:magical"
+      ]
+    },
+    {
+      "id": "order-line-1",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
+      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "Correct order: One touch, + electric shock",
+      "lineId": "line-1",
+      "chunks": [
+        {
+          "id": "c-1",
+          "text": "One touch,"
+        },
+        {
+          "id": "c-2",
+          "text": "electric shock"
+        }
+      ],
+      "presentationOrder": [
+        "c-2",
+        "c-1"
+      ],
+      "translationFa": "یک touch , electric shock"
+    },
+    {
+      "id": "order-line-4",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
+      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "Correct order: Here under dots + in the darkness",
+      "lineId": "line-4",
+      "chunks": [
+        {
+          "id": "c-1",
+          "text": "Here under dots"
+        },
+        {
+          "id": "c-2",
+          "text": "in the darkness"
+        }
+      ],
+      "presentationOrder": [
+        "c-1",
+        "c-2"
+      ],
+      "translationFa": "Here under dots در darkness"
+    },
+    {
+      "id": "order-line-7",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
+      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "Correct order: This is magical, + this is magical",
+      "lineId": "line-7",
+      "chunks": [
+        {
+          "id": "c-1",
+          "text": "This is magical,"
+        },
+        {
+          "id": "c-2",
+          "text": "this is magical"
+        }
+      ],
+      "presentationOrder": [
+        "c-2",
+        "c-1"
+      ],
+      "translationFa": "این است magical , این است magical"
+    },
+    {
+      "id": "order-line-10",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
+      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "Correct order: Our lips + barely one inch",
+      "lineId": "line-10",
+      "chunks": [
+        {
+          "id": "c-1",
+          "text": "Our lips"
+        },
+        {
+          "id": "c-2",
+          "text": "barely one inch"
+        }
+      ],
+      "presentationOrder": [
+        "c-2",
+        "c-1"
+      ],
+      "translationFa": "Our lips barely یک inch"
+    },
+    {
+      "id": "order-line-13",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
+      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "Correct order: So delicate, covers + as we begin",
+      "lineId": "line-13",
+      "chunks": [
+        {
+          "id": "c-1",
+          "text": "So delicate, covers"
+        },
+        {
+          "id": "c-2",
+          "text": "as we begin"
+        }
+      ],
+      "presentationOrder": [
+        "c-1",
+        "c-2"
+      ],
+      "translationFa": "So delicate , covers یک ما begin"
+    },
+    {
+      "id": "order-line-16",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
+      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "Correct order: This is magical, + this is magical",
+      "lineId": "line-16",
+      "chunks": [
+        {
+          "id": "c-1",
+          "text": "This is magical,"
+        },
+        {
+          "id": "c-2",
+          "text": "this is magical"
+        }
+      ],
+      "presentationOrder": [
+        "c-1",
+        "c-2"
+      ],
+      "translationFa": "این است magical , این است magical"
+    },
+    {
+      "id": "order-line-22",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
+      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "Correct order: Our thoughts in + the open room",
+      "lineId": "line-22",
+      "chunks": [
+        {
+          "id": "c-1",
+          "text": "Our thoughts in"
+        },
+        {
+          "id": "c-2",
+          "text": "the open room"
+        }
+      ],
+      "presentationOrder": [
+        "c-1",
+        "c-2"
+      ],
+      "translationFa": "Our thoughts در open room"
+    },
+    {
+      "id": "order-line-25",
+      "type": "order",
+      "skillFa": "ترتیب جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
+      "promptEn": "Arrange the chunks to reconstruct the lyric line.",
+      "explanationFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+      "explanationEn": "Correct order: Now I'm + with you",
+      "lineId": "line-25",
+      "chunks": [
+        {
+          "id": "c-1",
+          "text": "Now I'm"
+        },
+        {
+          "id": "c-2",
+          "text": "with you"
+        }
+      ],
+      "presentationOrder": [
+        "c-2",
+        "c-1"
+      ],
+      "translationFa": "حالا من با تو"
+    },
+    {
+      "id": "listen-line-2",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-2",
+      "listen": {
+        "lineIds": [
+          "line-2"
+        ]
+      },
+      "relatedLexemeIds": [],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "نگاه‌ها قفل شد؛ تو هم آن حس رو داشتی؟",
+      "explanationEn": "Eyes locked, like, did you feel that too?",
+      "translationFa": "نگاه‌ها قفل شد؛ تو هم آن حس رو داشتی؟",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "Eyes"
+        },
+        {
+          "id": "part-2",
+          "text": "locked,"
+        },
+        {
+          "id": "part-3",
+          "text": "like,"
+        },
+        {
+          "id": "part-4",
+          "text": "did"
+        },
+        {
+          "id": "part-5",
+          "text": "you"
+        },
+        {
+          "id": "part-6",
+          "text": "feel"
+        },
+        {
+          "id": "part-7",
+          "text": "that"
+        },
+        {
+          "id": "part-8",
+          "text": "too?"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "light"
+        },
+        {
+          "id": "extra-2",
+          "text": "home"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-6",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-6",
+      "listen": {
+        "lineIds": [
+          "line-6"
+        ]
+      },
+      "relatedLexemeIds": [],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«Is this how it feels to be in love?» یعنی «عاشق‌شدن همین حسی دارد؟»",
+      "explanationEn": "\"Is this how it feels to be in love?\" means \"Is this how it feels to be in love?\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "عاشق‌شدن"
+        },
+        {
+          "id": "part-2",
+          "text": "همین"
+        },
+        {
+          "id": "part-3",
+          "text": "حسی"
+        },
+        {
+          "id": "part-4",
+          "text": "دارد؟"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "می‌ساید"
+        },
+        {
+          "id": "extra-2",
+          "text": "شد"
+        }
+      ]
+    },
+    {
+      "id": "dictation-line-9",
+      "type": "typing",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-9",
+      "listen": {
+        "lineIds": [
+          "line-9"
+        ]
+      },
+      "relatedLexemeIds": [],
+      "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
+      "promptEn": "Listen and write the missing word.",
+      "explanationFa": "This is magical, this is magical — این جادویی است، واقعاً جادویی است",
+      "explanationEn": "This is magical, this is magical — This is magical, this is magical",
+      "context": "This is ____, this is magical",
+      "translationFa": "این جادویی است، واقعاً جادویی است",
+      "accepted": [
+        "magical"
+      ]
+    },
+    {
+      "id": "listen-line-12",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-12",
+      "listen": {
+        "lineIds": [
+          "line-12"
+        ]
+      },
+      "relatedLexemeIds": [],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "صبح‌ها، مهِ سفید",
+      "explanationEn": "Mornings, white mist",
+      "translationFa": "صبح‌ها، مهِ سفید",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "Mornings,"
+        },
+        {
+          "id": "part-2",
+          "text": "white"
+        },
+        {
+          "id": "part-3",
+          "text": "mist"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "magical"
+        },
+        {
+          "id": "extra-2",
+          "text": "she"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-16",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-16",
+      "listen": {
+        "lineIds": [
+          "line-16"
+        ]
+      },
+      "relatedLexemeIds": [],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«This is magical, this is magical» یعنی «این جادویی است، واقعاً جادویی است»",
+      "explanationEn": "\"This is magical, this is magical\" means \"This is magical, this is magical\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "این"
+        },
+        {
+          "id": "part-2",
+          "text": "جادویی"
+        },
+        {
+          "id": "part-3",
+          "text": "است،"
+        },
+        {
+          "id": "part-4",
+          "text": "واقعاً"
+        },
+        {
+          "id": "part-5",
+          "text": "جادویی"
+        },
+        {
+          "id": "part-6",
+          "text": "است"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "دارند"
+        },
+        {
+          "id": "extra-2",
+          "text": "از"
+        }
+      ]
+    },
+    {
+      "id": "dictation-line-21",
+      "type": "typing",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-21",
+      "listen": {
+        "lineIds": [
+          "line-21"
+        ]
+      },
+      "relatedLexemeIds": [],
+      "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
+      "promptEn": "Listen and write the missing word.",
+      "explanationFa": "Silence is filled as time stands still — سکوت پُر می‌شه و زمان از حرکت می‌ایستد",
+      "explanationEn": "Silence is filled as time stands still — Silence is filled as time stands still",
+      "context": "____ is filled as time stands still",
+      "translationFa": "سکوت پُر می‌شه و زمان از حرکت می‌ایستد",
+      "accepted": [
+        "Silence"
+      ]
+    },
+    {
+      "id": "listen-line-24",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-24",
+      "listen": {
+        "lineIds": [
+          "line-24"
+        ]
+      },
+      "relatedLexemeIds": [],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "نورش رو برای منظره‌ای بی‌نقص",
+      "explanationEn": "Its light for the perfect view",
+      "translationFa": "نورش رو برای منظره‌ای بی‌نقص",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "Its"
+        },
+        {
+          "id": "part-2",
+          "text": "light"
+        },
+        {
+          "id": "part-3",
+          "text": "for"
+        },
+        {
+          "id": "part-4",
+          "text": "the"
+        },
+        {
+          "id": "part-5",
+          "text": "perfect"
+        },
+        {
+          "id": "part-6",
+          "text": "view"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "darkness"
+        },
+        {
+          "id": "extra-2",
+          "text": "fingertips"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-28",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-28",
+      "listen": {
+        "lineIds": [
+          "line-28"
+        ]
+      },
+      "relatedLexemeIds": [],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«Is this how it feels to be in love?» یعنی «عاشق‌شدن همین حسی دارد؟»",
+      "explanationEn": "\"Is this how it feels to be in love?\" means \"Is this how it feels to be in love?\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "عاشق‌شدن"
+        },
+        {
+          "id": "part-2",
+          "text": "همین"
+        },
+        {
+          "id": "part-3",
+          "text": "حسی"
+        },
+        {
+          "id": "part-4",
+          "text": "دارد؟"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "آغاز"
+        },
+        {
+          "id": "extra-2",
+          "text": "واقعا"
+        }
+      ]
+    }
+  ],
+  "highlights": {
+    "vocabulary": [
+      {
+        "lexemeId": "en:magical",
+        "reasonFa": "واژهٔ محوری",
+        "reasonEn": "key word"
+      },
+      {
+        "lexemeId": "en:feels",
+        "reasonFa": "واژهٔ محوری",
+        "reasonEn": "key word"
+      },
+      {
+        "lexemeId": "en:love",
+        "reasonFa": "واژهٔ محوری",
+        "reasonEn": "key word"
+      },
+      {
+        "lexemeId": "en:begin",
+        "reasonFa": "واژهٔ محوری",
+        "reasonEn": "key word"
+      },
+      {
+        "lexemeId": "en:blue",
+        "reasonFa": "واژهٔ محوری",
+        "reasonEn": "key word"
+      }
+    ],
+    "grammar": [
+      {
+        "grammarId": "g-magical",
+        "reasonFa": "Theme & metaphor",
+        "reasonEn": "Theme and metaphor"
+      },
+      {
+        "grammarId": "g-phrase",
+        "reasonFa": "Key phrase",
+        "reasonEn": "Key phrase"
+      },
+      {
+        "grammarId": "g-imagery",
+        "reasonFa": "Imagery and mood",
+        "reasonEn": "Imagery and mood"
+      }
+    ],
+    "sentences": [
+      {
+        "sentenceId": "s1",
+        "reasonFa": "نمونهٔ معنادار",
+        "reasonEn": "meaningful example"
+      },
+      {
+        "sentenceId": "s2",
+        "reasonFa": "نمونهٔ معنادار",
+        "reasonEn": "meaningful example"
+      },
+      {
+        "sentenceId": "s3",
+        "reasonFa": "نمونهٔ معنادار",
+        "reasonEn": "meaningful example"
+      },
+      {
+        "sentenceId": "s4",
+        "reasonFa": "نمونهٔ معنادار",
+        "reasonEn": "meaningful example"
+      },
+      {
+        "sentenceId": "s5",
+        "reasonFa": "نمونهٔ معنادار",
+        "reasonEn": "meaningful example"
+      }
+    ]
+  },
+  "voices": {
+    "version": 1,
+    "teacher": {
+      "nameFa": "سارا",
+      "gender": "woman"
+    },
+    "boxes": [
+      {
+        "id": "v-1",
+        "titleFa": "تم و استعاره",
+        "focus": "meaning",
+        "lineIds": [
+          "line-1",
+          "line-2",
+          "line-3",
+          "line-4"
+        ],
+        "noteFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد.",
+        "examples": [
+          {
+            "text": "One touch, electric shock",
+            "meaningFa": "یک touch , electric shock"
+          }
+        ],
+        "links": {
+          "lexemeIds": [
+            "en:magical",
+            "en:feels",
+            "en:love",
+            "en:begin"
+          ],
+          "grammarIds": [
+            "g-magical"
+          ],
+          "sentenceIds": [
+            "s1"
+          ]
+        },
+        "checks": [
+          {
+            "type": "choice",
+            "questionFa": "مفهوم کلیدی این بخش چیست؟",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "شگفتیِ آغازِ عشق"
+              },
+              {
+                "id": "o-2",
+                "text": "معنای متضاد"
+              },
+              {
+                "id": "o-3",
+                "text": "زمان آینده"
+              }
+            ],
+            "correctId": "o-1",
+            "explainFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد."
+          },
+          {
+            "type": "truefalse",
+            "questionFa": "آیا این تصویر به تم ترانه کمک می‌کند؟",
+            "statement": "The image supports the song theme.",
+            "answer": true,
+            "explainFa": "شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد."
+          }
+        ],
+        "scriptFa": "به تصویرِ این سطر گوش کن: «One touch, electric shock / Eyes locked, like, did you feel that too?». ترجمهٔ نزدیکش این است: «یک لمس، مثل شوک الکتریکی / نگاه‌ها قفل شد؛ تو هم آن حس رو داشتی؟». نکتهٔ این بخش «تم و استعاره» است. شگفتیِ آغازِ عشق؛ ترانه این ایده رو در طول روایت و ترجیع‌بند گسترش می‌دهد. برای خواندن تصویر ادبی، اول معنای ظاهری واژه‌ها رو بفهم؛ بعد از خودت بپرس این تصویر در همین بافت چه حسی می‌سازد و چرا خواننده آن رو انتخاب کرده. این برداشت رو به همان سطر و فضای ترانه محدود کن؛ استعاره همیشه یک معنیِ ثابت و یکسان در همهٔ آهنگ‌ها ندارد. وقتی چنین عبارتی رو می‌شنوی، آن رو فقط به فهرستِ معنیِ لغت‌ها تبدیل نکن. تصویرِ کامل و رابطه‌اش با جملهٔ قبل و بعد رو نگه دار. اینجا دقت به بافت مهم‌تر از پیدا کردن یک معادلِ تک‌واژه‌ای است. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «One touch, electric shock» یعنی «یک touch , electric shock». حالا یک بار سطر رو دوباره بخوان و دو چیز رو جدا کن: چه چیزی واقعاً در تصویر دیده یا گفته می‌شه، و چه احساسی از آن می‌گیری؟ همین فرقِ «تصویر» و «برداشت» کمک می‌کند معنی رو دقیق توضیح بدهی، بی‌آنکه چیزی رو بیش از متن قطعی فرض کنی. در پایان، سطر رو با همان حس و تکیهٔ طبیعی تکرار کن.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+      },
+      {
+        "id": "v-2",
+        "titleFa": "عبارت کلیدی",
+        "focus": "meaning",
+        "lineIds": [
+          "line-9",
+          "line-10",
+          "line-11",
+          "line-12"
+        ],
+        "noteFa": "عبارت «This is magical, this is magical» رو در بافتِ ترانه بخوان؛ معنی آن از واژه‌های اطراف و مضمون کلی روشن می‌شه.",
+        "examples": [
+          {
+            "text": "This is magical, this is magical",
+            "meaningFa": "این است magical , این است magical"
+          }
+        ],
+        "links": {
+          "lexemeIds": [
+            "en:magical",
+            "en:feels",
+            "en:love",
+            "en:begin"
+          ],
+          "grammarIds": [
+            "g-phrase"
+          ],
+          "sentenceIds": [
+            "s2"
+          ]
+        },
+        "checks": [
+          {
+            "type": "choice",
+            "questionFa": "مفهوم کلیدی این بخش چیست؟",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "شگفتیِ آغازِ عشق"
+              },
+              {
+                "id": "o-2",
+                "text": "معنای متضاد"
+              },
+              {
+                "id": "o-3",
+                "text": "زمان آینده"
+              }
+            ],
+            "correctId": "o-1",
+            "explainFa": "عبارت «This is magical, this is magical» رو در بافتِ ترانه بخوان؛ معنی آن از واژه‌های اطراف و مضمون کلی روشن می‌شه."
+          },
+          {
+            "type": "truefalse",
+            "questionFa": "آیا این تصویر به تم ترانه کمک می‌کند؟",
+            "statement": "The image supports the song theme.",
+            "answer": true,
+            "explainFa": "عبارت «This is magical, this is magical» رو در بافتِ ترانه بخوان؛ معنی آن از واژه‌های اطراف و مضمون کلی روشن می‌شه."
+          }
+        ],
+        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «This is magical, this is magical / Our lips barely one inch». معنیِ سطر در اینجا: «این جادویی است، واقعاً جادویی است / لب‌هایمان فقط یک اینچ از هم فاصله دارند». عنوانِ نکته «عبارت کلیدی» است. عبارت «This is magical, this is magical» رو در بافتِ ترانه بخوان؛ معنی آن از واژه‌های اطراف و مضمون کلی روشن می‌شه. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «This is magical, this is magical» یعنی «این است magical , این است magical». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+      },
+      {
+        "id": "v-3",
+        "titleFa": "تصویرسازی و حال‌وهوا",
+        "focus": "meaning",
+        "lineIds": [
+          "line-22",
+          "line-23",
+          "line-24",
+          "line-25"
+        ],
+        "noteFa": "به تصویرهای تکرارشونده و واژه‌های کلیدی توجه کن؛ اونا احساس و فضای ترانه رو می‌سازند.",
+        "examples": [
+          {
+            "text": "Our thoughts in the open room",
+            "meaningFa": "Our thoughts در open room"
+          }
+        ],
+        "links": {
+          "lexemeIds": [
+            "en:magical",
+            "en:feels",
+            "en:love",
+            "en:begin"
+          ],
+          "grammarIds": [
+            "g-imagery"
+          ],
+          "sentenceIds": [
+            "s3"
+          ]
+        },
+        "checks": [
+          {
+            "type": "choice",
+            "questionFa": "مفهوم کلیدی این بخش چیست؟",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "شگفتیِ آغازِ عشق"
+              },
+              {
+                "id": "o-2",
+                "text": "معنای متضاد"
+              },
+              {
+                "id": "o-3",
+                "text": "زمان آینده"
+              }
+            ],
+            "correctId": "o-1",
+            "explainFa": "به تصویرهای تکرارشونده و واژه‌های کلیدی توجه کن؛ اونا احساس و فضای ترانه رو می‌سازند."
+          },
+          {
+            "type": "truefalse",
+            "questionFa": "آیا این تصویر به تم ترانه کمک می‌کند؟",
+            "statement": "The image supports the song theme.",
+            "answer": true,
+            "explainFa": "به تصویرهای تکرارشونده و واژه‌های کلیدی توجه کن؛ اونا احساس و فضای ترانه رو می‌سازند."
+          }
+        ],
+        "scriptFa": "به تصویرِ این سطر گوش کن: «Our thoughts in the open room / Lay here until the sun distills». ترجمهٔ نزدیکش این است: «فکرهایمان در اتاقِ بی‌پرده / اینجا دراز بکش تا خورشید بیرون بکشد». نکتهٔ این بخش «تصویرسازی و حال‌وهوا» است. به تصویرهای تکرارشونده و واژه‌های کلیدی توجه کن؛ اونا احساس و فضای ترانه رو می‌سازند. برای خواندن تصویر ادبی، اول معنای ظاهری واژه‌ها رو بفهم؛ بعد از خودت بپرس این تصویر در همین بافت چه حسی می‌سازد و چرا خواننده آن رو انتخاب کرده. این برداشت رو به همان سطر و فضای ترانه محدود کن؛ استعاره همیشه یک معنیِ ثابت و یکسان در همهٔ آهنگ‌ها ندارد. وقتی چنین عبارتی رو می‌شنوی، آن رو فقط به فهرستِ معنیِ لغت‌ها تبدیل نکن. تصویرِ کامل و رابطه‌اش با جملهٔ قبل و بعد رو نگه دار. اینجا دقت به بافت مهم‌تر از پیدا کردن یک معادلِ تک‌واژه‌ای است. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Our thoughts in the open room» یعنی «Our thoughts در open room». حالا یک بار سطر رو دوباره بخوان و دو چیز رو جدا کن: چه چیزی واقعاً در تصویر دیده یا گفته می‌شه، و چه احساسی از آن می‌گیری؟ همین فرقِ «تصویر» و «برداشت» کمک می‌کند معنی رو دقیق توضیح بدهی، بی‌آنکه چیزی رو بیش از متن قطعی فرض کنی. در پایان، سطر رو با همان حس و تکیهٔ طبیعی تکرار کن.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+      }
+    ]
+  },
+  "gapFill": {
+    "version": 1,
+    "levels": {
+      "easy": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "like",
+            "all",
+            "here"
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "of",
+            "delicate",
+            "can"
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "hard",
+            "feels",
+            "it"
+          ]
+        },
+        {
+          "lineId": "line-4",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "about",
+            "ways",
+            "because"
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "lay",
+            "about",
+            "make"
+          ]
+        },
+        {
+          "lineId": "line-6",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "or",
+            "so",
+            "barely"
+          ]
+        },
+        {
+          "lineId": "line-7",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "so",
+            "as",
+            "over"
+          ]
+        },
+        {
+          "lineId": "line-8",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "into",
+            "she",
+            "them"
+          ]
+        },
+        {
+          "lineId": "line-9",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "kiss",
+            "who",
+            "make"
+          ]
+        },
+        {
+          "lineId": "line-10",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "lay",
+            "they",
+            "she"
+          ]
+        },
+        {
+          "lineId": "line-11",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "here",
+            "live",
+            "over"
+          ]
+        },
+        {
+          "lineId": "line-12",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "dots",
+            "will",
+            "room"
+          ]
+        },
+        {
+          "lineId": "line-13",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "or",
+            "view",
+            "mornings"
+          ]
+        },
+        {
+          "lineId": "line-14",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "at",
+            "of",
+            "honey"
+          ]
+        },
+        {
+          "lineId": "line-15",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "well",
+            "locked",
+            "these"
+          ]
+        },
+        {
+          "lineId": "line-16",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "my",
+            "her",
+            "if"
+          ]
+        },
+        {
+          "lineId": "line-17",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "open",
+            "home",
+            "place"
+          ]
+        },
+        {
+          "lineId": "line-18",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "memory",
+            "I",
+            "him"
+          ]
+        },
+        {
+          "lineId": "line-21",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "eyes",
+            "year",
+            "also"
+          ]
+        },
+        {
+          "lineId": "line-22",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "out",
+            "place",
+            "make"
+          ]
+        },
+        {
+          "lineId": "line-23",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "inch",
+            "be",
+            "can"
+          ]
+        },
+        {
+          "lineId": "line-24",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "I",
+            "mornings",
+            "than"
+          ]
+        },
+        {
+          "lineId": "line-25",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "this",
+            "because",
+            "well"
+          ]
+        },
+        {
+          "lineId": "line-26",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "life",
+            "any",
+            "brushed"
+          ]
+        },
+        {
+          "lineId": "line-27",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "all",
+            "friend",
+            "and"
+          ]
+        },
+        {
+          "lineId": "line-28",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "mornings",
+            "blue",
+            "tell"
+          ]
+        },
+        {
+          "lineId": "line-29",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "as",
+            "too",
+            "loud"
+          ]
+        }
+      ],
+      "medium": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "love",
+            "for",
+            "world"
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "head",
+            "distills",
+            "just"
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "make",
+            "stands",
+            "feel"
+          ]
+        },
+        {
+          "lineId": "line-4",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "touch",
+            "back",
+            "oh"
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            2,
+            6
+          ],
+          "distractors": [
+            "eyes",
+            "about",
+            "i'm"
+          ]
+        },
+        {
+          "lineId": "line-6",
+          "tokens": [
+            2,
+            4
+          ],
+          "distractors": [
+            "as",
+            "touch",
+            "up"
+          ]
+        },
+        {
+          "lineId": "line-7",
+          "tokens": [
+            2,
+            5
+          ],
+          "distractors": [
+            "when",
+            "still",
+            "darkness"
+          ]
+        },
+        {
+          "lineId": "line-8",
+          "tokens": [
+            2,
+            4
+          ],
+          "distractors": [
+            "he",
+            "the",
+            "your"
+          ]
+        },
+        {
+          "lineId": "line-9",
+          "tokens": [
+            2,
+            5
+          ],
+          "distractors": [
+            "an",
+            "off",
+            "have"
+          ]
+        },
+        {
+          "lineId": "line-10",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "they",
+            "skin",
+            "tell"
+          ]
+        },
+        {
+          "lineId": "line-11",
+          "tokens": [
+            1,
+            2
+          ],
+          "distractors": [
+            "out",
+            "make",
+            "hair"
+          ]
+        },
+        {
+          "lineId": "line-12",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "do",
+            "honey",
+            "find"
+          ]
+        },
+        {
+          "lineId": "line-13",
+          "tokens": [
+            1,
+            2
+          ],
+          "distractors": [
+            "then",
+            "locked",
+            "be"
+          ]
+        },
+        {
+          "lineId": "line-14",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "into",
+            "do",
+            "ways"
+          ]
+        },
+        {
+          "lineId": "line-15",
+          "tokens": [
+            2,
+            4
+          ],
+          "distractors": [
+            "more",
+            "play",
+            "under"
+          ]
+        },
+        {
+          "lineId": "line-16",
+          "tokens": [
+            2,
+            5
+          ],
+          "distractors": [
+            "blue",
+            "mornings",
+            "friend"
+          ]
+        },
+        {
+          "lineId": "line-17",
+          "tokens": [
+            2,
+            4
+          ],
+          "distractors": [
+            "no",
+            "any",
+            "lips"
+          ]
+        },
+        {
+          "lineId": "line-18",
+          "tokens": [
+            2,
+            5
+          ],
+          "distractors": [
+            "loud",
+            "back",
+            "lay"
+          ]
+        },
+        {
+          "lineId": "line-21",
+          "tokens": [
+            0,
+            2
+          ],
+          "distractors": [
+            "room",
+            "them",
+            "barely"
+          ]
+        },
+        {
+          "lineId": "line-22",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "locked",
+            "them",
+            "mist"
+          ]
+        },
+        {
+          "lineId": "line-23",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "perfect",
+            "who",
+            "feels"
+          ]
+        },
+        {
+          "lineId": "line-24",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "it",
+            "us",
+            "my"
+          ]
+        },
+        {
+          "lineId": "line-25",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "from",
+            "memory",
+            "down"
+          ]
+        },
+        {
+          "lineId": "line-26",
+          "tokens": [
+            2,
+            4
+          ],
+          "distractors": [
+            "sun",
+            "same",
+            "name"
+          ]
+        },
+        {
+          "lineId": "line-27",
+          "tokens": [
+            2,
+            5
+          ],
+          "distractors": [
+            "inch",
+            "for",
+            "play"
+          ]
+        },
+        {
+          "lineId": "line-28",
+          "tokens": [
+            2,
+            4
+          ],
+          "distractors": [
+            "up",
+            "me",
+            "of"
+          ]
+        },
+        {
+          "lineId": "line-29",
+          "tokens": [
+            2,
+            5
+          ],
+          "distractors": [
+            "loud",
+            "of",
+            "lips"
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-4",
+          "tokens": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            2,
+            6
+          ]
+        },
+        {
+          "lineId": "line-6",
+          "tokens": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "lineId": "line-7",
+          "tokens": [
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-8",
+          "tokens": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "lineId": "line-9",
+          "tokens": [
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-10",
+          "tokens": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-11",
+          "tokens": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-12",
+          "tokens": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-13",
+          "tokens": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-14",
+          "tokens": [
+            2
+          ]
+        },
+        {
+          "lineId": "line-15",
+          "tokens": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "lineId": "line-16",
+          "tokens": [
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-17",
+          "tokens": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "lineId": "line-18",
+          "tokens": [
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-21",
+          "tokens": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "lineId": "line-22",
+          "tokens": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "lineId": "line-23",
+          "tokens": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-24",
+          "tokens": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "lineId": "line-25",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-26",
+          "tokens": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "lineId": "line-27",
+          "tokens": [
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-28",
+          "tokens": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "lineId": "line-29",
+          "tokens": [
+            2,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "echo": {
+    "version": 1,
+    "lineIds": [
+      "line-1",
+      "line-3",
+      "line-5",
+      "line-7",
+      "line-9",
+      "line-11",
+      "line-13",
+      "line-15",
+      "line-17",
+      "line-19"
+    ]
+  }
+}
