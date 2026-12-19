@@ -1,0 +1,6527 @@
+{
+  "draftSchemaVersion": 1,
+  "songId": "zayn-stardust",
+  "targetLanguage": "en",
+  "locale": "en-US",
+  "title": "Stardust",
+  "artist": "ZAYN",
+  "level": "B1",
+  "createdAt": "2026-12-19T22:24:14Z",
+  "generator": "Reedance content agent",
+  "authorNotes": "۳۵ سطر بدون خطِ بلند. §4 line-level پاک: L3 «the way you touch» عاشقانه و صریح‌نیست. بدون نویسهٔ عربی/سیریلیک.",
+  "sources": {
+    "lyrics": {
+      "description": "Raw lyrics from reedance-doc/reedance/en/06/Stardust.txt",
+      "rightsStatus": "unverified",
+      "sourceReference": "reedance/en/06/Stardust/Stardust.txt"
+    },
+    "lesson": {
+      "description": "Original educational content (translations, glosses, notes, questions, teacher voices) written for Reedance",
+      "rightsStatus": "documented"
+    }
+  },
+  "credits": {
+    "lyrics": "ZAYN — Stardust (lyrics © their respective owners)",
+    "noticeFa": "متن ترانه متعلق به صاحبان حقوق آن است و فقط برای آموزش زبان استفاده شده است.",
+    "noticeEn": "Lyrics belong to their respective owners and are used for language learning."
+  },
+  "lyrics": [
+    {
+      "id": "line-1",
+      "text": "Pretty Christmas on a cardboard cup",
+      "translationFa": "کریسمسِ قشنگ روی یه لیوان مقوایی",
+      "translationEn": "Pretty Christmas on a cardboard cup",
+      "tokens": [
+        {
+          "surface": "Pretty",
+          "translationFa": "زیبا، خوش‌چهره",
+          "translationEn": "pretty",
+          "lexemeId": "en:pretty"
+        },
+        {
+          "surface": "Christmas",
+          "translationFa": "کریسمس",
+          "translationEn": "christmas",
+          "lexemeId": "en:christmas"
+        },
+        {
+          "surface": "on",
+          "translationFa": "روی، در ترکیبِ موقعیت یا وابستگی",
+          "translationEn": "on",
+          "lexemeId": "en:on"
+        },
+        {
+          "surface": "a",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "cardboard",
+          "translationFa": "cardboard",
+          "translationEn": "cardboard"
+        },
+        {
+          "surface": "cup",
+          "translationFa": "لیوان، فنجان",
+          "translationEn": "cup",
+          "lexemeId": "en:cup"
+        }
+      ]
+    },
+    {
+      "id": "line-2",
+      "text": "Wait outside for you to pick me up",
+      "translationFa": "بیرون منتظر بمونم تا دنبالم بیای",
+      "translationEn": "Wait outside for you to pick me up",
+      "tokens": [
+        {
+          "surface": "Wait",
+          "translationFa": "منتظر ماندن",
+          "translationEn": "wait",
+          "lexemeId": "en:wait"
+        },
+        {
+          "surface": "outside",
+          "translationFa": "بیرونِ",
+          "translationEn": "outside",
+          "lexemeId": "en:outside"
+        },
+        {
+          "surface": "for",
+          "translationFa": "برای، به مدتِ",
+          "translationEn": "for",
+          "lexemeId": "en:for"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "to",
+          "translationFa": "نشانهٔ مصدر، به",
+          "translationEn": "infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "pick",
+          "translationFa": "چیدن، جدا کردن، انتخاب کردن",
+          "translationEn": "pick",
+          "lexemeId": "en:pick"
+        },
+        {
+          "surface": "me",
+          "translationFa": "من رو، به من، برای من",
+          "translationEn": "me",
+          "lexemeId": "en:me"
+        },
+        {
+          "surface": "up",
+          "translationFa": "به بالا",
+          "translationEn": "toward a higher place or level",
+          "lexemeId": "en:up"
+        }
+      ]
+    },
+    {
+      "id": "line-3",
+      "text": "Something different in the way you touch",
+      "translationFa": "چیزِ متفاوتی توی طرز لمست هست",
+      "translationEn": "Something different in the way you touch",
+      "tokens": [
+        {
+          "surface": "Something",
+          "translationFa": "چیزی",
+          "translationEn": "something",
+          "lexemeId": "en:something"
+        },
+        {
+          "surface": "different",
+          "translationFa": "متفاوت",
+          "translationEn": "different",
+          "lexemeId": "en:different"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، در حالتِ",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "way",
+          "translationFa": "شیوه، روش، راه",
+          "translationEn": "way",
+          "lexemeId": "en:way"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "touch",
+          "translationFa": "لمس کردن، دست یافتن به",
+          "translationEn": "touch",
+          "lexemeId": "en:touch"
+        }
+      ]
+    },
+    {
+      "id": "line-4",
+      "text": "Different in the way you love",
+      "translationFa": "متفاوت توی طرز دوست داشتنت",
+      "translationEn": "Different in the way you love",
+      "tokens": [
+        {
+          "surface": "Different",
+          "translationFa": "متفاوت",
+          "translationEn": "different",
+          "lexemeId": "en:different"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، در حالتِ",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "way",
+          "translationFa": "شیوه، روش، راه",
+          "translationEn": "way",
+          "lexemeId": "en:way"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "love",
+          "translationFa": "عشق، محبت",
+          "translationEn": "love",
+          "lexemeId": "en:love-noun"
+        }
+      ]
+    },
+    {
+      "id": "line-5",
+      "text": "Different in the way you love",
+      "translationFa": "متفاوت توی طرز دوست داشتنت",
+      "translationEn": "Different in the way you love",
+      "tokens": [
+        {
+          "surface": "Different",
+          "translationFa": "متفاوت",
+          "translationEn": "different",
+          "lexemeId": "en:different"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، در حالتِ",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "way",
+          "translationFa": "شیوه، روش، راه",
+          "translationEn": "way",
+          "lexemeId": "en:way"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "love",
+          "translationFa": "عشق، محبت",
+          "translationEn": "love",
+          "lexemeId": "en:love-noun"
+        }
+      ]
+    },
+    {
+      "id": "line-6",
+      "text": "Feels like stardust",
+      "translationFa": "مثل غبار ستاره‌ست",
+      "translationEn": "Feels like stardust",
+      "tokens": [
+        {
+          "surface": "Feels",
+          "translationFa": "احساس کردن، حس کردن",
+          "translationEn": "feel",
+          "lexemeId": "en:feel"
+        },
+        {
+          "surface": "like",
+          "translationFa": "مثل، گویی",
+          "translationEn": "like",
+          "lexemeId": "en:like"
+        },
+        {
+          "surface": "stardust",
+          "translationFa": "stardust",
+          "translationEn": "stardust"
+        }
+      ]
+    },
+    {
+      "id": "line-7",
+      "text": "Floating all around us",
+      "translationFa": "دور و برمون شناوره",
+      "translationEn": "Floating all around us",
+      "tokens": [
+        {
+          "surface": "Floating",
+          "translationFa": "شناور شدن",
+          "translationEn": "to stay on the surface of water or air",
+          "lexemeId": "en:float"
+        },
+        {
+          "surface": "all",
+          "translationFa": "همه، تمامِ آن",
+          "translationEn": "all",
+          "lexemeId": "en:all"
+        },
+        {
+          "surface": "around",
+          "translationFa": "اطراف، در کنار",
+          "translationEn": "around",
+          "lexemeId": "en:around"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو، به ما",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-8",
+      "text": "Shooting right across a big black sky",
+      "translationFa": "تیر می‌کشه از وسطِ آسمونِ بزرگِ سیاه",
+      "translationEn": "Shooting right across a big black sky",
+      "tokens": [
+        {
+          "surface": "Shooting",
+          "translationFa": "تیراندازی",
+          "translationEn": "moving fast",
+          "lexemeId": "en:shooting"
+        },
+        {
+          "surface": "right",
+          "translationFa": "دقیقاً، درست در همین نقطه",
+          "translationEn": "right",
+          "lexemeId": "en:right"
+        },
+        {
+          "surface": "across",
+          "translationFa": "از آن‌سوی، عرضِ",
+          "translationEn": "across",
+          "lexemeId": "en:across"
+        },
+        {
+          "surface": "a",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "big",
+          "translationFa": "بزرگ",
+          "translationEn": "of more than average size",
+          "lexemeId": "en:big"
+        },
+        {
+          "surface": "black",
+          "translationFa": "سیاه",
+          "translationEn": "black",
+          "lexemeId": "en:black"
+        },
+        {
+          "surface": "sky",
+          "translationFa": "آسمان",
+          "translationEn": "sky",
+          "lexemeId": "en:sky"
+        }
+      ]
+    },
+    {
+      "id": "line-9",
+      "text": "Feels like stardust",
+      "translationFa": "مثل غبار ستاره‌ست",
+      "translationEn": "Feels like stardust",
+      "tokens": [
+        {
+          "surface": "Feels",
+          "translationFa": "احساس کردن، حس کردن",
+          "translationEn": "feel",
+          "lexemeId": "en:feel"
+        },
+        {
+          "surface": "like",
+          "translationFa": "مثل، گویی",
+          "translationEn": "like",
+          "lexemeId": "en:like"
+        },
+        {
+          "surface": "stardust",
+          "translationFa": "stardust",
+          "translationEn": "stardust"
+        }
+      ]
+    },
+    {
+      "id": "line-10",
+      "text": "Falling all around us",
+      "translationFa": "دور و برمون می‌باره",
+      "translationEn": "Falling all around us",
+      "tokens": [
+        {
+          "surface": "Falling",
+          "translationFa": "افتادن، سقوط کردن، از دست دادن جایگاه",
+          "translationEn": "fall",
+          "lexemeId": "en:fall"
+        },
+        {
+          "surface": "all",
+          "translationFa": "همه، تمامِ آن",
+          "translationEn": "all",
+          "lexemeId": "en:all"
+        },
+        {
+          "surface": "around",
+          "translationFa": "اطراف، در کنار",
+          "translationEn": "around",
+          "lexemeId": "en:around"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو، به ما",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-11",
+      "text": "Funny how it found us",
+      "translationFa": "مسخره‌ست چطور پیدامون کرد",
+      "translationEn": "Funny how it found us",
+      "tokens": [
+        {
+          "surface": "Funny",
+          "translationFa": "خنده‌دار، عجیب",
+          "translationEn": "funny",
+          "lexemeId": "en:funny"
+        },
+        {
+          "surface": "how",
+          "translationFa": "چگونه، شیوه‌ای که",
+          "translationEn": "how",
+          "lexemeId": "en:how"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        },
+        {
+          "surface": "found",
+          "translationFa": "پیدا کردن، یافتن",
+          "translationEn": "find",
+          "lexemeId": "en:find"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو، به ما",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-12",
+      "text": "Maybe I",
+      "translationFa": "شاید من",
+      "translationEn": "Maybe I",
+      "tokens": [
+        {
+          "surface": "Maybe",
+          "translationFa": "شاید",
+          "translationEn": "maybe",
+          "lexemeId": "en:maybe"
+        },
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        }
+      ]
+    },
+    {
+      "id": "line-13",
+      "text": "Maybe I",
+      "translationFa": "شاید من",
+      "translationEn": "Maybe I",
+      "tokens": [
+        {
+          "surface": "Maybe",
+          "translationFa": "شاید",
+          "translationEn": "maybe",
+          "lexemeId": "en:maybe"
+        },
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        }
+      ]
+    },
+    {
+      "id": "line-14",
+      "text": "I found perfume in a magazine",
+      "translationFa": "عطری توی مجله پیدا کردم",
+      "translationEn": "I found perfume in a magazine",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "found",
+          "translationFa": "پیدا کردن، یافتن",
+          "translationEn": "find",
+          "lexemeId": "en:find"
+        },
+        {
+          "surface": "perfume",
+          "translationFa": "عطر",
+          "translationEn": "perfume",
+          "lexemeId": "en:perfume"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، در حالتِ",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "a",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "magazine",
+          "translationFa": "magazine",
+          "translationEn": "magazine"
+        }
+      ]
+    },
+    {
+      "id": "line-15",
+      "text": "Far off places in a moonlit scene",
+      "translationFa": "جاهای دور در منظرهٔ نور ماه",
+      "translationEn": "Far off places in a moonlit scene",
+      "tokens": [
+        {
+          "surface": "Far",
+          "translationFa": "دور، در farther: دورتر",
+          "translationEn": "far",
+          "lexemeId": "en:far"
+        },
+        {
+          "surface": "off",
+          "translationFa": "جزء get off on، جدا",
+          "translationEn": "off",
+          "lexemeId": "en:off"
+        },
+        {
+          "surface": "places",
+          "translationFa": "جا، مکان، موقعیت",
+          "translationEn": "place",
+          "lexemeId": "en:place"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، در حالتِ",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "a",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "moonlit",
+          "translationFa": "مهتابی",
+          "translationEn": "moonlit",
+          "lexemeId": "en:moonlit"
+        },
+        {
+          "surface": "scene",
+          "translationFa": "صحنه، سکانس",
+          "translationEn": "a part of a film or play",
+          "lexemeId": "en:scene"
+        }
+      ]
+    },
+    {
+      "id": "line-16",
+      "text": "And I love to be there with you",
+      "translationFa": "و دوست دارم اونجا با تو باشم",
+      "translationEn": "And I love to be there with you",
+      "tokens": [
+        {
+          "surface": "And",
+          "translationFa": "و",
+          "translationEn": "and",
+          "lexemeId": "en:and"
+        },
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "love",
+          "translationFa": "عشق، محبت",
+          "translationEn": "love",
+          "lexemeId": "en:love-noun"
+        },
+        {
+          "surface": "to",
+          "translationFa": "نشانهٔ مصدر، به",
+          "translationEn": "infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "be",
+          "translationFa": "بودن، است، سازندهٔ استمراری و مجهول",
+          "translationEn": "be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "there",
+          "translationFa": "آنجا",
+          "translationEn": "in that place",
+          "lexemeId": "en:there"
+        },
+        {
+          "surface": "with",
+          "translationFa": "با، به‌وسیلهٔ",
+          "translationEn": "with",
+          "lexemeId": "en:with"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        }
+      ]
+    },
+    {
+      "id": "line-17",
+      "text": "And I love to be there with you too",
+      "translationFa": "و دوست دارم اونجا با تو باشم، منم",
+      "translationEn": "And I love to be there with you too",
+      "tokens": [
+        {
+          "surface": "And",
+          "translationFa": "و",
+          "translationEn": "and",
+          "lexemeId": "en:and"
+        },
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "love",
+          "translationFa": "عشق، محبت",
+          "translationEn": "love",
+          "lexemeId": "en:love-noun"
+        },
+        {
+          "surface": "to",
+          "translationFa": "نشانهٔ مصدر، به",
+          "translationEn": "infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "be",
+          "translationFa": "بودن، است، سازندهٔ استمراری و مجهول",
+          "translationEn": "be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "there",
+          "translationFa": "آنجا",
+          "translationEn": "in that place",
+          "lexemeId": "en:there"
+        },
+        {
+          "surface": "with",
+          "translationFa": "با، به‌وسیلهٔ",
+          "translationEn": "with",
+          "lexemeId": "en:with"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "too",
+          "translationFa": "بیش از حد",
+          "translationEn": "too",
+          "lexemeId": "en:too"
+        }
+      ]
+    },
+    {
+      "id": "line-18",
+      "text": "'Cause you make anywhere at all",
+      "translationFa": "چون هر جایی رو",
+      "translationEn": "'Cause you make anywhere at all",
+      "tokens": [
+        {
+          "surface": "'Cause",
+          "translationFa": "چون، چون",
+          "translationEn": "because",
+          "lexemeId": "en:because"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "make",
+          "translationFa": "باعث شدن، ساختن",
+          "translationEn": "make",
+          "lexemeId": "en:make"
+        },
+        {
+          "surface": "anywhere",
+          "translationFa": "هرجا",
+          "translationEn": "anywhere",
+          "lexemeId": "en:anywhere"
+        },
+        {
+          "surface": "at",
+          "translationFa": "به، در نقطهٔ",
+          "translationEn": "at",
+          "lexemeId": "en:at"
+        },
+        {
+          "surface": "all",
+          "translationFa": "همه، تمامِ آن",
+          "translationEn": "all",
+          "lexemeId": "en:all"
+        }
+      ]
+    },
+    {
+      "id": "line-19",
+      "text": "Feel like stardust",
+      "translationFa": "مثل غبار ستاره می‌کنی",
+      "translationEn": "Feel like stardust",
+      "tokens": [
+        {
+          "surface": "Feel",
+          "translationFa": "احساس کردن، حس کردن",
+          "translationEn": "feel",
+          "lexemeId": "en:feel"
+        },
+        {
+          "surface": "like",
+          "translationFa": "مثل، گویی",
+          "translationEn": "like",
+          "lexemeId": "en:like"
+        },
+        {
+          "surface": "stardust",
+          "translationFa": "stardust",
+          "translationEn": "stardust"
+        }
+      ]
+    },
+    {
+      "id": "line-20",
+      "text": "Floating all around us",
+      "translationFa": "دور و برمون شناوره",
+      "translationEn": "Floating all around us",
+      "tokens": [
+        {
+          "surface": "Floating",
+          "translationFa": "شناور شدن",
+          "translationEn": "to stay on the surface of water or air",
+          "lexemeId": "en:float"
+        },
+        {
+          "surface": "all",
+          "translationFa": "همه، تمامِ آن",
+          "translationEn": "all",
+          "lexemeId": "en:all"
+        },
+        {
+          "surface": "around",
+          "translationFa": "اطراف، در کنار",
+          "translationEn": "around",
+          "lexemeId": "en:around"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو، به ما",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-21",
+      "text": "Shooting right across a big black sky",
+      "translationFa": "تیر می‌کشه از وسطِ آسمونِ بزرگِ سیاه",
+      "translationEn": "Shooting right across a big black sky",
+      "tokens": [
+        {
+          "surface": "Shooting",
+          "translationFa": "تیراندازی",
+          "translationEn": "moving fast",
+          "lexemeId": "en:shooting"
+        },
+        {
+          "surface": "right",
+          "translationFa": "دقیقاً، درست در همین نقطه",
+          "translationEn": "right",
+          "lexemeId": "en:right"
+        },
+        {
+          "surface": "across",
+          "translationFa": "از آن‌سوی، عرضِ",
+          "translationEn": "across",
+          "lexemeId": "en:across"
+        },
+        {
+          "surface": "a",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "big",
+          "translationFa": "بزرگ",
+          "translationEn": "of more than average size",
+          "lexemeId": "en:big"
+        },
+        {
+          "surface": "black",
+          "translationFa": "سیاه",
+          "translationEn": "black",
+          "lexemeId": "en:black"
+        },
+        {
+          "surface": "sky",
+          "translationFa": "آسمان",
+          "translationEn": "sky",
+          "lexemeId": "en:sky"
+        }
+      ]
+    },
+    {
+      "id": "line-22",
+      "text": "Feels like stardust",
+      "translationFa": "مثل غبار ستاره‌ست",
+      "translationEn": "Feels like stardust",
+      "tokens": [
+        {
+          "surface": "Feels",
+          "translationFa": "احساس کردن، حس کردن",
+          "translationEn": "feel",
+          "lexemeId": "en:feel"
+        },
+        {
+          "surface": "like",
+          "translationFa": "مثل، گویی",
+          "translationEn": "like",
+          "lexemeId": "en:like"
+        },
+        {
+          "surface": "stardust",
+          "translationFa": "stardust",
+          "translationEn": "stardust"
+        }
+      ]
+    },
+    {
+      "id": "line-23",
+      "text": "Falling all around us",
+      "translationFa": "دور و برمون می‌باره",
+      "translationEn": "Falling all around us",
+      "tokens": [
+        {
+          "surface": "Falling",
+          "translationFa": "افتادن، سقوط کردن، از دست دادن جایگاه",
+          "translationEn": "fall",
+          "lexemeId": "en:fall"
+        },
+        {
+          "surface": "all",
+          "translationFa": "همه، تمامِ آن",
+          "translationEn": "all",
+          "lexemeId": "en:all"
+        },
+        {
+          "surface": "around",
+          "translationFa": "اطراف، در کنار",
+          "translationEn": "around",
+          "lexemeId": "en:around"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو، به ما",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-24",
+      "text": "Funny how it found us",
+      "translationFa": "مسخره‌ست چطور پیدامون کرد",
+      "translationEn": "Funny how it found us",
+      "tokens": [
+        {
+          "surface": "Funny",
+          "translationFa": "خنده‌دار، عجیب",
+          "translationEn": "funny",
+          "lexemeId": "en:funny"
+        },
+        {
+          "surface": "how",
+          "translationFa": "چگونه، شیوه‌ای که",
+          "translationEn": "how",
+          "lexemeId": "en:how"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        },
+        {
+          "surface": "found",
+          "translationFa": "پیدا کردن، یافتن",
+          "translationEn": "find",
+          "lexemeId": "en:find"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو، به ما",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-25",
+      "text": "Maybe I",
+      "translationFa": "شاید من",
+      "translationEn": "Maybe I",
+      "tokens": [
+        {
+          "surface": "Maybe",
+          "translationFa": "شاید",
+          "translationEn": "maybe",
+          "lexemeId": "en:maybe"
+        },
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        }
+      ]
+    },
+    {
+      "id": "line-26",
+      "text": "Maybe I",
+      "translationFa": "شاید من",
+      "translationEn": "Maybe I",
+      "tokens": [
+        {
+          "surface": "Maybe",
+          "translationFa": "شاید",
+          "translationEn": "maybe",
+          "lexemeId": "en:maybe"
+        },
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        }
+      ]
+    },
+    {
+      "id": "line-27",
+      "text": "Feels like stardust",
+      "translationFa": "مثل غبار ستاره‌ست",
+      "translationEn": "Feels like stardust",
+      "tokens": [
+        {
+          "surface": "Feels",
+          "translationFa": "احساس کردن، حس کردن",
+          "translationEn": "feel",
+          "lexemeId": "en:feel"
+        },
+        {
+          "surface": "like",
+          "translationFa": "مثل، گویی",
+          "translationEn": "like",
+          "lexemeId": "en:like"
+        },
+        {
+          "surface": "stardust",
+          "translationFa": "stardust",
+          "translationEn": "stardust"
+        }
+      ]
+    },
+    {
+      "id": "line-28",
+      "text": "Floating all around us",
+      "translationFa": "دور و برمون شناوره",
+      "translationEn": "Floating all around us",
+      "tokens": [
+        {
+          "surface": "Floating",
+          "translationFa": "شناور شدن",
+          "translationEn": "to stay on the surface of water or air",
+          "lexemeId": "en:float"
+        },
+        {
+          "surface": "all",
+          "translationFa": "همه، تمامِ آن",
+          "translationEn": "all",
+          "lexemeId": "en:all"
+        },
+        {
+          "surface": "around",
+          "translationFa": "اطراف، در کنار",
+          "translationEn": "around",
+          "lexemeId": "en:around"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو، به ما",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-29",
+      "text": "Shooting right across a big black sky",
+      "translationFa": "تیر می‌کشه از وسطِ آسمونِ بزرگِ سیاه",
+      "translationEn": "Shooting right across a big black sky",
+      "tokens": [
+        {
+          "surface": "Shooting",
+          "translationFa": "تیراندازی",
+          "translationEn": "moving fast",
+          "lexemeId": "en:shooting"
+        },
+        {
+          "surface": "right",
+          "translationFa": "دقیقاً، درست در همین نقطه",
+          "translationEn": "right",
+          "lexemeId": "en:right"
+        },
+        {
+          "surface": "across",
+          "translationFa": "از آن‌سوی، عرضِ",
+          "translationEn": "across",
+          "lexemeId": "en:across"
+        },
+        {
+          "surface": "a",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "big",
+          "translationFa": "بزرگ",
+          "translationEn": "of more than average size",
+          "lexemeId": "en:big"
+        },
+        {
+          "surface": "black",
+          "translationFa": "سیاه",
+          "translationEn": "black",
+          "lexemeId": "en:black"
+        },
+        {
+          "surface": "sky",
+          "translationFa": "آسمان",
+          "translationEn": "sky",
+          "lexemeId": "en:sky"
+        }
+      ]
+    },
+    {
+      "id": "line-30",
+      "text": "Feels like stardust",
+      "translationFa": "مثل غبار ستاره‌ست",
+      "translationEn": "Feels like stardust",
+      "tokens": [
+        {
+          "surface": "Feels",
+          "translationFa": "احساس کردن، حس کردن",
+          "translationEn": "feel",
+          "lexemeId": "en:feel"
+        },
+        {
+          "surface": "like",
+          "translationFa": "مثل، گویی",
+          "translationEn": "like",
+          "lexemeId": "en:like"
+        },
+        {
+          "surface": "stardust",
+          "translationFa": "stardust",
+          "translationEn": "stardust"
+        }
+      ]
+    },
+    {
+      "id": "line-31",
+      "text": "Falling all around us",
+      "translationFa": "دور و برمون می‌باره",
+      "translationEn": "Falling all around us",
+      "tokens": [
+        {
+          "surface": "Falling",
+          "translationFa": "افتادن، سقوط کردن، از دست دادن جایگاه",
+          "translationEn": "fall",
+          "lexemeId": "en:fall"
+        },
+        {
+          "surface": "all",
+          "translationFa": "همه، تمامِ آن",
+          "translationEn": "all",
+          "lexemeId": "en:all"
+        },
+        {
+          "surface": "around",
+          "translationFa": "اطراف، در کنار",
+          "translationEn": "around",
+          "lexemeId": "en:around"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو، به ما",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-32",
+      "text": "Funny how it found us",
+      "translationFa": "مسخره‌ست چطور پیدامون کرد",
+      "translationEn": "Funny how it found us",
+      "tokens": [
+        {
+          "surface": "Funny",
+          "translationFa": "خنده‌دار، عجیب",
+          "translationEn": "funny",
+          "lexemeId": "en:funny"
+        },
+        {
+          "surface": "how",
+          "translationFa": "چگونه، شیوه‌ای که",
+          "translationEn": "how",
+          "lexemeId": "en:how"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        },
+        {
+          "surface": "found",
+          "translationFa": "پیدا کردن، یافتن",
+          "translationEn": "find",
+          "lexemeId": "en:find"
+        },
+        {
+          "surface": "us",
+          "translationFa": "ما رو، به ما",
+          "translationEn": "us",
+          "lexemeId": "en:us"
+        }
+      ]
+    },
+    {
+      "id": "line-33",
+      "text": "Maybe I",
+      "translationFa": "شاید من",
+      "translationEn": "Maybe I",
+      "tokens": [
+        {
+          "surface": "Maybe",
+          "translationFa": "شاید",
+          "translationEn": "maybe",
+          "lexemeId": "en:maybe"
+        },
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        }
+      ]
+    },
+    {
+      "id": "line-34",
+      "text": "Maybe I",
+      "translationFa": "شاید من",
+      "translationEn": "Maybe I",
+      "tokens": [
+        {
+          "surface": "Maybe",
+          "translationFa": "شاید",
+          "translationEn": "maybe",
+          "lexemeId": "en:maybe"
+        },
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        }
+      ]
+    },
+    {
+      "id": "line-35",
+      "text": "Maybe I",
+      "translationFa": "شاید من",
+      "translationEn": "Maybe I",
+      "tokens": [
+        {
+          "surface": "Maybe",
+          "translationFa": "شاید",
+          "translationEn": "maybe",
+          "lexemeId": "en:maybe"
+        },
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "lexemeId": "en:pretty",
+      "lemma": "pretty",
+      "normalizedKey": "pretty",
+      "translationFa": "زیبا، خوش‌چهره",
+      "translationEn": "pretty; attractive",
+      "ipa": "/ˈprɪti/",
+      "faReading": "پریتی",
+      "partEn": "adjective",
+      "partFa": "صفت",
+      "tone": "mint",
+      "example": {
+        "text": "The garden looks pretty in spring.",
+        "translationFa": "باغ در بهار زیبا به نظر می‌رسد.",
+        "translationEn": "The garden looks pretty in spring."
+      },
+      "synonyms": [
+        {
+          "text": "attractive",
+          "translationFa": "زیبا، جذاب",
+          "translationEn": "pleasing to look at",
+          "faReading": "اِترَکتیو",
+          "noteFa": "attractive عمومی‌تر از زیباییِ ظریفِ pretty است.",
+          "noteEn": "Attractive is broader than pretty’s delicate beauty."
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "unattractive",
+          "translationFa": "نازیبا",
+          "translationEn": "not visually appealing",
+          "faReading": "آنِترَکتیو",
+          "noteFa": "تقابلِ وصفی است، نه ارزشِ شخص.",
+          "noteEn": "A descriptive contrast, not personal worth."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:christmas",
+      "lemma": "christmas",
+      "normalizedKey": "christmas",
+      "translationFa": "کریسمس",
+      "translationEn": "christmas",
+      "faReading": "kراِsmاَs",
+      "partFa": "اسم خاص / اسم",
+      "partEn": "proper noun / noun",
+      "tone": "blue",
+      "example": {
+        "text": "We decorate the tree before Christmas.",
+        "translationFa": "قبل از کریسمس درخت را تزئین می‌کنیم.",
+        "translationEn": "We decorate the tree before Christmas."
+      },
+      "ipa": "/kɹɪsmʌs/"
+    },
+    {
+      "lexemeId": "en:on",
+      "lemma": "on",
+      "normalizedKey": "on",
+      "translationFa": "روی، در ترکیبِ موقعیت یا وابستگی",
+      "translationEn": "on; on a surface; in a state or relation",
+      "ipa": "/ɑn/",
+      "faReading": "آن",
+      "partEn": "preposition",
+      "partFa": "حرف اضافه",
+      "tone": "apricot",
+      "example": {
+        "text": "The picture is on the wall.",
+        "translationFa": "عکس روی دیوار است.",
+        "translationEn": "The picture is on the wall."
+      }
+    },
+    {
+      "lexemeId": "en:a",
+      "lemma": "a",
+      "normalizedKey": "a",
+      "translationFa": "یک، حرف تعریف نکره",
+      "translationEn": "a; an unspecified single thing",
+      "ipa": "/ə/",
+      "faReading": "اِ",
+      "partFa": "حرف تعریف",
+      "partEn": "article",
+      "tone": "apricot",
+      "example": {
+        "text": "We need a larger table.",
+        "translationFa": "به یک میز بزرگ‌تر نیاز داریم.",
+        "translationEn": "We need a larger table."
+      }
+    },
+    {
+      "lexemeId": "en:cup",
+      "lemma": "cups",
+      "normalizedKey": "cups",
+      "translationFa": "لیوان، فنجان",
+      "translationEn": "cup",
+      "ipa": "/kʌp/",
+      "faReading": "کاپ",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "لیوان‌ها رو بدزد.",
+        "translationFa": "Steal the cups.",
+        "translationEn": "لیوان‌ها رو بدزد."
+      }
+    },
+    {
+      "lexemeId": "en:wait",
+      "lemma": "wait",
+      "normalizedKey": "wait",
+      "translationFa": "منتظر ماندن",
+      "translationEn": "wait; stay until something happens",
+      "ipa": "/weɪt/",
+      "faReading": "وِیت",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "They will be waiting at the station.",
+        "translationFa": "اونا در ایستگاه منتظر خواهند بود.",
+        "translationEn": "They will be waiting at the station."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف wait — حال ساده",
+          "titleEn": "wait — Present simple",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "wait",
+              "ویت",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "wait",
+              "ویت",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "waits",
+              "ویتس",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "wait",
+              "ویت",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "wait",
+              "ویت",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "wait",
+              "ویت",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «Wait outside for you to pick me up».",
+          "introEn": "In the song: “Wait outside for you to pick me up”."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "await",
+          "translationFa": "منتظر بودن",
+          "translationEn": "wait for",
+          "faReading": "اِوِیت",
+          "noteFa": "await گذرا و رسمی‌تر است، برخلاف wait for حرفِ for ندارد.",
+          "noteEn": "Await is transitive and formal; unlike wait for, it takes no for."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:outside",
+      "lemma": "outside",
+      "normalizedKey": "outside",
+      "translationFa": "بیرونِ",
+      "translationEn": "outside; not inside",
+      "ipa": "/ˌaʊtˈsaɪd/",
+      "faReading": "آوتساید",
+      "partEn": "preposition",
+      "partFa": "حرف اضافه",
+      "tone": "amber",
+      "example": {
+        "text": "Please wait outside the office.",
+        "translationFa": "لطفاً بیرونِ دفتر منتظر بمان.",
+        "translationEn": "Please wait outside the office."
+      }
+    },
+    {
+      "lexemeId": "en:for",
+      "lemma": "for",
+      "normalizedKey": "for",
+      "translationFa": "برای، به مدتِ",
+      "translationEn": "for; during a period of",
+      "ipa": "/fər/",
+      "faReading": "فِر",
+      "partEn": "preposition",
+      "partFa": "حرف اضافه",
+      "tone": "apricot",
+      "example": {
+        "text": "She stayed with us for three weeks.",
+        "translationFa": "او سه هفته پیش ما ماند.",
+        "translationEn": "She stayed with us for three weeks."
+      }
+    },
+    {
+      "lexemeId": "en:you",
+      "lemma": "you",
+      "normalizedKey": "you",
+      "translationFa": "تو، شما، تو رو، شما رو",
+      "translationEn": "you; singular or plural, subject or object",
+      "ipa": "/juː/",
+      "faReading": "یو",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "You can collect the tickets tomorrow.",
+        "translationFa": "می‌تونی فردا بلیت‌ها رو بگیری.",
+        "translationEn": "You can collect the tickets tomorrow."
+      }
+    },
+    {
+      "lexemeId": "en:to",
+      "lemma": "to",
+      "normalizedKey": "to",
+      "translationFa": "نشانهٔ مصدر، به",
+      "translationEn": "infinitive marker; to",
+      "ipa": "/tə/",
+      "faReading": "تِ",
+      "partFa": "نشانهٔ مصدر",
+      "partEn": "infinitive marker",
+      "tone": "apricot",
+      "example": {
+        "text": "She wants to learn Italian.",
+        "translationFa": "او می‌خواد ایتالیایی یاد بگیرد.",
+        "translationEn": "She wants to learn Italian."
+      }
+    },
+    {
+      "lexemeId": "en:pick",
+      "lemma": "pick",
+      "normalizedKey": "pick",
+      "translationFa": "چیدن، جدا کردن، انتخاب کردن",
+      "translationEn": "pick; pluck; select",
+      "ipa": "/pɪk/",
+      "faReading": "پیک",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "Pick a color for the wall.",
+        "translationFa": "برای دیوار رنگی انتخاب کن.",
+        "translationEn": "Pick a color for the wall."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف pick — حال ساده",
+          "titleEn": "pick — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "pick",
+              "پیک",
+              {
+                "fa": "می‌چینم",
+                "en": "I pick"
+              }
+            ],
+            [
+              "you",
+              "pick",
+              "پیک",
+              {
+                "fa": "می‌چینی",
+                "en": "you pick"
+              }
+            ],
+            [
+              "he/she/it",
+              "picks",
+              "پیکس",
+              {
+                "fa": "می‌چیند",
+                "en": "he/she/it picks"
+              }
+            ],
+            [
+              "we",
+              "pick",
+              "پیک",
+              {
+                "fa": "می‌چینیم",
+                "en": "we pick"
+              }
+            ],
+            [
+              "you (plural)",
+              "pick",
+              "پیک",
+              {
+                "fa": "می‌چینید",
+                "en": "you pick"
+              }
+            ],
+            [
+              "they",
+              "pick",
+              "پیک",
+              {
+                "fa": "می‌چینند",
+                "en": "they pick"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "این شکلِ حال، الگوی پایه است، know در منفیِ don’t know و whisper در هم‌پایگی با pull هم بررسی شده‌اند.",
+          "introEn": "These are present simple comparisons. The lyric has negative don’t know; whisper can also coordinate as an infinitive with pull.",
+          "footerFa": "pick – picked – picked.",
+          "footerEn": "Principal parts: pick – picked – picked."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "pluck",
+          "translationFa": "چیدن، جدا کردن",
+          "translationEn": "pull a petal from a flower",
+          "faReading": "پلاک",
+          "noteFa": "برای pick flower petals off، نه انتخابِ لباس.",
+          "noteEn": "For plucking petals, not choosing clothes."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:me",
+      "lemma": "me",
+      "normalizedKey": "me",
+      "translationFa": "من رو، به من، برای من",
+      "translationEn": "me; first-person singular object",
+      "ipa": "/miː/",
+      "faReading": "می",
+      "partFa": "ضمیر مفعولی",
+      "partEn": "object pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "Please send me the address.",
+        "translationFa": "لطفاً نشانی رو برایم بفرست.",
+        "translationEn": "Please send me the address."
+      }
+    },
+    {
+      "lexemeId": "en:up",
+      "lemma": "up",
+      "normalizedKey": "up",
+      "translationFa": "به بالا؛ بلند شدن",
+      "translationEn": "toward a higher place or level",
+      "ipa": "/ʌp/",
+      "faReading": "آپ",
+      "partFa": "قید / حرفِ اضافه",
+      "partEn": "adverb / particle",
+      "tone": "blue",
+      "example": {
+        "text": "The sun came up.",
+        "translationFa": "خورشید بالا اومد.",
+        "translationEn": "The sun rose."
+      },
+      "synonyms": [
+        {
+          "text": "upward",
+          "translationFa": "رو به بالا",
+          "translationEn": "in a higher direction",
+          "faReading": "آپ‌وِرد"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "down",
+          "translationFa": "به پایین",
+          "translationEn": "toward a lower place",
+          "faReading": "داون"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:something",
+      "lemma": "something",
+      "normalizedKey": "something",
+      "translationFa": "چیزی",
+      "translationEn": "something; an unspecified thing",
+      "ipa": "/ˈsʌmθɪŋ/",
+      "faReading": "سامثینگ",
+      "partEn": "indefinite pronoun",
+      "partFa": "ضمیر نامعین",
+      "tone": "amber",
+      "example": {
+        "text": "Something is making a noise behind the wall.",
+        "translationFa": "چیزی پشت دیوار صدا می‌دهد.",
+        "translationEn": "Something is making a noise behind the wall."
+      }
+    },
+    {
+      "lexemeId": "en:different",
+      "lemma": "different",
+      "normalizedKey": "different",
+      "translationFa": "متفاوت",
+      "translationEn": "different; not the same",
+      "ipa": "/ˈdɪfərənt/",
+      "faReading": "دیفِرِنت",
+      "partEn": "adjective",
+      "partFa": "صفت",
+      "tone": "amber",
+      "example": {
+        "text": "We chose a different route through the town.",
+        "translationFa": "مسیرِ متفاوتی از شهر انتخاب کردیم.",
+        "translationEn": "We chose a different route through the town."
+      },
+      "antonyms": [
+        {
+          "text": "similar",
+          "translationFa": "مشابه",
+          "translationEn": "alike",
+          "faReading": "سیمیلِر"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:in",
+      "lemma": "in",
+      "normalizedKey": "in",
+      "translationFa": "در، در حالتِ",
+      "translationEn": "in; inside; in a state of",
+      "ipa": "/ɪn/",
+      "faReading": "این",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "He answered in a calm voice.",
+        "translationFa": "او با صدایی آرام پاسخ داد.",
+        "translationEn": "He answered in a calm voice."
+      }
+    },
+    {
+      "lexemeId": "en:the",
+      "lemma": "the",
+      "normalizedKey": "the",
+      "translationFa": "حرف تعریف معین، آنِ مشخص",
+      "translationEn": "the specific or already known",
+      "ipa": "/ðə/",
+      "faReading": "ذِ",
+      "partFa": "حرف تعریف",
+      "partEn": "article",
+      "tone": "apricot",
+      "example": {
+        "text": "The train leaves at six.",
+        "translationFa": "قطار ساعت شش حرکت می‌کند.",
+        "translationEn": "The train leaves at six."
+      }
+    },
+    {
+      "lexemeId": "en:way",
+      "lemma": "way",
+      "normalizedKey": "way",
+      "translationFa": "شیوه، روش، راه",
+      "translationEn": "way; manner; method; path",
+      "ipa": "/weɪ/",
+      "faReading": "وِی",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "There is a faster way to clean this floor.",
+        "translationFa": "راه سریع‌تری برای تمیز کردن این کف هست.",
+        "translationEn": "There is a faster way to clean this floor."
+      },
+      "plural": "ways",
+      "synonyms": [
+        {
+          "text": "manner",
+          "translationFa": "شیوه",
+          "translationEn": "a way of doing something",
+          "faReading": "مَنِر",
+          "noteFa": "برای the way you do، نه way down شدت‌دهنده.",
+          "noteEn": "For a manner of doing, not intensifying way down."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:touch",
+      "lemma": "touch",
+      "normalizedKey": "touch",
+      "translationFa": "لمس کردن، دست یافتن به",
+      "translationEn": "touch; make contact with; reach figuratively",
+      "ipa": "/tʌtʃ/",
+      "faReading": "تاچ",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "Please do not touch the wet paint.",
+        "translationFa": "لطفاً به رنگ خیس دست نزن.",
+        "translationEn": "Please do not touch the wet paint."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف touch — حال ساده",
+          "titleEn": "touch — Present simple",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "touch",
+              "تاوچ",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "touch",
+              "تاوچ",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "touches",
+              "تاوچِس",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "touch",
+              "تاوچ",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "touch",
+              "تاوچ",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "touch",
+              "تاوچ",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «Something different in the way you touch».",
+          "introEn": "In the song: “Something different in the way you touch”."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "reach",
+          "translationFa": "دست یافتن به",
+          "translationEn": "get as far as",
+          "faReading": "ریچ",
+          "noteFa": "برای touch the sky استعارهٔ دست یافتن به آرزو است.",
+          "noteEn": "For touch the sky as reaching aspirations."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:love-noun",
+      "lemma": "love",
+      "normalizedKey": "love",
+      "translationFa": "عشق، محبت",
+      "translationEn": "love; deep affection",
+      "ipa": "/lʌv/",
+      "faReading": "لاو",
+      "partEn": "noun",
+      "partFa": "اسم",
+      "tone": "amber",
+      "example": {
+        "text": "Their love for music brought them together.",
+        "translationFa": "علاقهٔ مشترکشان به موسیقی اونا رو کنار هم آورد.",
+        "translationEn": "Their love for music brought them together."
+      },
+      "plural": "love (affection: uncountable); loves (beloved people or passions)",
+      "synonyms": [
+        {
+          "text": "affection",
+          "translationFa": "محبت، مهر",
+          "translationEn": "a feeling of fondness or love",
+          "faReading": "اِفِکشِن",
+          "noteFa": "معمولاً ملایم‌تر و لزوماً عاشقانه نیست.",
+          "noteEn": "Usually milder and not necessarily romantic."
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "aversion",
+          "translationFa": "بیزاری",
+          "translationEn": "a feeling of strong dislike",
+          "faReading": "اِوِرژِن",
+          "noteFa": "اسم است، hate فعل به کارتِ اسمی پیوند نمی‌گیرد.",
+          "noteEn": "A noun; verbal hate is not linked to a noun card."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:feel",
+      "lemma": "feel",
+      "normalizedKey": "feel",
+      "translationFa": "احساس کردن، حس کردن",
+      "translationEn": "feel; experience an emotion or sensation",
+      "ipa": "/fiːl/",
+      "faReading": "فیل",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "She feels proud of her progress.",
+        "translationFa": "او از پیشرفتش احساس افتخار می‌کند.",
+        "translationEn": "She feels proud of her progress."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف feel — حال ساده",
+          "titleEn": "feel — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "feel",
+              "فیل",
+              {
+                "fa": "احساس می‌کنم",
+                "en": "I feel"
+              }
+            ],
+            [
+              "you",
+              "feel",
+              "فیل",
+              {
+                "fa": "احساس می‌کنی",
+                "en": "you feel"
+              }
+            ],
+            [
+              "he/she/it",
+              "feels",
+              "فیلز",
+              {
+                "fa": "احساس می‌کند",
+                "en": "he/she/it feels"
+              }
+            ],
+            [
+              "we",
+              "feel",
+              "فیل",
+              {
+                "fa": "احساس می‌کنیم",
+                "en": "we feel"
+              }
+            ],
+            [
+              "you (plural)",
+              "feel",
+              "فیل",
+              {
+                "fa": "احساس می‌کنید",
+                "en": "you feel"
+              }
+            ],
+            [
+              "they",
+              "feel",
+              "فیل",
+              {
+                "fa": "احساس می‌کنند",
+                "en": "they feel"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "فعل در سطرهای زبان اصلی در زمان حال به کار رفته است، feel و hear و explain در بعضی سطرها پس از فعل وجهی به شکل پایه می‌آیند.",
+          "introEn": "This verb occurs in present-time song clauses; modal contexts use a base form rather than adding person marking to the lexical verb.",
+          "footerFa": "شکل‌های اصلی: feel – felt – felt",
+          "footerEn": "Principal parts: feel – felt – felt"
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "sense",
+          "translationFa": "حس کردن",
+          "translationEn": "perceive or experience",
+          "faReading": "سِنس",
+          "noteFa": "برای ادراکِ احساس، feel good / feel like ساختِ یکسانی با sense ندارد.",
+          "noteEn": "For perceiving a feeling; feel good/feel like use different syntax."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:like",
+      "lemma": "like",
+      "normalizedKey": "like",
+      "translationFa": "مثل، گویی",
+      "translationEn": "like; similar to; as if",
+      "ipa": "/laɪk/",
+      "faReading": "لایک",
+      "partEn": "preposition / conjunction",
+      "partFa": "حرف اضافه / حرف ربط",
+      "tone": "apricot",
+      "example": {
+        "text": "The lake looks like a mirror.",
+        "translationFa": "دریاچه مثل آینه به نظر می‌رسد.",
+        "translationEn": "The lake looks like a mirror."
+      }
+    },
+    {
+      "lexemeId": "en:float",
+      "lemma": "float",
+      "normalizedKey": "float",
+      "translationFa": "شناور شدن؛ معلق بودن",
+      "translationEn": "to stay on the surface of water or air",
+      "ipa": "/fləʊt/",
+      "faReading": "فلوت",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "mint",
+      "example": {
+        "text": "Clouds float in the sky.",
+        "translationFa": "ابرها در آسمان شناورند.",
+        "translationEn": "Clouds stay up in the sky."
+      },
+      "synonyms": [
+        {
+          "text": "drift",
+          "translationFa": "در جریان افتادن",
+          "translationEn": "to move slowly with the current",
+          "faReading": "دریفت"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "sink",
+          "translationFa": "فرو رفتن",
+          "translationEn": "to go under",
+          "faReading": "سینک"
+        }
+      ],
+      "tables": [
+        {
+          "titleFa": "صرف float — حال ساده",
+          "titleEn": "float — Present simple",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "float",
+              "فلَُت",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "float",
+              "فلَُت",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "floats",
+              "فلَُتس",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "float",
+              "فلَُت",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "float",
+              "فلَُت",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "float",
+              "فلَُت",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «Floating all around us».",
+          "introEn": "In the song: “Floating all around us”."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:all",
+      "lemma": "all",
+      "normalizedKey": "all",
+      "translationFa": "همه، تمامِ آن",
+      "translationEn": "all; the whole amount",
+      "ipa": "/ɔl/",
+      "faReading": "آل",
+      "partFa": "ضمیر و تعیین‌کننده",
+      "partEn": "pronoun / determiner",
+      "tone": "amber",
+      "example": {
+        "text": "All the windows are open.",
+        "translationFa": "همهٔ پنجره‌ها بازند.",
+        "translationEn": "All the windows are open."
+      }
+    },
+    {
+      "lexemeId": "en:around",
+      "lemma": "around",
+      "normalizedKey": "around",
+      "translationFa": "اطراف، در کنار",
+      "translationEn": "around; nearby",
+      "ipa": "/əˈraʊnd/",
+      "faReading": "اِراوْند",
+      "partEn": "adverb / preposition",
+      "partFa": "قید / حرف اضافه",
+      "tone": "apricot",
+      "example": {
+        "text": "There are trees around the school.",
+        "translationFa": "اطراف مدرسه درخت هست.",
+        "translationEn": "There are trees around the school."
+      },
+      "synonyms": [
+        {
+          "text": "nearby",
+          "translationFa": "همین دوروبر",
+          "translationEn": "not far away",
+          "faReading": "نیربای",
+          "noteFa": "برای stick around: نزدیک ماندن، نه گردشِ دورِ جسم.",
+          "noteEn": "For stick around as remain nearby, not circle an object."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:us",
+      "lemma": "us",
+      "normalizedKey": "us",
+      "translationFa": "ما رو، به ما",
+      "translationEn": "us; objective form of we",
+      "ipa": "/ʌs/",
+      "faReading": "اَس",
+      "partEn": "object pronoun",
+      "partFa": "ضمیر مفعولی",
+      "tone": "amber",
+      "example": {
+        "text": "Please tell us when the office opens.",
+        "translationFa": "لطفاً بگو اداره چه وقت باز می‌شه.",
+        "translationEn": "Please tell us when the office opens."
+      }
+    },
+    {
+      "lexemeId": "en:shooting",
+      "lemma": "shooting",
+      "normalizedKey": "shooting",
+      "translationFa": "تیراندازی؛ دنباله‌دار",
+      "translationEn": "moving fast; firing",
+      "ipa": "/ˈʃuːtɪŋ/",
+      "faReading": "شوتینگ",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "example": {
+        "text": "A shooting star crossed the sky.",
+        "translationFa": "یه ستارهٔ دنباله‌دار از آسمون رد شد.",
+        "translationEn": "A shooting star crossed the sky."
+      },
+      "synonyms": [
+        {
+          "text": "rapid",
+          "translationFa": "سریع",
+          "translationEn": "rapid",
+          "faReading": "رَپید"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:right",
+      "lemma": "right",
+      "normalizedKey": "right",
+      "translationFa": "دقیقاً، درست در همین نقطه",
+      "translationEn": "right; exactly; directly",
+      "ipa": "/raɪt/",
+      "faReading": "رایت",
+      "partEn": "adverb",
+      "partFa": "قید",
+      "tone": "apricot",
+      "example": {
+        "text": "The keys are right beside the lamp.",
+        "translationFa": "کلیدها درست کنار چراغ‌اند.",
+        "translationEn": "The keys are right beside the lamp."
+      },
+      "synonyms": [
+        {
+          "text": "exactly",
+          "translationFa": "دقیقاً",
+          "translationEn": "precisely",
+          "faReading": "ایگزَکتلی",
+          "noteFa": "در right here تأکیدِ مکانی است، نه صفتِ درست.",
+          "noteEn": "In right here, locative emphasis, not the adjective correct."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:across",
+      "lemma": "across",
+      "normalizedKey": "across",
+      "translationFa": "از آن‌سوی، عرضِ",
+      "translationEn": "across",
+      "ipa": "/əˈkrɔːs/",
+      "faReading": "اَکراس",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "amber",
+      "example": {
+        "text": "We swam across the lake.",
+        "translationFa": "از وسط دریاچه شنا کردیم.",
+        "translationEn": "We swam across the lake."
+      }
+    },
+    {
+      "lexemeId": "en:big",
+      "lemma": "big",
+      "normalizedKey": "big",
+      "translationFa": "بزرگ",
+      "translationEn": "of more than average size",
+      "ipa": "/bɪɡ/",
+      "faReading": "بیگ",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "amber",
+      "example": {
+        "text": "They live in a big house.",
+        "translationFa": "توی یه خونهٔ بزرگ زندگی می‌کنن.",
+        "translationEn": "Their house is large."
+      },
+      "synonyms": [
+        {
+          "text": "large",
+          "translationFa": "بزرگ",
+          "translationEn": "of great size",
+          "faReading": "لارج"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "small",
+          "translationFa": "کوچک",
+          "translationEn": "of little size",
+          "faReading": "سمال"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:black",
+      "lemma": "black",
+      "normalizedKey": "black",
+      "translationFa": "سیاه",
+      "translationEn": "black",
+      "faReading": "blاَk",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "blue",
+      "example": {
+        "text": "The black jacket is mine.",
+        "translationFa": "ژاکت مشکی مال منه.",
+        "translationEn": "The black jacket is mine."
+      },
+      "ipa": "/blæk/",
+      "synonyms": [
+        {
+          "text": "dark",
+          "translationFa": "تیره",
+          "translationEn": "having little or no light"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:sky",
+      "lemma": "sky",
+      "normalizedKey": "sky",
+      "translationFa": "آسمان",
+      "translationEn": "sky; the space above the earth",
+      "ipa": "/skaɪ/",
+      "faReading": "اسکای",
+      "partEn": "noun",
+      "partFa": "اسم",
+      "tone": "amber",
+      "example": {
+        "text": "The sky was clear after the storm.",
+        "translationFa": "پس از طوفان آسمان صاف بود.",
+        "translationEn": "The sky was clear after the storm."
+      },
+      "plural": "skies",
+      "synonyms": [
+        {
+          "text": "heavens",
+          "translationFa": "آسمان",
+          "translationEn": "the sky above",
+          "faReading": "هِوِنز",
+          "noteFa": "صورتِ ادبیِ جمع است، بهشتی بودنِ شخص/محل رو ادعا نمی‌کند.",
+          "noteEn": "Literary plural form; does not assert a religious afterlife context."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:fall",
+      "lemma": "fall",
+      "normalizedKey": "fall",
+      "translationFa": "افتادن، سقوط کردن، از دست دادن جایگاه",
+      "translationEn": "fall; drop; lose a position",
+      "ipa": "/fɔl/",
+      "faReading": "فال",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "Leaves fall from this tree in October.",
+        "translationFa": "برگ‌های این درخت در اکتبر می‌ریزند.",
+        "translationEn": "Leaves fall from this tree in October."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف fall — حال استمراری",
+          "titleEn": "fall — Present continuous",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "am falling",
+              "اَم فالینگ",
+              {
+                "fa": "دارم می‌افتم",
+                "en": "I am falling"
+              }
+            ],
+            [
+              "you",
+              "are falling",
+              "آر فالینگ",
+              {
+                "fa": "داری می‌افتی",
+                "en": "you are falling"
+              }
+            ],
+            [
+              "he/she/it",
+              "is falling",
+              "ایز فالینگ",
+              {
+                "fa": "دارد می‌افتد",
+                "en": "he/she/it is falling"
+              }
+            ],
+            [
+              "we",
+              "are falling",
+              "آر فالینگ",
+              {
+                "fa": "داریم می‌افتیم",
+                "en": "we are falling"
+              }
+            ],
+            [
+              "you (plural)",
+              "are falling",
+              "آر فالینگ",
+              {
+                "fa": "دارید می‌افتید",
+                "en": "you are falling"
+              }
+            ],
+            [
+              "they",
+              "are falling",
+              "آر فالینگ",
+              {
+                "fa": "دارند می‌افتند",
+                "en": "they are falling"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "در «Catch me, I'm fallin'» این ing حسِ همین لحظه رو می‌آورد، نه عادت. جدول همین ing رو با ضمیرهای مختلف می‌آورد تا جای am/is/are روشن شود.",
+          "introEn": "In “Catch me, I'm fallin'” the -ing brings the feel of this moment rather than a habit. The rows pair that -ing with different pronouns so the am/is/are slot stands out.",
+          "footerFa": "شکل‌های اصلی: fall – fell – fallen",
+          "footerEn": "Principal parts: fall – fell – fallen"
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "drop",
+          "translationFa": "افتادن",
+          "translationEn": "move downward",
+          "faReading": "دراپ",
+          "noteFa": "برای افتادنِ مکانی/جایگاهی، fall in love و fall for نیاز به بافت دارند.",
+          "noteEn": "For physical/status descent; fall in love and fall for need contextual treatment."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:funny",
+      "lemma": "funny",
+      "normalizedKey": "funny",
+      "translationFa": "خنده‌دار، عجیب",
+      "translationEn": "funny; amusing or strange",
+      "ipa": "/ˈfʌni/",
+      "faReading": "فانی",
+      "partEn": "adjective",
+      "partFa": "صفت",
+      "tone": "mint",
+      "example": {
+        "text": "There is something funny about that sound.",
+        "translationFa": "یک چیز عجیب دربارهٔ آن صدا وجود دارد.",
+        "translationEn": "There is something funny about that sound."
+      },
+      "synonyms": [
+        {
+          "text": "strange",
+          "translationFa": "عجیب",
+          "translationEn": "unusual or puzzling",
+          "faReading": "اِسترِینج",
+          "noteFa": "برای funny thing، در nothing’s funny معنیِ خنده‌دار نیز هست.",
+          "noteEn": "For funny thing; nothing’s funny also activates humorous."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:how",
+      "lemma": "how",
+      "normalizedKey": "how",
+      "translationFa": "چگونه، شیوه‌ای که",
+      "translationEn": "how; the way in which",
+      "ipa": "/haʊ/",
+      "faReading": "هاو",
+      "partFa": "قید موصولی و پرسشی",
+      "partEn": "relative / interrogative adverb",
+      "tone": "apricot",
+      "example": {
+        "text": "How she solves problems is impressive.",
+        "translationFa": "شیوهٔ حل مسئلهٔ او تحسین‌برانگیز است.",
+        "translationEn": "How she solves problems is impressive."
+      },
+      "synonyms": [
+        {
+          "text": "in what way",
+          "translationFa": "به چه روش، چطور",
+          "translationEn": "in what way",
+          "faReading": "این وات وِی"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:it",
+      "lemma": "it",
+      "normalizedKey": "it",
+      "translationFa": "آن، این موضوع",
+      "translationEn": "it; the thing or situation already mentioned",
+      "ipa": "/ɪt/",
+      "faReading": "ایت",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "I found the receipt and kept it.",
+        "translationFa": "رسید رو پیدا کردم و نگهش داشتم.",
+        "translationEn": "I found the receipt and kept it."
+      }
+    },
+    {
+      "lexemeId": "en:find",
+      "lemma": "find",
+      "normalizedKey": "find",
+      "translationFa": "پیدا کردن، یافتن",
+      "translationEn": "find; discover",
+      "ipa": "/faɪnd/",
+      "faReading": "فایند",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "He found his keys under the sofa.",
+        "translationFa": "کلیدهایش رو زیر مبل پیدا کرد.",
+        "translationEn": "He found his keys under the sofa."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف find — گذشتهٔ ساده",
+          "titleEn": "Find — Past simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "found",
+              "فاوْند",
+              {
+                "fa": "پیدا کردم",
+                "en": "I found"
+              }
+            ],
+            [
+              "you",
+              "found",
+              "فاوْند",
+              {
+                "fa": "پیدا کردی",
+                "en": "you found"
+              }
+            ],
+            [
+              "he/she/it",
+              "found",
+              "فاوْند",
+              {
+                "fa": "پیدا کرد",
+                "en": "he/she/it found"
+              }
+            ],
+            [
+              "we",
+              "found",
+              "فاوْند",
+              {
+                "fa": "پیدا کردیم",
+                "en": "we found"
+              }
+            ],
+            [
+              "you (plural)",
+              "found",
+              "فاوْند",
+              {
+                "fa": "پیدا کردید",
+                "en": "you found"
+              }
+            ],
+            [
+              "they",
+              "found",
+              "فاوْند",
+              {
+                "fa": "پیدا کردند",
+                "en": "they found"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I'm so glad you found me» فعل رو به گذشته برده است. جدول همین صورت رو با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“I'm so glad you found me”: the verb has moved into the past. The rows repeat that form for the other persons without it changing shape.",
+          "footerFa": "find – found – found، found در اینجا گذشتهٔ find است، نه فعلِ تأسیس کردن.",
+          "footerEn": "Principal parts: find – found – found. Here found is not the separate verb meaning establish."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "discover",
+          "translationFa": "پیدا کردن، کشف کردن",
+          "translationEn": "come upon or become aware of",
+          "faReading": "دیسکاوِر",
+          "noteFa": "discover بر تازه فهمیدن/یافتن تأکید دارد.",
+          "noteEn": "Discover emphasizes coming to know or encounter something."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:maybe",
+      "lemma": "maybe",
+      "normalizedKey": "maybe",
+      "translationFa": "شاید",
+      "translationEn": "maybe; perhaps",
+      "ipa": "/ˈmeɪbi/",
+      "faReading": "مِیبی",
+      "partEn": "adverb",
+      "partFa": "قید",
+      "tone": "apricot",
+      "example": {
+        "text": "Maybe the next train will be quieter.",
+        "translationFa": "شاید قطار بعدی خلوت‌تر باشه.",
+        "translationEn": "Maybe the next train will be quieter."
+      },
+      "synonyms": [
+        {
+          "text": "perhaps",
+          "translationFa": "شاید",
+          "translationEn": "possibly",
+          "faReading": "پِرهَپس",
+          "noteFa": "کمی رسمی‌تر است.",
+          "noteEn": "Slightly more formal."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:i",
+      "lemma": "I",
+      "normalizedKey": "i",
+      "translationFa": "من",
+      "translationEn": "I; first-person singular subject",
+      "ipa": "/aɪ/",
+      "faReading": "آی",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "I prefer tea without sugar.",
+        "translationFa": "من چای بدون شکر رو ترجیح می‌دهم.",
+        "translationEn": "I prefer tea without sugar."
+      }
+    },
+    {
+      "lexemeId": "en:perfume",
+      "lemma": "perfume",
+      "normalizedKey": "perfume",
+      "translationFa": "عطر",
+      "translationEn": "perfume",
+      "ipa": "/pərˈfjuːm/",
+      "faReading": "پَرفیوم",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "عطرت.",
+        "translationFa": "Your perfume.",
+        "translationEn": "عطرت."
+      }
+    },
+    {
+      "lexemeId": "en:far",
+      "lemma": "far",
+      "normalizedKey": "far",
+      "translationFa": "دور، در farther: دورتر",
+      "translationEn": "far; at a great distance",
+      "ipa": "/fɑr/",
+      "faReading": "فار",
+      "partEn": "adverb / adjective",
+      "partFa": "قید / صفت",
+      "tone": "apricot",
+      "example": {
+        "text": "The next village is far from here.",
+        "translationFa": "روستای بعدی از اینجا دور است.",
+        "translationEn": "The next village is far from here."
+      },
+      "tables": [
+        {
+          "titleFa": "مقایسهٔ far",
+          "titleEn": "far — Comparison",
+          "columns": [
+            {
+              "fa": "پایه",
+              "en": "Base"
+            },
+            {
+              "fa": "تفضیلی",
+              "en": "Comparative"
+            },
+            {
+              "fa": "عالی",
+              "en": "Superlative"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "far",
+              "farther / further",
+              "farthest / furthest",
+              {
+                "fa": "دور / دورتر / دورترین",
+                "en": "far / more distant / most distant"
+              }
+            ]
+          ]
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "near",
+          "translationFa": "نزدیک",
+          "translationEn": "not distant",
+          "faReading": "نیر",
+          "noteFa": "برای فاصلهٔ مکانی یا عاطفی.",
+          "noteEn": "For spatial or emotional distance."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:off",
+      "lemma": "off",
+      "normalizedKey": "off",
+      "translationFa": "جزء get off on، جدا",
+      "translationEn": "off; particle in get off on",
+      "ipa": "/ɔf/",
+      "faReading": "آف",
+      "partEn": "adverb / particle",
+      "partFa": "قید / جزء فعل",
+      "tone": "apricot",
+      "example": {
+        "text": "Take the wet label off the jar.",
+        "translationFa": "برچسب خیس رو از شیشه جدا کن.",
+        "translationEn": "Take the wet label off the jar."
+      }
+    },
+    {
+      "lexemeId": "en:place",
+      "lemma": "place",
+      "normalizedKey": "place",
+      "translationFa": "جا، مکان، موقعیت",
+      "translationEn": "place; location; position",
+      "ipa": "/pleɪs/",
+      "faReading": "پلِیس",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Please keep a place for your brother.",
+        "translationFa": "لطفاً برای برادرت یک جا نگه دار.",
+        "translationEn": "Please keep a place for your brother."
+      },
+      "plural": "places",
+      "synonyms": [
+        {
+          "text": "location",
+          "translationFa": "جا، مکان",
+          "translationEn": "a particular position or area",
+          "faReading": "لوکِیشِن",
+          "noteFa": "برای place مکانی، world as a place استعاری هم هست.",
+          "noteEn": "For spatial place; the world as a place can also be figurative."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:moonlit",
+      "lemma": "moonlit",
+      "normalizedKey": "moonlit",
+      "translationFa": "مهتابی",
+      "translationEn": "moonlit",
+      "faReading": "mاوnlاِt",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "We walked along the moonlit beach.",
+        "translationFa": "کنار ساحل ماه‌تاب قدم زدیم.",
+        "translationEn": "We walked along the moonlit beach."
+      },
+      "ipa": "/muːnlɪt/"
+    },
+    {
+      "lexemeId": "en:scene",
+      "lemma": "scene",
+      "normalizedKey": "scene",
+      "translationFa": "صحنه، سکانس",
+      "translationEn": "a part of a film or play",
+      "ipa": "/siːn/",
+      "faReading": "سین",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "That scene made me cry.",
+        "translationFa": "آن صحنه من را به گریه انداخت.",
+        "translationEn": "That scene made me cry."
+      }
+    },
+    {
+      "lexemeId": "en:and",
+      "lemma": "and",
+      "normalizedKey": "and",
+      "translationFa": "و",
+      "translationEn": "and; joins words or clauses",
+      "ipa": "/ænd/",
+      "faReading": "اَند",
+      "partFa": "حرف ربط",
+      "partEn": "conjunction",
+      "tone": "apricot",
+      "example": {
+        "text": "The shop sells bread and milk.",
+        "translationFa": "مغازه نان و شیر می‌فروشد.",
+        "translationEn": "The shop sells bread and milk."
+      }
+    },
+    {
+      "lexemeId": "en:be",
+      "lemma": "be",
+      "normalizedKey": "be",
+      "translationFa": "بودن، است، سازندهٔ استمراری و مجهول",
+      "translationEn": "be; exist; form continuous and passive constructions",
+      "ipa": "/biː/",
+      "faReading": "بی",
+      "partFa": "فعل ربطی و کمکی",
+      "partEn": "auxiliary verb",
+      "tone": "blue",
+      "example": {
+        "text": "My sister is a nurse.",
+        "translationFa": "خواهرم پرستار است.",
+        "translationEn": "My sister is a nurse."
+      }
+    },
+    {
+      "lexemeId": "en:there",
+      "lemma": "there",
+      "normalizedKey": "there",
+      "translationFa": "آنجا",
+      "translationEn": "in that place",
+      "ipa": "/ðeə/",
+      "faReading": "ذِر",
+      "partFa": "قید / حرفِ اضافه",
+      "partEn": "existential marker / adverb",
+      "tone": "amber",
+      "example": {
+        "text": "Put it over there.",
+        "translationFa": "ببرش اون‌طرف.",
+        "translationEn": "Put it in that place."
+      },
+      "synonyms": [
+        {
+          "text": "over there",
+          "translationFa": "اون‌طرف",
+          "translationEn": "in that place",
+          "faReading": "اُوِر ذِر"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "here",
+          "translationFa": "اینجا",
+          "translationEn": "in this place",
+          "faReading": "هیر"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:with",
+      "lemma": "with",
+      "normalizedKey": "with",
+      "translationFa": "با، به‌وسیلهٔ",
+      "translationEn": "with; together with; using",
+      "ipa": "/wɪð/",
+      "faReading": "ویذ",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
+      }
+    },
+    {
+      "lexemeId": "en:too",
+      "lemma": "too",
+      "normalizedKey": "too",
+      "translationFa": "بیش از حد",
+      "translationEn": "too; to an excessive degree",
+      "ipa": "/tuː/",
+      "faReading": "تو",
+      "partEn": "degree adverb",
+      "partFa": "قید شدت",
+      "tone": "apricot",
+      "example": {
+        "text": "This bag is too heavy to carry.",
+        "translationFa": "این کیف برای حمل کردن زیادی سنگین است.",
+        "translationEn": "This bag is too heavy to carry."
+      },
+      "synonyms": [
+        {
+          "text": "excessively",
+          "translationFa": "بیش از حد",
+          "translationEn": "to an excessive degree",
+          "faReading": "ایکسِسِولی",
+          "noteFa": "برای too wild/shy/high، too افزایشی در His too یعنی also.",
+          "noteEn": "For excessive too; additive His too means also."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:because",
+      "lemma": "because",
+      "normalizedKey": "because",
+      "translationFa": "چون، چون",
+      "translationEn": "because; for the reason that",
+      "ipa": "/bɪˈkʌz/",
+      "faReading": "بیکاز",
+      "partEn": "conjunction",
+      "partFa": "حرف ربط",
+      "tone": "apricot",
+      "example": {
+        "text": "We stayed inside because it was raining.",
+        "translationFa": "چون باران می‌آمد داخل ماندیم.",
+        "translationEn": "We stayed inside because it was raining."
+      }
+    },
+    {
+      "lexemeId": "en:make",
+      "lemma": "make",
+      "normalizedKey": "make",
+      "translationFa": "باعث شدن، ساختن",
+      "translationEn": "make; cause; create",
+      "ipa": "/meɪk/",
+      "faReading": "مِیک",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "Fresh air can make you feel better.",
+        "translationFa": "هوای تازه می‌تونه حالت رو بهتر کند.",
+        "translationEn": "Fresh air can make you feel better."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف make — حال ساده",
+          "titleEn": "make — Present simple",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "make",
+              "مَکِ",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "make",
+              "مَکِ",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "makes",
+              "مَکِس",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "make",
+              "مَکِ",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "make",
+              "مَکِ",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "make",
+              "مَکِ",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «'Cause you make anywhere at all».",
+          "introEn": "In the song: “'Cause you make anywhere at all”."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "cause",
+          "translationFa": "باعث شدن",
+          "translationEn": "bring about a result",
+          "faReading": "کاز",
+          "noteFa": "در make someone feel و نتیجهٔ عاطفی، cause someone to feel ساخت متفاوتی دارد.",
+          "noteEn": "For causing a feeling/result; cause someone to feel changes the syntax."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:anywhere",
+      "lemma": "anywhere",
+      "normalizedKey": "anywhere",
+      "translationFa": "هرجا",
+      "translationEn": "anywhere",
+      "faReading": "اِnایwاِر",
+      "partFa": "قید",
+      "partEn": "adverb",
+      "tone": "blue",
+      "example": {
+        "text": "We couldn't find the file anywhere.",
+        "translationFa": "هر جایی که گشتیم فایل را پیدا نکردیم.",
+        "translationEn": "We couldn't find the file anywhere."
+      },
+      "ipa": "/ɛniːwɛɹ/"
+    },
+    {
+      "lexemeId": "en:at",
+      "lemma": "at",
+      "normalizedKey": "at",
+      "translationFa": "به، در نقطهٔ",
+      "translationEn": "at; directed towards; located at",
+      "ipa": "/æt/",
+      "faReading": "اَت",
+      "partEn": "preposition",
+      "partFa": "حرف اضافه",
+      "tone": "apricot",
+      "example": {
+        "text": "We waited at the entrance.",
+        "translationFa": "کنار ورودی منتظر ماندیم.",
+        "translationEn": "We waited at the entrance."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "id": "cause-because",
+      "tagFa": "زبان محاوره",
+      "tagEn": "Spoken form",
+      "titleFa": "'cause = because",
+      "titleEn": "'cause = because",
+      "bodyFa": "در آهنگ: «'Cause you make anywhere at all». 'cause (و شکل کوتاه‌تر cuz) همان because است و در گفتار سریعِ روزمره می‌آید. بعد از آن جملهٔ علّی می‌آید.",
+      "bodyEn": "In the song: “'Cause you make anywhere at all”. “'cause” (and the shorter “cuz”) is “because” in fast everyday speech. A full clause follows it.",
+      "example": {
+        "text": "We stayed home 'cause it was raining.",
+        "translationFa": "خونه موندیم چون بارون می‌بارید.",
+        "translationEn": "We stayed home because it was raining."
+      },
+      "lineIds": [
+        "line-18"
+      ],
+      "takeawayFa": "'cause محاورهٔ because است.",
+      "takeawayEn": "'cause is the spoken form of “because”.",
+      "check": {
+        "promptFa": "شکل نوشتاریِ 'cause چیست؟",
+        "promptEn": "What is the written form of 'cause?",
+        "answerFa": "because",
+        "answerEn": "because"
+      }
+    },
+    {
+      "id": "imperative",
+      "tagFa": "ساختار جمله",
+      "tagEn": "Sentence structure",
+      "titleFa": "جملهٔ امری (Imperative)",
+      "titleEn": "Imperative sentences",
+      "bodyFa": "در آهنگ: «Wait outside for you to pick me up». جملهٔ امری بدون فاعل می‌آید و دستور، درخواست یا توصیه را می‌رساند؛ فعل همیشه شکل ساده است. منفی‌اش با Don't + شکل ساخته می‌شود.",
+      "bodyEn": "In the song: “Wait outside for you to pick me up”. An imperative has no subject and gives an order, request or advice; the verb is always the base form. Negatives use “Don't” + base verb.",
+      "example": {
+        "text": "Don't worry about it.",
+        "translationFa": "بهش فکر نکن.",
+        "translationEn": "Do not worry about it."
+      },
+      "lineIds": [
+        "line-2",
+        "line-19"
+      ],
+      "takeawayFa": "بدون فاعل + فعل ساده = امر.",
+      "takeawayEn": "No subject + base verb = imperative.",
+      "check": {
+        "promptFa": "شکل منفیِ «Wait here» چیست؟",
+        "promptEn": "What is the negative of “Wait here”?",
+        "answerFa": "Don't wait here",
+        "answerEn": "Don't wait here"
+      }
+    },
+    {
+      "id": "pronouns",
+      "tagFa": "ضمایر",
+      "tagEn": "Pronouns",
+      "titleFa": "ضمایر فاعلی و مفعولی",
+      "titleEn": "Subject and object pronouns",
+      "bodyFa": "در آهنگ: «Wait outside for you to pick me up». ضمیر جای اسم را می‌گیرد. فاعلی جمله را می‌سازد (I, you, he, she, it, we, they) و مفعولی بعد از فعل یا حرف اضافه می‌آید (me, you, him, her, it, us, them). در گفتار روزمره it's و you're بیشتر از شکل کامل شنیده می‌شود.",
+      "bodyEn": "In the song: “Wait outside for you to pick me up”. A pronoun replaces a noun. Subject pronouns build the sentence (I, you, he, she, it, we, they); object pronouns follow a verb or preposition (me, you, him, her, it, us, them).",
+      "example": {
+        "text": "She gave it to me.",
+        "translationFa": "به منش داد.",
+        "translationEn": "She gave the thing to me."
+      },
+      "lineIds": [
+        "line-2",
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-7",
+        "line-10",
+        "line-11",
+        "line-12",
+        "line-13",
+        "line-14",
+        "line-16",
+        "line-17",
+        "line-18",
+        "line-20",
+        "line-23",
+        "line-24",
+        "line-25",
+        "line-26",
+        "line-28",
+        "line-31",
+        "line-32",
+        "line-33",
+        "line-34",
+        "line-35"
+      ],
+      "takeawayFa": "فاعلی اول جمله، مفعولی بعد از فعل/حرف اضافه.",
+      "takeawayEn": "Subject first, object after verb/preposition.",
+      "check": {
+        "promptFa": "بعد از «with» کدام شکل درست است: I یا me؟",
+        "promptEn": "After “with”, which is correct: “I” or “me”?",
+        "answerFa": "me",
+        "answerEn": "me"
+      }
+    },
+    {
+      "id": "articles",
+      "tagFa": "حرف تعریف",
+      "tagEn": "Articles",
+      "titleFa": "a / an و the",
+      "titleEn": "a / an and the",
+      "bodyFa": "در آهنگ: «Pretty Christmas on a cardboard cup». a/an برای چیز ناآشنا یا بار اول می‌آید (a car، an idea) و the برای چیزی که هر دو طرف می‌شناسند. قبل از صدادار an و قبل از بی‌واک a می‌آید.",
+      "bodyEn": "In the song: “Pretty Christmas on a cardboard cup”. “A/an” introduces something new or one of many (a car, an idea); “the” points at something both speakers know. “An” before a vowel sound, “a” before a consonant.",
+      "example": {
+        "text": "I saw an old man there.",
+        "translationFa": "اونجا یه پیرمرد دیدم.",
+        "translationEn": "I saw an old man there."
+      },
+      "lineIds": [
+        "line-1",
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-8",
+        "line-14",
+        "line-15",
+        "line-21",
+        "line-29"
+      ],
+      "takeawayFa": "ناآشنا a/an، معلوم the.",
+      "takeawayEn": "New/one-of-many a/an, known the.",
+      "check": {
+        "promptFa": "کدام درست است: a hour یا an hour؟",
+        "promptEn": "Which is right: “a hour” or “an hour”?",
+        "answerFa": "an hour",
+        "answerEn": "an hour"
+      }
+    },
+    {
+      "id": "prepositions",
+      "tagFa": "حرف اضافه",
+      "tagEn": "Preposition",
+      "titleFa": "حرف‌های اضافهٔ زمان و مکان",
+      "titleEn": "Prepositions of time and place",
+      "bodyFa": "در آهنگ: «Pretty Christmas on a cardboard cup». حرف اضافهٔ مکان و زمان را به اسم یا ضمیر وصل می‌کند: in the room، at night، on Monday. چند حرف اضافه در انگلیسی محاوره‌ای کاربرد ثابتی دارند: at (مکان کوچک)، in (مکان بزرگ)، on (سطح یا روز).",
+      "bodyEn": "In the song: “Pretty Christmas on a cardboard cup”. A preposition links a noun or pronoun to the rest of the sentence: in the room, at night, on Monday. In speech, “at” for small places, “in” for big places, “on” for surfaces and days.",
+      "example": {
+        "text": "We met at the station.",
+        "translationFa": "ایستگاه قطار همدیگه رو دیدیم.",
+        "translationEn": "We met at the station."
+      },
+      "lineIds": [
+        "line-1",
+        "line-2",
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-7",
+        "line-8",
+        "line-10",
+        "line-14",
+        "line-15",
+        "line-16",
+        "line-17",
+        "line-18",
+        "line-20",
+        "line-21",
+        "line-23",
+        "line-28",
+        "line-29",
+        "line-31"
+      ],
+      "takeawayFa": "حرف اضافه قبل از اسم/ضمیر می‌آید.",
+      "takeawayEn": "The preposition comes before its noun/pronoun.",
+      "check": {
+        "promptFa": "در «wait ___ me» کدام حرف اضافه درست است؟",
+        "promptEn": "In “wait ___ me”, which preposition fits?",
+        "answerFa": "for",
+        "answerEn": "for"
+      }
+    },
+    {
+      "id": "conjunctions",
+      "tagFa": "حرف ربط",
+      "tagEn": "Conjunction",
+      "titleFa": "حرف‌های ربط: and، but، because، so",
+      "titleEn": "Conjunctions: and, but, because, so",
+      "bodyFa": "در آهنگ: «And I love to be there with you». حرف ربط جمله یا بخش‌های جمله را به هم وصل می‌کند: and هم‌افزایی، but تضاد، because علت، so نتیجه، if شرط. ترتیب دو جمله را عوض نمی‌کند.",
+      "bodyEn": "In the song: “And I love to be there with you”. A conjunction joins clauses: “and” adds, “but” contrasts, “because” gives the cause, “so” gives the result, “if” sets a condition.",
+      "example": {
+        "text": "I stayed because it mattered.",
+        "translationFa": "موندم چون اهمیت داشت.",
+        "translationEn": "I stayed because it mattered."
+      },
+      "lineIds": [
+        "line-16",
+        "line-17"
+      ],
+      "takeawayFa": "and اضافه، but تضاد، because علت، so نتیجه.",
+      "takeawayEn": "and adds, but contrasts, because causes, so concludes.",
+      "check": {
+        "promptFa": "کدام حرف ربط نتیجه را می‌رساند؟",
+        "promptEn": "Which conjunction shows the result?",
+        "answerFa": "so",
+        "answerEn": "so"
+      }
+    },
+    {
+      "id": "there-be",
+      "tagFa": "ساختار جمله",
+      "tagEn": "Sentence structure",
+      "titleFa": "وجود چیزی با there is / there are",
+      "titleEn": "There is / there are",
+      "bodyFa": "در آهنگ: «And I love to be there with you». ساختار there is/are چیزی را وجودی معرفی می‌کند؛ فاعل واقعی بعد از فعل می‌آید و there فقط مکان نیست. در گفتار there's با هر دو مفرد و جمع شنیده می‌شود.",
+      "bodyEn": "In the song: “And I love to be there with you”. “There is/are” introduces that something exists; the real subject comes after the verb. In speech, “there's” is common even before plurals.",
+      "example": {
+        "text": "There's a problem with the plan.",
+        "translationFa": "یه مشکل با برنامه هست.",
+        "translationEn": "There is a problem with the plan."
+      },
+      "lineIds": [
+        "line-16",
+        "line-17"
+      ],
+      "takeawayFa": "there + be + فاعلِ واقعی.",
+      "takeawayEn": "there + be + the real subject.",
+      "check": {
+        "promptFa": "شکل جمع there is چیست؟",
+        "promptEn": "What is the plural of “there is”?",
+        "answerFa": "there are",
+        "answerEn": "there are"
+      }
+    },
+    {
+      "id": "gerund-infinitive",
+      "tagFa": "شکل فعل",
+      "tagEn": "Verb form",
+      "titleFa": "gerund (ing) و infinitive (to + verb)",
+      "titleEn": "Gerund (-ing) and infinitive (to + verb)",
+      "bodyFa": "در آهنگ: «And I love to be there with you». بعضی فعل‌ها بعد از ing می‌آیند (enjoy swimming) و بعضی بعد از to + مصدر (want to go). بعد از حرف اضافه همیشه ing می‌آید (think about leaving).",
+      "bodyEn": "In the song: “And I love to be there with you”. Some verbs take a gerund (enjoy swimming), others an infinitive (want to go). After a preposition an -ing form always follows (think about leaving).",
+      "example": {
+        "text": "I enjoy walking at night.",
+        "translationFa": "علاقه دارم شب‌ها پیاده‌روی کنم.",
+        "translationEn": "I enjoy taking walks at night."
+      },
+      "lineIds": [
+        "line-16",
+        "line-17"
+      ],
+      "takeawayFa": "بعد از حرف اضافه همیشه ing.",
+      "takeawayEn": "A preposition is always followed by -ing.",
+      "check": {
+        "promptFa": "درست: «think ___ leaving» کدام است؟",
+        "promptEn": "Correct: “think ___ leaving”?",
+        "answerFa": "about",
+        "answerEn": "about"
+      }
+    },
+    {
+      "id": "get-resultative",
+      "tagFa": "فعل دو‌فعلی",
+      "tagEn": "Complex verb",
+      "titleFa": "get + صفت/ملکی: تغییر حالت",
+      "titleEn": "get + adjective/stative: change of state",
+      "bodyFa": "در آهنگ: «Wait outside for you to pick me up». ساختار get + صفت یا مفعول، تغییر حالت را می‌رساند: get tired خسته شدن، get mad عصبانی شدن، get over it از آن گذشتن. در گفتار رایج‌تر از become است.",
+      "bodyEn": "In the song: “Wait outside for you to pick me up”. “Get + adjective/stative” marks a change of state: get tired, get mad, get over it. It is more conversational than “become”.",
+      "example": {
+        "text": "Don't get mad at me.",
+        "translationFa": "از دستم عصبانی نشو.",
+        "translationEn": "Don't become angry with me."
+      },
+      "lineIds": [
+        "line-2"
+      ],
+      "takeawayFa": "get + صفت = تغییر حالت، محاوره‌ای.",
+      "takeawayEn": "get + adjective = change of state, conversational.",
+      "check": {
+        "promptFa": "معنای get over it چیست؟",
+        "promptEn": "What does “get over it” mean?",
+        "answerFa": "از آن گذشتن، فراموش کردنش",
+        "answerEn": "to move past it"
+      }
+    },
+    {
+      "id": "past-simple-irregular",
+      "tagFa": "زمان فعل",
+      "tagEn": "Verb tense",
+      "titleFa": "گذشتهٔ سادهٔ بی‌قاعده",
+      "titleEn": "Irregular past simple",
+      "bodyFa": "در آهنگ: «Funny how it found us». افعال بی‌قاعده در گذشته شکل عوض می‌کنند و ed نمی‌گیرند؛ باید حفظ شوند. در انگلیسی رایج‌ترین‌ها همین‌هاست: went، took، saw، gave، came، knew، thought.",
+      "bodyEn": "In the song: “Funny how it found us”. Irregular verbs change their stem in the past instead of taking “-ed”; they must be memorized. Some of the most common: went, took, saw, gave, came, knew, thought.",
+      "example": {
+        "text": "She gave me a strange look.",
+        "translationFa": "یه نگاه عجیب بهم کرد.",
+        "translationEn": "She gave me a strange look."
+      },
+      "lineIds": [
+        "line-11",
+        "line-14",
+        "line-24",
+        "line-32"
+      ],
+      "takeawayFa": "گذشتهٔ بی‌قاعده را حفظ کن؛ ed نمی‌گیرد.",
+      "takeawayEn": "Memorize irregular past forms; no -ed.",
+      "check": {
+        "promptFa": "گذشتهٔ go چیست؟",
+        "promptEn": "What is the past of “go”?",
+        "answerFa": "went",
+        "answerEn": "went"
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "stardust",
+      "kind": "expression",
+      "text": "stardust",
+      "translationFa": "غبار ستاره، ذرات درخشان آسمان",
+      "translationEn": "fine glowing particles from stars",
+      "contextFa": "«Feels like stardust» حسِ درخشش و سبکی را می‌رساند — مثل غبارِ ستاره‌ها دور و برت.",
+      "contextEn": "“Stardust” is the glowing dust of stars; here it means a light, magical feeling.",
+      "lineId": "line-6"
+    },
+    {
+      "id": "moonlit-scene",
+      "kind": "expression",
+      "text": "moonlit scene",
+      "translationFa": "منظرهٔ نور ماه، صحنهٔ مهتابی",
+      "translationEn": "a place lit by the moon",
+      "contextFa": "«Moonlit scene» یعنی جایی که با نور ماه روشن شده است.",
+      "contextEn": "“Moonlit scene” means a place lit by moonlight.",
+      "lineId": "line-15"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-cause-colloquial",
+      "kind": "colloquial",
+      "titleFa": "'cause در گفتار روزمره",
+      "titleEn": "“'cause” in everyday speech",
+      "bodyFa": "'cause همان because است با حرف اول کم‌رنگ. در آهنگ و گفت‌وگوی سریع رایج است؛ در ایمیل و نوشتهٔ رسمی because کامل بنویس.",
+      "bodyEn": "'Cause is “because” with a weak first sound. Common in songs and fast speech; write the full “because” in formal writing.",
+      "lineIds": [
+        "line-18"
+      ]
+    },
+    {
+      "id": "note-linking-words",
+      "kind": "listening",
+      "titleFa": "چسبیدن کلمه‌ها به هم (Linking)",
+      "titleEn": "Words linked together",
+      "bodyFa": "در انگلیسی گفتاری کلمه‌ها به هم می‌چسبند: «turn off» مثل «ترنِف» شنیده می‌شود. آخرِ یک کلمه و اولِ کلمهٔ بعدی با هم یک صدا می‌شوند؛ به همین دلیل گاهی فکر می‌کنی کلمه‌ای نشنیده‌ای.",
+      "bodyEn": "In spoken English words glue together: “turn off” sounds like one piece. The end of one word and the start of the next merge into one sound — that is why a whole word can seem to vanish.",
+      "lineIds": [
+        "line-1",
+        "line-2",
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-6",
+        "line-7",
+        "line-8",
+        "line-9",
+        "line-10",
+        "line-11",
+        "line-12",
+        "line-13",
+        "line-14",
+        "line-15",
+        "line-16",
+        "line-17",
+        "line-18",
+        "line-19",
+        "line-20",
+        "line-21",
+        "line-22",
+        "line-23",
+        "line-24",
+        "line-25",
+        "line-26",
+        "line-27",
+        "line-28",
+        "line-29",
+        "line-30",
+        "line-31",
+        "line-32",
+        "line-33",
+        "line-34",
+        "line-35"
+      ]
+    },
+    {
+      "id": "note-people-you-vs-you",
+      "kind": "usage",
+      "titleFa": "you هم «تو» است هم «شما»",
+      "titleEn": "“You” means both “tu” and “you”",
+      "bodyFa": "در انگلیسی you برای مفرد و جمع به کار می‌رود و فرقی بین «تو» و «شما» ندارد؛ فقط از لحن و بافت جمله می‌فهمی که خطاب کیست. فعل بعد از you همیشه بدون s می‌آید.",
+      "bodyEn": "In English “you” is both singular and plural — Persian speakers must infer “tu” or “shomâ” from context. The verb after “you” never takes “-s”.",
+      "lineIds": [
+        "line-2",
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-16",
+        "line-17",
+        "line-18"
+      ]
+    },
+    {
+      "id": "note-agree-mistake",
+      "kind": "mistake",
+      "titleFa": "اشتباه رایج: I am agree",
+      "titleEn": "Common mistake: “I am agree”",
+      "bodyFa": "agree فعل است، نه صفت؛ پس نمی‌تواند بعد از am بنشیند. درست: I agree with you یا I don't agree. این اشتباه از «موافقم» در فارسی می‌آید.",
+      "bodyEn": "“Agree” is a verb, not an adjective, so it cannot follow “am”. Correct: “I agree with you” or “I don't agree”. The mistake comes from Persian “motafegham”.",
+      "lineIds": [
+        "line-16",
+        "line-17"
+      ]
+    }
+  ],
+  "vocabularyTables": [],
+  "questions": [
+    {
+      "id": "q-far-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«far» در این سطر یعنی چه؟",
+      "promptEn": "What does “far” mean in this line?",
+      "context": "Far off places in a moonlit scene",
+      "lineId": "line-15",
+      "relatedLexemeIds": [
+        "en:far"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "fa": "دور، در farther: دورتر",
+          "en": "far"
+        },
+        {
+          "id": "b",
+          "fa": "به بالا",
+          "en": "toward a higher place or level"
+        },
+        {
+          "id": "c",
+          "fa": "اطراف، در کنار",
+          "en": "around"
+        },
+        {
+          "id": "d",
+          "fa": "دقیقاً، درست در همین نقطه",
+          "en": "right"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«far» در این آهنگ «دور، در farther: دورتر» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“far” here means “far”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-different-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«different» در این سطر یعنی چه؟",
+      "promptEn": "What does “different” mean in this line?",
+      "context": "Something different in the way you touch",
+      "lineId": "line-3",
+      "relatedLexemeIds": [
+        "en:different"
+      ],
+      "options": [
+        {
+          "id": "b",
+          "fa": "زیبا، خوش‌چهره",
+          "en": "pretty"
+        },
+        {
+          "id": "c",
+          "fa": "تیراندازی",
+          "en": "moving fast"
+        },
+        {
+          "id": "d",
+          "fa": "بزرگ",
+          "en": "of more than average size"
+        },
+        {
+          "id": "a",
+          "fa": "متفاوت",
+          "en": "different"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«different» در این آهنگ «متفاوت» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“different” here means “different”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-shooting-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«shooting» در این سطر یعنی چه؟",
+      "promptEn": "What does “shooting” mean in this line?",
+      "context": "Shooting right across a big black sky",
+      "lineId": "line-8",
+      "relatedLexemeIds": [
+        "en:shooting"
+      ],
+      "options": [
+        {
+          "id": "c",
+          "fa": "متفاوت",
+          "en": "different"
+        },
+        {
+          "id": "d",
+          "fa": "بزرگ",
+          "en": "of more than average size"
+        },
+        {
+          "id": "a",
+          "fa": "تیراندازی",
+          "en": "moving fast"
+        },
+        {
+          "id": "b",
+          "fa": "زیبا، خوش‌چهره",
+          "en": "pretty"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«shooting» در این آهنگ «تیراندازی» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“shooting” here means “moving fast”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-funny-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«funny» در این سطر یعنی چه؟",
+      "promptEn": "What does “funny” mean in this line?",
+      "context": "Funny how it found us",
+      "lineId": "line-11",
+      "relatedLexemeIds": [
+        "en:funny"
+      ],
+      "options": [
+        {
+          "id": "d",
+          "fa": "تیراندازی",
+          "en": "moving fast"
+        },
+        {
+          "id": "a",
+          "fa": "خنده‌دار، عجیب",
+          "en": "funny"
+        },
+        {
+          "id": "b",
+          "fa": "زیبا، خوش‌چهره",
+          "en": "pretty"
+        },
+        {
+          "id": "c",
+          "fa": "متفاوت",
+          "en": "different"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«funny» در این آهنگ «خنده‌دار، عجیب» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“funny” here means “funny”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-pretty-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«pretty» در این سطر یعنی چه؟",
+      "promptEn": "What does “pretty” mean in this line?",
+      "context": "Pretty Christmas on a cardboard cup",
+      "lineId": "line-1",
+      "relatedLexemeIds": [
+        "en:pretty"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "fa": "زیبا، خوش‌چهره",
+          "en": "pretty"
+        },
+        {
+          "id": "b",
+          "fa": "متفاوت",
+          "en": "different"
+        },
+        {
+          "id": "c",
+          "fa": "تیراندازی",
+          "en": "moving fast"
+        },
+        {
+          "id": "d",
+          "fa": "بزرگ",
+          "en": "of more than average size"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«pretty» در این آهنگ «زیبا، خوش‌چهره» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“pretty” here means “pretty”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-maybe-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«maybe» در این سطر یعنی چه؟",
+      "promptEn": "What does “maybe” mean in this line?",
+      "context": "Maybe I",
+      "lineId": "line-12",
+      "relatedLexemeIds": [
+        "en:maybe"
+      ],
+      "options": [
+        {
+          "id": "b",
+          "fa": "به بالا",
+          "en": "toward a higher place or level"
+        },
+        {
+          "id": "c",
+          "fa": "اطراف، در کنار",
+          "en": "around"
+        },
+        {
+          "id": "d",
+          "fa": "دقیقاً، درست در همین نقطه",
+          "en": "right"
+        },
+        {
+          "id": "a",
+          "fa": "شاید",
+          "en": "maybe"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«maybe» در این آهنگ «شاید» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“maybe” here means “maybe”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-feel-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«feel» در این سطر یعنی چه؟",
+      "promptEn": "What does “feel” mean in this line?",
+      "context": "Feels like stardust",
+      "lineId": "line-6",
+      "relatedLexemeIds": [
+        "en:feel"
+      ],
+      "options": [
+        {
+          "id": "c",
+          "fa": "چیدن، جدا کردن، انتخاب کردن",
+          "en": "pick"
+        },
+        {
+          "id": "d",
+          "fa": "لمس کردن، دست یافتن به",
+          "en": "touch"
+        },
+        {
+          "id": "a",
+          "fa": "احساس کردن، حس کردن",
+          "en": "feel"
+        },
+        {
+          "id": "b",
+          "fa": "منتظر ماندن",
+          "en": "wait"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«feel» در این آهنگ «احساس کردن، حس کردن» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“feel” here means “feel”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-love-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«love» در این سطر یعنی چه؟",
+      "promptEn": "What does “love” mean in this line?",
+      "context": "Different in the way you love",
+      "lineId": "line-4",
+      "relatedLexemeIds": [
+        "en:love-noun"
+      ],
+      "options": [
+        {
+          "id": "d",
+          "fa": "آسمان",
+          "en": "sky"
+        },
+        {
+          "id": "a",
+          "fa": "عشق، محبت",
+          "en": "love"
+        },
+        {
+          "id": "b",
+          "fa": "لیوان، فنجان",
+          "en": "cup"
+        },
+        {
+          "id": "c",
+          "fa": "شیوه، روش، راه",
+          "en": "way"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«love» در این آهنگ «عشق، محبت» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“love” here means “love”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-gram-cause-because",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "شکل نوشتاریِ 'cause چیست؟",
+      "promptEn": "What is the written form of 'cause?",
+      "lineId": "line-18",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "a",
+          "fa": "because",
+          "en": "because"
+        },
+        {
+          "id": "b",
+          "fa": "although",
+          "en": "although"
+        },
+        {
+          "id": "c",
+          "fa": "so that",
+          "en": "so that"
+        },
+        {
+          "id": "d",
+          "fa": "unless",
+          "en": "unless"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "'cause محاورهٔ because است. 'cause = because: در آهنگ: «'Cause you make anywhere at all». 'cause (و شکل کوتاه‌تر cuz) همان because است و در گفتار سریعِ روزمره می‌آید. بعد از آن جملهٔ علّی می‌آید.",
+      "explanationEn": "'cause is the spoken form of “because”. 'cause = because: In the song: “'Cause you make anywhere at all”. “'cause” (and the shorter “cuz”) is “because” in fast everyday speech. A full clause follows it."
+    },
+    {
+      "id": "q-gram-imperative",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "شکل منفیِ «Wait here» چیست؟",
+      "promptEn": "What is the negative of “Wait here”?",
+      "lineId": "line-2",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "b",
+          "fa": "Waitings",
+          "en": "Waitings"
+        },
+        {
+          "id": "c",
+          "fa": "To wait",
+          "en": "To wait"
+        },
+        {
+          "id": "d",
+          "fa": "Waiting",
+          "en": "Waiting"
+        },
+        {
+          "id": "a",
+          "fa": "Don't wait here",
+          "en": "Don't wait here"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "بدون فاعل + فعل ساده = امر. جملهٔ امری (Imperative): در آهنگ: «Wait outside for you to pick me up». جملهٔ امری بدون فاعل می‌آید و دستور، درخواست یا توصیه را می‌رساند؛ فعل همیشه شکل ساده است. منفی‌اش با Don't + شکل ساخته می‌شود.",
+      "explanationEn": "No subject + base verb = imperative. Imperative sentences: In the song: “Wait outside for you to pick me up”. An imperative has no subject and gives an order, request or advice; the verb is always the base form. Negatives use “Don't” + base verb."
+    },
+    {
+      "id": "q-gram-prepositions",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "در «wait ___ me» کدام حرف اضافه درست است؟",
+      "promptEn": "In “wait ___ me”, which preposition fits?",
+      "lineId": "line-1",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "c",
+          "fa": "at the morning",
+          "en": "at the morning"
+        },
+        {
+          "id": "d",
+          "fa": "on 5 o'clock",
+          "en": "on 5 o'clock"
+        },
+        {
+          "id": "a",
+          "fa": "for",
+          "en": "for"
+        },
+        {
+          "id": "b",
+          "fa": "in Monday",
+          "en": "in Monday"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "حرف اضافه قبل از اسم/ضمیر می‌آید. حرف‌های اضافهٔ زمان و مکان: در آهنگ: «Pretty Christmas on a cardboard cup». حرف اضافهٔ مکان و زمان را به اسم یا ضمیر وصل می‌کند: in the room، at night، on Monday. چند حرف اضافه در انگلیسی محاوره‌ای کاربرد ثابتی دارند: at (مکان کوچک)، in (مکان بزرگ)، on (سطح یا روز).",
+      "explanationEn": "The preposition comes before its noun/pronoun. Prepositions of time and place: In the song: “Pretty Christmas on a cardboard cup”. A preposition links a noun or pronoun to the rest of the sentence: in the room, at night, on Monday. In speech, “at” for small places, “in” for big places, “on” for surfaces and days."
+    },
+    {
+      "id": "q-gram-conjunctions",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "کدام حرف ربط نتیجه را می‌رساند؟",
+      "promptEn": "Which conjunction shows the result?",
+      "lineId": "line-16",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "d",
+          "fa": "although",
+          "en": "although"
+        },
+        {
+          "id": "a",
+          "fa": "so",
+          "en": "so"
+        },
+        {
+          "id": "b",
+          "fa": "but",
+          "en": "but"
+        },
+        {
+          "id": "c",
+          "fa": "because",
+          "en": "because"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "and اضافه، but تضاد، because علت، so نتیجه. حرف‌های ربط: and، but، because، so: در آهنگ: «And I love to be there with you». حرف ربط جمله یا بخش‌های جمله را به هم وصل می‌کند: and هم‌افزایی، but تضاد، because علت، so نتیجه، if شرط. ترتیب دو جمله را عوض نمی‌کند.",
+      "explanationEn": "and adds, but contrasts, because causes, so concludes. Conjunctions: and, but, because, so: In the song: “And I love to be there with you”. A conjunction joins clauses: “and” adds, “but” contrasts, “because” gives the cause, “so” gives the result, “if” sets a condition."
+    },
+    {
+      "id": "q-gram-there-be",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "شکل جمع there is چیست؟",
+      "promptEn": "What is the plural of “there is”?",
+      "lineId": "line-16",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "a",
+          "fa": "there are",
+          "en": "there are"
+        },
+        {
+          "id": "b",
+          "fa": "there is many",
+          "en": "there is many"
+        },
+        {
+          "id": "c",
+          "fa": "there has",
+          "en": "there has"
+        },
+        {
+          "id": "d",
+          "fa": "it is",
+          "en": "it is"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "there + be + فاعلِ واقعی. وجود چیزی با there is / there are: در آهنگ: «And I love to be there with you». ساختار there is/are چیزی را وجودی معرفی می‌کند؛ فاعل واقعی بعد از فعل می‌آید و there فقط مکان نیست. در گفتار there's با هر دو مفرد و جمع شنیده می‌شود.",
+      "explanationEn": "there + be + the real subject. There is / there are: In the song: “And I love to be there with you”. “There is/are” introduces that something exists; the real subject comes after the verb. In speech, “there's” is common even before plurals."
+    },
+    {
+      "id": "q-gram-gerund-infinitive",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "درست: «think ___ leaving» کدام است؟",
+      "promptEn": "Correct: “think ___ leaving”?",
+      "lineId": "line-16",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "b",
+          "fa": "to swimming",
+          "en": "to swimming"
+        },
+        {
+          "id": "c",
+          "fa": "swim about",
+          "en": "swim about"
+        },
+        {
+          "id": "d",
+          "fa": "to swim about",
+          "en": "to swim about"
+        },
+        {
+          "id": "a",
+          "fa": "about",
+          "en": "about"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "بعد از حرف اضافه همیشه ing. gerund (ing) و infinitive (to + verb): در آهنگ: «And I love to be there with you». بعضی فعل‌ها بعد از ing می‌آیند (enjoy swimming) و بعضی بعد از to + مصدر (want to go). بعد از حرف اضافه همیشه ing می‌آید (think about leaving).",
+      "explanationEn": "A preposition is always followed by -ing. Gerund (-ing) and infinitive (to + verb): In the song: “And I love to be there with you”. Some verbs take a gerund (enjoy swimming), others an infinitive (want to go). After a preposition an -ing form always follows (think about leaving)."
+    },
+    {
+      "id": "q-conj-wait",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «wait» را بنویس.",
+      "promptEn": "Type the right form of “wait”.",
+      "context": "Every morning he ____ (wait) at the corner.",
+      "accepted": [
+        "waits"
+      ],
+      "relatedLexemeIds": [
+        "en:wait"
+      ],
+      "translationFa": "هر صبح سر گوشه خیابون منتظرش می‌مونه.",
+      "explanationFa": "«Every morning he waits (wait) at the corner.» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ wait در اینجا waits می‌شود.",
+      "explanationEn": "“Every morning he waits (wait) at the corner.” — the time words in the sentence decide the form; wait becomes waits here."
+    },
+    {
+      "id": "q-conj-pick",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «pick» را بنویس.",
+      "promptEn": "Type the right form of “pick”.",
+      "context": "Wait outside for you to ____ me up",
+      "accepted": [
+        "pick"
+      ],
+      "relatedLexemeIds": [
+        "en:pick"
+      ],
+      "translationFa": "جملهٔ تازه‌ای با فعل «pick».",
+      "explanationFa": "«Wait outside for you to pick me up» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ pick در اینجا pick می‌شود.",
+      "explanationEn": "“Wait outside for you to pick me up” — the time words in the sentence decide the form; pick becomes pick here."
+    },
+    {
+      "id": "q-conj-touch",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «touch» را بنویس.",
+      "promptEn": "Type the right form of “touch”.",
+      "context": "Something different in the way you ____",
+      "accepted": [
+        "touch"
+      ],
+      "relatedLexemeIds": [
+        "en:touch"
+      ],
+      "translationFa": "جملهٔ تازه‌ای با فعل «touch».",
+      "explanationFa": "«Something different in the way you touch» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ touch در اینجا touch می‌شود.",
+      "explanationEn": "“Something different in the way you touch” — the time words in the sentence decide the form; touch becomes touch here."
+    },
+    {
+      "id": "q-conj-feel",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «feel» را بنویس.",
+      "promptEn": "Type the right form of “feel”.",
+      "context": "____ like stardust",
+      "accepted": [
+        "feels"
+      ],
+      "relatedLexemeIds": [
+        "en:feel"
+      ],
+      "translationFa": "جملهٔ تازه‌ای با فعل «feel».",
+      "explanationFa": "«feels like stardust» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ feel در اینجا feels می‌شود.",
+      "explanationEn": "“feels like stardust” — the time words in the sentence decide the form; feel becomes feels here."
+    },
+    {
+      "id": "q-conj-float",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «float» را بنویس.",
+      "promptEn": "Type the right form of “float”.",
+      "context": "____ all around us",
+      "accepted": [
+        "floating"
+      ],
+      "relatedLexemeIds": [
+        "en:float"
+      ],
+      "translationFa": "جملهٔ تازه‌ای با فعل «float».",
+      "explanationFa": "«floating all around us» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ float در اینجا floating می‌شود.",
+      "explanationEn": "“floating all around us” — the time words in the sentence decide the form; float becomes floating here."
+    },
+    {
+      "id": "q-syn-pretty",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms and antonyms",
+      "promptFa": "کدام واژه متضاد «pretty» است؟",
+      "promptEn": "Which word is the opposite of “pretty”?",
+      "lineId": "line-1",
+      "relatedLexemeIds": [
+        "en:pretty"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "fa": "unattractive",
+          "en": "unattractive"
+        },
+        {
+          "id": "b",
+          "fa": "await",
+          "en": "await"
+        },
+        {
+          "id": "c",
+          "fa": "pluck",
+          "en": "pluck"
+        },
+        {
+          "id": "d",
+          "fa": "upward",
+          "en": "upward"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«unattractive» درست است. تقابلِ وصفی است، نه ارزشِ شخص.",
+      "explanationEn": "“unattractive” is correct. A descriptive contrast, not personal worth."
+    },
+    {
+      "id": "q-syn-wait",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms and antonyms",
+      "promptFa": "کدام واژه مترادف «wait» است؟",
+      "promptEn": "Which word is a synonym of “wait”?",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:wait"
+      ],
+      "options": [
+        {
+          "id": "b",
+          "fa": "attractive",
+          "en": "attractive"
+        },
+        {
+          "id": "c",
+          "fa": "unattractive",
+          "en": "unattractive"
+        },
+        {
+          "id": "d",
+          "fa": "pluck",
+          "en": "pluck"
+        },
+        {
+          "id": "a",
+          "fa": "await",
+          "en": "await"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«await» درست است. await گذرا و رسمی‌تر است، برخلاف wait for حرفِ for ندارد.",
+      "explanationEn": "“await” is correct. Await is transitive and formal; unlike wait for, it takes no for."
+    },
+    {
+      "id": "q-syn-pick",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms and antonyms",
+      "promptFa": "کدام واژه مترادف «pick» است؟",
+      "promptEn": "Which word is a synonym of “pick”?",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:pick"
+      ],
+      "options": [
+        {
+          "id": "c",
+          "fa": "unattractive",
+          "en": "unattractive"
+        },
+        {
+          "id": "d",
+          "fa": "await",
+          "en": "await"
+        },
+        {
+          "id": "a",
+          "fa": "pluck",
+          "en": "pluck"
+        },
+        {
+          "id": "b",
+          "fa": "attractive",
+          "en": "attractive"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«pluck» درست است. برای pick flower petals off، نه انتخابِ لباس.",
+      "explanationEn": "“pluck” is correct. For plucking petals, not choosing clothes."
+    },
+    {
+      "id": "q-syn-up",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms and antonyms",
+      "promptFa": "کدام واژه متضاد «up» است؟",
+      "promptEn": "Which word is the opposite of “up”?",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:up"
+      ],
+      "options": [
+        {
+          "id": "d",
+          "fa": "await",
+          "en": "await"
+        },
+        {
+          "id": "a",
+          "fa": "down",
+          "en": "down"
+        },
+        {
+          "id": "b",
+          "fa": "attractive",
+          "en": "attractive"
+        },
+        {
+          "id": "c",
+          "fa": "unattractive",
+          "en": "unattractive"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«down» درست است.",
+      "explanationEn": "“down” is correct."
+    },
+    {
+      "id": "q-match-words",
+      "type": "match",
+      "skillFa": "وصل کردن واژه‌ها",
+      "skillEn": "Word matching",
+      "promptFa": "هر واژه را به معنی‌اش وصل کن.",
+      "promptEn": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "id": "p-1",
+          "text": "far",
+          "fa": "دور، در farther: دورتر",
+          "en": "far",
+          "lexemeId": "en:far"
+        },
+        {
+          "id": "p-2",
+          "text": "different",
+          "fa": "متفاوت",
+          "en": "different",
+          "lexemeId": "en:different"
+        },
+        {
+          "id": "p-3",
+          "text": "shooting",
+          "fa": "تیراندازی",
+          "en": "shooting",
+          "lexemeId": "en:shooting"
+        },
+        {
+          "id": "p-4",
+          "text": "big",
+          "fa": "بزرگ",
+          "en": "big",
+          "lexemeId": "en:big"
+        },
+        {
+          "id": "p-5",
+          "text": "black",
+          "fa": "سیاه",
+          "en": "black",
+          "lexemeId": "en:black"
+        },
+        {
+          "id": "p-6",
+          "text": "funny",
+          "fa": "خنده‌دار، عجیب",
+          "en": "funny",
+          "lexemeId": "en:funny"
+        }
+      ],
+      "meaningOrder": [
+        "p-2",
+        "p-3",
+        "p-4",
+        "p-5",
+        "p-6",
+        "p-1"
+      ],
+      "relatedLexemeIds": [
+        "en:far",
+        "en:different",
+        "en:shooting",
+        "en:big",
+        "en:black",
+        "en:funny"
+      ],
+      "explanationFa": "far یعنی «دور، در farther: دورتر»؛ different یعنی «متفاوت»؛ shooting یعنی «تیراندازی»؛ big یعنی «بزرگ»؛ black یعنی «سیاه»؛ funny یعنی «خنده‌دار، عجیب».",
+      "explanationEn": "far = دور، در farther: دورتر, different = متفاوت, shooting = تیراندازی, big = بزرگ, black = سیاه, funny = خنده‌دار، عجیب."
+    },
+    {
+      "id": "q-build-line-1",
+      "type": "order",
+      "skillFa": "ساخت جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها را بچین تا جملهٔ آهنگ ساخته شود.",
+      "promptEn": "Put the pieces in order to build the song's line.",
+      "lineId": "line-1",
+      "relatedLexemeIds": [
+        "en:pretty",
+        "en:christmas",
+        "en:on",
+        "en:a",
+        "en:cup"
+      ],
+      "chunks": [
+        {
+          "id": "c1",
+          "text": "Pretty Christmas"
+        },
+        {
+          "id": "c2",
+          "text": "on a"
+        },
+        {
+          "id": "c3",
+          "text": "cardboard cup"
+        }
+      ],
+      "translationFa": "کریسمسِ قشنگ روی یه لیوان مقوایی",
+      "explanationFa": "«Pretty Christmas on a cardboard cup» یعنی «کریسمسِ قشنگ روی یه لیوان مقوایی». ترتیب درست همین است.",
+      "explanationEn": "“Pretty Christmas on a cardboard cup” means “Pretty Christmas on a cardboard cup”.",
+      "extraChunks": [
+        {
+          "id": "x1",
+          "text": "Pretty Christmasing"
+        },
+        {
+          "id": "x2",
+          "text": "cardboard cuping"
+        }
+      ]
+    },
+    {
+      "id": "q-build-line-2",
+      "type": "order",
+      "skillFa": "ساخت جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها را بچین تا جملهٔ آهنگ ساخته شود.",
+      "promptEn": "Put the pieces in order to build the song's line.",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:wait",
+        "en:outside",
+        "en:for",
+        "en:you",
+        "en:to",
+        "en:pick"
+      ],
+      "chunks": [
+        {
+          "id": "c1",
+          "text": "Wait outside"
+        },
+        {
+          "id": "c2",
+          "text": "for you"
+        },
+        {
+          "id": "c3",
+          "text": "to pick"
+        },
+        {
+          "id": "c4",
+          "text": "me up"
+        }
+      ],
+      "translationFa": "بیرون منتظر بمونم تا دنبالم بیای",
+      "explanationFa": "«Wait outside for you to pick me up» یعنی «بیرون منتظر بمونم تا دنبالم بیای». ترتیب درست همین است.",
+      "explanationEn": "“Wait outside for you to pick me up” means “Wait outside for you to pick me up”.",
+      "extraChunks": [
+        {
+          "id": "x1",
+          "text": "Wait outsiding"
+        },
+        {
+          "id": "x2",
+          "text": "for youing"
+        }
+      ]
+    },
+    {
+      "id": "q-build-line-3",
+      "type": "order",
+      "skillFa": "ساخت جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها را بچین تا جملهٔ آهنگ ساخته شود.",
+      "promptEn": "Put the pieces in order to build the song's line.",
+      "lineId": "line-3",
+      "relatedLexemeIds": [
+        "en:something",
+        "en:different",
+        "en:in",
+        "en:the",
+        "en:way",
+        "en:you"
+      ],
+      "chunks": [
+        {
+          "id": "c1",
+          "text": "Something different"
+        },
+        {
+          "id": "c2",
+          "text": "in the"
+        },
+        {
+          "id": "c3",
+          "text": "way you"
+        },
+        {
+          "id": "c4",
+          "text": "touch"
+        }
+      ],
+      "translationFa": "چیزِ متفاوتی توی طرز لمست هست",
+      "explanationFa": "«Something different in the way you touch» یعنی «چیزِ متفاوتی توی طرز لمست هست». ترتیب درست همین است.",
+      "explanationEn": "“Something different in the way you touch” means “Something different in the way you touch”.",
+      "extraChunks": [
+        {
+          "id": "x1",
+          "text": "Something differenting"
+        },
+        {
+          "id": "x2",
+          "text": "way youing"
+        }
+      ]
+    },
+    {
+      "id": "q-gap-line-1",
+      "type": "typing",
+      "skillFa": "جای خالی",
+      "skillEn": "Fill the gap",
+      "promptFa": "واژهٔ جاافتادهٔ سطر را بنویس.",
+      "promptEn": "Type the missing word of the line.",
+      "context": "____ Christmas on a cardboard cup",
+      "lineId": "line-1",
+      "relatedLexemeIds": [
+        "en:pretty"
+      ],
+      "accepted": [
+        "Pretty"
+      ],
+      "translationFa": "کریسمسِ قشنگ روی یه لیوان مقوایی",
+      "explanationFa": "در این سطر «Pretty» می‌آید: «Pretty Christmas on a cardboard cup» — «کریسمسِ قشنگ روی یه لیوان مقوایی».",
+      "explanationEn": "The line has “Pretty”: “Pretty Christmas on a cardboard cup” — “Pretty Christmas on a cardboard cup”."
+    },
+    {
+      "id": "q-gap-line-2",
+      "type": "typing",
+      "skillFa": "جای خالی",
+      "skillEn": "Fill the gap",
+      "promptFa": "واژهٔ جاافتادهٔ سطر را بنویس.",
+      "promptEn": "Type the missing word of the line.",
+      "context": "Wait ____ for you to pick me up",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:outside"
+      ],
+      "accepted": [
+        "outside"
+      ],
+      "translationFa": "بیرون منتظر بمونم تا دنبالم بیای",
+      "explanationFa": "در این سطر «outside» می‌آید: «Wait outside for you to pick me up» — «بیرون منتظر بمونم تا دنبالم بیای».",
+      "explanationEn": "The line has “outside”: “Wait outside for you to pick me up” — “Wait outside for you to pick me up”."
+    },
+    {
+      "id": "q-gap-line-3",
+      "type": "typing",
+      "skillFa": "جای خالی",
+      "skillEn": "Fill the gap",
+      "promptFa": "واژهٔ جاافتادهٔ سطر را بنویس.",
+      "promptEn": "Type the missing word of the line.",
+      "context": "Something ____ in the way you touch",
+      "lineId": "line-3",
+      "relatedLexemeIds": [
+        "en:different"
+      ],
+      "accepted": [
+        "different"
+      ],
+      "translationFa": "چیزِ متفاوتی توی طرز لمست هست",
+      "explanationFa": "در این سطر «different» می‌آید: «Something different in the way you touch» — «چیزِ متفاوتی توی طرز لمست هست».",
+      "explanationEn": "The line has “different”: “Something different in the way you touch” — “Something different in the way you touch”."
+    },
+    {
+      "id": "q-say-line-3",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را بلند بگو.",
+      "promptEn": "Say this line out loud.",
+      "text": "Something different in the way you touch",
+      "minScore": 70,
+      "lineId": "line-3",
+      "relatedLexemeIds": [
+        "en:something",
+        "en:different",
+        "en:in",
+        "en:the",
+        "en:way",
+        "en:you"
+      ],
+      "translationFa": "چیزِ متفاوتی توی طرز لمست هست",
+      "explanationFa": "جمله را روان بگو و به تلفظ «Something» دقت کن؛ کلمه‌ها را پیوسته به هم بچسبان.",
+      "explanationEn": "Say it smoothly, mind the sound of “Something”, and link the words together."
+    },
+    {
+      "id": "q-say-line-10",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را بلند بگو.",
+      "promptEn": "Say this line out loud.",
+      "text": "Falling all around us",
+      "minScore": 70,
+      "lineId": "line-10",
+      "relatedLexemeIds": [
+        "en:fall",
+        "en:all",
+        "en:around",
+        "en:us"
+      ],
+      "translationFa": "دور و برمون می‌باره",
+      "explanationFa": "جمله را روان بگو و به تلفظ «Falling» دقت کن؛ کلمه‌ها را پیوسته به هم بچسبان.",
+      "explanationEn": "Say it smoothly, mind the sound of “Falling”, and link the words together."
+    },
+    {
+      "id": "q-say-line-17",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را بلند بگو.",
+      "promptEn": "Say this line out loud.",
+      "text": "And I love to be there with you too",
+      "minScore": 65,
+      "lineId": "line-17",
+      "relatedLexemeIds": [
+        "en:and",
+        "en:i",
+        "en:love-noun",
+        "en:to",
+        "en:be",
+        "en:there"
+      ],
+      "translationFa": "و دوست دارم اونجا با تو باشم، منم",
+      "explanationFa": "جمله را روان بگو و به تلفظ «And» دقت کن؛ کلمه‌ها را پیوسته به هم بچسبان.",
+      "explanationEn": "Say it smoothly, mind the sound of “And”, and link the words together."
+    },
+    {
+      "id": "listen-line-3",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-3",
+      "listen": {
+        "lineIds": [
+          "line-3"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:something",
+        "en:different",
+        "en:in",
+        "en:the",
+        "en:way",
+        "en:you",
+        "en:touch"
+      ],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "چیزِ متفاوتی توی طرز لمست هست",
+      "explanationEn": "Something different in the way you touch",
+      "translationFa": "چیزِ متفاوتی توی طرز لمست هست",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "Something"
+        },
+        {
+          "id": "part-2",
+          "text": "different"
+        },
+        {
+          "id": "part-3",
+          "text": "in"
+        },
+        {
+          "id": "part-4",
+          "text": "the"
+        },
+        {
+          "id": "part-5",
+          "text": "way"
+        },
+        {
+          "id": "part-6",
+          "text": "you"
+        },
+        {
+          "id": "part-7",
+          "text": "touch"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "Maybe"
+        },
+        {
+          "id": "extra-2",
+          "text": "stardust"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-7",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-7",
+      "listen": {
+        "lineIds": [
+          "line-7"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:float",
+        "en:all",
+        "en:around",
+        "en:us"
+      ],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«Floating all around us» یعنی «دور و برمون شناوره»",
+      "explanationEn": "\"Floating all around us\" means \"Floating all around us\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "دور"
+        },
+        {
+          "id": "part-2",
+          "text": "و"
+        },
+        {
+          "id": "part-3",
+          "text": "برمون"
+        },
+        {
+          "id": "part-4",
+          "text": "شناوره"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "مجله"
+        },
+        {
+          "id": "extra-2",
+          "text": "جایی"
+        }
+      ]
+    },
+    {
+      "id": "dictation-line-11",
+      "type": "typing",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-11",
+      "listen": {
+        "lineIds": [
+          "line-11"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:funny",
+        "en:how",
+        "en:it",
+        "en:find",
+        "en:us"
+      ],
+      "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
+      "promptEn": "Listen and write the missing word.",
+      "explanationFa": "Funny how it found us — مسخره‌ست چطور پیدامون کرد",
+      "explanationEn": "Funny how it found us — Funny how it found us",
+      "context": "____ how it found us",
+      "translationFa": "مسخره‌ست چطور پیدامون کرد",
+      "accepted": [
+        "Funny"
+      ]
+    },
+    {
+      "id": "listen-line-16",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-16",
+      "listen": {
+        "lineIds": [
+          "line-16"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:and",
+        "en:i",
+        "en:love-noun",
+        "en:to",
+        "en:be",
+        "en:there",
+        "en:with",
+        "en:you"
+      ],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "و دوست دارم اونجا با تو باشم",
+      "explanationEn": "And I love to be there with you",
+      "translationFa": "و دوست دارم اونجا با تو باشم",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "And"
+        },
+        {
+          "id": "part-2",
+          "text": "I"
+        },
+        {
+          "id": "part-3",
+          "text": "love"
+        },
+        {
+          "id": "part-4",
+          "text": "to"
+        },
+        {
+          "id": "part-5",
+          "text": "be"
+        },
+        {
+          "id": "part-6",
+          "text": "there"
+        },
+        {
+          "id": "part-7",
+          "text": "with"
+        },
+        {
+          "id": "part-8",
+          "text": "you"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "different"
+        },
+        {
+          "id": "extra-2",
+          "text": "perfume"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-20",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-20",
+      "listen": {
+        "lineIds": [
+          "line-20"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:float",
+        "en:all",
+        "en:around",
+        "en:us"
+      ],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«Floating all around us» یعنی «دور و برمون شناوره»",
+      "explanationEn": "\"Floating all around us\" means \"Floating all around us\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "دور"
+        },
+        {
+          "id": "part-2",
+          "text": "و"
+        },
+        {
+          "id": "part-3",
+          "text": "برمون"
+        },
+        {
+          "id": "part-4",
+          "text": "شناوره"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "دوست"
+        },
+        {
+          "id": "extra-2",
+          "text": "منتظر"
+        }
+      ]
+    },
+    {
+      "id": "dictation-line-25",
+      "type": "typing",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-25",
+      "listen": {
+        "lineIds": [
+          "line-25"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:maybe",
+        "en:i"
+      ],
+      "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
+      "promptEn": "Listen and write the missing word.",
+      "explanationFa": "Maybe I — شاید من",
+      "explanationEn": "Maybe I — Maybe I",
+      "context": "____ I",
+      "translationFa": "شاید من",
+      "accepted": [
+        "Maybe"
+      ]
+    },
+    {
+      "id": "listen-line-29",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-29",
+      "listen": {
+        "lineIds": [
+          "line-29"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:shooting",
+        "en:right",
+        "en:across",
+        "en:a",
+        "en:big",
+        "en:black",
+        "en:sky"
+      ],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "تیر می‌کشه از وسطِ آسمونِ بزرگِ سیاه",
+      "explanationEn": "Shooting right across a big black sky",
+      "translationFa": "تیر می‌کشه از وسطِ آسمونِ بزرگِ سیاه",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "Shooting"
+        },
+        {
+          "id": "part-2",
+          "text": "right"
+        },
+        {
+          "id": "part-3",
+          "text": "across"
+        },
+        {
+          "id": "part-4",
+          "text": "a"
+        },
+        {
+          "id": "part-5",
+          "text": "big"
+        },
+        {
+          "id": "part-6",
+          "text": "black"
+        },
+        {
+          "id": "part-7",
+          "text": "sky"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "find"
+        },
+        {
+          "id": "extra-2",
+          "text": "love"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-33",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-33",
+      "listen": {
+        "lineIds": [
+          "line-33"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:maybe",
+        "en:i"
+      ],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«Maybe I» یعنی «شاید من»",
+      "explanationEn": "\"Maybe I\" means \"Maybe I\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "شاید"
+        },
+        {
+          "id": "part-2",
+          "text": "من"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "شناوره"
+        },
+        {
+          "id": "extra-2",
+          "text": "دارم"
+        }
+      ]
+    }
+  ],
+  "gapFill": {
+    "version": 1,
+    "levels": {
+      "easy": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "places",
+            "'Cause",
+            "around"
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "Falling",
+            "because",
+            "moonlit"
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "Christmas",
+            "cardboard",
+            "Floating"
+          ]
+        },
+        {
+          "lineId": "line-4",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "cardboard",
+            "Christmas",
+            "Something"
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Something",
+            "cardboard",
+            "Christmas"
+          ]
+        },
+        {
+          "lineId": "line-6",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Funny",
+            "Maybe",
+            "black"
+          ]
+        },
+        {
+          "lineId": "line-7",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Shooting",
+            "anywhere",
+            "stardust"
+          ]
+        },
+        {
+          "lineId": "line-8",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "anywhere",
+            "stardust",
+            "magazine"
+          ]
+        },
+        {
+          "lineId": "line-9",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "float",
+            "there",
+            "found"
+          ]
+        },
+        {
+          "lineId": "line-10",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "because",
+            "moonlit",
+            "outside"
+          ]
+        },
+        {
+          "lineId": "line-11",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "black",
+            "float",
+            "Maybe"
+          ]
+        },
+        {
+          "lineId": "line-12",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Funny",
+            "float",
+            "scene"
+          ]
+        },
+        {
+          "lineId": "line-13",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "there",
+            "scene",
+            "right"
+          ]
+        },
+        {
+          "lineId": "line-14",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "moonlit",
+            "outside",
+            "because"
+          ]
+        },
+        {
+          "lineId": "line-15",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "And",
+            "way",
+            "big"
+          ]
+        },
+        {
+          "lineId": "line-16",
+          "tokens": [
+            5
+          ],
+          "distractors": [
+            "black",
+            "right",
+            "Feels"
+          ]
+        },
+        {
+          "lineId": "line-17",
+          "tokens": [
+            5
+          ],
+          "distractors": [
+            "place",
+            "float",
+            "black"
+          ]
+        },
+        {
+          "lineId": "line-18",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "stardust",
+            "Shooting",
+            "Floating"
+          ]
+        },
+        {
+          "lineId": "line-19",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "fall",
+            "love",
+            "make"
+          ]
+        },
+        {
+          "lineId": "line-20",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Shooting",
+            "stardust",
+            "magazine"
+          ]
+        },
+        {
+          "lineId": "line-21",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "magazine",
+            "anywhere",
+            "stardust"
+          ]
+        },
+        {
+          "lineId": "line-22",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "place",
+            "touch",
+            "right"
+          ]
+        },
+        {
+          "lineId": "line-23",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "outside",
+            "perfume",
+            "because"
+          ]
+        },
+        {
+          "lineId": "line-24",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Maybe",
+            "Feels",
+            "right"
+          ]
+        },
+        {
+          "lineId": "line-25",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "there",
+            "Feels",
+            "scene"
+          ]
+        },
+        {
+          "lineId": "line-26",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "right",
+            "found",
+            "float"
+          ]
+        },
+        {
+          "lineId": "line-27",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "right",
+            "touch",
+            "there"
+          ]
+        },
+        {
+          "lineId": "line-28",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "magazine",
+            "stardust",
+            "anywhere"
+          ]
+        },
+        {
+          "lineId": "line-29",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "magazine",
+            "stardust",
+            "Floating"
+          ]
+        },
+        {
+          "lineId": "line-30",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Funny",
+            "float",
+            "there"
+          ]
+        },
+        {
+          "lineId": "line-31",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "perfume",
+            "moonlit",
+            "because"
+          ]
+        },
+        {
+          "lineId": "line-32",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Maybe",
+            "touch",
+            "Feels"
+          ]
+        },
+        {
+          "lineId": "line-33",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Funny",
+            "float",
+            "place"
+          ]
+        },
+        {
+          "lineId": "line-34",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "place",
+            "Funny",
+            "scene"
+          ]
+        },
+        {
+          "lineId": "line-35",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "right",
+            "black",
+            "float"
+          ]
+        }
+      ],
+      "medium": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "'Cause",
+            "across",
+            "places"
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "love",
+            "with",
+            "find"
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "Christmas",
+            "cardboard",
+            "anywhere"
+          ]
+        },
+        {
+          "lineId": "line-4",
+          "tokens": [
+            0,
+            5
+          ],
+          "distractors": [
+            "cardboard",
+            "Something",
+            "Christmas"
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            0,
+            5
+          ],
+          "distractors": [
+            "cardboard",
+            "Something",
+            "Christmas"
+          ]
+        },
+        {
+          "lineId": "line-6",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "black",
+            "right",
+            "scene"
+          ]
+        },
+        {
+          "lineId": "line-7",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "stardust",
+            "Shooting",
+            "anywhere"
+          ]
+        },
+        {
+          "lineId": "line-8",
+          "tokens": [
+            0,
+            5
+          ],
+          "distractors": [
+            "stardust",
+            "Floating",
+            "anywhere"
+          ]
+        },
+        {
+          "lineId": "line-9",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "place",
+            "float",
+            "right"
+          ]
+        },
+        {
+          "lineId": "line-10",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "perfume",
+            "outside",
+            "moonlit"
+          ]
+        },
+        {
+          "lineId": "line-11",
+          "tokens": [
+            0,
+            3
+          ],
+          "distractors": [
+            "scene",
+            "Maybe",
+            "touch"
+          ]
+        },
+        {
+          "lineId": "line-12",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "float",
+            "scene",
+            "place"
+          ]
+        },
+        {
+          "lineId": "line-13",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "touch",
+            "scene",
+            "found"
+          ]
+        },
+        {
+          "lineId": "line-14",
+          "tokens": [
+            1,
+            2
+          ],
+          "distractors": [
+            "right",
+            "touch",
+            "scene"
+          ]
+        },
+        {
+          "lineId": "line-15",
+          "tokens": [
+            0,
+            5
+          ],
+          "distractors": [
+            "for",
+            "too",
+            "sky"
+          ]
+        },
+        {
+          "lineId": "line-16",
+          "tokens": [
+            2,
+            5
+          ],
+          "distractors": [
+            "make",
+            "fall",
+            "Wait"
+          ]
+        },
+        {
+          "lineId": "line-17",
+          "tokens": [
+            2,
+            5,
+            6
+          ],
+          "distractors": [
+            "like",
+            "find",
+            "pick"
+          ]
+        },
+        {
+          "lineId": "line-18",
+          "tokens": [
+            0,
+            3
+          ],
+          "distractors": [
+            "around",
+            "Pretty",
+            "places"
+          ]
+        },
+        {
+          "lineId": "line-19",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "find",
+            "fall",
+            "Wait"
+          ]
+        },
+        {
+          "lineId": "line-20",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "magazine",
+            "anywhere",
+            "Shooting"
+          ]
+        },
+        {
+          "lineId": "line-21",
+          "tokens": [
+            0,
+            5
+          ],
+          "distractors": [
+            "stardust",
+            "magazine",
+            "anywhere"
+          ]
+        },
+        {
+          "lineId": "line-22",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "black",
+            "scene",
+            "Funny"
+          ]
+        },
+        {
+          "lineId": "line-23",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "perfume",
+            "because",
+            "outside"
+          ]
+        },
+        {
+          "lineId": "line-24",
+          "tokens": [
+            0,
+            3
+          ],
+          "distractors": [
+            "there",
+            "black",
+            "float"
+          ]
+        },
+        {
+          "lineId": "line-25",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "right",
+            "place",
+            "touch"
+          ]
+        },
+        {
+          "lineId": "line-26",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "scene",
+            "float",
+            "Funny"
+          ]
+        },
+        {
+          "lineId": "line-27",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "scene",
+            "Maybe",
+            "found"
+          ]
+        },
+        {
+          "lineId": "line-28",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "anywhere",
+            "Shooting",
+            "stardust"
+          ]
+        },
+        {
+          "lineId": "line-29",
+          "tokens": [
+            0,
+            5
+          ],
+          "distractors": [
+            "stardust",
+            "magazine",
+            "Floating"
+          ]
+        },
+        {
+          "lineId": "line-30",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "place",
+            "touch",
+            "right"
+          ]
+        },
+        {
+          "lineId": "line-31",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "moonlit",
+            "perfume",
+            "outside"
+          ]
+        },
+        {
+          "lineId": "line-32",
+          "tokens": [
+            0,
+            3
+          ],
+          "distractors": [
+            "Feels",
+            "scene",
+            "there"
+          ]
+        },
+        {
+          "lineId": "line-33",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "black",
+            "right",
+            "there"
+          ]
+        },
+        {
+          "lineId": "line-34",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "right",
+            "found",
+            "float"
+          ]
+        },
+        {
+          "lineId": "line-35",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "Feels",
+            "place",
+            "there"
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            0,
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "lineId": "line-4",
+          "tokens": [
+            0,
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            0,
+            2,
+            5
+          ]
+        },
+        {
+          "lineId": "line-6",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-7",
+          "tokens": [
+            0,
+            2
+          ]
+        },
+        {
+          "lineId": "line-8",
+          "tokens": [
+            0,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "lineId": "line-9",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-10",
+          "tokens": [
+            0,
+            2
+          ]
+        },
+        {
+          "lineId": "line-11",
+          "tokens": [
+            0,
+            3
+          ]
+        },
+        {
+          "lineId": "line-12",
+          "tokens": [
+            0
+          ]
+        },
+        {
+          "lineId": "line-13",
+          "tokens": [
+            0
+          ]
+        },
+        {
+          "lineId": "line-14",
+          "tokens": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "lineId": "line-15",
+          "tokens": [
+            0,
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "lineId": "line-16",
+          "tokens": [
+            0,
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "lineId": "line-17",
+          "tokens": [
+            0,
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "lineId": "line-18",
+          "tokens": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "lineId": "line-19",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-20",
+          "tokens": [
+            0,
+            2
+          ]
+        },
+        {
+          "lineId": "line-21",
+          "tokens": [
+            0,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "lineId": "line-22",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-23",
+          "tokens": [
+            0,
+            2
+          ]
+        },
+        {
+          "lineId": "line-24",
+          "tokens": [
+            0,
+            3
+          ]
+        },
+        {
+          "lineId": "line-25",
+          "tokens": [
+            0
+          ]
+        },
+        {
+          "lineId": "line-26",
+          "tokens": [
+            0
+          ]
+        },
+        {
+          "lineId": "line-27",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-28",
+          "tokens": [
+            0,
+            2
+          ]
+        },
+        {
+          "lineId": "line-29",
+          "tokens": [
+            0,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "lineId": "line-30",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-31",
+          "tokens": [
+            0,
+            2
+          ]
+        },
+        {
+          "lineId": "line-32",
+          "tokens": [
+            0,
+            3
+          ]
+        },
+        {
+          "lineId": "line-33",
+          "tokens": [
+            0
+          ]
+        },
+        {
+          "lineId": "line-34",
+          "tokens": [
+            0
+          ]
+        },
+        {
+          "lineId": "line-35",
+          "tokens": [
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "echo": {
+    "version": 1,
+    "lineIds": [
+      "line-1",
+      "line-2",
+      "line-3",
+      "line-4",
+      "line-6",
+      "line-7",
+      "line-8",
+      "line-10",
+      "line-11",
+      "line-14",
+      "line-15",
+      "line-16",
+      "line-17",
+      "line-18",
+      "line-19"
+    ]
+  },
+  "highlights": {
+    "vocabulary": [
+      {
+        "lexemeId": "en:far",
+        "reasonFa": "«far» (فعل) در این آهنگ 1 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“far” appears 1 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:different",
+        "reasonFa": "«different» (صفت) در این آهنگ 3 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“different” appears 3 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:shooting",
+        "reasonFa": "«shooting» (صفت) در این آهنگ 3 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“shooting” appears 3 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:big",
+        "reasonFa": "«big» (صفت) در این آهنگ 3 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“big” appears 3 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:black",
+        "reasonFa": "«black» (صفت) در این آهنگ 3 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“black” appears 3 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:funny",
+        "reasonFa": "«funny» (صفت) در این آهنگ 3 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“funny” appears 3 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:pretty",
+        "reasonFa": "«pretty» (صفت) در این آهنگ 1 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“pretty” appears 1 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:maybe",
+        "reasonFa": "«maybe» (فعل) در این آهنگ 7 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“maybe” appears 7 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      }
+    ],
+    "grammar": [
+      {
+        "grammarId": "cause-because",
+        "reasonFa": "«'cause = because» چند بار در آهنگ تکرار می‌شود و فهمِ درستِ سطرها به این ساختار بستگی دارد.",
+        "reasonEn": "“'cause = because” repeats across the song; understanding these lines depends on it."
+      },
+      {
+        "grammarId": "past-simple-irregular",
+        "reasonFa": "«گذشتهٔ سادهٔ بی‌قاعده» چند بار در آهنگ تکرار می‌شود و فهمِ درستِ سطرها به این ساختار بستگی دارد.",
+        "reasonEn": "“Irregular past simple” repeats across the song; understanding these lines depends on it."
+      },
+      {
+        "grammarId": "gerund-infinitive",
+        "reasonFa": "«gerund (ing) و infinitive (to + verb)» چند بار در آهنگ تکرار می‌شود و فهمِ درستِ سطرها به این ساختار بستگی دارد.",
+        "reasonEn": "“Gerund (-ing) and infinitive (to + verb)” repeats across the song; understanding these lines depends on it."
+      }
+    ],
+    "sentences": [
+      {
+        "sentenceId": "stardust",
+        "reasonFa": "«stardust» عبارتی است که در گفتار روزمره زیاد شنیده می‌شود؛ معنای واقعی‌اش با کلمه‌به‌کلمه فرق دارد.",
+        "reasonEn": "“stardust” is a common everyday expression worth learning."
+      },
+      {
+        "sentenceId": "moonlit-scene",
+        "reasonFa": "«moonlit scene» عبارتی است که در گفتار روزمره زیاد شنیده می‌شود؛ معنای واقعی‌اش با کلمه‌به‌کلمه فرق دارد.",
+        "reasonEn": "“moonlit scene” is a common everyday expression worth learning."
+      }
+    ]
+  },
+  "voices": {
+    "version": 1,
+    "teacher": {
+      "nameFa": "سارا",
+      "gender": "woman"
+    },
+    "boxes": [
+      {
+        "id": "v-1",
+        "titleFa": "'cause = because در گفتار",
+        "focus": "usage",
+        "noteFa": "در آهنگ: «'Cause you make anywhere at all». 'cause (و شکل کوتاه‌تر cuz) همان because است و در گفتار سریعِ روزمره می‌آید. بعد از آن جملهٔ علّی می‌آید.",
+        "scriptFa": "این نکته‌ای که می‌خوام بهت بگم خیلی توی گفت‌وگوی روزمره به چشم میاد. همان‌طور که در سطرهای آهنگ دیدی، «line-18» — دربارهٔ «'cause = because» باید بدانی که در آهنگ: «'Cause you make anywhere at all». 'cause (و شکل کوتاه‌تر cuz) همان because است و در گفتار سریعِ روزمره می‌آید. بعد از آن جملهٔ علّی می‌آید. یک مثال تازه: «We stayed home 'cause it was raining.» یعنی «خونه موندیم چون بارون می‌بارید.». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: 'cause محاورهٔ because است. همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "choice",
+            "questionFa": "«'cause = because» را کِی به کار می‌بریم؟",
+            "explainFa": "در آهنگ: «'Cause you make anywhere at all». 'cause (و شکل کوتاه‌تر cuz) همان because است و در گفتار سریعِ روزمره می‌آید. بعد از آن جملهٔ علّی می‌آید.",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "در جمله‌ای که همین نکته در آن است"
+              },
+              {
+                "id": "o-2",
+                "text": "فقط در نوشتار رسمی"
+              },
+              {
+                "id": "o-3",
+                "text": "هیچ‌وقت در گفتار"
+              }
+            ],
+            "correctId": "o-1"
+          },
+          {
+            "type": "truefalse",
+            "questionFa": "آیا این نکته فقط در آهنگ‌ها کاربرد دارد؟",
+            "statement": "این نکته فقط در آهنگ‌ها کاربرد دارد و در گفتار روزمره نیست.",
+            "answer": false,
+            "explainFa": "نکتهٔ «'cause = because» در گفتار روزمره هم کاربرد دارد، نه فقط در آهنگ."
+          }
+        ],
+        "lineIds": [
+          "line-18"
+        ],
+        "links": {
+          "grammarIds": [
+            "cause-because"
+          ]
+        },
+        "examples": [
+          {
+            "text": "We stayed home 'cause it was raining.",
+            "meaningFa": "خونه موندیم چون بارون می‌بارید."
+          }
+        ]
+      },
+      {
+        "id": "v-2",
+        "titleFa": "جملهٔ امری (Imperative)",
+        "focus": "usage",
+        "noteFa": "در آهنگ: «Wait outside for you to pick me up». جملهٔ امری بدون فاعل می‌آید و دستور، درخواست یا توصیه را می‌رساند؛ فعل همیشه شکل ساده است. منفی‌اش با Don't + شکل ساخته می‌شود.",
+        "scriptFa": "یه نکتهٔ کوچک ولی مهم که بارها توی آهنگ‌ها می‌شنوی. همان‌طور که در سطرهای آهنگ دیدی، «line-2» — دربارهٔ «جملهٔ امری (Imperative)» باید بدانی که در آهنگ: «Wait outside for you to pick me up». جملهٔ امری بدون فاعل می‌آید و دستور، درخواست یا توصیه را می‌رساند؛ فعل همیشه شکل ساده است. منفی‌اش با Don't + شکل ساخته می‌شود. یک مثال تازه: «Don't worry about it.» یعنی «بهش فکر نکن.». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: بدون فاعل + فعل ساده = امر. همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "listen",
+            "questionFa": "خواننده در این خط چه واژه‌ای را می‌گوید؟",
+            "explainFa": "در این خط نکتهٔ «جملهٔ امری (Imperative)» شنیده می‌شود؛ واژهٔ درست «outside» است.",
+            "lineId": "line-2",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "outside"
+              },
+              {
+                "id": "o-2",
+                "text": "Wait"
+              }
+            ],
+            "correctId": "o-1"
+          },
+          {
+            "type": "choice",
+            "questionFa": "کدام جمله با نکتهٔ این باکس می‌سازد؟",
+            "explainFa": "در آهنگ: «Wait outside for you to pick me up». جملهٔ امری بدون فاعل می‌آید و دستور، درخواست یا توصیه را می‌رساند؛ فعل همیشه شکل ساده است. منفی‌اش با Don't + شکل ساخته می‌شود.",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "همان شکلی که در باکس گفتیم"
+              },
+              {
+                "id": "o-2",
+                "text": "شکلی که فقط در کتاب‌های قدیمی می‌بینی"
+              },
+              {
+                "id": "o-3",
+                "text": "شکلی که هیچ انگلیسی‌زبانی نمی‌گوید"
+              }
+            ],
+            "correctId": "o-1"
+          }
+        ],
+        "lineIds": [
+          "line-2",
+          "line-19"
+        ],
+        "links": {
+          "grammarIds": [
+            "imperative"
+          ]
+        },
+        "examples": [
+          {
+            "text": "Don't worry about it.",
+            "meaningFa": "بهش فکر نکن."
+          }
+        ]
+      },
+      {
+        "id": "v-3",
+        "titleFa": "gerund (ing) و infinitive (to + verb)",
+        "focus": "usage",
+        "noteFa": "در آهنگ: «And I love to be there with you». بعضی فعل‌ها بعد از ing می‌آیند (enjoy swimming) و بعضی بعد از to + مصدر (want to go). بعد از حرف اضافه همیشه ing می‌آید (think about leaving).",
+        "scriptFa": "به این قسمت از آهنگ خوب گوش کن؛ یک نکتهٔ پرکاربرد توشه. همان‌طور که در سطرهای آهنگ دیدی، «line-16» — دربارهٔ «gerund (ing) و infinitive (to + verb)» باید بدانی که در آهنگ: «And I love to be there with you». بعضی فعل‌ها بعد از ing می‌آیند (enjoy swimming) و بعضی بعد از to + مصدر (want to go). بعد از حرف اضافه همیشه ing می‌آید (think about leaving). یک مثال تازه: «I enjoy walking at night.» یعنی «علاقه دارم شب‌ها پیاده‌روی کنم.». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: بعد از حرف اضافه همیشه ing. همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "truefalse",
+            "questionFa": "آیا این نکته فقط در آهنگ‌ها کاربرد دارد؟",
+            "statement": "این نکته فقط در آهنگ‌ها کاربرد دارد و در گفتار روزمره نیست.",
+            "answer": false,
+            "explainFa": "نکتهٔ «gerund (ing) و infinitive (to + verb)» در گفتار روزمره هم کاربرد دارد، نه فقط در آهنگ."
+          },
+          {
+            "type": "choice",
+            "questionFa": "در مورد «gerund (ing) و infinitive (to + verb)» کدام درست است؟",
+            "explainFa": "در آهنگ: «And I love to be there with you». بعضی فعل‌ها بعد از ing می‌آیند (enjoy swimming) و بعضی بعد از to + مصدر (want to go). بعد از حرف اضافه همیشه ing می‌آید (think about leaving).",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "در گفتار روزمره و آهنگ به کار می‌رود"
+              },
+              {
+                "id": "o-2",
+                "text": "فقط اسم خاص است"
+              },
+              {
+                "id": "o-3",
+                "text": "در انگلیسی اصلاً استفاده نمی‌شود"
+              }
+            ],
+            "correctId": "o-1"
+          }
+        ],
+        "lineIds": [
+          "line-16",
+          "line-17"
+        ],
+        "links": {
+          "grammarIds": [
+            "gerund-infinitive"
+          ]
+        },
+        "examples": [
+          {
+            "text": "I enjoy walking at night.",
+            "meaningFa": "علاقه دارم شب‌ها پیاده‌روی کنم."
+          }
+        ]
+      },
+      {
+        "id": "v-4",
+        "titleFa": "'cause در گفتار روزمره",
+        "focus": "colloquial",
+        "noteFa": "'cause همان because است با حرف اول کم‌رنگ. در آهنگ و گفت‌وگوی سریع رایج است؛ در ایمیل و نوشتهٔ رسمی because کامل بنویس.",
+        "scriptFa": "این نکته‌ای که می‌خوام بهت بگم خیلی توی گفت‌وگوی روزمره به چشم میاد. همان‌طور که در سطرهای آهنگ دیدی، «line-18» — دربارهٔ «'cause در گفتار روزمره» باید بدانی که 'cause همان because است با حرف اول کم‌رنگ. در آهنگ و گفت‌وگوی سریع رایج است؛ در ایمیل و نوشتهٔ رسمی because کامل بنویس. یک مثال تازه: «We stayed 'cause of you.». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: 'cause در گفتار روزمره همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "choice",
+            "questionFa": "«'cause در گفتار روزمره» را کِی به کار می‌بریم؟",
+            "explainFa": "'cause همان because است با حرف اول کم‌رنگ. در آهنگ و گفت‌وگوی سریع رایج است؛ در ایمیل و نوشتهٔ رسمی because کامل بنویس.",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "در جمله‌ای که همین نکته در آن است"
+              },
+              {
+                "id": "o-2",
+                "text": "فقط در نوشتار رسمی"
+              },
+              {
+                "id": "o-3",
+                "text": "هیچ‌وقت در گفتار"
+              }
+            ],
+            "correctId": "o-1"
+          },
+          {
+            "type": "truefalse",
+            "questionFa": "آیا این نکته فقط در آهنگ‌ها کاربرد دارد؟",
+            "statement": "این نکته فقط در آهنگ‌ها کاربرد دارد و در گفتار روزمره نیست.",
+            "answer": false,
+            "explainFa": "نکتهٔ «'cause در گفتار روزمره» در گفتار روزمره هم کاربرد دارد، نه فقط در آهنگ."
+          }
+        ],
+        "lineIds": [
+          "line-18"
+        ],
+        "links": {
+          "noteIds": [
+            "note-cause-colloquial"
+          ]
+        },
+        "examples": [
+          {
+            "text": "We stayed 'cause of you.",
+            "meaningFa": "به‌خاطر تو موندیم."
+          }
+        ]
+      },
+      {
+        "id": "v-5",
+        "titleFa": "چسبیدن کلمه‌ها به هم (Linking)",
+        "focus": "sound",
+        "noteFa": "در انگلیسی گفتاری کلمه‌ها به هم می‌چسبند: «turn off» مثل «ترنِف» شنیده می‌شود. آخرِ یک کلمه و اولِ کلمهٔ بعدی با هم یک صدا می‌شوند؛ به همین دلیل گاهی فکر می‌کنی کلمه‌ای نشنیده‌ای.",
+        "scriptFa": "یه نکتهٔ کوچک ولی مهم که بارها توی آهنگ‌ها می‌شنوی. همان‌طور که در سطرهای آهنگ دیدی، «line-1» — دربارهٔ «چسبیدن کلمه‌ها به هم (Linking)» باید بدانی که در انگلیسی گفتاری کلمه‌ها به هم می‌چسبند: «turn off» مثل «ترنِف» شنیده می‌شود. آخرِ یک کلمه و اولِ کلمهٔ بعدی با هم یک صدا می‌شوند؛ به همین دلیل گاهی فکر می‌کنی کلمه‌ای نشنیده‌ای. یک مثال تازه: «Turn off the light.». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: چسبیدن کلمه‌ها به هم (Linking) همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "listen",
+            "questionFa": "خواننده در این خط چه واژه‌ای را می‌گوید؟",
+            "explainFa": "در این خط نکتهٔ «چسبیدن کلمه‌ها به هم (Linking)» شنیده می‌شود؛ واژهٔ درست «Christmas» است.",
+            "lineId": "line-1",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "Christmas"
+              },
+              {
+                "id": "o-2",
+                "text": "cardboard"
+              }
+            ],
+            "correctId": "o-1"
+          },
+          {
+            "type": "choice",
+            "questionFa": "کدام جمله با نکتهٔ این باکس می‌سازد؟",
+            "explainFa": "در انگلیسی گفتاری کلمه‌ها به هم می‌چسبند: «turn off» مثل «ترنِف» شنیده می‌شود. آخرِ یک کلمه و اولِ کلمهٔ بعدی با هم یک صدا می‌شوند؛ به همین دلیل گاهی فکر می‌کنی کلمه‌ای نشنیده‌ای.",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "همان شکلی که در باکس گفتیم"
+              },
+              {
+                "id": "o-2",
+                "text": "شکلی که فقط در کتاب‌های قدیمی می‌بینی"
+              },
+              {
+                "id": "o-3",
+                "text": "شکلی که هیچ انگلیسی‌زبانی نمی‌گوید"
+              }
+            ],
+            "correctId": "o-1"
+          }
+        ],
+        "lineIds": [
+          "line-1",
+          "line-2",
+          "line-3"
+        ],
+        "links": {
+          "noteIds": [
+            "note-linking-words"
+          ]
+        },
+        "examples": [
+          {
+            "text": "Turn off the light.",
+            "meaningFa": "چراغ رو خاموش کن."
+          }
+        ]
+      }
+    ]
+  }
+}
