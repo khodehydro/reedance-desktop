@@ -10,9 +10,7 @@
 
 این گزارش فقط ۱۶ درس موجود را پوشش می‌دهد، نه تمام فایل‌های منبع سطح ۰۱. **۱۷ آهنگ دیگر عمداً درس ندارند**؛ وضعیت و دلیل هرکدام در [گزارش فیلتر محتوایی](../../../other/drafts/en/01/REPORT.md#آهنگ‌های-کنارگذاشته‌شده) ثبت شده‌اند: Bad Liar، Bluest Flame، Feel me، good for you، How Does It Feel To Be Forgotten، Ice Cream، Love On، Love You Like A Love Song، Me & My Girls، Me & The Rhythm، Perfect، Same Old Love، Scared Of Loving You، Sunset Blvd، Talk، The Heart Wants What It Wants و Wolves.
 
-## آهنگ‌های بدون درس
-
-این گزارش فقط ۱۶ درس موجود را پوشش می‌دهد، نه تمام فایل‌های منبع سطح ۰۱. **۱۷ آهنگ دیگر عمداً درس ندارند**؛ وضعیت و معیار فیلتر هرکدام در [گزارش فیلتر محتوایی](../../../other/drafts/en/01/REPORT.md#آهنگ‌های-کنارگذاشته‌شده) ثبت شده‌اند: Bad Liar، Bluest Flame، Feel me، good for you، How Does It Feel To Be Forgotten، Ice Cream، Love On، Love You Like A Love Song، Me & My Girls، Me & The Rhythm، Perfect، Same Old Love، Scared Of Loving You، Sunset Blvd، Talk، The Heart Wants What It Wants و Wolves.
+**پاک‌سازی ریپو (۲۰۲۶-۱۲-۱۹):** فایل‌های خامِ این ۱۷ آهنگ به دستورِ اپراتور از ریپو حذف شدند؛ فهرستِ بالا و [گزارش فیلتر محتوایی](../../../other/drafts/en/01/REPORT.md#آهنگ‌های-کنارگذاشته‌شده) مرجعِ بازبینی‌اند.
 
 ## اعتبارسنجی
 
