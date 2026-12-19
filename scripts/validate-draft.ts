@@ -125,7 +125,11 @@ const LABEL_WORDS =
 /** A bare label ("Chorus", "Verse 2", "[Bridge]") or a label introducing text ("Coro: …"). */
 const SECTION_LABEL = new RegExp(`^\\s*[\\[(（【{]?\\s*(?:${LABEL_WORDS})(?:\\s*\\d+)?\\s*[\\])）】}]?\\s*(?::.*)?$`, "iu");
 const BRACKETED_ONLY = /^\s*[[(（【{][^\])）】}]*[\])）】}]\s*$/u;
-const REPEAT_MARK = /(?:^|\s)[x×]\s?\d+\s*$|\(\s*[x×]\s?\d+\s*\)|\brepeat\b|\brepetir\b|\btekrar\b|\(\s*(?:bis|wdh\.?|повтор)\s*\)|반복/iu;
+/** A repeat marker line — "(x2)", a bracketed "(repeat)", or a line that IS
+ *  the marker. The bare word "repeat" inside sung lyrics ("…on repeat for a
+ *  week") is not a marker and must pass. */
+const REPEAT_MARK =
+  /(?:^|\s)[x×]\s?\d+\s*$|\(\s*[x×]\s?\d+\s*\)|[\[(（【{\s]\s*(?:repeat|repetir|tekrar|bis|wdh\.?|повтор|반복)\b[^)\]}]*[)\]}]|^\s*(?:repeat|repetir|tekrar|bis|wdh\.?|повтор|반복)\s*[.!?]?\s*$/iu;
 const LETTER = /\p{L}/u;
 
 interface FileReport {

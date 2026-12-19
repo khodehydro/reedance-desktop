@@ -4053,7 +4053,92 @@
         "text": "I have time.",
         "translationFa": "وقت دارم.",
         "translationEn": "I have time."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف have — حال ساده",
+          "titleEn": "Have — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "have",
+              "هاو",
+              {
+                "fa": "دارم",
+                "en": "I have"
+              }
+            ],
+            [
+              "you",
+              "have",
+              "هاو",
+              {
+                "fa": "داری",
+                "en": "you have"
+              }
+            ],
+            [
+              "he/she/it",
+              "has",
+              "هاز",
+              {
+                "fa": "دارد",
+                "en": "he/she/it has"
+              }
+            ],
+            [
+              "we",
+              "have",
+              "هاو",
+              {
+                "fa": "داریم",
+                "en": "we have"
+              }
+            ],
+            [
+              "you (plural)",
+              "have",
+              "هاو",
+              {
+                "fa": "دارید",
+                "en": "you (plural) have"
+              }
+            ],
+            [
+              "they",
+              "have",
+              "هاو",
+              {
+                "fa": "دارند",
+                "en": "they have"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I have to lock the door now, fuck building a bridge» شکل «have» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“have” in «I have to lock the door now, fuck building a bridge» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "have – had – had.",
+          "footerEn": "Principal parts: have – had – had."
+        }
+      ]
     },
     {
       "lexemeId": "en:will",
@@ -4716,7 +4801,92 @@
         "text": "قبلاً دوستت داشتم.",
         "translationFa": "I used to love you.",
         "translationEn": "قبلاً دوستت داشتم."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف love — حال ساده",
+          "titleEn": "Love — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "love",
+              "لاو",
+              {
+                "fa": "می‌دوست دارم",
+                "en": "I love"
+              }
+            ],
+            [
+              "you",
+              "love",
+              "لاو",
+              {
+                "fa": "می‌دوست داری",
+                "en": "you love"
+              }
+            ],
+            [
+              "he/she/it",
+              "loves",
+              "لاوز",
+              {
+                "fa": "می‌دوست دارد",
+                "en": "he/she/it loves"
+              }
+            ],
+            [
+              "we",
+              "love",
+              "لاو",
+              {
+                "fa": "می‌دوست داریم",
+                "en": "we love"
+              }
+            ],
+            [
+              "you (plural)",
+              "love",
+              "لاو",
+              {
+                "fa": "می‌دوست دارید",
+                "en": "you (plural) love"
+              }
+            ],
+            [
+              "they",
+              "love",
+              "لاو",
+              {
+                "fa": "می‌دوست دارند",
+                "en": "they love"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I used to love you» شکل «love» را می‌بینیم؛ در این بافت فعلِ پایه (بدون to) آمده. جدول، شکل‌های love را برای همهٔ شخص‌ها نشان می‌دهد.",
+          "introEn": "In «I used to love you» the form “love” appears in a non-finite position. The table repeats love across the persons.",
+          "footerFa": "love – loved – loved.",
+          "footerEn": "Principal parts: love – loved – loved."
+        }
+      ]
     },
     {
       "lexemeId": "en:heart",
@@ -4920,7 +5090,92 @@
         "text": "We live in a city.",
         "translationFa": "تو شهر زندگی می‌کنیم.",
         "translationEn": "We live in a city."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف live — حال ساده",
+          "titleEn": "Live — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "live",
+              "لیو",
+              {
+                "fa": "زندگی کردن، مطابق شخص من",
+                "en": "I live"
+              }
+            ],
+            [
+              "you",
+              "live",
+              "لیو",
+              {
+                "fa": "زندگی کردن، مطابق شخص تو",
+                "en": "you live"
+              }
+            ],
+            [
+              "he/she/it",
+              "lives",
+              "لیوز",
+              {
+                "fa": "زندگی کردن، مطابق شخص او",
+                "en": "he/she/it lives"
+              }
+            ],
+            [
+              "we",
+              "live",
+              "لیو",
+              {
+                "fa": "زندگی کردن، مطابق شخص ما",
+                "en": "we live"
+              }
+            ],
+            [
+              "you (plural)",
+              "live",
+              "لیو",
+              {
+                "fa": "زندگی کردن، مطابق شخص شما",
+                "en": "you (plural) live"
+              }
+            ],
+            [
+              "they",
+              "live",
+              "لیو",
+              {
+                "fa": "زندگی کردن، مطابق شخص اونا",
+                "en": "they live"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«And I, I sometimes wonder, do you live with regret?» شکل «live» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“live” in «And I, I sometimes wonder, do you live with regret?» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "live – lived – lived.",
+          "footerEn": "Principal parts: live – lived – lived."
+        }
+      ]
     },
     {
       "lexemeId": "en:world",
@@ -5056,7 +5311,92 @@
         "text": "He plays guitar.",
         "translationFa": "گیتار می‌زنه.",
         "translationEn": "He plays guitar."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف play — حال ساده",
+          "titleEn": "Play — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "play",
+              "پلِی",
+              {
+                "fa": "بازی کردن / نواختن، مطابق شخص من",
+                "en": "I play"
+              }
+            ],
+            [
+              "you",
+              "play",
+              "پلِی",
+              {
+                "fa": "بازی کردن / نواختن، مطابق شخص تو",
+                "en": "you play"
+              }
+            ],
+            [
+              "he/she/it",
+              "plays",
+              "پلِیز",
+              {
+                "fa": "بازی کردن / نواختن، مطابق شخص او",
+                "en": "he/she/it plays"
+              }
+            ],
+            [
+              "we",
+              "play",
+              "پلِی",
+              {
+                "fa": "بازی کردن / نواختن، مطابق شخص ما",
+                "en": "we play"
+              }
+            ],
+            [
+              "you (plural)",
+              "play",
+              "پلِی",
+              {
+                "fa": "بازی کردن / نواختن، مطابق شخص شما",
+                "en": "you (plural) play"
+              }
+            ],
+            [
+              "they",
+              "play",
+              "پلِی",
+              {
+                "fa": "بازی کردن / نواختن، مطابق شخص اونا",
+                "en": "they play"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های play را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows play in the present simple; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "play – played – played.",
+          "footerEn": "Principal parts: play – played – played."
+        }
+      ]
     },
     {
       "lexemeId": "en:find",
@@ -5073,7 +5413,92 @@
         "text": "I find my keys.",
         "translationFa": "کلیدم رو پیدا می‌کنم.",
         "translationEn": "I find my keys."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف find — حال ساده",
+          "titleEn": "Find — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "find",
+              "فایند",
+              {
+                "fa": "پیدا کردن، مطابق شخص من",
+                "en": "I find"
+              }
+            ],
+            [
+              "you",
+              "find",
+              "فایند",
+              {
+                "fa": "پیدا کردن، مطابق شخص تو",
+                "en": "you find"
+              }
+            ],
+            [
+              "he/she/it",
+              "finds",
+              "فایندز",
+              {
+                "fa": "پیدا کردن، مطابق شخص او",
+                "en": "he/she/it finds"
+              }
+            ],
+            [
+              "we",
+              "find",
+              "فایند",
+              {
+                "fa": "پیدا کردن، مطابق شخص ما",
+                "en": "we find"
+              }
+            ],
+            [
+              "you (plural)",
+              "find",
+              "فایند",
+              {
+                "fa": "پیدا کردن، مطابق شخص شما",
+                "en": "you (plural) find"
+              }
+            ],
+            [
+              "they",
+              "find",
+              "فایند",
+              {
+                "fa": "پیدا کردن، مطابق شخص اونا",
+                "en": "they find"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های find را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows find in the present simple; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "find – found – found.",
+          "footerEn": "Principal parts: find – found – found."
+        }
+      ]
     },
     {
       "lexemeId": "en:name",
@@ -5107,7 +5532,92 @@
         "text": "Take your bag.",
         "translationFa": "کیفت رو بردار.",
         "translationEn": "Take your bag."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف take — حال ساده",
+          "titleEn": "Take — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "take",
+              "تِیک",
+              {
+                "fa": "بردن، مطابق شخص من",
+                "en": "I take"
+              }
+            ],
+            [
+              "you",
+              "take",
+              "تِیک",
+              {
+                "fa": "بردن، مطابق شخص تو",
+                "en": "you take"
+              }
+            ],
+            [
+              "he/she/it",
+              "takes",
+              "تِیکس",
+              {
+                "fa": "بردن، مطابق شخص او",
+                "en": "he/she/it takes"
+              }
+            ],
+            [
+              "we",
+              "take",
+              "تِیک",
+              {
+                "fa": "بردن، مطابق شخص ما",
+                "en": "we take"
+              }
+            ],
+            [
+              "you (plural)",
+              "take",
+              "تِیک",
+              {
+                "fa": "بردن، مطابق شخص شما",
+                "en": "you (plural) take"
+              }
+            ],
+            [
+              "they",
+              "take",
+              "تِیک",
+              {
+                "fa": "بردن، مطابق شخص اونا",
+                "en": "they take"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«Take all your apologies and put 'em in a bin» شکل «take» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“take” in «Take all your apologies and put 'em in a bin» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "take – took – taken.",
+          "footerEn": "Principal parts: take – took – taken."
+        }
+      ]
     },
     {
       "lexemeId": "en:arms",
@@ -5141,7 +5651,92 @@
         "text": "Kiss your mom.",
         "translationFa": "مامانت رو ببوس.",
         "translationEn": "Kiss your mom."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف kiss — حال ساده",
+          "titleEn": "Kiss — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "kiss",
+              "کیس",
+              {
+                "fa": "بوسیدن، مطابق شخص من",
+                "en": "I kiss"
+              }
+            ],
+            [
+              "you",
+              "kiss",
+              "کیس",
+              {
+                "fa": "بوسیدن، مطابق شخص تو",
+                "en": "you kiss"
+              }
+            ],
+            [
+              "he/she/it",
+              "kisses",
+              "کیسِز",
+              {
+                "fa": "بوسیدن، مطابق شخص او",
+                "en": "he/she/it kisses"
+              }
+            ],
+            [
+              "we",
+              "kiss",
+              "کیس",
+              {
+                "fa": "بوسیدن، مطابق شخص ما",
+                "en": "we kiss"
+              }
+            ],
+            [
+              "you (plural)",
+              "kiss",
+              "کیس",
+              {
+                "fa": "بوسیدن، مطابق شخص شما",
+                "en": "you (plural) kiss"
+              }
+            ],
+            [
+              "they",
+              "kiss",
+              "کیس",
+              {
+                "fa": "بوسیدن، مطابق شخص اونا",
+                "en": "they kiss"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های kiss را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows kiss in the present simple; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "kiss – kissed – kissed.",
+          "footerEn": "Principal parts: kiss – kissed – kissed."
+        }
+      ]
     },
     {
       "lexemeId": "en:head",
@@ -5209,7 +5804,92 @@
         "text": "Come back soon.",
         "translationFa": "زود برگرد.",
         "translationEn": "Come back soon."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف back — حال ساده",
+          "titleEn": "Back — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "back",
+              "بَک",
+              {
+                "fa": "پشت / برگشتن، مطابق شخص من",
+                "en": "I back"
+              }
+            ],
+            [
+              "you",
+              "back",
+              "بَک",
+              {
+                "fa": "پشت / برگشتن، مطابق شخص تو",
+                "en": "you back"
+              }
+            ],
+            [
+              "he/she/it",
+              "backs",
+              "بَکس",
+              {
+                "fa": "پشت / برگشتن، مطابق شخص او",
+                "en": "he/she/it backs"
+              }
+            ],
+            [
+              "we",
+              "back",
+              "بَک",
+              {
+                "fa": "پشت / برگشتن، مطابق شخص ما",
+                "en": "we back"
+              }
+            ],
+            [
+              "you (plural)",
+              "back",
+              "بَک",
+              {
+                "fa": "پشت / برگشتن، مطابق شخص شما",
+                "en": "you (plural) back"
+              }
+            ],
+            [
+              "they",
+              "back",
+              "بَک",
+              {
+                "fa": "پشت / برگشتن، مطابق شخص اونا",
+                "en": "they back"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های back را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows back in the present simple; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "back – backed – backed.",
+          "footerEn": "Principal parts: back – backed – backed."
+        }
+      ]
     },
     {
       "lexemeId": "en:work",
@@ -5226,7 +5906,92 @@
         "text": "I work at a school.",
         "translationFa": "تو مدرسه کار می‌کنم.",
         "translationEn": "I work at a school."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف work — حال ساده",
+          "titleEn": "Work — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "work",
+              "وورک",
+              {
+                "fa": "کار کردن، مطابق شخص من",
+                "en": "I work"
+              }
+            ],
+            [
+              "you",
+              "work",
+              "وورک",
+              {
+                "fa": "کار کردن، مطابق شخص تو",
+                "en": "you work"
+              }
+            ],
+            [
+              "he/she/it",
+              "works",
+              "وورکس",
+              {
+                "fa": "کار کردن، مطابق شخص او",
+                "en": "he/she/it works"
+              }
+            ],
+            [
+              "we",
+              "work",
+              "وورک",
+              {
+                "fa": "کار کردن، مطابق شخص ما",
+                "en": "we work"
+              }
+            ],
+            [
+              "you (plural)",
+              "work",
+              "وورک",
+              {
+                "fa": "کار کردن، مطابق شخص شما",
+                "en": "you (plural) work"
+              }
+            ],
+            [
+              "they",
+              "work",
+              "وورک",
+              {
+                "fa": "کار کردن، مطابق شخص اونا",
+                "en": "they work"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های work را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows work in the present simple; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "work – worked – worked.",
+          "footerEn": "Principal parts: work – worked – worked."
+        }
+      ]
     },
     {
       "lexemeId": "en:before",
@@ -5277,7 +6042,92 @@
         "text": "Place it on the table.",
         "translationFa": "بذارش روی میز.",
         "translationEn": "Place it on the table."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف place — حال ساده",
+          "titleEn": "Place — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "place",
+              "پلِیس",
+              {
+                "fa": "قرار دادن، مطابق شخص من",
+                "en": "I place"
+              }
+            ],
+            [
+              "you",
+              "place",
+              "پلِیس",
+              {
+                "fa": "قرار دادن، مطابق شخص تو",
+                "en": "you place"
+              }
+            ],
+            [
+              "he/she/it",
+              "places",
+              "پلِیسس",
+              {
+                "fa": "قرار دادن، مطابق شخص او",
+                "en": "he/she/it places"
+              }
+            ],
+            [
+              "we",
+              "place",
+              "پلِیس",
+              {
+                "fa": "قرار دادن، مطابق شخص ما",
+                "en": "we place"
+              }
+            ],
+            [
+              "you (plural)",
+              "place",
+              "پلِیس",
+              {
+                "fa": "قرار دادن، مطابق شخص شما",
+                "en": "you (plural) place"
+              }
+            ],
+            [
+              "they",
+              "place",
+              "پلِیس",
+              {
+                "fa": "قرار دادن، مطابق شخص اونا",
+                "en": "they place"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«For your dad's sake, please move out your dad's place» شکل «place» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“place” in «For your dad's sake, please move out your dad's place» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "place – placed – placed.",
+          "footerEn": "Principal parts: place – placed – placed."
+        }
+      ]
     },
     {
       "lexemeId": "en:tell",
@@ -5294,7 +6144,92 @@
         "text": "Tell me a story.",
         "translationFa": "یه داستان برام بگو.",
         "translationEn": "Tell me a story."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف tell — حال ساده",
+          "titleEn": "Tell — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "tell",
+              "تِل",
+              {
+                "fa": "می‌گوم",
+                "en": "I tell"
+              }
+            ],
+            [
+              "you",
+              "tell",
+              "تِل",
+              {
+                "fa": "می‌گوی",
+                "en": "you tell"
+              }
+            ],
+            [
+              "he/she/it",
+              "tells",
+              "تِلز",
+              {
+                "fa": "می‌گود",
+                "en": "he/she/it tells"
+              }
+            ],
+            [
+              "we",
+              "tell",
+              "تِل",
+              {
+                "fa": "می‌گویم",
+                "en": "we tell"
+              }
+            ],
+            [
+              "you (plural)",
+              "tell",
+              "تِل",
+              {
+                "fa": "می‌گوید",
+                "en": "you (plural) tell"
+              }
+            ],
+            [
+              "they",
+              "tell",
+              "تِل",
+              {
+                "fa": "می‌گوند",
+                "en": "they tell"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های tell را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows tell in the present simple; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "tell – told – told.",
+          "footerEn": "Principal parts: tell – told – told."
+        }
+      ]
     },
     {
       "lexemeId": "en:same",
@@ -5345,7 +6280,92 @@
         "text": "Keep the change.",
         "translationFa": "بقیهٔ پول رو نگه دار.",
         "translationEn": "Keep the change."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف keep — حال ساده",
+          "titleEn": "Keep — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "keep",
+              "کیپ",
+              {
+                "fa": "می‌نگه دارم",
+                "en": "I keep"
+              }
+            ],
+            [
+              "you",
+              "keep",
+              "کیپ",
+              {
+                "fa": "می‌نگه داری",
+                "en": "you keep"
+              }
+            ],
+            [
+              "he/she/it",
+              "keeps",
+              "کیپس",
+              {
+                "fa": "می‌نگه دارد",
+                "en": "he/she/it keeps"
+              }
+            ],
+            [
+              "we",
+              "keep",
+              "کیپ",
+              {
+                "fa": "می‌نگه داریم",
+                "en": "we keep"
+              }
+            ],
+            [
+              "you (plural)",
+              "keep",
+              "کیپ",
+              {
+                "fa": "می‌نگه دارید",
+                "en": "you (plural) keep"
+              }
+            ],
+            [
+              "they",
+              "keep",
+              "کیپ",
+              {
+                "fa": "می‌نگه دارند",
+                "en": "they keep"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های keep را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows keep in the present simple; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "keep – kept – kept.",
+          "footerEn": "Principal parts: keep – kept – kept."
+        }
+      ]
     },
     {
       "lexemeId": "en:make",
@@ -5362,7 +6382,92 @@
         "text": "She makes music.",
         "translationFa": "موزیک می‌سازه.",
         "translationEn": "She makes music."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف make — حال ساده",
+          "titleEn": "Make — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "make",
+              "مِیک",
+              {
+                "fa": "می‌سازم",
+                "en": "I make"
+              }
+            ],
+            [
+              "you",
+              "make",
+              "مِیک",
+              {
+                "fa": "می‌سازی",
+                "en": "you make"
+              }
+            ],
+            [
+              "he/she/it",
+              "makes",
+              "مِیکس",
+              {
+                "fa": "می‌سازد",
+                "en": "he/she/it makes"
+              }
+            ],
+            [
+              "we",
+              "make",
+              "مِیک",
+              {
+                "fa": "می‌سازیم",
+                "en": "we make"
+              }
+            ],
+            [
+              "you (plural)",
+              "make",
+              "مِیک",
+              {
+                "fa": "می‌سازید",
+                "en": "you (plural) make"
+              }
+            ],
+            [
+              "they",
+              "make",
+              "مِیک",
+              {
+                "fa": "می‌سازند",
+                "en": "they make"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های make را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows make in the present simple; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "make – made – made.",
+          "footerEn": "Principal parts: make – made – made."
+        }
+      ]
     },
     {
       "lexemeId": "en:hope",
@@ -5379,7 +6484,92 @@
         "text": "I hope you are well.",
         "translationFa": "امیدوارم حالت خوب باشه.",
         "translationEn": "I hope you are well."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف hope — حال ساده",
+          "titleEn": "Hope — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "hope",
+              "هوپ",
+              {
+                "fa": "امید / امیدوار بودن، مطابق شخص من",
+                "en": "I hope"
+              }
+            ],
+            [
+              "you",
+              "hope",
+              "هوپ",
+              {
+                "fa": "امید / امیدوار بودن، مطابق شخص تو",
+                "en": "you hope"
+              }
+            ],
+            [
+              "he/she/it",
+              "hopes",
+              "هوپس",
+              {
+                "fa": "امید / امیدوار بودن، مطابق شخص او",
+                "en": "he/she/it hopes"
+              }
+            ],
+            [
+              "we",
+              "hope",
+              "هوپ",
+              {
+                "fa": "امید / امیدوار بودن، مطابق شخص ما",
+                "en": "we hope"
+              }
+            ],
+            [
+              "you (plural)",
+              "hope",
+              "هوپ",
+              {
+                "fa": "امید / امیدوار بودن، مطابق شخص شما",
+                "en": "you (plural) hope"
+              }
+            ],
+            [
+              "they",
+              "hope",
+              "هوپ",
+              {
+                "fa": "امید / امیدوار بودن، مطابق شخص اونا",
+                "en": "they hope"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های hope را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows hope in the present simple; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "hope – hoped – hoped.",
+          "footerEn": "Principal parts: hope – hoped – hoped."
+        }
+      ]
     },
     {
       "lexemeId": "en:think",
@@ -5396,7 +6586,92 @@
         "text": "I think about you.",
         "translationFa": "بهت فکر می‌کنم.",
         "translationEn": "I think about you."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف think — حال ساده",
+          "titleEn": "Think — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "think",
+              "سینک",
+              {
+                "fa": "فکر کردن، مطابق شخص من",
+                "en": "I think"
+              }
+            ],
+            [
+              "you",
+              "think",
+              "سینک",
+              {
+                "fa": "فکر کردن، مطابق شخص تو",
+                "en": "you think"
+              }
+            ],
+            [
+              "he/she/it",
+              "thinks",
+              "سینکس",
+              {
+                "fa": "فکر کردن، مطابق شخص او",
+                "en": "he/she/it thinks"
+              }
+            ],
+            [
+              "we",
+              "think",
+              "سینک",
+              {
+                "fa": "فکر کردن، مطابق شخص ما",
+                "en": "we think"
+              }
+            ],
+            [
+              "you (plural)",
+              "think",
+              "سینک",
+              {
+                "fa": "فکر کردن، مطابق شخص شما",
+                "en": "you (plural) think"
+              }
+            ],
+            [
+              "they",
+              "think",
+              "سینک",
+              {
+                "fa": "فکر کردن، مطابق شخص اونا",
+                "en": "they think"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«You think I was born to ruin your life» شکل «think» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“think” in «You think I was born to ruin your life» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "think – thought – thought.",
+          "footerEn": "Principal parts: think – thought – thought."
+        }
+      ]
     },
     {
       "lexemeId": "en:right",
@@ -5515,7 +6790,92 @@
         "text": "زندگیم رو خراب می‌کنی.",
         "translationFa": "You ruin my life.",
         "translationEn": "زندگیم رو خراب می‌کنی."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف ru — استمراری",
+          "titleEn": "Ru — Present progressive",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "am ruing",
+              "اَم روئینینگ",
+              {
+                "fa": "در حال خراب کردن، مطابق شخص من",
+                "en": "I am ruing"
+              }
+            ],
+            [
+              "you",
+              "are ruing",
+              "آر روئینینگ",
+              {
+                "fa": "در حال خراب کردن، مطابق شخص تو",
+                "en": "you are ruing"
+              }
+            ],
+            [
+              "he/she/it",
+              "is ruing",
+              "ایز روئینینگ",
+              {
+                "fa": "در حال خراب کردن، مطابق شخص او",
+                "en": "he/she/it is ruing"
+              }
+            ],
+            [
+              "we",
+              "are ruing",
+              "آر روئینینگ",
+              {
+                "fa": "در حال خراب کردن، مطابق شخص ما",
+                "en": "we are ruing"
+              }
+            ],
+            [
+              "you (plural)",
+              "are ruing",
+              "آر روئینینگ",
+              {
+                "fa": "در حال خراب کردن، مطابق شخص شما",
+                "en": "you (plural) are ruing"
+              }
+            ],
+            [
+              "they",
+              "are ruing",
+              "آر روئینینگ",
+              {
+                "fa": "در حال خراب کردن، مطابق شخص اونا",
+                "en": "they are ruing"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "جدول شکل‌های ru را در زمان استمراری نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
+          "introEn": "The table shows ru in the present progressive; in the song the word appears where the verb is not fully inflected.",
+          "footerFa": "ru – rued – rued. (ruin در آهنگ همین شکل است)",
+          "footerEn": "Principal parts: ru – rued – rued."
+        }
+      ]
     },
     {
       "lexemeId": "en:arrive",
@@ -5532,7 +6892,92 @@
         "text": "قبل از اینکه بیام.",
         "translationFa": "Before I arrived.",
         "translationEn": "قبل از اینکه بیام."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف arrive — گذشتهٔ ساده",
+          "titleEn": "Arrive — Past simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "arrived",
+              "ارایود",
+              {
+                "fa": "رسیدم",
+                "en": "I arrived"
+              }
+            ],
+            [
+              "you",
+              "arrived",
+              "ارایود",
+              {
+                "fa": "رسیدی",
+                "en": "you arrived"
+              }
+            ],
+            [
+              "he/she/it",
+              "arrived",
+              "ارایود",
+              {
+                "fa": "رسید",
+                "en": "he/she/it arrived"
+              }
+            ],
+            [
+              "we",
+              "arrived",
+              "ارایود",
+              {
+                "fa": "رسیدیم",
+                "en": "we arrived"
+              }
+            ],
+            [
+              "you (plural)",
+              "arrived",
+              "ارایود",
+              {
+                "fa": "رسیدید",
+                "en": "you (plural) arrived"
+              }
+            ],
+            [
+              "they",
+              "arrived",
+              "ارایود",
+              {
+                "fa": "رسیدند",
+                "en": "they arrived"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«But you did most of that before I arrived» شکل «arrived» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“arrived” in «But you did most of that before I arrived» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "arrive – arrived – arrived. (arrived در آهنگ همین شکل است)",
+          "footerEn": "Principal parts: arrive – arrived – arrived."
+        }
+      ]
     },
     {
       "lexemeId": "en:break",
@@ -5549,7 +6994,92 @@
         "text": "بعضی چیزا شکسته‌ان.",
         "translationFa": "Some things are broken.",
         "translationEn": "بعضی چیزا شکسته‌ان."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف break — گذشتهٔ ساده",
+          "titleEn": "Break — Past simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "broke",
+              "بروک",
+              {
+                "fa": "شکستم",
+                "en": "I broke"
+              }
+            ],
+            [
+              "you",
+              "broke",
+              "بروک",
+              {
+                "fa": "شکستی",
+                "en": "you broke"
+              }
+            ],
+            [
+              "he/she/it",
+              "broke",
+              "بروک",
+              {
+                "fa": "شکست",
+                "en": "he/she/it broke"
+              }
+            ],
+            [
+              "we",
+              "broke",
+              "بروک",
+              {
+                "fa": "شکستیم",
+                "en": "we broke"
+              }
+            ],
+            [
+              "you (plural)",
+              "broke",
+              "بروک",
+              {
+                "fa": "شکستید",
+                "en": "you (plural) broke"
+              }
+            ],
+            [
+              "they",
+              "broke",
+              "بروک",
+              {
+                "fa": "شکستند",
+                "en": "they broke"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«Some things are broken when you open a box» شکل «broken» پس از فعل کمکی/مدال آمده و خودِ فعل صرف نشده است؛ جدول، صورتِ گذشتهٔ ساده را برای شخص‌ها مرور می‌کند.",
+          "introEn": "In «Some things are broken when you open a box» “broken” follows an auxiliary/modal, so the verb itself is not inflected there. The table reviews the forms across persons.",
+          "footerFa": "break – broke – broken. (broken در آهنگ همین شکل است)",
+          "footerEn": "Principal parts: break – broke – broken."
+        }
+      ]
     },
     {
       "lexemeId": "en:open",
@@ -5566,7 +7096,92 @@
         "text": "یه جعبه باز کن.",
         "translationFa": "Open a box.",
         "translationEn": "یه جعبه باز کن."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف open — حال ساده",
+          "titleEn": "Open — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "open",
+              "اوپِن",
+              {
+                "fa": "باز کردن، مطابق شخص من",
+                "en": "I open"
+              }
+            ],
+            [
+              "you",
+              "open",
+              "اوپِن",
+              {
+                "fa": "باز کردن، مطابق شخص تو",
+                "en": "you open"
+              }
+            ],
+            [
+              "he/she/it",
+              "opens",
+              "اوپِنز",
+              {
+                "fa": "باز کردن، مطابق شخص او",
+                "en": "he/she/it opens"
+              }
+            ],
+            [
+              "we",
+              "open",
+              "اوپِن",
+              {
+                "fa": "باز کردن، مطابق شخص ما",
+                "en": "we open"
+              }
+            ],
+            [
+              "you (plural)",
+              "open",
+              "اوپِن",
+              {
+                "fa": "باز کردن، مطابق شخص شما",
+                "en": "you (plural) open"
+              }
+            ],
+            [
+              "they",
+              "open",
+              "اوپِن",
+              {
+                "fa": "باز کردن، مطابق شخص اونا",
+                "en": "they open"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«Some things are broken when you open a box» شکل «open» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“open” in «Some things are broken when you open a box» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "open – opened – opened.",
+          "footerEn": "Principal parts: open – opened – opened."
+        }
+      ]
     },
     {
       "lexemeId": "en:box",
@@ -5600,7 +7215,92 @@
         "text": "بسه دیگه.",
         "translationFa": "So stop this.",
         "translationEn": "بسه دیگه."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف stop — حال ساده",
+          "titleEn": "Stop — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "stop",
+              "ستاپ",
+              {
+                "fa": "می‌ایستم",
+                "en": "I stop"
+              }
+            ],
+            [
+              "you",
+              "stop",
+              "ستاپ",
+              {
+                "fa": "می‌ایستی",
+                "en": "you stop"
+              }
+            ],
+            [
+              "he/she/it",
+              "stops",
+              "ستاپس",
+              {
+                "fa": "می‌ایستد",
+                "en": "he/she/it stops"
+              }
+            ],
+            [
+              "we",
+              "stop",
+              "ستاپ",
+              {
+                "fa": "می‌ایستیم",
+                "en": "we stop"
+              }
+            ],
+            [
+              "you (plural)",
+              "stop",
+              "ستاپ",
+              {
+                "fa": "می‌ایستید",
+                "en": "you (plural) stop"
+              }
+            ],
+            [
+              "they",
+              "stop",
+              "ستاپ",
+              {
+                "fa": "می‌ایستند",
+                "en": "they stop"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«So stop this, you've gone too far, enough is enough» شکل «stop» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“stop” in «So stop this, you've gone too far, enough is enough» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "stop – stopped – stopped.",
+          "footerEn": "Principal parts: stop – stopped – stopped."
+        }
+      ]
     },
     {
       "lexemeId": "en:far",
@@ -5651,7 +7351,92 @@
         "text": "کاش می‌تونستم.",
         "translationFa": "I wish I could.",
         "translationEn": "کاش می‌تونستم."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف wish — حال ساده",
+          "titleEn": "Wish — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "wish",
+              "ویش",
+              {
+                "fa": "آرزو کردن، مطابق شخص من",
+                "en": "I wish"
+              }
+            ],
+            [
+              "you",
+              "wish",
+              "ویش",
+              {
+                "fa": "آرزو کردن، مطابق شخص تو",
+                "en": "you wish"
+              }
+            ],
+            [
+              "he/she/it",
+              "wishes",
+              "ویشِز",
+              {
+                "fa": "آرزو کردن، مطابق شخص او",
+                "en": "he/she/it wishes"
+              }
+            ],
+            [
+              "we",
+              "wish",
+              "ویش",
+              {
+                "fa": "آرزو کردن، مطابق شخص ما",
+                "en": "we wish"
+              }
+            ],
+            [
+              "you (plural)",
+              "wish",
+              "ویش",
+              {
+                "fa": "آرزو کردن، مطابق شخص شما",
+                "en": "you (plural) wish"
+              }
+            ],
+            [
+              "they",
+              "wish",
+              "ویش",
+              {
+                "fa": "آرزو کردن، مطابق شخص اونا",
+                "en": "they wish"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I wish I didn't care this much, but I do» شکل «wish» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“wish” in «I wish I didn't care this much, but I do» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "wish – wished – wished.",
+          "footerEn": "Principal parts: wish – wished – wished."
+        }
+      ]
     },
     {
       "lexemeId": "en:care",
@@ -5668,7 +7453,92 @@
         "text": "این‌قدر برام مهمه.",
         "translationFa": "I care this much.",
         "translationEn": "این‌قدر برام مهمه."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف care — حال ساده",
+          "titleEn": "Care — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "care",
+              "کِر",
+              {
+                "fa": "اهمیت دادن، مطابق شخص من",
+                "en": "I care"
+              }
+            ],
+            [
+              "you",
+              "care",
+              "کِر",
+              {
+                "fa": "اهمیت دادن، مطابق شخص تو",
+                "en": "you care"
+              }
+            ],
+            [
+              "he/she/it",
+              "cares",
+              "کِرز",
+              {
+                "fa": "اهمیت دادن، مطابق شخص او",
+                "en": "he/she/it cares"
+              }
+            ],
+            [
+              "we",
+              "care",
+              "کِر",
+              {
+                "fa": "اهمیت دادن، مطابق شخص ما",
+                "en": "we care"
+              }
+            ],
+            [
+              "you (plural)",
+              "care",
+              "کِر",
+              {
+                "fa": "اهمیت دادن، مطابق شخص شما",
+                "en": "you (plural) care"
+              }
+            ],
+            [
+              "they",
+              "care",
+              "کِر",
+              {
+                "fa": "اهمیت دادن، مطابق شخص اونا",
+                "en": "they care"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I wish I didn't care this much, but I do» شکل «care» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“care” in «I wish I didn't care this much, but I do» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "care – cared – cared.",
+          "footerEn": "Principal parts: care – cared – cared."
+        }
+      ]
     },
     {
       "lexemeId": "en:half",
@@ -5702,7 +7572,92 @@
         "text": "چه بلایی سرم آوردی.",
         "translationFa": "What you put me through.",
         "translationEn": "چه بلایی سرم آوردی."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف put — حال ساده",
+          "titleEn": "Put — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "put",
+              "پوت",
+              {
+                "fa": "گذاشتن، مطابق شخص من",
+                "en": "I put"
+              }
+            ],
+            [
+              "you",
+              "put",
+              "پوت",
+              {
+                "fa": "گذاشتن، مطابق شخص تو",
+                "en": "you put"
+              }
+            ],
+            [
+              "he/she/it",
+              "puts",
+              "پوتس",
+              {
+                "fa": "گذاشتن، مطابق شخص او",
+                "en": "he/she/it puts"
+              }
+            ],
+            [
+              "we",
+              "put",
+              "پوت",
+              {
+                "fa": "گذاشتن، مطابق شخص ما",
+                "en": "we put"
+              }
+            ],
+            [
+              "you (plural)",
+              "put",
+              "پوت",
+              {
+                "fa": "گذاشتن، مطابق شخص شما",
+                "en": "you (plural) put"
+              }
+            ],
+            [
+              "they",
+              "put",
+              "پوت",
+              {
+                "fa": "گذاشتن، مطابق شخص اونا",
+                "en": "they put"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«No one knows the half of it, what you put me through» شکل «put» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“put” in «No one knows the half of it, what you put me through» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "put – put – put.",
+          "footerEn": "Principal parts: put – put – put."
+        }
+      ]
     },
     {
       "lexemeId": "en:through",
@@ -5736,7 +7691,92 @@
         "text": "می‌پرسم، می‌کنی؟",
         "translationFa": "I wonder, do you?",
         "translationEn": "می‌پرسم، می‌کنی؟"
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف wonder — حال ساده",
+          "titleEn": "Wonder — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "wonder",
+              "وآندَر",
+              {
+                "fa": "تعجب کردن، مطابق شخص من",
+                "en": "I wonder"
+              }
+            ],
+            [
+              "you",
+              "wonder",
+              "وآندَر",
+              {
+                "fa": "تعجب کردن، مطابق شخص تو",
+                "en": "you wonder"
+              }
+            ],
+            [
+              "he/she/it",
+              "wonders",
+              "وآندَرز",
+              {
+                "fa": "تعجب کردن، مطابق شخص او",
+                "en": "he/she/it wonders"
+              }
+            ],
+            [
+              "we",
+              "wonder",
+              "وآندَر",
+              {
+                "fa": "تعجب کردن، مطابق شخص ما",
+                "en": "we wonder"
+              }
+            ],
+            [
+              "you (plural)",
+              "wonder",
+              "وآندَر",
+              {
+                "fa": "تعجب کردن، مطابق شخص شما",
+                "en": "you (plural) wonder"
+              }
+            ],
+            [
+              "they",
+              "wonder",
+              "وآندَر",
+              {
+                "fa": "تعجب کردن، مطابق شخص اونا",
+                "en": "they wonder"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«And I, I sometimes wonder, do you live with regret?» شکل «wonder» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“wonder” in «And I, I sometimes wonder, do you live with regret?» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "wonder – wondered – wondered.",
+          "footerEn": "Principal parts: wonder – wondered – wondered."
+        }
+      ]
     },
     {
       "lexemeId": "en:regret",
@@ -5753,7 +7793,92 @@
         "text": "با حسرت زندگی کردن.",
         "translationFa": "Live with regret.",
         "translationEn": "با حسرت زندگی کردن."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف regret — حال ساده",
+          "titleEn": "Regret — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "regret",
+              "رِگرِت",
+              {
+                "fa": "حسرتن، مطابق شخص من",
+                "en": "I regret"
+              }
+            ],
+            [
+              "you",
+              "regret",
+              "رِگرِت",
+              {
+                "fa": "حسرتن، مطابق شخص تو",
+                "en": "you regret"
+              }
+            ],
+            [
+              "he/she/it",
+              "regrets",
+              "رِگرِتس",
+              {
+                "fa": "حسرتن، مطابق شخص او",
+                "en": "he/she/it regrets"
+              }
+            ],
+            [
+              "we",
+              "regret",
+              "رِگرِت",
+              {
+                "fa": "حسرتن، مطابق شخص ما",
+                "en": "we regret"
+              }
+            ],
+            [
+              "you (plural)",
+              "regret",
+              "رِگرِت",
+              {
+                "fa": "حسرتن، مطابق شخص شما",
+                "en": "you (plural) regret"
+              }
+            ],
+            [
+              "they",
+              "regret",
+              "رِگرِت",
+              {
+                "fa": "حسرتن، مطابق شخص اونا",
+                "en": "they regret"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«And I, I sometimes wonder, do you live with regret?» شکل «regret» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“regret” in «And I, I sometimes wonder, do you live with regret?» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "regret – regretted – regretted.",
+          "footerEn": "Principal parts: regret – regretted – regretted."
+        }
+      ]
     },
     {
       "lexemeId": "en:used",
@@ -5787,7 +7912,92 @@
         "text": "حالا ازت متنفرم.",
         "translationFa": "Now I hate you.",
         "translationEn": "حالا ازت متنفرم."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف hate — حال ساده",
+          "titleEn": "Hate — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "hate",
+              "هِیت",
+              {
+                "fa": "متنفر بودن، مطابق شخص من",
+                "en": "I hate"
+              }
+            ],
+            [
+              "you",
+              "hate",
+              "هِیت",
+              {
+                "fa": "متنفر بودن، مطابق شخص تو",
+                "en": "you hate"
+              }
+            ],
+            [
+              "he/she/it",
+              "hates",
+              "هِیتس",
+              {
+                "fa": "متنفر بودن، مطابق شخص او",
+                "en": "he/she/it hates"
+              }
+            ],
+            [
+              "we",
+              "hate",
+              "هِیت",
+              {
+                "fa": "متنفر بودن، مطابق شخص ما",
+                "en": "we hate"
+              }
+            ],
+            [
+              "you (plural)",
+              "hate",
+              "هِیت",
+              {
+                "fa": "متنفر بودن، مطابق شخص شما",
+                "en": "you (plural) hate"
+              }
+            ],
+            [
+              "they",
+              "hate",
+              "هِیت",
+              {
+                "fa": "متنفر بودن، مطابق شخص اونا",
+                "en": "they hate"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«Now every day I hate you just a little more» شکل «hate» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“hate” in «Now every day I hate you just a little more» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "hate – hated – hated.",
+          "footerEn": "Principal parts: hate – hated – hated."
+        }
+      ]
     },
     {
       "lexemeId": "en:little",
@@ -5821,7 +8031,92 @@
         "text": "گردنِ گذشته‌ت بنداز.",
         "translationFa": "Blame it on your history.",
         "translationEn": "گردنِ گذشته‌ت بنداز."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف blame — حال ساده",
+          "titleEn": "Blame — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "blame",
+              "بِلِیم",
+              {
+                "fa": "مقصر دونستن، مطابق شخص من",
+                "en": "I blame"
+              }
+            ],
+            [
+              "you",
+              "blame",
+              "بِلِیم",
+              {
+                "fa": "مقصر دونستن، مطابق شخص تو",
+                "en": "you blame"
+              }
+            ],
+            [
+              "he/she/it",
+              "blames",
+              "بِلِیمز",
+              {
+                "fa": "مقصر دونستن، مطابق شخص او",
+                "en": "he/she/it blames"
+              }
+            ],
+            [
+              "we",
+              "blame",
+              "بِلِیم",
+              {
+                "fa": "مقصر دونستن، مطابق شخص ما",
+                "en": "we blame"
+              }
+            ],
+            [
+              "you (plural)",
+              "blame",
+              "بِلِیم",
+              {
+                "fa": "مقصر دونستن، مطابق شخص شما",
+                "en": "you (plural) blame"
+              }
+            ],
+            [
+              "they",
+              "blame",
+              "بِلِیم",
+              {
+                "fa": "مقصر دونستن، مطابق شخص اونا",
+                "en": "they blame"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«Blame it on your history» شکل «blame» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“blame” in «Blame it on your history» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "blame – blamed – blamed.",
+          "footerEn": "Principal parts: blame – blamed – blamed."
+        }
+      ]
     },
     {
       "lexemeId": "en:history",
@@ -5889,7 +8184,92 @@
         "text": "ممکنه تشخیص بگیری.",
         "translationFa": "You could be diagnosed.",
         "translationEn": "ممکنه تشخیص بگیری."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف diagnos — گذشتهٔ ساده",
+          "titleEn": "Diagnos — Past simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "diagnosed",
+              "دایاگنوسد",
+              {
+                "fa": "تشخیص دادن (بیماری)، مطابق شخص من",
+                "en": "I diagnosed"
+              }
+            ],
+            [
+              "you",
+              "diagnosed",
+              "دایاگنوسد",
+              {
+                "fa": "تشخیص دادن (بیماری)، مطابق شخص تو",
+                "en": "you diagnosed"
+              }
+            ],
+            [
+              "he/she/it",
+              "diagnosed",
+              "دایاگنوسد",
+              {
+                "fa": "تشخیص دادن (بیماری)، مطابق شخص او",
+                "en": "he/she/it diagnosed"
+              }
+            ],
+            [
+              "we",
+              "diagnosed",
+              "دایاگنوسد",
+              {
+                "fa": "تشخیص دادن (بیماری)، مطابق شخص ما",
+                "en": "we diagnosed"
+              }
+            ],
+            [
+              "you (plural)",
+              "diagnosed",
+              "دایاگنوسد",
+              {
+                "fa": "تشخیص دادن (بیماری)، مطابق شخص شما",
+                "en": "you (plural) diagnosed"
+              }
+            ],
+            [
+              "they",
+              "diagnosed",
+              "دایاگنوسد",
+              {
+                "fa": "تشخیص دادن (بیماری)، مطابق شخص اونا",
+                "en": "they diagnosed"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«'Cause you could be diagnosed» شکل «diagnosed» پس از فعل کمکی/مدال آمده و خودِ فعل صرف نشده است؛ جدول، صورتِ گذشتهٔ ساده را برای شخص‌ها مرور می‌کند.",
+          "introEn": "In «'Cause you could be diagnosed» “diagnosed” follows an auxiliary/modal, so the verb itself is not inflected there. The table reviews the forms across persons.",
+          "footerFa": "diagnos – diagnosed – diagnosed. (diagnosed در آهنگ همین شکل است)",
+          "footerEn": "Principal parts: diagnos – diagnosed – diagnosed."
+        }
+      ]
     },
     {
       "lexemeId": "en:mirror",
@@ -5991,7 +8371,92 @@
         "text": "هر وقت لیز می‌خوری یا می‌افتی.",
         "translationFa": "Whenever you slip or fall.",
         "translationEn": "هر وقت لیز می‌خوری یا می‌افتی."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف fall — حال ساده",
+          "titleEn": "Fall — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "fall",
+              "فُل",
+              {
+                "fa": "افتادن، مطابق شخص من",
+                "en": "I fall"
+              }
+            ],
+            [
+              "you",
+              "fall",
+              "فُل",
+              {
+                "fa": "افتادن، مطابق شخص تو",
+                "en": "you fall"
+              }
+            ],
+            [
+              "he/she/it",
+              "falls",
+              "فُلز",
+              {
+                "fa": "افتادن، مطابق شخص او",
+                "en": "he/she/it falls"
+              }
+            ],
+            [
+              "we",
+              "fall",
+              "فُل",
+              {
+                "fa": "افتادن، مطابق شخص ما",
+                "en": "we fall"
+              }
+            ],
+            [
+              "you (plural)",
+              "fall",
+              "فُل",
+              {
+                "fa": "افتادن، مطابق شخص شما",
+                "en": "you (plural) fall"
+              }
+            ],
+            [
+              "they",
+              "fall",
+              "فُل",
+              {
+                "fa": "افتادن، مطابق شخص اونا",
+                "en": "they fall"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I know that I'm your scapegoat whenever the rain falls» شکل «falls» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“falls” in «I know that I'm your scapegoat whenever the rain falls» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "fall – fell – fallen.",
+          "footerEn": "Principal parts: fall – fell – fallen."
+        }
+      ]
     },
     {
       "lexemeId": "en:slip",
@@ -6008,7 +8473,92 @@
         "text": "هر وقت لیز می‌خوری.",
         "translationFa": "Whenever you slip.",
         "translationEn": "هر وقت لیز می‌خوری."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف slip — حال ساده",
+          "titleEn": "Slip — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "slip",
+              "اِسلیت",
+              {
+                "fa": "لغزیدن، مطابق شخص من",
+                "en": "I slip"
+              }
+            ],
+            [
+              "you",
+              "slip",
+              "اِسلیت",
+              {
+                "fa": "لغزیدن، مطابق شخص تو",
+                "en": "you slip"
+              }
+            ],
+            [
+              "he/she/it",
+              "slips",
+              "اِسلیتس",
+              {
+                "fa": "لغزیدن، مطابق شخص او",
+                "en": "he/she/it slips"
+              }
+            ],
+            [
+              "we",
+              "slip",
+              "اِسلیت",
+              {
+                "fa": "لغزیدن، مطابق شخص ما",
+                "en": "we slip"
+              }
+            ],
+            [
+              "you (plural)",
+              "slip",
+              "اِسلیت",
+              {
+                "fa": "لغزیدن، مطابق شخص شما",
+                "en": "you (plural) slip"
+              }
+            ],
+            [
+              "they",
+              "slip",
+              "اِسلیت",
+              {
+                "fa": "لغزیدن، مطابق شخص اونا",
+                "en": "they slip"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«Whenever you slip or when you're in a dip» شکل «slip» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“slip” in «Whenever you slip or when you're in a dip» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "slip – sliped – sliped.",
+          "footerEn": "Principal parts: slip – sliped – sliped."
+        }
+      ]
     },
     {
       "lexemeId": "en:dip",
@@ -6042,7 +8592,92 @@
         "text": "اونجا که بهش تکیه کنی.",
         "translationFa": "There to lean on.",
         "translationEn": "اونجا که بهش تکیه کنی."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف lean — حال ساده",
+          "titleEn": "Lean — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص من",
+                "en": "I lean"
+              }
+            ],
+            [
+              "you",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص تو",
+                "en": "you lean"
+              }
+            ],
+            [
+              "he/she/it",
+              "leans",
+              "لینز",
+              {
+                "fa": "تکیه کردن، مطابق شخص او",
+                "en": "he/she/it leans"
+              }
+            ],
+            [
+              "we",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص ما",
+                "en": "we lean"
+              }
+            ],
+            [
+              "you (plural)",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص شما",
+                "en": "you (plural) lean"
+              }
+            ],
+            [
+              "they",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص اونا",
+                "en": "they lean"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I was there to lean on when I was a kid» شکل «lean» را می‌بینیم؛ در این بافت فعلِ پایه (بدون to) آمده. جدول، شکل‌های lean را برای همهٔ شخص‌ها نشان می‌دهد.",
+          "introEn": "In «I was there to lean on when I was a kid» the form “lean” appears in a non-finite position. The table repeats lean across the persons.",
+          "footerFa": "lean – leaned – leaned.",
+          "footerEn": "Principal parts: lean – leaned – leaned."
+        }
+      ]
     },
     {
       "lexemeId": "en:kid",
@@ -6093,7 +8728,92 @@
         "text": "در رو قفل کن.",
         "translationFa": "Lock the door.",
         "translationEn": "در رو قفل کن."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف lock — حال ساده",
+          "titleEn": "Lock — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "lock",
+              "لاک",
+              {
+                "fa": "قفل کردن، مطابق شخص من",
+                "en": "I lock"
+              }
+            ],
+            [
+              "you",
+              "lock",
+              "لاک",
+              {
+                "fa": "قفل کردن، مطابق شخص تو",
+                "en": "you lock"
+              }
+            ],
+            [
+              "he/she/it",
+              "locks",
+              "لاکس",
+              {
+                "fa": "قفل کردن، مطابق شخص او",
+                "en": "he/she/it locks"
+              }
+            ],
+            [
+              "we",
+              "lock",
+              "لاک",
+              {
+                "fa": "قفل کردن، مطابق شخص ما",
+                "en": "we lock"
+              }
+            ],
+            [
+              "you (plural)",
+              "lock",
+              "لاک",
+              {
+                "fa": "قفل کردن، مطابق شخص شما",
+                "en": "you (plural) lock"
+              }
+            ],
+            [
+              "they",
+              "lock",
+              "لاک",
+              {
+                "fa": "قفل کردن، مطابق شخص اونا",
+                "en": "they lock"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I have to lock the door now, fuck building a bridge» شکل «lock» را می‌بینیم؛ در این بافت فعلِ پایه (بدون to) آمده. جدول، شکل‌های lock را برای همهٔ شخص‌ها نشان می‌دهد.",
+          "introEn": "In «I have to lock the door now, fuck building a bridge» the form “lock” appears in a non-finite position. The table repeats lock across the persons.",
+          "footerFa": "lock – locked – locked.",
+          "footerEn": "Principal parts: lock – locked – locked."
+        }
+      ]
     },
     {
       "lexemeId": "en:door",
@@ -6127,7 +8847,92 @@
         "text": "ساختنِ پُل.",
         "translationFa": "Building a bridge.",
         "translationEn": "ساختنِ پُل."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف build — استمراری",
+          "titleEn": "Build — Present progressive",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "am building",
+              "اَم بیلدینگ",
+              {
+                "fa": "در حال ساختن، مطابق شخص من",
+                "en": "I am building"
+              }
+            ],
+            [
+              "you",
+              "are building",
+              "آر بیلدینگ",
+              {
+                "fa": "در حال ساختن، مطابق شخص تو",
+                "en": "you are building"
+              }
+            ],
+            [
+              "he/she/it",
+              "is building",
+              "ایز بیلدینگ",
+              {
+                "fa": "در حال ساختن، مطابق شخص او",
+                "en": "he/she/it is building"
+              }
+            ],
+            [
+              "we",
+              "are building",
+              "آر بیلدینگ",
+              {
+                "fa": "در حال ساختن، مطابق شخص ما",
+                "en": "we are building"
+              }
+            ],
+            [
+              "you (plural)",
+              "are building",
+              "آر بیلدینگ",
+              {
+                "fa": "در حال ساختن، مطابق شخص شما",
+                "en": "you (plural) are building"
+              }
+            ],
+            [
+              "they",
+              "are building",
+              "آر بیلدینگ",
+              {
+                "fa": "در حال ساختن، مطابق شخص اونا",
+                "en": "they are building"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I have to lock the door now, fuck building a bridge» شکل «building» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“building” in «I have to lock the door now, fuck building a bridge» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "build – built – built. (building در آهنگ همین شکل است)",
+          "footerEn": "Principal parts: build – built – built."
+        }
+      ]
     },
     {
       "lexemeId": "en:bridge",
@@ -6229,7 +9034,92 @@
         "text": "لطفاً نقل مکان کن.",
         "translationFa": "Please move out.",
         "translationEn": "لطفاً نقل مکان کن."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف move — حال ساده",
+          "titleEn": "Move — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "move",
+              "موف",
+              {
+                "fa": "نقل مکان کردن، مطابق شخص من",
+                "en": "I move"
+              }
+            ],
+            [
+              "you",
+              "move",
+              "موف",
+              {
+                "fa": "نقل مکان کردن، مطابق شخص تو",
+                "en": "you move"
+              }
+            ],
+            [
+              "he/she/it",
+              "moves",
+              "موفز",
+              {
+                "fa": "نقل مکان کردن، مطابق شخص او",
+                "en": "he/she/it moves"
+              }
+            ],
+            [
+              "we",
+              "move",
+              "موف",
+              {
+                "fa": "نقل مکان کردن، مطابق شخص ما",
+                "en": "we move"
+              }
+            ],
+            [
+              "you (plural)",
+              "move",
+              "موف",
+              {
+                "fa": "نقل مکان کردن، مطابق شخص شما",
+                "en": "you (plural) move"
+              }
+            ],
+            [
+              "they",
+              "move",
+              "موف",
+              {
+                "fa": "نقل مکان کردن، مطابق شخص اونا",
+                "en": "they move"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«For your dad's sake, please move out your dad's place» شکل «move» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“move” in «For your dad's sake, please move out your dad's place» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "move – moved – moved.",
+          "footerEn": "Principal parts: move – moved – moved."
+        }
+      ]
     },
     {
       "lexemeId": "en:drama",
@@ -6297,7 +9187,92 @@
         "text": "به‌اندازهٔ کافی برای سر و سامون دادن.",
         "translationFa": "Enough to manage.",
         "translationEn": "به‌اندازهٔ کافی برای سر و سامون دادن."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف manage — حال ساده",
+          "titleEn": "Manage — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "manage",
+              "مَنِج",
+              {
+                "fa": "سر و سامون دادن، مطابق شخص من",
+                "en": "I manage"
+              }
+            ],
+            [
+              "you",
+              "manage",
+              "مَنِج",
+              {
+                "fa": "سر و سامون دادن، مطابق شخص تو",
+                "en": "you manage"
+              }
+            ],
+            [
+              "he/she/it",
+              "manages",
+              "مَنِجز",
+              {
+                "fa": "سر و سامون دادن، مطابق شخص او",
+                "en": "he/she/it manages"
+              }
+            ],
+            [
+              "we",
+              "manage",
+              "مَنِج",
+              {
+                "fa": "سر و سامون دادن، مطابق شخص ما",
+                "en": "we manage"
+              }
+            ],
+            [
+              "you (plural)",
+              "manage",
+              "مَنِج",
+              {
+                "fa": "سر و سامون دادن، مطابق شخص شما",
+                "en": "you (plural) manage"
+              }
+            ],
+            [
+              "they",
+              "manage",
+              "مَنِج",
+              {
+                "fa": "سر و سامون دادن، مطابق شخص اونا",
+                "en": "they manage"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«Your sister's got enough to manage on her plate» شکل «manage» را می‌بینیم؛ در این بافت فعلِ پایه (بدون to) آمده. جدول، شکل‌های manage را برای همهٔ شخص‌ها نشان می‌دهد.",
+          "introEn": "In «Your sister's got enough to manage on her plate» the form “manage” appears in a non-finite position. The table repeats manage across the persons.",
+          "footerFa": "manage – managed – managed.",
+          "footerEn": "Principal parts: manage – managed – managed."
+        }
+      ]
     },
     {
       "lexemeId": "en:plate",
@@ -6331,7 +9306,92 @@
         "text": "نگرانِ تو بودن.",
         "translationFa": "To worry 'bout you.",
         "translationEn": "نگرانِ تو بودن."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف worry — حال ساده",
+          "titleEn": "Worry — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "worry",
+              "وآری",
+              {
+                "fa": "نگران بودن، مطابق شخص من",
+                "en": "I worry"
+              }
+            ],
+            [
+              "you",
+              "worry",
+              "وآری",
+              {
+                "fa": "نگران بودن، مطابق شخص تو",
+                "en": "you worry"
+              }
+            ],
+            [
+              "he/she/it",
+              "worries",
+              "وآریز",
+              {
+                "fa": "نگران بودن، مطابق شخص او",
+                "en": "he/she/it worries"
+              }
+            ],
+            [
+              "we",
+              "worry",
+              "وآری",
+              {
+                "fa": "نگران بودن، مطابق شخص ما",
+                "en": "we worry"
+              }
+            ],
+            [
+              "you (plural)",
+              "worry",
+              "وآری",
+              {
+                "fa": "نگران بودن، مطابق شخص شما",
+                "en": "you (plural) worry"
+              }
+            ],
+            [
+              "they",
+              "worry",
+              "وآری",
+              {
+                "fa": "نگران بودن، مطابق شخص اونا",
+                "en": "they worry"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«To worry 'bout you controlling your rage» شکل «worry» را می‌بینیم؛ در این بافت فعلِ پایه (بدون to) آمده. جدول، شکل‌های worry را برای همهٔ شخص‌ها نشان می‌دهد.",
+          "introEn": "In «To worry 'bout you controlling your rage» the form “worry” appears in a non-finite position. The table repeats worry across the persons.",
+          "footerFa": "worry – worried – worried.",
+          "footerEn": "Principal parts: worry – worried – worried."
+        }
+      ]
     },
     {
       "lexemeId": "en:control",
@@ -6348,7 +9408,92 @@
         "text": "کنترل کردنِ خشمت.",
         "translationFa": "Controlling your rage.",
         "translationEn": "کنترل کردنِ خشمت."
-      }
+      },
+      "tables": [
+        {
+          "titleFa": "صرف controll — استمراری",
+          "titleEn": "Controll — Present progressive",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "am controlling",
+              "اَم کنترولینگ",
+              {
+                "fa": "در حال کنترل کردن، مطابق شخص من",
+                "en": "I am controlling"
+              }
+            ],
+            [
+              "you",
+              "are controlling",
+              "آر کنترولینگ",
+              {
+                "fa": "در حال کنترل کردن، مطابق شخص تو",
+                "en": "you are controlling"
+              }
+            ],
+            [
+              "he/she/it",
+              "is controlling",
+              "ایز کنترولینگ",
+              {
+                "fa": "در حال کنترل کردن، مطابق شخص او",
+                "en": "he/she/it is controlling"
+              }
+            ],
+            [
+              "we",
+              "are controlling",
+              "آر کنترولینگ",
+              {
+                "fa": "در حال کنترل کردن، مطابق شخص ما",
+                "en": "we are controlling"
+              }
+            ],
+            [
+              "you (plural)",
+              "are controlling",
+              "آر کنترولینگ",
+              {
+                "fa": "در حال کنترل کردن، مطابق شخص شما",
+                "en": "you (plural) are controlling"
+              }
+            ],
+            [
+              "they",
+              "are controlling",
+              "آر کنترولینگ",
+              {
+                "fa": "در حال کنترل کردن، مطابق شخص اونا",
+                "en": "they are controlling"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«To worry 'bout you controlling your rage» شکل «controlling» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
+          "introEn": "“controlling” in «To worry 'bout you controlling your rage» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
+          "footerFa": "controll – controlled – controlled. (controlling در آهنگ همین شکل است)",
+          "footerEn": "Principal parts: controll – controlled – controlled."
+        }
+      ]
     },
     {
       "lexemeId": "en:rage",
@@ -7016,17 +10161,6 @@
         "line-10",
         "line-11",
         "line-12"
-      ]
-    },
-    {
-      "id": "n-culture",
-      "kind": "culture",
-      "titleFa": "دربارهٔ ترانه",
-      "titleEn": "About the song",
-      "bodyFa": "A Little More (۲۰۲۳) از آلبوم − (Subtract) اثر اد شیرنه — آلبومی بسیار شخصی و تاریک دربارهٔ فروپاشی‌های زندگیش. این قطعه دربارهٔ قطع رابطه با یکی از نزدیکان و خشمِ انباشته‌ست.",
-      "bodyEn": "A Little More (2023) from the album − (Subtract) is one of Ed Sheeran's most personal, dark records about life falling apart. This track is about cutting off a close person and accumulated anger.",
-      "lineIds": [
-        "line-1"
       ]
     },
     {
@@ -8800,16 +11934,6 @@
         "grammarId": "g-blame",
         "reasonFa": "کنایهٔ تقصیر",
         "reasonEn": "fault irony"
-      },
-      {
-        "grammarId": "g-conditional",
-        "reasonFa": "شرط غیرواقعی",
-        "reasonEn": "unreal conditional"
-      },
-      {
-        "grammarId": "g-compare",
-        "reasonFa": "تشدیدِ تدریجی",
-        "reasonEn": "gradual escalation"
       }
     ],
     "sentences": [
@@ -8837,11 +11961,6 @@
         "sentenceId": "s11",
         "reasonFa": "بلوغ",
         "reasonEn": "adulthood"
-      },
-      {
-        "sentenceId": "s13",
-        "reasonFa": "پایانِ قطعی",
-        "reasonEn": "final cut-off"
       }
     ]
   },
