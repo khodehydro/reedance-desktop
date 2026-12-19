@@ -12,6 +12,12 @@
   border-radius: var(--radius);
   padding: 16px 18px 13px;
   display: grid;
+  /* 1.0.77: one explicit minmax(0,1fr) column keeps every child inside the
+     card border. The old implicit `auto` track could size to the footer's
+     min-content (a non-wrapping .row of nowrap buttons ≈ 430px) and paint
+     header/metrics/warn/footer outside the card — escaping left in RTL. */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 12px;
   transition: border-color 140ms ease;
 }
@@ -25,11 +31,16 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+  /* the badge wraps under the title instead of pushing outside the card */
+  flex-wrap: wrap;
+  row-gap: 6px;
 }
 
 .project-card h3 {
   font-size: 15px;
   margin-bottom: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .project-sub {
@@ -84,6 +95,15 @@
   gap: 10px;
   border-top: 1px solid var(--line);
   padding-top: 10px;
+  /* 1.0.77: the button row and the date wrap inside narrow cards, so the
+     footer never forces content outside the card border (RTL overflow). */
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.project-card footer .row {
+  flex-wrap: wrap;
+  row-gap: 6px;
 }
 
 .foot-note {
