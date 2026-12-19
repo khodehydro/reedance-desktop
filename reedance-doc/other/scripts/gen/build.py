@@ -452,8 +452,10 @@ def main() -> int:
     if not txt_files:
         print(f"no txt in {song_dir}")
         return 2
-    raw = txt_files[0].read_text(encoding="utf-8")
+    raw = txt_files[0].read_text(encoding="utf-8-sig")
     raw_lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+    # §5: structural timestamp headers (e.g. "[00:00.00] Artist - Title") are never sung
+    raw_lines = [ln for ln in raw_lines if not re.match(r"^\[\d{1,2}:\d{2}(?:[.:]\d+)?\]", ln)]
 
     authored_path = REVIEW / "authored" / artist_nn / f"{song}.json"
     if not authored_path.is_file():
