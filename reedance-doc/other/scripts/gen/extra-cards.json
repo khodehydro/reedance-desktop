@@ -5009,5 +5009,215 @@
         "faReading": "اِکسِلِنت"
       }
     ]
+  },
+  "en:honest": {
+    "lexemeId": "en:honest",
+    "lemma": "honest",
+    "normalizedKey": "whole",
+    "translationFa": "صادق، راستگو",
+    "translationEn": "honest",
+    "ipa": "/ˈɑːnɪst/",
+    "faReading": "اُنِست",
+    "partFa": "صفت",
+    "partEn": "adj",
+    "example": {
+      "text": "Be honest with me.",
+      "translationFa": "با من صادق باش.",
+      "translationEn": "Be honest with me."
+    },
+    "synonyms": [
+      {
+        "text": "truthful",
+        "translationFa": "راستگو",
+        "translationEn": "truthful",
+        "faReading": "تروسِل"
+      },
+      {
+        "text": "sincere",
+        "translationFa": "صادق، خلوص‌مند",
+        "translationEn": "sincere",
+        "faReading": "سِنسِر"
+      }
+    ]
+  },
+  "en:pardon": {
+    "lexemeId": "en:pardon",
+    "lemma": "pardon",
+    "normalizedKey": "whole",
+    "translationFa": "بخشش، عذرخواهی",
+    "translationEn": "pardon",
+    "ipa": "/ˈpɑːrdən/",
+    "faReading": "پاردن",
+    "partFa": "فعل و اسم",
+    "partEn": "verb/noun",
+    "example": {
+      "text": "Pardon the mess here.",
+      "translationFa": "از این شلوغی عذر می‌خوام.",
+      "translationEn": "Pardon the mess here."
+    },
+    "synonyms": [
+      {
+        "text": "excuse",
+        "translationFa": "بهانه، عذر",
+        "translationEn": "excuse",
+        "faReading": "اِسکیوز"
+      },
+      {
+        "text": "forgive",
+        "translationFa": "ببخشیدن",
+        "translationEn": "forgive",
+        "faReading": "فورگِو"
+      }
+    ]
+  },
+  "en:genie": {
+    "lexemeId": "en:genie",
+    "lemma": "genie",
+    "normalizedKey": "whole",
+    "translationFa": "جنیِ چراغ جادو",
+    "translationEn": "genie",
+    "ipa": "/ˈdʒiːni/",
+    "faReading": "جینی",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "A genie grants three wishes.",
+      "translationFa": "جنی سه آرزو برآورده می‌کنه.",
+      "translationEn": "A genie grants three wishes."
+    },
+    "synonyms": [
+      {
+        "text": "djinn",
+        "translationFa": "جن",
+        "translationEn": "djinn",
+        "faReading": "جین"
+      },
+      {
+        "text": "spirit",
+        "translationFa": "روح",
+        "translationEn": "spirit",
+        "faReading": "سپِریت"
+      }
+    ]
+  },
+  "en:defeat": {
+    "lexemeId": "en:defeat",
+    "lemma": "defeat",
+    "normalizedKey": "whole",
+    "translationFa": "شکست دادن، شکست",
+    "translationEn": "defeat",
+    "ipa": "/dɪˈfiːt/",
+    "faReading": "دیفیت",
+    "partFa": "فعل و اسم",
+    "partEn": "verb/noun",
+    "example": {
+      "text": "They accepted their defeat.",
+      "translationFa": "شکستشون رو قبول کردن.",
+      "translationEn": "They accepted their defeat."
+    },
+    "synonyms": [
+      {
+        "text": "loss",
+        "translationFa": "باخت، از دست دادن",
+        "translationEn": "loss",
+        "faReading": "لاس"
+      },
+      {
+        "text": "conquer",
+        "translationFa": "فتح کردن",
+        "translationEn": "conquer",
+        "faReading": "کانکِر"
+      }
+    ]
+  },
+  "en:provide": {
+    "lexemeId": "en:provide",
+    "lemma": "provide",
+    "normalizedKey": "whole",
+    "translationFa": "تأمین کردن، فراهم کردن",
+    "translationEn": "provide",
+    "ipa": "/prəˈvaɪd/",
+    "faReading": "پروواید",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "example": {
+      "text": "I'll provide the food.",
+      "translationFa": "غذا رو من تأمین می‌کنم.",
+      "translationEn": "I'll provide the food."
+    },
+    "synonyms": [
+      {
+        "text": "supply",
+        "translationFa": "تأمین",
+        "translationEn": "supply",
+        "faReading": "سَپلای"
+      },
+      {
+        "text": "offer",
+        "translationFa": "پیشنهاد",
+        "translationEn": "offer",
+        "faReading": "آفر"
+      }
+    ]
+  },
+  "en:undone": {
+    "lexemeId": "en:undone",
+    "lemma": "undone",
+    "normalizedKey": "whole",
+    "translationFa": "از هم پاشیده، ناتمام",
+    "translationEn": "undone",
+    "ipa": "/ʌnˈdʌnd/",
+    "faReading": "اَندَند",
+    "partFa": "صفت",
+    "partEn": "adj",
+    "example": {
+      "text": "Her braid came undone.",
+      "translationFa": "بافتش باز شد.",
+      "translationEn": "Her braid came undone."
+    },
+    "synonyms": [
+      {
+        "text": "unravelled",
+        "translationFa": "باز شده",
+        "translationEn": "unravelled",
+        "faReading": "اَنرَوِلد"
+      },
+      {
+        "text": "loose",
+        "translationFa": "شل، آزاد",
+        "translationEn": "loose",
+        "faReading": "لووس"
+      }
+    ]
+  },
+  "en:plot": {
+    "lexemeId": "en:plot",
+    "lemma": "plot",
+    "normalizedKey": "whole",
+    "translationFa": "طرح، داستانِ فیلم",
+    "translationEn": "plot",
+    "ipa": "/plɑːt/",
+    "faReading": "پلات",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "example": {
+      "text": "The movie has a clever plot.",
+      "translationFa": "فیلم طرحِ هوشمندانه‌ای داره.",
+      "translationEn": "The movie has a clever plot."
+    },
+    "synonyms": [
+      {
+        "text": "scheme",
+        "translationFa": "طرح، توطئه",
+        "translationEn": "scheme",
+        "faReading": "سکیم"
+      },
+      {
+        "text": "storyline",
+        "translationFa": "داستانِ اصلی",
+        "translationEn": "storyline",
+        "faReading": "استوری‌لاین"
+      }
+    ]
   }
 }
