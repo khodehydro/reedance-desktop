@@ -1964,8 +1964,14 @@ def voice_checks(topic: Dict[str, Any], index: int, line_text: Dict[str, str]) -
         lid = topic["lineIds"][0]
         words_line = line_text.get(lid, "").split()
         content_words = sorted([w for w in words_line if sp.echo_words(w, "en")], key=len, reverse=True)
-        correct = content_words[0] if content_words else (words_line[0] if words_line else "…")
-        wrong = next((w for w in content_words[1:] if w.lower() != correct.lower()), "again")
+        strip_p = lambda s: s.strip(".,!?;:'\"…")
+        norm_opt = lambda s: re.sub(r"[^a-z0-9]+", "", s.lower())
+        correct = strip_p(content_words[0]) if content_words else strip_p(words_line[0] if words_line else "…")
+        if not norm_opt(correct):
+            correct = next((strip_p(w) for w in words_line if norm_opt(strip_p(w))), "…")
+        wrong = next((strip_p(w) for w in content_words[1:] + words_line if norm_opt(strip_p(w)) and norm_opt(strip_p(w)) != norm_opt(correct)), None)
+        if not wrong or norm_opt(wrong) == norm_opt(correct):
+            wrong = "again" if norm_opt(correct) != "again" else "never"
         checks.append({
             "type": "listen",
             "questionFa": "خواننده در این خط چه واژه‌ای را می‌گوید؟",
