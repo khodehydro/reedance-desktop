@@ -436,6 +436,12 @@ CONJ_CONTEXTS: Dict[str, Dict[str, str]] = {
 # ----------------------------------------------------------------- build
 
 
+
+def sig_text_like(s: str) -> str:
+    s = unicodedata.normalize("NFC", s).lower()
+    s = re.sub(r"[\W_]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
 def main() -> int:
     if len(sys.argv) < 3:
         print(__doc__)
@@ -455,10 +461,50 @@ def main() -> int:
         return 2
     spec = json.loads(authored_path.read_text(encoding="utf-8"))
 
-    # sanity: concatenated text preserved (splits allowed, no invented words)
+    # sanity: text preserved line-by-line (no invented words). Sanctioned cleanup:
+    # display parens on fully-parenthesized vocal lines may be dropped on either side.
     norm = lambda s: re.sub(r"\s+", " ", s).strip()
-    if norm(" ".join(raw_lines)) != norm(" ".join(l["text"] for l in spec["lines"])):
+    def clean(s: str) -> str:
+        s = norm(s)
+        m = re.fullmatch(r"\((.*)\)", s)
+        if m and m.group(1).strip():
+            s = m.group(1).strip()
+        return s
+    raw_clean = [clean(ln) for ln in raw_lines]
+    # sanctioned typo corrections (obvious OCR/typing errors): raw line no -> corrected text
+    typo_fixes = {int(k): clean(v) for k, v in (spec.get("typoFixes") or {}).items()}
+    raw_clean = [typo_fixes.get(i + 1, ln) for i, ln in enumerate(raw_clean)]
+    auth_clean = [clean(l["text"]) for l in spec["lines"]]
+
+    def compare(raws: list, auths: list):
+        """Line-by-line compare; one raw line may be split into consecutive auth lines."""
+        i = j = 0
+        while i < len(raws) and j < len(auths):
+            if raws[i] == auths[j]:
+                i += 1
+                j += 1
+                continue
+            acc, k = "", j
+            ok = False
+            while k < len(auths) and len(acc) <= len(raws[i]):
+                acc = f"{acc} {auths[k]}".strip() if acc else auths[k]
+                k += 1
+                if acc == raws[i]:
+                    i, j, ok = i + 1, k, True
+                    break
+            if not ok:
+                return (i + 1, raws[i], auths[j] if j < len(auths) else None)
+        if i < len(raws):
+            return (i + 1, raws[i], None)
+        if j < len(auths):
+            return (None, None, auths[j])
+        return None
+
+    diff = compare(raw_clean, auth_clean)
+    if diff:
+        n, r, a = diff
         print("TEXT MISMATCH between raw txt and authored lines")
+        print(f"  at raw line {n}:\n    raw: {r!r}\n    auth: {a!r}")
         return 1
 
     master = json.loads(MASTER_PATH.read_text(encoding="utf-8"))
@@ -973,6 +1019,7 @@ def main() -> int:
         return out[:n]
 
     # word meaning choices (one per line max, spread)
+    meaning_phrases: Set[str] = set()  # one meaning question per phrase bank-wide
     meaning_candidates = [
         lex for lex in hl_vocab + ranked_vocab
         if lex in used_lex and first_line_with(lex)
@@ -1026,6 +1073,10 @@ def main() -> int:
         if len(distractor_pool) < 3:
             continue
         opts, correct_id = options_from(sent["translationFa"], sent["translationEn"], distractor_pool, si + 1)
+        meaning_phrases.add(sig_text_like(card["lemma"]))
+        if sig_text_like(sent["text"]) in meaning_phrases:
+            continue
+        meaning_phrases.add(sig_text_like(sent["text"]))
         questions.append({
             "id": qid(f"q-{sent['id']}-meaning"),
             "type": "choice",
@@ -1071,7 +1122,8 @@ def main() -> int:
         })
         gi += 1
 
-    # conjugation typing
+    # conjugation typing (validator needs >=3 skillEn "conjugation" matches)
+    typing_ctx_seen: Set[str] = set()  # one question per gap-context bank-wide
     ci = 0
     conj_used: Set[str] = set()
     for lex in used_order:
@@ -1081,19 +1133,48 @@ def main() -> int:
         if not re.search(r"\bverb\b", (card.get("partEn") or "").lower()) or re.search(r"auxiliary|modal", (card.get("partEn") or "").lower()):
             continue
         lemma = card["lemma"]
-        if lemma not in CONJ_CONTEXTS or lemma in conj_used:
+        if lemma in conj_used:
             continue
         tenses = verb_tenses.get(lex, {})
-        if "past" in tenses:
+        ctx = answer = None
+        tense_key = "past"
+        if lemma in CONJ_CONTEXTS and "past" in tenses:
             ctx = CONJ_CONTEXTS[lemma]["past"]
             answer = past_of(lemma)[0]
-        elif "present" in tenses:
+            tense_key = "past"
+        elif lemma in CONJ_CONTEXTS and "present" in tenses:
             ctx = CONJ_CONTEXTS[lemma]["present"]
             answer = present_3sg(lemma)
+            tense_key = "present"
         else:
+            # build the gap from a lyric line where one form of the verb occurs exactly once
+            past, pp = past_of(lemma)
+            forms = list(dict.fromkeys(
+                [lemma, present_3sg(lemma)]
+                + re.split(r"[/ ]", past) + re.split(r"[/ ]", pp)
+                + [lemma[:-1] + "ing" if lemma.endswith("e") else lemma + "ing"]
+            ))
+            past_set = {surface_key(x) for x in re.split(r"[/ ]", past)}
+            candidate_lines = [lid for bucket in tenses.values() for lid in bucket]
+            candidate_lines += [e["id"] for e in lyrics if e["id"] not in candidate_lines]
+            for line_id in candidate_lines:
+                lt = line_text[line_id]
+                hit = None
+                for f in forms:
+                    if f and len(re.findall(r"\b" + re.escape(f) + r"\b", lt, re.IGNORECASE)) == 1:
+                        hit = f
+                        break
+                if hit:
+                    ctx = re.sub(r"\b" + re.escape(hit) + r"\b", "____", lt, count=1, flags=re.IGNORECASE)
+                    answer = hit
+                    tense_key = "past" if surface_key(hit) in past_set else "present"
+                    break
+        if not ctx or not answer or len(ctx) > 200:
             continue
+        if ctx in typing_ctx_seen:
+            continue
+        typing_ctx_seen.add(ctx)
         conj_used.add(lemma)
-        tense_key = "past" if "past" in tenses else "present"
         questions.append({
             "id": qid(f"q-conj-{surface_key(lemma)}"),
             "type": "typing",
@@ -1301,6 +1382,10 @@ def main() -> int:
             (t["surface"].replace(tok["surface"], "____", 1) if i == idx else t["surface"])
             for i, t in enumerate(e["tokens"])
         )
+        if context in typing_ctx_seen:
+            used_gap_lines.add(e["id"])
+            continue
+        typing_ctx_seen.add(context)
         used_gap_lines.add(e["id"])
         questions.append({
             "id": qid(f"q-gap-{e['id']}"),
@@ -1319,12 +1404,24 @@ def main() -> int:
         })
         gi2 += 1
 
-    # speaking
+    # speaking (dup signature uses the spoken text — never pick two lines with the same text)
+    def sig_text(s: str) -> str:
+        s = unicodedata.normalize("NFC", s).lower()
+        s = re.sub(r"[\W_]+", " ", s)
+        return re.sub(r"\s+", " ", s).strip()
     speak_lines = [
         e for e in lyrics
         if not e.get("language") and 3 <= len(set(sp.echo_words(e["text"], "en"))) <= 10
     ]
-    speak_spread = sp.evenly_spread(speak_lines, 3)
+    _seen_speak: Set[str] = set()
+    _uniq_speak = []
+    for e in speak_lines:
+        key = sig_text(e["text"])
+        if key in _seen_speak:
+            continue
+        _seen_speak.add(key)
+        _uniq_speak.append(e)
+    speak_spread = sp.evenly_spread(_uniq_speak, 3)
     for k, e in enumerate(speak_spread):
         questions.append({
             "id": qid(f"q-say-{e['id']}"),

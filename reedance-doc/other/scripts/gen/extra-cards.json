@@ -187,7 +187,7 @@
         "text": "slice",
         "translationFa": "ورقه ورقه بریدن",
         "translationEn": "to slice",
-        "faReading": "سلايس"
+        "faReading": "سلایس"
       }
     ],
     "antonyms": [
@@ -2260,6 +2260,1048 @@
         "translationFa": "آشکار کردن",
         "translationEn": "to show openly",
         "faReading": "ری‌ویل"
+      }
+    ]
+  },
+  "en:idea": {
+    "lexemeId": "en:idea",
+    "lemma": "idea",
+    "normalizedKey": "idea",
+    "translationFa": "ایده؛ فکر",
+    "translationEn": "a thought or plan",
+    "ipa": "/aɪˈdɪə/",
+    "faReading": "آیدیا",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "mint",
+    "example": {
+      "text": "That's a great idea.",
+      "translationFa": "ایدهٔ خیلی خوبیه.",
+      "translationEn": "That is a good plan."
+    },
+    "synonyms": [
+      {
+        "text": "thought",
+        "translationFa": "فکر",
+        "translationEn": "an idea in the mind",
+        "faReading": "ثوت"
+      }
+    ]
+  },
+  "en:drug": {
+    "lexemeId": "en:drug",
+    "lemma": "drug",
+    "normalizedKey": "drug",
+    "translationFa": "دارو؛ مواد مخدر",
+    "translationEn": "a medicine or a substance people misuse",
+    "ipa": "/drʌɡ/",
+    "faReading": "درَگ",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "The doctor gave her a drug.",
+      "translationFa": "دکتر بهش دارو داد.",
+      "translationEn": "The doctor gave her medicine."
+    },
+    "synonyms": [
+      {
+        "text": "medicine",
+        "translationFa": "دارو",
+        "translationEn": "something that treats illness",
+        "faReading": "مِدیسِن"
+      }
+    ]
+  },
+  "en:horse": {
+    "lexemeId": "en:horse",
+    "lemma": "horse",
+    "normalizedKey": "horse",
+    "translationFa": "اسب",
+    "translationEn": "a large animal people ride",
+    "ipa": "/hɔːs/",
+    "faReading": "هورس",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "They rode a horse by the sea.",
+      "translationFa": "با اسب کنار دریا سواری کردن.",
+      "translationEn": "They rode along the sea."
+    },
+    "synonyms": [
+      {
+        "text": "pony",
+        "translationFa": "اسب کوچک",
+        "translationEn": "a small horse",
+        "faReading": "پونی"
+      }
+    ]
+  },
+  "en:theory": {
+    "lexemeId": "en:theory",
+    "lemma": "theory",
+    "normalizedKey": "theory",
+    "translationFa": "نظریه؛ فرضیه",
+    "translationEn": "an idea that explains something",
+    "ipa": "/ˈθɪəri/",
+    "faReading": "ثیوری",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "It works in theory, but not in practice.",
+      "translationFa": "در نظریه جواب می‌ده، ولی در عمل نه.",
+      "translationEn": "It sounds good as an idea only."
+    },
+    "synonyms": [
+      {
+        "text": "hypothesis",
+        "translationFa": "فرضیه",
+        "translationEn": "a possible explanation",
+        "faReading": "هایپوتِسیس"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "fact",
+        "translationFa": "واقعیت",
+        "translationEn": "something proven",
+        "faReading": "فَکت"
+      }
+    ]
+  },
+  "en:internet": {
+    "lexemeId": "en:internet",
+    "lemma": "internet",
+    "normalizedKey": "internet",
+    "translationFa": "اینترنت",
+    "translationEn": "the global computer network",
+    "ipa": "/ˈɪntənet/",
+    "faReading": "اینتِرنِت",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "She found it on the internet.",
+      "translationFa": "توی اینترنت پیداش کرد.",
+      "translationEn": "She found it online."
+    },
+    "synonyms": [
+      {
+        "text": "web",
+        "translationFa": "وب",
+        "translationEn": "the internet",
+        "faReading": "وِب"
+      }
+    ]
+  },
+  "en:decade": {
+    "lexemeId": "en:decade",
+    "lemma": "decade",
+    "normalizedKey": "decade",
+    "translationFa": "دهه",
+    "translationEn": "ten years",
+    "ipa": "/ˈdekeɪd/",
+    "faReading": "دِکِید",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "A decade passed since then.",
+      "translationFa": "از اون موقع یه دهه گذشته.",
+      "translationEn": "Ten years have passed."
+    },
+    "synonyms": [
+      {
+        "text": "ten years",
+        "translationFa": "ده سال",
+        "translationEn": "a period of ten years",
+        "faReading": "تِن ییرز"
+      }
+    ]
+  },
+  "en:sigh": {
+    "lexemeId": "en:sigh",
+    "lemma": "sigh",
+    "normalizedKey": "sigh",
+    "translationFa": "آه کشیدن؛ آه",
+    "translationEn": "a long soft breath",
+    "ipa": "/saɪ/",
+    "faReading": "سای",
+    "partFa": "فعل / اسم",
+    "partEn": "noun / verb",
+    "tone": "rose",
+    "example": {
+      "text": "She sighed with relief.",
+      "translationFa": "با آسودگی آه کشید.",
+      "translationEn": "She let out a long breath."
+    },
+    "synonyms": [
+      {
+        "text": "breathe out",
+        "translationFa": "بازدم کردن",
+        "translationEn": "to let air out",
+        "faReading": "بریذ آوت"
+      }
+    ]
+  },
+  "en:bone": {
+    "lexemeId": "en:bone",
+    "lemma": "bone",
+    "normalizedKey": "bone",
+    "translationFa": "استخوان",
+    "translationEn": "the hard part inside the body",
+    "ipa": "/bəʊn/",
+    "faReading": "بون",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "The dog buried a bone.",
+      "translationFa": "سگ یه استخوان دفن کرد.",
+      "translationEn": "The dog hid a bone in the ground."
+    },
+    "synonyms": [
+      {
+        "text": "skeleton",
+        "translationFa": "اسکلت",
+        "translationEn": "the bones of the body",
+        "faReading": "سکِلتون"
+      }
+    ]
+  },
+  "en:rule": {
+    "lexemeId": "en:rule",
+    "lemma": "rule",
+    "normalizedKey": "rule",
+    "translationFa": "قانون؛ حکمرانی",
+    "translationEn": "a statement of what is allowed",
+    "ipa": "/ruːl/",
+    "faReading": "روول",
+    "partFa": "فعل / اسم",
+    "partEn": "noun / verb",
+    "tone": "amber",
+    "example": {
+      "text": "Every house has its rules.",
+      "translationFa": "هر خونه‌ای قوانین خودش را دارد.",
+      "translationEn": "Each house has its own rules."
+    },
+    "synonyms": [
+      {
+        "text": "law",
+        "translationFa": "قانون",
+        "translationEn": "an official rule",
+        "faReading": "لا"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "chaos",
+        "translationFa": "هرج‌ومرج",
+        "translationEn": "no order at all",
+        "faReading": "کِی‌اُس"
+      }
+    ]
+  },
+  "en:float": {
+    "lexemeId": "en:float",
+    "lemma": "float",
+    "normalizedKey": "float",
+    "translationFa": "شناور شدن؛ معلق بودن",
+    "translationEn": "to stay on the surface of water or air",
+    "ipa": "/fləʊt/",
+    "faReading": "فلوت",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "Clouds float in the sky.",
+      "translationFa": "ابرها در آسمان شناورند.",
+      "translationEn": "Clouds stay up in the sky."
+    },
+    "synonyms": [
+      {
+        "text": "drift",
+        "translationFa": "در جریان افتادن",
+        "translationEn": "to move slowly with the current",
+        "faReading": "دریفت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "sink",
+        "translationFa": "فرو رفتن",
+        "translationEn": "to go under",
+        "faReading": "سینک"
+      }
+    ]
+  },
+  "en:fool": {
+    "lexemeId": "en:fool",
+    "lemma": "fool",
+    "normalizedKey": "fool",
+    "translationFa": "ابله؛ احمق",
+    "translationEn": "a person who acts unwisely",
+    "ipa": "/fuːl/",
+    "faReading": "فول",
+    "partFa": "فعل / اسم",
+    "partEn": "noun / verb",
+    "tone": "coral",
+    "example": {
+      "text": "Don't play me for a fool.",
+      "translationFa": "من را احمق فرض نکن.",
+      "translationEn": "Do not treat me as stupid."
+    },
+    "synonyms": [
+      {
+        "text": "idiot",
+        "translationFa": "دیوانه",
+        "translationEn": "a stupid person",
+        "faReading": "ایدیوْت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "genius",
+        "translationFa": "نابغه",
+        "translationEn": "a very smart person",
+        "faReading": "جینیَس"
+      }
+    ]
+  },
+  "en:depth": {
+    "lexemeId": "en:depth",
+    "lemma": "depth",
+    "normalizedKey": "depth",
+    "translationFa": "عمق",
+    "translationEn": "how deep something is",
+    "ipa": "/depθ/",
+    "faReading": "دِپث",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "blue",
+    "example": {
+      "text": "The depths of the sea are dark.",
+      "translationFa": "اعماق دریا تاریک است.",
+      "translationEn": "The deep parts of the sea are dark."
+    },
+    "synonyms": [
+      {
+        "text": "bottom",
+        "translationFa": "ته",
+        "translationEn": "the lowest part",
+        "faReading": "باتِم"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "surface",
+        "translationFa": "سطح",
+        "translationEn": "the top layer",
+        "faReading": "سِرفِس"
+      }
+    ]
+  },
+  "en:outfit": {
+    "lexemeId": "en:outfit",
+    "lemma": "outfit",
+    "normalizedKey": "outfit",
+    "translationFa": "ستِ لباس",
+    "translationEn": "a set of clothes worn together",
+    "ipa": "/ˈaʊtfɪt/",
+    "faReading": "آوتفیت",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "rose",
+    "example": {
+      "text": "She bought a new outfit.",
+      "translationFa": "یه لباسِ ستِ تازه خرید.",
+      "translationEn": "She bought clothes that go together."
+    },
+    "synonyms": [
+      {
+        "text": "clothes",
+        "translationFa": "لباس",
+        "translationEn": "what people wear",
+        "faReading": "کلُوذ"
+      }
+    ]
+  },
+  "en:passage": {
+    "lexemeId": "en:passage",
+    "lemma": "passage",
+    "normalizedKey": "passage",
+    "translationFa": "گذرگاه؛ گذره",
+    "translationEn": "a narrow way to pass through",
+    "ipa": "/ˈpæsɪdʒ/",
+    "faReading": "پاسِج",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "They walked through a dark passage.",
+      "translationFa": "از یه گذرگاهِ تاریک رد شدن.",
+      "translationEn": "They went through a narrow way."
+    },
+    "synonyms": [
+      {
+        "text": "corridor",
+        "translationFa": "راهرو",
+        "translationEn": "a long passage in a building",
+        "faReading": "کوریدور"
+      }
+    ]
+  },
+  "en:stumble": {
+    "lexemeId": "en:stumble",
+    "lemma": "stumble",
+    "normalizedKey": "stumble",
+    "translationFa": "به زمین خوردن؛ لیز خوردن",
+    "translationEn": "to trip while walking",
+    "ipa": "/ˈstʌmbəl/",
+    "faReading": "ستَمبِل",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "coral",
+    "example": {
+      "text": "He stumbled into the dark room.",
+      "translationFa": "در اتاقِ تاریک به زمین خورد.",
+      "translationEn": "He tripped as he walked in."
+    },
+    "synonyms": [
+      {
+        "text": "trip",
+        "translationFa": "لیز خوردن",
+        "translationEn": "to catch your foot and fall",
+        "faReading": "تریپ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "stride",
+        "translationFa": "گام بلند برداشتن",
+        "translationEn": "to walk confidently",
+        "faReading": "ستراید"
+      }
+    ]
+  },
+  "en:phantom": {
+    "lexemeId": "en:phantom",
+    "lemma": "phantom",
+    "normalizedKey": "phantom",
+    "translationFa": "شبح؛ روح",
+    "translationEn": "an image of a dead person; something you imagine",
+    "ipa": "/ˈfæntəm/",
+    "faReading": "فانتوم",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "A phantom of the past appeared.",
+      "translationFa": "شبحِ گذشته پیدا شد.",
+      "translationEn": "A ghost-like image of the past came."
+    },
+    "synonyms": [
+      {
+        "text": "ghost",
+        "translationFa": "روح",
+        "translationEn": "the spirit of the dead",
+        "faReading": "گوست"
+      }
+    ]
+  },
+  "en:up": {
+    "lexemeId": "en:up",
+    "lemma": "up",
+    "normalizedKey": "up",
+    "translationFa": "به بالا؛ بلند شدن",
+    "translationEn": "toward a higher place or level",
+    "ipa": "/ʌp/",
+    "faReading": "آپ",
+    "partFa": "قید / حرفِ اضافه",
+    "partEn": "adverb / particle",
+    "tone": "blue",
+    "example": {
+      "text": "The sun came up.",
+      "translationFa": "خورشید بالا اومد.",
+      "translationEn": "The sun rose."
+    },
+    "synonyms": [
+      {
+        "text": "upward",
+        "translationFa": "رو به بالا",
+        "translationEn": "in a higher direction",
+        "faReading": "آپ‌وِرد"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "down",
+        "translationFa": "به پایین",
+        "translationEn": "toward a lower place",
+        "faReading": "داون"
+      }
+    ]
+  },
+  "en:somewhere": {
+    "lexemeId": "en:somewhere",
+    "lemma": "somewhere",
+    "normalizedKey": "somewhere",
+    "translationFa": "جایی",
+    "translationEn": "in an unknown or unstated place",
+    "ipa": "/ˈsʌmweə/",
+    "faReading": "سَم‌وِر",
+    "partFa": "قید",
+    "partEn": "adverb",
+    "tone": "mint",
+    "example": {
+      "text": "Let's sit somewhere quiet.",
+      "translationFa": "بیا جایی ساکت بشینیم.",
+      "translationEn": "Let's sit in a quiet place."
+    },
+    "synonyms": [
+      {
+        "text": "someplace",
+        "translationFa": "جایی",
+        "translationEn": "at some place",
+        "faReading": "سَم‌پلِیس"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "nowhere",
+        "translationFa": "هیچ‌جا",
+        "translationEn": "not in any place",
+        "faReading": "نُووِر"
+      }
+    ]
+  },
+  "en:magic": {
+    "lexemeId": "en:magic",
+    "lemma": "magic",
+    "normalizedKey": "magic",
+    "translationFa": "جادو؛ جادویی",
+    "translationEn": "the power of doing impossible things",
+    "ipa": "/ˈmædʒɪk/",
+    "faReading": "مَجیک",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "rose",
+    "example": {
+      "text": "The moment felt like magic.",
+      "translationFa": "آن لحظه مثل جادو بود.",
+      "translationEn": "The moment felt special and unreal."
+    },
+    "synonyms": [
+      {
+        "text": "enchanting",
+        "translationFa": "فریبا",
+        "translationEn": "delightfully charming",
+        "faReading": "اینچانتینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "ordinary",
+        "translationFa": "معمولی",
+        "translationEn": "usual and plain",
+        "faReading": "اُردینری"
+      }
+    ]
+  },
+  "en:where": {
+    "lexemeId": "en:where",
+    "lemma": "where",
+    "normalizedKey": "where",
+    "translationFa": "کجا؛ جایی که",
+    "translationEn": "in or to which place",
+    "ipa": "/weə/",
+    "faReading": "وِر",
+    "partFa": "قیدِ ربطی / پرسشی",
+    "partEn": "relative / interrogative adverb",
+    "tone": "blue",
+    "example": {
+      "text": "This is where I live.",
+      "translationFa": "اینجا جاییه که زندگی می‌کنم.",
+      "translationEn": "This is the place I live in."
+    },
+    "synonyms": [
+      {
+        "text": "wherever",
+        "translationFa": "هرجا",
+        "translationEn": "at any place",
+        "faReading": "وِرِوِر"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "nowhere",
+        "translationFa": "هیچ‌جا",
+        "translationEn": "not in any place",
+        "faReading": "نُووِر"
+      }
+    ]
+  },
+  "en:there": {
+    "lexemeId": "en:there",
+    "lemma": "there",
+    "normalizedKey": "there",
+    "translationFa": "آنجا",
+    "translationEn": "in that place",
+    "ipa": "/ðeə/",
+    "faReading": "ذِر",
+    "partFa": "قید / حرفِ اضافه",
+    "partEn": "existential marker / adverb",
+    "tone": "amber",
+    "example": {
+      "text": "Put it over there.",
+      "translationFa": "ببرش اون‌طرف.",
+      "translationEn": "Put it in that place."
+    },
+    "synonyms": [
+      {
+        "text": "over there",
+        "translationFa": "اون‌طرف",
+        "translationEn": "in that place",
+        "faReading": "اُوِر ذِر"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "here",
+        "translationFa": "اینجا",
+        "translationEn": "in this place",
+        "faReading": "هیر"
+      }
+    ]
+  },
+  "en:tonight": {
+    "lexemeId": "en:tonight",
+    "lemma": "tonight",
+    "normalizedKey": "tonight",
+    "translationFa": "امشب",
+    "translationEn": "of this coming night",
+    "ipa": "/təˈnaɪt/",
+    "faReading": "تونایت",
+    "partFa": "قید",
+    "partEn": "adverb",
+    "tone": "blue",
+    "example": {
+      "text": "We leave tonight.",
+      "translationFa": "امشب می‌ریم.",
+      "translationEn": "We go this night."
+    },
+    "synonyms": [
+      {
+        "text": "this evening",
+        "translationFa": "امروز عصر",
+        "translationEn": "of this evening",
+        "faReading": "ذیس ایونینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "tomorrow night",
+        "translationFa": "فردا شب",
+        "translationEn": "of the next night",
+        "faReading": "تومورو نایت"
+      }
+    ]
+  },
+  "en:sweet": {
+    "lexemeId": "en:sweet",
+    "lemma": "sweet",
+    "normalizedKey": "sweet",
+    "translationFa": "شیرین؛ مهربان",
+    "translationEn": "tasting like sugar; kind",
+    "ipa": "/swiːt/",
+    "faReading": "سویت",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "rose",
+    "example": {
+      "text": "The tea is too sweet.",
+      "translationFa": "چای خیلی شیرینه.",
+      "translationEn": "The tea has too much sugar."
+    },
+    "synonyms": [
+      {
+        "text": "sugary",
+        "translationFa": "شیرینِ شکری",
+        "translationEn": "containing sugar",
+        "faReading": "شُگِری"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "bitter",
+        "translationFa": "تلخ",
+        "translationEn": "having a sharp taste",
+        "faReading": "بیتِر"
+      }
+    ]
+  },
+  "en:watching": {
+    "lexemeId": "en:watching",
+    "lemma": "watching",
+    "normalizedKey": "watching",
+    "translationFa": "تماشا کردن",
+    "translationEn": "looking at something for a time",
+    "ipa": "/ˈwɒtʃɪŋ/",
+    "faReading": "واچینگ",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "amber",
+    "example": {
+      "text": "We were watching the fire.",
+      "translationFa": "داشتیم آتیش را تماشا می‌کردیم.",
+      "translationEn": "We looked at the fire for a while."
+    },
+    "synonyms": [
+      {
+        "text": "looking",
+        "translationFa": "نگاه کردن",
+        "translationEn": "turning your eyes to something",
+        "faReading": "لُکینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "ignoring",
+        "translationFa": "نادیده گرفتن",
+        "translationEn": "paying no attention",
+        "faReading": "اِگنورینگ"
+      }
+    ]
+  },
+  "en:being": {
+    "lexemeId": "en:being",
+    "lemma": "being",
+    "normalizedKey": "being",
+    "translationFa": "بودن؛ هستی",
+    "translationEn": "the state of existing",
+    "ipa": "/ˈbiːɪŋ/",
+    "faReading": "بینگ",
+    "partFa": "فعل / اسم",
+    "partEn": "verb/noun (gerund)",
+    "tone": "mint",
+    "example": {
+      "text": "Just the thought of being there excites me.",
+      "translationFa": "همین فکرِ اونجا بودن هیجانم می‌ده.",
+      "translationEn": "Existing there makes me excited."
+    },
+    "synonyms": [
+      {
+        "text": "existing",
+        "translationFa": "وجود داشتن",
+        "translationEn": "being alive and real",
+        "faReading": "اِگزیستینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "nonexistence",
+        "translationFa": "نیستی",
+        "translationEn": "the state of not existing",
+        "faReading": "نان اِگزیستنس"
+      }
+    ]
+  },
+  "en:back": {
+    "lexemeId": "en:back",
+    "lemma": "back",
+    "normalizedKey": "back",
+    "translationFa": "به عقب؛ برگشت",
+    "translationEn": "toward the rear; returning",
+    "ipa": "/bæk/",
+    "faReading": "بَک",
+    "partFa": "قید / حرفِ اضافه",
+    "partEn": "adverb / particle",
+    "tone": "blue",
+    "example": {
+      "text": "Come back home.",
+      "translationFa": "برگرد خونه.",
+      "translationEn": "Return home."
+    },
+    "synonyms": [
+      {
+        "text": "returning",
+        "translationFa": "بازگشت",
+        "translationEn": "coming back",
+        "faReading": "ری‌تِرنینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "forward",
+        "translationFa": "به جلو",
+        "translationEn": "toward the front",
+        "faReading": "فور‌وِرد"
+      }
+    ]
+  },
+  "en:true": {
+    "lexemeId": "en:true",
+    "lemma": "true",
+    "normalizedKey": "true",
+    "translationFa": "درست؛ واقعی",
+    "translationEn": "matching the facts",
+    "ipa": "/truː/",
+    "faReading": "ترو",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "mint",
+    "example": {
+      "text": "Is it true that you're leaving؟",
+      "translationFa": "واقعاً داری می‌ری؟",
+      "translationEn": "Is the fact real?"
+    },
+    "synonyms": [
+      {
+        "text": "real",
+        "translationFa": "واقعی",
+        "translationEn": "actually existing",
+        "faReading": "ریل"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "false",
+        "translationFa": "نادرست",
+        "translationEn": "not true",
+        "faReading": "فولس"
+      }
+    ]
+  },
+  "en:out": {
+    "lexemeId": "en:out",
+    "lemma": "out",
+    "normalizedKey": "out",
+    "translationFa": "بیرون؛ تمام شدن",
+    "translationEn": "away from the inside; not at home",
+    "ipa": "/aʊt/",
+    "faReading": "آوت",
+    "partFa": "قید / حرفِ اضافه",
+    "partEn": "adverb / particle",
+    "tone": "coral",
+    "example": {
+      "text": "The fire went out.",
+      "translationFa": "آتیش خاموش شد.",
+      "translationEn": "The fire stopped burning."
+    },
+    "synonyms": [
+      {
+        "text": "outside",
+        "translationFa": "بیرون",
+        "translationEn": "not inside",
+        "faReading": "آوتساید"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "in",
+        "translationFa": "داخل",
+        "translationEn": "inside",
+        "faReading": "این"
+      }
+    ]
+  },
+  "en:dreaming": {
+    "lexemeId": "en:dreaming",
+    "lemma": "dreaming",
+    "normalizedKey": "dreaming",
+    "translationFa": "رویا دیدن؛ خواب دیدن",
+    "translationEn": "seeing pictures in your mind while asleep or hoping",
+    "ipa": "/ˈdriːmɪŋ/",
+    "faReading": "دریمینگ",
+    "partFa": "فعل",
+    "partEn": "verb/noun (gerund)",
+    "tone": "rose",
+    "example": {
+      "text": "I was dreaming of home.",
+      "translationFa": "داشتم از خونه خواب می‌دیدم.",
+      "translationEn": "I saw home in my dream."
+    },
+    "synonyms": [
+      {
+        "text": "imagining",
+        "translationFa": "تصور کردن",
+        "translationEn": "forming a picture in the mind",
+        "faReading": "ایمجینینگ"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "waking",
+        "translationFa": "بیدار",
+        "translationEn": "not asleep",
+        "faReading": "ویکینگ"
+      }
+    ]
+  },
+  "en:warm": {
+    "lexemeId": "en:warm",
+    "lemma": "warm",
+    "normalizedKey": "warm",
+    "translationFa": "گرم؛ صمیمانه",
+    "translationEn": "at a fairly high temperature; friendly",
+    "ipa": "/wɔːm/",
+    "faReading": "وورم",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "amber",
+    "example": {
+      "text": "The soup is warm.",
+      "translationFa": "سوپ گرمه.",
+      "translationEn": "The soup is hot enough."
+    },
+    "synonyms": [
+      {
+        "text": "cozy",
+        "translationFa": "گرم و راحت",
+        "translationEn": "warm and comfortable",
+        "faReading": "کُزی"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "cold",
+        "translationFa": "سرد",
+        "translationEn": "low temperature",
+        "faReading": "کولد"
+      }
+    ]
+  },
+  "en:safe": {
+    "lexemeId": "en:safe",
+    "lemma": "safe",
+    "normalizedKey": "safe",
+    "translationFa": "ایمن؛ مطمئن",
+    "translationEn": "not in danger; protected",
+    "ipa": "/seɪf/",
+    "faReading": "سِیف",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "mint",
+    "example": {
+      "text": "The kids are safe.",
+      "translationFa": "بچه‌ها امن‌اند.",
+      "translationEn": "The kids are not in danger."
+    },
+    "synonyms": [
+      {
+        "text": "secure",
+        "translationFa": "ایمن",
+        "translationEn": "safe from harm",
+        "faReading": "سیکیور"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "dangerous",
+        "translationFa": "خطرناک",
+        "translationEn": "likely to cause harm",
+        "faReading": "دینجِرَس"
+      }
+    ]
+  },
+  "en:remind": {
+    "lexemeId": "en:remind",
+    "lemma": "remind",
+    "normalizedKey": "remind",
+    "translationFa": "یادآوری کردن",
+    "translationEn": "to make someone remember something",
+    "ipa": "/rɪˈmaɪnd/",
+    "faReading": "ری‌مایند",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "blue",
+    "example": {
+      "text": "Remind me tomorrow.",
+      "translationFa": "فردا بهم یادآوری کن.",
+      "translationEn": "Make me remember tomorrow."
+    },
+    "synonyms": [
+      {
+        "text": "prompt",
+        "translationFa": "به یاد آوردن",
+        "translationEn": "to help someone remember",
+        "faReading": "پرامپت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "forget",
+        "translationFa": "فراموش کردن",
+        "translationEn": "to not remember",
+        "faReading": "فُرگِت"
+      }
+    ]
+  },
+  "en:home": {
+    "lexemeId": "en:home",
+    "lemma": "home",
+    "normalizedKey": "home",
+    "translationFa": "خونه؛ وطن",
+    "translationEn": "the place where you live",
+    "ipa": "/həʊm/",
+    "faReading": "هوُم",
+    "partFa": "اسم / قید",
+    "partEn": "noun / locative adverb",
+    "tone": "rose",
+    "example": {
+      "text": "I'm going home.",
+      "translationFa": "دارم می‌رم خونه.",
+      "translationEn": "I'm going to my house."
+    },
+    "synonyms": [
+      {
+        "text": "house",
+        "translationFa": "خونه",
+        "translationEn": "a building to live in",
+        "faReading": "هاوس"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "away",
+        "translationFa": "بیرون از خانه",
+        "translationEn": "not at home",
+        "faReading": "اَوِی"
+      }
+    ]
+  },
+  "en:merry": {
+    "lexemeId": "en:merry",
+    "lemma": "merry",
+    "normalizedKey": "merry",
+    "translationFa": "شاد؛ خوش‌حال",
+    "translationEn": "cheerful and happy",
+    "ipa": "/ˈmeri/",
+    "faReading": "مِری",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "mint",
+    "example": {
+      "text": "Wish you a merry time.",
+      "translationFa": "آرزوی وقتِ شاد برات دارم.",
+      "translationEn": "I wish you a happy time."
+    },
+    "synonyms": [
+      {
+        "text": "cheerful",
+        "translationFa": "شاد",
+        "translationEn": "full of good spirits",
+        "faReading": "چیرفِل"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "gloomy",
+        "translationFa": "دلگیر",
+        "translationEn": "sad and dark",
+        "faReading": "گلومی"
       }
     ]
   }
