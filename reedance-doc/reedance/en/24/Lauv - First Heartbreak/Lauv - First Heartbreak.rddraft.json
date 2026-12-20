@@ -6,7 +6,7 @@
   "title": "Lauv - First Heartbreak",
   "artist": "Lauv",
   "level": "B1",
-  "createdAt": "2026-12-20T12:34:48Z",
+  "createdAt": "2026-12-20T12:35:42Z",
   "generator": "Reedance content agent",
   "authorNotes": "29 سطر بدون خطِ بلند؛ §4 پاک (اشارهٔ مواد + «know hell» با معنای واقعی — ثبت‌شده در فیلترلاگ ۲۴)؛ بدون نویسهٔ عربی/سیریلیک.",
   "sources": {
@@ -834,7 +834,7 @@
     {
       "id": "line-17",
       "text": "The night you left me",
-      "translationFa": "اون شبی کهмеща کردی",
+      "translationFa": "اون شبی که ولم کردی",
       "translationEn": "The night you left me",
       "tokens": [
         {
@@ -7899,7 +7899,7 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«The night you left me» یعنی «اون شبی کهмеща کردی»",
+      "explanationFa": "«The night you left me» یعنی «اون شبی که ولم کردی»",
       "explanationEn": "\"The night you left me\" means \"The night you left me\"",
       "chunks": [
         {
@@ -7912,10 +7912,14 @@
         },
         {
           "id": "part-3",
-          "text": "کهмеща"
+          "text": "که"
         },
         {
           "id": "part-4",
+          "text": "ولم"
+        },
+        {
+          "id": "part-5",
           "text": "کردی"
         }
       ],
