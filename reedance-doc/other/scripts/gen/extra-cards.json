@@ -5683,5 +5683,97 @@
         "faReading": "سپرینگ‌بورد"
       }
     ]
+  },
+  "en:guilty": {
+    "lexemeId": "en:guilty",
+    "lemma": "guilty",
+    "normalizedKey": "guilty",
+    "translationFa": "گناهکار؛ مقصر",
+    "translationEn": "responsible for a wrongdoing",
+    "ipa": "/ˈɡɪlti/",
+    "faReading": "گیلتی",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "blue",
+    "example": {
+      "text": "He felt guilty about forgetting her birthday.",
+      "translationFa": "از یاد بردن تولدش احساس گناه می‌کرد.",
+      "translationEn": "He felt bad about forgetting her birthday."
+    }
+  },
+  "en:confess": {
+    "lexemeId": "en:confess",
+    "lemma": "confess",
+    "normalizedKey": "confess",
+    "translationFa": "اعتراف کردن",
+    "translationEn": "to admit something, especially a crime or secret",
+    "ipa": "/kənˈfes/",
+    "faReading": "کُنفِس",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "blue",
+    "example": {
+      "text": "She confessed that she had taken the money.",
+      "translationFa": "اعتراف کرد که پول رو برداشته.",
+      "translationEn": "She admitted that she took the money."
+    },
+    "synonyms": [
+      {
+        "text": "admit",
+        "translationFa": "اعتراف کردن",
+        "translationEn": "to admit",
+        "faReading": "اَدمیت"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "deny",
+        "translationFa": "انکار کردن",
+        "translationEn": "to deny",
+        "faReading": "دینای"
+      }
+    ]
+  },
+  "en:illegal": {
+    "lexemeId": "en:illegal",
+    "lemma": "illegal",
+    "normalizedKey": "illegal",
+    "translationFa": "غیرقانونی",
+    "translationEn": "against the law",
+    "ipa": "/ɪˈliːɡəl/",
+    "faReading": "ایلیگَل",
+    "partFa": "صفت",
+    "partEn": "adjective",
+    "tone": "rose",
+    "example": {
+      "text": "Parking here is illegal after six.",
+      "translationFa": "پارک کردن اینجا بعد از شش غیرقانونیه.",
+      "translationEn": "You cannot park here after six."
+    },
+    "antonyms": [
+      {
+        "text": "legal",
+        "translationFa": "قانونی",
+        "translationEn": "allowed by law",
+        "faReading": "لیگَل"
+      }
+    ]
+  },
+  "en:criminal": {
+    "lexemeId": "en:criminal",
+    "lemma": "criminal",
+    "normalizedKey": "criminal",
+    "translationFa": "مجرم؛ جنایتکار",
+    "translationEn": "a person who has committed a crime",
+    "ipa": "/ˈkrɪmɪnəl/",
+    "faReading": "کریمینَل",
+    "partFa": "اسم؛ صفت",
+    "partEn": "noun / adjective",
+    "tone": "rose",
+    "example": {
+      "text": "The criminal was caught by the police.",
+      "translationFa": "مجرم دستگیر شد.",
+      "translationEn": "The police caught the criminal."
+    }
   }
 }
