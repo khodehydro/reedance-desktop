@@ -29,6 +29,7 @@ import {
   layoutClips,
   paceStyle,
   ttsText,
+  voicesSpokenText,
   SPEECH_MP3_KBPS,
   TTS_GAPS,
   type VoicesTtsInput,
@@ -1377,13 +1378,8 @@ function voicesVoice(content: DraftContent, chosen: TtsVoiceName | undefined): T
 export function voicesRequest(scripts: readonly string[], voice: TtsVoiceName, options: RequestOptions = DEFAULT_REQUEST_OPTIONS): JsonObject {
   // One take for every box: the boxes run in order and the teacher says the
   // bridge between them out loud (same wording as the recording teleprompter).
-  const spoken = scripts
-    .map((text, index) => {
-      const bridge = index + 1 < scripts.length ? `\n\nباکس ${index + 1} را گفتیم، می‌رویم سراغ باکس ${index + 2}:\n\n` : "";
-      return `${ttsText(text)}${bridge}`;
-    })
-    .join("");
-  return singleSpeakerRequest(spoken, voice, VOICES_STYLE, options);
+  // `voicesSpokenText` in shared/tts builds the identical text for the copy button.
+  return singleSpeakerRequest(voicesSpokenText(scripts), voice, VOICES_STYLE, options);
 }
 
 /** Rough spoken length: 13 Persian characters a second plus the two-second pauses. */

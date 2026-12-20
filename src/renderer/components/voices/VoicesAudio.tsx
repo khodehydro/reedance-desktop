@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FileAudio, FileText, Mic, Play, Square, Trash2, Wand2 } from "lucide-react";
-import { formatDuration, type SongVoices } from "@shared/songVoices";
-import { voiceGender, voicesOf, type TtsProgressEvent, type TtsVoiceName, type VoicesTtsPlan } from "@shared/tts";
+import { formatDuration, voiceScriptBoxes, type SongVoices } from "@shared/songVoices";
+import { voiceGender, voicesOf, voicesSpokenText, type TtsProgressEvent, type TtsVoiceName, type VoicesTtsPlan } from "@shared/tts";
 import type { VoicesState } from "@shared/voicesStore";
 import { api } from "../../api";
 import { formatBytes, formatMs } from "../../format";
@@ -9,7 +9,7 @@ import { useLang } from "../../i18n";
 import { errorText } from "../ApiKeys";
 import { phaseText, voiceLabel, VoicePreview } from "../Tts";
 import { DropZone } from "../DropZone";
-import { Badge, Button, Callout, Modal, Progress, useToast } from "../ui";
+import { Badge, Button, Callout, CopyButton, Modal, Progress, useToast } from "../ui";
 import { VoiceRecorder } from "./VoiceRecorder";
 
 /**
@@ -112,6 +112,8 @@ function VoicesTtsDialog({
   if (!open) return null;
 
   const gender = voice ? voiceGender(voice) : plan?.gender;
+  // Exactly the text Gemini would read — copyable for any other TTS service (rate limits, quotas, …).
+  const spoken = useMemo(() => voicesSpokenText(voiceScriptBoxes(voices).map((box) => box.text)), [voices]);
   const choose = async (next: TtsVoiceName): Promise<void> => {
     setVoice(next);
     try {
@@ -194,6 +196,15 @@ function VoicesTtsDialog({
                 "Every box script (scriptFa), with the transition phrase between boxes («first box done, on to the second»), goes to Gemini in one request and one take comes back narrating every box in order. No boundaries, no cutting, no sync.",
               )}
             </p>
+            <div className="row gap-sm wrap va-copy">
+              <CopyButton value={spoken} label={t("کپی متن ویس", "Copy the voice text")} />
+              <span className="tiny muted">
+                {t(
+                  "اگر Gemini محدودیت (quota) داد، همین متن را کپی کنید و در سرویس TTS دیگری بسازید؛ متن عیناً همان چیزی است که اینجا خوانده می‌شود.",
+                  "If Gemini rate-limits you, copy this text and generate it with another TTS service; it is exactly what would be read here.",
+                )}
+              </span>
+            </div>
             {plan.missingScripts.length ? (
               <Callout tone="bad">
                 {t(
@@ -293,6 +304,8 @@ export function VoicesAudioPanel({
 
   const doc = state.doc;
   const take = doc.take;
+  // The same take text as Gemini would get — for generating the audio elsewhere when the quota runs out.
+  const spoken = useMemo(() => voicesSpokenText(voiceScriptBoxes(voices).map((box) => box.text)), [voices]);
   const staleIds = state.readiness.boxes.filter((box) => box.stale).map((box) => box.id);
 
   const act = async (name: string, action: () => Promise<void>): Promise<void> => {
@@ -363,6 +376,7 @@ export function VoicesAudioPanel({
             <Button size="sm" icon={FileText} disabled={!!busy} onClick={() => void saveSheet()}>
               {t("برگهٔ ضبط (.txt)", "Recording sheet (.txt)")}
             </Button>
+            <CopyButton value={spoken} label={t("کپی متن ویس", "Copy the voice text")} />
           </div>
           {take ? (
             <div className="row between wrap gap-sm va-source">

@@ -10,6 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import test, { after, before } from "node:test";
 import type { DraftContent, Lesson, RightsChecklist } from "../src/shared/types";
+import { voicesSpokenText } from "../src/shared/tts";
 import {
   cleanDraftVoices,
   publishedVoices,
@@ -423,6 +424,9 @@ test("voices TTS: every script in ONE request, one take for every box", async ()
   assert.ok(spoken.includes("باکس 1 را گفتیم، می‌رویم سراغ باکس 2:"), "the teacher says the bridge from box 1 to box 2");
   assert.ok(spoken.includes("باکس 2 را گفتیم، می‌رویم سراغ باکس 3:"), "…and from box 2 to box 3");
   assert.ok(!spoken.includes("باکس 3 را گفتیم"), "the last box has no bridge after it");
+  // The renderer's copy button hands out exactly this text (shared voicesSpokenText).
+  const scripts = next.voices!.boxes.map((box) => (box.scriptFa ?? "").trim());
+  assert.ok(spoken.includes(voicesSpokenText(scripts)), "the request text contains the shared spoken text verbatim");
   const doc = readVoicesStore(projectId);
   assert.equal(doc.take?.origin, "tts");
   assert.equal(doc.take?.extension, "mp3");
@@ -547,4 +551,14 @@ test("recording in the Studio: one take of every box, with the script fingerprin
   assert.ok(Math.abs((doc.take?.durationMs ?? 0) - 6000) < 100);
   const final = voicesState(projectId, content).readiness;
   assert.equal(final.complete, true, final.blockersEn.join("; "));
+});
+
+test("voicesSpokenText: box scripts in order, spoken bridges, ttsText cleaning", () => {
+  const text = voicesSpokenText([" متنِ <اول> ", "متن دوم", "متن سوم"]);
+  assert.ok(text.startsWith("متنِ اول"), `strips <> and trims: ${JSON.stringify(text.slice(0, 20))}`);
+  assert.ok(text.includes("باکس 1 را گفتیم، می‌رویم سراغ باکس 2:"), "bridge 1→2");
+  assert.ok(text.includes("باکس 2 را گفتیم، می‌رویم سراغ باکس 3:"), "bridge 2→3");
+  assert.ok(!text.includes("باکس 3 را گفتیم"), "no bridge after the last box");
+  assert.ok(text.indexOf("باکس 1 را گفتیم") < text.indexOf("متن دوم"), "scripts stay in box order around the bridge");
+  assert.equal(voicesSpokenText([]), "", "no boxes → no text");
 });

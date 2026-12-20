@@ -369,6 +369,21 @@ export interface Mp3ConvertResult {
 /** Teacher voice recordings: mono 24 kHz, 64 kbps (speech only, half the size of the dialogue audio). */
 export const SPEECH_MP3_KBPS = 64;
 
+/**
+ * The spoken text of the single take: every box script in box order, with the
+ * spoken bridge between boxes («باکس ۱ را گفتیم، می‌رویم سراغ باکس ۲:»).
+ * This is exactly what `voicesRequest` sends to Gemini — the Studio's copy
+ * button hands the same text to the operator for any other TTS service.
+ */
+export function voicesSpokenText(scripts: readonly string[]): string {
+  return scripts
+    .map((text, index) => {
+      const bridge = index + 1 < scripts.length ? `\n\nباکس ${index + 1} را گفتیم، می‌رویم سراغ باکس ${index + 2}:\n\n` : "";
+      return `${ttsText(text)}${bridge}`;
+    })
+    .join("");
+}
+
 export interface VoicesTtsPlan {
   boxes: number;
   characters: number;
