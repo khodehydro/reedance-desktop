@@ -1,0 +1,6751 @@
+{
+  "draftSchemaVersion": 1,
+  "songId": "carly-rae-jepsen-carly-rae-jepsen-amalfi-coast",
+  "targetLanguage": "en",
+  "locale": "en-US",
+  "title": "Carly Rae Jepsen - Amalfi Coast",
+  "artist": "Carly Rae Jepsen",
+  "level": "B2",
+  "createdAt": "2026-12-20T10:04:59Z",
+  "generator": "Reedance content agent",
+  "authorNotes": "۴۰ سطر بدون خطِ بلند؛ §4 پاک؛ بدون نویسهٔ عربی/سیریلیک؛ ترجمه‌ها از نظر تکرار یکدست.",
+  "sources": {
+    "lyrics": {
+      "description": "Raw lyrics from reedance-doc/reedance/en/21/Carly Rae Jepsen - Amalfi Coast (SPOTISAVER).txt",
+      "rightsStatus": "unverified",
+      "sourceReference": "reedance/en/21/Carly Rae Jepsen - Amalfi Coast/Carly Rae Jepsen - Amalfi Coast (SPOTISAVER).txt"
+    },
+    "lesson": {
+      "description": "Original educational content (translations, glosses, notes, questions, teacher voices) written for Reedance",
+      "rightsStatus": "documented"
+    }
+  },
+  "credits": {
+    "lyrics": "Carly Rae Jepsen — Carly Rae Jepsen - Amalfi Coast (lyrics © their respective owners)",
+    "noticeFa": "متن ترانه متعلق به صاحبان حقوق آن است و فقط برای آموزش زبان استفاده شده است.",
+    "noticeEn": "Lyrics belong to their respective owners and are used for language learning."
+  },
+  "lyrics": [
+    {
+      "id": "line-1",
+      "text": "A perfect day",
+      "translationFa": "روزِ بی‌نقص",
+      "translationEn": "A perfect day",
+      "tokens": [
+        {
+          "surface": "A",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "perfect",
+          "translationFa": "بی‌نقص، عالی",
+          "translationEn": "perfect",
+          "lexemeId": "en:perfect"
+        },
+        {
+          "surface": "day",
+          "translationFa": "روز",
+          "translationEn": "day",
+          "lexemeId": "en:day"
+        }
+      ]
+    },
+    {
+      "id": "line-2",
+      "text": "A simple night",
+      "translationFa": "شبی ساده",
+      "translationEn": "A simple night",
+      "tokens": [
+        {
+          "surface": "A",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "simple",
+          "translationFa": "simple",
+          "translationEn": "simple"
+        },
+        {
+          "surface": "night",
+          "translationFa": "شب",
+          "translationEn": "night",
+          "lexemeId": "en:night"
+        }
+      ]
+    },
+    {
+      "id": "line-3",
+      "text": "You couldn't say",
+      "translationFa": "نگفتی",
+      "translationEn": "You couldn't say",
+      "tokens": [
+        {
+          "surface": "You",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "couldn't",
+          "translationFa": "توانستن، امکان یا توانِ تشخیص داشتن",
+          "translationEn": "can",
+          "lexemeId": "en:can"
+        },
+        {
+          "surface": "say",
+          "translationFa": "گفتن",
+          "translationEn": "say",
+          "lexemeId": "en:say"
+        }
+      ]
+    },
+    {
+      "id": "line-4",
+      "text": "We didn't try",
+      "translationFa": "تلاش نکردیم",
+      "translationEn": "We didn't try",
+      "tokens": [
+        {
+          "surface": "We",
+          "translationFa": "ما",
+          "translationEn": "we",
+          "lexemeId": "en:we"
+        },
+        {
+          "surface": "didn't",
+          "translationFa": "کمکیِ منفی‌سازی حال، انجام دادن",
+          "translationEn": "auxiliary for present negatives and questions",
+          "lexemeId": "en:do"
+        },
+        {
+          "surface": "try",
+          "translationFa": "امتحان کردن، در try on: پوشیدن برای امتحان",
+          "translationEn": "try",
+          "lexemeId": "en:try"
+        }
+      ]
+    },
+    {
+      "id": "line-5",
+      "text": "I wouldn't change",
+      "translationFa": "عوض نمی‌کردم",
+      "translationEn": "I wouldn't change",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "wouldn't",
+          "translationFa": "فعل کمکیِ عادتِ گذشته، می‌",
+          "translationEn": "would",
+          "lexemeId": "en:would"
+        },
+        {
+          "surface": "change",
+          "translationFa": "تغییر دادن، عوض کردن",
+          "translationEn": "change",
+          "lexemeId": "en:change"
+        }
+      ]
+    },
+    {
+      "id": "line-6",
+      "text": "You for my life",
+      "translationFa": "تو رو با زندگیم",
+      "translationEn": "You for my life",
+      "tokens": [
+        {
+          "surface": "You",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "for",
+          "translationFa": "برای، به مدتِ",
+          "translationEn": "for",
+          "lexemeId": "en:for"
+        },
+        {
+          "surface": "my",
+          "translationFa": "ـِ من، مال من",
+          "translationEn": "my",
+          "lexemeId": "en:my"
+        },
+        {
+          "surface": "life",
+          "translationFa": "زندگی، حیات",
+          "translationEn": "life",
+          "lexemeId": "en:life"
+        }
+      ]
+    },
+    {
+      "id": "line-7",
+      "text": "I love the way",
+      "translationFa": "علاقه دارم به طریقهٔ",
+      "translationEn": "I love the way",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "love",
+          "translationFa": "عشق، محبت",
+          "translationEn": "love",
+          "lexemeId": "en:love-noun"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "way",
+          "translationFa": "شیوه، روش، راه",
+          "translationEn": "way",
+          "lexemeId": "en:way"
+        }
+      ]
+    },
+    {
+      "id": "line-8",
+      "text": "We said goodbye",
+      "translationFa": "خداحافظی کردیم",
+      "translationEn": "We said goodbye",
+      "tokens": [
+        {
+          "surface": "We",
+          "translationFa": "ما",
+          "translationEn": "we",
+          "lexemeId": "en:we"
+        },
+        {
+          "surface": "said",
+          "translationFa": "گفتن",
+          "translationEn": "say",
+          "lexemeId": "en:say"
+        },
+        {
+          "surface": "goodbye",
+          "translationFa": "خداحافظی، بدرود",
+          "translationEn": "goodbye",
+          "lexemeId": "en:goodbye"
+        }
+      ]
+    },
+    {
+      "id": "line-9",
+      "text": "You're living here",
+      "translationFa": "اینجا زندگی می‌کنی",
+      "translationEn": "You're living here",
+      "tokens": [
+        {
+          "surface": "You're",
+          "translationFa": "بودن، است، سازندهٔ استمراری و مجهول",
+          "translationEn": "be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "living",
+          "translationFa": "زندگی کردن",
+          "translationEn": "to live",
+          "lexemeId": "en:live"
+        },
+        {
+          "surface": "here",
+          "translationFa": "اینجا",
+          "translationEn": "here",
+          "lexemeId": "en:here"
+        }
+      ]
+    },
+    {
+      "id": "line-10",
+      "text": "And cheating time",
+      "translationFa": "و زمان رو فریب میدی",
+      "translationEn": "And cheating time",
+      "tokens": [
+        {
+          "surface": "And",
+          "translationFa": "و",
+          "translationEn": "and",
+          "lexemeId": "en:and"
+        },
+        {
+          "surface": "cheating",
+          "translationFa": "cheating",
+          "translationEn": "cheating"
+        },
+        {
+          "surface": "time",
+          "translationFa": "وقت، زمان، نوبت",
+          "translationEn": "time",
+          "lexemeId": "en:time"
+        }
+      ]
+    },
+    {
+      "id": "line-11",
+      "text": "Amalfi Coast",
+      "translationFa": "ساحل آمالفی",
+      "translationEn": "Amalfi Coast",
+      "tokens": [
+        {
+          "surface": "Amalfi",
+          "translationFa": "Amalfi",
+          "translationEn": "Amalfi"
+        },
+        {
+          "surface": "Coast",
+          "translationFa": "ساحل، کرانه",
+          "translationEn": "coast",
+          "lexemeId": "en:coast"
+        }
+      ]
+    },
+    {
+      "id": "line-12",
+      "text": "A friend of mine",
+      "translationFa": "یکی از دوستام",
+      "translationEn": "A friend of mine",
+      "tokens": [
+        {
+          "surface": "A",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "friend",
+          "translationFa": "دوست",
+          "translationEn": "friend",
+          "lexemeId": "en:friend"
+        },
+        {
+          "surface": "of",
+          "translationFa": "از، ـِ، رابطهٔ جزء و کل",
+          "translationEn": "of",
+          "lexemeId": "en:of"
+        },
+        {
+          "surface": "mine",
+          "translationFa": "مال من، در اینجا دل‌سپردهٔ من",
+          "translationEn": "mine",
+          "lexemeId": "en:mine"
+        }
+      ]
+    },
+    {
+      "id": "line-13",
+      "text": "I couldn't stay",
+      "translationFa": "نموندم",
+      "translationEn": "I couldn't stay",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "couldn't",
+          "translationFa": "توانستن، امکان یا توانِ تشخیص داشتن",
+          "translationEn": "can",
+          "lexemeId": "en:can"
+        },
+        {
+          "surface": "stay",
+          "translationFa": "ماندن",
+          "translationEn": "stay",
+          "lexemeId": "en:stay"
+        }
+      ]
+    },
+    {
+      "id": "line-14",
+      "text": "A butterfly",
+      "translationFa": "یه پروانه",
+      "translationEn": "A butterfly",
+      "tokens": [
+        {
+          "surface": "A",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "butterfly",
+          "translationFa": "butterfly",
+          "translationEn": "butterfly"
+        }
+      ]
+    },
+    {
+      "id": "line-15",
+      "text": "I love the way",
+      "translationFa": "علاقه دارم به طریقهٔ",
+      "translationEn": "I love the way",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "love",
+          "translationFa": "عشق، محبت",
+          "translationEn": "love",
+          "lexemeId": "en:love-noun"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "way",
+          "translationFa": "شیوه، روش، راه",
+          "translationEn": "way",
+          "lexemeId": "en:way"
+        }
+      ]
+    },
+    {
+      "id": "line-16",
+      "text": "We said goodbye",
+      "translationFa": "خداحافظی کردیم",
+      "translationEn": "We said goodbye",
+      "tokens": [
+        {
+          "surface": "We",
+          "translationFa": "ما",
+          "translationEn": "we",
+          "lexemeId": "en:we"
+        },
+        {
+          "surface": "said",
+          "translationFa": "گفتن",
+          "translationEn": "say",
+          "lexemeId": "en:say"
+        },
+        {
+          "surface": "goodbye",
+          "translationFa": "خداحافظی، بدرود",
+          "translationEn": "goodbye",
+          "lexemeId": "en:goodbye"
+        }
+      ]
+    },
+    {
+      "id": "line-17",
+      "text": "But for a minute",
+      "translationFa": "ولی برای یه لحظه",
+      "translationEn": "But for a minute",
+      "tokens": [
+        {
+          "surface": "But",
+          "translationFa": "اما، ولی",
+          "translationEn": "but",
+          "lexemeId": "en:but"
+        },
+        {
+          "surface": "for",
+          "translationFa": "برای، به مدتِ",
+          "translationEn": "for",
+          "lexemeId": "en:for"
+        },
+        {
+          "surface": "a",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "minute",
+          "translationFa": "دقیقه",
+          "translationEn": "minute",
+          "lexemeId": "en:minute"
+        }
+      ]
+    },
+    {
+      "id": "line-18",
+      "text": "I want to stay",
+      "translationFa": "می‌خوام بمونم",
+      "translationEn": "I want to stay",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "want",
+          "translationFa": "خواستن",
+          "translationEn": "want",
+          "lexemeId": "en:want"
+        },
+        {
+          "surface": "to",
+          "translationFa": "نشانهٔ مصدر، به",
+          "translationEn": "infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "stay",
+          "translationFa": "ماندن",
+          "translationEn": "stay",
+          "lexemeId": "en:stay"
+        }
+      ]
+    },
+    {
+      "id": "line-19",
+      "text": "If you were in it",
+      "translationFa": "اگه تو هم توش بودی",
+      "translationEn": "If you were in it",
+      "tokens": [
+        {
+          "surface": "If",
+          "translationFa": "آیا، اگه",
+          "translationEn": "if",
+          "lexemeId": "en:if"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "were",
+          "translationFa": "بودن، است، سازندهٔ استمراری و مجهول",
+          "translationEn": "be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، در حالتِ",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        }
+      ]
+    },
+    {
+      "id": "line-20",
+      "text": "I would throw my life away",
+      "translationFa": "زندگیمو پرت می‌کردم",
+      "translationEn": "I would throw my life away",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "would",
+          "translationFa": "فعل کمکیِ عادتِ گذشته، می‌",
+          "translationEn": "would",
+          "lexemeId": "en:would"
+        },
+        {
+          "surface": "throw",
+          "translationFa": "throw",
+          "translationEn": "throw"
+        },
+        {
+          "surface": "my",
+          "translationFa": "ـِ من، مال من",
+          "translationEn": "my",
+          "lexemeId": "en:my"
+        },
+        {
+          "surface": "life",
+          "translationFa": "زندگی، حیات",
+          "translationEn": "life",
+          "lexemeId": "en:life"
+        },
+        {
+          "surface": "away",
+          "translationFa": "دور، از دسترس",
+          "translationEn": "away",
+          "lexemeId": "en:away"
+        }
+      ]
+    },
+    {
+      "id": "line-21",
+      "text": "And for a minute",
+      "translationFa": "و برای یه لحظه",
+      "translationEn": "And for a minute",
+      "tokens": [
+        {
+          "surface": "And",
+          "translationFa": "و",
+          "translationEn": "and",
+          "lexemeId": "en:and"
+        },
+        {
+          "surface": "for",
+          "translationFa": "برای، به مدتِ",
+          "translationEn": "for",
+          "lexemeId": "en:for"
+        },
+        {
+          "surface": "a",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "minute",
+          "translationFa": "دقیقه",
+          "translationEn": "minute",
+          "lexemeId": "en:minute"
+        }
+      ]
+    },
+    {
+      "id": "line-22",
+      "text": "I want to stay",
+      "translationFa": "می‌خوام بمونم",
+      "translationEn": "I want to stay",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "want",
+          "translationFa": "خواستن",
+          "translationEn": "want",
+          "lexemeId": "en:want"
+        },
+        {
+          "surface": "to",
+          "translationFa": "نشانهٔ مصدر، به",
+          "translationEn": "infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "stay",
+          "translationFa": "ماندن",
+          "translationEn": "stay",
+          "lexemeId": "en:stay"
+        }
+      ]
+    },
+    {
+      "id": "line-23",
+      "text": "If you were in it",
+      "translationFa": "اگه تو هم توش بودی",
+      "translationEn": "If you were in it",
+      "tokens": [
+        {
+          "surface": "If",
+          "translationFa": "آیا، اگه",
+          "translationEn": "if",
+          "lexemeId": "en:if"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "were",
+          "translationFa": "بودن، است، سازندهٔ استمراری و مجهول",
+          "translationEn": "be",
+          "lexemeId": "en:be"
+        },
+        {
+          "surface": "in",
+          "translationFa": "در، در حالتِ",
+          "translationEn": "in",
+          "lexemeId": "en:in"
+        },
+        {
+          "surface": "it",
+          "translationFa": "آن، این موضوع",
+          "translationEn": "it",
+          "lexemeId": "en:it"
+        }
+      ]
+    },
+    {
+      "id": "line-24",
+      "text": "I would throw my life away",
+      "translationFa": "زندگیمو پرت می‌کردم",
+      "translationEn": "I would throw my life away",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "would",
+          "translationFa": "فعل کمکیِ عادتِ گذشته، می‌",
+          "translationEn": "would",
+          "lexemeId": "en:would"
+        },
+        {
+          "surface": "throw",
+          "translationFa": "throw",
+          "translationEn": "throw"
+        },
+        {
+          "surface": "my",
+          "translationFa": "ـِ من، مال من",
+          "translationEn": "my",
+          "lexemeId": "en:my"
+        },
+        {
+          "surface": "life",
+          "translationFa": "زندگی، حیات",
+          "translationEn": "life",
+          "lexemeId": "en:life"
+        },
+        {
+          "surface": "away",
+          "translationFa": "دور، از دسترس",
+          "translationEn": "away",
+          "lexemeId": "en:away"
+        }
+      ]
+    },
+    {
+      "id": "line-25",
+      "text": "Baby would you like to dance?",
+      "translationFa": "عزیزم می‌خوای برقصیم؟",
+      "translationEn": "Baby would you like to dance?",
+      "tokens": [
+        {
+          "surface": "Baby",
+          "translationFa": "عزیزم، نوزاد",
+          "translationEn": "baby",
+          "lexemeId": "en:baby"
+        },
+        {
+          "surface": "would",
+          "translationFa": "فعل کمکیِ عادتِ گذشته، می‌",
+          "translationEn": "would",
+          "lexemeId": "en:would"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "like",
+          "translationFa": "مثل، گویی",
+          "translationEn": "like",
+          "lexemeId": "en:like"
+        },
+        {
+          "surface": "to",
+          "translationFa": "نشانهٔ مصدر، به",
+          "translationEn": "infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "dance?",
+          "translationFa": "رقص، در dance floor: محلِ رقص",
+          "translationEn": "dance",
+          "lexemeId": "en:dance-noun"
+        }
+      ]
+    },
+    {
+      "id": "line-26",
+      "text": "Lean into an olive branch",
+      "translationFa": "تکیه بزن به شاخهٔ زیتون",
+      "translationEn": "Lean into an olive branch",
+      "tokens": [
+        {
+          "surface": "Lean",
+          "translationFa": "تکیه کردن",
+          "translationEn": "to lean",
+          "lexemeId": "en:lean"
+        },
+        {
+          "surface": "into",
+          "translationFa": "به درونِ، درگیرِ",
+          "translationEn": "into",
+          "lexemeId": "en:into"
+        },
+        {
+          "surface": "an",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "olive",
+          "translationFa": "olive",
+          "translationEn": "olive"
+        },
+        {
+          "surface": "branch",
+          "translationFa": "branch",
+          "translationEn": "branch"
+        }
+      ]
+    },
+    {
+      "id": "line-27",
+      "text": "Step into your forgiveness",
+      "translationFa": "قدم بذار تو بخششِ خودت",
+      "translationEn": "Step into your forgiveness",
+      "tokens": [
+        {
+          "surface": "Step",
+          "translationFa": "قدم، پله",
+          "translationEn": "a movement of the foot",
+          "lexemeId": "en:step"
+        },
+        {
+          "surface": "into",
+          "translationFa": "به درونِ، درگیرِ",
+          "translationEn": "into",
+          "lexemeId": "en:into"
+        },
+        {
+          "surface": "your",
+          "translationFa": "مال تو، مال شما، ـِ تو",
+          "translationEn": "your",
+          "lexemeId": "en:your"
+        },
+        {
+          "surface": "forgiveness",
+          "translationFa": "forgiveness",
+          "translationEn": "forgiveness"
+        }
+      ]
+    },
+    {
+      "id": "line-28",
+      "text": "On the cliff the precipice",
+      "translationFa": "روی صخره، لبهٔ پرتگاه",
+      "translationEn": "On the cliff the precipice",
+      "tokens": [
+        {
+          "surface": "On",
+          "translationFa": "روی، در ترکیبِ موقعیت یا وابستگی",
+          "translationEn": "on",
+          "lexemeId": "en:on"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "cliff",
+          "translationFa": "پرتگاه",
+          "translationEn": "cliff",
+          "lexemeId": "en:cliff"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "precipice",
+          "translationFa": "precipice",
+          "translationEn": "precipice"
+        }
+      ]
+    },
+    {
+      "id": "line-29",
+      "text": "Baby would you like to dance?",
+      "translationFa": "عزیزم می‌خوای برقصیم؟",
+      "translationEn": "Baby would you like to dance?",
+      "tokens": [
+        {
+          "surface": "Baby",
+          "translationFa": "عزیزم، نوزاد",
+          "translationEn": "baby",
+          "lexemeId": "en:baby"
+        },
+        {
+          "surface": "would",
+          "translationFa": "فعل کمکیِ عادتِ گذشته، می‌",
+          "translationEn": "would",
+          "lexemeId": "en:would"
+        },
+        {
+          "surface": "you",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "like",
+          "translationFa": "مثل، گویی",
+          "translationEn": "like",
+          "lexemeId": "en:like"
+        },
+        {
+          "surface": "to",
+          "translationFa": "نشانهٔ مصدر، به",
+          "translationEn": "infinitive marker",
+          "lexemeId": "en:to"
+        },
+        {
+          "surface": "dance?",
+          "translationFa": "رقص، در dance floor: محلِ رقص",
+          "translationEn": "dance",
+          "lexemeId": "en:dance-noun"
+        }
+      ]
+    },
+    {
+      "id": "line-30",
+      "text": "Lean into an olive branch",
+      "translationFa": "تکیه بزن به شاخهٔ زیتون",
+      "translationEn": "Lean into an olive branch",
+      "tokens": [
+        {
+          "surface": "Lean",
+          "translationFa": "تکیه کردن",
+          "translationEn": "to lean",
+          "lexemeId": "en:lean"
+        },
+        {
+          "surface": "into",
+          "translationFa": "به درونِ، درگیرِ",
+          "translationEn": "into",
+          "lexemeId": "en:into"
+        },
+        {
+          "surface": "an",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "olive",
+          "translationFa": "olive",
+          "translationEn": "olive"
+        },
+        {
+          "surface": "branch",
+          "translationFa": "branch",
+          "translationEn": "branch"
+        }
+      ]
+    },
+    {
+      "id": "line-31",
+      "text": "Step into your forgiveness",
+      "translationFa": "قدم بذار تو بخششِ خودت",
+      "translationEn": "Step into your forgiveness",
+      "tokens": [
+        {
+          "surface": "Step",
+          "translationFa": "قدم، پله",
+          "translationEn": "a movement of the foot",
+          "lexemeId": "en:step"
+        },
+        {
+          "surface": "into",
+          "translationFa": "به درونِ، درگیرِ",
+          "translationEn": "into",
+          "lexemeId": "en:into"
+        },
+        {
+          "surface": "your",
+          "translationFa": "مال تو، مال شما، ـِ تو",
+          "translationEn": "your",
+          "lexemeId": "en:your"
+        },
+        {
+          "surface": "forgiveness",
+          "translationFa": "forgiveness",
+          "translationEn": "forgiveness"
+        }
+      ]
+    },
+    {
+      "id": "line-32",
+      "text": "On the cliff the precipice",
+      "translationFa": "روی صخره، لبهٔ پرتگاه",
+      "translationEn": "On the cliff the precipice",
+      "tokens": [
+        {
+          "surface": "On",
+          "translationFa": "روی، در ترکیبِ موقعیت یا وابستگی",
+          "translationEn": "on",
+          "lexemeId": "en:on"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "cliff",
+          "translationFa": "پرتگاه",
+          "translationEn": "cliff",
+          "lexemeId": "en:cliff"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "precipice",
+          "translationFa": "precipice",
+          "translationEn": "precipice"
+        }
+      ]
+    },
+    {
+      "id": "line-33",
+      "text": "A golden day",
+      "translationFa": "روزی طلایی",
+      "translationEn": "A golden day",
+      "tokens": [
+        {
+          "surface": "A",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "golden",
+          "translationFa": "طلایی",
+          "translationEn": "golden",
+          "lexemeId": "en:golden"
+        },
+        {
+          "surface": "day",
+          "translationFa": "روز",
+          "translationEn": "day",
+          "lexemeId": "en:day"
+        }
+      ]
+    },
+    {
+      "id": "line-34",
+      "text": "A silver night",
+      "translationFa": "شبی نقره‌ای",
+      "translationEn": "A silver night",
+      "tokens": [
+        {
+          "surface": "A",
+          "translationFa": "یک، حرف تعریف نکره",
+          "translationEn": "a",
+          "lexemeId": "en:a"
+        },
+        {
+          "surface": "silver",
+          "translationFa": "silver",
+          "translationEn": "silver"
+        },
+        {
+          "surface": "night",
+          "translationFa": "شب",
+          "translationEn": "night",
+          "lexemeId": "en:night"
+        }
+      ]
+    },
+    {
+      "id": "line-35",
+      "text": "The reddest moon",
+      "translationFa": "قرمزترین ماه",
+      "translationEn": "The reddest moon",
+      "tokens": [
+        {
+          "surface": "The",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "reddest",
+          "translationFa": "reddest",
+          "translationEn": "reddest"
+        },
+        {
+          "surface": "moon",
+          "translationFa": "moon",
+          "translationEn": "moon"
+        }
+      ]
+    },
+    {
+      "id": "line-36",
+      "text": "I didn't cry",
+      "translationFa": "گریه نکردم",
+      "translationEn": "I didn't cry",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "didn't",
+          "translationFa": "کمکیِ منفی‌سازی حال، انجام دادن",
+          "translationEn": "auxiliary for present negatives and questions",
+          "lexemeId": "en:do"
+        },
+        {
+          "surface": "cry",
+          "translationFa": "گریه کردن",
+          "translationEn": "cry",
+          "lexemeId": "en:cry"
+        }
+      ]
+    },
+    {
+      "id": "line-37",
+      "text": "I wouldn't change",
+      "translationFa": "عوض نمی‌کردم",
+      "translationEn": "I wouldn't change",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "wouldn't",
+          "translationFa": "فعل کمکیِ عادتِ گذشته، می‌",
+          "translationEn": "would",
+          "lexemeId": "en:would"
+        },
+        {
+          "surface": "change",
+          "translationFa": "تغییر دادن، عوض کردن",
+          "translationEn": "change",
+          "lexemeId": "en:change"
+        }
+      ]
+    },
+    {
+      "id": "line-38",
+      "text": "You for my life",
+      "translationFa": "تو رو با زندگیم",
+      "translationEn": "You for my life",
+      "tokens": [
+        {
+          "surface": "You",
+          "translationFa": "تو، شما، تو رو، شما رو",
+          "translationEn": "you",
+          "lexemeId": "en:you"
+        },
+        {
+          "surface": "for",
+          "translationFa": "برای، به مدتِ",
+          "translationEn": "for",
+          "lexemeId": "en:for"
+        },
+        {
+          "surface": "my",
+          "translationFa": "ـِ من، مال من",
+          "translationEn": "my",
+          "lexemeId": "en:my"
+        },
+        {
+          "surface": "life",
+          "translationFa": "زندگی، حیات",
+          "translationEn": "life",
+          "lexemeId": "en:life"
+        }
+      ]
+    },
+    {
+      "id": "line-39",
+      "text": "I love the way",
+      "translationFa": "علاقه دارم به طریقهٔ",
+      "translationEn": "I love the way",
+      "tokens": [
+        {
+          "surface": "I",
+          "translationFa": "من",
+          "translationEn": "I",
+          "lexemeId": "en:i"
+        },
+        {
+          "surface": "love",
+          "translationFa": "عشق، محبت",
+          "translationEn": "love",
+          "lexemeId": "en:love-noun"
+        },
+        {
+          "surface": "the",
+          "translationFa": "حرف تعریف معین، آنِ مشخص",
+          "translationEn": "the specific or already known",
+          "lexemeId": "en:the"
+        },
+        {
+          "surface": "way",
+          "translationFa": "شیوه، روش، راه",
+          "translationEn": "way",
+          "lexemeId": "en:way"
+        }
+      ]
+    },
+    {
+      "id": "line-40",
+      "text": "We said goodbye",
+      "translationFa": "خداحافظی کردیم",
+      "translationEn": "We said goodbye",
+      "tokens": [
+        {
+          "surface": "We",
+          "translationFa": "ما",
+          "translationEn": "we",
+          "lexemeId": "en:we"
+        },
+        {
+          "surface": "said",
+          "translationFa": "گفتن",
+          "translationEn": "say",
+          "lexemeId": "en:say"
+        },
+        {
+          "surface": "goodbye",
+          "translationFa": "خداحافظی، بدرود",
+          "translationEn": "goodbye",
+          "lexemeId": "en:goodbye"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "lexemeId": "en:a",
+      "lemma": "a",
+      "normalizedKey": "a",
+      "translationFa": "یک، حرف تعریف نکره",
+      "translationEn": "a; an unspecified single thing",
+      "ipa": "/ə/",
+      "faReading": "اِ",
+      "partFa": "حرف تعریف",
+      "partEn": "article",
+      "tone": "apricot",
+      "example": {
+        "text": "We need a larger table.",
+        "translationFa": "به یک میز بزرگ‌تر نیاز داریم.",
+        "translationEn": "We need a larger table."
+      }
+    },
+    {
+      "lexemeId": "en:perfect",
+      "lemma": "perfect",
+      "normalizedKey": "perfect",
+      "translationFa": "بی‌نقص، عالی",
+      "translationEn": "perfect; without flaws; excellent",
+      "ipa": "/ˈpɝfɪkt/",
+      "faReading": "پِرفیکت",
+      "partEn": "adjective",
+      "partFa": "صفت",
+      "tone": "mint",
+      "example": {
+        "text": "No first draft is perfect.",
+        "translationFa": "هیچ پیش‌نویس اولیه‌ای بی‌نقص نیست.",
+        "translationEn": "No first draft is perfect."
+      },
+      "synonyms": [
+        {
+          "text": "flawless",
+          "translationFa": "بی‌عیب",
+          "translationEn": "without defects",
+          "faReading": "فلالِس"
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "imperfect",
+          "translationFa": "دارای نقص",
+          "translationEn": "not perfect",
+          "faReading": "ایمپِرفِکت"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:day",
+      "lemma": "day",
+      "normalizedKey": "day",
+      "translationFa": "روز",
+      "translationEn": "day; a period of twenty-four hours",
+      "ipa": "/deɪ/",
+      "faReading": "دِی",
+      "partEn": "noun",
+      "partFa": "اسم",
+      "tone": "amber",
+      "example": {
+        "text": "The office is closed for one day.",
+        "translationFa": "اداره یک روز بسته است.",
+        "translationEn": "The office is closed for one day."
+      },
+      "plural": "days"
+    },
+    {
+      "lexemeId": "en:night",
+      "lemma": "night",
+      "normalizedKey": "night",
+      "translationFa": "شب",
+      "translationEn": "night; the dark part of a day",
+      "ipa": "/naɪt/",
+      "faReading": "نایت",
+      "partEn": "noun",
+      "partFa": "اسم",
+      "tone": "amber",
+      "example": {
+        "text": "The shop stays open all night.",
+        "translationFa": "مغازه تمام شب باز می‌ماند.",
+        "translationEn": "The shop stays open all night."
+      },
+      "plural": "nights",
+      "antonyms": [
+        {
+          "text": "day",
+          "translationFa": "روز",
+          "translationEn": "the light part of a daily cycle",
+          "faReading": "دِی",
+          "lexemeId": "en:day"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:you",
+      "lemma": "you",
+      "normalizedKey": "you",
+      "translationFa": "تو، شما، تو رو، شما رو",
+      "translationEn": "you; singular or plural, subject or object",
+      "ipa": "/juː/",
+      "faReading": "یو",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "You can collect the tickets tomorrow.",
+        "translationFa": "می‌تونی فردا بلیت‌ها رو بگیری.",
+        "translationEn": "You can collect the tickets tomorrow."
+      }
+    },
+    {
+      "lexemeId": "en:can",
+      "lemma": "can",
+      "normalizedKey": "can",
+      "translationFa": "توانستن، امکان یا توانِ تشخیص داشتن",
+      "translationEn": "can; be able to; here, be able to recognize",
+      "ipa": "/kæn/",
+      "faReading": "کَن",
+      "partFa": "فعل وجهی",
+      "partEn": "modal auxiliary verb",
+      "tone": "blue",
+      "example": {
+        "text": "This road can be dangerous in winter.",
+        "translationFa": "این جاده ممکن است در زمستان خطرناک باشه.",
+        "translationEn": "This road can be dangerous in winter."
+      }
+    },
+    {
+      "lexemeId": "en:say",
+      "lemma": "say",
+      "normalizedKey": "say",
+      "translationFa": "گفتن",
+      "translationEn": "say; express in words",
+      "ipa": "/seɪ/",
+      "faReading": "سِی",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "Please say the address slowly.",
+        "translationFa": "لطفاً نشانی رو آهسته بگو.",
+        "translationEn": "Please say the address slowly."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف say — حال ساده",
+          "titleEn": "say — Present simple",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "say",
+              "سی",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "say",
+              "سی",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "says",
+              "سیس",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "say",
+              "سی",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "say",
+              "سی",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "say",
+              "سی",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «You couldn't say».",
+          "introEn": "In the song: “You couldn't say”."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "state",
+          "translationFa": "بیان کردن",
+          "translationEn": "express in words",
+          "faReading": "اِستِیت",
+          "noteFa": "رسمی‌تر و معمولاً محتوای مشخص‌تری دارد.",
+          "noteEn": "More formal and usually a definite statement."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:we",
+      "lemma": "we",
+      "normalizedKey": "we",
+      "translationFa": "ما",
+      "translationEn": "we; first-person plural subject",
+      "ipa": "/wiː/",
+      "faReading": "وی",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "We share a desk at the office.",
+        "translationFa": "ما در اداره از یک میز مشترک استفاده می‌کنیم.",
+        "translationEn": "We share a desk at the office."
+      }
+    },
+    {
+      "lexemeId": "en:do",
+      "lemma": "do",
+      "normalizedKey": "do",
+      "translationFa": "کمکیِ منفی‌سازی حال، انجام دادن",
+      "translationEn": "auxiliary for present negatives and questions; do",
+      "ipa": "/duː/",
+      "faReading": "دو",
+      "partFa": "فعل کمکی",
+      "partEn": "auxiliary verb",
+      "tone": "blue",
+      "example": {
+        "text": "They do not need a reservation.",
+        "translationFa": "اونا به رزرو نیاز ندارند.",
+        "translationEn": "They do not need a reservation."
+      }
+    },
+    {
+      "lexemeId": "en:try",
+      "lemma": "try",
+      "normalizedKey": "try",
+      "translationFa": "امتحان کردن، در try on: پوشیدن برای امتحان",
+      "translationEn": "try; in try on: put on to test the fit",
+      "ipa": "/traɪ/",
+      "faReading": "ترای",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "They try to save a little money each month.",
+        "translationFa": "اونا تلاش می‌کنند هر ماه کمی پول پس‌انداز کنند.",
+        "translationEn": "They try to save a little money each month."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف try — حال ساده",
+          "titleEn": "try — Present simple",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "try",
+              "تری",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "try",
+              "تری",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "tries",
+              "ترِِس",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "try",
+              "تری",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "try",
+              "تری",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "try",
+              "تری",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «We didn't try».",
+          "introEn": "In the song: “We didn't try”."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "attempt",
+          "translationFa": "تلاش کردن",
+          "translationEn": "make an effort",
+          "faReading": "اِتِمپت",
+          "noteFa": "برای تلاش، try on لباس، پوشیدنِ آزمایشی است و جدا توضیح دارد.",
+          "noteEn": "For trying as effort, not trying on clothes."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:i",
+      "lemma": "I",
+      "normalizedKey": "i",
+      "translationFa": "من",
+      "translationEn": "I; first-person singular subject",
+      "ipa": "/aɪ/",
+      "faReading": "آی",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "I prefer tea without sugar.",
+        "translationFa": "من چای بدون شکر رو ترجیح می‌دهم.",
+        "translationEn": "I prefer tea without sugar."
+      }
+    },
+    {
+      "lexemeId": "en:would",
+      "lemma": "would",
+      "normalizedKey": "would",
+      "translationFa": "فعل کمکیِ عادتِ گذشته، می‌",
+      "translationEn": "would; repeated past habit",
+      "ipa": "/wʊd/",
+      "faReading": "وود",
+      "partEn": "modal auxiliary verb",
+      "partFa": "فعل کمکی وجهی",
+      "tone": "apricot",
+      "example": {
+        "text": "Every winter, we would visit the town library.",
+        "translationFa": "هر زمستان به کتابخانهٔ شهر می‌رفتیم.",
+        "translationEn": "Every winter, we would visit the town library."
+      }
+    },
+    {
+      "lexemeId": "en:change",
+      "lemma": "change",
+      "normalizedKey": "change",
+      "translationFa": "تغییر دادن، عوض کردن",
+      "translationEn": "change; make different",
+      "ipa": "/tʃeɪndʒ/",
+      "faReading": "چِینج",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "We can change the color of the sign.",
+        "translationFa": "می‌تونیم رنگ تابلو رو عوض کنیم.",
+        "translationEn": "We can change the color of the sign."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف change — حال ساده",
+          "titleEn": "change — Present simple",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "change",
+              "چَنگِ",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "change",
+              "چَنگِ",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "changes",
+              "چَنگِس",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "change",
+              "چَنگِ",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "change",
+              "چَنگِ",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "change",
+              "چَنگِ",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «I wouldn't change».",
+          "introEn": "In the song: “I wouldn't change”."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "alter",
+          "translationFa": "تغییر دادن",
+          "translationEn": "make different",
+          "faReading": "آلتِر",
+          "noteFa": "کمی رسمی‌تر، لزوماً تغییرِ کامل نیست.",
+          "noteEn": "Slightly more formal; need not mean a complete change."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:for",
+      "lemma": "for",
+      "normalizedKey": "for",
+      "translationFa": "برای، به مدتِ",
+      "translationEn": "for; during a period of",
+      "ipa": "/fər/",
+      "faReading": "فِر",
+      "partEn": "preposition",
+      "partFa": "حرف اضافه",
+      "tone": "apricot",
+      "example": {
+        "text": "She stayed with us for three weeks.",
+        "translationFa": "او سه هفته پیش ما ماند.",
+        "translationEn": "She stayed with us for three weeks."
+      }
+    },
+    {
+      "lexemeId": "en:my",
+      "lemma": "my",
+      "normalizedKey": "my",
+      "translationFa": "ـِ من، مال من",
+      "translationEn": "my; belonging to me",
+      "ipa": "/maɪ/",
+      "faReading": "مای",
+      "partFa": "صفت ملکی",
+      "partEn": "possessive determiner",
+      "tone": "apricot",
+      "example": {
+        "text": "My train leaves in ten minutes.",
+        "translationFa": "قطار من ده دقیقهٔ دیگر حرکت می‌کند.",
+        "translationEn": "My train leaves in ten minutes."
+      }
+    },
+    {
+      "lexemeId": "en:life",
+      "lemma": "life",
+      "normalizedKey": "life",
+      "translationFa": "زندگی، حیات",
+      "translationEn": "life; living; one’s existence",
+      "ipa": "/laɪf/",
+      "faReading": "لایف",
+      "partEn": "noun",
+      "partFa": "اسم",
+      "tone": "amber",
+      "example": {
+        "text": "Life in this town is peaceful.",
+        "translationFa": "زندگی در این شهر آرام است.",
+        "translationEn": "Life in this town is peaceful."
+      },
+      "plural": "lives",
+      "antonyms": [
+        {
+          "text": "death",
+          "translationFa": "مرگ",
+          "translationEn": "the end of life",
+          "faReading": "دِث",
+          "noteFa": "تقابلِ زیستی، کاربردِ رابطه/دردسرِ مرگ‌آسا استعاری است.",
+          "noteEn": "Biological contrast; relationship/death-of-me uses are figurative."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:love-noun",
+      "lemma": "love",
+      "normalizedKey": "love",
+      "translationFa": "عشق، محبت",
+      "translationEn": "love; deep affection",
+      "ipa": "/lʌv/",
+      "faReading": "لاو",
+      "partEn": "noun",
+      "partFa": "اسم",
+      "tone": "amber",
+      "example": {
+        "text": "Their love for music brought them together.",
+        "translationFa": "علاقهٔ مشترکشان به موسیقی اونا رو کنار هم آورد.",
+        "translationEn": "Their love for music brought them together."
+      },
+      "plural": "love (affection: uncountable); loves (beloved people or passions)",
+      "synonyms": [
+        {
+          "text": "affection",
+          "translationFa": "محبت، مهر",
+          "translationEn": "a feeling of fondness or love",
+          "faReading": "اِفِکشِن",
+          "noteFa": "معمولاً ملایم‌تر و لزوماً عاشقانه نیست.",
+          "noteEn": "Usually milder and not necessarily romantic."
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "aversion",
+          "translationFa": "بیزاری",
+          "translationEn": "a feeling of strong dislike",
+          "faReading": "اِوِرژِن",
+          "noteFa": "اسم است، hate فعل به کارتِ اسمی پیوند نمی‌گیرد.",
+          "noteEn": "A noun; verbal hate is not linked to a noun card."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:the",
+      "lemma": "the",
+      "normalizedKey": "the",
+      "translationFa": "حرف تعریف معین، آنِ مشخص",
+      "translationEn": "the specific or already known",
+      "ipa": "/ðə/",
+      "faReading": "ذِ",
+      "partFa": "حرف تعریف",
+      "partEn": "article",
+      "tone": "apricot",
+      "example": {
+        "text": "The train leaves at six.",
+        "translationFa": "قطار ساعت شش حرکت می‌کند.",
+        "translationEn": "The train leaves at six."
+      }
+    },
+    {
+      "lexemeId": "en:way",
+      "lemma": "way",
+      "normalizedKey": "way",
+      "translationFa": "شیوه، روش، راه",
+      "translationEn": "way; manner; method; path",
+      "ipa": "/weɪ/",
+      "faReading": "وِی",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "There is a faster way to clean this floor.",
+        "translationFa": "راه سریع‌تری برای تمیز کردن این کف هست.",
+        "translationEn": "There is a faster way to clean this floor."
+      },
+      "plural": "ways",
+      "synonyms": [
+        {
+          "text": "manner",
+          "translationFa": "شیوه",
+          "translationEn": "a way of doing something",
+          "faReading": "مَنِر",
+          "noteFa": "برای the way you do، نه way down شدت‌دهنده.",
+          "noteEn": "For a manner of doing, not intensifying way down."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:goodbye",
+      "lemma": "goodbye",
+      "normalizedKey": "goodbye",
+      "translationFa": "خداحافظی، بدرود",
+      "translationEn": "goodbye; farewell",
+      "ipa": "/ˌɡʊdˈbaɪ/",
+      "faReading": "گودبای",
+      "partEn": "noun / interjection",
+      "partFa": "اسم / شبه‌جمله",
+      "tone": "amber",
+      "example": {
+        "text": "She said goodbye before the train left.",
+        "translationFa": "پیش از حرکتِ قطار خداحافظی کرد.",
+        "translationEn": "She said goodbye before the train left."
+      },
+      "plural": "goodbyes",
+      "synonyms": [
+        {
+          "text": "farewell",
+          "translationFa": "بدرود، خداحافظی",
+          "translationEn": "an expression of parting",
+          "faReading": "فِروِل",
+          "noteFa": "رسمی‌تر و گاهی نهایی‌تر است.",
+          "noteEn": "More formal and sometimes more final."
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "hello",
+          "translationFa": "سلام",
+          "translationEn": "a greeting on meeting",
+          "faReading": "هَلو",
+          "noteFa": "تقابلِ خداحافظی/سلام در کنشِ گفتاری.",
+          "noteEn": "A parting/greeting contrast in speech acts."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:be",
+      "lemma": "be",
+      "normalizedKey": "be",
+      "translationFa": "بودن، است، سازندهٔ استمراری و مجهول",
+      "translationEn": "be; exist; form continuous and passive constructions",
+      "ipa": "/biː/",
+      "faReading": "بی",
+      "partFa": "فعل ربطی و کمکی",
+      "partEn": "auxiliary verb",
+      "tone": "blue",
+      "example": {
+        "text": "My sister is a nurse.",
+        "translationFa": "خواهرم پرستار است.",
+        "translationEn": "My sister is a nurse."
+      }
+    },
+    {
+      "lexemeId": "en:live",
+      "lemma": "live",
+      "normalizedKey": "live",
+      "translationFa": "زندگی کردن",
+      "translationEn": "to live",
+      "ipa": "/lɪv/",
+      "faReading": "لیو",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "We live in a city.",
+        "translationFa": "تو شهر زندگی می‌کنیم.",
+        "translationEn": "We live in a city."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف live — حال استمراری",
+          "titleEn": "live — Present continuous",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "am liveing",
+              "َملِوِِنگ",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "are liveing",
+              "َرِلِوِِنگ",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "is liveing",
+              "ِسلِوِِنگ",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "are liveing",
+              "َرِلِوِِنگ",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "are liveing",
+              "َرِلِوِِنگ",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "are liveing",
+              "َرِلِوِِنگ",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «You're living here».",
+          "introEn": "In the song: “You're living here”."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "reside",
+          "translationFa": "زندگی کردن، سکونت داشتن",
+          "translationEn": "make one's home",
+          "faReading": "ماکا اناس هاما"
+        },
+        {
+          "text": "dwell",
+          "translationFa": "مسکن گزیدن",
+          "translationEn": "live in a place",
+          "faReading": "لیوا ین ا پلاکا"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:here",
+      "lemma": "here",
+      "normalizedKey": "here",
+      "translationFa": "اینجا",
+      "translationEn": "here; in this place",
+      "ipa": "/hɪr/",
+      "faReading": "هیر",
+      "partEn": "adverb",
+      "partFa": "قید",
+      "tone": "apricot",
+      "example": {
+        "text": "Please leave your bag here.",
+        "translationFa": "لطفاً کیفت رو اینجا بگذار.",
+        "translationEn": "Please leave your bag here."
+      },
+      "antonyms": [
+        {
+          "text": "elsewhere",
+          "translationFa": "جایی دیگر",
+          "translationEn": "in another place",
+          "faReading": "اِلس‌وِر",
+          "noteFa": "تقابلِ همین‌جا/جایی دیگر، به کارتِ there وجودی پیوند داده نمی‌شه.",
+          "noteEn": "Here versus another place; no link to the existential there card."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:and",
+      "lemma": "and",
+      "normalizedKey": "and",
+      "translationFa": "و",
+      "translationEn": "and; joins words or clauses",
+      "ipa": "/ænd/",
+      "faReading": "اَند",
+      "partFa": "حرف ربط",
+      "partEn": "conjunction",
+      "tone": "apricot",
+      "example": {
+        "text": "The shop sells bread and milk.",
+        "translationFa": "مغازه نان و شیر می‌فروشد.",
+        "translationEn": "The shop sells bread and milk."
+      }
+    },
+    {
+      "lexemeId": "en:time",
+      "lemma": "time",
+      "normalizedKey": "time",
+      "translationFa": "وقت، زمان، نوبت",
+      "translationEn": "time; duration; occasion",
+      "ipa": "/taɪm/",
+      "faReading": "تایم",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "We need more time to finish the report.",
+        "translationFa": "برای تمام کردن گزارش به وقت بیشتری نیاز داریم.",
+        "translationEn": "We need more time to finish the report."
+      },
+      "plural": "times"
+    },
+    {
+      "lexemeId": "en:coast",
+      "lemma": "coast",
+      "normalizedKey": "coast",
+      "translationFa": "ساحل، کرانه",
+      "translationEn": "coast",
+      "ipa": "/koʊst/",
+      "faReading": "کوست",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Down by the coast.",
+        "translationFa": "کنار ساحل.",
+        "translationEn": "Down by the coast."
+      }
+    },
+    {
+      "lexemeId": "en:friend",
+      "lemma": "friend",
+      "normalizedKey": "friend",
+      "translationFa": "دوست",
+      "translationEn": "friend",
+      "ipa": "/frɛnd/",
+      "faReading": "فرِند",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "She is my friend.",
+        "translationFa": "اون دوستِ منه.",
+        "translationEn": "She is my friend."
+      }
+    },
+    {
+      "lexemeId": "en:of",
+      "lemma": "of",
+      "normalizedKey": "of",
+      "translationFa": "از، ـِ، رابطهٔ جزء و کل",
+      "translationEn": "of; belonging to; part of",
+      "ipa": "/əv/",
+      "faReading": "اِو",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "The roof of the house is red.",
+        "translationFa": "سقف خانه قرمز است.",
+        "translationEn": "The roof of the house is red."
+      }
+    },
+    {
+      "lexemeId": "en:mine",
+      "lemma": "mine",
+      "normalizedKey": "mine",
+      "translationFa": "مال من، در اینجا دل‌سپردهٔ من",
+      "translationEn": "mine; belonging or devoted to me",
+      "ipa": "/maɪn/",
+      "faReading": "ماین",
+      "partEn": "possessive pronoun",
+      "partFa": "ضمیر ملکی",
+      "tone": "amber",
+      "example": {
+        "text": "The coat by the door is mine.",
+        "translationFa": "کتِ کنار در مال من است.",
+        "translationEn": "The coat by the door is mine."
+      }
+    },
+    {
+      "lexemeId": "en:stay",
+      "lemma": "stay",
+      "normalizedKey": "stay",
+      "translationFa": "ماندن",
+      "translationEn": "stay; remain",
+      "ipa": "/steɪ/",
+      "faReading": "اِستِی",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "We can stay until the shop closes.",
+        "translationFa": "می‌تونیم تا بسته شدن مغازه بمانیم.",
+        "translationEn": "We can stay until the shop closes."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف stay — حال ساده",
+          "titleEn": "stay — Present simple",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "stay",
+              "ستی",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "stay",
+              "ستی",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "stays",
+              "ستیس",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "stay",
+              "ستی",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "stay",
+              "ستی",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "stay",
+              "ستی",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «I couldn't stay».",
+          "introEn": "In the song: “I couldn't stay”."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "remain",
+          "translationFa": "ماندن",
+          "translationEn": "continue in a place or state",
+          "faReading": "ریمِین",
+          "noteFa": "رسمی‌تر است.",
+          "noteEn": "More formal."
+        }
+      ],
+      "antonyms": [
+        {
+          "text": "leave",
+          "translationFa": "رفتن، ترک کردن",
+          "translationEn": "go away",
+          "faReading": "لیو"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:but",
+      "lemma": "but",
+      "normalizedKey": "but",
+      "translationFa": "اما، ولی",
+      "translationEn": "but; contrasts two ideas",
+      "ipa": "/bʌt/",
+      "faReading": "بات",
+      "partEn": "conjunction",
+      "partFa": "حرف ربط",
+      "tone": "apricot",
+      "example": {
+        "text": "The room is small but comfortable.",
+        "translationFa": "اتاق کوچک اما راحت است.",
+        "translationEn": "The room is small but comfortable."
+      }
+    },
+    {
+      "lexemeId": "en:minute",
+      "lemma": "minute",
+      "normalizedKey": "minute",
+      "translationFa": "دقیقه",
+      "translationEn": "minute; sixty seconds",
+      "ipa": "/ˈmɪnɪt/",
+      "faReading": "مینیت",
+      "partEn": "noun",
+      "partFa": "اسم",
+      "tone": "amber",
+      "example": {
+        "text": "The water will boil in a minute.",
+        "translationFa": "آب تا یک دقیقهٔ دیگر جوش می‌آید.",
+        "translationEn": "The water will boil in a minute."
+      },
+      "plural": "minutes"
+    },
+    {
+      "lexemeId": "en:want",
+      "lemma": "want",
+      "normalizedKey": "want",
+      "translationFa": "خواستن",
+      "translationEn": "want; desire",
+      "ipa": "/wɑnt/",
+      "faReading": "وانت",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "We want to arrive before noon.",
+        "translationFa": "می‌خوایم پیش از ظهر برسیم.",
+        "translationEn": "We want to arrive before noon."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف want — حال ساده",
+          "titleEn": "want — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "want",
+              "وانت",
+              {
+                "fa": "می‌خوام",
+                "en": "I want"
+              }
+            ],
+            [
+              "you",
+              "want",
+              "وانت",
+              {
+                "fa": "می‌خوای",
+                "en": "you want"
+              }
+            ],
+            [
+              "he/she/it",
+              "wants",
+              "وانتس",
+              {
+                "fa": "می‌خواد",
+                "en": "he/she/it wants"
+              }
+            ],
+            [
+              "we",
+              "want",
+              "وانت",
+              {
+                "fa": "می‌خوایم",
+                "en": "we want"
+              }
+            ],
+            [
+              "you (plural)",
+              "want",
+              "وانت",
+              {
+                "fa": "می‌خواهید",
+                "en": "you want"
+              }
+            ],
+            [
+              "they",
+              "want",
+              "وانت",
+              {
+                "fa": "می‌خوان",
+                "en": "they want"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«You got the kind of love that I want, let me get that» فعلِ پایه رو با I و you و جمع به کار برده؛ همین شکل است که با سوم‌شخص s می‌گیرد. جدول همین تفاوت رو کنار هم می‌گذارد.",
+          "introEn": "“You got the kind of love that I want, let me get that”: the base form, the one that goes with I, you and plurals; the third person is what adds -s. The table sets both side by side.",
+          "footerFa": "want – wanted – wanted",
+          "footerEn": "Principal parts: want – wanted – wanted"
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "desire",
+          "translationFa": "خواستن",
+          "translationEn": "wish for",
+          "faReading": "دیزایِر",
+          "noteFa": "رسمی‌تر و گاهی شدیدتر از want است.",
+          "noteEn": "More formal and sometimes stronger than want."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:to",
+      "lemma": "to",
+      "normalizedKey": "to",
+      "translationFa": "نشانهٔ مصدر، به",
+      "translationEn": "infinitive marker; to",
+      "ipa": "/tə/",
+      "faReading": "تِ",
+      "partFa": "نشانهٔ مصدر",
+      "partEn": "infinitive marker",
+      "tone": "apricot",
+      "example": {
+        "text": "She wants to learn Italian.",
+        "translationFa": "او می‌خواد ایتالیایی یاد بگیرد.",
+        "translationEn": "She wants to learn Italian."
+      }
+    },
+    {
+      "lexemeId": "en:if",
+      "lemma": "if",
+      "normalizedKey": "if",
+      "translationFa": "آیا، اگه",
+      "translationEn": "if; whether; on condition that",
+      "ipa": "/ɪf/",
+      "faReading": "ایف",
+      "partEn": "conjunction",
+      "partFa": "حرف ربط",
+      "tone": "apricot",
+      "example": {
+        "text": "I wonder if the library is open.",
+        "translationFa": "نمی‌دانم آیا کتابخانه باز است.",
+        "translationEn": "I wonder if the library is open."
+      }
+    },
+    {
+      "lexemeId": "en:in",
+      "lemma": "in",
+      "normalizedKey": "in",
+      "translationFa": "در، در حالتِ",
+      "translationEn": "in; inside; in a state of",
+      "ipa": "/ɪn/",
+      "faReading": "این",
+      "partFa": "حرف اضافه",
+      "partEn": "preposition",
+      "tone": "apricot",
+      "example": {
+        "text": "He answered in a calm voice.",
+        "translationFa": "او با صدایی آرام پاسخ داد.",
+        "translationEn": "He answered in a calm voice."
+      }
+    },
+    {
+      "lexemeId": "en:it",
+      "lemma": "it",
+      "normalizedKey": "it",
+      "translationFa": "آن، این موضوع",
+      "translationEn": "it; the thing or situation already mentioned",
+      "ipa": "/ɪt/",
+      "faReading": "ایت",
+      "partFa": "ضمیر",
+      "partEn": "pronoun",
+      "tone": "amber",
+      "example": {
+        "text": "I found the receipt and kept it.",
+        "translationFa": "رسید رو پیدا کردم و نگهش داشتم.",
+        "translationEn": "I found the receipt and kept it."
+      }
+    },
+    {
+      "lexemeId": "en:away",
+      "lemma": "away",
+      "normalizedKey": "away",
+      "translationFa": "دور، از دسترس",
+      "translationEn": "away; off; at a distance",
+      "ipa": "/əˈweɪ/",
+      "faReading": "اِوِی",
+      "partFa": "قید و جزء فعل عبارتی",
+      "partEn": "adverb / particle",
+      "tone": "apricot",
+      "example": {
+        "text": "Please keep the medicine away from children.",
+        "translationFa": "لطفاً دارو رو دور از دسترس کودکان نگه دار.",
+        "translationEn": "Please keep the medicine away from children."
+      }
+    },
+    {
+      "lexemeId": "en:baby",
+      "lemma": "baby",
+      "normalizedKey": "baby",
+      "translationFa": "عزیزم، نوزاد",
+      "translationEn": "baby; affectionate address to a loved one; infant",
+      "ipa": "/ˈbeɪbi/",
+      "faReading": "بِیبی",
+      "partFa": "اسم و خطاب محبت‌آمیز",
+      "partEn": "noun / endearment",
+      "tone": "rose",
+      "example": {
+        "text": "The baby is sleeping in the next room.",
+        "translationFa": "نوزاد در اتاق کناری خوابیده است.",
+        "translationEn": "The baby is sleeping in the next room."
+      },
+      "plural": "babies",
+      "synonyms": [
+        {
+          "text": "darling",
+          "translationFa": "عزیزم",
+          "translationEn": "a person addressed affectionately",
+          "faReading": "دارلینگ",
+          "noteFa": "فقط خطابِ عاطفی، نه نوزاد.",
+          "noteEn": "Only affectionate address, not an infant."
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:like",
+      "lemma": "like",
+      "normalizedKey": "like",
+      "translationFa": "مثل، گویی",
+      "translationEn": "like; similar to; as if",
+      "ipa": "/laɪk/",
+      "faReading": "لایک",
+      "partEn": "preposition / conjunction",
+      "partFa": "حرف اضافه / حرف ربط",
+      "tone": "apricot",
+      "example": {
+        "text": "The lake looks like a mirror.",
+        "translationFa": "دریاچه مثل آینه به نظر می‌رسد.",
+        "translationEn": "The lake looks like a mirror."
+      }
+    },
+    {
+      "lexemeId": "en:dance-noun",
+      "lemma": "dance",
+      "normalizedKey": "dance",
+      "translationFa": "رقص، در dance floor: محلِ رقص",
+      "translationEn": "dance; rhythmic movement to music",
+      "ipa": "/dæns/",
+      "faReading": "دَنس",
+      "partEn": "noun",
+      "partFa": "اسم",
+      "tone": "amber",
+      "example": {
+        "text": "The dance lasted less than three minutes.",
+        "translationFa": "رقص کمتر از سه دقیقه طول کشید.",
+        "translationEn": "The dance lasted less than three minutes."
+      },
+      "plural": "dances"
+    },
+    {
+      "lexemeId": "en:lean",
+      "lemma": "lean",
+      "normalizedKey": "lean",
+      "translationFa": "تکیه کردن",
+      "translationEn": "to lean",
+      "ipa": "/liːn/",
+      "faReading": "لین",
+      "partFa": "فعل",
+      "partEn": "verb",
+      "tone": "blue",
+      "example": {
+        "text": "There to lean on.",
+        "translationFa": "اونجا که بهش تکیه کنی.",
+        "translationEn": "There to lean on."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف lean — حال ساده",
+          "titleEn": "Lean — Present simple",
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Persian reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص من",
+                "en": "I lean"
+              }
+            ],
+            [
+              "you",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص تو",
+                "en": "you lean"
+              }
+            ],
+            [
+              "he/she/it",
+              "leans",
+              "لینز",
+              {
+                "fa": "تکیه کردن، مطابق شخص او",
+                "en": "he/she/it leans"
+              }
+            ],
+            [
+              "we",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص ما",
+                "en": "we lean"
+              }
+            ],
+            [
+              "you (plural)",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص شما",
+                "en": "you (plural) lean"
+              }
+            ],
+            [
+              "they",
+              "lean",
+              "لین",
+              {
+                "fa": "تکیه کردن، مطابق شخص اونا",
+                "en": "they lean"
+              }
+            ]
+          ],
+          "rowHeader": true,
+          "introFa": "«I was there to lean on when I was a kid» شکل «lean» را می‌بینیم؛ در این بافت فعلِ پایه (بدون to) آمده. جدول، شکل‌های lean را برای همهٔ شخص‌ها نشان می‌دهد.",
+          "introEn": "In «I was there to lean on when I was a kid» the form “lean” appears in a non-finite position. The table repeats lean across the persons.",
+          "footerFa": "lean – leaned – leaned.",
+          "footerEn": "Principal parts: lean – leaned – leaned."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "tilt",
+          "translationFa": "کج شدن، مایل شدن",
+          "translationEn": "slant",
+          "faReading": "سلانت"
+        },
+        {
+          "text": "recline",
+          "translationFa": "تکیه دادن، لم دادن",
+          "translationEn": "rest back",
+          "faReading": "راست باکک"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:into",
+      "lemma": "into",
+      "normalizedKey": "into",
+      "translationFa": "به درونِ، درگیرِ",
+      "translationEn": "into; entering; becoming involved in",
+      "ipa": "/ˈɪntuː/",
+      "faReading": "اینتو",
+      "partEn": "preposition",
+      "partFa": "حرف اضافه",
+      "tone": "amber",
+      "example": {
+        "text": "They went into the project without a budget.",
+        "translationFa": "بدون بودجه وارد پروژه شدند.",
+        "translationEn": "They went into the project without a budget."
+      }
+    },
+    {
+      "lexemeId": "en:step",
+      "lemma": "step",
+      "normalizedKey": "step",
+      "translationFa": "قدم، پله",
+      "translationEn": "a movement of the foot",
+      "ipa": "/stɛp/",
+      "faReading": "ستِپ",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "amber",
+      "example": {
+        "text": "Take one step forward.",
+        "translationFa": "یک قدم جلو بیا.",
+        "translationEn": "Take one step forward."
+      }
+    },
+    {
+      "lexemeId": "en:your",
+      "lemma": "your",
+      "normalizedKey": "your",
+      "translationFa": "مال تو، مال شما، ـِ تو",
+      "translationEn": "your; belonging to you",
+      "ipa": "/jʊr/",
+      "faReading": "یور",
+      "partFa": "صفت ملکی",
+      "partEn": "possessive determiner",
+      "tone": "apricot",
+      "example": {
+        "text": "Please bring your passport to the desk.",
+        "translationFa": "لطفاً گذرنامه‌ات رو به باجه بیاور.",
+        "translationEn": "Please bring your passport to the desk."
+      }
+    },
+    {
+      "lexemeId": "en:on",
+      "lemma": "on",
+      "normalizedKey": "on",
+      "translationFa": "روی، در ترکیبِ موقعیت یا وابستگی",
+      "translationEn": "on; on a surface; in a state or relation",
+      "ipa": "/ɑn/",
+      "faReading": "آن",
+      "partEn": "preposition",
+      "partFa": "حرف اضافه",
+      "tone": "apricot",
+      "example": {
+        "text": "The picture is on the wall.",
+        "translationFa": "عکس روی دیوار است.",
+        "translationEn": "The picture is on the wall."
+      }
+    },
+    {
+      "lexemeId": "en:cliff",
+      "lemma": "cliff",
+      "normalizedKey": "cliff",
+      "translationFa": "پرتگاه",
+      "translationEn": "cliff",
+      "faReading": "کلاِف",
+      "partFa": "اسم",
+      "partEn": "noun",
+      "tone": "blue",
+      "example": {
+        "text": "They watched the sunset from the cliff.",
+        "translationFa": "غروب را از لبهٔ پرتگاه تماشا کردند.",
+        "translationEn": "They watched the sunset from the cliff."
+      },
+      "ipa": "/klɪf/"
+    },
+    {
+      "lexemeId": "en:golden",
+      "lemma": "golden",
+      "normalizedKey": "golden",
+      "translationFa": "طلایی",
+      "translationEn": "golden",
+      "faReading": "گاُولداَن",
+      "partFa": "صفت",
+      "partEn": "adjective",
+      "tone": "blue",
+      "example": {
+        "text": "The sunset turned the clouds golden.",
+        "translationFa": "غروب ابرها رو طلایی کرد.",
+        "translationEn": "The sunset turned the clouds golden."
+      },
+      "ipa": "/ɡoʊldʌn/",
+      "synonyms": [
+        {
+          "text": "gold-coloured",
+          "translationFa": "طلایی‌رنگ",
+          "translationEn": "having the yellow colour of gold"
+        }
+      ]
+    },
+    {
+      "lexemeId": "en:cry",
+      "lemma": "cry",
+      "normalizedKey": "cry",
+      "translationFa": "گریه کردن",
+      "translationEn": "cry; shed tears",
+      "ipa": "/kraɪ/",
+      "faReading": "کرای",
+      "partEn": "verb",
+      "partFa": "فعل",
+      "tone": "blue",
+      "example": {
+        "text": "He cried when he heard the sad news.",
+        "translationFa": "وقتی خبر غم‌انگیز رو شنید گریه کرد.",
+        "translationEn": "He cried when he heard the sad news."
+      },
+      "tables": [
+        {
+          "titleFa": "صرف cry — حال ساده",
+          "titleEn": "cry — Present simple",
+          "rowHeader": true,
+          "columns": [
+            {
+              "fa": "ضمیر",
+              "en": "Pronoun"
+            },
+            {
+              "fa": "شکل فعل",
+              "en": "Form"
+            },
+            {
+              "fa": "تلفظ فارسی",
+              "en": "Reading"
+            },
+            {
+              "fa": "معنی",
+              "en": "Meaning"
+            }
+          ],
+          "rows": [
+            [
+              "I",
+              "cry",
+              "کری",
+              {
+                "fa": "من …",
+                "en": "I …"
+              }
+            ],
+            [
+              "you",
+              "cry",
+              "کری",
+              {
+                "fa": "تو …",
+                "en": "you …"
+              }
+            ],
+            [
+              "he/she/it",
+              "cries",
+              "کرِِس",
+              {
+                "fa": "او …",
+                "en": "he/she/it …"
+              }
+            ],
+            [
+              "we",
+              "cry",
+              "کری",
+              {
+                "fa": "ما …",
+                "en": "we …"
+              }
+            ],
+            [
+              "you (plural)",
+              "cry",
+              "کری",
+              {
+                "fa": "شما …",
+                "en": "you (plural) …"
+              }
+            ],
+            [
+              "they",
+              "cry",
+              "کری",
+              {
+                "fa": "آن‌ها …",
+                "en": "they …"
+              }
+            ]
+          ],
+          "introFa": "در آهنگ: «I didn't cry».",
+          "introEn": "In the song: “I didn't cry”."
+        }
+      ],
+      "synonyms": [
+        {
+          "text": "weep",
+          "translationFa": "گریستن",
+          "translationEn": "shed tears",
+          "faReading": "ویپ",
+          "noteFa": "ادبی‌تر است و معمولاً غم رو پررنگ می‌کند.",
+          "noteEn": "More literary and often emphasizes sorrow."
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "contractions",
+      "tagFa": "ساختار جمله",
+      "tagEn": "Sentence structure",
+      "titleFa": "مخفف‌های ضمیری: 'm، 're، 've، 'll، 'd، n't",
+      "titleEn": "Contracted forms: 'm, 're, 've, 'll, 'd, n't",
+      "bodyFa": "در آهنگ: «You couldn't say». در گفتار انگلیسی ضمیرها و فعل‌های کمکی به هم می‌چسبند: I'm = I am، you're = you are، we've = we have، she'll = she will، he'd = he would / had، don't = do not. خواندن این شکل‌ها سریع‌تر و روان‌تر است.",
+      "bodyEn": "In the song: “You couldn't say”. English speech contracts pronouns and auxiliaries: I'm = I am, you're = you are, we've = we have, she'll = she will, he'd = he would / had, don't = do not. The contracted forms are faster and smoother.",
+      "example": {
+        "text": "They've already left the house.",
+        "translationFa": "قبلاً خونه رو ترک کرده‌اند.",
+        "translationEn": "They have already left the house."
+      },
+      "lineIds": [
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-37",
+        "line-9",
+        "line-13",
+        "line-36"
+      ],
+      "takeawayFa": "مخفف‌ها را در گفتار روان و در نوشتار رسمی کامل بنویس.",
+      "takeawayEn": "Contracted in speech, full forms in formal writing.",
+      "check": {
+        "promptFa": "we'd مخفف کدام دو عبارت است؟",
+        "promptEn": "What two phrases does “we'd” shorten?",
+        "answerFa": "we would و we had",
+        "answerEn": "we would and we had"
+      }
+    },
+    {
+      "id": "modal-would-should-must",
+      "tagFa": "فعل کمکی",
+      "tagEn": "Modal verb",
+      "titleFa": "would، should و must",
+      "titleEn": "would, should and must",
+      "bodyFa": "در آهنگ: «I would throw my life away». would وضعیت فرضی یا عادت گذشته را می‌رساند، should توصیه و وظیفه، must الزام و اجبار. بعد از هر سه فعل ساده می‌آید.",
+      "bodyEn": "In the song: “I would throw my life away”. “Would” marks hypotheticals or past habits, “should” advice and duty, “must” strong obligation. The base verb follows all three.",
+      "example": {
+        "text": "You should rest more often.",
+        "translationFa": "باید بیشتر استراحت کنی.",
+        "translationEn": "It would be good to rest more."
+      },
+      "lineIds": [
+        "line-20",
+        "line-24",
+        "line-25",
+        "line-29"
+      ],
+      "takeawayFa": "would/should/must + فعل ساده.",
+      "takeawayEn": "would/should/must + base verb.",
+      "check": {
+        "promptFa": "تفاوت should و must چیست؟",
+        "promptEn": "What is the difference between “should” and “must”?",
+        "answerFa": "should توصیه است، must الزام",
+        "answerEn": "should is advice, must is obligation"
+      }
+    },
+    {
+      "id": "do-questions-negatives",
+      "tagFa": "سؤال و منفی",
+      "tagEn": "Questions and negatives",
+      "titleFa": "سؤال و منفی با do / does / did",
+      "titleEn": "Questions and negatives with do / does / did",
+      "bodyFa": "در آهنگ: «We didn't try». برای سؤال و منفی کردن افعال معنادار از do/does/did کمک می‌گیریم: منفی Don't + فعل ساده؛ سؤال با Do/Does/Did شروع می‌شود و فعل به شکل ساده برمی‌گردد. در گفتار Don't به don't شنیده می‌شود.",
+      "bodyEn": "In the song: “We didn't try”. Main verbs need an auxiliary to become negative or question: Don't + base verb; questions start with Do/Does/Did and the main verb returns to its base form.",
+      "example": {
+        "text": "Do you know where she went?",
+        "translationFa": "می‌دونی کجا رفت؟",
+        "translationEn": "Do you know where she went?"
+      },
+      "lineIds": [
+        "line-4",
+        "line-36"
+      ],
+      "takeawayFa": "منفی و سؤال با do/does/did + شکل ساده.",
+      "takeawayEn": "Negatives and questions: do/does/did + base verb.",
+      "check": {
+        "promptFa": "شکل منفی «She knows» چیست؟",
+        "promptEn": "What is the negative of “She knows”?",
+        "answerFa": "She doesn't know",
+        "answerEn": "She doesn't know"
+      }
+    },
+    {
+      "id": "negation-n-t",
+      "tagFa": "سؤال و منفی",
+      "tagEn": "Questions and negatives",
+      "titleFa": "منفی‌سازی با n't",
+      "titleEn": "Negation with n't",
+      "bodyFa": "در آهنگ: «You couldn't say». پسوند n't به فعل کمکی می‌چسبد و منفی می‌سازد: don't، can't، won't، isn't، haven't. این شکل در گفتار رایج است و در نوشتار رسمی همان do not / can not نوشته می‌شود.",
+      "bodyEn": "In the song: “You couldn't say”. The suffix “n't” attaches to an auxiliary to make it negative: don't, can't, won't, isn't, haven't. Common in speech; formal writing uses “do not”, “can not”.",
+      "example": {
+        "text": "I don't think so.",
+        "translationFa": "فکر نمی‌کنم.",
+        "translationEn": "I do not think so."
+      },
+      "lineIds": [
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-37",
+        "line-13",
+        "line-36"
+      ],
+      "takeawayFa": "n't + فعل کمکی = منفی.",
+      "takeawayEn": "n't + auxiliary = negative.",
+      "check": {
+        "promptFa": "مخفف do not چیست؟",
+        "promptEn": "What is the contraction of “do not”?",
+        "answerFa": "don't",
+        "answerEn": "don't"
+      }
+    },
+    {
+      "id": "pronouns",
+      "tagFa": "ضمایر",
+      "tagEn": "Pronouns",
+      "titleFa": "ضمایر فاعلی و مفعولی",
+      "titleEn": "Subject and object pronouns",
+      "bodyFa": "در آهنگ: «You couldn't say». ضمیر جای اسم را می‌گیرد. فاعلی جمله را می‌سازد (I, you, he, she, it, we, they) و مفعولی بعد از فعل یا حرف اضافه می‌آید (me, you, him, her, it, us, them). در گفتار روزمره it's و you're بیشتر از شکل کامل شنیده می‌شود.",
+      "bodyEn": "In the song: “You couldn't say”. A pronoun replaces a noun. Subject pronouns build the sentence (I, you, he, she, it, we, they); object pronouns follow a verb or preposition (me, you, him, her, it, us, them).",
+      "example": {
+        "text": "She gave it to me.",
+        "translationFa": "به منش داد.",
+        "translationEn": "She gave the thing to me."
+      },
+      "lineIds": [
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-37",
+        "line-6",
+        "line-38",
+        "line-7",
+        "line-15",
+        "line-39",
+        "line-8",
+        "line-16",
+        "line-40",
+        "line-9",
+        "line-13",
+        "line-18",
+        "line-22",
+        "line-19",
+        "line-23",
+        "line-20",
+        "line-24",
+        "line-25",
+        "line-29",
+        "line-27",
+        "line-31",
+        "line-36"
+      ],
+      "takeawayFa": "فاعلی اول جمله، مفعولی بعد از فعل/حرف اضافه.",
+      "takeawayEn": "Subject first, object after verb/preposition.",
+      "check": {
+        "promptFa": "بعد از «with» کدام شکل درست است: I یا me؟",
+        "promptEn": "After “with”, which is correct: “I” or “me”?",
+        "answerFa": "me",
+        "answerEn": "me"
+      }
+    },
+    {
+      "id": "articles",
+      "tagFa": "حرف تعریف",
+      "tagEn": "Articles",
+      "titleFa": "a / an و the",
+      "titleEn": "a / an and the",
+      "bodyFa": "در آهنگ: «A perfect day». a/an برای چیز ناآشنا یا بار اول می‌آید (a car، an idea) و the برای چیزی که هر دو طرف می‌شناسند. قبل از صدادار an و قبل از بی‌واک a می‌آید.",
+      "bodyEn": "In the song: “A perfect day”. “A/an” introduces something new or one of many (a car, an idea); “the” points at something both speakers know. “An” before a vowel sound, “a” before a consonant.",
+      "example": {
+        "text": "I saw an old man there.",
+        "translationFa": "اونجا یه پیرمرد دیدم.",
+        "translationEn": "I saw an old man there."
+      },
+      "lineIds": [
+        "line-1",
+        "line-2",
+        "line-7",
+        "line-15",
+        "line-39",
+        "line-12",
+        "line-14",
+        "line-17",
+        "line-21",
+        "line-26",
+        "line-30",
+        "line-28",
+        "line-32",
+        "line-33",
+        "line-34",
+        "line-35"
+      ],
+      "takeawayFa": "ناآشنا a/an، معلوم the.",
+      "takeawayEn": "New/one-of-many a/an, known the.",
+      "check": {
+        "promptFa": "کدام درست است: a hour یا an hour؟",
+        "promptEn": "Which is right: “a hour” or “an hour”?",
+        "answerFa": "an hour",
+        "answerEn": "an hour"
+      }
+    },
+    {
+      "id": "prepositions",
+      "tagFa": "حرف اضافه",
+      "tagEn": "Preposition",
+      "titleFa": "حرف‌های اضافهٔ زمان و مکان",
+      "titleEn": "Prepositions of time and place",
+      "bodyFa": "در آهنگ: «You for my life». حرف اضافهٔ مکان و زمان را به اسم یا ضمیر وصل می‌کند: in the room، at night، on Monday. چند حرف اضافه در انگلیسی محاوره‌ای کاربرد ثابتی دارند: at (مکان کوچک)، in (مکان بزرگ)، on (سطح یا روز).",
+      "bodyEn": "In the song: “You for my life”. A preposition links a noun or pronoun to the rest of the sentence: in the room, at night, on Monday. In speech, “at” for small places, “in” for big places, “on” for surfaces and days.",
+      "example": {
+        "text": "We met at the station.",
+        "translationFa": "ایستگاه قطار همدیگه رو دیدیم.",
+        "translationEn": "We met at the station."
+      },
+      "lineIds": [
+        "line-6",
+        "line-38",
+        "line-12",
+        "line-17",
+        "line-18",
+        "line-22",
+        "line-19",
+        "line-23",
+        "line-20",
+        "line-24",
+        "line-21",
+        "line-25",
+        "line-29",
+        "line-26",
+        "line-30",
+        "line-27",
+        "line-31",
+        "line-28",
+        "line-32"
+      ],
+      "takeawayFa": "حرف اضافه قبل از اسم/ضمیر می‌آید.",
+      "takeawayEn": "The preposition comes before its noun/pronoun.",
+      "check": {
+        "promptFa": "در «wait ___ me» کدام حرف اضافه درست است؟",
+        "promptEn": "In “wait ___ me”, which preposition fits?",
+        "answerFa": "for",
+        "answerEn": "for"
+      }
+    },
+    {
+      "id": "conjunctions",
+      "tagFa": "حرف ربط",
+      "tagEn": "Conjunction",
+      "titleFa": "حرف‌های ربط: and، but، because، so",
+      "titleEn": "Conjunctions: and, but, because, so",
+      "bodyFa": "در آهنگ: «And cheating time». حرف ربط جمله یا بخش‌های جمله را به هم وصل می‌کند: and هم‌افزایی، but تضاد، because علت، so نتیجه، if شرط. ترتیب دو جمله را عوض نمی‌کند.",
+      "bodyEn": "In the song: “And cheating time”. A conjunction joins clauses: “and” adds, “but” contrasts, “because” gives the cause, “so” gives the result, “if” sets a condition.",
+      "example": {
+        "text": "I stayed because it mattered.",
+        "translationFa": "موندم چون اهمیت داشت.",
+        "translationEn": "I stayed because it mattered."
+      },
+      "lineIds": [
+        "line-10",
+        "line-17",
+        "line-19",
+        "line-23",
+        "line-21"
+      ],
+      "takeawayFa": "and اضافه، but تضاد، because علت، so نتیجه.",
+      "takeawayEn": "and adds, but contrasts, because causes, so concludes.",
+      "check": {
+        "promptFa": "کدام حرف ربط نتیجه را می‌رساند؟",
+        "promptEn": "Which conjunction shows the result?",
+        "answerFa": "so",
+        "answerEn": "so"
+      }
+    },
+    {
+      "id": "gerund-infinitive",
+      "tagFa": "شکل فعل",
+      "tagEn": "Verb form",
+      "titleFa": "gerund (ing) و infinitive (to + verb)",
+      "titleEn": "Gerund (-ing) and infinitive (to + verb)",
+      "bodyFa": "در آهنگ: «I want to stay». بعضی فعل‌ها بعد از ing می‌آیند (enjoy swimming) و بعضی بعد از to + مصدر (want to go). بعد از حرف اضافه همیشه ing می‌آید (think about leaving).",
+      "bodyEn": "In the song: “I want to stay”. Some verbs take a gerund (enjoy swimming), others an infinitive (want to go). After a preposition an -ing form always follows (think about leaving).",
+      "example": {
+        "text": "I enjoy walking at night.",
+        "translationFa": "علاقه دارم شب‌ها پیاده‌روی کنم.",
+        "translationEn": "I enjoy taking walks at night."
+      },
+      "lineIds": [
+        "line-18",
+        "line-22",
+        "line-25",
+        "line-29"
+      ],
+      "takeawayFa": "بعد از حرف اضافه همیشه ing.",
+      "takeawayEn": "A preposition is always followed by -ing.",
+      "check": {
+        "promptFa": "درست: «think ___ leaving» کدام است؟",
+        "promptEn": "Correct: “think ___ leaving”?",
+        "answerFa": "about",
+        "answerEn": "about"
+      }
+    },
+    {
+      "id": "get-resultative",
+      "tagFa": "فعل دو‌فعلی",
+      "tagEn": "Complex verb",
+      "titleFa": "get + صفت/ملکی: تغییر حالت",
+      "titleEn": "get + adjective/stative: change of state",
+      "bodyFa": "در آهنگ: «I would throw my life away». ساختار get + صفت یا مفعول، تغییر حالت را می‌رساند: get tired خسته شدن، get mad عصبانی شدن، get over it از آن گذشتن. در گفتار رایج‌تر از become است.",
+      "bodyEn": "In the song: “I would throw my life away”. “Get + adjective/stative” marks a change of state: get tired, get mad, get over it. It is more conversational than “become”.",
+      "example": {
+        "text": "Don't get mad at me.",
+        "translationFa": "از دستم عصبانی نشو.",
+        "translationEn": "Don't become angry with me."
+      },
+      "lineIds": [
+        "line-20",
+        "line-24"
+      ],
+      "takeawayFa": "get + صفت = تغییر حالت، محاوره‌ای.",
+      "takeawayEn": "get + adjective = change of state, conversational.",
+      "check": {
+        "promptFa": "معنای get over it چیست؟",
+        "promptEn": "What does “get over it” mean?",
+        "answerFa": "از آن گذشتن، فراموش کردنش",
+        "answerEn": "to move past it"
+      }
+    },
+    {
+      "id": "present-continuous",
+      "tagFa": "زمان فعل",
+      "tagEn": "Verb tense",
+      "titleFa": "حال استمراری (Present continuous)",
+      "titleEn": "Present continuous",
+      "bodyFa": "در آهنگ: «You're living here». حال استمراری با am/is/are + فعل ing ساخته می‌شود و کاری را که همین حالا در جریان است می‌رساند. در گفتار I'm و you're مخفف می‌شوند.",
+      "bodyEn": "In the song: “You're living here”. The present continuous is am/is/are + verb-ing: an action happening right now. Speech contracts it to “I'm” and “you're”.",
+      "example": {
+        "text": "Look! It's raining again.",
+        "translationFa": "ببین! دوباره بارون می‌باره.",
+        "translationEn": "Look! It is raining again."
+      },
+      "lineIds": [
+        "line-9"
+      ],
+      "takeawayFa": "am/is/are + ing = حال استمراری.",
+      "takeawayEn": "am/is/are + -ing = present continuous.",
+      "check": {
+        "promptFa": "شکل درست: «They ___ waiting» چیست؟",
+        "promptEn": "Correct form for “They ___ waiting”?",
+        "answerFa": "are",
+        "answerEn": "are"
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "throw-away",
+      "kind": "expression",
+      "text": "throw one's life away",
+      "translationFa": "هدر دادن زندگی",
+      "translationEn": "to waste one's life",
+      "contextFa": "«I would throw my life away» یعنی حاضرم همه‌چیزمو بذارم کنار.",
+      "contextEn": "“Throw your life away” means to waste it completely.",
+      "lineId": "line-20"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-contraction-listening",
+      "kind": "listening",
+      "titleFa": "مخفف‌ها در شنیدن کم می‌آیند",
+      "titleEn": "Contracted words are hard to catch",
+      "bodyFa": "در آهنگ‌ها مخفف‌ها آن‌قدر سریع گفته می‌شوند که کم‌تر شنیده می‌شوند: you'd، we've، she'll. حواست باشد حرف اول مخفف را با فعلِ بعدی قاطی نکنی؛ همیشه بگذار جمله کامل شود تا معنا روشن شود.",
+      "bodyEn": "In songs the contractions are said so fast they nearly disappear: you'd, we've, she'll. Don't mix the missing sound with the next verb — wait for the whole sentence and let the meaning reveal it.",
+      "lineIds": [
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-9",
+        "line-13",
+        "line-36",
+        "line-37"
+      ]
+    },
+    {
+      "id": "note-linking-words",
+      "kind": "listening",
+      "titleFa": "چسبیدن کلمه‌ها به هم (Linking)",
+      "titleEn": "Words linked together",
+      "bodyFa": "در انگلیسی گفتاری کلمه‌ها به هم می‌چسبند: «turn off» مثل «ترنِف» شنیده می‌شود. آخرِ یک کلمه و اولِ کلمهٔ بعدی با هم یک صدا می‌شوند؛ به همین دلیل گاهی فکر می‌کنی کلمه‌ای نشنیده‌ای.",
+      "bodyEn": "In spoken English words glue together: “turn off” sounds like one piece. The end of one word and the start of the next merge into one sound — that is why a whole word can seem to vanish.",
+      "lineIds": [
+        "line-1",
+        "line-2",
+        "line-3",
+        "line-4",
+        "line-5",
+        "line-6",
+        "line-7",
+        "line-8",
+        "line-9",
+        "line-10",
+        "line-11",
+        "line-12",
+        "line-13",
+        "line-14",
+        "line-15",
+        "line-16",
+        "line-17",
+        "line-18",
+        "line-19",
+        "line-20",
+        "line-21",
+        "line-22",
+        "line-23",
+        "line-24",
+        "line-25",
+        "line-26",
+        "line-27",
+        "line-28",
+        "line-29",
+        "line-30",
+        "line-31",
+        "line-32",
+        "line-33",
+        "line-34",
+        "line-35",
+        "line-36",
+        "line-37",
+        "line-38",
+        "line-39",
+        "line-40"
+      ]
+    },
+    {
+      "id": "note-people-you-vs-you",
+      "kind": "usage",
+      "titleFa": "you هم «تو» است هم «شما»",
+      "titleEn": "“You” means both “tu” and “you”",
+      "bodyFa": "در انگلیسی you برای مفرد و جمع به کار می‌رود و فرقی بین «تو» و «شما» ندارد؛ فقط از لحن و بافت جمله می‌فهمی که خطاب کیست. فعل بعد از you همیشه بدون s می‌آید.",
+      "bodyEn": "In English “you” is both singular and plural — Persian speakers must infer “tu” or “shomâ” from context. The verb after “you” never takes “-s”.",
+      "lineIds": [
+        "line-3",
+        "line-6",
+        "line-9",
+        "line-19",
+        "line-23",
+        "line-25",
+        "line-29",
+        "line-38"
+      ]
+    },
+    {
+      "id": "note-slang-baby",
+      "kind": "usage",
+      "titleFa": "baby در خطاب‌های روزمره",
+      "titleEn": "“Baby” in everyday address",
+      "bodyFa": "baby فقط بچه نیست؛ در گفتار بزرگ‌سالان خطاب صمیمی شریک زندگی یا دوست است («عزیزم»). در آهنگ‌های عاشقانه بیشتر همین معنی را دارد، نه معنای کودک.",
+      "bodyEn": "“Baby” is not only a child: between adults it is an affectionate address (“honey”). In love songs this is almost always the meaning, not the child.",
+      "lineIds": [
+        "line-25",
+        "line-29"
+      ]
+    },
+    {
+      "id": "note-question-word-order",
+      "kind": "mistake",
+      "titleFa": "اشتباه رایج: ترتیب کلمات در سؤال",
+      "titleEn": "Common mistake: word order in questions",
+      "bodyFa": "در سؤال انگلیسی فاعل و فعل جا عوض می‌شوند: You are tired → Are you tired? فارسی‌زبان‌ها often سؤال را با ترتیب خبری می‌گویند و فقط لحن را بالا می‌برند؛ در انگلیسی باید فعل به جلو بیاید.",
+      "bodyEn": "In English questions invert subject and verb: “You are tired” → “Are you tired?”. Persian speakers often keep statement order and only raise their voice — English must move the verb forward.",
+      "lineIds": [
+        "line-25",
+        "line-29"
+      ]
+    }
+  ],
+  "vocabularyTables": [
+    {
+      "titleFa": "خانواده — واژه‌های کلیدی",
+      "titleEn": "Family — key words",
+      "rowHeader": true,
+      "columns": [
+        {
+          "fa": "لغت",
+          "en": "Word"
+        },
+        {
+          "fa": "تلفظ فارسی",
+          "en": "Reading"
+        },
+        {
+          "fa": "معنی",
+          "en": "Meaning"
+        },
+        {
+          "fa": "در آهنگ؟",
+          "en": "In the song?"
+        }
+      ],
+      "rows": [
+        [
+          "friend",
+          "فرِند",
+          {
+            "fa": "دوست",
+            "en": "friend"
+          },
+          "✓"
+        ],
+        [
+          "love",
+          "لاو",
+          {
+            "fa": "عشق",
+            "en": "love"
+          },
+          "✓"
+        ],
+        [
+          "baby",
+          "بِیبی",
+          {
+            "fa": "بچه؛ عزیزم",
+            "en": "baby"
+          },
+          "✓"
+        ],
+        [
+          "mother",
+          "ماذر",
+          {
+            "fa": "مادر",
+            "en": "mother"
+          },
+          "—"
+        ],
+        [
+          "father",
+          "فاذِر",
+          {
+            "fa": "پدر",
+            "en": "father"
+          },
+          "—"
+        ],
+        [
+          "sister",
+          "سیستر",
+          {
+            "fa": "خواهر",
+            "en": "sister"
+          },
+          "—"
+        ],
+        [
+          "brother",
+          "براذِر",
+          {
+            "fa": "برادر",
+            "en": "brother"
+          },
+          "—"
+        ],
+        [
+          "daughter",
+          "دوتر",
+          {
+            "fa": "دختر",
+            "en": "daughter"
+          },
+          "—"
+        ],
+        [
+          "son",
+          "سان",
+          {
+            "fa": "پسر",
+            "en": "son"
+          },
+          "—"
+        ],
+        [
+          "parents",
+          "پیرِنتس",
+          {
+            "fa": "والدین",
+            "en": "parents"
+          },
+          "—"
+        ],
+        [
+          "family",
+          "فَمیلی",
+          {
+            "fa": "خانواده",
+            "en": "family"
+          },
+          "—"
+        ],
+        [
+          "girl",
+          "گِرل",
+          {
+            "fa": "دختر",
+            "en": "girl"
+          },
+          "—"
+        ],
+        [
+          "boy",
+          "بوی",
+          {
+            "fa": "پسر",
+            "en": "boy"
+          },
+          "—"
+        ],
+        [
+          "husband",
+          "هَسبَند",
+          {
+            "fa": "شوهر",
+            "en": "husband"
+          },
+          "—"
+        ]
+      ]
+    },
+    {
+      "titleFa": "زمان — واژه‌های کلیدی",
+      "titleEn": "Time — key words",
+      "rowHeader": true,
+      "columns": [
+        {
+          "fa": "لغت",
+          "en": "Word"
+        },
+        {
+          "fa": "تلفظ فارسی",
+          "en": "Reading"
+        },
+        {
+          "fa": "معنی",
+          "en": "Meaning"
+        },
+        {
+          "fa": "در آهنگ؟",
+          "en": "In the song?"
+        }
+      ],
+      "rows": [
+        [
+          "day",
+          "دی",
+          {
+            "fa": "روز",
+            "en": "day"
+          },
+          "✓"
+        ],
+        [
+          "night",
+          "نایت",
+          {
+            "fa": "شب",
+            "en": "night"
+          },
+          "✓"
+        ],
+        [
+          "minute",
+          "مینیت",
+          {
+            "fa": "دقیقه",
+            "en": "minute"
+          },
+          "✓"
+        ],
+        [
+          "morning",
+          "مورنینگ",
+          {
+            "fa": "صبح",
+            "en": "morning"
+          },
+          "—"
+        ],
+        [
+          "evening",
+          "ایونینگ",
+          {
+            "fa": "عصر؛ شب",
+            "en": "evening"
+          },
+          "—"
+        ],
+        [
+          "today",
+          "تودیی",
+          {
+            "fa": "امروز",
+            "en": "today"
+          },
+          "—"
+        ],
+        [
+          "tomorrow",
+          "تومورو",
+          {
+            "fa": "فردا",
+            "en": "tomorrow"
+          },
+          "—"
+        ],
+        [
+          "yesterday",
+          "یستردی",
+          {
+            "fa": "دیروز",
+            "en": "yesterday"
+          },
+          "—"
+        ],
+        [
+          "week",
+          "ویک",
+          {
+            "fa": "هفته",
+            "en": "week"
+          },
+          "—"
+        ],
+        [
+          "month",
+          "مانث",
+          {
+            "fa": "ماه",
+            "en": "month"
+          },
+          "—"
+        ],
+        [
+          "year",
+          "یِر",
+          {
+            "fa": "سال",
+            "en": "year"
+          },
+          "—"
+        ],
+        [
+          "hour",
+          "آوَر",
+          {
+            "fa": "ساعت",
+            "en": "hour"
+          },
+          "—"
+        ],
+        [
+          "now",
+          "ناو",
+          {
+            "fa": "حالا",
+            "en": "now"
+          },
+          "—"
+        ],
+        [
+          "forever",
+          "فور اِوَر",
+          {
+            "fa": "برای همیشه",
+            "en": "forever"
+          },
+          "—"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-perfect-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«perfect» در این سطر یعنی چه؟",
+      "promptEn": "What does “perfect” mean in this line?",
+      "context": "A perfect day",
+      "lineId": "line-1",
+      "relatedLexemeIds": [
+        "en:perfect"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "fa": "بی‌نقص، عالی",
+          "en": "perfect"
+        },
+        {
+          "id": "b",
+          "fa": "طلایی",
+          "en": "golden"
+        },
+        {
+          "id": "c",
+          "fa": "یک، حرف تعریف نکره",
+          "en": "a"
+        },
+        {
+          "id": "d",
+          "fa": "روز",
+          "en": "day"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«perfect» در این آهنگ «بی‌نقص، عالی» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“perfect” here means “perfect”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-golden-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«golden» در این سطر یعنی چه؟",
+      "promptEn": "What does “golden” mean in this line?",
+      "context": "A golden day",
+      "lineId": "line-33",
+      "relatedLexemeIds": [
+        "en:golden"
+      ],
+      "options": [
+        {
+          "id": "b",
+          "fa": "بی‌نقص، عالی",
+          "en": "perfect"
+        },
+        {
+          "id": "c",
+          "fa": "یک، حرف تعریف نکره",
+          "en": "a"
+        },
+        {
+          "id": "d",
+          "fa": "روز",
+          "en": "day"
+        },
+        {
+          "id": "a",
+          "fa": "طلایی",
+          "en": "golden"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«golden» در این آهنگ «طلایی» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“golden” here means “golden”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-say-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«say» در این سطر یعنی چه؟",
+      "promptEn": "What does “say” mean in this line?",
+      "context": "You couldn't say",
+      "lineId": "line-3",
+      "relatedLexemeIds": [
+        "en:say"
+      ],
+      "options": [
+        {
+          "id": "c",
+          "fa": "تغییر دادن، عوض کردن",
+          "en": "change"
+        },
+        {
+          "id": "d",
+          "fa": "زندگی کردن",
+          "en": "to live"
+        },
+        {
+          "id": "a",
+          "fa": "گفتن",
+          "en": "say"
+        },
+        {
+          "id": "b",
+          "fa": "امتحان کردن، در try on: پوشیدن برای امتحان",
+          "en": "try"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«say» در این آهنگ «گفتن» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“say” here means “say”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-life-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«life» در این سطر یعنی چه؟",
+      "promptEn": "What does “life” mean in this line?",
+      "context": "You for my life",
+      "lineId": "line-6",
+      "relatedLexemeIds": [
+        "en:life"
+      ],
+      "options": [
+        {
+          "id": "d",
+          "fa": "عشق، محبت",
+          "en": "love"
+        },
+        {
+          "id": "a",
+          "fa": "زندگی، حیات",
+          "en": "life"
+        },
+        {
+          "id": "b",
+          "fa": "روز",
+          "en": "day"
+        },
+        {
+          "id": "c",
+          "fa": "شب",
+          "en": "night"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«life» در این آهنگ «زندگی، حیات» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“life” here means “life”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-love-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«love» در این سطر یعنی چه؟",
+      "promptEn": "What does “love” mean in this line?",
+      "context": "I love the way",
+      "lineId": "line-7",
+      "relatedLexemeIds": [
+        "en:love-noun"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "fa": "عشق، محبت",
+          "en": "love"
+        },
+        {
+          "id": "b",
+          "fa": "روز",
+          "en": "day"
+        },
+        {
+          "id": "c",
+          "fa": "شب",
+          "en": "night"
+        },
+        {
+          "id": "d",
+          "fa": "زندگی، حیات",
+          "en": "life"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«love» در این آهنگ «عشق، محبت» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“love” here means “love”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-stay-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«stay» در این سطر یعنی چه؟",
+      "promptEn": "What does “stay” mean in this line?",
+      "context": "I couldn't stay",
+      "lineId": "line-13",
+      "relatedLexemeIds": [
+        "en:stay"
+      ],
+      "options": [
+        {
+          "id": "b",
+          "fa": "گفتن",
+          "en": "say"
+        },
+        {
+          "id": "c",
+          "fa": "امتحان کردن، در try on: پوشیدن برای امتحان",
+          "en": "try"
+        },
+        {
+          "id": "d",
+          "fa": "تغییر دادن، عوض کردن",
+          "en": "change"
+        },
+        {
+          "id": "a",
+          "fa": "ماندن",
+          "en": "stay"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«stay» در این آهنگ «ماندن» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“stay” here means “stay”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-night-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«night» در این سطر یعنی چه؟",
+      "promptEn": "What does “night” mean in this line?",
+      "context": "A simple night",
+      "lineId": "line-2",
+      "relatedLexemeIds": [
+        "en:night"
+      ],
+      "options": [
+        {
+          "id": "c",
+          "fa": "زندگی، حیات",
+          "en": "life"
+        },
+        {
+          "id": "d",
+          "fa": "عشق، محبت",
+          "en": "love"
+        },
+        {
+          "id": "a",
+          "fa": "شب",
+          "en": "night"
+        },
+        {
+          "id": "b",
+          "fa": "روز",
+          "en": "day"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«night» در این آهنگ «شب» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“night” here means “night”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-change-meaning",
+      "type": "choice",
+      "skillFa": "درک واژه",
+      "skillEn": "Word meaning",
+      "promptFa": "«change» در این سطر یعنی چه؟",
+      "promptEn": "What does “change” mean in this line?",
+      "context": "I wouldn't change",
+      "lineId": "line-5",
+      "relatedLexemeIds": [
+        "en:change"
+      ],
+      "options": [
+        {
+          "id": "d",
+          "fa": "زندگی کردن",
+          "en": "to live"
+        },
+        {
+          "id": "a",
+          "fa": "تغییر دادن، عوض کردن",
+          "en": "change"
+        },
+        {
+          "id": "b",
+          "fa": "گفتن",
+          "en": "say"
+        },
+        {
+          "id": "c",
+          "fa": "امتحان کردن، در try on: پوشیدن برای امتحان",
+          "en": "try"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«change» در این آهنگ «تغییر دادن، عوض کردن» را می‌رساند؛ گزینه‌های دیگر معنای واژه‌های دیگری هستند.",
+      "explanationEn": "“change” here means “change”; the other options are meanings of different words."
+    },
+    {
+      "id": "q-gram-contractions",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "we'd مخفف کدام دو عبارت است؟",
+      "promptEn": "What two phrases does “we'd” shorten?",
+      "lineId": "line-3",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "a",
+          "fa": "we would و we had",
+          "en": "we would and we had"
+        },
+        {
+          "id": "b",
+          "fa": "we will",
+          "en": "we will"
+        },
+        {
+          "id": "c",
+          "fa": "we were",
+          "en": "we were"
+        },
+        {
+          "id": "d",
+          "fa": "we have not",
+          "en": "we have not"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "مخفف‌ها را در گفتار روان و در نوشتار رسمی کامل بنویس. مخفف‌های ضمیری: 'm، 're، 've، 'll، 'd، n't: در آهنگ: «You couldn't say». در گفتار انگلیسی ضمیرها و فعل‌های کمکی به هم می‌چسبند: I'm = I am، you're = you are، we've = we have، she'll = she will، he'd = he would / had، don't = do not. خواندن این شکل‌ها سریع‌تر و روان‌تر است.",
+      "explanationEn": "Contracted in speech, full forms in formal writing. Contracted forms: 'm, 're, 've, 'll, 'd, n't: In the song: “You couldn't say”. English speech contracts pronouns and auxiliaries: I'm = I am, you're = you are, we've = we have, she'll = she will, he'd = he would / had, don't = do not. The contracted forms are faster and smoother."
+    },
+    {
+      "id": "q-gram-modal-would-should-must",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "تفاوت should و must چیست؟",
+      "promptEn": "What is the difference between “should” and “must”?",
+      "lineId": "line-20",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "b",
+          "fa": "must to",
+          "en": "must to"
+        },
+        {
+          "id": "c",
+          "fa": "should to",
+          "en": "should to"
+        },
+        {
+          "id": "d",
+          "fa": "would to",
+          "en": "would to"
+        },
+        {
+          "id": "a",
+          "fa": "should توصیه است، must الزام",
+          "en": "should is advice, must is obligation"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "would/should/must + فعل ساده. would، should و must: در آهنگ: «I would throw my life away». would وضعیت فرضی یا عادت گذشته را می‌رساند، should توصیه و وظیفه، must الزام و اجبار. بعد از هر سه فعل ساده می‌آید.",
+      "explanationEn": "would/should/must + base verb. would, should and must: In the song: “I would throw my life away”. “Would” marks hypotheticals or past habits, “should” advice and duty, “must” strong obligation. The base verb follows all three."
+    },
+    {
+      "id": "q-gram-do-questions-negatives",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "شکل منفی «She knows» چیست؟",
+      "promptEn": "What is the negative of “She knows”?",
+      "lineId": "line-4",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "c",
+          "fa": "Does she knows?",
+          "en": "Does she knows?"
+        },
+        {
+          "id": "d",
+          "fa": "Did she knew?",
+          "en": "Did she knew?"
+        },
+        {
+          "id": "a",
+          "fa": "She doesn't know",
+          "en": "She doesn't know"
+        },
+        {
+          "id": "b",
+          "fa": "She doesn't knows",
+          "en": "She doesn't knows"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "منفی و سؤال با do/does/did + شکل ساده. سؤال و منفی با do / does / did: در آهنگ: «We didn't try». برای سؤال و منفی کردن افعال معنادار از do/does/did کمک می‌گیریم: منفی Don't + فعل ساده؛ سؤال با Do/Does/Did شروع می‌شود و فعل به شکل ساده برمی‌گردد. در گفتار Don't به don't شنیده می‌شود.",
+      "explanationEn": "Negatives and questions: do/does/did + base verb. Questions and negatives with do / does / did: In the song: “We didn't try”. Main verbs need an auxiliary to become negative or question: Don't + base verb; questions start with Do/Does/Did and the main verb returns to its base form."
+    },
+    {
+      "id": "q-gram-prepositions",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "در «wait ___ me» کدام حرف اضافه درست است؟",
+      "promptEn": "In “wait ___ me”, which preposition fits?",
+      "lineId": "line-6",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "d",
+          "fa": "on 5 o'clock",
+          "en": "on 5 o'clock"
+        },
+        {
+          "id": "a",
+          "fa": "for",
+          "en": "for"
+        },
+        {
+          "id": "b",
+          "fa": "in Monday",
+          "en": "in Monday"
+        },
+        {
+          "id": "c",
+          "fa": "at the morning",
+          "en": "at the morning"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "حرف اضافه قبل از اسم/ضمیر می‌آید. حرف‌های اضافهٔ زمان و مکان: در آهنگ: «You for my life». حرف اضافهٔ مکان و زمان را به اسم یا ضمیر وصل می‌کند: in the room، at night، on Monday. چند حرف اضافه در انگلیسی محاوره‌ای کاربرد ثابتی دارند: at (مکان کوچک)، in (مکان بزرگ)، on (سطح یا روز).",
+      "explanationEn": "The preposition comes before its noun/pronoun. Prepositions of time and place: In the song: “You for my life”. A preposition links a noun or pronoun to the rest of the sentence: in the room, at night, on Monday. In speech, “at” for small places, “in” for big places, “on” for surfaces and days."
+    },
+    {
+      "id": "q-gram-conjunctions",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "کدام حرف ربط نتیجه را می‌رساند؟",
+      "promptEn": "Which conjunction shows the result?",
+      "lineId": "line-10",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "a",
+          "fa": "so",
+          "en": "so"
+        },
+        {
+          "id": "b",
+          "fa": "but",
+          "en": "but"
+        },
+        {
+          "id": "c",
+          "fa": "because",
+          "en": "because"
+        },
+        {
+          "id": "d",
+          "fa": "although",
+          "en": "although"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "and اضافه، but تضاد، because علت، so نتیجه. حرف‌های ربط: and، but، because، so: در آهنگ: «And cheating time». حرف ربط جمله یا بخش‌های جمله را به هم وصل می‌کند: and هم‌افزایی، but تضاد، because علت، so نتیجه، if شرط. ترتیب دو جمله را عوض نمی‌کند.",
+      "explanationEn": "and adds, but contrasts, because causes, so concludes. Conjunctions: and, but, because, so: In the song: “And cheating time”. A conjunction joins clauses: “and” adds, “but” contrasts, “because” gives the cause, “so” gives the result, “if” sets a condition."
+    },
+    {
+      "id": "q-gram-gerund-infinitive",
+      "type": "choice",
+      "skillFa": "گرامر",
+      "skillEn": "Grammar",
+      "promptFa": "درست: «think ___ leaving» کدام است؟",
+      "promptEn": "Correct: “think ___ leaving”?",
+      "lineId": "line-18",
+      "relatedLexemeIds": [],
+      "options": [
+        {
+          "id": "b",
+          "fa": "to swimming",
+          "en": "to swimming"
+        },
+        {
+          "id": "c",
+          "fa": "swim about",
+          "en": "swim about"
+        },
+        {
+          "id": "d",
+          "fa": "to swim about",
+          "en": "to swim about"
+        },
+        {
+          "id": "a",
+          "fa": "about",
+          "en": "about"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "بعد از حرف اضافه همیشه ing. gerund (ing) و infinitive (to + verb): در آهنگ: «I want to stay». بعضی فعل‌ها بعد از ing می‌آیند (enjoy swimming) و بعضی بعد از to + مصدر (want to go). بعد از حرف اضافه همیشه ing می‌آید (think about leaving).",
+      "explanationEn": "A preposition is always followed by -ing. Gerund (-ing) and infinitive (to + verb): In the song: “I want to stay”. Some verbs take a gerund (enjoy swimming), others an infinitive (want to go). After a preposition an -ing form always follows (think about leaving)."
+    },
+    {
+      "id": "q-conj-say",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «say» را بنویس.",
+      "promptEn": "Type the right form of “say”.",
+      "context": "You couldn't ____",
+      "accepted": [
+        "say"
+      ],
+      "relatedLexemeIds": [
+        "en:say"
+      ],
+      "translationFa": "جملهٔ تازه‌ای با فعل «say».",
+      "explanationFa": "«You couldn't say» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ say در اینجا say می‌شود.",
+      "explanationEn": "“You couldn't say” — the time words in the sentence decide the form; say becomes say here."
+    },
+    {
+      "id": "q-conj-try",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «try» را بنویس.",
+      "promptEn": "Type the right form of “try”.",
+      "context": "He ____ (try) his best at school.",
+      "accepted": [
+        "tries"
+      ],
+      "relatedLexemeIds": [
+        "en:try"
+      ],
+      "translationFa": "توی مدرسه تمام تلاشش را می‌کند.",
+      "explanationFa": "«He tries (try) his best at school.» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ try در اینجا tries می‌شود.",
+      "explanationEn": "“He tries (try) his best at school.” — the time words in the sentence decide the form; try becomes tries here."
+    },
+    {
+      "id": "q-conj-change",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «change» را بنویس.",
+      "promptEn": "Type the right form of “change”.",
+      "context": "He ____ (change) his plans often.",
+      "accepted": [
+        "changes"
+      ],
+      "relatedLexemeIds": [
+        "en:change"
+      ],
+      "translationFa": "زیاد برنامه‌هاش رو عوض می‌کنه.",
+      "explanationFa": "«He changes (change) his plans often.» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ change در اینجا changes می‌شود.",
+      "explanationEn": "“He changes (change) his plans often.” — the time words in the sentence decide the form; change becomes changes here."
+    },
+    {
+      "id": "q-conj-live",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «live» را بنویس.",
+      "promptEn": "Type the right form of “live”.",
+      "context": "You're ____ here",
+      "accepted": [
+        "living"
+      ],
+      "relatedLexemeIds": [
+        "en:live"
+      ],
+      "translationFa": "جملهٔ تازه‌ای با فعل «live».",
+      "explanationFa": "«You're living here» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ live در اینجا living می‌شود.",
+      "explanationEn": "“You're living here” — the time words in the sentence decide the form; live becomes living here."
+    },
+    {
+      "id": "q-conj-stay",
+      "type": "typing",
+      "skillFa": "صرف فعل",
+      "skillEn": "Verb conjugation",
+      "promptFa": "شکل درست فعل «stay» را بنویس.",
+      "promptEn": "Type the right form of “stay”.",
+      "context": "She ____ (stay) with her grandparents.",
+      "accepted": [
+        "stays"
+      ],
+      "relatedLexemeIds": [
+        "en:stay"
+      ],
+      "translationFa": "پیش پدربزرگ و مادربزرگش می‌مونه.",
+      "explanationFa": "«She stays (stay) with her grandparents.» — زمان جمله مشخص‌کنندهٔ شکل فعل است؛ stay در اینجا stays می‌شود.",
+      "explanationEn": "“She stays (stay) with her grandparents.” — the time words in the sentence decide the form; stay becomes stays here."
+    },
+    {
+      "id": "q-syn-perfect",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms and antonyms",
+      "promptFa": "کدام واژه متضاد «perfect» است؟",
+      "promptEn": "Which word is the opposite of “perfect”?",
+      "lineId": "line-1",
+      "relatedLexemeIds": [
+        "en:perfect"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "fa": "imperfect",
+          "en": "imperfect"
+        },
+        {
+          "id": "b",
+          "fa": "day",
+          "en": "day"
+        },
+        {
+          "id": "c",
+          "fa": "state",
+          "en": "state"
+        },
+        {
+          "id": "d",
+          "fa": "attempt",
+          "en": "attempt"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«imperfect» درست است.",
+      "explanationEn": "“imperfect” is correct."
+    },
+    {
+      "id": "q-syn-say",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms and antonyms",
+      "promptFa": "کدام واژه مترادف «say» است؟",
+      "promptEn": "Which word is a synonym of “say”?",
+      "lineId": "line-3",
+      "relatedLexemeIds": [
+        "en:say"
+      ],
+      "options": [
+        {
+          "id": "b",
+          "fa": "flawless",
+          "en": "flawless"
+        },
+        {
+          "id": "c",
+          "fa": "imperfect",
+          "en": "imperfect"
+        },
+        {
+          "id": "d",
+          "fa": "day",
+          "en": "day"
+        },
+        {
+          "id": "a",
+          "fa": "state",
+          "en": "state"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«state» درست است. رسمی‌تر و معمولاً محتوای مشخص‌تری دارد.",
+      "explanationEn": "“state” is correct. More formal and usually a definite statement."
+    },
+    {
+      "id": "q-syn-try",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms and antonyms",
+      "promptFa": "کدام واژه مترادف «try» است؟",
+      "promptEn": "Which word is a synonym of “try”?",
+      "lineId": "line-4",
+      "relatedLexemeIds": [
+        "en:try"
+      ],
+      "options": [
+        {
+          "id": "c",
+          "fa": "imperfect",
+          "en": "imperfect"
+        },
+        {
+          "id": "d",
+          "fa": "day",
+          "en": "day"
+        },
+        {
+          "id": "a",
+          "fa": "attempt",
+          "en": "attempt"
+        },
+        {
+          "id": "b",
+          "fa": "flawless",
+          "en": "flawless"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«attempt» درست است. برای تلاش، try on لباس، پوشیدنِ آزمایشی است و جدا توضیح دارد.",
+      "explanationEn": "“attempt” is correct. For trying as effort, not trying on clothes."
+    },
+    {
+      "id": "q-syn-change",
+      "type": "choice",
+      "skillFa": "مترادف و متضاد",
+      "skillEn": "Synonyms and antonyms",
+      "promptFa": "کدام واژه مترادف «change» است؟",
+      "promptEn": "Which word is a synonym of “change”?",
+      "lineId": "line-5",
+      "relatedLexemeIds": [
+        "en:change"
+      ],
+      "options": [
+        {
+          "id": "d",
+          "fa": "day",
+          "en": "day"
+        },
+        {
+          "id": "a",
+          "fa": "alter",
+          "en": "alter"
+        },
+        {
+          "id": "b",
+          "fa": "flawless",
+          "en": "flawless"
+        },
+        {
+          "id": "c",
+          "fa": "imperfect",
+          "en": "imperfect"
+        }
+      ],
+      "correctId": "a",
+      "explanationFa": "«alter» درست است. کمی رسمی‌تر، لزوماً تغییرِ کامل نیست.",
+      "explanationEn": "“alter” is correct. Slightly more formal; need not mean a complete change."
+    },
+    {
+      "id": "q-match-words",
+      "type": "match",
+      "skillFa": "وصل کردن واژه‌ها",
+      "skillEn": "Word matching",
+      "promptFa": "هر واژه را به معنی‌اش وصل کن.",
+      "promptEn": "Match each word to its meaning.",
+      "pairs": [
+        {
+          "id": "p-1",
+          "text": "perfect",
+          "fa": "بی‌نقص، عالی",
+          "en": "perfect",
+          "lexemeId": "en:perfect"
+        },
+        {
+          "id": "p-2",
+          "text": "golden",
+          "fa": "طلایی",
+          "en": "golden",
+          "lexemeId": "en:golden"
+        },
+        {
+          "id": "p-3",
+          "text": "say",
+          "fa": "گفتن",
+          "en": "say",
+          "lexemeId": "en:say"
+        },
+        {
+          "id": "p-4",
+          "text": "life",
+          "fa": "زندگی، حیات",
+          "en": "life",
+          "lexemeId": "en:life"
+        },
+        {
+          "id": "p-5",
+          "text": "love",
+          "fa": "عشق، محبت",
+          "en": "love",
+          "lexemeId": "en:love-noun"
+        },
+        {
+          "id": "p-6",
+          "text": "way",
+          "fa": "شیوه، روش، راه",
+          "en": "way",
+          "lexemeId": "en:way"
+        }
+      ],
+      "meaningOrder": [
+        "p-2",
+        "p-3",
+        "p-4",
+        "p-5",
+        "p-6",
+        "p-1"
+      ],
+      "relatedLexemeIds": [
+        "en:perfect",
+        "en:golden",
+        "en:say",
+        "en:life",
+        "en:love-noun",
+        "en:way"
+      ],
+      "explanationFa": "perfect یعنی «بی‌نقص، عالی»؛ golden یعنی «طلایی»؛ say یعنی «گفتن»؛ life یعنی «زندگی، حیات»؛ love یعنی «عشق، محبت»؛ way یعنی «شیوه، روش، راه».",
+      "explanationEn": "perfect = بی‌نقص، عالی, golden = طلایی, say = گفتن, life = زندگی، حیات, love = عشق، محبت, way = شیوه، روش، راه."
+    },
+    {
+      "id": "q-build-line-6",
+      "type": "order",
+      "skillFa": "ساخت جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها را بچین تا جملهٔ آهنگ ساخته شود.",
+      "promptEn": "Put the pieces in order to build the song's line.",
+      "lineId": "line-6",
+      "relatedLexemeIds": [
+        "en:you",
+        "en:for",
+        "en:my",
+        "en:life"
+      ],
+      "chunks": [
+        {
+          "id": "c1",
+          "text": "You"
+        },
+        {
+          "id": "c2",
+          "text": "for"
+        },
+        {
+          "id": "c3",
+          "text": "my"
+        },
+        {
+          "id": "c4",
+          "text": "life"
+        }
+      ],
+      "translationFa": "تو رو با زندگیم",
+      "explanationFa": "«You for my life» یعنی «تو رو با زندگیم». ترتیب درست همین است.",
+      "explanationEn": "“You for my life” means “You for my life”.",
+      "extraChunks": [
+        {
+          "id": "x1",
+          "text": "Youing"
+        },
+        {
+          "id": "x2",
+          "text": "foring"
+        }
+      ]
+    },
+    {
+      "id": "q-build-line-7",
+      "type": "order",
+      "skillFa": "ساخت جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها را بچین تا جملهٔ آهنگ ساخته شود.",
+      "promptEn": "Put the pieces in order to build the song's line.",
+      "lineId": "line-7",
+      "relatedLexemeIds": [
+        "en:i",
+        "en:love-noun",
+        "en:the",
+        "en:way"
+      ],
+      "chunks": [
+        {
+          "id": "c1",
+          "text": "I"
+        },
+        {
+          "id": "c2",
+          "text": "love"
+        },
+        {
+          "id": "c3",
+          "text": "the"
+        },
+        {
+          "id": "c4",
+          "text": "way"
+        }
+      ],
+      "translationFa": "علاقه دارم به طریقهٔ",
+      "explanationFa": "«I love the way» یعنی «علاقه دارم به طریقهٔ». ترتیب درست همین است.",
+      "explanationEn": "“I love the way” means “I love the way”.",
+      "extraChunks": [
+        {
+          "id": "x1",
+          "text": "Iing"
+        },
+        {
+          "id": "x2",
+          "text": "loving"
+        }
+      ]
+    },
+    {
+      "id": "q-build-line-12",
+      "type": "order",
+      "skillFa": "ساخت جمله",
+      "skillEn": "Sentence order",
+      "promptFa": "تکه‌ها را بچین تا جملهٔ آهنگ ساخته شود.",
+      "promptEn": "Put the pieces in order to build the song's line.",
+      "lineId": "line-12",
+      "relatedLexemeIds": [
+        "en:a",
+        "en:friend",
+        "en:of",
+        "en:mine"
+      ],
+      "chunks": [
+        {
+          "id": "c1",
+          "text": "A"
+        },
+        {
+          "id": "c2",
+          "text": "friend"
+        },
+        {
+          "id": "c3",
+          "text": "of"
+        },
+        {
+          "id": "c4",
+          "text": "mine"
+        }
+      ],
+      "translationFa": "یکی از دوستام",
+      "explanationFa": "«A friend of mine» یعنی «یکی از دوستام». ترتیب درست همین است.",
+      "explanationEn": "“A friend of mine” means “A friend of mine”.",
+      "extraChunks": [
+        {
+          "id": "x1",
+          "text": "Aing"
+        },
+        {
+          "id": "x2",
+          "text": "friending"
+        }
+      ]
+    },
+    {
+      "id": "q-gap-line-19",
+      "type": "typing",
+      "skillFa": "جای خالی",
+      "skillEn": "Fill the gap",
+      "promptFa": "واژهٔ جاافتادهٔ سطر را بنویس.",
+      "promptEn": "Type the missing word of the line.",
+      "context": "If you ____ in it",
+      "lineId": "line-19",
+      "relatedLexemeIds": [
+        "en:be"
+      ],
+      "accepted": [
+        "were"
+      ],
+      "translationFa": "اگه تو هم توش بودی",
+      "explanationFa": "در این سطر «were» می‌آید: «If you were in it» — «اگه تو هم توش بودی».",
+      "explanationEn": "The line has “were”: “If you were in it” — “If you were in it”."
+    },
+    {
+      "id": "q-gap-line-20",
+      "type": "typing",
+      "skillFa": "جای خالی",
+      "skillEn": "Fill the gap",
+      "promptFa": "واژهٔ جاافتادهٔ سطر را بنویس.",
+      "promptEn": "Type the missing word of the line.",
+      "context": "I would throw my ____ away",
+      "lineId": "line-20",
+      "relatedLexemeIds": [
+        "en:life"
+      ],
+      "accepted": [
+        "life"
+      ],
+      "translationFa": "زندگیمو پرت می‌کردم",
+      "explanationFa": "در این سطر «life» می‌آید: «I would throw my life away» — «زندگیمو پرت می‌کردم».",
+      "explanationEn": "The line has “life”: “I would throw my life away” — “I would throw my life away”."
+    },
+    {
+      "id": "q-gap-line-25",
+      "type": "typing",
+      "skillFa": "جای خالی",
+      "skillEn": "Fill the gap",
+      "promptFa": "واژهٔ جاافتادهٔ سطر را بنویس.",
+      "promptEn": "Type the missing word of the line.",
+      "context": "Baby would you like to ____",
+      "lineId": "line-25",
+      "relatedLexemeIds": [
+        "en:dance-noun"
+      ],
+      "accepted": [
+        "dance"
+      ],
+      "translationFa": "عزیزم می‌خوای برقصیم؟",
+      "explanationFa": "در این سطر «dance» می‌آید: «Baby would you like to dance?» — «عزیزم می‌خوای برقصیم؟».",
+      "explanationEn": "The line has “dance”: “Baby would you like to dance?” — “Baby would you like to dance?”."
+    },
+    {
+      "id": "q-say-line-5",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را بلند بگو.",
+      "promptEn": "Say this line out loud.",
+      "text": "I wouldn't change",
+      "minScore": 70,
+      "lineId": "line-5",
+      "relatedLexemeIds": [
+        "en:i",
+        "en:would",
+        "en:change"
+      ],
+      "translationFa": "عوض نمی‌کردم",
+      "explanationFa": "جمله را روان بگو و به تلفظ «I» دقت کن؛ کلمه‌ها را پیوسته به هم بچسبان.",
+      "explanationEn": "Say it smoothly, mind the sound of “I”, and link the words together."
+    },
+    {
+      "id": "q-say-line-17",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را بلند بگو.",
+      "promptEn": "Say this line out loud.",
+      "text": "But for a minute",
+      "minScore": 70,
+      "lineId": "line-17",
+      "relatedLexemeIds": [
+        "en:but",
+        "en:for",
+        "en:a",
+        "en:minute"
+      ],
+      "translationFa": "ولی برای یه لحظه",
+      "explanationFa": "جمله را روان بگو و به تلفظ «But» دقت کن؛ کلمه‌ها را پیوسته به هم بچسبان.",
+      "explanationEn": "Say it smoothly, mind the sound of “But”, and link the words together."
+    },
+    {
+      "id": "q-say-line-28",
+      "type": "speak",
+      "skillFa": "تلفظ و گفتن",
+      "skillEn": "Speaking",
+      "promptFa": "این سطر را بلند بگو.",
+      "promptEn": "Say this line out loud.",
+      "text": "On the cliff the precipice",
+      "minScore": 70,
+      "lineId": "line-28",
+      "relatedLexemeIds": [
+        "en:on",
+        "en:the",
+        "en:cliff"
+      ],
+      "translationFa": "روی صخره، لبهٔ پرتگاه",
+      "explanationFa": "جمله را روان بگو و به تلفظ «On» دقت کن؛ کلمه‌ها را پیوسته به هم بچسبان.",
+      "explanationEn": "Say it smoothly, mind the sound of “On”, and link the words together."
+    },
+    {
+      "id": "listen-line-3",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-3",
+      "listen": {
+        "lineIds": [
+          "line-3"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:you",
+        "en:can",
+        "en:say"
+      ],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "نگفتی",
+      "explanationEn": "You couldn't say",
+      "translationFa": "نگفتی",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "You"
+        },
+        {
+          "id": "part-2",
+          "text": "couldn't"
+        },
+        {
+          "id": "part-3",
+          "text": "say"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "perfect"
+        },
+        {
+          "id": "extra-2",
+          "text": "Lean"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-8",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-8",
+      "listen": {
+        "lineIds": [
+          "line-8"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:we",
+        "en:say",
+        "en:goodbye"
+      ],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«We said goodbye» یعنی «خداحافظی کردیم»",
+      "explanationEn": "\"We said goodbye\" means \"We said goodbye\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "خداحافظی"
+        },
+        {
+          "id": "part-2",
+          "text": "کردیم"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "و"
+        },
+        {
+          "id": "extra-2",
+          "text": "بی‌نقص"
+        }
+      ]
+    },
+    {
+      "id": "dictation-line-13",
+      "type": "typing",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-13",
+      "listen": {
+        "lineIds": [
+          "line-13"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:i",
+        "en:can",
+        "en:stay"
+      ],
+      "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
+      "promptEn": "Listen and write the missing word.",
+      "explanationFa": "I couldn't stay — نموندم",
+      "explanationEn": "I couldn't stay — I couldn't stay",
+      "context": "I couldn't ____",
+      "translationFa": "نموندم",
+      "accepted": [
+        "stay"
+      ]
+    },
+    {
+      "id": "listen-line-18",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-18",
+      "listen": {
+        "lineIds": [
+          "line-18"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:i",
+        "en:want",
+        "en:to",
+        "en:stay"
+      ],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "می‌خوام بمونم",
+      "explanationEn": "I want to stay",
+      "translationFa": "می‌خوام بمونم",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "I"
+        },
+        {
+          "id": "part-2",
+          "text": "want"
+        },
+        {
+          "id": "part-3",
+          "text": "to"
+        },
+        {
+          "id": "part-4",
+          "text": "stay"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "You"
+        },
+        {
+          "id": "extra-2",
+          "text": "simple"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-23",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-23",
+      "listen": {
+        "lineIds": [
+          "line-23"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:if",
+        "en:you",
+        "en:be",
+        "en:in",
+        "en:it"
+      ],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«If you were in it» یعنی «اگه تو هم توش بودی»",
+      "explanationEn": "\"If you were in it\" means \"If you were in it\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "اگه"
+        },
+        {
+          "id": "part-2",
+          "text": "تو"
+        },
+        {
+          "id": "part-3",
+          "text": "هم"
+        },
+        {
+          "id": "part-4",
+          "text": "توش"
+        },
+        {
+          "id": "part-5",
+          "text": "بودی"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "نمی‌کردم"
+        },
+        {
+          "id": "extra-2",
+          "text": "پروانه"
+        }
+      ]
+    },
+    {
+      "id": "dictation-line-28",
+      "type": "typing",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-28",
+      "listen": {
+        "lineIds": [
+          "line-28"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:on",
+        "en:the",
+        "en:cliff"
+      ],
+      "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
+      "promptEn": "Listen and write the missing word.",
+      "explanationFa": "On the cliff the precipice — روی صخره، لبهٔ پرتگاه",
+      "explanationEn": "On the cliff the precipice — On the cliff the precipice",
+      "context": "On the ____ the precipice",
+      "translationFa": "روی صخره، لبهٔ پرتگاه",
+      "accepted": [
+        "cliff"
+      ]
+    },
+    {
+      "id": "listen-line-33",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-33",
+      "listen": {
+        "lineIds": [
+          "line-33"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:a",
+        "en:golden",
+        "en:day"
+      ],
+      "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the sentence with the right pieces.",
+      "explanationFa": "روزی طلایی",
+      "explanationEn": "A golden day",
+      "translationFa": "روزی طلایی",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "A"
+        },
+        {
+          "id": "part-2",
+          "text": "golden"
+        },
+        {
+          "id": "part-3",
+          "text": "day"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "can"
+        },
+        {
+          "id": "extra-2",
+          "text": "said"
+        }
+      ]
+    },
+    {
+      "id": "listen-fa-line-38",
+      "type": "order",
+      "skillFa": "شنیداری",
+      "skillEn": "Listening",
+      "lineId": "line-38",
+      "listen": {
+        "lineIds": [
+          "line-38"
+        ]
+      },
+      "relatedLexemeIds": [
+        "en:you",
+        "en:for",
+        "en:my",
+        "en:life"
+      ],
+      "chunksLanguage": "fa",
+      "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
+      "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
+      "explanationFa": "«You for my life» یعنی «تو رو با زندگیم»",
+      "explanationEn": "\"You for my life\" means \"You for my life\"",
+      "chunks": [
+        {
+          "id": "part-1",
+          "text": "تو"
+        },
+        {
+          "id": "part-2",
+          "text": "رو"
+        },
+        {
+          "id": "part-3",
+          "text": "با"
+        },
+        {
+          "id": "part-4",
+          "text": "زندگیم"
+        }
+      ],
+      "extraChunks": [
+        {
+          "id": "extra-1",
+          "text": "زندگیمو"
+        },
+        {
+          "id": "extra-2",
+          "text": "گریه"
+        }
+      ]
+    }
+  ],
+  "gapFill": {
+    "version": 1,
+    "levels": {
+      "easy": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "goodbye",
+            "reddest",
+            "didn't"
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "olive",
+            "cliff",
+            "dance"
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "But",
+            "can",
+            "for"
+          ]
+        },
+        {
+          "lineId": "line-4",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "Amalfi",
+            "You're",
+            "simple"
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "cheating",
+            "couldn't",
+            "butterfly"
+          ]
+        },
+        {
+          "lineId": "line-6",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "Step",
+            "Lean",
+            "Baby"
+          ]
+        },
+        {
+          "lineId": "line-7",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "your",
+            "Lean",
+            "stay"
+          ]
+        },
+        {
+          "lineId": "line-8",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "Step",
+            "Baby",
+            "into"
+          ]
+        },
+        {
+          "lineId": "line-9",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "minute",
+            "change",
+            "friend"
+          ]
+        },
+        {
+          "lineId": "line-10",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "into",
+            "your",
+            "were"
+          ]
+        },
+        {
+          "lineId": "line-11",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "cliff",
+            "dance",
+            "throw"
+          ]
+        },
+        {
+          "lineId": "line-12",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "You're",
+            "golden",
+            "silver"
+          ]
+        },
+        {
+          "lineId": "line-13",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "Lean",
+            "were",
+            "away"
+          ]
+        },
+        {
+          "lineId": "line-14",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "I",
+            "be",
+            "If"
+          ]
+        },
+        {
+          "lineId": "line-15",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "live",
+            "moon",
+            "stay"
+          ]
+        },
+        {
+          "lineId": "line-16",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "Baby",
+            "want",
+            "stay"
+          ]
+        },
+        {
+          "lineId": "line-17",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "silver",
+            "change",
+            "golden"
+          ]
+        },
+        {
+          "lineId": "line-18",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "Step",
+            "live",
+            "like"
+          ]
+        },
+        {
+          "lineId": "line-19",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "mine",
+            "want",
+            "time"
+          ]
+        },
+        {
+          "lineId": "line-20",
+          "tokens": [
+            4
+          ],
+          "distractors": [
+            "stay",
+            "your",
+            "mine"
+          ]
+        },
+        {
+          "lineId": "line-21",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "golden",
+            "silver",
+            "simple"
+          ]
+        },
+        {
+          "lineId": "line-22",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "into",
+            "were",
+            "Baby"
+          ]
+        },
+        {
+          "lineId": "line-23",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "your",
+            "time",
+            "here"
+          ]
+        },
+        {
+          "lineId": "line-24",
+          "tokens": [
+            4
+          ],
+          "distractors": [
+            "were",
+            "Baby",
+            "your"
+          ]
+        },
+        {
+          "lineId": "line-25",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "night",
+            "Coast",
+            "olive"
+          ]
+        },
+        {
+          "lineId": "line-26",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "were",
+            "away",
+            "moon"
+          ]
+        },
+        {
+          "lineId": "line-27",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "time",
+            "love",
+            "Baby"
+          ]
+        },
+        {
+          "lineId": "line-28",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "would",
+            "olive",
+            "dance"
+          ]
+        },
+        {
+          "lineId": "line-29",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "Coast",
+            "night",
+            "olive"
+          ]
+        },
+        {
+          "lineId": "line-30",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "want",
+            "Baby",
+            "here"
+          ]
+        },
+        {
+          "lineId": "line-31",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "were",
+            "time",
+            "like"
+          ]
+        },
+        {
+          "lineId": "line-32",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "throw",
+            "night",
+            "dance"
+          ]
+        },
+        {
+          "lineId": "line-33",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "silver",
+            "Amalfi",
+            "simple"
+          ]
+        },
+        {
+          "lineId": "line-34",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "olive",
+            "would",
+            "Coast"
+          ]
+        },
+        {
+          "lineId": "line-35",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "And",
+            "for",
+            "But"
+          ]
+        },
+        {
+          "lineId": "line-36",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "simple",
+            "You're",
+            "golden"
+          ]
+        },
+        {
+          "lineId": "line-37",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "cheating",
+            "couldn't",
+            "reddest"
+          ]
+        },
+        {
+          "lineId": "line-38",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "Step",
+            "here",
+            "said"
+          ]
+        },
+        {
+          "lineId": "line-39",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "Step",
+            "moon",
+            "want"
+          ]
+        },
+        {
+          "lineId": "line-40",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "stay",
+            "your",
+            "life"
+          ]
+        }
+      ],
+      "medium": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "goodbye",
+            "reddest",
+            "didn't"
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "Coast",
+            "dance",
+            "olive"
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "cry",
+            "the",
+            "can"
+          ]
+        },
+        {
+          "lineId": "line-4",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "golden",
+            "silver",
+            "branch"
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "cheating",
+            "couldn't",
+            "butterfly"
+          ]
+        },
+        {
+          "lineId": "line-6",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "your",
+            "mine",
+            "were"
+          ]
+        },
+        {
+          "lineId": "line-7",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "mine",
+            "want",
+            "time"
+          ]
+        },
+        {
+          "lineId": "line-8",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "here",
+            "mine",
+            "like"
+          ]
+        },
+        {
+          "lineId": "line-9",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "friend",
+            "branch",
+            "silver"
+          ]
+        },
+        {
+          "lineId": "line-10",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "said",
+            "here",
+            "Step"
+          ]
+        },
+        {
+          "lineId": "line-11",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "olive",
+            "would",
+            "throw"
+          ]
+        },
+        {
+          "lineId": "line-12",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "didn't",
+            "branch",
+            "minute"
+          ]
+        },
+        {
+          "lineId": "line-13",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "Baby",
+            "Lean",
+            "want"
+          ]
+        },
+        {
+          "lineId": "line-14",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "I",
+            "be",
+            "If"
+          ]
+        },
+        {
+          "lineId": "line-15",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "Lean",
+            "want",
+            "live"
+          ]
+        },
+        {
+          "lineId": "line-16",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "want",
+            "love",
+            "moon"
+          ]
+        },
+        {
+          "lineId": "line-17",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "branch",
+            "friend",
+            "change"
+          ]
+        },
+        {
+          "lineId": "line-18",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "into",
+            "here",
+            "time"
+          ]
+        },
+        {
+          "lineId": "line-19",
+          "tokens": [
+            1,
+            2
+          ],
+          "distractors": [
+            "can",
+            "cry",
+            "try"
+          ]
+        },
+        {
+          "lineId": "line-20",
+          "tokens": [
+            1,
+            4
+          ],
+          "distractors": [
+            "Coast",
+            "cliff",
+            "dance"
+          ]
+        },
+        {
+          "lineId": "line-21",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "branch",
+            "friend",
+            "living"
+          ]
+        },
+        {
+          "lineId": "line-22",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "away",
+            "into",
+            "live"
+          ]
+        },
+        {
+          "lineId": "line-23",
+          "tokens": [
+            1,
+            2
+          ],
+          "distractors": [
+            "cry",
+            "But",
+            "say"
+          ]
+        },
+        {
+          "lineId": "line-24",
+          "tokens": [
+            1,
+            4
+          ],
+          "distractors": [
+            "olive",
+            "Coast",
+            "dance"
+          ]
+        },
+        {
+          "lineId": "line-25",
+          "tokens": [
+            1,
+            5
+          ],
+          "distractors": [
+            "throw",
+            "olive",
+            "cliff"
+          ]
+        },
+        {
+          "lineId": "line-26",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "like",
+            "here",
+            "love"
+          ]
+        },
+        {
+          "lineId": "line-27",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "mine",
+            "said",
+            "time"
+          ]
+        },
+        {
+          "lineId": "line-28",
+          "tokens": [
+            1,
+            2
+          ],
+          "distractors": [
+            "You",
+            "But",
+            "say"
+          ]
+        },
+        {
+          "lineId": "line-29",
+          "tokens": [
+            1,
+            5
+          ],
+          "distractors": [
+            "night",
+            "Coast",
+            "throw"
+          ]
+        },
+        {
+          "lineId": "line-30",
+          "tokens": [
+            0,
+            1
+          ],
+          "distractors": [
+            "were",
+            "Baby",
+            "stay"
+          ]
+        },
+        {
+          "lineId": "line-31",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "said",
+            "stay",
+            "here"
+          ]
+        },
+        {
+          "lineId": "line-32",
+          "tokens": [
+            1,
+            2
+          ],
+          "distractors": [
+            "way",
+            "can",
+            "But"
+          ]
+        },
+        {
+          "lineId": "line-33",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "friend",
+            "change",
+            "branch"
+          ]
+        },
+        {
+          "lineId": "line-34",
+          "tokens": [
+            2
+          ],
+          "distractors": [
+            "throw",
+            "Coast",
+            "olive"
+          ]
+        },
+        {
+          "lineId": "line-35",
+          "tokens": [
+            0
+          ],
+          "distractors": [
+            "But",
+            "way",
+            "can"
+          ]
+        },
+        {
+          "lineId": "line-36",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "change",
+            "minute",
+            "living"
+          ]
+        },
+        {
+          "lineId": "line-37",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "cheating",
+            "couldn't",
+            "reddest"
+          ]
+        },
+        {
+          "lineId": "line-38",
+          "tokens": [
+            3
+          ],
+          "distractors": [
+            "stay",
+            "were",
+            "into"
+          ]
+        },
+        {
+          "lineId": "line-39",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "life",
+            "away",
+            "said"
+          ]
+        },
+        {
+          "lineId": "line-40",
+          "tokens": [
+            1
+          ],
+          "distractors": [
+            "want",
+            "Baby",
+            "stay"
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "lineId": "line-1",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-2",
+          "tokens": [
+            0,
+            2
+          ]
+        },
+        {
+          "lineId": "line-3",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-4",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-5",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-6",
+          "tokens": [
+            0,
+            3
+          ]
+        },
+        {
+          "lineId": "line-7",
+          "tokens": [
+            1,
+            3
+          ]
+        },
+        {
+          "lineId": "line-8",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-9",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-10",
+          "tokens": [
+            0,
+            2
+          ]
+        },
+        {
+          "lineId": "line-11",
+          "tokens": [
+            1
+          ]
+        },
+        {
+          "lineId": "line-12",
+          "tokens": [
+            1,
+            3
+          ]
+        },
+        {
+          "lineId": "line-13",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-14",
+          "tokens": [
+            0
+          ]
+        },
+        {
+          "lineId": "line-15",
+          "tokens": [
+            1,
+            3
+          ]
+        },
+        {
+          "lineId": "line-16",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-17",
+          "tokens": [
+            0,
+            3
+          ]
+        },
+        {
+          "lineId": "line-18",
+          "tokens": [
+            1,
+            3
+          ]
+        },
+        {
+          "lineId": "line-19",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-20",
+          "tokens": [
+            1,
+            4,
+            5
+          ]
+        },
+        {
+          "lineId": "line-21",
+          "tokens": [
+            0,
+            3
+          ]
+        },
+        {
+          "lineId": "line-22",
+          "tokens": [
+            1,
+            3
+          ]
+        },
+        {
+          "lineId": "line-23",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-24",
+          "tokens": [
+            1,
+            4,
+            5
+          ]
+        },
+        {
+          "lineId": "line-25",
+          "tokens": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "lineId": "line-26",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-27",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-28",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-29",
+          "tokens": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "lineId": "line-30",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-31",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-32",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-33",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-34",
+          "tokens": [
+            0,
+            2
+          ]
+        },
+        {
+          "lineId": "line-35",
+          "tokens": [
+            0,
+            1
+          ]
+        },
+        {
+          "lineId": "line-36",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-37",
+          "tokens": [
+            1,
+            2
+          ]
+        },
+        {
+          "lineId": "line-38",
+          "tokens": [
+            0,
+            3
+          ]
+        },
+        {
+          "lineId": "line-39",
+          "tokens": [
+            1,
+            3
+          ]
+        },
+        {
+          "lineId": "line-40",
+          "tokens": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "echo": {
+    "version": 1,
+    "lineIds": [
+      "line-1",
+      "line-2",
+      "line-3",
+      "line-4",
+      "line-5",
+      "line-6",
+      "line-7",
+      "line-8",
+      "line-9",
+      "line-10",
+      "line-12",
+      "line-13",
+      "line-17",
+      "line-18",
+      "line-19",
+      "line-20",
+      "line-21",
+      "line-25",
+      "line-26",
+      "line-27",
+      "line-28",
+      "line-33",
+      "line-34",
+      "line-35",
+      "line-36"
+    ]
+  },
+  "highlights": {
+    "vocabulary": [
+      {
+        "lexemeId": "en:perfect",
+        "reasonFa": "«perfect» (صفت) در این آهنگ 1 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“perfect” appears 1 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:golden",
+        "reasonFa": "«golden» (صفت) در این آهنگ 1 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“golden” appears 1 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:say",
+        "reasonFa": "«say» (فعل) در این آهنگ 4 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“say” appears 4 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:life",
+        "reasonFa": "«life» (اسم) در این آهنگ 4 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“life” appears 4 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:love-noun",
+        "reasonFa": "«love» (اسم) در این آهنگ 3 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“love” appears 3 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:way",
+        "reasonFa": "«way» (اسم) در این آهنگ 3 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“way” appears 3 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:stay",
+        "reasonFa": "«stay» (فعل) در این آهنگ 3 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“stay” appears 3 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      },
+      {
+        "lexemeId": "en:day",
+        "reasonFa": "«day» (اسم) در این آهنگ 2 بار می‌آید و در گفتار روزمره پرکاربرد است؛ معنی و مثال کامل در کارت آن هست.",
+        "reasonEn": "“day” appears 2 time(s) in this song and is common in everyday speech; its card has the full meaning and example."
+      }
+    ],
+    "grammar": [
+      {
+        "grammarId": "present-continuous",
+        "reasonFa": "«حال استمراری (Present continuous)» چند بار در آهنگ تکرار می‌شود و فهمِ درستِ سطرها به این ساختار بستگی دارد.",
+        "reasonEn": "“Present continuous” repeats across the song; understanding these lines depends on it."
+      },
+      {
+        "grammarId": "contractions",
+        "reasonFa": "«مخفف‌های ضمیری: 'm، 're، 've، 'll، 'd، n't» چند بار در آهنگ تکرار می‌شود و فهمِ درستِ سطرها به این ساختار بستگی دارد.",
+        "reasonEn": "“Contracted forms: 'm, 're, 've, 'll, 'd, n't” repeats across the song; understanding these lines depends on it."
+      },
+      {
+        "grammarId": "do-questions-negatives",
+        "reasonFa": "«سؤال و منفی با do / does / did» چند بار در آهنگ تکرار می‌شود و فهمِ درستِ سطرها به این ساختار بستگی دارد.",
+        "reasonEn": "“Questions and negatives with do / does / did” repeats across the song; understanding these lines depends on it."
+      }
+    ],
+    "sentences": [
+      {
+        "sentenceId": "throw-away",
+        "reasonFa": "«throw one's life away» عبارتی است که در گفتار روزمره زیاد شنیده می‌شود؛ معنای واقعی‌اش با کلمه‌به‌کلمه فرق دارد.",
+        "reasonEn": "“throw one's life away” is a common everyday expression worth learning."
+      }
+    ]
+  },
+  "voices": {
+    "version": 1,
+    "teacher": {
+      "nameFa": "سارا",
+      "gender": "woman"
+    },
+    "boxes": [
+      {
+        "id": "v-1",
+        "titleFa": "مخفف‌های ضمیری: 'm، 're، 've، 'll، 'd، n't",
+        "focus": "usage",
+        "noteFa": "در آهنگ: «You couldn't say». در گفتار انگلیسی ضمیرها و فعل‌های کمکی به هم می‌چسبند: I'm = I am، you're = you are، we've = we have، she'll = she will، he'd = he would / had، don't = do not. خواندن این شکل‌ها سریع‌تر و روان‌تر است.",
+        "scriptFa": "این نکته‌ای که می‌خوام بهت بگم خیلی توی گفت‌وگوی روزمره به چشم میاد. همان‌طور که در سطرهای آهنگ دیدی، «line-3» — دربارهٔ «مخفف‌های ضمیری: 'm، 're، 've، 'll، 'd، n't» باید بدانی که در آهنگ: «You couldn't say». در گفتار انگلیسی ضمیرها و فعل‌های کمکی به هم می‌چسبند: I'm = I am، you're = you are، we've = we have، she'll = she will، he'd = he would / had، don't = do not. خواندن این شکل‌ها سریع‌تر و روان‌تر است. یک مثال تازه: «They've already left the house.» یعنی «قبلاً خونه رو ترک کرده‌اند.». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: مخفف‌ها را در گفتار روان و در نوشتار رسمی کامل بنویس. همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "choice",
+            "questionFa": "«مخفف‌های ضمیری: 'm، 're، 've، 'll، 'd، n't» را کِی به کار می‌بریم؟",
+            "explainFa": "در آهنگ: «You couldn't say». در گفتار انگلیسی ضمیرها و فعل‌های کمکی به هم می‌چسبند: I'm = I am، you're = you are، we've = we have، she'll = she will، he'd = he would / had، don't = do not. خواندن این ",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "در جمله‌ای که همین نکته در آن است"
+              },
+              {
+                "id": "o-2",
+                "text": "فقط در نوشتار رسمی"
+              },
+              {
+                "id": "o-3",
+                "text": "هیچ‌وقت در گفتار"
+              }
+            ],
+            "correctId": "o-1"
+          },
+          {
+            "type": "truefalse",
+            "questionFa": "آیا این نکته فقط در آهنگ‌ها کاربرد دارد؟",
+            "statement": "این نکته فقط در آهنگ‌ها کاربرد دارد و در گفتار روزمره نیست.",
+            "answer": false,
+            "explainFa": "نکتهٔ «مخفف‌های ضمیری: 'm، 're، 've، 'll، 'd، n't» در گفتار روزمره هم کاربرد دارد، نه فقط در آهنگ."
+          }
+        ],
+        "lineIds": [
+          "line-3",
+          "line-4",
+          "line-5"
+        ],
+        "links": {
+          "grammarIds": [
+            "contractions"
+          ]
+        },
+        "examples": [
+          {
+            "text": "They've already left the house.",
+            "meaningFa": "قبلاً خونه رو ترک کرده‌اند."
+          }
+        ]
+      },
+      {
+        "id": "v-2",
+        "titleFa": "would، should و must",
+        "focus": "usage",
+        "noteFa": "در آهنگ: «I would throw my life away». would وضعیت فرضی یا عادت گذشته را می‌رساند، should توصیه و وظیفه، must الزام و اجبار. بعد از هر سه فعل ساده می‌آید.",
+        "scriptFa": "یه نکتهٔ کوچک ولی مهم که بارها توی آهنگ‌ها می‌شنوی. همان‌طور که در سطرهای آهنگ دیدی، «line-20» — دربارهٔ «would، should و must» باید بدانی که در آهنگ: «I would throw my life away». would وضعیت فرضی یا عادت گذشته را می‌رساند، should توصیه و وظیفه، must الزام و اجبار. بعد از هر سه فعل ساده می‌آید. یک مثال تازه: «You should rest more often.» یعنی «باید بیشتر استراحت کنی.». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: would/should/must + فعل ساده. همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "listen",
+            "questionFa": "خواننده در این خط چه واژه‌ای را می‌گوید؟",
+            "explainFa": "در این خط نکتهٔ «would، should و must» شنیده می‌شود؛ واژهٔ درست «would» است.",
+            "lineId": "line-20",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "would"
+              },
+              {
+                "id": "o-2",
+                "text": "throw"
+              }
+            ],
+            "correctId": "o-1"
+          },
+          {
+            "type": "choice",
+            "questionFa": "کدام جمله با نکتهٔ این باکس می‌سازد؟",
+            "explainFa": "در آهنگ: «I would throw my life away». would وضعیت فرضی یا عادت گذشته را می‌رساند، should توصیه و وظیفه، must الزام و اجبار. بعد از هر سه فعل ساده می‌آید.",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "همان شکلی که در باکس گفتیم"
+              },
+              {
+                "id": "o-2",
+                "text": "شکلی که فقط در کتاب‌های قدیمی می‌بینی"
+              },
+              {
+                "id": "o-3",
+                "text": "شکلی که هیچ انگلیسی‌زبانی نمی‌گوید"
+              }
+            ],
+            "correctId": "o-1"
+          }
+        ],
+        "lineIds": [
+          "line-20",
+          "line-24",
+          "line-25"
+        ],
+        "links": {
+          "grammarIds": [
+            "modal-would-should-must"
+          ]
+        },
+        "examples": [
+          {
+            "text": "You should rest more often.",
+            "meaningFa": "باید بیشتر استراحت کنی."
+          }
+        ]
+      },
+      {
+        "id": "v-3",
+        "titleFa": "سؤال و منفی با do / does / did",
+        "focus": "usage",
+        "noteFa": "در آهنگ: «We didn't try». برای سؤال و منفی کردن افعال معنادار از do/does/did کمک می‌گیریم: منفی Don't + فعل ساده؛ سؤال با Do/Does/Did شروع می‌شود و فعل به شکل ساده برمی‌گردد. در گفتار Don't به don't شنیده می‌شود.",
+        "scriptFa": "به این قسمت از آهنگ خوب گوش کن؛ یک نکتهٔ پرکاربرد توشه. همان‌طور که در سطرهای آهنگ دیدی، «line-4» — دربارهٔ «سؤال و منفی با do / does / did» باید بدانی که در آهنگ: «We didn't try». برای سؤال و منفی کردن افعال معنادار از do/does/did کمک می‌گیریم: منفی Don't + فعل ساده؛ سؤال با Do/Does/Did شروع می‌شود و فعل به شکل ساده برمی‌گردد. در گفتار Don't به don't شنیده می‌شود. یک مثال تازه: «Do you know where she went?» یعنی «می‌دونی کجا رفت؟». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: منفی و سؤال با do/does/did + شکل ساده. همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "truefalse",
+            "questionFa": "آیا این نکته فقط در آهنگ‌ها کاربرد دارد؟",
+            "statement": "این نکته فقط در آهنگ‌ها کاربرد دارد و در گفتار روزمره نیست.",
+            "answer": false,
+            "explainFa": "نکتهٔ «سؤال و منفی با do / does / did» در گفتار روزمره هم کاربرد دارد، نه فقط در آهنگ."
+          },
+          {
+            "type": "choice",
+            "questionFa": "در مورد «سؤال و منفی با do / does / did» کدام درست است؟",
+            "explainFa": "در آهنگ: «We didn't try». برای سؤال و منفی کردن افعال معنادار از do/does/did کمک می‌گیریم: منفی Don't + فعل ساده؛ سؤال با Do/Does/Did شروع می‌شود و فعل به شکل ساده برمی‌گردد. در گفتار Don't به don't ش",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "در گفتار روزمره و آهنگ به کار می‌رود"
+              },
+              {
+                "id": "o-2",
+                "text": "فقط اسم خاص است"
+              },
+              {
+                "id": "o-3",
+                "text": "در انگلیسی اصلاً استفاده نمی‌شود"
+              }
+            ],
+            "correctId": "o-1"
+          }
+        ],
+        "lineIds": [
+          "line-4",
+          "line-36"
+        ],
+        "links": {
+          "grammarIds": [
+            "do-questions-negatives"
+          ]
+        },
+        "examples": [
+          {
+            "text": "Do you know where she went?",
+            "meaningFa": "می‌دونی کجا رفت؟"
+          }
+        ]
+      },
+      {
+        "id": "v-4",
+        "titleFa": "مخفف‌ها در شنیدن کم می‌آیند",
+        "focus": "sound",
+        "noteFa": "در آهنگ‌ها مخفف‌ها آن‌قدر سریع گفته می‌شوند که کم‌تر شنیده می‌شوند: you'd، we've، she'll. حواست باشد حرف اول مخفف را با فعلِ بعدی قاطی نکنی؛ همیشه بگذار جمله کامل شود تا معنا روشن شود.",
+        "scriptFa": "این نکته‌ای که می‌خوام بهت بگم خیلی توی گفت‌وگوی روزمره به چشم میاد. همان‌طور که در سطرهای آهنگ دیدی، «line-3» — دربارهٔ «مخفف‌ها در شنیدن کم می‌آیند» باید بدانی که در آهنگ‌ها مخفف‌ها آن‌قدر سریع گفته می‌شوند که کم‌تر شنیده می‌شوند: you'd، we've، she'll. حواست باشد حرف اول مخفف را با فعلِ بعدی قاطی نکنی؛ همیشه بگذار جمله کامل شود تا معنا روشن شود. یک مثال تازه: «They've already gone home.». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: مخفف‌ها در شنیدن کم می‌آیند همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "choice",
+            "questionFa": "«مخفف‌ها در شنیدن کم می‌آیند» را کِی به کار می‌بریم؟",
+            "explainFa": "در آهنگ‌ها مخفف‌ها آن‌قدر سریع گفته می‌شوند که کم‌تر شنیده می‌شوند: you'd، we've، she'll. حواست باشد حرف اول مخفف را با فعلِ بعدی قاطی نکنی؛ همیشه بگذار جمله کامل شود تا معنا روشن شود.",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "در جمله‌ای که همین نکته در آن است"
+              },
+              {
+                "id": "o-2",
+                "text": "فقط در نوشتار رسمی"
+              },
+              {
+                "id": "o-3",
+                "text": "هیچ‌وقت در گفتار"
+              }
+            ],
+            "correctId": "o-1"
+          },
+          {
+            "type": "truefalse",
+            "questionFa": "آیا این نکته فقط در آهنگ‌ها کاربرد دارد؟",
+            "statement": "این نکته فقط در آهنگ‌ها کاربرد دارد و در گفتار روزمره نیست.",
+            "answer": false,
+            "explainFa": "نکتهٔ «مخفف‌ها در شنیدن کم می‌آیند» در گفتار روزمره هم کاربرد دارد، نه فقط در آهنگ."
+          }
+        ],
+        "lineIds": [
+          "line-3",
+          "line-4",
+          "line-5"
+        ],
+        "links": {
+          "noteIds": [
+            "note-contraction-listening"
+          ]
+        },
+        "examples": [
+          {
+            "text": "They've already gone home.",
+            "meaningFa": "قبلاً رفتن خونه."
+          }
+        ]
+      },
+      {
+        "id": "v-5",
+        "titleFa": "اشتباه رایج: ترتیب کلمات در سؤال",
+        "focus": "mistake",
+        "noteFa": "در سؤال انگلیسی فاعل و فعل جا عوض می‌شوند: You are tired → Are you tired? فارسی‌زبان‌ها often سؤال را با ترتیب خبری می‌گویند و فقط لحن را بالا می‌برند؛ در انگلیسی باید فعل به جلو بیاید.",
+        "scriptFa": "یه نکتهٔ کوچک ولی مهم که بارها توی آهنگ‌ها می‌شنوی. همان‌طور که در سطرهای آهنگ دیدی، «line-25» — دربارهٔ «اشتباه رایج: ترتیب کلمات در سؤال» باید بدانی که در سؤال انگلیسی فاعل و فعل جا عوض می‌شوند: You are tired → Are you tired? فارسی‌زبان‌ها often سؤال را با ترتیب خبری می‌گویند و فقط لحن را بالا می‌برند؛ در انگلیسی باید فعل به جلو بیاید. یک مثال تازه: «Are you coming with us?». خیلی‌ها اول این را اشتباه می‌گیرند و فکر می‌کنند شکل دیگری است؛ ولی اگر یک بار درست تکرارش کنی، گوش تو خودش شکل درست را نگه می‌دارد. با فارسی مقایسه کن: در فارسی معمولاً همین معنی را با کلمهٔ دیگری می‌گوییم و ترتیب جمله عوض می‌شود؛ انگلیسی اما همین شکلی می‌گوید و نباید آن را لفظ‌به‌لفظ برگردانی. جمع‌بندی: اشتباه رایج: ترتیب کلمات در سؤال همین امروز یک بار بلند تمرین کن و در اولین فرصت در جمله‌ای واقعی به کارش ببر. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی. یادت باشد این نکته را همین امروز در یک جملهٔ خودت به کار ببری؛ تکرار در گفتار باعث می‌شود شکل درست خودش بیاید و دیگر لازم نباشد به قاعده فکر کنی. اگر بار اول اشتباه کردی، مهم نیست؛ دوباره گوش بده، بلند بگو و ادامه بده. گوش انگلیسی‌زبان‌ها این شکل را هزار بار شنیده و همان را طبیعی می‌داند؛ تو هم با تکرار همین حس را می‌سازی و دیگر لحظهٔ گفتن معطل ترجمه نمی‌مانی.",
+        "checks": [
+          {
+            "type": "listen",
+            "questionFa": "خواننده در این خط چه واژه‌ای را می‌گوید؟",
+            "explainFa": "در این خط نکتهٔ «اشتباه رایج: ترتیب کلمات در سؤال» شنیده می‌شود؛ واژهٔ درست «dance» است.",
+            "lineId": "line-25",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "dance"
+              },
+              {
+                "id": "o-2",
+                "text": "would"
+              }
+            ],
+            "correctId": "o-1"
+          },
+          {
+            "type": "choice",
+            "questionFa": "کدام جمله با نکتهٔ این باکس می‌سازد؟",
+            "explainFa": "در سؤال انگلیسی فاعل و فعل جا عوض می‌شوند: You are tired → Are you tired? فارسی‌زبان‌ها often سؤال را با ترتیب خبری می‌گویند و فقط لحن را بالا می‌برند؛ در انگلیسی باید فعل به جلو بیاید.",
+            "options": [
+              {
+                "id": "o-1",
+                "text": "همان شکلی که در باکس گفتیم"
+              },
+              {
+                "id": "o-2",
+                "text": "شکلی که فقط در کتاب‌های قدیمی می‌بینی"
+              },
+              {
+                "id": "o-3",
+                "text": "شکلی که هیچ انگلیسی‌زبانی نمی‌گوید"
+              }
+            ],
+            "correctId": "o-1"
+          }
+        ],
+        "lineIds": [
+          "line-25",
+          "line-29"
+        ],
+        "links": {
+          "noteIds": [
+            "note-question-word-order"
+          ]
+        },
+        "examples": [
+          {
+            "text": "Are you coming with us?",
+            "meaningFa": "میای با ما؟"
+          }
+        ]
+      }
+    ]
+  }
+}
