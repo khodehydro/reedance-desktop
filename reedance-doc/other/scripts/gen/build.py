@@ -1489,6 +1489,37 @@ def main() -> int:
     # ------------------------------------------------------- voices
     voices = build_voices(spec, grammar, notes, sentences, highlights, line_text, used_lex, cards)
 
+    # ------------------------------------------- grammar repeats (validator QUALITY)
+    # the same lyric must show the same grammar on every repeat: expand each
+    # grammar card's lineIds to every line whose lineKey matches a linked one
+    def _line_key(text: str) -> str:
+        out: List[str] = []
+        pending_space = False
+        for ch in text.lower():
+            if unicodedata.category(ch)[0] in ("L", "M", "N"):
+                out.append(ch)
+                pending_space = False
+            elif out and not pending_space:
+                out.append(" ")
+                pending_space = True
+        return "".join(out).strip()
+
+    _repeats: Dict[str, List[str]] = {}
+    for _ln in lyrics:
+        _repeats.setdefault(_line_key(_ln["text"]), []).append(_ln["id"])
+    for _g in grammar:
+        _ids = _g.get("lineIds") or []
+        if not _ids or len(_ids) >= 50:
+            continue
+        _by_id = {ln["id"]: ln["text"] for ln in lyrics}
+        _expanded: List[str] = []
+        for _lid in _ids:
+            _text = _by_id.get(_lid)
+            for _cand in (_repeats.get(_line_key(_text), [_lid]) if _text is not None else [_lid]):
+                if _cand not in _expanded:
+                    _expanded.append(_cand)
+        _g["lineIds"] = _expanded[:50]
+
     # -------------------------------------------------------- meta
     artist = ARTIST_NAMES.get(artist_nn, spec.get("artist", "Unknown"))
     title = spec.get("title", song)
