@@ -5775,5 +5775,139 @@
       "translationFa": "مجرم دستگیر شد.",
       "translationEn": "The police caught the criminal."
     }
+  },
+  "en:confuse": {
+    "lexemeId": "en:confuse",
+    "lemma": "confuse",
+    "normalizedKey": "confuse",
+    "translationFa": "گیج کردن؛ اشتباه گرفتن",
+    "translationEn": "to make someone unable to think clearly",
+    "ipa": "/kənˈfjuːz/",
+    "faReading": "کُنفیوز",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "The directions confused me at first.",
+      "translationFa": "اولش راهنماها منو گیج کرد.",
+      "translationEn": "I could not understand the directions at first."
+    },
+    "synonyms": [
+      {
+        "text": "puzzle",
+        "translationFa": "گیج کردن",
+        "translationEn": "to puzzle",
+        "faReading": "پَزل"
+      }
+    ],
+    "antonyms": [
+      {
+        "text": "clarify",
+        "translationFa": "واضح کردن",
+        "translationEn": "to make clear",
+        "faReading": "کِلیرای"
+      }
+    ]
+  },
+  "en:excuse": {
+    "lexemeId": "en:excuse",
+    "lemma": "excuse",
+    "normalizedKey": "excuse",
+    "translationFa": "بهانه؛ بهانه آوردن",
+    "translationEn": "a reason given to avoid something",
+    "ipa": "/ɪˈskjuːz/",
+    "faReading": "اِسکیوز",
+    "partFa": "اسم؛ فعل",
+    "partEn": "noun / verb",
+    "tone": "rose",
+    "example": {
+      "text": "There is no excuse for being late.",
+      "translationFa": "برای دیر آمدن هیچ بهونه‌ای نیست.",
+      "translationEn": "Being late is not acceptable."
+    }
+  },
+  "en:mama": {
+    "lexemeId": "en:mama",
+    "lemma": "mama",
+    "normalizedKey": "mama",
+    "translationFa": "مامان",
+    "translationEn": "mother",
+    "ipa": "/ˈmɑːmə/",
+    "faReading": "ماما",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "coral",
+    "example": {
+      "text": "My mama always calls me in the evening.",
+      "translationFa": "مامام همیشه شب‌ها زنگ می‌زنه.",
+      "translationEn": "My mother calls me every evening."
+    }
+  },
+  "en:raise": {
+    "lexemeId": "en:raise",
+    "lemma": "raise",
+    "normalizedKey": "raise",
+    "translationFa": "بزرگ کردن؛ تربیت کردن؛ بلند کردن",
+    "translationEn": "to bring up or lift something",
+    "ipa": "/reɪz/",
+    "faReading": "ریز",
+    "partFa": "فعل",
+    "partEn": "verb",
+    "tone": "mint",
+    "example": {
+      "text": "They raised three kids in that house.",
+      "translationFa": "تو اون خونه سه بچه بزرگ کردن.",
+      "translationEn": "They brought up three children there."
+    },
+    "synonyms": [
+      {
+        "text": "bring up",
+        "translationFa": "بزرگ کردن",
+        "translationEn": "to bring up",
+        "faReading": "برینگ اَپ"
+      }
+    ]
+  },
+  "en:disrespect": {
+    "lexemeId": "en:disrespect",
+    "lemma": "disrespect",
+    "normalizedKey": "disrespect",
+    "translationFa": "بی‌احترامی کردن؛ بی‌احترامی",
+    "translationEn": "to treat someone without respect",
+    "ipa": "/ˌdɪsrɪˈspekt/",
+    "faReading": "دیس‌ریسپِکت",
+    "partFa": "فعل؛ اسم",
+    "partEn": "verb / noun",
+    "tone": "rose",
+    "example": {
+      "text": "Don't disrespect your teachers at school.",
+      "translationFa": "تو مدرسه به معلمات بی‌احترامی نکن.",
+      "translationEn": "Treat your teachers with respect."
+    },
+    "antonyms": [
+      {
+        "text": "respect",
+        "translationFa": "احترام گذاشتن",
+        "translationEn": "to respect",
+        "faReading": "ریسپِکت"
+      }
+    ]
+  },
+  "en:sideways": {
+    "lexemeId": "en:sideways",
+    "lemma": "sideways",
+    "normalizedKey": "sideways",
+    "translationFa": "از کنار؛ به‌صورت مورب",
+    "translationEn": "to or from the side",
+    "ipa": "/ˈsaɪdweɪz/",
+    "faReading": "سایدوِیز",
+    "partFa": "ظرف",
+    "partEn": "adverb",
+    "tone": "blue",
+    "example": {
+      "text": "She looked at me sideways and smiled.",
+      "translationFa": "از کنار نگام کرد و لبخند زد.",
+      "translationEn": "She gave me a side glance and smiled."
+    }
   }
 }
