@@ -2494,9 +2494,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -3431,9 +3431,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -3861,9 +3861,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -4517,9 +4517,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -5966,9 +5966,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -7472,9 +7472,9 @@
       "partEn": "noun (plural)",
       "tone": "amber",
       "example": {
-        "text": "We all make mistakes.",
-        "translationFa": "همه اشتباه می‌کنیم.",
-        "translationEn": "We all make mistakes."
+        "text": "We learned from our mistakes.",
+        "translationFa": "از اشتباه‌هامون درس گرفتیم.",
+        "translationEn": "Our errors taught us something."
       }
     },
     {

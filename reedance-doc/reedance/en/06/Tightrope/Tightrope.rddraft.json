@@ -70,7 +70,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -81,7 +81,7 @@
         },
         {
           "surface": "tightrope?",
-          "translationFa": "tightrope?",
+          "translationFa": "طناب باریک",
           "translationEn": "tightrope?"
         }
       ]
@@ -278,7 +278,7 @@
         },
         {
           "surface": "tall",
-          "translationFa": "tall",
+          "translationFa": "بلند",
           "translationEn": "tall"
         }
       ]
@@ -421,7 +421,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -482,7 +482,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -725,7 +725,7 @@
         },
         {
           "surface": "torso",
-          "translationFa": "torso",
+          "translationFa": "تنه",
           "translationEn": "torso"
         }
       ]
@@ -1074,7 +1074,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -1135,7 +1135,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -3540,9 +3540,9 @@
       "partEn": "noun / adjective",
       "tone": "mint",
       "example": {
-        "text": "چراغ‌های نئون.",
-        "translationFa": "Neon lights.",
-        "translationEn": "چراغ‌های نئون."
+        "text": "Neon lights.",
+        "translationFa": "چراغ‌های نئون.",
+        "translationEn": "Neon lights."
       }
     },
     {
@@ -3568,7 +3568,7 @@
       "normalizedKey": "glow",
       "translationFa": "درخشیدن",
       "translationEn": "glow",
-      "faReading": "ɡlاُو",
+      "faReading": "گلاُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4427,7 +4427,7 @@
       "normalizedKey": "grip",
       "translationFa": "چنگ؛ گرفتن محکم",
       "translationEn": "grip",
-      "faReading": "ɡراِp",
+      "faReading": "گراِپ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4444,7 +4444,7 @@
       "normalizedKey": "gone",
       "translationFa": "رفته",
       "translationEn": "gone",
-      "faReading": "ɡآn",
+      "faReading": "گآن",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "past participle / adjective",
       "tone": "blue",

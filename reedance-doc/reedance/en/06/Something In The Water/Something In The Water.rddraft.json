@@ -114,7 +114,7 @@
         },
         {
           "surface": "atmosphere",
-          "translationFa": "atmosphere",
+          "translationFa": "جو",
           "translationEn": "atmosphere"
         }
       ]
@@ -169,7 +169,7 @@
         },
         {
           "surface": "tongues,",
-          "translationFa": "tongues,",
+          "translationFa": "زبان‌ها",
           "translationEn": "tongues,"
         },
         {
@@ -212,7 +212,7 @@
         },
         {
           "surface": "flowing",
-          "translationFa": "flowing",
+          "translationFa": "جاری شدن",
           "translationEn": "flowing"
         },
         {
@@ -517,7 +517,7 @@
         },
         {
           "surface": "glimpse",
-          "translationFa": "glimpse",
+          "translationFa": "نگاه گذرا",
           "translationEn": "glimpse"
         },
         {
@@ -534,7 +534,7 @@
         },
         {
           "surface": "gaze,",
-          "translationFa": "gaze,",
+          "translationFa": "خیره شدن",
           "translationEn": "gaze,"
         },
         {
@@ -613,7 +613,7 @@
         },
         {
           "surface": "stolen",
-          "translationFa": "stolen",
+          "translationFa": "دزدیده شده",
           "translationEn": "stolen"
         }
       ]
@@ -774,7 +774,7 @@
         },
         {
           "surface": "atmosphere",
-          "translationFa": "atmosphere",
+          "translationFa": "جو",
           "translationEn": "atmosphere"
         }
       ]
@@ -829,7 +829,7 @@
         },
         {
           "surface": "tongues,",
-          "translationFa": "tongues,",
+          "translationFa": "زبان‌ها",
           "translationEn": "tongues,"
         },
         {
@@ -872,7 +872,7 @@
         },
         {
           "surface": "flowing",
-          "translationFa": "flowing",
+          "translationFa": "جاری شدن",
           "translationEn": "flowing"
         },
         {
@@ -959,7 +959,7 @@
         },
         {
           "surface": "edge",
-          "translationFa": "edge",
+          "translationFa": "لبه",
           "translationEn": "edge"
         },
         {
@@ -1014,7 +1014,7 @@
         },
         {
           "surface": "dripping",
-          "translationFa": "dripping",
+          "translationFa": "چکیدن",
           "translationEn": "dripping"
         },
         {
@@ -1031,7 +1031,7 @@
         },
         {
           "surface": "old-school",
-          "translationFa": "old-school",
+          "translationFa": "قدیمی",
           "translationEn": "old-school"
         },
         {
@@ -1092,7 +1092,7 @@
         },
         {
           "surface": "numb",
-          "translationFa": "numb",
+          "translationFa": "بی‌حس",
           "translationEn": "numb"
         }
       ]
@@ -1167,7 +1167,7 @@
         },
         {
           "surface": "bottom,",
-          "translationFa": "bottom,",
+          "translationFa": "پایین",
           "translationEn": "bottom,"
         },
         {
@@ -1296,7 +1296,7 @@
         },
         {
           "surface": "void",
-          "translationFa": "void",
+          "translationFa": "خلأ",
           "translationEn": "void"
         }
       ]
@@ -1321,7 +1321,7 @@
         },
         {
           "surface": "instinct,",
-          "translationFa": "instinct,",
+          "translationFa": "حس درونی",
           "translationEn": "instinct,"
         },
         {
@@ -1350,7 +1350,7 @@
         },
         {
           "surface": "choice",
-          "translationFa": "choice",
+          "translationFa": "انتخاب",
           "translationEn": "choice"
         },
         {
@@ -1555,7 +1555,7 @@
         },
         {
           "surface": "afraid",
-          "translationFa": "afraid",
+          "translationFa": "ترسیده",
           "translationEn": "afraid"
         }
       ]
@@ -1648,7 +1648,7 @@
         },
         {
           "surface": "atmosphere",
-          "translationFa": "atmosphere",
+          "translationFa": "جو",
           "translationEn": "atmosphere"
         }
       ]
@@ -1703,7 +1703,7 @@
         },
         {
           "surface": "tongues,",
-          "translationFa": "tongues,",
+          "translationFa": "زبان‌ها",
           "translationEn": "tongues,"
         },
         {
@@ -1746,7 +1746,7 @@
         },
         {
           "surface": "flowing",
-          "translationFa": "flowing",
+          "translationFa": "جاری شدن",
           "translationEn": "flowing"
         },
         {
@@ -1833,7 +1833,7 @@
         },
         {
           "surface": "edge",
-          "translationFa": "edge",
+          "translationFa": "لبه",
           "translationEn": "edge"
         },
         {
@@ -1888,7 +1888,7 @@
         },
         {
           "surface": "dripping",
-          "translationFa": "dripping",
+          "translationFa": "چکیدن",
           "translationEn": "dripping"
         },
         {
@@ -1905,7 +1905,7 @@
         },
         {
           "surface": "old-school",
-          "translationFa": "old-school",
+          "translationFa": "قدیمی",
           "translationEn": "old-school"
         },
         {
@@ -1966,7 +1966,7 @@
         },
         {
           "surface": "numb",
-          "translationFa": "numb",
+          "translationFa": "بی‌حس",
           "translationEn": "numb"
         }
       ]
@@ -2582,9 +2582,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "قسم خوردن که این آخریه.",
-        "translationFa": "Swearin' this is the last.",
-        "translationEn": "قسم خوردن که این آخریه."
+        "text": "Swearin' this is the last.",
+        "translationFa": "قسم خوردن که این آخریه.",
+        "translationEn": "Swearin' this is the last."
       },
       "tables": [
         {
@@ -2712,7 +2712,7 @@
       "normalizedKey": "blood",
       "translationFa": "خون",
       "translationEn": "blood",
-      "faReading": "blاَd",
+      "faReading": "بلاَد",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3004,7 +3004,7 @@
       "normalizedKey": "spend",
       "translationFa": "خرج‌کردن؛ گذراندن",
       "translationEn": "spend",
-      "faReading": "spاِnd",
+      "faReading": "سپاِند",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -3349,7 +3349,7 @@
       "normalizedKey": "making",
       "translationFa": "ساختن",
       "translationEn": "making",
-      "faReading": "mاِیkاِنگ",
+      "faReading": "ماِیکاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -3510,7 +3510,7 @@
       "normalizedKey": "caught",
       "translationFa": "گرفتارشد",
       "translationEn": "caught",
-      "faReading": "kآt",
+      "faReading": "کآت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3661,7 +3661,7 @@
       "normalizedKey": "frozen",
       "translationFa": "منجمد",
       "translationEn": "frozen",
-      "faReading": "fراُوzاَn",
+      "faReading": "فراُوزاَن",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -3797,7 +3797,7 @@
       "normalizedKey": "grip",
       "translationFa": "چنگ؛ گرفتن محکم",
       "translationEn": "grip",
-      "faReading": "ɡراِp",
+      "faReading": "گراِپ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4058,9 +4058,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "در رو قفل کن.",
-        "translationFa": "Lock the door.",
-        "translationEn": "در رو قفل کن."
+        "text": "Don't forget to lock the front door.",
+        "translationFa": "فراموش نکن در رو قفل کنی.",
+        "translationEn": "Don't forget to lock the front door."
       },
       "tables": [
         {
@@ -4174,9 +4174,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "در رو قفل کن.",
-        "translationFa": "Lock the door.",
-        "translationEn": "در رو قفل کن."
+        "text": "Someone is at the door.",
+        "translationFa": "کسی پشت در است.",
+        "translationEn": "Someone is at the door."
       }
     },
     {
@@ -4406,7 +4406,7 @@
       "normalizedKey": "pour",
       "translationFa": "ریختن",
       "translationEn": "pour",
-      "faReading": "pآر",
+      "faReading": "پآر",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4717,9 +4717,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی سینک.",
-        "translationFa": "Down the sink.",
-        "translationEn": "توی سینک."
+        "text": "The dishes are in the sink.",
+        "translationFa": "ظرف‌ها تو سینک هستن.",
+        "translationEn": "The dishes are in the sink."
       }
     },
     {
@@ -4734,9 +4734,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "عمیق توی عشق.",
-        "translationFa": "Deep into love.",
-        "translationEn": "عمیق توی عشق."
+        "text": "The water is deep here.",
+        "translationFa": "آب اینجا عمیق است.",
+        "translationEn": "The water is deep here."
       }
     },
     {
@@ -5183,7 +5183,7 @@
       "normalizedKey": "doing",
       "translationFa": "انجام دادن / نفی‌ساز",
       "translationEn": "doing",
-      "faReading": "dاواِنگ",
+      "faReading": "داواِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -5565,9 +5565,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "کنترل کردنِ خشمت.",
-        "translationFa": "Controlling your rage.",
-        "translationEn": "کنترل کردنِ خشمت."
+        "text": "He has trouble controlling his anger.",
+        "translationFa": "کنترل خشمش براش سخته.",
+        "translationEn": "He has trouble controlling his anger."
       },
       "tables": [
         {

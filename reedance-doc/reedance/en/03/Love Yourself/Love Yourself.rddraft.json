@@ -88,7 +88,7 @@
         },
         {
           "surface": "parade",
-          "translationFa": "parade",
+          "translationFa": "رژه",
           "translationEn": "parade"
         }
       ]
@@ -119,7 +119,7 @@
         },
         {
           "surface": "clubs",
-          "translationFa": "clubs",
+          "translationFa": "باشگاه‌ها",
           "translationEn": "clubs"
         },
         {
@@ -222,7 +222,7 @@
         },
         {
           "surface": "goodness'",
-          "translationFa": "goodness'",
+          "translationFa": "خوبی",
           "translationEn": "goodness'"
         },
         {
@@ -651,7 +651,7 @@
         },
         {
           "surface": "mama",
-          "translationFa": "mama",
+          "translationFa": "مامان",
           "translationEn": "mama"
         },
         {
@@ -736,7 +736,7 @@
         },
         {
           "surface": "admit",
-          "translationFa": "admit",
+          "translationFa": "اعتراف کردن",
           "translationEn": "admit"
         },
         {
@@ -821,7 +821,7 @@
         },
         {
           "surface": "job",
-          "translationFa": "job",
+          "translationFa": "شغل",
           "translationEn": "job"
         }
       ]
@@ -1354,7 +1354,7 @@
         },
         {
           "surface": "opinion",
-          "translationFa": "opinion",
+          "translationFa": "نظر",
           "translationEn": "opinion"
         },
         {
@@ -1789,7 +1789,7 @@
         },
         {
           "surface": "mama",
-          "translationFa": "mama",
+          "translationFa": "مامان",
           "translationEn": "mama"
         },
         {
@@ -1874,7 +1874,7 @@
         },
         {
           "surface": "admit",
-          "translationFa": "admit",
+          "translationFa": "اعتراف کردن",
           "translationEn": "admit"
         },
         {
@@ -1959,7 +1959,7 @@
         },
         {
           "surface": "job",
-          "translationFa": "job",
+          "translationFa": "شغل",
           "translationEn": "job"
         }
       ]
@@ -2504,7 +2504,7 @@
         },
         {
           "surface": "vulnerable",
-          "translationFa": "vulnerable",
+          "translationFa": "آسیب‌پذیر",
           "translationEn": "vulnerable"
         }
       ]
@@ -2577,7 +2577,7 @@
         },
         {
           "surface": "walls?",
-          "translationFa": "walls?",
+          "translationFa": "دیوارها",
           "translationEn": "walls?"
         }
       ]
@@ -3829,9 +3829,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "به‌خاطر بابات.",
-        "translationFa": "For your dad's sake.",
-        "translationEn": "به‌خاطر بابات."
+        "text": "For goodness' sake, slow down!",
+        "translationFa": "برای خدا آروم برو!",
+        "translationEn": "For goodness' sake, slow down!"
       }
     },
     {
@@ -4147,7 +4147,7 @@
       "normalizedKey": "write",
       "translationFa": "نوشتن",
       "translationEn": "write",
-      "faReading": "رآیt",
+      "faReading": "رآیت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4272,9 +4272,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی آهنگ.",
-        "translationFa": "In the song.",
-        "translationEn": "توی آهنگ."
+        "text": "In the song.",
+        "translationFa": "توی آهنگ.",
+        "translationEn": "In the song."
       }
     },
     {
@@ -4952,9 +4952,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -5152,7 +5152,7 @@
       "normalizedKey": "everyone",
       "translationFa": "همه",
       "translationEn": "everyone",
-      "faReading": "اِvرایwاَn",
+      "faReading": "اِورایواَن",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -5290,7 +5290,7 @@
       "normalizedKey": "caught",
       "translationFa": "گرفتارشد",
       "translationEn": "caught",
-      "faReading": "kآt",
+      "faReading": "کآت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5502,7 +5502,7 @@
       "normalizedKey": "what's",
       "translationFa": "چیست",
       "translationEn": "what's",
-      "faReading": "wاَts",
+      "faReading": "واَتس",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -5646,7 +5646,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -6010,7 +6010,7 @@
       "normalizedKey": "holdin",
       "translationFa": "نگه‌داشتن",
       "translationEn": "holdin",
-      "faReading": "holdin",
+      "faReading": "هولدین",
       "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
@@ -6808,7 +6808,7 @@
       "normalizedKey": "forget",
       "translationFa": "فراموش‌کردن",
       "translationEn": "forget",
-      "faReading": "fاِرɡاِt",
+      "faReading": "فاِرگاِت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6957,7 +6957,7 @@
       "normalizedKey": "came",
       "translationFa": "آمد",
       "translationEn": "came",
-      "faReading": "kاِیm",
+      "faReading": "کاِیم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7463,7 +7463,7 @@
       "normalizedKey": "low",
       "translationFa": "پایین",
       "translationEn": "low",
-      "faReading": "lاُو",
+      "faReading": "لاُو",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",

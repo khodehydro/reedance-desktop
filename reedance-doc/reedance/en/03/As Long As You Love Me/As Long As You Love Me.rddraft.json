@@ -178,7 +178,7 @@
         },
         {
           "surface": "pressure",
-          "translationFa": "pressure",
+          "translationFa": "فشار",
           "translationEn": "pressure"
         }
       ]
@@ -191,12 +191,12 @@
       "tokens": [
         {
           "surface": "Seven",
-          "translationFa": "Seven",
+          "translationFa": "هفت",
           "translationEn": "Seven"
         },
         {
           "surface": "billion",
-          "translationFa": "billion",
+          "translationFa": "میلیارد",
           "translationEn": "billion"
         },
         {
@@ -331,7 +331,7 @@
         },
         {
           "surface": "frowning",
-          "translationFa": "frowning",
+          "translationFa": "اخم کردن",
           "translationEn": "frowning"
         }
       ]
@@ -418,7 +418,7 @@
         },
         {
           "surface": "cruel",
-          "translationFa": "cruel",
+          "translationFa": "بی‌رحم",
           "translationEn": "cruel"
         },
         {
@@ -543,7 +543,7 @@
         },
         {
           "surface": "starving",
-          "translationFa": "starving",
+          "translationFa": "از گرسنگی مردن",
           "translationEn": "starving"
         }
       ]
@@ -574,7 +574,7 @@
         },
         {
           "surface": "homeless",
-          "translationFa": "homeless",
+          "translationFa": "بی‌خانمان",
           "translationEn": "homeless"
         }
       ]
@@ -681,7 +681,7 @@
         },
         {
           "surface": "platinum",
-          "translationFa": "platinum",
+          "translationFa": "پلاتین",
           "translationEn": "platinum"
         }
       ]
@@ -712,7 +712,7 @@
         },
         {
           "surface": "silver",
-          "translationFa": "silver",
+          "translationFa": "نقره",
           "translationEn": "silver"
         }
       ]
@@ -743,7 +743,7 @@
         },
         {
           "surface": "gold",
-          "translationFa": "gold",
+          "translationFa": "طلا",
           "translationEn": "gold"
         }
       ]
@@ -874,7 +874,7 @@
         },
         {
           "surface": "soldier",
-          "translationFa": "soldier",
+          "translationFa": "سرباز",
           "translationEn": "soldier"
         }
       ]
@@ -973,7 +973,7 @@
         },
         {
           "surface": "Hova",
-          "translationFa": "Hova",
+          "translationFa": "هووا (لقب جی‌زی)",
           "translationEn": "Hova"
         }
       ]
@@ -1010,7 +1010,7 @@
         },
         {
           "surface": "Destiny's",
-          "translationFa": "Destiny's",
+          "translationFa": "سرنوشتِ",
           "translationEn": "Destiny's"
         },
         {
@@ -1065,7 +1065,7 @@
         },
         {
           "surface": "stress",
-          "translationFa": "stress",
+          "translationFa": "استرس",
           "translationEn": "stress"
         },
         {
@@ -1246,7 +1246,7 @@
         },
         {
           "surface": "starving",
-          "translationFa": "starving",
+          "translationFa": "از گرسنگی مردن",
           "translationEn": "starving"
         }
       ]
@@ -1277,7 +1277,7 @@
         },
         {
           "surface": "homeless",
-          "translationFa": "homeless",
+          "translationFa": "بی‌خانمان",
           "translationEn": "homeless"
         }
       ]
@@ -1384,7 +1384,7 @@
         },
         {
           "surface": "platinum",
-          "translationFa": "platinum",
+          "translationFa": "پلاتین",
           "translationEn": "platinum"
         }
       ]
@@ -1415,7 +1415,7 @@
         },
         {
           "surface": "silver",
-          "translationFa": "silver",
+          "translationFa": "نقره",
           "translationEn": "silver"
         }
       ]
@@ -1446,7 +1446,7 @@
         },
         {
           "surface": "gold",
-          "translationFa": "gold",
+          "translationFa": "طلا",
           "translationEn": "gold"
         }
       ]
@@ -1675,7 +1675,7 @@
         },
         {
           "surface": "rendezvous",
-          "translationFa": "rendezvous",
+          "translationFa": "قرار ملاقات",
           "translationEn": "rendezvous"
         },
         {
@@ -1842,7 +1842,7 @@
         },
         {
           "surface": "spell",
-          "translationFa": "spell",
+          "translationFa": "طلسم",
           "translationEn": "spell"
         },
         {
@@ -1853,7 +1853,7 @@
         },
         {
           "surface": "U",
-          "translationFa": "U",
+          "translationFa": "تو (you)",
           "translationEn": "U"
         }
       ]
@@ -1884,7 +1884,7 @@
         },
         {
           "surface": "top",
-          "translationFa": "top",
+          "translationFa": "بالا",
           "translationEn": "top"
         },
         {
@@ -1995,7 +1995,7 @@
         },
         {
           "surface": "limit,",
-          "translationFa": "limit,",
+          "translationFa": "سقف",
           "translationEn": "limit,"
         },
         {
@@ -2024,7 +2024,7 @@
         },
         {
           "surface": "point",
-          "translationFa": "point",
+          "translationFa": "نکته",
           "translationEn": "point"
         },
         {
@@ -2079,7 +2079,7 @@
         },
         {
           "surface": "woah,",
-          "translationFa": "woah,",
+          "translationFa": "ووه",
           "translationEn": "woah,"
         },
         {
@@ -2110,7 +2110,7 @@
         },
         {
           "surface": "point",
-          "translationFa": "point",
+          "translationFa": "نکته",
           "translationEn": "point"
         },
         {
@@ -2121,7 +2121,7 @@
         },
         {
           "surface": "shoot",
-          "translationFa": "shoot",
+          "translationFa": "شلیک کردن",
           "translationEn": "shoot"
         }
       ]
@@ -2202,7 +2202,7 @@
         },
         {
           "surface": "point",
-          "translationFa": "point",
+          "translationFa": "نکته",
           "translationEn": "point"
         },
         {
@@ -2263,7 +2263,7 @@
         },
         {
           "surface": "argue",
-          "translationFa": "argue",
+          "translationFa": "بحث کردن",
           "translationEn": "argue"
         },
         {
@@ -2336,7 +2336,7 @@
         },
         {
           "surface": "bothered",
-          "translationFa": "bothered",
+          "translationFa": "آزرده",
           "translationEn": "bothered"
         },
         {
@@ -2429,7 +2429,7 @@
         },
         {
           "surface": "green",
-          "translationFa": "green",
+          "translationFa": "سبز",
           "translationEn": "green"
         },
         {
@@ -2496,7 +2496,7 @@
         },
         {
           "surface": "issues",
-          "translationFa": "issues",
+          "translationFa": "مشکلات",
           "translationEn": "issues"
         },
         {
@@ -2545,7 +2545,7 @@
         },
         {
           "surface": "rather",
-          "translationFa": "rather",
+          "translationFa": "ترجیحاً",
           "translationEn": "rather"
         },
         {
@@ -2756,7 +2756,7 @@
         },
         {
           "surface": "starving",
-          "translationFa": "starving",
+          "translationFa": "از گرسنگی مردن",
           "translationEn": "starving"
         }
       ]
@@ -2787,7 +2787,7 @@
         },
         {
           "surface": "homeless",
-          "translationFa": "homeless",
+          "translationFa": "بی‌خانمان",
           "translationEn": "homeless"
         }
       ]
@@ -2894,7 +2894,7 @@
         },
         {
           "surface": "platinum",
-          "translationFa": "platinum",
+          "translationFa": "پلاتین",
           "translationEn": "platinum"
         }
       ]
@@ -2925,7 +2925,7 @@
         },
         {
           "surface": "silver",
-          "translationFa": "silver",
+          "translationFa": "نقره",
           "translationEn": "silver"
         }
       ]
@@ -2956,7 +2956,7 @@
         },
         {
           "surface": "gold",
-          "translationFa": "gold",
+          "translationFa": "طلا",
           "translationEn": "gold"
         }
       ]
@@ -3111,7 +3111,7 @@
         },
         {
           "surface": "silver,",
-          "translationFa": "silver,",
+          "translationFa": "نقره",
           "translationEn": "silver,"
         },
         {
@@ -3134,7 +3134,7 @@
         },
         {
           "surface": "gold)",
-          "translationFa": "gold)",
+          "translationFa": "طلا",
           "translationEn": "gold)"
         }
       ]
@@ -3345,7 +3345,7 @@
       "tokens": [
         {
           "surface": "please,",
-          "translationFa": "please,",
+          "translationFa": "لطفاً",
           "translationEn": "please,"
         },
         {
@@ -3555,9 +3555,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه راهِ طولانی.",
-        "translationFa": "A long way.",
-        "translationEn": "یه راهِ طولانی."
+        "text": "A long way.",
+        "translationFa": "یه راهِ طولانی.",
+        "translationEn": "A long way."
       },
       "synonyms": [
         {
@@ -3894,9 +3894,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به‌زور تشک رو جا می‌ده.",
-        "translationFa": "It barely fits the mattress.",
-        "translationEn": "به‌زور تشک رو جا می‌ده."
+        "text": "This jacket fits you perfectly.",
+        "translationFa": "این کاپشن بهت عالی میاد.",
+        "translationEn": "This jacket fits you perfectly."
       },
       "tables": [
         {
@@ -4119,7 +4119,7 @@
       "normalizedKey": "together",
       "translationFa": "باهم",
       "translationEn": "together",
-      "faReading": "tاَɡاِذاِر",
+      "faReading": "تاَگاِذاِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -4150,7 +4150,7 @@
       "normalizedKey": "smile",
       "translationFa": "لبخند",
       "translationEn": "smile",
-      "faReading": "smآیl",
+      "faReading": "سمآیل",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb",
       "tone": "blue",
@@ -4951,7 +4951,7 @@
       "normalizedKey": "chance",
       "translationFa": "فرصت",
       "translationEn": "chance",
-      "faReading": "چاَns",
+      "faReading": "چاَنس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5315,9 +5315,9 @@
       "partEn": "adjective / noun",
       "tone": "mint",
       "example": {
-        "text": "ازدواج دوم.",
-        "translationFa": "Second wife.",
-        "translationEn": "ازدواج دوم."
+        "text": "Second wife.",
+        "translationFa": "ازدواج دوم.",
+        "translationEn": "Second wife."
       }
     },
     {
@@ -5378,7 +5378,7 @@
       "normalizedKey": "dreams",
       "translationFa": "رویاها",
       "translationEn": "dreams",
-      "faReading": "dرایmz",
+      "faReading": "درایمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -6185,9 +6185,9 @@
       "partEn": "interjection",
       "tone": "apricot",
       "example": {
-        "text": "هاللویا بخون.",
-        "translationFa": "Sing Hallelujah.",
-        "translationEn": "هاللویا بخون."
+        "text": "The crowd sang hallelujah together.",
+        "translationFa": "جمعیت با هم هلهلویا خوند.",
+        "translationEn": "The crowd sang hallelujah together."
       }
     },
     {
@@ -6352,7 +6352,7 @@
       "normalizedKey": "beat",
       "translationFa": "ضرب‌آهنگ",
       "translationEn": "beat",
-      "faReading": "bایt",
+      "faReading": "بایت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6863,7 +6863,7 @@
       "translationFa": "در used to: قبلاً چنین بودن، استفاده کردن",
       "translationEn": "in used to: a former state or habit; use",
       "ipa": "/juːz/",
-      "faReading": "یوز، در used to: یوست تِ",
+      "faReading": "یوز؛ در معنای «قبلاً»: یوست تِ",
       "partEn": "semi-modal auxiliary verb",
       "partFa": "فعل کمکی نیمه‌وجهی",
       "tone": "apricot",
@@ -7034,7 +7034,7 @@
       "normalizedKey": "view",
       "translationFa": "منظره",
       "translationEn": "view",
-      "faReading": "vیاو",
+      "faReading": "ویاو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7154,7 +7154,7 @@
       "normalizedKey": "camera",
       "translationFa": "دوربین",
       "translationEn": "camera",
-      "faReading": "kاَmاِراَ",
+      "faReading": "کاَماِراَ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7171,7 +7171,7 @@
       "normalizedKey": "ask",
       "translationFa": "پرسیدن",
       "translationEn": "ask",
-      "faReading": "اَsk",
+      "faReading": "اَسک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7287,7 +7287,7 @@
       "normalizedKey": "what's",
       "translationFa": "چیست",
       "translationEn": "what's",
-      "faReading": "wاَts",
+      "faReading": "واَتس",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -7465,9 +7465,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -7714,9 +7714,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "چمنِ کوهستان.",
-        "translationFa": "Mountain grass.",
-        "translationEn": "چمنِ کوهستان."
+        "text": "The grass is wet.",
+        "translationFa": "چمن خیسه.",
+        "translationEn": "The grass is wet."
       }
     },
     {

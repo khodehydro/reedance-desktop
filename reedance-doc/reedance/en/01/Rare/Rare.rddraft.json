@@ -9892,8 +9892,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "You’ve ___ so distant.",
-      "promptEn": "You’ve ___ so distant.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: You’ve ___ so distant.",
+      "promptEn": "Choose the correct form: You’ve ___ so distant.",
       "options": [
         {
           "id": "o-1",
@@ -9957,8 +9957,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Why don’t you ___ I’m so rare?",
-      "promptEn": "Why don’t you ___ I’m so rare?",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Why don’t you ___ I’m so rare?",
+      "promptEn": "Choose the correct form: Why don’t you ___ I’m so rare?",
       "options": [
         {
           "id": "o-1",
@@ -9990,8 +9990,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Don’t make me ___ up …",
-      "promptEn": "Don’t make me ___ up …",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Don’t make me ___ up …",
+      "promptEn": "Choose the correct form: Don’t make me ___ up …",
       "options": [
         {
           "id": "o-1",
@@ -10023,8 +10023,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "You and I are not ___ .",
-      "promptEn": "You and I are not ___ .",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: You and I are not ___ .",
+      "promptEn": "Choose the correct form: You and I are not ___ .",
       "options": [
         {
           "id": "o-1",
@@ -10055,8 +10055,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Didn’t you ___ ?",
-      "promptEn": "Didn’t you ___ ?",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Didn’t you ___ ?",
+      "promptEn": "Choose the correct form: Didn’t you ___ ?",
       "options": [
         {
           "id": "o-1",

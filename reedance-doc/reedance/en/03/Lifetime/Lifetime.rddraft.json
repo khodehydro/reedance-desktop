@@ -212,7 +212,7 @@
         },
         {
           "surface": "wash",
-          "translationFa": "wash",
+          "translationFa": "شستن",
           "translationEn": "wash"
         },
         {
@@ -255,7 +255,7 @@
         },
         {
           "surface": "sand",
-          "translationFa": "sand",
+          "translationFa": "شن",
           "translationEn": "sand"
         }
       ]
@@ -692,7 +692,7 @@
         },
         {
           "surface": "lessons",
-          "translationFa": "lessons",
+          "translationFa": "درس‌ها",
           "translationEn": "lessons"
         }
       ]
@@ -909,7 +909,7 @@
         },
         {
           "surface": "season",
-          "translationFa": "season",
+          "translationFa": "فصل",
           "translationEn": "season"
         }
       ]
@@ -952,7 +952,7 @@
         },
         {
           "surface": "lifetime",
-          "translationFa": "lifetime",
+          "translationFa": "تمام عمر",
           "translationEn": "lifetime"
         }
       ]
@@ -1015,7 +1015,7 @@
         },
         {
           "surface": "describe",
-          "translationFa": "describe",
+          "translationFa": "توصیف کردن",
           "translationEn": "describe"
         }
       ]
@@ -1122,7 +1122,7 @@
         },
         {
           "surface": "road",
-          "translationFa": "road",
+          "translationFa": "جاده",
           "translationEn": "road"
         }
       ]
@@ -1203,7 +1203,7 @@
         },
         {
           "surface": "hello",
-          "translationFa": "hello",
+          "translationFa": "سلام",
           "translationEn": "hello"
         }
       ]
@@ -1602,7 +1602,7 @@
         },
         {
           "surface": "lessons",
-          "translationFa": "lessons",
+          "translationFa": "درس‌ها",
           "translationEn": "lessons"
         }
       ]
@@ -1819,7 +1819,7 @@
         },
         {
           "surface": "season",
-          "translationFa": "season",
+          "translationFa": "فصل",
           "translationEn": "season"
         }
       ]
@@ -1856,7 +1856,7 @@
         },
         {
           "surface": "lifetime",
-          "translationFa": "lifetime",
+          "translationFa": "تمام عمر",
           "translationEn": "lifetime"
         }
       ]
@@ -1893,7 +1893,7 @@
         },
         {
           "surface": "lifetime",
-          "translationFa": "lifetime",
+          "translationFa": "تمام عمر",
           "translationEn": "lifetime"
         }
       ]
@@ -1929,9 +1929,9 @@
       "partEn": "term of endearment",
       "tone": "apricot",
       "example": {
-        "text": "نگران می‌شدم، عزیزم.",
-        "translationFa": "I would be nervous, darling.",
-        "translationEn": "نگران می‌شدم، عزیزم."
+        "text": "I would be nervous, darling.",
+        "translationFa": "نگران می‌شدم، عزیزم.",
+        "translationEn": "I would be nervous, darling."
       }
     },
     {
@@ -2544,7 +2544,7 @@
       "normalizedKey": "waves",
       "translationFa": "موج‌ها",
       "translationEn": "waves",
-      "faReading": "wاِیvz",
+      "faReading": "واِیوز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -2950,7 +2950,7 @@
       "normalizedKey": "darkest",
       "translationFa": "تاریک‌ترین",
       "translationEn": "darkest",
-      "faReading": "dآرkاَst",
+      "faReading": "دآرکاَست",
       "partFa": "صفت (مبالغه‌ای)",
       "partEn": "adjective (superlative)",
       "tone": "blue",
@@ -3292,7 +3292,7 @@
       "normalizedKey": "slow",
       "translationFa": "آهسته",
       "translationEn": "slow",
-      "faReading": "slاُو",
+      "faReading": "سلاُو",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -3439,7 +3439,7 @@
       "normalizedKey": "whoa",
       "translationFa": "آه؛ وای",
       "translationEn": "whoa",
-      "faReading": "wاُو",
+      "faReading": "واُو",
       "partFa": "حرف ندا",
       "partEn": "interjection",
       "tone": "blue",
@@ -3810,7 +3810,7 @@
       "normalizedKey": "million",
       "translationFa": "میلیون",
       "translationEn": "million",
-      "faReading": "mاِlیاَn",
+      "faReading": "ماِلیاَن",
       "partFa": "عدد / اسم",
       "partEn": "numeral / noun",
       "tone": "blue",
@@ -4451,7 +4451,7 @@
       "normalizedKey": "others",
       "translationFa": "دیگران",
       "translationEn": "others",
-      "faReading": "اَذاِرz",
+      "faReading": "اَذاِرز",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -5022,7 +5022,7 @@
       "normalizedKey": "led",
       "translationFa": "هدایت‌کرد",
       "translationEn": "led",
-      "faReading": "lاِd",
+      "faReading": "لاِد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",

@@ -34,7 +34,7 @@
       "tokens": [
         {
           "surface": "Oh-ooh-whoa-oh-oh-oh-oh",
-          "translationFa": "Oh-ooh-whoa-oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-ووه-اوه-اوه-اوه-اوه",
           "translationEn": "Oh-ooh-whoa-oh-oh-oh-oh"
         }
       ]
@@ -47,7 +47,7 @@
       "tokens": [
         {
           "surface": "Oh-ooh-whoa-oh-oh-oh-oh",
-          "translationFa": "Oh-ooh-whoa-oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-ووه-اوه-اوه-اوه-اوه",
           "translationEn": "Oh-ooh-whoa-oh-oh-oh-oh"
         }
       ]
@@ -60,12 +60,12 @@
       "tokens": [
         {
           "surface": "Oh-ooh-whoa-oh,",
-          "translationFa": "Oh-ooh-whoa-oh,",
+          "translationFa": "اوه-اوه-ووه-اوه",
           "translationEn": "Oh-ooh-whoa-oh,"
         },
         {
           "surface": "oh-oh-oh-oh",
-          "translationFa": "oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh"
         }
       ]
@@ -108,7 +108,7 @@
         },
         {
           "surface": "(yo),",
-          "translationFa": "(yo),",
+          "translationFa": "هی",
           "translationEn": "(yo),"
         },
         {
@@ -137,7 +137,7 @@
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -156,7 +156,7 @@
         },
         {
           "surface": "shout",
-          "translationFa": "shout",
+          "translationFa": "فریاد زدن",
           "translationEn": "shout"
         },
         {
@@ -167,7 +167,7 @@
         },
         {
           "surface": "(yo),",
-          "translationFa": "(yo),",
+          "translationFa": "هی",
           "translationEn": "(yo),"
         },
         {
@@ -196,7 +196,7 @@
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -233,7 +233,7 @@
         },
         {
           "surface": "(yo),",
-          "translationFa": "(yo),",
+          "translationFa": "هی",
           "translationEn": "(yo),"
         },
         {
@@ -262,7 +262,7 @@
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -323,12 +323,12 @@
         },
         {
           "surface": "(yo,",
-          "translationFa": "(yo,",
+          "translationFa": "هی",
           "translationEn": "(yo,"
         },
         {
           "surface": "uh-huh)",
-          "translationFa": "uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "uh-huh)"
         }
       ]
@@ -359,12 +359,12 @@
         },
         {
           "surface": "item?",
-          "translationFa": "item?",
+          "translationFa": "مورد",
           "translationEn": "item?"
         },
         {
           "surface": "(Yo)",
-          "translationFa": "(Yo)",
+          "translationFa": "هی",
           "translationEn": "(Yo)"
         },
         {
@@ -375,17 +375,17 @@
         },
         {
           "surface": "quit",
-          "translationFa": "quit",
+          "translationFa": "دست کشیدن",
           "translationEn": "quit"
         },
         {
           "surface": "playin'",
-          "translationFa": "playin'",
+          "translationFa": "بازی کردن",
           "translationEn": "playin'"
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -416,7 +416,7 @@
         },
         {
           "surface": "(yo),",
-          "translationFa": "(yo),",
+          "translationFa": "هی",
           "translationEn": "(yo),"
         },
         {
@@ -445,7 +445,7 @@
         },
         {
           "surface": "(Uh-huh)",
-          "translationFa": "(Uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(Uh-huh)"
         }
       ]
@@ -476,7 +476,7 @@
         },
         {
           "surface": "(yo),",
-          "translationFa": "(yo),",
+          "translationFa": "هی",
           "translationEn": "(yo),"
         },
         {
@@ -517,7 +517,7 @@
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -622,12 +622,12 @@
       "tokens": [
         {
           "surface": "yo,",
-          "translationFa": "yo,",
+          "translationFa": "هی",
           "translationEn": "yo,"
         },
         {
           "surface": "uh-huh",
-          "translationFa": "uh-huh",
+          "translationFa": "آه-ها",
           "translationEn": "uh-huh"
         }
       ]
@@ -998,7 +998,7 @@
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -1059,12 +1059,12 @@
         },
         {
           "surface": "(yo,",
-          "translationFa": "(yo,",
+          "translationFa": "هی",
           "translationEn": "(yo,"
         },
         {
           "surface": "uh-huh)",
-          "translationFa": "uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "uh-huh)"
         }
       ]
@@ -1113,7 +1113,7 @@
         },
         {
           "surface": "(yo),",
-          "translationFa": "(yo),",
+          "translationFa": "هی",
           "translationEn": "(yo),"
         },
         {
@@ -1130,7 +1130,7 @@
         },
         {
           "surface": "losin'",
-          "translationFa": "losin'",
+          "translationFa": "از دست دادن",
           "translationEn": "losin'"
         },
         {
@@ -1141,7 +1141,7 @@
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -1178,7 +1178,7 @@
         },
         {
           "surface": "(yo),",
-          "translationFa": "(yo),",
+          "translationFa": "هی",
           "translationEn": "(yo),"
         },
         {
@@ -1213,7 +1213,7 @@
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -1250,7 +1250,7 @@
         },
         {
           "surface": "(yo),",
-          "translationFa": "(yo),",
+          "translationFa": "هی",
           "translationEn": "(yo),"
         },
         {
@@ -1261,7 +1261,7 @@
         },
         {
           "surface": "fix",
-          "translationFa": "fix",
+          "translationFa": "درست کردن",
           "translationEn": "fix"
         },
         {
@@ -1272,7 +1272,7 @@
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -1297,7 +1297,7 @@
         },
         {
           "surface": "shake",
-          "translationFa": "shake",
+          "translationFa": "لرزیدن",
           "translationEn": "shake"
         },
         {
@@ -1356,12 +1356,12 @@
         },
         {
           "surface": "(yo,",
-          "translationFa": "(yo,",
+          "translationFa": "هی",
           "translationEn": "(yo,"
         },
         {
           "surface": "uh-huh)",
-          "translationFa": "uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "uh-huh)"
         }
       ]
@@ -1416,7 +1416,7 @@
         },
         {
           "surface": "(uh-huh)",
-          "translationFa": "(uh-huh)",
+          "translationFa": "آه-ها",
           "translationEn": "(uh-huh)"
         }
       ]
@@ -1829,7 +1829,7 @@
         },
         {
           "surface": "(Luda!)",
-          "translationFa": "(Luda!)",
+          "translationFa": "لودا (نام رپر)",
           "translationEn": "(Luda!)"
         }
       ]
@@ -1860,7 +1860,7 @@
         },
         {
           "surface": "13,",
-          "translationFa": "13,",
+          "translationFa": "سیزده",
           "translationEn": "13,"
         },
         {
@@ -1927,7 +1927,7 @@
         },
         {
           "surface": "compared",
-          "translationFa": "compared",
+          "translationFa": "مقایسه شده",
           "translationEn": "compared"
         },
         {
@@ -1988,7 +1988,7 @@
         },
         {
           "surface": "nor",
-          "translationFa": "nor",
+          "translationFa": "نه",
           "translationEn": "nor"
         },
         {
@@ -2081,7 +2081,7 @@
         },
         {
           "surface": "starstruck",
-          "translationFa": "starstruck",
+          "translationFa": "شیفته",
           "translationEn": "starstruck"
         }
       ]
@@ -2118,7 +2118,7 @@
         },
         {
           "surface": "daily",
-          "translationFa": "daily",
+          "translationFa": "روزانه",
           "translationEn": "daily"
         }
       ]
@@ -2149,12 +2149,12 @@
         },
         {
           "surface": "Starbucks",
-          "translationFa": "Starbucks",
+          "translationFa": "استارباکس",
           "translationEn": "Starbucks"
         },
         {
           "surface": "(woo)",
-          "translationFa": "(woo)",
+          "translationFa": "وو",
           "translationEn": "(woo)"
         }
       ]
@@ -2191,7 +2191,7 @@
         },
         {
           "surface": "pound",
-          "translationFa": "pound",
+          "translationFa": "کوبیدن",
           "translationEn": "pound"
         }
       ]
@@ -2210,7 +2210,7 @@
         },
         {
           "surface": "skip",
-          "translationFa": "skip",
+          "translationFa": "رد شدن",
           "translationEn": "skip"
         },
         {
@@ -2307,7 +2307,7 @@
         },
         {
           "surface": "playground",
-          "translationFa": "playground",
+          "translationFa": "زمین بازی",
           "translationEn": "playground"
         }
       ]
@@ -2412,7 +2412,7 @@
         },
         {
           "surface": "dazin'",
-          "translationFa": "dazin'",
+          "translationFa": "حیرت‌زده کردن",
           "translationEn": "dazin'"
         }
       ]
@@ -2449,7 +2449,7 @@
         },
         {
           "surface": "amazin'",
-          "translationFa": "amazin'",
+          "translationFa": "شگفت‌انگیز",
           "translationEn": "amazin'"
         }
       ]
@@ -3664,7 +3664,7 @@
       "normalizedKey": "apart",
       "translationFa": "جدا",
       "translationEn": "apart",
-      "faReading": "اَpآرt",
+      "faReading": "اَپآرت",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -4424,7 +4424,7 @@
       "normalizedKey": "whatever",
       "translationFa": "هرچه",
       "translationEn": "whatever",
-      "faReading": "wاَtاِvاِر",
+      "faReading": "واَتاِواِر",
       "partFa": "تعیین‌کننده / ضمیر",
       "partEn": "determiner / pronoun",
       "tone": "blue",
@@ -4458,7 +4458,7 @@
       "normalizedKey": "believe",
       "translationFa": "باور کردن",
       "translationEn": "believe",
-      "faReading": "bاِlایv",
+      "faReading": "باِلایو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4576,7 +4576,7 @@
       "normalizedKey": "together",
       "translationFa": "باهم",
       "translationEn": "together",
-      "faReading": "tاَɡاِذاِر",
+      "faReading": "تاَگاِذاِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -4892,9 +4892,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "مشروب می‌خریدیم.",
-        "translationFa": "We'd buy spirits.",
-        "translationEn": "مشروب می‌خریدیم."
+        "text": "We'd buy spirits.",
+        "translationFa": "مشروب می‌خریدیم.",
+        "translationEn": "We'd buy spirits."
       },
       "tables": [
         {
@@ -5000,7 +5000,7 @@
       "normalizedKey": "anything",
       "translationFa": "هرچیزی",
       "translationEn": "anything",
-      "faReading": "اِnایثاِنگ",
+      "faReading": "اِنایثاِنگ",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -5040,9 +5040,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "زنگ می‌زنم به زنگِ در.",
-        "translationFa": "I'll ring the buzzer.",
-        "translationEn": "زنگ می‌زنم به زنگِ در."
+        "text": "I'll ring the buzzer.",
+        "translationFa": "زنگ می‌زنم به زنگِ در.",
+        "translationEn": "I'll ring the buzzer."
       },
       "tables": [
         {
@@ -5148,7 +5148,7 @@
       "normalizedKey": "pieces",
       "translationFa": "تکه‌ها",
       "translationEn": "pieces",
-      "faReading": "pایsاَz",
+      "faReading": "پایساَز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -5736,7 +5736,7 @@
       "normalizedKey": "nobody",
       "translationFa": "هیچ‌کس",
       "translationEn": "nobody",
-      "faReading": "nاُوbآdای",
+      "faReading": "ناُوبآدای",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -5787,7 +5787,7 @@
       "normalizedKey": "came",
       "translationFa": "آمد",
       "translationEn": "came",
-      "faReading": "kاِیm",
+      "faReading": "کاِیم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5900,9 +5900,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "بین حالا و اون موقع.",
-        "translationFa": "Between now and then.",
-        "translationEn": "بین حالا و اون موقع."
+        "text": "In between the lights.",
+        "translationFa": "بینِ چراغ‌ها.",
+        "translationEn": "In between the lights."
       }
     },
     {
@@ -6038,7 +6038,7 @@
       "normalizedKey": "above",
       "translationFa": "بالا؛ فراتر",
       "translationEn": "above",
-      "faReading": "اَbاَv",
+      "faReading": "اَباَو",
       "partFa": "حرف اضافه / اسم",
       "partEn": "preposition / noun",
       "tone": "blue",
@@ -6384,7 +6384,7 @@
       "normalizedKey": "beat",
       "translationFa": "ضرب‌آهنگ",
       "translationEn": "beat",
-      "faReading": "bایt",
+      "faReading": "بایت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6697,7 +6697,7 @@
       "normalizedKey": "really",
       "translationFa": "واقعاً",
       "translationEn": "really",
-      "faReading": "راِlای",
+      "faReading": "راِلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -7027,7 +7027,7 @@
       "normalizedKey": "gone",
       "translationFa": "رفته",
       "translationEn": "gone",
-      "faReading": "ɡآn",
+      "faReading": "گآن",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "past participle / adjective",
       "tone": "blue",

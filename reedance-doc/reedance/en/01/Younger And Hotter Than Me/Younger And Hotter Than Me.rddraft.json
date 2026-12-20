@@ -7300,8 +7300,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "She should have ___ on.",
-      "promptEn": "She should have ___ on.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: She should have ___ on.",
+      "promptEn": "Choose the correct form: She should have ___ on.",
       "options": [
         {
           "id": "o-1",

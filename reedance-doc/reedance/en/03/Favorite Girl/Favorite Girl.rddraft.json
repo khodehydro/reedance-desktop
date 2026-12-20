@@ -34,7 +34,7 @@
       "tokens": [
         {
           "surface": "Ah-ah-ah-ah",
-          "translationFa": "Ah-ah-ah-ah",
+          "translationFa": "آه-آه-آه-آه",
           "translationEn": "Ah-ah-ah-ah"
         }
       ]
@@ -47,7 +47,7 @@
       "tokens": [
         {
           "surface": "Ah-ah-ah-ah",
-          "translationFa": "Ah-ah-ah-ah",
+          "translationFa": "آه-آه-آه-آه",
           "translationEn": "Ah-ah-ah-ah"
         }
       ]
@@ -60,7 +60,7 @@
       "tokens": [
         {
           "surface": "Ah-ah-ah-ah",
-          "translationFa": "Ah-ah-ah-ah",
+          "translationFa": "آه-آه-آه-آه",
           "translationEn": "Ah-ah-ah-ah"
         }
       ]
@@ -73,7 +73,7 @@
       "tokens": [
         {
           "surface": "Ah-ah-ah-ah",
-          "translationFa": "Ah-ah-ah-ah",
+          "translationFa": "آه-آه-آه-آه",
           "translationEn": "Ah-ah-ah-ah"
         }
       ]
@@ -180,7 +180,7 @@
         },
         {
           "surface": "prettier",
-          "translationFa": "prettier",
+          "translationFa": "قشنگ‌تر",
           "translationEn": "prettier"
         },
         {
@@ -493,7 +493,7 @@
         },
         {
           "surface": "runner",
-          "translationFa": "runner",
+          "translationFa": "دونده",
           "translationEn": "runner"
         },
         {
@@ -556,7 +556,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -581,12 +581,12 @@
         },
         {
           "surface": "prize",
-          "translationFa": "prize",
+          "translationFa": "جایزه",
           "translationEn": "prize"
         },
         {
           "surface": "possession,",
-          "translationFa": "possession,",
+          "translationFa": "مالکیت",
           "translationEn": "possession,"
         },
         {
@@ -1053,7 +1053,7 @@
         },
         {
           "surface": "impress",
-          "translationFa": "impress",
+          "translationFa": "تحت تأثیر قرار دادن",
           "translationEn": "impress"
         },
         {
@@ -1308,7 +1308,7 @@
         },
         {
           "surface": "fairy",
-          "translationFa": "fairy",
+          "translationFa": "پری",
           "translationEn": "fairy"
         },
         {
@@ -1433,7 +1433,7 @@
         },
         {
           "surface": "runner",
-          "translationFa": "runner",
+          "translationFa": "دونده",
           "translationEn": "runner"
         },
         {
@@ -1496,7 +1496,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -1521,12 +1521,12 @@
         },
         {
           "surface": "prize",
-          "translationFa": "prize",
+          "translationFa": "جایزه",
           "translationEn": "prize"
         },
         {
           "surface": "possession,",
-          "translationFa": "possession,",
+          "translationFa": "مالکیت",
           "translationEn": "possession,"
         },
         {
@@ -2249,7 +2249,7 @@
       "tokens": [
         {
           "surface": "Treat",
-          "translationFa": "Treat",
+          "translationFa": "پذیرایی کردن",
           "translationEn": "Treat"
         },
         {
@@ -2368,12 +2368,12 @@
         },
         {
           "surface": "prize",
-          "translationFa": "prize",
+          "translationFa": "جایزه",
           "translationEn": "prize"
         },
         {
           "surface": "possession,",
-          "translationFa": "possession,",
+          "translationFa": "مالکیت",
           "translationEn": "possession,"
         },
         {
@@ -2694,12 +2694,12 @@
         },
         {
           "surface": "prize",
-          "translationFa": "prize",
+          "translationFa": "جایزه",
           "translationEn": "prize"
         },
         {
           "surface": "possession,",
-          "translationFa": "possession,",
+          "translationFa": "مالکیت",
           "translationEn": "possession,"
         },
         {
@@ -3269,7 +3269,7 @@
       "normalizedKey": "knew",
       "translationFa": "می‌دانست",
       "translationEn": "knew",
-      "faReading": "nاو",
+      "faReading": "ناو",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5162,7 +5162,7 @@
       "normalizedKey": "lady",
       "translationFa": "بانو",
       "translationEn": "lady",
-      "faReading": "lاِیdای",
+      "faReading": "لاِیدای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5377,7 +5377,7 @@
       "normalizedKey": "known",
       "translationFa": "شناخته‌شده",
       "translationEn": "known",
-      "faReading": "nاُوn",
+      "faReading": "ناُون",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5507,7 +5507,7 @@
       "translationFa": "در used to: قبلاً چنین بودن، استفاده کردن",
       "translationEn": "in used to: a former state or habit; use",
       "ipa": "/juːz/",
-      "faReading": "یوز، در used to: یوست تِ",
+      "faReading": "یوز؛ در معنای «قبلاً»: یوست تِ",
       "partEn": "semi-modal auxiliary verb",
       "partFa": "فعل کمکی نیمه‌وجهی",
       "tone": "apricot",
@@ -6159,7 +6159,7 @@
       "normalizedKey": "believe",
       "translationFa": "باور کردن",
       "translationEn": "believe",
-      "faReading": "bاِlایv",
+      "faReading": "باِلایو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6394,7 +6394,7 @@
       "normalizedKey": "let's",
       "translationFa": "بیا",
       "translationEn": "let's",
-      "faReading": "lاِts",
+      "faReading": "لاِتس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6496,7 +6496,7 @@
       "normalizedKey": "write",
       "translationFa": "نوشتن",
       "translationEn": "write",
-      "faReading": "رآیt",
+      "faReading": "رآیت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7140,9 +7140,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عشق فقط یه بازیه.",
-        "translationFa": "Love's just a game.",
-        "translationEn": "عشق فقط یه بازیه."
+        "text": "The game was postponed because of rain.",
+        "translationFa": "بازی به خاطر بارون عقب افتاد.",
+        "translationEn": "The game was postponed because of rain."
       }
     },
     {
@@ -7295,7 +7295,7 @@
       "normalizedKey": "dreams",
       "translationFa": "رویاها",
       "translationEn": "dreams",
-      "faReading": "dرایmz",
+      "faReading": "درایمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",

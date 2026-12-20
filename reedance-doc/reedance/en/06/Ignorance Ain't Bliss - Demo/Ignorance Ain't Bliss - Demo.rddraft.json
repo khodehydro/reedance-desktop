@@ -34,12 +34,12 @@
       "tokens": [
         {
           "surface": "Mmm,",
-          "translationFa": "Mmm,",
+          "translationFa": "م-م",
           "translationEn": "Mmm,"
         },
         {
           "surface": "yeah-eh,",
-          "translationFa": "yeah-eh,",
+          "translationFa": "آره-اِه",
           "translationEn": "yeah-eh,"
         },
         {
@@ -50,12 +50,12 @@
         },
         {
           "surface": "mmm-mmm,",
-          "translationFa": "mmm-mmm,",
+          "translationFa": "م-م",
           "translationEn": "mmm-mmm,"
         },
         {
           "surface": "mmm",
-          "translationFa": "mmm",
+          "translationFa": "م-م",
           "translationEn": "mmm"
         }
       ]
@@ -180,7 +180,7 @@
       "tokens": [
         {
           "surface": "Livin'",
-          "translationFa": "Livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "Livin'"
         },
         {
@@ -203,7 +203,7 @@
         },
         {
           "surface": "affected",
-          "translationFa": "affected",
+          "translationFa": "متاثر",
           "translationEn": "affected"
         },
         {
@@ -418,7 +418,7 @@
         },
         {
           "surface": "cycle",
-          "translationFa": "cycle",
+          "translationFa": "چرخه",
           "translationEn": "cycle"
         }
       ]
@@ -461,7 +461,7 @@
         },
         {
           "surface": "bothered",
-          "translationFa": "bothered",
+          "translationFa": "آزرده",
           "translationEn": "bothered"
         }
       ]
@@ -582,7 +582,7 @@
         },
         {
           "surface": "ignorance",
-          "translationFa": "ignorance",
+          "translationFa": "نادانی",
           "translationEn": "ignorance"
         },
         {
@@ -593,7 +593,7 @@
         },
         {
           "surface": "bliss",
-          "translationFa": "bliss",
+          "translationFa": "خوشی",
           "translationEn": "bliss"
         }
       ]
@@ -656,7 +656,7 @@
         },
         {
           "surface": "ignorance",
-          "translationFa": "ignorance",
+          "translationFa": "نادانی",
           "translationEn": "ignorance"
         },
         {
@@ -667,7 +667,7 @@
         },
         {
           "surface": "bliss",
-          "translationFa": "bliss",
+          "translationFa": "خوشی",
           "translationEn": "bliss"
         }
       ]
@@ -730,7 +730,7 @@
         },
         {
           "surface": "livin'",
-          "translationFa": "livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "livin'"
         },
         {
@@ -805,7 +805,7 @@
       "tokens": [
         {
           "surface": "Livin'",
-          "translationFa": "Livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "Livin'"
         },
         {
@@ -822,7 +822,7 @@
         },
         {
           "surface": "risky",
-          "translationFa": "risky",
+          "translationFa": "پرخطر",
           "translationEn": "risky"
         },
         {
@@ -859,7 +859,7 @@
         },
         {
           "surface": "risky",
-          "translationFa": "risky",
+          "translationFa": "پرخطر",
           "translationEn": "risky"
         },
         {
@@ -1094,7 +1094,7 @@
       "tokens": [
         {
           "surface": "Pretendin',",
-          "translationFa": "Pretendin',",
+          "translationFa": "وانمود کردن",
           "translationEn": "Pretendin',"
         },
         {
@@ -1181,7 +1181,7 @@
       "tokens": [
         {
           "surface": "Hopin'",
-          "translationFa": "Hopin'",
+          "translationFa": "امیدوار بودن",
           "translationEn": "Hopin'"
         },
         {
@@ -1306,7 +1306,7 @@
         },
         {
           "surface": "ignorance",
-          "translationFa": "ignorance",
+          "translationFa": "نادانی",
           "translationEn": "ignorance"
         },
         {
@@ -1317,7 +1317,7 @@
         },
         {
           "surface": "bliss",
-          "translationFa": "bliss",
+          "translationFa": "خوشی",
           "translationEn": "bliss"
         }
       ]
@@ -1374,7 +1374,7 @@
         },
         {
           "surface": "ignorance",
-          "translationFa": "ignorance",
+          "translationFa": "نادانی",
           "translationEn": "ignorance"
         },
         {
@@ -1385,7 +1385,7 @@
         },
         {
           "surface": "bliss",
-          "translationFa": "bliss",
+          "translationFa": "خوشی",
           "translationEn": "bliss"
         }
       ]
@@ -1448,7 +1448,7 @@
         },
         {
           "surface": "livin'",
-          "translationFa": "livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "livin'"
         },
         {
@@ -1523,7 +1523,7 @@
       "tokens": [
         {
           "surface": "Livin'",
-          "translationFa": "Livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "Livin'"
         },
         {
@@ -1540,7 +1540,7 @@
         },
         {
           "surface": "risky",
-          "translationFa": "risky",
+          "translationFa": "پرخطر",
           "translationEn": "risky"
         },
         {
@@ -1577,7 +1577,7 @@
         },
         {
           "surface": "risky",
-          "translationFa": "risky",
+          "translationFa": "پرخطر",
           "translationEn": "risky"
         },
         {
@@ -1760,7 +1760,7 @@
         },
         {
           "surface": "impossible",
-          "translationFa": "impossible",
+          "translationFa": "غیرممکن",
           "translationEn": "impossible"
         },
         {
@@ -1929,7 +1929,7 @@
         },
         {
           "surface": "livin'",
-          "translationFa": "livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "livin'"
         },
         {
@@ -2004,7 +2004,7 @@
       "tokens": [
         {
           "surface": "Livin'",
-          "translationFa": "Livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "Livin'"
         },
         {
@@ -2021,7 +2021,7 @@
         },
         {
           "surface": "risky",
-          "translationFa": "risky",
+          "translationFa": "پرخطر",
           "translationEn": "risky"
         },
         {
@@ -2038,7 +2038,7 @@
         },
         {
           "surface": "livin'",
-          "translationFa": "livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "livin'"
         },
         {
@@ -2081,7 +2081,7 @@
         },
         {
           "surface": "risky",
-          "translationFa": "risky",
+          "translationFa": "پرخطر",
           "translationEn": "risky"
         },
         {
@@ -2480,7 +2480,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -2703,7 +2703,7 @@
       "normalizedKey": "storm",
       "translationFa": "طوفان",
       "translationEn": "storm",
-      "faReading": "stآرm",
+      "faReading": "ستآرم",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -2991,7 +2991,7 @@
       "normalizedKey": "weight",
       "translationFa": "وزن",
       "translationEn": "weight",
-      "faReading": "wاِیt",
+      "faReading": "واِیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3143,9 +3143,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "چمنِ کوهستان.",
-        "translationFa": "The mountain grass.",
-        "translationEn": "چمنِ کوهستان."
+        "text": "The mountain is covered with snow.",
+        "translationFa": "کوه پر از برف است.",
+        "translationEn": "The mountain is covered with snow."
       }
     },
     {
@@ -3171,7 +3171,7 @@
       "normalizedKey": "shoulders",
       "translationFa": "شانه‌ها",
       "translationEn": "shoulders",
-      "faReading": "شاُوldاِرz",
+      "faReading": "شاُولداِرز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -5459,7 +5459,7 @@
       "normalizedKey": "heaven",
       "translationFa": "بهشت",
       "translationEn": "heaven",
-      "faReading": "hاِvاَn",
+      "faReading": "هاِواَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5716,7 +5716,7 @@
       "normalizedKey": "skin",
       "translationFa": "پوست",
       "translationEn": "skin",
-      "faReading": "skاِn",
+      "faReading": "سکاِن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",

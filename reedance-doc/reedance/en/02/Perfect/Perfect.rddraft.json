@@ -3187,9 +3187,9 @@
       "partEn": "interrogative pronoun",
       "tone": "apricot",
       "example": {
-        "text": "What do you want?",
-        "translationFa": "چی می‌خوای؟",
-        "translationEn": "What do you want?"
+        "text": "What you wrote helped the whole team.",
+        "translationFa": "آنچه نوشتی به تمام گروه کمک کرد.",
+        "translationEn": "What you wrote helped the whole team."
       }
     },
     {
@@ -3357,9 +3357,9 @@
       "partEn": "determiner / adverb",
       "tone": "mint",
       "example": {
-        "text": "I need more time.",
-        "translationFa": "وقتِ بیشتری لازم دارم.",
-        "translationEn": "I need more time."
+        "text": "We need more chairs for the meeting.",
+        "translationFa": "برای جلسه به صندلی‌های بیشتری نیاز داریم.",
+        "translationEn": "We need more chairs for the meeting."
       },
       "synonyms": [
         {
@@ -3702,9 +3702,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {

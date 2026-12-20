@@ -588,7 +588,7 @@
         },
         {
           "surface": "lenses",
-          "translationFa": "lenses",
+          "translationFa": "عینک‌ها",
           "translationEn": "lenses"
         },
         {
@@ -643,7 +643,7 @@
         },
         {
           "surface": "hocus-pocus",
-          "translationFa": "hocus-pocus",
+          "translationFa": "جادوی دروغین",
           "translationEn": "hocus-pocus"
         }
       ]
@@ -680,7 +680,7 @@
         },
         {
           "surface": "wand",
-          "translationFa": "wand",
+          "translationFa": "چوب جادو",
           "translationEn": "wand"
         },
         {
@@ -741,7 +741,7 @@
         },
         {
           "surface": "\"Wingardium,\"",
-          "translationFa": "\"Wingardium,\"",
+          "translationFa": "وینگاردیوم (اسم جادو)",
           "translationEn": "\"Wingardium,\""
         },
         {
@@ -764,7 +764,7 @@
         },
         {
           "surface": "levitatin'",
-          "translationFa": "levitatin'",
+          "translationFa": "شناور شدن",
           "translationEn": "levitatin'"
         }
       ]
@@ -843,7 +843,7 @@
         },
         {
           "surface": "statement",
-          "translationFa": "statement",
+          "translationFa": "جمله",
           "translationEn": "statement"
         }
       ]
@@ -874,7 +874,7 @@
         },
         {
           "surface": "lift,",
-          "translationFa": "lift,",
+          "translationFa": "بالا بردن",
           "translationEn": "lift,"
         },
         {
@@ -885,7 +885,7 @@
         },
         {
           "surface": "reachin'",
-          "translationFa": "reachin'",
+          "translationFa": "دست دراز کردن",
           "translationEn": "reachin'"
         },
         {
@@ -1462,7 +1462,7 @@
         },
         {
           "surface": "steer",
-          "translationFa": "steer",
+          "translationFa": "هدایت کردن",
           "translationEn": "steer"
         },
         {
@@ -1473,7 +1473,7 @@
         },
         {
           "surface": "wave",
-          "translationFa": "wave",
+          "translationFa": "موج",
           "translationEn": "wave"
         },
         {
@@ -1540,7 +1540,7 @@
         },
         {
           "surface": "fuchsia",
-          "translationFa": "fuchsia",
+          "translationFa": "سرخابی",
           "translationEn": "fuchsia"
         },
         {
@@ -1701,7 +1701,7 @@
         },
         {
           "surface": "steer",
-          "translationFa": "steer",
+          "translationFa": "هدایت کردن",
           "translationEn": "steer"
         },
         {
@@ -1712,7 +1712,7 @@
         },
         {
           "surface": "wave,",
-          "translationFa": "wave,",
+          "translationFa": "موج",
           "translationEn": "wave,"
         },
         {
@@ -1755,7 +1755,7 @@
         },
         {
           "surface": "fuchsia",
-          "translationFa": "fuchsia",
+          "translationFa": "سرخابی",
           "translationEn": "fuchsia"
         },
         {
@@ -2026,7 +2026,7 @@
         },
         {
           "surface": "fuchsia",
-          "translationFa": "fuchsia",
+          "translationFa": "سرخابی",
           "translationEn": "fuchsia"
         },
         {
@@ -2503,7 +2503,7 @@
       "normalizedKey": "difference",
       "translationFa": "تفاوت",
       "translationEn": "difference",
-      "faReading": "dاِfاِراَns",
+      "faReading": "داِفاِراَنس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -2526,9 +2526,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "بین حالا و اون موقع.",
-        "translationFa": "Between now and then.",
-        "translationEn": "بین حالا و اون موقع."
+        "text": "In between the lights.",
+        "translationFa": "بینِ چراغ‌ها.",
+        "translationEn": "In between the lights."
       }
     },
     {
@@ -2774,9 +2774,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "کیسه‌های کاغذی.",
-        "translationFa": "Paper bags.",
-        "translationEn": "کیسه‌های کاغذی."
+        "text": "Paper bags.",
+        "translationFa": "کیسه‌های کاغذی.",
+        "translationEn": "Paper bags."
       }
     },
     {
@@ -3251,9 +3251,9 @@
       "partEn": "noun / adjective",
       "tone": "amber",
       "example": {
-        "text": "نصفش.",
-        "translationFa": "The half of it.",
-        "translationEn": "نصفش."
+        "text": "Half of the cake is gone already.",
+        "translationFa": "نصف کیک از دیروز رفته.",
+        "translationEn": "Half of the cake is gone already."
       }
     },
     {
@@ -3262,7 +3262,7 @@
       "normalizedKey": "full",
       "translationFa": "پُر؛ کامل",
       "translationEn": "full",
-      "faReading": "fاُl",
+      "faReading": "فاُل",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -4282,7 +4282,7 @@
       "normalizedKey": "gone",
       "translationFa": "رفته",
       "translationEn": "gone",
-      "faReading": "ɡآn",
+      "faReading": "گآن",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "past participle / adjective",
       "tone": "blue",
@@ -4810,7 +4810,7 @@
       "normalizedKey": "rise",
       "translationFa": "برخاستن",
       "translationEn": "rise",
-      "faReading": "رآیz",
+      "faReading": "رآیز",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4924,7 +4924,7 @@
       "normalizedKey": "above",
       "translationFa": "بالا؛ فراتر",
       "translationEn": "above",
-      "faReading": "اَbاَv",
+      "faReading": "اَباَو",
       "partFa": "حرف اضافه / اسم",
       "partEn": "preposition / noun",
       "tone": "blue",
@@ -5074,7 +5074,7 @@
       "normalizedKey": "sea",
       "translationFa": "دریا",
       "translationEn": "sea",
-      "faReading": "sای",
+      "faReading": "سای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",

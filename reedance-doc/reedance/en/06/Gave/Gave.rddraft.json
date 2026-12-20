@@ -46,7 +46,7 @@
         },
         {
           "surface": "bore",
-          "translationFa": "bore",
+          "translationFa": "کلافه کردن",
           "translationEn": "bore"
         },
         {
@@ -83,12 +83,12 @@
       "tokens": [
         {
           "surface": "Washed",
-          "translationFa": "Washed",
+          "translationFa": "شسته‌شده",
           "translationEn": "Washed"
         },
         {
           "surface": "ashore",
-          "translationFa": "ashore",
+          "translationFa": "به ساحل",
           "translationEn": "ashore"
         },
         {
@@ -131,7 +131,7 @@
         },
         {
           "surface": "assured,",
-          "translationFa": "assured,",
+          "translationFa": "مطمئن",
           "translationEn": "assured,"
         },
         {
@@ -142,12 +142,12 @@
         },
         {
           "surface": "minor",
-          "translationFa": "minor",
+          "translationFa": "جزئی",
           "translationEn": "minor"
         },
         {
           "surface": "features",
-          "translationFa": "features",
+          "translationFa": "ویژگی‌ها",
           "translationEn": "features"
         }
       ]
@@ -216,7 +216,7 @@
         },
         {
           "surface": "livin'",
-          "translationFa": "livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "livin'"
         },
         {
@@ -399,7 +399,7 @@
         },
         {
           "surface": "gain",
-          "translationFa": "gain",
+          "translationFa": "به دست آوردن",
           "translationEn": "gain"
         },
         {
@@ -442,7 +442,7 @@
         },
         {
           "surface": "changin'",
-          "translationFa": "changin'",
+          "translationFa": "تغییر کردن",
           "translationEn": "changin'"
         },
         {
@@ -635,7 +635,7 @@
         },
         {
           "surface": "excuse,",
-          "translationFa": "excuse,",
+          "translationFa": "بهانه",
           "translationEn": "excuse,"
         },
         {
@@ -758,7 +758,7 @@
         },
         {
           "surface": "livin'",
-          "translationFa": "livin'",
+          "translationFa": "زندگی کردن",
           "translationEn": "livin'"
         },
         {
@@ -909,7 +909,7 @@
         },
         {
           "surface": "bore",
-          "translationFa": "bore",
+          "translationFa": "کلافه کردن",
           "translationEn": "bore"
         },
         {
@@ -964,7 +964,7 @@
         },
         {
           "surface": "bore",
-          "translationFa": "bore",
+          "translationFa": "کلافه کردن",
           "translationEn": "bore"
         },
         {
@@ -1263,7 +1263,7 @@
       "normalizedKey": "detail",
       "translationFa": "جزئیات",
       "translationEn": "detail",
-      "faReading": "dاِtاِیl",
+      "faReading": "داِتاِیل",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun",
       "tone": "blue",
@@ -1321,7 +1321,7 @@
       "normalizedKey": "weight",
       "translationFa": "وزن",
       "translationEn": "weight",
-      "faReading": "wاِیt",
+      "faReading": "واِیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -2356,9 +2356,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "روی پیست به من ملحق شو.",
-        "translationFa": "Meet me on the floor.",
-        "translationEn": "روی پیست به من ملحق شو."
+        "text": "Nice to meet you at the party.",
+        "translationFa": "از آشناییت توی مهمونی خوشحالم.",
+        "translationEn": "Nice to meet you at the party."
       },
       "tables": [
         {
@@ -2466,7 +2466,7 @@
       "normalizedKey": "halfway",
       "translationFa": "نیمه‌راه",
       "translationEn": "halfway",
-      "faReading": "hاَfwاِی",
+      "faReading": "هاَفواِی",
       "partFa": "قید / صفت",
       "partEn": "adverb / adjective",
       "tone": "blue",
@@ -2516,9 +2516,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عشق فقط یه بازیه.",
-        "translationFa": "Love's just a game.",
-        "translationEn": "عشق فقط یه بازیه."
+        "text": "The game was postponed because of rain.",
+        "translationFa": "بازی به خاطر بارون عقب افتاد.",
+        "translationEn": "The game was postponed because of rain."
       }
     },
     {
@@ -3317,7 +3317,7 @@
       "normalizedKey": "pain",
       "translationFa": "درد",
       "translationEn": "pain",
-      "faReading": "pاِیn",
+      "faReading": "پاِین",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",

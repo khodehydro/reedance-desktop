@@ -34,7 +34,7 @@
       "tokens": [
         {
           "surface": "Sorry",
-          "translationFa": "Sorry",
+          "translationFa": "متأسف",
           "translationEn": "Sorry"
         }
       ]
@@ -177,7 +177,7 @@
         },
         {
           "surface": "dumb,",
-          "translationFa": "dumb,",
+          "translationFa": "احمق",
           "translationEn": "dumb,"
         },
         {
@@ -200,7 +200,7 @@
         },
         {
           "surface": "immature",
-          "translationFa": "immature",
+          "translationFa": "نابالغ",
           "translationEn": "immature"
         }
       ]
@@ -3160,9 +3160,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "قسم خوردن که این آخریه.",
-        "translationFa": "Swearin' this is the last.",
-        "translationEn": "قسم خوردن که این آخریه."
+        "text": "Swearin' this is the last.",
+        "translationFa": "قسم خوردن که این آخریه.",
+        "translationEn": "Swearin' this is the last."
       },
       "tables": [
         {
@@ -3642,7 +3642,7 @@
       "normalizedKey": "ask",
       "translationFa": "پرسیدن",
       "translationEn": "ask",
-      "faReading": "اَsk",
+      "faReading": "اَسک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4039,7 +4039,7 @@
       "normalizedKey": "taking",
       "translationFa": "گرفتن",
       "translationEn": "taking",
-      "faReading": "tاِیkاِنگ",
+      "faReading": "تاِیکاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -4326,7 +4326,7 @@
       "normalizedKey": "chance",
       "translationFa": "فرصت",
       "translationEn": "chance",
-      "faReading": "چاَns",
+      "faReading": "چاَنس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4683,9 +4683,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "در رو قفل کن.",
-        "translationFa": "Lock the door.",
-        "translationEn": "در رو قفل کن."
+        "text": "Someone is at the door.",
+        "translationFa": "کسی پشت در است.",
+        "translationEn": "Someone is at the door."
       }
     },
     {

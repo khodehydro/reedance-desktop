@@ -96,7 +96,7 @@
         },
         {
           "surface": "mixed",
-          "translationFa": "mixed",
+          "translationFa": "مخلوط",
           "translationEn": "mixed"
         },
         {
@@ -145,12 +145,12 @@
         },
         {
           "surface": "window's",
-          "translationFa": "window's",
+          "translationFa": "پنجرهٔ",
           "translationEn": "window's"
         },
         {
           "surface": "openin'",
-          "translationFa": "openin'",
+          "translationFa": "باز کردن",
           "translationEn": "openin'"
         }
       ]
@@ -205,12 +205,12 @@
         },
         {
           "surface": "bird",
-          "translationFa": "bird",
+          "translationFa": "پرنده",
           "translationEn": "bird"
         },
         {
           "surface": "cage",
-          "translationFa": "cage",
+          "translationFa": "قفس",
           "translationEn": "cage"
         }
       ]
@@ -475,7 +475,7 @@
         },
         {
           "surface": "mm",
-          "translationFa": "mm",
+          "translationFa": "م-م",
           "translationEn": "mm"
         }
       ]
@@ -610,7 +610,7 @@
         },
         {
           "surface": "celebration,",
-          "translationFa": "celebration,",
+          "translationFa": "جشن",
           "translationEn": "celebration,"
         },
         {
@@ -671,7 +671,7 @@
         },
         {
           "surface": "amazin',",
-          "translationFa": "amazin',",
+          "translationFa": "شگفت‌انگیز",
           "translationEn": "amazin',"
         },
         {
@@ -1326,7 +1326,7 @@
         },
         {
           "surface": "tickin'",
-          "translationFa": "tickin'",
+          "translationFa": "تیک‌تیک کردن",
           "translationEn": "tickin'"
         },
         {
@@ -1675,7 +1675,7 @@
         },
         {
           "surface": "mm",
-          "translationFa": "mm",
+          "translationFa": "م-م",
           "translationEn": "mm"
         }
       ]
@@ -1804,7 +1804,7 @@
         },
         {
           "surface": "celebration,",
-          "translationFa": "celebration,",
+          "translationFa": "جشن",
           "translationEn": "celebration,"
         },
         {
@@ -1871,7 +1871,7 @@
         },
         {
           "surface": "amazin',",
-          "translationFa": "amazin',",
+          "translationFa": "شگفت‌انگیز",
           "translationEn": "amazin',"
         },
         {
@@ -2606,9 +2606,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -2823,9 +2823,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "بال‌هات رو باز کن.",
-        "translationFa": "Spread your wings.",
-        "translationEn": "بال‌هات رو باز کن."
+        "text": "She spread jam on the toast.",
+        "translationFa": "مربا روی نان تست مالید.",
+        "translationEn": "She spread jam on the toast."
       },
       "tables": [
         {
@@ -3576,7 +3576,7 @@
       "normalizedKey": "sight",
       "translationFa": "دید؛ منظره",
       "translationEn": "sight",
-      "faReading": "sآیt",
+      "faReading": "سآیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4064,7 +4064,7 @@
       "normalizedKey": "let's",
       "translationFa": "بیا",
       "translationEn": "let's",
-      "faReading": "lاِts",
+      "faReading": "لاِتس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4648,9 +4648,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی یه جعبه.",
-        "translationFa": "In a case.",
-        "translationEn": "توی یه جعبه."
+        "text": "In a case.",
+        "translationFa": "توی یه جعبه.",
+        "translationEn": "In a case."
       }
     },
     {
@@ -4659,7 +4659,7 @@
       "normalizedKey": "begin",
       "translationFa": "آغازکردن",
       "translationEn": "begin",
-      "faReading": "bاِɡاِn",
+      "faReading": "باِگاِن",
       "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
@@ -4799,9 +4799,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه راهِ طولانی.",
-        "translationFa": "A long way.",
-        "translationEn": "یه راهِ طولانی."
+        "text": "A long way.",
+        "translationFa": "یه راهِ طولانی.",
+        "translationEn": "A long way."
       },
       "synonyms": [
         {
@@ -5270,7 +5270,7 @@
       "normalizedKey": "babe",
       "translationFa": "عزیزم",
       "translationEn": "babe",
-      "faReading": "bاِیb",
+      "faReading": "باِیب",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun (term of affection)",
       "tone": "blue",

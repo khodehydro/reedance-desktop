@@ -64,7 +64,7 @@
         },
         {
           "surface": "vibes",
-          "translationFa": "vibes",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes"
         },
         {
@@ -273,7 +273,7 @@
         },
         {
           "surface": "finally",
-          "translationFa": "finally",
+          "translationFa": "سرانجام",
           "translationEn": "finally"
         },
         {
@@ -310,7 +310,7 @@
         },
         {
           "surface": "finally",
-          "translationFa": "finally",
+          "translationFa": "سرانجام",
           "translationEn": "finally"
         },
         {
@@ -603,7 +603,7 @@
         },
         {
           "surface": "quite",
-          "translationFa": "quite",
+          "translationFa": "کاملاً",
           "translationEn": "quite"
         },
         {
@@ -1098,7 +1098,7 @@
         },
         {
           "surface": "gamble",
-          "translationFa": "gamble",
+          "translationFa": "قمار",
           "translationEn": "gamble"
         },
         {
@@ -1159,7 +1159,7 @@
         },
         {
           "surface": "gamble",
-          "translationFa": "gamble",
+          "translationFa": "قمار",
           "translationEn": "gamble"
         },
         {
@@ -1170,7 +1170,7 @@
         },
         {
           "surface": "take-take",
-          "translationFa": "take-take",
+          "translationFa": "بگیر-بگیر (تکرار)",
           "translationEn": "take-take"
         },
         {
@@ -1243,7 +1243,7 @@
         },
         {
           "surface": "admit",
-          "translationFa": "admit",
+          "translationFa": "اعتراف کردن",
           "translationEn": "admit"
         },
         {
@@ -1280,7 +1280,7 @@
         },
         {
           "surface": "crime",
-          "translationFa": "crime",
+          "translationFa": "جنایت",
           "translationEn": "crime"
         },
         {
@@ -1291,7 +1291,7 @@
         },
         {
           "surface": "trial,",
-          "translationFa": "trial,",
+          "translationFa": "محاکمه",
           "translationEn": "trial,"
         },
         {
@@ -1308,7 +1308,7 @@
         },
         {
           "surface": "acquitted",
-          "translationFa": "acquitted",
+          "translationFa": "تبرئه شد",
           "translationEn": "acquitted"
         }
       ]
@@ -1395,7 +1395,7 @@
         },
         {
           "surface": "glove,",
-          "translationFa": "glove,",
+          "translationFa": "دستکش",
           "translationEn": "glove,"
         },
         {
@@ -1418,7 +1418,7 @@
         },
         {
           "surface": "admit",
-          "translationFa": "admit",
+          "translationFa": "اعتراف کردن",
           "translationEn": "admit"
         },
         {
@@ -1443,7 +1443,7 @@
         },
         {
           "surface": "obviously",
-          "translationFa": "obviously",
+          "translationFa": "آشکارا",
           "translationEn": "obviously"
         },
         {
@@ -1542,7 +1542,7 @@
         },
         {
           "surface": "rearranged",
-          "translationFa": "rearranged",
+          "translationFa": "دوباره چیده شده",
           "translationEn": "rearranged"
         }
       ]
@@ -1623,7 +1623,7 @@
         },
         {
           "surface": "fruit",
-          "translationFa": "fruit",
+          "translationFa": "میوه",
           "translationEn": "fruit"
         },
         {
@@ -1716,7 +1716,7 @@
         },
         {
           "surface": "rearranged",
-          "translationFa": "rearranged",
+          "translationFa": "دوباره چیده شده",
           "translationEn": "rearranged"
         }
       ]
@@ -2478,9 +2478,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "اتاقی که هر دومون توشیم.",
-        "translationFa": "A room we're both in.",
-        "translationEn": "اتاقی که هر دومون توشیم."
+        "text": "The room smells of fresh coffee.",
+        "translationFa": "اتاق بوی قهوهٔ تازه می‌دهد.",
+        "translationEn": "The room smells of fresh coffee."
       }
     },
     {
@@ -2755,7 +2755,7 @@
       "normalizedKey": "asked",
       "translationFa": "پرسیدن",
       "translationEn": "asked",
-      "faReading": "اَskt",
+      "faReading": "اَسکت",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -2903,9 +2903,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "به‌خاطر بابات.",
-        "translationFa": "Your dad's sake.",
-        "translationEn": "به‌خاطر بابات."
+        "text": "My dad fixes cars on weekends.",
+        "translationFa": "بابام آخر هفته‌ها ماشین تعمیر می‌کنه.",
+        "translationEn": "My dad fixes cars on weekends."
       }
     },
     {
@@ -2920,9 +2920,9 @@
       "partEn": "adverb",
       "tone": "apricot",
       "example": {
-        "text": "احتمالاً نمی‌شه.",
-        "translationFa": "It probably won't.",
-        "translationEn": "احتمالاً نمی‌شه."
+        "text": "He's probably stuck in traffic.",
+        "translationFa": "احتمالاً تو ترافیک گیر کرده.",
+        "translationEn": "He's probably stuck in traffic."
       }
     },
     {
@@ -3435,7 +3435,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5560,7 +5560,7 @@
       "normalizedKey": "making",
       "translationFa": "ساختن",
       "translationEn": "making",
-      "faReading": "mاِیkاِنگ",
+      "faReading": "ماِیکاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -6600,9 +6600,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به‌زور تشک رو جا می‌ده.",
-        "translationFa": "It barely fits the mattress.",
-        "translationEn": "به‌زور تشک رو جا می‌ده."
+        "text": "This jacket fits you perfectly.",
+        "translationFa": "این کاپشن بهت عالی میاد.",
+        "translationEn": "This jacket fits you perfectly."
       },
       "tables": [
         {
@@ -6702,9 +6702,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -6752,9 +6752,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "زندگیم رو خراب می‌کنی.",
-        "translationFa": "You ruin my life.",
-        "translationEn": "زندگیم رو خراب می‌کنی."
+        "text": "You ruin my life.",
+        "translationFa": "زندگیم رو خراب می‌کنی.",
+        "translationEn": "You ruin my life."
       },
       "tables": [
         {
@@ -6852,9 +6852,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "عمیق توی عشق.",
-        "translationFa": "Deep into love.",
-        "translationEn": "عمیق توی عشق."
+        "text": "The water is deep here.",
+        "translationFa": "آب اینجا عمیق است.",
+        "translationEn": "The water is deep here."
       }
     },
     {
@@ -6975,7 +6975,7 @@
       "normalizedKey": "ask",
       "translationFa": "پرسیدن",
       "translationEn": "ask",
-      "faReading": "اَsk",
+      "faReading": "اَسک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",

@@ -5062,7 +5062,7 @@
       "translationFa": "در used to: قبلاً چنین بودن، استفاده کردن",
       "translationEn": "in used to: a former state or habit; use",
       "ipa": "/juːz/",
-      "faReading": "یوز، در used to: یوست تِ",
+      "faReading": "یوز؛ در معنای «قبلاً»: یوست تِ",
       "partEn": "semi-modal auxiliary verb",
       "partFa": "فعل کمکی نیمه‌وجهی",
       "tone": "apricot",
@@ -8714,7 +8714,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "You ___ running through me.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: You ___ running through me.",
       "promptEn": "Choose: You ___ running through me.",
       "options": [
         {
@@ -8747,7 +8747,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "The feeling is ___ me dry.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: The feeling is ___ me dry.",
       "promptEn": "Choose: The feeling is ___ me dry.",
       "options": [
         {
@@ -8779,7 +8779,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "What ___ the most …",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: What ___ the most …",
       "promptEn": "Choose: What ___ the most …",
       "options": [
         {
@@ -8811,7 +8811,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I wish I could ___ it back.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I wish I could ___ it back.",
       "promptEn": "Choose: I wish I could ___ it back.",
       "options": [
         {

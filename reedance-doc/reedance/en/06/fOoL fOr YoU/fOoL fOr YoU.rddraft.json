@@ -52,7 +52,7 @@
         },
         {
           "surface": "tainted",
-          "translationFa": "tainted",
+          "translationFa": "خراب‌شده",
           "translationEn": "tainted"
         }
       ]
@@ -245,7 +245,7 @@
         },
         {
           "surface": "darts",
-          "translationFa": "darts",
+          "translationFa": "تیرها",
           "translationEn": "darts"
         },
         {
@@ -280,7 +280,7 @@
         },
         {
           "surface": "resist",
-          "translationFa": "resist",
+          "translationFa": "مقاومت کردن",
           "translationEn": "resist"
         },
         {
@@ -571,7 +571,7 @@
         },
         {
           "surface": "resist",
-          "translationFa": "resist",
+          "translationFa": "مقاومت کردن",
           "translationEn": "resist"
         },
         {
@@ -998,7 +998,7 @@
         },
         {
           "surface": "given",
-          "translationFa": "given",
+          "translationFa": "داده‌شده",
           "translationEn": "given"
         },
         {
@@ -1165,7 +1165,7 @@
         },
         {
           "surface": "you-oh-oh",
-          "translationFa": "you-oh-oh",
+          "translationFa": "تو-اوه-اوه",
           "translationEn": "you-oh-oh"
         }
       ]
@@ -1412,7 +1412,7 @@
         },
         {
           "surface": "tainted",
-          "translationFa": "tainted",
+          "translationFa": "خراب‌شده",
           "translationEn": "tainted"
         }
       ]
@@ -1800,7 +1800,7 @@
       "normalizedKey": "caught",
       "translationFa": "گرفتارشد",
       "translationEn": "caught",
-      "faReading": "kآt",
+      "faReading": "کآت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -1906,9 +1906,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "بین حالا و اون موقع.",
-        "translationFa": "Between now and then.",
-        "translationEn": "بین حالا و اون موقع."
+        "text": "In between the lights.",
+        "translationFa": "بینِ چراغ‌ها.",
+        "translationEn": "In between the lights."
       }
     },
     {
@@ -3320,7 +3320,7 @@
       "normalizedKey": "believe",
       "translationFa": "باور کردن",
       "translationEn": "believe",
-      "faReading": "bاِlایv",
+      "faReading": "باِلایو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -3438,7 +3438,7 @@
       "normalizedKey": "chance",
       "translationFa": "فرصت",
       "translationEn": "chance",
-      "faReading": "چاَns",
+      "faReading": "چاَنس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",

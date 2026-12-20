@@ -202,7 +202,7 @@
         },
         {
           "surface": "vibes,",
-          "translationFa": "vibes,",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes,"
         },
         {
@@ -219,7 +219,7 @@
         },
         {
           "surface": "vibes,",
-          "translationFa": "vibes,",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes,"
         },
         {
@@ -342,7 +342,7 @@
         },
         {
           "surface": "mediocre",
-          "translationFa": "mediocre",
+          "translationFa": "متوسط",
           "translationEn": "mediocre"
         },
         {
@@ -379,7 +379,7 @@
         },
         {
           "surface": "vibes,",
-          "translationFa": "vibes,",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes,"
         },
         {
@@ -396,7 +396,7 @@
         },
         {
           "surface": "vibes",
-          "translationFa": "vibes",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes"
         }
       ]
@@ -459,7 +459,7 @@
       "tokens": [
         {
           "surface": "Imagining",
-          "translationFa": "Imagining",
+          "translationFa": "تصور کردن",
           "translationEn": "Imagining"
         },
         {
@@ -708,7 +708,7 @@
       "tokens": [
         {
           "surface": "Anticipation",
-          "translationFa": "Anticipation",
+          "translationFa": "انتظار",
           "translationEn": "Anticipation"
         },
         {
@@ -725,7 +725,7 @@
         },
         {
           "surface": "four",
-          "translationFa": "four",
+          "translationFa": "چهار",
           "translationEn": "four"
         }
       ]
@@ -918,7 +918,7 @@
         },
         {
           "surface": "surreal",
-          "translationFa": "surreal",
+          "translationFa": "فراواقعی",
           "translationEn": "surreal"
         }
       ]
@@ -1313,7 +1313,7 @@
         },
         {
           "surface": "vibes,",
-          "translationFa": "vibes,",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes,"
         },
         {
@@ -1330,7 +1330,7 @@
         },
         {
           "surface": "vibes,",
-          "translationFa": "vibes,",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes,"
         },
         {
@@ -1453,7 +1453,7 @@
         },
         {
           "surface": "mediocre",
-          "translationFa": "mediocre",
+          "translationFa": "متوسط",
           "translationEn": "mediocre"
         },
         {
@@ -1490,7 +1490,7 @@
         },
         {
           "surface": "vibes,",
-          "translationFa": "vibes,",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes,"
         },
         {
@@ -1507,7 +1507,7 @@
         },
         {
           "surface": "vibes",
-          "translationFa": "vibes",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes"
         }
       ]
@@ -1718,7 +1718,7 @@
         },
         {
           "surface": "surreal",
-          "translationFa": "surreal",
+          "translationFa": "فراواقعی",
           "translationEn": "surreal"
         }
       ]
@@ -2113,7 +2113,7 @@
         },
         {
           "surface": "vibes,",
-          "translationFa": "vibes,",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes,"
         },
         {
@@ -2130,7 +2130,7 @@
         },
         {
           "surface": "vibes,",
-          "translationFa": "vibes,",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes,"
         },
         {
@@ -2253,7 +2253,7 @@
         },
         {
           "surface": "mediocre",
-          "translationFa": "mediocre",
+          "translationFa": "متوسط",
           "translationEn": "mediocre"
         },
         {
@@ -2290,7 +2290,7 @@
         },
         {
           "surface": "vibes,",
-          "translationFa": "vibes,",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes,"
         },
         {
@@ -2307,7 +2307,7 @@
         },
         {
           "surface": "vibes",
-          "translationFa": "vibes",
+          "translationFa": "حال‌وهو",
           "translationEn": "vibes"
         }
       ]
@@ -2867,7 +2867,7 @@
       "normalizedKey": "closer",
       "translationFa": "نزدیک‌تر",
       "translationEn": "closer",
-      "faReading": "klاُوsاِر",
+      "faReading": "کلاُوساِر",
       "partFa": "صفت (م 비교ی)",
       "partEn": "adjective (comparative)",
       "tone": "blue",
@@ -3492,7 +3492,7 @@
       "normalizedKey": "slow",
       "translationFa": "آهسته",
       "translationEn": "slow",
-      "faReading": "slاُو",
+      "faReading": "سلاُو",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -3747,9 +3747,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "اتاقی که هر دومون توشیم.",
-        "translationFa": "A room we're both in.",
-        "translationEn": "اتاقی که هر دومون توشیم."
+        "text": "The room smells of fresh coffee.",
+        "translationFa": "اتاق بوی قهوهٔ تازه می‌دهد.",
+        "translationEn": "The room smells of fresh coffee."
       }
     },
     {
@@ -4338,7 +4338,7 @@
       "normalizedKey": "touching",
       "translationFa": "لمس‌کردن",
       "translationEn": "touching",
-      "faReading": "tاَچاِنگ",
+      "faReading": "تاَچاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -4842,7 +4842,7 @@
       "normalizedKey": "after",
       "translationFa": "پس از",
       "translationEn": "after",
-      "faReading": "اَftاِر",
+      "faReading": "اَفتاِر",
       "partFa": "حرف اضافه / حرف ربط",
       "partEn": "preposition / conjunction",
       "tone": "blue",
@@ -5516,7 +5516,7 @@
       "normalizedKey": "dreams",
       "translationFa": "رویاها",
       "translationEn": "dreams",
-      "faReading": "dرایmz",
+      "faReading": "درایمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",

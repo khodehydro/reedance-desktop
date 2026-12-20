@@ -114,7 +114,7 @@
         },
         {
           "surface": "resonate",
-          "translationFa": "resonate",
+          "translationFa": "طنین انداختن",
           "translationEn": "resonate"
         }
       ]
@@ -151,7 +151,7 @@
         },
         {
           "surface": "road",
-          "translationFa": "road",
+          "translationFa": "جاده",
           "translationEn": "road"
         },
         {
@@ -300,7 +300,7 @@
         },
         {
           "surface": "slam",
-          "translationFa": "slam",
+          "translationFa": "کوبیدن",
           "translationEn": "slam"
         },
         {
@@ -535,7 +535,7 @@
         },
         {
           "surface": "sideways",
-          "translationFa": "sideways",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "sideways"
         }
       ]
@@ -652,7 +652,7 @@
         },
         {
           "surface": "weather",
-          "translationFa": "weather",
+          "translationFa": "هوا",
           "translationEn": "weather"
         },
         {
@@ -701,7 +701,7 @@
         },
         {
           "surface": "sideways",
-          "translationFa": "sideways",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "sideways"
         }
       ]
@@ -720,7 +720,7 @@
         },
         {
           "surface": "eventually,",
-          "translationFa": "eventually,",
+          "translationFa": "در نهایت",
           "translationEn": "eventually,"
         },
         {
@@ -749,7 +749,7 @@
         },
         {
           "surface": "luck",
-          "translationFa": "luck",
+          "translationFa": "شانس",
           "translationEn": "luck"
         }
       ]
@@ -810,7 +810,7 @@
         },
         {
           "surface": "none",
-          "translationFa": "none",
+          "translationFa": "هیچ‌کدام",
           "translationEn": "none"
         },
         {
@@ -821,7 +821,7 @@
         },
         {
           "surface": "anymore,",
-          "translationFa": "anymore,",
+          "translationFa": "دیگر",
           "translationEn": "anymore,"
         },
         {
@@ -920,7 +920,7 @@
         },
         {
           "surface": "emptiness",
-          "translationFa": "emptiness",
+          "translationFa": "پوچی",
           "translationEn": "emptiness"
         },
         {
@@ -931,7 +931,7 @@
         },
         {
           "surface": "emptiness),",
-          "translationFa": "emptiness),",
+          "translationFa": "پوچی",
           "translationEn": "emptiness),"
         },
         {
@@ -972,7 +972,7 @@
         },
         {
           "surface": "destroy",
-          "translationFa": "destroy",
+          "translationFa": "نابود کردن",
           "translationEn": "destroy"
         },
         {
@@ -1003,7 +1003,7 @@
         },
         {
           "surface": "gravity",
-          "translationFa": "gravity",
+          "translationFa": "گرانش",
           "translationEn": "gravity"
         },
         {
@@ -1070,7 +1070,7 @@
         },
         {
           "surface": "tragedies",
-          "translationFa": "tragedies",
+          "translationFa": "فاجعه‌ها",
           "translationEn": "tragedies"
         }
       ]
@@ -1083,7 +1083,7 @@
       "tokens": [
         {
           "surface": "Clarity",
-          "translationFa": "Clarity",
+          "translationFa": "شفافیت",
           "translationEn": "Clarity"
         },
         {
@@ -1106,7 +1106,7 @@
         },
         {
           "surface": "tellin'",
-          "translationFa": "tellin'",
+          "translationFa": "گفتن",
           "translationEn": "tellin'"
         },
         {
@@ -1353,12 +1353,12 @@
         },
         {
           "surface": "sideways",
-          "translationFa": "sideways",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "sideways"
         },
         {
           "surface": "(sideways)",
-          "translationFa": "(sideways)",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "(sideways)"
         }
       ]
@@ -1487,7 +1487,7 @@
         },
         {
           "surface": "weather",
-          "translationFa": "weather",
+          "translationFa": "هوا",
           "translationEn": "weather"
         },
         {
@@ -1548,7 +1548,7 @@
         },
         {
           "surface": "sideways",
-          "translationFa": "sideways",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "sideways"
         },
         {
@@ -1573,7 +1573,7 @@
         },
         {
           "surface": "eventually",
-          "translationFa": "eventually",
+          "translationFa": "در نهایت",
           "translationEn": "eventually"
         },
         {
@@ -1602,7 +1602,7 @@
         },
         {
           "surface": "luck",
-          "translationFa": "luck",
+          "translationFa": "شانس",
           "translationEn": "luck"
         },
         {
@@ -1625,7 +1625,7 @@
         },
         {
           "surface": "luck)",
-          "translationFa": "luck)",
+          "translationFa": "شانس",
           "translationEn": "luck)"
         }
       ]
@@ -1686,7 +1686,7 @@
         },
         {
           "surface": "none",
-          "translationFa": "none",
+          "translationFa": "هیچ‌کدام",
           "translationEn": "none"
         },
         {
@@ -1697,12 +1697,12 @@
         },
         {
           "surface": "anymore",
-          "translationFa": "anymore",
+          "translationFa": "دیگر",
           "translationEn": "anymore"
         },
         {
           "surface": "(anymore),",
-          "translationFa": "(anymore),",
+          "translationFa": "دیگر",
           "translationEn": "(anymore),"
         },
         {
@@ -1721,12 +1721,12 @@
       "tokens": [
         {
           "surface": "Ooh-oh,",
-          "translationFa": "Ooh-oh,",
+          "translationFa": "اوه-اوه",
           "translationEn": "Ooh-oh,"
         },
         {
           "surface": "ah,",
-          "translationFa": "ah,",
+          "translationFa": "آه",
           "translationEn": "ah,"
         },
         {
@@ -1737,17 +1737,17 @@
         },
         {
           "surface": "ooh-oh,",
-          "translationFa": "ooh-oh,",
+          "translationFa": "اوه-اوه",
           "translationEn": "ooh-oh,"
         },
         {
           "surface": "na-na,",
-          "translationFa": "na-na,",
+          "translationFa": "نا-نا",
           "translationEn": "na-na,"
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         }
       ]
@@ -1784,12 +1784,12 @@
         },
         {
           "surface": "sideways",
-          "translationFa": "sideways",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "sideways"
         },
         {
           "surface": "(sideways)",
-          "translationFa": "(sideways)",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "(sideways)"
         }
       ]
@@ -1918,7 +1918,7 @@
         },
         {
           "surface": "weather",
-          "translationFa": "weather",
+          "translationFa": "هوا",
           "translationEn": "weather"
         },
         {
@@ -1979,12 +1979,12 @@
         },
         {
           "surface": "sideways",
-          "translationFa": "sideways",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "sideways"
         },
         {
           "surface": "(sideways)",
-          "translationFa": "(sideways)",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "(sideways)"
         }
       ]
@@ -2003,7 +2003,7 @@
         },
         {
           "surface": "eventually",
-          "translationFa": "eventually",
+          "translationFa": "در نهایت",
           "translationEn": "eventually"
         },
         {
@@ -2032,7 +2032,7 @@
         },
         {
           "surface": "luck",
-          "translationFa": "luck",
+          "translationFa": "شانس",
           "translationEn": "luck"
         },
         {
@@ -2055,7 +2055,7 @@
         },
         {
           "surface": "luck)",
-          "translationFa": "luck)",
+          "translationFa": "شانس",
           "translationEn": "luck)"
         }
       ]
@@ -2116,7 +2116,7 @@
         },
         {
           "surface": "none",
-          "translationFa": "none",
+          "translationFa": "هیچ‌کدام",
           "translationEn": "none"
         },
         {
@@ -2127,7 +2127,7 @@
         },
         {
           "surface": "anymore,",
-          "translationFa": "anymore,",
+          "translationFa": "دیگر",
           "translationEn": "anymore,"
         },
         {
@@ -2499,7 +2499,7 @@
       "normalizedKey": "words",
       "translationFa": "واژه‌ها",
       "translationEn": "words",
-      "faReading": "wاِرdz",
+      "faReading": "واِردز",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3691,9 +3691,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "در رو قفل کن.",
-        "translationFa": "Lock the door.",
-        "translationEn": "در رو قفل کن."
+        "text": "Someone is at the door.",
+        "translationFa": "کسی پشت در است.",
+        "translationEn": "Someone is at the door."
       }
     },
     {
@@ -4127,7 +4127,7 @@
       "normalizedKey": "flames",
       "translationFa": "شعله‌ها",
       "translationEn": "flames",
-      "faReading": "flاِیmz",
+      "faReading": "فلاِیمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -4506,7 +4506,7 @@
       "normalizedKey": "scream",
       "translationFa": "فریادزدن",
       "translationEn": "scream",
-      "faReading": "skرایm",
+      "faReading": "سکرایم",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4669,7 +4669,7 @@
       "normalizedKey": "believe",
       "translationFa": "باور کردن",
       "translationEn": "believe",
-      "faReading": "bاِlایv",
+      "faReading": "باِلایو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4957,7 +4957,7 @@
       "normalizedKey": "storm",
       "translationFa": "طوفان",
       "translationEn": "storm",
-      "faReading": "stآرm",
+      "faReading": "ستآرم",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5230,7 +5230,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5379,7 +5379,7 @@
       "normalizedKey": "happiness",
       "translationFa": "خوشبختی",
       "translationEn": "happiness",
-      "faReading": "hاَpایnاَs",
+      "faReading": "هاَپایناَس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5441,7 +5441,7 @@
       "normalizedKey": "brings",
       "translationFa": "می‌آورد",
       "translationEn": "brings",
-      "faReading": "bراِنگz",
+      "faReading": "براِنگز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5583,9 +5583,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "گم بش و غرق بش.",
-        "translationFa": "Get lost and drown.",
-        "translationEn": "گم بش و غرق بش."
+        "text": "Get lost and drown.",
+        "translationFa": "گم بش و غرق بش.",
+        "translationEn": "Get lost and drown."
       },
       "tables": [
         {
@@ -5677,7 +5677,7 @@
       "normalizedKey": "making",
       "translationFa": "ساختن",
       "translationEn": "making",
-      "faReading": "mاِیkاِنگ",
+      "faReading": "ماِیکاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -5921,7 +5921,7 @@
       "normalizedKey": "slow",
       "translationFa": "آهسته",
       "translationEn": "slow",
-      "faReading": "slاُو",
+      "faReading": "سلاُو",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",

@@ -78,7 +78,7 @@
         },
         {
           "surface": "anxious",
-          "translationFa": "anxious",
+          "translationFa": "مضطرب",
           "translationEn": "anxious"
         }
       ]
@@ -165,7 +165,7 @@
         },
         {
           "surface": "famous",
-          "translationFa": "famous",
+          "translationFa": "مشهور",
           "translationEn": "famous"
         }
       ]
@@ -1138,7 +1138,7 @@
         },
         {
           "surface": "anymore",
-          "translationFa": "anymore",
+          "translationFa": "دیگر",
           "translationEn": "anymore"
         },
         {
@@ -1441,12 +1441,12 @@
         },
         {
           "surface": "surface",
-          "translationFa": "surface",
+          "translationFa": "سطح",
           "translationEn": "surface"
         },
         {
           "surface": "(surface)",
-          "translationFa": "(surface)",
+          "translationFa": "سطح",
           "translationEn": "(surface)"
         }
       ]
@@ -2691,7 +2691,7 @@
         },
         {
           "surface": "famous",
-          "translationFa": "famous",
+          "translationFa": "مشهور",
           "translationEn": "famous"
         }
       ]
@@ -3280,7 +3280,7 @@
         },
         {
           "surface": "anxious)",
-          "translationFa": "anxious)",
+          "translationFa": "مضطرب",
           "translationEn": "anxious)"
         }
       ]
@@ -3439,7 +3439,7 @@
         },
         {
           "surface": "famous)",
-          "translationFa": "famous)",
+          "translationFa": "مشهور",
           "translationEn": "famous)"
         }
       ]
@@ -3626,7 +3626,7 @@
         },
         {
           "surface": "(ooh-ooh-ooh)",
-          "translationFa": "(ooh-ooh-ooh)",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "(ooh-ooh-ooh)"
         }
       ]
@@ -5407,7 +5407,7 @@
       "normalizedKey": "okay",
       "translationFa": "خوب",
       "translationEn": "okay",
-      "faReading": "اُوkاِی",
+      "faReading": "اُوکاِی",
       "partFa": "حرف ندا / صفت",
       "partEn": "interjection / adjective",
       "tone": "blue",
@@ -6112,9 +6112,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "بیشتر نگران.",
-        "translationFa": "More nervous.",
-        "translationEn": "بیشتر نگران."
+        "text": "More nervous.",
+        "translationFa": "بیشتر نگران.",
+        "translationEn": "More nervous."
       }
     },
     {
@@ -6285,7 +6285,7 @@
       "normalizedKey": "really",
       "translationFa": "واقعاً",
       "translationEn": "really",
-      "faReading": "راِlای",
+      "faReading": "راِلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -6750,7 +6750,7 @@
       "normalizedKey": "wanted",
       "translationFa": "می‌خواست",
       "translationEn": "wanted",
-      "faReading": "wآntاِd",
+      "faReading": "وآنتاِد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",

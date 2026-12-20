@@ -1735,7 +1735,7 @@
     {
       "id": "line-41",
       "text": "Wait for me to come home",
-      "translationFa": "منتظر بمان تا به خانه برگردم",
+      "translationFa": "منتظر باش تا به خونه برگردم",
       "translationEn": "Wait for me to come home",
       "tokens": [
         {
@@ -2585,9 +2585,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -3522,9 +3522,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -3732,9 +3732,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "تنها چیز.",
-        "translationFa": "The only thing.",
-        "translationEn": "تنها چیز."
+        "text": "They will move only if both of them agree.",
+        "translationFa": "فقط اگه هر دو موافق باشن نقلِ مکان خواهند کرد.",
+        "translationEn": "They will move only if both of them agree."
       },
       "synonyms": [
         {
@@ -3763,9 +3763,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "برای همیشه ایستاده.",
-        "translationFa": "Forever frozen still.",
-        "translationEn": "برای همیشه ایستاده."
+        "text": "She still uses her old bicycle.",
+        "translationFa": "او هنوز از دوچرخهٔ قدیمی‌اش استفاده می‌کند.",
+        "translationEn": "She still uses her old bicycle."
       },
       "synonyms": [
         {
@@ -3953,9 +3953,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -4063,9 +4063,9 @@
       "partEn": "noun / verb",
       "tone": "amber",
       "example": {
-        "text": "این عشق.",
-        "translationFa": "This love.",
-        "translationEn": "این عشق."
+        "text": "This love.",
+        "translationFa": "این عشق.",
+        "translationEn": "This love."
       },
       "tables": [
         {
@@ -4179,9 +4179,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "قلب‌ها شکسته‌ان.",
-        "translationFa": "Hearts are broken.",
-        "translationEn": "قلب‌ها شکسته‌ان."
+        "text": "Hearts are broken.",
+        "translationFa": "قلب‌ها شکسته‌ان.",
+        "translationEn": "Hearts are broken."
       }
     },
     {
@@ -4213,9 +4213,9 @@
       "partEn": "noun / adverb",
       "tone": "amber",
       "example": {
-        "text": "برگرد خونه.",
-        "translationFa": "Come home.",
-        "translationEn": "برگرد خونه."
+        "text": "Come home.",
+        "translationFa": "برگرد خونه.",
+        "translationEn": "Come home."
       },
       "synonyms": [
         {
@@ -4609,9 +4609,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -4892,9 +4892,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "با خودمون می‌بریم.",
-        "translationFa": "We take with us.",
-        "translationEn": "با خودمون می‌بریم."
+        "text": "She takes a short walk after lunch.",
+        "translationFa": "او بعد از ناهار کمی پیاده‌روی می‌کند.",
+        "translationEn": "She takes a short walk after lunch."
       },
       "tables": [
         {
@@ -5025,9 +5025,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "چطور بوسیدمی.",
-        "translationFa": "How you kissed me.",
-        "translationEn": "چطور بوسیدمی."
+        "text": "Kiss your mom.",
+        "translationFa": "مامانت رو ببوس.",
+        "translationEn": "Kiss your mom."
       },
       "tables": [
         {
@@ -5175,9 +5175,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "خاطره می‌سازیم.",
-        "translationFa": "We make memories.",
-        "translationEn": "خاطره می‌سازیم."
+        "text": "We make memories.",
+        "translationFa": "خاطره می‌سازیم.",
+        "translationEn": "We make memories."
       }
     },
     {
@@ -5754,9 +5754,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "این عشق رو نگه می‌داریم.",
-        "translationFa": "We keep this love.",
-        "translationEn": "این عشق رو نگه می‌داریم."
+        "text": "Keep asking questions when something is unclear.",
+        "translationFa": "وقتی چیزی روشن نیست به پرسیدن ادامه بده.",
+        "translationEn": "Keep asking questions when something is unclear."
       },
       "tables": [
         {
@@ -5870,9 +5870,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "باعث می‌شه زنده حس کنیم.",
-        "translationFa": "It makes us feel alive.",
-        "translationEn": "باعث می‌شه زنده حس کنیم."
+        "text": "It makes us feel alive.",
+        "translationFa": "باعث می‌شه زنده حس کنیم.",
+        "translationEn": "It makes us feel alive."
       },
       "tables": [
         {
@@ -6102,9 +6102,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -6235,9 +6235,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "سخت می‌شه.",
-        "translationFa": "It gets hard.",
-        "translationEn": "سخت می‌شه."
+        "text": "It gets hard.",
+        "translationFa": "سخت می‌شه.",
+        "translationEn": "It gets hard."
       }
     },
     {
@@ -6283,9 +6283,9 @@
       "partEn": "term of endearment / noun",
       "tone": "apricot",
       "example": {
-        "text": "اشکالی نداره عشقم.",
-        "translationFa": "That's okay, baby.",
-        "translationEn": "اشکالی نداره عشقم."
+        "text": "The baby is sleeping in the next room.",
+        "translationFa": "نوزاد در اتاق کناری خوابیده است.",
+        "translationEn": "The baby is sleeping in the next room."
       }
     },
     {
@@ -6317,9 +6317,9 @@
       "partEn": "noun / adjective",
       "tone": "amber",
       "example": {
-        "text": "دوست داشتن می‌تونه شفا بده.",
-        "translationFa": "Loving can heal.",
-        "translationEn": "دوست داشتن می‌تونه شفا بده."
+        "text": "She has a loving family.",
+        "translationFa": "خانواده‌ای مهربان و دوست‌داشتنی دارد.",
+        "translationEn": "She has a loving family."
       }
     },
     {
@@ -6334,9 +6334,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "دوست داشتن می‌تونه اذیت کنه.",
-        "translationFa": "Loving can hurt.",
-        "translationEn": "دوست داشتن می‌تونه اذیت کنه."
+        "text": "Careless words can hurt a close friend.",
+        "translationFa": "حرف‌های بی‌ملاحظه می‌تونن دوستِ صمیمی رو بیازارند.",
+        "translationEn": "Careless words can hurt a close friend."
       },
       "tables": [
         {
@@ -6450,9 +6450,9 @@
       "partEn": "adverb",
       "tone": "apricot",
       "example": {
-        "text": "گاهی اذیت می‌کنه.",
-        "translationFa": "It hurts sometimes.",
-        "translationEn": "گاهی اذیت می‌کنه."
+        "text": "It hurts sometimes.",
+        "translationFa": "گاهی اذیت می‌کنه.",
+        "translationEn": "It hurts sometimes."
       }
     },
     {
@@ -6467,9 +6467,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تنها چیز.",
-        "translationFa": "The only thing.",
-        "translationEn": "تنها چیز."
+        "text": "One thing still needs our attention.",
+        "translationFa": "یک موضوع هنوز به توجه ما نیاز دارد.",
+        "translationEn": "One thing still needs our attention."
       }
     },
     {
@@ -6484,9 +6484,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "اونی که می‌شناسم.",
-        "translationFa": "That I know.",
-        "translationEn": "اونی که می‌شناسم."
+        "text": "Our neighbors know the new teacher.",
+        "translationFa": "همسایه‌های ما معلم جدید رو می‌شناسند.",
+        "translationEn": "Our neighbors know the new teacher."
       },
       "tables": [
         {
@@ -6600,9 +6600,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "وقتی سخت می‌شه.",
-        "translationFa": "When it gets hard.",
-        "translationEn": "وقتی سخت می‌شه."
+        "text": "We get back from work at six.",
+        "translationFa": "ساعت شش از سر کار برمی‌گردیم.",
+        "translationEn": "We get back from work at six."
       },
       "tables": [
         {
@@ -6716,9 +6716,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "زنده حس می‌کنیم.",
-        "translationFa": "We feel alive.",
-        "translationEn": "زنده حس می‌کنیم."
+        "text": "We feel alive.",
+        "translationFa": "زنده حس می‌کنیم.",
+        "translationEn": "We feel alive."
       },
       "tables": [
         {
@@ -6832,9 +6832,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "زنده حس کن.",
-        "translationFa": "Feel alive.",
-        "translationEn": "زنده حس کن."
+        "text": "Feel alive.",
+        "translationFa": "زنده حس کن.",
+        "translationEn": "Feel alive."
       }
     },
     {
@@ -6849,9 +6849,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی یه عکس.",
-        "translationFa": "In a photograph.",
-        "translationEn": "توی یه عکس."
+        "text": "She framed the old photograph.",
+        "translationFa": "عکس قدیمی رو قاب کرد.",
+        "translationEn": "She framed the old photograph."
       }
     },
     {
@@ -6866,9 +6866,9 @@
       "partEn": "reflexive pronoun",
       "tone": "amber",
       "example": {
-        "text": "برای خودمون.",
-        "translationFa": "For ourselves.",
-        "translationEn": "برای خودمون."
+        "text": "We taught ourselves to cook.",
+        "translationFa": "به‌خودمان یاد دادیم آشپزی کنیم.",
+        "translationEn": "We taught ourselves to cook."
       }
     },
     {
@@ -6883,9 +6883,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "چشم‌هامون.",
-        "translationFa": "Our eyes.",
-        "translationEn": "چشم‌هامون."
+        "text": "Our eyes.",
+        "translationFa": "چشم‌هامون.",
+        "translationEn": "Our eyes."
       }
     },
     {
@@ -6900,9 +6900,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "چشم‌های هیچ‌وقت بسته‌نشده.",
-        "translationFa": "Eyes never closing.",
-        "translationEn": "چشم‌های هیچ‌وقت بسته‌نشده."
+        "text": "Eyes never closing.",
+        "translationFa": "چشم‌های هیچ‌وقت بسته‌نشده.",
+        "translationEn": "Eyes never closing."
       },
       "tables": [
         {
@@ -7016,9 +7016,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "هیچ‌وقت شکسته‌نشده.",
-        "translationFa": "Never broken.",
-        "translationEn": "هیچ‌وقت شکسته‌نشده."
+        "text": "Never broken.",
+        "translationFa": "هیچ‌وقت شکسته‌نشده.",
+        "translationEn": "Never broken."
       }
     },
     {
@@ -7033,9 +7033,9 @@
       "partEn": "adverb",
       "tone": "apricot",
       "example": {
-        "text": "برای همیشه یخ‌زده.",
-        "translationFa": "Forever frozen.",
-        "translationEn": "برای همیشه یخ‌زده."
+        "text": "This photograph will stay with me forever.",
+        "translationFa": "این عکس برای همیشه پیشم می‌ماند.",
+        "translationEn": "This photograph will stay with me forever."
       }
     },
     {
@@ -7050,9 +7050,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "زمان یخ‌زده‌ست.",
-        "translationFa": "Time's frozen still.",
-        "translationEn": "زمان یخ‌زده‌ست."
+        "text": "Time's frozen still.",
+        "translationFa": "زمان یخ‌زده‌ست.",
+        "translationEn": "Time's frozen still."
       }
     },
     {
@@ -7067,9 +7067,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "جیبِ جین.",
-        "translationFa": "The pocket of jeans.",
-        "translationEn": "جیبِ جین."
+        "text": "The pocket of jeans.",
+        "translationFa": "جیبِ جین.",
+        "translationEn": "The pocket of jeans."
       }
     },
     {
@@ -7084,9 +7084,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "جین‌های پاره‌شده.",
-        "translationFa": "Ripped jeans.",
-        "translationEn": "جین‌های پاره‌شده."
+        "text": "Ripped jeans.",
+        "translationFa": "جین‌های پاره‌شده.",
+        "translationEn": "Ripped jeans."
       }
     },
     {
@@ -7101,9 +7101,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "جین‌های پاره‌شده‌ت.",
-        "translationFa": "Your ripped jeans.",
-        "translationEn": "جین‌های پاره‌شده‌ت."
+        "text": "She bought new jeans at the mall.",
+        "translationFa": "شلوار جین نو خرید از مرکز خرید.",
+        "translationEn": "She bought new jeans at the mall."
       }
     },
     {
@@ -7118,9 +7118,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "منو نزدیک‌تر نگه دار.",
-        "translationFa": "Hold me closer.",
-        "translationEn": "منو نزدیک‌تر نگه دار."
+        "text": "Hold me closer.",
+        "translationFa": "منو نزدیک‌تر نگه دار.",
+        "translationEn": "Hold me closer."
       },
       "tables": [
         {
@@ -7234,9 +7234,9 @@
       "partEn": "adverb / adjective",
       "tone": "apricot",
       "example": {
-        "text": "نزدیک‌تر نگه‌ام دار.",
-        "translationFa": "Hold me closer.",
-        "translationEn": "نزدیک‌تر نگه‌ام دار."
+        "text": "Hold me closer.",
+        "translationFa": "نزدیک‌تر نگه‌ام دار.",
+        "translationEn": "Hold me closer."
       }
     },
     {
@@ -7251,9 +7251,9 @@
       "partEn": "preposition / conjunction",
       "tone": "apricot",
       "example": {
-        "text": "تا چشم‌هامون به هم برسه.",
-        "translationFa": "Till our eyes meet.",
-        "translationEn": "تا چشم‌هامون به هم برسه."
+        "text": "Till our eyes meet.",
+        "translationFa": "تا چشم‌هامون به هم برسه.",
+        "translationEn": "Till our eyes meet."
       }
     },
     {
@@ -7268,9 +7268,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "چشم‌ها به هم می‌رسن.",
-        "translationFa": "Eyes meet.",
-        "translationEn": "چشم‌ها به هم می‌رسن."
+        "text": "Eyes meet.",
+        "translationFa": "چشم‌ها به هم می‌رسن.",
+        "translationEn": "Eyes meet."
       },
       "tables": [
         {
@@ -7384,9 +7384,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "هیچ‌وقت تنها نباش.",
-        "translationFa": "Never be alone.",
-        "translationEn": "هیچ‌وقت تنها نباش."
+        "text": "Never be alone.",
+        "translationFa": "هیچ‌وقت تنها نباش.",
+        "translationEn": "Never be alone."
       }
     },
     {
@@ -7401,9 +7401,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "منتظرم باش.",
-        "translationFa": "Wait for me.",
-        "translationEn": "منتظرم باش."
+        "text": "Wait for me.",
+        "translationFa": "منتظرم باش.",
+        "translationEn": "Wait for me."
       },
       "tables": [
         {
@@ -7517,9 +7517,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "دوست داشتن شفا می‌ده.",
-        "translationFa": "Loving can heal.",
-        "translationEn": "دوست داشتن شفا می‌ده."
+        "text": "Trust takes time to heal after a serious disagreement.",
+        "translationFa": "پس از اختلافِ جدی، اعتماد برای ترمیم به زمان نیاز دارد.",
+        "translationEn": "Trust takes time to heal after a serious disagreement."
       },
       "tables": [
         {
@@ -7634,9 +7634,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "روحت رو التیام بده.",
-        "translationFa": "Mend your soul.",
-        "translationEn": "روحت رو التیام بده."
+        "text": "She mend the tear with a needle.",
+        "translationFa": "پارگی را با سوزن دوخت.",
+        "translationEn": "She mend the tear with a needle."
       },
       "tables": [
         {
@@ -7736,9 +7736,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "روحت.",
-        "translationFa": "Your soul.",
-        "translationEn": "روحت."
+        "text": "Your soul.",
+        "translationFa": "روحت.",
+        "translationEn": "Your soul."
       }
     },
     {
@@ -7753,9 +7753,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "قسم می‌خورم راحت‌تر می‌شه.",
-        "translationFa": "I swear it will ease.",
-        "translationEn": "قسم می‌خورم راحت‌تر می‌شه."
+        "text": "I swear it will ease.",
+        "translationFa": "قسم می‌خورم راحت‌تر می‌شه.",
+        "translationEn": "I swear it will ease."
       },
       "tables": [
         {
@@ -7869,9 +7869,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "راحت‌تر می‌شه.",
-        "translationFa": "It will get easier.",
-        "translationEn": "راحت‌تر می‌شه."
+        "text": "The first task was easy to understand.",
+        "translationFa": "فهمیدنِ کارِ نخست آسان بود.",
+        "translationEn": "The first task was easy to understand."
       }
     },
     {
@@ -7886,9 +7886,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "اونو به یاد داشته باش.",
-        "translationFa": "Remember that.",
-        "translationEn": "اونو به یاد داشته باش."
+        "text": "Remember to lock the door.",
+        "translationFa": "یادت باشه در رو قفل کنی.",
+        "translationEn": "Remember to lock the door."
       },
       "tables": [
         {
@@ -8002,9 +8002,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "هر تکه از تو.",
-        "translationFa": "Every piece of you.",
-        "translationEn": "هر تکه از تو."
+        "text": "Every piece of you.",
+        "translationFa": "هر تکه از تو.",
+        "translationEn": "Every piece of you."
       }
     },
     {
@@ -8019,9 +8019,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "وقتی می‌میریم.",
-        "translationFa": "When we die.",
-        "translationEn": "وقتی می‌میریم."
+        "text": "When we die.",
+        "translationFa": "وقتی می‌میریم.",
+        "translationEn": "When we die."
       },
       "tables": [
         {
@@ -8121,9 +8121,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "می‌تونی منو جا بدی.",
-        "translationFa": "You can fit me.",
-        "translationEn": "می‌تونی منو جا بدی."
+        "text": "This key doesn't fit the lock.",
+        "translationFa": "این کلید در قفل نمی‌رود.",
+        "translationEn": "This key doesn't fit the lock."
       },
       "tables": [
         {
@@ -8237,9 +8237,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "یه گردن‌بند.",
-        "translationFa": "A necklace.",
-        "translationEn": "یه گردن‌بند."
+        "text": "A necklace.",
+        "translationFa": "یه گردن‌بند.",
+        "translationEn": "A necklace."
       }
     },
     {
@@ -8254,9 +8254,9 @@
       "partEn": "numeral",
       "tone": "apricot",
       "example": {
-        "text": "وقتی ۱۶ ساله بودی.",
-        "translationFa": "When you were 16.",
-        "translationEn": "وقتی ۱۶ ساله بودی."
+        "text": "She got her license at sixteen.",
+        "translationFa": "تو شونزده سالگی گواهینامه گرفت.",
+        "translationEn": "She got her license at sixteen."
       }
     },
     {
@@ -8271,9 +8271,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "کنار ضربان قلبت.",
-        "translationFa": "Next to your heartbeat.",
-        "translationEn": "کنار ضربان قلبت."
+        "text": "Her heartbeat was steady and calm.",
+        "translationFa": "ضربان قلبش آروم و منظم بود.",
+        "translationEn": "Her heartbeat was steady and calm."
       }
     },
     {
@@ -8288,9 +8288,9 @@
       "partEn": "modal verb",
       "tone": "blue",
       "example": {
-        "text": "جایی که باید باشم.",
-        "translationFa": "Where I should be.",
-        "translationEn": "جایی که باید باشم."
+        "text": "Should we wait for the others?",
+        "translationFa": "بهتر است منتظر دیگران بمانیم؟",
+        "translationEn": "Should we wait for the others?"
       }
     },
     {
@@ -8305,9 +8305,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "عمیق نگه‌ش دار.",
-        "translationFa": "Keep it deep.",
-        "translationEn": "عمیق نگه‌ش دار."
+        "text": "Keep it deep.",
+        "translationFa": "عمیق نگه‌ش دار.",
+        "translationEn": "Keep it deep."
       }
     },
     {
@@ -8322,9 +8322,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "عمیق درون روحت.",
-        "translationFa": "Deep within your soul.",
-        "translationEn": "عمیق درون روحت."
+        "text": "The results will arrive within a week.",
+        "translationFa": "نتایج تا یک هفته دیگه می‌رسه.",
+        "translationEn": "The results will arrive within a week."
       }
     },
     {
@@ -8339,9 +8339,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "فقط کلمه‌ها خون‌ریزی می‌کنن.",
-        "translationFa": "Only words bleed.",
-        "translationEn": "فقط کلمه‌ها خون‌ریزی می‌کنن."
+        "text": "The cut on my finger started to bleed.",
+        "translationFa": "زخم انگشتم شروع کرد به خونریزی کردن.",
+        "translationEn": "The cut on my finger started to bleed."
       },
       "tables": [
         {
@@ -8441,9 +8441,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "فقط کلمه‌ها.",
-        "translationFa": "Only words bleed.",
-        "translationEn": "فقط کلمه‌ها."
+        "text": "Choose each word with care.",
+        "translationFa": "هر کلمه رو با دقت انتخاب کن.",
+        "translationEn": "Choose each word with care."
       }
     },
     {
@@ -8458,9 +8458,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی این صفحه‌ها.",
-        "translationFa": "Inside these pages.",
-        "translationEn": "توی این صفحه‌ها."
+        "text": "Turn to the first page of the book.",
+        "translationFa": "به صفحهٔ اول کتاب برو.",
+        "translationEn": "Turn to the first page of the book."
       }
     },
     {
@@ -8475,9 +8475,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "بذارم بری.",
-        "translationFa": "Let you go.",
-        "translationEn": "بذارم بری."
+        "text": "Let you go.",
+        "translationFa": "بذارم بری.",
+        "translationEn": "Let you go."
       },
       "tables": [
         {
@@ -8591,9 +8591,9 @@
       "partEn": "adverb",
       "tone": "apricot",
       "example": {
-        "text": "وقتی دورم.",
-        "translationFa": "When I'm away.",
-        "translationEn": "وقتی دورم."
+        "text": "Please keep the medicine away from children.",
+        "translationFa": "لطفاً دارو رو دور از دسترس کودکان نگه دار.",
+        "translationEn": "Please keep the medicine away from children."
       }
     },
     {
@@ -8608,9 +8608,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "زیر چراغ‌برق.",
-        "translationFa": "Under the lamppost.",
-        "translationEn": "زیر چراغ‌برق."
+        "text": "A pigeon sat on the lamppost.",
+        "translationFa": "یه کبوتر نشسته بود رو چراغ خیابون.",
+        "translationEn": "A pigeon sat on the lamppost."
       }
     },
     {
@@ -8625,9 +8625,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی خیابون ۶ام.",
-        "translationFa": "On 6th street.",
-        "translationEn": "توی خیابون ۶ام."
+        "text": "Children play in the street.",
+        "translationFa": "بچه‌ها در خیابان بازی می‌کنند.",
+        "translationEn": "Children play in the street."
       }
     },
     {
@@ -8642,9 +8642,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "صدات رو شنیدم که زمزمه می‌کنه.",
-        "translationFa": "Hearing you whisper.",
-        "translationEn": "صدات رو شنیدم که زمزمه می‌کنه."
+        "text": "I can hear a train in the distance.",
+        "translationFa": "صدای قطاری رو از دور می‌شنوم.",
+        "translationEn": "I can hear a train in the distance."
       },
       "tables": [
         {
@@ -8758,9 +8758,9 @@
       "partEn": "verb / noun",
       "tone": "blue",
       "example": {
-        "text": "از توی گوشی زمزمه کن.",
-        "translationFa": "Whisper through the phone.",
-        "translationEn": "از توی گوشی زمزمه کن."
+        "text": "Please whisper while the recording is running.",
+        "translationFa": "لطفاً هنگام ضبط آرام حرف بزن.",
+        "translationEn": "Please whisper while the recording is running."
       },
       "tables": [
         {
@@ -8874,9 +8874,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "از توی گوشی.",
-        "translationFa": "Through the phone.",
-        "translationEn": "از توی گوشی."
+        "text": "My phone is in the kitchen.",
+        "translationFa": "تلفنم در آشپزخانه است.",
+        "translationEn": "My phone is in the kitchen."
       }
     },
     {
@@ -8891,9 +8891,9 @@
       "partEn": "adjective / adverb",
       "tone": "apricot",
       "example": {
-        "text": "اشکالی نداره عشقم.",
-        "translationFa": "That's okay, baby.",
-        "translationEn": "اشکالی نداره عشقم."
+        "text": "That's okay; nobody is perfect.",
+        "translationFa": "اشکالی نداره؛ هیچ‌کس کامل نیست.",
+        "translationEn": "That's okay; nobody is perfect."
       }
     }
   ],

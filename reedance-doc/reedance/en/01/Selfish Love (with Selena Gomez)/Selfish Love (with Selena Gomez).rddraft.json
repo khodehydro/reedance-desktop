@@ -4855,8 +4855,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Does somebody else ___?",
-      "promptEn": "Does somebody else ___?",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Does somebody else ___?",
+      "promptEn": "Choose the correct form: Does somebody else ___?",
       "options": [
         {
           "id": "o-1",

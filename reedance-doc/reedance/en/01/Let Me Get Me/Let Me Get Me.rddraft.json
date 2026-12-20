@@ -9179,8 +9179,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "She has been ___ this jacket.",
-      "promptEn": "She has been ___ this jacket.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: She has been ___ this jacket.",
+      "promptEn": "Choose the correct form: She has been ___ this jacket.",
       "options": [
         {
           "id": "o-1",
@@ -9216,8 +9216,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Let my mind ___.",
-      "promptEn": "Let my mind ___.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Let my mind ___.",
+      "promptEn": "Choose the correct form: Let my mind ___.",
       "options": [
         {
           "id": "o-1",

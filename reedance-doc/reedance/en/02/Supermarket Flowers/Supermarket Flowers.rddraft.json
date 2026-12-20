@@ -2115,9 +2115,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -3052,9 +3052,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -3482,9 +3482,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -3592,9 +3592,9 @@
       "partEn": "verb / noun",
       "tone": "blue",
       "example": {
-        "text": "زندگی که دوست‌داشته‌شده.",
-        "translationFa": "A life that's been loved.",
-        "translationEn": "زندگی که دوست‌داشته‌شده."
+        "text": "The book was loved by readers.",
+        "translationFa": "این کتاب محبوب خوانندگان بود.",
+        "translationEn": "The book was loved by readers."
       },
       "tables": [
         {
@@ -3728,9 +3728,9 @@
       "partEn": "noun / adverb",
       "tone": "amber",
       "example": {
-        "text": "خونه‌ای.",
-        "translationFa": "You're home.",
-        "translationEn": "خونه‌ای."
+        "text": "I will be home before dinner.",
+        "translationFa": "پیش از شام خانه خواهم بود.",
+        "translationEn": "I will be home before dinner."
       },
       "synonyms": [
         {
@@ -3841,9 +3841,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "هر بار که چشم می‌زنم.",
-        "translationFa": "Every time I blink.",
-        "translationEn": "هر بار که چشم می‌زنم."
+        "text": "Every time I blink.",
+        "translationFa": "هر بار که چشم می‌زنم.",
+        "translationEn": "Every time I blink."
       }
     },
     {
@@ -3892,9 +3892,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "زندگی که دوست‌داشته‌شده.",
-        "translationFa": "A life that's been loved.",
-        "translationEn": "زندگی که دوست‌داشته‌شده."
+        "text": "Life in this town is peaceful.",
+        "translationFa": "زندگی در این شهر آرام است.",
+        "translationEn": "Life in this town is peaceful."
       }
     },
     {
@@ -3909,9 +3909,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "زندگیِ زیسته‌شده.",
-        "translationFa": "A life that's been lived.",
-        "translationEn": "زندگیِ زیسته‌شده."
+        "text": "They lived abroad for a decade.",
+        "translationFa": "یه دهه خارج از کشور زندگی کردن.",
+        "translationEn": "They lived abroad for a decade."
       },
       "tables": [
         {
@@ -4011,9 +4011,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "دنیا.",
-        "translationFa": "The world.",
-        "translationEn": "دنیا."
+        "text": "The world.",
+        "translationFa": "دنیا.",
+        "translationEn": "The world."
       }
     },
     {
@@ -4110,9 +4110,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -4393,9 +4393,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "خدا برمی‌دارِت.",
-        "translationFa": "God takes you back.",
-        "translationEn": "خدا برمی‌دارِت."
+        "text": "It takes an hour to get there.",
+        "translationFa": "یه ساعت طول می‌کشه برسی اونجا.",
+        "translationEn": "It takes an hour to get there."
       },
       "tables": [
         {
@@ -4676,9 +4676,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "خاطراتِ زندگی.",
-        "translationFa": "Memories of a life.",
-        "translationEn": "خاطراتِ زندگی."
+        "text": "Old photographs brought back warm memories.",
+        "translationFa": "عکس‌های قدیمی خاطرات دل‌نشینی را زنده کردند.",
+        "translationEn": "Old photographs brought back warm memories."
       }
     },
     {
@@ -5104,9 +5104,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "بابا بهم گفت.",
-        "translationFa": "Dad told me.",
-        "translationEn": "بابا بهم گفت."
+        "text": "Dad told me.",
+        "translationFa": "بابا بهم گفت.",
+        "translationEn": "Dad told me."
       },
       "tables": [
         {
@@ -5384,9 +5384,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "مَتِو درست کرده بود.",
-        "translationFa": "Matthew had made.",
-        "translationEn": "مَتِو درست کرده بود."
+        "text": "Made friends.",
+        "translationFa": "دوست پیدا کردم.",
+        "translationEn": "Made friends."
       },
       "tables": [
         {
@@ -5500,9 +5500,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "امیدوارم ببینم.",
-        "translationFa": "I hope I see.",
-        "translationEn": "امیدوارم ببینم."
+        "text": "I hope I see.",
+        "translationFa": "امیدوارم ببینم.",
+        "translationEn": "I hope I see."
       },
       "tables": [
         {
@@ -5616,9 +5616,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -5859,9 +5859,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "گل‌های سوپرمارکتی.",
-        "translationFa": "Supermarket flowers.",
-        "translationEn": "گل‌های سوپرمارکتی."
+        "text": "The supermarket closes at ten.",
+        "translationFa": "سوپرمارکت ساعت ده بسته می‌شه.",
+        "translationEn": "The supermarket closes at ten."
       }
     },
     {
@@ -5876,9 +5876,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "اون گل‌ها.",
-        "translationFa": "The flowers.",
-        "translationEn": "اون گل‌ها."
+        "text": "The flowers.",
+        "translationFa": "اون گل‌ها.",
+        "translationEn": "The flowers."
       }
     },
     {
@@ -5893,9 +5893,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "از لبهٔ پنجره.",
-        "translationFa": "From the windowsill.",
-        "translationEn": "از لبهٔ پنجره."
+        "text": "She put the plant on the windowsill.",
+        "translationFa": "گل رو گذاشت روی پنجره.",
+        "translationEn": "She put the plant on the windowsill."
       }
     },
     {
@@ -5910,9 +5910,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "چای رو ریختم.",
-        "translationFa": "I threw the tea.",
-        "translationEn": "چای رو ریختم."
+        "text": "I threw the tea.",
+        "translationFa": "چای رو ریختم.",
+        "translationEn": "I threw the tea."
       },
       "tables": [
         {
@@ -6012,9 +6012,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "چایِ کهنه.",
-        "translationFa": "Day-old tea.",
-        "translationEn": "چایِ کهنه."
+        "text": "Day-old tea.",
+        "translationFa": "چایِ کهنه.",
+        "translationEn": "Day-old tea."
       }
     },
     {
@@ -6029,9 +6029,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "از فنجون.",
-        "translationFa": "From the cup.",
-        "translationEn": "از فنجون."
+        "text": "From the cup.",
+        "translationFa": "از فنجون.",
+        "translationEn": "From the cup."
       }
     },
     {
@@ -6046,9 +6046,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "آلبوم رو جمع کردم.",
-        "translationFa": "Packed up the album.",
-        "translationEn": "آلبوم رو جمع کردم."
+        "text": "Packed up the album.",
+        "translationFa": "آلبوم رو جمع کردم.",
+        "translationEn": "Packed up the album."
       },
       "tables": [
         {
@@ -6162,9 +6162,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "آلبوم عکس.",
-        "translationFa": "The photo album.",
-        "translationEn": "آلبوم عکس."
+        "text": "Can you take a photo of us?",
+        "translationFa": "می‌تونی از ما عکس بگیری؟",
+        "translationEn": "Can you take a photo of us?"
       }
     },
     {
@@ -6179,9 +6179,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "یه آلبوم عکس.",
-        "translationFa": "A photo album.",
-        "translationEn": "یه آلبوم عکس."
+        "text": "A photo album.",
+        "translationFa": "یه آلبوم عکس.",
+        "translationEn": "A photo album."
       }
     },
     {
@@ -6196,9 +6196,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "کارت‌های زودخوب‌شو.",
-        "translationFa": "Get-well-soon cards.",
-        "translationEn": "کارت‌های زودخوب‌شو."
+        "text": "We played cards until midnight.",
+        "translationFa": "تا نیمه‌شب ورق بازی کردیم.",
+        "translationEn": "We played cards until midnight."
       }
     },
     {
@@ -6213,9 +6213,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "حیوونای پشمی.",
-        "translationFa": "Stuffed animals.",
-        "translationEn": "حیوونای پشمی."
+        "text": "The bear was stuffed with cotton.",
+        "translationFa": "خرس با پنبه پر شده بود.",
+        "translationEn": "The bear was stuffed with cotton."
       }
     },
     {
@@ -6230,9 +6230,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "حیوونای پشمی.",
-        "translationFa": "Stuffed animals.",
-        "translationEn": "حیوونای پشمی."
+        "text": "Wild animals roam the forest at night.",
+        "translationFa": "حیوانات وحشی شب‌ها تو جنگل پرسه می‌زنن.",
+        "translationEn": "Wild animals roam the forest at night."
       }
     },
     {
@@ -6247,9 +6247,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "آبجو رو توی سینک خالی کردم.",
-        "translationFa": "Poured the beer down the sink.",
-        "translationEn": "آبجو رو توی سینک خالی کردم."
+        "text": "Poured the beer down the sink.",
+        "translationFa": "آبجو رو توی سینک خالی کردم.",
+        "translationEn": "Poured the beer down the sink."
       },
       "tables": [
         {
@@ -6363,9 +6363,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "آبجوی زنجبیلی.",
-        "translationFa": "Ginger beer.",
-        "translationEn": "آبجوی زنجبیلی."
+        "text": "Ginger beer.",
+        "translationFa": "آبجوی زنجبیلی.",
+        "translationEn": "Ginger beer."
       }
     },
     {
@@ -6380,9 +6380,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "آبجوی زنجبیلی.",
-        "translationFa": "Ginger beer.",
-        "translationEn": "آبجوی زنجبیلی."
+        "text": "Ginger beer.",
+        "translationFa": "آبجوی زنجبیلی.",
+        "translationEn": "Ginger beer."
       }
     },
     {
@@ -6397,9 +6397,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی سینک.",
-        "translationFa": "Down the sink.",
-        "translationEn": "توی سینک."
+        "text": "The dishes are in the sink.",
+        "translationFa": "ظرف‌ها تو سینک هستن.",
+        "translationEn": "The dishes are in the sink."
       }
     },
     {
@@ -6414,9 +6414,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "بابا همیشه می‌گفت.",
-        "translationFa": "Dad always told me.",
-        "translationEn": "بابا همیشه می‌گفت."
+        "text": "My dad fixes cars on weekends.",
+        "translationFa": "بابام آخر هفته‌ها ماشین تعمیر می‌کنه.",
+        "translationEn": "My dad fixes cars on weekends."
       }
     },
     {
@@ -6431,9 +6431,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "گریه نکن.",
-        "translationFa": "Don't you cry.",
-        "translationEn": "گریه نکن."
+        "text": "He cried when he heard the sad news.",
+        "translationFa": "وقتی خبر غم‌انگیز رو شنید گریه کرد.",
+        "translationEn": "He cried when he heard the sad news."
       },
       "tables": [
         {
@@ -6547,9 +6547,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "ولی مامان.",
-        "translationFa": "But mum.",
-        "translationEn": "ولی مامان."
+        "text": "But mum.",
+        "translationFa": "ولی مامان.",
+        "translationEn": "But mum."
       }
     },
     {
@@ -6564,9 +6564,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "هر بار یه اشک.",
-        "translationFa": "A tear every time.",
-        "translationEn": "هر بار یه اشک."
+        "text": "There were tears in his eyes when he read the letter.",
+        "translationFa": "وقتی نامه رو خواند اشک در چشمانش بود.",
+        "translationEn": "There were tears in his eyes when he read the letter."
       }
     },
     {
@@ -6581,9 +6581,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "هر بار.",
-        "translationFa": "Every time.",
-        "translationEn": "هر بار."
+        "text": "Every time.",
+        "translationFa": "هر بار.",
+        "translationEn": "Every time."
       },
       "synonyms": [
         {
@@ -6613,9 +6613,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "هر بار که چشم می‌زنم.",
-        "translationFa": "Every time I blink.",
-        "translationEn": "هر بار که چشم می‌زنم."
+        "text": "Every time I blink.",
+        "translationFa": "هر بار که چشم می‌زنم.",
+        "translationEn": "Every time I blink."
       },
       "tables": [
         {
@@ -6715,9 +6715,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "دارم از هم می‌پاشم.",
-        "translationFa": "I'm in pieces.",
-        "translationEn": "دارم از هم می‌پاشم."
+        "text": "The puzzle is missing two pieces.",
+        "translationFa": "پازل دو تکه کم دارد.",
+        "translationEn": "The puzzle is missing two pieces."
       }
     },
     {
@@ -6732,9 +6732,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "داره از درونم پاره‌ام می‌کنه.",
-        "translationFa": "It's tearing me up.",
-        "translationEn": "داره از درونم پاره‌ام می‌کنه."
+        "text": "She was tearing up during the speech.",
+        "translationFa": "موقع سخنرانی اشک‌هاش داشت در می‌اومد.",
+        "translationEn": "She was tearing up during the speech."
       },
       "tables": [
         {
@@ -6834,9 +6834,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "قلبی که شکسته‌ست.",
-        "translationFa": "A heart that's broke.",
-        "translationEn": "قلبی که شکسته‌ست."
+        "text": "He broke the vase by accident.",
+        "translationFa": "اشتباهی گلدون رو شکست.",
+        "translationEn": "He broke the vase by accident."
       },
       "tables": [
         {
@@ -6936,9 +6936,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "هاللویا می‌خونم.",
-        "translationFa": "I'll sing Hallelujah.",
-        "translationEn": "هاللویا می‌خونم."
+        "text": "They sang quietly during the rehearsal.",
+        "translationFa": "در تمرین آرام آواز خواندند.",
+        "translationEn": "They sang quietly during the rehearsal."
       },
       "tables": [
         {
@@ -7052,9 +7052,9 @@
       "partEn": "interjection",
       "tone": "apricot",
       "example": {
-        "text": "هاللویا بخون.",
-        "translationFa": "Sing Hallelujah.",
-        "translationEn": "هاللویا بخون."
+        "text": "The crowd sang hallelujah together.",
+        "translationFa": "جمعیت با هم هلهلویا خوند.",
+        "translationEn": "The crowd sang hallelujah together."
       }
     },
     {
@@ -7069,9 +7069,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تو فرشته بودی.",
-        "translationFa": "You were an angel.",
-        "translationEn": "تو فرشته بودی."
+        "text": "The nurse seemed like an angel during that difficult week.",
+        "translationFa": "پرستار در آن هفتهٔ دشوار مثلِ فرشته بود.",
+        "translationEn": "The nurse seemed like an angel during that difficult week."
       }
     },
     {
@@ -7086,9 +7086,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "به شکلِ مامانم.",
-        "translationFa": "In the shape of my mum.",
-        "translationEn": "به شکلِ مامانم."
+        "text": "Draw a circle in that shape.",
+        "translationFa": "به آن شکل دایره بکش.",
+        "translationEn": "Draw a circle in that shape."
       }
     },
     {
@@ -7103,9 +7103,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "وقتی افتادم.",
-        "translationFa": "When I fell down.",
-        "translationEn": "وقتی افتادم."
+        "text": "The temperature fell overnight.",
+        "translationFa": "دما در طول شب پایین اومد.",
+        "translationEn": "The temperature fell overnight."
       },
       "tables": [
         {
@@ -7205,9 +7205,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "منو نگه داشتن.",
-        "translationFa": "Holding me up.",
-        "translationEn": "منو نگه داشتن."
+        "text": "She is holding a paper cup.",
+        "translationFa": "او یک لیوان کاغذی دستشه.",
+        "translationEn": "She is holding a paper cup."
       },
       "tables": [
         {
@@ -7307,9 +7307,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "بال‌هات رو باز کن.",
-        "translationFa": "Spread your wings.",
-        "translationEn": "بال‌هات رو باز کن."
+        "text": "She spread jam on the toast.",
+        "translationFa": "مربا روی نان تست مالید.",
+        "translationEn": "She spread jam on the toast."
       },
       "tables": [
         {
@@ -7423,9 +7423,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "بال‌هات رو باز کن.",
-        "translationFa": "Spread your wings.",
-        "translationEn": "بال‌هات رو باز کن."
+        "text": "The bird spread its wings.",
+        "translationFa": "پرنده بال‌هایش را گشود.",
+        "translationEn": "The bird spread its wings."
       }
     },
     {
@@ -7440,9 +7440,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "وقتی خدا برمی‌دارِت.",
-        "translationFa": "When God takes you.",
-        "translationEn": "وقتی خدا برمی‌دارِت."
+        "text": "Oh God, I left my ticket at home.",
+        "translationFa": "وای خدا، بلیت رو در خانه جا گذاشتم.",
+        "translationEn": "Oh God, I left my ticket at home."
       }
     },
     {
@@ -7457,9 +7457,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "بالش‌ها رو لرزوندم.",
-        "translationFa": "Fluffed the pillows.",
-        "translationEn": "بالش‌ها رو لرزوندم."
+        "text": "She fluffed the pillows before guests came.",
+        "translationFa": "قبل از اومدن مهمونا بالشت‌ها رو صاف کرد.",
+        "translationEn": "She fluffed the pillows before guests came."
       },
       "tables": [
         {
@@ -7559,9 +7559,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "بالش‌ها رو لرزوندم.",
-        "translationFa": "Fluffed the pillows.",
-        "translationEn": "بالش‌ها رو لرزوندم."
+        "text": "The pillows were too soft for me.",
+        "translationFa": "بالشت‌ها واسهٔ من زیادی نرم بودن.",
+        "translationEn": "The pillows were too soft for me."
       }
     },
     {
@@ -7576,9 +7576,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تخت‌ها رو مرتب کردم.",
-        "translationFa": "Made the beds.",
-        "translationEn": "تخت‌ها رو مرتب کردم."
+        "text": "The hotel has soft beds and clean sheets.",
+        "translationFa": "هتل تخت‌های نرم و ملحفهٔ تمیز داره.",
+        "translationEn": "The hotel has soft beds and clean sheets."
       }
     },
     {
@@ -7593,9 +7593,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "صندلی‌ها رو چیدم.",
-        "translationFa": "Stacked the chairs.",
-        "translationEn": "صندلی‌ها رو چیدم."
+        "text": "He stacked the firewood by the wall.",
+        "translationFa": "هیزم‌ها رو کنار دیوار چید.",
+        "translationEn": "He stacked the firewood by the wall."
       },
       "tables": [
         {
@@ -7695,9 +7695,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "صندلی‌ها رو چیدم.",
-        "translationFa": "Stacked the chairs.",
-        "translationEn": "صندلی‌ها رو چیدم."
+        "text": "The chairs around the table were wooden.",
+        "translationFa": "صندلی‌های دور میز چوبی بودن.",
+        "translationEn": "The chairs around the table were wooden."
       }
     },
     {
@@ -7712,9 +7712,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "پیراهن‌های شبِت رو تا زدم.",
-        "translationFa": "Folded your nightgowns.",
-        "translationEn": "پیراهن‌های شبِت رو تا زدم."
+        "text": "He folded the towels neatly.",
+        "translationFa": "حوله‌ها رو مرتب تا زد.",
+        "translationEn": "He folded the towels neatly."
       },
       "tables": [
         {
@@ -7814,9 +7814,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "پیراهن‌های شبِت.",
-        "translationFa": "Your nightgowns.",
-        "translationEn": "پیراهن‌های شبِت."
+        "text": "The shop sells silk nightgowns.",
+        "translationFa": "اون مغازه لباس خواب ابریشمی می‌فروشه.",
+        "translationEn": "The shop sells silk nightgowns."
       }
     },
     {
@@ -7831,9 +7831,9 @@
       "partEn": "adverb",
       "tone": "apricot",
       "example": {
-        "text": "تمیز تا زدم.",
-        "translationFa": "Folded neatly.",
-        "translationEn": "تمیز تا زدم."
+        "text": "Folded neatly.",
+        "translationFa": "تمیز تا زدم.",
+        "translationEn": "Folded neatly."
       }
     },
     {
@@ -7848,9 +7848,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی یه جعبه.",
-        "translationFa": "In a case.",
-        "translationEn": "توی یه جعبه."
+        "text": "In a case.",
+        "translationFa": "توی یه جعبه.",
+        "translationEn": "In a case."
       }
     },
     {
@@ -7865,9 +7865,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "ماشین می‌روند.",
-        "translationFa": "He'd drive.",
-        "translationEn": "ماشین می‌روند."
+        "text": "He'd drive.",
+        "translationFa": "ماشین می‌روند.",
+        "translationEn": "He'd drive."
       },
       "tables": [
         {
@@ -7967,9 +7967,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "روی گونه‌ام.",
-        "translationFa": "On my cheek.",
-        "translationEn": "روی گونه‌ام."
+        "text": "On my cheek.",
+        "translationFa": "روی گونه‌ام.",
+        "translationEn": "On my cheek."
       }
     },
     {
@@ -7984,9 +7984,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "یه اشک رو پاک کرد.",
-        "translationFa": "Wiped a tear.",
-        "translationEn": "یه اشک رو پاک کرد."
+        "text": "Wiped a tear.",
+        "translationFa": "یه اشک رو پاک کرد.",
+        "translationEn": "Wiped a tear."
       },
       "tables": [
         {
@@ -8086,9 +8086,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "از صورتم.",
-        "translationFa": "From my face.",
-        "translationEn": "از صورتم."
+        "text": "From my face.",
+        "translationFa": "از صورتم.",
+        "translationEn": "From my face."
       }
     },
     {
@@ -8103,9 +8103,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "دنیا رو می‌بینم.",
-        "translationFa": "I see the world.",
-        "translationEn": "دنیا رو می‌بینم."
+        "text": "She sees the mountains from her window.",
+        "translationFa": "او از پنجره‌اش کوه‌ها رو می‌بیند.",
+        "translationEn": "She sees the mountains from her window."
       },
       "tables": [
         {
@@ -8219,9 +8219,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "منِ آدمی که شدم.",
-        "translationFa": "The person I became.",
-        "translationEn": "منِ آدمی که شدم."
+        "text": "The person I became.",
+        "translationFa": "منِ آدمی که شدم.",
+        "translationEn": "The person I became."
       }
     },
     {
@@ -8236,9 +8236,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "منِ آدمی که شدم.",
-        "translationFa": "The person I have become.",
-        "translationEn": "منِ آدمی که شدم."
+        "text": "She became a doctor.",
+        "translationFa": "دکتر شد.",
+        "translationEn": "She became a doctor."
       },
       "tables": [
         {

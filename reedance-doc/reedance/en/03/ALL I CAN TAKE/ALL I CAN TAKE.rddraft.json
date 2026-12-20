@@ -78,7 +78,7 @@
       "tokens": [
         {
           "surface": "Uh-huh,",
-          "translationFa": "Uh-huh,",
+          "translationFa": "آه-ها",
           "translationEn": "Uh-huh,"
         },
         {
@@ -291,7 +291,7 @@
         },
         {
           "surface": "symptoms",
-          "translationFa": "symptoms",
+          "translationFa": "علائم",
           "translationEn": "symptoms"
         },
         {
@@ -308,12 +308,12 @@
         },
         {
           "surface": "sensitivity",
-          "translationFa": "sensitivity",
+          "translationFa": "حساسیت",
           "translationEn": "sensitivity"
         },
         {
           "surface": "(uh-uh)",
-          "translationFa": "(uh-uh)",
+          "translationFa": "نه-نه",
           "translationEn": "(uh-uh)"
         }
       ]
@@ -332,12 +332,12 @@
         },
         {
           "surface": "worser",
-          "translationFa": "worser",
+          "translationFa": "بدتر",
           "translationEn": "worser"
         },
         {
           "surface": "knowin'",
-          "translationFa": "knowin'",
+          "translationFa": "دانستن",
           "translationEn": "knowin'"
         },
         {
@@ -354,7 +354,7 @@
         },
         {
           "surface": "listenin'",
-          "translationFa": "listenin'",
+          "translationFa": "گوش دادن",
           "translationEn": "listenin'"
         },
         {
@@ -371,7 +371,7 @@
         },
         {
           "surface": "listenin')",
-          "translationFa": "listenin')",
+          "translationFa": "گوش دادن",
           "translationEn": "listenin')"
         }
       ]
@@ -568,7 +568,7 @@
         },
         {
           "surface": "nice?",
-          "translationFa": "nice?",
+          "translationFa": "خوب",
           "translationEn": "nice?"
         }
       ]
@@ -655,7 +655,7 @@
         },
         {
           "surface": "twice",
-          "translationFa": "twice",
+          "translationFa": "دو بار",
           "translationEn": "twice"
         },
         {
@@ -984,7 +984,7 @@
         },
         {
           "surface": "moanin'",
-          "translationFa": "moanin'",
+          "translationFa": "ناله کردن",
           "translationEn": "moanin'"
         }
       ]
@@ -1009,7 +1009,7 @@
         },
         {
           "surface": "enjoy",
-          "translationFa": "enjoy",
+          "translationFa": "لذت بردن",
           "translationEn": "enjoy"
         },
         {
@@ -1058,7 +1058,7 @@
         },
         {
           "surface": "4",
-          "translationFa": "4",
+          "translationFa": "چهار",
           "translationEn": "4"
         },
         {
@@ -1113,7 +1113,7 @@
         },
         {
           "surface": "gift",
-          "translationFa": "gift",
+          "translationFa": "هدیه",
           "translationEn": "gift"
         },
         {
@@ -1156,7 +1156,7 @@
         },
         {
           "surface": "cherish",
-          "translationFa": "cherish",
+          "translationFa": "عزیز داشتن",
           "translationEn": "cherish"
         },
         {
@@ -1267,7 +1267,7 @@
         },
         {
           "surface": "uh-huh",
-          "translationFa": "uh-huh",
+          "translationFa": "آه-ها",
           "translationEn": "uh-huh"
         }
       ]
@@ -1280,7 +1280,7 @@
       "tokens": [
         {
           "surface": "Uh,",
-          "translationFa": "Uh,",
+          "translationFa": "اوه",
           "translationEn": "Uh,"
         },
         {
@@ -1339,7 +1339,7 @@
         },
         {
           "surface": "nice?",
-          "translationFa": "nice?",
+          "translationFa": "خوب",
           "translationEn": "nice?"
         }
       ]
@@ -1420,7 +1420,7 @@
         },
         {
           "surface": "uh",
-          "translationFa": "uh",
+          "translationFa": "اوه",
           "translationEn": "uh"
         },
         {
@@ -2287,7 +2287,7 @@
       "normalizedKey": "babe",
       "translationFa": "عزیزم",
       "translationEn": "babe",
-      "faReading": "bاِیb",
+      "faReading": "باِیب",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun (term of affection)",
       "tone": "blue",
@@ -3732,7 +3732,7 @@
       "normalizedKey": "times",
       "translationFa": "بار",
       "translationEn": "times",
-      "faReading": "tآیmz",
+      "faReading": "تآیمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -3866,7 +3866,7 @@
       "normalizedKey": "let's",
       "translationFa": "بیا",
       "translationEn": "let's",
-      "faReading": "lاِts",
+      "faReading": "لاِتس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4131,7 +4131,7 @@
       "normalizedKey": "mornin",
       "translationFa": "صبح",
       "translationEn": "mornin",
-      "faReading": "mornin",
+      "faReading": "مورنین",
       "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
@@ -4555,7 +4555,7 @@
       "normalizedKey": "weight",
       "translationFa": "وزن",
       "translationEn": "weight",
-      "faReading": "wاِیt",
+      "faReading": "واِیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4589,7 +4589,7 @@
       "normalizedKey": "shoulders",
       "translationFa": "شانه‌ها",
       "translationEn": "shoulders",
-      "faReading": "شاُوldاِرz",
+      "faReading": "شاُولداِرز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",

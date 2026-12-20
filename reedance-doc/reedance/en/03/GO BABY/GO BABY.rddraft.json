@@ -58,7 +58,7 @@
         },
         {
           "surface": "iconic",
-          "translationFa": "iconic",
+          "translationFa": "نمادین",
           "translationEn": "iconic"
         }
       ]
@@ -71,7 +71,7 @@
       "tokens": [
         {
           "surface": "iPhone",
-          "translationFa": "iPhone",
+          "translationFa": "آیفون",
           "translationEn": "iPhone"
         },
         {
@@ -82,12 +82,12 @@
         },
         {
           "surface": "lip",
-          "translationFa": "lip",
+          "translationFa": "لب",
           "translationEn": "lip"
         },
         {
           "surface": "gloss",
-          "translationFa": "gloss",
+          "translationFa": "براق",
           "translationEn": "gloss"
         },
         {
@@ -154,7 +154,7 @@
         },
         {
           "surface": "talkin'",
-          "translationFa": "talkin'",
+          "translationFa": "حرف زدن",
           "translationEn": "talkin'"
         }
       ]
@@ -173,7 +173,7 @@
         },
         {
           "surface": "comedy,",
-          "translationFa": "comedy,",
+          "translationFa": "کمدی",
           "translationEn": "comedy,"
         },
         {
@@ -184,7 +184,7 @@
         },
         {
           "surface": "block",
-          "translationFa": "block",
+          "translationFa": "بلاک کردن",
           "translationEn": "block"
         },
         {
@@ -245,7 +245,7 @@
         },
         {
           "surface": "shadow",
-          "translationFa": "shadow",
+          "translationFa": "سایه",
           "translationEn": "shadow"
         },
         {
@@ -684,7 +684,7 @@
         },
         {
           "surface": "shrivel",
-          "translationFa": "shrivel",
+          "translationFa": "چروکیدن",
           "translationEn": "shrivel"
         },
         {
@@ -745,7 +745,7 @@
         },
         {
           "surface": "melody",
-          "translationFa": "melody",
+          "translationFa": "ملودی",
           "translationEn": "melody"
         }
       ]
@@ -800,7 +800,7 @@
         },
         {
           "surface": "breach",
-          "translationFa": "breach",
+          "translationFa": "نقض",
           "translationEn": "breach"
         },
         {
@@ -1003,7 +1003,7 @@
         },
         {
           "surface": "uh",
-          "translationFa": "uh",
+          "translationFa": "اوه",
           "translationEn": "uh"
         }
       ]
@@ -1102,7 +1102,7 @@
       "tokens": [
         {
           "surface": "Sunday",
-          "translationFa": "Sunday",
+          "translationFa": "یکشنبه",
           "translationEn": "Sunday"
         },
         {
@@ -1113,7 +1113,7 @@
         },
         {
           "surface": "Sunday,",
-          "translationFa": "Sunday,",
+          "translationFa": "یکشنبه",
           "translationEn": "Sunday,"
         },
         {
@@ -1142,7 +1142,7 @@
         },
         {
           "surface": "weak",
-          "translationFa": "weak",
+          "translationFa": "ضعیف",
           "translationEn": "weak"
         }
       ]
@@ -1161,7 +1161,7 @@
         },
         {
           "surface": "beside",
-          "translationFa": "beside",
+          "translationFa": "کنار",
           "translationEn": "beside"
         },
         {
@@ -1346,7 +1346,7 @@
         },
         {
           "surface": "shadow",
-          "translationFa": "shadow",
+          "translationFa": "سایه",
           "translationEn": "shadow"
         },
         {
@@ -1535,7 +1535,7 @@
         },
         {
           "surface": "(ah-oh)",
-          "translationFa": "(ah-oh)",
+          "translationFa": "آه-اوه",
           "translationEn": "(ah-oh)"
         }
       ]
@@ -1590,7 +1590,7 @@
         },
         {
           "surface": "(ah-oh,",
-          "translationFa": "(ah-oh,",
+          "translationFa": "آه-اوه",
           "translationEn": "(ah-oh,"
         },
         {
@@ -1801,7 +1801,7 @@
         },
         {
           "surface": "shrivel",
-          "translationFa": "shrivel",
+          "translationFa": "چروکیدن",
           "translationEn": "shrivel"
         },
         {
@@ -1862,7 +1862,7 @@
         },
         {
           "surface": "melody",
-          "translationFa": "melody",
+          "translationFa": "ملودی",
           "translationEn": "melody"
         }
       ]
@@ -1917,7 +1917,7 @@
         },
         {
           "surface": "breach",
-          "translationFa": "breach",
+          "translationFa": "نقض",
           "translationEn": "breach"
         },
         {
@@ -2114,7 +2114,7 @@
         },
         {
           "surface": "uh",
-          "translationFa": "uh",
+          "translationFa": "اوه",
           "translationEn": "uh"
         }
       ]
@@ -2231,7 +2231,7 @@
         },
         {
           "surface": "cryin',",
-          "translationFa": "cryin',",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin',"
         },
         {
@@ -2248,7 +2248,7 @@
         },
         {
           "surface": "cryin'",
-          "translationFa": "cryin'",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin'"
         },
         {
@@ -2259,7 +2259,7 @@
         },
         {
           "surface": "(Ooh-ah)",
-          "translationFa": "(Ooh-ah)",
+          "translationFa": "اوه-آه",
           "translationEn": "(Ooh-ah)"
         }
       ]
@@ -2284,7 +2284,7 @@
         },
         {
           "surface": "cryin',",
-          "translationFa": "cryin',",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin',"
         },
         {
@@ -2301,7 +2301,7 @@
         },
         {
           "surface": "cryin',",
-          "translationFa": "cryin',",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin',"
         },
         {
@@ -2318,7 +2318,7 @@
         },
         {
           "surface": "cryin'",
-          "translationFa": "cryin'",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin'"
         },
         {
@@ -2329,7 +2329,7 @@
         },
         {
           "surface": "(Ooh-ah)",
-          "translationFa": "(Ooh-ah)",
+          "translationFa": "اوه-آه",
           "translationEn": "(Ooh-ah)"
         }
       ]
@@ -2354,7 +2354,7 @@
         },
         {
           "surface": "cryin',",
-          "translationFa": "cryin',",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin',"
         },
         {
@@ -2371,7 +2371,7 @@
         },
         {
           "surface": "cryin',",
-          "translationFa": "cryin',",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin',"
         },
         {
@@ -2388,7 +2388,7 @@
         },
         {
           "surface": "cryin'",
-          "translationFa": "cryin'",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin'"
         },
         {
@@ -2399,7 +2399,7 @@
         },
         {
           "surface": "(Ooh-ah)",
-          "translationFa": "(Ooh-ah)",
+          "translationFa": "اوه-آه",
           "translationEn": "(Ooh-ah)"
         }
       ]
@@ -2424,7 +2424,7 @@
         },
         {
           "surface": "cryin'",
-          "translationFa": "cryin'",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin'"
         },
         {
@@ -2447,7 +2447,7 @@
         },
         {
           "surface": "cryin'",
-          "translationFa": "cryin'",
+          "translationFa": "گریه کردن",
           "translationEn": "cryin'"
         },
         {
@@ -2458,7 +2458,7 @@
         },
         {
           "surface": "(Ooh-ah)",
-          "translationFa": "(Ooh-ah)",
+          "translationFa": "اوه-آه",
           "translationEn": "(Ooh-ah)"
         }
       ]
@@ -2539,9 +2539,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی یه جعبه.",
-        "translationFa": "In a case.",
-        "translationEn": "توی یه جعبه."
+        "text": "In a case.",
+        "translationFa": "توی یه جعبه.",
+        "translationEn": "In a case."
       }
     },
     {
@@ -2826,7 +2826,7 @@
       "normalizedKey": "sunlight",
       "translationFa": "نور خورشید",
       "translationEn": "sunlight",
-      "faReading": "sاَnlآیt",
+      "faReading": "ساَنلآیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3309,7 +3309,7 @@
       "normalizedKey": "babe",
       "translationFa": "عزیزم",
       "translationEn": "babe",
-      "faReading": "bاِیb",
+      "faReading": "باِیب",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun (term of affection)",
       "tone": "blue",
@@ -3837,9 +3837,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "هیچ‌وقت لازم نیست واکنش نشون بدی.",
-        "translationFa": "Never have to pretend.",
-        "translationEn": "هیچ‌وقت لازم نیست واکنش نشون بدی."
+        "text": "Don't pretend that you don't know.",
+        "translationFa": "وونمود نکن که نمی‌دونی.",
+        "translationEn": "Don't pretend that you don't know."
       },
       "tables": [
         {
@@ -3964,7 +3964,7 @@
       "normalizedKey": "okay",
       "translationFa": "خوب",
       "translationEn": "okay",
-      "faReading": "اُوkاِی",
+      "faReading": "اُوکاِی",
       "partFa": "حرف ندا / صفت",
       "partEn": "interjection / adjective",
       "tone": "blue",
@@ -4186,7 +4186,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -4203,7 +4203,7 @@
       "normalizedKey": "believe",
       "translationFa": "باور کردن",
       "translationEn": "believe",
-      "faReading": "bاِlایv",
+      "faReading": "باِلایو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4444,7 +4444,7 @@
       "normalizedKey": "weight",
       "translationFa": "وزن",
       "translationEn": "weight",
-      "faReading": "wاِیt",
+      "faReading": "واِیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4488,7 +4488,7 @@
       "normalizedKey": "low",
       "translationFa": "پایین",
       "translationEn": "low",
-      "faReading": "lاُو",
+      "faReading": "لاُو",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -4522,7 +4522,7 @@
       "normalizedKey": "lay",
       "translationFa": "درازکشیدن",
       "translationEn": "lay",
-      "faReading": "lاِی",
+      "faReading": "لاِی",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5006,9 +5006,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "کنار ساحل.",
-        "translationFa": "Down by the coast.",
-        "translationEn": "کنار ساحل."
+        "text": "We drove along the coast all morning.",
+        "translationFa": "تمام صبح رو کنار ساحل رانندگی کردیم.",
+        "translationEn": "We drove along the coast all morning."
       }
     },
     {
@@ -5448,7 +5448,7 @@
       "normalizedKey": "read",
       "translationFa": "خواندن",
       "translationEn": "read",
-      "faReading": "راِd",
+      "faReading": "راِد",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",

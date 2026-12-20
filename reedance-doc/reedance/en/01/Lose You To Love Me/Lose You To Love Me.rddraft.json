@@ -9833,8 +9833,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "You ___ off-key.",
-      "promptEn": "You ___ off-key.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: You ___ off-key.",
+      "promptEn": "Choose the correct form: You ___ off-key.",
       "options": [
         {
           "id": "o-1",
@@ -9865,8 +9865,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "You ___ me down.",
-      "promptEn": "You ___ me down.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: You ___ me down.",
+      "promptEn": "Choose the correct form: You ___ me down.",
       "options": [
         {
           "id": "o-1",
@@ -9897,8 +9897,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Let it ___ .",
-      "promptEn": "Let it ___ .",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Let it ___ .",
+      "promptEn": "Choose the correct form: Let it ___ .",
       "options": [
         {
           "id": "o-1",
@@ -9930,8 +9930,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "We’d always ___ into it.",
-      "promptEn": "We’d always ___ into it.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: We’d always ___ into it.",
+      "promptEn": "Choose the correct form: We’d always ___ into it.",
       "options": [
         {
           "id": "o-1",
@@ -9963,8 +9963,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Made me ___ I deserved it.",
-      "promptEn": "Made me ___ I deserved it.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Made me ___ I deserved it.",
+      "promptEn": "Choose the correct form: Made me ___ I deserved it.",
       "options": [
         {
           "id": "o-1",

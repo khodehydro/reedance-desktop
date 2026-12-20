@@ -58,7 +58,7 @@
         },
         {
           "surface": "habit",
-          "translationFa": "habit",
+          "translationFa": "عادت",
           "translationEn": "habit"
         },
         {
@@ -155,7 +155,7 @@
         },
         {
           "surface": "trash\"",
-          "translationFa": "trash\"",
+          "translationFa": "زباله",
           "translationEn": "trash\""
         }
       ]
@@ -230,7 +230,7 @@
         },
         {
           "surface": "haunted,",
-          "translationFa": "haunted,",
+          "translationFa": "شبح‌زده",
           "translationEn": "haunted,"
         },
         {
@@ -421,7 +421,7 @@
         },
         {
           "surface": "foes,",
-          "translationFa": "foes,",
+          "translationFa": "دشمنان",
           "translationEn": "foes,"
         },
         {
@@ -456,12 +456,12 @@
         },
         {
           "surface": "(Ha,",
-          "translationFa": "(Ha,",
+          "translationFa": "هاها",
           "translationEn": "(Ha,"
         },
         {
           "surface": "ha)",
-          "translationFa": "ha)",
+          "translationFa": "هاها",
           "translationEn": "ha)"
         }
       ]
@@ -522,12 +522,12 @@
         },
         {
           "surface": "(Ha,",
-          "translationFa": "(Ha,",
+          "translationFa": "هاها",
           "translationEn": "(Ha,"
         },
         {
           "surface": "ha)",
-          "translationFa": "ha)",
+          "translationFa": "هاها",
           "translationEn": "ha)"
         }
       ]
@@ -640,7 +640,7 @@
         },
         {
           "surface": "mama",
-          "translationFa": "mama",
+          "translationFa": "مامان",
           "translationEn": "mama"
         },
         {
@@ -721,7 +721,7 @@
         },
         {
           "surface": "strikes",
-          "translationFa": "strikes",
+          "translationFa": "می‌زند",
           "translationEn": "strikes"
         }
       ]
@@ -734,7 +734,7 @@
       "tokens": [
         {
           "surface": "Sleepless",
-          "translationFa": "Sleepless",
+          "translationFa": "بی‌خواب",
           "translationEn": "Sleepless"
         },
         {
@@ -751,7 +751,7 @@
         },
         {
           "surface": "onyx",
-          "translationFa": "onyx",
+          "translationFa": "اُنیکس",
           "translationEn": "onyx"
         },
         {
@@ -800,7 +800,7 @@
         },
         {
           "surface": "opalite",
-          "translationFa": "opalite",
+          "translationFa": "اُپالیت",
           "translationEn": "opalite"
         }
       ]
@@ -819,7 +819,7 @@
         },
         {
           "surface": "oh-oh-oh-oh,",
-          "translationFa": "oh-oh-oh-oh,",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh,"
         },
         {
@@ -936,7 +936,7 @@
         },
         {
           "surface": "sunshine",
-          "translationFa": "sunshine",
+          "translationFa": "آفتاب",
           "translationEn": "sunshine"
         }
       ]
@@ -979,7 +979,7 @@
         },
         {
           "surface": "opalite",
-          "translationFa": "opalite",
+          "translationFa": "اُپالیت",
           "translationEn": "opalite"
         }
       ]
@@ -998,7 +998,7 @@
         },
         {
           "surface": "oh-oh-oh-oh-oh",
-          "translationFa": "oh-oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh-oh"
         }
       ]
@@ -1171,7 +1171,7 @@
         },
         {
           "surface": "pose",
-          "translationFa": "pose",
+          "translationFa": "ژست",
           "translationEn": "pose"
         }
       ]
@@ -1326,7 +1326,7 @@
         },
         {
           "surface": "finally",
-          "translationFa": "finally",
+          "translationFa": "سرانجام",
           "translationEn": "finally"
         },
         {
@@ -1349,7 +1349,7 @@
         },
         {
           "surface": "(Uh-uh),",
-          "translationFa": "(Uh-uh),",
+          "translationFa": "نه-نه",
           "translationEn": "(Uh-uh),"
         },
         {
@@ -1372,7 +1372,7 @@
         },
         {
           "surface": "simple",
-          "translationFa": "simple",
+          "translationFa": "ساده",
           "translationEn": "simple"
         },
         {
@@ -1397,7 +1397,7 @@
         },
         {
           "surface": "starving",
-          "translationFa": "starving",
+          "translationFa": "از گرسنگی مردن",
           "translationEn": "starving"
         },
         {
@@ -1452,7 +1452,7 @@
         },
         {
           "surface": "foes",
-          "translationFa": "foes",
+          "translationFa": "دشمنان",
           "translationEn": "foes"
         },
         {
@@ -1487,12 +1487,12 @@
         },
         {
           "surface": "(Ha,",
-          "translationFa": "(Ha,",
+          "translationFa": "هاها",
           "translationEn": "(Ha,"
         },
         {
           "surface": "ha)",
-          "translationFa": "ha)",
+          "translationFa": "هاها",
           "translationEn": "ha)"
         }
       ]
@@ -1553,12 +1553,12 @@
         },
         {
           "surface": "(Ha,",
-          "translationFa": "(Ha,",
+          "translationFa": "هاها",
           "translationEn": "(Ha,"
         },
         {
           "surface": "ha)",
-          "translationFa": "ha)",
+          "translationFa": "هاها",
           "translationEn": "ha)"
         }
       ]
@@ -1759,7 +1759,7 @@
         },
         {
           "surface": "strikes",
-          "translationFa": "strikes",
+          "translationFa": "می‌زند",
           "translationEn": "strikes"
         }
       ]
@@ -1772,7 +1772,7 @@
       "tokens": [
         {
           "surface": "Sleepless",
-          "translationFa": "Sleepless",
+          "translationFa": "بی‌خواب",
           "translationEn": "Sleepless"
         },
         {
@@ -1789,7 +1789,7 @@
         },
         {
           "surface": "onyx",
-          "translationFa": "onyx",
+          "translationFa": "اُنیکس",
           "translationEn": "onyx"
         },
         {
@@ -1838,7 +1838,7 @@
         },
         {
           "surface": "opalite",
-          "translationFa": "opalite",
+          "translationFa": "اُپالیت",
           "translationEn": "opalite"
         }
       ]
@@ -1857,7 +1857,7 @@
         },
         {
           "surface": "oh-oh-oh-oh,",
-          "translationFa": "oh-oh-oh-oh,",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh,"
         },
         {
@@ -1974,7 +1974,7 @@
         },
         {
           "surface": "sunshine",
-          "translationFa": "sunshine",
+          "translationFa": "آفتاب",
           "translationEn": "sunshine"
         }
       ]
@@ -2017,7 +2017,7 @@
         },
         {
           "surface": "opalite",
-          "translationFa": "opalite",
+          "translationFa": "اُپالیت",
           "translationEn": "opalite"
         }
       ]
@@ -2036,7 +2036,7 @@
         },
         {
           "surface": "oh-oh-oh-oh-oh",
-          "translationFa": "oh-oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh-oh"
         }
       ]
@@ -2091,7 +2091,7 @@
         },
         {
           "surface": "teacup",
-          "translationFa": "teacup",
+          "translationFa": "فنجان چای",
           "translationEn": "teacup"
         }
       ]
@@ -2110,7 +2110,7 @@
         },
         {
           "surface": "shelter",
-          "translationFa": "shelter",
+          "translationFa": "پناهگاه",
           "translationEn": "shelter"
         },
         {
@@ -2171,7 +2171,7 @@
         },
         {
           "surface": "drum",
-          "translationFa": "drum",
+          "translationFa": "طبل",
           "translationEn": "drum"
         }
       ]
@@ -2270,17 +2270,17 @@
         },
         {
           "surface": "temporary",
-          "translationFa": "temporary",
+          "translationFa": "موقت",
           "translationEn": "temporary"
         },
         {
           "surface": "speed",
-          "translationFa": "speed",
+          "translationFa": "سرعت",
           "translationEn": "speed"
         },
         {
           "surface": "bump",
-          "translationFa": "bump",
+          "translationFa": "برخورد",
           "translationEn": "bump"
         }
       ]
@@ -2411,7 +2411,7 @@
         },
         {
           "surface": "sweat",
-          "translationFa": "sweat",
+          "translationFa": "عرق",
           "translationEn": "sweat"
         },
         {
@@ -2492,7 +2492,7 @@
         },
         {
           "surface": "strikes",
-          "translationFa": "strikes",
+          "translationFa": "می‌زند",
           "translationEn": "strikes"
         }
       ]
@@ -2517,7 +2517,7 @@
         },
         {
           "surface": "sleepless",
-          "translationFa": "sleepless",
+          "translationFa": "بی‌خواب",
           "translationEn": "sleepless"
         },
         {
@@ -2534,7 +2534,7 @@
         },
         {
           "surface": "onyx",
-          "translationFa": "onyx",
+          "translationFa": "اُنیکس",
           "translationEn": "onyx"
         },
         {
@@ -2583,7 +2583,7 @@
         },
         {
           "surface": "opalite",
-          "translationFa": "opalite",
+          "translationFa": "اُپالیت",
           "translationEn": "opalite"
         }
       ]
@@ -2602,7 +2602,7 @@
         },
         {
           "surface": "oh-oh-oh-oh,",
-          "translationFa": "oh-oh-oh-oh,",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh,"
         },
         {
@@ -2725,7 +2725,7 @@
         },
         {
           "surface": "sunshine",
-          "translationFa": "sunshine",
+          "translationFa": "آفتاب",
           "translationEn": "sunshine"
         }
       ]
@@ -2768,7 +2768,7 @@
         },
         {
           "surface": "opalite",
-          "translationFa": "opalite",
+          "translationFa": "اُپالیت",
           "translationEn": "opalite"
         }
       ]
@@ -2787,7 +2787,7 @@
         },
         {
           "surface": "oh-oh-oh-oh-oh",
-          "translationFa": "oh-oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh-oh"
         }
       ]
@@ -3181,7 +3181,7 @@
       "normalizedKey": "lovers",
       "translationFa": "معشوقها",
       "translationEn": "lovers",
-      "faReading": "lاَvاِرz",
+      "faReading": "لاَواِرز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3283,7 +3283,7 @@
       "normalizedKey": "past",
       "translationFa": "گذشته",
       "translationEn": "past",
-      "faReading": "pاَst",
+      "faReading": "پاَست",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3323,9 +3323,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "برادرم.",
-        "translationFa": "My brother.",
-        "translationEn": "برادرم."
+        "text": "My brother.",
+        "translationFa": "برادرم.",
+        "translationEn": "My brother."
       }
     },
     {
@@ -3335,7 +3335,7 @@
       "translationFa": "در used to: قبلاً چنین بودن، استفاده کردن",
       "translationEn": "in used to: a former state or habit; use",
       "ipa": "/juːz/",
-      "faReading": "یوز، در used to: یوست تِ",
+      "faReading": "یوز؛ در معنای «قبلاً»: یوست تِ",
       "partEn": "semi-modal auxiliary verb",
       "partFa": "فعل کمکی نیمه‌وجهی",
       "tone": "apricot",
@@ -3495,7 +3495,7 @@
       "normalizedKey": "eat",
       "translationFa": "خوردن",
       "translationEn": "eat",
-      "faReading": "ایt",
+      "faReading": "ایت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -3851,7 +3851,7 @@
       "normalizedKey": "house",
       "translationFa": "خانه",
       "translationEn": "house",
-      "faReading": "hاَوs",
+      "faReading": "هاَوس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4689,9 +4689,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی آهنگ.",
-        "translationFa": "In the song.",
-        "translationEn": "توی آهنگ."
+        "text": "In the song.",
+        "translationFa": "توی آهنگ.",
+        "translationEn": "In the song."
       }
     },
     {
@@ -4917,7 +4917,7 @@
       "normalizedKey": "alright",
       "translationFa": "خوب",
       "translationEn": "alright",
-      "faReading": "آlرآیt",
+      "faReading": "آلرآیت",
       "partFa": "صفت / حرف ندا",
       "partEn": "adjective / interjection",
       "tone": "blue",
@@ -6289,7 +6289,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6670,7 +6670,7 @@
       "normalizedKey": "storm",
       "translationFa": "طوفان",
       "translationEn": "storm",
-      "faReading": "stآرm",
+      "faReading": "ستآرم",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6776,7 +6776,7 @@
       "normalizedKey": "beat",
       "translationFa": "ضرب‌آهنگ",
       "translationEn": "beat",
-      "faReading": "bایt",
+      "faReading": "بایت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6890,7 +6890,7 @@
       "normalizedKey": "failure",
       "translationFa": "شکست",
       "translationEn": "failure",
-      "faReading": "fاِیlیاِر",
+      "faReading": "فاِیلیاِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6907,7 +6907,7 @@
       "normalizedKey": "brings",
       "translationFa": "می‌آورد",
       "translationEn": "brings",
-      "faReading": "bراِنگz",
+      "faReading": "براِنگز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7009,7 +7009,7 @@
       "normalizedKey": "freedom",
       "translationFa": "آزادی",
       "translationEn": "freedom",
-      "faReading": "fرایdاَm",
+      "faReading": "فرایداَم",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",

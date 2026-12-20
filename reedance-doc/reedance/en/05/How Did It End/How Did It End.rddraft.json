@@ -1316,7 +1316,7 @@
       "tokens": [
         {
           "surface": "D-Y-I-N-G",
-          "translationFa": "D-Y-I-N-G",
+          "translationFa": "داره تموم می‌شه",
           "translationEn": "D-Y-I-N-G"
         }
       ]
@@ -4295,9 +4295,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عشق فقط یه بازیه.",
-        "translationFa": "Love's just a game.",
-        "translationEn": "عشق فقط یه بازیه."
+        "text": "The game was postponed because of rain.",
+        "translationFa": "بازی به خاطر بارون عقب افتاد.",
+        "translationEn": "The game was postponed because of rain."
       }
     },
     {
@@ -4306,7 +4306,7 @@
       "normalizedKey": "chance",
       "translationFa": "فرصت",
       "translationEn": "chance",
-      "faReading": "چاَns",
+      "faReading": "چاَنس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5549,7 +5549,7 @@
       "normalizedKey": "called",
       "translationFa": "تماس",
       "translationEn": "called",
-      "faReading": "kآld",
+      "faReading": "کآلد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -6100,7 +6100,7 @@
       "normalizedKey": "silence",
       "translationFa": "سکوت",
       "translationEn": "silence",
-      "faReading": "sآیlاَns",
+      "faReading": "سآیلاَنس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6140,9 +6140,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "روحت.",
-        "translationFa": "Your soul.",
-        "translationEn": "روحت."
+        "text": "Your soul.",
+        "translationFa": "روحت.",
+        "translationEn": "Your soul."
       }
     },
     {
@@ -6294,7 +6294,7 @@
       "normalizedKey": "dreaming",
       "translationFa": "رویا",
       "translationEn": "dreaming",
-      "faReading": "dرایmاِنگ",
+      "faReading": "درایماِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -6774,9 +6774,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "هیچ‌وقت لازم نیست واکنش نشون بدی.",
-        "translationFa": "Never have to pretend.",
-        "translationEn": "هیچ‌وقت لازم نیست واکنش نشون بدی."
+        "text": "Don't pretend that you don't know.",
+        "translationFa": "وونمود نکن که نمی‌دونی.",
+        "translationEn": "Don't pretend that you don't know."
       },
       "tables": [
         {

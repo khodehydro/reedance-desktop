@@ -8550,8 +8550,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I’m ___ out this dress.",
-      "promptEn": "I’m ___ out this dress.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I’m ___ out this dress.",
+      "promptEn": "Choose the correct form: I’m ___ out this dress.",
       "options": [
         {
           "id": "o-1",
@@ -8614,8 +8614,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Should I ___ a note?",
-      "promptEn": "Should I ___ a note?",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Should I ___ a note?",
+      "promptEn": "Choose the correct form: Should I ___ a note?",
       "options": [
         {
           "id": "o-1",
@@ -8679,8 +8679,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "He’ll ___ a mess.",
-      "promptEn": "He’ll ___ a mess.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: He’ll ___ a mess.",
+      "promptEn": "Choose the correct form: He’ll ___ a mess.",
       "options": [
         {
           "id": "o-1",
@@ -8712,8 +8712,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "When I ___ the news",
-      "promptEn": "When I ___ the news",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: When I ___ the news",
+      "promptEn": "Choose the correct form: When I ___ the news",
       "options": [
         {
           "id": "o-1",
@@ -8843,8 +8843,8 @@
       "type": "choice",
       "skillFa": "ضمایر",
       "skillEn": "Pronouns",
-      "promptFa": "in the pocket of ___ coat",
-      "promptEn": "in the pocket of ___ coat",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: in the pocket of ___ coat",
+      "promptEn": "Choose the correct form: in the pocket of ___ coat",
       "options": [
         {
           "id": "o-1",

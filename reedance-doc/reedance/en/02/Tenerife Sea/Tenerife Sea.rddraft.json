@@ -52,7 +52,7 @@
         },
         {
           "surface": "wonderful",
-          "translationFa": "wonderful",
+          "translationFa": "شگفت‌انگیز، عالی",
           "translationEn": "wonderful",
           "lexemeId": "en:wonderful"
         },
@@ -70,7 +70,7 @@
         },
         {
           "surface": "dress",
-          "translationFa": "dress",
+          "translationFa": "پیراهن زنانه",
           "translationEn": "dress",
           "lexemeId": "en:dress"
         }
@@ -102,13 +102,13 @@
         },
         {
           "surface": "hair",
-          "translationFa": "hair",
+          "translationFa": "مو",
           "translationEn": "hair",
           "lexemeId": "en:hair"
         },
         {
           "surface": "like",
-          "translationFa": "like",
+          "translationFa": "مثل، گویی",
           "translationEn": "like",
           "lexemeId": "en:like"
         },
@@ -134,7 +134,7 @@
         },
         {
           "surface": "way",
-          "translationFa": "way",
+          "translationFa": "شیوه، روش، راه",
           "translationEn": "way",
           "lexemeId": "en:way"
         },
@@ -146,7 +146,7 @@
         },
         {
           "surface": "falls",
-          "translationFa": "falls",
+          "translationFa": "افتادنها",
           "translationEn": "falls",
           "lexemeId": "en:falls"
         },
@@ -164,7 +164,7 @@
         },
         {
           "surface": "side",
-          "translationFa": "side",
+          "translationFa": "کنار، پهلو، سمت",
           "translationEn": "side",
           "lexemeId": "en:side"
         },
@@ -182,7 +182,7 @@
         },
         {
           "surface": "neck",
-          "translationFa": "neck",
+          "translationFa": "گردن",
           "translationEn": "neck",
           "lexemeId": "en:neck"
         }
@@ -208,7 +208,7 @@
         },
         {
           "surface": "shoulders",
-          "translationFa": "shoulders",
+          "translationFa": "شانه‌ها",
           "translationEn": "shoulders",
           "lexemeId": "en:shoulders"
         },
@@ -246,7 +246,7 @@
         },
         {
           "surface": "surrounded",
-          "translationFa": "surrounded",
+          "translationFa": "احاطه‌شده",
           "translationEn": "surrounded",
           "lexemeId": "en:surrounded"
         },
@@ -276,7 +276,7 @@
         },
         {
           "surface": "lies",
-          "translationFa": "lies",
+          "translationFa": "دروغ‌ها",
           "translationEn": "lies",
           "lexemeId": "en:lies"
         }
@@ -296,7 +296,7 @@
         },
         {
           "surface": "people",
-          "translationFa": "people",
+          "translationFa": "مردم",
           "translationEn": "people",
           "lexemeId": "en:people"
         },
@@ -320,7 +320,7 @@
         },
         {
           "surface": "much",
-          "translationFa": "much",
+          "translationFa": "بسیار، مقدار زیاد",
           "translationEn": "much",
           "lexemeId": "en:much"
         }
@@ -340,7 +340,7 @@
         },
         {
           "surface": "got",
-          "translationFa": "got",
+          "translationFa": "گرفت",
           "translationEn": "got",
           "lexemeId": "en:got"
         },
@@ -352,7 +352,7 @@
         },
         {
           "surface": "kind",
-          "translationFa": "kind",
+          "translationFa": "نوع، جور",
           "translationEn": "kind",
           "lexemeId": "en:kind"
         },
@@ -420,13 +420,13 @@
         },
         {
           "surface": "knows",
-          "translationFa": "knows",
+          "translationFa": "دانستنها",
           "translationEn": "knows",
           "lexemeId": "en:knows"
         },
         {
           "surface": "anything",
-          "translationFa": "anything",
+          "translationFa": "هرچیزی",
           "translationEn": "anything",
           "lexemeId": "en:anything"
         },
@@ -452,7 +452,7 @@
       "tokens": [
         {
           "surface": "Should",
-          "translationFa": "should",
+          "translationFa": "بهتر است، باید برای مشورت",
           "translationEn": "should",
           "lexemeId": "en:should"
         },
@@ -482,7 +482,7 @@
         },
         {
           "surface": "thing",
-          "translationFa": "thing",
+          "translationFa": "چیز، موضوع",
           "translationEn": "thing",
           "lexemeId": "en:thing"
         },
@@ -514,7 +514,7 @@
         },
         {
           "surface": "want",
-          "translationFa": "want",
+          "translationFa": "خواستن",
           "translationEn": "want",
           "lexemeId": "en:want"
         },
@@ -538,13 +538,13 @@
         },
         {
           "surface": "it's",
-          "translationFa": "it's",
+          "translationFa": "آن است",
           "translationEn": "it's",
           "lexemeId": "en:it-s"
         },
         {
           "surface": "enough",
-          "translationFa": "enough",
+          "translationFa": "کافی، به قدر کافی",
           "translationEn": "enough",
           "lexemeId": "en:enough"
         },
@@ -618,13 +618,13 @@
         },
         {
           "surface": "I'll",
-          "translationFa": "i'll",
+          "translationFa": "من خواهم",
           "translationEn": "i'll",
           "lexemeId": "en:i-ll"
         },
         {
           "surface": "ever",
-          "translationFa": "ever",
+          "translationFa": "هیچ‌وقت، تا به حال، در هیچ زمانی",
           "translationEn": "ever",
           "lexemeId": "en:ever"
         },
@@ -644,7 +644,7 @@
       "tokens": [
         {
           "surface": "I'm",
-          "translationFa": "i'm",
+          "translationFa": "من هستم",
           "translationEn": "i'm",
           "lexemeId": "en:i-m"
         },
@@ -794,7 +794,7 @@
         },
         {
           "surface": "silhouette",
-          "translationFa": "silhouette",
+          "translationFa": "سیلوئت",
           "translationEn": "silhouette",
           "lexemeId": "en:silhouette"
         },
@@ -826,7 +826,7 @@
         },
         {
           "surface": "way",
-          "translationFa": "way",
+          "translationFa": "شیوه، روش، راه",
           "translationEn": "way",
           "lexemeId": "en:way"
         },
@@ -838,7 +838,7 @@
         },
         {
           "surface": "brings",
-          "translationFa": "brings",
+          "translationFa": "می‌آورد",
           "translationEn": "brings",
           "lexemeId": "en:brings"
         },
@@ -900,13 +900,13 @@
         },
         {
           "surface": "Tenerife",
-          "translationFa": "tenerife",
+          "translationFa": "تنریف",
           "translationEn": "tenerife",
           "lexemeId": "en:tenerife"
         },
         {
           "surface": "sea",
-          "translationFa": "sea",
+          "translationFa": "دریا",
           "translationEn": "sea",
           "lexemeId": "en:sea"
         }
@@ -949,7 +949,7 @@
         },
         {
           "surface": "surrounding",
-          "translationFa": "surrounding",
+          "translationFa": "احاطه‌کننده",
           "translationEn": "surrounding",
           "lexemeId": "en:surrounding"
         },
@@ -981,7 +981,7 @@
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
@@ -1023,7 +1023,7 @@
         },
         {
           "surface": "breath",
-          "translationFa": "breath",
+          "translationFa": "نَفَس",
           "translationEn": "breath",
           "lexemeId": "en:breath"
         }
@@ -1037,7 +1037,7 @@
       "tokens": [
         {
           "surface": "Just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
@@ -1078,7 +1078,7 @@
         },
         {
           "surface": "disappear",
-          "translationFa": "disappear",
+          "translationFa": "ناپدید شدن، بی‌خبر رفتن",
           "translationEn": "disappear",
           "lexemeId": "en:disappear"
         }
@@ -1117,7 +1117,7 @@
       "tokens": [
         {
           "surface": "Should",
-          "translationFa": "should",
+          "translationFa": "بهتر است، باید برای مشورت",
           "translationEn": "should",
           "lexemeId": "en:should"
         },
@@ -1147,7 +1147,7 @@
         },
         {
           "surface": "thing",
-          "translationFa": "thing",
+          "translationFa": "چیز، موضوع",
           "translationEn": "thing",
           "lexemeId": "en:thing"
         },
@@ -1179,7 +1179,7 @@
         },
         {
           "surface": "want",
-          "translationFa": "want",
+          "translationFa": "خواستن",
           "translationEn": "want",
           "lexemeId": "en:want"
         },
@@ -1203,13 +1203,13 @@
         },
         {
           "surface": "it's",
-          "translationFa": "it's",
+          "translationFa": "آن است",
           "translationEn": "it's",
           "lexemeId": "en:it-s"
         },
         {
           "surface": "enough",
-          "translationFa": "enough",
+          "translationFa": "کافی، به قدر کافی",
           "translationEn": "enough",
           "lexemeId": "en:enough"
         },
@@ -1283,13 +1283,13 @@
         },
         {
           "surface": "I'll",
-          "translationFa": "i'll",
+          "translationFa": "من خواهم",
           "translationEn": "i'll",
           "lexemeId": "en:i-ll"
         },
         {
           "surface": "ever",
-          "translationFa": "ever",
+          "translationFa": "هیچ‌وقت، تا به حال، در هیچ زمانی",
           "translationEn": "ever",
           "lexemeId": "en:ever"
         },
@@ -1309,7 +1309,7 @@
       "tokens": [
         {
           "surface": "I'm",
-          "translationFa": "i'm",
+          "translationFa": "من هستم",
           "translationEn": "i'm",
           "lexemeId": "en:i-m"
         },
@@ -1403,13 +1403,13 @@
       "tokens": [
         {
           "surface": "Lumiere,",
-          "translationFa": "lumiere",
+          "translationFa": "نور (به فرانسوی)",
           "translationEn": "lumiere",
           "lexemeId": "en:lumiere"
         },
         {
           "surface": "darling",
-          "translationFa": "darling",
+          "translationFa": "عزیزم",
           "translationEn": "darling",
           "lexemeId": "en:darling"
         }
@@ -1423,7 +1423,7 @@
       "tokens": [
         {
           "surface": "Lumiere",
-          "translationFa": "lumiere",
+          "translationFa": "نور (به فرانسوی)",
           "translationEn": "lumiere",
           "lexemeId": "en:lumiere"
         },
@@ -1449,13 +1449,13 @@
       "tokens": [
         {
           "surface": "Lumiere,",
-          "translationFa": "lumiere",
+          "translationFa": "نور (به فرانسوی)",
           "translationEn": "lumiere",
           "lexemeId": "en:lumiere"
         },
         {
           "surface": "darling",
-          "translationFa": "darling",
+          "translationFa": "عزیزم",
           "translationEn": "darling",
           "lexemeId": "en:darling"
         }
@@ -1469,7 +1469,7 @@
       "tokens": [
         {
           "surface": "Lumiere",
-          "translationFa": "lumiere",
+          "translationFa": "نور (به فرانسوی)",
           "translationEn": "lumiere",
           "lexemeId": "en:lumiere"
         },
@@ -1495,13 +1495,13 @@
       "tokens": [
         {
           "surface": "Lumiere,",
-          "translationFa": "lumiere",
+          "translationFa": "نور (به فرانسوی)",
           "translationEn": "lumiere",
           "lexemeId": "en:lumiere"
         },
         {
           "surface": "darling",
-          "translationFa": "darling",
+          "translationFa": "عزیزم",
           "translationEn": "darling",
           "lexemeId": "en:darling"
         }
@@ -1515,7 +1515,7 @@
       "tokens": [
         {
           "surface": "Lumiere",
-          "translationFa": "lumiere",
+          "translationFa": "نور (به فرانسوی)",
           "translationEn": "lumiere",
           "lexemeId": "en:lumiere"
         },
@@ -1541,7 +1541,7 @@
       "tokens": [
         {
           "surface": "Should",
-          "translationFa": "should",
+          "translationFa": "بهتر است، باید برای مشورت",
           "translationEn": "should",
           "lexemeId": "en:should"
         },
@@ -1571,7 +1571,7 @@
         },
         {
           "surface": "thing",
-          "translationFa": "thing",
+          "translationFa": "چیز، موضوع",
           "translationEn": "thing",
           "lexemeId": "en:thing"
         },
@@ -1603,7 +1603,7 @@
         },
         {
           "surface": "want",
-          "translationFa": "want",
+          "translationFa": "خواستن",
           "translationEn": "want",
           "lexemeId": "en:want"
         },
@@ -1627,13 +1627,13 @@
         },
         {
           "surface": "it's",
-          "translationFa": "it's",
+          "translationFa": "آن است",
           "translationEn": "it's",
           "lexemeId": "en:it-s"
         },
         {
           "surface": "enough",
-          "translationFa": "enough",
+          "translationFa": "کافی، به قدر کافی",
           "translationEn": "enough",
           "lexemeId": "en:enough"
         },
@@ -1707,13 +1707,13 @@
         },
         {
           "surface": "I'll",
-          "translationFa": "i'll",
+          "translationFa": "من خواهم",
           "translationEn": "i'll",
           "lexemeId": "en:i-ll"
         },
         {
           "surface": "ever",
-          "translationFa": "ever",
+          "translationFa": "هیچ‌وقت، تا به حال، در هیچ زمانی",
           "translationEn": "ever",
           "lexemeId": "en:ever"
         },
@@ -1865,7 +1865,7 @@
         },
         {
           "surface": "wonderful",
-          "translationFa": "wonderful",
+          "translationFa": "شگفت‌انگیز، عالی",
           "translationEn": "wonderful",
           "lexemeId": "en:wonderful"
         },
@@ -1883,7 +1883,7 @@
         },
         {
           "surface": "dress",
-          "translationFa": "dress",
+          "translationFa": "پیراهن زنانه",
           "translationEn": "dress",
           "lexemeId": "en:dress"
         }
@@ -1915,13 +1915,13 @@
         },
         {
           "surface": "hair",
-          "translationFa": "hair",
+          "translationFa": "مو",
           "translationEn": "hair",
           "lexemeId": "en:hair"
         },
         {
           "surface": "like",
-          "translationFa": "like",
+          "translationFa": "مثل، گویی",
           "translationEn": "like",
           "lexemeId": "en:like"
         },
@@ -1971,7 +1971,7 @@
         },
         {
           "surface": "knew",
-          "translationFa": "knew",
+          "translationFa": "می‌دانست",
           "translationEn": "knew",
           "lexemeId": "en:knew"
         },
@@ -1983,7 +1983,7 @@
         },
         {
           "surface": "Beth",
-          "translationFa": "beth",
+          "translationFa": "بث (نام خاص)",
           "translationEn": "beth",
           "lexemeId": "en:beth"
         }
@@ -2207,9 +2207,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -3144,9 +3144,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -3574,9 +3574,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -4230,9 +4230,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -5623,9 +5623,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -5832,7 +5832,7 @@
       "normalizedKey": "tenerife",
       "translationFa": "تنریف",
       "translationEn": "tenerife",
-      "faReading": "tenerife",
+      "faReading": "تِنِریفه",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -5849,7 +5849,7 @@
       "normalizedKey": "lumiere",
       "translationFa": "نور (به فرانسوی)",
       "translationEn": "lumiere",
-      "faReading": "lumiere",
+      "faReading": "لومیر",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -5866,7 +5866,7 @@
       "normalizedKey": "look",
       "translationFa": "به‌نظر رسیدن",
       "translationEn": "look",
-      "faReading": "lاُk",
+      "faReading": "لاُک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -5982,7 +5982,7 @@
       "normalizedKey": "cause",
       "translationFa": "چون",
       "translationEn": "cause",
-      "faReading": "kآz",
+      "faReading": "کآز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6084,7 +6084,7 @@
       "normalizedKey": "darling",
       "translationFa": "عزیزم",
       "translationEn": "darling",
-      "faReading": "dآرlاِنگ",
+      "faReading": "دآرلاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -6186,7 +6186,7 @@
       "normalizedKey": "enough",
       "translationFa": "کافی",
       "translationEn": "enough",
-      "faReading": "اِnاَf",
+      "faReading": "اِناَف",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -6203,7 +6203,7 @@
       "normalizedKey": "ever",
       "translationFa": "تا به حال",
       "translationEn": "ever",
-      "faReading": "اِvاِر",
+      "faReading": "اِواِر",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb (agent/comparative)",
       "tone": "blue",
@@ -6305,7 +6305,7 @@
       "normalizedKey": "i'll",
       "translationFa": "من خواهم",
       "translationEn": "i'll",
-      "faReading": "اِl",
+      "faReading": "اِل",
       "partFa": "ترکیب ضمیر و فعل وجهی",
       "partEn": "pronoun + modal contraction",
       "tone": "blue",
@@ -6322,7 +6322,7 @@
       "normalizedKey": "it's",
       "translationFa": "آن است",
       "translationEn": "it's",
-      "faReading": "اِts",
+      "faReading": "اِتس",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -6339,7 +6339,7 @@
       "normalizedKey": "know",
       "translationFa": "دانستن",
       "translationEn": "know",
-      "faReading": "nاُو",
+      "faReading": "ناُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6455,7 +6455,7 @@
       "normalizedKey": "last",
       "translationFa": "دوام آوردن",
       "translationEn": "last",
-      "faReading": "lاَst",
+      "faReading": "لاَست",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -6472,7 +6472,7 @@
       "normalizedKey": "need",
       "translationFa": "نیاز داشتن",
       "translationEn": "need",
-      "faReading": "nایd",
+      "faReading": "ناید",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6588,7 +6588,7 @@
       "normalizedKey": "see",
       "translationFa": "دیدن",
       "translationEn": "see",
-      "faReading": "sای",
+      "faReading": "سای",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6704,7 +6704,7 @@
       "normalizedKey": "should",
       "translationFa": "باید",
       "translationEn": "should",
-      "faReading": "شاُd",
+      "faReading": "شاُد",
       "partFa": "فعل کمکی",
       "partEn": "modal verb",
       "tone": "blue",
@@ -6738,7 +6738,7 @@
       "normalizedKey": "want",
       "translationFa": "خواستن",
       "translationEn": "want",
-      "faReading": "wآnt",
+      "faReading": "وآنت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6854,7 +6854,7 @@
       "normalizedKey": "dress",
       "translationFa": "لباس",
       "translationEn": "dress",
-      "faReading": "dراِs",
+      "faReading": "دراِس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6871,7 +6871,7 @@
       "normalizedKey": "i'm",
       "translationFa": "من هستم",
       "translationEn": "i'm",
-      "faReading": "اِm",
+      "faReading": "اِم",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -6888,7 +6888,7 @@
       "normalizedKey": "like",
       "translationFa": "پسندیدن؛ مثل",
       "translationEn": "like",
-      "faReading": "lآیk",
+      "faReading": "لآیک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7004,7 +7004,7 @@
       "normalizedKey": "wonderful",
       "translationFa": "شگفت‌انگیز",
       "translationEn": "wonderful",
-      "faReading": "wاَndاِرfاَl",
+      "faReading": "واَنداِرفاَل",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -7021,7 +7021,7 @@
       "normalizedKey": "anything",
       "translationFa": "هرچیزی",
       "translationEn": "anything",
-      "faReading": "اِnایثاِنگ",
+      "faReading": "اِنایثاِنگ",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -7038,7 +7038,7 @@
       "normalizedKey": "beautiful",
       "translationFa": "زیبا",
       "translationEn": "beautiful",
-      "faReading": "bیاوtاَfاَl",
+      "faReading": "بیاوتاَفاَل",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -7069,7 +7069,7 @@
       "normalizedKey": "beth",
       "translationFa": "بث (نام خاص)",
       "translationEn": "beth",
-      "faReading": "bاِث",
+      "faReading": "باِث",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -7086,7 +7086,7 @@
       "normalizedKey": "blue",
       "translationFa": "آبی",
       "translationEn": "blue",
-      "faReading": "blاو",
+      "faReading": "بلاو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7103,7 +7103,7 @@
       "normalizedKey": "breath",
       "translationFa": "نفس",
       "translationEn": "breath",
-      "faReading": "bراِث",
+      "faReading": "براِث",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7120,7 +7120,7 @@
       "normalizedKey": "brings",
       "translationFa": "می‌آورد",
       "translationEn": "brings",
-      "faReading": "bراِنگz",
+      "faReading": "براِنگز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7222,7 +7222,7 @@
       "normalizedKey": "disappear",
       "translationFa": "ناپدیدشدن",
       "translationEn": "disappear",
-      "faReading": "dاِsاَpاِر",
+      "faReading": "داِساَپاِر",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7339,7 +7339,7 @@
       "normalizedKey": "fade",
       "translationFa": "محو شدن",
       "translationEn": "fade",
-      "faReading": "fاِیd",
+      "faReading": "فاِید",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7455,7 +7455,7 @@
       "normalizedKey": "falls",
       "translationFa": "افتادنها",
       "translationEn": "falls",
-      "faReading": "fآlz",
+      "faReading": "فآلز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7557,7 +7557,7 @@
       "normalizedKey": "got",
       "translationFa": "گرفت؛ دارد",
       "translationEn": "got",
-      "faReading": "ɡآt",
+      "faReading": "گآت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7659,7 +7659,7 @@
       "normalizedKey": "kind",
       "translationFa": "مهربان؛ نوع",
       "translationEn": "kind",
-      "faReading": "kآیnd",
+      "faReading": "کآیند",
       "partFa": "صفت / اسم",
       "partEn": "adjective / noun",
       "tone": "blue",
@@ -7690,7 +7690,7 @@
       "normalizedKey": "knew",
       "translationFa": "می‌دانست",
       "translationEn": "knew",
-      "faReading": "nاو",
+      "faReading": "ناو",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7792,7 +7792,7 @@
       "normalizedKey": "knows",
       "translationFa": "دانستنها",
       "translationEn": "knows",
-      "faReading": "nاُوz",
+      "faReading": "ناُوز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7894,7 +7894,7 @@
       "normalizedKey": "lies",
       "translationFa": "دروغ‌ها",
       "translationEn": "lies",
-      "faReading": "lآیz",
+      "faReading": "لآیز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7996,7 +7996,7 @@
       "normalizedKey": "moment",
       "translationFa": "لحظه",
       "translationEn": "moment",
-      "faReading": "mاُوmاَnt",
+      "faReading": "ماُوماَنت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8013,7 +8013,7 @@
       "normalizedKey": "much",
       "translationFa": "زیاد",
       "translationEn": "much",
-      "faReading": "mاَچ",
+      "faReading": "ماَچ",
       "partFa": "تعیین‌کننده / قید",
       "partEn": "determiner / adverb",
       "tone": "blue",
@@ -8030,7 +8030,7 @@
       "normalizedKey": "neck",
       "translationFa": "گردن",
       "translationEn": "neck",
-      "faReading": "nاِk",
+      "faReading": "ناِک",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8047,7 +8047,7 @@
       "normalizedKey": "people",
       "translationFa": "مردم",
       "translationEn": "people",
-      "faReading": "pایpاَl",
+      "faReading": "پایپاَل",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8064,7 +8064,7 @@
       "normalizedKey": "say",
       "translationFa": "گفتن",
       "translationEn": "say",
-      "faReading": "sاِی",
+      "faReading": "ساِی",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8181,7 +8181,7 @@
       "normalizedKey": "sea",
       "translationFa": "دریا",
       "translationEn": "sea",
-      "faReading": "sای",
+      "faReading": "سای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8198,7 +8198,7 @@
       "normalizedKey": "shoulders",
       "translationFa": "شانه‌ها",
       "translationEn": "shoulders",
-      "faReading": "شاُوldاِرz",
+      "faReading": "شاُولداِرز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -8215,7 +8215,7 @@
       "normalizedKey": "side",
       "translationFa": "طرف؛ کنار",
       "translationEn": "side",
-      "faReading": "sآیd",
+      "faReading": "سآید",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8232,7 +8232,7 @@
       "normalizedKey": "silhouette",
       "translationFa": "سیلوئت؛ سایه‌نما",
       "translationEn": "silhouette",
-      "faReading": "sاِlاَwاِt",
+      "faReading": "ساِلاَواِت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8249,7 +8249,7 @@
       "normalizedKey": "surrounded",
       "translationFa": "احاطه‌شده",
       "translationEn": "surrounded",
-      "faReading": "sاِراَوndاِd",
+      "faReading": "ساِراَونداِد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -8351,7 +8351,7 @@
       "normalizedKey": "surrounding",
       "translationFa": "احاطه‌کننده",
       "translationEn": "surrounding",
-      "faReading": "sاِراَوndاِنگ",
+      "faReading": "ساِراَونداِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -8453,7 +8453,7 @@
       "normalizedKey": "talk",
       "translationFa": "حرف زدن",
       "translationEn": "talk",
-      "faReading": "tآk",
+      "faReading": "تآک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",

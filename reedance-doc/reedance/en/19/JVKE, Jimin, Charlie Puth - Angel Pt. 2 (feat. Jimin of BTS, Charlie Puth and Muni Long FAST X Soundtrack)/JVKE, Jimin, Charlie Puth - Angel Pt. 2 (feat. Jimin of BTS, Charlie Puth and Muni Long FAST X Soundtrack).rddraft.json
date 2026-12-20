@@ -108,7 +108,7 @@
         },
         {
           "surface": "eventually",
-          "translationFa": "eventually",
+          "translationFa": "در نهایت",
           "translationEn": "eventually"
         }
       ]
@@ -597,7 +597,7 @@
         },
         {
           "surface": "unsee",
-          "translationFa": "unsee",
+          "translationFa": "فراموش کردن",
           "translationEn": "unsee"
         }
       ]
@@ -640,7 +640,7 @@
         },
         {
           "surface": "repeat",
-          "translationFa": "repeat",
+          "translationFa": "تکرار",
           "translationEn": "repeat"
         }
       ]
@@ -715,7 +715,7 @@
         },
         {
           "surface": "conversation",
-          "translationFa": "conversation",
+          "translationFa": "گفتگو",
           "translationEn": "conversation"
         }
       ]
@@ -954,7 +954,7 @@
         },
         {
           "surface": "eventually",
-          "translationFa": "eventually",
+          "translationFa": "در نهایت",
           "translationEn": "eventually"
         }
       ]
@@ -1997,7 +1997,7 @@
         },
         {
           "surface": "dash",
-          "translationFa": "dash",
+          "translationFa": "سرعت‌سنج",
           "translationEn": "dash"
         },
         {
@@ -2152,7 +2152,7 @@
         },
         {
           "surface": "eventually",
-          "translationFa": "eventually",
+          "translationFa": "در نهایت",
           "translationEn": "eventually"
         }
       ]
@@ -3566,7 +3566,7 @@
       "normalizedKey": "week",
       "translationFa": "هفته",
       "translationEn": "week",
-      "faReading": "wایk",
+      "faReading": "وایک",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3755,7 +3755,7 @@
       "normalizedKey": "together",
       "translationFa": "باهم",
       "translationEn": "together",
-      "faReading": "tاَɡاِذاِر",
+      "faReading": "تاَگاِذاِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -3803,7 +3803,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -3947,7 +3947,7 @@
       "normalizedKey": "known",
       "translationFa": "شناخته‌شده",
       "translationEn": "known",
-      "faReading": "nاُوn",
+      "faReading": "ناُون",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4300,7 +4300,7 @@
       "normalizedKey": "forget",
       "translationFa": "فراموش‌کردن",
       "translationEn": "forget",
-      "faReading": "fاِرɡاِt",
+      "faReading": "فاِرگاِت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4416,7 +4416,7 @@
       "normalizedKey": "whatever",
       "translationFa": "هرچه",
       "translationEn": "whatever",
-      "faReading": "wاَtاِvاِر",
+      "faReading": "واَتاِواِر",
       "partFa": "تعیین‌کننده / ضمیر",
       "partEn": "determiner / pronoun",
       "tone": "blue",
@@ -4439,9 +4439,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "یادت نمی‌آد.",
-        "translationFa": "Don't remember.",
-        "translationEn": "یادت نمی‌آد."
+        "text": "Remember to lock the door.",
+        "translationFa": "یادت باشه در رو قفل کنی.",
+        "translationEn": "Remember to lock the door."
       },
       "tables": [
         {
@@ -5095,7 +5095,7 @@
       "normalizedKey": "really",
       "translationFa": "واقعاً",
       "translationEn": "really",
-      "faReading": "راِlای",
+      "faReading": "راِلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -5137,7 +5137,7 @@
       "normalizedKey": "careful",
       "translationFa": "مراقب",
       "translationEn": "careful",
-      "faReading": "kاِرfاَl",
+      "faReading": "کاِرفاَل",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5515,7 +5515,7 @@
       "normalizedKey": "pray",
       "translationFa": "دعا‌کردن",
       "translationEn": "pray",
-      "faReading": "pراِی",
+      "faReading": "پراِی",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -5674,7 +5674,7 @@
       "normalizedKey": "doing",
       "translationFa": "انجام دادن / نفی‌ساز",
       "translationEn": "doing",
-      "faReading": "dاواِنگ",
+      "faReading": "داواِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -5774,7 +5774,7 @@
       "normalizedKey": "okay",
       "translationFa": "خوب",
       "translationEn": "okay",
-      "faReading": "اُوkاِی",
+      "faReading": "اُوکاِی",
       "partFa": "حرف ندا / صفت",
       "partEn": "interjection / adjective",
       "tone": "blue",
@@ -5849,7 +5849,7 @@
       "normalizedKey": "wherever",
       "translationFa": "هرجا",
       "translationEn": "wherever",
-      "faReading": "wاِراِvاِر",
+      "faReading": "واِراِواِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -6913,7 +6913,7 @@
       "normalizedKey": "hundred",
       "translationFa": "صد",
       "translationEn": "hundred",
-      "faReading": "hاَndراَd",
+      "faReading": "هاَندراَد",
       "partFa": "عدد",
       "partEn": "numeral",
       "tone": "blue",

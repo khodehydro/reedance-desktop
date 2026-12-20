@@ -34,12 +34,12 @@
       "tokens": [
         {
           "surface": "Whoa-oh,",
-          "translationFa": "Whoa-oh,",
+          "translationFa": "ووه-اوه",
           "translationEn": "Whoa-oh,"
         },
         {
           "surface": "mm-hmm-mm",
-          "translationFa": "mm-hmm-mm",
+          "translationFa": "اُهوم",
           "translationEn": "mm-hmm-mm"
         }
       ]
@@ -100,7 +100,7 @@
         },
         {
           "surface": "throwin'",
-          "translationFa": "throwin'",
+          "translationFa": "پرت کردن",
           "translationEn": "throwin'"
         },
         {
@@ -111,7 +111,7 @@
         },
         {
           "surface": "dirt",
-          "translationFa": "dirt",
+          "translationFa": "خاک",
           "translationEn": "dirt"
         },
         {
@@ -232,7 +232,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         }
       ]
@@ -311,7 +311,7 @@
         },
         {
           "surface": "LA",
-          "translationFa": "LA",
+          "translationFa": "لس‌آنجلس",
           "translationEn": "LA"
         }
       ]
@@ -458,7 +458,7 @@
         },
         {
           "surface": "karma,",
-          "translationFa": "karma,",
+          "translationFa": "کارما",
           "translationEn": "karma,"
         },
         {
@@ -507,7 +507,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -604,7 +604,7 @@
         },
         {
           "surface": "expect?",
-          "translationFa": "expect?",
+          "translationFa": "انتظار داشتن",
           "translationEn": "expect?"
         }
       ]
@@ -993,7 +993,7 @@
         },
         {
           "surface": "throwin'",
-          "translationFa": "throwin'",
+          "translationFa": "پرت کردن",
           "translationEn": "throwin'"
         },
         {
@@ -1004,7 +1004,7 @@
         },
         {
           "surface": "dirt",
-          "translationFa": "dirt",
+          "translationFa": "خاک",
           "translationEn": "dirt"
         },
         {
@@ -1205,7 +1205,7 @@
         },
         {
           "surface": "standin'",
-          "translationFa": "standin'",
+          "translationFa": "ایستادن",
           "translationEn": "standin'"
         },
         {
@@ -1340,7 +1340,7 @@
         },
         {
           "surface": "karma",
-          "translationFa": "karma",
+          "translationFa": "کارما",
           "translationEn": "karma"
         },
         {
@@ -1357,7 +1357,7 @@
         },
         {
           "surface": "karma),",
-          "translationFa": "karma),",
+          "translationFa": "کارما",
           "translationEn": "karma),"
         },
         {
@@ -1412,7 +1412,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -1465,7 +1465,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -1580,7 +1580,7 @@
         },
         {
           "surface": "expect?",
-          "translationFa": "expect?",
+          "translationFa": "انتظار داشتن",
           "translationEn": "expect?"
         },
         {
@@ -2005,7 +2005,7 @@
         },
         {
           "surface": "doin'",
-          "translationFa": "doin'",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'"
         },
         {
@@ -2040,7 +2040,7 @@
         },
         {
           "surface": "doin',",
-          "translationFa": "doin',",
+          "translationFa": "انجام دادن",
           "translationEn": "doin',"
         },
         {
@@ -2069,7 +2069,7 @@
         },
         {
           "surface": "doin'?)",
-          "translationFa": "doin'?)",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'?)"
         }
       ]
@@ -2100,7 +2100,7 @@
         },
         {
           "surface": "doin'",
-          "translationFa": "doin'",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'"
         },
         {
@@ -2135,7 +2135,7 @@
         },
         {
           "surface": "doin',",
-          "translationFa": "doin',",
+          "translationFa": "انجام دادن",
           "translationEn": "doin',"
         },
         {
@@ -2164,7 +2164,7 @@
         },
         {
           "surface": "doin'?)",
-          "translationFa": "doin'?)",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'?)"
         }
       ]
@@ -2195,7 +2195,7 @@
         },
         {
           "surface": "doin'",
-          "translationFa": "doin'",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'"
         },
         {
@@ -2230,7 +2230,7 @@
         },
         {
           "surface": "doin',",
-          "translationFa": "doin',",
+          "translationFa": "انجام دادن",
           "translationEn": "doin',"
         },
         {
@@ -2259,7 +2259,7 @@
         },
         {
           "surface": "doin'?)",
-          "translationFa": "doin'?)",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'?)"
         }
       ]
@@ -2290,7 +2290,7 @@
         },
         {
           "surface": "doin'",
-          "translationFa": "doin'",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'"
         },
         {
@@ -2325,7 +2325,7 @@
         },
         {
           "surface": "doin',",
-          "translationFa": "doin',",
+          "translationFa": "انجام دادن",
           "translationEn": "doin',"
         },
         {
@@ -2374,7 +2374,7 @@
         },
         {
           "surface": "karma,",
-          "translationFa": "karma,",
+          "translationFa": "کارما",
           "translationEn": "karma,"
         },
         {
@@ -2423,7 +2423,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -2514,7 +2514,7 @@
         },
         {
           "surface": "expect?",
-          "translationFa": "expect?",
+          "translationFa": "انتظار داشتن",
           "translationEn": "expect?"
         }
       ]
@@ -2575,7 +2575,7 @@
         },
         {
           "surface": "huh",
-          "translationFa": "huh",
+          "translationFa": "ها؟",
           "translationEn": "huh"
         }
       ]
@@ -2884,7 +2884,7 @@
         },
         {
           "surface": "doin'",
-          "translationFa": "doin'",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'"
         },
         {
@@ -2925,7 +2925,7 @@
         },
         {
           "surface": "doin',",
-          "translationFa": "doin',",
+          "translationFa": "انجام دادن",
           "translationEn": "doin',"
         },
         {
@@ -2954,7 +2954,7 @@
         },
         {
           "surface": "doin',",
-          "translationFa": "doin',",
+          "translationFa": "انجام دادن",
           "translationEn": "doin',"
         },
         {
@@ -2991,7 +2991,7 @@
         },
         {
           "surface": "doin'",
-          "translationFa": "doin'",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'"
         },
         {
@@ -3026,7 +3026,7 @@
         },
         {
           "surface": "doin',",
-          "translationFa": "doin',",
+          "translationFa": "انجام دادن",
           "translationEn": "doin',"
         },
         {
@@ -3093,7 +3093,7 @@
         },
         {
           "surface": "doin'",
-          "translationFa": "doin'",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'"
         },
         {
@@ -3166,7 +3166,7 @@
         },
         {
           "surface": "doin',",
-          "translationFa": "doin',",
+          "translationFa": "انجام دادن",
           "translationEn": "doin',"
         },
         {
@@ -3257,7 +3257,7 @@
         },
         {
           "surface": "doin'",
-          "translationFa": "doin'",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'"
         },
         {
@@ -3292,7 +3292,7 @@
         },
         {
           "surface": "doin',",
-          "translationFa": "doin',",
+          "translationFa": "انجام دادن",
           "translationEn": "doin',"
         },
         {
@@ -3317,7 +3317,7 @@
         },
         {
           "surface": "oh-oh-oh-oh",
-          "translationFa": "oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh"
         }
       ]
@@ -3622,7 +3622,7 @@
       "normalizedKey": "knew",
       "translationFa": "می‌دانست",
       "translationEn": "knew",
-      "faReading": "nاو",
+      "faReading": "ناو",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4235,9 +4235,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عطرت.",
-        "translationFa": "Your perfume.",
-        "translationEn": "عطرت."
+        "text": "Your perfume.",
+        "translationFa": "عطرت.",
+        "translationEn": "Your perfume."
       }
     },
     {

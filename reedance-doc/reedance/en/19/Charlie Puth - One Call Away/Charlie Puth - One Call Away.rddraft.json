@@ -122,7 +122,7 @@
       "tokens": [
         {
           "surface": "Superman",
-          "translationFa": "Superman",
+          "translationFa": "سوپرمن",
           "translationEn": "Superman"
         },
         {
@@ -297,17 +297,17 @@
       "tokens": [
         {
           "surface": "C'mon,",
-          "translationFa": "C'mon,",
+          "translationFa": "بیا (come on)",
           "translationEn": "C'mon,"
         },
         {
           "surface": "c'mon,",
-          "translationFa": "c'mon,",
+          "translationFa": "بیا (come on)",
           "translationEn": "c'mon,"
         },
         {
           "surface": "c'mon",
-          "translationFa": "c'mon",
+          "translationFa": "بیا (come on)",
           "translationEn": "c'mon"
         }
       ]
@@ -526,7 +526,7 @@
       "tokens": [
         {
           "surface": "Superman",
-          "translationFa": "Superman",
+          "translationFa": "سوپرمن",
           "translationEn": "Superman"
         },
         {
@@ -701,17 +701,17 @@
       "tokens": [
         {
           "surface": "C'mon,",
-          "translationFa": "C'mon,",
+          "translationFa": "بیا (come on)",
           "translationEn": "C'mon,"
         },
         {
           "surface": "c'mon,",
-          "translationFa": "c'mon,",
+          "translationFa": "بیا (come on)",
           "translationEn": "c'mon,"
         },
         {
           "surface": "c'mon",
-          "translationFa": "c'mon",
+          "translationFa": "بیا (come on)",
           "translationEn": "c'mon"
         }
       ]
@@ -1054,7 +1054,7 @@
       "tokens": [
         {
           "surface": "Superman",
-          "translationFa": "Superman",
+          "translationFa": "سوپرمن",
           "translationEn": "Superman"
         },
         {
@@ -1141,7 +1141,7 @@
         },
         {
           "surface": "weak",
-          "translationFa": "weak",
+          "translationFa": "ضعیف",
           "translationEn": "weak"
         },
         {
@@ -1448,7 +1448,7 @@
       "tokens": [
         {
           "surface": "Superman",
-          "translationFa": "Superman",
+          "translationFa": "سوپرمن",
           "translationEn": "Superman"
         },
         {
@@ -1629,7 +1629,7 @@
       "tokens": [
         {
           "surface": "Superman",
-          "translationFa": "Superman",
+          "translationFa": "سوپرمن",
           "translationEn": "Superman"
         },
         {
@@ -3091,7 +3091,7 @@
       "normalizedKey": "chance",
       "translationFa": "فرصت",
       "translationEn": "chance",
-      "faReading": "چاَns",
+      "faReading": "چاَنس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3939,7 +3939,7 @@
       "normalizedKey": "anyway",
       "translationFa": "به‌هرحال",
       "translationEn": "anyway",
-      "faReading": "اِnایwاِی",
+      "faReading": "اِنایواِی",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -4325,7 +4325,7 @@
       "normalizedKey": "smile",
       "translationFa": "لبخند",
       "translationEn": "smile",
-      "faReading": "smآیl",
+      "faReading": "سمآیل",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb",
       "tone": "blue",
@@ -4601,7 +4601,7 @@
       "normalizedKey": "holding",
       "translationFa": "نگه داشتن",
       "translationEn": "holding",
-      "faReading": "hاُوldاِنگ",
+      "faReading": "هاُولداِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -4824,9 +4824,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه راهِ طولانی.",
-        "translationFa": "A long way.",
-        "translationEn": "یه راهِ طولانی."
+        "text": "A long way.",
+        "translationFa": "یه راهِ طولانی.",
+        "translationEn": "A long way."
       },
       "synonyms": [
         {
@@ -4855,9 +4855,9 @@
       "partEn": "term of endearment",
       "tone": "apricot",
       "example": {
-        "text": "نگران می‌شدم، عزیزم.",
-        "translationFa": "I would be nervous, darling.",
-        "translationEn": "نگران می‌شدم، عزیزم."
+        "text": "I would be nervous, darling.",
+        "translationFa": "نگران می‌شدم، عزیزم.",
+        "translationEn": "I would be nervous, darling."
       }
     },
     {
@@ -5111,7 +5111,7 @@
       "normalizedKey": "gone",
       "translationFa": "رفته",
       "translationEn": "gone",
-      "faReading": "ɡآn",
+      "faReading": "گآن",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "past participle / adjective",
       "tone": "blue",

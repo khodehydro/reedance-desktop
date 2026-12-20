@@ -246,7 +246,7 @@
         },
         {
           "surface": "fakin'",
-          "translationFa": "fakin'",
+          "translationFa": "دروغ گفتن",
           "translationEn": "fakin'"
         }
       ]
@@ -539,7 +539,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -922,7 +922,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -977,7 +977,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -1032,7 +1032,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -1099,7 +1099,7 @@
         },
         {
           "surface": "understatement",
-          "translationFa": "understatement",
+          "translationFa": "کم‌گویی",
           "translationEn": "understatement"
         }
       ]
@@ -1148,7 +1148,7 @@
         },
         {
           "surface": "bored",
-          "translationFa": "bored",
+          "translationFa": "کسل",
           "translationEn": "bored"
         }
       ]
@@ -1235,7 +1235,7 @@
         },
         {
           "surface": "hesitation",
-          "translationFa": "hesitation",
+          "translationFa": "تردید",
           "translationEn": "hesitation"
         }
       ]
@@ -1528,7 +1528,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -1911,7 +1911,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -1966,7 +1966,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -2021,7 +2021,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -2224,7 +2224,7 @@
         },
         {
           "surface": "stupid?",
-          "translationFa": "stupid?",
+          "translationFa": "احمقانه",
           "translationEn": "stupid?"
         }
       ]
@@ -2713,7 +2713,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -2768,7 +2768,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -2823,7 +2823,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -4063,7 +4063,7 @@
       "normalizedKey": "alright",
       "translationFa": "خوب",
       "translationEn": "alright",
-      "faReading": "آlرآیt",
+      "faReading": "آلرآیت",
       "partFa": "صفت / حرف ندا",
       "partEn": "adjective / interjection",
       "tone": "blue",
@@ -4449,7 +4449,7 @@
       "normalizedKey": "closer",
       "translationFa": "نزدیک‌تر",
       "translationEn": "closer",
-      "faReading": "klاُوsاِر",
+      "faReading": "کلاُوساِر",
       "partFa": "صفت (م 비교ی)",
       "partEn": "adjective (comparative)",
       "tone": "blue",
@@ -4840,7 +4840,7 @@
       "normalizedKey": "low",
       "translationFa": "پایین",
       "translationEn": "low",
-      "faReading": "lاُو",
+      "faReading": "لاُو",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -4883,7 +4883,7 @@
       "normalizedKey": "really",
       "translationFa": "واقعاً",
       "translationEn": "really",
-      "faReading": "راِlای",
+      "faReading": "راِلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -6373,9 +6373,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه راهِ طولانی.",
-        "translationFa": "A long way.",
-        "translationEn": "یه راهِ طولانی."
+        "text": "A long way.",
+        "translationFa": "یه راهِ طولانی.",
+        "translationEn": "A long way."
       },
       "synonyms": [
         {
@@ -6457,7 +6457,7 @@
       "normalizedKey": "holdin",
       "translationFa": "نگه‌داشتن",
       "translationEn": "holdin",
-      "faReading": "holdin",
+      "faReading": "هولدین",
       "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
@@ -6589,7 +6589,7 @@
       "normalizedKey": "above",
       "translationFa": "بالا؛ فراتر",
       "translationEn": "above",
-      "faReading": "اَbاَv",
+      "faReading": "اَباَو",
       "partFa": "حرف اضافه / اسم",
       "partEn": "preposition / noun",
       "tone": "blue",

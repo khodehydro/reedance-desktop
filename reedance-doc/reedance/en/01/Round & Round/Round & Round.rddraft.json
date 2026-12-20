@@ -10467,8 +10467,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "You ___ calling me last night.",
-      "promptEn": "You ___ calling me last night.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: You ___ calling me last night.",
+      "promptEn": "Choose the correct form: You ___ calling me last night.",
       "options": [
         {
           "id": "o-1",
@@ -10500,8 +10500,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I’m ___ dizzy.",
-      "promptEn": "I’m ___ dizzy.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I’m ___ dizzy.",
+      "promptEn": "Choose the correct form: I’m ___ dizzy.",
       "options": [
         {
           "id": "o-1",
@@ -10532,8 +10532,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I’ve ___ out all my tears.",
-      "promptEn": "I’ve ___ out all my tears.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I’ve ___ out all my tears.",
+      "promptEn": "Choose the correct form: I’ve ___ out all my tears.",
       "options": [
         {
           "id": "o-1",
@@ -10564,8 +10564,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "We’re never gonna ___ going.",
-      "promptEn": "We’re never gonna ___ going.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: We’re never gonna ___ going.",
+      "promptEn": "Choose the correct form: We’re never gonna ___ going.",
       "options": [
         {
           "id": "o-1",
@@ -10596,8 +10596,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I watch them ___ .",
-      "promptEn": "I watch them ___ .",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I watch them ___ .",
+      "promptEn": "Choose the correct form: I watch them ___ .",
       "options": [
         {
           "id": "o-1",
@@ -10629,8 +10629,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "You make me ___ .",
-      "promptEn": "You make me ___ .",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: You make me ___ .",
+      "promptEn": "Choose the correct form: You make me ___ .",
       "options": [
         {
           "id": "o-1",

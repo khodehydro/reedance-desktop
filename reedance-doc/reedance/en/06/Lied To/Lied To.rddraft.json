@@ -482,7 +482,7 @@
         },
         {
           "surface": "doubt",
-          "translationFa": "doubt",
+          "translationFa": "شک",
           "translationEn": "doubt"
         },
         {
@@ -507,7 +507,7 @@
         },
         {
           "surface": "infatuated",
-          "translationFa": "infatuated",
+          "translationFa": "شیفته",
           "translationEn": "infatuated"
         },
         {
@@ -638,7 +638,7 @@
         },
         {
           "surface": "thin,",
-          "translationFa": "thin,",
+          "translationFa": "نازک",
           "translationEn": "thin,"
         },
         {
@@ -649,7 +649,7 @@
         },
         {
           "surface": "sentiment",
-          "translationFa": "sentiment",
+          "translationFa": "احساس",
           "translationEn": "sentiment"
         },
         {
@@ -660,7 +660,7 @@
         },
         {
           "surface": "exist",
-          "translationFa": "exist",
+          "translationFa": "وجود داشتن",
           "translationEn": "exist"
         },
         {
@@ -999,7 +999,7 @@
         },
         {
           "surface": "thin,",
-          "translationFa": "thin,",
+          "translationFa": "نازک",
           "translationEn": "thin,"
         },
         {
@@ -1010,7 +1010,7 @@
         },
         {
           "surface": "sentiment",
-          "translationFa": "sentiment",
+          "translationFa": "احساس",
           "translationEn": "sentiment"
         },
         {
@@ -1021,7 +1021,7 @@
         },
         {
           "surface": "exist",
-          "translationFa": "exist",
+          "translationFa": "وجود داشتن",
           "translationEn": "exist"
         },
         {
@@ -1267,7 +1267,7 @@
       "normalizedKey": "flash",
       "translationFa": "فلاش؛ برق‌زدن",
       "translationEn": "flash",
-      "faReading": "flاَش",
+      "faReading": "فلاَش",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun",
       "tone": "blue",
@@ -1452,7 +1452,7 @@
       "normalizedKey": "alive",
       "translationFa": "زنده",
       "translationEn": "alive",
-      "faReading": "اَlآیv",
+      "faReading": "اَلآیو",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -1622,7 +1622,7 @@
       "normalizedKey": "cracks",
       "translationFa": "ترک‌ها",
       "translationEn": "cracks",
-      "faReading": "kراَks",
+      "faReading": "کراَکس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3353,7 +3353,7 @@
       "normalizedKey": "what's",
       "translationFa": "چیست",
       "translationEn": "what's",
-      "faReading": "wاَts",
+      "faReading": "واَتس",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",

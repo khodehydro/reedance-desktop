@@ -34,7 +34,7 @@
       "tokens": [
         {
           "surface": "Youngblood",
-          "translationFa": "Youngblood",
+          "translationFa": "یانگبلاد",
           "translationEn": "Youngblood"
         },
         {
@@ -119,7 +119,7 @@
         },
         {
           "surface": "hollow",
-          "translationFa": "hollow",
+          "translationFa": "توخالی",
           "translationEn": "hollow"
         }
       ]
@@ -150,7 +150,7 @@
         },
         {
           "surface": "cross",
-          "translationFa": "cross",
+          "translationFa": "رد شدن",
           "translationEn": "cross"
         },
         {
@@ -373,7 +373,7 @@
         },
         {
           "surface": "settle",
-          "translationFa": "settle",
+          "translationFa": "ساکن شدن",
           "translationEn": "settle"
         },
         {
@@ -552,7 +552,7 @@
         },
         {
           "surface": "ecstasy",
-          "translationFa": "ecstasy",
+          "translationFa": "شیدایی",
           "translationEn": "ecstasy"
         }
       ]
@@ -653,7 +653,7 @@
       "tokens": [
         {
           "surface": "Youngblood",
-          "translationFa": "Youngblood",
+          "translationFa": "یانگبلاد",
           "translationEn": "Youngblood"
         },
         {
@@ -690,7 +690,7 @@
       "tokens": [
         {
           "surface": "Woo",
-          "translationFa": "Woo",
+          "translationFa": "وو",
           "translationEn": "Woo"
         }
       ]
@@ -751,7 +751,7 @@
         },
         {
           "surface": "borrowed",
-          "translationFa": "borrowed",
+          "translationFa": "قرضی",
           "translationEn": "borrowed"
         }
       ]
@@ -1000,7 +1000,7 @@
         },
         {
           "surface": "settle",
-          "translationFa": "settle",
+          "translationFa": "ساکن شدن",
           "translationEn": "settle"
         },
         {
@@ -1167,7 +1167,7 @@
         },
         {
           "surface": "ecstasy",
-          "translationFa": "ecstasy",
+          "translationFa": "شیدایی",
           "translationEn": "ecstasy"
         }
       ]
@@ -1294,7 +1294,7 @@
       "tokens": [
         {
           "surface": "Na-na-na",
-          "translationFa": "Na-na-na",
+          "translationFa": "نا-نا-نا",
           "translationEn": "Na-na-na"
         }
       ]
@@ -1401,7 +1401,7 @@
         },
         {
           "surface": "settle",
-          "translationFa": "settle",
+          "translationFa": "ساکن شدن",
           "translationEn": "settle"
         },
         {
@@ -1562,7 +1562,7 @@
         },
         {
           "surface": "ecstasy",
-          "translationFa": "ecstasy",
+          "translationFa": "شیدایی",
           "translationEn": "ecstasy"
         }
       ]
@@ -1839,9 +1839,9 @@
       "partEn": "adverb / noun",
       "tone": "mint",
       "example": {
-        "text": "فردا می‌تونه صبر کنه.",
-        "translationFa": "Tomorrow can wait.",
-        "translationEn": "فردا می‌تونه صبر کنه."
+        "text": "I have a meeting tomorrow morning.",
+        "translationFa": "فردا صبح یک جلسه دارم.",
+        "translationEn": "I have a meeting tomorrow morning."
       }
     },
     {
@@ -2333,9 +2333,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "ساختنِ پُل.",
-        "translationFa": "Building a bridge.",
-        "translationEn": "ساختنِ پُل."
+        "text": "The old bridge crosses a wide river.",
+        "translationFa": "پل قدیمی روی یه رودخانهٔ پهن ساخته شده.",
+        "translationEn": "The old bridge crosses a wide river."
       }
     },
     {
@@ -2490,7 +2490,7 @@
       "normalizedKey": "since",
       "translationFa": "از وقتی",
       "translationEn": "since",
-      "faReading": "sاِns",
+      "faReading": "ساِنس",
       "partFa": "حرف اضافه / حرف ربط",
       "partEn": "preposition / conjunction",
       "tone": "blue",
@@ -2545,7 +2545,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3487,7 +3487,7 @@
       "normalizedKey": "whoa",
       "translationFa": "آه؛ وای",
       "translationEn": "whoa",
-      "faReading": "wاُو",
+      "faReading": "واُو",
       "partFa": "حرف ندا",
       "partEn": "interjection",
       "tone": "blue",

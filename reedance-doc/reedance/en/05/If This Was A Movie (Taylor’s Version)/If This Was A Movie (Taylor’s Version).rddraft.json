@@ -102,7 +102,7 @@
         },
         {
           "surface": "footsteps",
-          "translationFa": "footsteps",
+          "translationFa": "قدم‌ها",
           "translationEn": "footsteps"
         },
         {
@@ -119,7 +119,7 @@
         },
         {
           "surface": "stairs",
-          "translationFa": "stairs",
+          "translationFa": "پله‌ها",
           "translationEn": "stairs"
         }
       ]
@@ -294,7 +294,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -745,7 +745,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسف",
           "translationEn": "sorry"
         }
       ]
@@ -806,7 +806,7 @@
         },
         {
           "surface": "somehow",
-          "translationFa": "somehow",
+          "translationFa": "به هر طریق",
           "translationEn": "somehow"
         }
       ]
@@ -1141,7 +1141,7 @@
         },
         {
           "surface": "pacing",
-          "translationFa": "pacing",
+          "translationFa": "قدم زدن",
           "translationEn": "pacing"
         },
         {
@@ -1158,7 +1158,7 @@
         },
         {
           "surface": "hall,",
-          "translationFa": "hall,",
+          "translationFa": "راهرو",
           "translationEn": "hall,"
         },
         {
@@ -1195,7 +1195,7 @@
       "tokens": [
         {
           "surface": "Flashback",
-          "translationFa": "Flashback",
+          "translationFa": "فلش‌بک",
           "translationEn": "Flashback"
         },
         {
@@ -1682,7 +1682,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسف",
           "translationEn": "sorry"
         }
       ]
@@ -1743,7 +1743,7 @@
         },
         {
           "surface": "somehow",
-          "translationFa": "somehow",
+          "translationFa": "به هر طریق",
           "translationEn": "somehow"
         }
       ]
@@ -2692,7 +2692,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسف",
           "translationEn": "sorry"
         }
       ]
@@ -2753,7 +2753,7 @@
         },
         {
           "surface": "somehow",
-          "translationFa": "somehow",
+          "translationFa": "به هر طریق",
           "translationEn": "somehow"
         }
       ]
@@ -3397,7 +3397,7 @@
       "normalizedKey": "beating",
       "translationFa": "تپیدن؛ کتک‌زدن",
       "translationEn": "beating",
-      "faReading": "bایtاِنگ",
+      "faReading": "بایتاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -3715,9 +3715,9 @@
       "partEn": "numeral",
       "tone": "apricot",
       "example": {
-        "text": "من ۶ ساله بودم.",
-        "translationFa": "I was six.",
-        "translationEn": "من ۶ ساله بودم."
+        "text": "I was six.",
+        "translationFa": "من ۶ ساله بودم.",
+        "translationEn": "I was six."
       }
     },
     {
@@ -3744,7 +3744,7 @@
       "normalizedKey": "gone",
       "translationFa": "رفته",
       "translationEn": "gone",
-      "faReading": "ɡآn",
+      "faReading": "گآن",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "past participle / adjective",
       "tone": "blue",
@@ -4324,9 +4324,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -5483,7 +5483,7 @@
       "normalizedKey": "came",
       "translationFa": "آمد",
       "translationEn": "came",
-      "faReading": "kاِیm",
+      "faReading": "کاِیم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6299,9 +6299,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "یادت نمی‌آد.",
-        "translationFa": "Don't remember.",
-        "translationEn": "یادت نمی‌آد."
+        "text": "Remember to lock the door.",
+        "translationFa": "یادت باشه در رو قفل کنی.",
+        "translationEn": "Remember to lock the door."
       },
       "tables": [
         {
@@ -6459,9 +6459,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "پیچیده‌شده تو ابرِ تو.",
-        "translationFa": "Wrapped in your cloud.",
-        "translationEn": "پیچیده‌شده تو ابرِ تو."
+        "text": "She wrapped the gift in brown paper.",
+        "translationFa": "هدیه رو تو کاغذ قهوه‌ای پیچید.",
+        "translationEn": "She wrapped the gift in brown paper."
       },
       "tables": [
         {
@@ -6655,7 +6655,7 @@
       "normalizedKey": "laugh",
       "translationFa": "خنده؛ خندیدن",
       "translationEn": "laugh",
-      "faReading": "lاَf",
+      "faReading": "لاَف",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7028,7 +7028,7 @@
       "normalizedKey": "knew",
       "translationFa": "می‌دانست",
       "translationEn": "knew",
-      "faReading": "nاو",
+      "faReading": "ناو",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7550,7 +7550,7 @@
       "normalizedKey": "since",
       "translationFa": "از وقتی",
       "translationEn": "since",
-      "faReading": "sاِns",
+      "faReading": "ساِنس",
       "partFa": "حرف اضافه / حرف ربط",
       "partEn": "preposition / conjunction",
       "tone": "blue",
@@ -7859,9 +7859,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "در رو قفل کن.",
-        "translationFa": "Lock the door.",
-        "translationEn": "در رو قفل کن."
+        "text": "Someone is at the door.",
+        "translationFa": "کسی پشت در است.",
+        "translationEn": "Someone is at the door."
       }
     },
     {
@@ -8017,7 +8017,7 @@
       "normalizedKey": "locked",
       "translationFa": "قفل‌شده",
       "translationEn": "locked",
-      "faReading": "lآkt",
+      "faReading": "لآکت",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -8297,9 +8297,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "آخرهاش رو از دست بده.",
-        "translationFa": "Miss the endings.",
-        "translationEn": "آخرهاش رو از دست بده."
+        "text": "Sad endings stay with you for days.",
+        "translationFa": "پایان‌های غمگین روزها باهات می‌مونن.",
+        "translationEn": "Sad endings stay with you for days."
       }
     },
     {

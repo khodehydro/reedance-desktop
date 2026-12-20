@@ -34,13 +34,13 @@
       "tokens": [
         {
           "surface": "You're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "glowing",
-          "translationFa": "glowing",
+          "translationFa": "درخشان",
           "translationEn": "glowing",
           "lexemeId": "en:glowing"
         }
@@ -72,7 +72,7 @@
         },
         {
           "surface": "fracture",
-          "translationFa": "fracture",
+          "translationFa": "شکستن",
           "translationEn": "fracture",
           "lexemeId": "en:fracture"
         },
@@ -104,7 +104,7 @@
         },
         {
           "surface": "can't",
-          "translationFa": "can't",
+          "translationFa": "نمی‌تونم",
           "translationEn": "can't",
           "lexemeId": "en:can-t"
         },
@@ -272,7 +272,7 @@
         },
         {
           "surface": "face,",
-          "translationFa": "face",
+          "translationFa": "صورت، چهره",
           "translationEn": "face",
           "lexemeId": "en:face"
         },
@@ -304,13 +304,13 @@
         },
         {
           "surface": "like",
-          "translationFa": "like",
+          "translationFa": "مثل، گویی",
           "translationEn": "like",
           "lexemeId": "en:like"
         },
         {
           "surface": "fireworks",
-          "translationFa": "fireworks",
+          "translationFa": "آتش‌بازی",
           "translationEn": "fireworks",
           "lexemeId": "en:fireworks"
         },
@@ -328,7 +328,7 @@
         },
         {
           "surface": "sky",
-          "translationFa": "sky",
+          "translationFa": "آسمان",
           "translationEn": "sky",
           "lexemeId": "en:sky"
         }
@@ -342,7 +342,7 @@
       "tokens": [
         {
           "surface": "Sapphire!",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -356,7 +356,7 @@
       "tokens": [
         {
           "surface": "Touching",
-          "translationFa": "touching",
+          "translationFa": "لمس‌کردن",
           "translationEn": "touching",
           "lexemeId": "en:touching"
         },
@@ -374,7 +374,7 @@
         },
         {
           "surface": "body",
-          "translationFa": "body",
+          "translationFa": "بدن",
           "translationEn": "body",
           "lexemeId": "en:body"
         },
@@ -386,13 +386,13 @@
         },
         {
           "surface": "you're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "pushing",
-          "translationFa": "pushing",
+          "translationFa": "فشارآوردن",
           "translationEn": "pushing",
           "lexemeId": "en:pushing"
         },
@@ -418,7 +418,7 @@
       "tokens": [
         {
           "surface": "Don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
@@ -430,7 +430,7 @@
         },
         {
           "surface": "end",
-          "translationFa": "end",
+          "translationFa": "پایان، انتها",
           "translationEn": "end",
           "lexemeId": "en:end"
         },
@@ -442,7 +442,7 @@
         },
         {
           "surface": "party,",
-          "translationFa": "party",
+          "translationFa": "مهمانی",
           "translationEn": "party",
           "lexemeId": "en:party"
         },
@@ -478,7 +478,7 @@
         },
         {
           "surface": "week",
-          "translationFa": "week",
+          "translationFa": "هفته",
           "translationEn": "week",
           "lexemeId": "en:week"
         }
@@ -492,7 +492,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -510,7 +510,7 @@
         },
         {
           "surface": "till",
-          "translationFa": "till",
+          "translationFa": "تا",
           "translationEn": "till",
           "lexemeId": "en:till"
         },
@@ -522,7 +522,7 @@
         },
         {
           "surface": "morning,",
-          "translationFa": "morning",
+          "translationFa": "صبح",
           "translationEn": "morning",
           "lexemeId": "en:morning"
         },
@@ -539,7 +539,7 @@
         },
         {
           "surface": "bed,",
-          "translationFa": "bed",
+          "translationFa": "تخت",
           "translationEn": "bed",
           "lexemeId": "en:bed"
         },
@@ -551,13 +551,13 @@
         },
         {
           "surface": "won't",
-          "translationFa": "won't",
-          "translationEn": "won't",
+          "translationFa": "نخواهد",
+          "translationEn": "won’t",
           "lexemeId": "en:won-t"
         },
         {
           "surface": "sleep",
-          "translationFa": "sleep",
+          "translationFa": "خوابیدن",
           "translationEn": "sleep",
           "lexemeId": "en:sleep"
         }
@@ -576,25 +576,25 @@
         },
         {
           "surface": "chamke",
-          "translationFa": "chamke",
+          "translationFa": "درخشیدن (پنجابی)",
           "translationEn": "chamke",
           "lexemeId": "en:chamke"
         },
         {
           "surface": "sitare",
-          "translationFa": "sitare",
+          "translationFa": "ستاره‌ها (پنجابی)",
           "translationEn": "sitare",
           "lexemeId": "en:sitare"
         },
         {
           "surface": "wargi",
-          "translationFa": "wargi",
+          "translationFa": "مانندِ (پنجابی)",
           "translationEn": "wargi",
           "lexemeId": "en:wargi"
         },
         {
           "surface": "(Sapphire)",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -608,7 +608,7 @@
       "tokens": [
         {
           "surface": "Touching",
-          "translationFa": "touching",
+          "translationFa": "لمس‌کردن",
           "translationEn": "touching",
           "lexemeId": "en:touching"
         },
@@ -626,7 +626,7 @@
         },
         {
           "surface": "body",
-          "translationFa": "body",
+          "translationFa": "بدن",
           "translationEn": "body",
           "lexemeId": "en:body"
         },
@@ -638,13 +638,13 @@
         },
         {
           "surface": "you're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "pushing",
-          "translationFa": "pushing",
+          "translationFa": "فشارآوردن",
           "translationEn": "pushing",
           "lexemeId": "en:pushing"
         },
@@ -670,7 +670,7 @@
       "tokens": [
         {
           "surface": "Don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
@@ -682,7 +682,7 @@
         },
         {
           "surface": "end",
-          "translationFa": "end",
+          "translationFa": "پایان، انتها",
           "translationEn": "end",
           "lexemeId": "en:end"
         },
@@ -694,7 +694,7 @@
         },
         {
           "surface": "party,",
-          "translationFa": "party",
+          "translationFa": "مهمانی",
           "translationEn": "party",
           "lexemeId": "en:party"
         },
@@ -730,7 +730,7 @@
         },
         {
           "surface": "week",
-          "translationFa": "week",
+          "translationFa": "هفته",
           "translationEn": "week",
           "lexemeId": "en:week"
         }
@@ -744,7 +744,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -762,7 +762,7 @@
         },
         {
           "surface": "till",
-          "translationFa": "till",
+          "translationFa": "تا",
           "translationEn": "till",
           "lexemeId": "en:till"
         },
@@ -774,7 +774,7 @@
         },
         {
           "surface": "morning,",
-          "translationFa": "morning",
+          "translationFa": "صبح",
           "translationEn": "morning",
           "lexemeId": "en:morning"
         },
@@ -791,7 +791,7 @@
         },
         {
           "surface": "bed,",
-          "translationFa": "bed",
+          "translationFa": "تخت",
           "translationEn": "bed",
           "lexemeId": "en:bed"
         },
@@ -803,13 +803,13 @@
         },
         {
           "surface": "won't",
-          "translationFa": "won't",
-          "translationEn": "won't",
+          "translationFa": "نخواهد",
+          "translationEn": "won’t",
           "lexemeId": "en:won-t"
         },
         {
           "surface": "sleep",
-          "translationFa": "sleep",
+          "translationFa": "خوابیدن",
           "translationEn": "sleep",
           "lexemeId": "en:sleep"
         }
@@ -828,19 +828,19 @@
         },
         {
           "surface": "chamke",
-          "translationFa": "chamke",
+          "translationFa": "درخشیدن (پنجابی)",
           "translationEn": "chamke",
           "lexemeId": "en:chamke"
         },
         {
           "surface": "sitare",
-          "translationFa": "sitare",
+          "translationFa": "ستاره‌ها (پنجابی)",
           "translationEn": "sitare",
           "lexemeId": "en:sitare"
         },
         {
           "surface": "wargi",
-          "translationFa": "wargi",
+          "translationFa": "مانندِ (پنجابی)",
           "translationEn": "wargi",
           "lexemeId": "en:wargi"
         }
@@ -949,7 +949,7 @@
         },
         {
           "surface": "feet",
-          "translationFa": "feet",
+          "translationFa": "پاها",
           "translationEn": "feet",
           "lexemeId": "en:feet"
         },
@@ -1010,7 +1010,7 @@
         },
         {
           "surface": "disappear",
-          "translationFa": "disappear",
+          "translationFa": "ناپدید شدن، بی‌خبر رفتن",
           "translationEn": "disappear",
           "lexemeId": "en:disappear"
         }
@@ -1024,7 +1024,7 @@
       "tokens": [
         {
           "surface": "Anywhere,",
-          "translationFa": "anywhere",
+          "translationFa": "هرجا",
           "translationEn": "anywhere",
           "lexemeId": "en:anywhere"
         },
@@ -1095,13 +1095,13 @@
         },
         {
           "surface": "dies,",
-          "translationFa": "dies",
+          "translationFa": "مردنها",
           "translationEn": "dies",
           "lexemeId": "en:dies"
         },
         {
           "surface": "till",
-          "translationFa": "till",
+          "translationFa": "تا",
           "translationEn": "till",
           "lexemeId": "en:till"
         },
@@ -1168,7 +1168,7 @@
         },
         {
           "surface": "enough",
-          "translationFa": "enough",
+          "translationFa": "کافی، به قدر کافی",
           "translationEn": "enough",
           "lexemeId": "en:enough"
         },
@@ -1211,7 +1211,7 @@
         },
         {
           "surface": "flower,",
-          "translationFa": "flower",
+          "translationFa": "گل دادن، شکوفا شدن",
           "translationEn": "flower",
           "lexemeId": "en:flower"
         },
@@ -1228,7 +1228,7 @@
         },
         {
           "surface": "bloom,",
-          "translationFa": "bloom",
+          "translationFa": "شکفتن",
           "translationEn": "bloom",
           "lexemeId": "en:bloom"
         },
@@ -1319,7 +1319,7 @@
         },
         {
           "surface": "face,",
-          "translationFa": "face",
+          "translationFa": "صورت، چهره",
           "translationEn": "face",
           "lexemeId": "en:face"
         },
@@ -1351,13 +1351,13 @@
         },
         {
           "surface": "like",
-          "translationFa": "like",
+          "translationFa": "مثل، گویی",
           "translationEn": "like",
           "lexemeId": "en:like"
         },
         {
           "surface": "fireworks",
-          "translationFa": "fireworks",
+          "translationFa": "آتش‌بازی",
           "translationEn": "fireworks",
           "lexemeId": "en:fireworks"
         },
@@ -1375,7 +1375,7 @@
         },
         {
           "surface": "sky",
-          "translationFa": "sky",
+          "translationFa": "آسمان",
           "translationEn": "sky",
           "lexemeId": "en:sky"
         }
@@ -1389,7 +1389,7 @@
       "tokens": [
         {
           "surface": "Sapphire!",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -1403,7 +1403,7 @@
       "tokens": [
         {
           "surface": "Touching",
-          "translationFa": "touching",
+          "translationFa": "لمس‌کردن",
           "translationEn": "touching",
           "lexemeId": "en:touching"
         },
@@ -1421,7 +1421,7 @@
         },
         {
           "surface": "body",
-          "translationFa": "body",
+          "translationFa": "بدن",
           "translationEn": "body",
           "lexemeId": "en:body"
         },
@@ -1433,13 +1433,13 @@
         },
         {
           "surface": "you're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "pushing",
-          "translationFa": "pushing",
+          "translationFa": "فشارآوردن",
           "translationEn": "pushing",
           "lexemeId": "en:pushing"
         },
@@ -1465,7 +1465,7 @@
       "tokens": [
         {
           "surface": "Don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
@@ -1477,7 +1477,7 @@
         },
         {
           "surface": "end",
-          "translationFa": "end",
+          "translationFa": "پایان، انتها",
           "translationEn": "end",
           "lexemeId": "en:end"
         },
@@ -1489,7 +1489,7 @@
         },
         {
           "surface": "party,",
-          "translationFa": "party",
+          "translationFa": "مهمانی",
           "translationEn": "party",
           "lexemeId": "en:party"
         },
@@ -1525,7 +1525,7 @@
         },
         {
           "surface": "week",
-          "translationFa": "week",
+          "translationFa": "هفته",
           "translationEn": "week",
           "lexemeId": "en:week"
         }
@@ -1539,7 +1539,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -1557,7 +1557,7 @@
         },
         {
           "surface": "till",
-          "translationFa": "till",
+          "translationFa": "تا",
           "translationEn": "till",
           "lexemeId": "en:till"
         },
@@ -1569,7 +1569,7 @@
         },
         {
           "surface": "morning,",
-          "translationFa": "morning",
+          "translationFa": "صبح",
           "translationEn": "morning",
           "lexemeId": "en:morning"
         },
@@ -1586,7 +1586,7 @@
         },
         {
           "surface": "bed,",
-          "translationFa": "bed",
+          "translationFa": "تخت",
           "translationEn": "bed",
           "lexemeId": "en:bed"
         },
@@ -1598,13 +1598,13 @@
         },
         {
           "surface": "won't",
-          "translationFa": "won't",
-          "translationEn": "won't",
+          "translationFa": "نخواهد",
+          "translationEn": "won’t",
           "lexemeId": "en:won-t"
         },
         {
           "surface": "sleep",
-          "translationFa": "sleep",
+          "translationFa": "خوابیدن",
           "translationEn": "sleep",
           "lexemeId": "en:sleep"
         }
@@ -1623,25 +1623,25 @@
         },
         {
           "surface": "chamke",
-          "translationFa": "chamke",
+          "translationFa": "درخشیدن (پنجابی)",
           "translationEn": "chamke",
           "lexemeId": "en:chamke"
         },
         {
           "surface": "sitare",
-          "translationFa": "sitare",
+          "translationFa": "ستاره‌ها (پنجابی)",
           "translationEn": "sitare",
           "lexemeId": "en:sitare"
         },
         {
           "surface": "wargi",
-          "translationFa": "wargi",
+          "translationFa": "مانندِ (پنجابی)",
           "translationEn": "wargi",
           "lexemeId": "en:wargi"
         },
         {
           "surface": "(Sapphire)",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -1655,7 +1655,7 @@
       "tokens": [
         {
           "surface": "Touching",
-          "translationFa": "touching",
+          "translationFa": "لمس‌کردن",
           "translationEn": "touching",
           "lexemeId": "en:touching"
         },
@@ -1673,7 +1673,7 @@
         },
         {
           "surface": "body",
-          "translationFa": "body",
+          "translationFa": "بدن",
           "translationEn": "body",
           "lexemeId": "en:body"
         },
@@ -1685,13 +1685,13 @@
         },
         {
           "surface": "you're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "pushing",
-          "translationFa": "pushing",
+          "translationFa": "فشارآوردن",
           "translationEn": "pushing",
           "lexemeId": "en:pushing"
         },
@@ -1717,7 +1717,7 @@
       "tokens": [
         {
           "surface": "Don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
@@ -1729,7 +1729,7 @@
         },
         {
           "surface": "end",
-          "translationFa": "end",
+          "translationFa": "پایان، انتها",
           "translationEn": "end",
           "lexemeId": "en:end"
         },
@@ -1741,7 +1741,7 @@
         },
         {
           "surface": "party,",
-          "translationFa": "party",
+          "translationFa": "مهمانی",
           "translationEn": "party",
           "lexemeId": "en:party"
         },
@@ -1777,7 +1777,7 @@
         },
         {
           "surface": "week",
-          "translationFa": "week",
+          "translationFa": "هفته",
           "translationEn": "week",
           "lexemeId": "en:week"
         }
@@ -1791,7 +1791,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -1809,7 +1809,7 @@
         },
         {
           "surface": "till",
-          "translationFa": "till",
+          "translationFa": "تا",
           "translationEn": "till",
           "lexemeId": "en:till"
         },
@@ -1821,7 +1821,7 @@
         },
         {
           "surface": "morning,",
-          "translationFa": "morning",
+          "translationFa": "صبح",
           "translationEn": "morning",
           "lexemeId": "en:morning"
         },
@@ -1838,7 +1838,7 @@
         },
         {
           "surface": "bed,",
-          "translationFa": "bed",
+          "translationFa": "تخت",
           "translationEn": "bed",
           "lexemeId": "en:bed"
         },
@@ -1850,13 +1850,13 @@
         },
         {
           "surface": "won't",
-          "translationFa": "won't",
-          "translationEn": "won't",
+          "translationFa": "نخواهد",
+          "translationEn": "won’t",
           "lexemeId": "en:won-t"
         },
         {
           "surface": "sleep",
-          "translationFa": "sleep",
+          "translationFa": "خوابیدن",
           "translationEn": "sleep",
           "lexemeId": "en:sleep"
         }
@@ -1875,25 +1875,25 @@
         },
         {
           "surface": "chamke",
-          "translationFa": "chamke",
+          "translationFa": "درخشیدن (پنجابی)",
           "translationEn": "chamke",
           "lexemeId": "en:chamke"
         },
         {
           "surface": "sitare",
-          "translationFa": "sitare",
+          "translationFa": "ستاره‌ها (پنجابی)",
           "translationEn": "sitare",
           "lexemeId": "en:sitare"
         },
         {
           "surface": "wargi",
-          "translationFa": "wargi",
+          "translationFa": "مانندِ (پنجابی)",
           "translationEn": "wargi",
           "lexemeId": "en:wargi"
         },
         {
           "surface": "(Sapphire)",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -1936,7 +1936,7 @@
       "tokens": [
         {
           "surface": "(Chaandni",
-          "translationFa": "chaandni",
+          "translationFa": "مهتاب (پنجابی)",
           "translationEn": "chaandni",
           "lexemeId": "en:chaandni"
         },
@@ -1947,19 +1947,19 @@
         },
         {
           "surface": "chamkaaye)",
-          "translationFa": "chamkaaye",
+          "translationFa": "درخشاندن (پنجابی)",
           "translationEn": "chamkaaye",
           "lexemeId": "en:chamkaaye"
         },
         {
           "surface": "You're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "glowing",
-          "translationFa": "glowing",
+          "translationFa": "درخشان",
           "translationEn": "glowing",
           "lexemeId": "en:glowing"
         }
@@ -2011,13 +2011,13 @@
         },
         {
           "surface": "ban",
-          "translationFa": "ban",
+          "translationFa": "شدن (پنجابی)",
           "translationEn": "ban",
           "lexemeId": "en:ban"
         },
         {
           "surface": "jaaye",
-          "translationFa": "jaaye",
+          "translationFa": "برود / بشه (پنجابی)",
           "translationEn": "jaaye",
           "lexemeId": "en:jaaye"
         }
@@ -2031,19 +2031,19 @@
       "tokens": [
         {
           "surface": "You're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "glowing",
-          "translationFa": "glowing",
+          "translationFa": "درخشان",
           "translationEn": "glowing",
           "lexemeId": "en:glowing"
         },
         {
           "surface": "(Ambaraan",
-          "translationFa": "ambaraan",
+          "translationFa": "آسمان‌ها (پنجابی)",
           "translationEn": "ambaraan",
           "lexemeId": "en:ambaraan"
         },
@@ -2095,7 +2095,7 @@
         },
         {
           "surface": "fracture",
-          "translationFa": "fracture",
+          "translationFa": "شکستن",
           "translationEn": "fracture",
           "lexemeId": "en:fracture"
         },
@@ -2113,7 +2113,7 @@
         },
         {
           "surface": "(Badlaan",
-          "translationFa": "badlaan",
+          "translationFa": "ابرها (پنجابی)",
           "translationEn": "badlaan",
           "lexemeId": "en:badlaan"
         },
@@ -2134,7 +2134,7 @@
         },
         {
           "surface": "banaaye)",
-          "translationFa": "banaaye",
+          "translationFa": "ساختن (پنجابی)",
           "translationEn": "banaaye",
           "lexemeId": "en:banaaye"
         }
@@ -2193,7 +2193,7 @@
         },
         {
           "surface": "chhadaaye)",
-          "translationFa": "chhadaaye",
+          "translationFa": "پاشیدن",
           "translationEn": "chhadaaye",
           "lexemeId": "en:chhadaaye"
         }
@@ -2212,19 +2212,19 @@
         },
         {
           "surface": "ban",
-          "translationFa": "ban",
+          "translationFa": "شدن (پنجابی)",
           "translationEn": "ban",
           "lexemeId": "en:ban"
         },
         {
           "surface": "jaaye)",
-          "translationFa": "jaaye",
+          "translationFa": "برود / بشه (پنجابی)",
           "translationEn": "jaaye",
           "lexemeId": "en:jaaye"
         },
         {
           "surface": "Sapphire",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -2281,7 +2281,7 @@
         },
         {
           "surface": "dhanak",
-          "translationFa": "dhanak",
+          "translationFa": "رنگین‌کمان (پنجابی)",
           "translationEn": "dhanak",
           "lexemeId": "en:dhanak"
         },
@@ -2354,25 +2354,25 @@
         },
         {
           "surface": "chamke",
-          "translationFa": "chamke",
+          "translationFa": "درخشیدن (پنجابی)",
           "translationEn": "chamke",
           "lexemeId": "en:chamke"
         },
         {
           "surface": "sitare",
-          "translationFa": "sitare",
+          "translationFa": "ستاره‌ها (پنجابی)",
           "translationEn": "sitare",
           "lexemeId": "en:sitare"
         },
         {
           "surface": "wargi",
-          "translationFa": "wargi",
+          "translationFa": "مانندِ (پنجابی)",
           "translationEn": "wargi",
           "lexemeId": "en:wargi"
         },
         {
           "surface": "(Sapphire)",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -2386,7 +2386,7 @@
       "tokens": [
         {
           "surface": "Touching",
-          "translationFa": "touching",
+          "translationFa": "لمس‌کردن",
           "translationEn": "touching",
           "lexemeId": "en:touching"
         },
@@ -2404,7 +2404,7 @@
         },
         {
           "surface": "body",
-          "translationFa": "body",
+          "translationFa": "بدن",
           "translationEn": "body",
           "lexemeId": "en:body"
         },
@@ -2416,13 +2416,13 @@
         },
         {
           "surface": "you're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "pushing",
-          "translationFa": "pushing",
+          "translationFa": "فشارآوردن",
           "translationEn": "pushing",
           "lexemeId": "en:pushing"
         },
@@ -2448,7 +2448,7 @@
       "tokens": [
         {
           "surface": "Don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
@@ -2460,7 +2460,7 @@
         },
         {
           "surface": "end",
-          "translationFa": "end",
+          "translationFa": "پایان، انتها",
           "translationEn": "end",
           "lexemeId": "en:end"
         },
@@ -2472,7 +2472,7 @@
         },
         {
           "surface": "party,",
-          "translationFa": "party",
+          "translationFa": "مهمانی",
           "translationEn": "party",
           "lexemeId": "en:party"
         },
@@ -2508,7 +2508,7 @@
         },
         {
           "surface": "week",
-          "translationFa": "week",
+          "translationFa": "هفته",
           "translationEn": "week",
           "lexemeId": "en:week"
         }
@@ -2522,7 +2522,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -2540,7 +2540,7 @@
         },
         {
           "surface": "till",
-          "translationFa": "till",
+          "translationFa": "تا",
           "translationEn": "till",
           "lexemeId": "en:till"
         },
@@ -2552,7 +2552,7 @@
         },
         {
           "surface": "morning,",
-          "translationFa": "morning",
+          "translationFa": "صبح",
           "translationEn": "morning",
           "lexemeId": "en:morning"
         },
@@ -2569,7 +2569,7 @@
         },
         {
           "surface": "bed,",
-          "translationFa": "bed",
+          "translationFa": "تخت",
           "translationEn": "bed",
           "lexemeId": "en:bed"
         },
@@ -2581,13 +2581,13 @@
         },
         {
           "surface": "won't",
-          "translationFa": "won't",
-          "translationEn": "won't",
+          "translationFa": "نخواهد",
+          "translationEn": "won’t",
           "lexemeId": "en:won-t"
         },
         {
           "surface": "sleep",
-          "translationFa": "sleep",
+          "translationFa": "خوابیدن",
           "translationEn": "sleep",
           "lexemeId": "en:sleep"
         }
@@ -2606,25 +2606,25 @@
         },
         {
           "surface": "chamke",
-          "translationFa": "chamke",
+          "translationFa": "درخشیدن (پنجابی)",
           "translationEn": "chamke",
           "lexemeId": "en:chamke"
         },
         {
           "surface": "sitare",
-          "translationFa": "sitare",
+          "translationFa": "ستاره‌ها (پنجابی)",
           "translationEn": "sitare",
           "lexemeId": "en:sitare"
         },
         {
           "surface": "wargi",
-          "translationFa": "wargi",
+          "translationFa": "مانندِ (پنجابی)",
           "translationEn": "wargi",
           "lexemeId": "en:wargi"
         },
         {
           "surface": "(Sapphire)",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -2638,7 +2638,7 @@
       "tokens": [
         {
           "surface": "Touching",
-          "translationFa": "touching",
+          "translationFa": "لمس‌کردن",
           "translationEn": "touching",
           "lexemeId": "en:touching"
         },
@@ -2656,7 +2656,7 @@
         },
         {
           "surface": "body",
-          "translationFa": "body",
+          "translationFa": "بدن",
           "translationEn": "body",
           "lexemeId": "en:body"
         },
@@ -2668,13 +2668,13 @@
         },
         {
           "surface": "you're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "pushing",
-          "translationFa": "pushing",
+          "translationFa": "فشارآوردن",
           "translationEn": "pushing",
           "lexemeId": "en:pushing"
         },
@@ -2710,7 +2710,7 @@
         },
         {
           "surface": "face,",
-          "translationFa": "face",
+          "translationFa": "صورت، چهره",
           "translationEn": "face",
           "lexemeId": "en:face"
         },
@@ -2736,7 +2736,7 @@
       "tokens": [
         {
           "surface": "Don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
@@ -2748,7 +2748,7 @@
         },
         {
           "surface": "end",
-          "translationFa": "end",
+          "translationFa": "پایان، انتها",
           "translationEn": "end",
           "lexemeId": "en:end"
         },
@@ -2760,7 +2760,7 @@
         },
         {
           "surface": "party,",
-          "translationFa": "party",
+          "translationFa": "مهمانی",
           "translationEn": "party",
           "lexemeId": "en:party"
         },
@@ -2796,7 +2796,7 @@
         },
         {
           "surface": "week",
-          "translationFa": "week",
+          "translationFa": "هفته",
           "translationEn": "week",
           "lexemeId": "en:week"
         },
@@ -2816,7 +2816,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -2834,7 +2834,7 @@
         },
         {
           "surface": "till",
-          "translationFa": "till",
+          "translationFa": "تا",
           "translationEn": "till",
           "lexemeId": "en:till"
         },
@@ -2846,7 +2846,7 @@
         },
         {
           "surface": "morning,",
-          "translationFa": "morning",
+          "translationFa": "صبح",
           "translationEn": "morning",
           "lexemeId": "en:morning"
         },
@@ -2863,7 +2863,7 @@
         },
         {
           "surface": "bed,",
-          "translationFa": "bed",
+          "translationFa": "تخت",
           "translationEn": "bed",
           "lexemeId": "en:bed"
         },
@@ -2875,25 +2875,25 @@
         },
         {
           "surface": "won't",
-          "translationFa": "won't",
-          "translationEn": "won't",
+          "translationFa": "نخواهد",
+          "translationEn": "won’t",
           "lexemeId": "en:won-t"
         },
         {
           "surface": "sleep",
-          "translationFa": "sleep",
+          "translationFa": "خوابیدن",
           "translationEn": "sleep",
           "lexemeId": "en:sleep"
         },
         {
           "surface": "(Like",
-          "translationFa": "like",
+          "translationFa": "مثل، گویی",
           "translationEn": "like",
           "lexemeId": "en:like"
         },
         {
           "surface": "fireworks",
-          "translationFa": "fireworks",
+          "translationFa": "آتش‌بازی",
           "translationEn": "fireworks",
           "lexemeId": "en:fireworks"
         },
@@ -2911,7 +2911,7 @@
         },
         {
           "surface": "sky)",
-          "translationFa": "sky",
+          "translationFa": "آسمان",
           "translationEn": "sky",
           "lexemeId": "en:sky"
         }
@@ -2930,25 +2930,25 @@
         },
         {
           "surface": "chamke",
-          "translationFa": "chamke",
+          "translationFa": "درخشیدن (پنجابی)",
           "translationEn": "chamke",
           "lexemeId": "en:chamke"
         },
         {
           "surface": "sitare",
-          "translationFa": "sitare",
+          "translationFa": "ستاره‌ها (پنجابی)",
           "translationEn": "sitare",
           "lexemeId": "en:sitare"
         },
         {
           "surface": "wargi",
-          "translationFa": "wargi",
+          "translationFa": "مانندِ (پنجابی)",
           "translationEn": "wargi",
           "lexemeId": "en:wargi"
         },
         {
           "surface": "(Sapphire)",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -2962,7 +2962,7 @@
       "tokens": [
         {
           "surface": "Touching",
-          "translationFa": "touching",
+          "translationFa": "لمس‌کردن",
           "translationEn": "touching",
           "lexemeId": "en:touching"
         },
@@ -2980,7 +2980,7 @@
         },
         {
           "surface": "body",
-          "translationFa": "body",
+          "translationFa": "بدن",
           "translationEn": "body",
           "lexemeId": "en:body"
         },
@@ -2992,13 +2992,13 @@
         },
         {
           "surface": "you're",
-          "translationFa": "you're",
+          "translationFa": "تو هستی / تو داری (بسته به بافت)",
           "translationEn": "you're",
           "lexemeId": "en:you-re"
         },
         {
           "surface": "pushing",
-          "translationFa": "pushing",
+          "translationFa": "فشارآوردن",
           "translationEn": "pushing",
           "lexemeId": "en:pushing"
         },
@@ -3034,7 +3034,7 @@
         },
         {
           "surface": "face,",
-          "translationFa": "face",
+          "translationFa": "صورت، چهره",
           "translationEn": "face",
           "lexemeId": "en:face"
         },
@@ -3060,7 +3060,7 @@
       "tokens": [
         {
           "surface": "Don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
@@ -3072,7 +3072,7 @@
         },
         {
           "surface": "end",
-          "translationFa": "end",
+          "translationFa": "پایان، انتها",
           "translationEn": "end",
           "lexemeId": "en:end"
         },
@@ -3084,7 +3084,7 @@
         },
         {
           "surface": "party,",
-          "translationFa": "party",
+          "translationFa": "مهمانی",
           "translationEn": "party",
           "lexemeId": "en:party"
         },
@@ -3120,7 +3120,7 @@
         },
         {
           "surface": "week",
-          "translationFa": "week",
+          "translationFa": "هفته",
           "translationEn": "week",
           "lexemeId": "en:week"
         },
@@ -3140,7 +3140,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -3158,7 +3158,7 @@
         },
         {
           "surface": "till",
-          "translationFa": "till",
+          "translationFa": "تا",
           "translationEn": "till",
           "lexemeId": "en:till"
         },
@@ -3170,7 +3170,7 @@
         },
         {
           "surface": "morning,",
-          "translationFa": "morning",
+          "translationFa": "صبح",
           "translationEn": "morning",
           "lexemeId": "en:morning"
         },
@@ -3187,7 +3187,7 @@
         },
         {
           "surface": "bed,",
-          "translationFa": "bed",
+          "translationFa": "تخت",
           "translationEn": "bed",
           "lexemeId": "en:bed"
         },
@@ -3199,25 +3199,25 @@
         },
         {
           "surface": "won't",
-          "translationFa": "won't",
-          "translationEn": "won't",
+          "translationFa": "نخواهد",
+          "translationEn": "won’t",
           "lexemeId": "en:won-t"
         },
         {
           "surface": "sleep",
-          "translationFa": "sleep",
+          "translationFa": "خوابیدن",
           "translationEn": "sleep",
           "lexemeId": "en:sleep"
         },
         {
           "surface": "(Like",
-          "translationFa": "like",
+          "translationFa": "مثل، گویی",
           "translationEn": "like",
           "lexemeId": "en:like"
         },
         {
           "surface": "fireworks",
-          "translationFa": "fireworks",
+          "translationFa": "آتش‌بازی",
           "translationEn": "fireworks",
           "lexemeId": "en:fireworks"
         },
@@ -3235,7 +3235,7 @@
         },
         {
           "surface": "sky)",
-          "translationFa": "sky",
+          "translationFa": "آسمان",
           "translationEn": "sky",
           "lexemeId": "en:sky"
         }
@@ -3254,25 +3254,25 @@
         },
         {
           "surface": "chamke",
-          "translationFa": "chamke",
+          "translationFa": "درخشیدن (پنجابی)",
           "translationEn": "chamke",
           "lexemeId": "en:chamke"
         },
         {
           "surface": "sitare",
-          "translationFa": "sitare",
+          "translationFa": "ستاره‌ها (پنجابی)",
           "translationEn": "sitare",
           "lexemeId": "en:sitare"
         },
         {
           "surface": "wargi",
-          "translationFa": "wargi",
+          "translationFa": "مانندِ (پنجابی)",
           "translationEn": "wargi",
           "lexemeId": "en:wargi"
         },
         {
           "surface": "(Sapphire)",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -3304,7 +3304,7 @@
         },
         {
           "surface": "face,",
-          "translationFa": "face",
+          "translationFa": "صورت، چهره",
           "translationEn": "face",
           "lexemeId": "en:face"
         },
@@ -3336,13 +3336,13 @@
         },
         {
           "surface": "like",
-          "translationFa": "like",
+          "translationFa": "مثل، گویی",
           "translationEn": "like",
           "lexemeId": "en:like"
         },
         {
           "surface": "fireworks",
-          "translationFa": "fireworks",
+          "translationFa": "آتش‌بازی",
           "translationEn": "fireworks",
           "lexemeId": "en:fireworks"
         },
@@ -3360,7 +3360,7 @@
         },
         {
           "surface": "sky",
-          "translationFa": "sky",
+          "translationFa": "آسمان",
           "translationEn": "sky",
           "lexemeId": "en:sky"
         }
@@ -3374,7 +3374,7 @@
       "tokens": [
         {
           "surface": "Sapphire!",
-          "translationFa": "sapphire",
+          "translationFa": "یاقوت کبود",
           "translationEn": "sapphire",
           "lexemeId": "en:sapphire"
         }
@@ -3598,9 +3598,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -4535,9 +4535,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -4965,9 +4965,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -5621,9 +5621,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -7014,9 +7014,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -7223,7 +7223,7 @@
       "normalizedKey": "sapphire",
       "translationFa": "یاقوت کبود",
       "translationEn": "sapphire",
-      "faReading": "sاَfآیاِر",
+      "faReading": "ساَفآیاِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7240,7 +7240,7 @@
       "normalizedKey": "cham",
       "translationFa": "درخشان (پنجابی)",
       "translationEn": "cham",
-      "faReading": "چاَm",
+      "faReading": "چاَم",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -7257,7 +7257,7 @@
       "normalizedKey": "you're",
       "translationFa": "تو هستی / تو داری (بسته به بافت)",
       "translationEn": "you're",
-      "faReading": "you're",
+      "faReading": "یور",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -7274,7 +7274,7 @@
       "normalizedKey": "chamke",
       "translationFa": "درخشیدن (پنجابی)",
       "translationEn": "chamke",
-      "faReading": "chamke",
+      "faReading": "چَمکے",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -7291,7 +7291,7 @@
       "normalizedKey": "sitare",
       "translationFa": "ستاره‌ها (پنجابی)",
       "translationEn": "sitare",
-      "faReading": "sitare",
+      "faReading": "سِتارے",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -7308,7 +7308,7 @@
       "normalizedKey": "till",
       "translationFa": "تا",
       "translationEn": "till",
-      "faReading": "tاِl",
+      "faReading": "تاِل",
       "partFa": "حرف اضافه / حرف ربط",
       "partEn": "preposition / conjunction",
       "tone": "blue",
@@ -7325,7 +7325,7 @@
       "normalizedKey": "wargi",
       "translationFa": "مانندِ (پنجابی)",
       "translationEn": "wargi",
-      "faReading": "wargi",
+      "faReading": "وَرگی",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -7342,7 +7342,7 @@
       "normalizedKey": "bed",
       "translationFa": "تخت",
       "translationEn": "bed",
-      "faReading": "bاِd",
+      "faReading": "باِد",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7359,7 +7359,7 @@
       "normalizedKey": "body",
       "translationFa": "بدن",
       "translationEn": "body",
-      "faReading": "bآdای",
+      "faReading": "بآدای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7376,7 +7376,7 @@
       "normalizedKey": "dancing",
       "translationFa": "رقصیدن",
       "translationEn": "dancing",
-      "faReading": "dاَnsاِنگ",
+      "faReading": "داَنساِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -7478,7 +7478,7 @@
       "normalizedKey": "don't",
       "translationFa": "نکن؛ نمی‌ (بسته به بافت)",
       "translationEn": "don't",
-      "faReading": "don't",
+      "faReading": "دونت",
       "partFa": "فعل کمکی / منفی‌ساز",
       "partEn": "auxiliary verb / negation",
       "tone": "blue",
@@ -7495,7 +7495,7 @@
       "normalizedKey": "end",
       "translationFa": "پایان",
       "translationEn": "end",
-      "faReading": "اِnd",
+      "faReading": "اِند",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7597,7 +7597,7 @@
       "normalizedKey": "morning",
       "translationFa": "صبح",
       "translationEn": "morning",
-      "faReading": "mآرnاِنگ",
+      "faReading": "مآرناِنگ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7614,7 +7614,7 @@
       "normalizedKey": "party",
       "translationFa": "مهمانی",
       "translationEn": "party",
-      "faReading": "pآرtای",
+      "faReading": "پآرتای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7631,7 +7631,7 @@
       "normalizedKey": "pushing",
       "translationFa": "فشارآوردن",
       "translationEn": "pushing",
-      "faReading": "pاُشاِنگ",
+      "faReading": "پاُشاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -7733,7 +7733,7 @@
       "normalizedKey": "sleep",
       "translationFa": "خوابیدن",
       "translationEn": "sleep",
-      "faReading": "slایp",
+      "faReading": "سلایپ",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7849,7 +7849,7 @@
       "normalizedKey": "touching",
       "translationFa": "لمس‌کردن",
       "translationEn": "touching",
-      "faReading": "tاَچاِنگ",
+      "faReading": "تاَچاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -7951,7 +7951,7 @@
       "normalizedKey": "we'll",
       "translationFa": "ما خواهیم",
       "translationEn": "we'll",
-      "faReading": "wاِl",
+      "faReading": "واِل",
       "partFa": "ترکیب ضمیر و فعل وجهی",
       "partEn": "pronoun + modal contraction",
       "tone": "blue",
@@ -7968,7 +7968,7 @@
       "normalizedKey": "week",
       "translationFa": "هفته",
       "translationEn": "week",
-      "faReading": "wایk",
+      "faReading": "وایک",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7985,7 +7985,7 @@
       "normalizedKey": "while",
       "translationFa": "مدتی",
       "translationEn": "while",
-      "faReading": "wآیl",
+      "faReading": "وآیل",
       "partFa": "حرف ربط / اسم",
       "partEn": "conjunction / noun",
       "tone": "blue",
@@ -8002,7 +8002,7 @@
       "normalizedKey": "won't",
       "translationFa": "نخواهد",
       "translationEn": "won't",
-      "faReading": "wاُوnt",
+      "faReading": "واُونت",
       "partFa": "فعل کمکی / منفی‌ساز",
       "partEn": "auxiliary verb / negation",
       "tone": "blue",
@@ -8019,7 +8019,7 @@
       "normalizedKey": "exploding",
       "translationFa": "منفجرشونده",
       "translationEn": "exploding",
-      "faReading": "اِksplاُوdاِنگ",
+      "faReading": "اِکسپلاُوداِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -8121,7 +8121,7 @@
       "normalizedKey": "face",
       "translationFa": "چهره",
       "translationEn": "face",
-      "faReading": "fاِیs",
+      "faReading": "فاِیس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8237,7 +8237,7 @@
       "normalizedKey": "fireworks",
       "translationFa": "آتش‌بازی",
       "translationEn": "fireworks",
-      "faReading": "fآیرwاِرks",
+      "faReading": "فآیرواِرکس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8254,7 +8254,7 @@
       "normalizedKey": "lights",
       "translationFa": "چراغ‌ها",
       "translationEn": "lights",
-      "faReading": "lآیts",
+      "faReading": "لآیتس",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -8271,7 +8271,7 @@
       "normalizedKey": "like",
       "translationFa": "پسندیدن؛ مثل",
       "translationEn": "like",
-      "faReading": "lآیk",
+      "faReading": "لآیک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8387,7 +8387,7 @@
       "normalizedKey": "sky",
       "translationFa": "آسمان",
       "translationEn": "sky",
-      "faReading": "skآی",
+      "faReading": "سکآی",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8404,7 +8404,7 @@
       "normalizedKey": "glowing",
       "translationFa": "درخشان",
       "translationEn": "glowing",
-      "faReading": "ɡlاُواِنگ",
+      "faReading": "گلاُواِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -8506,7 +8506,7 @@
       "normalizedKey": "look",
       "translationFa": "به‌نظر رسیدن",
       "translationEn": "look",
-      "faReading": "lاُk",
+      "faReading": "لاُک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8622,7 +8622,7 @@
       "normalizedKey": "ban",
       "translationFa": "شدن (پنجابی)",
       "translationEn": "ban",
-      "faReading": "bاَn",
+      "faReading": "باَن",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8738,7 +8738,7 @@
       "normalizedKey": "colour",
       "translationFa": "رنگ",
       "translationEn": "colour",
-      "faReading": "kاَlاِر",
+      "faReading": "کاَلاِر",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb",
       "tone": "blue",
@@ -8840,7 +8840,7 @@
       "normalizedKey": "fracture",
       "translationFa": "شکستن؛ شکستگی",
       "translationEn": "fracture",
-      "faReading": "fراَkچاِر",
+      "faReading": "فراَکچاِر",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8956,7 +8956,7 @@
       "normalizedKey": "jaaye",
       "translationFa": "برود / بشه (پنجابی)",
       "translationEn": "jaaye",
-      "faReading": "jaaye",
+      "faReading": "جائے",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -8973,7 +8973,7 @@
       "normalizedKey": "know",
       "translationFa": "دانستن",
       "translationEn": "know",
-      "faReading": "nاُو",
+      "faReading": "ناُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -9089,7 +9089,7 @@
       "normalizedKey": "tonight",
       "translationFa": "امشب",
       "translationEn": "tonight",
-      "faReading": "tاَnآیt",
+      "faReading": "تاَنآیت",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -9106,7 +9106,7 @@
       "normalizedKey": "ambaraan",
       "translationFa": "آسمان‌ها (پنجابی)",
       "translationEn": "ambaraan",
-      "faReading": "ambaraan",
+      "faReading": "آمباران",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -9123,7 +9123,7 @@
       "normalizedKey": "anywhere",
       "translationFa": "هرجا",
       "translationEn": "anywhere",
-      "faReading": "اِnایwاِر",
+      "faReading": "اِنایواِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -9140,7 +9140,7 @@
       "normalizedKey": "badlaan",
       "translationFa": "ابرها (پنجابی)",
       "translationEn": "badlaan",
-      "faReading": "badlaan",
+      "faReading": "بَدلاں",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -9157,7 +9157,7 @@
       "normalizedKey": "banaaye",
       "translationFa": "ساختن (پنجابی)",
       "translationEn": "banaaye",
-      "faReading": "banaaye",
+      "faReading": "بنائے",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -9174,7 +9174,7 @@
       "normalizedKey": "bloom",
       "translationFa": "شکفتن",
       "translationEn": "bloom",
-      "faReading": "blاوm",
+      "faReading": "بلاوم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -9276,7 +9276,7 @@
       "normalizedKey": "can't",
       "translationFa": "نمی‌تونم",
       "translationEn": "can't",
-      "faReading": "kاَnt",
+      "faReading": "کاَنت",
       "partFa": "فعل کمکی / منفی‌ساز",
       "partEn": "auxiliary verb / negation",
       "tone": "blue",
@@ -9293,7 +9293,7 @@
       "normalizedKey": "carry",
       "translationFa": "حمل کردن",
       "translationEn": "carry",
-      "faReading": "kاَرای",
+      "faReading": "کاَرای",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -9395,7 +9395,7 @@
       "normalizedKey": "chaandni",
       "translationFa": "مهتاب (پنجابی)",
       "translationEn": "chaandni",
-      "faReading": "chaandni",
+      "faReading": "چاندنی",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -9412,7 +9412,7 @@
       "normalizedKey": "chamkaaye",
       "translationFa": "درخشاندن (پنجابی)",
       "translationEn": "chamkaaye",
-      "faReading": "chamkaaye",
+      "faReading": "چمکائے",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -9429,7 +9429,7 @@
       "normalizedKey": "chhadaaye",
       "translationFa": "پاشیدن؛ افشاندن (پنجابی)",
       "translationEn": "chhadaaye",
-      "faReading": "chhadaaye",
+      "faReading": "چھدائے",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -9446,7 +9446,7 @@
       "normalizedKey": "dhanak",
       "translationFa": "رنگین‌کمان (پنجابی)",
       "translationEn": "dhanak",
-      "faReading": "dhanak",
+      "faReading": "دھَنَک",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -9463,7 +9463,7 @@
       "normalizedKey": "dies",
       "translationFa": "مردنها",
       "translationEn": "dies",
-      "faReading": "dآیz",
+      "faReading": "دآیز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -9565,7 +9565,7 @@
       "normalizedKey": "disappear",
       "translationFa": "ناپدیدشدن",
       "translationEn": "disappear",
-      "faReading": "dاِsاَpاِر",
+      "faReading": "داِساَپاِر",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -9681,7 +9681,7 @@
       "normalizedKey": "enough",
       "translationFa": "کافی",
       "translationEn": "enough",
-      "faReading": "اِnاَf",
+      "faReading": "اِناَف",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -9698,7 +9698,7 @@
       "normalizedKey": "feet",
       "translationFa": "پاها",
       "translationEn": "feet",
-      "faReading": "fایt",
+      "faReading": "فایت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9715,7 +9715,7 @@
       "normalizedKey": "flower",
       "translationFa": "گل",
       "translationEn": "flower",
-      "faReading": "flاَواِر",
+      "faReading": "فلاَواِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",

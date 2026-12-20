@@ -64,7 +64,7 @@
         },
         {
           "surface": "angry",
-          "translationFa": "angry",
+          "translationFa": "عصبانی",
           "translationEn": "angry"
         },
         {
@@ -93,7 +93,7 @@
         },
         {
           "surface": "honesty",
-          "translationFa": "honesty",
+          "translationFa": "صداقت",
           "translationEn": "honesty"
         }
       ]
@@ -258,7 +258,7 @@
         },
         {
           "surface": "referee?",
-          "translationFa": "referee?",
+          "translationFa": "داور",
           "translationEn": "referee?"
         }
       ]
@@ -307,7 +307,7 @@
         },
         {
           "surface": "shot",
-          "translationFa": "shot",
+          "translationFa": "شلیک",
           "translationEn": "shot"
         },
         {
@@ -318,7 +318,7 @@
         },
         {
           "surface": "forgiveness",
-          "translationFa": "forgiveness",
+          "translationFa": "بخشش",
           "translationEn": "forgiveness"
         }
       ]
@@ -403,7 +403,7 @@
         },
         {
           "surface": "twice",
-          "translationFa": "twice",
+          "translationFa": "دو بار",
           "translationEn": "twice"
         }
       ]
@@ -434,7 +434,7 @@
         },
         {
           "surface": "twice",
-          "translationFa": "twice",
+          "translationFa": "دو بار",
           "translationEn": "twice"
         },
         {
@@ -531,7 +531,7 @@
         },
         {
           "surface": "redeem,",
-          "translationFa": "redeem,",
+          "translationFa": "جبران کردن",
           "translationEn": "redeem,"
         },
         {
@@ -542,7 +542,7 @@
         },
         {
           "surface": "redeem,",
-          "translationFa": "redeem,",
+          "translationFa": "جبران کردن",
           "translationEn": "redeem,"
         },
         {
@@ -609,7 +609,7 @@
         },
         {
           "surface": "shot",
-          "translationFa": "shot",
+          "translationFa": "شلیک",
           "translationEn": "shot"
         },
         {
@@ -688,7 +688,7 @@
         },
         {
           "surface": "sorry?",
-          "translationFa": "sorry?",
+          "translationFa": "متأسف",
           "translationEn": "sorry?"
         }
       ]
@@ -799,7 +799,7 @@
         },
         {
           "surface": "sorry?",
-          "translationFa": "sorry?",
+          "translationFa": "متأسف",
           "translationEn": "sorry?"
         }
       ]
@@ -910,7 +910,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسف",
           "translationEn": "sorry"
         },
         {
@@ -935,7 +935,7 @@
         },
         {
           "surface": "sorry,",
-          "translationFa": "sorry,",
+          "translationFa": "متأسف",
           "translationEn": "sorry,"
         },
         {
@@ -954,7 +954,7 @@
       "tokens": [
         {
           "surface": "Sorry,",
-          "translationFa": "Sorry,",
+          "translationFa": "متأسف",
           "translationEn": "Sorry,"
         },
         {
@@ -973,7 +973,7 @@
       "tokens": [
         {
           "surface": "Sorry",
-          "translationFa": "Sorry",
+          "translationFa": "متأسف",
           "translationEn": "Sorry"
         }
       ]
@@ -1084,7 +1084,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسف",
           "translationEn": "sorry"
         },
         {
@@ -1231,7 +1231,7 @@
         },
         {
           "surface": "innocent",
-          "translationFa": "innocent",
+          "translationFa": "بی‌گناه",
           "translationEn": "innocent"
         },
         {
@@ -1360,7 +1360,7 @@
         },
         {
           "surface": "spill",
-          "translationFa": "spill",
+          "translationFa": "ریختن",
           "translationEn": "spill"
         },
         {
@@ -1489,7 +1489,7 @@
         },
         {
           "surface": "sorry?",
-          "translationFa": "sorry?",
+          "translationFa": "متأسف",
           "translationEn": "sorry?"
         }
       ]
@@ -1600,7 +1600,7 @@
         },
         {
           "surface": "sorry?",
-          "translationFa": "sorry?",
+          "translationFa": "متأسف",
           "translationEn": "sorry?"
         }
       ]
@@ -1711,7 +1711,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسف",
           "translationEn": "sorry"
         },
         {
@@ -1896,7 +1896,7 @@
         },
         {
           "surface": "sorry?",
-          "translationFa": "sorry?",
+          "translationFa": "متأسف",
           "translationEn": "sorry?"
         }
       ]
@@ -2007,7 +2007,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسف",
           "translationEn": "sorry"
         },
         {
@@ -2032,7 +2032,7 @@
         },
         {
           "surface": "sorry,",
-          "translationFa": "sorry,",
+          "translationFa": "متأسف",
           "translationEn": "sorry,"
         },
         {
@@ -2051,7 +2051,7 @@
       "tokens": [
         {
           "surface": "Sorry,",
-          "translationFa": "Sorry,",
+          "translationFa": "متأسف",
           "translationEn": "Sorry,"
         },
         {
@@ -2070,7 +2070,7 @@
       "tokens": [
         {
           "surface": "Sorry",
-          "translationFa": "Sorry",
+          "translationFa": "متأسف",
           "translationEn": "Sorry"
         }
       ]
@@ -2181,7 +2181,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسف",
           "translationEn": "sorry"
         },
         {
@@ -2206,7 +2206,7 @@
         },
         {
           "surface": "sorry,",
-          "translationFa": "sorry,",
+          "translationFa": "متأسف",
           "translationEn": "sorry,"
         },
         {
@@ -2225,7 +2225,7 @@
       "tokens": [
         {
           "surface": "Sorry,",
-          "translationFa": "Sorry,",
+          "translationFa": "متأسف",
           "translationEn": "Sorry,"
         },
         {
@@ -2244,7 +2244,7 @@
       "tokens": [
         {
           "surface": "Sorry",
-          "translationFa": "Sorry",
+          "translationFa": "متأسف",
           "translationEn": "Sorry"
         }
       ]
@@ -2355,7 +2355,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسف",
           "translationEn": "sorry"
         },
         {
@@ -3238,9 +3238,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عذرخواهی‌هات رو بگیر.",
-        "translationFa": "Take your apologies.",
-        "translationEn": "عذرخواهی‌هات رو بگیر."
+        "text": "Take your apologies.",
+        "translationFa": "عذرخواهی‌هات رو بگیر.",
+        "translationEn": "Take your apologies."
       }
     },
     {
@@ -4254,7 +4254,7 @@
       "normalizedKey": "hundred",
       "translationFa": "صد",
       "translationEn": "hundred",
-      "faReading": "hاَndراَd",
+      "faReading": "هاَندراَد",
       "partFa": "عدد",
       "partEn": "numeral",
       "tone": "blue",
@@ -4498,9 +4498,9 @@
       "partEn": "adjective / noun",
       "tone": "mint",
       "example": {
-        "text": "ازدواج دوم.",
-        "translationFa": "Second wife.",
-        "translationEn": "ازدواج دوم."
+        "text": "Second wife.",
+        "translationFa": "ازدواج دوم.",
+        "translationEn": "Second wife."
       }
     },
     {
@@ -4509,7 +4509,7 @@
       "normalizedKey": "chance",
       "translationFa": "فرصت",
       "translationEn": "chance",
-      "faReading": "چاَns",
+      "faReading": "چاَنس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5490,9 +5490,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عشق فقط یه بازیه.",
-        "translationFa": "Love's just a game.",
-        "translationEn": "عشق فقط یه بازیه."
+        "text": "The game was postponed because of rain.",
+        "translationFa": "بازی به خاطر بارون عقب افتاد.",
+        "translationEn": "The game was postponed because of rain."
       }
     },
     {
@@ -5632,7 +5632,7 @@
       "normalizedKey": "words",
       "translationFa": "واژه‌ها",
       "translationEn": "words",
-      "faReading": "wاِرdz",
+      "faReading": "واِردز",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5649,7 +5649,7 @@
       "normalizedKey": "forget",
       "translationFa": "فراموش‌کردن",
       "translationEn": "forget",
-      "faReading": "fاِرɡاِt",
+      "faReading": "فاِرگاِت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -5816,9 +5816,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {

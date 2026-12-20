@@ -52,12 +52,12 @@
         },
         {
           "surface": "lenses",
-          "translationFa": "lenses",
+          "translationFa": "عینک‌ها",
           "translationEn": "lenses"
         },
         {
           "surface": "(Lenses)",
-          "translationFa": "(Lenses)",
+          "translationFa": "عینک‌ها",
           "translationEn": "(Lenses)"
         }
       ]
@@ -88,17 +88,17 @@
         },
         {
           "surface": "picket",
-          "translationFa": "picket",
+          "translationFa": "حصار",
           "translationEn": "picket"
         },
         {
           "surface": "fences",
-          "translationFa": "fences",
+          "translationFa": "نرده‌ها",
           "translationEn": "fences"
         },
         {
           "surface": "(Fences)",
-          "translationFa": "(Fences)",
+          "translationFa": "نرده‌ها",
           "translationEn": "(Fences)"
         }
       ]
@@ -159,12 +159,12 @@
         },
         {
           "surface": "satisfy",
-          "translationFa": "satisfy",
+          "translationFa": "سیر کردن",
           "translationEn": "satisfy"
         },
         {
           "surface": "(Satisfy)",
-          "translationFa": "(Satisfy)",
+          "translationFa": "سیر کردن",
           "translationEn": "(Satisfy)"
         }
       ]
@@ -289,7 +289,7 @@
         },
         {
           "surface": "windowpane,",
-          "translationFa": "windowpane,",
+          "translationFa": "شیشهٔ پنجره",
           "translationEn": "windowpane,"
         },
         {
@@ -368,7 +368,7 @@
         },
         {
           "surface": "mystery",
-          "translationFa": "mystery",
+          "translationFa": "راز",
           "translationEn": "mystery"
         }
       ]
@@ -1409,7 +1409,7 @@
         },
         {
           "surface": "mystery",
-          "translationFa": "mystery",
+          "translationFa": "راز",
           "translationEn": "mystery"
         }
       ]
@@ -2777,7 +2777,7 @@
       "normalizedKey": "kitchen",
       "translationFa": "آشپزخانه",
       "translationEn": "kitchen",
-      "faReading": "kاِچاَn",
+      "faReading": "کاِچاَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3809,7 +3809,7 @@
       "normalizedKey": "house",
       "translationFa": "خانه",
       "translationEn": "house",
-      "faReading": "hاَوs",
+      "faReading": "هاَوس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3993,9 +3993,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "با سردی شروع شد.",
-        "translationFa": "Started cold.",
-        "translationEn": "با سردی شروع شد."
+        "text": "Started cold.",
+        "translationFa": "با سردی شروع شد.",
+        "translationEn": "Started cold."
       },
       "synonyms": [
         {
@@ -4041,9 +4041,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "روحت.",
-        "translationFa": "Your soul.",
-        "translationEn": "روحت."
+        "text": "Your soul.",
+        "translationFa": "روحت.",
+        "translationEn": "Your soul."
       }
     },
     {

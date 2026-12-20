@@ -90,7 +90,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -113,7 +113,7 @@
         },
         {
           "surface": "style",
-          "translationFa": "style",
+          "translationFa": "سبک",
           "translationEn": "style"
         }
       ]
@@ -194,12 +194,12 @@
         },
         {
           "surface": "cold-hearted,",
-          "translationFa": "cold-hearted,",
+          "translationFa": "بی‌رحم",
           "translationEn": "cold-hearted,"
         },
         {
           "surface": "cold-hearted",
-          "translationFa": "cold-hearted",
+          "translationFa": "بی‌رحم",
           "translationEn": "cold-hearted"
         }
       ]
@@ -248,7 +248,7 @@
         },
         {
           "surface": "wired",
-          "translationFa": "wired",
+          "translationFa": "سرحال",
           "translationEn": "wired"
         }
       ]
@@ -291,7 +291,7 @@
         },
         {
           "surface": "inspired",
-          "translationFa": "inspired",
+          "translationFa": "الهام‌گرفته",
           "translationEn": "inspired"
         }
       ]
@@ -378,12 +378,12 @@
         },
         {
           "surface": "cold-hearted,",
-          "translationFa": "cold-hearted,",
+          "translationFa": "بی‌رحم",
           "translationEn": "cold-hearted,"
         },
         {
           "surface": "cold-hearted",
-          "translationFa": "cold-hearted",
+          "translationFa": "بی‌رحم",
           "translationEn": "cold-hearted"
         }
       ]
@@ -864,7 +864,7 @@
       "tokens": [
         {
           "surface": "Talkin'",
-          "translationFa": "Talkin'",
+          "translationFa": "حرف زدن",
           "translationEn": "Talkin'"
         },
         {
@@ -1043,12 +1043,12 @@
         },
         {
           "surface": "cold-hearted,",
-          "translationFa": "cold-hearted,",
+          "translationFa": "بی‌رحم",
           "translationEn": "cold-hearted,"
         },
         {
           "surface": "cold-hearted",
-          "translationFa": "cold-hearted",
+          "translationFa": "بی‌رحم",
           "translationEn": "cold-hearted"
         }
       ]
@@ -2618,7 +2618,7 @@
       "normalizedKey": "what's",
       "translationFa": "چیست",
       "translationEn": "what's",
-      "faReading": "wاَts",
+      "faReading": "واَتس",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -3926,9 +3926,9 @@
       "partEn": "adverb",
       "tone": "apricot",
       "example": {
-        "text": "احتمالاً نمی‌شه.",
-        "translationFa": "It probably won't.",
-        "translationEn": "احتمالاً نمی‌شه."
+        "text": "He's probably stuck in traffic.",
+        "translationFa": "احتمالاً تو ترافیک گیر کرده.",
+        "translationEn": "He's probably stuck in traffic."
       }
     },
     {
@@ -4234,9 +4234,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه راهِ طولانی.",
-        "translationFa": "A long way.",
-        "translationEn": "یه راهِ طولانی."
+        "text": "A long way.",
+        "translationFa": "یه راهِ طولانی.",
+        "translationEn": "A long way."
       },
       "synonyms": [
         {

@@ -222,7 +222,7 @@
       "tokens": [
         {
           "surface": "Harden",
-          "translationFa": "Harden",
+          "translationFa": "هاردن",
           "translationEn": "Harden"
         },
         {
@@ -863,7 +863,7 @@
         },
         {
           "surface": "consistent",
-          "translationFa": "consistent",
+          "translationFa": "ثابت",
           "translationEn": "consistent"
         }
       ]
@@ -882,7 +882,7 @@
         },
         {
           "surface": "spot",
-          "translationFa": "spot",
+          "translationFa": "جای",
           "translationEn": "spot"
         },
         {
@@ -907,7 +907,7 @@
         },
         {
           "surface": "distance",
-          "translationFa": "distance",
+          "translationFa": "فاصله",
           "translationEn": "distance"
         }
       ]
@@ -932,7 +932,7 @@
         },
         {
           "surface": "thickens",
-          "translationFa": "thickens",
+          "translationFa": "غلیظ می‌شود",
           "translationEn": "thickens"
         }
       ]
@@ -957,7 +957,7 @@
         },
         {
           "surface": "tickin'",
-          "translationFa": "tickin'",
+          "translationFa": "تیک‌تیک کردن",
           "translationEn": "tickin'"
         }
       ]
@@ -982,7 +982,7 @@
         },
         {
           "surface": "stickin'",
-          "translationFa": "stickin'",
+          "translationFa": "چسبیدن",
           "translationEn": "stickin'"
         }
       ]
@@ -1001,12 +1001,12 @@
         },
         {
           "surface": "boot",
-          "translationFa": "boot",
+          "translationFa": "چکمه",
           "translationEn": "boot"
         },
         {
           "surface": "bottoms",
-          "translationFa": "bottoms",
+          "translationFa": "ته",
           "translationEn": "bottoms"
         }
       ]
@@ -1019,7 +1019,7 @@
       "tokens": [
         {
           "surface": "Acute",
-          "translationFa": "Acute",
+          "translationFa": "حاد",
           "translationEn": "Acute"
         },
         {
@@ -1044,7 +1044,7 @@
         },
         {
           "surface": "large",
-          "translationFa": "large",
+          "translationFa": "بزرگ",
           "translationEn": "large"
         },
         {
@@ -1075,7 +1075,7 @@
         },
         {
           "surface": "sick",
-          "translationFa": "sick",
+          "translationFa": "مریض",
           "translationEn": "sick"
         },
         {
@@ -1106,7 +1106,7 @@
         },
         {
           "surface": "distance",
-          "translationFa": "distance",
+          "translationFa": "فاصله",
           "translationEn": "distance"
         }
       ]
@@ -1119,7 +1119,7 @@
       "tokens": [
         {
           "surface": "Menages",
-          "translationFa": "Menages",
+          "translationFa": "مناژ",
           "translationEn": "Menages"
         }
       ]
@@ -1248,7 +1248,7 @@
         },
         {
           "surface": "drinkin'",
-          "translationFa": "drinkin'",
+          "translationFa": "نوشیدن",
           "translationEn": "drinkin'"
         },
         {
@@ -1939,7 +1939,7 @@
       "normalizedKey": "what's",
       "translationFa": "چیست",
       "translationEn": "what's",
-      "faReading": "wاَts",
+      "faReading": "واَتس",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -2377,9 +2377,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "عمیق توی عشق.",
-        "translationFa": "Deep into love.",
-        "translationEn": "عمیق توی عشق."
+        "text": "The water is deep here.",
+        "translationFa": "آب اینجا عمیق است.",
+        "translationEn": "The water is deep here."
       }
     },
     {
@@ -2593,7 +2593,7 @@
       "normalizedKey": "flames",
       "translationFa": "شعله‌ها",
       "translationEn": "flames",
-      "faReading": "flاِیmz",
+      "faReading": "فلاِیمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -2610,7 +2610,7 @@
       "normalizedKey": "full",
       "translationFa": "پُر؛ کامل",
       "translationEn": "full",
-      "faReading": "fاُl",
+      "faReading": "فاُل",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -3076,7 +3076,7 @@
       "normalizedKey": "babe",
       "translationFa": "عزیزم",
       "translationEn": "babe",
-      "faReading": "bاِیb",
+      "faReading": "باِیب",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun (term of affection)",
       "tone": "blue",
@@ -4968,9 +4968,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "بووری بار.",
-        "translationFa": "The Bowery Bar.",
-        "translationEn": "بووری بار."
+        "text": "We met at a coffee bar downtown.",
+        "translationFa": "توی یه کافه‌بار وسط شهر آشنا شدیم.",
+        "translationEn": "We met at a coffee bar downtown."
       }
     },
     {
@@ -4979,7 +4979,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",

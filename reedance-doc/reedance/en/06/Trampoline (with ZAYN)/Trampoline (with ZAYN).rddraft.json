@@ -72,7 +72,7 @@
         },
         {
           "surface": "havin'",
-          "translationFa": "havin'",
+          "translationFa": "داشدن",
           "translationEn": "havin'"
         },
         {
@@ -91,7 +91,7 @@
       "tokens": [
         {
           "surface": "Jumpin'",
-          "translationFa": "Jumpin'",
+          "translationFa": "پریدن",
           "translationEn": "Jumpin'"
         },
         {
@@ -576,7 +576,7 @@
         },
         {
           "surface": "havin'",
-          "translationFa": "havin'",
+          "translationFa": "داشدن",
           "translationEn": "havin'"
         },
         {
@@ -1381,17 +1381,17 @@
       "tokens": [
         {
           "surface": "La,",
-          "translationFa": "La,",
+          "translationFa": "لا",
           "translationEn": "La,"
         },
         {
           "surface": "la-la,",
-          "translationFa": "la-la,",
+          "translationFa": "لا-لا",
           "translationEn": "la-la,"
         },
         {
           "surface": "la-la",
-          "translationFa": "la-la",
+          "translationFa": "لا-لا",
           "translationEn": "la-la"
         }
       ]
@@ -1416,7 +1416,7 @@
         },
         {
           "surface": "havin'",
-          "translationFa": "havin'",
+          "translationFa": "داشدن",
           "translationEn": "havin'"
         },
         {
@@ -1435,22 +1435,22 @@
       "tokens": [
         {
           "surface": "La,",
-          "translationFa": "La,",
+          "translationFa": "لا",
           "translationEn": "La,"
         },
         {
           "surface": "la-la,",
-          "translationFa": "la-la,",
+          "translationFa": "لا-لا",
           "translationEn": "la-la,"
         },
         {
           "surface": "la-la,",
-          "translationFa": "la-la,",
+          "translationFa": "لا-لا",
           "translationEn": "la-la,"
         },
         {
           "surface": "la-la",
-          "translationFa": "la-la",
+          "translationFa": "لا-لا",
           "translationEn": "la-la"
         }
       ]
@@ -1463,7 +1463,7 @@
       "tokens": [
         {
           "surface": "Jumpin'",
-          "translationFa": "Jumpin'",
+          "translationFa": "پریدن",
           "translationEn": "Jumpin'"
         },
         {
@@ -1494,17 +1494,17 @@
       "tokens": [
         {
           "surface": "La,",
-          "translationFa": "La,",
+          "translationFa": "لا",
           "translationEn": "La,"
         },
         {
           "surface": "la-la,",
-          "translationFa": "la-la,",
+          "translationFa": "لا-لا",
           "translationEn": "la-la,"
         },
         {
           "surface": "la-la",
-          "translationFa": "la-la",
+          "translationFa": "لا-لا",
           "translationEn": "la-la"
         }
       ]
@@ -1549,22 +1549,22 @@
       "tokens": [
         {
           "surface": "La,",
-          "translationFa": "La,",
+          "translationFa": "لا",
           "translationEn": "La,"
         },
         {
           "surface": "la-la,",
-          "translationFa": "la-la,",
+          "translationFa": "لا-لا",
           "translationEn": "la-la,"
         },
         {
           "surface": "la-la,",
-          "translationFa": "la-la,",
+          "translationFa": "لا-لا",
           "translationEn": "la-la,"
         },
         {
           "surface": "la",
-          "translationFa": "la",
+          "translationFa": "لا",
           "translationEn": "la"
         }
       ]
@@ -2015,7 +2015,7 @@
       "normalizedKey": "dreams",
       "translationFa": "رویاها",
       "translationEn": "dreams",
-      "faReading": "dرایmz",
+      "faReading": "درایمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -2958,7 +2958,7 @@
       "normalizedKey": "flames",
       "translationFa": "شعله‌ها",
       "translationEn": "flames",
-      "faReading": "flاِیmz",
+      "faReading": "فلاِیمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -3088,7 +3088,7 @@
       "normalizedKey": "trees",
       "translationFa": "درختان",
       "translationEn": "trees",
-      "faReading": "tرایz",
+      "faReading": "ترایز",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3111,9 +3111,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "بال‌هات رو باز کن.",
-        "translationFa": "Spread your wings.",
-        "translationEn": "بال‌هات رو باز کن."
+        "text": "She spread jam on the toast.",
+        "translationFa": "مربا روی نان تست مالید.",
+        "translationEn": "She spread jam on the toast."
       },
       "tables": [
         {
@@ -3512,7 +3512,7 @@
       "normalizedKey": "upon",
       "translationFa": "بر؛ روی",
       "translationEn": "upon",
-      "faReading": "اَpآn",
+      "faReading": "اَپآن",
       "partFa": "حرف اضافه",
       "partEn": "preposition",
       "tone": "blue",
@@ -3749,9 +3749,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "عمیق توی عشق.",
-        "translationFa": "Deep into love.",
-        "translationEn": "عمیق توی عشق."
+        "text": "The water is deep here.",
+        "translationFa": "آب اینجا عمیق است.",
+        "translationEn": "The water is deep here."
       }
     },
     {
@@ -4268,13 +4268,13 @@
           "text": "brook",
           "translationFa": "brook",
           "translationEn": "brook",
-          "faReading": "brook"
+          "faReading": "بروک"
         },
         {
           "text": "creek",
           "translationFa": "creek",
           "translationEn": "creek",
-          "faReading": "creek"
+          "faReading": "کریک"
         }
       ]
     },
@@ -4414,7 +4414,7 @@
       "normalizedKey": "wanted",
       "translationFa": "می‌خواست",
       "translationEn": "wanted",
-      "faReading": "wآntاِd",
+      "faReading": "وآنتاِد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -4852,7 +4852,7 @@
       "normalizedKey": "weight",
       "translationFa": "وزن",
       "translationEn": "weight",
-      "faReading": "wاِیt",
+      "faReading": "واِیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4875,9 +4875,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "حس کردنِ بهشت.",
-        "translationFa": "Feel the paradise.",
-        "translationEn": "حس کردنِ بهشت."
+        "text": "The island felt like paradise.",
+        "translationFa": "جزیره مثل بهشت بود.",
+        "translationEn": "The island felt like paradise."
       }
     },
     {
@@ -5095,9 +5095,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "با سردی شروع شد.",
-        "translationFa": "Started cold.",
-        "translationEn": "با سردی شروع شد."
+        "text": "Started cold.",
+        "translationFa": "با سردی شروع شد.",
+        "translationEn": "Started cold."
       },
       "synonyms": [
         {

@@ -9453,8 +9453,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Who ___ you’re not perfect?",
-      "promptEn": "Who ___ you’re not perfect?",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Who ___ you’re not perfect?",
+      "promptEn": "Choose the correct form: Who ___ you’re not perfect?",
       "options": [
         {
           "id": "o-1",
@@ -9517,8 +9517,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "You ___ me insecure.",
-      "promptEn": "You ___ me insecure.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: You ___ me insecure.",
+      "promptEn": "Choose the correct form: You ___ me insecure.",
       "options": [
         {
           "id": "o-1",
@@ -9581,8 +9581,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "They keep ___ out the truth.",
-      "promptEn": "They keep ___ out the truth.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: They keep ___ out the truth.",
+      "promptEn": "Choose the correct form: They keep ___ out the truth.",
       "options": [
         {
           "id": "o-1",
@@ -9614,8 +9614,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Won’t let you ___ the sky.",
-      "promptEn": "Won’t let you ___ the sky.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Won’t let you ___ the sky.",
+      "promptEn": "Choose the correct form: Won’t let you ___ the sky.",
       "options": [
         {
           "id": "o-1",

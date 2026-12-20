@@ -48,7 +48,7 @@
       "tokens": [
         {
           "surface": "Ooh-oh,",
-          "translationFa": "Ooh-oh,",
+          "translationFa": "اوه-اوه",
           "translationEn": "Ooh-oh,"
         },
         {
@@ -73,7 +73,7 @@
         },
         {
           "surface": "admit,",
-          "translationFa": "admit,",
+          "translationFa": "اعتراف کردن",
           "translationEn": "admit,"
         },
         {
@@ -318,7 +318,7 @@
         },
         {
           "surface": "mmh",
-          "translationFa": "mmh",
+          "translationFa": "م-م",
           "translationEn": "mmh"
         }
       ]
@@ -361,7 +361,7 @@
         },
         {
           "surface": "honestly",
-          "translationFa": "honestly",
+          "translationFa": "صادقانه",
           "translationEn": "honestly"
         }
       ]
@@ -700,7 +700,7 @@
         },
         {
           "surface": "actin'",
-          "translationFa": "actin'",
+          "translationFa": "رفتار کردن",
           "translationEn": "actin'"
         },
         {
@@ -711,12 +711,12 @@
         },
         {
           "surface": "shady",
-          "translationFa": "shady",
+          "translationFa": "مشکوک",
           "translationEn": "shady"
         },
         {
           "surface": "(shady)",
-          "translationFa": "(shady)",
+          "translationFa": "مشکوک",
           "translationEn": "(shady)"
         }
       ]
@@ -773,7 +773,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh"
         },
         {
@@ -792,12 +792,12 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-hoo",
-          "translationFa": "Ooh-ooh-hoo",
+          "translationFa": "اوه-اوه-هو",
           "translationEn": "Ooh-ooh-hoo"
         },
         {
           "surface": "(encore)",
-          "translationFa": "(encore)",
+          "translationFa": "آنکور",
           "translationEn": "(encore)"
         }
       ]
@@ -810,7 +810,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh-hoo-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh-hoo-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه-هو-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh-hoo-ooh-ooh"
         }
       ]
@@ -829,7 +829,7 @@
         },
         {
           "surface": "admit",
-          "translationFa": "admit",
+          "translationFa": "اعتراف کردن",
           "translationEn": "admit"
         },
         {
@@ -840,7 +840,7 @@
         },
         {
           "surface": "admit),",
-          "translationFa": "admit),",
+          "translationFa": "اعتراف کردن",
           "translationEn": "admit),"
         },
         {
@@ -955,7 +955,7 @@
         },
         {
           "surface": "mmh",
-          "translationFa": "mmh",
+          "translationFa": "م-م",
           "translationEn": "mmh"
         }
       ]
@@ -1078,7 +1078,7 @@
         },
         {
           "surface": "oh-yeah",
-          "translationFa": "oh-yeah",
+          "translationFa": "اوه-آره",
           "translationEn": "oh-yeah"
         }
       ]
@@ -1121,7 +1121,7 @@
         },
         {
           "surface": "honestly",
-          "translationFa": "honestly",
+          "translationFa": "صادقانه",
           "translationEn": "honestly"
         }
       ]
@@ -1308,7 +1308,7 @@
         },
         {
           "surface": "huh",
-          "translationFa": "huh",
+          "translationFa": "ها؟",
           "translationEn": "huh"
         }
       ]
@@ -1477,7 +1477,7 @@
         },
         {
           "surface": "actin'",
-          "translationFa": "actin'",
+          "translationFa": "رفتار کردن",
           "translationEn": "actin'"
         },
         {
@@ -1488,12 +1488,12 @@
         },
         {
           "surface": "shady",
-          "translationFa": "shady",
+          "translationFa": "مشکوک",
           "translationEn": "shady"
         },
         {
           "surface": "(shady)",
-          "translationFa": "(shady)",
+          "translationFa": "مشکوک",
           "translationEn": "(shady)"
         }
       ]
@@ -1556,7 +1556,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh"
         },
         {
@@ -1575,12 +1575,12 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-hoo",
-          "translationFa": "Ooh-ooh-hoo",
+          "translationFa": "اوه-اوه-هو",
           "translationEn": "Ooh-ooh-hoo"
         },
         {
           "surface": "(encore)",
-          "translationFa": "(encore)",
+          "translationFa": "آنکور",
           "translationEn": "(encore)"
         }
       ]
@@ -1593,7 +1593,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh-hoo-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh-hoo-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه-هو-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh-hoo-ooh-ooh"
         }
       ]
@@ -1662,12 +1662,12 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh"
         },
         {
           "surface": "(woo)",
-          "translationFa": "(woo)",
+          "translationFa": "وو",
           "translationEn": "(woo)"
         }
       ]
@@ -1680,7 +1680,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh,",
-          "translationFa": "Ooh-ooh-ooh,",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh,"
         },
         {
@@ -1729,7 +1729,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh-hoo-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh-hoo-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه-هو-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh-hoo-ooh-ooh"
         }
       ]
@@ -1772,7 +1772,7 @@
         },
         {
           "surface": "honestly",
-          "translationFa": "honestly",
+          "translationFa": "صادقانه",
           "translationEn": "honestly"
         }
       ]
@@ -2117,7 +2117,7 @@
         },
         {
           "surface": "actin'",
-          "translationFa": "actin'",
+          "translationFa": "رفتار کردن",
           "translationEn": "actin'"
         },
         {
@@ -2128,12 +2128,12 @@
         },
         {
           "surface": "shady",
-          "translationFa": "shady",
+          "translationFa": "مشکوک",
           "translationEn": "shady"
         },
         {
           "surface": "(shady)",
-          "translationFa": "(shady)",
+          "translationFa": "مشکوک",
           "translationEn": "(shady)"
         }
       ]
@@ -2184,7 +2184,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh,",
-          "translationFa": "Ooh-ooh-ooh,",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh,"
         },
         {
@@ -2245,12 +2245,12 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-hoo,",
-          "translationFa": "Ooh-ooh-hoo,",
+          "translationFa": "اوه-اوه-هو",
           "translationEn": "Ooh-ooh-hoo,"
         },
         {
           "surface": "encore",
-          "translationFa": "encore",
+          "translationFa": "آنکور",
           "translationEn": "encore"
         },
         {
@@ -2299,7 +2299,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh-hoo-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh-hoo-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه-هو-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh-hoo-ooh-ooh"
         }
       ]
@@ -2368,7 +2368,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh"
         },
         {
@@ -2423,12 +2423,12 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh-ooh,",
-          "translationFa": "Ooh-ooh-ooh-ooh,",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh-ooh,"
         },
         {
           "surface": "encore",
-          "translationFa": "encore",
+          "translationFa": "آنکور",
           "translationEn": "encore"
         },
         {
@@ -2477,7 +2477,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh-hoo-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh-hoo-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه-هو-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh-hoo-ooh-ooh"
         },
         {
@@ -2494,7 +2494,7 @@
         },
         {
           "surface": "actin'",
-          "translationFa": "actin'",
+          "translationFa": "رفتار کردن",
           "translationEn": "actin'"
         },
         {
@@ -2505,7 +2505,7 @@
         },
         {
           "surface": "shady)",
-          "translationFa": "shady)",
+          "translationFa": "مشکوک",
           "translationEn": "shady)"
         }
       ]
@@ -2570,7 +2570,7 @@
       "normalizedKey": "alright",
       "translationFa": "خوب",
       "translationEn": "alright",
-      "faReading": "آlرآیt",
+      "faReading": "آلرآیت",
       "partFa": "صفت / حرف ندا",
       "partEn": "adjective / interjection",
       "tone": "blue",
@@ -3191,7 +3191,7 @@
       "normalizedKey": "gone",
       "translationFa": "رفته",
       "translationEn": "gone",
-      "faReading": "ɡآn",
+      "faReading": "گآن",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "past participle / adjective",
       "tone": "blue",
@@ -3601,7 +3601,7 @@
       "normalizedKey": "involved",
       "translationFa": "درگیر",
       "translationEn": "involved",
-      "faReading": "اِnvآlvd",
+      "faReading": "اِنوآلود",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -4194,9 +4194,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عذرخواهی‌هات رو بگیر.",
-        "translationFa": "Take your apologies.",
-        "translationEn": "عذرخواهی‌هات رو بگیر."
+        "text": "Take your apologies.",
+        "translationFa": "عذرخواهی‌هات رو بگیر.",
+        "translationEn": "Take your apologies."
       }
     },
     {
@@ -4393,9 +4393,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه راهِ طولانی.",
-        "translationFa": "A long way.",
-        "translationEn": "یه راهِ طولانی."
+        "text": "A long way.",
+        "translationFa": "یه راهِ طولانی.",
+        "translationEn": "A long way."
       },
       "synonyms": [
         {
@@ -5095,9 +5095,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تقصیر خودت نیست.",
-        "translationFa": "It's not your fault.",
-        "translationEn": "تقصیر خودت نیست."
+        "text": "It's not your fault what happened.",
+        "translationFa": "تقصیر تو نیست که اینطوری شد.",
+        "translationEn": "It's not your fault what happened."
       }
     },
     {
@@ -5106,7 +5106,7 @@
       "normalizedKey": "believe",
       "translationFa": "باور کردن",
       "translationEn": "believe",
-      "faReading": "bاِlایv",
+      "faReading": "باِلایو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",

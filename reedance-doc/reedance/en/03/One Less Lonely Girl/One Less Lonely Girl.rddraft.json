@@ -450,7 +450,7 @@
         },
         {
           "surface": "honest",
-          "translationFa": "honest",
+          "translationFa": "صادق",
           "translationEn": "honest"
         },
         {
@@ -1619,7 +1619,7 @@
         },
         {
           "surface": "14th",
-          "translationFa": "14th",
+          "translationFa": "چهاردهم",
           "translationEn": "14th"
         },
         {
@@ -1630,7 +1630,7 @@
         },
         {
           "surface": "February",
-          "translationFa": "February",
+          "translationFa": "فوریه",
           "translationEn": "February"
         }
       ]
@@ -1705,7 +1705,7 @@
         },
         {
           "surface": "dinner",
-          "translationFa": "dinner",
+          "translationFa": "شام",
           "translationEn": "dinner"
         },
         {
@@ -1722,7 +1722,7 @@
         },
         {
           "surface": "dinner",
-          "translationFa": "dinner",
+          "translationFa": "شام",
           "translationEn": "dinner"
         },
         {
@@ -1803,7 +1803,7 @@
         },
         {
           "surface": "torn",
-          "translationFa": "torn",
+          "translationFa": "پاره شده",
           "translationEn": "torn"
         },
         {
@@ -1832,7 +1832,7 @@
         },
         {
           "surface": "taping",
-          "translationFa": "taping",
+          "translationFa": "چسباندن",
           "translationEn": "taping"
         },
         {
@@ -2851,7 +2851,7 @@
         },
         {
           "surface": "fix",
-          "translationFa": "fix",
+          "translationFa": "درست کردن",
           "translationEn": "fix"
         },
         {
@@ -3184,7 +3184,7 @@
         },
         {
           "surface": "key",
-          "translationFa": "key",
+          "translationFa": "کلید",
           "translationEn": "key"
         }
       ]
@@ -4513,7 +4513,7 @@
       "normalizedKey": "alright",
       "translationFa": "خوب",
       "translationEn": "alright",
-      "faReading": "آlرآیt",
+      "faReading": "آلرآیت",
       "partFa": "صفت / حرف ندا",
       "partEn": "adjective / interjection",
       "tone": "blue",
@@ -4530,7 +4530,7 @@
       "normalizedKey": "let's",
       "translationFa": "بیا",
       "translationEn": "let's",
-      "faReading": "lاِts",
+      "faReading": "لاِتس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4799,7 +4799,7 @@
       "normalizedKey": "less",
       "translationFa": "کمتر",
       "translationEn": "less",
-      "faReading": "lاِs",
+      "faReading": "لاِس",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5285,7 +5285,7 @@
       "normalizedKey": "shoulders",
       "translationFa": "شانه‌ها",
       "translationEn": "shoulders",
-      "faReading": "شاُوldاِرz",
+      "faReading": "شاُولداِرز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -6042,9 +6042,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "کیسه‌های کاغذی.",
-        "translationFa": "Paper bags.",
-        "translationEn": "کیسه‌های کاغذی."
+        "text": "Paper bags.",
+        "translationFa": "کیسه‌های کاغذی.",
+        "translationEn": "Paper bags."
       }
     },
     {
@@ -6059,9 +6059,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "آلبوم رو جمع کردم.",
-        "translationFa": "Packed up the album.",
-        "translationEn": "آلبوم رو جمع کردم."
+        "text": "Packed up the album.",
+        "translationFa": "آلبوم رو جمع کردم.",
+        "translationEn": "Packed up the album."
       },
       "tables": [
         {
@@ -6427,9 +6427,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -7032,7 +7032,7 @@
       "normalizedKey": "faces",
       "translationFa": "چهرهها",
       "translationEn": "faces",
-      "faReading": "fاِیsاَz",
+      "faReading": "فاِیساَز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -7879,7 +7879,7 @@
       "normalizedKey": "christmas",
       "translationFa": "کریسمس",
       "translationEn": "christmas",
-      "faReading": "kراِsmاَs",
+      "faReading": "کراِسماَس",
       "partFa": "اسم خاص / اسم",
       "partEn": "proper noun / noun",
       "tone": "blue",
@@ -7963,7 +7963,7 @@
       "normalizedKey": "spend",
       "translationFa": "خرج‌کردن؛ گذراندن",
       "translationEn": "spend",
-      "faReading": "spاِnd",
+      "faReading": "سپاِند",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8096,7 +8096,7 @@
       "normalizedKey": "dates",
       "translationFa": "قرارها؛ تاریخ‌ها",
       "translationEn": "dates",
-      "faReading": "dاِیts",
+      "faReading": "داِیتس",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -8229,9 +8229,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "روی دوشش (کارهایی که داره).",
-        "translationFa": "On her plate.",
-        "translationEn": "روی دوشش (کارهایی که داره)."
+        "text": "On her plate.",
+        "translationFa": "روی دوشش (کارهایی که داره).",
+        "translationEn": "On her plate."
       }
     },
     {
@@ -8424,9 +8424,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "غذای چینی.",
-        "translationFa": "Chinese food.",
-        "translationEn": "غذای چینی."
+        "text": "Chinese food.",
+        "translationFa": "غذای چینی.",
+        "translationEn": "Chinese food."
       }
     },
     {
@@ -8441,9 +8441,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی یه عکس.",
-        "translationFa": "In a photograph.",
-        "translationEn": "توی یه عکس."
+        "text": "She framed the old photograph.",
+        "translationFa": "عکس قدیمی رو قاب کرد.",
+        "translationEn": "She framed the old photograph."
       }
     },
     {
@@ -8519,9 +8519,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "در رو قفل کن.",
-        "translationFa": "Lock the door.",
-        "translationEn": "در رو قفل کن."
+        "text": "Someone is at the door.",
+        "translationFa": "کسی پشت در است.",
+        "translationEn": "Someone is at the door."
       }
     },
     {
@@ -8820,7 +8820,7 @@
       "normalizedKey": "brand",
       "translationFa": "برند؛ نام تجاری",
       "translationEn": "brand",
-      "faReading": "bراَnd",
+      "faReading": "براَند",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -9067,7 +9067,7 @@
       "normalizedKey": "believe",
       "translationFa": "باور کردن",
       "translationEn": "believe",
-      "faReading": "bاِlایv",
+      "faReading": "باِلایو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -9506,7 +9506,7 @@
       "normalizedKey": "locked",
       "translationFa": "قفل‌شده",
       "translationEn": "locked",
-      "faReading": "lآkt",
+      "faReading": "لآکت",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",

@@ -78,17 +78,17 @@
         },
         {
           "surface": "L.E.S.,",
-          "translationFa": "L.E.S.,",
+          "translationFa": "پایین شرقی (منطقهٔ نیویورک)",
           "translationEn": "L.E.S.,"
         },
         {
           "surface": "playin'",
-          "translationFa": "playin'",
+          "translationFa": "بازی کردن",
           "translationEn": "playin'"
         },
         {
           "surface": "pool",
-          "translationFa": "pool",
+          "translationFa": "بلیارد",
           "translationEn": "pool"
         }
       ]
@@ -119,7 +119,7 @@
         },
         {
           "surface": "copper",
-          "translationFa": "copper",
+          "translationFa": "مس",
           "translationEn": "copper"
         },
         {
@@ -142,7 +142,7 @@
         },
         {
           "surface": "chugged",
-          "translationFa": "chugged",
+          "translationFa": "سرکشیدن",
           "translationEn": "chugged"
         },
         {
@@ -153,12 +153,12 @@
         },
         {
           "surface": "Mexican",
-          "translationFa": "Mexican",
+          "translationFa": "مکزیکی",
           "translationEn": "Mexican"
         },
         {
           "surface": "mule",
-          "translationFa": "mule",
+          "translationFa": "الاغ",
           "translationEn": "mule"
         }
       ]
@@ -177,7 +177,7 @@
         },
         {
           "surface": "danger,",
-          "translationFa": "danger,",
+          "translationFa": "خطر",
           "translationEn": "danger,"
         },
         {
@@ -262,7 +262,7 @@
         },
         {
           "surface": "risk,",
-          "translationFa": "risk,",
+          "translationFa": "خطر",
           "translationEn": "risk,"
         },
         {
@@ -279,7 +279,7 @@
         },
         {
           "surface": "exception,",
-          "translationFa": "exception,",
+          "translationFa": "استثنا",
           "translationEn": "exception,"
         },
         {
@@ -358,7 +358,7 @@
         },
         {
           "surface": "nice?",
-          "translationFa": "nice?",
+          "translationFa": "خوب",
           "translationEn": "nice?"
         }
       ]
@@ -425,7 +425,7 @@
         },
         {
           "surface": "twice",
-          "translationFa": "twice",
+          "translationFa": "دو بار",
           "translationEn": "twice"
         }
       ]
@@ -578,7 +578,7 @@
         },
         {
           "surface": "four)",
-          "translationFa": "four)",
+          "translationFa": "چهار",
           "translationEn": "four)"
         },
         {
@@ -645,7 +645,7 @@
         },
         {
           "surface": "(ay)",
-          "translationFa": "(ay)",
+          "translationFa": "اِی",
           "translationEn": "(ay)"
         }
       ]
@@ -676,7 +676,7 @@
         },
         {
           "surface": "gray",
-          "translationFa": "gray",
+          "translationFa": "خاکستری",
           "translationEn": "gray"
         },
         {
@@ -763,7 +763,7 @@
       "tokens": [
         {
           "surface": "Sharin'",
-          "translationFa": "Sharin'",
+          "translationFa": "به اشتراک گذاشتن",
           "translationEn": "Sharin'"
         },
         {
@@ -786,7 +786,7 @@
         },
         {
           "surface": "porch",
-          "translationFa": "porch",
+          "translationFa": "ایوان",
           "translationEn": "porch"
         },
         {
@@ -809,7 +809,7 @@
         },
         {
           "surface": "nice?)",
-          "translationFa": "nice?)",
+          "translationFa": "خوب",
           "translationEn": "nice?)"
         }
       ]
@@ -996,7 +996,7 @@
         },
         {
           "surface": "gray",
-          "translationFa": "gray",
+          "translationFa": "خاکستری",
           "translationEn": "gray"
         },
         {
@@ -1143,7 +1143,7 @@
         },
         {
           "surface": "hypnotize",
-          "translationFa": "hypnotize",
+          "translationFa": "مسحور کردن",
           "translationEn": "hypnotize"
         },
         {
@@ -1240,7 +1240,7 @@
         },
         {
           "surface": "drifted",
-          "translationFa": "drifted",
+          "translationFa": "سرگردان شدن",
           "translationEn": "drifted"
         },
         {
@@ -1301,7 +1301,7 @@
         },
         {
           "surface": "drift",
-          "translationFa": "drift",
+          "translationFa": "سرگردانی",
           "translationEn": "drift"
         },
         {
@@ -1338,7 +1338,7 @@
       "tokens": [
         {
           "surface": "Disassociation",
-          "translationFa": "Disassociation",
+          "translationFa": "جدایی ذهنی",
           "translationEn": "Disassociation"
         },
         {
@@ -1367,7 +1367,7 @@
         },
         {
           "surface": "detaching",
-          "translationFa": "detaching",
+          "translationFa": "جدایی",
           "translationEn": "detaching"
         }
       ]
@@ -1440,7 +1440,7 @@
         },
         {
           "surface": "captions",
-          "translationFa": "captions",
+          "translationFa": "زیرنویس‌ها",
           "translationEn": "captions"
         }
       ]
@@ -1453,7 +1453,7 @@
       "tokens": [
         {
           "surface": "Projecting",
-          "translationFa": "Projecting",
+          "translationFa": "انتساب دادن",
           "translationEn": "Projecting"
         },
         {
@@ -1470,12 +1470,12 @@
         },
         {
           "surface": "defence",
-          "translationFa": "defence",
+          "translationFa": "دفاع",
           "translationEn": "defence"
         },
         {
           "surface": "mechanisms",
-          "translationFa": "mechanisms",
+          "translationFa": "سازوکارها",
           "translationEn": "mechanisms"
         }
       ]
@@ -1494,7 +1494,7 @@
         },
         {
           "surface": "parallel",
-          "translationFa": "parallel",
+          "translationFa": "موازی",
           "translationEn": "parallel"
         },
         {
@@ -1511,12 +1511,12 @@
         },
         {
           "surface": "identical",
-          "translationFa": "identical",
+          "translationFa": "یکسان",
           "translationEn": "identical"
         },
         {
           "surface": "prisms",
-          "translationFa": "prisms",
+          "translationFa": "منشورها",
           "translationEn": "prisms"
         }
       ]
@@ -1669,7 +1669,7 @@
         },
         {
           "surface": "delusional?",
-          "translationFa": "delusional?",
+          "translationFa": "توهمی",
           "translationEn": "delusional?"
         }
       ]
@@ -1688,7 +1688,7 @@
         },
         {
           "surface": "scary",
-          "translationFa": "scary",
+          "translationFa": "ترسناک",
           "translationEn": "scary"
         },
         {
@@ -1809,7 +1809,7 @@
         },
         {
           "surface": "institutional,",
-          "translationFa": "institutional,",
+          "translationFa": "نهادی",
           "translationEn": "institutional,"
         },
         {
@@ -2010,12 +2010,12 @@
       "tokens": [
         {
           "surface": "Losin'",
-          "translationFa": "Losin'",
+          "translationFa": "از دست دادن",
           "translationEn": "Losin'"
         },
         {
           "surface": "track",
-          "translationFa": "track",
+          "translationFa": "آهنگ",
           "translationEn": "track"
         },
         {
@@ -2276,7 +2276,7 @@
         },
         {
           "surface": "gray",
-          "translationFa": "gray",
+          "translationFa": "خاکستری",
           "translationEn": "gray"
         },
         {
@@ -2357,7 +2357,7 @@
       "tokens": [
         {
           "surface": "Sharin'",
-          "translationFa": "Sharin'",
+          "translationFa": "به اشتراک گذاشتن",
           "translationEn": "Sharin'"
         },
         {
@@ -2380,7 +2380,7 @@
         },
         {
           "surface": "porch",
-          "translationFa": "porch",
+          "translationFa": "ایوان",
           "translationEn": "porch"
         },
         {
@@ -2403,7 +2403,7 @@
         },
         {
           "surface": "nice?)",
-          "translationFa": "nice?)",
+          "translationFa": "خوب",
           "translationEn": "nice?)"
         }
       ]
@@ -2578,7 +2578,7 @@
         },
         {
           "surface": "gray",
-          "translationFa": "gray",
+          "translationFa": "خاکستری",
           "translationEn": "gray"
         },
         {
@@ -2677,7 +2677,7 @@
         },
         {
           "surface": "gray",
-          "translationFa": "gray",
+          "translationFa": "خاکستری",
           "translationEn": "gray"
         },
         {
@@ -2758,7 +2758,7 @@
       "tokens": [
         {
           "surface": "Sharin'",
-          "translationFa": "Sharin'",
+          "translationFa": "به اشتراک گذاشتن",
           "translationEn": "Sharin'"
         },
         {
@@ -2781,7 +2781,7 @@
         },
         {
           "surface": "porch",
-          "translationFa": "porch",
+          "translationFa": "ایوان",
           "translationEn": "porch"
         }
       ]
@@ -2956,7 +2956,7 @@
         },
         {
           "surface": "gray",
-          "translationFa": "gray",
+          "translationFa": "خاکستری",
           "translationEn": "gray"
         },
         {
@@ -3162,7 +3162,7 @@
       "normalizedKey": "held",
       "translationFa": "نگه‌داشت",
       "translationEn": "held",
-      "faReading": "hاِld",
+      "faReading": "هاِلد",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3287,9 +3287,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "لیوان‌ها رو بدزد.",
-        "translationFa": "Steal the cups.",
-        "translationEn": "لیوان‌ها رو بدزد."
+        "text": "She washed the cups and put them away.",
+        "translationFa": "فنجون‌ها رو شست و جاشون گذاشت.",
+        "translationEn": "She washed the cups and put them away."
       }
     },
     {
@@ -4044,7 +4044,7 @@
       "normalizedKey": "together",
       "translationFa": "باهم",
       "translationEn": "together",
-      "faReading": "tاَɡاِذاِر",
+      "faReading": "تاَگاِذاِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -5171,9 +5171,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "سیگارهای دست‌پیچ.",
-        "translationFa": "Hand-rolled cigarettes.",
-        "translationEn": "سیگارهای دست‌پیچ."
+        "text": "He finally quit cigarettes last year.",
+        "translationFa": "بالاخره پارسال سیگار رو کنار گذاشت.",
+        "translationEn": "He finally quit cigarettes last year."
       }
     },
     {
@@ -5182,7 +5182,7 @@
       "normalizedKey": "lips",
       "translationFa": "لب‌ها",
       "translationEn": "lips",
-      "faReading": "lاِps",
+      "faReading": "لاِپس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5205,9 +5205,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "پام اذیت می‌کنه.",
-        "translationFa": "My leg hurts.",
-        "translationEn": "پام اذیت می‌کنه."
+        "text": "My leg hurts.",
+        "translationFa": "پام اذیت می‌کنه.",
+        "translationEn": "My leg hurts."
       }
     },
     {
@@ -5586,9 +5586,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "روحت.",
-        "translationFa": "Your soul.",
-        "translationEn": "روحت."
+        "text": "Your soul.",
+        "translationFa": "روحت.",
+        "translationEn": "Your soul."
       }
     },
     {
@@ -5967,7 +5967,7 @@
       "normalizedKey": "apart",
       "translationFa": "جدا",
       "translationEn": "apart",
-      "faReading": "اَpآرt",
+      "faReading": "اَپآرت",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -6071,7 +6071,7 @@
       "normalizedKey": "read",
       "translationFa": "خواندن",
       "translationEn": "read",
-      "faReading": "راِd",
+      "faReading": "راِد",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6186,9 +6186,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "بین حالا و اون موقع.",
-        "translationFa": "Between now and then.",
-        "translationEn": "بین حالا و اون موقع."
+        "text": "In between the lights.",
+        "translationFa": "بینِ چراغ‌ها.",
+        "translationEn": "In between the lights."
       }
     },
     {
@@ -6338,7 +6338,7 @@
       "normalizedKey": "really",
       "translationFa": "واقعاً",
       "translationEn": "really",
-      "faReading": "راِlای",
+      "faReading": "راِلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -6702,7 +6702,7 @@
       "normalizedKey": "locked",
       "translationFa": "قفل‌شده",
       "translationEn": "locked",
-      "faReading": "lآkt",
+      "faReading": "لآکت",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -7039,9 +7039,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "یه نفر تو فضا.",
-        "translationFa": "One in the space.",
-        "translationEn": "یه نفر تو فضا."
+        "text": "There isn't enough space for a desk.",
+        "translationFa": "جای کافی برای میز نیست.",
+        "translationEn": "There isn't enough space for a desk."
       }
     },
     {

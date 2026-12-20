@@ -282,7 +282,7 @@
         },
         {
           "surface": "(eh)",
-          "translationFa": "(eh)",
+          "translationFa": "اِه",
           "translationEn": "(eh)"
         }
       ]
@@ -349,7 +349,7 @@
         },
         {
           "surface": "(eh)",
-          "translationFa": "(eh)",
+          "translationFa": "اِه",
           "translationEn": "(eh)"
         }
       ]
@@ -386,7 +386,7 @@
         },
         {
           "surface": "strength",
-          "translationFa": "strength",
+          "translationFa": "استحکام",
           "translationEn": "strength"
         },
         {
@@ -415,7 +415,7 @@
         },
         {
           "surface": "(eh)",
-          "translationFa": "(eh)",
+          "translationFa": "اِه",
           "translationEn": "(eh)"
         }
       ]
@@ -452,7 +452,7 @@
         },
         {
           "surface": "point",
-          "translationFa": "point",
+          "translationFa": "نکته",
           "translationEn": "point"
         },
         {
@@ -469,12 +469,12 @@
         },
         {
           "surface": "return",
-          "translationFa": "return",
+          "translationFa": "بازگشت",
           "translationEn": "return"
         },
         {
           "surface": "(eh)",
-          "translationFa": "(eh)",
+          "translationFa": "اِه",
           "translationEn": "(eh)"
         }
       ]
@@ -561,12 +561,12 @@
         },
         {
           "surface": "attack",
-          "translationFa": "attack",
+          "translationFa": "حمله",
           "translationEn": "attack"
         },
         {
           "surface": "(attack)",
-          "translationFa": "(attack)",
+          "translationFa": "حمله",
           "translationEn": "(attack)"
         }
       ]
@@ -629,7 +629,7 @@
         },
         {
           "surface": "destiny",
-          "translationFa": "destiny",
+          "translationFa": "سرنوشت",
           "translationEn": "destiny"
         }
       ]
@@ -972,7 +972,7 @@
       "tokens": [
         {
           "surface": "Ne-never",
-          "translationFa": "Ne-never",
+          "translationFa": "ن-نه (تکرار)",
           "translationEn": "Ne-never"
         },
         {
@@ -997,7 +997,7 @@
       "tokens": [
         {
           "surface": "Ne-never",
-          "translationFa": "Ne-never",
+          "translationFa": "ن-نه (تکرار)",
           "translationEn": "Ne-never"
         },
         {
@@ -1022,7 +1022,7 @@
       "tokens": [
         {
           "surface": "Ne-never",
-          "translationFa": "Ne-never",
+          "translationFa": "ن-نه (تکرار)",
           "translationEn": "Ne-never"
         },
         {
@@ -1145,12 +1145,12 @@
         },
         {
           "surface": "power",
-          "translationFa": "power",
+          "translationFa": "قدرت",
           "translationEn": "power"
         },
         {
           "surface": "(eh)",
-          "translationFa": "(eh)",
+          "translationFa": "اِه",
           "translationEn": "(eh)"
         }
       ]
@@ -1217,7 +1217,7 @@
         },
         {
           "surface": "(eh)",
-          "translationFa": "(eh)",
+          "translationFa": "اِه",
           "translationEn": "(eh)"
         }
       ]
@@ -1272,7 +1272,7 @@
         },
         {
           "surface": "tower",
-          "translationFa": "tower",
+          "translationFa": "برج",
           "translationEn": "tower"
         },
         {
@@ -1445,7 +1445,7 @@
         },
         {
           "surface": "attack",
-          "translationFa": "attack",
+          "translationFa": "حمله",
           "translationEn": "attack"
         },
         {
@@ -1532,7 +1532,7 @@
         },
         {
           "surface": "destiny",
-          "translationFa": "destiny",
+          "translationFa": "سرنوشت",
           "translationEn": "destiny"
         }
       ]
@@ -1931,12 +1931,12 @@
       "tokens": [
         {
           "surface": "J",
-          "translationFa": "J",
+          "translationFa": "جِی",
           "translationEn": "J"
         },
         {
           "surface": "Smith",
-          "translationFa": "Smith",
+          "translationFa": "اسمیت",
           "translationEn": "Smith"
         },
         {
@@ -1947,12 +1947,12 @@
         },
         {
           "surface": "JB,",
-          "translationFa": "JB,",
+          "translationFa": "جِی‌بی (جاستین بیبر)",
           "translationEn": "JB,"
         },
         {
           "surface": "uh-huh",
-          "translationFa": "uh-huh",
+          "translationFa": "آه-ها",
           "translationEn": "uh-huh"
         }
       ]
@@ -1971,17 +1971,17 @@
         },
         {
           "surface": "gotcha",
-          "translationFa": "gotcha",
+          "translationFa": "گرفتمت",
           "translationEn": "gotcha"
         },
         {
           "surface": "lil'",
-          "translationFa": "lil'",
+          "translationFa": "کوچولو",
           "translationEn": "lil'"
         },
         {
           "surface": "bro,",
-          "translationFa": "bro,",
+          "translationFa": "رفیق",
           "translationEn": "bro,"
         },
         {
@@ -1998,7 +1998,7 @@
         },
         {
           "surface": "handle",
-          "translationFa": "handle",
+          "translationFa": "کنار آمدن",
           "translationEn": "handle"
         },
         {
@@ -2029,7 +2029,7 @@
         },
         {
           "surface": "aight?",
-          "translationFa": "aight?",
+          "translationFa": "باشه",
           "translationEn": "aight?"
         },
         {
@@ -2046,7 +2046,7 @@
         },
         {
           "surface": "handle",
-          "translationFa": "handle",
+          "translationFa": "کنار آمدن",
           "translationEn": "handle"
         },
         {
@@ -2077,7 +2077,7 @@
         },
         {
           "surface": "bigger",
-          "translationFa": "bigger",
+          "translationFa": "بزرگ‌تر",
           "translationEn": "bigger"
         },
         {
@@ -2094,7 +2094,7 @@
         },
         {
           "surface": "taller",
-          "translationFa": "taller",
+          "translationFa": "بلندتر",
           "translationEn": "taller"
         },
         {
@@ -2273,7 +2273,7 @@
         },
         {
           "surface": "JB",
-          "translationFa": "JB",
+          "translationFa": "جِی‌بی (جاستین بیبر)",
           "translationEn": "JB"
         },
         {
@@ -2328,7 +2328,7 @@
         },
         {
           "surface": "chill,",
-          "translationFa": "chill,",
+          "translationFa": "آروم باش",
           "translationEn": "chill,"
         },
         {
@@ -2357,7 +2357,7 @@
         },
         {
           "surface": "sour",
-          "translationFa": "sour",
+          "translationFa": "ترش",
           "translationEn": "sour"
         },
         {
@@ -2368,7 +2368,7 @@
         },
         {
           "surface": "thrill",
-          "translationFa": "thrill",
+          "translationFa": "هیجان",
           "translationEn": "thrill"
         }
       ]
@@ -2387,12 +2387,12 @@
         },
         {
           "surface": "pun",
-          "translationFa": "pun",
+          "translationFa": "شوخی",
           "translationEn": "pun"
         },
         {
           "surface": "intended,",
-          "translationFa": "intended,",
+          "translationFa": "مورد نظر",
           "translationEn": "intended,"
         },
         {
@@ -2421,7 +2421,7 @@
         },
         {
           "surface": "power",
-          "translationFa": "power",
+          "translationFa": "قدرت",
           "translationEn": "power"
         },
         {
@@ -2452,7 +2452,7 @@
         },
         {
           "surface": "Luke",
-          "translationFa": "Luke",
+          "translationFa": "لوک",
           "translationEn": "Luke"
         },
         {
@@ -2499,7 +2499,7 @@
         },
         {
           "surface": "shove",
-          "translationFa": "shove",
+          "translationFa": "هل دادن",
           "translationEn": "shove"
         }
       ]
@@ -2518,7 +2518,7 @@
         },
         {
           "surface": "Kobe",
-          "translationFa": "Kobe",
+          "translationFa": "کوبی",
           "translationEn": "Kobe"
         },
         {
@@ -2535,12 +2535,12 @@
         },
         {
           "surface": "4th,",
-          "translationFa": "4th,",
+          "translationFa": "چهارم",
           "translationEn": "4th,"
         },
         {
           "surface": "ice",
-          "translationFa": "ice",
+          "translationFa": "یخ",
           "translationEn": "ice"
         },
         {
@@ -2657,7 +2657,7 @@
         },
         {
           "surface": "David",
-          "translationFa": "David",
+          "translationFa": "دیوید",
           "translationEn": "David"
         },
         {
@@ -2668,7 +2668,7 @@
         },
         {
           "surface": "Goliath,",
-          "translationFa": "Goliath,",
+          "translationFa": "غول",
           "translationEn": "Goliath,"
         },
         {
@@ -2679,7 +2679,7 @@
         },
         {
           "surface": "conquered",
-          "translationFa": "conquered",
+          "translationFa": "فتح کرد",
           "translationEn": "conquered"
         },
         {
@@ -2690,7 +2690,7 @@
         },
         {
           "surface": "giant",
-          "translationFa": "giant",
+          "translationFa": "غول",
           "translationEn": "giant"
         }
       ]
@@ -2813,7 +2813,7 @@
         },
         {
           "surface": "moons",
-          "translationFa": "moons",
+          "translationFa": "ماه‌ها",
           "translationEn": "moons"
         },
         {
@@ -2830,7 +2830,7 @@
         },
         {
           "surface": "land",
-          "translationFa": "land",
+          "translationFa": "فرود آمدن",
           "translationEn": "land"
         },
         {
@@ -3633,7 +3633,7 @@
       "tokens": [
         {
           "surface": "Ne-never",
-          "translationFa": "Ne-never",
+          "translationFa": "ن-نه (تکرار)",
           "translationEn": "Ne-never"
         },
         {
@@ -3676,7 +3676,7 @@
       "tokens": [
         {
           "surface": "Ne-never",
-          "translationFa": "Ne-never",
+          "translationFa": "ن-نه (تکرار)",
           "translationEn": "Ne-never"
         },
         {
@@ -3719,7 +3719,7 @@
       "tokens": [
         {
           "surface": "Ne-never",
-          "translationFa": "Ne-never",
+          "translationFa": "ن-نه (تکرار)",
           "translationEn": "Ne-never"
         },
         {
@@ -3806,7 +3806,7 @@
       "tokens": [
         {
           "surface": "Ne-never",
-          "translationFa": "Ne-never",
+          "translationFa": "ن-نه (تکرار)",
           "translationEn": "Ne-never"
         },
         {
@@ -3849,7 +3849,7 @@
       "tokens": [
         {
           "surface": "Ne-never",
-          "translationFa": "Ne-never",
+          "translationFa": "ن-نه (تکرار)",
           "translationEn": "Ne-never"
         },
         {
@@ -3904,7 +3904,7 @@
       "tokens": [
         {
           "surface": "Ne-never",
-          "translationFa": "Ne-never",
+          "translationFa": "ن-نه (تکرار)",
           "translationEn": "Ne-never"
         },
         {
@@ -5199,9 +5199,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به جرقه رسیدن.",
-        "translationFa": "Reach the spark.",
-        "translationEn": "به جرقه رسیدن."
+        "text": "Reach the spark.",
+        "translationFa": "به جرقه رسیدن.",
+        "translationEn": "Reach the spark."
       },
       "tables": [
         {
@@ -5421,7 +5421,7 @@
       "normalizedKey": "turning",
       "translationFa": "چرخاندن",
       "translationEn": "turning",
-      "faReading": "tاِرnاِنگ",
+      "faReading": "تاِرناِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -5527,9 +5527,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -6760,7 +6760,7 @@
       "normalizedKey": "climb",
       "translationFa": "بالارفتن",
       "translationEn": "climb",
-      "faReading": "klآیm",
+      "faReading": "کلآیم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7016,7 +7016,7 @@
       "normalizedKey": "sea",
       "translationFa": "دریا",
       "translationEn": "sea",
-      "faReading": "sای",
+      "faReading": "سای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7527,7 +7527,7 @@
       "normalizedKey": "bit",
       "translationFa": "کمی؛ تکه",
       "translationEn": "bit",
-      "faReading": "bاِt",
+      "faReading": "باِت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7635,9 +7635,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه راهِ طولانی.",
-        "translationFa": "A long way.",
-        "translationEn": "یه راهِ طولانی."
+        "text": "A long way.",
+        "translationFa": "یه راهِ طولانی.",
+        "translationEn": "A long way."
       },
       "synonyms": [
         {
@@ -7683,9 +7683,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی آهنگ.",
-        "translationFa": "In the song.",
-        "translationEn": "توی آهنگ."
+        "text": "In the song.",
+        "translationFa": "توی آهنگ.",
+        "translationEn": "In the song."
       }
     },
     {
@@ -7762,9 +7762,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "این آدم‌ها منو بزرگ کردن.",
-        "translationFa": "These people raised me.",
-        "translationEn": "این آدم‌ها منو بزرگ کردن."
+        "text": "She raised her hand to ask.",
+        "translationFa": "دستش رو بلند کرد تا بپرسه.",
+        "translationEn": "She raised her hand to ask."
       },
       "tables": [
         {
@@ -8217,7 +8217,7 @@
       "normalizedKey": "blood",
       "translationFa": "خون",
       "translationEn": "blood",
-      "faReading": "blاَd",
+      "faReading": "بلاَد",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8234,7 +8234,7 @@
       "normalizedKey": "let's",
       "translationFa": "بیا",
       "translationEn": "let's",
-      "faReading": "lاِts",
+      "faReading": "لاِتس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8700,9 +8700,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "برای خراب کردن به دنیا اومدم.",
-        "translationFa": "I was born to ruin.",
-        "translationEn": "برای خراب کردن به دنیا اومدم."
+        "text": "My cousin was born in July.",
+        "translationFa": "پسرعموم توی تیرماه به دنیا اومد.",
+        "translationEn": "My cousin was born in July."
       }
     },
     {
@@ -8796,7 +8796,7 @@
       "normalizedKey": "gone",
       "translationFa": "رفته",
       "translationEn": "gone",
-      "faReading": "ɡآn",
+      "faReading": "گآن",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "past participle / adjective",
       "tone": "blue",

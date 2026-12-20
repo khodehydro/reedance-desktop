@@ -2919,9 +2919,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -3856,9 +3856,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -4190,9 +4190,9 @@
       "partEn": "adverb / preposition",
       "tone": "apricot",
       "example": {
-        "text": "راهِ فرار.",
-        "translationFa": "A way out.",
-        "translationEn": "راهِ فرار."
+        "text": "A way out.",
+        "translationFa": "راهِ فرار.",
+        "translationEn": "A way out."
       },
       "synonyms": [
         {
@@ -4286,9 +4286,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "زیرِ چراغ‌های نئون.",
-        "translationFa": "Under neon lights.",
-        "translationEn": "زیرِ چراغ‌های نئون."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -4577,9 +4577,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "چراغ‌های نئون.",
-        "translationFa": "Neon lights.",
-        "translationEn": "چراغ‌های نئون."
+        "text": "Neon lights.",
+        "translationFa": "چراغ‌های نئون.",
+        "translationEn": "Neon lights."
       }
     },
     {
@@ -4611,9 +4611,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "راهِ فرار.",
-        "translationFa": "A way out.",
-        "translationEn": "راهِ فرار."
+        "text": "A way out.",
+        "translationFa": "راهِ فرار.",
+        "translationEn": "A way out."
       }
     },
     {
@@ -4645,9 +4645,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "خوشی شروع می‌شه.",
-        "translationFa": "Good times start.",
-        "translationEn": "خوشی شروع می‌شه."
+        "text": "I checked the schedule three times.",
+        "translationFa": "برنامه رو سه بار بررسی کردم.",
+        "translationEn": "I checked the schedule three times."
       }
     },
     {
@@ -4829,9 +4829,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "دنیام منفجر می‌شه.",
-        "translationFa": "My world implodes.",
-        "translationEn": "دنیام منفجر می‌شه."
+        "text": "News travels around the world quickly.",
+        "translationFa": "خبر به‌سرعت در سراسر جهان پخش می‌شه.",
+        "translationEn": "News travels around the world quickly."
       }
     },
     {
@@ -4928,9 +4928,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -5211,9 +5211,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "کنترل رو گرفتن.",
-        "translationFa": "Take control.",
-        "translationEn": "کنترل رو گرفتن."
+        "text": "Take control.",
+        "translationFa": "کنترل رو گرفتن.",
+        "translationEn": "Take control."
       },
       "tables": [
         {
@@ -6434,9 +6434,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -6677,9 +6677,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "عادت‌های بدِ من.",
-        "translationFa": "My bad habits.",
-        "translationEn": "عادت‌های بدِ من."
+        "text": "They repaired the bad connection before opening.",
+        "translationFa": "پیش از بازگشایی اتصالِ خراب رو تعمیر کردند.",
+        "translationEn": "They repaired the bad connection before opening."
       },
       "synonyms": [
         {
@@ -6708,9 +6708,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عادت‌های بد.",
-        "translationFa": "Bad habits.",
-        "translationEn": "عادت‌های بد."
+        "text": "Bad habits.",
+        "translationFa": "عادت‌های بد.",
+        "translationEn": "Bad habits."
       }
     },
     {
@@ -6725,9 +6725,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به شب‌های دیروقت ختم شدن",
-        "translationFa": "lead to late nights",
-        "translationEn": "به شب‌های دیروقت ختم شدن"
+        "text": "She took the lead in the project.",
+        "translationFa": "توی پروژه پیش‌گام شد.",
+        "translationEn": "She took the lead in the project."
       },
       "tables": [
         {
@@ -6842,9 +6842,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "شب‌های دیروقت.",
-        "translationFa": "Late nights.",
-        "translationEn": "شب‌های دیروقت."
+        "text": "Late nights.",
+        "translationFa": "شب‌های دیروقت.",
+        "translationEn": "Late nights."
       }
     },
     {
@@ -6859,9 +6859,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "شب‌های دیروقت.",
-        "translationFa": "Late nights.",
-        "translationEn": "شب‌های دیروقت."
+        "text": "Late nights.",
+        "translationFa": "شب‌های دیروقت.",
+        "translationEn": "Late nights."
       }
     },
     {
@@ -6876,9 +6876,9 @@
       "partEn": "verb / noun",
       "tone": "amber",
       "example": {
-        "text": "شب‌های دیروقتی که تنها تموم می‌شن.",
-        "translationFa": "Late nights endin' alone.",
-        "translationEn": "شب‌های دیروقتی که تنها تموم می‌شن."
+        "text": "The party is endin' way too early.",
+        "translationFa": "مهمونی خیلی زود داره تموم می‌شه.",
+        "translationEn": "The party is endin' way too early."
       },
       "tables": [
         {
@@ -6978,9 +6978,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "تنها تموم شدن.",
-        "translationFa": "Endin' alone.",
-        "translationEn": "تنها تموم شدن."
+        "text": "Endin' alone.",
+        "translationFa": "تنها تموم شدن.",
+        "translationEn": "Endin' alone."
       },
       "synonyms": [
         {
@@ -7009,9 +7009,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "حرف زدن با غریبه.",
-        "translationFa": "Conversations with a stranger.",
-        "translationEn": "حرف زدن با غریبه."
+        "text": "Conversations 'til dawn.",
+        "translationFa": "حرف زدن تا سپیده‌دم.",
+        "translationEn": "Conversations 'til dawn."
       }
     },
     {
@@ -7026,9 +7026,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "غریبه‌ای که به‌زور می‌شناسم.",
-        "translationFa": "A stranger I barely know.",
-        "translationEn": "غریبه‌ای که به‌زور می‌شناسم."
+        "text": "Don't talk to strangers online.",
+        "translationFa": "با غریبه‌ها تو اینترنت حرف نزن.",
+        "translationEn": "Don't talk to strangers online."
       }
     },
     {
@@ -7043,9 +7043,9 @@
       "partEn": "adverb",
       "tone": "apricot",
       "example": {
-        "text": "به‌زور می‌شناسم.",
-        "translationFa": "Barely know.",
-        "translationEn": "به‌زور می‌شناسم."
+        "text": "Barely know.",
+        "translationFa": "به‌زور می‌شناسم.",
+        "translationEn": "Barely know."
       },
       "synonyms": [
         {
@@ -7074,9 +7074,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به‌زور می‌شناسم.",
-        "translationFa": "I barely know.",
-        "translationEn": "به‌زور می‌شناسم."
+        "text": "Our neighbors know the new teacher.",
+        "translationFa": "همسایه‌های ما معلم جدید رو می‌شناسند.",
+        "translationEn": "Our neighbors know the new teacher."
       },
       "tables": [
         {
@@ -7190,9 +7190,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "قسم خوردن که این آخریه.",
-        "translationFa": "Swearin' this is the last.",
-        "translationEn": "قسم خوردن که این آخریه."
+        "text": "Swearin' this is the last.",
+        "translationFa": "قسم خوردن که این آخریه.",
+        "translationEn": "Swearin' this is the last."
       },
       "tables": [
         {
@@ -7292,9 +7292,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "آخرین بار.",
-        "translationFa": "The last time.",
-        "translationEn": "آخرین بار."
+        "text": "The last train left at midnight.",
+        "translationFa": "آخرین قطار نیمه‌شب رفت.",
+        "translationEn": "The last train left at midnight."
       },
       "synonyms": [
         {
@@ -7323,9 +7323,9 @@
       "partEn": "adverb",
       "tone": "apricot",
       "example": {
-        "text": "احتمالاً نمی‌شه.",
-        "translationFa": "It probably won't.",
-        "translationEn": "احتمالاً نمی‌شه."
+        "text": "He's probably stuck in traffic.",
+        "translationFa": "احتمالاً تو ترافیک گیر کرده.",
+        "translationEn": "He's probably stuck in traffic."
       }
     },
     {
@@ -7340,9 +7340,9 @@
       "partEn": "pronoun / noun",
       "tone": "amber",
       "example": {
-        "text": "چیزی نمونده.",
-        "translationFa": "I got nothin' left.",
-        "translationEn": "چیزی نمونده."
+        "text": "There's nothin' left in the fridge.",
+        "translationFa": "تو یخچال دیگه هیچی نمونده.",
+        "translationEn": "There's nothin' left in the fridge."
       }
     },
     {
@@ -7357,9 +7357,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "کنترل رو از دست دادن.",
-        "translationFa": "Lose control.",
-        "translationEn": "کنترل رو از دست دادن."
+        "text": "Lose control.",
+        "translationFa": "کنترل رو از دست دادن.",
+        "translationEn": "Lose control."
       },
       "tables": [
         {
@@ -7473,9 +7473,9 @@
       "partEn": "verb / noun",
       "tone": "blue",
       "example": {
-        "text": "چیزی برای استفاده.",
-        "translationFa": "Nothing to use.",
-        "translationEn": "چیزی برای استفاده."
+        "text": "Nothing to use.",
+        "translationFa": "چیزی برای استفاده.",
+        "translationEn": "Nothing to use."
       },
       "tables": [
         {
@@ -7589,9 +7589,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "چشم‌های گشاد.",
-        "translationFa": "Wide eyes.",
-        "translationEn": "چشم‌های گشاد."
+        "text": "Wide eyes.",
+        "translationFa": "چشم‌های گشاد.",
+        "translationEn": "Wide eyes."
       }
     },
     {
@@ -7606,9 +7606,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "چشم‌های گشاد.",
-        "translationFa": "Wide eyes.",
-        "translationEn": "چشم‌های گشاد."
+        "text": "Wide eyes.",
+        "translationFa": "چشم‌های گشاد.",
+        "translationEn": "Wide eyes."
       }
     },
     {
@@ -7623,9 +7623,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "تو خلاء خیره شدن.",
-        "translationFa": "Stare into space.",
-        "translationEn": "تو خلاء خیره شدن."
+        "text": "Do not stare at the bright lamp.",
+        "translationFa": "به چراغ پرنور خیره نشو.",
+        "translationEn": "Do not stare at the bright lamp."
       },
       "tables": [
         {
@@ -7739,9 +7739,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تو خلاء خیره شدن.",
-        "translationFa": "Stare into space.",
-        "translationEn": "تو خلاء خیره شدن."
+        "text": "There isn't enough space for a desk.",
+        "translationFa": "جای کافی برای میز نیست.",
+        "translationEn": "There isn't enough space for a desk."
       }
     },
     {
@@ -7756,9 +7756,9 @@
       "partEn": "noun / verb",
       "tone": "amber",
       "example": {
-        "text": "کنترل رو از دست دادن.",
-        "translationFa": "Lose control.",
-        "translationEn": "کنترل رو از دست دادن."
+        "text": "Lose control.",
+        "translationFa": "کنترل رو از دست دادن.",
+        "translationEn": "Lose control."
       },
       "tables": [
         {
@@ -7858,9 +7858,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "حرف‌هام.",
-        "translationFa": "The things I say.",
-        "translationEn": "حرف‌هام."
+        "text": "The things I say.",
+        "translationFa": "حرف‌هام.",
+        "translationEn": "The things I say."
       }
     },
     {
@@ -7875,9 +7875,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "حرف‌هام.",
-        "translationFa": "The things I say.",
-        "translationEn": "حرف‌هام."
+        "text": "The things I say.",
+        "translationFa": "حرف‌هام.",
+        "translationEn": "The things I say."
       },
       "tables": [
         {
@@ -7992,9 +7992,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "دنبالِ راهِ فرار.",
-        "translationFa": "Lookin' for a way out.",
-        "translationEn": "دنبالِ راهِ فرار."
+        "text": "You're lookin' tired today.",
+        "translationFa": "امروز خسته به نظر می‌رسی.",
+        "translationEn": "You're lookin' tired today."
       },
       "tables": [
         {
@@ -8094,9 +8094,9 @@
       "partEn": "verb / noun",
       "tone": "blue",
       "example": {
-        "text": "نمی‌تونم فرار کنم.",
-        "translationFa": "Can't escape.",
-        "translationEn": "نمی‌تونم فرار کنم."
+        "text": "Can't escape.",
+        "translationFa": "نمی‌تونم فرار کنم.",
+        "translationEn": "Can't escape."
       },
       "tables": [
         {
@@ -8210,9 +8210,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "هیچی نمی‌افته.",
-        "translationFa": "Nothin' happens.",
-        "translationEn": "هیچی نمی‌افته."
+        "text": "Everything happens for a reason.",
+        "translationFa": "همه‌چیز به یه دلیلی اتفاق میفته.",
+        "translationEn": "Everything happens for a reason."
       },
       "tables": [
         {
@@ -8312,9 +8312,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "راسته.",
-        "translationFa": "It's true.",
-        "translationEn": "راسته."
+        "text": "It's true.",
+        "translationFa": "راسته.",
+        "translationEn": "It's true."
       }
     },
     {
@@ -8329,9 +8329,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "نیتِ پاک.",
-        "translationFa": "Pure intention.",
-        "translationEn": "نیتِ پاک."
+        "text": "The mountain air is pure and fresh.",
+        "translationFa": "هوای کوه خالص و تازه است.",
+        "translationEn": "The mountain air is pure and fresh."
       }
     },
     {
@@ -8346,9 +8346,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "هر نیتِ پاکی.",
-        "translationFa": "Every pure intention.",
-        "translationEn": "هر نیتِ پاکی."
+        "text": "I had no intention of hurting you.",
+        "translationFa": "اصلاً قصد نداشتم آزارت بدم.",
+        "translationEn": "I had no intention of hurting you."
       }
     },
     {
@@ -8363,9 +8363,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "روزهای خوش.",
-        "translationFa": "Good times.",
-        "translationEn": "روزهای خوش."
+        "text": "Good times.",
+        "translationFa": "روزهای خوش.",
+        "translationEn": "Good times."
       },
       "synonyms": [
         {
@@ -8394,9 +8394,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "وقتی خوشی شروع می‌شه.",
-        "translationFa": "When good times start.",
-        "translationEn": "وقتی خوشی شروع می‌شه."
+        "text": "When good times start.",
+        "translationFa": "وقتی خوشی شروع می‌شه.",
+        "translationEn": "When good times start."
       },
       "tables": [
         {
@@ -8510,9 +8510,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "افتادن روی همه‌چیز.",
-        "translationFa": "Fallin' over everything.",
-        "translationEn": "افتادن روی همه‌چیز."
+        "text": "Leaves are fallin' from the tall trees.",
+        "translationFa": "برگ‌ها از درخت‌های بلند می‌ریزن.",
+        "translationEn": "Leaves are fallin' from the tall trees."
       },
       "tables": [
         {
@@ -8612,9 +8612,9 @@
       "partEn": "pronoun",
       "tone": "amber",
       "example": {
-        "text": "روی همه‌چیز.",
-        "translationFa": "Over everything.",
-        "translationEn": "روی همه‌چیز."
+        "text": "Everything fits in this bag.",
+        "translationFa": "همه‌چیز در این کیف جا می‌شه.",
+        "translationEn": "Everything fits in this bag."
       }
     },
     {
@@ -8629,9 +8629,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به جرقه رسیدن.",
-        "translationFa": "Reach the spark.",
-        "translationEn": "به جرقه رسیدن."
+        "text": "Reach the spark.",
+        "translationFa": "به جرقه رسیدن.",
+        "translationEn": "Reach the spark."
       },
       "tables": [
         {
@@ -8745,9 +8745,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "اولین بار.",
-        "translationFa": "The first time.",
-        "translationEn": "اولین بار."
+        "text": "Her first lesson started at nine.",
+        "translationFa": "نخستین درسش ساعتِ نه شروع شد.",
+        "translationEn": "Her first lesson started at nine."
       }
     },
     {
@@ -8762,9 +8762,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "جرقهٔ اولین بار.",
-        "translationFa": "The first time's spark.",
-        "translationEn": "جرقهٔ اولین بار."
+        "text": "A spark rose from the campfire.",
+        "translationFa": "جرقه‌ای از آتش اردو بلند شد.",
+        "translationEn": "A spark rose from the campfire."
       }
     },
     {
@@ -8779,9 +8779,9 @@
       "partEn": "noun / adjective",
       "tone": "mint",
       "example": {
-        "text": "چراغ‌های نئون.",
-        "translationFa": "Neon lights.",
-        "translationEn": "چراغ‌های نئون."
+        "text": "Neon lights.",
+        "translationFa": "چراغ‌های نئون.",
+        "translationEn": "Neon lights."
       }
     },
     {
@@ -8796,9 +8796,9 @@
       "partEn": "adjective / noun",
       "tone": "mint",
       "example": {
-        "text": "همه‌ش تاریک شد.",
-        "translationFa": "It all got dark.",
-        "translationEn": "همه‌ش تاریک شد."
+        "text": "It was a dark period, but she accepted help.",
+        "translationFa": "دورهٔ دشواری بود، اما کمک رو پذیرفت.",
+        "translationEn": "It was a dark period, but she accepted help."
       },
       "synonyms": [
         {
@@ -8827,9 +8827,9 @@
       "partEn": "adverb / adjective",
       "tone": "apricot",
       "example": {
-        "text": "زیاد رفتن.",
-        "translationFa": "Go too far.",
-        "translationEn": "زیاد رفتن."
+        "text": "Go too far.",
+        "translationFa": "زیاد رفتن.",
+        "translationEn": "Go too far."
       }
     },
     {
@@ -8844,9 +8844,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "راهِ طولانی.",
-        "translationFa": "The long way.",
-        "translationEn": "راهِ طولانی."
+        "text": "The long way.",
+        "translationFa": "راهِ طولانی.",
+        "translationEn": "The long way."
       },
       "synonyms": [
         {
@@ -8875,9 +8875,9 @@
       "partEn": "preposition / adverb",
       "tone": "apricot",
       "example": {
-        "text": "راهِ طولانیِ دور.",
-        "translationFa": "The long way 'round.",
-        "translationEn": "راهِ طولانیِ دور."
+        "text": "We danced 'round the old oak tree.",
+        "translationFa": "دور درخت بلوط قدیمی رقصیدیم.",
+        "translationEn": "We danced 'round the old oak tree."
       }
     },
     {
@@ -8892,9 +8892,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "سوزوندیم تا وقتی تفریح تموم شد.",
-        "translationFa": "Burned 'til the fun ran out.",
-        "translationEn": "سوزوندیم تا وقتی تفریح تموم شد."
+        "text": "The toast burned while I was on the phone.",
+        "translationFa": "موقع تلفن نان تست سوخت.",
+        "translationEn": "The toast burned while I was on the phone."
       },
       "tables": [
         {
@@ -8994,9 +8994,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تفریح تموم شد.",
-        "translationFa": "The fun ran out.",
-        "translationEn": "تفریح تموم شد."
+        "text": "The game was fun for everyone.",
+        "translationFa": "بازی برای همه لذت‌بخش بود.",
+        "translationEn": "The game was fun for everyone."
       }
     },
     {
@@ -9011,9 +9011,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "تفریح تموم شد.",
-        "translationFa": "The fun ran out.",
-        "translationEn": "تفریح تموم شد."
+        "text": "We ran to catch the last train.",
+        "translationFa": "دویدیم تا قطار آخری رو بگیریم.",
+        "translationEn": "We ran to catch the last train."
       },
       "tables": [
         {
@@ -9113,9 +9113,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "حس کردنِ بهشت.",
-        "translationFa": "Feel the paradise.",
-        "translationEn": "حس کردنِ بهشت."
+        "text": "The island felt like paradise.",
+        "translationFa": "جزیره مثل بهشت بود.",
+        "translationEn": "The island felt like paradise."
       }
     },
     {
@@ -9130,9 +9130,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "دنیام منفجر می‌شه.",
-        "translationFa": "My world implodes.",
-        "translationEn": "دنیام منفجر می‌شه."
+        "text": "A star implodes when it runs out of fuel.",
+        "translationFa": "ستاره وقتی سوختش تموم می‌شه از درون فرو می‌پاشه.",
+        "translationEn": "A star implodes when it runs out of fuel."
       },
       "tables": [
         {
@@ -9232,9 +9232,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "چیزِ شگفت‌انگیز.",
-        "translationFa": "Something wonderful.",
-        "translationEn": "چیزِ شگفت‌انگیز."
+        "text": "We had a wonderful time in Vienna.",
+        "translationFa": "در وین وقت فوق‌العاده‌ای گذراندیم.",
+        "translationEn": "We had a wonderful time in Vienna."
       }
     },
     {
@@ -9249,9 +9249,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "خورشید می‌ره پایین.",
-        "translationFa": "The sun goes down.",
-        "translationEn": "خورشید می‌ره پایین."
+        "text": "The sun appeared behind the clouds.",
+        "translationFa": "خورشید از پشتِ ابرها پدیدار شد.",
+        "translationEn": "The sun appeared behind the clouds."
       }
     },
     {
@@ -9266,9 +9266,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "می‌ذارم کنترل رو بگیری.",
-        "translationFa": "I let you take control.",
-        "translationEn": "می‌ذارم کنترل رو بگیری."
+        "text": "Let the paint dry before you touch it.",
+        "translationFa": "بگذار رنگ خشک شود، بعد به آن دست بزن.",
+        "translationEn": "Let the paint dry before you touch it."
       },
       "tables": [
         {

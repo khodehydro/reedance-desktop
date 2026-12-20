@@ -66,7 +66,7 @@
       "tokens": [
         {
           "surface": "Fever",
-          "translationFa": "Fever",
+          "translationFa": "تب",
           "translationEn": "Fever"
         },
         {
@@ -95,7 +95,7 @@
         },
         {
           "surface": "quiet",
-          "translationFa": "quiet",
+          "translationFa": "آرام",
           "translationEn": "quiet"
         },
         {
@@ -202,7 +202,7 @@
         },
         {
           "surface": "toy",
-          "translationFa": "toy",
+          "translationFa": "اسباب‌بازی",
           "translationEn": "toy"
         },
         {
@@ -307,7 +307,7 @@
         },
         {
           "surface": "window",
-          "translationFa": "window",
+          "translationFa": "پنجره",
           "translationEn": "window"
         }
       ]
@@ -382,12 +382,12 @@
       "tokens": [
         {
           "surface": "Devils",
-          "translationFa": "Devils",
+          "translationFa": "شیطان‌ها",
           "translationEn": "Devils"
         },
         {
           "surface": "roll",
-          "translationFa": "roll",
+          "translationFa": "غلتیدن",
           "translationEn": "roll"
         },
         {
@@ -398,7 +398,7 @@
         },
         {
           "surface": "dice,",
-          "translationFa": "dice,",
+          "translationFa": "تاس",
           "translationEn": "dice,"
         },
         {
@@ -409,7 +409,7 @@
         },
         {
           "surface": "roll",
-          "translationFa": "roll",
+          "translationFa": "غلتیدن",
           "translationEn": "roll"
         },
         {
@@ -646,7 +646,7 @@
         },
         {
           "surface": "cruel",
-          "translationFa": "cruel",
+          "translationFa": "بی‌رحم",
           "translationEn": "cruel"
         },
         {
@@ -733,7 +733,7 @@
         },
         {
           "surface": "breakable",
-          "translationFa": "breakable",
+          "translationFa": "شکننده",
           "translationEn": "breakable"
         },
         {
@@ -796,7 +796,7 @@
         },
         {
           "surface": "cruel",
-          "translationFa": "cruel",
+          "translationFa": "بی‌رحم",
           "translationEn": "cruel"
         },
         {
@@ -897,12 +897,12 @@
         },
         {
           "surface": "vending",
-          "translationFa": "vending",
+          "translationFa": "خودکار",
           "translationEn": "vending"
         },
         {
           "surface": "machine",
-          "translationFa": "machine",
+          "translationFa": "ماشین",
           "translationEn": "machine"
         }
       ]
@@ -927,7 +927,7 @@
         },
         {
           "surface": "dying",
-          "translationFa": "dying",
+          "translationFa": "مردن",
           "translationEn": "dying"
         }
       ]
@@ -970,7 +970,7 @@
         },
         {
           "surface": "screw",
-          "translationFa": "screw",
+          "translationFa": "پیچ",
           "translationEn": "screw"
         },
         {
@@ -1063,7 +1063,7 @@
         },
         {
           "surface": "headlights,",
-          "translationFa": "headlights,",
+          "translationFa": "چراغ جلو",
           "translationEn": "headlights,"
         },
         {
@@ -1168,12 +1168,12 @@
       "tokens": [
         {
           "surface": "Devils",
-          "translationFa": "Devils",
+          "translationFa": "شیطان‌ها",
           "translationEn": "Devils"
         },
         {
           "surface": "roll",
-          "translationFa": "roll",
+          "translationFa": "غلتیدن",
           "translationEn": "roll"
         },
         {
@@ -1184,7 +1184,7 @@
         },
         {
           "surface": "dice,",
-          "translationFa": "dice,",
+          "translationFa": "تاس",
           "translationEn": "dice,"
         },
         {
@@ -1195,7 +1195,7 @@
         },
         {
           "surface": "roll",
-          "translationFa": "roll",
+          "translationFa": "غلتیدن",
           "translationEn": "roll"
         },
         {
@@ -1438,7 +1438,7 @@
         },
         {
           "surface": "cruel",
-          "translationFa": "cruel",
+          "translationFa": "بی‌رحم",
           "translationEn": "cruel"
         },
         {
@@ -1525,7 +1525,7 @@
         },
         {
           "surface": "breakable",
-          "translationFa": "breakable",
+          "translationFa": "شکننده",
           "translationEn": "breakable"
         },
         {
@@ -1588,7 +1588,7 @@
         },
         {
           "surface": "cruel",
-          "translationFa": "cruel",
+          "translationFa": "بی‌رحم",
           "translationEn": "cruel"
         },
         {
@@ -1775,7 +1775,7 @@
         },
         {
           "surface": "fine,\"",
-          "translationFa": "fine,\"",
+          "translationFa": "خوب",
           "translationEn": "fine,\""
         },
         {
@@ -1886,7 +1886,7 @@
         },
         {
           "surface": "snuck",
-          "translationFa": "snuck",
+          "translationFa": "دزدکی رفتن",
           "translationEn": "snuck"
         },
         {
@@ -1909,12 +1909,12 @@
         },
         {
           "surface": "garden",
-          "translationFa": "garden",
+          "translationFa": "باغ",
           "translationEn": "garden"
         },
         {
           "surface": "gate",
-          "translationFa": "gate",
+          "translationFa": "دروازه",
           "translationEn": "gate"
         }
       ]
@@ -1963,7 +1963,7 @@
         },
         {
           "surface": "seal",
-          "translationFa": "seal",
+          "translationFa": "مُهر",
           "translationEn": "seal"
         },
         {
@@ -1974,7 +1974,7 @@
         },
         {
           "surface": "fate",
-          "translationFa": "fate",
+          "translationFa": "تقدیر",
           "translationEn": "fate"
         },
         {
@@ -2135,7 +2135,7 @@
         },
         {
           "surface": "grinning",
-          "translationFa": "grinning",
+          "translationFa": "خندیدن",
           "translationEn": "grinning"
         },
         {
@@ -2152,7 +2152,7 @@
         },
         {
           "surface": "devil",
-          "translationFa": "devil",
+          "translationFa": "شیطان",
           "translationEn": "devil"
         }
       ]
@@ -2309,7 +2309,7 @@
         },
         {
           "surface": "cruel",
-          "translationFa": "cruel",
+          "translationFa": "بی‌رحم",
           "translationEn": "cruel"
         },
         {
@@ -2396,7 +2396,7 @@
         },
         {
           "surface": "breakable",
-          "translationFa": "breakable",
+          "translationFa": "شکننده",
           "translationEn": "breakable"
         },
         {
@@ -2459,7 +2459,7 @@
         },
         {
           "surface": "cruel",
-          "translationFa": "cruel",
+          "translationFa": "بی‌رحم",
           "translationEn": "cruel"
         },
         {
@@ -2646,7 +2646,7 @@
         },
         {
           "surface": "fine,\"",
-          "translationFa": "fine,\"",
+          "translationFa": "خوب",
           "translationEn": "fine,\""
         },
         {
@@ -2757,7 +2757,7 @@
         },
         {
           "surface": "snuck",
-          "translationFa": "snuck",
+          "translationFa": "دزدکی رفتن",
           "translationEn": "snuck"
         },
         {
@@ -2780,12 +2780,12 @@
         },
         {
           "surface": "garden",
-          "translationFa": "garden",
+          "translationFa": "باغ",
           "translationEn": "garden"
         },
         {
           "surface": "gate",
-          "translationFa": "gate",
+          "translationFa": "دروازه",
           "translationEn": "gate"
         }
       ]
@@ -2834,7 +2834,7 @@
         },
         {
           "surface": "seal",
-          "translationFa": "seal",
+          "translationFa": "مُهر",
           "translationEn": "seal"
         },
         {
@@ -2845,7 +2845,7 @@
         },
         {
           "surface": "fate",
-          "translationFa": "fate",
+          "translationFa": "تقدیر",
           "translationEn": "fate"
         },
         {
@@ -3403,7 +3403,7 @@
       "normalizedKey": "caught",
       "translationFa": "گرفتارشد",
       "translationEn": "caught",
-      "faReading": "kآt",
+      "faReading": "کآت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3668,9 +3668,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "مشروب می‌خریدیم.",
-        "translationFa": "We'd buy spirits.",
-        "translationEn": "مشروب می‌خریدیم."
+        "text": "We'd buy spirits.",
+        "translationFa": "مشروب می‌خریدیم.",
+        "translationEn": "We'd buy spirits."
       },
       "tables": [
         {
@@ -3905,7 +3905,7 @@
       "normalizedKey": "slow",
       "translationFa": "آهسته",
       "translationEn": "slow",
-      "faReading": "slاُو",
+      "faReading": "سلاُو",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -4156,7 +4156,7 @@
       "normalizedKey": "below",
       "translationFa": "پایین‌تر",
       "translationEn": "below",
-      "faReading": "bاِlاُو",
+      "faReading": "باِلاُو",
       "partFa": "حرف اضافه / قید",
       "partEn": "preposition / adverb",
       "tone": "blue",
@@ -4173,7 +4173,7 @@
       "normalizedKey": "angels",
       "translationFa": "فرشته‌ها",
       "translationEn": "angels",
-      "faReading": "اِیnجاَlz",
+      "faReading": "اِینجاَلز",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4558,7 +4558,7 @@
       "normalizedKey": "shape",
       "translationFa": "شکل؛ فرم",
       "translationEn": "shape",
-      "faReading": "شاِیp",
+      "faReading": "شاِیپ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4610,7 +4610,7 @@
       "normalizedKey": "blue",
       "translationFa": "آبی",
       "translationEn": "blue",
-      "faReading": "blاو",
+      "faReading": "بلاو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4801,7 +4801,7 @@
       "normalizedKey": "whoa",
       "translationFa": "آه؛ وای",
       "translationEn": "whoa",
-      "faReading": "wاُو",
+      "faReading": "واُو",
       "partFa": "حرف ندا",
       "partEn": "interjection",
       "tone": "blue",
@@ -5140,7 +5140,7 @@
       "normalizedKey": "heaven",
       "translationFa": "بهشت",
       "translationEn": "heaven",
-      "faReading": "hاِvاَn",
+      "faReading": "هاِواَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5308,7 +5308,7 @@
       "normalizedKey": "low",
       "translationFa": "پایین",
       "translationEn": "low",
-      "faReading": "lاُو",
+      "faReading": "لاُو",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5325,7 +5325,7 @@
       "normalizedKey": "glow",
       "translationFa": "درخشیدن",
       "translationEn": "glow",
-      "faReading": "ɡlاُو",
+      "faReading": "گلاُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -5851,7 +5851,7 @@
       "normalizedKey": "knife",
       "translationFa": "چاقو",
       "translationEn": "knife",
-      "faReading": "nآیf",
+      "faReading": "نآیف",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5916,9 +5916,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "فقط کلمه‌ها خون‌ریزی می‌کنن.",
-        "translationFa": "Only words bleed.",
-        "translationEn": "فقط کلمه‌ها خون‌ریزی می‌کنن."
+        "text": "The cut on my finger started to bleed.",
+        "translationFa": "زخم انگشتم شروع کرد به خونریزی کردن.",
+        "translationEn": "The cut on my finger started to bleed."
       },
       "tables": [
         {
@@ -6068,9 +6068,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -6435,9 +6435,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "بووری بار.",
-        "translationFa": "The Bowery Bar.",
-        "translationEn": "بووری بار."
+        "text": "We met at a coffee bar downtown.",
+        "translationFa": "توی یه کافه‌بار وسط شهر آشنا شدیم.",
+        "translationEn": "We met at a coffee bar downtown."
       }
     },
     {
@@ -6676,7 +6676,7 @@
       "normalizedKey": "scream",
       "translationFa": "فریادزدن",
       "translationEn": "scream",
-      "faReading": "skرایm",
+      "faReading": "سکرایم",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6776,7 +6776,7 @@
       "normalizedKey": "whatever",
       "translationFa": "هرچه",
       "translationEn": "whatever",
-      "faReading": "wاَtاِvاِر",
+      "faReading": "واَتاِواِر",
       "partFa": "تعیین‌کننده / ضمیر",
       "partEn": "determiner / pronoun",
       "tone": "blue",

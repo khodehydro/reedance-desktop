@@ -374,7 +374,7 @@
         },
         {
           "surface": "birds",
-          "translationFa": "birds",
+          "translationFa": "پرندگان",
           "translationEn": "birds"
         },
         {
@@ -917,7 +917,7 @@
         },
         {
           "surface": "comprehending,",
-          "translationFa": "comprehending,",
+          "translationFa": "درک کردن",
           "translationEn": "comprehending,"
         },
         {
@@ -928,7 +928,7 @@
         },
         {
           "surface": "lift",
-          "translationFa": "lift",
+          "translationFa": "بالا بردن",
           "translationEn": "lift"
         },
         {
@@ -957,7 +957,7 @@
         },
         {
           "surface": "(lift",
-          "translationFa": "(lift",
+          "translationFa": "بالا بردن",
           "translationEn": "(lift"
         },
         {
@@ -2031,9 +2031,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "آخرهاش رو از دست بده.",
-        "translationFa": "Miss the endings.",
-        "translationEn": "آخرهاش رو از دست بده."
+        "text": "Sad endings stay with you for days.",
+        "translationFa": "پایان‌های غمگین روزها باهات می‌مونن.",
+        "translationEn": "Sad endings stay with you for days."
       }
     },
     {
@@ -2483,7 +2483,7 @@
       "normalizedKey": "past",
       "translationFa": "گذشته",
       "translationEn": "past",
-      "faReading": "pاَst",
+      "faReading": "پاَست",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -2768,7 +2768,7 @@
       "normalizedKey": "came",
       "translationFa": "آمد",
       "translationEn": "came",
-      "faReading": "kاِیm",
+      "faReading": "کاِیم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3320,7 +3320,7 @@
       "normalizedKey": "alright",
       "translationFa": "خوب",
       "translationEn": "alright",
-      "faReading": "آlرآیt",
+      "faReading": "آلرآیت",
       "partFa": "صفت / حرف ندا",
       "partEn": "adjective / interjection",
       "tone": "blue",
@@ -3337,7 +3337,7 @@
       "normalizedKey": "okay",
       "translationFa": "خوب",
       "translationEn": "okay",
-      "faReading": "اُوkاِی",
+      "faReading": "اُوکاِی",
       "partFa": "حرف ندا / صفت",
       "partEn": "interjection / adjective",
       "tone": "blue",
@@ -3516,7 +3516,7 @@
       "normalizedKey": "begin",
       "translationFa": "آغازکردن",
       "translationEn": "begin",
-      "faReading": "bاِɡاِn",
+      "faReading": "باِگاِن",
       "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
@@ -4526,9 +4526,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی آهنگ.",
-        "translationFa": "In the song.",
-        "translationEn": "توی آهنگ."
+        "text": "In the song.",
+        "translationFa": "توی آهنگ.",
+        "translationEn": "In the song."
       }
     },
     {
@@ -4877,9 +4877,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "وقتی بچه بودم.",
-        "translationFa": "When I was a kid.",
-        "translationEn": "وقتی بچه بودم."
+        "text": "The kids played outside.",
+        "translationFa": "بچه‌ها بیرون بازی کردن.",
+        "translationEn": "The kids played outside."
       }
     },
     {
@@ -5063,9 +5063,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه راهِ طولانی.",
-        "translationFa": "A long way.",
-        "translationEn": "یه راهِ طولانی."
+        "text": "A long way.",
+        "translationFa": "یه راهِ طولانی.",
+        "translationEn": "A long way."
       },
       "synonyms": [
         {
@@ -5115,7 +5115,7 @@
       "normalizedKey": "lovers",
       "translationFa": "معشوقها",
       "translationEn": "lovers",
-      "faReading": "lاَvاِرz",
+      "faReading": "لاَواِرز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",

@@ -446,7 +446,7 @@
       "tokens": [
         {
           "surface": "Shout",
-          "translationFa": "Shout",
+          "translationFa": "فریاد زدن",
           "translationEn": "Shout"
         },
         {
@@ -469,7 +469,7 @@
         },
         {
           "surface": "mom",
-          "translationFa": "mom",
+          "translationFa": "مامان",
           "translationEn": "mom"
         },
         {
@@ -512,12 +512,12 @@
       "tokens": [
         {
           "surface": "Standin'",
-          "translationFa": "Standin'",
+          "translationFa": "ایستادن",
           "translationEn": "Standin'"
         },
         {
           "surface": "ovation,",
-          "translationFa": "ovation,",
+          "translationFa": "تشویق",
           "translationEn": "ovation,"
         },
         {
@@ -546,12 +546,12 @@
         },
         {
           "surface": "job",
-          "translationFa": "job",
+          "translationFa": "شغل",
           "translationEn": "job"
         },
         {
           "surface": "raisin'",
-          "translationFa": "raisin'",
+          "translationFa": "بالا بردن",
           "translationEn": "raisin'"
         },
         {
@@ -600,7 +600,7 @@
         },
         {
           "surface": "muse",
-          "translationFa": "muse",
+          "translationFa": "الهام",
           "translationEn": "muse"
         }
       ]
@@ -681,12 +681,12 @@
         },
         {
           "surface": "throw",
-          "translationFa": "throw",
+          "translationFa": "پرت کردن",
           "translationEn": "throw"
         },
         {
           "surface": "shade",
-          "translationFa": "shade",
+          "translationFa": "کنایه",
           "translationEn": "shade"
         },
         {
@@ -735,12 +735,12 @@
       "tokens": [
         {
           "surface": "Triple",
-          "translationFa": "Triple",
+          "translationFa": "سه‌گانه",
           "translationEn": "Triple"
         },
         {
           "surface": "threat,",
-          "translationFa": "threat,",
+          "translationFa": "تهدید",
           "translationEn": "threat,"
         },
         {
@@ -757,7 +757,7 @@
         },
         {
           "surface": "boss,",
-          "translationFa": "boss,",
+          "translationFa": "رئیس",
           "translationEn": "boss,"
         },
         {
@@ -774,7 +774,7 @@
         },
         {
           "surface": "bae,",
-          "translationFa": "bae,",
+          "translationFa": "معشوق",
           "translationEn": "bae,"
         },
         {
@@ -791,7 +791,7 @@
         },
         {
           "surface": "beast",
-          "translationFa": "beast",
+          "translationFa": "هیولا",
           "translationEn": "beast"
         }
       ]
@@ -890,7 +890,7 @@
         },
         {
           "surface": "refuse",
-          "translationFa": "refuse",
+          "translationFa": "رد کردن",
           "translationEn": "refuse"
         },
         {
@@ -913,7 +913,7 @@
         },
         {
           "surface": "refuse",
-          "translationFa": "refuse",
+          "translationFa": "رد کردن",
           "translationEn": "refuse"
         },
         {
@@ -1380,7 +1380,7 @@
         },
         {
           "surface": "approval",
-          "translationFa": "approval",
+          "translationFa": "تأیید",
           "translationEn": "approval"
         }
       ]
@@ -1417,7 +1417,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -1428,7 +1428,7 @@
         },
         {
           "surface": "refusal",
-          "translationFa": "refusal",
+          "translationFa": "امتناع",
           "translationEn": "refusal"
         }
       ]
@@ -1453,7 +1453,7 @@
         },
         {
           "surface": "none,",
-          "translationFa": "none,",
+          "translationFa": "هیچ‌کدام",
           "translationEn": "none,"
         },
         {
@@ -1520,12 +1520,12 @@
         },
         {
           "surface": "sponsor,",
-          "translationFa": "sponsor,",
+          "translationFa": "حامی مالی",
           "translationEn": "sponsor,"
         },
         {
           "surface": "nope,",
-          "translationFa": "nope,",
+          "translationFa": "نه",
           "translationEn": "nope,"
         },
         {
@@ -1586,7 +1586,7 @@
         },
         {
           "surface": "Colorado",
-          "translationFa": "Colorado",
+          "translationFa": "کلرادو",
           "translationEn": "Colorado"
         }
       ]
@@ -1629,7 +1629,7 @@
         },
         {
           "surface": "Toronto",
-          "translationFa": "Toronto",
+          "translationFa": "تورنتو",
           "translationEn": "Toronto"
         }
       ]
@@ -1642,7 +1642,7 @@
       "tokens": [
         {
           "surface": "Lovin'",
-          "translationFa": "Lovin'",
+          "translationFa": "عاشق بودن",
           "translationEn": "Lovin'"
         },
         {
@@ -2019,7 +2019,7 @@
         },
         {
           "surface": "(Whip",
-          "translationFa": "(Whip",
+          "translationFa": "ماشین (اصطلاح)",
           "translationEn": "(Whip"
         },
         {
@@ -2198,7 +2198,7 @@
         },
         {
           "surface": "(Quavo)",
-          "translationFa": "(Quavo)",
+          "translationFa": "کوئاوو (نام رپر)",
           "translationEn": "(Quavo)"
         }
       ]
@@ -2217,7 +2217,7 @@
         },
         {
           "surface": "cap,",
-          "translationFa": "cap,",
+          "translationFa": "کلاه",
           "translationEn": "cap,"
         },
         {
@@ -2228,7 +2228,7 @@
         },
         {
           "surface": "pretendin'",
-          "translationFa": "pretendin'",
+          "translationFa": "وانمود کردن",
           "translationEn": "pretendin'"
         }
       ]
@@ -2271,7 +2271,7 @@
         },
         {
           "surface": "cap)",
-          "translationFa": "cap)",
+          "translationFa": "کلاه",
           "translationEn": "cap)"
         }
       ]
@@ -2279,7 +2279,7 @@
     {
       "id": "line-43",
       "text": "Got 'em sayin' \"goals\", they don't wanna be independent ('Pendent)",
-      "translationFa": "باعث میشی بگن «هدف»، نمی‌خوان مستقل باشن ('پendent)",
+      "translationFa": "باعث میشی بگن «هدف»، نمی‌خوان مستقل باشن ('پندنت)",
       "translationEn": "Got 'em sayin' \"goals\", they don't wanna be independent ('Pendent)",
       "tokens": [
         {
@@ -2302,7 +2302,7 @@
         },
         {
           "surface": "\"goals\",",
-          "translationFa": "\"goals\",",
+          "translationFa": "اهداف",
           "translationEn": "\"goals\","
         },
         {
@@ -2331,12 +2331,12 @@
         },
         {
           "surface": "independent",
-          "translationFa": "independent",
+          "translationFa": "مستقل",
           "translationEn": "independent"
         },
         {
           "surface": "('Pendent)",
-          "translationFa": "('Pendent)",
+          "translationFa": "پَندِنت (پسوندِ مستقل)",
           "translationEn": "('Pendent)"
         }
       ]
@@ -2379,12 +2379,12 @@
         },
         {
           "surface": "business",
-          "translationFa": "business",
+          "translationFa": "کسب‌وکار",
           "translationEn": "business"
         },
         {
           "surface": "(Woo),",
-          "translationFa": "(Woo),",
+          "translationFa": "وو",
           "translationEn": "(Woo),"
         },
         {
@@ -2427,17 +2427,17 @@
         },
         {
           "surface": "fifty-fifty",
-          "translationFa": "fifty-fifty",
+          "translationFa": "پنجاه-پنجاه",
           "translationEn": "fifty-fifty"
         },
         {
           "surface": "percentage",
-          "translationFa": "percentage",
+          "translationFa": "درصد",
           "translationEn": "percentage"
         },
         {
           "surface": "(Fifty)",
-          "translationFa": "(Fifty)",
+          "translationFa": "پنجاه",
           "translationEn": "(Fifty)"
         }
       ]
@@ -2468,7 +2468,7 @@
         },
         {
           "surface": "commitment",
-          "translationFa": "commitment",
+          "translationFa": "تعهد",
           "translationEn": "commitment"
         },
         {
@@ -2511,7 +2511,7 @@
         },
         {
           "surface": "admitted",
-          "translationFa": "admitted",
+          "translationFa": "اعتراف کرد",
           "translationEn": "admitted"
         },
         {
@@ -2586,12 +2586,12 @@
         },
         {
           "surface": "blessing",
-          "translationFa": "blessing",
+          "translationFa": "برکت",
           "translationEn": "blessing"
         },
         {
           "surface": "(Blessing)",
-          "translationFa": "(Blessing)",
+          "translationFa": "برکت",
           "translationEn": "(Blessing)"
         },
         {
@@ -2694,7 +2694,7 @@
         },
         {
           "surface": "witness",
-          "translationFa": "witness",
+          "translationFa": "شاهد",
           "translationEn": "witness"
         },
         {
@@ -3151,7 +3151,7 @@
         },
         {
           "surface": "(Uh-uh)",
-          "translationFa": "(Uh-uh)",
+          "translationFa": "نه-نه",
           "translationEn": "(Uh-uh)"
         }
       ]
@@ -3850,9 +3850,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "همه‌مون می‌میریم.",
-        "translationFa": "We'll all be dead.",
-        "translationEn": "همه‌مون می‌میریم."
+        "text": "The battery in the remote is dead.",
+        "translationFa": "باتری ریموت مرده.",
+        "translationEn": "The battery in the remote is dead."
       }
     },
     {
@@ -4254,9 +4254,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "هر نیتِ پاکی.",
-        "translationFa": "Every pure intention.",
-        "translationEn": "هر نیتِ پاکی."
+        "text": "I had no intention of hurting you.",
+        "translationFa": "اصلاً قصد نداشتم آزارت بدم.",
+        "translationEn": "I had no intention of hurting you."
       }
     },
     {
@@ -4417,7 +4417,7 @@
       "normalizedKey": "kitchen",
       "translationFa": "آشپزخانه",
       "translationEn": "kitchen",
-      "faReading": "kاِچاَn",
+      "faReading": "کاِچاَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4843,7 +4843,7 @@
       "normalizedKey": "full",
       "translationFa": "پُر؛ کامل",
       "translationEn": "full",
-      "faReading": "fاُl",
+      "faReading": "فاُل",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5180,9 +5180,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "به‌خاطر بابات.",
-        "translationFa": "Your dad's sake.",
-        "translationEn": "به‌خاطر بابات."
+        "text": "My dad fixes cars on weekends.",
+        "translationFa": "بابام آخر هفته‌ها ماشین تعمیر می‌کنه.",
+        "translationEn": "My dad fixes cars on weekends."
       }
     },
     {
@@ -5293,7 +5293,7 @@
       "normalizedKey": "create",
       "translationFa": "خلق‌کردن",
       "translationEn": "create",
-      "faReading": "kرایاِیt",
+      "faReading": "کرایاِیت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -5437,7 +5437,7 @@
       "normalizedKey": "smile",
       "translationFa": "لبخند",
       "translationEn": "smile",
-      "faReading": "smآیl",
+      "faReading": "سمآیل",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb",
       "tone": "blue",
@@ -5598,7 +5598,7 @@
       "normalizedKey": "nobody",
       "translationFa": "هیچ‌کس",
       "translationEn": "nobody",
-      "faReading": "nاُوbآdای",
+      "faReading": "ناُوبآدای",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -6205,7 +6205,7 @@
       "normalizedKey": "everywhere",
       "translationFa": "همه‌جا",
       "translationEn": "everywhere",
-      "faReading": "اِvرایwاِر",
+      "faReading": "اِورایواِر",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6423,9 +6423,9 @@
       "partEn": "adjective / noun",
       "tone": "mint",
       "example": {
-        "text": "ازدواج دوم.",
-        "translationFa": "Second wife.",
-        "translationEn": "ازدواج دوم."
+        "text": "Second wife.",
+        "translationFa": "ازدواج دوم.",
+        "translationEn": "Second wife."
       }
     },
     {
@@ -6434,7 +6434,7 @@
       "normalizedKey": "upper",
       "translationFa": "بالاتر",
       "translationEn": "upper",
-      "faReading": "اَpاِر",
+      "faReading": "اَپاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -6496,7 +6496,7 @@
       "normalizedKey": "brand",
       "translationFa": "برند؛ نام تجاری",
       "translationEn": "brand",
-      "faReading": "bراَnd",
+      "faReading": "براَند",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6714,9 +6714,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "زنگ می‌زنم به زنگِ در.",
-        "translationFa": "I'll ring the buzzer.",
-        "translationEn": "زنگ می‌زنم به زنگِ در."
+        "text": "I'll ring the buzzer.",
+        "translationFa": "زنگ می‌زنم به زنگِ در.",
+        "translationEn": "I'll ring the buzzer."
       },
       "tables": [
         {
@@ -6926,9 +6926,9 @@
       "partEn": "adverb / noun",
       "tone": "mint",
       "example": {
-        "text": "فردا می‌تونه صبر کنه.",
-        "translationFa": "Tomorrow can wait.",
-        "translationEn": "فردا می‌تونه صبر کنه."
+        "text": "I have a meeting tomorrow morning.",
+        "translationFa": "فردا صبح یک جلسه دارم.",
+        "translationEn": "I have a meeting tomorrow morning."
       }
     },
     {
@@ -8149,7 +8149,7 @@
       "normalizedKey": "pray",
       "translationFa": "دعا‌کردن",
       "translationEn": "pray",
-      "faReading": "pراِی",
+      "faReading": "پراِی",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8271,9 +8271,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به‌زور تشک رو جا می‌ده.",
-        "translationFa": "It barely fits the mattress.",
-        "translationEn": "به‌زور تشک رو جا می‌ده."
+        "text": "This jacket fits you perfectly.",
+        "translationFa": "این کاپشن بهت عالی میاد.",
+        "translationEn": "This jacket fits you perfectly."
       },
       "tables": [
         {

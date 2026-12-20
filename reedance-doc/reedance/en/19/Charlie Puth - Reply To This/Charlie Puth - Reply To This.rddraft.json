@@ -34,12 +34,12 @@
       "tokens": [
         {
           "surface": "La-la,",
-          "translationFa": "La-la,",
+          "translationFa": "لا-لا",
           "translationEn": "La-la,"
         },
         {
           "surface": "la-la-lum",
-          "translationFa": "la-la-lum",
+          "translationFa": "لا-لا-لوم",
           "translationEn": "la-la-lum"
         }
       ]
@@ -140,7 +140,7 @@
         },
         {
           "surface": "spoken",
-          "translationFa": "spoken",
+          "translationFa": "صحبت شده",
           "translationEn": "spoken"
         }
       ]
@@ -265,7 +265,7 @@
         },
         {
           "surface": "least",
-          "translationFa": "least",
+          "translationFa": "کمترین",
           "translationEn": "least"
         },
         {
@@ -326,7 +326,7 @@
         },
         {
           "surface": "hopefully,",
-          "translationFa": "hopefully,",
+          "translationFa": "امیدوارم",
           "translationEn": "hopefully,"
         },
         {
@@ -615,7 +615,7 @@
         },
         {
           "surface": "reply",
-          "translationFa": "reply",
+          "translationFa": "جواب دادن",
           "translationEn": "reply"
         },
         {
@@ -732,7 +732,7 @@
         },
         {
           "surface": "reply",
-          "translationFa": "reply",
+          "translationFa": "جواب دادن",
           "translationEn": "reply"
         },
         {
@@ -793,7 +793,7 @@
         },
         {
           "surface": "wonderin'",
-          "translationFa": "wonderin'",
+          "translationFa": "فکر کردن",
           "translationEn": "wonderin'"
         },
         {
@@ -1256,7 +1256,7 @@
         },
         {
           "surface": "least",
-          "translationFa": "least",
+          "translationFa": "کمترین",
           "translationEn": "least"
         },
         {
@@ -1593,7 +1593,7 @@
         },
         {
           "surface": "(Ah)",
-          "translationFa": "(Ah)",
+          "translationFa": "آه",
           "translationEn": "(Ah)"
         }
       ]
@@ -1630,7 +1630,7 @@
         },
         {
           "surface": "reply",
-          "translationFa": "reply",
+          "translationFa": "جواب دادن",
           "translationEn": "reply"
         },
         {
@@ -1783,7 +1783,7 @@
         },
         {
           "surface": "reply",
-          "translationFa": "reply",
+          "translationFa": "جواب دادن",
           "translationEn": "reply"
         },
         {
@@ -1844,7 +1844,7 @@
         },
         {
           "surface": "wonderin'",
-          "translationFa": "wonderin'",
+          "translationFa": "فکر کردن",
           "translationEn": "wonderin'"
         },
         {
@@ -2515,7 +2515,7 @@
         },
         {
           "surface": "reply",
-          "translationFa": "reply",
+          "translationFa": "جواب دادن",
           "translationEn": "reply"
         },
         {
@@ -2638,7 +2638,7 @@
         },
         {
           "surface": "reply",
-          "translationFa": "reply",
+          "translationFa": "جواب دادن",
           "translationEn": "reply"
         },
         {
@@ -2699,7 +2699,7 @@
         },
         {
           "surface": "wonderin'",
-          "translationFa": "wonderin'",
+          "translationFa": "فکر کردن",
           "translationEn": "wonderin'"
         },
         {
@@ -3436,7 +3436,7 @@
       "normalizedKey": "since",
       "translationFa": "از وقتی",
       "translationEn": "since",
-      "faReading": "sاِns",
+      "faReading": "ساِنس",
       "partFa": "حرف اضافه / حرف ربط",
       "partEn": "preposition / conjunction",
       "tone": "blue",
@@ -3926,7 +3926,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4050,7 +4050,7 @@
       "normalizedKey": "read",
       "translationFa": "خواندن",
       "translationEn": "read",
-      "faReading": "راِd",
+      "faReading": "راِد",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -5469,7 +5469,7 @@
       "normalizedKey": "gone",
       "translationFa": "رفته",
       "translationEn": "gone",
-      "faReading": "ɡآn",
+      "faReading": "گآن",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "past participle / adjective",
       "tone": "blue",
@@ -6078,7 +6078,7 @@
       "normalizedKey": "bit",
       "translationFa": "کمی؛ تکه",
       "translationEn": "bit",
-      "faReading": "bاِt",
+      "faReading": "باِت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",

@@ -3704,7 +3704,7 @@
       "normalizedKey": "really",
       "translationFa": "واقعاً",
       "translationEn": "really",
-      "faReading": "راِlای",
+      "faReading": "راِلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -4059,9 +4059,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "هیچ‌وقت لازم نیست واکنش نشون بدی.",
-        "translationFa": "Never have to pretend.",
-        "translationEn": "هیچ‌وقت لازم نیست واکنش نشون بدی."
+        "text": "Don't pretend that you don't know.",
+        "translationFa": "وونمود نکن که نمی‌دونی.",
+        "translationEn": "Don't pretend that you don't know."
       },
       "tables": [
         {
@@ -6199,7 +6199,7 @@
       "normalizedKey": "missed",
       "translationFa": "از دست دادم",
       "translationEn": "missed",
-      "faReading": "mاِst",
+      "faReading": "ماِست",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -7369,7 +7369,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -7409,9 +7409,9 @@
       "partEn": "adjective / noun",
       "tone": "mint",
       "example": {
-        "text": "ازدواج دوم.",
-        "translationFa": "Second wife.",
-        "translationEn": "ازدواج دوم."
+        "text": "Second wife.",
+        "translationFa": "ازدواج دوم.",
+        "translationEn": "Second wife."
       }
     },
     {
@@ -8407,9 +8407,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "چمنِ کوهستان.",
-        "translationFa": "The mountain grass.",
-        "translationEn": "چمنِ کوهستان."
+        "text": "The mountain is covered with snow.",
+        "translationFa": "کوه پر از برف است.",
+        "translationEn": "The mountain is covered with snow."
       }
     },
     {
@@ -8418,7 +8418,7 @@
       "normalizedKey": "climb",
       "translationFa": "بالارفتن",
       "translationEn": "climb",
-      "faReading": "klآیm",
+      "faReading": "کلآیم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -9505,7 +9505,7 @@
       "normalizedKey": "came",
       "translationFa": "آمد",
       "translationEn": "came",
-      "faReading": "kاِیm",
+      "faReading": "کاِیم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -10475,9 +10475,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی یه جعبه.",
-        "translationFa": "In a case.",
-        "translationEn": "توی یه جعبه."
+        "text": "In a case.",
+        "translationFa": "توی یه جعبه.",
+        "translationEn": "In a case."
       }
     },
     {
@@ -10732,7 +10732,7 @@
       "normalizedKey": "million",
       "translationFa": "میلیون",
       "translationEn": "million",
-      "faReading": "mاِlیاَn",
+      "faReading": "ماِلیاَن",
       "partFa": "عدد / اسم",
       "partEn": "numeral / noun",
       "tone": "blue",
@@ -10749,7 +10749,7 @@
       "normalizedKey": "miles",
       "translationFa": "مایل",
       "translationEn": "miles",
-      "faReading": "mآیlz",
+      "faReading": "مآیلز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -10940,7 +10940,7 @@
       "normalizedKey": "okay",
       "translationFa": "خوب",
       "translationEn": "okay",
-      "faReading": "اُوkاِی",
+      "faReading": "اُوکاِی",
       "partFa": "حرف ندا / صفت",
       "partEn": "interjection / adjective",
       "tone": "blue",

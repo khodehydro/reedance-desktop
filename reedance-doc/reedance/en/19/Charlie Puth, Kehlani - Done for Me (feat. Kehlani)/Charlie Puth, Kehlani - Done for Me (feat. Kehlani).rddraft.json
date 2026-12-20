@@ -40,7 +40,7 @@
         },
         {
           "surface": "ooh-oh-oh",
-          "translationFa": "ooh-oh-oh",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "ooh-oh-oh"
         }
       ]
@@ -461,7 +461,7 @@
         },
         {
           "surface": "knees",
-          "translationFa": "knees",
+          "translationFa": "زانوها",
           "translationEn": "knees"
         }
       ]
@@ -492,7 +492,7 @@
         },
         {
           "surface": "given",
-          "translationFa": "given",
+          "translationFa": "داده‌شده",
           "translationEn": "given"
         },
         {
@@ -523,7 +523,7 @@
         },
         {
           "surface": "honestly,",
-          "translationFa": "honestly,",
+          "translationFa": "صادقانه",
           "translationEn": "honestly,"
         },
         {
@@ -534,7 +534,7 @@
         },
         {
           "surface": "honestly",
-          "translationFa": "honestly",
+          "translationFa": "صادقانه",
           "translationEn": "honestly"
         }
       ]
@@ -873,7 +873,7 @@
         },
         {
           "surface": "cheated",
-          "translationFa": "cheated",
+          "translationFa": "خیانت کرده",
           "translationEn": "cheated"
         }
       ]
@@ -886,7 +886,7 @@
       "tokens": [
         {
           "surface": "Deleted",
-          "translationFa": "Deleted",
+          "translationFa": "پاک کرد",
           "translationEn": "Deleted"
         },
         {
@@ -921,7 +921,7 @@
         },
         {
           "surface": "uncomfortable",
-          "translationFa": "uncomfortable",
+          "translationFa": "ناراحت",
           "translationEn": "uncomfortable"
         }
       ]
@@ -978,7 +978,7 @@
         },
         {
           "surface": "accusations",
-          "translationFa": "accusations",
+          "translationFa": "اتهام‌ها",
           "translationEn": "accusations"
         }
       ]
@@ -1003,7 +1003,7 @@
         },
         {
           "surface": "apologize",
-          "translationFa": "apologize",
+          "translationFa": "عذرخواهی کن",
           "translationEn": "apologize"
         },
         {
@@ -1244,7 +1244,7 @@
         },
         {
           "surface": "knees",
-          "translationFa": "knees",
+          "translationFa": "زانوها",
           "translationEn": "knees"
         },
         {
@@ -1261,7 +1261,7 @@
         },
         {
           "surface": "knees)",
-          "translationFa": "knees)",
+          "translationFa": "زانوها",
           "translationEn": "knees)"
         }
       ]
@@ -1292,7 +1292,7 @@
         },
         {
           "surface": "given",
-          "translationFa": "given",
+          "translationFa": "داده‌شده",
           "translationEn": "given"
         },
         {
@@ -1335,7 +1335,7 @@
         },
         {
           "surface": "honestly,",
-          "translationFa": "honestly,",
+          "translationFa": "صادقانه",
           "translationEn": "honestly,"
         },
         {
@@ -1346,7 +1346,7 @@
         },
         {
           "surface": "honestly),",
-          "translationFa": "honestly),",
+          "translationFa": "صادقانه",
           "translationEn": "honestly),"
         },
         {
@@ -1357,7 +1357,7 @@
         },
         {
           "surface": "honestly",
-          "translationFa": "honestly",
+          "translationFa": "صادقانه",
           "translationEn": "honestly"
         },
         {
@@ -1908,7 +1908,7 @@
       "tokens": [
         {
           "surface": "Oh-oh-oh-oh-oh",
-          "translationFa": "Oh-oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه-اوه",
           "translationEn": "Oh-oh-oh-oh-oh"
         }
       ]
@@ -1939,7 +1939,7 @@
         },
         {
           "surface": "given",
-          "translationFa": "given",
+          "translationFa": "داده‌شده",
           "translationEn": "given"
         },
         {
@@ -1970,7 +1970,7 @@
         },
         {
           "surface": "honestly",
-          "translationFa": "honestly",
+          "translationFa": "صادقانه",
           "translationEn": "honestly"
         }
       ]
@@ -2820,7 +2820,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -3467,7 +3467,7 @@
       "normalizedKey": "nobody",
       "translationFa": "هیچ‌کس",
       "translationEn": "nobody",
-      "faReading": "nاُوbآdای",
+      "faReading": "ناُوبآدای",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -4830,7 +4830,7 @@
       "normalizedKey": "everyone",
       "translationFa": "همه",
       "translationEn": "everyone",
-      "faReading": "اِvرایwاَn",
+      "faReading": "اِورایواَن",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -5044,7 +5044,7 @@
       "normalizedKey": "whoa",
       "translationFa": "آه؛ وای",
       "translationEn": "whoa",
-      "faReading": "wاُو",
+      "faReading": "واُو",
       "partFa": "حرف ندا",
       "partEn": "interjection",
       "tone": "blue",

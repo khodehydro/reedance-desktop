@@ -34,8 +34,8 @@
       "tokens": [
         {
           "surface": "Build",
-          "translationFa": "build",
-          "translationEn": "build",
+          "translationFa": "ساختن",
+          "translationEn": "to make something by putting parts together",
           "lexemeId": "en:build"
         },
         {
@@ -46,7 +46,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         },
@@ -126,7 +126,7 @@
         },
         {
           "surface": "sing",
-          "translationFa": "sing",
+          "translationFa": "آواز خواندن",
           "translationEn": "sing",
           "lexemeId": "en:sing"
         },
@@ -170,7 +170,7 @@
         },
         {
           "surface": "under",
-          "translationFa": "under",
+          "translationFa": "زیرِ",
           "translationEn": "under",
           "lexemeId": "en:under"
         },
@@ -182,7 +182,7 @@
         },
         {
           "surface": "mistletoe",
-          "translationFa": "mistletoe",
+          "translationFa": "دارواش",
           "translationEn": "mistletoe",
           "lexemeId": "en:mistletoe"
         }
@@ -196,7 +196,7 @@
       "tokens": [
         {
           "surface": "Pour",
-          "translationFa": "pour",
+          "translationFa": "ریختن",
           "translationEn": "pour",
           "lexemeId": "en:pour"
         },
@@ -214,19 +214,19 @@
         },
         {
           "surface": "wine,",
-          "translationFa": "wine",
+          "translationFa": "شراب",
           "translationEn": "wine",
           "lexemeId": "en:wine"
         },
         {
           "surface": "let's",
-          "translationFa": "let's",
+          "translationFa": "بیا",
           "translationEn": "let's",
           "lexemeId": "en:let-s"
         },
         {
           "surface": "toast",
-          "translationFa": "toast",
+          "translationFa": "نان برشته، نان تست",
           "translationEn": "toast",
           "lexemeId": "en:toast"
         },
@@ -238,7 +238,7 @@
         },
         {
           "surface": "pray",
-          "translationFa": "pray",
+          "translationFa": "دعا‌کردن",
           "translationEn": "pray",
           "lexemeId": "en:pray"
         },
@@ -250,13 +250,13 @@
         },
         {
           "surface": "December",
-          "translationFa": "december",
+          "translationFa": "دسامبر",
           "translationEn": "december",
           "lexemeId": "en:december"
         },
         {
           "surface": "snow",
-          "translationFa": "snow",
+          "translationFa": "برف",
           "translationEn": "snow",
           "lexemeId": "en:snow"
         }
@@ -282,7 +282,7 @@
         },
         {
           "surface": "there's",
-          "translationFa": "there's",
+          "translationFa": "وجود دارد",
           "translationEn": "there's",
           "lexemeId": "en:there-s"
         },
@@ -294,7 +294,7 @@
         },
         {
           "surface": "pain",
-          "translationFa": "pain",
+          "translationFa": "درد",
           "translationEn": "pain",
           "lexemeId": "en:pain"
         },
@@ -306,7 +306,7 @@
         },
         {
           "surface": "year,",
-          "translationFa": "year",
+          "translationFa": "سال",
           "translationEn": "year",
           "lexemeId": "en:year"
         },
@@ -318,7 +318,7 @@
         },
         {
           "surface": "it's",
-          "translationFa": "it's",
+          "translationFa": "آن است",
           "translationEn": "it's",
           "lexemeId": "en:it-s"
         },
@@ -360,13 +360,13 @@
       "tokens": [
         {
           "surface": "Next",
-          "translationFa": "next",
+          "translationFa": "بعدی، آینده",
           "translationEn": "next",
           "lexemeId": "en:next"
         },
         {
           "surface": "year,",
-          "translationFa": "year",
+          "translationFa": "سال",
           "translationEn": "year",
           "lexemeId": "en:year"
         },
@@ -416,19 +416,19 @@
         },
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmas,",
-          "translationFa": "christmas",
+          "translationFa": "کریسمس",
           "translationEn": "christmas",
           "lexemeId": "en:christmas"
         },
         {
           "surface": "we'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         }
@@ -442,7 +442,7 @@
       "tokens": [
         {
           "surface": "Dance",
-          "translationFa": "dance",
+          "translationFa": "رقصیدن",
           "translationEn": "dance",
           "lexemeId": "en:dance"
         },
@@ -460,7 +460,7 @@
         },
         {
           "surface": "kitchen",
-          "translationFa": "kitchen",
+          "translationFa": "آشپزخانه",
           "translationEn": "kitchen",
           "lexemeId": "en:kitchen"
         },
@@ -472,13 +472,13 @@
         },
         {
           "surface": "embers",
-          "translationFa": "embers",
+          "translationFa": "اخگرها",
           "translationEn": "embers",
           "lexemeId": "en:embers"
         },
         {
           "surface": "glow",
-          "translationFa": "glow",
+          "translationFa": "درخشیدن",
           "translationEn": "glow",
           "lexemeId": "en:glow"
         }
@@ -492,19 +492,19 @@
       "tokens": [
         {
           "surface": "We've",
-          "translationFa": "we've",
+          "translationFa": "ما داشته‌ایم",
           "translationEn": "we've",
           "lexemeId": "en:we-ve"
         },
         {
           "surface": "both",
-          "translationFa": "both",
+          "translationFa": "هر دو",
           "translationEn": "both",
           "lexemeId": "en:both"
         },
         {
           "surface": "known",
-          "translationFa": "known",
+          "translationFa": "شناخته‌شده",
           "translationEn": "known",
           "lexemeId": "en:known"
         },
@@ -540,7 +540,7 @@
         },
         {
           "surface": "got",
-          "translationFa": "got",
+          "translationFa": "گرفت",
           "translationEn": "got",
           "lexemeId": "en:got"
         },
@@ -558,7 +558,7 @@
         },
         {
           "surface": "best",
-          "translationFa": "best",
+          "translationFa": "بهترین",
           "translationEn": "best",
           "lexemeId": "en:best"
         },
@@ -590,7 +590,7 @@
         },
         {
           "surface": "wish",
-          "translationFa": "wish",
+          "translationFa": "آرزو داشتن، کاش خواستن",
           "translationEn": "wish",
           "lexemeId": "en:wish"
         },
@@ -620,7 +620,7 @@
         },
         {
           "surface": "through",
-          "translationFa": "through",
+          "translationFa": "از میان، در سراسر",
           "translationEn": "through",
           "lexemeId": "en:through"
         },
@@ -676,8 +676,8 @@
         },
         {
           "surface": "God,",
-          "translationFa": "god",
-          "translationEn": "god",
+          "translationFa": "خدا، در Oh God: خطابِ واکنشی",
+          "translationEn": "God",
           "lexemeId": "en:god"
         },
         {
@@ -708,7 +708,7 @@
       "tokens": [
         {
           "surface": "Right",
-          "translationFa": "right",
+          "translationFa": "دقیقاً، درست در همین نقطه",
           "translationEn": "right",
           "lexemeId": "en:right"
         },
@@ -720,13 +720,13 @@
         },
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmas",
-          "translationFa": "christmas",
+          "translationFa": "کریسمس",
           "translationEn": "christmas",
           "lexemeId": "en:christmas"
         }
@@ -746,7 +746,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         },
@@ -783,7 +783,7 @@
         },
         {
           "surface": "we'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -795,13 +795,13 @@
         },
         {
           "surface": "sing",
-          "translationFa": "sing",
+          "translationFa": "آواز خواندن",
           "translationEn": "sing",
           "lexemeId": "en:sing"
         },
         {
           "surface": "along",
-          "translationFa": "along",
+          "translationFa": "در امتدادِ، در طولِ روند",
           "translationEn": "along",
           "lexemeId": "en:along"
         },
@@ -832,7 +832,7 @@
       "tokens": [
         {
           "surface": "Just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
@@ -850,7 +850,7 @@
         },
         {
           "surface": "much",
-          "translationFa": "much",
+          "translationFa": "بسیار، مقدار زیاد",
           "translationEn": "much",
           "lexemeId": "en:much"
         },
@@ -972,19 +972,19 @@
       "tokens": [
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmas,",
-          "translationFa": "christmas",
+          "translationFa": "کریسمس",
           "translationEn": "christmas",
           "lexemeId": "en:christmas"
         },
         {
           "surface": "everyone",
-          "translationFa": "everyone",
+          "translationFa": "همه",
           "translationEn": "everyone",
           "lexemeId": "en:everyone"
         }
@@ -1040,7 +1040,7 @@
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
@@ -1064,7 +1064,7 @@
         },
         {
           "surface": "under",
-          "translationFa": "under",
+          "translationFa": "زیرِ",
           "translationEn": "under",
           "lexemeId": "en:under"
         },
@@ -1076,7 +1076,7 @@
         },
         {
           "surface": "mistletoe",
-          "translationFa": "mistletoe",
+          "translationFa": "دارواش",
           "translationEn": "mistletoe",
           "lexemeId": "en:mistletoe"
         }
@@ -1090,7 +1090,7 @@
       "tokens": [
         {
           "surface": "Pour",
-          "translationFa": "pour",
+          "translationFa": "ریختن",
           "translationEn": "pour",
           "lexemeId": "en:pour"
         },
@@ -1108,19 +1108,19 @@
         },
         {
           "surface": "wine,",
-          "translationFa": "wine",
+          "translationFa": "شراب",
           "translationEn": "wine",
           "lexemeId": "en:wine"
         },
         {
           "surface": "let's",
-          "translationFa": "let's",
+          "translationFa": "بیا",
           "translationEn": "let's",
           "lexemeId": "en:let-s"
         },
         {
           "surface": "toast",
-          "translationFa": "toast",
+          "translationFa": "نان برشته، نان تست",
           "translationEn": "toast",
           "lexemeId": "en:toast"
         },
@@ -1132,7 +1132,7 @@
         },
         {
           "surface": "pray",
-          "translationFa": "pray",
+          "translationFa": "دعا‌کردن",
           "translationEn": "pray",
           "lexemeId": "en:pray"
         },
@@ -1144,13 +1144,13 @@
         },
         {
           "surface": "December",
-          "translationFa": "december",
+          "translationFa": "دسامبر",
           "translationEn": "december",
           "lexemeId": "en:december"
         },
         {
           "surface": "snow",
-          "translationFa": "snow",
+          "translationFa": "برف",
           "translationEn": "snow",
           "lexemeId": "en:snow"
         }
@@ -1176,7 +1176,7 @@
         },
         {
           "surface": "there's",
-          "translationFa": "there's",
+          "translationFa": "وجود دارد",
           "translationEn": "there's",
           "lexemeId": "en:there-s"
         },
@@ -1188,7 +1188,7 @@
         },
         {
           "surface": "pain",
-          "translationFa": "pain",
+          "translationFa": "درد",
           "translationEn": "pain",
           "lexemeId": "en:pain"
         },
@@ -1200,7 +1200,7 @@
         },
         {
           "surface": "year,",
-          "translationFa": "year",
+          "translationFa": "سال",
           "translationEn": "year",
           "lexemeId": "en:year"
         },
@@ -1212,7 +1212,7 @@
         },
         {
           "surface": "it's",
-          "translationFa": "it's",
+          "translationFa": "آن است",
           "translationEn": "it's",
           "lexemeId": "en:it-s"
         },
@@ -1254,13 +1254,13 @@
       "tokens": [
         {
           "surface": "Next",
-          "translationFa": "next",
+          "translationFa": "بعدی، آینده",
           "translationEn": "next",
           "lexemeId": "en:next"
         },
         {
           "surface": "year,",
-          "translationFa": "year",
+          "translationFa": "سال",
           "translationEn": "year",
           "lexemeId": "en:year"
         },
@@ -1310,19 +1310,19 @@
         },
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmas,",
-          "translationFa": "christmas",
+          "translationFa": "کریسمس",
           "translationEn": "christmas",
           "lexemeId": "en:christmas"
         },
         {
           "surface": "we'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         }
@@ -1336,7 +1336,7 @@
       "tokens": [
         {
           "surface": "Dance",
-          "translationFa": "dance",
+          "translationFa": "رقصیدن",
           "translationEn": "dance",
           "lexemeId": "en:dance"
         },
@@ -1354,7 +1354,7 @@
         },
         {
           "surface": "kitchen",
-          "translationFa": "kitchen",
+          "translationFa": "آشپزخانه",
           "translationEn": "kitchen",
           "lexemeId": "en:kitchen"
         },
@@ -1366,13 +1366,13 @@
         },
         {
           "surface": "embers",
-          "translationFa": "embers",
+          "translationFa": "اخگرها",
           "translationEn": "embers",
           "lexemeId": "en:embers"
         },
         {
           "surface": "glow",
-          "translationFa": "glow",
+          "translationFa": "درخشیدن",
           "translationEn": "glow",
           "lexemeId": "en:glow"
         }
@@ -1386,19 +1386,19 @@
       "tokens": [
         {
           "surface": "We've",
-          "translationFa": "we've",
+          "translationFa": "ما داشته‌ایم",
           "translationEn": "we've",
           "lexemeId": "en:we-ve"
         },
         {
           "surface": "both",
-          "translationFa": "both",
+          "translationFa": "هر دو",
           "translationEn": "both",
           "lexemeId": "en:both"
         },
         {
           "surface": "known",
-          "translationFa": "known",
+          "translationFa": "شناخته‌شده",
           "translationEn": "known",
           "lexemeId": "en:known"
         },
@@ -1434,7 +1434,7 @@
         },
         {
           "surface": "got",
-          "translationFa": "got",
+          "translationFa": "گرفت",
           "translationEn": "got",
           "lexemeId": "en:got"
         },
@@ -1452,7 +1452,7 @@
         },
         {
           "surface": "best",
-          "translationFa": "best",
+          "translationFa": "بهترین",
           "translationEn": "best",
           "lexemeId": "en:best"
         },
@@ -1484,7 +1484,7 @@
         },
         {
           "surface": "wish",
-          "translationFa": "wish",
+          "translationFa": "آرزو داشتن، کاش خواستن",
           "translationEn": "wish",
           "lexemeId": "en:wish"
         },
@@ -1514,7 +1514,7 @@
         },
         {
           "surface": "through",
-          "translationFa": "through",
+          "translationFa": "از میان، در سراسر",
           "translationEn": "through",
           "lexemeId": "en:through"
         },
@@ -1570,8 +1570,8 @@
         },
         {
           "surface": "God,",
-          "translationFa": "god",
-          "translationEn": "god",
+          "translationFa": "خدا، در Oh God: خطابِ واکنشی",
+          "translationEn": "God",
           "lexemeId": "en:god"
         },
         {
@@ -1602,7 +1602,7 @@
       "tokens": [
         {
           "surface": "Right",
-          "translationFa": "right",
+          "translationFa": "دقیقاً، درست در همین نقطه",
           "translationEn": "right",
           "lexemeId": "en:right"
         },
@@ -1614,13 +1614,13 @@
         },
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmas",
-          "translationFa": "christmas",
+          "translationFa": "کریسمس",
           "translationEn": "christmas",
           "lexemeId": "en:christmas"
         }
@@ -1663,7 +1663,7 @@
         },
         {
           "surface": "comes",
-          "translationFa": "comes",
+          "translationFa": "آمدنها",
           "translationEn": "comes",
           "lexemeId": "en:comes"
         }
@@ -1683,7 +1683,7 @@
         },
         {
           "surface": "year",
-          "translationFa": "year",
+          "translationFa": "سال",
           "translationEn": "year",
           "lexemeId": "en:year"
         },
@@ -1743,7 +1743,7 @@
         },
         {
           "surface": "much",
-          "translationFa": "much",
+          "translationFa": "بسیار، مقدار زیاد",
           "translationEn": "much",
           "lexemeId": "en:much"
         },
@@ -1775,7 +1775,7 @@
         },
         {
           "surface": "family",
-          "translationFa": "family",
+          "translationFa": "خانواده",
           "translationEn": "family",
           "lexemeId": "en:family"
         },
@@ -1829,7 +1829,7 @@
         },
         {
           "surface": "belong",
-          "translationFa": "belong",
+          "translationFa": "تعلق‌داشتن",
           "translationEn": "belong",
           "lexemeId": "en:belong"
         }
@@ -1843,19 +1843,19 @@
       "tokens": [
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmas,",
-          "translationFa": "christmas",
+          "translationFa": "کریسمس",
           "translationEn": "christmas",
           "lexemeId": "en:christmas"
         },
         {
           "surface": "everyone",
-          "translationFa": "everyone",
+          "translationFa": "همه",
           "translationEn": "everyone",
           "lexemeId": "en:everyone"
         }
@@ -1941,13 +1941,13 @@
       "tokens": [
         {
           "surface": "It's",
-          "translationFa": "it's",
+          "translationFa": "آن است",
           "translationEn": "it's",
           "lexemeId": "en:it-s"
         },
         {
           "surface": "Christmastime",
-          "translationFa": "christmastime",
+          "translationFa": "ایام کریسمس",
           "translationEn": "christmastime",
           "lexemeId": "en:christmastime"
         },
@@ -1985,7 +1985,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -2027,13 +2027,13 @@
         },
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmas",
-          "translationFa": "christmas",
+          "translationFa": "کریسمس",
           "translationEn": "christmas",
           "lexemeId": "en:christmas"
         }
@@ -2047,13 +2047,13 @@
       "tokens": [
         {
           "surface": "It's",
-          "translationFa": "it's",
+          "translationFa": "آن است",
           "translationEn": "it's",
           "lexemeId": "en:it-s"
         },
         {
           "surface": "Christmastime",
-          "translationFa": "christmastime",
+          "translationFa": "ایام کریسمس",
           "translationEn": "christmastime",
           "lexemeId": "en:christmastime"
         },
@@ -2091,7 +2091,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -2133,13 +2133,13 @@
         },
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmas",
-          "translationFa": "christmas",
+          "translationFa": "کریسمس",
           "translationEn": "christmas",
           "lexemeId": "en:christmas"
         }
@@ -2153,13 +2153,13 @@
       "tokens": [
         {
           "surface": "It's",
-          "translationFa": "it's",
+          "translationFa": "آن است",
           "translationEn": "it's",
           "lexemeId": "en:it-s"
         },
         {
           "surface": "Christmastime",
-          "translationFa": "christmastime",
+          "translationFa": "ایام کریسمس",
           "translationEn": "christmastime",
           "lexemeId": "en:christmastime"
         },
@@ -2197,7 +2197,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -2239,13 +2239,13 @@
         },
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmas",
-          "translationFa": "christmas",
+          "translationFa": "کریسمس",
           "translationEn": "christmas",
           "lexemeId": "en:christmas"
         }
@@ -2259,13 +2259,13 @@
       "tokens": [
         {
           "surface": "It's",
-          "translationFa": "it's",
+          "translationFa": "آن است",
           "translationEn": "it's",
           "lexemeId": "en:it-s"
         },
         {
           "surface": "Christmastime",
-          "translationFa": "christmastime",
+          "translationFa": "ایام کریسمس",
           "translationEn": "christmastime",
           "lexemeId": "en:christmastime"
         },
@@ -2303,7 +2303,7 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
@@ -2345,13 +2345,13 @@
         },
         {
           "surface": "Merry",
-          "translationFa": "merry",
-          "translationEn": "merry",
+          "translationFa": "شاد",
+          "translationEn": "cheerful and happy",
           "lexemeId": "en:merry"
         },
         {
           "surface": "Christmastime",
-          "translationFa": "christmastime",
+          "translationFa": "ایام کریسمس",
           "translationEn": "christmastime",
           "lexemeId": "en:christmastime"
         }
@@ -2575,9 +2575,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -3512,9 +3512,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -4599,9 +4599,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -6064,9 +6064,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -6273,7 +6273,7 @@
       "normalizedKey": "christmas",
       "translationFa": "کریسمس",
       "translationEn": "christmas",
-      "faReading": "kراِsmاَs",
+      "faReading": "کراِسماَس",
       "partFa": "اسم خاص / اسم",
       "partEn": "proper noun / noun",
       "tone": "blue",
@@ -6290,7 +6290,7 @@
       "normalizedKey": "merry",
       "translationFa": "شاد",
       "translationEn": "merry",
-      "faReading": "mاِرای",
+      "faReading": "ماِرای",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -6307,7 +6307,7 @@
       "normalizedKey": "we'll",
       "translationFa": "ما خواهیم",
       "translationEn": "we'll",
-      "faReading": "wاِl",
+      "faReading": "واِل",
       "partFa": "ترکیب ضمیر و فعل وجهی",
       "partEn": "pronoun + modal contraction",
       "tone": "blue",
@@ -6324,7 +6324,7 @@
       "normalizedKey": "it's",
       "translationFa": "آن است",
       "translationEn": "it's",
-      "faReading": "اِts",
+      "faReading": "اِتس",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -6341,7 +6341,7 @@
       "normalizedKey": "know",
       "translationFa": "دانستن",
       "translationEn": "know",
-      "faReading": "nاُو",
+      "faReading": "ناُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6457,7 +6457,7 @@
       "normalizedKey": "christmastime",
       "translationFa": "ایام کریسمس",
       "translationEn": "christmastime",
-      "faReading": "kراِstmاَstآیm",
+      "faReading": "کراِستماَستآیم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6559,7 +6559,7 @@
       "normalizedKey": "good",
       "translationFa": "خوب",
       "translationEn": "good",
-      "faReading": "ɡاُd",
+      "faReading": "گاُد",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -6590,7 +6590,7 @@
       "normalizedKey": "night",
       "translationFa": "شب",
       "translationEn": "night",
-      "faReading": "nآیt",
+      "faReading": "نآیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6607,7 +6607,7 @@
       "normalizedKey": "while",
       "translationFa": "مدتی",
       "translationEn": "while",
-      "faReading": "wآیl",
+      "faReading": "وآیل",
       "partFa": "حرف ربط / اسم",
       "partEn": "conjunction / noun",
       "tone": "blue",
@@ -6624,7 +6624,7 @@
       "normalizedKey": "beautiful",
       "translationFa": "زیبا",
       "translationEn": "beautiful",
-      "faReading": "bیاوtاَfاَl",
+      "faReading": "بیاوتاَفاَل",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -6655,7 +6655,7 @@
       "normalizedKey": "best",
       "translationFa": "بهترین",
       "translationEn": "best",
-      "faReading": "bاِst",
+      "faReading": "باِست",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -6672,7 +6672,7 @@
       "normalizedKey": "both",
       "translationFa": "هر دو",
       "translationEn": "both",
-      "faReading": "bاُوث",
+      "faReading": "باُوث",
       "partFa": "تعیین‌کننده / ضمیر",
       "partEn": "determiner / pronoun",
       "tone": "blue",
@@ -6689,7 +6689,7 @@
       "normalizedKey": "dance",
       "translationFa": "رقص",
       "translationEn": "dance",
-      "faReading": "dاَns",
+      "faReading": "داَنس",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb",
       "tone": "blue",
@@ -6805,7 +6805,7 @@
       "normalizedKey": "december",
       "translationFa": "دسامبر",
       "translationEn": "december",
-      "faReading": "dاِsاِmbاِر",
+      "faReading": "داِساِمباِر",
       "partFa": "اسم خاص / اسم",
       "partEn": "proper noun / noun",
       "tone": "blue",
@@ -6822,7 +6822,7 @@
       "normalizedKey": "embers",
       "translationFa": "اخگرها",
       "translationEn": "embers",
-      "faReading": "اِmbاِرz",
+      "faReading": "اِمباِرز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -6839,7 +6839,7 @@
       "normalizedKey": "everyone",
       "translationFa": "همه",
       "translationEn": "everyone",
-      "faReading": "اِvرایwاَn",
+      "faReading": "اِورایواَن",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -6856,7 +6856,7 @@
       "normalizedKey": "fire",
       "translationFa": "آتش",
       "translationEn": "fire",
-      "faReading": "fآیاِر",
+      "faReading": "فآیاِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6873,7 +6873,7 @@
       "normalizedKey": "glow",
       "translationFa": "درخشیدن",
       "translationEn": "glow",
-      "faReading": "ɡlاُو",
+      "faReading": "گلاُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6989,7 +6989,7 @@
       "normalizedKey": "god",
       "translationFa": "خدا",
       "translationEn": "god",
-      "faReading": "ɡآd",
+      "faReading": "گآد",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7006,7 +7006,7 @@
       "normalizedKey": "got",
       "translationFa": "گرفت؛ دارد",
       "translationEn": "got",
-      "faReading": "ɡآt",
+      "faReading": "گآت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7108,7 +7108,7 @@
       "normalizedKey": "kitchen",
       "translationFa": "آشپزخانه",
       "translationEn": "kitchen",
-      "faReading": "kاِچاَn",
+      "faReading": "کاِچاَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7125,7 +7125,7 @@
       "normalizedKey": "known",
       "translationFa": "شناخته‌شده",
       "translationEn": "known",
-      "faReading": "nاُوn",
+      "faReading": "ناُون",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7227,7 +7227,7 @@
       "normalizedKey": "let's",
       "translationFa": "بیا",
       "translationEn": "let's",
-      "faReading": "lاِts",
+      "faReading": "لاِتس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7329,7 +7329,7 @@
       "normalizedKey": "look",
       "translationFa": "به‌نظر رسیدن",
       "translationEn": "look",
-      "faReading": "lاُk",
+      "faReading": "لاُک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7445,7 +7445,7 @@
       "normalizedKey": "mistletoe",
       "translationFa": "دارواش",
       "translationEn": "mistletoe",
-      "faReading": "mاِsاَltاُو",
+      "faReading": "ماِساَلتاُو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7462,7 +7462,7 @@
       "normalizedKey": "much",
       "translationFa": "زیاد",
       "translationEn": "much",
-      "faReading": "mاَچ",
+      "faReading": "ماَچ",
       "partFa": "تعیین‌کننده / قید",
       "partEn": "determiner / adverb",
       "tone": "blue",
@@ -7479,7 +7479,7 @@
       "normalizedKey": "never",
       "translationFa": "هرگز",
       "translationEn": "never",
-      "faReading": "nاِvاِر",
+      "faReading": "ناِواِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -7510,7 +7510,7 @@
       "normalizedKey": "next",
       "translationFa": "بعدی؛ کنار",
       "translationEn": "next",
-      "faReading": "nاِkst",
+      "faReading": "ناِکست",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -7527,7 +7527,7 @@
       "normalizedKey": "pain",
       "translationFa": "درد",
       "translationEn": "pain",
-      "faReading": "pاِیn",
+      "faReading": "پاِین",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7544,7 +7544,7 @@
       "normalizedKey": "pour",
       "translationFa": "ریختن",
       "translationEn": "pour",
-      "faReading": "pآر",
+      "faReading": "پآر",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7660,7 +7660,7 @@
       "normalizedKey": "pray",
       "translationFa": "دعا‌کردن",
       "translationEn": "pray",
-      "faReading": "pراِی",
+      "faReading": "پراِی",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7776,7 +7776,7 @@
       "normalizedKey": "see",
       "translationFa": "دیدن",
       "translationEn": "see",
-      "faReading": "sای",
+      "faReading": "سای",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7892,7 +7892,7 @@
       "normalizedKey": "sing",
       "translationFa": "آوازخواندن",
       "translationEn": "sing",
-      "faReading": "sاِنگ",
+      "faReading": "ساِنگ",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8008,7 +8008,7 @@
       "normalizedKey": "snow",
       "translationFa": "برف",
       "translationEn": "snow",
-      "faReading": "snاُو",
+      "faReading": "سناُو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8025,7 +8025,7 @@
       "normalizedKey": "there's",
       "translationFa": "وجود دارد",
       "translationEn": "there's",
-      "faReading": "there's",
+      "faReading": "دِرز",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -8059,7 +8059,7 @@
       "normalizedKey": "toast",
       "translationFa": "به سلامتی نوشیدن",
       "translationEn": "toast",
-      "faReading": "tاُوst",
+      "faReading": "تاُوست",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8076,7 +8076,7 @@
       "normalizedKey": "we've",
       "translationFa": "ما داشته‌ایم؛ کرده‌ایم",
       "translationEn": "we've",
-      "faReading": "we've",
+      "faReading": "ویوِف",
       "partFa": "ترکیب ضمیر/فعل وجهی و فعل کمکی",
       "partEn": "pronoun/modal + auxiliary contraction",
       "tone": "blue",
@@ -8093,7 +8093,7 @@
       "normalizedKey": "wine",
       "translationFa": "شراب",
       "translationEn": "wine",
-      "faReading": "wآیn",
+      "faReading": "وآین",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8110,7 +8110,7 @@
       "normalizedKey": "wish",
       "translationFa": "آرزوکردن",
       "translationEn": "wish",
-      "faReading": "wاِش",
+      "faReading": "واِش",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8227,7 +8227,7 @@
       "normalizedKey": "along",
       "translationFa": "در امتداد؛ همراه",
       "translationEn": "along",
-      "faReading": "اَlآنگ",
+      "faReading": "اَلآنگ",
       "partFa": "حرف اضافه / قید",
       "partEn": "preposition / adverb",
       "tone": "blue",
@@ -8244,7 +8244,7 @@
       "normalizedKey": "belong",
       "translationFa": "تعلق‌داشتن",
       "translationEn": "belong",
-      "faReading": "bاِlآنگ",
+      "faReading": "باِلآنگ",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8360,7 +8360,7 @@
       "normalizedKey": "build",
       "translationFa": "ساختن",
       "translationEn": "build",
-      "faReading": "bاِld",
+      "faReading": "باِلد",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8462,7 +8462,7 @@
       "normalizedKey": "carry",
       "translationFa": "حمل کردن",
       "translationEn": "carry",
-      "faReading": "kاَرای",
+      "faReading": "کاَرای",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8564,7 +8564,7 @@
       "normalizedKey": "come",
       "translationFa": "آمدن",
       "translationEn": "come",
-      "faReading": "kاَm",
+      "faReading": "کاَم",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8680,7 +8680,7 @@
       "normalizedKey": "comes",
       "translationFa": "آمدنها",
       "translationEn": "comes",
-      "faReading": "kاَmz",
+      "faReading": "کاَمز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8782,7 +8782,7 @@
       "normalizedKey": "every",
       "translationFa": "هر",
       "translationEn": "every",
-      "faReading": "اِvاِرای",
+      "faReading": "اِواِرای",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8884,7 +8884,7 @@
       "normalizedKey": "family",
       "translationFa": "خانواده",
       "translationEn": "family",
-      "faReading": "fاَmاَlای",
+      "faReading": "فاَماَلای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",

@@ -134,7 +134,7 @@
         },
         {
           "surface": "if-if,",
-          "translationFa": "if-if,",
+          "translationFa": "اگه-اگه (تکرار)",
           "translationEn": "if-if,"
         },
         {
@@ -189,7 +189,7 @@
         },
         {
           "surface": "indecisive,",
-          "translationFa": "indecisive,",
+          "translationFa": "مردّب",
           "translationEn": "indecisive,"
         },
         {
@@ -772,7 +772,7 @@
         },
         {
           "surface": "rewind-wind-wind-wind-wind",
-          "translationFa": "rewind-wind-wind-wind-wind",
+          "translationFa": "بازگشت (تکرار)",
           "translationEn": "rewind-wind-wind-wind-wind"
         }
       ]
@@ -1727,7 +1727,7 @@
         },
         {
           "surface": "rewind-wind-wind-wind-wind",
-          "translationFa": "rewind-wind-wind-wind-wind",
+          "translationFa": "بازگشت (تکرار)",
           "translationEn": "rewind-wind-wind-wind-wind"
         }
       ]
@@ -2138,7 +2138,7 @@
         },
         {
           "surface": "if-if,",
-          "translationFa": "if-if,",
+          "translationFa": "اگه-اگه (تکرار)",
           "translationEn": "if-if,"
         },
         {
@@ -2305,22 +2305,22 @@
         },
         {
           "surface": "la-la,",
-          "translationFa": "la-la,",
+          "translationFa": "لا-لا",
           "translationEn": "la-la,"
         },
         {
           "surface": "la-la,",
-          "translationFa": "la-la,",
+          "translationFa": "لا-لا",
           "translationEn": "la-la,"
         },
         {
           "surface": "let-let-let",
-          "translationFa": "let-let-let",
+          "translationFa": "ول کن (تکرار)",
           "translationEn": "let-let-let"
         },
         {
           "surface": "her-her",
-          "translationFa": "her-her",
+          "translationFa": "اون (تکرار)",
           "translationEn": "her-her"
         }
       ]
@@ -2759,7 +2759,7 @@
         },
         {
           "surface": "rewind-wind-wind-wind-wind",
-          "translationFa": "rewind-wind-wind-wind-wind",
+          "translationFa": "بازگشت (تکرار)",
           "translationEn": "rewind-wind-wind-wind-wind"
         },
         {
@@ -3401,7 +3401,7 @@
       "normalizedKey": "toe",
       "translationFa": "انگشت پا",
       "translationEn": "toe",
-      "faReading": "tاُو",
+      "faReading": "تاُو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4176,7 +4176,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4455,7 +4455,7 @@
       "normalizedKey": "bit",
       "translationFa": "کمی؛ تکه",
       "translationEn": "bit",
-      "faReading": "bاِt",
+      "faReading": "باِت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4557,7 +4557,7 @@
       "normalizedKey": "closer",
       "translationFa": "نزدیک‌تر",
       "translationEn": "closer",
-      "faReading": "klاُوsاِر",
+      "faReading": "کلاُوساِر",
       "partFa": "صفت (م 비교ی)",
       "partEn": "adjective (comparative)",
       "tone": "blue",
@@ -5296,7 +5296,7 @@
       "normalizedKey": "after",
       "translationFa": "پس از",
       "translationEn": "after",
-      "faReading": "اَftاِر",
+      "faReading": "اَفتاِر",
       "partFa": "حرف اضافه / حرف ربط",
       "partEn": "preposition / conjunction",
       "tone": "blue",
@@ -5319,9 +5319,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "توی آهنگ.",
-        "translationFa": "In the song.",
-        "translationEn": "توی آهنگ."
+        "text": "In the song.",
+        "translationFa": "توی آهنگ.",
+        "translationEn": "In the song."
       }
     },
     {
@@ -6505,7 +6505,7 @@
       "normalizedKey": "hearts",
       "translationFa": "قلبها",
       "translationEn": "hearts",
-      "faReading": "hآرts",
+      "faReading": "هآرتس",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -6522,7 +6522,7 @@
       "normalizedKey": "together",
       "translationFa": "باهم",
       "translationEn": "together",
-      "faReading": "tاَɡاِذاِر",
+      "faReading": "تاَگاِذاِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -6801,9 +6801,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "حس کردنِ بهشت.",
-        "translationFa": "Feel the paradise.",
-        "translationEn": "حس کردنِ بهشت."
+        "text": "The island felt like paradise.",
+        "translationFa": "جزیره مثل بهشت بود.",
+        "translationEn": "The island felt like paradise."
       }
     },
     {
@@ -7298,7 +7298,7 @@
       "normalizedKey": "really",
       "translationFa": "واقعاً",
       "translationEn": "really",
-      "faReading": "راِlای",
+      "faReading": "راِلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -7597,7 +7597,7 @@
       "normalizedKey": "whoa",
       "translationFa": "آه؛ وای",
       "translationEn": "whoa",
-      "faReading": "wاُو",
+      "faReading": "واُو",
       "partFa": "حرف ندا",
       "partEn": "interjection",
       "tone": "blue",
@@ -7783,7 +7783,7 @@
       "normalizedKey": "let's",
       "translationFa": "بیا",
       "translationEn": "let's",
-      "faReading": "lاِts",
+      "faReading": "لاِتس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",

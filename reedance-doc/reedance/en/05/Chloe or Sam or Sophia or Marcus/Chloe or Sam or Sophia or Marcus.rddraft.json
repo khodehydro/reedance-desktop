@@ -40,7 +40,7 @@
         },
         {
           "surface": "hologram",
-          "translationFa": "hologram",
+          "translationFa": "هولوگرام",
           "translationEn": "hologram"
         },
         {
@@ -139,7 +139,7 @@
         },
         {
           "surface": "Chloe,",
-          "translationFa": "Chloe,",
+          "translationFa": "کلوئی",
           "translationEn": "Chloe,"
         },
         {
@@ -150,7 +150,7 @@
         },
         {
           "surface": "Sam,",
-          "translationFa": "Sam,",
+          "translationFa": "سام",
           "translationEn": "Sam,"
         },
         {
@@ -161,7 +161,7 @@
         },
         {
           "surface": "Sophia,",
-          "translationFa": "Sophia,",
+          "translationFa": "سوفیا",
           "translationEn": "Sophia,"
         },
         {
@@ -172,7 +172,7 @@
         },
         {
           "surface": "Marcus",
-          "translationFa": "Marcus",
+          "translationFa": "مارکوس",
           "translationEn": "Marcus"
         }
       ]
@@ -377,7 +377,7 @@
         },
         {
           "surface": "bullied",
-          "translationFa": "bullied",
+          "translationFa": "قلدری شد",
           "translationEn": "bullied"
         },
         {
@@ -712,7 +712,7 @@
         },
         {
           "surface": "unabsorb",
-          "translationFa": "unabsorb",
+          "translationFa": "جذب نکردن",
           "translationEn": "unabsorb"
         }
       ]
@@ -899,12 +899,12 @@
         },
         {
           "surface": "goddesses,",
-          "translationFa": "goddesses,",
+          "translationFa": "الهه‌ها",
           "translationEn": "goddesses,"
         },
         {
           "surface": "villains,",
-          "translationFa": "villains,",
+          "translationFa": "شرورها",
           "translationEn": "villains,"
         },
         {
@@ -997,7 +997,7 @@
         },
         {
           "surface": "outrun",
-          "translationFa": "outrun",
+          "translationFa": "از سرعت گذشتن",
           "translationEn": "outrun"
         },
         {
@@ -1008,7 +1008,7 @@
         },
         {
           "surface": "desertion",
-          "translationFa": "desertion",
+          "translationFa": "رها کردن",
           "translationEn": "desertion"
         },
         {
@@ -1301,7 +1301,7 @@
         },
         {
           "surface": "glint",
-          "translationFa": "glint",
+          "translationFa": "درخشش",
           "translationEn": "glint"
         },
         {
@@ -1480,7 +1480,7 @@
         },
         {
           "surface": "wrecks",
-          "translationFa": "wrecks",
+          "translationFa": "خرابه‌ها",
           "translationEn": "wrecks"
         },
         {
@@ -1505,7 +1505,7 @@
         },
         {
           "surface": "impaired",
-          "translationFa": "impaired",
+          "translationFa": "آسیب‌دیده",
           "translationEn": "impaired"
         },
         {
@@ -1666,7 +1666,7 @@
         },
         {
           "surface": "starlet",
-          "translationFa": "starlet",
+          "translationFa": "ستارهٔ نوظهور",
           "translationEn": "starlet"
         }
       ]
@@ -1727,12 +1727,12 @@
         },
         {
           "surface": "scarlet",
-          "translationFa": "scarlet",
+          "translationFa": "سرخابی",
           "translationEn": "scarlet"
         },
         {
           "surface": "maroon?",
-          "translationFa": "maroon?",
+          "translationFa": "گیر افتادن",
           "translationEn": "maroon?"
         }
       ]
@@ -2195,32 +2195,32 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
           "surface": "ah,",
-          "translationFa": "ah,",
+          "translationFa": "آه",
           "translationEn": "ah,"
         },
         {
           "surface": "ah,",
-          "translationFa": "ah,",
+          "translationFa": "آه",
           "translationEn": "ah,"
         },
         {
           "surface": "ah,",
-          "translationFa": "ah,",
+          "translationFa": "آه",
           "translationEn": "ah,"
         },
         {
           "surface": "ah,",
-          "translationFa": "ah,",
+          "translationFa": "آه",
           "translationEn": "ah,"
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         }
       ]
@@ -2259,17 +2259,17 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
           "surface": "ah,",
-          "translationFa": "ah,",
+          "translationFa": "آه",
           "translationEn": "ah,"
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         }
       ]
@@ -2300,17 +2300,17 @@
         },
         {
           "surface": "(ah,",
-          "translationFa": "(ah,",
+          "translationFa": "آه",
           "translationEn": "(ah,"
         },
         {
           "surface": "ah,",
-          "translationFa": "ah,",
+          "translationFa": "آه",
           "translationEn": "ah,"
         },
         {
           "surface": "ah)",
-          "translationFa": "ah)",
+          "translationFa": "آه",
           "translationEn": "ah)"
         }
       ]
@@ -2642,7 +2642,7 @@
       "normalizedKey": "darkness",
       "translationFa": "تاریکی",
       "translationEn": "darkness",
-      "faReading": "dآرknاَs",
+      "faReading": "دآرکناَس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4126,9 +4126,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "با سردی شروع شد.",
-        "translationFa": "Started cold.",
-        "translationEn": "با سردی شروع شد."
+        "text": "Started cold.",
+        "translationFa": "با سردی شروع شد.",
+        "translationEn": "Started cold."
       },
       "synonyms": [
         {
@@ -4452,7 +4452,7 @@
       "normalizedKey": "apart",
       "translationFa": "جدا",
       "translationEn": "apart",
-      "faReading": "اَpآرt",
+      "faReading": "اَپآرت",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -5029,7 +5029,7 @@
       "normalizedKey": "changed",
       "translationFa": "تغییرکرد",
       "translationEn": "changed",
-      "faReading": "چاِیnجd",
+      "faReading": "چاِینجد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -5245,7 +5245,7 @@
       "normalizedKey": "lovers",
       "translationFa": "معشوقها",
       "translationEn": "lovers",
-      "faReading": "lاَvاِرz",
+      "faReading": "لاَواِرز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5523,7 +5523,7 @@
       "normalizedKey": "trace",
       "translationFa": "رد",
       "translationEn": "trace",
-      "faReading": "tراِیs",
+      "faReading": "تراِیس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5796,7 +5796,7 @@
       "normalizedKey": "crashed",
       "translationFa": "برخورد کردن",
       "translationEn": "crashed",
-      "faReading": "kراَشt",
+      "faReading": "کراَشت",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -6459,9 +6459,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "وقتی بچه بودم.",
-        "translationFa": "When I was a kid.",
-        "translationEn": "وقتی بچه بودم."
+        "text": "The kids played outside.",
+        "translationFa": "بچه‌ها بیرون بازی کردن.",
+        "translationEn": "The kids played outside."
       }
     },
     {
@@ -6957,7 +6957,7 @@
       "normalizedKey": "orbit",
       "translationFa": "مدار؛ چرخیدن در مدار",
       "translationEn": "orbit",
-      "faReading": "آرbاَt",
+      "faReading": "آرباَت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",

@@ -84,12 +84,12 @@
         },
         {
           "surface": "four",
-          "translationFa": "four",
+          "translationFa": "چهار",
           "translationEn": "four"
         },
         {
           "surface": "walls,",
-          "translationFa": "walls,",
+          "translationFa": "دیوارها",
           "translationEn": "walls,"
         },
         {
@@ -138,12 +138,12 @@
         },
         {
           "surface": "cruel",
-          "translationFa": "cruel",
+          "translationFa": "بی‌رحم",
           "translationEn": "cruel"
         },
         {
           "surface": "existence",
-          "translationFa": "existence",
+          "translationFa": "وجود",
           "translationEn": "existence"
         },
         {
@@ -458,7 +458,7 @@
         },
         {
           "surface": "vain",
-          "translationFa": "vain",
+          "translationFa": "بیهوده",
           "translationEn": "vain"
         }
       ]
@@ -1229,7 +1229,7 @@
         },
         {
           "surface": "vain",
-          "translationFa": "vain",
+          "translationFa": "بیهوده",
           "translationEn": "vain"
         }
       ]
@@ -1610,7 +1610,7 @@
         },
         {
           "surface": "nicest",
-          "translationFa": "nicest",
+          "translationFa": "قشنگ‌ترین",
           "translationEn": "nicest"
         },
         {
@@ -1827,7 +1827,7 @@
         },
         {
           "surface": "nicest",
-          "translationFa": "nicest",
+          "translationFa": "قشنگ‌ترین",
           "translationEn": "nicest"
         },
         {
@@ -1926,7 +1926,7 @@
         },
         {
           "surface": "cab,",
-          "translationFa": "cab,",
+          "translationFa": "تاکسی",
           "translationEn": "cab,"
         },
         {
@@ -2091,7 +2091,7 @@
         },
         {
           "surface": "vain",
-          "translationFa": "vain",
+          "translationFa": "بیهوده",
           "translationEn": "vain"
         }
       ]
@@ -2869,9 +2869,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "چشم‌های گشاد.",
-        "translationFa": "Wide eyes.",
-        "translationEn": "چشم‌های گشاد."
+        "text": "Wide eyes.",
+        "translationFa": "چشم‌های گشاد.",
+        "translationEn": "Wide eyes."
       }
     },
     {
@@ -4695,9 +4695,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به‌زور تشک رو جا می‌ده.",
-        "translationFa": "It barely fits the mattress.",
-        "translationEn": "به‌زور تشک رو جا می‌ده."
+        "text": "This jacket fits you perfectly.",
+        "translationFa": "این کاپشن بهت عالی میاد.",
+        "translationEn": "This jacket fits you perfectly."
       },
       "tables": [
         {
@@ -4791,7 +4791,7 @@
       "normalizedKey": "wherever",
       "translationFa": "هرجا",
       "translationEn": "wherever",
-      "faReading": "wاِراِvاِر",
+      "faReading": "واِراِواِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -5294,7 +5294,7 @@
       "normalizedKey": "stuck",
       "translationFa": "گیر",
       "translationEn": "stuck",
-      "faReading": "stاَk",
+      "faReading": "ستاَک",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5682,7 +5682,7 @@
       "normalizedKey": "babe",
       "translationFa": "عزیزم",
       "translationEn": "babe",
-      "faReading": "bاِیb",
+      "faReading": "باِیب",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun (term of affection)",
       "tone": "blue",
@@ -6112,7 +6112,7 @@
       "normalizedKey": "faces",
       "translationFa": "چهرهها",
       "translationEn": "faces",
-      "faReading": "fاِیsاَz",
+      "faReading": "فاِیساَز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",

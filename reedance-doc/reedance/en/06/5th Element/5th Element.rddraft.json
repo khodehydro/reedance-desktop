@@ -70,7 +70,7 @@
         },
         {
           "surface": "walls",
-          "translationFa": "walls",
+          "translationFa": "دیوارها",
           "translationEn": "walls"
         },
         {
@@ -163,12 +163,12 @@
         },
         {
           "surface": "devotion,",
-          "translationFa": "devotion,",
+          "translationFa": "عشق",
           "translationEn": "devotion,"
         },
         {
           "surface": "lucid",
-          "translationFa": "lucid",
+          "translationFa": "شفاف",
           "translationEn": "lucid"
         },
         {
@@ -211,12 +211,12 @@
         },
         {
           "surface": "emotions,",
-          "translationFa": "emotions,",
+          "translationFa": "احساسات",
           "translationEn": "emotions,"
         },
         {
           "surface": "swimming",
-          "translationFa": "swimming",
+          "translationFa": "شنا کردن",
           "translationEn": "swimming"
         },
         {
@@ -265,7 +265,7 @@
         },
         {
           "surface": "window",
-          "translationFa": "window",
+          "translationFa": "پنجره",
           "translationEn": "window"
         }
       ]
@@ -316,7 +316,7 @@
       "tokens": [
         {
           "surface": "None",
-          "translationFa": "None",
+          "translationFa": "هیچ‌کدام",
           "translationEn": "None"
         },
         {
@@ -1063,7 +1063,7 @@
         },
         {
           "surface": "trip",
-          "translationFa": "trip",
+          "translationFa": "سفر",
           "translationEn": "trip"
         }
       ]
@@ -1088,7 +1088,7 @@
         },
         {
           "surface": "constellation",
-          "translationFa": "constellation",
+          "translationFa": "صورت فلکی",
           "translationEn": "constellation"
         }
       ]
@@ -1127,7 +1127,7 @@
       "tokens": [
         {
           "surface": "Reality",
-          "translationFa": "Reality",
+          "translationFa": "واقعیت",
           "translationEn": "Reality"
         },
         {
@@ -1144,7 +1144,7 @@
         },
         {
           "surface": "lucids",
-          "translationFa": "lucids",
+          "translationFa": "شفق‌ها",
           "translationEn": "lucids"
         },
         {
@@ -1187,12 +1187,12 @@
         },
         {
           "surface": "emotion,",
-          "translationFa": "emotion,",
+          "translationFa": "احساس",
           "translationEn": "emotion,"
         },
         {
           "surface": "swimming",
-          "translationFa": "swimming",
+          "translationFa": "شنا کردن",
           "translationEn": "swimming"
         },
         {
@@ -1241,7 +1241,7 @@
         },
         {
           "surface": "window,",
-          "translationFa": "window,",
+          "translationFa": "پنجره",
           "translationEn": "window,"
         },
         {
@@ -1284,7 +1284,7 @@
       "tokens": [
         {
           "surface": "None",
-          "translationFa": "None",
+          "translationFa": "هیچ‌کدام",
           "translationEn": "None"
         },
         {
@@ -2287,7 +2287,7 @@
         },
         {
           "surface": "devotion",
-          "translationFa": "devotion",
+          "translationFa": "عشق",
           "translationEn": "devotion"
         }
       ]
@@ -2300,7 +2300,7 @@
       "tokens": [
         {
           "surface": "Swimming",
-          "translationFa": "Swimming",
+          "translationFa": "شنا کردن",
           "translationEn": "Swimming"
         },
         {
@@ -2349,7 +2349,7 @@
         },
         {
           "surface": "wave",
-          "translationFa": "wave",
+          "translationFa": "موج",
           "translationEn": "wave"
         }
       ]
@@ -2380,7 +2380,7 @@
         },
         {
           "surface": "devotion",
-          "translationFa": "devotion",
+          "translationFa": "عشق",
           "translationEn": "devotion"
         }
       ]
@@ -2393,7 +2393,7 @@
       "tokens": [
         {
           "surface": "Swimming",
-          "translationFa": "Swimming",
+          "translationFa": "شنا کردن",
           "translationEn": "Swimming"
         },
         {
@@ -2442,7 +2442,7 @@
         },
         {
           "surface": "wave",
-          "translationFa": "wave",
+          "translationFa": "موج",
           "translationEn": "wave"
         }
       ]
@@ -2919,9 +2919,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -3589,7 +3589,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -4476,9 +4476,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به شب‌های دیروقت ختم شدن",
-        "translationFa": "lead to late nights",
-        "translationEn": "به شب‌های دیروقت ختم شدن"
+        "text": "She took the lead in the project.",
+        "translationFa": "توی پروژه پیش‌گام شد.",
+        "translationEn": "She took the lead in the project."
       },
       "tables": [
         {
@@ -5288,7 +5288,7 @@
       "normalizedKey": "familiar",
       "translationFa": "آشنا",
       "translationEn": "familiar",
-      "faReading": "fاَmاِlیاِر",
+      "faReading": "فاَماِلیاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5935,7 +5935,7 @@
       "normalizedKey": "grip",
       "translationFa": "چنگ؛ گرفتن محکم",
       "translationEn": "grip",
-      "faReading": "ɡراِp",
+      "faReading": "گراِپ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5969,7 +5969,7 @@
       "normalizedKey": "kinda",
       "translationFa": "تاحدی؛ جورِ",
       "translationEn": "kinda",
-      "faReading": "kاِndاَ",
+      "faReading": "کاِنداَ",
       "partFa": "قید (محاوره‌ای)",
       "partEn": "adverb (informal)",
       "tone": "blue",
@@ -6014,7 +6014,7 @@
       "normalizedKey": "caught",
       "translationFa": "گرفتارشد",
       "translationEn": "caught",
-      "faReading": "kآt",
+      "faReading": "کآت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",

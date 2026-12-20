@@ -11361,7 +11361,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "The stars ___ burning.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: The stars ___ burning.",
       "promptEn": "Choose: The stars ___ burning.",
       "options": [
         {
@@ -11394,7 +11394,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I have been ___ .",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I have been ___ .",
       "promptEn": "Choose: I have been ___ .",
       "options": [
         {
@@ -11426,7 +11426,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "make this desert ___",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: make this desert ___",
       "promptEn": "Choose: make this desert ___",
       "options": [
         {
@@ -11459,7 +11459,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "let this drought ___ to an end",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: let this drought ___ to an end",
       "promptEn": "Choose: let this drought ___ to an end",
       "options": [
         {
@@ -11520,7 +11520,7 @@
       "type": "choice",
       "skillFa": "ساختار جمله",
       "skillEn": "Sentence structure",
-      "promptFa": "I don’t know how ___ .",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I don’t know how ___ .",
       "promptEn": "Choose: I don’t know how ___ .",
       "options": [
         {
@@ -11642,7 +11642,7 @@
       "type": "choice",
       "skillFa": "حرف تعریف",
       "skillEn": "Article",
-      "promptFa": "___ empty place",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: ___ empty place",
       "promptEn": "Choose: ___ empty place",
       "options": [
         {

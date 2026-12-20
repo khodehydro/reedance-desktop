@@ -40,7 +40,7 @@
         },
         {
           "surface": "played",
-          "translationFa": "played",
+          "translationFa": "بازی کردن / نواختن",
           "translationEn": "played",
           "lexemeId": "en:played"
         },
@@ -52,7 +52,7 @@
         },
         {
           "surface": "fiddle",
-          "translationFa": "fiddle",
+          "translationFa": "فیدل",
           "translationEn": "fiddle",
           "lexemeId": "en:fiddle"
         },
@@ -70,13 +70,13 @@
         },
         {
           "surface": "Irish",
-          "translationFa": "irish",
+          "translationFa": "ایرلندی",
           "translationEn": "irish",
           "lexemeId": "en:irish"
         },
         {
           "surface": "band",
-          "translationFa": "band",
+          "translationFa": "گروه موسیقی",
           "translationEn": "band",
           "lexemeId": "en:band"
         }
@@ -132,13 +132,13 @@
         },
         {
           "surface": "English",
-          "translationFa": "english",
-          "translationEn": "english",
+          "translationFa": "انگلیسی",
+          "translationEn": "English",
           "lexemeId": "en:english"
         },
         {
           "surface": "man",
-          "translationFa": "man",
+          "translationFa": "مرد",
           "translationEn": "man",
           "lexemeId": "en:man"
         }
@@ -152,7 +152,7 @@
       "tokens": [
         {
           "surface": "Kissed",
-          "translationFa": "kissed",
+          "translationFa": "بوسیدن / بوسه",
           "translationEn": "kissed",
           "lexemeId": "en:kissed"
         },
@@ -176,7 +176,7 @@
         },
         {
           "surface": "neck",
-          "translationFa": "neck",
+          "translationFa": "گردن",
           "translationEn": "neck",
           "lexemeId": "en:neck"
         },
@@ -224,7 +224,7 @@
         },
         {
           "surface": "hand",
-          "translationFa": "hand",
+          "translationFa": "دست",
           "translationEn": "hand",
           "lexemeId": "en:hand"
         }
@@ -238,13 +238,13 @@
       "tokens": [
         {
           "surface": "Said,",
-          "translationFa": "said",
+          "translationFa": "گفت",
           "translationEn": "said",
           "lexemeId": "en:said"
         },
         {
           "surface": "\"Baby,",
-          "translationFa": "baby",
+          "translationFa": "عزیزم، نوزاد",
           "translationEn": "baby",
           "lexemeId": "en:baby"
         },
@@ -256,13 +256,13 @@
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "want",
-          "translationFa": "want",
+          "translationFa": "خواستن",
           "translationEn": "want",
           "lexemeId": "en:want"
         },
@@ -274,7 +274,7 @@
         },
         {
           "surface": "dance\"",
-          "translationFa": "dance",
+          "translationFa": "رقصیدن",
           "translationEn": "dance",
           "lexemeId": "en:dance"
         }
@@ -344,7 +344,7 @@
         },
         {
           "surface": "bar",
-          "translationFa": "bar",
+          "translationFa": "بار، میخانه",
           "translationEn": "bar",
           "lexemeId": "en:bar"
         }
@@ -375,7 +375,7 @@
         },
         {
           "surface": "cigarette",
-          "translationFa": "cigarette",
+          "translationFa": "سیگار",
           "translationEn": "cigarette",
           "lexemeId": "en:cigarette"
         },
@@ -404,13 +404,13 @@
         },
         {
           "surface": "brother",
-          "translationFa": "brother",
+          "translationFa": "برادر",
           "translationEn": "brother",
           "lexemeId": "en:brother"
         },
         {
           "surface": "played",
-          "translationFa": "played",
+          "translationFa": "بازی کردن / نواختن",
           "translationEn": "played",
           "lexemeId": "en:played"
         },
@@ -441,7 +441,7 @@
         },
         {
           "surface": "asked",
-          "translationFa": "asked",
+          "translationFa": "پرسیدن",
           "translationEn": "asked",
           "lexemeId": "en:asked"
         },
@@ -504,7 +504,7 @@
         },
         {
           "surface": "arm?",
-          "translationFa": "arm",
+          "translationFa": "بازو",
           "translationEn": "arm",
           "lexemeId": "en:arm"
         }
@@ -518,7 +518,7 @@
       "tokens": [
         {
           "surface": "Said",
-          "translationFa": "said",
+          "translationFa": "گفت",
           "translationEn": "said",
           "lexemeId": "en:said"
         },
@@ -577,7 +577,7 @@
         },
         {
           "surface": "want",
-          "translationFa": "want",
+          "translationFa": "خواستن",
           "translationEn": "want",
           "lexemeId": "en:want"
         },
@@ -589,8 +589,8 @@
         },
         {
           "surface": "drink",
-          "translationFa": "drink",
-          "translationEn": "drink",
+          "translationFa": "نوشیدن",
+          "translationEn": "to drink",
           "lexemeId": "en:drink"
         },
         {
@@ -638,7 +638,7 @@
         },
         {
           "surface": "chaser,",
-          "translationFa": "chaser",
+          "translationFa": "نوشیدنیِ پس از شات",
           "translationEn": "chaser",
           "lexemeId": "en:chaser"
         },
@@ -680,13 +680,13 @@
         },
         {
           "surface": "got",
-          "translationFa": "got",
+          "translationFa": "گرفت",
           "translationEn": "got",
           "lexemeId": "en:got"
         },
         {
           "surface": "Arthur",
-          "translationFa": "arthur",
+          "translationFa": "آرتور",
           "translationEn": "arthur",
           "lexemeId": "en:arthur"
         },
@@ -744,7 +744,7 @@
       "tokens": [
         {
           "surface": "Chatted",
-          "translationFa": "chatted",
+          "translationFa": "گپ زد",
           "translationEn": "chatted",
           "lexemeId": "en:chatted"
         },
@@ -774,8 +774,8 @@
         },
         {
           "surface": "drink",
-          "translationFa": "drink",
-          "translationEn": "drink",
+          "translationFa": "نوشیدن",
+          "translationEn": "to drink",
           "lexemeId": "en:drink"
         },
         {
@@ -792,7 +792,7 @@
         },
         {
           "surface": "bar",
-          "translationFa": "bar",
+          "translationFa": "بار، میخانه",
           "translationEn": "bar",
           "lexemeId": "en:bar"
         }
@@ -812,7 +812,7 @@
         },
         {
           "surface": "put",
-          "translationFa": "put",
+          "translationFa": "گذاشتن، قرار دادن",
           "translationEn": "put",
           "lexemeId": "en:put"
         },
@@ -840,7 +840,7 @@
         },
         {
           "surface": "got",
-          "translationFa": "got",
+          "translationFa": "گرفت",
           "translationEn": "got",
           "lexemeId": "en:got"
         },
@@ -858,7 +858,7 @@
         },
         {
           "surface": "dance",
-          "translationFa": "dance",
+          "translationFa": "رقصیدن",
           "translationEn": "dance",
           "lexemeId": "en:dance"
         }
@@ -890,7 +890,7 @@
         },
         {
           "surface": "played",
-          "translationFa": "played",
+          "translationFa": "بازی کردن / نواختن",
           "translationEn": "played",
           "lexemeId": "en:played"
         },
@@ -902,7 +902,7 @@
         },
         {
           "surface": "fiddle",
-          "translationFa": "fiddle",
+          "translationFa": "فیدل",
           "translationEn": "fiddle",
           "lexemeId": "en:fiddle"
         },
@@ -920,13 +920,13 @@
         },
         {
           "surface": "Irish",
-          "translationFa": "irish",
+          "translationFa": "ایرلندی",
           "translationEn": "irish",
           "lexemeId": "en:irish"
         },
         {
           "surface": "band",
-          "translationFa": "band",
+          "translationFa": "گروه موسیقی",
           "translationEn": "band",
           "lexemeId": "en:band"
         }
@@ -982,13 +982,13 @@
         },
         {
           "surface": "English",
-          "translationFa": "english",
-          "translationEn": "english",
+          "translationFa": "انگلیسی",
+          "translationEn": "English",
           "lexemeId": "en:english"
         },
         {
           "surface": "man",
-          "translationFa": "man",
+          "translationFa": "مرد",
           "translationEn": "man",
           "lexemeId": "en:man"
         }
@@ -1002,7 +1002,7 @@
       "tokens": [
         {
           "surface": "Kissed",
-          "translationFa": "kissed",
+          "translationFa": "بوسیدن / بوسه",
           "translationEn": "kissed",
           "lexemeId": "en:kissed"
         },
@@ -1026,7 +1026,7 @@
         },
         {
           "surface": "neck",
-          "translationFa": "neck",
+          "translationFa": "گردن",
           "translationEn": "neck",
           "lexemeId": "en:neck"
         },
@@ -1074,7 +1074,7 @@
         },
         {
           "surface": "hand",
-          "translationFa": "hand",
+          "translationFa": "دست",
           "translationEn": "hand",
           "lexemeId": "en:hand"
         }
@@ -1088,13 +1088,13 @@
       "tokens": [
         {
           "surface": "Said,",
-          "translationFa": "said",
+          "translationFa": "گفت",
           "translationEn": "said",
           "lexemeId": "en:said"
         },
         {
           "surface": "\"Baby,",
-          "translationFa": "baby",
+          "translationFa": "عزیزم، نوزاد",
           "translationEn": "baby",
           "lexemeId": "en:baby"
         },
@@ -1106,13 +1106,13 @@
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "want",
-          "translationFa": "want",
+          "translationFa": "خواستن",
           "translationEn": "want",
           "lexemeId": "en:want"
         },
@@ -1124,7 +1124,7 @@
         },
         {
           "surface": "dance\"",
-          "translationFa": "dance",
+          "translationFa": "رقصیدن",
           "translationEn": "dance",
           "lexemeId": "en:dance"
         }
@@ -1150,25 +1150,25 @@
         },
         {
           "surface": "pretty",
-          "translationFa": "pretty",
+          "translationFa": "زیبا، خوش‌چهره",
           "translationEn": "pretty",
           "lexemeId": "en:pretty"
         },
         {
           "surface": "little",
-          "translationFa": "little",
+          "translationFa": "کمی، کوچک",
           "translationEn": "little",
           "lexemeId": "en:little"
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -1194,25 +1194,25 @@
         },
         {
           "surface": "pretty",
-          "translationFa": "pretty",
+          "translationFa": "زیبا، خوش‌چهره",
           "translationEn": "pretty",
           "lexemeId": "en:pretty"
         },
         {
           "surface": "little",
-          "translationFa": "little",
+          "translationFa": "کمی، کوچک",
           "translationEn": "little",
           "lexemeId": "en:little"
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -1244,7 +1244,7 @@
         },
         {
           "surface": "beat",
-          "translationFa": "beat",
+          "translationFa": "ضرب‌آهنگ",
           "translationEn": "beat",
           "lexemeId": "en:beat"
         },
@@ -1285,7 +1285,7 @@
         },
         {
           "surface": "beat",
-          "translationFa": "beat",
+          "translationFa": "ضرب‌آهنگ",
           "translationEn": "beat",
           "lexemeId": "en:beat"
         },
@@ -1334,7 +1334,7 @@
         },
         {
           "surface": "kissed",
-          "translationFa": "kissed",
+          "translationFa": "بوسیدن / بوسه",
           "translationEn": "kissed",
           "lexemeId": "en:kissed"
         },
@@ -1385,7 +1385,7 @@
         },
         {
           "surface": "room",
-          "translationFa": "room",
+          "translationFa": "اتاق",
           "translationEn": "room",
           "lexemeId": "en:room"
         }
@@ -1421,7 +1421,7 @@
         },
         {
           "surface": "called",
-          "translationFa": "called",
+          "translationFa": "تماس",
           "translationEn": "called",
           "lexemeId": "en:called"
         },
@@ -1475,7 +1475,7 @@
       "tokens": [
         {
           "surface": "After",
-          "translationFa": "after",
+          "translationFa": "پس از",
           "translationEn": "after",
           "lexemeId": "en:after"
         },
@@ -1498,7 +1498,7 @@
         },
         {
           "surface": "singing",
-          "translationFa": "singing",
+          "translationFa": "آوازخواندن",
           "translationEn": "singing",
           "lexemeId": "en:singing"
         },
@@ -1544,7 +1544,7 @@
         },
         {
           "surface": "Carrickfergus",
-          "translationFa": "carrickfergus",
+          "translationFa": "کاریک‌فرگس، نام مکان/ترانه",
           "translationEn": "carrickfergus",
           "lexemeId": "en:carrickfergus"
         },
@@ -1585,7 +1585,7 @@
         },
         {
           "surface": "capella",
-          "translationFa": "capella",
+          "translationFa": "بدون همراهی ساز",
           "translationEn": "capella",
           "lexemeId": "en:capella"
         },
@@ -1603,7 +1603,7 @@
         },
         {
           "surface": "bar",
-          "translationFa": "bar",
+          "translationFa": "بار، میخانه",
           "translationEn": "bar",
           "lexemeId": "en:bar"
         },
@@ -1638,7 +1638,7 @@
         },
         {
           "surface": "beat",
-          "translationFa": "beat",
+          "translationFa": "ضرب‌آهنگ",
           "translationEn": "beat",
           "lexemeId": "en:beat"
         }
@@ -1758,14 +1758,14 @@
         },
         {
           "surface": "room",
-          "translationFa": "room",
+          "translationFa": "اتاق",
           "translationEn": "room",
           "lexemeId": "en:room"
         },
         {
           "surface": "swear",
-          "translationFa": "swear",
-          "translationEn": "swear",
+          "translationFa": "قسم خوردن",
+          "translationEn": "to swear",
           "lexemeId": "en:swear"
         },
         {
@@ -1782,7 +1782,7 @@
         },
         {
           "surface": "singing",
-          "translationFa": "singing",
+          "translationFa": "آوازخواندن",
           "translationEn": "singing",
           "lexemeId": "en:singing"
         },
@@ -1826,7 +1826,7 @@
         },
         {
           "surface": "played",
-          "translationFa": "played",
+          "translationFa": "بازی کردن / نواختن",
           "translationEn": "played",
           "lexemeId": "en:played"
         },
@@ -1838,7 +1838,7 @@
         },
         {
           "surface": "fiddle",
-          "translationFa": "fiddle",
+          "translationFa": "فیدل",
           "translationEn": "fiddle",
           "lexemeId": "en:fiddle"
         },
@@ -1856,13 +1856,13 @@
         },
         {
           "surface": "Irish",
-          "translationFa": "irish",
+          "translationFa": "ایرلندی",
           "translationEn": "irish",
           "lexemeId": "en:irish"
         },
         {
           "surface": "band",
-          "translationFa": "band",
+          "translationFa": "گروه موسیقی",
           "translationEn": "band",
           "lexemeId": "en:band"
         }
@@ -1918,13 +1918,13 @@
         },
         {
           "surface": "English",
-          "translationFa": "english",
-          "translationEn": "english",
+          "translationFa": "انگلیسی",
+          "translationEn": "English",
           "lexemeId": "en:english"
         },
         {
           "surface": "man",
-          "translationFa": "man",
+          "translationFa": "مرد",
           "translationEn": "man",
           "lexemeId": "en:man"
         }
@@ -1938,7 +1938,7 @@
       "tokens": [
         {
           "surface": "Kissed",
-          "translationFa": "kissed",
+          "translationFa": "بوسیدن / بوسه",
           "translationEn": "kissed",
           "lexemeId": "en:kissed"
         },
@@ -1962,7 +1962,7 @@
         },
         {
           "surface": "neck",
-          "translationFa": "neck",
+          "translationFa": "گردن",
           "translationEn": "neck",
           "lexemeId": "en:neck"
         },
@@ -2010,7 +2010,7 @@
         },
         {
           "surface": "hand",
-          "translationFa": "hand",
+          "translationFa": "دست",
           "translationEn": "hand",
           "lexemeId": "en:hand"
         }
@@ -2024,13 +2024,13 @@
       "tokens": [
         {
           "surface": "Said,",
-          "translationFa": "said",
+          "translationFa": "گفت",
           "translationEn": "said",
           "lexemeId": "en:said"
         },
         {
           "surface": "\"Baby,",
-          "translationFa": "baby",
+          "translationFa": "عزیزم، نوزاد",
           "translationEn": "baby",
           "lexemeId": "en:baby"
         },
@@ -2042,13 +2042,13 @@
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "want",
-          "translationFa": "want",
+          "translationFa": "خواستن",
           "translationEn": "want",
           "lexemeId": "en:want"
         },
@@ -2060,7 +2060,7 @@
         },
         {
           "surface": "dance\"",
-          "translationFa": "dance",
+          "translationFa": "رقصیدن",
           "translationEn": "dance",
           "lexemeId": "en:dance"
         }
@@ -2080,25 +2080,25 @@
         },
         {
           "surface": "pretty",
-          "translationFa": "pretty",
+          "translationFa": "زیبا، خوش‌چهره",
           "translationEn": "pretty",
           "lexemeId": "en:pretty"
         },
         {
           "surface": "little",
-          "translationFa": "little",
+          "translationFa": "کمی، کوچک",
           "translationEn": "little",
           "lexemeId": "en:little"
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -2154,13 +2154,13 @@
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -2216,13 +2216,13 @@
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -2278,13 +2278,13 @@
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -2344,7 +2344,7 @@
         },
         {
           "surface": "closing",
-          "translationFa": "closing",
+          "translationFa": "در حال بستن",
           "translationEn": "closing",
           "lexemeId": "en:closing"
         },
@@ -2388,7 +2388,7 @@
         },
         {
           "surface": "hand,",
-          "translationFa": "hand",
+          "translationFa": "دست",
           "translationEn": "hand",
           "lexemeId": "en:hand"
         },
@@ -2400,7 +2400,7 @@
         },
         {
           "surface": "hand",
-          "translationFa": "hand",
+          "translationFa": "دست",
           "translationEn": "hand",
           "lexemeId": "en:hand"
         },
@@ -2437,13 +2437,13 @@
         },
         {
           "surface": "coats",
-          "translationFa": "coats",
+          "translationFa": "کت‌ها",
           "translationEn": "coats",
           "lexemeId": "en:coats"
         },
         {
           "surface": "both",
-          "translationFa": "both",
+          "translationFa": "هر دو",
           "translationEn": "both",
           "lexemeId": "en:both"
         },
@@ -2476,7 +2476,7 @@
         },
         {
           "surface": "wine",
-          "translationFa": "wine",
+          "translationFa": "شراب",
           "translationEn": "wine",
           "lexemeId": "en:wine"
         }
@@ -2542,7 +2542,7 @@
         },
         {
           "surface": "air",
-          "translationFa": "air",
+          "translationFa": "هوا",
           "translationEn": "air",
           "lexemeId": "en:air"
         },
@@ -2680,7 +2680,7 @@
         },
         {
           "surface": "wine",
-          "translationFa": "wine",
+          "translationFa": "شراب",
           "translationEn": "wine",
           "lexemeId": "en:wine"
         }
@@ -2700,8 +2700,8 @@
         },
         {
           "surface": "swear",
-          "translationFa": "swear",
-          "translationEn": "swear",
+          "translationFa": "قسم خوردن",
+          "translationEn": "to swear",
           "lexemeId": "en:swear"
         },
         {
@@ -2717,7 +2717,7 @@
         },
         {
           "surface": "put",
-          "translationFa": "put",
+          "translationFa": "گذاشتن، قرار دادن",
           "translationEn": "put",
           "lexemeId": "en:put"
         },
@@ -2771,7 +2771,7 @@
       "tokens": [
         {
           "surface": "About",
-          "translationFa": "about",
+          "translationFa": "دربارهٔ، به",
           "translationEn": "about",
           "lexemeId": "en:about"
         },
@@ -2783,13 +2783,13 @@
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         },
@@ -2832,7 +2832,7 @@
         },
         {
           "surface": "played",
-          "translationFa": "played",
+          "translationFa": "بازی کردن / نواختن",
           "translationEn": "played",
           "lexemeId": "en:played"
         },
@@ -2844,7 +2844,7 @@
         },
         {
           "surface": "fiddle",
-          "translationFa": "fiddle",
+          "translationFa": "فیدل",
           "translationEn": "fiddle",
           "lexemeId": "en:fiddle"
         },
@@ -2862,13 +2862,13 @@
         },
         {
           "surface": "Irish",
-          "translationFa": "irish",
+          "translationFa": "ایرلندی",
           "translationEn": "irish",
           "lexemeId": "en:irish"
         },
         {
           "surface": "band",
-          "translationFa": "band",
+          "translationFa": "گروه موسیقی",
           "translationEn": "band",
           "lexemeId": "en:band"
         }
@@ -2924,13 +2924,13 @@
         },
         {
           "surface": "English",
-          "translationFa": "english",
-          "translationEn": "english",
+          "translationFa": "انگلیسی",
+          "translationEn": "English",
           "lexemeId": "en:english"
         },
         {
           "surface": "man",
-          "translationFa": "man",
+          "translationFa": "مرد",
           "translationEn": "man",
           "lexemeId": "en:man"
         }
@@ -2944,7 +2944,7 @@
       "tokens": [
         {
           "surface": "Kissed",
-          "translationFa": "kissed",
+          "translationFa": "بوسیدن / بوسه",
           "translationEn": "kissed",
           "lexemeId": "en:kissed"
         },
@@ -2968,7 +2968,7 @@
         },
         {
           "surface": "neck",
-          "translationFa": "neck",
+          "translationFa": "گردن",
           "translationEn": "neck",
           "lexemeId": "en:neck"
         },
@@ -3016,7 +3016,7 @@
         },
         {
           "surface": "hand",
-          "translationFa": "hand",
+          "translationFa": "دست",
           "translationEn": "hand",
           "lexemeId": "en:hand"
         }
@@ -3030,13 +3030,13 @@
       "tokens": [
         {
           "surface": "Said,",
-          "translationFa": "said",
+          "translationFa": "گفت",
           "translationEn": "said",
           "lexemeId": "en:said"
         },
         {
           "surface": "\"Baby,",
-          "translationFa": "baby",
+          "translationFa": "عزیزم، نوزاد",
           "translationEn": "baby",
           "lexemeId": "en:baby"
         },
@@ -3048,13 +3048,13 @@
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "want",
-          "translationFa": "want",
+          "translationFa": "خواستن",
           "translationEn": "want",
           "lexemeId": "en:want"
         },
@@ -3066,7 +3066,7 @@
         },
         {
           "surface": "dance\"",
-          "translationFa": "dance",
+          "translationFa": "رقصیدن",
           "translationEn": "dance",
           "lexemeId": "en:dance"
         }
@@ -3086,25 +3086,25 @@
         },
         {
           "surface": "pretty",
-          "translationFa": "pretty",
+          "translationFa": "زیبا، خوش‌چهره",
           "translationEn": "pretty",
           "lexemeId": "en:pretty"
         },
         {
           "surface": "little",
-          "translationFa": "little",
+          "translationFa": "کمی، کوچک",
           "translationEn": "little",
           "lexemeId": "en:little"
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -3160,13 +3160,13 @@
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -3222,13 +3222,13 @@
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -3284,13 +3284,13 @@
         },
         {
           "surface": "Galway",
-          "translationFa": "galway",
+          "translationFa": "گالوی، شهری در ایرلند",
           "translationEn": "galway",
           "lexemeId": "en:galway"
         },
         {
           "surface": "Girl",
-          "translationFa": "girl",
+          "translationFa": "دختر، زنِ جوان در خطابِ محاوره",
           "translationEn": "girl",
           "lexemeId": "en:girl"
         }
@@ -3514,9 +3514,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -4451,9 +4451,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -4881,9 +4881,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -7043,9 +7043,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -7280,7 +7280,7 @@
       "normalizedKey": "galway",
       "translationFa": "گالوی، شهری در ایرلند",
       "translationEn": "galway",
-      "faReading": "ɡآlwاِی",
+      "faReading": "گآلواِی",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -7297,7 +7297,7 @@
       "normalizedKey": "girl",
       "translationFa": "دختر",
       "translationEn": "girl",
-      "faReading": "ɡاِرl",
+      "faReading": "گاِرل",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7314,7 +7314,7 @@
       "normalizedKey": "took",
       "translationFa": "گرفت",
       "translationEn": "took",
-      "faReading": "tاُk",
+      "faReading": "تاُک",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7430,7 +7430,7 @@
       "normalizedKey": "dance",
       "translationFa": "رقص",
       "translationEn": "dance",
-      "faReading": "dاَns",
+      "faReading": "داَنس",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb",
       "tone": "blue",
@@ -7546,7 +7546,7 @@
       "normalizedKey": "kissed",
       "translationFa": "بوسیدن / بوسه",
       "translationEn": "kissed",
-      "faReading": "kاِst",
+      "faReading": "کاِست",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -7648,7 +7648,7 @@
       "normalizedKey": "played",
       "translationFa": "بازی کردن / نواختن",
       "translationEn": "played",
-      "faReading": "plاِیd",
+      "faReading": "پلاِید",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -7750,7 +7750,7 @@
       "normalizedKey": "said",
       "translationFa": "گفت",
       "translationEn": "said",
-      "faReading": "sاِd",
+      "faReading": "ساِد",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7852,7 +7852,7 @@
       "normalizedKey": "want",
       "translationFa": "خواستن",
       "translationEn": "want",
-      "faReading": "wآnt",
+      "faReading": "وآنت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7968,7 +7968,7 @@
       "normalizedKey": "band",
       "translationFa": "گروه موسیقی",
       "translationEn": "band",
-      "faReading": "bاَnd",
+      "faReading": "باَند",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8070,7 +8070,7 @@
       "normalizedKey": "english",
       "translationFa": "انگلیسی",
       "translationEn": "english",
-      "faReading": "اِنگɡlاِش",
+      "faReading": "اِنگگلاِش",
       "partFa": "اسم خاص / صفت",
       "partEn": "proper noun / adjective",
       "tone": "blue",
@@ -8087,7 +8087,7 @@
       "normalizedKey": "fell",
       "translationFa": "افتاد",
       "translationEn": "fell",
-      "faReading": "fاِl",
+      "faReading": "فاِل",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8189,7 +8189,7 @@
       "normalizedKey": "fiddle",
       "translationFa": "فیدل؛ ساز زهی",
       "translationEn": "fiddle",
-      "faReading": "fاِdاَl",
+      "faReading": "فاِداَل",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8223,7 +8223,7 @@
       "normalizedKey": "little",
       "translationFa": "کوچک؛ کمی",
       "translationEn": "little",
-      "faReading": "lاِtاَl",
+      "faReading": "لاِتاَل",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8325,7 +8325,7 @@
       "normalizedKey": "neck",
       "translationFa": "گردن",
       "translationEn": "neck",
-      "faReading": "nاِk",
+      "faReading": "ناِک",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8342,7 +8342,7 @@
       "normalizedKey": "pretty",
       "translationFa": "زیبا",
       "translationEn": "pretty",
-      "faReading": "pراِtای",
+      "faReading": "پراِتای",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -8359,7 +8359,7 @@
       "normalizedKey": "bar",
       "translationFa": "بار؛ پیشخوان",
       "translationEn": "bar",
-      "faReading": "bآر",
+      "faReading": "بآر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8376,7 +8376,7 @@
       "normalizedKey": "beat",
       "translationFa": "ضرب‌آهنگ",
       "translationEn": "beat",
-      "faReading": "bایt",
+      "faReading": "بایت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8492,7 +8492,7 @@
       "normalizedKey": "know",
       "translationFa": "دانستن",
       "translationEn": "know",
-      "faReading": "nاُو",
+      "faReading": "ناُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8608,7 +8608,7 @@
       "normalizedKey": "drink",
       "translationFa": "نوشیدنی",
       "translationEn": "drink",
-      "faReading": "dراِنگk",
+      "faReading": "دراِنگک",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb",
       "tone": "blue",
@@ -8724,7 +8724,7 @@
       "normalizedKey": "got",
       "translationFa": "گرفت؛ دارد",
       "translationEn": "got",
-      "faReading": "ɡآt",
+      "faReading": "گآت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8826,7 +8826,7 @@
       "normalizedKey": "holding",
       "translationFa": "نگه داشتن",
       "translationEn": "holding",
-      "faReading": "hاُوldاِنگ",
+      "faReading": "هاُولداِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -8928,7 +8928,7 @@
       "normalizedKey": "night",
       "translationFa": "شب",
       "translationEn": "night",
-      "faReading": "nآیt",
+      "faReading": "نآیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8945,7 +8945,7 @@
       "normalizedKey": "put",
       "translationFa": "گذاشتن",
       "translationEn": "put",
-      "faReading": "pاُt",
+      "faReading": "پاُت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -9062,7 +9062,7 @@
       "normalizedKey": "room",
       "translationFa": "اتاق",
       "translationEn": "room",
-      "faReading": "راوm",
+      "faReading": "راوم",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9079,7 +9079,7 @@
       "normalizedKey": "singing",
       "translationFa": "آوازخواندن",
       "translationEn": "singing",
-      "faReading": "sاِنگاِنگ",
+      "faReading": "ساِنگاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -9181,7 +9181,7 @@
       "normalizedKey": "swear",
       "translationFa": "قسم‌خوردن؛ ناسزاگفتن",
       "translationEn": "swear",
-      "faReading": "swاِر",
+      "faReading": "سواِر",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -9297,7 +9297,7 @@
       "normalizedKey": "wine",
       "translationFa": "شراب",
       "translationEn": "wine",
-      "faReading": "wآیn",
+      "faReading": "وآین",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9314,7 +9314,7 @@
       "normalizedKey": "after",
       "translationFa": "پس از",
       "translationEn": "after",
-      "faReading": "اَftاِر",
+      "faReading": "اَفتاِر",
       "partFa": "حرف اضافه / حرف ربط",
       "partEn": "preposition / conjunction",
       "tone": "blue",
@@ -9348,7 +9348,7 @@
       "normalizedKey": "another",
       "translationFa": "دیگر",
       "translationEn": "another",
-      "faReading": "اَnاَذاِر",
+      "faReading": "اَناَذاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -9365,7 +9365,7 @@
       "normalizedKey": "arm",
       "translationFa": "بازو",
       "translationEn": "arm",
-      "faReading": "آرm",
+      "faReading": "آرم",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9399,7 +9399,7 @@
       "normalizedKey": "asked",
       "translationFa": "پرسیدن",
       "translationEn": "asked",
-      "faReading": "اَskt",
+      "faReading": "اَسکت",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -9501,7 +9501,7 @@
       "normalizedKey": "both",
       "translationFa": "هر دو",
       "translationEn": "both",
-      "faReading": "bاُوث",
+      "faReading": "باُوث",
       "partFa": "تعیین‌کننده / ضمیر",
       "partEn": "determiner / pronoun",
       "tone": "blue",
@@ -9518,7 +9518,7 @@
       "normalizedKey": "bottle",
       "translationFa": "بطری",
       "translationEn": "bottle",
-      "faReading": "bآtاَl",
+      "faReading": "بآتاَل",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9535,7 +9535,7 @@
       "normalizedKey": "brother",
       "translationFa": "برادر",
       "translationEn": "brother",
-      "faReading": "bراَذاِر",
+      "faReading": "براَذاِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9552,7 +9552,7 @@
       "normalizedKey": "called",
       "translationFa": "تماس",
       "translationEn": "called",
-      "faReading": "kآld",
+      "faReading": "کآلد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -9654,7 +9654,7 @@
       "normalizedKey": "capella",
       "translationFa": "بدون همراهی ساز",
       "translationEn": "capella",
-      "faReading": "kاَpاِlاَ",
+      "faReading": "کاَپاِلاَ",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -9671,7 +9671,7 @@
       "normalizedKey": "carrickfergus",
       "translationFa": "کاریک‌فرگس، نام مکان/ترانه",
       "translationEn": "carrickfergus",
-      "faReading": "carrickfergus",
+      "faReading": "کَریک‌فِرگَس",
       "partFa": "اسم خاص",
       "partEn": "proper noun",
       "tone": "blue",
@@ -9688,7 +9688,7 @@
       "normalizedKey": "chaser",
       "translationFa": "نوشیدنیِ پس از شات",
       "translationEn": "chaser",
-      "faReading": "چاِیsاِر",
+      "faReading": "چاِیساِر",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb (agent/comparative)",
       "tone": "blue",
@@ -9790,7 +9790,7 @@
       "normalizedKey": "chatted",
       "translationFa": "گپ زد",
       "translationEn": "chatted",
-      "faReading": "چاَtاَd",
+      "faReading": "چاَتاَد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -9892,7 +9892,7 @@
       "normalizedKey": "cigarette",
       "translationFa": "سیگار",
       "translationEn": "cigarette",
-      "faReading": "sاِɡاِراِt",
+      "faReading": "ساِگاِراِت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9909,7 +9909,7 @@
       "normalizedKey": "closing",
       "translationFa": "در حال بستن",
       "translationEn": "closing",
-      "faReading": "klاُوzاِنگ",
+      "faReading": "کلاُوزاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -10011,7 +10011,7 @@
       "normalizedKey": "coats",
       "translationFa": "کت‌ها",
       "translationEn": "coats",
-      "faReading": "kاُوts",
+      "faReading": "کاُوتس",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -10028,7 +10028,7 @@
       "normalizedKey": "cold",
       "translationFa": "سرد",
       "translationEn": "cold",
-      "faReading": "kاُوld",
+      "faReading": "کاُولد",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -10059,7 +10059,7 @@
       "normalizedKey": "dancing",
       "translationFa": "رقصیدن",
       "translationEn": "dancing",
-      "faReading": "dاَnsاِنگ",
+      "faReading": "داَنساِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",

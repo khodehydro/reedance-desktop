@@ -192,7 +192,7 @@
         },
         {
           "surface": "don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
@@ -210,7 +210,7 @@
         },
         {
           "surface": "you've",
-          "translationFa": "you've",
+          "translationFa": "تو داشته‌ای",
           "translationEn": "you've",
           "lexemeId": "en:you-ve"
         },
@@ -230,7 +230,7 @@
       "tokens": [
         {
           "surface": "Cracked",
-          "translationFa": "cracked",
+          "translationFa": "ترک‌خورده",
           "translationEn": "cracked",
           "lexemeId": "en:cracked"
         },
@@ -242,7 +242,7 @@
         },
         {
           "surface": "code",
-          "translationFa": "code",
+          "translationFa": "رمز",
           "translationEn": "code",
           "lexemeId": "en:code"
         },
@@ -268,7 +268,7 @@
       "tokens": [
         {
           "surface": "We're",
-          "translationFa": "we're",
+          "translationFa": "ما هستیم",
           "translationEn": "we're",
           "lexemeId": "en:we-re"
         },
@@ -286,25 +286,25 @@
         },
         {
           "surface": "silhouettes",
-          "translationFa": "silhouettes",
+          "translationFa": "سایه‌نماها",
           "translationEn": "silhouettes",
           "lexemeId": "en:silhouettes"
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "touching",
-          "translationFa": "touching",
+          "translationFa": "لمس‌کردن",
           "translationEn": "touching",
           "lexemeId": "en:touching"
         },
         {
           "surface": "skin",
-          "translationFa": "skin",
+          "translationFa": "پوست",
           "translationEn": "skin",
           "lexemeId": "en:skin"
         }
@@ -342,7 +342,7 @@
         },
         {
           "surface": "begins",
-          "translationFa": "begins",
+          "translationFa": "شروع می‌شه",
           "translationEn": "begins",
           "lexemeId": "en:begins"
         }
@@ -368,7 +368,7 @@
         },
         {
           "surface": "awake",
-          "translationFa": "awake",
+          "translationFa": "بیدار",
           "translationEn": "awake",
           "lexemeId": "en:awake"
         },
@@ -380,13 +380,13 @@
         },
         {
           "surface": "darkness",
-          "translationFa": "darkness",
+          "translationFa": "تاریکی",
           "translationEn": "darkness",
           "lexemeId": "en:darkness"
         },
         {
           "surface": "turns",
-          "translationFa": "turns",
+          "translationFa": "تبدیل می‌شه",
           "translationEn": "turns",
           "lexemeId": "en:turns"
         },
@@ -424,19 +424,19 @@
         },
         {
           "surface": "don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
         {
           "surface": "care",
-          "translationFa": "care",
+          "translationFa": "اهمیت دادن، توجه داشتن",
           "translationEn": "care",
           "lexemeId": "en:care"
         },
         {
           "surface": "about",
-          "translationFa": "about",
+          "translationFa": "دربارهٔ، به",
           "translationEn": "about",
           "lexemeId": "en:about"
         },
@@ -448,13 +448,13 @@
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "give",
-          "translationFa": "give",
+          "translationFa": "دادن، ارائه کردن",
           "translationEn": "give",
           "lexemeId": "en:give"
         },
@@ -486,7 +486,7 @@
       "tokens": [
         {
           "surface": "We're",
-          "translationFa": "we're",
+          "translationFa": "ما هستیم",
           "translationEn": "we're",
           "lexemeId": "en:we-re"
         },
@@ -504,7 +504,7 @@
         },
         {
           "surface": "painting,",
-          "translationFa": "painting",
+          "translationFa": "نقاشی",
           "translationEn": "painting",
           "lexemeId": "en:painting"
         },
@@ -516,7 +516,7 @@
         },
         {
           "surface": "candlestick",
-          "translationFa": "candlestick",
+          "translationFa": "شمعدان",
           "translationEn": "candlestick",
           "lexemeId": "en:candlestick"
         },
@@ -534,7 +534,7 @@
         },
         {
           "surface": "faces",
-          "translationFa": "faces",
+          "translationFa": "چهرهها",
           "translationEn": "faces",
           "lexemeId": "en:faces"
         }
@@ -548,7 +548,7 @@
       "tokens": [
         {
           "surface": "Put",
-          "translationFa": "put",
+          "translationFa": "گذاشتن، قرار دادن",
           "translationEn": "put",
           "lexemeId": "en:put"
         },
@@ -572,19 +572,19 @@
         },
         {
           "surface": "mine,",
-          "translationFa": "mine",
+          "translationFa": "مال من، در اینجا دل‌سپردهٔ من",
           "translationEn": "mine",
           "lexemeId": "en:mine"
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "give",
-          "translationFa": "give",
+          "translationFa": "دادن، ارائه کردن",
           "translationEn": "give",
           "lexemeId": "en:give"
         },
@@ -616,7 +616,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -625,7 +625,7 @@
     {
       "id": "line-14",
       "text": "प्यार सजन मेरा, प्यार सजन मेरा",
-      "translationFa": "(عشق من، یار من؛ عشق من، یار من)",
+      "translationFa": "عشق من، یار من؛ عشق من، یار من",
       "translationEn": "(My love, my beloved; my love, my beloved)",
       "tokens": [
         {
@@ -669,7 +669,7 @@
     {
       "id": "line-15",
       "text": "प्यार सजन मेरा, प्यार-",
-      "translationFa": "(عشق من، یار من، عشق…)",
+      "translationFa": "عشق من، یار من، عشق…",
       "translationEn": "(My love, my beloved, love…)",
       "tokens": [
         {
@@ -706,7 +706,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -715,7 +715,7 @@
     {
       "id": "line-17",
       "text": "प्यार सजन मेरा, प्यार सजन मेरा",
-      "translationFa": "(عشق من، یار من؛ عشق من، یار من)",
+      "translationFa": "عشق من، یار من؛ عشق من، یار من",
       "translationEn": "(My love, my beloved; my love, my beloved)",
       "tokens": [
         {
@@ -759,7 +759,7 @@
     {
       "id": "line-18",
       "text": "प्यार सजन मेरा, प्यार-",
-      "translationFa": "(عشق من، یار من، عشق…)",
+      "translationFa": "عشق من، یار من، عشق…",
       "translationEn": "(My love, my beloved, love…)",
       "tokens": [
         {
@@ -796,13 +796,13 @@
       "tokens": [
         {
           "surface": "We'll",
-          "translationFa": "we'll",
+          "translationFa": "ما خواهیم",
           "translationEn": "we'll",
           "lexemeId": "en:we-ll"
         },
         {
           "surface": "explode",
-          "translationFa": "explode",
+          "translationFa": "منفجرشدن",
           "translationEn": "explode",
           "lexemeId": "en:explode"
         },
@@ -846,7 +846,7 @@
         },
         {
           "surface": "glow",
-          "translationFa": "glow",
+          "translationFa": "درخشیدن",
           "translationEn": "glow",
           "lexemeId": "en:glow"
         },
@@ -864,7 +864,7 @@
         },
         {
           "surface": "flame",
-          "translationFa": "flame",
+          "translationFa": "شعله",
           "translationEn": "flame",
           "lexemeId": "en:flame"
         }
@@ -878,19 +878,19 @@
       "tokens": [
         {
           "surface": "Tracing",
-          "translationFa": "tracing",
+          "translationFa": "ردگیری‌کردن",
           "translationEn": "tracing",
           "lexemeId": "en:tracing"
         },
         {
           "surface": "roads",
-          "translationFa": "roads",
+          "translationFa": "جاده‌ها",
           "translationEn": "roads",
           "lexemeId": "en:roads"
         },
         {
           "surface": "straight",
-          "translationFa": "straight",
+          "translationFa": "مستقیم، بی‌آب",
           "translationEn": "straight",
           "lexemeId": "en:straight"
         },
@@ -908,7 +908,7 @@
         },
         {
           "surface": "neck",
-          "translationFa": "neck",
+          "translationFa": "گردن",
           "translationEn": "neck",
           "lexemeId": "en:neck"
         },
@@ -932,7 +932,7 @@
         },
         {
           "surface": "waist",
-          "translationFa": "waist",
+          "translationFa": "کمر",
           "translationEn": "waist",
           "lexemeId": "en:waist"
         }
@@ -946,14 +946,14 @@
       "tokens": [
         {
           "surface": "Kill",
-          "translationFa": "kill",
+          "translationFa": "کشتن، در این اصطلاح: خنثی‌کردن بدرفتاری",
           "translationEn": "kill",
           "lexemeId": "en:kill"
         },
         {
           "surface": "control,",
-          "translationFa": "control",
-          "translationEn": "control",
+          "translationFa": "کنترل کردن",
+          "translationEn": "to control",
           "lexemeId": "en:control"
         },
         {
@@ -970,8 +970,8 @@
         },
         {
           "surface": "play",
-          "translationFa": "play",
-          "translationEn": "play",
+          "translationFa": "بازی کردن / نواختن",
+          "translationEn": "to play",
           "lexemeId": "en:play"
         }
       ]
@@ -996,7 +996,7 @@
         },
         {
           "surface": "awake",
-          "translationFa": "awake",
+          "translationFa": "بیدار",
           "translationEn": "awake",
           "lexemeId": "en:awake"
         },
@@ -1008,13 +1008,13 @@
         },
         {
           "surface": "darkness",
-          "translationFa": "darkness",
+          "translationFa": "تاریکی",
           "translationEn": "darkness",
           "lexemeId": "en:darkness"
         },
         {
           "surface": "turns",
-          "translationFa": "turns",
+          "translationFa": "تبدیل می‌شه",
           "translationEn": "turns",
           "lexemeId": "en:turns"
         },
@@ -1052,19 +1052,19 @@
         },
         {
           "surface": "don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
         {
           "surface": "care",
-          "translationFa": "care",
+          "translationFa": "اهمیت دادن، توجه داشتن",
           "translationEn": "care",
           "lexemeId": "en:care"
         },
         {
           "surface": "about",
-          "translationFa": "about",
+          "translationFa": "دربارهٔ، به",
           "translationEn": "about",
           "lexemeId": "en:about"
         },
@@ -1076,13 +1076,13 @@
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "give",
-          "translationFa": "give",
+          "translationFa": "دادن، ارائه کردن",
           "translationEn": "give",
           "lexemeId": "en:give"
         },
@@ -1114,7 +1114,7 @@
       "tokens": [
         {
           "surface": "We're",
-          "translationFa": "we're",
+          "translationFa": "ما هستیم",
           "translationEn": "we're",
           "lexemeId": "en:we-re"
         },
@@ -1132,7 +1132,7 @@
         },
         {
           "surface": "painting,",
-          "translationFa": "painting",
+          "translationFa": "نقاشی",
           "translationEn": "painting",
           "lexemeId": "en:painting"
         },
@@ -1144,7 +1144,7 @@
         },
         {
           "surface": "candlestick",
-          "translationFa": "candlestick",
+          "translationFa": "شمعدان",
           "translationEn": "candlestick",
           "lexemeId": "en:candlestick"
         },
@@ -1162,7 +1162,7 @@
         },
         {
           "surface": "faces",
-          "translationFa": "faces",
+          "translationFa": "چهرهها",
           "translationEn": "faces",
           "lexemeId": "en:faces"
         }
@@ -1176,7 +1176,7 @@
       "tokens": [
         {
           "surface": "Put",
-          "translationFa": "put",
+          "translationFa": "گذاشتن، قرار دادن",
           "translationEn": "put",
           "lexemeId": "en:put"
         },
@@ -1200,19 +1200,19 @@
         },
         {
           "surface": "mine,",
-          "translationFa": "mine",
+          "translationFa": "مال من، در اینجا دل‌سپردهٔ من",
           "translationEn": "mine",
           "lexemeId": "en:mine"
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "give",
-          "translationFa": "give",
+          "translationFa": "دادن، ارائه کردن",
           "translationEn": "give",
           "lexemeId": "en:give"
         },
@@ -1244,7 +1244,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -1253,7 +1253,7 @@
     {
       "id": "line-28",
       "text": "प्यार सजन मेरा, प्यार सजन मेरा",
-      "translationFa": "(عشق من، یار من؛ عشق من، یار من)",
+      "translationFa": "عشق من، یار من؛ عشق من، یار من",
       "translationEn": "(My love, my beloved; my love, my beloved)",
       "tokens": [
         {
@@ -1297,7 +1297,7 @@
     {
       "id": "line-29",
       "text": "प्यार सजन मेरा, प्यार-",
-      "translationFa": "(عشق من، یار من، عشق…)",
+      "translationFa": "عشق من، یار من، عشق…",
       "translationEn": "(My love, my beloved, love…)",
       "tokens": [
         {
@@ -1334,7 +1334,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -1343,7 +1343,7 @@
     {
       "id": "line-31",
       "text": "प्यार सजन मेरा, प्यार सजन मेरा",
-      "translationFa": "(عشق من، یار من؛ عشق من، یار من)",
+      "translationFa": "عشق من، یار من؛ عشق من، یار من",
       "translationEn": "(My love, my beloved; my love, my beloved)",
       "tokens": [
         {
@@ -1387,7 +1387,7 @@
     {
       "id": "line-32",
       "text": "प्यार सजन मेरा, प्यार-",
-      "translationFa": "(عشق من، یار من، عشق…)",
+      "translationFa": "عشق من، یار من، عشق…",
       "translationEn": "(My love, my beloved, love…)",
       "tokens": [
         {
@@ -1424,7 +1424,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -1438,7 +1438,7 @@
       "tokens": [
         {
           "surface": "Push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1456,7 +1456,7 @@
         },
         {
           "surface": "ceiling",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         }
@@ -1470,7 +1470,7 @@
       "tokens": [
         {
           "surface": "Push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1482,7 +1482,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1494,7 +1494,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1512,7 +1512,7 @@
         },
         {
           "surface": "ceiling",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         }
@@ -1526,7 +1526,7 @@
       "tokens": [
         {
           "surface": "Push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1538,7 +1538,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1550,7 +1550,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1568,7 +1568,7 @@
         },
         {
           "surface": "ceiling",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         }
@@ -1582,7 +1582,7 @@
       "tokens": [
         {
           "surface": "Push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1594,7 +1594,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1606,7 +1606,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1624,7 +1624,7 @@
         },
         {
           "surface": "ceiling",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         }
@@ -1638,7 +1638,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -1652,7 +1652,7 @@
       "tokens": [
         {
           "surface": "Push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1670,7 +1670,7 @@
         },
         {
           "surface": "ceiling",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         }
@@ -1684,7 +1684,7 @@
       "tokens": [
         {
           "surface": "Push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1696,7 +1696,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1708,7 +1708,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1726,7 +1726,7 @@
         },
         {
           "surface": "ceiling",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         }
@@ -1740,7 +1740,7 @@
       "tokens": [
         {
           "surface": "Push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1752,7 +1752,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1764,7 +1764,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1782,7 +1782,7 @@
         },
         {
           "surface": "ceiling",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         }
@@ -1796,7 +1796,7 @@
       "tokens": [
         {
           "surface": "Push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1808,7 +1808,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1820,7 +1820,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -1838,7 +1838,7 @@
         },
         {
           "surface": "ceiling",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         }
@@ -1864,7 +1864,7 @@
         },
         {
           "surface": "awake",
-          "translationFa": "awake",
+          "translationFa": "بیدار",
           "translationEn": "awake",
           "lexemeId": "en:awake"
         },
@@ -1876,13 +1876,13 @@
         },
         {
           "surface": "darkness",
-          "translationFa": "darkness",
+          "translationFa": "تاریکی",
           "translationEn": "darkness",
           "lexemeId": "en:darkness"
         },
         {
           "surface": "turns",
-          "translationFa": "turns",
+          "translationFa": "تبدیل می‌شه",
           "translationEn": "turns",
           "lexemeId": "en:turns"
         },
@@ -1920,19 +1920,19 @@
         },
         {
           "surface": "don't",
-          "translationFa": "don't",
+          "translationFa": "نکن",
           "translationEn": "don't",
           "lexemeId": "en:don-t"
         },
         {
           "surface": "care",
-          "translationFa": "care",
+          "translationFa": "اهمیت دادن، توجه داشتن",
           "translationEn": "care",
           "lexemeId": "en:care"
         },
         {
           "surface": "about",
-          "translationFa": "about",
+          "translationFa": "دربارهٔ، به",
           "translationEn": "about",
           "lexemeId": "en:about"
         },
@@ -1944,13 +1944,13 @@
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "give",
-          "translationFa": "give",
+          "translationFa": "دادن، ارائه کردن",
           "translationEn": "give",
           "lexemeId": "en:give"
         },
@@ -1982,7 +1982,7 @@
       "tokens": [
         {
           "surface": "We're",
-          "translationFa": "we're",
+          "translationFa": "ما هستیم",
           "translationEn": "we're",
           "lexemeId": "en:we-re"
         },
@@ -2000,7 +2000,7 @@
         },
         {
           "surface": "painting,",
-          "translationFa": "painting",
+          "translationFa": "نقاشی",
           "translationEn": "painting",
           "lexemeId": "en:painting"
         },
@@ -2012,7 +2012,7 @@
         },
         {
           "surface": "candlestick",
-          "translationFa": "candlestick",
+          "translationFa": "شمعدان",
           "translationEn": "candlestick",
           "lexemeId": "en:candlestick"
         },
@@ -2030,7 +2030,7 @@
         },
         {
           "surface": "faces",
-          "translationFa": "faces",
+          "translationFa": "چهرهها",
           "translationEn": "faces",
           "lexemeId": "en:faces"
         }
@@ -2044,7 +2044,7 @@
       "tokens": [
         {
           "surface": "Put",
-          "translationFa": "put",
+          "translationFa": "گذاشتن، قرار دادن",
           "translationEn": "put",
           "lexemeId": "en:put"
         },
@@ -2068,19 +2068,19 @@
         },
         {
           "surface": "mine,",
-          "translationFa": "mine",
+          "translationFa": "مال من، در اینجا دل‌سپردهٔ من",
           "translationEn": "mine",
           "lexemeId": "en:mine"
         },
         {
           "surface": "just",
-          "translationFa": "just",
+          "translationFa": "فقط، صرفاً",
           "translationEn": "just",
           "lexemeId": "en:just"
         },
         {
           "surface": "give",
-          "translationFa": "give",
+          "translationFa": "دادن، ارائه کردن",
           "translationEn": "give",
           "lexemeId": "en:give"
         },
@@ -2112,7 +2112,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -2121,7 +2121,7 @@
     {
       "id": "line-48",
       "text": "प्यार सजन मेरा, प्यार सजन मेरा",
-      "translationFa": "(عشق من، یار من؛ عشق من، یار من)",
+      "translationFa": "عشق من، یار من؛ عشق من، یار من",
       "translationEn": "(My love, my beloved; my love, my beloved)",
       "tokens": [
         {
@@ -2165,7 +2165,7 @@
     {
       "id": "line-49",
       "text": "प्यार सजन मेरा, प्यार-",
-      "translationFa": "(عشق من، یار من، عشق…)",
+      "translationFa": "عشق من، یار من، عشق…",
       "translationEn": "(My love, my beloved, love…)",
       "tokens": [
         {
@@ -2202,7 +2202,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -2211,7 +2211,7 @@
     {
       "id": "line-51",
       "text": "प्यार सजन मेरा, प्यार सजन मेरा",
-      "translationFa": "(عشق من، یار من؛ عشق من، یار من)",
+      "translationFa": "عشق من، یار من؛ عشق من، یار من",
       "translationEn": "(My love, my beloved; my love, my beloved)",
       "tokens": [
         {
@@ -2255,7 +2255,7 @@
     {
       "id": "line-52",
       "text": "प्यार सजन मेरा, प्यार-",
-      "translationFa": "(عشق من، یار من، عشق…)",
+      "translationFa": "عشق من، یار من، عشق…",
       "translationEn": "(My love, my beloved, love…)",
       "tokens": [
         {
@@ -2292,7 +2292,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -2342,7 +2342,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2360,13 +2360,13 @@
         },
         {
           "surface": "ceiling,",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2378,7 +2378,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2422,7 +2422,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2440,13 +2440,13 @@
         },
         {
           "surface": "ceiling,",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2458,7 +2458,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2478,7 +2478,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -2528,7 +2528,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2546,13 +2546,13 @@
         },
         {
           "surface": "ceiling,",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2564,7 +2564,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2608,7 +2608,7 @@
         },
         {
           "surface": "push",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         },
@@ -2626,13 +2626,13 @@
         },
         {
           "surface": "ceiling,",
-          "translationFa": "ceiling",
+          "translationFa": "سقف",
           "translationEn": "ceiling",
           "lexemeId": "en:ceiling"
         },
         {
           "surface": "push-",
-          "translationFa": "push",
+          "translationFa": "هل دادن، کنار زدن",
           "translationEn": "push",
           "lexemeId": "en:push"
         }
@@ -2646,7 +2646,7 @@
       "tokens": [
         {
           "surface": "Symmetry",
-          "translationFa": "symmetry",
+          "translationFa": "تقارن",
           "translationEn": "symmetry",
           "lexemeId": "en:symmetry"
         }
@@ -2870,9 +2870,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -3807,9 +3807,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -4237,9 +4237,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -4893,9 +4893,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -6397,9 +6397,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -6606,7 +6606,7 @@
       "normalizedKey": "symmetry",
       "translationFa": "تقارن",
       "translationEn": "symmetry",
-      "faReading": "sاِmاَtرای",
+      "faReading": "ساِماَترای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6623,7 +6623,7 @@
       "normalizedKey": "push",
       "translationFa": "هل‌دادن",
       "translationEn": "push",
-      "faReading": "pاُش",
+      "faReading": "پاُش",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6739,7 +6739,7 @@
       "normalizedKey": "ceiling",
       "translationFa": "سقف",
       "translationEn": "ceiling",
-      "faReading": "sایlاِنگ",
+      "faReading": "سایلاِنگ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6756,7 +6756,7 @@
       "normalizedKey": "give",
       "translationFa": "دادن",
       "translationEn": "give",
-      "faReading": "ɡاِv",
+      "faReading": "گاِو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6872,7 +6872,7 @@
       "normalizedKey": "night",
       "translationFa": "شب",
       "translationEn": "night",
-      "faReading": "nآیt",
+      "faReading": "نآیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6889,7 +6889,7 @@
       "normalizedKey": "don't",
       "translationFa": "نکن؛ نمی‌ (بسته به بافت)",
       "translationEn": "don't",
-      "faReading": "don't",
+      "faReading": "دونت",
       "partFa": "فعل کمکی / منفی‌ساز",
       "partEn": "auxiliary verb / negation",
       "tone": "blue",
@@ -6906,7 +6906,7 @@
       "normalizedKey": "we're",
       "translationFa": "ما هستیم",
       "translationEn": "we're",
-      "faReading": "wاِر",
+      "faReading": "واِر",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -6923,7 +6923,7 @@
       "normalizedKey": "awake",
       "translationFa": "بیدار",
       "translationEn": "awake",
-      "faReading": "اَwاِیk",
+      "faReading": "اَواِیک",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -6940,7 +6940,7 @@
       "normalizedKey": "candlestick",
       "translationFa": "شمعدان",
       "translationEn": "candlestick",
-      "faReading": "kاَndاَlstاِk",
+      "faReading": "کاَنداَلستاِک",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6957,7 +6957,7 @@
       "normalizedKey": "care",
       "translationFa": "اهمیت‌دادن",
       "translationEn": "care",
-      "faReading": "kاِر",
+      "faReading": "کاِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6974,7 +6974,7 @@
       "normalizedKey": "darkness",
       "translationFa": "تاریکی",
       "translationEn": "darkness",
-      "faReading": "dآرknاَs",
+      "faReading": "دآرکناَس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6991,7 +6991,7 @@
       "normalizedKey": "faces",
       "translationFa": "چهرهها",
       "translationEn": "faces",
-      "faReading": "fاِیsاَz",
+      "faReading": "فاِیساَز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -7008,7 +7008,7 @@
       "normalizedKey": "makin",
       "translationFa": "در حال ساختن",
       "translationEn": "makin",
-      "faReading": "mاَkاِn",
+      "faReading": "ماَکاِن",
       "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
       "partEn": "verb (gerund/participle)",
       "tone": "blue",
@@ -7110,7 +7110,7 @@
       "normalizedKey": "mine",
       "translationFa": "مال من",
       "translationEn": "mine",
-      "faReading": "mآیn",
+      "faReading": "مآین",
       "partFa": "ضمیر ملکی",
       "partEn": "possessive pronoun",
       "tone": "blue",
@@ -7127,7 +7127,7 @@
       "normalizedKey": "painting",
       "translationFa": "نقاشی",
       "translationEn": "painting",
-      "faReading": "pاِیntاِنگ",
+      "faReading": "پاِینتاِنگ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7144,7 +7144,7 @@
       "normalizedKey": "put",
       "translationFa": "گذاشتن",
       "translationEn": "put",
-      "faReading": "pاُt",
+      "faReading": "پاُت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7261,7 +7261,7 @@
       "normalizedKey": "til",
       "translationFa": "تا",
       "translationEn": "til",
-      "faReading": "tاِl",
+      "faReading": "تاِل",
       "partFa": "حرف ربط / حرف اضافه",
       "partEn": "conjunction / preposition",
       "tone": "blue",
@@ -7278,7 +7278,7 @@
       "normalizedKey": "turns",
       "translationFa": "تبدیل می‌شه",
       "translationEn": "turns",
-      "faReading": "tاِرnz",
+      "faReading": "تاِرنز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7380,7 +7380,7 @@
       "normalizedKey": "alone",
       "translationFa": "تنها",
       "translationEn": "alone",
-      "faReading": "اَlاُوn",
+      "faReading": "اَلاُون",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -7397,7 +7397,7 @@
       "normalizedKey": "begins",
       "translationFa": "شروع می‌شه",
       "translationEn": "begins",
-      "faReading": "bاِɡاِnz",
+      "faReading": "باِگاِنز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7499,7 +7499,7 @@
       "normalizedKey": "code",
       "translationFa": "رمز",
       "translationEn": "code",
-      "faReading": "kاُوd",
+      "faReading": "کاُود",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7516,7 +7516,7 @@
       "normalizedKey": "control",
       "translationFa": "کنترل",
       "translationEn": "control",
-      "faReading": "kاَntراُوl",
+      "faReading": "کاَنتراُول",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7618,7 +7618,7 @@
       "normalizedKey": "cracked",
       "translationFa": "ترک‌خورده؛ رمزگشایی‌کرد",
       "translationEn": "cracked",
-      "faReading": "kراَkt",
+      "faReading": "کراَکت",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -7720,7 +7720,7 @@
       "normalizedKey": "explode",
       "translationFa": "منفجرشدن",
       "translationEn": "explode",
-      "faReading": "اِksplاُوd",
+      "faReading": "اِکسپلاُود",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7836,7 +7836,7 @@
       "normalizedKey": "feel",
       "translationFa": "احساس کردن",
       "translationEn": "feel",
-      "faReading": "fایl",
+      "faReading": "فایل",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7952,7 +7952,7 @@
       "normalizedKey": "feeling",
       "translationFa": "احساس",
       "translationEn": "feeling",
-      "faReading": "fایlاِنگ",
+      "faReading": "فایلاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -8054,7 +8054,7 @@
       "normalizedKey": "flame",
       "translationFa": "شعله",
       "translationEn": "flame",
-      "faReading": "flاِیm",
+      "faReading": "فلاِیم",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8071,7 +8071,7 @@
       "normalizedKey": "glow",
       "translationFa": "درخشیدن",
       "translationEn": "glow",
-      "faReading": "ɡlاُو",
+      "faReading": "گلاُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8187,7 +8187,7 @@
       "normalizedKey": "kill",
       "translationFa": "کشتن",
       "translationEn": "kill",
-      "faReading": "kاِl",
+      "faReading": "کاِل",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8289,7 +8289,7 @@
       "normalizedKey": "know",
       "translationFa": "دانستن",
       "translationEn": "know",
-      "faReading": "nاُو",
+      "faReading": "ناُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8405,7 +8405,7 @@
       "normalizedKey": "neck",
       "translationFa": "گردن",
       "translationEn": "neck",
-      "faReading": "nاِk",
+      "faReading": "ناِک",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8422,7 +8422,7 @@
       "normalizedKey": "roads",
       "translationFa": "جاده‌ها",
       "translationEn": "roads",
-      "faReading": "راُوdz",
+      "faReading": "راُودز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -8439,7 +8439,7 @@
       "normalizedKey": "silhouettes",
       "translationFa": "سایه‌نماها",
       "translationEn": "silhouettes",
-      "faReading": "sاِlاَwاِts",
+      "faReading": "ساِلاَواِتس",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -8456,7 +8456,7 @@
       "normalizedKey": "skin",
       "translationFa": "پوست",
       "translationEn": "skin",
-      "faReading": "skاِn",
+      "faReading": "سکاِن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8473,7 +8473,7 @@
       "normalizedKey": "space",
       "translationFa": "فضا",
       "translationEn": "space",
-      "faReading": "spاِیs",
+      "faReading": "سپاِیس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8490,7 +8490,7 @@
       "normalizedKey": "straight",
       "translationFa": "مستقیم",
       "translationEn": "straight",
-      "faReading": "stراِیt",
+      "faReading": "ستراِیت",
       "partFa": "صفت / قید",
       "partEn": "adjective / adverb",
       "tone": "blue",
@@ -8507,7 +8507,7 @@
       "normalizedKey": "touching",
       "translationFa": "لمس‌کردن",
       "translationEn": "touching",
-      "faReading": "tاَچاِنگ",
+      "faReading": "تاَچاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -8609,7 +8609,7 @@
       "normalizedKey": "tracing",
       "translationFa": "ردگیری‌کردن",
       "translationEn": "tracing",
-      "faReading": "tراِیsاِنگ",
+      "faReading": "تراِیساِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -8711,7 +8711,7 @@
       "normalizedKey": "waist",
       "translationFa": "کمر",
       "translationEn": "waist",
-      "faReading": "wاِیst",
+      "faReading": "واِیست",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -8728,7 +8728,7 @@
       "normalizedKey": "we'll",
       "translationFa": "ما خواهیم",
       "translationEn": "we'll",
-      "faReading": "wاِl",
+      "faReading": "واِل",
       "partFa": "ترکیب ضمیر و فعل وجهی",
       "partEn": "pronoun + modal contraction",
       "tone": "blue",
@@ -8745,7 +8745,7 @@
       "normalizedKey": "where",
       "translationFa": "کجا",
       "translationEn": "where",
-      "faReading": "wاِر",
+      "faReading": "واِر",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8847,7 +8847,7 @@
       "normalizedKey": "you've",
       "translationFa": "تو داشته‌ای",
       "translationEn": "you've",
-      "faReading": "you've",
+      "faReading": "یووِف",
       "partFa": "ترکیب ضمیر/فعل وجهی و فعل کمکی",
       "partEn": "pronoun/modal + auxiliary contraction",
       "tone": "blue",

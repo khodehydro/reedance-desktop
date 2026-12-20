@@ -40,7 +40,7 @@
         },
         {
           "surface": "winter",
-          "translationFa": "winter",
+          "translationFa": "زمستان",
           "translationEn": "winter"
         },
         {
@@ -57,7 +57,7 @@
         },
         {
           "surface": "taken",
-          "translationFa": "taken",
+          "translationFa": "گرفته‌شده",
           "translationEn": "taken"
         },
         {
@@ -74,7 +74,7 @@
         },
         {
           "surface": "static",
-          "translationFa": "static",
+          "translationFa": "نویز",
           "translationEn": "static"
         }
       ]
@@ -87,7 +87,7 @@
       "tokens": [
         {
           "surface": "Stress",
-          "translationFa": "Stress",
+          "translationFa": "استرس",
           "translationEn": "Stress"
         },
         {
@@ -98,7 +98,7 @@
         },
         {
           "surface": "holiday",
-          "translationFa": "holiday",
+          "translationFa": "تعطیلات",
           "translationEn": "holiday"
         },
         {
@@ -109,7 +109,7 @@
         },
         {
           "surface": "traffic",
-          "translationFa": "traffic",
+          "translationFa": "ترافیک",
           "translationEn": "traffic"
         }
       ]
@@ -252,7 +252,7 @@
         },
         {
           "surface": "farm",
-          "translationFa": "farm",
+          "translationFa": "مزرعه",
           "translationEn": "farm"
         }
       ]
@@ -321,7 +321,7 @@
         },
         {
           "surface": "sparkling",
-          "translationFa": "sparkling",
+          "translationFa": "درخشنده",
           "translationEn": "sparkling"
         },
         {
@@ -340,7 +340,7 @@
       "tokens": [
         {
           "surface": "Bundled",
-          "translationFa": "Bundled",
+          "translationFa": "جمع‌شده",
           "translationEn": "Bundled"
         },
         {
@@ -363,7 +363,7 @@
         },
         {
           "surface": "mittens",
-          "translationFa": "mittens",
+          "translationFa": "دستکش",
           "translationEn": "mittens"
         },
         {
@@ -400,7 +400,7 @@
         },
         {
           "surface": "cider",
-          "translationFa": "cider",
+          "translationFa": "نوشیدنی سیب",
           "translationEn": "cider"
         },
         {
@@ -411,7 +411,7 @@
         },
         {
           "surface": "flow",
-          "translationFa": "flow",
+          "translationFa": "جریان",
           "translationEn": "flow"
         }
       ]
@@ -492,7 +492,7 @@
         },
         {
           "surface": "holly",
-          "translationFa": "holly",
+          "translationFa": "هالی",
           "translationEn": "holly"
         },
         {
@@ -503,7 +503,7 @@
         },
         {
           "surface": "ribbon",
-          "translationFa": "ribbon",
+          "translationFa": "روبان",
           "translationEn": "ribbon"
         }
       ]
@@ -528,7 +528,7 @@
         },
         {
           "surface": "forgiven",
-          "translationFa": "forgiven",
+          "translationFa": "بخشیده‌شده",
           "translationEn": "forgiven"
         }
       ]
@@ -559,7 +559,7 @@
         },
         {
           "surface": "icy",
-          "translationFa": "icy",
+          "translationFa": "یخی",
           "translationEn": "icy"
         },
         {
@@ -804,7 +804,7 @@
         },
         {
           "surface": "farm",
-          "translationFa": "farm",
+          "translationFa": "مزرعه",
           "translationEn": "farm"
         }
       ]
@@ -897,7 +897,7 @@
         },
         {
           "surface": "farm",
-          "translationFa": "farm",
+          "translationFa": "مزرعه",
           "translationEn": "farm"
         }
       ]
@@ -940,7 +940,7 @@
         },
         {
           "surface": "barn",
-          "translationFa": "barn",
+          "translationFa": "انبار",
           "translationEn": "barn"
         }
       ]
@@ -1045,7 +1045,7 @@
         },
         {
           "surface": "sleighs",
-          "translationFa": "sleighs",
+          "translationFa": "سورتمه",
           "translationEn": "sleighs"
         }
       ]
@@ -1132,7 +1132,7 @@
         },
         {
           "surface": "blanket",
-          "translationFa": "blanket",
+          "translationFa": "پتو",
           "translationEn": "blanket"
         },
         {
@@ -1175,7 +1175,7 @@
         },
         {
           "surface": "holly",
-          "translationFa": "holly",
+          "translationFa": "هالی",
           "translationEn": "holly"
         },
         {
@@ -1186,7 +1186,7 @@
         },
         {
           "surface": "ribbon",
-          "translationFa": "ribbon",
+          "translationFa": "روبان",
           "translationEn": "ribbon"
         }
       ]
@@ -1211,7 +1211,7 @@
         },
         {
           "surface": "forgiven",
-          "translationFa": "forgiven",
+          "translationFa": "بخشیده‌شده",
           "translationEn": "forgiven"
         }
       ]
@@ -1242,7 +1242,7 @@
         },
         {
           "surface": "icy",
-          "translationFa": "icy",
+          "translationFa": "یخی",
           "translationEn": "icy"
         },
         {
@@ -1487,7 +1487,7 @@
         },
         {
           "surface": "farm",
-          "translationFa": "farm",
+          "translationFa": "مزرعه",
           "translationEn": "farm"
         }
       ]
@@ -2690,7 +2690,7 @@
       "normalizedKey": "christmas",
       "translationFa": "کریسمس",
       "translationEn": "christmas",
-      "faReading": "kراِsmاَs",
+      "faReading": "کراِسماَس",
       "partFa": "اسم خاص / اسم",
       "partEn": "proper noun / noun",
       "tone": "blue",
@@ -3034,7 +3034,7 @@
       "normalizedKey": "coats",
       "translationFa": "کت‌ها",
       "translationEn": "coats",
-      "faReading": "kاُوts",
+      "faReading": "کاُوتس",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -3262,7 +3262,7 @@
       "normalizedKey": "dreams",
       "translationFa": "رویاها",
       "translationEn": "dreams",
-      "faReading": "dرایmz",
+      "faReading": "درایمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -3302,9 +3302,9 @@
       "partEn": "noun (plural)",
       "tone": "amber",
       "example": {
-        "text": "We all make mistakes.",
-        "translationFa": "همه اشتباه می‌کنیم.",
-        "translationEn": "We all make mistakes."
+        "text": "We learned from our mistakes.",
+        "translationFa": "از اشتباه‌هامون درس گرفتیم.",
+        "translationEn": "Our errors taught us something."
       }
     },
     {
@@ -3330,7 +3330,7 @@
       "normalizedKey": "blue",
       "translationFa": "آبی",
       "translationEn": "blue",
-      "faReading": "blاو",
+      "faReading": "بلاو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3391,7 +3391,7 @@
       "normalizedKey": "mistletoe",
       "translationFa": "دارواش",
       "translationEn": "mistletoe",
-      "faReading": "mاِsاَltاُو",
+      "faReading": "ماِساَلتاُو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3542,7 +3542,7 @@
       "normalizedKey": "glow",
       "translationFa": "درخشیدن",
       "translationEn": "glow",
-      "faReading": "ɡlاُو",
+      "faReading": "گلاُو",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4093,9 +4093,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -4520,9 +4520,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "با سردی شروع شد.",
-        "translationFa": "Started cold.",
-        "translationEn": "با سردی شروع شد."
+        "text": "Started cold.",
+        "translationFa": "با سردی شروع شد.",
+        "translationEn": "Started cold."
       },
       "synonyms": [
         {
@@ -4551,9 +4551,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "یه شهرِ آمریکایی.",
-        "translationFa": "An American town.",
-        "translationEn": "یه شهرِ آمریکایی."
+        "text": "Our town has one cinema.",
+        "translationFa": "شهر ما یک سینما دارد.",
+        "translationEn": "Our town has one cinema."
       }
     },
     {
@@ -4568,9 +4568,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "وقتی بچه بودم.",
-        "translationFa": "When I was a kid.",
-        "translationEn": "وقتی بچه بودم."
+        "text": "The kids played outside.",
+        "translationFa": "بچه‌ها بیرون بازی کردن.",
+        "translationEn": "The kids played outside."
       }
     },
     {
@@ -4999,7 +4999,7 @@
       "normalizedKey": "snow",
       "translationFa": "برف",
       "translationEn": "snow",
-      "faReading": "snاُو",
+      "faReading": "سناُو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5417,9 +5417,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "هیچ‌وقت لازم نیست واکنش نشون بدی.",
-        "translationFa": "Never have to pretend.",
-        "translationEn": "هیچ‌وقت لازم نیست واکنش نشون بدی."
+        "text": "Don't pretend that you don't know.",
+        "translationFa": "وونمود نکن که نمی‌دونی.",
+        "translationEn": "Don't pretend that you don't know."
       },
       "tables": [
         {
@@ -5531,9 +5531,9 @@
       "partEn": "term of endearment",
       "tone": "apricot",
       "example": {
-        "text": "نگران می‌شدم، عزیزم.",
-        "translationFa": "I would be nervous, darling.",
-        "translationEn": "نگران می‌شدم، عزیزم."
+        "text": "I would be nervous, darling.",
+        "translationFa": "نگران می‌شدم، عزیزم.",
+        "translationEn": "I would be nervous, darling."
       }
     },
     {

@@ -84,7 +84,7 @@
         },
         {
           "surface": "beside",
-          "translationFa": "beside",
+          "translationFa": "کنار",
           "translationEn": "beside"
         },
         {
@@ -227,7 +227,7 @@
         },
         {
           "surface": "age-old",
-          "translationFa": "age-old",
+          "translationFa": "کهن",
           "translationEn": "age-old"
         },
         {
@@ -258,7 +258,7 @@
         },
         {
           "surface": "disconnect",
-          "translationFa": "disconnect",
+          "translationFa": "قطع ارتباط",
           "translationEn": "disconnect"
         },
         {
@@ -421,7 +421,7 @@
       "tokens": [
         {
           "surface": "Intoxicated",
-          "translationFa": "Intoxicated",
+          "translationFa": "مست",
           "translationEn": "Intoxicated"
         },
         {
@@ -608,7 +608,7 @@
         },
         {
           "surface": "alienated",
-          "translationFa": "alienated",
+          "translationFa": "منزوی",
           "translationEn": "alienated"
         }
       ]
@@ -633,7 +633,7 @@
         },
         {
           "surface": "spaceship",
-          "translationFa": "spaceship",
+          "translationFa": "سفینه",
           "translationEn": "spaceship"
         },
         {
@@ -1110,7 +1110,7 @@
       "tokens": [
         {
           "surface": "Intoxicated",
-          "translationFa": "Intoxicated",
+          "translationFa": "مست",
           "translationEn": "Intoxicated"
         },
         {
@@ -1297,7 +1297,7 @@
         },
         {
           "surface": "alienated",
-          "translationFa": "alienated",
+          "translationFa": "منزوی",
           "translationEn": "alienated"
         }
       ]
@@ -1322,7 +1322,7 @@
         },
         {
           "surface": "spaceship",
-          "translationFa": "spaceship",
+          "translationFa": "سفینه",
           "translationEn": "spaceship"
         },
         {
@@ -1503,7 +1503,7 @@
         },
         {
           "surface": "noise",
-          "translationFa": "noise",
+          "translationFa": "صدا",
           "translationEn": "noise"
         },
         {
@@ -1658,7 +1658,7 @@
         },
         {
           "surface": "gray",
-          "translationFa": "gray",
+          "translationFa": "خاکستری",
           "translationEn": "gray"
         },
         {
@@ -1713,7 +1713,7 @@
         },
         {
           "surface": "alienated",
-          "translationFa": "alienated",
+          "translationFa": "منزوی",
           "translationEn": "alienated"
         }
       ]
@@ -1738,7 +1738,7 @@
         },
         {
           "surface": "spaceship",
-          "translationFa": "spaceship",
+          "translationFa": "سفینه",
           "translationEn": "spaceship"
         },
         {
@@ -1787,12 +1787,12 @@
         },
         {
           "surface": "(ayy,",
-          "translationFa": "(ayy,",
+          "translationFa": "اِی",
           "translationEn": "(ayy,"
         },
         {
           "surface": "ayy)",
-          "translationFa": "ayy)",
+          "translationFa": "اِی",
           "translationEn": "ayy)"
         }
       ]
@@ -2003,12 +2003,12 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
           "surface": "ah-ah",
-          "translationFa": "ah-ah",
+          "translationFa": "آه-آه",
           "translationEn": "ah-ah"
         }
       ]
@@ -2495,9 +2495,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "مستقیم بخورشون.",
-        "translationFa": "Drink them straight.",
-        "translationEn": "مستقیم بخورشون."
+        "text": "Can I have a drink of water?",
+        "translationFa": "می‌شود یک لیوان آب بدهید؟",
+        "translationEn": "Can I have a drink of water?"
       },
       "tables": [
         {
@@ -2842,7 +2842,7 @@
       "normalizedKey": "pain",
       "translationFa": "درد",
       "translationEn": "pain",
-      "faReading": "pاِیn",
+      "faReading": "پاِین",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3144,9 +3144,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "روحت.",
-        "translationFa": "Your soul.",
-        "translationEn": "روحت."
+        "text": "Your soul.",
+        "translationFa": "روحت.",
+        "translationEn": "Your soul."
       }
     },
     {
@@ -3396,7 +3396,7 @@
       "normalizedKey": "alright",
       "translationFa": "خوب",
       "translationEn": "alright",
-      "faReading": "آlرآیt",
+      "faReading": "آلرآیت",
       "partFa": "صفت / حرف ندا",
       "partEn": "adjective / interjection",
       "tone": "blue",
@@ -3848,9 +3848,9 @@
       "partEn": "noun (plural)",
       "tone": "amber",
       "example": {
-        "text": "جواب‌ها.",
-        "translationFa": "The answers.",
-        "translationEn": "جواب‌ها."
+        "text": "The answers.",
+        "translationFa": "جواب‌ها.",
+        "translationEn": "The answers."
       }
     },
     {
@@ -4399,7 +4399,7 @@
       "normalizedKey": "past",
       "translationFa": "گذشته",
       "translationEn": "past",
-      "faReading": "pاَst",
+      "faReading": "پاَست",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4594,7 +4594,7 @@
       "normalizedKey": "laugh",
       "translationFa": "خنده؛ خندیدن",
       "translationEn": "laugh",
-      "faReading": "lاَf",
+      "faReading": "لاَف",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5421,9 +5421,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "باد می‌وزه.",
-        "translationFa": "The wind blows.",
-        "translationEn": "باد می‌وزه."
+        "text": "The wind blows.",
+        "translationFa": "باد می‌وزه.",
+        "translationEn": "The wind blows."
       }
     },
     {
@@ -5466,7 +5466,7 @@
       "normalizedKey": "skin",
       "translationFa": "پوست",
       "translationEn": "skin",
-      "faReading": "skاِn",
+      "faReading": "سکاِن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5723,7 +5723,7 @@
       "normalizedKey": "clouds",
       "translationFa": "ابرها",
       "translationEn": "clouds",
-      "faReading": "klاَوdz",
+      "faReading": "کلاَودز",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",

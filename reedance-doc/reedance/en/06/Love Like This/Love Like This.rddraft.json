@@ -356,7 +356,7 @@
         },
         {
           "surface": "hips",
-          "translationFa": "hips",
+          "translationFa": "باسن",
           "translationEn": "hips"
         },
         {
@@ -435,7 +435,7 @@
         },
         {
           "surface": "zone,",
-          "translationFa": "zone,",
+          "translationFa": "منطقه",
           "translationEn": "zone,"
         },
         {
@@ -452,7 +452,7 @@
         },
         {
           "surface": "zone",
-          "translationFa": "zone",
+          "translationFa": "منطقه",
           "translationEn": "zone"
         }
       ]
@@ -477,7 +477,7 @@
         },
         {
           "surface": "zone,",
-          "translationFa": "zone,",
+          "translationFa": "منطقه",
           "translationEn": "zone,"
         },
         {
@@ -494,7 +494,7 @@
         },
         {
           "surface": "zone",
-          "translationFa": "zone",
+          "translationFa": "منطقه",
           "translationEn": "zone"
         },
         {
@@ -643,7 +643,7 @@
         },
         {
           "surface": "crown",
-          "translationFa": "crown",
+          "translationFa": "تاج",
           "translationEn": "crown"
         }
       ]
@@ -754,7 +754,7 @@
         },
         {
           "surface": "rather",
-          "translationFa": "rather",
+          "translationFa": "ترجیحاً",
           "translationEn": "rather"
         },
         {
@@ -897,7 +897,7 @@
       "tokens": [
         {
           "surface": "Usually,",
-          "translationFa": "Usually,",
+          "translationFa": "معمولاً",
           "translationEn": "Usually,"
         },
         {
@@ -920,7 +920,7 @@
         },
         {
           "surface": "jump",
-          "translationFa": "jump",
+          "translationFa": "پریدن",
           "translationEn": "jump"
         },
         {
@@ -975,7 +975,7 @@
         },
         {
           "surface": "dump",
-          "translationFa": "dump",
+          "translationFa": "ترک کردن",
           "translationEn": "dump"
         },
         {
@@ -986,7 +986,7 @@
         },
         {
           "surface": "chips",
-          "translationFa": "chips",
+          "translationFa": "چیپس",
           "translationEn": "chips"
         },
         {
@@ -1109,7 +1109,7 @@
         },
         {
           "surface": "skate",
-          "translationFa": "skate",
+          "translationFa": "اسکیت کردن",
           "translationEn": "skate"
         },
         {
@@ -1126,7 +1126,7 @@
         },
         {
           "surface": "(woo)",
-          "translationFa": "(woo)",
+          "translationFa": "وو",
           "translationEn": "(woo)"
         }
       ]
@@ -1181,7 +1181,7 @@
         },
         {
           "surface": "risk",
-          "translationFa": "risk",
+          "translationFa": "خطر",
           "translationEn": "risk"
         },
         {
@@ -1446,7 +1446,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب",
           "translationEn": "fine"
         }
       ]
@@ -1595,7 +1595,7 @@
         },
         {
           "surface": "zone,",
-          "translationFa": "zone,",
+          "translationFa": "منطقه",
           "translationEn": "zone,"
         },
         {
@@ -1612,7 +1612,7 @@
         },
         {
           "surface": "zone",
-          "translationFa": "zone",
+          "translationFa": "منطقه",
           "translationEn": "zone"
         }
       ]
@@ -1637,7 +1637,7 @@
         },
         {
           "surface": "zone,",
-          "translationFa": "zone,",
+          "translationFa": "منطقه",
           "translationEn": "zone,"
         },
         {
@@ -1654,7 +1654,7 @@
         },
         {
           "surface": "zone",
-          "translationFa": "zone",
+          "translationFa": "منطقه",
           "translationEn": "zone"
         },
         {
@@ -1803,7 +1803,7 @@
         },
         {
           "surface": "crown",
-          "translationFa": "crown",
+          "translationFa": "تاج",
           "translationEn": "crown"
         }
       ]
@@ -1914,7 +1914,7 @@
         },
         {
           "surface": "rather",
-          "translationFa": "rather",
+          "translationFa": "ترجیحاً",
           "translationEn": "rather"
         },
         {
@@ -2057,7 +2057,7 @@
       "tokens": [
         {
           "surface": "Usually,",
-          "translationFa": "Usually,",
+          "translationFa": "معمولاً",
           "translationEn": "Usually,"
         },
         {
@@ -2080,7 +2080,7 @@
         },
         {
           "surface": "jump",
-          "translationFa": "jump",
+          "translationFa": "پریدن",
           "translationEn": "jump"
         },
         {
@@ -2135,7 +2135,7 @@
         },
         {
           "surface": "dump",
-          "translationFa": "dump",
+          "translationFa": "ترک کردن",
           "translationEn": "dump"
         },
         {
@@ -2146,7 +2146,7 @@
         },
         {
           "surface": "chips",
-          "translationFa": "chips",
+          "translationFa": "چیپس",
           "translationEn": "chips"
         },
         {
@@ -2269,7 +2269,7 @@
         },
         {
           "surface": "skate",
-          "translationFa": "skate",
+          "translationFa": "اسکیت کردن",
           "translationEn": "skate"
         },
         {
@@ -2286,7 +2286,7 @@
         },
         {
           "surface": "(woo)",
-          "translationFa": "(woo)",
+          "translationFa": "وو",
           "translationEn": "(woo)"
         }
       ]
@@ -2341,7 +2341,7 @@
         },
         {
           "surface": "risk",
-          "translationFa": "risk",
+          "translationFa": "خطر",
           "translationEn": "risk"
         },
         {
@@ -2428,7 +2428,7 @@
         },
         {
           "surface": "four,",
-          "translationFa": "four,",
+          "translationFa": "چهار",
           "translationEn": "four,"
         },
         {
@@ -2445,7 +2445,7 @@
         },
         {
           "surface": "jack",
-          "translationFa": "jack",
+          "translationFa": "جرثقیل",
           "translationEn": "jack"
         }
       ]
@@ -2584,7 +2584,7 @@
         },
         {
           "surface": "attached",
-          "translationFa": "attached",
+          "translationFa": "وابسته",
           "translationEn": "attached"
         }
       ]
@@ -2747,7 +2747,7 @@
         },
         {
           "surface": "crown",
-          "translationFa": "crown",
+          "translationFa": "تاج",
           "translationEn": "crown"
         }
       ]
@@ -2808,7 +2808,7 @@
         },
         {
           "surface": "rather",
-          "translationFa": "rather",
+          "translationFa": "ترجیحاً",
           "translationEn": "rather"
         },
         {
@@ -2957,7 +2957,7 @@
       "tokens": [
         {
           "surface": "Usually,",
-          "translationFa": "Usually,",
+          "translationFa": "معمولاً",
           "translationEn": "Usually,"
         },
         {
@@ -2980,7 +2980,7 @@
         },
         {
           "surface": "jump",
-          "translationFa": "jump",
+          "translationFa": "پریدن",
           "translationEn": "jump"
         },
         {
@@ -3035,7 +3035,7 @@
         },
         {
           "surface": "dump",
-          "translationFa": "dump",
+          "translationFa": "ترک کردن",
           "translationEn": "dump"
         },
         {
@@ -3046,7 +3046,7 @@
         },
         {
           "surface": "chips",
-          "translationFa": "chips",
+          "translationFa": "چیپس",
           "translationEn": "chips"
         },
         {
@@ -3169,7 +3169,7 @@
         },
         {
           "surface": "skate",
-          "translationFa": "skate",
+          "translationFa": "اسکیت کردن",
           "translationEn": "skate"
         },
         {
@@ -3236,7 +3236,7 @@
         },
         {
           "surface": "risk",
-          "translationFa": "risk",
+          "translationFa": "خطر",
           "translationEn": "risk"
         },
         {
@@ -3403,7 +3403,7 @@
         },
         {
           "surface": "risk",
-          "translationFa": "risk",
+          "translationFa": "خطر",
           "translationEn": "risk"
         },
         {
@@ -4215,7 +4215,7 @@
       "normalizedKey": "black",
       "translationFa": "سیاه",
       "translationEn": "black",
-      "faReading": "blاَk",
+      "faReading": "بلاَک",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -4431,7 +4431,7 @@
       "normalizedKey": "clothes",
       "translationFa": "لباس‌ها",
       "translationEn": "clothes",
-      "faReading": "klاُوذz",
+      "faReading": "کلاُوذز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -5215,9 +5215,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "همه‌مون می‌میریم.",
-        "translationFa": "We'll all be dead.",
-        "translationEn": "همه‌مون می‌میریم."
+        "text": "The battery in the remote is dead.",
+        "translationFa": "باتری ریموت مرده.",
+        "translationEn": "The battery in the remote is dead."
       }
     },
     {
@@ -6504,7 +6504,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6655,7 +6655,7 @@
       "normalizedKey": "direction",
       "translationFa": "جهت",
       "translationEn": "direction",
-      "faReading": "dاِراِkشاَn",
+      "faReading": "داِراِکشاَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6839,9 +6839,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "پیچیده‌شده تو ابرِ تو.",
-        "translationFa": "Wrapped in your cloud.",
-        "translationEn": "پیچیده‌شده تو ابرِ تو."
+        "text": "She wrapped the gift in brown paper.",
+        "translationFa": "هدیه رو تو کاغذ قهوه‌ای پیچید.",
+        "translationEn": "She wrapped the gift in brown paper."
       },
       "tables": [
         {
@@ -6956,9 +6956,9 @@
       "partEn": "numeral",
       "tone": "apricot",
       "example": {
-        "text": "من ۶ ساله بودم.",
-        "translationFa": "I was six.",
-        "translationEn": "من ۶ ساله بودم."
+        "text": "I was six.",
+        "translationFa": "من ۶ ساله بودم.",
+        "translationEn": "I was six."
       }
     },
     {

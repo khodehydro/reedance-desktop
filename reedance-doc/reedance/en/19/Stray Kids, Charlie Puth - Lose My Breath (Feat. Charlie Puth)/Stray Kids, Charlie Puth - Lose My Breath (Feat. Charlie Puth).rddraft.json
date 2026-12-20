@@ -164,7 +164,7 @@
         },
         {
           "surface": "imprisoned",
-          "translationFa": "imprisoned",
+          "translationFa": "زندانی",
           "translationEn": "imprisoned"
         },
         {
@@ -437,7 +437,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -478,7 +478,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -565,7 +565,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -606,7 +606,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -643,7 +643,7 @@
         },
         {
           "surface": "knees",
-          "translationFa": "knees",
+          "translationFa": "زانوها",
           "translationEn": "knees"
         },
         {
@@ -760,7 +760,7 @@
         },
         {
           "surface": "upside",
-          "translationFa": "upside",
+          "translationFa": "وارونه",
           "translationEn": "upside"
         },
         {
@@ -779,7 +779,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -820,7 +820,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -981,7 +981,7 @@
         },
         {
           "surface": "tilings",
-          "translationFa": "tilings",
+          "translationFa": "کاشی‌ها",
           "translationEn": "tilings"
         },
         {
@@ -1048,7 +1048,7 @@
         },
         {
           "surface": "steaming",
-          "translationFa": "steaming",
+          "translationFa": "بخار می‌دهد",
           "translationEn": "steaming"
         }
       ]
@@ -1477,7 +1477,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -1518,7 +1518,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -1605,7 +1605,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -1646,7 +1646,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -1683,7 +1683,7 @@
         },
         {
           "surface": "knees",
-          "translationFa": "knees",
+          "translationFa": "زانوها",
           "translationEn": "knees"
         },
         {
@@ -1800,7 +1800,7 @@
         },
         {
           "surface": "upside",
-          "translationFa": "upside",
+          "translationFa": "وارونه",
           "translationEn": "upside"
         },
         {
@@ -1819,7 +1819,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -1860,7 +1860,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -2213,12 +2213,12 @@
         },
         {
           "surface": "ah,",
-          "translationFa": "ah,",
+          "translationFa": "آه",
           "translationEn": "ah,"
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         }
       ]
@@ -2291,7 +2291,7 @@
         },
         {
           "surface": "chest",
-          "translationFa": "chest",
+          "translationFa": "سینه",
           "translationEn": "chest"
         }
       ]
@@ -2336,7 +2336,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -2377,7 +2377,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -2470,7 +2470,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -2523,7 +2523,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -2534,7 +2534,7 @@
         },
         {
           "surface": "(walkin'",
-          "translationFa": "(walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "(walkin'"
         },
         {
@@ -2571,7 +2571,7 @@
         },
         {
           "surface": "knees",
-          "translationFa": "knees",
+          "translationFa": "زانوها",
           "translationEn": "knees"
         },
         {
@@ -2688,7 +2688,7 @@
         },
         {
           "surface": "upside",
-          "translationFa": "upside",
+          "translationFa": "وارونه",
           "translationEn": "upside"
         },
         {
@@ -2731,7 +2731,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -2772,7 +2772,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -2795,7 +2795,7 @@
         },
         {
           "surface": "walkin'",
-          "translationFa": "walkin'",
+          "translationFa": "قدم زدن",
           "translationEn": "walkin'"
         },
         {
@@ -2950,7 +2950,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh"
         }
       ]
@@ -3094,9 +3094,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "در رو قفل کن.",
-        "translationFa": "Lock the door.",
-        "translationEn": "در رو قفل کن."
+        "text": "Don't forget to lock the front door.",
+        "translationFa": "فراموش نکن در رو قفل کنی.",
+        "translationEn": "Don't forget to lock the front door."
       },
       "tables": [
         {
@@ -3273,7 +3273,7 @@
       "normalizedKey": "stops",
       "translationFa": "متوقف می‌کند",
       "translationEn": "stops",
-      "faReading": "stآps",
+      "faReading": "ستآپس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3781,7 +3781,7 @@
       "normalizedKey": "whoa",
       "translationFa": "آه؛ وای",
       "translationEn": "whoa",
-      "faReading": "wاُو",
+      "faReading": "واُو",
       "partFa": "حرف ندا",
       "partEn": "interjection",
       "tone": "blue",
@@ -4972,7 +4972,7 @@
       "normalizedKey": "shock",
       "translationFa": "شوک",
       "translationEn": "shock",
-      "faReading": "شآk",
+      "faReading": "شآک",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5883,9 +5883,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "اتاقی که هر دومون توشیم.",
-        "translationFa": "A room we're both in.",
-        "translationEn": "اتاقی که هر دومون توشیم."
+        "text": "The room smells of fresh coffee.",
+        "translationFa": "اتاق بوی قهوهٔ تازه می‌دهد.",
+        "translationEn": "The room smells of fresh coffee."
       }
     },
     {
@@ -5900,9 +5900,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "کاش زمان یخ می‌زد.",
-        "translationFa": "I wish time would freeze.",
-        "translationEn": "کاش زمان یخ می‌زد."
+        "text": "Water freezes at zero degrees.",
+        "translationFa": "آب صفر درجه یخ می‌زنه.",
+        "translationEn": "Water freezes at zero degrees."
       },
       "tables": [
         {
@@ -6738,7 +6738,7 @@
       "normalizedKey": "lips",
       "translationFa": "لب‌ها",
       "translationEn": "lips",
-      "faReading": "lاِps",
+      "faReading": "لاِپس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",

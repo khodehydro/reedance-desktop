@@ -46,7 +46,7 @@
         },
         {
           "surface": "supposed",
-          "translationFa": "supposed",
+          "translationFa": "ظاهراً",
           "translationEn": "supposed"
         },
         {
@@ -157,12 +157,12 @@
         },
         {
           "surface": "functioning",
-          "translationFa": "functioning",
+          "translationFa": "کار کردن",
           "translationEn": "functioning"
         },
         {
           "surface": "alcoholic",
-          "translationFa": "alcoholic",
+          "translationFa": "الکلی",
           "translationEn": "alcoholic"
         }
       ]
@@ -205,7 +205,7 @@
         },
         {
           "surface": "aesthetic",
-          "translationFa": "aesthetic",
+          "translationFa": "زیبایی‌شناختی",
           "translationEn": "aesthetic"
         }
       ]
@@ -388,12 +388,12 @@
         },
         {
           "surface": "quiet",
-          "translationFa": "quiet",
+          "translationFa": "آرام",
           "translationEn": "quiet"
         },
         {
           "surface": "treason?",
-          "translationFa": "treason?",
+          "translationFa": "خیانت",
           "translationEn": "treason?"
         }
       ]
@@ -424,7 +424,7 @@
         },
         {
           "surface": "fortnight",
-          "translationFa": "fortnight",
+          "translationFa": "دو هفته",
           "translationEn": "fortnight"
         },
         {
@@ -519,7 +519,7 @@
         },
         {
           "surface": "weather",
-          "translationFa": "weather",
+          "translationFa": "هوا",
           "translationEn": "weather"
         }
       ]
@@ -556,7 +556,7 @@
         },
         {
           "surface": "backyard",
-          "translationFa": "backyard",
+          "translationFa": "حیاط پشتی",
           "translationEn": "backyard"
         }
       ]
@@ -587,7 +587,7 @@
         },
         {
           "surface": "neighbors",
-          "translationFa": "neighbors",
+          "translationFa": "همسایه‌ها",
           "translationEn": "neighbors"
         }
       ]
@@ -694,7 +694,7 @@
         },
         {
           "surface": "Mondays",
-          "translationFa": "Mondays",
+          "translationFa": "دوشنبه‌ها",
           "translationEn": "Mondays"
         }
       ]
@@ -725,12 +725,12 @@
         },
         {
           "surface": "endless",
-          "translationFa": "endless",
+          "translationFa": "بی‌پایان",
           "translationEn": "endless"
         },
         {
           "surface": "February",
-          "translationFa": "February",
+          "translationFa": "فوریه",
           "translationEn": "February"
         }
       ]
@@ -761,12 +761,12 @@
         },
         {
           "surface": "miracle",
-          "translationFa": "miracle",
+          "translationFa": "معجزه",
           "translationEn": "miracle"
         },
         {
           "surface": "move-on-drug",
-          "translationFa": "move-on-drug",
+          "translationFa": "قرصِ فراموشی",
           "translationEn": "move-on-drug"
         }
       ]
@@ -785,7 +785,7 @@
         },
         {
           "surface": "effects",
-          "translationFa": "effects",
+          "translationFa": "اثرها",
           "translationEn": "effects"
         },
         {
@@ -796,7 +796,7 @@
         },
         {
           "surface": "temporary",
-          "translationFa": "temporary",
+          "translationFa": "موقت",
           "translationEn": "temporary"
         }
       ]
@@ -967,7 +967,7 @@
         },
         {
           "surface": "fortnight",
-          "translationFa": "fortnight",
+          "translationFa": "دو هفته",
           "translationEn": "fortnight"
         }
       ]
@@ -1056,7 +1056,7 @@
         },
         {
           "surface": "fortnight",
-          "translationFa": "fortnight",
+          "translationFa": "دو هفته",
           "translationEn": "fortnight"
         },
         {
@@ -1151,7 +1151,7 @@
         },
         {
           "surface": "weather",
-          "translationFa": "weather",
+          "translationFa": "هوا",
           "translationEn": "weather"
         }
       ]
@@ -1188,7 +1188,7 @@
         },
         {
           "surface": "backyard",
-          "translationFa": "backyard",
+          "translationFa": "حیاط پشتی",
           "translationEn": "backyard"
         }
       ]
@@ -1219,7 +1219,7 @@
         },
         {
           "surface": "neighbors",
-          "translationFa": "neighbors",
+          "translationFa": "همسایه‌ها",
           "translationEn": "neighbors"
         }
       ]
@@ -1320,7 +1320,7 @@
         },
         {
           "surface": "fortnight",
-          "translationFa": "fortnight",
+          "translationFa": "دو هفته",
           "translationEn": "fortnight"
         },
         {
@@ -1397,7 +1397,7 @@
       "tokens": [
         {
           "surface": "Comment",
-          "translationFa": "Comment",
+          "translationFa": "نظر",
           "translationEn": "Comment"
         },
         {
@@ -1414,7 +1414,7 @@
         },
         {
           "surface": "sweater",
-          "translationFa": "sweater",
+          "translationFa": "پلیور",
           "translationEn": "sweater"
         }
       ]
@@ -1451,7 +1451,7 @@
         },
         {
           "surface": "mailbox",
-          "translationFa": "mailbox",
+          "translationFa": "صندوق پست",
           "translationEn": "mailbox"
         }
       ]
@@ -1482,7 +1482,7 @@
         },
         {
           "surface": "neighbors",
-          "translationFa": "neighbors",
+          "translationFa": "همسایه‌ها",
           "translationEn": "neighbors"
         }
       ]
@@ -1513,7 +1513,7 @@
         },
         {
           "surface": "cheating",
-          "translationFa": "cheating",
+          "translationFa": "خیانت کردن",
           "translationEn": "cheating"
         }
       ]
@@ -1708,7 +1708,7 @@
         },
         {
           "surface": "fortnight",
-          "translationFa": "fortnight",
+          "translationFa": "دو هفته",
           "translationEn": "fortnight"
         }
       ]
@@ -1917,7 +1917,7 @@
         },
         {
           "surface": "fortnight",
-          "translationFa": "fortnight",
+          "translationFa": "دو هفته",
           "translationEn": "fortnight"
         }
       ]
@@ -2000,7 +2000,7 @@
         },
         {
           "surface": "ya",
-          "translationFa": "ya",
+          "translationFa": "تو",
           "translationEn": "ya"
         }
       ]
@@ -2057,7 +2057,7 @@
         },
         {
           "surface": "fortnight",
-          "translationFa": "fortnight",
+          "translationFa": "دو هفته",
           "translationEn": "fortnight"
         },
         {
@@ -2074,7 +2074,7 @@
         },
         {
           "surface": "America",
-          "translationFa": "America",
+          "translationFa": "آمریکا",
           "translationEn": "America"
         }
       ]
@@ -2099,7 +2099,7 @@
         },
         {
           "surface": "Florida",
-          "translationFa": "Florida",
+          "translationFa": "فلوریدا",
           "translationEn": "Florida"
         }
       ]
@@ -2250,7 +2250,7 @@
         },
         {
           "surface": "ya",
-          "translationFa": "ya",
+          "translationFa": "تو",
           "translationEn": "ya"
         }
       ]
@@ -2307,7 +2307,7 @@
         },
         {
           "surface": "fortnight",
-          "translationFa": "fortnight",
+          "translationFa": "دو هفته",
           "translationEn": "fortnight"
         },
         {
@@ -2324,7 +2324,7 @@
         },
         {
           "surface": "America",
-          "translationFa": "America",
+          "translationFa": "آمریکا",
           "translationEn": "America"
         }
       ]
@@ -2349,7 +2349,7 @@
         },
         {
           "surface": "Florida",
-          "translationFa": "Florida",
+          "translationFa": "فلوریدا",
           "translationEn": "Florida"
         }
       ]
@@ -2702,7 +2702,7 @@
       "normalizedKey": "forget",
       "translationFa": "فراموش‌کردن",
       "translationEn": "forget",
-      "faReading": "fاِرɡاِt",
+      "faReading": "فاِرگاِت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -3108,7 +3108,7 @@
       "normalizedKey": "nobody",
       "translationFa": "هیچ‌کس",
       "translationEn": "nobody",
-      "faReading": "nاُوbآdای",
+      "faReading": "ناُوبآدای",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -3131,9 +3131,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "متوجه نشدم.",
-        "translationFa": "I didn't notice.",
-        "translationEn": "متوجه نشدم."
+        "text": "Did you notice the new sign?",
+        "translationFa": "تابلوی جدید را دیدی؟",
+        "translationEn": "Did you notice the new sign?"
       },
       "tables": [
         {
@@ -3568,7 +3568,7 @@
       "normalizedKey": "okay",
       "translationFa": "خوب",
       "translationEn": "okay",
-      "faReading": "اُوkاِی",
+      "faReading": "اُوکاِی",
       "partFa": "حرف ندا / صفت",
       "partEn": "interjection / adjective",
       "tone": "blue",
@@ -3664,7 +3664,7 @@
       "normalizedKey": "here's",
       "translationFa": "اینجا است",
       "translationEn": "here's",
-      "faReading": "here's",
+      "faReading": "هیرز",
       "partFa": "ترکیب فعل کمکی",
       "partEn": "auxiliary verb contraction",
       "tone": "blue",
@@ -4107,7 +4107,7 @@
       "normalizedKey": "ask",
       "translationFa": "پرسیدن",
       "translationEn": "ask",
-      "faReading": "اَsk",
+      "faReading": "اَسک",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4412,9 +4412,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "زنش.",
-        "translationFa": "His wife.",
-        "translationEn": "زنش."
+        "text": "His wife.",
+        "translationFa": "زنش.",
+        "translationEn": "His wife."
       }
     },
     {
@@ -4790,7 +4790,7 @@
       "normalizedKey": "mornings",
       "translationFa": "صبح‌ها",
       "translationEn": "mornings",
-      "faReading": "mآرnاِنگz",
+      "faReading": "مآرناِنگز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4892,7 +4892,7 @@
       "normalizedKey": "stuck",
       "translationFa": "گیر",
       "translationEn": "stuck",
-      "faReading": "stاَk",
+      "faReading": "ستاَک",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5072,9 +5072,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "زندگیم رو خراب می‌کنی.",
-        "translationFa": "You ruin my life.",
-        "translationEn": "زندگیم رو خراب می‌کنی."
+        "text": "You ruin my life.",
+        "translationFa": "زندگیم رو خراب می‌کنی.",
+        "translationEn": "You ruin my life."
       },
       "tables": [
         {
@@ -5324,7 +5324,7 @@
       "normalizedKey": "together",
       "translationFa": "باهم",
       "translationEn": "together",
-      "faReading": "tاَɡاِذاِر",
+      "faReading": "تاَگاِذاِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -5892,9 +5892,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "مشروب می‌خریدیم.",
-        "translationFa": "We'd buy spirits.",
-        "translationEn": "مشروب می‌خریدیم."
+        "text": "We'd buy spirits.",
+        "translationFa": "مشروب می‌خریدیم.",
+        "translationEn": "We'd buy spirits."
       },
       "tables": [
         {

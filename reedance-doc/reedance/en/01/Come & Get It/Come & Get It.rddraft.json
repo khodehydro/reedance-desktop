@@ -9201,7 +9201,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I will be ___ .",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I will be ___ .",
       "promptEn": "Choose: I will be ___ .",
       "options": [
         {
@@ -9265,7 +9265,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I’ll ___ happily.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I’ll ___ happily.",
       "promptEn": "Choose: I’ll ___ happily.",
       "options": [
         {
@@ -9297,7 +9297,7 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Let me ___ that.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Let me ___ that.",
       "promptEn": "Choose: Let me ___ that.",
       "options": [
         {
@@ -9457,7 +9457,7 @@
       "type": "choice",
       "skillFa": "حرف تعریف",
       "skillEn": "Article",
-      "promptFa": "___ open invitation",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: ___ open invitation",
       "promptEn": "Choose: ___ open invitation",
       "options": [
         {

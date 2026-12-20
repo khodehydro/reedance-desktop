@@ -78,7 +78,7 @@
         },
         {
           "surface": "11:30",
-          "translationFa": "11:30",
+          "translationFa": "یازده و نیم",
           "translationEn": "11:30"
         }
       ]
@@ -127,7 +127,7 @@
         },
         {
           "surface": "dirty?",
-          "translationFa": "dirty?",
+          "translationFa": "بد",
           "translationEn": "dirty?"
         }
       ]
@@ -210,7 +210,7 @@
         },
         {
           "surface": "that-that,",
-          "translationFa": "that-that,",
+          "translationFa": "اون-اون (تکرار)",
           "translationEn": "that-that,"
         },
         {
@@ -443,7 +443,7 @@
         },
         {
           "surface": "sudden,",
-          "translationFa": "sudden,",
+          "translationFa": "ناگهان",
           "translationEn": "sudden,"
         },
         {
@@ -454,7 +454,7 @@
         },
         {
           "surface": "hypnotized",
-          "translationFa": "hypnotized",
+          "translationFa": "مسحور",
           "translationEn": "hypnotized"
         }
       ]
@@ -503,7 +503,7 @@
         },
         {
           "surface": "deny",
-          "translationFa": "deny",
+          "translationFa": "انکار کردن",
           "translationEn": "deny"
         }
       ]
@@ -628,7 +628,7 @@
         },
         {
           "surface": "switch",
-          "translationFa": "switch",
+          "translationFa": "کلید",
           "translationEn": "switch"
         }
       ]
@@ -845,7 +845,7 @@
         },
         {
           "surface": "switch",
-          "translationFa": "switch",
+          "translationFa": "کلید",
           "translationEn": "switch"
         }
       ]
@@ -944,7 +944,7 @@
         },
         {
           "surface": "tight",
-          "translationFa": "tight",
+          "translationFa": "محکم",
           "translationEn": "tight"
         },
         {
@@ -1085,7 +1085,7 @@
         },
         {
           "surface": "guessin'?",
-          "translationFa": "guessin'?",
+          "translationFa": "حدس زدن",
           "translationEn": "guessin'?"
         },
         {
@@ -1096,7 +1096,7 @@
         },
         {
           "surface": "guessin')",
-          "translationFa": "guessin')",
+          "translationFa": "حدس زدن",
           "translationEn": "guessin')"
         }
       ]
@@ -1157,7 +1157,7 @@
         },
         {
           "surface": "stressin'",
-          "translationFa": "stressin'",
+          "translationFa": "استرس دادن",
           "translationEn": "stressin'"
         },
         {
@@ -1168,7 +1168,7 @@
         },
         {
           "surface": "stressin')",
-          "translationFa": "stressin')",
+          "translationFa": "استرس دادن",
           "translationEn": "stressin')"
         },
         {
@@ -1487,7 +1487,7 @@
         },
         {
           "surface": "sudden,",
-          "translationFa": "sudden,",
+          "translationFa": "ناگهان",
           "translationEn": "sudden,"
         },
         {
@@ -1498,12 +1498,12 @@
         },
         {
           "surface": "hypnotized",
-          "translationFa": "hypnotized",
+          "translationFa": "مسحور",
           "translationEn": "hypnotized"
         },
         {
           "surface": "(hypnotized)",
-          "translationFa": "(hypnotized)",
+          "translationFa": "مسحور",
           "translationEn": "(hypnotized)"
         }
       ]
@@ -1552,7 +1552,7 @@
         },
         {
           "surface": "deny",
-          "translationFa": "deny",
+          "translationFa": "انکار کردن",
           "translationEn": "deny"
         },
         {
@@ -1563,7 +1563,7 @@
         },
         {
           "surface": "deny)",
-          "translationFa": "deny)",
+          "translationFa": "انکار کردن",
           "translationEn": "deny)"
         }
       ]
@@ -1694,7 +1694,7 @@
         },
         {
           "surface": "switch",
-          "translationFa": "switch",
+          "translationFa": "کلید",
           "translationEn": "switch"
         }
       ]
@@ -1911,12 +1911,12 @@
         },
         {
           "surface": "switch",
-          "translationFa": "switch",
+          "translationFa": "کلید",
           "translationEn": "switch"
         },
         {
           "surface": "(switch)",
-          "translationFa": "(switch)",
+          "translationFa": "کلید",
           "translationEn": "(switch)"
         }
       ]
@@ -2015,7 +2015,7 @@
         },
         {
           "surface": "tight",
-          "translationFa": "tight",
+          "translationFa": "محکم",
           "translationEn": "tight"
         },
         {
@@ -2312,7 +2312,7 @@
         },
         {
           "surface": "wantin'",
-          "translationFa": "wantin'",
+          "translationFa": "خواستن",
           "translationEn": "wantin'"
         },
         {
@@ -2329,7 +2329,7 @@
         },
         {
           "surface": "wantin'",
-          "translationFa": "wantin'",
+          "translationFa": "خواستن",
           "translationEn": "wantin'"
         },
         {
@@ -2564,7 +2564,7 @@
         },
         {
           "surface": "wantin'",
-          "translationFa": "wantin'",
+          "translationFa": "خواستن",
           "translationEn": "wantin'"
         },
         {
@@ -2625,7 +2625,7 @@
         },
         {
           "surface": "switch",
-          "translationFa": "switch",
+          "translationFa": "کلید",
           "translationEn": "switch"
         }
       ]
@@ -2842,7 +2842,7 @@
         },
         {
           "surface": "switch",
-          "translationFa": "switch",
+          "translationFa": "کلید",
           "translationEn": "switch"
         }
       ]
@@ -2941,7 +2941,7 @@
         },
         {
           "surface": "tight",
-          "translationFa": "tight",
+          "translationFa": "محکم",
           "translationEn": "tight"
         },
         {
@@ -3238,7 +3238,7 @@
         },
         {
           "surface": "wantin'",
-          "translationFa": "wantin'",
+          "translationFa": "خواستن",
           "translationEn": "wantin'"
         },
         {
@@ -3267,7 +3267,7 @@
         },
         {
           "surface": "wantin'",
-          "translationFa": "wantin'",
+          "translationFa": "خواستن",
           "translationEn": "wantin'"
         },
         {
@@ -3496,7 +3496,7 @@
         },
         {
           "surface": "wantin'",
-          "translationFa": "wantin'",
+          "translationFa": "خواستن",
           "translationEn": "wantin'"
         },
         {
@@ -4498,7 +4498,7 @@
       "normalizedKey": "lovers",
       "translationFa": "معشوقها",
       "translationEn": "lovers",
-      "faReading": "lاَvاِرz",
+      "faReading": "لاَواِرز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4660,7 +4660,7 @@
       "normalizedKey": "others",
       "translationFa": "دیگران",
       "translationEn": "others",
-      "faReading": "اَذاِرz",
+      "faReading": "اَذاِرز",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -6105,7 +6105,7 @@
       "normalizedKey": "grip",
       "translationFa": "چنگ؛ گرفتن محکم",
       "translationEn": "grip",
-      "faReading": "ɡراِp",
+      "faReading": "گراِپ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6573,7 +6573,7 @@
       "normalizedKey": "mad",
       "translationFa": "دیوانه",
       "translationEn": "mad",
-      "faReading": "mاَd",
+      "faReading": "ماَد",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",

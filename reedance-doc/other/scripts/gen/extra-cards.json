@@ -3428,13 +3428,13 @@
         "text": "shout",
         "translationFa": "فریاد زدن",
         "translationEn": "to yell",
-        "faReading": "shout"
+        "faReading": "شوت"
       },
       {
         "text": "call",
         "translationFa": "صدا زدن",
         "translationEn": "to shout for someone",
-        "faReading": "call"
+        "faReading": "کال"
       }
     ]
   },
@@ -3476,13 +3476,13 @@
         "text": "toss",
         "translationFa": "پرتاب کردن",
         "translationEn": "to throw lightly",
-        "faReading": "toss"
+        "faReading": "تاس"
       },
       {
         "text": "spin",
         "translationFa": "چرخاندن",
         "translationEn": "to make something turn",
-        "faReading": "spin"
+        "faReading": "اسپین"
       }
     ]
   },
@@ -3541,13 +3541,13 @@
         "text": "choose",
         "translationFa": "انتخاب کردن",
         "translationEn": "to pick one option",
-        "faReading": "choose"
+        "faReading": "چوز"
       },
       {
         "text": "determine",
         "translationFa": "تعیین کردن",
         "translationEn": "to settle something",
-        "faReading": "determine"
+        "faReading": "دیتِرمین"
       }
     ]
   },
@@ -3572,13 +3572,13 @@
         "text": "look for",
         "translationFa": "دنبال چیزی گشتن",
         "translationEn": "to try to find",
-        "faReading": "look for"
+        "faReading": "لوک فور"
       },
       {
         "text": "seek",
         "translationFa": "جستجو کردن",
         "translationEn": "to look for carefully",
-        "faReading": "seek"
+        "faReading": "سیک"
       }
     ]
   },
@@ -3654,13 +3654,13 @@
         "text": "say",
         "translationFa": "گفتن",
         "translationEn": "to speak",
-        "faReading": "say"
+        "faReading": "سهی"
       },
       {
         "text": "name",
         "translationFa": "نام بردن",
         "translationEn": "to call by name",
-        "faReading": "name"
+        "faReading": "نیم"
       }
     ]
   },
@@ -3736,13 +3736,13 @@
         "text": "beautiful",
         "translationFa": "قشنگ",
         "translationEn": "pleasing to look at",
-        "faReading": "beautiful"
+        "faReading": "بیوتیفول"
       },
       {
         "text": "stunning",
         "translationFa": "خیره‌کننده",
         "translationEn": "extremely impressive",
-        "faReading": "stunning"
+        "faReading": "ستَنینگ"
       }
     ],
     "antonyms": [
@@ -3774,13 +3774,13 @@
         "text": "cook",
         "translationFa": "پختن",
         "translationEn": "to prepare food",
-        "faReading": "cook"
+        "faReading": "کوک"
       },
       {
         "text": "prepare",
         "translationFa": "آماده کردن",
         "translationEn": "to get ready",
-        "faReading": "prepare"
+        "faReading": "پرِپَر"
       }
     ]
   },
@@ -4592,7 +4592,7 @@
     "normalizedKey": "really",
     "translationFa": "واقعاً",
     "translationEn": "really",
-    "faReading": "راِlای",
+    "faReading": "راِلای",
     "partFa": "قید",
     "partEn": "adverb",
     "tone": "blue",
@@ -5524,13 +5524,13 @@
         "text": "brook",
         "translationFa": "brook",
         "translationEn": "brook",
-        "faReading": "brook"
+        "faReading": "بروک"
       },
       {
         "text": "creek",
         "translationFa": "creek",
         "translationEn": "creek",
-        "faReading": "creek"
+        "faReading": "کریک"
       }
     ]
   },

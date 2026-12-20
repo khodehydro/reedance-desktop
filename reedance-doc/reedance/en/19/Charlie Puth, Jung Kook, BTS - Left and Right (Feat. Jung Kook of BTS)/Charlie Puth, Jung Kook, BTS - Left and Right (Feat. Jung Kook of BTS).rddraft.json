@@ -256,7 +256,7 @@
         },
         {
           "surface": "the-the",
-          "translationFa": "the-the",
+          "translationFa": "ت-ت (تکرار)",
           "translationEn": "the-the"
         },
         {
@@ -341,7 +341,7 @@
         },
         {
           "surface": "erase",
-          "translationFa": "erase",
+          "translationFa": "پاک کردن",
           "translationEn": "erase"
         },
         {
@@ -376,7 +376,7 @@
         },
         {
           "surface": "brain",
-          "translationFa": "brain",
+          "translationFa": "مغز",
           "translationEn": "brain"
         },
         {
@@ -1137,7 +1137,7 @@
         },
         {
           "surface": "the-the",
-          "translationFa": "the-the",
+          "translationFa": "ت-ت (تکرار)",
           "translationEn": "the-the"
         },
         {
@@ -3013,7 +3013,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3541,7 +3541,7 @@
       "normalizedKey": "corner",
       "translationFa": "گوشه",
       "translationEn": "corner",
-      "faReading": "kآرnاِر",
+      "faReading": "کآرناِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4001,7 +4001,7 @@
       "normalizedKey": "since",
       "translationFa": "از وقتی",
       "translationEn": "since",
-      "faReading": "sاِns",
+      "faReading": "ساِنس",
       "partFa": "حرف اضافه / حرف ربط",
       "partEn": "preposition / conjunction",
       "tone": "blue",
@@ -4883,9 +4883,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "گره‌خورده تو ابرِ تو.",
-        "translationFa": "Tangled in your cloud.",
-        "translationEn": "گره‌خورده تو ابرِ تو."
+        "text": "Tangled in your cloud.",
+        "translationFa": "گره‌خورده تو ابرِ تو.",
+        "translationEn": "Tangled in your cloud."
       },
       "tables": [
         {
@@ -4994,7 +4994,7 @@
       "normalizedKey": "bed",
       "translationFa": "تخت",
       "translationEn": "bed",
-      "faReading": "bاِd",
+      "faReading": "باِد",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5275,7 +5275,7 @@
       "normalizedKey": "stuck",
       "translationFa": "گیر",
       "translationEn": "stuck",
-      "faReading": "stاَk",
+      "faReading": "ستاَک",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5726,9 +5726,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "مستقیم بخورشون.",
-        "translationFa": "Drink them straight.",
-        "translationEn": "مستقیم بخورشون."
+        "text": "Can I have a drink of water?",
+        "translationFa": "می‌شود یک لیوان آب بدهید؟",
+        "translationEn": "Can I have a drink of water?"
       },
       "tables": [
         {
@@ -5851,7 +5851,7 @@
       "normalizedKey": "pain",
       "translationFa": "درد",
       "translationEn": "pain",
-      "faReading": "pاِیn",
+      "faReading": "پاِین",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5886,7 +5886,7 @@
       "normalizedKey": "forget",
       "translationFa": "فراموش‌کردن",
       "translationEn": "forget",
-      "faReading": "fاِرɡاِt",
+      "faReading": "فاِرگاِت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6133,7 +6133,7 @@
       "normalizedKey": "okay",
       "translationFa": "خوب",
       "translationEn": "okay",
-      "faReading": "اُوkاِی",
+      "faReading": "اُوکاِی",
       "partFa": "حرف ندا / صفت",
       "partEn": "interjection / adjective",
       "tone": "blue",
@@ -6150,7 +6150,7 @@
       "normalizedKey": "dreams",
       "translationFa": "رویاها",
       "translationEn": "dreams",
-      "faReading": "dرایmz",
+      "faReading": "درایمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",

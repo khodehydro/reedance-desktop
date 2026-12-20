@@ -472,7 +472,7 @@
         },
         {
           "surface": "hungry",
-          "translationFa": "hungry",
+          "translationFa": "گرسنه",
           "translationEn": "hungry"
         }
       ]
@@ -565,7 +565,7 @@
         },
         {
           "surface": "lovely",
-          "translationFa": "lovely",
+          "translationFa": "قشنگ",
           "translationEn": "lovely"
         }
       ]
@@ -952,7 +952,7 @@
         },
         {
           "surface": "(Yodel-lay-ah)",
-          "translationFa": "(Yodel-lay-ah)",
+          "translationFa": "یودل-له-آه",
           "translationEn": "(Yodel-lay-ah)"
         }
       ]
@@ -995,12 +995,12 @@
         },
         {
           "surface": "complete",
-          "translationFa": "complete",
+          "translationFa": "کامل",
           "translationEn": "complete"
         },
         {
           "surface": "(Yodel-lay-ah)",
-          "translationFa": "(Yodel-lay-ah)",
+          "translationFa": "یودل-له-آه",
           "translationEn": "(Yodel-lay-ah)"
         }
       ]
@@ -1211,7 +1211,7 @@
         },
         {
           "surface": "hungry",
-          "translationFa": "hungry",
+          "translationFa": "گرسنه",
           "translationEn": "hungry"
         },
         {
@@ -1316,7 +1316,7 @@
         },
         {
           "surface": "lovely",
-          "translationFa": "lovely",
+          "translationFa": "قشنگ",
           "translationEn": "lovely"
         }
       ]
@@ -1809,7 +1809,7 @@
         },
         {
           "surface": "fear",
-          "translationFa": "fear",
+          "translationFa": "ترس",
           "translationEn": "fear"
         }
       ]
@@ -1966,7 +1966,7 @@
       "tokens": [
         {
           "surface": "Whoa-oh-oh-oh",
-          "translationFa": "Whoa-oh-oh-oh",
+          "translationFa": "ووه-اوه-اوه-اوه",
           "translationEn": "Whoa-oh-oh-oh"
         }
       ]
@@ -2847,7 +2847,7 @@
       "normalizedKey": "smile",
       "translationFa": "لبخند",
       "translationEn": "smile",
-      "faReading": "smآیl",
+      "faReading": "سمآیل",
       "partFa": "چندکارکردی",
       "partEn": "noun/verb",
       "tone": "blue",
@@ -2990,7 +2990,7 @@
       "normalizedKey": "heaven",
       "translationFa": "بهشت",
       "translationEn": "heaven",
-      "faReading": "hاِvاَn",
+      "faReading": "هاِواَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3234,7 +3234,7 @@
       "normalizedKey": "pray",
       "translationFa": "دعا‌کردن",
       "translationEn": "pray",
-      "faReading": "pراِی",
+      "faReading": "پراِی",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4433,9 +4433,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "با سردی شروع شد.",
-        "translationFa": "Started cold.",
-        "translationEn": "با سردی شروع شد."
+        "text": "Started cold.",
+        "translationFa": "با سردی شروع شد.",
+        "translationEn": "Started cold."
       },
       "synonyms": [
         {
@@ -5488,9 +5488,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "بین حالا و اون موقع.",
-        "translationFa": "Between now and then.",
-        "translationEn": "بین حالا و اون موقع."
+        "text": "In between the lights.",
+        "translationFa": "بینِ چراغ‌ها.",
+        "translationEn": "In between the lights."
       }
     },
     {
@@ -5768,7 +5768,7 @@
       "normalizedKey": "whoa",
       "translationFa": "آه؛ وای",
       "translationEn": "whoa",
-      "faReading": "wاُو",
+      "faReading": "واُو",
       "partFa": "حرف ندا",
       "partEn": "interjection",
       "tone": "blue",

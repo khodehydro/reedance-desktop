@@ -150,7 +150,7 @@
         },
         {
           "surface": "undone",
-          "translationFa": "undone",
+          "translationFa": "ناتمام",
           "translationEn": "undone"
         }
       ]
@@ -883,7 +883,7 @@
         },
         {
           "surface": "connection",
-          "translationFa": "connection",
+          "translationFa": "اتصال",
           "translationEn": "connection"
         },
         {
@@ -3132,7 +3132,7 @@
       "normalizedKey": "pieces",
       "translationFa": "تکه‌ها",
       "translationEn": "pieces",
-      "faReading": "pایsاَz",
+      "faReading": "پایساَز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -3259,7 +3259,7 @@
       "normalizedKey": "painting",
       "translationFa": "نقاشی",
       "translationEn": "painting",
-      "faReading": "pاِیntاِنگ",
+      "faReading": "پاِینتاِنگ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3328,7 +3328,7 @@
       "normalizedKey": "ceiling",
       "translationFa": "سقف",
       "translationEn": "ceiling",
-      "faReading": "sایlاِنگ",
+      "faReading": "سایلاِنگ",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3786,7 +3786,7 @@
       "normalizedKey": "heaven",
       "translationFa": "بهشت",
       "translationEn": "heaven",
-      "faReading": "hاِvاَn",
+      "faReading": "هاِواَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5045,9 +5045,9 @@
       "partEn": "noun (plural)",
       "tone": "amber",
       "example": {
-        "text": "جواب‌ها.",
-        "translationFa": "The answers.",
-        "translationEn": "جواب‌ها."
+        "text": "The answers.",
+        "translationFa": "جواب‌ها.",
+        "translationEn": "The answers."
       }
     },
     {

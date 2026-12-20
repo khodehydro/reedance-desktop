@@ -48,32 +48,32 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
           "surface": "na",
-          "translationFa": "na",
+          "translationFa": "نا",
           "translationEn": "na"
         },
         {
           "surface": "na",
-          "translationFa": "na",
+          "translationFa": "نا",
           "translationEn": "na"
         },
         {
           "surface": "na",
-          "translationFa": "na",
+          "translationFa": "نا",
           "translationEn": "na"
         },
         {
           "surface": "na",
-          "translationFa": "na",
+          "translationFa": "نا",
           "translationEn": "na"
         },
         {
           "surface": "na",
-          "translationFa": "na",
+          "translationFa": "نا",
           "translationEn": "na"
         }
       ]
@@ -258,7 +258,7 @@
         },
         {
           "surface": "choice,",
-          "translationFa": "choice,",
+          "translationFa": "انتخاب",
           "translationEn": "choice,"
         },
         {
@@ -833,12 +833,12 @@
         },
         {
           "surface": "17",
-          "translationFa": "17",
+          "translationFa": "هفده",
           "translationEn": "17"
         },
         {
           "surface": "(17),",
-          "translationFa": "(17),",
+          "translationFa": "هفده",
           "translationEn": "(17),"
         },
         {
@@ -867,12 +867,12 @@
         },
         {
           "surface": "bold,",
-          "translationFa": "bold,",
+          "translationFa": "جسور",
           "translationEn": "bold,"
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         }
       ]
@@ -891,7 +891,7 @@
         },
         {
           "surface": "realize",
-          "translationFa": "realize",
+          "translationFa": "فهمیدن",
           "translationEn": "realize"
         },
         {
@@ -1608,7 +1608,7 @@
         },
         {
           "surface": "(ah)",
-          "translationFa": "(ah)",
+          "translationFa": "آه",
           "translationEn": "(ah)"
         }
       ]
@@ -1735,7 +1735,7 @@
         },
         {
           "surface": "thank",
-          "translationFa": "thank",
+          "translationFa": "تشکر کردن",
           "translationEn": "thank"
         },
         {
@@ -1782,7 +1782,7 @@
         },
         {
           "surface": "earth",
-          "translationFa": "earth",
+          "translationFa": "زمین",
           "translationEn": "earth"
         }
       ]
@@ -2709,7 +2709,7 @@
       "tokens": [
         {
           "surface": "Ah,",
-          "translationFa": "Ah,",
+          "translationFa": "آه",
           "translationEn": "Ah,"
         },
         {
@@ -2720,7 +2720,7 @@
         },
         {
           "surface": "ah-na-na,",
-          "translationFa": "ah-na-na,",
+          "translationFa": "آه-نا-نا",
           "translationEn": "ah-na-na,"
         },
         {
@@ -2806,7 +2806,7 @@
       "normalizedKey": "since",
       "translationFa": "از وقتی",
       "translationEn": "since",
-      "faReading": "sاِns",
+      "faReading": "ساِنس",
       "partFa": "حرف اضافه / حرف ربط",
       "partEn": "preposition / conjunction",
       "tone": "blue",
@@ -3021,7 +3021,7 @@
       "normalizedKey": "weight",
       "translationFa": "وزن",
       "translationEn": "weight",
-      "faReading": "wاِیt",
+      "faReading": "واِیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3100,7 +3100,7 @@
       "normalizedKey": "held",
       "translationFa": "نگه‌داشت",
       "translationEn": "held",
-      "faReading": "hاِld",
+      "faReading": "هاِلد",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -3202,7 +3202,7 @@
       "normalizedKey": "onto",
       "translationFa": "به روی",
       "translationEn": "onto",
-      "faReading": "آntاو",
+      "faReading": "آنتاو",
       "partFa": "حرف اضافه",
       "partEn": "preposition",
       "tone": "blue",
@@ -4388,7 +4388,7 @@
       "normalizedKey": "seems",
       "translationFa": "به‌نظر می‌رسد",
       "translationEn": "seems",
-      "faReading": "sایmz",
+      "faReading": "سایمز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4638,7 +4638,7 @@
       "normalizedKey": "okay",
       "translationFa": "خوب",
       "translationEn": "okay",
-      "faReading": "اُوkاِی",
+      "faReading": "اُوکاِی",
       "partFa": "حرف ندا / صفت",
       "partEn": "interjection / adjective",
       "tone": "blue",
@@ -4689,7 +4689,7 @@
       "normalizedKey": "beat",
       "translationFa": "ضرب‌آهنگ",
       "translationEn": "beat",
-      "faReading": "bایt",
+      "faReading": "بایت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4872,7 +4872,7 @@
       "normalizedKey": "whatever",
       "translationFa": "هرچه",
       "translationEn": "whatever",
-      "faReading": "wاَtاِvاِر",
+      "faReading": "واَتاِواِر",
       "partFa": "تعیین‌کننده / ضمیر",
       "partEn": "determiner / pronoun",
       "tone": "blue",
@@ -6029,7 +6029,7 @@
       "normalizedKey": "mother",
       "translationFa": "مادر",
       "translationEn": "mother",
-      "faReading": "mاَذاِر",
+      "faReading": "ماَذاِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6291,7 +6291,7 @@
       "normalizedKey": "laugh",
       "translationFa": "خنده؛ خندیدن",
       "translationEn": "laugh",
-      "faReading": "lاَf",
+      "faReading": "لاَف",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -6631,7 +6631,7 @@
       "normalizedKey": "belongs",
       "translationFa": "تعلق دارد",
       "translationEn": "belongs",
-      "faReading": "bاِlآنگz",
+      "faReading": "باِلآنگز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",

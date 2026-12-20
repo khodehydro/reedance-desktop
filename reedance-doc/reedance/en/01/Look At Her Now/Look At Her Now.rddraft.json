@@ -9113,8 +9113,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Trust levels ___ way down.",
-      "promptEn": "Trust levels ___ way down.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Trust levels ___ way down.",
+      "promptEn": "Choose the correct form: Trust levels ___ way down.",
       "options": [
         {
           "id": "o-1",
@@ -9145,8 +9145,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "It ___ a few years.",
-      "promptEn": "It ___ a few years.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: It ___ a few years.",
+      "promptEn": "Choose the correct form: It ___ a few years.",
       "options": [
         {
           "id": "o-1",
@@ -9177,8 +9177,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Watch her ___ .",
-      "promptEn": "Watch her ___ .",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Watch her ___ .",
+      "promptEn": "Choose the correct form: Watch her ___ .",
       "options": [
         {
           "id": "o-1",
@@ -9210,8 +9210,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Only if she ___ it.",
-      "promptEn": "Only if she ___ it.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Only if she ___ it.",
+      "promptEn": "Choose the correct form: Only if she ___ it.",
       "options": [
         {
           "id": "o-1",
@@ -9242,8 +9242,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "She’ll ___ love.",
-      "promptEn": "She’ll ___ love.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: She’ll ___ love.",
+      "promptEn": "Choose the correct form: She’ll ___ love.",
       "options": [
         {
           "id": "o-1",

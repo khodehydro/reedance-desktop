@@ -132,7 +132,7 @@
         },
         {
           "surface": "flashback",
-          "translationFa": "flashback",
+          "translationFa": "فلش‌بک",
           "translationEn": "flashback"
         },
         {
@@ -189,7 +189,7 @@
         },
         {
           "surface": "balcony",
-          "translationFa": "balcony",
+          "translationFa": "بالکنه",
           "translationEn": "balcony"
         },
         {
@@ -262,12 +262,12 @@
         },
         {
           "surface": "ball",
-          "translationFa": "ball",
+          "translationFa": "توپ",
           "translationEn": "ball"
         },
         {
           "surface": "gowns",
-          "translationFa": "gowns",
+          "translationFa": "پیراهن‌ها",
           "translationEn": "gowns"
         }
       ]
@@ -348,7 +348,7 @@
         },
         {
           "surface": "\"Hello\"",
-          "translationFa": "\"Hello\"",
+          "translationFa": "سلام",
           "translationEn": "\"Hello\""
         }
       ]
@@ -411,7 +411,7 @@
         },
         {
           "surface": "Romeo,",
-          "translationFa": "Romeo,",
+          "translationFa": "رومئو",
           "translationEn": "Romeo,"
         },
         {
@@ -428,12 +428,12 @@
         },
         {
           "surface": "throwing",
-          "translationFa": "throwing",
+          "translationFa": "پرتاب کردن",
           "translationEn": "throwing"
         },
         {
           "surface": "pebbles",
-          "translationFa": "pebbles",
+          "translationFa": "سنگریزه‌ها",
           "translationEn": "pebbles"
         }
       ]
@@ -458,7 +458,7 @@
         },
         {
           "surface": "daddy",
-          "translationFa": "daddy",
+          "translationFa": "بابایی",
           "translationEn": "daddy"
         },
         {
@@ -487,7 +487,7 @@
         },
         {
           "surface": "Juliet\"",
-          "translationFa": "Juliet\"",
+          "translationFa": "جولیت",
           "translationEn": "Juliet\""
         }
       ]
@@ -536,7 +536,7 @@
         },
         {
           "surface": "staircase",
-          "translationFa": "staircase",
+          "translationFa": "پلکان",
           "translationEn": "staircase"
         }
       ]
@@ -561,7 +561,7 @@
         },
         {
           "surface": "\"Please",
-          "translationFa": "\"Please",
+          "translationFa": "لطفاً",
           "translationEn": "\"Please"
         },
         {
@@ -612,7 +612,7 @@
       "tokens": [
         {
           "surface": "\"Romeo",
-          "translationFa": "\"Romeo",
+          "translationFa": "رومئو",
           "translationEn": "\"Romeo"
         },
         {
@@ -753,7 +753,7 @@
         },
         {
           "surface": "prince,",
-          "translationFa": "prince,",
+          "translationFa": "شاهزاده",
           "translationEn": "prince,"
         },
         {
@@ -782,7 +782,7 @@
         },
         {
           "surface": "princess",
-          "translationFa": "princess",
+          "translationFa": "شاهدخت",
           "translationEn": "princess"
         }
       ]
@@ -863,7 +863,7 @@
         },
         {
           "surface": "sneak",
-          "translationFa": "sneak",
+          "translationFa": "دزدکی",
           "translationEn": "sneak"
         },
         {
@@ -886,7 +886,7 @@
         },
         {
           "surface": "garden",
-          "translationFa": "garden",
+          "translationFa": "باغ",
           "translationEn": "garden"
         },
         {
@@ -929,7 +929,7 @@
         },
         {
           "surface": "quiet",
-          "translationFa": "quiet",
+          "translationFa": "آرام",
           "translationEn": "quiet"
         },
         {
@@ -1090,7 +1090,7 @@
         },
         {
           "surface": "Romeo,",
-          "translationFa": "Romeo,",
+          "translationFa": "رومئو",
           "translationEn": "Romeo,"
         },
         {
@@ -1113,7 +1113,7 @@
         },
         {
           "surface": "scarlet",
-          "translationFa": "scarlet",
+          "translationFa": "سرخابی",
           "translationEn": "scarlet"
         },
         {
@@ -1144,7 +1144,7 @@
         },
         {
           "surface": "daddy",
-          "translationFa": "daddy",
+          "translationFa": "بابایی",
           "translationEn": "daddy"
         },
         {
@@ -1173,7 +1173,7 @@
         },
         {
           "surface": "Juliet\"",
-          "translationFa": "Juliet\"",
+          "translationFa": "جولیت",
           "translationEn": "Juliet\""
         }
       ]
@@ -1254,7 +1254,7 @@
         },
         {
           "surface": "\"Please",
-          "translationFa": "\"Please",
+          "translationFa": "لطفاً",
           "translationEn": "\"Please"
         },
         {
@@ -1305,7 +1305,7 @@
       "tokens": [
         {
           "surface": "\"Romeo,",
-          "translationFa": "\"Romeo,",
+          "translationFa": "رومئو",
           "translationEn": "\"Romeo,"
         },
         {
@@ -1446,7 +1446,7 @@
         },
         {
           "surface": "prince,",
-          "translationFa": "prince,",
+          "translationFa": "شاهزاده",
           "translationEn": "prince,"
         },
         {
@@ -1475,7 +1475,7 @@
         },
         {
           "surface": "princess",
-          "translationFa": "princess",
+          "translationFa": "شاهدخت",
           "translationEn": "princess"
         }
       ]
@@ -1544,7 +1544,7 @@
       "tokens": [
         {
           "surface": "Romeo,",
-          "translationFa": "Romeo,",
+          "translationFa": "رومئو",
           "translationEn": "Romeo,"
         },
         {
@@ -1635,7 +1635,7 @@
         },
         {
           "surface": "difficult,",
-          "translationFa": "difficult,",
+          "translationFa": "سخت",
           "translationEn": "difficult,"
         },
         {
@@ -1678,7 +1678,7 @@
         },
         {
           "surface": "afraid,",
-          "translationFa": "afraid,",
+          "translationFa": "ترسیده",
           "translationEn": "afraid,"
         },
         {
@@ -1977,7 +1977,7 @@
         },
         {
           "surface": "outskirts",
-          "translationFa": "outskirts",
+          "translationFa": "حومه",
           "translationEn": "outskirts"
         },
         {
@@ -2028,7 +2028,7 @@
       "tokens": [
         {
           "surface": "\"Romeo,",
-          "translationFa": "\"Romeo,",
+          "translationFa": "رومئو",
           "translationEn": "\"Romeo,"
         },
         {
@@ -2225,7 +2225,7 @@
         },
         {
           "surface": "knelt",
-          "translationFa": "knelt",
+          "translationFa": "زانو زد",
           "translationEn": "knelt"
         },
         {
@@ -2306,7 +2306,7 @@
       "tokens": [
         {
           "surface": "\"Marry",
-          "translationFa": "\"Marry",
+          "translationFa": "ازدواج کن",
           "translationEn": "\"Marry"
         },
         {
@@ -2317,7 +2317,7 @@
         },
         {
           "surface": "Juliet,",
-          "translationFa": "Juliet,",
+          "translationFa": "جولیت",
           "translationEn": "Juliet,"
         },
         {
@@ -3127,7 +3127,7 @@
       "normalizedKey": "starts",
       "translationFa": "شروع می‌شه",
       "translationEn": "starts",
-      "faReading": "stآرts",
+      "faReading": "ستآرتس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4904,7 +4904,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5582,9 +5582,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "همه‌مون می‌میریم.",
-        "translationFa": "We'll all be dead.",
-        "translationEn": "همه‌مون می‌میریم."
+        "text": "The battery in the remote is dead.",
+        "translationFa": "باتری ریموت مرده.",
+        "translationEn": "The battery in the remote is dead."
       }
     },
     {
@@ -5627,7 +5627,7 @@
       "normalizedKey": "knew",
       "translationFa": "می‌دانست",
       "translationEn": "knew",
-      "faReading": "nاو",
+      "faReading": "ناو",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5745,9 +5745,9 @@
       "partEn": "verb / noun",
       "tone": "blue",
       "example": {
-        "text": "نمی‌تونم فرار کنم.",
-        "translationFa": "Can't escape.",
-        "translationEn": "نمی‌تونم فرار کنم."
+        "text": "Can't escape.",
+        "translationFa": "نمی‌تونم فرار کنم.",
+        "translationEn": "Can't escape."
       },
       "tables": [
         {
@@ -5878,9 +5878,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "یه شهرِ آمریکایی.",
-        "translationFa": "An American town.",
-        "translationEn": "یه شهرِ آمریکایی."
+        "text": "Our town has one cinema.",
+        "translationFa": "شهر ما یک سینما دارد.",
+        "translationEn": "Our town has one cinema."
       }
     },
     {
@@ -7484,9 +7484,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "زنگ می‌زنم به زنگِ در.",
-        "translationFa": "I'll ring the buzzer.",
-        "translationEn": "زنگ می‌زنم به زنگِ در."
+        "text": "I'll ring the buzzer.",
+        "translationFa": "زنگ می‌زنم به زنگِ در.",
+        "translationEn": "I'll ring the buzzer."
       },
       "tables": [
         {
@@ -7704,7 +7704,7 @@
       "normalizedKey": "really",
       "translationFa": "واقعاً",
       "translationEn": "really",
-      "faReading": "راِlای",
+      "faReading": "راِلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -7839,9 +7839,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "به‌خاطر بابات.",
-        "translationFa": "Your dad's sake.",
-        "translationEn": "به‌خاطر بابات."
+        "text": "My dad fixes cars on weekends.",
+        "translationFa": "بابام آخر هفته‌ها ماشین تعمیر می‌کنه.",
+        "translationEn": "My dad fixes cars on weekends."
       }
     },
     {

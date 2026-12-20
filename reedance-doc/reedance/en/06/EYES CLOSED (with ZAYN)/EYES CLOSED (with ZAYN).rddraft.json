@@ -422,7 +422,7 @@
         },
         {
           "surface": "proof",
-          "translationFa": "proof",
+          "translationFa": "مدرک",
           "translationEn": "proof"
         }
       ]
@@ -435,7 +435,7 @@
       "tokens": [
         {
           "surface": "Damned",
-          "translationFa": "Damned",
+          "translationFa": "لعنتی",
           "translationEn": "Damned"
         },
         {
@@ -458,7 +458,7 @@
         },
         {
           "surface": "damned",
-          "translationFa": "damned",
+          "translationFa": "لعنتی",
           "translationEn": "damned"
         },
         {
@@ -1033,12 +1033,12 @@
         },
         {
           "surface": "tunnel",
-          "translationFa": "tunnel",
+          "translationFa": "تونل",
           "translationEn": "tunnel"
         },
         {
           "surface": "vision",
-          "translationFa": "vision",
+          "translationFa": "بینش",
           "translationEn": "vision"
         },
         {
@@ -1265,7 +1265,7 @@
         },
         {
           "surface": "misunderstood",
-          "translationFa": "misunderstood",
+          "translationFa": "سوءتفاهم شده",
           "translationEn": "misunderstood"
         }
       ]
@@ -1996,7 +1996,7 @@
         },
         {
           "surface": "proof",
-          "translationFa": "proof",
+          "translationFa": "مدرک",
           "translationEn": "proof"
         }
       ]
@@ -2009,7 +2009,7 @@
       "tokens": [
         {
           "surface": "Damned",
-          "translationFa": "Damned",
+          "translationFa": "لعنتی",
           "translationEn": "Damned"
         },
         {
@@ -2032,7 +2032,7 @@
         },
         {
           "surface": "damned",
-          "translationFa": "damned",
+          "translationFa": "لعنتی",
           "translationEn": "damned"
         },
         {
@@ -3069,7 +3069,7 @@
       "normalizedKey": "lips",
       "translationFa": "لب‌ها",
       "translationEn": "lips",
-      "faReading": "lاِps",
+      "faReading": "لاِپس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3086,7 +3086,7 @@
       "normalizedKey": "tracing",
       "translationFa": "ردگیری‌کردن",
       "translationEn": "tracing",
-      "faReading": "tراِیsاِنگ",
+      "faReading": "تراِیساِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -3238,7 +3238,7 @@
       "normalizedKey": "fingertips",
       "translationFa": "نوک انگشتان",
       "translationEn": "fingertips",
-      "faReading": "fاِنگɡاِرtاِps",
+      "faReading": "فاِنگگاِرتاِپس",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -3883,7 +3883,7 @@
       "normalizedKey": "really",
       "translationFa": "واقعاً",
       "translationEn": "really",
-      "faReading": "راِlای",
+      "faReading": "راِلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -3976,9 +3976,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "گذشته‌ت.",
-        "translationFa": "Your history.",
-        "translationEn": "گذشته‌ت."
+        "text": "Your history.",
+        "translationFa": "گذشته‌ت.",
+        "translationEn": "Your history."
       }
     },
     {
@@ -4429,7 +4429,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -4591,7 +4591,7 @@
       "normalizedKey": "bed",
       "translationFa": "تخت",
       "translationEn": "bed",
-      "faReading": "bاِd",
+      "faReading": "باِد",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4625,7 +4625,7 @@
       "normalizedKey": "faces",
       "translationFa": "چهرهها",
       "translationEn": "faces",
-      "faReading": "fاِیsاَz",
+      "faReading": "فاِیساَز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -4676,7 +4676,7 @@
       "normalizedKey": "nobody",
       "translationFa": "هیچ‌کس",
       "translationEn": "nobody",
-      "faReading": "nاُوbآdای",
+      "faReading": "ناُوبآدای",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -4753,7 +4753,7 @@
       "normalizedKey": "past",
       "translationFa": "گذشته",
       "translationEn": "past",
-      "faReading": "pاَst",
+      "faReading": "پاَست",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5007,7 +5007,7 @@
       "normalizedKey": "let's",
       "translationFa": "بیا",
       "translationEn": "let's",
-      "faReading": "lاِts",
+      "faReading": "لاِتس",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -5454,9 +5454,9 @@
       "partEn": "adjective / noun",
       "tone": "mint",
       "example": {
-        "text": "ازدواج دوم.",
-        "translationFa": "Second wife.",
-        "translationEn": "ازدواج دوم."
+        "text": "Second wife.",
+        "translationFa": "ازدواج دوم.",
+        "translationEn": "Second wife."
       }
     },
     {
@@ -5841,7 +5841,7 @@
       "normalizedKey": "whatever",
       "translationFa": "هرچه",
       "translationEn": "whatever",
-      "faReading": "wاَtاِvاِر",
+      "faReading": "واَتاِواِر",
       "partFa": "تعیین‌کننده / ضمیر",
       "partEn": "determiner / pronoun",
       "tone": "blue",

@@ -344,12 +344,12 @@
       "tokens": [
         {
           "surface": "Quit",
-          "translationFa": "Quit",
+          "translationFa": "دست کشیدن",
           "translationEn": "Quit"
         },
         {
           "surface": "messin'",
-          "translationFa": "messin'",
+          "translationFa": "اذیت کردن",
           "translationEn": "messin'"
         },
         {
@@ -990,7 +990,7 @@
         },
         {
           "surface": "doin'",
-          "translationFa": "doin'",
+          "translationFa": "انجام دادن",
           "translationEn": "doin'"
         }
       ]
@@ -1069,7 +1069,7 @@
         },
         {
           "surface": "sweaters",
-          "translationFa": "sweaters",
+          "translationFa": "پلیورها",
           "translationEn": "sweaters"
         }
       ]
@@ -1112,7 +1112,7 @@
         },
         {
           "surface": "excuses",
-          "translationFa": "excuses",
+          "translationFa": "بهانه‌ها",
           "translationEn": "excuses"
         }
       ]
@@ -1205,12 +1205,12 @@
       "tokens": [
         {
           "surface": "Quit",
-          "translationFa": "Quit",
+          "translationFa": "دست کشیدن",
           "translationEn": "Quit"
         },
         {
           "surface": "messin'",
-          "translationFa": "messin'",
+          "translationFa": "اذیت کردن",
           "translationEn": "messin'"
         },
         {
@@ -3128,7 +3128,7 @@
       "normalizedKey": "closure",
       "translationFa": "پایان‌بندی؛ ختم‌شدن",
       "translationEn": "closure",
-      "faReading": "klاُوژاِر",
+      "faReading": "کلاُوژاِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -5077,7 +5077,7 @@
       "normalizedKey": "exactly",
       "translationFa": "دقیقاً",
       "translationEn": "exactly",
-      "faReading": "اِɡzاَktlای",
+      "faReading": "اِگزاَکتلای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -5454,7 +5454,7 @@
       "normalizedKey": "whoa",
       "translationFa": "آه؛ وای",
       "translationEn": "whoa",
-      "faReading": "wاُو",
+      "faReading": "واُو",
       "partFa": "حرف ندا",
       "partEn": "interjection",
       "tone": "blue",

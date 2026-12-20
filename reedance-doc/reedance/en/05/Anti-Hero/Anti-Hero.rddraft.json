@@ -3650,9 +3650,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "اتاقی که هر دومون توشیم.",
-        "translationFa": "A room we're both in.",
-        "translationEn": "اتاقی که هر دومون توشیم."
+        "text": "The room smells of fresh coffee.",
+        "translationFa": "اتاق بوی قهوهٔ تازه می‌دهد.",
+        "translationEn": "The room smells of fresh coffee."
       }
     },
     {
@@ -3712,7 +3712,7 @@
       "normalizedKey": "left",
       "translationFa": "ترک کرد",
       "translationEn": "left",
-      "faReading": "lاِft",
+      "faReading": "لاِفت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4354,7 +4354,7 @@
       "normalizedKey": "scream",
       "translationFa": "فریادزدن",
       "translationEn": "scream",
-      "faReading": "skرایm",
+      "faReading": "سکرایم",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4473,7 +4473,7 @@
       "normalizedKey": "dreaming",
       "translationFa": "رویا",
       "translationEn": "dreaming",
-      "faReading": "dرایmاِنگ",
+      "faReading": "درایماِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -5393,9 +5393,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تو آینه نگاه کن.",
-        "translationFa": "Look in the mirror.",
-        "translationEn": "تو آینه نگاه کن."
+        "text": "She looked in the mirror and smiled.",
+        "translationFa": "تو آینه نگاه کرد و لبخند زد.",
+        "translationEn": "She looked in the mirror and smiled."
       }
     },
     {
@@ -5928,9 +5928,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "روی تپه.",
-        "translationFa": "On the hill.",
-        "translationEn": "روی تپه."
+        "text": "On the hill.",
+        "translationFa": "روی تپه.",
+        "translationEn": "On the hill."
       }
     },
     {
@@ -6132,7 +6132,7 @@
       "normalizedKey": "slowly",
       "translationFa": "آهسته",
       "translationEn": "slowly",
-      "faReading": "slاُوlای",
+      "faReading": "سلاُولای",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -6265,7 +6265,7 @@
       "translationFa": "به سمتِ",
       "translationEn": "in the direction of",
       "ipa": "/təˈwɔːd/",
-      "faReading": "توورд",
+      "faReading": "توورد",
       "partFa": "حرف اضافه",
       "partEn": "preposition",
       "tone": "blue",
@@ -6332,7 +6332,7 @@
       "normalizedKey": "city",
       "translationFa": "شهر",
       "translationEn": "city",
-      "faReading": "sاِtای",
+      "faReading": "ساِتای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7270,9 +7270,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "معناها رو به چالش بکش.",
-        "translationFa": "Challenge meanings.",
-        "translationEn": "معناها رو به چالش بکش."
+        "text": "Some words have several meanings.",
+        "translationFa": "بعضی کلمات چند معنی دارند.",
+        "translationEn": "Some words have several meanings."
       }
     },
     {
@@ -7503,7 +7503,7 @@
       "normalizedKey": "family",
       "translationFa": "خانواده",
       "translationEn": "family",
-      "faReading": "fاَmاَlای",
+      "faReading": "فاَماَلای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7663,7 +7663,7 @@
       "normalizedKey": "read",
       "translationFa": "خواندن",
       "translationEn": "read",
-      "faReading": "راِd",
+      "faReading": "راِد",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7816,7 +7816,7 @@
       "normalizedKey": "laugh",
       "translationFa": "خنده؛ خندیدن",
       "translationEn": "laugh",
-      "faReading": "lاَf",
+      "faReading": "لاَف",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",

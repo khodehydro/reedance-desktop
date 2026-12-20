@@ -3606,9 +3606,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -4543,9 +4543,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -4628,9 +4628,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "بیشتر و بیشتر.",
-        "translationFa": "More and more.",
-        "translationEn": "بیشتر و بیشتر."
+        "text": "We need more chairs for the meeting.",
+        "translationFa": "برای جلسه به صندلی‌های بیشتری نیاز داریم.",
+        "translationEn": "We need more chairs for the meeting."
       },
       "synonyms": [
         {
@@ -4973,9 +4973,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -5083,9 +5083,9 @@
       "partEn": "verb / noun",
       "tone": "blue",
       "example": {
-        "text": "قبلاً دوستت داشتم.",
-        "translationFa": "I used to love you.",
-        "translationEn": "قبلاً دوستت داشتم."
+        "text": "Their love for music brought them together.",
+        "translationFa": "علاقهٔ مشترکشان به موسیقی اونا رو کنار هم آورد.",
+        "translationEn": "Their love for music brought them together."
       },
       "tables": [
         {
@@ -5397,9 +5397,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "زندگیت.",
-        "translationFa": "Your life.",
-        "translationEn": "زندگیت."
+        "text": "Your life.",
+        "translationFa": "زندگیت.",
+        "translationEn": "Your life."
       }
     },
     {
@@ -5629,9 +5629,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -7108,9 +7108,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -7323,9 +7323,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "برای خراب کردن به دنیا اومدم.",
-        "translationFa": "I was born to ruin.",
-        "translationEn": "برای خراب کردن به دنیا اومدم."
+        "text": "My cousin was born in July.",
+        "translationFa": "پسرعموم توی تیرماه به دنیا اومد.",
+        "translationEn": "My cousin was born in July."
       }
     },
     {
@@ -7340,9 +7340,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "زندگیم رو خراب می‌کنی.",
-        "translationFa": "You ruin my life.",
-        "translationEn": "زندگیم رو خراب می‌کنی."
+        "text": "You ruin my life.",
+        "translationFa": "زندگیم رو خراب می‌کنی.",
+        "translationEn": "You ruin my life."
       },
       "tables": [
         {
@@ -7442,9 +7442,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "قبل از اینکه بیام.",
-        "translationFa": "Before I arrived.",
-        "translationEn": "قبل از اینکه بیام."
+        "text": "The train arrived ten minutes late.",
+        "translationFa": "قطار ده دقیقه دیر رسید.",
+        "translationEn": "The train arrived ten minutes late."
       },
       "tables": [
         {
@@ -7544,9 +7544,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "بعضی چیزا شکسته‌ان.",
-        "translationFa": "Some things are broken.",
-        "translationEn": "بعضی چیزا شکسته‌ان."
+        "text": "The mirror is broken; be careful.",
+        "translationFa": "آینه شکسته؛ مواظب باش.",
+        "translationEn": "The mirror is broken; be careful."
       },
       "tables": [
         {
@@ -7646,9 +7646,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "یه جعبه باز کن.",
-        "translationFa": "Open a box.",
-        "translationEn": "یه جعبه باز کن."
+        "text": "Open a box.",
+        "translationFa": "یه جعبه باز کن.",
+        "translationEn": "Open a box."
       },
       "tables": [
         {
@@ -7762,9 +7762,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "یه جعبه.",
-        "translationFa": "A box.",
-        "translationEn": "یه جعبه."
+        "text": "A box.",
+        "translationFa": "یه جعبه.",
+        "translationEn": "A box."
       }
     },
     {
@@ -7779,9 +7779,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "بسه دیگه.",
-        "translationFa": "So stop this.",
-        "translationEn": "بسه دیگه."
+        "text": "So stop this.",
+        "translationFa": "بسه دیگه.",
+        "translationEn": "So stop this."
       },
       "tables": [
         {
@@ -7895,9 +7895,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "از حد گذشتی.",
-        "translationFa": "Gone too far.",
-        "translationEn": "از حد گذشتی."
+        "text": "Gone too far.",
+        "translationFa": "از حد گذشتی.",
+        "translationEn": "Gone too far."
       }
     },
     {
@@ -7912,9 +7912,9 @@
       "partEn": "adverb / adjective",
       "tone": "apricot",
       "example": {
-        "text": "بسه دیگه.",
-        "translationFa": "Enough is enough.",
-        "translationEn": "بسه دیگه."
+        "text": "We have enough chairs for everyone.",
+        "translationFa": "برای همه صندلی کافی داریم.",
+        "translationEn": "We have enough chairs for everyone."
       }
     },
     {
@@ -7929,9 +7929,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "کاش می‌تونستم.",
-        "translationFa": "I wish I could.",
-        "translationEn": "کاش می‌تونستم."
+        "text": "I wish I could.",
+        "translationFa": "کاش می‌تونستم.",
+        "translationEn": "I wish I could."
       },
       "tables": [
         {
@@ -8046,9 +8046,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "این‌قدر برام مهمه.",
-        "translationFa": "I care this much.",
-        "translationEn": "این‌قدر برام مهمه."
+        "text": "I care this much.",
+        "translationFa": "این‌قدر برام مهمه.",
+        "translationEn": "I care this much."
       },
       "tables": [
         {
@@ -8162,9 +8162,9 @@
       "partEn": "noun / adjective",
       "tone": "amber",
       "example": {
-        "text": "نصفش.",
-        "translationFa": "The half of it.",
-        "translationEn": "نصفش."
+        "text": "Half of the cake is gone already.",
+        "translationFa": "نصف کیک از دیروز رفته.",
+        "translationEn": "Half of the cake is gone already."
       }
     },
     {
@@ -8179,9 +8179,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "چه بلایی سرم آوردی.",
-        "translationFa": "What you put me through.",
-        "translationEn": "چه بلایی سرم آوردی."
+        "text": "Please put the cups on the shelf.",
+        "translationFa": "لطفاً فنجان‌ها رو روی قفسه بگذار.",
+        "translationEn": "Please put the cups on the shelf."
       },
       "tables": [
         {
@@ -8296,9 +8296,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "سرم آوردی (رنجاندی).",
-        "translationFa": "Put me through.",
-        "translationEn": "سرم آوردی (رنجاندی)."
+        "text": "The train travels through the mountains.",
+        "translationFa": "قطار از میان کوه‌ها می‌گذرد.",
+        "translationEn": "The train travels through the mountains."
       }
     },
     {
@@ -8313,9 +8313,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "می‌پرسم، می‌کنی؟",
-        "translationFa": "I wonder, do you?",
-        "translationEn": "می‌پرسم، می‌کنی؟"
+        "text": "I wonder, do you?",
+        "translationFa": "می‌پرسم، می‌کنی؟",
+        "translationEn": "I wonder, do you?"
       },
       "tables": [
         {
@@ -8429,9 +8429,9 @@
       "partEn": "noun / verb",
       "tone": "amber",
       "example": {
-        "text": "با حسرت زندگی کردن.",
-        "translationFa": "Live with regret.",
-        "translationEn": "با حسرت زندگی کردن."
+        "text": "Her only regret was leaving too early.",
+        "translationFa": "تنها حسرتش زود رفتن بود.",
+        "translationEn": "Her only regret was leaving too early."
       },
       "tables": [
         {
@@ -8545,9 +8545,9 @@
       "partEn": "modal-like",
       "tone": "blue",
       "example": {
-        "text": "قبلاً دوستت داشتم.",
-        "translationFa": "I used to love you.",
-        "translationEn": "قبلاً دوستت داشتم."
+        "text": "I used the key to open the cabinet.",
+        "translationFa": "از کلید برای بازکردن کمد استفاده کردم.",
+        "translationEn": "I used the key to open the cabinet."
       }
     },
     {
@@ -8562,9 +8562,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "حالا ازت متنفرم.",
-        "translationFa": "Now I hate you.",
-        "translationEn": "حالا ازت متنفرم."
+        "text": "Now I hate you.",
+        "translationFa": "حالا ازت متنفرم.",
+        "translationEn": "Now I hate you."
       },
       "tables": [
         {
@@ -8678,9 +8678,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه ذره بیشتر.",
-        "translationFa": "A little more.",
-        "translationEn": "یه ذره بیشتر."
+        "text": "Leave a little space between the boxes.",
+        "translationFa": "بین جعبه‌ها کمی فاصله بگذار.",
+        "translationEn": "Leave a little space between the boxes."
       }
     },
     {
@@ -8695,9 +8695,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "گردنِ گذشته‌ت بنداز.",
-        "translationFa": "Blame it on your history.",
-        "translationEn": "گردنِ گذشته‌ت بنداز."
+        "text": "Do not blame the driver for the weather.",
+        "translationFa": "راننده رو بابت هوا مقصر ندان.",
+        "translationEn": "Do not blame the driver for the weather."
       },
       "tables": [
         {
@@ -8797,9 +8797,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "گذشته‌ت.",
-        "translationFa": "Your history.",
-        "translationEn": "گذشته‌ت."
+        "text": "Your history.",
+        "translationFa": "گذشته‌ت.",
+        "translationEn": "Your history."
       }
     },
     {
@@ -8814,9 +8814,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تقصیر خودت نیست.",
-        "translationFa": "It's not your fault.",
-        "translationEn": "تقصیر خودت نیست."
+        "text": "It's not your fault what happened.",
+        "translationFa": "تقصیر تو نیست که اینطوری شد.",
+        "translationEn": "It's not your fault what happened."
       }
     },
     {
@@ -8831,9 +8831,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "بگم دیوونه‌ای.",
-        "translationFa": "Call you crazy.",
-        "translationEn": "بگم دیوونه‌ای."
+        "text": "The schedule seemed crazy to the tired staff.",
+        "translationFa": "برنامه از نظر کارکنان خسته غیرمنطقی به نظر می‌رسید.",
+        "translationEn": "The schedule seemed crazy to the tired staff."
       }
     },
     {
@@ -8848,9 +8848,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "ممکنه تشخیص بگیری.",
-        "translationFa": "You could be diagnosed.",
-        "translationEn": "ممکنه تشخیص بگیری."
+        "text": "She was diagnosed with flu last week.",
+        "translationFa": "هفتهٔ پیش آنفولانزاش تشخیص داده شد.",
+        "translationEn": "She was diagnosed with flu last week."
       },
       "tables": [
         {
@@ -8950,9 +8950,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تو آینه نگاه کن.",
-        "translationFa": "Look in the mirror.",
-        "translationEn": "تو آینه نگاه کن."
+        "text": "She looked in the mirror and smiled.",
+        "translationFa": "تو آینه نگاه کرد و لبخند زد.",
+        "translationEn": "She looked in the mirror and smiled."
       }
     },
     {
@@ -8967,9 +8967,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "مشکل خودتی.",
-        "translationFa": "The problem is you.",
-        "translationEn": "مشکل خودتی."
+        "text": "We discussed the problem before ordering new parts.",
+        "translationFa": "پیش از سفارشِ قطعه‌های تازه دربارهٔ مشکل گفتگو کردیم.",
+        "translationEn": "We discussed the problem before ordering new parts."
       }
     },
     {
@@ -8984,9 +8984,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "یه آدمِ تحقیرآمیزی.",
-        "translationFa": "You're a prick.",
-        "translationEn": "یه آدمِ تحقیرآمیزی."
+        "text": "The needle gave a small prick.",
+        "translationFa": "سوزن یه گزش کوچیک داشت.",
+        "translationEn": "The needle gave a small prick."
       }
     },
     {
@@ -9001,9 +9001,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "من قربونی‌تام.",
-        "translationFa": "I'm your scapegoat.",
-        "translationEn": "من قربونی‌تام."
+        "text": "He became a scapegoat for the mistake.",
+        "translationFa": "اون بزِ قربانیِ اون اشتباه شد.",
+        "translationEn": "He became a scapegoat for the mistake."
       }
     },
     {
@@ -9018,9 +9018,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "وقتی بارون میاد.",
-        "translationFa": "When the rain falls.",
-        "translationEn": "وقتی بارون میاد."
+        "text": "When the rain falls.",
+        "translationFa": "وقتی بارون میاد.",
+        "translationEn": "When the rain falls."
       }
     },
     {
@@ -9035,9 +9035,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "هر وقت لیز می‌خوری یا می‌افتی.",
-        "translationFa": "Whenever you slip or fall.",
-        "translationEn": "هر وقت لیز می‌خوری یا می‌افتی."
+        "text": "Whenever you slip or fall.",
+        "translationFa": "هر وقت لیز می‌خوری یا می‌افتی.",
+        "translationEn": "Whenever you slip or fall."
       },
       "tables": [
         {
@@ -9151,9 +9151,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "هر وقت لیز می‌خوری.",
-        "translationFa": "Whenever you slip.",
-        "translationEn": "هر وقت لیز می‌خوری."
+        "text": "Be careful not to slip on the ice.",
+        "translationFa": "مواظب باش روی یخ سُر نخوری.",
+        "translationEn": "Be careful not to slip on the ice."
       },
       "tables": [
         {
@@ -9267,9 +9267,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "وقتی تو ورطه‌ای.",
-        "translationFa": "When you're in a dip.",
-        "translationEn": "وقتی تو ورطه‌ای."
+        "text": "Let's dip the bread in the sauce.",
+        "translationFa": "بذار نون رو بزنیم تو سس.",
+        "translationEn": "Let's dip the bread in the sauce."
       }
     },
     {
@@ -9284,9 +9284,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "اونجا که بهش تکیه کنی.",
-        "translationFa": "There to lean on.",
-        "translationEn": "اونجا که بهش تکیه کنی."
+        "text": "Don't lean on the railing.",
+        "translationFa": "به نرده تکیه نده.",
+        "translationEn": "Don't lean on the railing."
       },
       "tables": [
         {
@@ -9400,9 +9400,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "وقتی بچه بودم.",
-        "translationFa": "When I was a kid.",
-        "translationEn": "وقتی بچه بودم."
+        "text": "The kids played outside.",
+        "translationFa": "بچه‌ها بیرون بازی کردن.",
+        "translationEn": "The kids played outside."
       }
     },
     {
@@ -9417,9 +9417,9 @@
       "partEn": "noun / adjective",
       "tone": "amber",
       "example": {
-        "text": "حالا که بزرگ شدم.",
-        "translationFa": "Now I'm an adult.",
-        "translationEn": "حالا که بزرگ شدم."
+        "text": "Now I'm an adult.",
+        "translationFa": "حالا که بزرگ شدم.",
+        "translationEn": "Now I'm an adult."
       }
     },
     {
@@ -9434,9 +9434,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "در رو قفل کن.",
-        "translationFa": "Lock the door.",
-        "translationEn": "در رو قفل کن."
+        "text": "Don't forget to lock the front door.",
+        "translationFa": "فراموش نکن در رو قفل کنی.",
+        "translationEn": "Don't forget to lock the front door."
       },
       "tables": [
         {
@@ -9550,9 +9550,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "در رو قفل کن.",
-        "translationFa": "Lock the door.",
-        "translationEn": "در رو قفل کن."
+        "text": "Someone is at the door.",
+        "translationFa": "کسی پشت در است.",
+        "translationEn": "Someone is at the door."
       }
     },
     {
@@ -9567,9 +9567,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "ساختنِ پُل.",
-        "translationFa": "Building a bridge.",
-        "translationEn": "ساختنِ پُل."
+        "text": "That building has twenty floors.",
+        "translationFa": "اون ساختمون بیست طبقه داره.",
+        "translationEn": "That building has twenty floors."
       },
       "tables": [
         {
@@ -9669,9 +9669,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "ساختنِ پُل.",
-        "translationFa": "Building a bridge.",
-        "translationEn": "ساختنِ پُل."
+        "text": "The old bridge crosses a wide river.",
+        "translationFa": "پل قدیمی روی یه رودخانهٔ پهن ساخته شده.",
+        "translationEn": "The old bridge crosses a wide river."
       }
     },
     {
@@ -9686,9 +9686,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عذرخواهی‌هات رو بگیر.",
-        "translationFa": "Take your apologies.",
-        "translationEn": "عذرخواهی‌هات رو بگیر."
+        "text": "Take your apologies.",
+        "translationFa": "عذرخواهی‌هات رو بگیر.",
+        "translationEn": "Take your apologies."
       }
     },
     {
@@ -9703,9 +9703,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "بندازشون تو سطل.",
-        "translationFa": "Put 'em in a bin.",
-        "translationEn": "بندازشون تو سطل."
+        "text": "Throw the paper in the bin, please.",
+        "translationFa": "لطفاً کاغذ رو بذار تو سطل.",
+        "translationEn": "Throw the paper in the bin, please."
       }
     },
     {
@@ -9720,9 +9720,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "به‌خاطر بابات.",
-        "translationFa": "Your dad's sake.",
-        "translationEn": "به‌خاطر بابات."
+        "text": "My dad fixes cars on weekends.",
+        "translationFa": "بابام آخر هفته‌ها ماشین تعمیر می‌کنه.",
+        "translationEn": "My dad fixes cars on weekends."
       }
     },
     {
@@ -9737,9 +9737,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "به‌خاطر بابات.",
-        "translationFa": "For your dad's sake.",
-        "translationEn": "به‌خاطر بابات."
+        "text": "For goodness' sake, slow down!",
+        "translationFa": "برای خدا آروم برو!",
+        "translationEn": "For goodness' sake, slow down!"
       }
     },
     {
@@ -9754,9 +9754,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "لطفاً نقل مکان کن.",
-        "translationFa": "Please move out.",
-        "translationEn": "لطفاً نقل مکان کن."
+        "text": "The dancer moved slowly across the room.",
+        "translationFa": "رقصنده آرام از عرضِ اتاق حرکت کرد.",
+        "translationEn": "The dancer moved slowly across the room."
       },
       "tables": [
         {
@@ -9870,9 +9870,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "دیگه جنجال نیار.",
-        "translationFa": "Stop bringing drama.",
-        "translationEn": "دیگه جنجال نیار."
+        "text": "There's always drama at that office.",
+        "translationFa": "اون دفتر همیشه پر از جنجاله.",
+        "translationEn": "There's always drama at that office."
       }
     },
     {
@@ -9887,9 +9887,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "با دوستات.",
-        "translationFa": "With your mates.",
-        "translationEn": "با دوستات."
+        "text": "His mates waited for him outside.",
+        "translationFa": "رفیقاش بیرون منتظرش بودن.",
+        "translationEn": "His mates waited for him outside."
       }
     },
     {
@@ -9904,9 +9904,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "خواهرت.",
-        "translationFa": "Your sister.",
-        "translationEn": "خواهرت."
+        "text": "Your sister.",
+        "translationFa": "خواهرت.",
+        "translationEn": "Your sister."
       }
     },
     {
@@ -9921,9 +9921,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "به‌اندازهٔ کافی برای سر و سامون دادن.",
-        "translationFa": "Enough to manage.",
-        "translationEn": "به‌اندازهٔ کافی برای سر و سامون دادن."
+        "text": "Can you manage everything alone?",
+        "translationFa": "می‌تونی همه‌چیز رو تنها مدیریت کنی؟",
+        "translationEn": "Can you manage everything alone?"
       },
       "tables": [
         {
@@ -10037,9 +10037,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "روی دوشش (کارهایی که داره).",
-        "translationFa": "On her plate.",
-        "translationEn": "روی دوشش (کارهایی که داره)."
+        "text": "On her plate.",
+        "translationFa": "روی دوشش (کارهایی که داره).",
+        "translationEn": "On her plate."
       }
     },
     {
@@ -10054,9 +10054,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "نگرانِ تو بودن.",
-        "translationFa": "To worry 'bout you.",
-        "translationEn": "نگرانِ تو بودن."
+        "text": "You do not have to worry about the bill.",
+        "translationFa": "لازم نیست نگران صورت‌حساب باشی.",
+        "translationEn": "You do not have to worry about the bill."
       },
       "tables": [
         {
@@ -10170,9 +10170,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "کنترل کردنِ خشمت.",
-        "translationFa": "Controlling your rage.",
-        "translationEn": "کنترل کردنِ خشمت."
+        "text": "He has trouble controlling his anger.",
+        "translationFa": "کنترل خشمش براش سخته.",
+        "translationEn": "He has trouble controlling his anger."
       },
       "tables": [
         {
@@ -10272,9 +10272,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "خشمت.",
-        "translationFa": "Your rage.",
-        "translationEn": "خشمت."
+        "text": "Your rage.",
+        "translationFa": "خشمت.",
+        "translationEn": "Your rage."
       }
     },
     {
@@ -10289,9 +10289,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "همه‌مون می‌میریم.",
-        "translationFa": "We'll all be dead.",
-        "translationEn": "همه‌مون می‌میریم."
+        "text": "The battery in the remote is dead.",
+        "translationFa": "باتری ریموت مرده.",
+        "translationEn": "The battery in the remote is dead."
       }
     },
     {
@@ -10306,9 +10306,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "بین حالا و اون موقع.",
-        "translationFa": "Between now and then.",
-        "translationEn": "بین حالا و اون موقع."
+        "text": "In between the lights.",
+        "translationFa": "بینِ چراغ‌ها.",
+        "translationEn": "In between the lights."
       }
     },
     {
@@ -10323,9 +10323,9 @@
       "partEn": "adverb",
       "tone": "apricot",
       "example": {
-        "text": "دوباره ببینمت.",
-        "translationFa": "See you again.",
-        "translationEn": "دوباره ببینمت."
+        "text": "Please read the last sentence again.",
+        "translationFa": "لطفاً جملهٔ آخر رو دوباره بخوان.",
+        "translationEn": "Please read the last sentence again."
       },
       "synonyms": [
         {

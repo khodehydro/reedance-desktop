@@ -8688,8 +8688,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I’m constantly ___ to fight …",
-      "promptEn": "I’m constantly ___ to fight …",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I’m constantly ___ to fight …",
+      "promptEn": "Choose the correct form: I’m constantly ___ to fight …",
       "options": [
         {
           "id": "o-1",
@@ -8720,8 +8720,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "If somebody ___ me …",
-      "promptEn": "If somebody ___ me …",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: If somebody ___ me …",
+      "promptEn": "Choose the correct form: If somebody ___ me …",
       "options": [
         {
           "id": "o-1",
@@ -8784,8 +8784,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "They won’t ___ alone.",
-      "promptEn": "They won’t ___ alone.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: They won’t ___ alone.",
+      "promptEn": "Choose the correct form: They won’t ___ alone.",
       "options": [
         {
           "id": "o-1",
@@ -8817,8 +8817,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "It gets hard to ___ .",
-      "promptEn": "It gets hard to ___ .",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: It gets hard to ___ .",
+      "promptEn": "Choose the correct form: It gets hard to ___ .",
       "options": [
         {
           "id": "o-1",

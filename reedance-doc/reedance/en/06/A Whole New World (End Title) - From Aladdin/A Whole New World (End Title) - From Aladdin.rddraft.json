@@ -84,12 +84,12 @@
         },
         {
           "surface": "shimmering,",
-          "translationFa": "shimmering,",
+          "translationFa": "می‌درخشد",
           "translationEn": "shimmering,"
         },
         {
           "surface": "splendid",
-          "translationFa": "splendid",
+          "translationFa": "باشکوه",
           "translationEn": "splendid"
         }
       ]
@@ -272,7 +272,7 @@
         },
         {
           "surface": "sideways",
-          "translationFa": "sideways",
+          "translationFa": "از مسیر منحرف",
           "translationEn": "sideways"
         },
         {
@@ -651,12 +651,12 @@
         },
         {
           "surface": "crystal",
-          "translationFa": "crystal",
+          "translationFa": "کریستال",
           "translationEn": "crystal"
         },
         {
           "surface": "clear",
-          "translationFa": "clear",
+          "translationFa": "واضح",
           "translationEn": "clear"
         }
       ]
@@ -819,7 +819,7 @@
       "tokens": [
         {
           "surface": "Indescribable",
-          "translationFa": "Indescribable",
+          "translationFa": "توصیف‌ناپذیر",
           "translationEn": "Indescribable"
         },
         {
@@ -838,17 +838,17 @@
       "tokens": [
         {
           "surface": "Soaring,",
-          "translationFa": "Soaring,",
+          "translationFa": "پرواز بلند",
           "translationEn": "Soaring,"
         },
         {
           "surface": "tumbling,",
-          "translationFa": "tumbling,",
+          "translationFa": "پرت شدن",
           "translationEn": "tumbling,"
         },
         {
           "surface": "freewheeling",
-          "translationFa": "freewheeling",
+          "translationFa": "بی‌قید",
           "translationEn": "freewheeling"
         }
       ]
@@ -894,7 +894,7 @@
     {
       "id": "line-24",
       "text": "A whole new world (don't you dare close your eyes)",
-      "translationFa": "A whole new world (به خودت اجازه نده چشمات رو ببندی)",
+      "translationFa": "دنیایی تازه (به خودت اجازه نده چشمات رو ببندی)",
       "translationEn": "A whole new world (don't you dare close your eyes)",
       "tokens": [
         {
@@ -935,7 +935,7 @@
         },
         {
           "surface": "dare",
-          "translationFa": "dare",
+          "translationFa": "جسارت کردن",
           "translationEn": "dare"
         },
         {
@@ -1228,7 +1228,7 @@
         },
         {
           "surface": "horizons",
-          "translationFa": "horizons",
+          "translationFa": "افق‌ها",
           "translationEn": "horizons"
         },
         {
@@ -1239,7 +1239,7 @@
         },
         {
           "surface": "pursue",
-          "translationFa": "pursue",
+          "translationFa": "دنبال کردن",
           "translationEn": "pursue"
         }
       ]
@@ -1634,7 +1634,7 @@
         },
         {
           "surface": "surprise)",
-          "translationFa": "surprise)",
+          "translationFa": "سورپرایز",
           "translationEn": "surprise)"
         }
       ]
@@ -1659,7 +1659,7 @@
         },
         {
           "surface": "horizons",
-          "translationFa": "horizons",
+          "translationFa": "افق‌ها",
           "translationEn": "horizons"
         },
         {
@@ -1670,7 +1670,7 @@
         },
         {
           "surface": "pursue",
-          "translationFa": "pursue",
+          "translationFa": "دنبال کردن",
           "translationEn": "pursue"
         },
         {
@@ -1687,7 +1687,7 @@
         },
         {
           "surface": "red-letter)",
-          "translationFa": "red-letter)",
+          "translationFa": "به‌یادماندنی",
           "translationEn": "red-letter)"
         }
       ]
@@ -2296,7 +2296,7 @@
       "normalizedKey": "shine",
       "translationFa": "درخشیدن",
       "translationEn": "shine",
-      "faReading": "شآیn",
+      "faReading": "شآین",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -3481,7 +3481,7 @@
       "normalizedKey": "view",
       "translationFa": "منظره",
       "translationEn": "view",
-      "faReading": "vیاو",
+      "faReading": "ویاو",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4063,7 +4063,7 @@
       "normalizedKey": "knew",
       "translationFa": "می‌دانست",
       "translationEn": "knew",
-      "faReading": "nاو",
+      "faReading": "ناو",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -4355,7 +4355,7 @@
       "normalizedKey": "sight",
       "translationFa": "دید؛ منظره",
       "translationEn": "sight",
-      "faReading": "sآیt",
+      "faReading": "سآیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4531,7 +4531,7 @@
       "normalizedKey": "hundred",
       "translationFa": "صد",
       "translationEn": "hundred",
-      "faReading": "hاَndراَd",
+      "faReading": "هاَندراَد",
       "partFa": "عدد",
       "partEn": "numeral",
       "tone": "blue",
@@ -4931,7 +4931,7 @@
       "normalizedKey": "better",
       "translationFa": "بهتر",
       "translationEn": "better",
-      "faReading": "bاِtاِر",
+      "faReading": "باِتاِر",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -5229,9 +5229,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -5257,7 +5257,7 @@
       "translationFa": "در used to: قبلاً چنین بودن، استفاده کردن",
       "translationEn": "in used to: a former state or habit; use",
       "ipa": "/juːz/",
-      "faReading": "یوز، در used to: یوست تِ",
+      "faReading": "یوز؛ در معنای «قبلاً»: یوست تِ",
       "partEn": "semi-modal auxiliary verb",
       "partFa": "فعل کمکی نیمه‌وجهی",
       "tone": "apricot",
@@ -5498,7 +5498,7 @@
       "normalizedKey": "anywhere",
       "translationFa": "هرجا",
       "translationEn": "anywhere",
-      "faReading": "اِnایwاِر",
+      "faReading": "اِنایواِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",

@@ -8377,8 +8377,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "We were ___ whiskey.",
-      "promptEn": "We were ___ whiskey.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: We were ___ whiskey.",
+      "promptEn": "Choose the correct form: We were ___ whiskey.",
       "options": [
         {
           "id": "o-1",
@@ -8409,8 +8409,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "Let you ___.",
-      "promptEn": "Let you ___.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: Let you ___.",
+      "promptEn": "Choose the correct form: Let you ___.",
       "options": [
         {
           "id": "o-1",
@@ -8442,8 +8442,8 @@
       "type": "choice",
       "skillFa": "صرف فعل",
       "skillEn": "Verb conjugation",
-      "promptFa": "I’ll ___ with me.",
-      "promptEn": "I’ll ___ with me.",
+      "promptFa": "گزینهٔ درست را برای جای خالی انتخاب کن: I’ll ___ with me.",
+      "promptEn": "Choose the correct form: I’ll ___ with me.",
       "options": [
         {
           "id": "o-1",

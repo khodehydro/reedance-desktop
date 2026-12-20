@@ -69,7 +69,7 @@
         },
         {
           "surface": "below",
-          "translationFa": "below",
+          "translationFa": "پایین‌تر",
           "translationEn": "below",
           "lexemeId": "en:below"
         }
@@ -89,13 +89,13 @@
         },
         {
           "surface": "careful",
-          "translationFa": "careful",
+          "translationFa": "مراقب",
           "translationEn": "careful",
           "lexemeId": "en:careful"
         },
         {
           "surface": "watch",
-          "translationFa": "watch",
+          "translationFa": "تماشا کردن، شاهد بودن",
           "translationEn": "watch",
           "lexemeId": "en:watch"
         },
@@ -119,7 +119,7 @@
         },
         {
           "surface": "souls",
-          "translationFa": "souls",
+          "translationFa": "روحها",
           "translationEn": "souls",
           "lexemeId": "en:souls"
         }
@@ -139,7 +139,7 @@
         },
         {
           "surface": "should",
-          "translationFa": "should",
+          "translationFa": "بهتر است، باید برای مشورت",
           "translationEn": "should",
           "lexemeId": "en:should"
         },
@@ -151,7 +151,7 @@
         },
         {
           "surface": "sky",
-          "translationFa": "sky",
+          "translationFa": "آسمان",
           "translationEn": "sky",
           "lexemeId": "en:sky"
         },
@@ -163,7 +163,7 @@
         },
         {
           "surface": "filled",
-          "translationFa": "filled",
+          "translationFa": "پُر شده",
           "translationEn": "filled",
           "lexemeId": "en:filled"
         },
@@ -175,7 +175,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         },
@@ -206,7 +206,7 @@
         },
         {
           "surface": "watching",
-          "translationFa": "watch",
+          "translationFa": "تماشا کردن، شاهد بودن",
           "translationEn": "watch",
           "lexemeId": "en:watch"
         },
@@ -218,7 +218,7 @@
         },
         {
           "surface": "Durin's",
-          "translationFa": "durin's",
+          "translationFa": "مالِ دورین",
           "translationEn": "durin's",
           "lexemeId": "en:durin-s"
         },
@@ -261,7 +261,7 @@
         },
         {
           "surface": "end",
-          "translationFa": "end",
+          "translationFa": "پایان، انتها",
           "translationEn": "end",
           "lexemeId": "en:end"
         },
@@ -273,7 +273,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -299,7 +299,7 @@
         },
         {
           "surface": "should",
-          "translationFa": "should",
+          "translationFa": "بهتر است، باید برای مشورت",
           "translationEn": "should",
           "lexemeId": "en:should"
         },
@@ -311,13 +311,13 @@
         },
         {
           "surface": "burn",
-          "translationFa": "burn",
+          "translationFa": "سوختن، درخشیدنِ آتش‌گون",
           "translationEn": "burn",
           "lexemeId": "en:burn"
         },
         {
           "surface": "together",
-          "translationFa": "together",
+          "translationFa": "باهم",
           "translationEn": "together",
           "lexemeId": "en:together"
         }
@@ -331,7 +331,7 @@
       "tokens": [
         {
           "surface": "Watch",
-          "translationFa": "watch",
+          "translationFa": "تماشا کردن، شاهد بودن",
           "translationEn": "watch",
           "lexemeId": "en:watch"
         },
@@ -343,19 +343,19 @@
         },
         {
           "surface": "flames",
-          "translationFa": "flame",
-          "translationEn": "flame",
+          "translationFa": "شعله‌ها",
+          "translationEn": "flames",
           "lexemeId": "en:flames"
         },
         {
           "surface": "climb",
-          "translationFa": "climb",
+          "translationFa": "بالارفتن",
           "translationEn": "climb",
           "lexemeId": "en:climb"
         },
         {
           "surface": "high",
-          "translationFa": "high",
+          "translationFa": "در high enough: به‌اندازهٔ کافی سرمست، در highest: بلند",
           "translationEn": "high",
           "lexemeId": "en:high"
         },
@@ -387,7 +387,7 @@
       "tokens": [
         {
           "surface": "Calling",
-          "translationFa": "calling",
+          "translationFa": "تماس",
           "translationEn": "calling",
           "lexemeId": "en:calling"
         },
@@ -399,8 +399,8 @@
         },
         {
           "surface": "father",
-          "translationFa": "father",
-          "translationEn": "father",
+          "translationFa": "پدر",
+          "translationEn": "male parent",
           "lexemeId": "en:father"
         },
         {
@@ -456,7 +456,7 @@
       "tokens": [
         {
           "surface": "Watch",
-          "translationFa": "watch",
+          "translationFa": "تماشا کردن، شاهد بودن",
           "translationEn": "watch",
           "lexemeId": "en:watch"
         },
@@ -468,19 +468,19 @@
         },
         {
           "surface": "flames",
-          "translationFa": "flame",
-          "translationEn": "flame",
+          "translationFa": "شعله‌ها",
+          "translationEn": "flames",
           "lexemeId": "en:flames"
         },
         {
           "surface": "burn",
-          "translationFa": "burn",
+          "translationFa": "سوختن، درخشیدنِ آتش‌گون",
           "translationEn": "burn",
           "lexemeId": "en:burn"
         },
         {
           "surface": "auburn",
-          "translationFa": "auburn",
+          "translationFa": "قهوه‌ای مایل به قرمز",
           "translationEn": "auburn",
           "lexemeId": "en:auburn"
         },
@@ -512,13 +512,13 @@
         },
         {
           "surface": "side",
-          "translationFa": "side",
+          "translationFa": "کنار، پهلو، سمت",
           "translationEn": "side",
           "lexemeId": "en:side"
         },
         {
           "surface": "(high)",
-          "translationFa": "high",
+          "translationFa": "در high enough: به‌اندازهٔ کافی سرمست، در highest: بلند",
           "translationEn": "high",
           "lexemeId": "en:high"
         }
@@ -550,13 +550,13 @@
         },
         {
           "surface": "should",
-          "translationFa": "should",
+          "translationFa": "بهتر است، باید برای مشورت",
           "translationEn": "should",
           "lexemeId": "en:should"
         },
         {
           "surface": "die",
-          "translationFa": "die",
+          "translationFa": "مردن، از بین رفتن، خاموش شدن احساس",
           "translationEn": "die",
           "lexemeId": "en:die"
         },
@@ -587,7 +587,7 @@
         },
         {
           "surface": "should",
-          "translationFa": "should",
+          "translationFa": "بهتر است، باید برای مشورت",
           "translationEn": "should",
           "lexemeId": "en:should"
         },
@@ -599,13 +599,13 @@
         },
         {
           "surface": "die",
-          "translationFa": "die",
+          "translationFa": "مردن، از بین رفتن، خاموش شدن احساس",
           "translationEn": "die",
           "lexemeId": "en:die"
         },
         {
           "surface": "together",
-          "translationFa": "together",
+          "translationFa": "باهم",
           "translationEn": "together",
           "lexemeId": "en:together"
         }
@@ -630,7 +630,7 @@
         },
         {
           "surface": "glass",
-          "translationFa": "glass",
+          "translationFa": "در glasses: عینک، شیشه",
           "translationEn": "glass",
           "lexemeId": "en:glass"
         },
@@ -678,7 +678,7 @@
       "tokens": [
         {
           "surface": "Calling",
-          "translationFa": "calling",
+          "translationFa": "تماس",
           "translationEn": "calling",
           "lexemeId": "en:calling"
         },
@@ -690,8 +690,8 @@
         },
         {
           "surface": "father",
-          "translationFa": "father",
-          "translationEn": "father",
+          "translationFa": "پدر",
+          "translationEn": "male parent",
           "lexemeId": "en:father"
         },
         {
@@ -741,7 +741,7 @@
       "tokens": [
         {
           "surface": "Watch",
-          "translationFa": "watch",
+          "translationFa": "تماشا کردن، شاهد بودن",
           "translationEn": "watch",
           "lexemeId": "en:watch"
         },
@@ -753,19 +753,19 @@
         },
         {
           "surface": "flames",
-          "translationFa": "flame",
-          "translationEn": "flame",
+          "translationFa": "شعله‌ها",
+          "translationEn": "flames",
           "lexemeId": "en:flames"
         },
         {
           "surface": "burn",
-          "translationFa": "burn",
+          "translationFa": "سوختن، درخشیدنِ آتش‌گون",
           "translationEn": "burn",
           "lexemeId": "en:burn"
         },
         {
           "surface": "auburn",
-          "translationFa": "auburn",
+          "translationFa": "قهوه‌ای مایل به قرمز",
           "translationEn": "auburn",
           "lexemeId": "en:auburn"
         },
@@ -797,7 +797,7 @@
         },
         {
           "surface": "side",
-          "translationFa": "side",
+          "translationFa": "کنار، پهلو، سمت",
           "translationEn": "side",
           "lexemeId": "en:side"
         }
@@ -811,19 +811,19 @@
       "tokens": [
         {
           "surface": "Desolation",
-          "translationFa": "desolation",
+          "translationFa": "ویرانی",
           "translationEn": "desolation",
           "lexemeId": "en:desolation"
         },
         {
           "surface": "comes",
-          "translationFa": "comes",
+          "translationFa": "آمدنها",
           "translationEn": "comes",
           "lexemeId": "en:comes"
         },
         {
           "surface": "upon",
-          "translationFa": "upon",
+          "translationFa": "بر",
           "translationEn": "upon",
           "lexemeId": "en:upon"
         },
@@ -835,7 +835,7 @@
         },
         {
           "surface": "sky",
-          "translationFa": "sky",
+          "translationFa": "آسمان",
           "translationEn": "sky",
           "lexemeId": "en:sky"
         }
@@ -867,7 +867,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -925,7 +925,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -939,7 +939,7 @@
       "tokens": [
         {
           "surface": "Burning",
-          "translationFa": "burning",
+          "translationFa": "در حال سوختن",
           "translationEn": "burning",
           "lexemeId": "en:burning"
         },
@@ -983,7 +983,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -997,13 +997,13 @@
       "tokens": [
         {
           "surface": "Hollowing",
-          "translationFa": "hollowing",
+          "translationFa": "تهی‌کردن",
           "translationEn": "hollowing",
           "lexemeId": "en:hollowing"
         },
         {
           "surface": "souls",
-          "translationFa": "souls",
+          "translationFa": "روحها",
           "translationEn": "souls",
           "lexemeId": "en:souls"
         }
@@ -1035,7 +1035,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -1049,7 +1049,7 @@
       "tokens": [
         {
           "surface": "Blood",
-          "translationFa": "blood",
+          "translationFa": "خون",
           "translationEn": "blood",
           "lexemeId": "en:blood"
         },
@@ -1137,7 +1137,7 @@
         },
         {
           "surface": "should",
-          "translationFa": "should",
+          "translationFa": "بهتر است، باید برای مشورت",
           "translationEn": "should",
           "lexemeId": "en:should"
         },
@@ -1149,7 +1149,7 @@
         },
         {
           "surface": "people",
-          "translationFa": "people",
+          "translationFa": "مردم",
           "translationEn": "people",
           "lexemeId": "en:people"
         },
@@ -1212,7 +1212,7 @@
       "tokens": [
         {
           "surface": "Confined",
-          "translationFa": "confined",
+          "translationFa": "محصور",
           "translationEn": "confined",
           "lexemeId": "en:confined"
         },
@@ -1230,7 +1230,7 @@
         },
         {
           "surface": "halls",
-          "translationFa": "halls",
+          "translationFa": "تالارها",
           "translationEn": "halls",
           "lexemeId": "en:halls"
         }
@@ -1250,7 +1250,7 @@
         },
         {
           "surface": "got",
-          "translationFa": "got",
+          "translationFa": "گرفت",
           "translationEn": "got",
           "lexemeId": "en:got"
         },
@@ -1280,7 +1280,7 @@
         },
         {
           "surface": "flame",
-          "translationFa": "flame",
+          "translationFa": "شعله",
           "translationEn": "flame",
           "lexemeId": "en:flame"
         }
@@ -1294,7 +1294,7 @@
       "tokens": [
         {
           "surface": "Calling",
-          "translationFa": "calling",
+          "translationFa": "تماس",
           "translationEn": "calling",
           "lexemeId": "en:calling"
         },
@@ -1306,8 +1306,8 @@
         },
         {
           "surface": "father",
-          "translationFa": "father",
-          "translationEn": "father",
+          "translationFa": "پدر",
+          "translationEn": "male parent",
           "lexemeId": "en:father"
         },
         {
@@ -1331,7 +1331,7 @@
         },
         {
           "surface": "fast",
-          "translationFa": "fast",
+          "translationFa": "سریع، در fast nights: پرشتاب و بی‌پروا",
           "translationEn": "fast",
           "lexemeId": "en:fast"
         },
@@ -1363,7 +1363,7 @@
       "tokens": [
         {
           "surface": "Watch",
-          "translationFa": "watch",
+          "translationFa": "تماشا کردن، شاهد بودن",
           "translationEn": "watch",
           "lexemeId": "en:watch"
         },
@@ -1375,19 +1375,19 @@
         },
         {
           "surface": "flames",
-          "translationFa": "flame",
-          "translationEn": "flame",
+          "translationFa": "شعله‌ها",
+          "translationEn": "flames",
           "lexemeId": "en:flames"
         },
         {
           "surface": "burn",
-          "translationFa": "burn",
+          "translationFa": "سوختن، درخشیدنِ آتش‌گون",
           "translationEn": "burn",
           "lexemeId": "en:burn"
         },
         {
           "surface": "auburn",
-          "translationFa": "auburn",
+          "translationFa": "قهوه‌ای مایل به قرمز",
           "translationEn": "auburn",
           "lexemeId": "en:auburn"
         },
@@ -1419,7 +1419,7 @@
         },
         {
           "surface": "side",
-          "translationFa": "side",
+          "translationFa": "کنار، پهلو، سمت",
           "translationEn": "side",
           "lexemeId": "en:side"
         }
@@ -1433,19 +1433,19 @@
       "tokens": [
         {
           "surface": "Desolation",
-          "translationFa": "desolation",
+          "translationFa": "ویرانی",
           "translationEn": "desolation",
           "lexemeId": "en:desolation"
         },
         {
           "surface": "comes",
-          "translationFa": "comes",
+          "translationFa": "آمدنها",
           "translationEn": "comes",
           "lexemeId": "en:comes"
         },
         {
           "surface": "upon",
-          "translationFa": "upon",
+          "translationFa": "بر",
           "translationEn": "upon",
           "lexemeId": "en:upon"
         },
@@ -1457,7 +1457,7 @@
         },
         {
           "surface": "sky",
-          "translationFa": "sky",
+          "translationFa": "آسمان",
           "translationEn": "sky",
           "lexemeId": "en:sky"
         }
@@ -1489,7 +1489,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -1547,7 +1547,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -1561,7 +1561,7 @@
       "tokens": [
         {
           "surface": "Burning",
-          "translationFa": "burning",
+          "translationFa": "در حال سوختن",
           "translationEn": "burning",
           "lexemeId": "en:burning"
         },
@@ -1605,7 +1605,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -1619,13 +1619,13 @@
       "tokens": [
         {
           "surface": "Hollowing",
-          "translationFa": "hollowing",
+          "translationFa": "تهی‌کردن",
           "translationEn": "hollowing",
           "lexemeId": "en:hollowing"
         },
         {
           "surface": "souls",
-          "translationFa": "souls",
+          "translationFa": "روحها",
           "translationEn": "souls",
           "lexemeId": "en:souls"
         }
@@ -1657,7 +1657,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -1671,7 +1671,7 @@
       "tokens": [
         {
           "surface": "Blood",
-          "translationFa": "blood",
+          "translationFa": "خون",
           "translationEn": "blood",
           "lexemeId": "en:blood"
         },
@@ -1783,7 +1783,7 @@
         },
         {
           "surface": "burning",
-          "translationFa": "burning",
+          "translationFa": "در حال سوختن",
           "translationEn": "burning",
           "lexemeId": "en:burning"
         }
@@ -1809,7 +1809,7 @@
         },
         {
           "surface": "cover",
-          "translationFa": "cover",
+          "translationFa": "پوشاندن",
           "translationEn": "cover",
           "lexemeId": "en:cover"
         },
@@ -1884,7 +1884,7 @@
         },
         {
           "surface": "brothers",
-          "translationFa": "brothers",
+          "translationFa": "برادرها",
           "translationEn": "brothers",
           "lexemeId": "en:brothers"
         },
@@ -1896,7 +1896,7 @@
         },
         {
           "surface": "die",
-          "translationFa": "die",
+          "translationFa": "مردن، از بین رفتن، خاموش شدن احساس",
           "translationEn": "die",
           "lexemeId": "en:die"
         }
@@ -1928,7 +1928,7 @@
         },
         {
           "surface": "sky",
-          "translationFa": "sky",
+          "translationFa": "آسمان",
           "translationEn": "sky",
           "lexemeId": "en:sky"
         },
@@ -1940,7 +1940,7 @@
         },
         {
           "surface": "falling",
-          "translationFa": "falling",
+          "translationFa": "افتادن",
           "translationEn": "falling",
           "lexemeId": "en:falling"
         },
@@ -1966,7 +1966,7 @@
         },
         {
           "surface": "crashed",
-          "translationFa": "crashed",
+          "translationFa": "برخورد کردن",
           "translationEn": "crashed",
           "lexemeId": "en:crashed"
         },
@@ -2025,7 +2025,7 @@
         },
         {
           "surface": "upon",
-          "translationFa": "upon",
+          "translationFa": "بر",
           "translationEn": "upon",
           "lexemeId": "en:upon"
         },
@@ -2037,7 +2037,7 @@
         },
         {
           "surface": "ground",
-          "translationFa": "ground",
+          "translationFa": "زمین، سطح زیر پا",
           "translationEn": "ground",
           "lexemeId": "en:ground"
         }
@@ -2068,7 +2068,7 @@
         },
         {
           "surface": "people",
-          "translationFa": "people",
+          "translationFa": "مردم",
           "translationEn": "people",
           "lexemeId": "en:people"
         },
@@ -2111,7 +2111,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -2163,7 +2163,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -2177,7 +2177,7 @@
       "tokens": [
         {
           "surface": "Burning",
-          "translationFa": "burning",
+          "translationFa": "در حال سوختن",
           "translationEn": "burning",
           "lexemeId": "en:burning"
         },
@@ -2215,7 +2215,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -2229,13 +2229,13 @@
       "tokens": [
         {
           "surface": "Hollowing",
-          "translationFa": "hollowing",
+          "translationFa": "تهی‌کردن",
           "translationEn": "hollowing",
           "lexemeId": "en:hollowing"
         },
         {
           "surface": "souls",
-          "translationFa": "souls",
+          "translationFa": "روحها",
           "translationEn": "souls",
           "lexemeId": "en:souls"
         }
@@ -2261,7 +2261,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -2275,7 +2275,7 @@
       "tokens": [
         {
           "surface": "Blood",
-          "translationFa": "blood",
+          "translationFa": "خون",
           "translationEn": "blood",
           "lexemeId": "en:blood"
         },
@@ -2319,7 +2319,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -2368,13 +2368,13 @@
         },
         {
           "surface": "city",
-          "translationFa": "city",
+          "translationFa": "شهر",
           "translationEn": "city",
           "lexemeId": "en:city"
         },
         {
           "surface": "burning",
-          "translationFa": "burning",
+          "translationFa": "در حال سوختن",
           "translationEn": "burning",
           "lexemeId": "en:burning"
         },
@@ -2386,7 +2386,7 @@
         },
         {
           "surface": "(fire)",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -2418,7 +2418,7 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -2449,7 +2449,7 @@
         },
         {
           "surface": "upon",
-          "translationFa": "upon",
+          "translationFa": "بر",
           "translationEn": "upon",
           "lexemeId": "en:upon"
         },
@@ -2471,7 +2471,7 @@
         },
         {
           "surface": "(fire)",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -2503,13 +2503,13 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         },
         {
           "surface": "(fire)",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         }
@@ -2541,13 +2541,13 @@
         },
         {
           "surface": "fire",
-          "translationFa": "fire",
+          "translationFa": "آتش، استعاره از درگیری و خشم",
           "translationEn": "fire",
           "lexemeId": "en:fire"
         },
         {
           "surface": "burn",
-          "translationFa": "burn",
+          "translationFa": "سوختن، درخشیدنِ آتش‌گون",
           "translationEn": "burn",
           "lexemeId": "en:burn"
         },
@@ -2583,7 +2583,7 @@
         },
         {
           "surface": "side",
-          "translationFa": "side",
+          "translationFa": "کنار، پهلو، سمت",
           "translationEn": "side",
           "lexemeId": "en:side"
         }
@@ -2807,9 +2807,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "With my friend.",
-        "translationFa": "با دوستم.",
-        "translationEn": "With my friend."
+        "text": "Write your name with a blue pen.",
+        "translationFa": "اسمت رو با خودکار آبی بنویس.",
+        "translationEn": "Write your name with a blue pen."
       }
     },
     {
@@ -3744,9 +3744,9 @@
       "partEn": "conjunction",
       "tone": "apricot",
       "example": {
-        "text": "Bigger than me.",
-        "translationFa": "از من بزرگ‌تر.",
-        "translationEn": "Bigger than me."
+        "text": "The train is faster than the bus.",
+        "translationFa": "قطار از اتوبوس سریع‌تر است.",
+        "translationEn": "The train is faster than the bus."
       }
     },
     {
@@ -4175,9 +4175,9 @@
       "partEn": "preposition",
       "tone": "apricot",
       "example": {
-        "text": "Under the table.",
-        "translationFa": "زیرِ میز.",
-        "translationEn": "Under the table."
+        "text": "The folder is under the newspaper.",
+        "translationFa": "پوشه زیر روزنامه است.",
+        "translationEn": "The folder is under the newspaper."
       }
     },
     {
@@ -4831,9 +4831,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "Give me your hand.",
-        "translationFa": "دستت رو بده به من.",
-        "translationEn": "Give me your hand."
+        "text": "There was blue paint on his hand.",
+        "translationFa": "روی دستش رنگِ آبی بود.",
+        "translationEn": "There was blue paint on his hand."
       }
     },
     {
@@ -6337,9 +6337,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "I think about you.",
-        "translationFa": "بهت فکر می‌کنم.",
-        "translationEn": "I think about you."
+        "text": "They think about the problem carefully.",
+        "translationFa": "اونا با دقت به مسئله فکر می‌کنند.",
+        "translationEn": "They think about the problem carefully."
       },
       "tables": [
         {
@@ -6560,7 +6560,7 @@
       "normalizedKey": "fire",
       "translationFa": "آتش",
       "translationEn": "fire",
-      "faReading": "fآیاِر",
+      "faReading": "فآیاِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6577,7 +6577,7 @@
       "normalizedKey": "see",
       "translationFa": "دیدن",
       "translationEn": "see",
-      "faReading": "sای",
+      "faReading": "سای",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6693,7 +6693,7 @@
       "normalizedKey": "mountain",
       "translationFa": "کوه",
       "translationEn": "mountain",
-      "faReading": "mاَوntاَn",
+      "faReading": "ماَونتاَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -6710,7 +6710,7 @@
       "normalizedKey": "burn",
       "translationFa": "سوختن؛ سوزاندن",
       "translationEn": "burn",
-      "faReading": "bاِرn",
+      "faReading": "باِرن",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -6826,7 +6826,7 @@
       "normalizedKey": "burning",
       "translationFa": "در حال سوختن",
       "translationEn": "burning",
-      "faReading": "bاِرnاِنگ",
+      "faReading": "باِرناِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -6928,7 +6928,7 @@
       "normalizedKey": "should",
       "translationFa": "باید",
       "translationEn": "should",
-      "faReading": "شاُd",
+      "faReading": "شاُد",
       "partFa": "فعل کمکی",
       "partEn": "modal verb",
       "tone": "blue",
@@ -6945,7 +6945,7 @@
       "normalizedKey": "watch",
       "translationFa": "تماشا‌کردن",
       "translationEn": "watch",
-      "faReading": "wآچ",
+      "faReading": "وآچ",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7061,7 +7061,7 @@
       "normalizedKey": "flames",
       "translationFa": "شعله‌ها",
       "translationEn": "flames",
-      "faReading": "flاِیmz",
+      "faReading": "فلاِیمز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -7078,7 +7078,7 @@
       "normalizedKey": "side",
       "translationFa": "طرف؛ کنار",
       "translationEn": "side",
-      "faReading": "sآیd",
+      "faReading": "سآید",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7095,7 +7095,7 @@
       "normalizedKey": "sky",
       "translationFa": "آسمان",
       "translationEn": "sky",
-      "faReading": "skآی",
+      "faReading": "سکآی",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7112,7 +7112,7 @@
       "normalizedKey": "souls",
       "translationFa": "روحها",
       "translationEn": "souls",
-      "faReading": "sاُوlz",
+      "faReading": "ساُولز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -7129,7 +7129,7 @@
       "normalizedKey": "upon",
       "translationFa": "بر؛ روی",
       "translationEn": "upon",
-      "faReading": "اَpآn",
+      "faReading": "اَپآن",
       "partFa": "حرف اضافه",
       "partEn": "preposition",
       "tone": "blue",
@@ -7146,7 +7146,7 @@
       "normalizedKey": "auburn",
       "translationFa": "قهوه‌ای مایل به قرمز",
       "translationEn": "auburn",
-      "faReading": "آbاِرn",
+      "faReading": "آباِرن",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -7163,7 +7163,7 @@
       "normalizedKey": "blood",
       "translationFa": "خون",
       "translationEn": "blood",
-      "faReading": "blاَd",
+      "faReading": "بلاَد",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7180,7 +7180,7 @@
       "normalizedKey": "breeze",
       "translationFa": "نسیم",
       "translationEn": "breeze",
-      "faReading": "bرایz",
+      "faReading": "برایز",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7197,7 +7197,7 @@
       "normalizedKey": "calling",
       "translationFa": "تماس",
       "translationEn": "calling",
-      "faReading": "kآlاِنگ",
+      "faReading": "کآلاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -7299,7 +7299,7 @@
       "normalizedKey": "die",
       "translationFa": "مردن",
       "translationEn": "die",
-      "faReading": "dآی",
+      "faReading": "دآی",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7401,7 +7401,7 @@
       "normalizedKey": "father",
       "translationFa": "پدر",
       "translationEn": "father",
-      "faReading": "fآذاِر",
+      "faReading": "فآذاِر",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7418,7 +7418,7 @@
       "normalizedKey": "hollowing",
       "translationFa": "تهی‌کردن",
       "translationEn": "hollowing",
-      "faReading": "hآlاُواِنگ",
+      "faReading": "هآلاُواِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -7520,7 +7520,7 @@
       "normalizedKey": "inside",
       "translationFa": "درون",
       "translationEn": "inside",
-      "faReading": "اِnsآیd",
+      "faReading": "اِنسآید",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -7537,7 +7537,7 @@
       "normalizedKey": "trees",
       "translationFa": "درختان",
       "translationEn": "trees",
-      "faReading": "tرایz",
+      "faReading": "ترایز",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7554,7 +7554,7 @@
       "normalizedKey": "brothers",
       "translationFa": "برادرها",
       "translationEn": "brothers",
-      "faReading": "bراَذاِرz",
+      "faReading": "براَذاِرز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",
@@ -7571,7 +7571,7 @@
       "normalizedKey": "comes",
       "translationFa": "آمدنها",
       "translationEn": "comes",
-      "faReading": "kاَmz",
+      "faReading": "کاَمز",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -7673,7 +7673,7 @@
       "normalizedKey": "desolation",
       "translationFa": "ویرانی",
       "translationEn": "desolation",
-      "faReading": "dاِsاَlاِیشاَn",
+      "faReading": "داِساَلاِیشاَن",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7690,7 +7690,7 @@
       "normalizedKey": "high",
       "translationFa": "بالا",
       "translationEn": "high",
-      "faReading": "hآی",
+      "faReading": "هآی",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -7721,7 +7721,7 @@
       "normalizedKey": "night",
       "translationFa": "شب",
       "translationEn": "night",
-      "faReading": "nآیt",
+      "faReading": "نآیت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7738,7 +7738,7 @@
       "normalizedKey": "people",
       "translationFa": "مردم",
       "translationEn": "people",
-      "faReading": "pایpاَl",
+      "faReading": "پایپاَل",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7755,7 +7755,7 @@
       "normalizedKey": "remember",
       "translationFa": "به یاد آوردن",
       "translationEn": "remember",
-      "faReading": "راِmاِmbاِر",
+      "faReading": "راِماِمباِر",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -7871,7 +7871,7 @@
       "normalizedKey": "together",
       "translationFa": "باهم",
       "translationEn": "together",
-      "faReading": "tاَɡاِذاِر",
+      "faReading": "تاَگاِذاِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",
@@ -7902,7 +7902,7 @@
       "normalizedKey": "below",
       "translationFa": "پایین‌تر",
       "translationEn": "below",
-      "faReading": "bاِlاُو",
+      "faReading": "باِلاُو",
       "partFa": "حرف اضافه / قید",
       "partEn": "preposition / adverb",
       "tone": "blue",
@@ -7919,7 +7919,7 @@
       "normalizedKey": "careful",
       "translationFa": "مراقب",
       "translationEn": "careful",
-      "faReading": "kاِرfاَl",
+      "faReading": "کاِرفاَل",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -7936,7 +7936,7 @@
       "normalizedKey": "city",
       "translationFa": "شهر",
       "translationEn": "city",
-      "faReading": "sاِtای",
+      "faReading": "ساِتای",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -7953,7 +7953,7 @@
       "normalizedKey": "climb",
       "translationFa": "بالارفتن",
       "translationEn": "climb",
-      "faReading": "klآیm",
+      "faReading": "کلآیم",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -8055,7 +8055,7 @@
       "normalizedKey": "close",
       "translationFa": "بستن",
       "translationEn": "close",
-      "faReading": "klاُوs",
+      "faReading": "کلاُوس",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8171,7 +8171,7 @@
       "normalizedKey": "confined",
       "translationFa": "محصور",
       "translationEn": "confined",
-      "faReading": "kاَnfآیnd",
+      "faReading": "کاَنفآیند",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -8188,7 +8188,7 @@
       "normalizedKey": "cover",
       "translationFa": "پوشاندن",
       "translationEn": "cover",
-      "faReading": "kاَvاِر",
+      "faReading": "کاَواِر",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8290,7 +8290,7 @@
       "normalizedKey": "crashed",
       "translationFa": "برخورد کردن",
       "translationEn": "crashed",
-      "faReading": "kراَشt",
+      "faReading": "کراَشت",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -8392,7 +8392,7 @@
       "normalizedKey": "dark",
       "translationFa": "تاریکی",
       "translationEn": "dark",
-      "faReading": "dآرk",
+      "faReading": "دآرک",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -8423,7 +8423,7 @@
       "normalizedKey": "durin's",
       "translationFa": "مالِ دورین",
       "translationEn": "durin's",
-      "faReading": "durin's",
+      "faReading": "دورینز",
       "partFa": "شکل ملکی",
       "partEn": "possessive form",
       "tone": "blue",
@@ -8440,7 +8440,7 @@
       "normalizedKey": "end",
       "translationFa": "پایان",
       "translationEn": "end",
-      "faReading": "اِnd",
+      "faReading": "اِند",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8559,7 +8559,7 @@
       "normalizedKey": "fall",
       "translationFa": "افتادن",
       "translationEn": "fall",
-      "faReading": "fآl",
+      "faReading": "فآل",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8675,7 +8675,7 @@
       "normalizedKey": "falling",
       "translationFa": "افتادن",
       "translationEn": "falling",
-      "faReading": "fآlاِنگ",
+      "faReading": "فآلاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -8777,7 +8777,7 @@
       "normalizedKey": "fast",
       "translationFa": "سریع",
       "translationEn": "fast",
-      "faReading": "fاَst",
+      "faReading": "فاَست",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -8808,7 +8808,7 @@
       "normalizedKey": "feel",
       "translationFa": "احساس کردن",
       "translationEn": "feel",
-      "faReading": "fایl",
+      "faReading": "فایل",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -8924,7 +8924,7 @@
       "normalizedKey": "filled",
       "translationFa": "پُر شده",
       "translationEn": "filled",
-      "faReading": "fاِld",
+      "faReading": "فاِلد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -9026,7 +9026,7 @@
       "normalizedKey": "flame",
       "translationFa": "شعله",
       "translationEn": "flame",
-      "faReading": "flاِیm",
+      "faReading": "فلاِیم",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9043,7 +9043,7 @@
       "normalizedKey": "glass",
       "translationFa": "لیوان؛ شیشه",
       "translationEn": "glass",
-      "faReading": "ɡlاَs",
+      "faReading": "گلاَس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9060,7 +9060,7 @@
       "normalizedKey": "got",
       "translationFa": "گرفت؛ دارد",
       "translationEn": "got",
-      "faReading": "ɡآt",
+      "faReading": "گآت",
       "partFa": "اسم / فعل؛ وابسته به بافت",
       "partEn": "noun / verb (context-dependent)",
       "tone": "blue",
@@ -9162,7 +9162,7 @@
       "normalizedKey": "ground",
       "translationFa": "زمین",
       "translationEn": "ground",
-      "faReading": "ɡراَوnd",
+      "faReading": "گراَوند",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -9179,7 +9179,7 @@
       "normalizedKey": "halls",
       "translationFa": "تالارها",
       "translationEn": "halls",
-      "faReading": "hآlz",
+      "faReading": "هآلز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",

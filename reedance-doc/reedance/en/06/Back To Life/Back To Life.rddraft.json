@@ -208,7 +208,7 @@
         },
         {
           "surface": "sober",
-          "translationFa": "sober",
+          "translationFa": "هوشیار",
           "translationEn": "sober"
         }
       ]
@@ -377,7 +377,7 @@
         },
         {
           "surface": "composure",
-          "translationFa": "composure",
+          "translationFa": "خونسردی",
           "translationEn": "composure"
         }
       ]
@@ -390,7 +390,7 @@
       "tokens": [
         {
           "surface": "Honestly",
-          "translationFa": "Honestly",
+          "translationFa": "صادقانه",
           "translationEn": "Honestly"
         },
         {
@@ -463,7 +463,7 @@
         },
         {
           "surface": "oxygen",
-          "translationFa": "oxygen",
+          "translationFa": "اکسیژن",
           "translationEn": "oxygen"
         },
         {
@@ -1014,7 +1014,7 @@
       "tokens": [
         {
           "surface": "Honestly",
-          "translationFa": "Honestly",
+          "translationFa": "صادقانه",
           "translationEn": "Honestly"
         },
         {
@@ -1087,7 +1087,7 @@
         },
         {
           "surface": "oxygen",
-          "translationFa": "oxygen",
+          "translationFa": "اکسیژن",
           "translationEn": "oxygen"
         },
         {
@@ -1690,7 +1690,7 @@
       "tokens": [
         {
           "surface": "Honestly",
-          "translationFa": "Honestly",
+          "translationFa": "صادقانه",
           "translationEn": "Honestly"
         },
         {
@@ -1763,7 +1763,7 @@
         },
         {
           "surface": "oxygen",
-          "translationFa": "oxygen",
+          "translationFa": "اکسیژن",
           "translationEn": "oxygen"
         },
         {
@@ -2045,7 +2045,7 @@
       "normalizedKey": "changed",
       "translationFa": "تغییرکرد",
       "translationEn": "changed",
-      "faReading": "چاِیnجd",
+      "faReading": "چاِینجد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -2489,9 +2489,9 @@
       "partEn": "adjective / adverb",
       "tone": "mint",
       "example": {
-        "text": "یه راهِ طولانی.",
-        "translationFa": "A long way.",
-        "translationEn": "یه راهِ طولانی."
+        "text": "A long way.",
+        "translationFa": "یه راهِ طولانی.",
+        "translationEn": "A long way."
       },
       "synonyms": [
         {
@@ -2537,9 +2537,9 @@
       "partEn": "verb",
       "tone": "blue",
       "example": {
-        "text": "یادت نمی‌آد.",
-        "translationFa": "Don't remember.",
-        "translationEn": "یادت نمی‌آد."
+        "text": "Remember to lock the door.",
+        "translationFa": "یادت باشه در رو قفل کنی.",
+        "translationEn": "Remember to lock the door."
       },
       "tables": [
         {
@@ -2841,7 +2841,7 @@
       "normalizedKey": "taking",
       "translationFa": "گرفتن",
       "translationEn": "taking",
-      "faReading": "tاِیkاِنگ",
+      "faReading": "تاِیکاِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -2943,7 +2943,7 @@
       "normalizedKey": "forget",
       "translationFa": "فراموش‌کردن",
       "translationEn": "forget",
-      "faReading": "fاِرɡاِt",
+      "faReading": "فاِرگاِت",
       "partFa": "فعل",
       "partEn": "verb",
       "tone": "blue",
@@ -4393,9 +4393,9 @@
       "partEn": "adverb / particle",
       "tone": "blue",
       "example": {
-        "text": "Come back home.",
-        "translationFa": "برگرد خونه.",
-        "translationEn": "Return home."
+        "text": "Please bring the book back tomorrow.",
+        "translationFa": "لطفاً فردا کتاب رو برگردان.",
+        "translationEn": "Please bring the book back tomorrow."
       },
       "synonyms": [
         {
@@ -4743,7 +4743,7 @@
       "normalizedKey": "burning",
       "translationFa": "در حال سوختن",
       "translationEn": "burning",
-      "faReading": "bاِرnاِنگ",
+      "faReading": "باِرناِنگ",
       "partFa": "چندکارکردی",
       "partEn": "verb/noun (gerund)",
       "tone": "blue",
@@ -5117,9 +5117,9 @@
       "partEn": "adjective",
       "tone": "mint",
       "example": {
-        "text": "با سردی شروع شد.",
-        "translationFa": "Started cold.",
-        "translationEn": "با سردی شروع شد."
+        "text": "Started cold.",
+        "translationFa": "با سردی شروع شد.",
+        "translationEn": "Started cold."
       },
       "synonyms": [
         {
@@ -5142,7 +5142,7 @@
       "normalizedKey": "nobody",
       "translationFa": "هیچ‌کس",
       "translationEn": "nobody",
-      "faReading": "nاُوbآdای",
+      "faReading": "ناُوبآدای",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -5318,7 +5318,7 @@
       "normalizedKey": "faces",
       "translationFa": "چهرهها",
       "translationEn": "faces",
-      "faReading": "fاِیsاَz",
+      "faReading": "فاِیساَز",
       "partFa": "اسم (جمع)",
       "partEn": "noun (plural)",
       "tone": "blue",

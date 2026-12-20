@@ -58,7 +58,7 @@
         },
         {
           "surface": "cardboard",
-          "translationFa": "cardboard",
+          "translationFa": "مقوایی",
           "translationEn": "cardboard"
         },
         {
@@ -283,7 +283,7 @@
         },
         {
           "surface": "stardust",
-          "translationFa": "stardust",
+          "translationFa": "غبار ستاره",
           "translationEn": "stardust"
         }
       ]
@@ -390,7 +390,7 @@
         },
         {
           "surface": "stardust",
-          "translationFa": "stardust",
+          "translationFa": "غبار ستاره",
           "translationEn": "stardust"
         }
       ]
@@ -543,7 +543,7 @@
         },
         {
           "surface": "magazine",
-          "translationFa": "magazine",
+          "translationFa": "مجله",
           "translationEn": "magazine"
         }
       ]
@@ -780,7 +780,7 @@
         },
         {
           "surface": "stardust",
-          "translationFa": "stardust",
+          "translationFa": "غبار ستاره",
           "translationEn": "stardust"
         }
       ]
@@ -887,7 +887,7 @@
         },
         {
           "surface": "stardust",
-          "translationFa": "stardust",
+          "translationFa": "غبار ستاره",
           "translationEn": "stardust"
         }
       ]
@@ -1022,7 +1022,7 @@
         },
         {
           "surface": "stardust",
-          "translationFa": "stardust",
+          "translationFa": "غبار ستاره",
           "translationEn": "stardust"
         }
       ]
@@ -1129,7 +1129,7 @@
         },
         {
           "surface": "stardust",
-          "translationFa": "stardust",
+          "translationFa": "غبار ستاره",
           "translationEn": "stardust"
         }
       ]
@@ -1309,7 +1309,7 @@
       "normalizedKey": "christmas",
       "translationFa": "کریسمس",
       "translationEn": "christmas",
-      "faReading": "kراِsmاَs",
+      "faReading": "کراِسماَس",
       "partFa": "اسم خاص / اسم",
       "partEn": "proper noun / noun",
       "tone": "blue",
@@ -1366,9 +1366,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "لیوان‌ها رو بدزد.",
-        "translationFa": "Steal the cups.",
-        "translationEn": "لیوان‌ها رو بدزد."
+        "text": "She washed the cups and put them away.",
+        "translationFa": "فنجون‌ها رو شست و جاشون گذاشت.",
+        "translationEn": "She washed the cups and put them away."
       }
     },
     {
@@ -2376,7 +2376,7 @@
       "normalizedKey": "black",
       "translationFa": "سیاه",
       "translationEn": "black",
-      "faReading": "blاَk",
+      "faReading": "بلاَک",
       "partFa": "صفت",
       "partEn": "adjective",
       "tone": "blue",
@@ -2771,9 +2771,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "عطرت.",
-        "translationFa": "Your perfume.",
-        "translationEn": "عطرت."
+        "text": "Your perfume.",
+        "translationFa": "عطرت.",
+        "translationEn": "Your perfume."
       }
     },
     {
@@ -2889,7 +2889,7 @@
       "normalizedKey": "moonlit",
       "translationFa": "مهتابی",
       "translationEn": "moonlit",
-      "faReading": "mاوnlاِt",
+      "faReading": "ماونلاِت",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3161,7 +3161,7 @@
       "normalizedKey": "anywhere",
       "translationFa": "هرجا",
       "translationEn": "anywhere",
-      "faReading": "اِnایwاِر",
+      "faReading": "اِنایواِر",
       "partFa": "قید",
       "partEn": "adverb",
       "tone": "blue",

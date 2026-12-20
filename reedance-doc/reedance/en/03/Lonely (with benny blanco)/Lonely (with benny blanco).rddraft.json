@@ -84,7 +84,7 @@
         },
         {
           "surface": "'bout",
-          "translationFa": "'bout",
+          "translationFa": "درباره (about)",
           "translationEn": "'bout"
         },
         {
@@ -107,7 +107,7 @@
         },
         {
           "surface": "strange",
-          "translationFa": "strange",
+          "translationFa": "عجیب",
           "translationEn": "strange"
         }
       ]
@@ -156,7 +156,7 @@
         },
         {
           "surface": "steady",
-          "translationFa": "steady",
+          "translationFa": "پایدار",
           "translationEn": "steady"
         },
         {
@@ -181,7 +181,7 @@
         },
         {
           "surface": "seein'",
-          "translationFa": "seein'",
+          "translationFa": "دیدن",
           "translationEn": "seein'"
         },
         {
@@ -380,7 +380,7 @@
         },
         {
           "surface": "killin'",
-          "translationFa": "killin'",
+          "translationFa": "کشتن",
           "translationEn": "killin'"
         },
         {
@@ -823,7 +823,7 @@
         },
         {
           "surface": "fame",
-          "translationFa": "fame",
+          "translationFa": "شهرت",
           "translationEn": "fame"
         },
         {
@@ -840,7 +840,7 @@
         },
         {
           "surface": "early",
-          "translationFa": "early",
+          "translationFa": "زود",
           "translationEn": "early"
         },
         {
@@ -883,7 +883,7 @@
         },
         {
           "surface": "sick",
-          "translationFa": "sick",
+          "translationFa": "مریض",
           "translationEn": "sick"
         }
       ]
@@ -952,7 +952,7 @@
         },
         {
           "surface": "criticized",
-          "translationFa": "criticized",
+          "translationFa": "انتقاد شد",
           "translationEn": "criticized"
         },
         {
@@ -993,7 +993,7 @@
         },
         {
           "surface": "idiot",
-          "translationFa": "idiot",
+          "translationFa": "احمق",
           "translationEn": "idiot"
         },
         {
@@ -1851,9 +1851,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "تو آینه نگاه کن.",
-        "translationFa": "Look in the mirror.",
-        "translationEn": "تو آینه نگاه کن."
+        "text": "She looked in the mirror and smiled.",
+        "translationFa": "تو آینه نگاه کرد و لبخند زد.",
+        "translationEn": "She looked in the mirror and smiled."
       }
     },
     {
@@ -2478,7 +2478,7 @@
       "normalizedKey": "changed",
       "translationFa": "تغییرکرد",
       "translationEn": "changed",
-      "faReading": "چاِیnجd",
+      "faReading": "چاِینجد",
       "partFa": "چندکارکردی",
       "partEn": "verb (past)/adjective",
       "tone": "blue",
@@ -2649,7 +2649,7 @@
       "normalizedKey": "calm",
       "translationFa": "آرامش؛ آرام",
       "translationEn": "calm",
-      "faReading": "kآm",
+      "faReading": "کآم",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -2761,7 +2761,7 @@
       "normalizedKey": "nobody",
       "translationFa": "هیچ‌کس",
       "translationEn": "nobody",
-      "faReading": "nاُوbآdای",
+      "faReading": "ناُوبآدای",
       "partFa": "ضمیر نامعین",
       "partEn": "indefinite pronoun",
       "tone": "blue",
@@ -3214,7 +3214,7 @@
       "normalizedKey": "past",
       "translationFa": "گذشته",
       "translationEn": "past",
-      "faReading": "pاَst",
+      "faReading": "پاَست",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -3231,7 +3231,7 @@
       "normalizedKey": "house",
       "translationFa": "خانه",
       "translationEn": "house",
-      "faReading": "hاَوs",
+      "faReading": "هاَوس",
       "partFa": "اسم",
       "partEn": "noun",
       "tone": "blue",
@@ -4055,9 +4055,9 @@
       "partEn": "noun",
       "tone": "amber",
       "example": {
-        "text": "وقتی بچه بودم.",
-        "translationFa": "When I was a kid.",
-        "translationEn": "وقتی بچه بودم."
+        "text": "The kids played outside.",
+        "translationFa": "بچه‌ها بیرون بازی کردن.",
+        "translationEn": "The kids played outside."
       }
     }
   ],
