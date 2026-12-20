@@ -5909,5 +5909,134 @@
       "translationFa": "از کنار نگام کرد و لبخند زد.",
       "translationEn": "She gave me a side glance and smiled."
     }
+  },
+  "en:son": {
+    "lexemeId": "en:son",
+    "lemma": "son",
+    "normalizedKey": "son",
+    "translationFa": "پسر",
+    "translationEn": "son (of a parent)",
+    "ipa": "/sʌn/",
+    "faReading": "سان",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "My son is learning to ride a bike.",
+      "translationFa": "پسرم داره دوچرخه سواری یاد می‌گیره.",
+      "translationEn": "My son is learning to ride a bike."
+    },
+    "synonyms": [
+      {
+        "text": "boy",
+        "translationFa": "پسر",
+        "translationEn": "boy",
+        "faReading": "بُوی",
+        "noteFa": "عمومی‌تر",
+        "noteEn": "more general"
+      }
+    ]
+  },
+  "en:billion": {
+    "lexemeId": "en:billion",
+    "lemma": "billion",
+    "normalizedKey": "billion",
+    "translationFa": "میلیارد",
+    "translationEn": "billion",
+    "ipa": "/ˈbɪljən/",
+    "faReading": "بیلیون",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "The city has a billion bright lights.",
+      "translationFa": "اون شهر یه میلیارد چراغ روشن داره.",
+      "translationEn": "The city has a billion bright lights."
+    }
+  },
+  "en:cream": {
+    "lexemeId": "en:cream",
+    "lemma": "cream",
+    "normalizedKey": "cream",
+    "translationFa": "خامه؛ کرم",
+    "translationEn": "cream (dairy) or skin cream",
+    "ipa": "/kriːm/",
+    "faReading": "کریم",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "She put cream in her coffee this morning.",
+      "translationFa": "امروز صبح خامه تو قهوه‌اش ریخت.",
+      "translationEn": "She put cream in her coffee this morning."
+    }
+  },
+  "en:jaw": {
+    "lexemeId": "en:jaw",
+    "lemma": "jaw",
+    "normalizedKey": "jaw",
+    "translationFa": "آرواره، فک",
+    "translationEn": "jaw",
+    "ipa": "/dʒɔː/",
+    "faReading": "جاو",
+    "partFa": "اسم",
+    "partEn": "noun",
+    "tone": "amber",
+    "example": {
+      "text": "He hurt his jaw in the accident.",
+      "translationFa": "تو تصادف آرواره‌اش آسیب دید.",
+      "translationEn": "He hurt his jaw in the accident."
+    }
+  },
+  "en:exist": {
+    "lexemeId": "en:exist",
+    "lemma": "exist",
+    "normalizedKey": "exist",
+    "translationFa": "وجود داشتن، هست بودن",
+    "translationEn": "to be",
+    "ipa": "/ɪɡˈzɪst/",
+    "faReading": "اگزیست",
+    "partFa": "فعل",
+    "partEn": "other",
+    "tone": "blue",
+    "example": {
+      "text": "Do you think ghosts really exist?",
+      "translationFa": "فکر می‌کنی ارواح واقعاً وجود دارن؟",
+      "translationEn": "Do you think ghosts really exist?"
+    }
+  },
+  "en:na": {
+    "lexemeId": "en:na",
+    "lemma": "na",
+    "normalizedKey": "na",
+    "translationFa": "نه (در ترانه)",
+    "translationEn": "no, not at all (in songs)",
+    "ipa": "/nɑː/",
+    "faReading": "نا",
+    "partFa": "حرف ندا",
+    "partEn": "interjection",
+    "tone": "apricot",
+    "example": {
+      "text": "Na, I don't think that's a good idea.",
+      "translationFa": "نه، فکر نمی‌کنم فکر خوبی باشه.",
+      "translationEn": "Na, I don't think that's a good idea."
+    }
+  },
+  "en:na-na": {
+    "lexemeId": "en:na-na",
+    "lemma": "na-na",
+    "normalizedKey": "na-na",
+    "translationFa": "نا-نا (آواز)",
+    "translationEn": "na-na (vocalization)",
+    "ipa": "/ˈnɑː ˌnɑː/",
+    "faReading": "نا-نا",
+    "partFa": "حرفِ تعجب",
+    "partEn": "interjection",
+    "tone": "mint",
+    "example": {
+      "text": "The baby babbled na-na all day long.",
+      "translationFa": "نوزاد تمام روز نا-نا می‌گفت.",
+      "translationEn": "The baby babbled na-na all day long."
+    }
   }
 }
