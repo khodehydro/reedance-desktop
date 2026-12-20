@@ -301,6 +301,12 @@ export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
   if (!lesson.release) throw new Error("lesson.json has no release block");
   const gapLevel = (level: "easy" | "medium" | "hard"): number => lesson.gapFill?.levels?.[level]?.filter((row) => row.tokens.length > 0).length ?? 0;
   const boxes = lesson.voices?.boxes ?? [];
+  // Presence contract (docs/interop/ANDROID_VOICES_FA.md): the pack carries the
+  // voices block and the `voice.<ext>` entry together or not at all, so "has a
+  // playable teacher voice" = boxes AND audio. Android hides the whole voices
+  // UI off this flag; a block without audio can never come out of the exporter
+  // (V11) and must not be advertised here either.
+  const hasVoice = boxes.length > 0 && !!lesson.voices?.audio;
   return {
     ...base("song", lesson.songId, lesson, lesson.release.contentVersionCode, facts),
     songId: lesson.songId,
@@ -310,7 +316,7 @@ export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
     durationMs: lesson.media.audio.durationMs,
     credits: { audio: lesson.credits.audio, lyrics: lesson.credits.lyrics, ...(lesson.credits.cover ? { cover: lesson.credits.cover } : {}) },
     has: {
-      voices: boxes.length > 0,
+      voices: hasVoice,
       gapFill: !!lesson.gapFill,
       echo: (lesson.echo?.lineIds.length ?? 0) > 0,
       highlights: !!lesson.highlights,
@@ -333,7 +339,7 @@ export function songCatalog(lesson: Lesson, facts: PackFacts): SongCatalog {
     grammar: lesson.grammar.map(grammar),
     sentences: lesson.sentences.map(sentence),
     notes: lesson.notes.map(note),
-    voices: boxes.length
+    voices: hasVoice
       ? {
           teacher: { nameFa: lesson.voices?.teacher?.nameFa ?? null, gender: lesson.voices?.teacher?.gender ?? null },
           totalDurationMs: lesson.voices?.audio?.durationMs ?? 0,

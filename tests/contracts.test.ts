@@ -8,7 +8,8 @@ import { fromBase64Url } from "../src/main/crypto/pack";
 import { newAjv, validateDraftStructure, validateLessonStructure, validateLessonSemantics } from "../src/main/validation";
 import { catalogForPack } from "../src/main/packCatalog";
 import { embeddedPackKey } from "../src/main/crypto/appkey";
-import { catalogBytes } from "../src/shared/catalog";
+import { catalogBytes, songCatalog, type PackFacts } from "../src/shared/catalog";
+import type { SongVoices } from "../src/shared/songVoices";
 import type { Lesson } from "../src/shared/types";
 
 const fixtures = path.join(__dirname, "..", "contracts", "fixtures");
@@ -96,4 +97,48 @@ test("catalog.json (1.0.73): the three samples follow contracts/catalog.schema.j
   const packFile = path.join(fixtures, "android-packs", "reeview", "v000002.rdpack");
   const rebuilt = catalogBytes(catalogForPack("reeview", fs.readFileSync(packFile), "v000002.rdpack", embeddedPackKey()));
   assert.equal(rebuilt, readBytes(path.join("catalog", "reeview.catalog.json")).toString("utf8"));
+});
+
+test("presence contract (1.0.78): catalog has.voices follows the voice audio, never just the boxes", () => {
+  // docs/interop/ANDROID_VOICES_FA.md: Android hides the whole voices UI off
+  // this flag, so "boxes without a take" must not read as "has voices".
+  const base = readJson("lesson.json") as Lesson;
+  base.release = { contentVersionCode: 1, displayVersion: "1.0.0" };
+  const facts: PackFacts = {
+    fileName: "v000001.rdpack",
+    sizeBytes: 1024,
+    sha256: "0".repeat(64),
+    encryptionKeyId: "enc-test-v1",
+    entries: [],
+    storage: { keptBytes: 1024, removableBytes: 0 },
+    cover: null,
+  };
+  const voiceBox = {
+    id: "v-1",
+    titleFa: "یک نکته",
+    focus: "meaning",
+    noteFa: "توضیح نکته",
+    scriptFa: "متن معلم",
+    checks: [{ id: "c-1", kind: "choice", promptFa: "سؤال", translationFa: "معنی", options: [], correctId: "o-1" }],
+  };
+  const withoutVoices = songCatalog(structuredClone(base), facts);
+  assert.equal(withoutVoices.has.voices, false, "a lesson without the voices block has no voices");
+  assert.equal(withoutVoices.voices, null);
+
+  const published = structuredClone(base);
+  published.voices = {
+    version: 1,
+    teacher: { nameFa: "مدرس", gender: "woman" },
+    audio: { path: "voice.mp3", mimeType: "audio/mpeg", durationMs: 9000, sha256: "0".repeat(64) },
+    boxes: [voiceBox],
+  } as unknown as SongVoices;
+  const full = songCatalog(published, facts);
+  assert.equal(full.has.voices, true, "boxes + audio → has.voices");
+  assert.equal(full.voices?.totalDurationMs, 9000);
+
+  const noAudio = structuredClone(published);
+  delete (noAudio.voices as SongVoices).audio;
+  const broken = songCatalog(noAudio, facts);
+  assert.equal(broken.has.voices, false, "boxes without audio are not a voice the app could play");
+  assert.equal(broken.voices, null);
 });
