@@ -67,7 +67,7 @@
     {
       "id": "line-2",
       "text": "Meet me on the floor tonight (get up, get up, get up)",
-      "translationFa": "امشب روی پیست به من ملحق شو (بلند شو، بلند شو، بلند شو)",
+      "translationFa": "امشب وسطِ رقص بیا پیشم (بلند شو، بلند شو، بلند شو)",
       "translationEn": "Meet me on the floor tonight (get up, get up, get up)",
       "tokens": [
         {
@@ -147,7 +147,7 @@
     {
       "id": "line-3",
       "text": "Show me how to move like the water (get up, get up)",
-      "translationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "translationFa": "بهم یاد بده چطوری مثلِ آب تکون بخورم (بلند شو، بلند شو)",
       "translationEn": "Show me how to move like the water (get up, get up)",
       "tokens": [
         {
@@ -227,7 +227,7 @@
     {
       "id": "line-4",
       "text": "In between the dancin' lights (get up)",
-      "translationFa": "بینِ چراغ‌های رقص (بلند شو)",
+      "translationFa": "لابلای نورهای رقصان (بلند شو)",
       "translationEn": "In between the dancing lights (get up)",
       "tokens": [
         {
@@ -347,7 +347,7 @@
     {
       "id": "line-7",
       "text": "I wanna be nowhere but here with you now",
-      "translationFa": "نمی‌خوام جایی باشم جز اینجا، الان با تو",
+      "translationFa": "الان هیچ‌جا نمی‌خوام باشم، جز اینجا کنار تو",
       "translationEn": "I wanna be nowhere but here with you now",
       "tokens": [
         {
@@ -409,7 +409,7 @@
     {
       "id": "line-8",
       "text": "I wanna be one in the space",
-      "translationFa": "می‌خوام یه نفر با تو باشم تو این فضا",
+      "translationFa": "می‌خوام تو این فضا با تو یکی بشم",
       "translationEn": "I wanna be one in the space",
       "tokens": [
         {
@@ -459,7 +459,7 @@
     {
       "id": "line-9",
       "text": "I wanna be tangled and wrapped in your cloud",
-      "translationFa": "می‌خوام درهم و گره‌خورده تو ابرِ تو باشم",
+      "translationFa": "می‌خوام تو ابرِ تو گره بخورم و بپیچم",
       "translationEn": "I wanna be tangled and wrapped in your cloud",
       "tokens": [
         {
@@ -571,7 +571,7 @@
     {
       "id": "line-11",
       "text": "Well, tomorrow can wait, freezin' time in this place",
-      "translationFa": "خب، فردا می‌تونه صبر کنه، زمان رو تو اینجا یخ می‌زنیم",
+      "translationFa": "خب، فردا می‌تونه صبر کنه، اینجا زمان رو نگه می‌داریم",
       "translationEn": "Well, tomorrow can wait, freezin' time in this place",
       "tokens": [
         {
@@ -633,7 +633,7 @@
     {
       "id": "line-12",
       "text": "'Til the sun is awake, be like a magnet on me",
-      "translationFa": "تا وقتی خورشید بیداره، مثلِ یه آهنربا روی من باش",
+      "translationFa": "تا خورشید بیدار شه، مثل آهنربا بهم بچسب",
       "translationEn": "'Til the sun is awake, be like a magnet on me",
       "tokens": [
         {
@@ -707,7 +707,7 @@
     {
       "id": "line-13",
       "text": "I don't care what they say, we can do it our way",
-      "translationFa": "اهمیتی نمی‌دم چی می‌گن، می‌تونیم به روشِ خودمون انجامش بدیم",
+      "translationFa": "مهم نیست چی می‌گن، می‌تونیم به روش خودمون انجامش بدیم",
       "translationEn": "I don't care what they say, we can do it our way",
       "tokens": [
         {
@@ -893,7 +893,7 @@
     {
       "id": "line-16",
       "text": "Meet me on the floor tonight (get up, get up, get up)",
-      "translationFa": "امشب روی پیست به من ملحق شو (بلند شو، بلند شو، بلند شو)",
+      "translationFa": "امشب وسطِ رقص بیا پیشم (بلند شو، بلند شو، بلند شو)",
       "translationEn": "Meet me on the floor tonight (get up, get up, get up)",
       "tokens": [
         {
@@ -973,7 +973,7 @@
     {
       "id": "line-17",
       "text": "Show me how to move like the water (get up, get up)",
-      "translationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "translationFa": "بهم یاد بده چطوری مثلِ آب تکون بخورم (بلند شو، بلند شو)",
       "translationEn": "Show me how to move like the water (get up, get up)",
       "tokens": [
         {
@@ -1053,7 +1053,7 @@
     {
       "id": "line-18",
       "text": "In between the dancin' lights (get up)",
-      "translationFa": "بینِ چراغ‌های رقص (بلند شو)",
+      "translationFa": "لابلای نورهای رقصان (بلند شو)",
       "translationEn": "In between the dancin' lights (get up)",
       "tokens": [
         {
@@ -1419,7 +1419,7 @@
     {
       "id": "line-27",
       "text": "Well, tomorrow can wait, freezin' time in this place",
-      "translationFa": "خب، فردا می‌تونه صبر کنه، زمان رو تو اینجا یخ می‌زنیم",
+      "translationFa": "خب، فردا می‌تونه صبر کنه، اینجا زمان رو نگه می‌داریم",
       "translationEn": "Well, tomorrow can wait, freezin' time in this place",
       "tokens": [
         {
@@ -1481,7 +1481,7 @@
     {
       "id": "line-28",
       "text": "'Til the sun is awake, be like a magnet on me",
-      "translationFa": "تا وقتی خورشید بیداره، مثلِ یه آهنربا روی من باش",
+      "translationFa": "تا خورشید بیدار شه، مثل آهنربا بهم بچسب",
       "translationEn": "'Til the sun is awake, be like a magnet on me",
       "tokens": [
         {
@@ -1555,7 +1555,7 @@
     {
       "id": "line-29",
       "text": "I don't care what they say, we can do it our way",
-      "translationFa": "اهمیتی نمی‌دم چی می‌گن، می‌تونیم به روشِ خودمون انجامش بدیم",
+      "translationFa": "مهم نیست چی می‌گن، می‌تونیم به روش خودمون انجامش بدیم",
       "translationEn": "I don't care what they say, we can do it our way",
       "tokens": [
         {
@@ -1741,7 +1741,7 @@
     {
       "id": "line-32",
       "text": "Meet me on the floor tonight (get up, get up, get up)",
-      "translationFa": "امشب روی پیست به من ملحق شو (بلند شو، بلند شو، بلند شو)",
+      "translationFa": "امشب وسطِ رقص بیا پیشم (بلند شو، بلند شو، بلند شو)",
       "translationEn": "Meet me on the floor tonight (get up, get up, get up)",
       "tokens": [
         {
@@ -1821,7 +1821,7 @@
     {
       "id": "line-33",
       "text": "Show me how to move like the water (get up, get up)",
-      "translationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "translationFa": "بهم یاد بده چطوری مثلِ آب تکون بخورم (بلند شو، بلند شو)",
       "translationEn": "Show me how to move like the water (get up, get up)",
       "tokens": [
         {
@@ -1901,7 +1901,7 @@
     {
       "id": "line-34",
       "text": "In between the dancin' lights (get up)",
-      "translationFa": "بینِ چراغ‌های رقص (بلند شو)",
+      "translationFa": "لابلای نورهای رقصان (بلند شو)",
       "translationEn": "In between the dancin' lights (get up)",
       "tokens": [
         {
@@ -2045,7 +2045,7 @@
     {
       "id": "line-37",
       "text": "Meet me on the floor tonight (get up, get up, get up)",
-      "translationFa": "امشب روی پیست به من ملحق شو (بلند شو، بلند شو، بلند شو)",
+      "translationFa": "امشب وسطِ رقص بیا پیشم (بلند شو، بلند شو، بلند شو)",
       "translationEn": "Meet me on the floor tonight (get up, get up, get up)",
       "tokens": [
         {
@@ -2125,7 +2125,7 @@
     {
       "id": "line-38",
       "text": "Show me how to move like the water (get up, get up)",
-      "translationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "translationFa": "بهم یاد بده چطوری مثلِ آب تکون بخورم (بلند شو، بلند شو)",
       "translationEn": "Show me how to move like the water (get up, get up)",
       "tokens": [
         {
@@ -2205,7 +2205,7 @@
     {
       "id": "line-39",
       "text": "In between the dancin' lights (get up)",
-      "translationFa": "بینِ چراغ‌های رقص (بلند شو)",
+      "translationFa": "لابلای نورهای رقصان (بلند شو)",
       "translationEn": "In between the dancin' lights (get up)",
       "tokens": [
         {

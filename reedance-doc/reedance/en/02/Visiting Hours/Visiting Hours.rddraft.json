@@ -401,7 +401,7 @@
     {
       "id": "line-7",
       "text": "The little ones will grow, and I'll still drink your favourite wine",
-      "translationFa": "بچه‌ها بزرگ می‌شوند و من هنوز شرابِ محبوبت رو می‌نوشم",
+      "translationFa": "بچه‌ها بزرگ می‌شن و من هنوز شرابِ محبوبت رو می‌نوشم",
       "translationEn": "The little ones will grow, and I'll still drink your favourite wine",
       "tokens": [
         {
@@ -780,7 +780,7 @@
     {
       "id": "line-13",
       "text": "I haven't a clue how I'd even raise them",
-      "translationFa": "اصلاً نمی‌دانم چطور باید بزرگشان کنم",
+      "translationFa": "اصلاً نمی‌دونم چطور باید بزرگشون کنم",
       "translationEn": "I haven't a clue how I'd even raise them",
       "tokens": [
         {
@@ -1454,7 +1454,7 @@
     {
       "id": "line-24",
       "text": "And make it on my own",
-      "translationFa": "و خودم از پسِ زندگی برمی‌آیم",
+      "translationFa": "و خودم از پسِ زندگی برمیام",
       "translationEn": "And make it on my own",
       "tokens": [
         {

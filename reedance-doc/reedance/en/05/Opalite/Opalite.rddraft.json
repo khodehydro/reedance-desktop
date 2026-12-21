@@ -274,7 +274,7 @@
     {
       "id": "line-5",
       "text": "And all the perfect couples said, \"When you know, you know\"",
-      "translationFa": "و همهٔ زوجای بی‌نقص می‌گفتن: «وقتی بدانی، می‌دانی»",
+      "translationFa": "و همهٔ زوجای بی‌نقص می‌گفتن: «وقتی بدونی، می‌دونی»",
       "translationEn": "And all the perfect couples said: when you know, you know",
       "tokens": [
         {
@@ -348,7 +348,7 @@
     {
       "id": "line-6",
       "text": "And, \"When you don't, you don't\"",
-      "translationFa": "و «وقتی ندانی، نمی‌دانی»",
+      "translationFa": "و «وقتی ندونی، نمی‌دونی»",
       "translationEn": "And: when you don't, you don't",
       "tokens": [
         {

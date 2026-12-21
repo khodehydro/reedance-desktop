@@ -10,7 +10,7 @@
  *
  *   node scripts/review-lyric-translations.mjs           # grouped report
  *   node scripts/review-lyric-translations.mjs --json     # candidates as JSON
- *   node scripts/review-lyric-translations.mjs --only idioms,ff,anomaly
+ *   node scripts/review-lyric-translations.mjs --only idioms,ff,anomaly,register
  *
  * Checks:
  *  - idioms: English lines matching common idioms that must not be translated
@@ -19,6 +19,8 @@
  *            gloss is wrong in this meaning (control ≠ remote control …).
  *  - anomaly: mechanically broken Persian: copied English, Latin letters,
  *            Arabic ي/ك, extreme length ratio.
+ *  - register: written-style (کتابی) verbs — a song subtitle should read in
+ *            colloquial Persian (می‌خوام، نمی‌دونم), not «می‌خواهم/نمی‌دانم».
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -255,6 +257,25 @@ function anomalyChecks(en, fa) {
   return flags;
 }
 
+/**
+ * Written-style (کتابی) verbs in a song subtitle: pop lyrics read in colloquial
+ * Persian (می‌خوام، نمی‌دونم، میگه …); «می‌خواهم / نمی‌دانم / می‌گویند» makes the
+ * line feel translated rather than sung. A review flag, not an error — some
+ * songs genuinely sit in a formal register.
+ */
+const FORMAL = [
+  "می‌خواهم", "نمی‌خواهم", "می‌خواهی", "نمی‌خواهی", "می‌خواهند", "نمی‌خواهند",
+  "نمی‌دانم", "نمی‌دانی", "می‌دانم", "می‌دانی", "می‌دانند",
+  "می‌گویم", "می‌گویی", "می‌گویند",
+  "می‌روم", "می‌روی", "می‌آیم", "می‌آیی", "می‌روند",
+  "می‌شود", "می‌شوند", "می‌کند", "می‌کنند",
+  "می‌توانم", "نمی‌توانم", "می‌توانی", "نمی‌توانی", "می‌توانند",
+  "می‌بینند", "هستند", "نمی‌گذارند", "می‌گذرانیم", "می‌گذرانم",
+];
+function registerCheck(fa) {
+  return FORMAL.filter((word) => fa.includes(word));
+}
+
 const args = process.argv.slice(2);
 const asJson = args.includes("--json");
 const onlyArg = args.find((a) => a.startsWith("--only="))?.slice(7);
@@ -262,7 +283,7 @@ const only = onlyArg ? new Set(onlyArg.split(",")) : null;
 const want = (name) => !only || only.has(name);
 
 const dirs = readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory());
-const candidates = { idioms: [], ff: [], anomaly: [] };
+const candidates = { idioms: [], ff: [], anomaly: [], register: [] };
 let lines = 0;
 
 for (const dir of dirs) {
@@ -301,6 +322,10 @@ for (const dir of dirs) {
       if (want("anomaly")) {
         const flags = anomalyChecks(en, fa);
         if (flags.length) candidates.anomaly.push({ ...ref, match: flags.join(",") });
+      }
+      if (want("register")) {
+        const words = registerCheck(fa);
+        if (words.length) candidates.register.push({ ...ref, match: words.join(",") });
       }
     }
   }

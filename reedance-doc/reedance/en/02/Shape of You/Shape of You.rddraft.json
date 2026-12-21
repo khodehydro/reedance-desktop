@@ -95,7 +95,7 @@
     {
       "id": "line-2",
       "text": "So the bar is where I go",
-      "translationFa": "پس من به بار می‌روم",
+      "translationFa": "پس من میرم بار",
       "translationEn": "So the bar is where I go",
       "tokens": [
         {
@@ -250,7 +250,7 @@
     {
       "id": "line-5",
       "text": "You come over and start up a conversation with just me",
-      "translationFa": "می‌آیی و فقط با من سر صحبت رو باز می‌کنی",
+      "translationFa": "میای و فقط با من سر صحبت رو باز می‌کنی",
       "translationEn": "You come over and start up a conversation with just me",
       "tokens": [
         {
@@ -1817,7 +1817,7 @@
     {
       "id": "line-35",
       "text": "We're going out on our first date (mm-mm)",
-      "translationFa": "برای اولین قرارمان بیرون می‌رویم",
+      "translationFa": "برای اولین قرارمون بیرون میریم",
       "translationEn": "We're going out on our first date (mm-mm)",
       "tokens": [
         {
@@ -1869,7 +1869,7 @@
     {
       "id": "line-36",
       "text": "But you and me are thrifty, so go all-you-can-eat",
-      "translationFa": "اما صرفه‌جوییم، پس به رستورانِ سلفِ نامحدود می‌رویم",
+      "translationFa": "اما کم‌خرجیم، پس به رستورانِ سلفِ نامحدود میریم",
       "translationEn": "But you and me are thrifty, so go all-you-can-eat",
       "tokens": [
         {
@@ -2213,7 +2213,7 @@
     {
       "id": "line-41",
       "text": "Tell the driver make the radio play",
-      "translationFa": "به راننده می‌گوییم رادیو رو روشن کند",
+      "translationFa": "به راننده میگیم رادیو رو روشن کنه",
       "translationEn": "Tell the driver make the radio play",
       "tokens": [
         {
