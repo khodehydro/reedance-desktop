@@ -6767,7 +6767,7 @@
     {
       "lexemeId": "en:meaning",
       "lemma": "meaning",
-      "normalizedKey": "meaning",
+      "normalizedKey": "meanings",
       "translationFa": "معنا",
       "translationEn": "meaning",
       "faReading": "مایناِنگ",
@@ -7939,7 +7939,7 @@
     {
       "lexemeId": "en:answer",
       "lemma": "answer",
-      "normalizedKey": "answer",
+      "normalizedKey": "answers",
       "translationFa": "پاسخ",
       "translationEn": "answer",
       "faReading": "اَنساِر",

@@ -9005,8 +9005,8 @@
     },
     {
       "lexemeId": "en:done",
-      "lemma": "do",
-      "normalizedKey": "do",
+      "lemma": "done",
+      "normalizedKey": "done",
       "translationFa": "انجام‌شده",
       "translationEn": "do",
       "ipa": "/dʌn/",

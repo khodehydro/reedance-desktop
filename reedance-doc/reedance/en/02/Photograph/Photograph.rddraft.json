@@ -7242,7 +7242,7 @@
     {
       "lexemeId": "en:til",
       "lemma": "till",
-      "normalizedKey": "till",
+      "normalizedKey": "til",
       "translationFa": "تا، تا زمانی که",
       "translationEn": "till / until",
       "ipa": "/tɪl/",
@@ -7744,7 +7744,7 @@
     {
       "lexemeId": "en:swear",
       "lemma": "swear",
-      "normalizedKey": "swear",
+      "normalizedKey": "swearin'",
       "translationFa": "قسم خوردن",
       "translationEn": "to swear",
       "ipa": "/swɛər/",
@@ -8112,7 +8112,7 @@
     {
       "lexemeId": "en:fit",
       "lemma": "fit",
-      "normalizedKey": "fit",
+      "normalizedKey": "fits",
       "translationFa": "جا دادن، انداختن",
       "translationEn": "to fit",
       "ipa": "/fɪt/",

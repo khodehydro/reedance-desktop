@@ -4442,7 +4442,7 @@
     {
       "lexemeId": "en:year",
       "lemma": "years",
-      "normalizedKey": "years",
+      "normalizedKey": "year",
       "translationFa": "سال",
       "translationEn": "years",
       "ipa": "/jɪərz/",
@@ -4626,7 +4626,7 @@
     {
       "lexemeId": "en:friend",
       "lemma": "friends",
-      "normalizedKey": "friends",
+      "normalizedKey": "friend",
       "translationFa": "دوست",
       "translationEn": "friend",
       "ipa": "/frɛnd/",
@@ -4858,7 +4858,7 @@
     {
       "lexemeId": "en:find",
       "lemma": "found",
-      "normalizedKey": "found",
+      "normalizedKey": "find",
       "translationFa": "پیدا کردن",
       "translationEn": "to find",
       "ipa": "/faɪnd/",
@@ -5982,7 +5982,7 @@
     {
       "lexemeId": "en:make",
       "lemma": "made",
-      "normalizedKey": "made",
+      "normalizedKey": "make",
       "translationFa": "ساختن، پیدا کردن",
       "translationEn": "to make",
       "ipa": "/meɪk/",
@@ -6475,7 +6475,7 @@
     {
       "lexemeId": "en:break",
       "lemma": "broke",
-      "normalizedKey": "broke",
+      "normalizedKey": "break",
       "translationFa": "شکستن",
       "translationEn": "to break",
       "ipa": "/breɪk/",
@@ -6608,7 +6608,7 @@
     {
       "lexemeId": "en:run",
       "lemma": "running",
-      "normalizedKey": "running",
+      "normalizedKey": "run",
       "translationFa": "دویدن، فرار کردن",
       "translationEn": "to run",
       "ipa": "/rʌn/",
@@ -6727,7 +6727,7 @@
     {
       "lexemeId": "en:taste",
       "lemma": "tasted",
-      "normalizedKey": "tasted",
+      "normalizedKey": "taste",
       "translationFa": "چشیدن، طعم",
       "translationEn": "to taste",
       "ipa": "/teɪst/",
@@ -6897,7 +6897,7 @@
     {
       "lexemeId": "en:roll",
       "lemma": "rolled",
-      "normalizedKey": "rolled",
+      "normalizedKey": "roll",
       "translationFa": "غلت زدن، لغزیدن",
       "translationEn": "to roll",
       "ipa": "/roʊl/",
@@ -7013,7 +7013,7 @@
     {
       "lexemeId": "en:young",
       "lemma": "younger",
-      "normalizedKey": "younger",
+      "normalizedKey": "young",
       "translationFa": "جوان، جوون",
       "translationEn": "young",
       "ipa": "/jʌŋ/",
@@ -7030,7 +7030,7 @@
     {
       "lexemeId": "en:lose",
       "lemma": "lost",
-      "normalizedKey": "lost",
+      "normalizedKey": "lose",
       "translationFa": "گم کردن، از دست دادن",
       "translationEn": "to lose",
       "ipa": "/luːz/",
@@ -7282,7 +7282,7 @@
     {
       "lexemeId": "en:see",
       "lemma": "seen",
-      "normalizedKey": "seen",
+      "normalizedKey": "see",
       "translationFa": "دیدن",
       "translationEn": "to see",
       "ipa": "/siː/",
@@ -7398,7 +7398,7 @@
     {
       "lexemeId": "en:grow",
       "lemma": "grown",
-      "normalizedKey": "grown",
+      "normalizedKey": "grow",
       "translationFa": "بزرگ شدن",
       "translationEn": "to grow",
       "ipa": "/ɡroʊ/",
@@ -7630,7 +7630,7 @@
     {
       "lexemeId": "en:drive",
       "lemma": "driving",
-      "normalizedKey": "driving",
+      "normalizedKey": "drive",
       "translationFa": "رانندگی کردن",
       "translationEn": "to drive",
       "ipa": "/draɪv/",
@@ -7749,7 +7749,7 @@
     {
       "lexemeId": "en:lane",
       "lemma": "lanes",
-      "normalizedKey": "lanes",
+      "normalizedKey": "lane",
       "translationFa": "جادهٔ باریک، لاین",
       "translationEn": "lane",
       "ipa": "/leɪn/",
@@ -7766,7 +7766,7 @@
     {
       "lexemeId": "en:sing",
       "lemma": "singing",
-      "normalizedKey": "singing",
+      "normalizedKey": "sing",
       "translationFa": "آواز خواندن",
       "translationEn": "to sing",
       "ipa": "/sɪŋ/",
@@ -8145,7 +8145,7 @@
     {
       "lexemeId": "en:watch",
       "lemma": "watched",
-      "normalizedKey": "watched",
+      "normalizedKey": "watch",
       "translationFa": "تماشا کردن",
       "translationEn": "to watch",
       "ipa": "/wɒtʃ/",
@@ -8669,7 +8669,7 @@
     {
       "lexemeId": "en:pay",
       "lemma": "paid",
-      "normalizedKey": "paid",
+      "normalizedKey": "pay",
       "translationFa": "پرداخت کردن، حقوق دادن",
       "translationEn": "to pay",
       "ipa": "/peɪ/",
@@ -9173,7 +9173,7 @@
     {
       "lexemeId": "en:kid",
       "lemma": "kids",
-      "normalizedKey": "kids",
+      "normalizedKey": "kid",
       "translationFa": "بچه",
       "translationEn": "kid",
       "ipa": "/kɪd/",

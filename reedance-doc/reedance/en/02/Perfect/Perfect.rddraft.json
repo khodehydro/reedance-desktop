@@ -4747,8 +4747,8 @@
     },
     {
       "lexemeId": "en:cause",
-      "lemma": "because",
-      "normalizedKey": "because",
+      "lemma": "cause",
+      "normalizedKey": "cause",
       "translationFa": "چون، چون",
       "translationEn": "because (’cause, informal)",
       "ipa": "/kɔːz/",

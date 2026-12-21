@@ -7535,7 +7535,7 @@
     {
       "lexemeId": "en:break",
       "lemma": "broken",
-      "normalizedKey": "broken",
+      "normalizedKey": "break",
       "translationFa": "شکستن",
       "translationEn": "to break",
       "ipa": "/breɪk/",
@@ -9558,7 +9558,7 @@
     {
       "lexemeId": "en:build",
       "lemma": "building",
-      "normalizedKey": "building",
+      "normalizedKey": "build",
       "translationFa": "ساختن",
       "translationEn": "to build",
       "ipa": "/bɪld/",
