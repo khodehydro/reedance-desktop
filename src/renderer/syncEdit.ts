@@ -69,6 +69,56 @@ export function effectiveEnd(ids: readonly string[], marks: EditMap, id: string,
 
 const own = (startMs: number | null, endMs: number | null): EditMark => ({ startMs, endMs });
 
+/** How far past a line the scope shows when its automatic end would run to the audio tail. */
+export const SCOPE_TAIL_SPAN_MS = 6000;
+
+export interface ScopeWindow {
+  fromMs: number;
+  toMs: number;
+}
+
+/**
+ * The scope's window: the previous timed line's start → the next line's end
+ * around the selection. An automatic end that would fall through to the audio
+ * duration (the selection, or the next line, is the last placed one) is capped
+ * to a slice after its own start — a half-synced song must never zoom the
+ * whole rest of the track into the window as one unadjustable package.
+ */
+export function scopeWindow(
+  ids: readonly string[],
+  marks: EditMap,
+  selectedId: string,
+  playheadMs: number,
+  durationMs: number,
+  padMs: number,
+): ScopeWindow {
+  const index = ids.indexOf(selectedId);
+  const selectedStart = marks[selectedId]?.startMs ?? null;
+  const previousId = previousTimed(ids, marks, selectedId);
+  let nextId: string | null = null;
+  for (let at = index + 1; at < ids.length; at += 1) {
+    if (marks[ids[at]]?.startMs != null) {
+      nextId = ids[at];
+      break;
+    }
+  }
+  /** `effectiveEnd`, but the "audio duration" fallthrough becomes a bounded tail slice. */
+  const viewEnd = (id: string): number | null => {
+    const end = effectiveEnd(ids, marks, id, durationMs);
+    if (end === null) return null;
+    if (durationMs > 0 && end >= durationMs && marks[id]?.endMs == null) {
+      return Math.min(durationMs, (marks[id]?.startMs ?? 0) + SCOPE_TAIL_SPAN_MS);
+    }
+    return end;
+  };
+  const anchorFrom = (previousId ? marks[previousId].startMs : null) ?? selectedStart ?? playheadMs;
+  const anchorTo =
+    (nextId ? viewEnd(nextId) : null) ?? (selectedStart !== null ? viewEnd(selectedId) : null) ?? anchorFrom + 4000;
+  const fromMs = Math.max(0, anchorFrom - padMs);
+  const toMs = Math.max(fromMs + 800, durationMs > 0 ? Math.min(durationMs, anchorTo + padMs) : anchorTo + padMs);
+  return { fromMs, toMs };
+}
+
 /**
  * Start of `id` at `ms`. Refused before (or on) the previous timed start and
  * at / after the next one. A previous recorded end that would overlap is cut

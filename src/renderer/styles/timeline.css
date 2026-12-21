@@ -248,12 +248,13 @@
   --clip-edge: #b79cff;
 }
 
-/* Locked clips: visible, but the pointer goes straight through to the track. */
+/* Unselected clips: dimmed, but clickable — a click selects that line (and
+   still moves the playhead, like the track under them). */
 .tl-clip.is-locked {
-  pointer-events: none;
   opacity: 0.62;
   filter: saturate(0.7);
   box-shadow: none;
+  cursor: pointer;
 }
 
 .tl-clip.is-selected {

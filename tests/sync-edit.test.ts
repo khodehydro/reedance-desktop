@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { autoEnd, clearLine, effectiveEnd, moveBoundary, moveLine, nextOf, nudge, previousTimed, rippleShift, setEnd, setStart, unconfirmedIds, type EditMap } from "../src/renderer/syncEdit";
+import { autoEnd, clearLine, effectiveEnd, moveBoundary, moveLine, nextOf, nudge, previousTimed, rippleShift, scopeWindow, SCOPE_TAIL_SPAN_MS, setEnd, setStart, unconfirmedIds, type EditMap } from "../src/renderer/syncEdit";
 
 /** 1.0.43: the simulator's line-by-line sync edits keep the lesson order. */
 
@@ -102,4 +102,33 @@ test("boundary: moving where one line ends and the next starts keeps the two tog
   assert.deepEqual(moveBoundary(ids, base(), "l2", 1050, D), { ok: false, error: "before-previous", limitMs: 1080 });
   assert.equal(previousTimed(ids, base(), "l3"), "l2");
   assert.equal(previousTimed(ids, base(), "l1"), null);
+});
+
+test("the scope window stays a close-up: an automatic end at the audio tail is capped, never the whole rest", () => {
+  const long = 60_000;
+  const marks: EditMap = {
+    l1: { startMs: 1000, endMs: 2500 },
+    l2: { startMs: 3000, endMs: null },
+    l3: { startMs: 5000, endMs: null },
+    l4: { startMs: null, endMs: null },
+  };
+  // Recorded next end: previous start → next end ± pad (the designed window).
+  const recorded: EditMap = { ...marks, l3: { startMs: 5000, endMs: 6000 } };
+  assert.deepEqual(scopeWindow(ids, recorded, "l2", 0, D, 500), { fromMs: 500, toMs: 6500 });
+  // The last timed line's automatic end would run to the audio tail (60 s):
+  // the window caps it to a slice after the line instead of swallowing the rest.
+  const tail = scopeWindow(ids, marks, "l3", 0, long, 500);
+  assert.equal(tail.toMs, 5000 + SCOPE_TAIL_SPAN_MS + 500);
+  assert.ok(tail.toMs < long, "the tail of the song stays out of the window");
+  assert.equal(tail.fromMs, 2500, "the previous line's start still anchors the left edge");
+  // Same cap through the next line (it is the last placed one, end automatic).
+  const viaNext = scopeWindow(ids, marks, "l2", 0, long, 500);
+  assert.equal(viaNext.toMs, 5000 + SCOPE_TAIL_SPAN_MS + 500);
+  assert.ok(viaNext.toMs < long);
+  // A recorded end at the real tail is content, not the fallthrough: no cap.
+  const toEnd: EditMap = { ...marks, l3: { startMs: 5000, endMs: 59_000 } };
+  assert.equal(scopeWindow(ids, toEnd, "l3", 0, long, 500).toMs, 59_500);
+  // Nothing timed: the window hangs around the playhead.
+  const empty: EditMap = { l1: { startMs: null, endMs: null }, l2: { startMs: null, endMs: null }, l3: { startMs: null, endMs: null }, l4: { startMs: null, endMs: null } };
+  assert.deepEqual(scopeWindow(ids, empty, "l1", 2000, D, 500), { fromMs: 1500, toMs: 6500 });
 });

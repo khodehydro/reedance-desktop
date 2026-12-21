@@ -115,3 +115,13 @@ export function isBlockingProblem(problem: TimingProblem, kind: "song" | "reetal
   if (problem === "overlaps-next") return kind === "reetalk";
   return true;
 }
+
+/**
+ * Order violations between neighbouring lines. Songs tolerate an overlap at
+ * export time, but on the timeline an overlap is what fuses a line with the
+ * lines after it into one uneditable block — so both editors always flag it,
+ * even when `isBlockingProblem` says the pack would still ship.
+ */
+export function isOrderProblem(problem: TimingProblem): boolean {
+  return problem === "overlaps-next" || problem === "starts-before-previous";
+}

@@ -3,11 +3,11 @@ import { ArrowDownToLine, ArrowLeftRight, ArrowRightFromLine, ArrowRightToLine, 
 import { alternateLineLanguage, type DraftContent, type LyricSyncLoad, type MarkSource, type ProjectDetail } from "@shared/types";
 import { countReasons, LOW_SYNC_CONFIDENCE, mergeTimings, skipReasonLabel, type LyricSyncSkip, type TimelineSlot } from "@shared/lyricsync";
 import { languageName } from "../lineLanguage";
-import { isBlockingProblem, problemLabel, resolveTimings, type ResolvedTiming } from "@shared/timing";
+import { isBlockingProblem, isOrderProblem, problemLabel, resolveTimings, type ResolvedTiming } from "@shared/timing";
 import { api } from "../api";
 import { useLang } from "../i18n";
 import { formatMs, parseTimecode } from "../format";
-import { clipBounds, estimateLineMs, hasRoom, MIN_CLIP_MS, type ClipBounds } from "../timelineMath";
+import { canStartAt, clipBounds, estimateLineMs, hasRoom, MIN_CLIP_MS, type ClipBounds } from "../timelineMath";
 import { AudioTimeline, type AudioTimelineHandle, type DropPayload, type TimelineClip } from "./AudioTimeline";
 import { Badge, Button, Callout, Mono, useToast } from "./ui";
 import type { AutoSyncReason, AutoSyncRunResult } from "@shared/types";
@@ -98,11 +98,14 @@ function marksFrom(lines: TimelineLine[], detail: ProjectDetail): MarkMap {
  * - Lines start off the timeline, in the line list. Drag a line onto the
  *   timeline to create its clip there; it becomes the selected clip.
  * - Only the selected clip is editable: drag its body to move it, its edges
- *   to set the exact start and end. Every other clip is locked, so nothing
- *   already synced can be nudged by accident. Select another line from the
- *   list (or J/K) to edit it.
+ *   to set the exact start and end — nothing already synced can be nudged by
+ *   accident. A click on any other clip selects its line (and still moves
+ *   the playhead), so the list and J/K are not the only way in.
  * - A clip can only sit inside the gap between its placed neighbours, so the
- *   line order the pack needs is kept by construction.
+ *   line order the pack needs is kept by construction — and M and E obey the
+ *   same gap: a start outside it is refused, an end is held at the next
+ *   line's start. An overlap would fuse a line with the lines after it into
+ *   one uneditable block, so it is refused (and flagged when an import brings one).
  * - Sync by ear still works: M = start of the selected line at the playhead
  *   (then the next line), E = end of the line being played.
  * - Undo/redo (Ctrl+Z / Ctrl+Shift+Z) for every edit; debounced save sends
@@ -285,12 +288,32 @@ export function TimelineTab({
         }
         start = total - 1;
       }
+      // The gap rule (the same one a drop and a drag obey): the start sits between
+      // the placed neighbours and before this line's own recorded end. A start
+      // outside the gap would fuse this line with its neighbours into one block.
+      const bounds = boundsFor(lineId);
+      const slot: ClipBounds = !hasRoom(bounds, MIN_CLIP_MS)
+        ? { lower: 0, upper: total > 0 ? total : Number.MAX_SAFE_INTEGER } // legacy violations: editable against the whole audio, like a drag
+        : current.endMs !== null
+          ? { lower: bounds.lower, upper: Math.min(bounds.upper, current.endMs - MIN_CLIP_MS) }
+          : bounds;
+      if (!canStartAt(slot, start, MIN_CLIP_MS)) {
+        const upperLabel = slot.upper >= Number.MAX_SAFE_INTEGER ? t("پایان صوت", "the audio end") : formatMs(slot.upper);
+        toast.push(
+          t(
+            `سطر ${lineNumber(lineId)} اینجا شروع نمی‌شود: باید بین ${formatMs(slot.lower)} و ${upperLabel} باشد.`,
+            `Line ${lineNumber(lineId)} cannot start here: it must sit between ${formatMs(slot.lower)} and ${upperLabel}.`,
+          ),
+          "bad",
+        );
+        return false;
+      }
       // A start at/after the recorded end makes that end stale: drop it.
       const end = current.endMs !== null && current.endMs <= start ? null : current.endMs;
       update(lineId, { startMs: start, endMs: end });
       return true;
     },
-    [update, lineNumber, t, toast, effectiveDuration],
+    [update, lineNumber, t, toast, effectiveDuration, boundsFor],
   );
 
   /** Validated end write. */
@@ -306,7 +329,13 @@ export function TimelineTab({
         return false;
       }
       const total = effectiveDuration();
-      const end = Math.min(Math.round(value), total > 0 ? total : Number.MAX_SAFE_INTEGER);
+      // Held at the next placed line's start (else the audio end) — the same
+      // ceiling a trim drag uses, so E can never create an overlap block.
+      const bounds = boundsFor(lineId);
+      const ceiling = total > 0 ? Math.min(bounds.upper, total) : Number.MAX_SAFE_INTEGER;
+      let end = Math.round(value);
+      const clamped = end > ceiling;
+      if (clamped) end = ceiling;
       if (end <= current.startMs) {
         toast.push(
           t(`سطر ${lineNumber(lineId)}: پایان باید بعد از شروع (${formatMs(current.startMs)}) باشد.`, `Line ${lineNumber(lineId)}: the end must come after the start (${formatMs(current.startMs)}).`),
@@ -315,9 +344,12 @@ export function TimelineTab({
         return false;
       }
       update(lineId, { ...current, endMs: end });
+      if (clamped) {
+        toast.push(t("پایان به شروع سطر بعد / پایان صوت محدود شد.", "The end was held at the next line's start / the audio end."), "info");
+      }
       return true;
     },
-    [update, lineNumber, t, toast, effectiveDuration],
+    [update, lineNumber, t, toast, effectiveDuration, boundsFor],
   );
 
   /** Puts a line on the timeline (drop or "place at playhead") and selects it. */
@@ -336,7 +368,7 @@ export function TimelineTab({
       if (!line) return;
       const bounds = boundsFor(lineId);
       const at = now();
-      if (!hasRoom(bounds) || at < bounds.lower || at > bounds.upper - MIN_CLIP_MS) {
+      if (!canStartAt(bounds, at, MIN_CLIP_MS)) {
         toast.push(
           t(
             `سطر ${lineNumber(lineId)} اینجا جا نمی‌شود: باید بین ${formatMs(bounds.lower)} و ${formatMs(bounds.upper)} باشد.`,
@@ -596,7 +628,7 @@ export function TimelineTab({
             endMs: Math.max(timing.endMs, timing.startMs + 1),
             endDerived: timing.endSource !== "recorded",
             selected: timing.id === selectedId,
-            problem: timing.problems.some((problem) => problem !== "no-start" && isBlockingProblem(problem, projectKind)),
+            problem: timing.problems.some((problem) => problem !== "no-start" && (isBlockingProblem(problem, projectKind) || isOrderProblem(problem))),
             tone: line?.tone ?? ((timing.index % 2) as 0 | 1),
             review: !!review[timing.id] || importedLow.has(timing.id),
           };
@@ -1066,6 +1098,7 @@ export function TimelineTab({
         clips={clips}
         boundsFor={boundsFor}
         onClipCommit={onClipCommit}
+        onSelect={(id) => selectLine(id, { seek: false })}
         extraControls={historyControls}
       />
 
@@ -1448,7 +1481,7 @@ const BinRow = memo(function BinRow({
   const importedLow = !!imported && !imported.reviewed && (imported.confidence ?? 0) < LOW_SYNC_CONFIDENCE;
   const placed = timing?.startMs !== null && timing?.startMs !== undefined;
   const problems = (timing?.problems ?? []).filter((problem) => problem !== "no-start");
-  const blocking = problems.some((problem) => isBlockingProblem(problem, projectKind));
+  const blocking = problems.some((problem) => isBlockingProblem(problem, projectKind) || isOrderProblem(problem));
   const classes = [
     "line-row",
     placed ? "is-placed" : "is-unplaced",

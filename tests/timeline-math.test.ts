@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  canStartAt,
   clampView,
   clipBounds,
   editClip,
@@ -8,6 +9,7 @@ import {
   fitZoom,
   MAX_ZOOM,
   placeClip,
+  revealView,
   rulerLabel,
   rulerStep,
   snapTo,
@@ -104,4 +106,21 @@ test("the dropped clip length follows the sentence length", () => {
   assert.equal(estimateLineMs("Hi"), 1200);
   assert.equal(estimateLineMs("Nice to meet you too, Amir."), 600 + 6 * 380);
   assert.equal(estimateLineMs(Array.from({ length: 40 }, () => "word").join(" ")), 7000);
+});
+
+test("a start fits only inside the gap — the drop, the drag and M share one rule", () => {
+  const bounds = { lower: 1000, upper: 5000 };
+  assert.equal(canStartAt(bounds, 1000), true, "at the previous end");
+  assert.equal(canStartAt(bounds, 4920), true, "at the latest start that still leaves a min clip");
+  assert.equal(canStartAt(bounds, 999), false, "inside the previous line");
+  assert.equal(canStartAt(bounds, 4921), false, "would collide with the next line");
+  assert.equal(canStartAt({ lower: 1000, upper: 1050 }, 1000), false, "a gap with no room refuses everything");
+});
+
+test("revealing pans only when the range or its start is out of view — a duration-long auto end never yanks the view", () => {
+  const view = { startMs: 1000, zoom: 100 }; // width 800 → span 8000 ms
+  assert.equal(revealView(view, 800, 3000, 5000), view, "a visible short range is untouched");
+  assert.deepEqual(revealView(view, 800, 20_000, 21_000), { startMs: 16_500, zoom: 100 }, "an out-of-view short range is centred");
+  assert.equal(revealView(view, 800, 5000, 999_999), view, "a duration-long auto end with its start visible does not move the view");
+  assert.deepEqual(revealView(view, 800, 20_000, 999_999), { startMs: 19_200, zoom: 100 }, "a huge range only brings its start in");
 });

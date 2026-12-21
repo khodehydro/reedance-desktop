@@ -10,6 +10,7 @@ import {
   MAX_ZOOM,
   MIN_CLIP_MS,
   placeClip,
+  revealView,
   rulerLabel,
   rulerStep,
   snapTo,
@@ -92,6 +93,8 @@ interface AudioTimelineProps {
   boundsFor?: (id: string) => ClipBounds;
   /** The selected clip was moved/trimmed. `endMs` null = keep the end automatic. */
   onClipCommit?: (id: string, startMs: number, endMs: number | null) => void;
+  /** A clip was clicked to select its line (the click still moves the playhead). */
+  onSelect?: (id: string) => void;
   /** Extra controls rendered at the end of the transport bar (undo/redo…). */
   extraControls?: React.ReactNode;
 }
@@ -272,11 +275,12 @@ interface DropPreview extends Placement {
  *   waveform comes from min/max pyramids of the decoded samples.
  * - One time scale: ruler, waveform, clips, playhead and pointer all use the
  *   same `ms ↔ x` mapping, against the decoder-measured duration.
- * - Only the selected clip is editable (body = move, edges = trim). Other
- *   clips are locked: clicks on them only move the playhead.
+ * - Only the selected clip is editable (body = move, edges = trim). Clicking
+ *   any other clip selects its line — the click still moves the playhead, so
+ *   scrubbing over the clip track behaves exactly as it always did.
  */
 export const AudioTimeline = forwardRef<AudioTimelineHandle, AudioTimelineProps>(function AudioTimeline(
-  { projectId, kind, durationMs, onDurationReported, onTimeUpdate, shortcuts = false, compact = false, clips, boundsFor, onClipCommit, extraControls },
+  { projectId, kind, durationMs, onDurationReported, onTimeUpdate, shortcuts = false, compact = false, clips, boundsFor, onClipCommit, onSelect, extraControls },
   ref,
 ): React.ReactElement {
   const { t } = useLang();
@@ -665,12 +669,9 @@ export const AudioTimeline = forwardRef<AudioTimelineHandle, AudioTimelineProps>
 
   const reveal = useCallback(
     (ms: number, endMs?: number) => {
-      const current = viewRef.current;
-      const span = (widthRef.current / current.zoom) * 1000;
-      const end = endMs ?? ms;
-      if (ms >= current.startMs && end <= current.startMs + span) return;
-      if (end - ms < span * 0.8) setView({ ...current, startMs: ms - (span - (end - ms)) / 2 });
-      else setView({ ...current, startMs: ms - span * 0.1 });
+      // revealView never yanks the view for a duration-long auto end: only the
+      // start has to be visible, and it already is in the common case.
+      setView(revealView(viewRef.current, widthRef.current, ms, endMs));
     },
     [setView],
   );
@@ -873,6 +874,19 @@ export const AudioTimeline = forwardRef<AudioTimelineHandle, AudioTimelineProps>
       event,
     );
   };
+
+  /** Click on any (unselected) clip: select its line, and keep the scrub the track used to do. */
+  const onClipPointer = useCallback(
+    (event: React.PointerEvent, clip: TimelineClip): void => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      onSelect?.(clip.id);
+      startWindowGesture({ kind: "scrub" }, event);
+      processPointer();
+    },
+    [onSelect, startWindowGesture, processPointer],
+  );
 
   const onOverviewDown = (event: React.PointerEvent): void => {
     if (event.button !== 0) return;
@@ -1112,6 +1126,7 @@ export const AudioTimeline = forwardRef<AudioTimelineHandle, AudioTimelineProps>
               view={view}
               width={width}
               onClipDown={onClipDown}
+              onClipSelect={onClipPointer}
               t={t}
             />
             {dropPreview && (
@@ -1164,6 +1179,7 @@ const ClipLayer = memo(function ClipLayer({
   view,
   width,
   onClipDown,
+  onClipSelect,
   t,
 }: {
   clips: TimelineClip[];
@@ -1171,6 +1187,7 @@ const ClipLayer = memo(function ClipLayer({
   view: View;
   width: number;
   onClipDown: (event: React.PointerEvent, clip: TimelineClip, mode: EditMode) => void;
+  onClipSelect: (event: React.PointerEvent, clip: TimelineClip) => void;
   t: Translate;
 }): React.ReactElement {
   const span = (width / Math.max(0.0001, view.zoom)) * 1000;
@@ -1206,7 +1223,7 @@ const ClipLayer = memo(function ClipLayer({
             className={classes}
             data-clip-id={clip.id}
             style={{ transform: `translateX(${shownLeft}px)`, width: Math.max(3, shownRight - shownLeft) }}
-            onPointerDown={clip.selected ? (event) => onClipDown(event, clip, "move") : undefined}
+            onPointerDown={clip.selected ? (event) => onClipDown(event, clip, "move") : (event) => onClipSelect(event, clip)}
             title={`${clip.number}. ${clip.text}\n${formatMs(live.startMs)} → ${formatMs(live.endMs)}${live.endDerived ? ` (${t("پایان خودکار", "automatic end")})` : ""}`}
           >
             <span className="tl-clip-label">

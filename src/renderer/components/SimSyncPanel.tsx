@@ -21,7 +21,7 @@ import {
   Undo2,
 } from "lucide-react";
 import type { ProjectDetail } from "@shared/types";
-import { isBlockingProblem, problemLabel, resolveTimings, type ResolvedTiming } from "@shared/timing";
+import { isBlockingProblem, isOrderProblem, problemLabel, resolveTimings, type ResolvedTiming } from "@shared/timing";
 import { LOW_SYNC_CONFIDENCE } from "@shared/lyricsync";
 import { api } from "../api";
 import { useLang } from "../i18n";
@@ -37,6 +37,7 @@ import {
   nudge,
   previousTimed,
   rippleShift,
+  scopeWindow,
   setEnd,
   setStart,
   unconfirmedIds,
@@ -366,6 +367,10 @@ export type ClipTone = "ok" | "pending" | "low" | "bad";
  *   limit the order allows. One drag = one undo step.
  * - Click a clip to edit that line, double-click to hear it; click the
  *   waveform to seek. + / − zoom out to more lines.
+ * - The window is a close-up: previous start → next end around the
+ *   selection. An automatic end at the audio tail (the last placed line)
+ *   shows a bounded slice after it, never the whole rest of the track as
+ *   one package.
  */
 function SyncScope({
   wave,
@@ -416,23 +421,7 @@ function SyncScope({
   }, []);
 
   /* The window: previous line start → next line end around the selected line (stable while dragging). */
-  const index = ids.indexOf(selectedId);
-  const selectedStart = marks[selectedId]?.startMs ?? null;
-  const previousId = previousTimed(ids, marks, selectedId);
-  let nextId: string | null = null;
-  for (let at = index + 1; at < ids.length; at += 1) {
-    if (marks[ids[at]]?.startMs != null) {
-      nextId = ids[at];
-      break;
-    }
-  }
-  const anchorFrom = (previousId ? marks[previousId].startMs : null) ?? selectedStart ?? playheadMs;
-  const anchorTo =
-    (nextId ? effectiveEnd(ids, marks, nextId, durationMs) : null) ??
-    (selectedStart !== null ? effectiveEnd(ids, marks, selectedId, durationMs) : null) ??
-    anchorFrom + 4000;
-  const fromMs = Math.max(0, anchorFrom - padMs);
-  const toMs = Math.max(fromMs + 800, durationMs > 0 ? Math.min(durationMs, anchorTo + padMs) : anchorTo + padMs);
+  const { fromMs, toMs } = scopeWindow(ids, marks, selectedId, playheadMs, durationMs, padMs);
   const msPerPx = (toMs - fromMs) / width;
   const x = useCallback((ms: number) => (ms - fromMs) / msPerPx, [fromMs, msPerPx]);
   const msAt = useCallback((px: number) => Math.round(fromMs + px * msPerPx), [fromMs, msPerPx]);
@@ -584,8 +573,13 @@ function SyncScope({
   };
   const clipAt = (px: number): string | null => {
     const ms = msAt(px);
-    const hit = resolved.find((item) => item.startMs !== null && item.endMs !== null && ms >= item.startMs && ms < item.endMs);
-    return hit?.id ?? null;
+    // Topmost first: overlapping clips are drawn in index order, so the line
+    // the pointer lands on visually is the last match, not the earliest.
+    for (let at = resolved.length - 1; at >= 0; at -= 1) {
+      const item = resolved[at];
+      if (item.startMs !== null && item.endMs !== null && ms >= item.startMs && ms < item.endMs) return item.id;
+    }
+    return null;
   };
 
   const onDown = (event: React.PointerEvent<HTMLCanvasElement>): void => {
@@ -793,7 +787,10 @@ export function SimSyncPanel({
   const shownEnd = timed ? effectiveEnd(ids, marks, selectedId, durationMs) : null;
   const unconfirmed = useMemo(() => unconfirmedIds(ids, marks, reviewed), [ids, marks, reviewed]);
   const problemIds = useMemo(
-    () => timings.filter((item) => item.problems.some((problem) => problem !== "no-start" && isBlockingProblem(problem, kind))).map((item) => item.id),
+    () =>
+      timings
+        .filter((item) => item.problems.some((problem) => problem !== "no-start" && (isBlockingProblem(problem, kind) || isOrderProblem(problem))))
+        .map((item) => item.id),
     [timings, kind],
   );
   const untimedIds = useMemo(() => timings.filter((item) => item.startMs === null).map((item) => item.id), [timings]);

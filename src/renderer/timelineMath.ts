@@ -53,6 +53,11 @@ export function hasRoom(bounds: ClipBounds, minClipMs = MIN_CLIP_MS): boolean {
   return bounds.upper - bounds.lower >= minClipMs;
 }
 
+/** Whether a line may start at `at` inside `bounds` — the gap rule a drop, a drag and M all share. */
+export function canStartAt(bounds: ClipBounds, at: number, minClipMs = MIN_CLIP_MS): boolean {
+  return hasRoom(bounds, minClipMs) && at >= bounds.lower && at <= bounds.upper - minClipMs;
+}
+
 const clamp = (value: number, low: number, high: number): number => Math.max(low, Math.min(high, value));
 
 /** Typical spoken length of a line, used as the clip length on drop. */
@@ -147,6 +152,23 @@ export function snapTo(ms: number, targets: readonly number[], thresholdMs: numb
     }
   }
   return best;
+}
+
+/**
+ * Pans (never zooms) so `[ms, end]` is visible. A range wider than the view
+ * only needs its *start* visible: a selected line whose automatic end runs to
+ * the audio duration must not yank the view every time it is selected.
+ */
+export function revealView(view: View, widthPx: number, ms: number, endMs?: number): View {
+  const span = (widthPx / Math.max(0.0001, view.zoom)) * 1000;
+  const end = endMs ?? ms;
+  const range = end - ms;
+  if (range < span * 0.8) {
+    if (ms >= view.startMs && end <= view.startMs + span) return view;
+    return { ...view, startMs: ms - (span - range) / 2 };
+  }
+  if (ms >= view.startMs && ms <= view.startMs + span) return view;
+  return { ...view, startMs: ms - span * 0.1 };
 }
 
 /* ------------------------------------------------------------------ */
