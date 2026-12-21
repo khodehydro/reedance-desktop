@@ -2980,8 +2980,8 @@
     },
     {
       "lexemeId": "en:throw",
-      "lemma": "thrown",
-      "normalizedKey": "thrown",
+      "lemma": "throw",
+      "normalizedKey": "throw",
       "translationFa": "انداختن، استفراغ کردن",
       "translationEn": "to throw up",
       "ipa": "/θroʊ/",

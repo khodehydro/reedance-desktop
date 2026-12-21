@@ -5521,7 +5521,7 @@
     {
       "lexemeId": "en:dying",
       "lemma": "dying",
-      "normalizedKey": "whole",
+      "normalizedKey": "dying",
       "translationFa": "مردن",
       "translationEn": "dying",
       "ipa": "/ˈdaɪɪŋ/",
@@ -5634,7 +5634,7 @@
     {
       "lexemeId": "en:lying",
       "lemma": "lying",
-      "normalizedKey": "whole",
+      "normalizedKey": "lying",
       "translationFa": "دراز کشیدن",
       "translationEn": "lying",
       "ipa": "/ˈlaɪɪŋ/",

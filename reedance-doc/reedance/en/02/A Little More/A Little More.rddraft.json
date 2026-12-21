@@ -6975,7 +6975,8 @@
           "text": "build",
           "translationFa": "بنا کردن",
           "translationEn": "construct",
-          "faReading": "کانستراوکت"
+          "faReading": "کانستراوکت",
+          "lexemeId": "en:build"
         }
       ]
     },
@@ -7534,7 +7535,7 @@
     },
     {
       "lexemeId": "en:break",
-      "lemma": "broken",
+      "lemma": "break",
       "normalizedKey": "break",
       "translationFa": "شکستن",
       "translationEn": "to break",
@@ -9557,7 +9558,7 @@
     },
     {
       "lexemeId": "en:build",
-      "lemma": "building",
+      "lemma": "build",
       "normalizedKey": "build",
       "translationFa": "ساختن",
       "translationEn": "to build",
@@ -10160,8 +10161,8 @@
     },
     {
       "lexemeId": "en:control",
-      "lemma": "controlling",
-      "normalizedKey": "controlling",
+      "lemma": "control",
+      "normalizedKey": "control",
       "translationFa": "کنترل کردن",
       "translationEn": "to control",
       "ipa": "/kənˈtroʊl/",

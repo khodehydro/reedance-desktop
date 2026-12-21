@@ -2265,8 +2265,8 @@
     },
     {
       "lexemeId": "en:swear",
-      "lemma": "Swearin'",
-      "normalizedKey": "swearin'",
+      "lemma": "swear",
+      "normalizedKey": "swear",
       "translationFa": "قسم خوردن",
       "translationEn": "to swear",
       "ipa": "/swɛr/",
@@ -3685,7 +3685,7 @@
     {
       "lexemeId": "en:dying",
       "lemma": "dying",
-      "normalizedKey": "whole",
+      "normalizedKey": "dying",
       "translationFa": "مردن",
       "translationEn": "dying",
       "ipa": "/ˈdaɪɪŋ/",

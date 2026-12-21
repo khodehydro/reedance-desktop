@@ -4042,8 +4042,8 @@
     },
     {
       "lexemeId": "en:bag",
-      "lemma": "bags",
-      "normalizedKey": "bags",
+      "lemma": "bag",
+      "normalizedKey": "bag",
       "translationFa": "کیسه، کیف",
       "translationEn": "bag",
       "ipa": "/bæɡ/",
@@ -6339,7 +6339,7 @@
     {
       "lexemeId": "en:gold",
       "lemma": "gold",
-      "normalizedKey": "whole",
+      "normalizedKey": "gold",
       "translationFa": "طلا",
       "translationEn": "gold",
       "ipa": "/ɡoʊld/",

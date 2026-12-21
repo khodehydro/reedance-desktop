@@ -9178,7 +9178,7 @@
     {
       "lexemeId": "en:swear",
       "lemma": "swear",
-      "normalizedKey": "swearin'",
+      "normalizedKey": "swear",
       "translationFa": "قسم‌خوردن؛ ناسزاگفتن",
       "translationEn": "swear",
       "faReading": "سواِر",
@@ -9889,7 +9889,7 @@
     {
       "lexemeId": "en:cigarette",
       "lemma": "cigarette",
-      "normalizedKey": "cigarettes",
+      "normalizedKey": "cigarette",
       "translationFa": "سیگار",
       "translationEn": "cigarette",
       "faReading": "ساِگاِراِت",

@@ -2097,7 +2097,7 @@
     {
       "lexemeId": "en:trampoline",
       "lemma": "trampoline",
-      "normalizedKey": "whole",
+      "normalizedKey": "trampoline",
       "translationFa": "ترامپولین",
       "translationEn": "trampoline",
       "ipa": "/ˈtræmpəliːn/",
@@ -2127,7 +2127,7 @@
     {
       "lexemeId": "en:flippin",
       "lemma": "flippin",
-      "normalizedKey": "whole",
+      "normalizedKey": "flippin",
       "translationFa": "پشتک زدن، ورق زدن",
       "translationEn": "flipping",
       "ipa": "/ˈflɪpɪŋ/",
@@ -2333,7 +2333,7 @@
     {
       "lexemeId": "en:land",
       "lemma": "land",
-      "normalizedKey": "whole",
+      "normalizedKey": "land",
       "translationFa": "فرود آمدن، زمین",
       "translationEn": "land",
       "ipa": "/lænd/",
@@ -2784,7 +2784,7 @@
     {
       "lexemeId": "en:suddenly",
       "lemma": "suddenly",
-      "normalizedKey": "whole",
+      "normalizedKey": "suddenly",
       "translationFa": "ناگهان",
       "translationEn": "suddenly",
       "ipa": "/ˈsʌdənli/",
@@ -2842,7 +2842,7 @@
     {
       "lexemeId": "en:erupt",
       "lemma": "erupt",
-      "normalizedKey": "whole",
+      "normalizedKey": "erupt",
       "translationFa": "فوران کردن",
       "translationEn": "erupt",
       "ipa": "/ɪˈrʌpt/",
@@ -2972,7 +2972,7 @@
     {
       "lexemeId": "en:alight",
       "lemma": "alight",
-      "normalizedKey": "whole",
+      "normalizedKey": "alight",
       "translationFa": "فرود آمدن، آتیش گرفتن",
       "translationEn": "alight",
       "ipa": "/əˈlaɪt/",
@@ -3847,7 +3847,7 @@
     {
       "lexemeId": "en:dying",
       "lemma": "dying",
-      "normalizedKey": "whole",
+      "normalizedKey": "dying",
       "translationFa": "مردن",
       "translationEn": "dying",
       "ipa": "/ˈdaɪɪŋ/",
@@ -4110,7 +4110,7 @@
     {
       "lexemeId": "en:splashin",
       "lemma": "splashin",
-      "normalizedKey": "whole",
+      "normalizedKey": "splashin",
       "translationFa": "پاشیدن",
       "translationEn": "splashing",
       "ipa": "/ˈsplæʃɪŋ/",
@@ -4251,7 +4251,7 @@
     {
       "lexemeId": "en:stream",
       "lemma": "stream",
-      "normalizedKey": "whole",
+      "normalizedKey": "stream",
       "translationFa": "نهر، جریان",
       "translationEn": "stream",
       "ipa": "/striːm/",
@@ -4281,7 +4281,7 @@
     {
       "lexemeId": "en:trip",
       "lemma": "trip",
-      "normalizedKey": "whole",
+      "normalizedKey": "trip",
       "translationFa": "لیز خوردن، سفر",
       "translationEn": "trip",
       "ipa": "/trɪp/",
@@ -4793,7 +4793,7 @@
     {
       "lexemeId": "en:ice",
       "lemma": "ice",
-      "normalizedKey": "whole",
+      "normalizedKey": "ice",
       "translationFa": "یخ",
       "translationEn": "ice",
       "ipa": "/aɪs/",
@@ -4883,7 +4883,7 @@
     {
       "lexemeId": "en:solid",
       "lemma": "solid",
-      "normalizedKey": "whole",
+      "normalizedKey": "solid",
       "translationFa": "جامد، محکم",
       "translationEn": "solid",
       "ipa": "/ˈsɑːlɪd/",
@@ -4913,7 +4913,7 @@
     {
       "lexemeId": "en:block",
       "lemma": "block",
-      "normalizedKey": "whole",
+      "normalizedKey": "block",
       "translationFa": "بلوک، قطعه",
       "translationEn": "block",
       "ipa": "/blɑːk/",
@@ -4943,7 +4943,7 @@
     {
       "lexemeId": "en:gold",
       "lemma": "gold",
-      "normalizedKey": "whole",
+      "normalizedKey": "gold",
       "translationFa": "طلا",
       "translationEn": "gold",
       "ipa": "/ɡoʊld/",
@@ -4973,7 +4973,7 @@
     {
       "lexemeId": "en:lying",
       "lemma": "lying",
-      "normalizedKey": "whole",
+      "normalizedKey": "lying",
       "translationFa": "دراز کشیدن",
       "translationEn": "lying",
       "ipa": "/ˈlaɪɪŋ/",

@@ -5721,7 +5721,7 @@
     },
     {
       "lexemeId": "en:friend",
-      "lemma": "Friends",
+      "lemma": "friend",
       "normalizedKey": "friend",
       "translationFa": "دوست",
       "translationEn": "friend",
@@ -7668,7 +7668,7 @@
     },
     {
       "lexemeId": "en:see",
-      "lemma": "seen",
+      "lemma": "see",
       "normalizedKey": "see",
       "translationFa": "دیدن",
       "translationEn": "to see",
@@ -7802,7 +7802,7 @@
     },
     {
       "lexemeId": "en:start",
-      "lemma": "started",
+      "lemma": "start",
       "normalizedKey": "start",
       "translationFa": "شروع کردن",
       "translationEn": "to start",
@@ -8133,7 +8133,7 @@
     },
     {
       "lexemeId": "en:box",
-      "lemma": "boxes",
+      "lemma": "box",
       "normalizedKey": "box",
       "translationFa": "جعبه",
       "translationEn": "box",
@@ -8167,8 +8167,8 @@
     },
     {
       "lexemeId": "en:fit",
-      "lemma": "fits",
-      "normalizedKey": "fits",
+      "lemma": "fit",
+      "normalizedKey": "fit",
       "translationFa": "جا شدن، سازگار بودن",
       "translationEn": "to fit",
       "ipa": "/fɪt/",
@@ -9124,7 +9124,7 @@
     },
     {
       "lexemeId": "en:foot",
-      "lemma": "feet",
+      "lemma": "foot",
       "normalizedKey": "foot",
       "translationFa": "پا",
       "translationEn": "foot",
@@ -9175,7 +9175,7 @@
     },
     {
       "lexemeId": "en:end",
-      "lemma": "ends",
+      "lemma": "end",
       "normalizedKey": "end",
       "translationFa": "تموم شدن، پایان",
       "translationEn": "to end",
@@ -9277,7 +9277,7 @@
     },
     {
       "lexemeId": "en:door",
-      "lemma": "doors",
+      "lemma": "door",
       "normalizedKey": "door",
       "translationFa": "در",
       "translationEn": "door",
@@ -9294,7 +9294,7 @@
     },
     {
       "lexemeId": "en:close",
-      "lemma": "closed",
+      "lemma": "close",
       "normalizedKey": "close",
       "translationFa": "بسته شدن",
       "translationEn": "to close",
@@ -9648,8 +9648,8 @@
     },
     {
       "lexemeId": "en:ending",
-      "lemma": "endings",
-      "normalizedKey": "endings",
+      "lemma": "ending",
+      "normalizedKey": "ending",
       "translationFa": "پایان، آخر",
       "translationEn": "ending",
       "ipa": "/ˈɛndɪŋ/",
@@ -10067,8 +10067,8 @@
     },
     {
       "lexemeId": "en:meaning",
-      "lemma": "meanings",
-      "normalizedKey": "meanings",
+      "lemma": "meaning",
+      "normalizedKey": "meaning",
       "translationFa": "معنی",
       "translationEn": "meaning",
       "ipa": "/ˈmiːnɪŋ/",
@@ -10135,8 +10135,8 @@
     },
     {
       "lexemeId": "en:bag",
-      "lemma": "bags",
-      "normalizedKey": "bags",
+      "lemma": "bag",
+      "normalizedKey": "bag",
       "translationFa": "کیسه، کیف",
       "translationEn": "bag",
       "ipa": "/bæɡ/",
@@ -10152,7 +10152,7 @@
     },
     {
       "lexemeId": "en:waste",
-      "lemma": "wasting",
+      "lemma": "waste",
       "normalizedKey": "waste",
       "translationFa": "هدر دادن، تلف کردن",
       "translationEn": "to waste",
@@ -10486,8 +10486,8 @@
     },
     {
       "lexemeId": "en:cup",
-      "lemma": "cups",
-      "normalizedKey": "cups",
+      "lemma": "cup",
+      "normalizedKey": "cup",
       "translationFa": "لیوان، فنجان",
       "translationEn": "cup",
       "ipa": "/kʌp/",

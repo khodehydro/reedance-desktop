@@ -4567,7 +4567,7 @@
     },
     {
       "lexemeId": "en:light",
-      "lemma": "lights",
+      "lemma": "light",
       "normalizedKey": "light",
       "translationFa": "چراغ، نور",
       "translationEn": "light",
@@ -4635,7 +4635,7 @@
     },
     {
       "lexemeId": "en:time",
-      "lemma": "times",
+      "lemma": "time",
       "normalizedKey": "time",
       "translationFa": "زمان، وقت",
       "translationEn": "time",
@@ -6849,7 +6849,7 @@
     },
     {
       "lexemeId": "en:night",
-      "lemma": "nights",
+      "lemma": "night",
       "normalizedKey": "night",
       "translationFa": "شب",
       "translationEn": "night",
@@ -6866,7 +6866,7 @@
     },
     {
       "lexemeId": "en:end",
-      "lemma": "endin'",
+      "lemma": "end",
       "normalizedKey": "end",
       "translationFa": "تموم شدن، پایان",
       "translationEn": "to end",
@@ -7180,8 +7180,8 @@
     },
     {
       "lexemeId": "en:swear",
-      "lemma": "Swearin'",
-      "normalizedKey": "swearin'",
+      "lemma": "swear",
+      "normalizedKey": "swear",
       "translationFa": "قسم خوردن",
       "translationEn": "to swear",
       "ipa": "/swɛr/",
@@ -7330,7 +7330,7 @@
     },
     {
       "lexemeId": "en:nothing",
-      "lemma": "nothin'",
+      "lemma": "nothing",
       "normalizedKey": "nothing",
       "translationFa": "هیچ‌چیز",
       "translationEn": "nothing",
@@ -7596,7 +7596,7 @@
     },
     {
       "lexemeId": "en:eye",
-      "lemma": "eyes",
+      "lemma": "eye",
       "normalizedKey": "eye",
       "translationFa": "چشم",
       "translationEn": "eye",
@@ -7747,7 +7747,7 @@
     {
       "lexemeId": "en:control",
       "lemma": "control",
-      "normalizedKey": "controlling",
+      "normalizedKey": "control",
       "translationFa": "کنترل",
       "translationEn": "control",
       "ipa": "/kənˈtroʊl/",
@@ -7848,7 +7848,7 @@
     },
     {
       "lexemeId": "en:thing",
-      "lemma": "things",
+      "lemma": "thing",
       "normalizedKey": "thing",
       "translationFa": "چیز، موضوع",
       "translationEn": "thing",
@@ -7982,7 +7982,7 @@
     },
     {
       "lexemeId": "en:look",
-      "lemma": "lookin'",
+      "lemma": "look",
       "normalizedKey": "look",
       "translationFa": "نگاه کردن، دنبال گشتن",
       "translationEn": "to look",
@@ -8200,7 +8200,7 @@
     },
     {
       "lexemeId": "en:happen",
-      "lemma": "happens",
+      "lemma": "happen",
       "normalizedKey": "happen",
       "translationFa": "اتفاق افتادن",
       "translationEn": "to happen",
@@ -8500,7 +8500,7 @@
     },
     {
       "lexemeId": "en:fall",
-      "lemma": "Fallin'",
+      "lemma": "fall",
       "normalizedKey": "fall",
       "translationFa": "افتادن، غلطیدن",
       "translationEn": "to fall",
@@ -8865,7 +8865,7 @@
     },
     {
       "lexemeId": "en:round",
-      "lemma": "'round",
+      "lemma": "round",
       "normalizedKey": "round",
       "translationFa": "دور (around)",
       "translationEn": "round",
@@ -8882,7 +8882,7 @@
     },
     {
       "lexemeId": "en:burn",
-      "lemma": "burned",
+      "lemma": "burn",
       "normalizedKey": "burn",
       "translationFa": "سوزاندن، سوختن",
       "translationEn": "to burn",
@@ -9001,7 +9001,7 @@
     },
     {
       "lexemeId": "en:run",
-      "lemma": "ran",
+      "lemma": "run",
       "normalizedKey": "run",
       "translationFa": "دویدن، تموم شدن",
       "translationEn": "to run",

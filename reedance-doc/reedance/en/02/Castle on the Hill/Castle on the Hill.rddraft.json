@@ -4441,7 +4441,7 @@
     },
     {
       "lexemeId": "en:year",
-      "lemma": "years",
+      "lemma": "year",
       "normalizedKey": "year",
       "translationFa": "سال",
       "translationEn": "years",
@@ -4625,7 +4625,7 @@
     },
     {
       "lexemeId": "en:friend",
-      "lemma": "friends",
+      "lemma": "friend",
       "normalizedKey": "friend",
       "translationFa": "دوست",
       "translationEn": "friend",
@@ -4857,7 +4857,7 @@
     },
     {
       "lexemeId": "en:find",
-      "lemma": "found",
+      "lemma": "find",
       "normalizedKey": "find",
       "translationFa": "پیدا کردن",
       "translationEn": "to find",
@@ -5981,7 +5981,7 @@
     },
     {
       "lexemeId": "en:make",
-      "lemma": "made",
+      "lemma": "make",
       "normalizedKey": "make",
       "translationFa": "ساختن، پیدا کردن",
       "translationEn": "to make",
@@ -6474,7 +6474,7 @@
     },
     {
       "lexemeId": "en:break",
-      "lemma": "broke",
+      "lemma": "break",
       "normalizedKey": "break",
       "translationFa": "شکستن",
       "translationEn": "to break",
@@ -6607,7 +6607,7 @@
     },
     {
       "lexemeId": "en:run",
-      "lemma": "running",
+      "lemma": "run",
       "normalizedKey": "run",
       "translationFa": "دویدن، فرار کردن",
       "translationEn": "to run",
@@ -6726,7 +6726,7 @@
     },
     {
       "lexemeId": "en:taste",
-      "lemma": "tasted",
+      "lemma": "taste",
       "normalizedKey": "taste",
       "translationFa": "چشیدن، طعم",
       "translationEn": "to taste",
@@ -6896,7 +6896,7 @@
     },
     {
       "lexemeId": "en:roll",
-      "lemma": "rolled",
+      "lemma": "roll",
       "normalizedKey": "roll",
       "translationFa": "غلت زدن، لغزیدن",
       "translationEn": "to roll",
@@ -7012,7 +7012,7 @@
     },
     {
       "lexemeId": "en:young",
-      "lemma": "younger",
+      "lemma": "young",
       "normalizedKey": "young",
       "translationFa": "جوان، جوون",
       "translationEn": "young",
@@ -7029,7 +7029,7 @@
     },
     {
       "lexemeId": "en:lose",
-      "lemma": "lost",
+      "lemma": "lose",
       "normalizedKey": "lose",
       "translationFa": "گم کردن، از دست دادن",
       "translationEn": "to lose",
@@ -7281,7 +7281,7 @@
     },
     {
       "lexemeId": "en:see",
-      "lemma": "seen",
+      "lemma": "see",
       "normalizedKey": "see",
       "translationFa": "دیدن",
       "translationEn": "to see",
@@ -7397,7 +7397,7 @@
     },
     {
       "lexemeId": "en:grow",
-      "lemma": "grown",
+      "lemma": "grow",
       "normalizedKey": "grow",
       "translationFa": "بزرگ شدن",
       "translationEn": "to grow",
@@ -7629,7 +7629,7 @@
     },
     {
       "lexemeId": "en:drive",
-      "lemma": "driving",
+      "lemma": "drive",
       "normalizedKey": "drive",
       "translationFa": "رانندگی کردن",
       "translationEn": "to drive",
@@ -7748,7 +7748,7 @@
     },
     {
       "lexemeId": "en:lane",
-      "lemma": "lanes",
+      "lemma": "lane",
       "normalizedKey": "lane",
       "translationFa": "جادهٔ باریک، لاین",
       "translationEn": "lane",
@@ -7765,7 +7765,7 @@
     },
     {
       "lexemeId": "en:sing",
-      "lemma": "singing",
+      "lemma": "sing",
       "normalizedKey": "sing",
       "translationFa": "آواز خواندن",
       "translationEn": "to sing",
@@ -8144,7 +8144,7 @@
     },
     {
       "lexemeId": "en:watch",
-      "lemma": "watched",
+      "lemma": "watch",
       "normalizedKey": "watch",
       "translationFa": "تماشا کردن",
       "translationEn": "to watch",
@@ -8430,8 +8430,8 @@
     },
     {
       "lexemeId": "en:cigarette",
-      "lemma": "cigarettes",
-      "normalizedKey": "cigarettes",
+      "lemma": "cigarette",
+      "normalizedKey": "cigarette",
       "translationFa": "سیگار",
       "translationEn": "cigarette",
       "ipa": "/ˌsɪɡəˈrɛt/",
@@ -8668,7 +8668,7 @@
     },
     {
       "lexemeId": "en:pay",
-      "lemma": "paid",
+      "lemma": "pay",
       "normalizedKey": "pay",
       "translationFa": "پرداخت کردن، حقوق دادن",
       "translationEn": "to pay",
@@ -9053,8 +9053,8 @@
     },
     {
       "lexemeId": "en:throw",
-      "lemma": "thrown",
-      "normalizedKey": "thrown",
+      "lemma": "throw",
+      "normalizedKey": "throw",
       "translationFa": "انداختن، استفراغ کردن",
       "translationEn": "to throw up",
       "ipa": "/θroʊ/",
@@ -9172,7 +9172,7 @@
     },
     {
       "lexemeId": "en:kid",
-      "lemma": "kids",
+      "lemma": "kid",
       "normalizedKey": "kid",
       "translationFa": "بچه",
       "translationEn": "kid",
@@ -9359,8 +9359,8 @@
     },
     {
       "lexemeId": "en:raise",
-      "lemma": "raised",
-      "normalizedKey": "raised",
+      "lemma": "raise",
+      "normalizedKey": "raise",
       "translationFa": "بزرگ کردن، پرورش دادن",
       "translationEn": "to raise",
       "ipa": "/reɪz/",
@@ -9577,8 +9577,8 @@
     },
     {
       "lexemeId": "en:answer",
-      "lemma": "answers",
-      "normalizedKey": "answers",
+      "lemma": "answer",
+      "normalizedKey": "answer",
       "translationFa": "جواب",
       "translationEn": "answer",
       "ipa": "/ˈænsər/",

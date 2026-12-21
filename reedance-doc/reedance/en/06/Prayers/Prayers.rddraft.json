@@ -1806,7 +1806,7 @@
     {
       "lexemeId": "en:pardon",
       "lemma": "pardon",
-      "normalizedKey": "whole",
+      "normalizedKey": "pardon",
       "translationFa": "بخشش، عذرخواهی",
       "translationEn": "pardon",
       "ipa": "/ˈpɑːrdən/",
@@ -2638,7 +2638,7 @@
     {
       "lexemeId": "en:defeat",
       "lemma": "defeat",
-      "normalizedKey": "whole",
+      "normalizedKey": "defeat",
       "translationFa": "شکست دادن، شکست",
       "translationEn": "defeat",
       "ipa": "/dɪˈfiːt/",
@@ -2751,7 +2751,7 @@
     {
       "lexemeId": "en:provide",
       "lemma": "provide",
-      "normalizedKey": "whole",
+      "normalizedKey": "provide",
       "translationFa": "تأمین کردن، فراهم کردن",
       "translationEn": "provide",
       "ipa": "/prəˈvaɪd/",
@@ -3224,7 +3224,7 @@
     {
       "lexemeId": "en:undone",
       "lemma": "undone",
-      "normalizedKey": "whole",
+      "normalizedKey": "undone",
       "translationFa": "از هم پاشیده، ناتمام",
       "translationEn": "undone",
       "ipa": "/ʌnˈdʌnd/",
@@ -4135,7 +4135,7 @@
     {
       "lexemeId": "en:honest",
       "lemma": "honest",
-      "normalizedKey": "whole",
+      "normalizedKey": "honest",
       "translationFa": "صادق، راستگو",
       "translationEn": "honest",
       "ipa": "/ˈɑːnɪst/",
@@ -4336,7 +4336,7 @@
     {
       "lexemeId": "en:plot",
       "lemma": "plot",
-      "normalizedKey": "whole",
+      "normalizedKey": "plot",
       "translationFa": "طرح، داستانِ فیلم",
       "translationEn": "plot",
       "ipa": "/plɑːt/",
@@ -4524,7 +4524,7 @@
     {
       "lexemeId": "en:genie",
       "lemma": "genie",
-      "normalizedKey": "whole",
+      "normalizedKey": "genie",
       "translationFa": "جنیِ چراغ جادو",
       "translationEn": "genie",
       "ipa": "/ˈdʒiːni/",

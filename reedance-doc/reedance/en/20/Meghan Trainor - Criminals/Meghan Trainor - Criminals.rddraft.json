@@ -3987,8 +3987,8 @@
     },
     {
       "lexemeId": "en:swear",
-      "lemma": "Swearin'",
-      "normalizedKey": "swearin'",
+      "lemma": "swear",
+      "normalizedKey": "swear",
       "translationFa": "قسم خوردن",
       "translationEn": "to swear",
       "ipa": "/swɛr/",

@@ -4956,8 +4956,8 @@
     },
     {
       "lexemeId": "en:ending",
-      "lemma": "endings",
-      "normalizedKey": "endings",
+      "lemma": "ending",
+      "normalizedKey": "ending",
       "translationFa": "پایان، آخر",
       "translationEn": "ending",
       "ipa": "/ˈɛndɪŋ/",
@@ -5825,7 +5825,7 @@
     {
       "lexemeId": "en:land",
       "lemma": "land",
-      "normalizedKey": "whole",
+      "normalizedKey": "land",
       "translationFa": "فرود آمدن، زمین",
       "translationEn": "land",
       "ipa": "/lænd/",

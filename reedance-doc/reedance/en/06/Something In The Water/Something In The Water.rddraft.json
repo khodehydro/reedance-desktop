@@ -2572,8 +2572,8 @@
     },
     {
       "lexemeId": "en:swear",
-      "lemma": "Swearin'",
-      "normalizedKey": "swearin'",
+      "lemma": "swear",
+      "normalizedKey": "swear",
       "translationFa": "قسم خوردن",
       "translationEn": "to swear",
       "ipa": "/swɛr/",
@@ -5555,8 +5555,8 @@
     },
     {
       "lexemeId": "en:control",
-      "lemma": "controlling",
-      "normalizedKey": "controlling",
+      "lemma": "control",
+      "normalizedKey": "control",
       "translationFa": "کنترل کردن",
       "translationEn": "to control",
       "ipa": "/kənˈtroʊl/",

@@ -1356,8 +1356,8 @@
     },
     {
       "lexemeId": "en:cup",
-      "lemma": "cups",
-      "normalizedKey": "cups",
+      "lemma": "cup",
+      "normalizedKey": "cup",
       "translationFa": "لیوان، فنجان",
       "translationEn": "cup",
       "ipa": "/kʌp/",

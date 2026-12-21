@@ -4445,7 +4445,7 @@
     },
     {
       "lexemeId": "en:light",
-      "lemma": "lights",
+      "lemma": "light",
       "normalizedKey": "light",
       "translationFa": "چراغ، نور",
       "translationEn": "light",
@@ -7440,7 +7440,7 @@
     },
     {
       "lexemeId": "en:freeze",
-      "lemma": "freezin'",
+      "lemma": "freeze",
       "normalizedKey": "freeze",
       "translationFa": "یخ زدن، متوقف کردن",
       "translationEn": "to freeze",
@@ -7542,7 +7542,7 @@
     },
     {
       "lexemeId": "en:til",
-      "lemma": "'Til",
+      "lemma": "til",
       "normalizedKey": "til",
       "translationFa": "تا (until)",
       "translationEn": "until",

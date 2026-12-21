@@ -3582,7 +3582,7 @@
     },
     {
       "lexemeId": "en:love",
-      "lemma": "loved",
+      "lemma": "love",
       "normalizedKey": "love",
       "translationFa": "دوست داشتن، عشق",
       "translationEn": "to love",
@@ -3899,7 +3899,7 @@
     },
     {
       "lexemeId": "en:live",
-      "lemma": "lived",
+      "lemma": "live",
       "normalizedKey": "live",
       "translationFa": "زندگی کردن",
       "translationEn": "to live",
@@ -4383,7 +4383,7 @@
     },
     {
       "lexemeId": "en:take",
-      "lemma": "takes",
+      "lemma": "take",
       "normalizedKey": "take",
       "translationFa": "برداشتن، گرفتن",
       "translationEn": "to take",
@@ -4666,7 +4666,7 @@
     },
     {
       "lexemeId": "en:memory",
-      "lemma": "memories",
+      "lemma": "memory",
       "normalizedKey": "memory",
       "translationFa": "خاطره",
       "translationEn": "memory",
@@ -5094,7 +5094,7 @@
     },
     {
       "lexemeId": "en:tell",
-      "lemma": "told",
+      "lemma": "tell",
       "normalizedKey": "tell",
       "translationFa": "گفتن، خبر دادن",
       "translationEn": "to tell",
@@ -5374,7 +5374,7 @@
     },
     {
       "lexemeId": "en:make",
-      "lemma": "made",
+      "lemma": "make",
       "normalizedKey": "make",
       "translationFa": "ساختن، درست کردن",
       "translationEn": "to make",
@@ -5866,7 +5866,7 @@
     },
     {
       "lexemeId": "en:flower",
-      "lemma": "flowers",
+      "lemma": "flower",
       "normalizedKey": "flower",
       "translationFa": "گل",
       "translationEn": "flower",
@@ -5900,8 +5900,8 @@
     },
     {
       "lexemeId": "en:throw",
-      "lemma": "threw",
-      "normalizedKey": "thrown",
+      "lemma": "throw",
+      "normalizedKey": "throw",
       "translationFa": "انداختن، ریختن",
       "translationEn": "to throw",
       "ipa": "/θroʊ/",
@@ -6020,7 +6020,7 @@
     {
       "lexemeId": "en:cup",
       "lemma": "cup",
-      "normalizedKey": "cups",
+      "normalizedKey": "cup",
       "translationFa": "فنجان، لیوان",
       "translationEn": "cup",
       "ipa": "/kʌp/",
@@ -6237,7 +6237,7 @@
     },
     {
       "lexemeId": "en:pour",
-      "lemma": "poured",
+      "lemma": "pour",
       "normalizedKey": "pour",
       "translationFa": "ریختن، خالی کردن",
       "translationEn": "to pour",
@@ -6705,7 +6705,7 @@
     },
     {
       "lexemeId": "en:piece",
-      "lemma": "pieces",
+      "lemma": "piece",
       "normalizedKey": "piece",
       "translationFa": "تکه، قطعه",
       "translationEn": "piece",
@@ -6824,7 +6824,7 @@
     },
     {
       "lexemeId": "en:break",
-      "lemma": "broke",
+      "lemma": "break",
       "normalizedKey": "break",
       "translationFa": "شکستن",
       "translationEn": "to break",
@@ -7093,7 +7093,7 @@
     },
     {
       "lexemeId": "en:fall",
-      "lemma": "fell",
+      "lemma": "fall",
       "normalizedKey": "fall",
       "translationFa": "افتادن",
       "translationEn": "to fall",
@@ -7195,7 +7195,7 @@
     },
     {
       "lexemeId": "en:hold",
-      "lemma": "holding",
+      "lemma": "hold",
       "normalizedKey": "hold",
       "translationFa": "نگه داشتن، در آغوش گرفتن",
       "translationEn": "to hold",
@@ -7566,7 +7566,7 @@
     },
     {
       "lexemeId": "en:bed",
-      "lemma": "beds",
+      "lemma": "bed",
       "normalizedKey": "bed",
       "translationFa": "تخت",
       "translationEn": "bed",
