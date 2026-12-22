@@ -139,8 +139,9 @@ test("database v12 moves stored projects, export counts and ReeView film files o
   closeDatabase();
 
   await openDatabase();
-  // v11 moved the old shapes; v12 added project_languages (teaching languages, 1.0.75).
-  assert.equal(get<{ user_version: number }>("PRAGMA user_version;")?.user_version, 12);
+  // v11 moved the old shapes; v12 added project_languages (teaching languages, 1.0.75);
+  // v13 wipes the stale lexeme registry cache (1.0.79).
+  assert.equal(get<{ user_version: number }>("PRAGMA user_version;")?.user_version, 13);
   const detail = getProjectDetail(projectId);
   const content = detail.content as DraftContent;
   assert.equal("idioms" in content, false);

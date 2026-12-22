@@ -343,7 +343,7 @@ const MIGRATIONS: Migration[] = [
       }
     }
   },
-  /* v11 — teaching languages (1.0.75): one translated content file per
+  /* v12 — teaching languages (1.0.75): one translated content file per
      language, stored beside the project so the base content, its hash and
      the approval flow never see it. The pack entry is `lang-<language>.json`. */
   `CREATE TABLE IF NOT EXISTS project_languages(
@@ -356,6 +356,13 @@ const MIGRATIONS: Migration[] = [
     added_at TEXT NOT NULL,
     PRIMARY KEY(project_id, language)
   );`,
+  /* v13 — lexeme registry regeneration (1.0.79): rows written by exports of
+     pre-reconciliation content (e.g. "en:ending" -> "endings") still sit in
+     the pure-cache `lexeme_registry` and block every new export with
+     "lexemeId ... already points to ...; keep lexeme ids stable". Nothing
+     else reads the table and each export re-inserts the rows it needs, so
+     wipe it once here; rows regenerate from the reconciled catalog. */
+  `DELETE FROM lexeme_registry;`,
 ];
 
 export async function openDatabase(): Promise<void> {
