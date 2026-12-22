@@ -597,7 +597,7 @@
     {
       "id": "line-10",
       "text": "Now every day I hate you just a little more",
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفتم",
+      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
       "translationEn": "Now every day I hate you just a little more",
       "tokens": [
         {
@@ -711,7 +711,7 @@
     {
       "id": "line-12",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم",
+      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -1002,7 +1002,7 @@
     {
       "id": "line-18",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم",
+      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -1279,7 +1279,7 @@
         },
         {
           "surface": "scapegoat",
-          "translationFa": "قربونی، کسی که گردنش می‌اندازن",
+          "translationFa": "قربونیِ اشتباهِ دیگران، سپر بلا، کسی که گردنش می‌اندازن",
           "translationEn": "scapegoat",
           "lexemeId": "en:scapegoat"
         },
@@ -2070,7 +2070,7 @@
     {
       "id": "line-35",
       "text": "Now every day I hate you just a little more",
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفتم",
+      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
       "translationEn": "Now every day I hate you just a little more",
       "tokens": [
         {
@@ -2184,7 +2184,7 @@
     {
       "id": "line-37",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم",
+      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -2475,7 +2475,7 @@
     {
       "id": "line-43",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم",
+      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -2895,7 +2895,7 @@
     {
       "id": "line-49",
       "text": "Now every day I hate you just a little more",
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفتم",
+      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
       "translationEn": "Now every day I hate you just a little more",
       "tokens": [
         {
@@ -3009,7 +3009,7 @@
     {
       "id": "line-51",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم",
+      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -3300,7 +3300,7 @@
     {
       "id": "line-57",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم",
+      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -5115,7 +5115,7 @@
               "love",
               "لاو",
               {
-                "fa": "می‌دوست دارم",
+                "fa": "دوست دارم",
                 "en": "I love"
               }
             ],
@@ -5124,7 +5124,7 @@
               "love",
               "لاو",
               {
-                "fa": "می‌دوست داری",
+                "fa": "دوست داری",
                 "en": "you love"
               }
             ],
@@ -5133,7 +5133,7 @@
               "loves",
               "لاوز",
               {
-                "fa": "می‌دوست دارد",
+                "fa": "دوست دارد",
                 "en": "he/she/it loves"
               }
             ],
@@ -5142,7 +5142,7 @@
               "love",
               "لاو",
               {
-                "fa": "می‌دوست داریم",
+                "fa": "دوست داریم",
                 "en": "we love"
               }
             ],
@@ -5151,7 +5151,7 @@
               "love",
               "لاو",
               {
-                "fa": "می‌دوست دارید",
+                "fa": "دوست دارید",
                 "en": "you (plural) love"
               }
             ],
@@ -5160,7 +5160,7 @@
               "love",
               "لاو",
               {
-                "fa": "می‌دوست دارند",
+                "fa": "دوست دارند",
                 "en": "they love"
               }
             ]
@@ -6556,7 +6556,7 @@
               "tell",
               "تِل",
               {
-                "fa": "می‌گوم",
+                "fa": "می‌گویم",
                 "en": "I tell"
               }
             ],
@@ -6565,7 +6565,7 @@
               "tell",
               "تِل",
               {
-                "fa": "می‌گوی",
+                "fa": "می‌گویی",
                 "en": "you tell"
               }
             ],
@@ -6574,7 +6574,7 @@
               "tells",
               "تِلز",
               {
-                "fa": "می‌گود",
+                "fa": "می‌گوید",
                 "en": "he/she/it tells"
               }
             ],
@@ -6583,7 +6583,7 @@
               "tell",
               "تِل",
               {
-                "fa": "می‌گویم",
+                "fa": "می‌گوییم",
                 "en": "we tell"
               }
             ],
@@ -6592,7 +6592,7 @@
               "tell",
               "تِل",
               {
-                "fa": "می‌گوید",
+                "fa": "می‌گویید",
                 "en": "you (plural) tell"
               }
             ],
@@ -6601,7 +6601,7 @@
               "tell",
               "تِل",
               {
-                "fa": "می‌گوند",
+                "fa": "می‌گویند",
                 "en": "they tell"
               }
             ]
@@ -6706,7 +6706,7 @@
               "keep",
               "کیپ",
               {
-                "fa": "می‌نگه دارم",
+                "fa": "نگه می‌دارم",
                 "en": "I keep"
               }
             ],
@@ -6715,7 +6715,7 @@
               "keep",
               "کیپ",
               {
-                "fa": "می‌نگه داری",
+                "fa": "نگه می‌داری",
                 "en": "you keep"
               }
             ],
@@ -6724,7 +6724,7 @@
               "keeps",
               "کیپس",
               {
-                "fa": "می‌نگه دارد",
+                "fa": "نگه می‌دارد",
                 "en": "he/she/it keeps"
               }
             ],
@@ -6733,7 +6733,7 @@
               "keep",
               "کیپ",
               {
-                "fa": "می‌نگه داریم",
+                "fa": "نگه می‌داریم",
                 "en": "we keep"
               }
             ],
@@ -6742,7 +6742,7 @@
               "keep",
               "کیپ",
               {
-                "fa": "می‌نگه دارید",
+                "fa": "نگه می‌دارید",
                 "en": "you (plural) keep"
               }
             ],
@@ -6751,7 +6751,7 @@
               "keep",
               "کیپ",
               {
-                "fa": "می‌نگه دارند",
+                "fa": "نگه می‌دارند",
                 "en": "they keep"
               }
             ]
@@ -8909,7 +8909,7 @@
       "lexemeId": "en:scapegoat",
       "lemma": "scapegoat",
       "normalizedKey": "scapegoat",
-      "translationFa": "قربونی، کسی که گردنش می‌اندازن",
+      "translationFa": "قربونیِ اشتباهِ دیگران، سپر بلا، کسی که گردنش می‌اندازن",
       "translationEn": "scapegoat",
       "ipa": "/ˈskeɪpɡoʊt/",
       "faReading": "اِسکِیپ‌گوت",
@@ -8918,7 +8918,7 @@
       "tone": "amber",
       "example": {
         "text": "He became a scapegoat for the mistake.",
-        "translationFa": "اون بزِ قربانیِ اون اشتباه شد.",
+        "translationFa": "اون بی‌گناه مقصرِ اون اشتباه شد.",
         "translationEn": "He became a scapegoat for the mistake."
       }
     },
@@ -10378,7 +10378,7 @@
       "bodyEn": "Present simple for current truths/habits: I hate you; Life got better; Some things are broken. 'every day' stresses the habit.",
       "example": {
         "text": "Now every day I hate you just a little more.",
-        "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفتم.",
+        "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم.",
         "translationEn": "Now every day I hate you just a little more."
       },
       "lineIds": [
@@ -10547,7 +10547,7 @@
       "bodyEn": "a little more, then more and more and more for gradual escalation. more is the comparative of much/many/hate.",
       "example": {
         "text": "I hate you just a little more and more.",
-        "translationFa": "یه ذره بیشتر و بیشتر ازت متنفتم.",
+        "translationFa": "یه ذره بیشتر و بیشتر ازت متنفرم.",
         "translationEn": "I hate you just a little more and more."
       },
       "lineIds": [
@@ -10726,7 +10726,7 @@
       "id": "s3",
       "kind": "sentence",
       "text": "Now every day I hate you just a little more",
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفتم",
+      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
       "translationEn": "Now every day I hate you just a little more",
       "contextFa": "تشدیدِ تدریجیِ نفرت.",
       "contextEn": "Gradual escalation of hatred.",
@@ -10746,7 +10746,7 @@
       "id": "s5",
       "kind": "expression",
       "text": "every day I hate you just a little more and more and more",
-      "translationFa": "هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم",
+      "translationFa": "هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
       "translationEn": "every day I hate you just a little more and more and more",
       "contextFa": "هم‌خوانی (hook) تکرارشونده.",
       "contextEn": "The repeated hook.",
@@ -11290,7 +11290,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "حالا هر روز یه ذره بیشتر ازت متنفتم",
+          "fa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
           "en": "Now every day I hate you just a little more"
         },
         {
@@ -11360,7 +11360,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم",
+          "fa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
           "en": "But every day I hate you just a little more and more and more"
         },
         {
@@ -11909,7 +11909,7 @@
         "c-1",
         "c-3"
       ],
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم"
+      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم"
     },
     {
       "id": "order-line-49",
@@ -11940,7 +11940,7 @@
         "c-2",
         "c-1"
       ],
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفتم"
+      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم"
     },
     {
       "id": "typing-line-4-you-ve",
@@ -12153,7 +12153,7 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«Now every day I hate you just a little more» یعنی «حالا هر روز یه ذره بیشتر ازت متنفتم»",
+      "explanationFa": "«Now every day I hate you just a little more» یعنی «حالا هر روز یه ذره بیشتر ازت متنفرم»",
       "explanationEn": "\"Now every day I hate you just a little more\" means \"Now every day I hate you just a little more\"",
       "chunks": [
         {
@@ -12186,7 +12186,7 @@
         },
         {
           "id": "part-8",
-          "text": "متنفتم"
+          "text": "متنفرم"
         }
       ],
       "extraChunks": [
@@ -12717,7 +12717,7 @@
         "en:more",
         "en:and"
       ],
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم",
+      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
       "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
       "explanationEn": "Link the words naturally; stress the key words of the line."
     },
@@ -12995,7 +12995,7 @@
         "examples": [
           {
             "text": "I hate you just a little more.",
-            "meaningFa": "یه ذره بیشتر ازت متنفتم."
+            "meaningFa": "یه ذره بیشتر ازت متنفرم."
           },
           {
             "text": "More and more and more.",
@@ -13046,7 +13046,7 @@
             "explainFa": "ترانه با تکرارِ «a little more and more and more» نفرت رو مثل پلکان تشدید می‌کنه. more تفضیلیِ much/hateـه."
           }
         ],
-        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «Now every day I hate you just a little more / But every day I hate you just a little more and more and more» و ترجمهٔ آن: «حالا هر روز یه ذره بیشتر ازت متنفتم / ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفتم». عنوانِ این بخش «هر روز یه ذره بیشتر» است. ترانه با تکرارِ «a little more and more and more» نفرت رو مثل پلکان تشدید می‌کنه. more تفضیلیِ much/hateـه. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «I hate you just a little more.» یعنی «یه ذره بیشتر ازت متنفتم.». «More and more and more.» یعنی «بیشتر و بیشتر و بیشتر.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «Now every day I hate you just a little more / But every day I hate you just a little more and more and more» و ترجمهٔ آن: «حالا هر روز یه ذره بیشتر ازت متنفرم / ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم». عنوانِ این بخش «هر روز یه ذره بیشتر» است. ترانه با تکرارِ «a little more and more and more» نفرت رو مثل پلکان تشدید می‌کنه. more تفضیلیِ much/hateـه. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «I hate you just a little more.» یعنی «یه ذره بیشتر ازت متنفرم.». «More and more and more.» یعنی «بیشتر و بیشتر و بیشتر.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
       },
       {
         "id": "v-3",

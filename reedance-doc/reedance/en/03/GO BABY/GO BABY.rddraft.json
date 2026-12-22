@@ -460,7 +460,7 @@
         },
         {
           "surface": "pretend",
-          "translationFa": "واکنش نشون دادن، (خود را) زدن",
+          "translationFa": "تظاهر کردن، وانمود کردن",
           "translationEn": "to pretend",
           "lexemeId": "en:pretend"
         },
@@ -1566,7 +1566,7 @@
         },
         {
           "surface": "pretend",
-          "translationFa": "واکنش نشون دادن، (خود را) زدن",
+          "translationFa": "تظاهر کردن، وانمود کردن",
           "translationEn": "to pretend",
           "lexemeId": "en:pretend"
         },
@@ -3829,7 +3829,7 @@
       "lexemeId": "en:pretend",
       "lemma": "pretend",
       "normalizedKey": "pretend",
-      "translationFa": "واکنش نشون دادن، (خود را) زدن",
+      "translationFa": "تظاهر کردن، وانمود کردن",
       "translationEn": "to pretend",
       "ipa": "/prɪˈtɛnd/",
       "faReading": "پرِتِند",
@@ -3869,7 +3869,7 @@
               "pretend",
               "پرِتِند",
               {
-                "fa": "واکنش نشون دادن، مطابق شخص من",
+                "fa": "تظاهر کردن، مطابق شخص من",
                 "en": "I pretend"
               }
             ],
@@ -3878,7 +3878,7 @@
               "pretend",
               "پرِتِند",
               {
-                "fa": "واکنش نشون دادن، مطابق شخص تو",
+                "fa": "تظاهر کردن، مطابق شخص تو",
                 "en": "you pretend"
               }
             ],
@@ -3887,7 +3887,7 @@
               "pretends",
               "پرِتِندز",
               {
-                "fa": "واکنش نشون دادن، مطابق شخص او",
+                "fa": "تظاهر کردن، مطابق شخص او",
                 "en": "he/she/it pretends"
               }
             ],
@@ -3896,7 +3896,7 @@
               "pretend",
               "پرِتِند",
               {
-                "fa": "واکنش نشون دادن، مطابق شخص ما",
+                "fa": "تظاهر کردن، مطابق شخص ما",
                 "en": "we pretend"
               }
             ],
@@ -3905,7 +3905,7 @@
               "pretend",
               "پرِتِند",
               {
-                "fa": "واکنش نشون دادن، مطابق شخص شما",
+                "fa": "تظاهر کردن، مطابق شخص شما",
                 "en": "you (plural) pretend"
               }
             ],
@@ -3914,7 +3914,7 @@
               "pretend",
               "پرِتِند",
               {
-                "fa": "واکنش نشون دادن، مطابق شخص اونا",
+                "fa": "تظاهر کردن، مطابق شخص اونا",
                 "en": "they pretend"
               }
             ]
