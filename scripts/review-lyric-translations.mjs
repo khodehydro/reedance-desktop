@@ -21,6 +21,9 @@
  *            Arabic ي/ك, extreme length ratio.
  *  - register: written-style (کتابی) verbs — a song subtitle should read in
  *            colloquial Persian (می‌خوام، نمی‌دونم), not «می‌خواهم/نمی‌دانم».
+ *  - names:   proper-name gloss traps — a name must be glossed as the name
+ *            in Persian (Jam → «جمال»), not via a dictionary of the same
+ *            spelling («مربا») and not left in English ('Tom').
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -276,6 +279,54 @@ function registerCheck(fa) {
   return FORMAL.filter((word) => fa.includes(word));
 }
 
+/**
+ * Proper-name gloss traps: a name token must be glossed as the name in
+ * Persian, never via a dictionary lookup of the same spelling (Jam → «مربا»)
+ * and never left in English (Tom → 'Tom'). Flags three patterns:
+ *   name-in-english  — FA has no Persian letters (untranslated echo)
+ *   name-dict-gloss  — multi-sense dictionary gloss on a name-like token
+ *   name-wrong-lex   — lexemeId word ≠ surface (Rose → en:rise), minus
+ *                      suppletive/irregular verb pairs (saw → see …)
+ */
+const SUPPLETION = new Set([
+  "saw/see", "found/find", "were/be", "was/be", "been/be", "am/be", "is/be",
+  "are/be", "had/have", "did/do", "done/do", "went/go", "gone/go",
+  "took/take", "taken/take", "best/good", "men/man", "women/woman",
+  "feet/foot", "teeth/tooth", "mice/mouse", "broke/break", "bought/buy",
+  "brought/bring", "caught/catch", "chose/choose", "drew/draw",
+  "drove/drive", "ate/eat", "fell/fall", "flew/fly", "got/get",
+  "heard/hear", "held/hold", "kept/keep", "knew/know", "left/leave",
+  "lost/lose", "made/make", "meant/mean", "met/meet", "paid/pay",
+  "ran/run", "said/say", "sold/sell", "sent/send", "shook/shake",
+  "sang/sing", "sat/sit", "slept/sleep", "spent/spend", "stood/stand",
+  "taught/teach", "told/tell", "thought/think", "woke/wake", "wore/wear",
+  "won/win", "wrote/write", "lay/lie", "led/lead", "lent/lend",
+]);
+function nameChecks(lineText, tok) {
+  const surf = tok.surface || "";
+  // contractions (I'm, Rob's — both apostrophe forms) and parenthetical
+  // ad-libs/echoes ((Woah), (Totally)) are never proper names
+  if (/['\u2019\u2018]/.test(surf) || surf.startsWith("(")) return [];
+  const letters = surf.replace(/[^A-Za-z]/g, "");
+  if (letters.length < 2) return [];
+  if (!(letters[0] === letters[0].toUpperCase() && letters[1] === letters[1].toLowerCase())) return [];
+  if (lineText.indexOf(surf) <= 0) return []; // line-initial → indistinguishable from common words
+  const fa = tok.translationFa || "";
+  const flags = [];
+  if (!/[\u0600-\u06FF]/.test(fa)) flags.push("name-in-english");
+  // dictionary multi-sense gloss on a name — unless it is explicitly
+  // annotated as a name («جک؛ نام خاص» is fine, «مربا؛ گیرکردن» is not)
+  else if (fa.includes("؛") && !fa.includes("نام")) flags.push("name-dict-gloss");
+  const lex = (tok.lexemeId || "").replace(/^en:/, "").replace(/[^a-z]/g, "");
+  if (lex) {
+    const sw = letters.toLowerCase();
+    if (!sw.includes(lex) && !lex.includes(sw) && !SUPPLETION.has(`${sw}/${lex}`)) {
+      flags.push("name-wrong-lex");
+    }
+  }
+  return flags;
+}
+
 const args = process.argv.slice(2);
 const asJson = args.includes("--json");
 const onlyArg = args.find((a) => a.startsWith("--only="))?.slice(7);
@@ -283,7 +334,7 @@ const only = onlyArg ? new Set(onlyArg.split(",")) : null;
 const want = (name) => !only || only.has(name);
 
 const dirs = readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory());
-const candidates = { idioms: [], ff: [], anomaly: [], register: [] };
+const candidates = { idioms: [], ff: [], anomaly: [], register: [], names: [] };
 let lines = 0;
 
 for (const dir of dirs) {
@@ -326,6 +377,11 @@ for (const dir of dirs) {
       if (want("register")) {
         const words = registerCheck(fa);
         if (words.length) candidates.register.push({ ...ref, match: words.join(",") });
+      }
+      if (want("names")) {
+        const flags = [];
+        for (const tok of line.tokens || []) flags.push(...nameChecks(en, tok));
+        if (flags.length) candidates.names.push({ ...ref, match: [...new Set(flags)].join(",") });
       }
     }
   }

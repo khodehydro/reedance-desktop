@@ -771,14 +771,13 @@
         },
         {
           "surface": "Georgia",
-          "translationFa": "Georgia",
+          "translationFa": "جورجیا",
           "translationEn": "Georgia"
         },
         {
           "surface": "Rose",
-          "translationFa": "برخاستن",
-          "translationEn": "rise",
-          "lexemeId": "en:rise"
+          "translationFa": "رز",
+          "translationEn": "Rose (in the name Georgia Rose)"
         },
         {
           "surface": "(ow)",
