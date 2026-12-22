@@ -3634,7 +3634,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -3658,7 +3658,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -3667,7 +3667,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -3676,7 +3676,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -3685,7 +3685,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -3694,7 +3694,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -3703,7 +3703,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",
@@ -4695,7 +4695,7 @@
           "rows": [
             [
               "I",
-              "am comeing",
+              "am coming",
               "َمکُمِِنگ",
               {
                 "fa": "من …",
@@ -4704,7 +4704,7 @@
             ],
             [
               "you",
-              "are comeing",
+              "are coming",
               "َرِکُمِِنگ",
               {
                 "fa": "تو …",
@@ -4713,7 +4713,7 @@
             ],
             [
               "he/she/it",
-              "is comeing",
+              "is coming",
               "ِسکُمِِنگ",
               {
                 "fa": "او …",
@@ -4722,7 +4722,7 @@
             ],
             [
               "we",
-              "are comeing",
+              "are coming",
               "َرِکُمِِنگ",
               {
                 "fa": "ما …",
@@ -4731,7 +4731,7 @@
             ],
             [
               "you (plural)",
-              "are comeing",
+              "are coming",
               "َرِکُمِِنگ",
               {
                 "fa": "شما …",
@@ -4740,7 +4740,7 @@
             ],
             [
               "they",
-              "are comeing",
+              "are coming",
               "َرِکُمِِنگ",
               {
                 "fa": "آن‌ها …",

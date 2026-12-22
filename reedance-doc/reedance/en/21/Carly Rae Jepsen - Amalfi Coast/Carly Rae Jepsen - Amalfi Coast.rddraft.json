@@ -66,7 +66,7 @@
         },
         {
           "surface": "simple",
-          "translationFa": "simple",
+          "translationFa": "ساده",
           "translationEn": "simple"
         },
         {
@@ -285,7 +285,7 @@
         },
         {
           "surface": "cheating",
-          "translationFa": "cheating",
+          "translationFa": "خیانت کردن",
           "translationEn": "cheating"
         },
         {
@@ -387,7 +387,7 @@
         },
         {
           "surface": "butterfly",
-          "translationFa": "butterfly",
+          "translationFa": "پروانه",
           "translationEn": "butterfly"
         }
       ]
@@ -572,7 +572,7 @@
         },
         {
           "surface": "throw",
-          "translationFa": "throw",
+          "translationFa": "پرت کردن",
           "translationEn": "throw"
         },
         {
@@ -717,7 +717,7 @@
         },
         {
           "surface": "throw",
-          "translationFa": "throw",
+          "translationFa": "پرت کردن",
           "translationEn": "throw"
         },
         {
@@ -810,12 +810,12 @@
         },
         {
           "surface": "olive",
-          "translationFa": "olive",
+          "translationFa": "زیتون",
           "translationEn": "olive"
         },
         {
           "surface": "branch",
-          "translationFa": "branch",
+          "translationFa": "شاخه",
           "translationEn": "branch"
         }
       ]
@@ -846,7 +846,7 @@
         },
         {
           "surface": "forgiveness",
-          "translationFa": "forgiveness",
+          "translationFa": "بخشش",
           "translationEn": "forgiveness"
         }
       ]
@@ -883,7 +883,7 @@
         },
         {
           "surface": "precipice",
-          "translationFa": "precipice",
+          "translationFa": "پرتگاه",
           "translationEn": "precipice"
         }
       ]
@@ -958,12 +958,12 @@
         },
         {
           "surface": "olive",
-          "translationFa": "olive",
+          "translationFa": "زیتون",
           "translationEn": "olive"
         },
         {
           "surface": "branch",
-          "translationFa": "branch",
+          "translationFa": "شاخه",
           "translationEn": "branch"
         }
       ]
@@ -994,7 +994,7 @@
         },
         {
           "surface": "forgiveness",
-          "translationFa": "forgiveness",
+          "translationFa": "بخشش",
           "translationEn": "forgiveness"
         }
       ]
@@ -1031,7 +1031,7 @@
         },
         {
           "surface": "precipice",
-          "translationFa": "precipice",
+          "translationFa": "پرتگاه",
           "translationEn": "precipice"
         }
       ]
@@ -1076,7 +1076,7 @@
         },
         {
           "surface": "silver",
-          "translationFa": "silver",
+          "translationFa": "نقره‌ای",
           "translationEn": "silver"
         },
         {
@@ -1101,12 +1101,12 @@
         },
         {
           "surface": "reddest",
-          "translationFa": "reddest",
+          "translationFa": "قرمزترین",
           "translationEn": "reddest"
         },
         {
           "surface": "moon",
-          "translationFa": "moon",
+          "translationFa": "ماه",
           "translationEn": "moon"
         }
       ]
@@ -2024,7 +2024,7 @@
           "rows": [
             [
               "I",
-              "am liveing",
+              "am living",
               "َملِوِِنگ",
               {
                 "fa": "من …",
@@ -2033,7 +2033,7 @@
             ],
             [
               "you",
-              "are liveing",
+              "are living",
               "َرِلِوِِنگ",
               {
                 "fa": "تو …",
@@ -2042,7 +2042,7 @@
             ],
             [
               "he/she/it",
-              "is liveing",
+              "is living",
               "ِسلِوِِنگ",
               {
                 "fa": "او …",
@@ -2051,7 +2051,7 @@
             ],
             [
               "we",
-              "are liveing",
+              "are living",
               "َرِلِوِِنگ",
               {
                 "fa": "ما …",
@@ -2060,7 +2060,7 @@
             ],
             [
               "you (plural)",
-              "are liveing",
+              "are living",
               "َرِلِوِِنگ",
               {
                 "fa": "شما …",
@@ -2069,7 +2069,7 @@
             ],
             [
               "they",
-              "are liveing",
+              "are living",
               "َرِلِوِِنگ",
               {
                 "fa": "آن‌ها …",

@@ -70,7 +70,7 @@
         },
         {
           "surface": "(ow)",
-          "translationFa": "(ow)",
+          "translationFa": "(وای)",
           "translationEn": "(ow)"
         }
       ]
@@ -169,12 +169,12 @@
         },
         {
           "surface": "guards",
-          "translationFa": "guards",
+          "translationFa": "نگهبان‌ها",
           "translationEn": "guards"
         },
         {
           "surface": "(ow)",
-          "translationFa": "(ow)",
+          "translationFa": "(وای)",
           "translationEn": "(ow)"
         }
       ]
@@ -781,7 +781,7 @@
         },
         {
           "surface": "(ow)",
-          "translationFa": "(ow)",
+          "translationFa": "(وای)",
           "translationEn": "(ow)"
         }
       ]
@@ -806,7 +806,7 @@
         },
         {
           "surface": "daddy",
-          "translationFa": "daddy",
+          "translationFa": "بابایی",
           "translationEn": "daddy"
         },
         {
@@ -823,7 +823,7 @@
         },
         {
           "surface": "dentist",
-          "translationFa": "dentist",
+          "translationFa": "دندانپزشک",
           "translationEn": "dentist"
         }
       ]
@@ -860,7 +860,7 @@
         },
         {
           "surface": "dirty",
-          "translationFa": "dirty",
+          "translationFa": "کثیف",
           "translationEn": "dirty"
         },
         {
@@ -889,7 +889,7 @@
         },
         {
           "surface": "dirty",
-          "translationFa": "dirty",
+          "translationFa": "کثیف",
           "translationEn": "dirty"
         },
         {
@@ -1806,7 +1806,7 @@
         },
         {
           "surface": "ow!)",
-          "translationFa": "ow!)",
+          "translationFa": "وای!)",
           "translationEn": "ow!)"
         }
       ]
@@ -3029,7 +3029,7 @@
           "rows": [
             [
               "I",
-              "stole",
+              "stealed",
               "ستُل",
               {
                 "fa": "من …",
@@ -3038,7 +3038,7 @@
             ],
             [
               "you",
-              "stole",
+              "stealed",
               "ستُل",
               {
                 "fa": "تو …",
@@ -3047,7 +3047,7 @@
             ],
             [
               "he/she/it",
-              "stole",
+              "stealed",
               "ستُل",
               {
                 "fa": "او …",
@@ -3056,7 +3056,7 @@
             ],
             [
               "we",
-              "stole",
+              "stealed",
               "ستُل",
               {
                 "fa": "ما …",
@@ -3065,7 +3065,7 @@
             ],
             [
               "you (plural)",
-              "stole",
+              "stealed",
               "ستُل",
               {
                 "fa": "شما …",
@@ -3074,7 +3074,7 @@
             ],
             [
               "they",
-              "stole",
+              "stealed",
               "ستُل",
               {
                 "fa": "آن‌ها …",
@@ -3540,8 +3540,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -3967,7 +3967,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -3991,7 +3991,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -4000,7 +4000,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -4009,7 +4009,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -4018,7 +4018,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -4027,7 +4027,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -4036,7 +4036,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",
@@ -5438,7 +5438,7 @@
           "rows": [
             [
               "I",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "من …",
@@ -5447,7 +5447,7 @@
             ],
             [
               "you",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "تو …",
@@ -5456,7 +5456,7 @@
             ],
             [
               "he/she/it",
-              "kisseds",
+              "kisses",
               "کِسسدس",
               {
                 "fa": "او …",
@@ -5465,7 +5465,7 @@
             ],
             [
               "we",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "ما …",
@@ -5474,7 +5474,7 @@
             ],
             [
               "you (plural)",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "شما …",
@@ -5483,7 +5483,7 @@
             ],
             [
               "they",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "آن‌ها …",

@@ -3929,7 +3929,7 @@
           "rows": [
             [
               "I",
-              "am driveing",
+              "am driving",
               "َمدرِوِِنگ",
               {
                 "fa": "من …",
@@ -3938,7 +3938,7 @@
             ],
             [
               "you",
-              "are driveing",
+              "are driving",
               "َرِدرِوِِنگ",
               {
                 "fa": "تو …",
@@ -3947,7 +3947,7 @@
             ],
             [
               "he/she/it",
-              "is driveing",
+              "is driving",
               "ِسدرِوِِنگ",
               {
                 "fa": "او …",
@@ -3956,7 +3956,7 @@
             ],
             [
               "we",
-              "are driveing",
+              "are driving",
               "َرِدرِوِِنگ",
               {
                 "fa": "ما …",
@@ -3965,7 +3965,7 @@
             ],
             [
               "you (plural)",
-              "are driveing",
+              "are driving",
               "َرِدرِوِِنگ",
               {
                 "fa": "شما …",
@@ -3974,7 +3974,7 @@
             ],
             [
               "they",
-              "are driveing",
+              "are driving",
               "َرِدرِوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4117,7 +4117,7 @@
       "ipa": "/kɑːt/",
       "tables": [
         {
-          "titleFa": "صرف caught — حال ساده",
+          "titleFa": "صرف catch — حال ساده",
           "titleEn": "caught — Present simple",
           "rowHeader": true,
           "columns": [
@@ -4141,7 +4141,7 @@
           "rows": [
             [
               "I",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "من …",
@@ -4150,7 +4150,7 @@
             ],
             [
               "you",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "تو …",
@@ -4159,7 +4159,7 @@
             ],
             [
               "he/she/it",
-              "caughts",
+              "catches",
               "کَُگهتس",
               {
                 "fa": "او …",
@@ -4168,7 +4168,7 @@
             ],
             [
               "we",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "ما …",
@@ -4177,7 +4177,7 @@
             ],
             [
               "you (plural)",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "شما …",
@@ -4186,7 +4186,7 @@
             ],
             [
               "they",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "آن‌ها …",
@@ -4647,7 +4647,7 @@
           "rows": [
             [
               "I",
-              "am geting",
+              "am getting",
               "َمجِتِنگ",
               {
                 "fa": "من …",
@@ -4656,7 +4656,7 @@
             ],
             [
               "you",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "تو …",
@@ -4665,7 +4665,7 @@
             ],
             [
               "he/she/it",
-              "is geting",
+              "is getting",
               "ِسجِتِنگ",
               {
                 "fa": "او …",
@@ -4674,7 +4674,7 @@
             ],
             [
               "we",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "ما …",
@@ -4683,7 +4683,7 @@
             ],
             [
               "you (plural)",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "شما …",
@@ -4692,7 +4692,7 @@
             ],
             [
               "they",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5066,7 +5066,7 @@
         {
           "titleFa": "صرف focus در حال ساده",
           "titleEn": "focus — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {

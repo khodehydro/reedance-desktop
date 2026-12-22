@@ -96,7 +96,7 @@
       "tokens": [
         {
           "surface": "River",
-          "translationFa": "River",
+          "translationFa": "رودخانه",
           "translationEn": "River"
         },
         {
@@ -293,7 +293,7 @@
         },
         {
           "surface": "thorns",
-          "translationFa": "thorns",
+          "translationFa": "خارها",
           "translationEn": "thorns"
         }
       ]
@@ -398,7 +398,7 @@
         },
         {
           "surface": "fine,\"",
-          "translationFa": "fine,\"",
+          "translationFa": "خوب، حله،\"",
           "translationEn": "fine,\""
         },
         {
@@ -409,7 +409,7 @@
         },
         {
           "surface": "fine\"",
-          "translationFa": "fine\"",
+          "translationFa": "خوب، حله\"",
           "translationEn": "fine\""
         }
       ]
@@ -709,7 +709,7 @@
         },
         {
           "surface": "melt",
-          "translationFa": "melt",
+          "translationFa": "آب شدن",
           "translationEn": "melt"
         },
         {
@@ -1006,7 +1006,7 @@
         },
         {
           "surface": "fine,\"",
-          "translationFa": "fine,\"",
+          "translationFa": "خوب، حله،\"",
           "translationEn": "fine,\""
         },
         {
@@ -1017,7 +1017,7 @@
         },
         {
           "surface": "fine\"",
-          "translationFa": "fine\"",
+          "translationFa": "خوب، حله\"",
           "translationEn": "fine\""
         }
       ]
@@ -4398,7 +4398,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -4422,7 +4422,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -4431,7 +4431,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -4440,7 +4440,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -4449,7 +4449,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -4458,7 +4458,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -4467,7 +4467,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",
@@ -4960,7 +4960,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {

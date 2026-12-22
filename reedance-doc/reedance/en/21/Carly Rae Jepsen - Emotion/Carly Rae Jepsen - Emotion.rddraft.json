@@ -40,7 +40,7 @@
         },
         {
           "surface": "tormented",
-          "translationFa": "tormented",
+          "translationFa": "عذاب‌دیده",
           "translationEn": "tormented"
         },
         {
@@ -121,7 +121,7 @@
         },
         {
           "surface": "weather?",
-          "translationFa": "weather?",
+          "translationFa": "آب‌وهوا؟",
           "translationEn": "weather?"
         },
         {
@@ -202,7 +202,7 @@
         },
         {
           "surface": "tequila",
-          "translationFa": "tequila",
+          "translationFa": "تکیلا",
           "translationEn": "tequila"
         },
         {
@@ -307,7 +307,7 @@
         },
         {
           "surface": "revealing",
-          "translationFa": "revealing",
+          "translationFa": "افشاگر",
           "translationEn": "revealing"
         }
       ]
@@ -388,7 +388,7 @@
         },
         {
           "surface": "wall",
-          "translationFa": "wall",
+          "translationFa": "دیوار",
           "translationEn": "wall"
         }
       ]
@@ -443,7 +443,7 @@
         },
         {
           "surface": "tall",
-          "translationFa": "tall",
+          "translationFa": "قدبلند",
           "translationEn": "tall"
         }
       ]
@@ -568,7 +568,7 @@
         },
         {
           "surface": "fantasy,",
-          "translationFa": "fantasy,",
+          "translationFa": "رویا،",
           "translationEn": "fantasy,"
         },
         {
@@ -647,7 +647,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -660,7 +660,7 @@
       "tokens": [
         {
           "surface": "Fantasy,",
-          "translationFa": "Fantasy,",
+          "translationFa": "رویا،",
           "translationEn": "Fantasy,"
         },
         {
@@ -739,7 +739,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -758,7 +758,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -803,7 +803,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -884,7 +884,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -1073,7 +1073,7 @@
       "tokens": [
         {
           "surface": "Toss",
-          "translationFa": "Toss",
+          "translationFa": "پرت کن",
           "translationEn": "Toss"
         },
         {
@@ -1284,7 +1284,7 @@
         },
         {
           "surface": "wall",
-          "translationFa": "wall",
+          "translationFa": "دیوار",
           "translationEn": "wall"
         }
       ]
@@ -1339,7 +1339,7 @@
         },
         {
           "surface": "tall",
-          "translationFa": "tall",
+          "translationFa": "قدبلند",
           "translationEn": "tall"
         }
       ]
@@ -1464,7 +1464,7 @@
         },
         {
           "surface": "fantasy,",
-          "translationFa": "fantasy,",
+          "translationFa": "رویا،",
           "translationEn": "fantasy,"
         },
         {
@@ -1543,7 +1543,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -1556,7 +1556,7 @@
       "tokens": [
         {
           "surface": "Fantasy,",
-          "translationFa": "Fantasy,",
+          "translationFa": "رویا،",
           "translationEn": "Fantasy,"
         },
         {
@@ -1635,7 +1635,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -1654,7 +1654,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -1699,7 +1699,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -1780,7 +1780,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -2051,7 +2051,7 @@
         },
         {
           "surface": "fantasy,",
-          "translationFa": "fantasy,",
+          "translationFa": "رویا،",
           "translationEn": "fantasy,"
         },
         {
@@ -2130,7 +2130,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -2143,7 +2143,7 @@
       "tokens": [
         {
           "surface": "Fantasy,",
-          "translationFa": "Fantasy,",
+          "translationFa": "رویا،",
           "translationEn": "Fantasy,"
         },
         {
@@ -2222,7 +2222,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -2241,7 +2241,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -2342,7 +2342,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -2423,7 +2423,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]

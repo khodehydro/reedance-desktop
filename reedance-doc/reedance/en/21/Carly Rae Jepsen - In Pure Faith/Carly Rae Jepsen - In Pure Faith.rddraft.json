@@ -52,7 +52,7 @@
         },
         {
           "surface": "sunrise",
-          "translationFa": "sunrise",
+          "translationFa": "طلوع آفتاب",
           "translationEn": "sunrise"
         }
       ]
@@ -171,7 +171,7 @@
         },
         {
           "surface": "paralyzed",
-          "translationFa": "paralyzed",
+          "translationFa": "فلج",
           "translationEn": "paralyzed"
         }
       ]
@@ -270,7 +270,7 @@
         },
         {
           "surface": "courage",
-          "translationFa": "courage",
+          "translationFa": "شجاعت",
           "translationEn": "courage"
         }
       ]
@@ -365,7 +365,7 @@
         },
         {
           "surface": "freefall",
-          "translationFa": "freefall",
+          "translationFa": "سقوط آزاد",
           "translationEn": "freefall"
         },
         {
@@ -492,7 +492,7 @@
         },
         {
           "surface": "unfair",
-          "translationFa": "unfair",
+          "translationFa": "ناعادلانه",
           "translationEn": "unfair"
         },
         {
@@ -535,7 +535,7 @@
         },
         {
           "surface": "upset",
-          "translationFa": "upset",
+          "translationFa": "ناراحت",
           "translationEn": "upset"
         }
       ]
@@ -642,7 +642,7 @@
         },
         {
           "surface": "pulse",
-          "translationFa": "pulse",
+          "translationFa": "نبض",
           "translationEn": "pulse"
         },
         {
@@ -703,7 +703,7 @@
         },
         {
           "surface": "courage",
-          "translationFa": "courage",
+          "translationFa": "شجاعت",
           "translationEn": "courage"
         }
       ]
@@ -798,7 +798,7 @@
         },
         {
           "surface": "freefall",
-          "translationFa": "freefall",
+          "translationFa": "سقوط آزاد",
           "translationEn": "freefall"
         },
         {
@@ -1133,7 +1133,7 @@
         },
         {
           "surface": "courage",
-          "translationFa": "courage",
+          "translationFa": "شجاعت",
           "translationEn": "courage"
         }
       ]
@@ -1228,7 +1228,7 @@
         },
         {
           "surface": "freefall",
-          "translationFa": "freefall",
+          "translationFa": "سقوط آزاد",
           "translationEn": "freefall"
         },
         {
@@ -1622,8 +1622,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",

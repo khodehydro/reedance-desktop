@@ -64,7 +64,7 @@
         },
         {
           "surface": "silver",
-          "translationFa": "silver",
+          "translationFa": "نقره‌ای",
           "translationEn": "silver"
         },
         {
@@ -187,7 +187,7 @@
         },
         {
           "surface": "moonlight,",
-          "translationFa": "moonlight,",
+          "translationFa": "نور ماه،",
           "translationEn": "moonlight,"
         },
         {
@@ -230,7 +230,7 @@
       "tokens": [
         {
           "surface": "Split",
-          "translationFa": "Split",
+          "translationFa": "دو نیم شدن",
           "translationEn": "Split"
         },
         {
@@ -407,7 +407,7 @@
         },
         {
           "surface": "realized",
-          "translationFa": "realized",
+          "translationFa": "فهمید",
           "translationEn": "realized"
         }
       ]
@@ -630,7 +630,7 @@
         },
         {
           "surface": "granted",
-          "translationFa": "granted",
+          "translationFa": "در نظر گرفته",
           "translationEn": "granted"
         }
       ]
@@ -919,7 +919,7 @@
         },
         {
           "surface": "smoke",
-          "translationFa": "smoke",
+          "translationFa": "دود",
           "translationEn": "smoke"
         }
       ]
@@ -1560,7 +1560,7 @@
         },
         {
           "surface": "granted",
-          "translationFa": "granted",
+          "translationFa": "در نظر گرفته",
           "translationEn": "granted"
         }
       ]
@@ -2055,7 +2055,7 @@
         },
         {
           "surface": "granted",
-          "translationFa": "granted",
+          "translationFa": "در نظر گرفته",
           "translationEn": "granted"
         }
       ]
@@ -2544,7 +2544,7 @@
           "rows": [
             [
               "I",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "من …",
@@ -2553,7 +2553,7 @@
             ],
             [
               "you",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "تو …",
@@ -2562,7 +2562,7 @@
             ],
             [
               "he/she/it",
-              "dreamings",
+              "dreams",
               "دریمِنگس",
               {
                 "fa": "او …",
@@ -2571,7 +2571,7 @@
             ],
             [
               "we",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "ما …",
@@ -2580,7 +2580,7 @@
             ],
             [
               "you (plural)",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "شما …",
@@ -2589,7 +2589,7 @@
             ],
             [
               "they",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4428,7 +4428,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {

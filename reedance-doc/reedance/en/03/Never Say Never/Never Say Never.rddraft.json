@@ -5457,7 +5457,7 @@
           "rows": [
             [
               "I",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "من …",
@@ -5466,7 +5466,7 @@
             ],
             [
               "you",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "تو …",
@@ -5475,7 +5475,7 @@
             ],
             [
               "he/she/it",
-              "turnings",
+              "turns",
               "تُرنِنگس",
               {
                 "fa": "او …",
@@ -5484,7 +5484,7 @@
             ],
             [
               "we",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "ما …",
@@ -5493,7 +5493,7 @@
             ],
             [
               "you (plural)",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "شما …",
@@ -5502,7 +5502,7 @@
             ],
             [
               "they",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5523,8 +5523,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please bring the book back tomorrow.",
@@ -7269,7 +7269,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -7792,7 +7792,7 @@
           "rows": [
             [
               "I",
-              "raised",
+              "raise",
               "ریسد",
               {
                 "fa": "من …",
@@ -7801,7 +7801,7 @@
             ],
             [
               "you",
-              "raised",
+              "raise",
               "ریسد",
               {
                 "fa": "تو …",
@@ -7810,7 +7810,7 @@
             ],
             [
               "he/she/it",
-              "raiseds",
+              "raises",
               "ریسدس",
               {
                 "fa": "او …",
@@ -7819,7 +7819,7 @@
             ],
             [
               "we",
-              "raised",
+              "raise",
               "ریسد",
               {
                 "fa": "ما …",
@@ -7828,7 +7828,7 @@
             ],
             [
               "you (plural)",
-              "raised",
+              "raise",
               "ریسد",
               {
                 "fa": "شما …",
@@ -7837,7 +7837,7 @@
             ],
             [
               "they",
-              "raised",
+              "raise",
               "ریسد",
               {
                 "fa": "آن‌ها …",

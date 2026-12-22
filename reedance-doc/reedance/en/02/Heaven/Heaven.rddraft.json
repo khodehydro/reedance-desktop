@@ -5632,99 +5632,14 @@
       "translationEn": "back",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
         "translationFa": "زود برگرد.",
         "translationEn": "Come back soon."
       },
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "جدول شکل‌های back را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
-          "introEn": "The table shows back in the present simple; in the song the word appears where the verb is not fully inflected.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",
@@ -7153,7 +7068,7 @@
       "ipa": "/kloʊzɪz/",
       "tables": [
         {
-          "titleFa": "صرف close — حال ساده",
+          "titleFa": "صرف closes — حال ساده",
           "titleEn": "Close — Present simple",
           "columns": [
             {
@@ -7176,7 +7091,7 @@
           "rows": [
             [
               "I",
-              "close",
+              "closes",
               "کلوز",
               {
                 "fa": "می‌بندم",
@@ -7185,7 +7100,7 @@
             ],
             [
               "you",
-              "close",
+              "closes",
               "کلوز",
               {
                 "fa": "می‌بندی",
@@ -7194,7 +7109,7 @@
             ],
             [
               "he/she/it",
-              "closes",
+              "closeses",
               "کلوزِز",
               {
                 "fa": "می‌بندد",
@@ -7203,7 +7118,7 @@
             ],
             [
               "we",
-              "close",
+              "closes",
               "کلوز",
               {
                 "fa": "می‌بندیم",
@@ -7212,7 +7127,7 @@
             ],
             [
               "you (plural)",
-              "close",
+              "closes",
               "کلوز",
               {
                 "fa": "می‌بندید",
@@ -7221,7 +7136,7 @@
             ],
             [
               "they",
-              "close",
+              "closes",
               "کلوز",
               {
                 "fa": "می‌بندند",
@@ -8176,7 +8091,7 @@
       "ipa": "/kɛmɪkʌlz/",
       "tables": [
         {
-          "titleFa": "صرف chemical — حال ساده",
+          "titleFa": "صرف chemicals — حال ساده",
           "titleEn": "Chemical — Present simple",
           "columns": [
             {
@@ -8199,7 +8114,7 @@
           "rows": [
             [
               "I",
-              "chemical",
+              "chemicals",
               "چِمیکاَل",
               {
                 "fa": "مواد شیمیایین، مطابق شخص من",
@@ -8208,7 +8123,7 @@
             ],
             [
               "you",
-              "chemical",
+              "chemicals",
               "چِمیکاَل",
               {
                 "fa": "مواد شیمیایین، مطابق شخص تو",
@@ -8217,7 +8132,7 @@
             ],
             [
               "he/she/it",
-              "chemicals",
+              "chemicalses",
               "چِمیکاَلس",
               {
                 "fa": "مواد شیمیایین، مطابق شخص او",
@@ -8226,7 +8141,7 @@
             ],
             [
               "we",
-              "chemical",
+              "chemicals",
               "چِمیکاَل",
               {
                 "fa": "مواد شیمیایین، مطابق شخص ما",
@@ -8235,7 +8150,7 @@
             ],
             [
               "you (plural)",
-              "chemical",
+              "chemicals",
               "چِمیکاَل",
               {
                 "fa": "مواد شیمیایین، مطابق شخص شما",
@@ -8244,7 +8159,7 @@
             ],
             [
               "they",
-              "chemical",
+              "chemicals",
               "چِمیکاَل",
               {
                 "fa": "مواد شیمیایین، مطابق شخص اونا",
@@ -8652,7 +8567,7 @@
       "ipa": "/ɪkspleɪnd/",
       "tables": [
         {
-          "titleFa": "صرف explain — گذشتهٔ ساده",
+          "titleFa": "صرف explaine — گذشتهٔ ساده",
           "titleEn": "Explain — Past simple",
           "columns": [
             {

@@ -3094,7 +3094,7 @@
           "rows": [
             [
               "I",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "من …",
@@ -3103,7 +3103,7 @@
             ],
             [
               "you",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "تو …",
@@ -3112,7 +3112,7 @@
             ],
             [
               "he/she/it",
-              "beings",
+              "is",
               "بِِنگس",
               {
                 "fa": "او …",
@@ -3121,7 +3121,7 @@
             ],
             [
               "we",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "ما …",
@@ -3130,7 +3130,7 @@
             ],
             [
               "you (plural)",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "شما …",
@@ -3139,7 +3139,7 @@
             ],
             [
               "they",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3483,7 +3483,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -3507,7 +3507,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -3516,7 +3516,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -3525,7 +3525,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -3534,7 +3534,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -3543,7 +3543,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -3552,7 +3552,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -3602,7 +3602,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3672,7 +3672,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ hold",
           "titleEn": "hold — Simple past",
-          "introFa": "The simple past of hold is held.",
+          "introFa": "گذشتهٔ سادهٔ hold می‌شود held.",
           "introEn": "The simple past of hold is held.",
           "columns": [
             {
@@ -4495,7 +4495,7 @@
           "rows": [
             [
               "I",
-              "am moveing",
+              "am moving",
               "َممُوِِنگ",
               {
                 "fa": "من …",
@@ -4504,7 +4504,7 @@
             ],
             [
               "you",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "تو …",
@@ -4513,7 +4513,7 @@
             ],
             [
               "he/she/it",
-              "is moveing",
+              "is moving",
               "ِسمُوِِنگ",
               {
                 "fa": "او …",
@@ -4522,7 +4522,7 @@
             ],
             [
               "we",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "ما …",
@@ -4531,7 +4531,7 @@
             ],
             [
               "you (plural)",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "شما …",
@@ -4540,7 +4540,7 @@
             ],
             [
               "they",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "آن‌ها …",

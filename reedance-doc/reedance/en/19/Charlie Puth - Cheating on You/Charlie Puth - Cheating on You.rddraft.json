@@ -3485,7 +3485,7 @@
       "ipa": "/kɑːt/",
       "tables": [
         {
-          "titleFa": "صرف caught — حال ساده",
+          "titleFa": "صرف catch — حال ساده",
           "titleEn": "caught — Present simple",
           "rowHeader": true,
           "columns": [
@@ -3509,7 +3509,7 @@
           "rows": [
             [
               "I",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "من …",
@@ -3518,7 +3518,7 @@
             ],
             [
               "you",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "تو …",
@@ -3527,7 +3527,7 @@
             ],
             [
               "he/she/it",
-              "caughts",
+              "catches",
               "کَُگهتس",
               {
                 "fa": "او …",
@@ -3536,7 +3536,7 @@
             ],
             [
               "we",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "ما …",
@@ -3545,7 +3545,7 @@
             ],
             [
               "you (plural)",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "شما …",
@@ -3554,7 +3554,7 @@
             ],
             [
               "they",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "آن‌ها …",
@@ -5163,8 +5163,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",

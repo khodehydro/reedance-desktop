@@ -312,7 +312,7 @@
         },
         {
           "surface": "sorry,",
-          "translationFa": "sorry,",
+          "translationFa": "متأسفم،",
           "translationEn": "sorry,"
         },
         {
@@ -323,7 +323,7 @@
         },
         {
           "surface": "sorry,",
-          "translationFa": "sorry,",
+          "translationFa": "متأسفم،",
           "translationEn": "sorry,"
         },
         {
@@ -718,7 +718,7 @@
         },
         {
           "surface": "spot",
-          "translationFa": "spot",
+          "translationFa": "جایگاه",
           "translationEn": "spot"
         },
         {
@@ -1131,7 +1131,7 @@
         },
         {
           "surface": "perfectly",
-          "translationFa": "perfectly",
+          "translationFa": "کامل",
           "translationEn": "perfectly"
         }
       ]
@@ -1280,7 +1280,7 @@
         },
         {
           "surface": "flicker",
-          "translationFa": "flicker",
+          "translationFa": "چشمک زدن",
           "translationEn": "flicker"
         },
         {
@@ -1347,7 +1347,7 @@
         },
         {
           "surface": "sorry,",
-          "translationFa": "sorry,",
+          "translationFa": "متأسفم،",
           "translationEn": "sorry,"
         },
         {
@@ -1358,7 +1358,7 @@
         },
         {
           "surface": "sorry,",
-          "translationFa": "sorry,",
+          "translationFa": "متأسفم،",
           "translationEn": "sorry,"
         },
         {
@@ -1747,7 +1747,7 @@
         },
         {
           "surface": "spot",
-          "translationFa": "spot",
+          "translationFa": "جایگاه",
           "translationEn": "spot"
         },
         {
@@ -2266,7 +2266,7 @@
         },
         {
           "surface": "sorry,",
-          "translationFa": "sorry,",
+          "translationFa": "متأسفم،",
           "translationEn": "sorry,"
         },
         {
@@ -2277,7 +2277,7 @@
         },
         {
           "surface": "sorry,",
-          "translationFa": "sorry,",
+          "translationFa": "متأسفم،",
           "translationEn": "sorry,"
         },
         {
@@ -5109,9 +5109,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف met در حال ساده",
+          "titleFa": "صرف meet در حال ساده",
           "titleEn": "met — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5130,7 +5130,7 @@
           "rows": [
             [
               "I",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -5138,7 +5138,7 @@
             ],
             [
               "you",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -5146,7 +5146,7 @@
             ],
             [
               "he / she / it",
-              "mets",
+              "meets",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -5154,7 +5154,7 @@
             ],
             [
               "we",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -5162,7 +5162,7 @@
             ],
             [
               "you (plural)",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -5170,7 +5170,7 @@
             ],
             [
               "they",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"

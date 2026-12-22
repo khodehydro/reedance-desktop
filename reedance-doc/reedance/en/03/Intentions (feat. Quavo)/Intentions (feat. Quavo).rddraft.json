@@ -6091,7 +6091,7 @@
         {
           "titleFa": "صرف passed در حال ساده",
           "titleEn": "passed — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -6110,7 +6110,7 @@
           "rows": [
             [
               "I",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -6118,7 +6118,7 @@
             ],
             [
               "you",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -6126,7 +6126,7 @@
             ],
             [
               "he / she / it",
-              "passeds",
+              "passes",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -6134,7 +6134,7 @@
             ],
             [
               "we",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -6142,7 +6142,7 @@
             ],
             [
               "you (plural)",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -6150,7 +6150,7 @@
             ],
             [
               "they",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -6206,100 +6206,15 @@
       "translationFa": "همه‌جا",
       "translationEn": "everywhere",
       "faReading": "اِورایواِر",
-      "partFa": "اسم / فعل؛ وابسته به بافت",
-      "partEn": "noun / verb (context-dependent)",
+      "partFa": "قید",
+      "partEn": "adverb",
       "tone": "blue",
       "example": {
         "text": "There were flowers everywhere in spring.",
         "translationFa": "بهار همه‌جا گل بود.",
         "translationEn": "There were flowers everywhere in spring."
       },
-      "ipa": "/ɛvɹiːwɛɹ/",
-      "tables": [
-        {
-          "titleFa": "صرف everywhere — حال ساده",
-          "titleEn": "Everywhere — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص من",
-                "en": "I everywhere"
-              }
-            ],
-            [
-              "you",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص تو",
-                "en": "you everywhere"
-              }
-            ],
-            [
-              "he/she/it",
-              "everywheres",
-              "ِوِریوهِرِس",
-              {
-                "fa": "همه‌جا، مطابق شخص او",
-                "en": "he/she/it everywheres"
-              }
-            ],
-            [
-              "we",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص ما",
-                "en": "we everywhere"
-              }
-            ],
-            [
-              "you (plural)",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص شما",
-                "en": "you (plural) everywhere"
-              }
-            ],
-            [
-              "they",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص اونا",
-                "en": "they everywhere"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "«'Cause everywhere I look, I still see you» شکل «everywhere» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
-          "introEn": "“everywhere” in «'Cause everywhere I look, I still see you» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
-          "footerFa": "everywhere – everywhered – everywhered.",
-          "footerEn": "Principal parts: everywhere – everywhered – everywhered."
-        }
-      ]
+      "ipa": "/ɛvɹiːwɛɹ/"
     },
     {
       "lexemeId": "en:worry",

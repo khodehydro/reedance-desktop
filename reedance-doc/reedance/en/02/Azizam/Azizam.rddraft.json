@@ -2387,7 +2387,7 @@
     {
       "id": "line-43",
       "text": "Get up, get up",
-      "translationFa": "(بلند شو، بلند شو)",
+      "translationFa": "بلند شو، بلند شو",
       "translationEn": "(Get up, get up)",
       "tokens": [
         {
@@ -2419,7 +2419,7 @@
     {
       "id": "line-44",
       "text": "Get up, get up",
-      "translationFa": "(بلند شو، بلند شو)",
+      "translationFa": "بلند شو، بلند شو",
       "translationEn": "(Get up, get up)",
       "tokens": [
         {
@@ -2451,7 +2451,7 @@
     {
       "id": "line-45",
       "text": "Get up, get up",
-      "translationFa": "(بلند شو، بلند شو)",
+      "translationFa": "بلند شو، بلند شو",
       "translationEn": "(Get up, get up)",
       "tokens": [
         {
@@ -5385,99 +5385,14 @@
       "translationEn": "back",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
         "translationFa": "زود برگرد.",
         "translationEn": "Come back soon."
       },
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "جدول شکل‌های back را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
-          "introEn": "The table shows back in the present simple; in the song the word appears where the verb is not fully inflected.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",
@@ -7054,7 +6969,7 @@
       },
       "tables": [
         {
-          "titleFa": "صرف tangl — گذشتهٔ ساده",
+          "titleFa": "صرف tangle — گذشتهٔ ساده",
           "titleEn": "Tangl — Past simple",
           "columns": [
             {
@@ -8297,7 +8212,7 @@
         {
           "titleFa": "صرف get در حال ساده",
           "titleEn": "get — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -8367,7 +8282,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ get",
           "titleEn": "get — Simple past",
-          "introFa": "The simple past of get is got.",
+          "introFa": "گذشتهٔ سادهٔ get می‌شود got.",
           "introEn": "The simple past of get is got.",
           "columns": [
             {
@@ -8454,9 +8369,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف wanna در حال ساده",
+          "titleFa": "صرف want در حال ساده",
           "titleEn": "wanna — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -8475,7 +8390,7 @@
           "rows": [
             [
               "I",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -8483,7 +8398,7 @@
             ],
             [
               "you",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -8491,7 +8406,7 @@
             ],
             [
               "he / she / it",
-              "wannas",
+              "wants",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -8499,7 +8414,7 @@
             ],
             [
               "we",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -8507,7 +8422,7 @@
             ],
             [
               "you (plural)",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -8515,7 +8430,7 @@
             ],
             [
               "they",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -8524,10 +8439,10 @@
           ]
         },
         {
-          "titleFa": "گذشتهٔ سادهٔ wanna",
+          "titleFa": "گذشتهٔ سادهٔ want",
           "titleEn": "wanna — Simple past",
-          "introFa": "The simple past of wanna is wannaed.",
-          "introEn": "The simple past of wanna is wannaed.",
+          "introFa": "«wanna» یعنی «want to» و صرف نمی‌شود؛ گذشتهٔ «want» می‌شود «wanted».",
+          "introEn": "“wanna” = “want to”; it never inflects. The past of “want” is “wanted”.",
           "columns": [
             {
               "fa": "فاعل",
@@ -8545,7 +8460,7 @@
           "rows": [
             [
               "I",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای I",
                 "en": "past form with I"
@@ -8553,7 +8468,7 @@
             ],
             [
               "you",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای you",
                 "en": "past form with you"
@@ -8561,7 +8476,7 @@
             ],
             [
               "he / she / it",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای he / she / it",
                 "en": "past form with he / she / it"
@@ -8569,7 +8484,7 @@
             ],
             [
               "we",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای we",
                 "en": "past form with we"
@@ -8577,7 +8492,7 @@
             ],
             [
               "you (plural)",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای you (plural)",
                 "en": "past form with you (plural)"
@@ -8585,7 +8500,7 @@
             ],
             [
               "they",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای they",
                 "en": "past form with they"
@@ -8615,7 +8530,7 @@
         {
           "titleFa": "صرف like در حال ساده",
           "titleEn": "like — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -8685,7 +8600,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ like",
           "titleEn": "like — Simple past",
-          "introFa": "The simple past of like is liked.",
+          "introFa": "گذشتهٔ سادهٔ like می‌شود liked.",
           "introEn": "The simple past of like is liked.",
           "columns": [
             {
@@ -8774,7 +8689,7 @@
         {
           "titleFa": "صرف dance در حال ساده",
           "titleEn": "dance — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -8844,7 +8759,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ dance",
           "titleEn": "dance — Simple past",
-          "introFa": "The simple past of dance is danced.",
+          "introFa": "گذشتهٔ سادهٔ dance می‌شود danced.",
           "introEn": "The simple past of dance is danced.",
           "columns": [
             {
@@ -8933,7 +8848,7 @@
         {
           "titleFa": "صرف come در حال ساده",
           "titleEn": "come — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -9003,7 +8918,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ come",
           "titleEn": "come — Simple past",
-          "introFa": "The simple past of come is came.",
+          "introFa": "گذشتهٔ سادهٔ come می‌شود came.",
           "introEn": "The simple past of come is came.",
           "columns": [
             {

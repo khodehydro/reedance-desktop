@@ -3032,7 +3032,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -3056,7 +3056,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -3065,7 +3065,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -3074,7 +3074,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -3083,7 +3083,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -3092,7 +3092,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -3101,7 +3101,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -4524,7 +4524,7 @@
         {
           "titleFa": "صرف focus در حال ساده",
           "titleEn": "focus — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -4913,7 +4913,7 @@
           "rows": [
             [
               "I",
-              "tangled",
+              "tangle",
               "تَنگلد",
               {
                 "fa": "من …",
@@ -4922,7 +4922,7 @@
             ],
             [
               "you",
-              "tangled",
+              "tangle",
               "تَنگلد",
               {
                 "fa": "تو …",
@@ -4931,7 +4931,7 @@
             ],
             [
               "he/she/it",
-              "tangleds",
+              "tangles",
               "تَنگلدس",
               {
                 "fa": "او …",
@@ -4940,7 +4940,7 @@
             ],
             [
               "we",
-              "tangled",
+              "tangle",
               "تَنگلد",
               {
                 "fa": "ما …",
@@ -4949,7 +4949,7 @@
             ],
             [
               "you (plural)",
-              "tangled",
+              "tangle",
               "تَنگلد",
               {
                 "fa": "شما …",
@@ -4958,7 +4958,7 @@
             ],
             [
               "they",
-              "tangled",
+              "tangle",
               "تَنگلد",
               {
                 "fa": "آن‌ها …",

@@ -208,7 +208,7 @@
         },
         {
           "surface": "pattern?",
-          "translationFa": "pattern?",
+          "translationFa": "الگو؟",
           "translationEn": "pattern?"
         }
       ]
@@ -349,7 +349,7 @@
         },
         {
           "surface": "dirt",
-          "translationFa": "dirt",
+          "translationFa": "خاک، گِل",
           "translationEn": "dirt"
         }
       ]
@@ -548,7 +548,7 @@
         },
         {
           "surface": "invested,",
-          "translationFa": "invested,",
+          "translationFa": "سرمایه‌گذاری کرده،",
           "translationEn": "invested,"
         },
         {
@@ -559,7 +559,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -582,7 +582,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -669,7 +669,7 @@
       "tokens": [
         {
           "surface": "Especially",
-          "translationFa": "Especially",
+          "translationFa": "مخصوصاً",
           "translationEn": "Especially"
         },
         {
@@ -686,7 +686,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -709,12 +709,12 @@
         },
         {
           "surface": "(tied),",
-          "translationFa": "(tied),",
+          "translationFa": "(گره خورده)،",
           "translationEn": "(tied),"
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -737,7 +737,7 @@
         },
         {
           "surface": "(tied)",
-          "translationFa": "(tied)",
+          "translationFa": "(گره خورده)",
           "translationEn": "(tied)"
         }
       ]
@@ -786,7 +786,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -809,7 +809,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -864,7 +864,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -887,7 +887,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -912,7 +912,7 @@
         },
         {
           "surface": "imagined",
-          "translationFa": "imagined",
+          "translationFa": "تصور شده",
           "translationEn": "imagined"
         },
         {
@@ -935,7 +935,7 @@
         },
         {
           "surface": "catastrophic",
-          "translationFa": "catastrophic",
+          "translationFa": "فاجعه‌بار",
           "translationEn": "catastrophic"
         },
         {
@@ -952,7 +952,7 @@
         },
         {
           "surface": "catastrophic)",
-          "translationFa": "catastrophic)",
+          "translationFa": "فاجعه‌بار)",
           "translationEn": "catastrophic)"
         }
       ]
@@ -1019,7 +1019,7 @@
         },
         {
           "surface": "comet",
-          "translationFa": "comet",
+          "translationFa": "دنباله‌دار",
           "translationEn": "comet"
         },
         {
@@ -1048,7 +1048,7 @@
         },
         {
           "surface": "comet)",
-          "translationFa": "comet)",
+          "translationFa": "دنباله‌دار)",
           "translationEn": "comet)"
         }
       ]
@@ -1219,7 +1219,7 @@
         },
         {
           "surface": "friendship",
-          "translationFa": "friendship",
+          "translationFa": "دوستی",
           "translationEn": "friendship"
         },
         {
@@ -1236,7 +1236,7 @@
         },
         {
           "surface": "option",
-          "translationFa": "option",
+          "translationFa": "گزینه",
           "translationEn": "option"
         }
       ]
@@ -1377,7 +1377,7 @@
         },
         {
           "surface": "dirt",
-          "translationFa": "dirt",
+          "translationFa": "خاک، گِل",
           "translationEn": "dirt"
         }
       ]
@@ -1570,7 +1570,7 @@
         },
         {
           "surface": "invested,",
-          "translationFa": "invested,",
+          "translationFa": "سرمایه‌گذاری کرده،",
           "translationEn": "invested,"
         },
         {
@@ -1581,7 +1581,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -1604,7 +1604,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -1691,7 +1691,7 @@
       "tokens": [
         {
           "surface": "Especially",
-          "translationFa": "Especially",
+          "translationFa": "مخصوصاً",
           "translationEn": "Especially"
         },
         {
@@ -1708,7 +1708,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -1731,12 +1731,12 @@
         },
         {
           "surface": "(tied),",
-          "translationFa": "(tied),",
+          "translationFa": "(گره خورده)،",
           "translationEn": "(tied),"
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -1759,7 +1759,7 @@
         },
         {
           "surface": "(tied)",
-          "translationFa": "(tied)",
+          "translationFa": "(گره خورده)",
           "translationEn": "(tied)"
         }
       ]
@@ -1808,7 +1808,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -1831,7 +1831,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -1886,7 +1886,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -1909,7 +1909,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -2102,7 +2102,7 @@
         },
         {
           "surface": "pattern?",
-          "translationFa": "pattern?",
+          "translationFa": "الگو؟",
           "translationEn": "pattern?"
         },
         {
@@ -2165,7 +2165,7 @@
         },
         {
           "surface": "invested,",
-          "translationFa": "invested,",
+          "translationFa": "سرمایه‌گذاری کرده،",
           "translationEn": "invested,"
         },
         {
@@ -2176,7 +2176,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -2199,7 +2199,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -2286,7 +2286,7 @@
       "tokens": [
         {
           "surface": "Especially",
-          "translationFa": "Especially",
+          "translationFa": "مخصوصاً",
           "translationEn": "Especially"
         },
         {
@@ -2303,7 +2303,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -2332,7 +2332,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -2405,7 +2405,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -2428,7 +2428,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -2483,7 +2483,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -2506,7 +2506,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {

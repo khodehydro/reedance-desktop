@@ -2791,7 +2791,7 @@
           "rows": [
             [
               "I",
-              "asked",
+              "ask",
               "َسکد",
               {
                 "fa": "من …",
@@ -2800,7 +2800,7 @@
             ],
             [
               "you",
-              "asked",
+              "ask",
               "َسکد",
               {
                 "fa": "تو …",
@@ -2809,7 +2809,7 @@
             ],
             [
               "he/she/it",
-              "askeds",
+              "asks",
               "َسکدس",
               {
                 "fa": "او …",
@@ -2818,7 +2818,7 @@
             ],
             [
               "we",
-              "asked",
+              "ask",
               "َسکد",
               {
                 "fa": "ما …",
@@ -2827,7 +2827,7 @@
             ],
             [
               "you (plural)",
-              "asked",
+              "ask",
               "َسکد",
               {
                 "fa": "شما …",
@@ -2836,7 +2836,7 @@
             ],
             [
               "they",
-              "asked",
+              "ask",
               "َسکد",
               {
                 "fa": "آن‌ها …",
@@ -5572,7 +5572,7 @@
       "ipa": "/meɪkɪŋ/",
       "tables": [
         {
-          "titleFa": "صرف making — حال استمراری",
+          "titleFa": "صرف make — حال استمراری",
           "titleEn": "making — Present continuous",
           "rowHeader": true,
           "columns": [
@@ -5596,7 +5596,7 @@
           "rows": [
             [
               "I",
-              "am makinging",
+              "am making",
               "َممَکِنگِنگ",
               {
                 "fa": "من …",
@@ -5605,7 +5605,7 @@
             ],
             [
               "you",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "تو …",
@@ -5614,7 +5614,7 @@
             ],
             [
               "he/she/it",
-              "is makinging",
+              "is making",
               "ِسمَکِنگِنگ",
               {
                 "fa": "او …",
@@ -5623,7 +5623,7 @@
             ],
             [
               "we",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "ما …",
@@ -5632,7 +5632,7 @@
             ],
             [
               "you (plural)",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "شما …",
@@ -5641,7 +5641,7 @@
             ],
             [
               "they",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -6698,8 +6698,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please bring the book back tomorrow.",
@@ -7178,7 +7178,7 @@
           "rows": [
             [
               "I",
-              "am watchinging",
+              "am watching",
               "َموَتچِنگِنگ",
               {
                 "fa": "من …",
@@ -7187,7 +7187,7 @@
             ],
             [
               "you",
-              "are watchinging",
+              "are watching",
               "َرِوَتچِنگِنگ",
               {
                 "fa": "تو …",
@@ -7196,7 +7196,7 @@
             ],
             [
               "he/she/it",
-              "is watchinging",
+              "is watching",
               "ِسوَتچِنگِنگ",
               {
                 "fa": "او …",
@@ -7205,7 +7205,7 @@
             ],
             [
               "we",
-              "are watchinging",
+              "are watching",
               "َرِوَتچِنگِنگ",
               {
                 "fa": "ما …",
@@ -7214,7 +7214,7 @@
             ],
             [
               "you (plural)",
-              "are watchinging",
+              "are watching",
               "َرِوَتچِنگِنگ",
               {
                 "fa": "شما …",
@@ -7223,7 +7223,7 @@
             ],
             [
               "they",
-              "are watchinging",
+              "are watching",
               "َرِوَتچِنگِنگ",
               {
                 "fa": "آن‌ها …",

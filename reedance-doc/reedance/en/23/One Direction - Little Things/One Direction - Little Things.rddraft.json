@@ -114,7 +114,7 @@
         },
         {
           "surface": "bear",
-          "translationFa": "bear",
+          "translationFa": "تحمل کردن",
           "translationEn": "bear"
         },
         {
@@ -181,7 +181,7 @@
         },
         {
           "surface": "joining",
-          "translationFa": "joining",
+          "translationFa": "پیوستن",
           "translationEn": "joining"
         },
         {
@@ -216,7 +216,7 @@
         },
         {
           "surface": "freckles",
-          "translationFa": "freckles",
+          "translationFa": "کک‌ومک",
           "translationEn": "freckles"
         },
         {
@@ -341,7 +341,7 @@
         },
         {
           "surface": "crinkles",
-          "translationFa": "crinkles",
+          "translationFa": "چین‌چین",
           "translationEn": "crinkles"
         },
         {
@@ -414,7 +414,7 @@
         },
         {
           "surface": "stomach",
-          "translationFa": "stomach",
+          "translationFa": "معده",
           "translationEn": "stomach"
         },
         {
@@ -431,7 +431,7 @@
         },
         {
           "surface": "thighs",
-          "translationFa": "thighs",
+          "translationFa": "ران‌ها",
           "translationEn": "thighs"
         }
       ]
@@ -450,7 +450,7 @@
         },
         {
           "surface": "dimples",
-          "translationFa": "dimples",
+          "translationFa": "گودی گونه",
           "translationEn": "dimples"
         },
         {
@@ -485,7 +485,7 @@
         },
         {
           "surface": "bottom",
-          "translationFa": "bottom",
+          "translationFa": "ته، کف",
           "translationEn": "bottom"
         },
         {
@@ -502,7 +502,7 @@
         },
         {
           "surface": "spine",
-          "translationFa": "spine",
+          "translationFa": "ستون فقرات",
           "translationEn": "spine"
         }
       ]
@@ -539,7 +539,7 @@
         },
         {
           "surface": "endlessly",
-          "translationFa": "endlessly",
+          "translationFa": "بی‌پایان",
           "translationEn": "endlessly"
         }
       ]
@@ -1122,7 +1122,7 @@
         },
         {
           "surface": "tape",
-          "translationFa": "tape",
+          "translationFa": "نوار",
           "translationEn": "tape"
         }
       ]
@@ -1221,7 +1221,7 @@
         },
         {
           "surface": "squeeze",
-          "translationFa": "squeeze",
+          "translationFa": "فشردن",
           "translationEn": "squeeze"
         },
         {
@@ -1620,7 +1620,7 @@
         },
         {
           "surface": "treat",
-          "translationFa": "treat",
+          "translationFa": "پذیرایی کردن",
           "translationEn": "treat"
         },
         {
@@ -3542,8 +3542,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -5180,7 +5180,7 @@
         {
           "titleFa": "صرف sound در حال ساده",
           "titleEn": "sound — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {

@@ -152,7 +152,7 @@
         },
         {
           "surface": "makeup",
-          "translationFa": "makeup",
+          "translationFa": "آرایش",
           "translationEn": "makeup"
         },
         {
@@ -419,7 +419,7 @@
         },
         {
           "surface": "flip",
-          "translationFa": "flip",
+          "translationFa": "برگردون",
           "translationEn": "flip"
         },
         {
@@ -448,7 +448,7 @@
         },
         {
           "surface": "overwhelmed",
-          "translationFa": "overwhelmed",
+          "translationFa": "غرق شده",
           "translationEn": "overwhelmed"
         }
       ]
@@ -709,7 +709,7 @@
         },
         {
           "surface": "desperately",
-          "translationFa": "desperately",
+          "translationFa": "به‌شدت",
           "translationEn": "desperately"
         }
       ]
@@ -916,7 +916,7 @@
         },
         {
           "surface": "c-come",
-          "translationFa": "c-come",
+          "translationFa": "اوم-اوم",
           "translationEn": "c-come"
         },
         {
@@ -965,7 +965,7 @@
         },
         {
           "surface": "prove",
-          "translationFa": "prove",
+          "translationFa": "ثابت کردن",
           "translationEn": "prove"
         },
         {
@@ -1318,7 +1318,7 @@
         },
         {
           "surface": "flip",
-          "translationFa": "flip",
+          "translationFa": "برگردون",
           "translationEn": "flip"
         },
         {
@@ -1347,7 +1347,7 @@
         },
         {
           "surface": "overwhelmed",
-          "translationFa": "overwhelmed",
+          "translationFa": "غرق شده",
           "translationEn": "overwhelmed"
         }
       ]
@@ -1608,7 +1608,7 @@
         },
         {
           "surface": "desperately",
-          "translationFa": "desperately",
+          "translationFa": "به‌شدت",
           "translationEn": "desperately"
         }
       ]
@@ -1809,12 +1809,12 @@
       "tokens": [
         {
           "surface": "Na-na-na,",
-          "translationFa": "Na-na-na,",
+          "translationFa": "نا-نا-نا،",
           "translationEn": "Na-na-na,"
         },
         {
           "surface": "na-na-na,",
-          "translationFa": "na-na-na,",
+          "translationFa": "نا-نا-نا،",
           "translationEn": "na-na-na,"
         },
         {
@@ -1845,12 +1845,12 @@
       "tokens": [
         {
           "surface": "Na-na-na,",
-          "translationFa": "Na-na-na,",
+          "translationFa": "نا-نا-نا،",
           "translationEn": "Na-na-na,"
         },
         {
           "surface": "na-na-na",
-          "translationFa": "na-na-na",
+          "translationFa": "نا-نا-نا",
           "translationEn": "na-na-na"
         }
       ]
@@ -1863,12 +1863,12 @@
       "tokens": [
         {
           "surface": "Na-na-na,",
-          "translationFa": "Na-na-na,",
+          "translationFa": "نا-نا-نا،",
           "translationEn": "Na-na-na,"
         },
         {
           "surface": "na-na-na,",
-          "translationFa": "na-na-na,",
+          "translationFa": "نا-نا-نا،",
           "translationEn": "na-na-na,"
         },
         {
@@ -1899,12 +1899,12 @@
       "tokens": [
         {
           "surface": "Na-na-na,",
-          "translationFa": "Na-na-na,",
+          "translationFa": "نا-نا-نا،",
           "translationEn": "Na-na-na,"
         },
         {
           "surface": "na-na-na",
-          "translationFa": "na-na-na",
+          "translationFa": "نا-نا-نا",
           "translationEn": "na-na-na"
         }
       ]
@@ -2003,7 +2003,7 @@
         },
         {
           "surface": "flip",
-          "translationFa": "flip",
+          "translationFa": "برگردون",
           "translationEn": "flip"
         },
         {
@@ -2032,7 +2032,7 @@
         },
         {
           "surface": "overwhelmed",
-          "translationFa": "overwhelmed",
+          "translationFa": "غرق شده",
           "translationEn": "overwhelmed"
         }
       ]
@@ -2120,7 +2120,7 @@
     {
       "id": "line-42",
       "text": "You don't know, oh-oh",
-      "translationFa": "(نمی‌دونی، آه-آه)",
+      "translationFa": "نمی‌دونی، آه-آه",
       "translationEn": "You don't know, oh-oh",
       "tokens": [
         {
@@ -2281,7 +2281,7 @@
         },
         {
           "surface": "flip",
-          "translationFa": "flip",
+          "translationFa": "برگردون",
           "translationEn": "flip"
         },
         {
@@ -2310,7 +2310,7 @@
         },
         {
           "surface": "overwhelmed",
-          "translationFa": "overwhelmed",
+          "translationFa": "غرق شده",
           "translationEn": "overwhelmed"
         }
       ]
@@ -2571,7 +2571,7 @@
         },
         {
           "surface": "desperately",
-          "translationFa": "desperately",
+          "translationFa": "به‌شدت",
           "translationEn": "desperately"
         }
       ]
@@ -3074,7 +3074,7 @@
           "rows": [
             [
               "I",
-              "am turninging",
+              "am turning",
               "َمتُرنِنگِنگ",
               {
                 "fa": "من …",
@@ -3083,7 +3083,7 @@
             ],
             [
               "you",
-              "are turninging",
+              "are turning",
               "َرِتُرنِنگِنگ",
               {
                 "fa": "تو …",
@@ -3092,7 +3092,7 @@
             ],
             [
               "he/she/it",
-              "is turninging",
+              "is turning",
               "ِستُرنِنگِنگ",
               {
                 "fa": "او …",
@@ -3101,7 +3101,7 @@
             ],
             [
               "we",
-              "are turninging",
+              "are turning",
               "َرِتُرنِنگِنگ",
               {
                 "fa": "ما …",
@@ -3110,7 +3110,7 @@
             ],
             [
               "you (plural)",
-              "are turninging",
+              "are turning",
               "َرِتُرنِنگِنگ",
               {
                 "fa": "شما …",
@@ -3119,7 +3119,7 @@
             ],
             [
               "they",
-              "are turninging",
+              "are turning",
               "َرِتُرنِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3667,7 +3667,7 @@
           "rows": [
             [
               "I",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "من …",
@@ -3676,7 +3676,7 @@
             ],
             [
               "you",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "تو …",
@@ -3685,7 +3685,7 @@
             ],
             [
               "he/she/it",
-              "beings",
+              "is",
               "بِِنگس",
               {
                 "fa": "او …",
@@ -3694,7 +3694,7 @@
             ],
             [
               "we",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "ما …",
@@ -3703,7 +3703,7 @@
             ],
             [
               "you (plural)",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "شما …",
@@ -3712,7 +3712,7 @@
             ],
             [
               "they",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3748,7 +3748,7 @@
           "rows": [
             [
               "I",
-              "am beinging",
+              "am being",
               "َمبِِنگِنگ",
               {
                 "fa": "من …",
@@ -3757,7 +3757,7 @@
             ],
             [
               "you",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "تو …",
@@ -3766,7 +3766,7 @@
             ],
             [
               "he/she/it",
-              "is beinging",
+              "is being",
               "ِسبِِنگِنگ",
               {
                 "fa": "او …",
@@ -3775,7 +3775,7 @@
             ],
             [
               "we",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "ما …",
@@ -3784,7 +3784,7 @@
             ],
             [
               "you (plural)",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "شما …",
@@ -3793,7 +3793,7 @@
             ],
             [
               "they",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "آن‌ها …",

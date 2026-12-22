@@ -4400,7 +4400,7 @@
       "ipa": "/siːmz/",
       "tables": [
         {
-          "titleFa": "صرف seem — حال ساده",
+          "titleFa": "صرف seems — حال ساده",
           "titleEn": "Seem — Present simple",
           "columns": [
             {
@@ -4423,7 +4423,7 @@
           "rows": [
             [
               "I",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص من",
@@ -4432,7 +4432,7 @@
             ],
             [
               "you",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص تو",
@@ -4441,7 +4441,7 @@
             ],
             [
               "he/she/it",
-              "seems",
+              "seemses",
               "سیمز",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص او",
@@ -4450,7 +4450,7 @@
             ],
             [
               "we",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص ما",
@@ -4459,7 +4459,7 @@
             ],
             [
               "you (plural)",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص شما",
@@ -4468,7 +4468,7 @@
             ],
             [
               "they",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص اونا",
@@ -5925,7 +5925,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ sell",
           "titleEn": "sell — Simple past",
-          "introFa": "The simple past of sell is sold.",
+          "introFa": "گذشتهٔ سادهٔ sell می‌شود sold.",
           "introEn": "The simple past of sell is sold.",
           "columns": [
             {
@@ -6643,7 +6643,7 @@
       "ipa": "/bɪlɔːŋz/",
       "tables": [
         {
-          "titleFa": "صرف belong — حال ساده",
+          "titleFa": "صرف belongs — حال ساده",
           "titleEn": "Belong — Present simple",
           "columns": [
             {
@@ -6666,7 +6666,7 @@
           "rows": [
             [
               "I",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص من",
@@ -6675,7 +6675,7 @@
             ],
             [
               "you",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص تو",
@@ -6684,7 +6684,7 @@
             ],
             [
               "he/she/it",
-              "belongs",
+              "belongses",
               "بِلاُنگس",
               {
                 "fa": "تعلق داردن، مطابق شخص او",
@@ -6693,7 +6693,7 @@
             ],
             [
               "we",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص ما",
@@ -6702,7 +6702,7 @@
             ],
             [
               "you (plural)",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص شما",
@@ -6711,7 +6711,7 @@
             ],
             [
               "they",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص اونا",

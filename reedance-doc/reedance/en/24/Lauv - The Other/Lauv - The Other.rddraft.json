@@ -46,7 +46,7 @@
         },
         {
           "surface": "spotlight",
-          "translationFa": "spotlight",
+          "translationFa": "نور افکن",
           "translationEn": "spotlight"
         },
         {
@@ -95,7 +95,7 @@
         },
         {
           "surface": "extra",
-          "translationFa": "extra",
+          "translationFa": "اضافی",
           "translationEn": "extra"
         },
         {
@@ -112,7 +112,7 @@
         },
         {
           "surface": "shake",
-          "translationFa": "shake",
+          "translationFa": "تکان دادن",
           "translationEn": "shake"
         },
         {
@@ -211,12 +211,12 @@
         },
         {
           "surface": "nervously",
-          "translationFa": "nervously",
+          "translationFa": "با اضطراب",
           "translationEn": "nervously"
         },
         {
           "surface": "rehearse",
-          "translationFa": "rehearse",
+          "translationFa": "تمرین کردن",
           "translationEn": "rehearse"
         },
         {
@@ -347,7 +347,7 @@
         },
         {
           "surface": "book",
-          "translationFa": "book",
+          "translationFa": "کتاب",
           "translationEn": "book"
         },
         {
@@ -452,7 +452,7 @@
         },
         {
           "surface": "quite",
-          "translationFa": "quite",
+          "translationFa": "کاملاً",
           "translationEn": "quite"
         },
         {
@@ -593,7 +593,7 @@
         },
         {
           "surface": "forth",
-          "translationFa": "forth",
+          "translationFa": "به پیش",
           "translationEn": "forth"
         },
         {
@@ -666,7 +666,7 @@
         },
         {
           "surface": "pendulum",
-          "translationFa": "pendulum",
+          "translationFa": "آونگ",
           "translationEn": "pendulum"
         },
         {
@@ -765,7 +765,7 @@
         },
         {
           "surface": "rather",
-          "translationFa": "rather",
+          "translationFa": "ترجیحاً",
           "translationEn": "rather"
         },
         {
@@ -946,7 +946,7 @@
         },
         {
           "surface": "book",
-          "translationFa": "book",
+          "translationFa": "کتاب",
           "translationEn": "book"
         },
         {
@@ -1051,7 +1051,7 @@
         },
         {
           "surface": "quite",
-          "translationFa": "quite",
+          "translationFa": "کاملاً",
           "translationEn": "quite"
         },
         {
@@ -1470,7 +1470,7 @@
         },
         {
           "surface": "road",
-          "translationFa": "road",
+          "translationFa": "جاده",
           "translationEn": "road"
         }
       ]
@@ -1633,7 +1633,7 @@
         },
         {
           "surface": "book",
-          "translationFa": "book",
+          "translationFa": "کتاب",
           "translationEn": "book"
         },
         {
@@ -1738,7 +1738,7 @@
         },
         {
           "surface": "quite",
-          "translationFa": "quite",
+          "translationFa": "کاملاً",
           "translationEn": "quite"
         },
         {
@@ -2334,7 +2334,7 @@
       "ipa": "/hɪts/",
       "tables": [
         {
-          "titleFa": "صرف hit — حال ساده",
+          "titleFa": "صرف hits — حال ساده",
           "titleEn": "Hit — Present simple",
           "columns": [
             {
@@ -2357,7 +2357,7 @@
           "rows": [
             [
               "I",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص من",
@@ -2366,7 +2366,7 @@
             ],
             [
               "you",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص تو",
@@ -2375,7 +2375,7 @@
             ],
             [
               "he/she/it",
-              "hits",
+              "hitses",
               "هیتس",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص او",
@@ -2384,7 +2384,7 @@
             ],
             [
               "we",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص ما",
@@ -2393,7 +2393,7 @@
             ],
             [
               "you (plural)",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص شما",
@@ -2402,7 +2402,7 @@
             ],
             [
               "they",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص اونا",
@@ -4626,8 +4626,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -5953,7 +5953,7 @@
       "ipa": "/kɑːt/",
       "tables": [
         {
-          "titleFa": "صرف caught — حال ساده",
+          "titleFa": "صرف catch — حال ساده",
           "titleEn": "caught — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5977,7 +5977,7 @@
           "rows": [
             [
               "I",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "من …",
@@ -5986,7 +5986,7 @@
             ],
             [
               "you",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "تو …",
@@ -5995,7 +5995,7 @@
             ],
             [
               "he/she/it",
-              "caughts",
+              "catches",
               "کَُگهتس",
               {
                 "fa": "او …",
@@ -6004,7 +6004,7 @@
             ],
             [
               "we",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "ما …",
@@ -6013,7 +6013,7 @@
             ],
             [
               "you (plural)",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "شما …",
@@ -6022,7 +6022,7 @@
             ],
             [
               "they",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "آن‌ها …",

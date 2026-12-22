@@ -208,7 +208,7 @@
         },
         {
           "surface": "moon",
-          "translationFa": "moon",
+          "translationFa": "ماه",
           "translationEn": "moon"
         },
         {
@@ -257,7 +257,7 @@
         },
         {
           "surface": "headin'",
-          "translationFa": "headin'",
+          "translationFa": "رفتن",
           "translationEn": "headin'"
         },
         {
@@ -656,7 +656,7 @@
         },
         {
           "surface": "afraid",
-          "translationFa": "afraid",
+          "translationFa": "ترسیده",
           "translationEn": "afraid"
         },
         {
@@ -961,7 +961,7 @@
         },
         {
           "surface": "moon",
-          "translationFa": "moon",
+          "translationFa": "ماه",
           "translationEn": "moon"
         },
         {
@@ -1404,7 +1404,7 @@
         },
         {
           "surface": "afraid",
-          "translationFa": "afraid",
+          "translationFa": "ترسیده",
           "translationEn": "afraid"
         },
         {
@@ -1659,7 +1659,7 @@
         },
         {
           "surface": "innocence",
-          "translationFa": "innocence",
+          "translationFa": "بی‌گناهی",
           "translationEn": "innocence"
         },
         {
@@ -1972,7 +1972,7 @@
         },
         {
           "surface": "afraid",
-          "translationFa": "afraid",
+          "translationFa": "ترسیده",
           "translationEn": "afraid"
         },
         {
@@ -2335,7 +2335,7 @@
       "ipa": "/tʃeɪndʒʌz/",
       "tables": [
         {
-          "titleFa": "صرف change — حال ساده",
+          "titleFa": "صرف changes — حال ساده",
           "titleEn": "Change — Present simple",
           "columns": [
             {
@@ -2358,7 +2358,7 @@
           "rows": [
             [
               "I",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنم",
@@ -2367,7 +2367,7 @@
             ],
             [
               "you",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنی",
@@ -2376,7 +2376,7 @@
             ],
             [
               "he/she/it",
-              "changes",
+              "changeses",
               "چِینجز",
               {
                 "fa": "می‌عوض کند",
@@ -2385,7 +2385,7 @@
             ],
             [
               "we",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنیم",
@@ -2394,7 +2394,7 @@
             ],
             [
               "you (plural)",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنید",
@@ -2403,7 +2403,7 @@
             ],
             [
               "they",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنند",
@@ -3141,7 +3141,7 @@
           "rows": [
             [
               "I",
-              "am breakinging",
+              "am breaking",
               "َمبریکِنگِنگ",
               {
                 "fa": "من …",
@@ -3150,7 +3150,7 @@
             ],
             [
               "you",
-              "are breakinging",
+              "are breaking",
               "َرِبریکِنگِنگ",
               {
                 "fa": "تو …",
@@ -3159,7 +3159,7 @@
             ],
             [
               "he/she/it",
-              "is breakinging",
+              "is breaking",
               "ِسبریکِنگِنگ",
               {
                 "fa": "او …",
@@ -3168,7 +3168,7 @@
             ],
             [
               "we",
-              "are breakinging",
+              "are breaking",
               "َرِبریکِنگِنگ",
               {
                 "fa": "ما …",
@@ -3177,7 +3177,7 @@
             ],
             [
               "you (plural)",
-              "are breakinging",
+              "are breaking",
               "َرِبریکِنگِنگ",
               {
                 "fa": "شما …",
@@ -3186,7 +3186,7 @@
             ],
             [
               "they",
-              "are breakinging",
+              "are breaking",
               "َرِبریکِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3651,7 +3651,7 @@
           "rows": [
             [
               "I",
-              "am geting",
+              "am getting",
               "َمجِتِنگ",
               {
                 "fa": "من …",
@@ -3660,7 +3660,7 @@
             ],
             [
               "you",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "تو …",
@@ -3669,7 +3669,7 @@
             ],
             [
               "he/she/it",
-              "is geting",
+              "is getting",
               "ِسجِتِنگ",
               {
                 "fa": "او …",
@@ -3678,7 +3678,7 @@
             ],
             [
               "we",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "ما …",
@@ -3687,7 +3687,7 @@
             ],
             [
               "you (plural)",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "شما …",
@@ -3696,7 +3696,7 @@
             ],
             [
               "they",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4832,7 +4832,7 @@
       "ipa": "/daʊts/",
       "tables": [
         {
-          "titleFa": "صرف doubt — حال ساده",
+          "titleFa": "صرف doubts — حال ساده",
           "titleEn": "Doubt — Present simple",
           "columns": [
             {
@@ -4855,7 +4855,7 @@
           "rows": [
             [
               "I",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص من",
@@ -4864,7 +4864,7 @@
             ],
             [
               "you",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص تو",
@@ -4873,7 +4873,7 @@
             ],
             [
               "he/she/it",
-              "doubts",
+              "doubtses",
               "داوبتس",
               {
                 "fa": "تردیدها، مطابق شخص او",
@@ -4882,7 +4882,7 @@
             ],
             [
               "we",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص ما",
@@ -4891,7 +4891,7 @@
             ],
             [
               "you (plural)",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص شما",
@@ -4900,7 +4900,7 @@
             ],
             [
               "they",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص اونا",

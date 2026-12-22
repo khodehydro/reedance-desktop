@@ -5575,99 +5575,14 @@
       "translationEn": "back",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
         "translationFa": "زود برگرد.",
         "translationEn": "Come back soon."
       },
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "جدول شکل‌های back را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
-          "introEn": "The table shows back in the present simple; in the song the word appears where the verb is not fully inflected.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",

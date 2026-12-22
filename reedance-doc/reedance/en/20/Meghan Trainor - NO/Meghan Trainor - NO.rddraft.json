@@ -58,7 +58,7 @@
         },
         {
           "surface": "cute",
-          "translationFa": "cute",
+          "translationFa": "بامزه",
           "translationEn": "cute"
         },
         {
@@ -137,7 +137,7 @@
         },
         {
           "surface": "encourage",
-          "translationFa": "encourage",
+          "translationFa": "تشویق کردن",
           "translationEn": "encourage"
         },
         {
@@ -286,7 +286,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -399,7 +399,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -568,7 +568,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -681,7 +681,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -850,7 +850,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -1003,7 +1003,7 @@
         },
         {
           "surface": "original,",
-          "translationFa": "original,",
+          "translationFa": "اصلی،",
           "translationEn": "original,"
         },
         {
@@ -1082,7 +1082,7 @@
         },
         {
           "surface": "zone",
-          "translationFa": "zone",
+          "translationFa": "منطقه",
           "translationEn": "zone"
         },
         {
@@ -1169,22 +1169,22 @@
       "tokens": [
         {
           "surface": "Blah,",
-          "translationFa": "Blah,",
+          "translationFa": "بلابلا،",
           "translationEn": "Blah,"
         },
         {
           "surface": "blah,",
-          "translationFa": "blah,",
+          "translationFa": "بلابلا،",
           "translationEn": "blah,"
         },
         {
           "surface": "blah,",
-          "translationFa": "blah,",
+          "translationFa": "بلابلا،",
           "translationEn": "blah,"
         },
         {
           "surface": "blah",
-          "translationFa": "blah",
+          "translationFa": "بلابلا",
           "translationEn": "blah"
         }
       ]
@@ -1385,7 +1385,7 @@
       "tokens": [
         {
           "surface": "Lick",
-          "translationFa": "Lick",
+          "translationFa": "لیسیدن",
           "translationEn": "Lick"
         },
         {
@@ -1408,7 +1408,7 @@
         },
         {
           "surface": "swing",
-          "translationFa": "swing",
+          "translationFa": "تاب خوردن",
           "translationEn": "swing"
         },
         {
@@ -1419,7 +1419,7 @@
         },
         {
           "surface": "hips",
-          "translationFa": "hips",
+          "translationFa": "لگن، باسن",
           "translationEn": "hips"
         }
       ]
@@ -1546,7 +1546,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -1715,7 +1715,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -1828,7 +1828,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -1997,7 +1997,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -2040,7 +2040,7 @@
       "tokens": [
         {
           "surface": "Thank",
-          "translationFa": "Thank",
+          "translationFa": "ممنون",
           "translationEn": "Thank"
         },
         {
@@ -2057,7 +2057,7 @@
         },
         {
           "surface": "advance,",
-          "translationFa": "advance,",
+          "translationFa": "جلو رفتن،",
           "translationEn": "advance,"
         },
         {
@@ -2086,7 +2086,7 @@
         },
         {
           "surface": "(nope!)",
-          "translationFa": "(nope!)",
+          "translationFa": "(نه!)",
           "translationEn": "(nope!)"
         }
       ]
@@ -2191,7 +2191,7 @@
         },
         {
           "surface": "I'mma",
-          "translationFa": "I'mma",
+          "translationFa": "می‌خوام",
           "translationEn": "I'mma"
         },
         {
@@ -2246,7 +2246,7 @@
         },
         {
           "surface": "priority",
-          "translationFa": "priority",
+          "translationFa": "اولویت",
           "translationEn": "priority"
         }
       ]
@@ -2283,7 +2283,7 @@
         },
         {
           "surface": "zone,",
-          "translationFa": "zone,",
+          "translationFa": "منطقه،",
           "translationEn": "zone,"
         },
         {
@@ -2370,17 +2370,17 @@
       "tokens": [
         {
           "surface": "Blah,",
-          "translationFa": "Blah,",
+          "translationFa": "بلابلا،",
           "translationEn": "Blah,"
         },
         {
           "surface": "blah,",
-          "translationFa": "blah,",
+          "translationFa": "بلابلا،",
           "translationEn": "blah,"
         },
         {
           "surface": "blah,",
-          "translationFa": "blah,",
+          "translationFa": "بلابلا،",
           "translationEn": "blah,"
         },
         {
@@ -2421,7 +2421,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -2554,7 +2554,7 @@
       "tokens": [
         {
           "surface": "Lick",
-          "translationFa": "Lick",
+          "translationFa": "لیسیدن",
           "translationEn": "Lick"
         },
         {
@@ -2577,7 +2577,7 @@
         },
         {
           "surface": "swing",
-          "translationFa": "swing",
+          "translationFa": "تاب خوردن",
           "translationEn": "swing"
         },
         {
@@ -2588,7 +2588,7 @@
         },
         {
           "surface": "hips",
-          "translationFa": "hips",
+          "translationFa": "لگن، باسن",
           "translationEn": "hips"
         }
       ]
@@ -2715,7 +2715,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -2884,7 +2884,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -2997,7 +2997,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -3166,7 +3166,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -3229,12 +3229,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -3267,12 +3267,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -3305,12 +3305,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -3343,12 +3343,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -3379,7 +3379,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -3442,12 +3442,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -3480,12 +3480,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -3518,12 +3518,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -3556,12 +3556,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -3592,7 +3592,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -3717,7 +3717,7 @@
       "tokens": [
         {
           "surface": "Lick",
-          "translationFa": "Lick",
+          "translationFa": "لیسیدن",
           "translationEn": "Lick"
         },
         {
@@ -3740,7 +3740,7 @@
         },
         {
           "surface": "swing",
-          "translationFa": "swing",
+          "translationFa": "تاب خوردن",
           "translationEn": "swing"
         },
         {
@@ -3751,7 +3751,7 @@
         },
         {
           "surface": "hips",
-          "translationFa": "hips",
+          "translationFa": "لگن، باسن",
           "translationEn": "hips"
         }
       ]
@@ -3878,7 +3878,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -4047,7 +4047,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -4160,7 +4160,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -4329,7 +4329,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -4392,12 +4392,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -4430,12 +4430,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -4468,12 +4468,12 @@
       "tokens": [
         {
           "surface": "Untouchable,",
-          "translationFa": "Untouchable,",
+          "translationFa": "دست‌نیافتنی،",
           "translationEn": "Untouchable,"
         },
         {
           "surface": "untouchable",
-          "translationFa": "untouchable",
+          "translationFa": "دست‌نیافتنی",
           "translationEn": "untouchable"
         }
       ]
@@ -4504,7 +4504,7 @@
         },
         {
           "surface": "ah",
-          "translationFa": "ah",
+          "translationFa": "آه",
           "translationEn": "ah"
         },
         {
@@ -6230,7 +6230,7 @@
           "rows": [
             [
               "I",
-              "am believeing",
+              "am believing",
               "َمبِلِِوِِنگ",
               {
                 "fa": "من …",
@@ -6239,7 +6239,7 @@
             ],
             [
               "you",
-              "are believeing",
+              "are believing",
               "َرِبِلِِوِِنگ",
               {
                 "fa": "تو …",
@@ -6248,7 +6248,7 @@
             ],
             [
               "he/she/it",
-              "is believeing",
+              "is believing",
               "ِسبِلِِوِِنگ",
               {
                 "fa": "او …",
@@ -6257,7 +6257,7 @@
             ],
             [
               "we",
-              "are believeing",
+              "are believing",
               "َرِبِلِِوِِنگ",
               {
                 "fa": "ما …",
@@ -6266,7 +6266,7 @@
             ],
             [
               "you (plural)",
-              "are believeing",
+              "are believing",
               "َرِبِلِِوِِنگ",
               {
                 "fa": "شما …",
@@ -6275,7 +6275,7 @@
             ],
             [
               "they",
-              "are believeing",
+              "are believing",
               "َرِبِلِِوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -6717,7 +6717,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came — حال ساده",
+          "titleFa": "صرف come — حال ساده",
           "titleEn": "came — Present simple",
           "rowHeader": true,
           "columns": [
@@ -6741,7 +6741,7 @@
           "rows": [
             [
               "I",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "من …",
@@ -6750,7 +6750,7 @@
             ],
             [
               "you",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "تو …",
@@ -6759,7 +6759,7 @@
             ],
             [
               "he/she/it",
-              "cames",
+              "comes",
               "کَمِس",
               {
                 "fa": "او …",
@@ -6768,7 +6768,7 @@
             ],
             [
               "we",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "ما …",
@@ -6777,7 +6777,7 @@
             ],
             [
               "you (plural)",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "شما …",
@@ -6786,7 +6786,7 @@
             ],
             [
               "they",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "آن‌ها …",

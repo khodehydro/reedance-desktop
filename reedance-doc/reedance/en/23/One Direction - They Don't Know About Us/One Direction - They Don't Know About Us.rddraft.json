@@ -667,7 +667,7 @@
         },
         {
           "surface": "up-all-nights",
-          "translationFa": "up-all-nights",
+          "translationFa": "شب‌های بی‌خوابی",
           "translationEn": "up-all-nights"
         }
       ]
@@ -1313,7 +1313,7 @@
         },
         {
           "surface": "up-all-nights",
-          "translationFa": "up-all-nights",
+          "translationFa": "شب‌های بی‌خوابی",
           "translationEn": "up-all-nights"
         }
       ]
@@ -2255,7 +2255,7 @@
         },
         {
           "surface": "up-all-nights",
-          "translationFa": "up-all-nights",
+          "translationFa": "شب‌های بی‌خوابی",
           "translationEn": "up-all-nights"
         }
       ]
@@ -2791,7 +2791,7 @@
         },
         {
           "surface": "up-all-nights",
-          "translationFa": "up-all-nights",
+          "translationFa": "شب‌های بی‌خوابی",
           "translationEn": "up-all-nights"
         }
       ]
@@ -4904,7 +4904,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -4928,7 +4928,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -4937,7 +4937,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -4946,7 +4946,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -4955,7 +4955,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -4964,7 +4964,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -4973,7 +4973,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",

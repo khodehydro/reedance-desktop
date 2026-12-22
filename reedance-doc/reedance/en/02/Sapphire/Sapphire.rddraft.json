@@ -1902,7 +1902,7 @@
     {
       "id": "line-37",
       "text": "Mehruni do nain lubhaaye",
-      "translationFa": "(دو چشمِ سرمه‌ای دل می‌ربایند)",
+      "translationFa": "دو چشمِ سرمه‌ای دل می‌ربایند",
       "translationEn": "(Mehruni do nain lubhaaye)",
       "tokens": [
         {
@@ -1968,7 +1968,7 @@
     {
       "id": "line-39",
       "text": "Noor da mainu ghutt pilaaye",
-      "translationFa": "(جرعه‌ای از نور به من می‌نوشانی)",
+      "translationFa": "جرعه‌ای از نور به من می‌نوشانی",
       "translationEn": "(Noor da mainu ghutt pilaaye)",
       "tokens": [
         {
@@ -2001,7 +2001,7 @@
     {
       "id": "line-40",
       "text": "Jindri ban jaaye",
-      "translationFa": "(زندگی‌ام می‌شوی)",
+      "translationFa": "زندگی‌ام می‌شوی",
       "translationEn": "(Jindri ban jaaye)",
       "tokens": [
         {
@@ -9475,7 +9475,7 @@
       "ipa": "/daɪz/",
       "tables": [
         {
-          "titleFa": "صرف dy — حال ساده",
+          "titleFa": "صرف dies — حال ساده",
           "titleEn": "Dy — Present simple",
           "columns": [
             {
@@ -9498,7 +9498,7 @@
           "rows": [
             [
               "I",
-              "dy",
+              "dies",
               "دی",
               {
                 "fa": "مردنها، مطابق شخص من",
@@ -9507,7 +9507,7 @@
             ],
             [
               "you",
-              "dy",
+              "dies",
               "دی",
               {
                 "fa": "مردنها، مطابق شخص تو",
@@ -9516,7 +9516,7 @@
             ],
             [
               "he/she/it",
-              "dies",
+              "dieses",
               "دیِس",
               {
                 "fa": "مردنها، مطابق شخص او",
@@ -9525,7 +9525,7 @@
             ],
             [
               "we",
-              "dy",
+              "dies",
               "دی",
               {
                 "fa": "مردنها، مطابق شخص ما",
@@ -9534,7 +9534,7 @@
             ],
             [
               "you (plural)",
-              "dy",
+              "dies",
               "دی",
               {
                 "fa": "مردنها، مطابق شخص شما",
@@ -9543,7 +9543,7 @@
             ],
             [
               "they",
-              "dy",
+              "dies",
               "دی",
               {
                 "fa": "مردنها، مطابق شخص اونا",

@@ -3193,7 +3193,7 @@
       "ipa": "/lʌvɝz/",
       "tables": [
         {
-          "titleFa": "صرف lover — حال ساده",
+          "titleFa": "صرف lovers — حال ساده",
           "titleEn": "Lover — Present simple",
           "columns": [
             {
@@ -3216,7 +3216,7 @@
           "rows": [
             [
               "I",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص من",
@@ -3225,7 +3225,7 @@
             ],
             [
               "you",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص تو",
@@ -3234,7 +3234,7 @@
             ],
             [
               "he/she/it",
-              "lovers",
+              "loverses",
               "لاُوِرس",
               {
                 "fa": "معشوقها، مطابق شخص او",
@@ -3243,7 +3243,7 @@
             ],
             [
               "we",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص ما",
@@ -3252,7 +3252,7 @@
             ],
             [
               "you (plural)",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص شما",
@@ -3261,7 +3261,7 @@
             ],
             [
               "they",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص اونا",
@@ -4970,7 +4970,7 @@
           "rows": [
             [
               "I",
-              "was danceing",
+              "was dancing",
               "وَسدَنسِِنگ",
               {
                 "fa": "من …",
@@ -4979,7 +4979,7 @@
             ],
             [
               "you",
-              "were danceing",
+              "were dancing",
               "ورِدَنسِِنگ",
               {
                 "fa": "تو …",
@@ -4988,7 +4988,7 @@
             ],
             [
               "he/she/it",
-              "was danceing",
+              "was dancing",
               "وَسدَنسِِنگ",
               {
                 "fa": "او …",
@@ -4997,7 +4997,7 @@
             ],
             [
               "we",
-              "were danceing",
+              "were dancing",
               "ورِدَنسِِنگ",
               {
                 "fa": "ما …",
@@ -5006,7 +5006,7 @@
             ],
             [
               "you (plural)",
-              "were danceing",
+              "were dancing",
               "ورِدَنسِِنگ",
               {
                 "fa": "شما …",
@@ -5015,7 +5015,7 @@
             ],
             [
               "they",
-              "were danceing",
+              "were dancing",
               "ورِدَنسِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5233,9 +5233,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف met در حال ساده",
+          "titleFa": "صرف meet در حال ساده",
           "titleEn": "met — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5254,7 +5254,7 @@
           "rows": [
             [
               "I",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -5262,7 +5262,7 @@
             ],
             [
               "you",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -5270,7 +5270,7 @@
             ],
             [
               "he / she / it",
-              "mets",
+              "meets",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -5278,7 +5278,7 @@
             ],
             [
               "we",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -5286,7 +5286,7 @@
             ],
             [
               "you (plural)",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -5294,7 +5294,7 @@
             ],
             [
               "they",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -5667,9 +5667,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف felt در حال ساده",
+          "titleFa": "صرف feel در حال ساده",
           "titleEn": "felt — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5688,7 +5688,7 @@
           "rows": [
             [
               "I",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -5696,7 +5696,7 @@
             ],
             [
               "you",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -5704,7 +5704,7 @@
             ],
             [
               "he / she / it",
-              "felts",
+              "feels",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -5712,7 +5712,7 @@
             ],
             [
               "we",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -5720,7 +5720,7 @@
             ],
             [
               "you (plural)",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -5728,7 +5728,7 @@
             ],
             [
               "they",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -6308,7 +6308,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -6332,7 +6332,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -6341,7 +6341,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -6350,7 +6350,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -6359,7 +6359,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -6368,7 +6368,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -6377,7 +6377,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -6919,7 +6919,7 @@
       "ipa": "/bɹɪŋz/",
       "tables": [
         {
-          "titleFa": "صرف bring — حال ساده",
+          "titleFa": "صرف brings — حال ساده",
           "titleEn": "Bring — Present simple",
           "columns": [
             {
@@ -6942,7 +6942,7 @@
           "rows": [
             [
               "I",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص من",
@@ -6951,7 +6951,7 @@
             ],
             [
               "you",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص تو",
@@ -6960,7 +6960,7 @@
             ],
             [
               "he/she/it",
-              "brings",
+              "bringses",
               "برینگز",
               {
                 "fa": "می‌آوردن، مطابق شخص او",
@@ -6969,7 +6969,7 @@
             ],
             [
               "we",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص ما",
@@ -6978,7 +6978,7 @@
             ],
             [
               "you (plural)",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص شما",
@@ -6987,7 +6987,7 @@
             ],
             [
               "they",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص اونا",

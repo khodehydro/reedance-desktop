@@ -5472,99 +5472,14 @@
       "translationEn": "back",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
         "translationFa": "زود برگرد.",
         "translationEn": "Come back soon."
       },
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "جدول شکل‌های back را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
-          "introEn": "The table shows back in the present simple; in the song the word appears where the verb is not fully inflected.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",
@@ -7043,7 +6958,7 @@
           "rows": [
             [
               "I",
-              "am making",
+              "am makining",
               "اَم مِیکینگ",
               {
                 "fa": "در حال در حال ساختن، مطابق شخص من",
@@ -7052,7 +6967,7 @@
             ],
             [
               "you",
-              "are making",
+              "are makining",
               "آر مِیکینگ",
               {
                 "fa": "در حال در حال ساختن، مطابق شخص تو",
@@ -7061,7 +6976,7 @@
             ],
             [
               "he/she/it",
-              "is making",
+              "is makining",
               "ایز مِیکینگ",
               {
                 "fa": "در حال در حال ساختن، مطابق شخص او",
@@ -7070,7 +6985,7 @@
             ],
             [
               "we",
-              "are making",
+              "are makining",
               "آر مِیکینگ",
               {
                 "fa": "در حال در حال ساختن، مطابق شخص ما",
@@ -7079,7 +6994,7 @@
             ],
             [
               "you (plural)",
-              "are making",
+              "are makining",
               "آر مِیکینگ",
               {
                 "fa": "در حال در حال ساختن، مطابق شخص شما",
@@ -7088,7 +7003,7 @@
             ],
             [
               "they",
-              "are making",
+              "are makining",
               "آر مِیکینگ",
               {
                 "fa": "در حال در حال ساختن، مطابق شخص اونا",
@@ -7290,7 +7205,7 @@
       "ipa": "/tɝnz/",
       "tables": [
         {
-          "titleFa": "صرف turn — حال ساده",
+          "titleFa": "صرف turns — حال ساده",
           "titleEn": "Turn — Present simple",
           "columns": [
             {
@@ -7313,7 +7228,7 @@
           "rows": [
             [
               "I",
-              "turn",
+              "turns",
               "تِرن",
               {
                 "fa": "چرخیدن، مطابق شخص من",
@@ -7322,7 +7237,7 @@
             ],
             [
               "you",
-              "turn",
+              "turns",
               "تِرن",
               {
                 "fa": "چرخیدن، مطابق شخص تو",
@@ -7331,7 +7246,7 @@
             ],
             [
               "he/she/it",
-              "turns",
+              "turnses",
               "تِرنز",
               {
                 "fa": "چرخیدن، مطابق شخص او",
@@ -7340,7 +7255,7 @@
             ],
             [
               "we",
-              "turn",
+              "turns",
               "تِرن",
               {
                 "fa": "چرخیدن، مطابق شخص ما",
@@ -7349,7 +7264,7 @@
             ],
             [
               "you (plural)",
-              "turn",
+              "turns",
               "تِرن",
               {
                 "fa": "چرخیدن، مطابق شخص شما",
@@ -7358,7 +7273,7 @@
             ],
             [
               "they",
-              "turn",
+              "turns",
               "تِرن",
               {
                 "fa": "چرخیدن، مطابق شخص اونا",
@@ -7409,7 +7324,7 @@
       "ipa": "/bɪɡɪnz/",
       "tables": [
         {
-          "titleFa": "صرف begin — حال ساده",
+          "titleFa": "صرف begins — حال ساده",
           "titleEn": "Begin — Present simple",
           "columns": [
             {
@@ -7432,7 +7347,7 @@
           "rows": [
             [
               "I",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنم",
@@ -7441,7 +7356,7 @@
             ],
             [
               "you",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنی",
@@ -7450,7 +7365,7 @@
             ],
             [
               "he/she/it",
-              "begins",
+              "beginses",
               "بیگِنز",
               {
                 "fa": "می‌شروع کند",
@@ -7459,7 +7374,7 @@
             ],
             [
               "we",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنیم",
@@ -7468,7 +7383,7 @@
             ],
             [
               "you (plural)",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنید",
@@ -7477,7 +7392,7 @@
             ],
             [
               "they",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنند",
@@ -8621,7 +8536,7 @@
       "ipa": "/tɹeɪsɪŋ/",
       "tables": [
         {
-          "titleFa": "صرف trac — استمراری",
+          "titleFa": "صرف trace — استمراری",
           "titleEn": "Trac — Present progressive",
           "columns": [
             {
@@ -8946,7 +8861,7 @@
         {
           "titleFa": "صرف let در حال ساده",
           "titleEn": "let — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -9016,8 +8931,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ let",
           "titleEn": "let — Simple past",
-          "introFa": "The simple past of let is letted.",
-          "introEn": "The simple past of let is letted.",
+          "introFa": "گذشتهٔ سادهٔ let می‌شود let.",
+          "introEn": "The simple past of let is let.",
           "columns": [
             {
               "fa": "فاعل",
@@ -9035,7 +8950,7 @@
           "rows": [
             [
               "I",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای I",
                 "en": "past form with I"
@@ -9043,7 +8958,7 @@
             ],
             [
               "you",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای you",
                 "en": "past form with you"
@@ -9051,7 +8966,7 @@
             ],
             [
               "he / she / it",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای he / she / it",
                 "en": "past form with he / she / it"
@@ -9059,7 +8974,7 @@
             ],
             [
               "we",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای we",
                 "en": "past form with we"
@@ -9067,7 +8982,7 @@
             ],
             [
               "you (plural)",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای you (plural)",
                 "en": "past form with you (plural)"
@@ -9075,7 +8990,7 @@
             ],
             [
               "they",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای they",
                 "en": "past form with they"

@@ -5159,8 +5159,8 @@
       "translationFa": "بازگشت",
       "translationEn": "back",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
@@ -5168,91 +5168,6 @@
         "translationEn": "Come back soon."
       },
       "ipa": "/bæk/",
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "بازگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "«When I get lost, will it come back around?» شکل «back» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
-          "introEn": "“back” in «When I get lost, will it come back around?» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",

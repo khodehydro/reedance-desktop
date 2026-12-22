@@ -359,7 +359,7 @@
     {
       "id": "line-7",
       "text": "I'm into you",
-      "translationFa": "(از تو خوشم میاد)",
+      "translationFa": "از تو خوشم میاد",
       "translationEn": "I'm into you",
       "tokens": [
         {
@@ -428,7 +428,7 @@
         },
         {
           "surface": "darlin'",
-          "translationFa": "darlin'",
+          "translationFa": "عزیزم",
           "translationEn": "darlin'"
         },
         {
@@ -603,7 +603,7 @@
         },
         {
           "surface": "weather",
-          "translationFa": "weather",
+          "translationFa": "آب‌وهوا",
           "translationEn": "weather"
         }
       ]
@@ -686,7 +686,7 @@
       "tokens": [
         {
           "surface": "Oooh,",
-          "translationFa": "Oooh,",
+          "translationFa": "اوه،",
           "translationEn": "Oooh,"
         },
         {
@@ -723,7 +723,7 @@
         },
         {
           "surface": "occasion",
-          "translationFa": "occasion",
+          "translationFa": "مناسبت",
           "translationEn": "occasion"
         }
       ]
@@ -876,7 +876,7 @@
         },
         {
           "surface": "darlin'",
-          "translationFa": "darlin'",
+          "translationFa": "عزیزم",
           "translationEn": "darlin'"
         },
         {
@@ -1287,7 +1287,7 @@
         },
         {
           "surface": "darlin'",
-          "translationFa": "darlin'",
+          "translationFa": "عزیزم",
           "translationEn": "darlin'"
         },
         {
@@ -1419,7 +1419,7 @@
     {
       "id": "line-39",
       "text": "Always knew where I was gonna go next",
-      "translationFa": "(همیشه می‌دونستم بعد کجا میرم)",
+      "translationFa": "همیشه می‌دونستم بعد کجا میرم",
       "translationEn": "Always knew where I was gonna go next",
       "tokens": [
         {
@@ -1560,7 +1560,7 @@
         },
         {
           "surface": "darlin'",
-          "translationFa": "darlin'",
+          "translationFa": "عزیزم",
           "translationEn": "darlin'"
         },
         {
@@ -1628,7 +1628,7 @@
     {
       "id": "line-42",
       "text": "You'll be one and baby I'll be two",
-      "translationFa": "(تو یکی باشی و عزیزم دو)",
+      "translationFa": "تو یکی باشی و عزیزم دو",
       "translationEn": "You'll be one and baby I'll be two",
       "tokens": [
         {
@@ -1684,7 +1684,7 @@
     {
       "id": "line-43",
       "text": "Would you mind it if I said I'm into you?",
-      "translationFa": "(اگه بگم از تو خوشم میاد ایرادی نداره؟)",
+      "translationFa": "اگه بگم از تو خوشم میاد ایرادی نداره؟",
       "translationEn": "Would you mind it if I said I'm into you?",
       "tokens": [
         {
@@ -2067,7 +2067,7 @@
         {
           "titleFa": "صرف train در حال ساده",
           "titleEn": "train — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -2179,7 +2179,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -2203,7 +2203,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -2212,7 +2212,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -2221,7 +2221,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -2230,7 +2230,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -2239,7 +2239,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -2248,7 +2248,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",

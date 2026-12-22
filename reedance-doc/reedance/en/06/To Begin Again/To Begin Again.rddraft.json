@@ -2073,7 +2073,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -2787,7 +2787,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came — حال ساده",
+          "titleFa": "صرف come — حال ساده",
           "titleEn": "came — Present simple",
           "rowHeader": true,
           "columns": [
@@ -2811,7 +2811,7 @@
           "rows": [
             [
               "I",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "من …",
@@ -2820,7 +2820,7 @@
             ],
             [
               "you",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "تو …",
@@ -2829,7 +2829,7 @@
             ],
             [
               "he/she/it",
-              "cames",
+              "comes",
               "کَمِس",
               {
                 "fa": "او …",
@@ -2838,7 +2838,7 @@
             ],
             [
               "we",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "ما …",
@@ -2847,7 +2847,7 @@
             ],
             [
               "you (plural)",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "شما …",
@@ -2856,7 +2856,7 @@
             ],
             [
               "they",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "آن‌ها …",
@@ -2904,8 +2904,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -5127,7 +5127,7 @@
       "ipa": "/lʌvɝz/",
       "tables": [
         {
-          "titleFa": "صرف lover — حال ساده",
+          "titleFa": "صرف lovers — حال ساده",
           "titleEn": "Lover — Present simple",
           "columns": [
             {
@@ -5150,7 +5150,7 @@
           "rows": [
             [
               "I",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص من",
@@ -5159,7 +5159,7 @@
             ],
             [
               "you",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص تو",
@@ -5168,7 +5168,7 @@
             ],
             [
               "he/she/it",
-              "lovers",
+              "loverses",
               "لاُوِرس",
               {
                 "fa": "معشوقها، مطابق شخص او",
@@ -5177,7 +5177,7 @@
             ],
             [
               "we",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص ما",
@@ -5186,7 +5186,7 @@
             ],
             [
               "you (plural)",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص شما",
@@ -5195,7 +5195,7 @@
             ],
             [
               "they",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص اونا",
@@ -5386,7 +5386,7 @@
       },
       "tables": [
         {
-          "titleFa": "صرف sp — استمراری",
+          "titleFa": "صرف spin — استمراری",
           "titleEn": "Sp — Present progressive",
           "columns": [
             {
@@ -5409,7 +5409,7 @@
           "rows": [
             [
               "I",
-              "am sping",
+              "am spinning",
               "اَم اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص من",
@@ -5418,7 +5418,7 @@
             ],
             [
               "you",
-              "are sping",
+              "are spinning",
               "آر اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص تو",
@@ -5427,7 +5427,7 @@
             ],
             [
               "he/she/it",
-              "is sping",
+              "is spinning",
               "ایز اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص او",
@@ -5436,7 +5436,7 @@
             ],
             [
               "we",
-              "are sping",
+              "are spinning",
               "آر اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص ما",
@@ -5445,7 +5445,7 @@
             ],
             [
               "you (plural)",
-              "are sping",
+              "are spinning",
               "آر اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص شما",
@@ -5454,7 +5454,7 @@
             ],
             [
               "they",
-              "are sping",
+              "are spinning",
               "آر اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص اونا",

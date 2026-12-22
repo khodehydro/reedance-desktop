@@ -4132,98 +4132,15 @@
       "translationFa": "صبح",
       "translationEn": "mornin",
       "faReading": "مورنین",
-      "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
-      "partEn": "verb (gerund/participle)",
+      "partFa": "اسم",
+      "partEn": "noun",
       "tone": "blue",
       "example": {
         "text": "Good mornin', sleep well?",
         "translationFa": "صبح بخیر، خوب خوابیدی؟",
         "translationEn": "Good mornin', sleep well?"
       },
-      "ipa": "/ˈmɔrnɪn/",
-      "tables": [
-        {
-          "titleFa": "صرف mornin — حال ساده",
-          "titleEn": "mornin — Present simple",
-          "rowHeader": true,
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل فعل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "من …",
-                "en": "I …"
-              }
-            ],
-            [
-              "you",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "تو …",
-                "en": "you …"
-              }
-            ],
-            [
-              "he/she/it",
-              "mornins",
-              "مُرنِنس",
-              {
-                "fa": "او …",
-                "en": "he/she/it …"
-              }
-            ],
-            [
-              "we",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "ما …",
-                "en": "we …"
-              }
-            ],
-            [
-              "you (plural)",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "شما …",
-                "en": "you (plural) …"
-              }
-            ],
-            [
-              "they",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "آن‌ها …",
-                "en": "they …"
-              }
-            ]
-          ],
-          "introFa": "در آهنگ: «So we goin' 'til 4 in the mornin'».",
-          "introEn": "In the song: “So we goin' 'til 4 in the mornin'”."
-        }
-      ]
+      "ipa": "/ˈmɔrnɪn/"
     },
     {
       "lexemeId": "en:get",

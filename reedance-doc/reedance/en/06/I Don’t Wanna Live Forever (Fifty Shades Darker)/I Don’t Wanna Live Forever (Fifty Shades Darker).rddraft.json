@@ -2767,7 +2767,7 @@
           "rows": [
             [
               "I",
-              "am siting",
+              "am sitting",
               "َمسِتِنگ",
               {
                 "fa": "من …",
@@ -2776,7 +2776,7 @@
             ],
             [
               "you",
-              "are siting",
+              "are sitting",
               "َرِسِتِنگ",
               {
                 "fa": "تو …",
@@ -2785,7 +2785,7 @@
             ],
             [
               "he/she/it",
-              "is siting",
+              "is sitting",
               "ِسسِتِنگ",
               {
                 "fa": "او …",
@@ -2794,7 +2794,7 @@
             ],
             [
               "we",
-              "are siting",
+              "are sitting",
               "َرِسِتِنگ",
               {
                 "fa": "ما …",
@@ -2803,7 +2803,7 @@
             ],
             [
               "you (plural)",
-              "are siting",
+              "are sitting",
               "َرِسِتِنگ",
               {
                 "fa": "شما …",
@@ -2812,7 +2812,7 @@
             ],
             [
               "they",
-              "are siting",
+              "are sitting",
               "َرِسِتِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5083,8 +5083,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",

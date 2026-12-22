@@ -2514,7 +2514,7 @@
           "rows": [
             [
               "I",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "من …",
@@ -2523,7 +2523,7 @@
             ],
             [
               "you",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "تو …",
@@ -2532,7 +2532,7 @@
             ],
             [
               "he/she/it",
-              "changeds",
+              "changes",
               "چَنگدس",
               {
                 "fa": "او …",
@@ -2541,7 +2541,7 @@
             ],
             [
               "we",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "ما …",
@@ -2550,7 +2550,7 @@
             ],
             [
               "you (plural)",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "شما …",
@@ -2559,7 +2559,7 @@
             ],
             [
               "they",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "آن‌ها …",
@@ -3774,9 +3774,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف felt در حال ساده",
+          "titleFa": "صرف feel در حال ساده",
           "titleEn": "felt — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3795,7 +3795,7 @@
           "rows": [
             [
               "I",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -3803,7 +3803,7 @@
             ],
             [
               "you",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -3811,7 +3811,7 @@
             ],
             [
               "he / she / it",
-              "felts",
+              "feels",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -3819,7 +3819,7 @@
             ],
             [
               "we",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -3827,7 +3827,7 @@
             ],
             [
               "you (plural)",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -3835,7 +3835,7 @@
             ],
             [
               "they",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"

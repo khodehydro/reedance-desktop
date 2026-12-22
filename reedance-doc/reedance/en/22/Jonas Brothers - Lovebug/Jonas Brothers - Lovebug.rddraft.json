@@ -70,7 +70,7 @@
         },
         {
           "surface": "yesterday",
-          "translationFa": "yesterday",
+          "translationFa": "دیروز",
           "translationEn": "yesterday"
         }
       ]
@@ -83,7 +83,7 @@
       "tokens": [
         {
           "surface": "Finally",
-          "translationFa": "Finally",
+          "translationFa": "سرانجام",
           "translationEn": "Finally"
         },
         {
@@ -244,7 +244,7 @@
         },
         {
           "surface": "speechless",
-          "translationFa": "speechless",
+          "translationFa": "بی‌زبان",
           "translationEn": "speechless"
         }
       ]
@@ -269,7 +269,7 @@
         },
         {
           "surface": "edge,",
-          "translationFa": "edge,",
+          "translationFa": "لبه،",
           "translationEn": "edge,"
         },
         {
@@ -286,7 +286,7 @@
         },
         {
           "surface": "breathless",
-          "translationFa": "breathless",
+          "translationFa": "نفس‌نفس",
           "translationEn": "breathless"
         }
       ]
@@ -341,7 +341,7 @@
         },
         {
           "surface": "lovebug",
-          "translationFa": "lovebug",
+          "translationFa": "عشق‌باز",
           "translationEn": "lovebug"
         },
         {
@@ -360,7 +360,7 @@
       "tokens": [
         {
           "surface": "Hopeless,",
-          "translationFa": "Hopeless,",
+          "translationFa": "ناامید،",
           "translationEn": "Hopeless,"
         },
         {
@@ -377,7 +377,7 @@
         },
         {
           "surface": "heels",
-          "translationFa": "heels",
+          "translationFa": "پاشنه‌ها",
           "translationEn": "heels"
         },
         {
@@ -462,7 +462,7 @@
         },
         {
           "surface": "lovebug",
-          "translationFa": "lovebug",
+          "translationFa": "عشق‌باز",
           "translationEn": "lovebug"
         },
         {
@@ -538,7 +538,7 @@
     {
       "id": "line-11",
       "text": "I can't get you out of my mind",
-      "translationFa": "(نمی‌تونم تو رو از ذهنم بیرون کنم)",
+      "translationFa": "نمی‌تونم تو رو از ذهنم بیرون کنم",
       "translationEn": "I can't get you out of my mind",
       "tokens": [
         {
@@ -700,7 +700,7 @@
     {
       "id": "line-14",
       "text": "You don't even, don't even try",
-      "translationFa": "(اصلاً، اصلاً تلاش نمی‌کنی)",
+      "translationFa": "اصلاً، اصلاً تلاش نمی‌کنی",
       "translationEn": "You don't even, don't even try",
       "tokens": [
         {
@@ -810,7 +810,7 @@
         },
         {
           "surface": "speechless",
-          "translationFa": "speechless",
+          "translationFa": "بی‌زبان",
           "translationEn": "speechless"
         }
       ]
@@ -835,7 +835,7 @@
         },
         {
           "surface": "edge,",
-          "translationFa": "edge,",
+          "translationFa": "لبه،",
           "translationEn": "edge,"
         },
         {
@@ -852,7 +852,7 @@
         },
         {
           "surface": "breathless",
-          "translationFa": "breathless",
+          "translationFa": "نفس‌نفس",
           "translationEn": "breathless"
         }
       ]
@@ -907,7 +907,7 @@
         },
         {
           "surface": "lovebug",
-          "translationFa": "lovebug",
+          "translationFa": "عشق‌باز",
           "translationEn": "lovebug"
         },
         {
@@ -926,7 +926,7 @@
       "tokens": [
         {
           "surface": "Hopeless,",
-          "translationFa": "Hopeless,",
+          "translationFa": "ناامید،",
           "translationEn": "Hopeless,"
         },
         {
@@ -943,7 +943,7 @@
         },
         {
           "surface": "heels",
-          "translationFa": "heels",
+          "translationFa": "پاشنه‌ها",
           "translationEn": "heels"
         },
         {
@@ -1028,7 +1028,7 @@
         },
         {
           "surface": "lovebug",
-          "translationFa": "lovebug",
+          "translationFa": "عشق‌باز",
           "translationEn": "lovebug"
         },
         {
@@ -1089,7 +1089,7 @@
         },
         {
           "surface": "yesterday",
-          "translationFa": "yesterday",
+          "translationFa": "دیروز",
           "translationEn": "yesterday"
         }
       ]
@@ -1196,12 +1196,12 @@
       "tokens": [
         {
           "surface": "Hopeless,",
-          "translationFa": "Hopeless,",
+          "translationFa": "ناامید،",
           "translationEn": "Hopeless,"
         },
         {
           "surface": "breathless,",
-          "translationFa": "breathless,",
+          "translationFa": "نفس‌نفس،",
           "translationEn": "breathless,"
         },
         {
@@ -1290,7 +1290,7 @@
         },
         {
           "surface": "speechless",
-          "translationFa": "speechless",
+          "translationFa": "بی‌زبان",
           "translationEn": "speechless"
         }
       ]
@@ -1315,7 +1315,7 @@
         },
         {
           "surface": "edge,",
-          "translationFa": "edge,",
+          "translationFa": "لبه،",
           "translationEn": "edge,"
         },
         {
@@ -1332,7 +1332,7 @@
         },
         {
           "surface": "breathless",
-          "translationFa": "breathless",
+          "translationFa": "نفس‌نفس",
           "translationEn": "breathless"
         }
       ]
@@ -1387,7 +1387,7 @@
         },
         {
           "surface": "lovebug",
-          "translationFa": "lovebug",
+          "translationFa": "عشق‌باز",
           "translationEn": "lovebug"
         },
         {
@@ -1418,7 +1418,7 @@
         },
         {
           "surface": "hopeless,",
-          "translationFa": "hopeless,",
+          "translationFa": "ناامید،",
           "translationEn": "hopeless,"
         },
         {
@@ -1435,7 +1435,7 @@
         },
         {
           "surface": "heels",
-          "translationFa": "heels",
+          "translationFa": "پاشنه‌ها",
           "translationEn": "heels"
         },
         {
@@ -1520,7 +1520,7 @@
         },
         {
           "surface": "lovebug",
-          "translationFa": "lovebug",
+          "translationFa": "عشق‌باز",
           "translationEn": "lovebug"
         },
         {
@@ -1553,7 +1553,7 @@
       "tokens": [
         {
           "surface": "Lovebug",
-          "translationFa": "Lovebug",
+          "translationFa": "عشق‌باز",
           "translationEn": "Lovebug"
         },
         {
@@ -1608,7 +1608,7 @@
           "rows": [
             [
               "I",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "من …",
@@ -1617,7 +1617,7 @@
             ],
             [
               "you",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "تو …",
@@ -1626,7 +1626,7 @@
             ],
             [
               "he/she/it",
-              "calleds",
+              "calls",
               "کَللدس",
               {
                 "fa": "او …",
@@ -1635,7 +1635,7 @@
             ],
             [
               "we",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "ما …",
@@ -1644,7 +1644,7 @@
             ],
             [
               "you (plural)",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "شما …",
@@ -1653,7 +1653,7 @@
             ],
             [
               "they",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "آن‌ها …",
@@ -2145,9 +2145,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف felt در حال ساده",
+          "titleFa": "صرف feel در حال ساده",
           "titleEn": "felt — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -2166,7 +2166,7 @@
           "rows": [
             [
               "I",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -2174,7 +2174,7 @@
             ],
             [
               "you",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -2182,7 +2182,7 @@
             ],
             [
               "he / she / it",
-              "felts",
+              "feels",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -2190,7 +2190,7 @@
             ],
             [
               "we",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -2198,7 +2198,7 @@
             ],
             [
               "you (plural)",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -2206,7 +2206,7 @@
             ],
             [
               "they",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -2408,7 +2408,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -2432,7 +2432,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -2441,7 +2441,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -2450,7 +2450,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -2459,7 +2459,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -2468,7 +2468,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -2477,7 +2477,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -3931,7 +3931,7 @@
           "rows": [
             [
               "I",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "من …",
@@ -3940,7 +3940,7 @@
             ],
             [
               "you",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "تو …",
@@ -3949,7 +3949,7 @@
             ],
             [
               "he/she/it",
-              "kisseds",
+              "kisses",
               "کِسسدس",
               {
                 "fa": "او …",
@@ -3958,7 +3958,7 @@
             ],
             [
               "we",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "ما …",
@@ -3967,7 +3967,7 @@
             ],
             [
               "you (plural)",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "شما …",
@@ -3976,7 +3976,7 @@
             ],
             [
               "they",
-              "kissed",
+              "kiss",
               "کِسسد",
               {
                 "fa": "آن‌ها …",

@@ -1713,7 +1713,7 @@
     {
       "id": "line-35",
       "text": "Ooh",
-      "translationFa": "(اوه)",
+      "translationFa": "اوه",
       "translationEn": "(Ooh)",
       "tokens": [
         {
@@ -3034,79 +3034,6 @@
           "translationFa": "به‌خوبی",
           "translationEn": "in a good or satisfactory way"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف well در حال ساده",
-          "titleEn": "well — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "well",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "well",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "wells",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "well",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "well",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "well",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -3130,79 +3057,6 @@
           "text": "therefore",
           "translationFa": "بنابراین",
           "translationEn": "for that reason"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف so در حال ساده",
-          "titleEn": "so — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "so",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "so",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "sos",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "so",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "so",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "so",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -3228,79 +3082,6 @@
           "translationFa": "فقط؛ به‌سادگی",
           "translationEn": "only or simply"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف just در حال ساده",
-          "titleEn": "just — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "just",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "just",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "justs",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "just",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "just",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "just",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -3324,79 +3105,6 @@
           "text": "currently",
           "translationFa": "در حال حاضر",
           "translationEn": "at the present time"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف now در حال ساده",
-          "titleEn": "now — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "now",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "now",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "nows",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "now",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "now",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "now",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -3852,79 +3560,6 @@
           "translationFa": "بسیار؛ به‌شدت",
           "translationEn": "to a high degree"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف very در حال ساده",
-          "titleEn": "very — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "very",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "very",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "verys",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "very",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "very",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "very",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -3948,79 +3583,6 @@
           "text": "excessively",
           "translationFa": "بیش از اندازه",
           "translationEn": "more than is appropriate"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف too در حال ساده",
-          "titleEn": "too — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "too",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "too",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "toos",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "too",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "too",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "too",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -4046,79 +3608,6 @@
           "translationFa": "همچنین",
           "translationEn": "in addition"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف also در حال ساده",
-          "titleEn": "also — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "also",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "also",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "alsos",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "also",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "also",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "also",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -4143,79 +3632,6 @@
           "translationFa": "فقط؛ تنها",
           "translationEn": "with no one or nothing else included"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف only در حال ساده",
-          "titleEn": "only — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "only",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "only",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "onlys",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "only",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "only",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "only",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -4239,79 +3655,6 @@
           "text": "yet",
           "translationFa": "هنوز",
           "translationEn": "up to the present time"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف still در حال ساده",
-          "titleEn": "still — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "still",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "still",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "stills",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "still",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "still",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "still",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -4873,79 +4216,6 @@
           "translationFa": "آنجا",
           "translationEn": "at that location"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف there در حال ساده",
-          "titleEn": "there — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "there",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "there",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "theres",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "there",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "there",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "there",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -4969,79 +4239,6 @@
           "text": "in this place",
           "translationFa": "اینجا",
           "translationEn": "at this location"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف here در حال ساده",
-          "titleEn": "here — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "here",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "here",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "heres",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "here",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "here",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "here",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -5197,79 +4394,6 @@
           "text": "house",
           "translationFa": "خانه",
           "translationEn": "the place where someone lives"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف home در حال ساده",
-          "titleEn": "home — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "home",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "home",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "homes",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "home",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "home",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "home",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -6120,8 +5244,8 @@
       "translationEn": "back",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
@@ -6133,79 +5257,6 @@
           "text": "return",
           "translationFa": "برگشتن",
           "translationEn": "to go or come back"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف back در حال ساده",
-          "titleEn": "back — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "back",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "backs",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "back",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "back",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -7145,79 +6196,6 @@
           "translationFa": "درست",
           "translationEn": "free from error"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف right در حال ساده",
-          "titleEn": "right — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "right",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "right",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "rights",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "right",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "right",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "right",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -7241,79 +6219,6 @@
           "text": "difficult",
           "translationFa": "سخت",
           "translationEn": "not easy to do"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف hard در حال ساده",
-          "titleEn": "hard — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "hard",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "hard",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "hards",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "hard",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "hard",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "hard",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -8244,79 +7149,6 @@
           "translationFa": "امشب",
           "translationEn": "during this evening or night"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف tonight در حال ساده",
-          "titleEn": "tonight — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "tonight",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "tonight",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "tonights",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "tonight",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "tonight",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "tonight",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -8893,79 +7725,6 @@
           "translationFa": "زیبا و دلنشین",
           "translationEn": "in an attractive or elegant way"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف beautifully در حال ساده",
-          "titleEn": "beautifully — Simple present",
-          "introFa": "صورت فعل با هر فاعل در ساختار Simple present.",
-          "introEn": "Person forms of the verb in the Simple present structure.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "beautifully",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you",
-              "beautifully",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "he / she / it",
-              "beautifullys",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "we",
-              "beautifully",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "you (plural)",
-              "beautifully",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ],
-            [
-              "they",
-              "beautifully",
-              {
-                "fa": "صورت درست فعل",
-                "en": "correct verb form"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -9051,7 +7810,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came در گذشتهٔ ساده",
+          "titleFa": "صرف come در گذشتهٔ ساده",
           "titleEn": "came — Simple past",
           "introFa": "صورت فعل با هر فاعل در ساختار Simple past.",
           "introEn": "Person forms of the verb in the Simple past structure.",
@@ -9169,7 +7928,7 @@
           "rows": [
             [
               "I",
-              "comes",
+              "come",
               {
                 "fa": "صورت درست فعل",
                 "en": "correct verb form"
@@ -9177,7 +7936,7 @@
             ],
             [
               "you",
-              "comes",
+              "come",
               {
                 "fa": "صورت درست فعل",
                 "en": "correct verb form"
@@ -9193,7 +7952,7 @@
             ],
             [
               "we",
-              "comes",
+              "come",
               {
                 "fa": "صورت درست فعل",
                 "en": "correct verb form"
@@ -9201,7 +7960,7 @@
             ],
             [
               "you (plural)",
-              "comes",
+              "come",
               {
                 "fa": "صورت درست فعل",
                 "en": "correct verb form"
@@ -9209,7 +7968,7 @@
             ],
             [
               "they",
-              "comes",
+              "come",
               {
                 "fa": "صورت درست فعل",
                 "en": "correct verb form"
@@ -10044,7 +8803,7 @@
     {
       "id": "n-theme",
       "kind": "usage",
-      "titleFa": "black and white",
+      "titleFa": "سیاه و سفید",
       "titleEn": "Black and white",
       "bodyFa": "black and white در معنای مستقیم یعنی سیاه‌وسفید؛ برای فیلم یا عکس هم به تصویری بدون رنگ اشاره می‌کند. این ترکیب گاهی در برابر colourful می‌آید، اما در هر بافتی استعاره نیست.",
       "bodyEn": "Black and white can describe literal colours or an image without colour. It contrasts with colourful, but is not automatically metaphorical.",
@@ -10088,7 +8847,7 @@
     {
       "id": "n-listen",
       "kind": "colloquial",
-      "titleFa": "hold on",
+      "titleFa": "صبر کن",
       "titleEn": "Hold on",
       "bodyFa": "hold on یعنی محکم چسبیدن یا ادامه‌دادن و تسلیم‌نشدن؛ معنای دقیق به بافت بستگی دارد. این phrasal verb را با hold something یعنی نگه‌داشتن یک شیء مقایسه کن.",
       "bodyEn": "Hold on can mean keep holding or persist; context decides. Compare the phrasal verb with literal hold something.",

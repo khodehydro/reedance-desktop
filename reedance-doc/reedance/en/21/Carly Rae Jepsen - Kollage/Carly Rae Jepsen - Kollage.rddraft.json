@@ -132,7 +132,7 @@
         },
         {
           "surface": "surface",
-          "translationFa": "surface",
+          "translationFa": "سطح",
           "translationEn": "surface"
         }
       ]
@@ -207,7 +207,7 @@
         },
         {
           "surface": "uncertainty",
-          "translationFa": "uncertainty",
+          "translationFa": "بلاتکلیفی",
           "translationEn": "uncertainty"
         },
         {
@@ -394,12 +394,12 @@
       "tokens": [
         {
           "surface": "Paralyzed",
-          "translationFa": "Paralyzed",
+          "translationFa": "فلج",
           "translationEn": "Paralyzed"
         },
         {
           "surface": "devotion",
-          "translationFa": "devotion",
+          "translationFa": "وفاداری",
           "translationEn": "devotion"
         }
       ]
@@ -488,7 +488,7 @@
       "tokens": [
         {
           "surface": "Paralyzed",
-          "translationFa": "Paralyzed",
+          "translationFa": "فلج",
           "translationEn": "Paralyzed"
         },
         {
@@ -499,7 +499,7 @@
         },
         {
           "surface": "motion",
-          "translationFa": "motion",
+          "translationFa": "حرکت",
           "translationEn": "motion"
         }
       ]
@@ -524,7 +524,7 @@
         },
         {
           "surface": "wintertime",
-          "translationFa": "wintertime",
+          "translationFa": "فصل زمستان",
           "translationEn": "wintertime"
         }
       ]
@@ -963,7 +963,7 @@
         },
         {
           "surface": "enchanted",
-          "translationFa": "enchanted",
+          "translationFa": "اسیر",
           "translationEn": "enchanted"
         },
         {
@@ -980,7 +980,7 @@
         },
         {
           "surface": "simple",
-          "translationFa": "simple",
+          "translationFa": "ساده",
           "translationEn": "simple"
         },
         {
@@ -1135,7 +1135,7 @@
         },
         {
           "surface": "certainly",
-          "translationFa": "certainly",
+          "translationFa": "قطعاً",
           "translationEn": "certainly"
         },
         {
@@ -1214,7 +1214,7 @@
         },
         {
           "surface": "servant",
-          "translationFa": "servant",
+          "translationFa": "خدمتکار",
           "translationEn": "servant"
         }
       ]
@@ -1263,12 +1263,12 @@
         },
         {
           "surface": "protect,",
-          "translationFa": "protect,",
+          "translationFa": "محافظت کن،",
           "translationEn": "protect,"
         },
         {
           "surface": "mmm",
-          "translationFa": "mmm",
+          "translationFa": "اِمم",
           "translationEn": "mmm"
         }
       ]
@@ -1319,12 +1319,12 @@
       "tokens": [
         {
           "surface": "Paralyzed",
-          "translationFa": "Paralyzed",
+          "translationFa": "فلج",
           "translationEn": "Paralyzed"
         },
         {
           "surface": "devotion",
-          "translationFa": "devotion",
+          "translationFa": "وفاداری",
           "translationEn": "devotion"
         }
       ]
@@ -1413,12 +1413,12 @@
       "tokens": [
         {
           "surface": "Paralyzed",
-          "translationFa": "Paralyzed",
+          "translationFa": "فلج",
           "translationEn": "Paralyzed"
         },
         {
           "surface": "emotions",
-          "translationFa": "emotions",
+          "translationFa": "احساسات",
           "translationEn": "emotions"
         }
       ]
@@ -1443,7 +1443,7 @@
         },
         {
           "surface": "wintertime",
-          "translationFa": "wintertime",
+          "translationFa": "فصل زمستان",
           "translationEn": "wintertime"
         }
       ]
@@ -2424,7 +2424,7 @@
           "rows": [
             [
               "I",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "من …",
@@ -2433,7 +2433,7 @@
             ],
             [
               "you",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "تو …",
@@ -2442,7 +2442,7 @@
             ],
             [
               "he/she/it",
-              "reachings",
+              "reaches",
               "ریچِنگس",
               {
                 "fa": "او …",
@@ -2451,7 +2451,7 @@
             ],
             [
               "we",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "ما …",
@@ -2460,7 +2460,7 @@
             ],
             [
               "you (plural)",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "شما …",
@@ -2469,7 +2469,7 @@
             ],
             [
               "they",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "آن‌ها …",
@@ -2616,7 +2616,7 @@
           "rows": [
             [
               "I",
-              "am geting",
+              "am getting",
               "َمجِتِنگ",
               {
                 "fa": "من …",
@@ -2625,7 +2625,7 @@
             ],
             [
               "you",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "تو …",
@@ -2634,7 +2634,7 @@
             ],
             [
               "he/she/it",
-              "is geting",
+              "is getting",
               "ِسجِتِنگ",
               {
                 "fa": "او …",
@@ -2643,7 +2643,7 @@
             ],
             [
               "we",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "ما …",
@@ -2652,7 +2652,7 @@
             ],
             [
               "you (plural)",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "شما …",
@@ -2661,7 +2661,7 @@
             ],
             [
               "they",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "آن‌ها …",
@@ -2760,7 +2760,7 @@
           "rows": [
             [
               "I",
-              "was liveing",
+              "was living",
               "وَسلِوِِنگ",
               {
                 "fa": "من …",
@@ -2769,7 +2769,7 @@
             ],
             [
               "you",
-              "were liveing",
+              "were living",
               "ورِلِوِِنگ",
               {
                 "fa": "تو …",
@@ -2778,7 +2778,7 @@
             ],
             [
               "he/she/it",
-              "was liveing",
+              "was living",
               "وَسلِوِِنگ",
               {
                 "fa": "او …",
@@ -2787,7 +2787,7 @@
             ],
             [
               "we",
-              "were liveing",
+              "were living",
               "ورِلِوِِنگ",
               {
                 "fa": "ما …",
@@ -2796,7 +2796,7 @@
             ],
             [
               "you (plural)",
-              "were liveing",
+              "were living",
               "ورِلِوِِنگ",
               {
                 "fa": "شما …",
@@ -2805,7 +2805,7 @@
             ],
             [
               "they",
-              "were liveing",
+              "were living",
               "ورِلِوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -2996,7 +2996,7 @@
         {
           "titleFa": "صرف passed در حال ساده",
           "titleEn": "passed — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3015,7 +3015,7 @@
           "rows": [
             [
               "I",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -3023,7 +3023,7 @@
             ],
             [
               "you",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -3031,7 +3031,7 @@
             ],
             [
               "he / she / it",
-              "passeds",
+              "passes",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -3039,7 +3039,7 @@
             ],
             [
               "we",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -3047,7 +3047,7 @@
             ],
             [
               "you (plural)",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -3055,7 +3055,7 @@
             ],
             [
               "they",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -3338,8 +3338,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -4569,7 +4569,7 @@
           "rows": [
             [
               "I",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "من …",
@@ -4578,7 +4578,7 @@
             ],
             [
               "you",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "تو …",
@@ -4587,7 +4587,7 @@
             ],
             [
               "he/she/it",
-              "burnings",
+              "burns",
               "بُرنِنگس",
               {
                 "fa": "او …",
@@ -4596,7 +4596,7 @@
             ],
             [
               "we",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "ما …",
@@ -4605,7 +4605,7 @@
             ],
             [
               "you (plural)",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "شما …",
@@ -4614,7 +4614,7 @@
             ],
             [
               "they",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "آن‌ها …",

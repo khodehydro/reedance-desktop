@@ -3835,8 +3835,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -6523,7 +6523,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -6547,7 +6547,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -6556,7 +6556,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -6565,7 +6565,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -6574,7 +6574,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -6583,7 +6583,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -6592,7 +6592,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -6869,7 +6869,7 @@
           "rows": [
             [
               "I",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "من …",
@@ -6878,7 +6878,7 @@
             ],
             [
               "you",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "تو …",
@@ -6887,7 +6887,7 @@
             ],
             [
               "he/she/it",
-              "wrappeds",
+              "wraps",
               "ورَپپدس",
               {
                 "fa": "او …",
@@ -6896,7 +6896,7 @@
             ],
             [
               "we",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "ما …",
@@ -6905,7 +6905,7 @@
             ],
             [
               "you (plural)",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "شما …",
@@ -6914,7 +6914,7 @@
             ],
             [
               "they",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "آن‌ها …",

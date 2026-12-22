@@ -5463,99 +5463,14 @@
       "translationEn": "back",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
         "translationFa": "زود برگرد.",
         "translationEn": "Come back soon."
       },
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "جدول شکل‌های back را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
-          "introEn": "The table shows back in the present simple; in the song the word appears where the verb is not fully inflected.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",
@@ -8058,7 +7973,7 @@
       "ipa": "/siːmz/",
       "tables": [
         {
-          "titleFa": "صرف seem — حال ساده",
+          "titleFa": "صرف seems — حال ساده",
           "titleEn": "Seem — Present simple",
           "columns": [
             {
@@ -8081,7 +7996,7 @@
           "rows": [
             [
               "I",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص من",
@@ -8090,7 +8005,7 @@
             ],
             [
               "you",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص تو",
@@ -8099,7 +8014,7 @@
             ],
             [
               "he/she/it",
-              "seems",
+              "seemses",
               "سیمز",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص او",
@@ -8108,7 +8023,7 @@
             ],
             [
               "we",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص ما",
@@ -8117,7 +8032,7 @@
             ],
             [
               "you (plural)",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص شما",
@@ -8126,7 +8041,7 @@
             ],
             [
               "they",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص اونا",
@@ -8879,7 +8794,7 @@
       "ipa": "/flaɪz/",
       "tables": [
         {
-          "titleFa": "صرف fly — حال ساده",
+          "titleFa": "صرف flies — حال ساده",
           "titleEn": "Fly — Present simple",
           "columns": [
             {
@@ -8902,7 +8817,7 @@
           "rows": [
             [
               "I",
-              "fly",
+              "flies",
               "فلای",
               {
                 "fa": "پرواز می‌کندن، مطابق شخص من",
@@ -8911,7 +8826,7 @@
             ],
             [
               "you",
-              "fly",
+              "flies",
               "فلای",
               {
                 "fa": "پرواز می‌کندن، مطابق شخص تو",
@@ -8920,7 +8835,7 @@
             ],
             [
               "he/she/it",
-              "flies",
+              "flieses",
               "فلایز",
               {
                 "fa": "پرواز می‌کندن، مطابق شخص او",
@@ -8929,7 +8844,7 @@
             ],
             [
               "we",
-              "fly",
+              "flies",
               "فلای",
               {
                 "fa": "پرواز می‌کندن، مطابق شخص ما",
@@ -8938,7 +8853,7 @@
             ],
             [
               "you (plural)",
-              "fly",
+              "flies",
               "فلای",
               {
                 "fa": "پرواز می‌کندن، مطابق شخص شما",
@@ -8947,7 +8862,7 @@
             ],
             [
               "they",
-              "fly",
+              "flies",
               "فلای",
               {
                 "fa": "پرواز می‌کندن، مطابق شخص اونا",
@@ -8981,7 +8896,7 @@
       "ipa": "/sɛlz/",
       "tables": [
         {
-          "titleFa": "صرف sell — حال ساده",
+          "titleFa": "صرف sells — حال ساده",
           "titleEn": "Sell — Present simple",
           "columns": [
             {
@@ -9004,7 +8919,7 @@
           "rows": [
             [
               "I",
-              "sell",
+              "sells",
               "سِلل",
               {
                 "fa": "می‌فروشدن، مطابق شخص من",
@@ -9013,7 +8928,7 @@
             ],
             [
               "you",
-              "sell",
+              "sells",
               "سِلل",
               {
                 "fa": "می‌فروشدن، مطابق شخص تو",
@@ -9022,7 +8937,7 @@
             ],
             [
               "he/she/it",
-              "sells",
+              "sellses",
               "سِللس",
               {
                 "fa": "می‌فروشدن، مطابق شخص او",
@@ -9031,7 +8946,7 @@
             ],
             [
               "we",
-              "sell",
+              "sells",
               "سِلل",
               {
                 "fa": "می‌فروشدن، مطابق شخص ما",
@@ -9040,7 +8955,7 @@
             ],
             [
               "you (plural)",
-              "sell",
+              "sells",
               "سِلل",
               {
                 "fa": "می‌فروشدن، مطابق شخص شما",
@@ -9049,7 +8964,7 @@
             ],
             [
               "they",
-              "sell",
+              "sells",
               "سِلل",
               {
                 "fa": "می‌فروشدن، مطابق شخص اونا",

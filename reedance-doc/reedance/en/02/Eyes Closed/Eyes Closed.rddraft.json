@@ -5525,8 +5525,8 @@
       "translationFa": "بازگشت",
       "translationEn": "back",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
@@ -5534,91 +5534,6 @@
         "translationEn": "Come back soon."
       },
       "ipa": "/bæk/",
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "بازگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "«I'm still holdin' back these tears» شکل «back» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
-          "introEn": "“back” in «I'm still holdin' back these tears» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",
@@ -6773,7 +6688,7 @@
           "rows": [
             [
               "I",
-              "am dancing",
+              "am dancining",
               "اَم داَنکینگ",
               {
                 "fa": "در حال رقصیدن، مطابق شخص من",
@@ -6782,7 +6697,7 @@
             ],
             [
               "you",
-              "are dancing",
+              "are dancining",
               "آر داَنکینگ",
               {
                 "fa": "در حال رقصیدن، مطابق شخص تو",
@@ -6791,7 +6706,7 @@
             ],
             [
               "he/she/it",
-              "is dancing",
+              "is dancining",
               "ایز داَنکینگ",
               {
                 "fa": "در حال رقصیدن، مطابق شخص او",
@@ -6800,7 +6715,7 @@
             ],
             [
               "we",
-              "are dancing",
+              "are dancining",
               "آر داَنکینگ",
               {
                 "fa": "در حال رقصیدن، مطابق شخص ما",
@@ -6809,7 +6724,7 @@
             ],
             [
               "you (plural)",
-              "are dancing",
+              "are dancining",
               "آر داَنکینگ",
               {
                 "fa": "در حال رقصیدن، مطابق شخص شما",
@@ -6818,7 +6733,7 @@
             ],
             [
               "they",
-              "are dancing",
+              "are dancining",
               "آر داَنکینگ",
               {
                 "fa": "در حال رقصیدن، مطابق شخص اونا",
@@ -7151,100 +7066,15 @@
       "translationFa": "همه‌جا",
       "translationEn": "everywhere",
       "faReading": "اِورایواِر",
-      "partFa": "اسم / فعل؛ وابسته به بافت",
-      "partEn": "noun / verb (context-dependent)",
+      "partFa": "قید",
+      "partEn": "adverb",
       "tone": "blue",
       "example": {
         "text": "There were flowers everywhere in spring.",
         "translationFa": "بهار همه‌جا گل بود.",
         "translationEn": "There were flowers everywhere in spring."
       },
-      "ipa": "/ɛvɹiːwɛɹ/",
-      "tables": [
-        {
-          "titleFa": "صرف everywhere — حال ساده",
-          "titleEn": "Everywhere — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص من",
-                "en": "I everywhere"
-              }
-            ],
-            [
-              "you",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص تو",
-                "en": "you everywhere"
-              }
-            ],
-            [
-              "he/she/it",
-              "everywheres",
-              "ِوِریوهِرِس",
-              {
-                "fa": "همه‌جا، مطابق شخص او",
-                "en": "he/she/it everywheres"
-              }
-            ],
-            [
-              "we",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص ما",
-                "en": "we everywhere"
-              }
-            ],
-            [
-              "you (plural)",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص شما",
-                "en": "you (plural) everywhere"
-              }
-            ],
-            [
-              "they",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص اونا",
-                "en": "they everywhere"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "«'Cause everywhere I look, I still see you» شکل «everywhere» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
-          "introEn": "“everywhere” in «'Cause everywhere I look, I still see you» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
-          "footerFa": "everywhere – everywhered – everywhered.",
-          "footerEn": "Principal parts: everywhere – everywhered – everywhered."
-        }
-      ]
+      "ipa": "/ɛvɹiːwɛɹ/"
     },
     {
       "lexemeId": "en:help",
@@ -7536,7 +7366,7 @@
           "rows": [
             [
               "I",
-              "am moving",
+              "am movining",
               "اَم موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص من",
@@ -7545,7 +7375,7 @@
             ],
             [
               "you",
-              "are moving",
+              "are movining",
               "آر موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص تو",
@@ -7554,7 +7384,7 @@
             ],
             [
               "he/she/it",
-              "is moving",
+              "is movining",
               "ایز موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص او",
@@ -7563,7 +7393,7 @@
             ],
             [
               "we",
-              "are moving",
+              "are movining",
               "آر موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص ما",
@@ -7572,7 +7402,7 @@
             ],
             [
               "you (plural)",
-              "are moving",
+              "are movining",
               "آر موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص شما",
@@ -7581,7 +7411,7 @@
             ],
             [
               "they",
-              "are moving",
+              "are movining",
               "آر موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص اونا",
@@ -8317,7 +8147,7 @@
       "ipa": "/bɹɪŋz/",
       "tables": [
         {
-          "titleFa": "صرف bring — حال ساده",
+          "titleFa": "صرف brings — حال ساده",
           "titleEn": "Bring — Present simple",
           "columns": [
             {
@@ -8340,7 +8170,7 @@
           "rows": [
             [
               "I",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص من",
@@ -8349,7 +8179,7 @@
             ],
             [
               "you",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص تو",
@@ -8358,7 +8188,7 @@
             ],
             [
               "he/she/it",
-              "brings",
+              "bringses",
               "برینگز",
               {
                 "fa": "می‌آوردن، مطابق شخص او",
@@ -8367,7 +8197,7 @@
             ],
             [
               "we",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص ما",
@@ -8376,7 +8206,7 @@
             ],
             [
               "you (plural)",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص شما",
@@ -8385,7 +8215,7 @@
             ],
             [
               "they",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص اونا",
@@ -8436,7 +8266,7 @@
       "ipa": "/kɑːɹdz/",
       "tables": [
         {
-          "titleFa": "صرف card — حال ساده",
+          "titleFa": "صرف cards — حال ساده",
           "titleEn": "Card — Present simple",
           "columns": [
             {
@@ -8459,7 +8289,7 @@
           "rows": [
             [
               "I",
-              "card",
+              "cards",
               "کاَرد",
               {
                 "fa": "کارت‌ها، مطابق شخص من",
@@ -8468,7 +8298,7 @@
             ],
             [
               "you",
-              "card",
+              "cards",
               "کاَرد",
               {
                 "fa": "کارت‌ها، مطابق شخص تو",
@@ -8477,7 +8307,7 @@
             ],
             [
               "he/she/it",
-              "cards",
+              "cardses",
               "کاَردس",
               {
                 "fa": "کارت‌ها، مطابق شخص او",
@@ -8486,7 +8316,7 @@
             ],
             [
               "we",
-              "card",
+              "cards",
               "کاَرد",
               {
                 "fa": "کارت‌ها، مطابق شخص ما",
@@ -8495,7 +8325,7 @@
             ],
             [
               "you (plural)",
-              "card",
+              "cards",
               "کاَرد",
               {
                 "fa": "کارت‌ها، مطابق شخص شما",
@@ -8504,7 +8334,7 @@
             ],
             [
               "they",
-              "card",
+              "cards",
               "کاَرد",
               {
                 "fa": "کارت‌ها، مطابق شخص اونا",
@@ -8538,7 +8368,7 @@
       "ipa": "/tʃeɪndʒʌz/",
       "tables": [
         {
-          "titleFa": "صرف change — حال ساده",
+          "titleFa": "صرف changes — حال ساده",
           "titleEn": "Change — Present simple",
           "columns": [
             {
@@ -8561,7 +8391,7 @@
           "rows": [
             [
               "I",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنم",
@@ -8570,7 +8400,7 @@
             ],
             [
               "you",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنی",
@@ -8579,7 +8409,7 @@
             ],
             [
               "he/she/it",
-              "changes",
+              "changeses",
               "چِینجز",
               {
                 "fa": "می‌عوض کند",
@@ -8588,7 +8418,7 @@
             ],
             [
               "we",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنیم",
@@ -8597,7 +8427,7 @@
             ],
             [
               "you (plural)",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنید",
@@ -8606,7 +8436,7 @@
             ],
             [
               "they",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنند",
@@ -8640,7 +8470,7 @@
       "ipa": "/ˈklinɪn/",
       "tables": [
         {
-          "titleFa": "صرف clean — استمراری",
+          "titleFa": "صرف cleanin — استمراری",
           "titleEn": "Clean — Present progressive",
           "columns": [
             {
@@ -8663,7 +8493,7 @@
           "rows": [
             [
               "I",
-              "am cleaning",
+              "am cleanining",
               "اَم کلِاَنینگ",
               {
                 "fa": "در حال تمیزکردن، مطابق شخص من",
@@ -8672,7 +8502,7 @@
             ],
             [
               "you",
-              "are cleaning",
+              "are cleanining",
               "آر کلِاَنینگ",
               {
                 "fa": "در حال تمیزکردن، مطابق شخص تو",
@@ -8681,7 +8511,7 @@
             ],
             [
               "he/she/it",
-              "is cleaning",
+              "is cleanining",
               "ایز کلِاَنینگ",
               {
                 "fa": "در حال تمیزکردن، مطابق شخص او",
@@ -8690,7 +8520,7 @@
             ],
             [
               "we",
-              "are cleaning",
+              "are cleanining",
               "آر کلِاَنینگ",
               {
                 "fa": "در حال تمیزکردن، مطابق شخص ما",
@@ -8699,7 +8529,7 @@
             ],
             [
               "you (plural)",
-              "are cleaning",
+              "are cleanining",
               "آر کلِاَنینگ",
               {
                 "fa": "در حال تمیزکردن، مطابق شخص شما",
@@ -8708,7 +8538,7 @@
             ],
             [
               "they",
-              "are cleaning",
+              "are cleanining",
               "آر کلِاَنینگ",
               {
                 "fa": "در حال تمیزکردن، مطابق شخص اونا",
@@ -8875,7 +8705,7 @@
       "ipa": "/ˈdilɪn/",
       "tables": [
         {
-          "titleFa": "صرف deal — استمراری",
+          "titleFa": "صرف dealin — استمراری",
           "titleEn": "Deal — Present progressive",
           "columns": [
             {
@@ -8898,7 +8728,7 @@
           "rows": [
             [
               "I",
-              "am dealing",
+              "am dealining",
               "اَم دِاَلینگ",
               {
                 "fa": "در حال کنارآمدن، مطابق شخص من",
@@ -8907,7 +8737,7 @@
             ],
             [
               "you",
-              "are dealing",
+              "are dealining",
               "آر دِاَلینگ",
               {
                 "fa": "در حال کنارآمدن، مطابق شخص تو",
@@ -8916,7 +8746,7 @@
             ],
             [
               "he/she/it",
-              "is dealing",
+              "is dealining",
               "ایز دِاَلینگ",
               {
                 "fa": "در حال کنارآمدن، مطابق شخص او",
@@ -8925,7 +8755,7 @@
             ],
             [
               "we",
-              "are dealing",
+              "are dealining",
               "آر دِاَلینگ",
               {
                 "fa": "در حال کنارآمدن، مطابق شخص ما",
@@ -8934,7 +8764,7 @@
             ],
             [
               "you (plural)",
-              "are dealing",
+              "are dealining",
               "آر دِاَلینگ",
               {
                 "fa": "در حال کنارآمدن، مطابق شخص شما",
@@ -8943,7 +8773,7 @@
             ],
             [
               "they",
-              "are dealing",
+              "are dealining",
               "آر دِاَلینگ",
               {
                 "fa": "در حال کنارآمدن، مطابق شخص اونا",
@@ -9268,7 +9098,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -9338,7 +9168,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ hold",
           "titleEn": "hold — Simple past",
-          "introFa": "The simple past of hold is held.",
+          "introFa": "گذشتهٔ سادهٔ hold می‌شود held.",
           "introEn": "The simple past of hold is held.",
           "columns": [
             {

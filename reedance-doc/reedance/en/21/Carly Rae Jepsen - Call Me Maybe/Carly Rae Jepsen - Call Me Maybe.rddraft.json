@@ -228,7 +228,7 @@
         },
         {
           "surface": "trade",
-          "translationFa": "trade",
+          "translationFa": "معاوضه",
           "translationEn": "trade"
         },
         {
@@ -271,7 +271,7 @@
       "tokens": [
         {
           "surface": "Pennies",
-          "translationFa": "Pennies",
+          "translationFa": "پنی‌ها",
           "translationEn": "Pennies"
         },
         {
@@ -282,7 +282,7 @@
         },
         {
           "surface": "dimes",
-          "translationFa": "dimes",
+          "translationFa": "ده سنتی‌ها",
           "translationEn": "dimes"
         },
         {
@@ -451,7 +451,7 @@
         },
         {
           "surface": "showin'",
-          "translationFa": "showin'",
+          "translationFa": "نشون دادن",
           "translationEn": "showin'"
         }
       ]
@@ -488,7 +488,7 @@
         },
         {
           "surface": "blowin'",
-          "translationFa": "blowin'",
+          "translationFa": "وزیدن",
           "translationEn": "blowin'"
         }
       ]
@@ -625,7 +625,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -736,7 +736,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -853,7 +853,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -970,7 +970,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -1213,7 +1213,7 @@
         },
         {
           "surface": "borrow",
-          "translationFa": "borrow",
+          "translationFa": "قرض گرفتن",
           "translationEn": "borrow"
         },
         {
@@ -1426,7 +1426,7 @@
         },
         {
           "surface": "showin'",
-          "translationFa": "showin'",
+          "translationFa": "نشون دادن",
           "translationEn": "showin'"
         }
       ]
@@ -1463,7 +1463,7 @@
         },
         {
           "surface": "blowin'",
-          "translationFa": "blowin'",
+          "translationFa": "وزیدن",
           "translationEn": "blowin'"
         }
       ]
@@ -1600,7 +1600,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -1711,7 +1711,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -1828,7 +1828,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -1945,7 +1945,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -2404,7 +2404,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -2521,7 +2521,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -2638,7 +2638,7 @@
         },
         {
           "surface": "number,",
-          "translationFa": "number,",
+          "translationFa": "شماره،",
           "translationEn": "number,"
         },
         {
@@ -5060,9 +5060,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف met در حال ساده",
+          "titleFa": "صرف meet در حال ساده",
           "titleEn": "met — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5081,7 +5081,7 @@
           "rows": [
             [
               "I",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -5089,7 +5089,7 @@
             ],
             [
               "you",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -5097,7 +5097,7 @@
             ],
             [
               "he / she / it",
-              "mets",
+              "meets",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -5105,7 +5105,7 @@
             ],
             [
               "we",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -5113,7 +5113,7 @@
             ],
             [
               "you (plural)",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -5121,7 +5121,7 @@
             ],
             [
               "they",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -6627,7 +6627,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came — حال ساده",
+          "titleFa": "صرف come — حال ساده",
           "titleEn": "came — Present simple",
           "rowHeader": true,
           "columns": [
@@ -6651,7 +6651,7 @@
           "rows": [
             [
               "I",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "من …",
@@ -6660,7 +6660,7 @@
             ],
             [
               "you",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "تو …",
@@ -6669,7 +6669,7 @@
             ],
             [
               "he/she/it",
-              "cames",
+              "comes",
               "کَمِس",
               {
                 "fa": "او …",
@@ -6678,7 +6678,7 @@
             ],
             [
               "we",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "ما …",
@@ -6687,7 +6687,7 @@
             ],
             [
               "you (plural)",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "شما …",
@@ -6696,7 +6696,7 @@
             ],
             [
               "they",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "آن‌ها …",
@@ -6803,7 +6803,7 @@
           "rows": [
             [
               "I",
-              "missed",
+              "miss",
               "مِسسد",
               {
                 "fa": "من …",
@@ -6812,7 +6812,7 @@
             ],
             [
               "you",
-              "missed",
+              "miss",
               "مِسسد",
               {
                 "fa": "تو …",
@@ -6821,7 +6821,7 @@
             ],
             [
               "he/she/it",
-              "misseds",
+              "misses",
               "مِسسدس",
               {
                 "fa": "او …",
@@ -6830,7 +6830,7 @@
             ],
             [
               "we",
-              "missed",
+              "miss",
               "مِسسد",
               {
                 "fa": "ما …",
@@ -6839,7 +6839,7 @@
             ],
             [
               "you (plural)",
-              "missed",
+              "miss",
               "مِسسد",
               {
                 "fa": "شما …",
@@ -6848,7 +6848,7 @@
             ],
             [
               "they",
-              "missed",
+              "miss",
               "مِسسد",
               {
                 "fa": "آن‌ها …",

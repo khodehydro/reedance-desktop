@@ -102,7 +102,7 @@
         },
         {
           "surface": "question",
-          "translationFa": "question",
+          "translationFa": "سؤال",
           "translationEn": "question"
         },
         {
@@ -330,7 +330,7 @@
         },
         {
           "surface": "part-time",
-          "translationFa": "part-time",
+          "translationFa": "پاره‌وقت",
           "translationEn": "part-time"
         },
         {
@@ -379,7 +379,7 @@
         },
         {
           "surface": "full-time,",
-          "translationFa": "full-time,",
+          "translationFa": "تمام‌وقت،",
           "translationEn": "full-time,"
         },
         {
@@ -518,7 +518,7 @@
         },
         {
           "surface": "totally",
-          "translationFa": "totally",
+          "translationFa": "کاملاً",
           "translationEn": "totally"
         },
         {
@@ -799,7 +799,7 @@
         },
         {
           "surface": "totally",
-          "translationFa": "totally",
+          "translationFa": "کاملاً",
           "translationEn": "totally"
         },
         {
@@ -898,7 +898,7 @@
         },
         {
           "surface": "prove?",
-          "translationFa": "prove?",
+          "translationFa": "ثابت کردن؟",
           "translationEn": "prove?"
         }
       ]
@@ -923,7 +923,7 @@
         },
         {
           "surface": "totally",
-          "translationFa": "totally",
+          "translationFa": "کاملاً",
           "translationEn": "totally"
         },
         {
@@ -1010,7 +1010,7 @@
         },
         {
           "surface": "stupid",
-          "translationFa": "stupid",
+          "translationFa": "احمق",
           "translationEn": "stupid"
         },
         {
@@ -1109,7 +1109,7 @@
         },
         {
           "surface": "dollars",
-          "translationFa": "dollars",
+          "translationFa": "دلارها",
           "translationEn": "dollars"
         },
         {
@@ -1170,7 +1170,7 @@
         },
         {
           "surface": "collar",
-          "translationFa": "collar",
+          "translationFa": "یقه",
           "translationEn": "collar"
         }
       ]
@@ -1277,7 +1277,7 @@
         },
         {
           "surface": "part-time",
-          "translationFa": "part-time",
+          "translationFa": "پاره‌وقت",
           "translationEn": "part-time"
         },
         {
@@ -1326,7 +1326,7 @@
         },
         {
           "surface": "full-time,",
-          "translationFa": "full-time,",
+          "translationFa": "تمام‌وقت،",
           "translationEn": "full-time,"
         },
         {
@@ -1363,7 +1363,7 @@
         },
         {
           "surface": "woo",
-          "translationFa": "woo",
+          "translationFa": "وو",
           "translationEn": "woo"
         }
       ]
@@ -1470,7 +1470,7 @@
         },
         {
           "surface": "totally",
-          "translationFa": "totally",
+          "translationFa": "کاملاً",
           "translationEn": "totally"
         },
         {
@@ -1751,7 +1751,7 @@
         },
         {
           "surface": "totally",
-          "translationFa": "totally",
+          "translationFa": "کاملاً",
           "translationEn": "totally"
         },
         {
@@ -1850,7 +1850,7 @@
         },
         {
           "surface": "prove?",
-          "translationFa": "prove?",
+          "translationFa": "ثابت کردن؟",
           "translationEn": "prove?"
         }
       ]
@@ -1875,7 +1875,7 @@
         },
         {
           "surface": "totally",
-          "translationFa": "totally",
+          "translationFa": "کاملاً",
           "translationEn": "totally"
         },
         {
@@ -1912,7 +1912,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه-اوه-اوه-اوه-اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh"
         }
       ]
@@ -1925,7 +1925,7 @@
       "tokens": [
         {
           "surface": "Ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh",
-          "translationFa": "Ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh",
+          "translationFa": "اوه-اوه-اوه-اوه-اوه-اوه-اوه-اوه-اوه",
           "translationEn": "Ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh-ooh"
         }
       ]
@@ -2148,7 +2148,7 @@
         },
         {
           "surface": "totally",
-          "translationFa": "totally",
+          "translationFa": "کاملاً",
           "translationEn": "totally"
         },
         {
@@ -2553,7 +2553,7 @@
         },
         {
           "surface": "totally",
-          "translationFa": "totally",
+          "translationFa": "کاملاً",
           "translationEn": "totally"
         },
         {
@@ -2693,7 +2693,7 @@
         },
         {
           "surface": "prove?",
-          "translationFa": "prove?",
+          "translationFa": "ثابت کردن؟",
           "translationEn": "prove?"
         },
         {
@@ -2722,7 +2722,7 @@
         },
         {
           "surface": "prove?)",
-          "translationFa": "prove?)",
+          "translationFa": "ثابت کردن؟)",
           "translationEn": "prove?)"
         }
       ]
@@ -2747,7 +2747,7 @@
         },
         {
           "surface": "totally",
-          "translationFa": "totally",
+          "translationFa": "کاملاً",
           "translationEn": "totally"
         },
         {
@@ -4081,7 +4081,7 @@
       "ipa": "/flɔːz/",
       "tables": [
         {
-          "titleFa": "صرف flaw — حال ساده",
+          "titleFa": "صرف flaws — حال ساده",
           "titleEn": "Flaw — Present simple",
           "columns": [
             {
@@ -4104,7 +4104,7 @@
           "rows": [
             [
               "I",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص من",
@@ -4113,7 +4113,7 @@
             ],
             [
               "you",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص تو",
@@ -4122,7 +4122,7 @@
             ],
             [
               "he/she/it",
-              "flaws",
+              "flawses",
               "فلاَوس",
               {
                 "fa": "عیب‌ها، مطابق شخص او",
@@ -4131,7 +4131,7 @@
             ],
             [
               "we",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص ما",
@@ -4140,7 +4140,7 @@
             ],
             [
               "you (plural)",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص شما",
@@ -4149,7 +4149,7 @@
             ],
             [
               "they",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص اونا",
@@ -4700,7 +4700,7 @@
           "rows": [
             [
               "I",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "من …",
@@ -4709,7 +4709,7 @@
             ],
             [
               "you",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "تو …",
@@ -4718,7 +4718,7 @@
             ],
             [
               "he/she/it",
-              "lockeds",
+              "locks",
               "لُکدس",
               {
                 "fa": "او …",
@@ -4727,7 +4727,7 @@
             ],
             [
               "we",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "ما …",
@@ -4736,7 +4736,7 @@
             ],
             [
               "you (plural)",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "شما …",
@@ -4745,7 +4745,7 @@
             ],
             [
               "they",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "آن‌ها …",

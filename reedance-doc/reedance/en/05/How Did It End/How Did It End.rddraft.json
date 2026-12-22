@@ -2566,8 +2566,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ become",
           "titleEn": "become — Simple past",
-          "introFa": "The simple past of become is becomed.",
-          "introEn": "The simple past of become is becomed.",
+          "introFa": "گذشتهٔ سادهٔ become می‌شود became.",
+          "introEn": "The simple past of become is became.",
           "columns": [
             {
               "fa": "فاعل",
@@ -2585,7 +2585,7 @@
           "rows": [
             [
               "I",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای I",
                 "en": "past form with I"
@@ -2593,7 +2593,7 @@
             ],
             [
               "you",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای you",
                 "en": "past form with you"
@@ -2601,7 +2601,7 @@
             ],
             [
               "he / she / it",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای he / she / it",
                 "en": "past form with he / she / it"
@@ -2609,7 +2609,7 @@
             ],
             [
               "we",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای we",
                 "en": "past form with we"
@@ -2617,7 +2617,7 @@
             ],
             [
               "you (plural)",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای you (plural)",
                 "en": "past form with you (plural)"
@@ -2625,7 +2625,7 @@
             ],
             [
               "they",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای they",
                 "en": "past form with they"
@@ -5585,7 +5585,7 @@
           "rows": [
             [
               "I",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "من …",
@@ -5594,7 +5594,7 @@
             ],
             [
               "you",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "تو …",
@@ -5603,7 +5603,7 @@
             ],
             [
               "he/she/it",
-              "calleds",
+              "calls",
               "کَللدس",
               {
                 "fa": "او …",
@@ -5612,7 +5612,7 @@
             ],
             [
               "we",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "ما …",
@@ -5621,7 +5621,7 @@
             ],
             [
               "you (plural)",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "شما …",
@@ -5630,7 +5630,7 @@
             ],
             [
               "they",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "آن‌ها …",
@@ -6187,7 +6187,7 @@
           "rows": [
             [
               "I",
-              "was leaveing",
+              "was leaving",
               "وَسلیوِِنگ",
               {
                 "fa": "من …",
@@ -6196,7 +6196,7 @@
             ],
             [
               "you",
-              "were leaveing",
+              "were leaving",
               "ورِلیوِِنگ",
               {
                 "fa": "تو …",
@@ -6205,7 +6205,7 @@
             ],
             [
               "he/she/it",
-              "was leaveing",
+              "was leaving",
               "وَسلیوِِنگ",
               {
                 "fa": "او …",
@@ -6214,7 +6214,7 @@
             ],
             [
               "we",
-              "were leaveing",
+              "were leaving",
               "ورِلیوِِنگ",
               {
                 "fa": "ما …",
@@ -6223,7 +6223,7 @@
             ],
             [
               "you (plural)",
-              "were leaveing",
+              "were leaving",
               "ورِلیوِِنگ",
               {
                 "fa": "شما …",
@@ -6232,7 +6232,7 @@
             ],
             [
               "they",
-              "were leaveing",
+              "were leaving",
               "ورِلیوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -6330,7 +6330,7 @@
           "rows": [
             [
               "I",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "من …",
@@ -6339,7 +6339,7 @@
             ],
             [
               "you",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "تو …",
@@ -6348,7 +6348,7 @@
             ],
             [
               "he/she/it",
-              "dreamings",
+              "dreams",
               "دریمِنگس",
               {
                 "fa": "او …",
@@ -6357,7 +6357,7 @@
             ],
             [
               "we",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "ما …",
@@ -6366,7 +6366,7 @@
             ],
             [
               "you (plural)",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "شما …",
@@ -6375,7 +6375,7 @@
             ],
             [
               "they",
-              "dreaming",
+              "dream",
               "دریمِنگ",
               {
                 "fa": "آن‌ها …",

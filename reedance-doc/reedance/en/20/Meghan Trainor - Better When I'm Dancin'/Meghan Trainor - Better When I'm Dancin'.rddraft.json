@@ -46,7 +46,7 @@
         },
         {
           "surface": "mmh",
-          "translationFa": "mmh",
+          "translationFa": "اِمم",
           "translationEn": "mmh"
         }
       ]
@@ -155,7 +155,7 @@
         },
         {
           "surface": "music",
-          "translationFa": "music",
+          "translationFa": "موسیقی",
           "translationEn": "music"
         }
       ]
@@ -180,7 +180,7 @@
         },
         {
           "surface": "ey,",
-          "translationFa": "ey,",
+          "translationFa": "اِی،",
           "translationEn": "ey,"
         },
         {
@@ -313,7 +313,7 @@
         },
         {
           "surface": "ey,",
-          "translationFa": "ey,",
+          "translationFa": "اِی،",
           "translationEn": "ey,"
         },
         {
@@ -394,7 +394,7 @@
         },
         {
           "surface": "rhythm",
-          "translationFa": "rhythm",
+          "translationFa": "ریتم",
           "translationEn": "rhythm"
         },
         {
@@ -469,7 +469,7 @@
       "tokens": [
         {
           "surface": "Prove",
-          "translationFa": "Prove",
+          "translationFa": "ثابت کن",
           "translationEn": "Prove"
         },
         {
@@ -774,7 +774,7 @@
       "tokens": [
         {
           "surface": "Pa-pa-pa-da-da",
-          "translationFa": "Pa-pa-pa-da-da",
+          "translationFa": "پا-پا-پا-دا-دا",
           "translationEn": "Pa-pa-pa-da-da"
         }
       ]
@@ -787,7 +787,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         }
       ]
@@ -800,7 +800,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         }
       ]
@@ -813,7 +813,7 @@
       "tokens": [
         {
           "surface": "Pa-pa-da-da",
-          "translationFa": "Pa-pa-da-da",
+          "translationFa": "پا-پا-دا-دا",
           "translationEn": "Pa-pa-da-da"
         }
       ]
@@ -838,7 +838,7 @@
         },
         {
           "surface": "finally",
-          "translationFa": "finally",
+          "translationFa": "سرانجام",
           "translationEn": "finally"
         },
         {
@@ -875,7 +875,7 @@
         },
         {
           "surface": "slay",
-          "translationFa": "slay",
+          "translationFa": "بکُش",
           "translationEn": "slay"
         },
         {
@@ -886,7 +886,7 @@
         },
         {
           "surface": "solo",
-          "translationFa": "solo",
+          "translationFa": "تکی",
           "translationEn": "solo"
         }
       ]
@@ -929,7 +929,7 @@
         },
         {
           "surface": "music",
-          "translationFa": "music",
+          "translationFa": "موسیقی",
           "translationEn": "music"
         }
       ]
@@ -954,7 +954,7 @@
         },
         {
           "surface": "ey,",
-          "translationFa": "ey,",
+          "translationFa": "اِی،",
           "translationEn": "ey,"
         },
         {
@@ -985,7 +985,7 @@
         },
         {
           "surface": "confident,",
-          "translationFa": "confident,",
+          "translationFa": "مطمئن،",
           "translationEn": "confident,"
         },
         {
@@ -1028,7 +1028,7 @@
         },
         {
           "surface": "hips",
-          "translationFa": "hips",
+          "translationFa": "لگن، باسن",
           "translationEn": "hips"
         },
         {
@@ -1109,7 +1109,7 @@
         },
         {
           "surface": "ey,",
-          "translationFa": "ey,",
+          "translationFa": "اِی،",
           "translationEn": "ey,"
         },
         {
@@ -1190,7 +1190,7 @@
         },
         {
           "surface": "rhythm",
-          "translationFa": "rhythm",
+          "translationFa": "ریتم",
           "translationEn": "rhythm"
         },
         {
@@ -1259,7 +1259,7 @@
       "tokens": [
         {
           "surface": "Prove",
-          "translationFa": "Prove",
+          "translationFa": "ثابت کن",
           "translationEn": "Prove"
         },
         {
@@ -1564,7 +1564,7 @@
       "tokens": [
         {
           "surface": "Pa-pa-pa-da-da",
-          "translationFa": "Pa-pa-pa-da-da",
+          "translationFa": "پا-پا-پا-دا-دا",
           "translationEn": "Pa-pa-pa-da-da"
         }
       ]
@@ -1577,7 +1577,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         }
       ]
@@ -1590,7 +1590,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         }
       ]
@@ -1603,7 +1603,7 @@
       "tokens": [
         {
           "surface": "Pa-pa-da-da",
-          "translationFa": "Pa-pa-da-da",
+          "translationFa": "پا-پا-دا-دا",
           "translationEn": "Pa-pa-da-da"
         }
       ]
@@ -1616,7 +1616,7 @@
       "tokens": [
         {
           "surface": "Pa-pa-pa-da-da",
-          "translationFa": "Pa-pa-pa-da-da",
+          "translationFa": "پا-پا-پا-دا-دا",
           "translationEn": "Pa-pa-pa-da-da"
         }
       ]
@@ -1629,7 +1629,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         }
       ]
@@ -1642,7 +1642,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         }
       ]
@@ -1655,7 +1655,7 @@
       "tokens": [
         {
           "surface": "Pa-pa-da-da",
-          "translationFa": "Pa-pa-da-da",
+          "translationFa": "پا-پا-دا-دا",
           "translationEn": "Pa-pa-da-da"
         }
       ]
@@ -1668,7 +1668,7 @@
       "tokens": [
         {
           "surface": "Ey",
-          "translationFa": "Ey",
+          "translationFa": "اِی",
           "translationEn": "Ey"
         }
       ]
@@ -1687,7 +1687,7 @@
         },
         {
           "surface": "ey,",
-          "translationFa": "ey,",
+          "translationFa": "اِی،",
           "translationEn": "ey,"
         },
         {
@@ -1712,7 +1712,7 @@
         },
         {
           "surface": "ey,",
-          "translationFa": "ey,",
+          "translationFa": "اِی،",
           "translationEn": "ey,"
         },
         {
@@ -1773,7 +1773,7 @@
         },
         {
           "surface": "ey,",
-          "translationFa": "ey,",
+          "translationFa": "اِی،",
           "translationEn": "ey,"
         },
         {
@@ -1828,7 +1828,7 @@
         },
         {
           "surface": "ey,",
-          "translationFa": "ey,",
+          "translationFa": "اِی،",
           "translationEn": "ey,"
         },
         {
@@ -1853,7 +1853,7 @@
         },
         {
           "surface": "ey,",
-          "translationFa": "ey,",
+          "translationFa": "اِی،",
           "translationEn": "ey,"
         },
         {
@@ -2090,7 +2090,7 @@
       "tokens": [
         {
           "surface": "Pa-pa-pa-da-da",
-          "translationFa": "Pa-pa-pa-da-da",
+          "translationFa": "پا-پا-پا-دا-دا",
           "translationEn": "Pa-pa-pa-da-da"
         }
       ]
@@ -2103,7 +2103,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         }
       ]
@@ -2116,7 +2116,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         },
         {
@@ -2159,7 +2159,7 @@
       "tokens": [
         {
           "surface": "Pa-pa-pa-da-da",
-          "translationFa": "Pa-pa-pa-da-da",
+          "translationFa": "پا-پا-پا-دا-دا",
           "translationEn": "Pa-pa-pa-da-da"
         }
       ]
@@ -2172,7 +2172,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         }
       ]
@@ -2185,7 +2185,7 @@
       "tokens": [
         {
           "surface": "La-la-la-la-da-da",
-          "translationFa": "La-la-la-la-da-da",
+          "translationFa": "لا-لا-لا-دا-دا",
           "translationEn": "La-la-la-la-da-da"
         }
       ]
@@ -2994,7 +2994,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -3018,7 +3018,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -3027,7 +3027,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -3036,7 +3036,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -3045,7 +3045,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -3054,7 +3054,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -3063,7 +3063,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -4074,7 +4074,7 @@
         {
           "titleFa": "صرف moves در حال ساده",
           "titleEn": "moves — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -4093,7 +4093,7 @@
           "rows": [
             [
               "I",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -4101,7 +4101,7 @@
             ],
             [
               "you",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -4109,7 +4109,7 @@
             ],
             [
               "he / she / it",
-              "moveses",
+              "moves",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -4117,7 +4117,7 @@
             ],
             [
               "we",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -4125,7 +4125,7 @@
             ],
             [
               "you (plural)",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -4133,7 +4133,7 @@
             ],
             [
               "they",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -4382,7 +4382,7 @@
           "rows": [
             [
               "I",
-              "am danceing",
+              "am dancing",
               "َمدَنسِِنگ",
               {
                 "fa": "من …",
@@ -4391,7 +4391,7 @@
             ],
             [
               "you",
-              "are danceing",
+              "are dancing",
               "َرِدَنسِِنگ",
               {
                 "fa": "تو …",
@@ -4400,7 +4400,7 @@
             ],
             [
               "he/she/it",
-              "is danceing",
+              "is dancing",
               "ِسدَنسِِنگ",
               {
                 "fa": "او …",
@@ -4409,7 +4409,7 @@
             ],
             [
               "we",
-              "are danceing",
+              "are dancing",
               "َرِدَنسِِنگ",
               {
                 "fa": "ما …",
@@ -4418,7 +4418,7 @@
             ],
             [
               "you (plural)",
-              "are danceing",
+              "are dancing",
               "َرِدَنسِِنگ",
               {
                 "fa": "شما …",
@@ -4427,7 +4427,7 @@
             ],
             [
               "they",
-              "are danceing",
+              "are dancing",
               "َرِدَنسِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4956,7 +4956,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -4980,7 +4980,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -4989,7 +4989,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -4998,7 +4998,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -5007,7 +5007,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -5016,7 +5016,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -5025,7 +5025,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",

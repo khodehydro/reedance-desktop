@@ -11251,7 +11251,7 @@
       "ipa": "/hɪts/",
       "tables": [
         {
-          "titleFa": "صرف hit — حال ساده",
+          "titleFa": "صرف hits — حال ساده",
           "titleEn": "Hit — Present simple",
           "columns": [
             {
@@ -11274,7 +11274,7 @@
           "rows": [
             [
               "I",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص من",
@@ -11283,7 +11283,7 @@
             ],
             [
               "you",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص تو",
@@ -11292,7 +11292,7 @@
             ],
             [
               "he/she/it",
-              "hits",
+              "hitses",
               "هیتس",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص او",
@@ -11301,7 +11301,7 @@
             ],
             [
               "we",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص ما",
@@ -11310,7 +11310,7 @@
             ],
             [
               "you (plural)",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص شما",
@@ -11319,7 +11319,7 @@
             ],
             [
               "they",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص اونا",
@@ -11970,7 +11970,7 @@
         {
           "titleFa": "صرف last در حال ساده",
           "titleEn": "last — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -12040,7 +12040,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ last",
           "titleEn": "last — Simple past",
-          "introFa": "The simple past of last is lasted.",
+          "introFa": "گذشتهٔ سادهٔ last می‌شود lasted.",
           "introEn": "The simple past of last is lasted.",
           "columns": [
             {
@@ -12139,9 +12139,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف spoke در حال ساده",
+          "titleFa": "صرف speak در حال ساده",
           "titleEn": "spoke — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -12160,7 +12160,7 @@
           "rows": [
             [
               "I",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -12168,7 +12168,7 @@
             ],
             [
               "you",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -12176,7 +12176,7 @@
             ],
             [
               "he / she / it",
-              "spokes",
+              "speaks",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -12184,7 +12184,7 @@
             ],
             [
               "we",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -12192,7 +12192,7 @@
             ],
             [
               "you (plural)",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -12200,7 +12200,7 @@
             ],
             [
               "they",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -12209,10 +12209,10 @@
           ]
         },
         {
-          "titleFa": "گذشتهٔ سادهٔ spoke",
+          "titleFa": "گذشتهٔ سادهٔ speak",
           "titleEn": "spoke — Simple past",
-          "introFa": "The simple past of spoke is spoked.",
-          "introEn": "The simple past of spoke is spoked.",
+          "introFa": "«spoke» گذشتهٔ سادهٔ «speak» است.",
+          "introEn": "“spoke” is the simple past of “speak”.",
           "columns": [
             {
               "fa": "فاعل",
@@ -12230,7 +12230,7 @@
           "rows": [
             [
               "I",
-              "spoked",
+              "spoke",
               {
                 "fa": "گذشتهٔ spoke برای I",
                 "en": "past form with I"
@@ -12238,7 +12238,7 @@
             ],
             [
               "you",
-              "spoked",
+              "spoke",
               {
                 "fa": "گذشتهٔ spoke برای you",
                 "en": "past form with you"
@@ -12246,7 +12246,7 @@
             ],
             [
               "he / she / it",
-              "spoked",
+              "spoke",
               {
                 "fa": "گذشتهٔ spoke برای he / she / it",
                 "en": "past form with he / she / it"
@@ -12254,7 +12254,7 @@
             ],
             [
               "we",
-              "spoked",
+              "spoke",
               {
                 "fa": "گذشتهٔ spoke برای we",
                 "en": "past form with we"
@@ -12262,7 +12262,7 @@
             ],
             [
               "you (plural)",
-              "spoked",
+              "spoke",
               {
                 "fa": "گذشتهٔ spoke برای you (plural)",
                 "en": "past form with you (plural)"
@@ -12270,7 +12270,7 @@
             ],
             [
               "they",
-              "spoked",
+              "spoke",
               {
                 "fa": "گذشتهٔ spoke برای they",
                 "en": "past form with they"
@@ -12313,7 +12313,7 @@
         {
           "titleFa": "صرف become در حال ساده",
           "titleEn": "become — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -12383,8 +12383,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ become",
           "titleEn": "become — Simple past",
-          "introFa": "The simple past of become is becomed.",
-          "introEn": "The simple past of become is becomed.",
+          "introFa": "گذشتهٔ سادهٔ become می‌شود became.",
+          "introEn": "The simple past of become is became.",
           "columns": [
             {
               "fa": "فاعل",
@@ -12402,7 +12402,7 @@
           "rows": [
             [
               "I",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای I",
                 "en": "past form with I"
@@ -12410,7 +12410,7 @@
             ],
             [
               "you",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای you",
                 "en": "past form with you"
@@ -12418,7 +12418,7 @@
             ],
             [
               "he / she / it",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای he / she / it",
                 "en": "past form with he / she / it"
@@ -12426,7 +12426,7 @@
             ],
             [
               "we",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای we",
                 "en": "past form with we"
@@ -12434,7 +12434,7 @@
             ],
             [
               "you (plural)",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای you (plural)",
                 "en": "past form with you (plural)"
@@ -12442,7 +12442,7 @@
             ],
             [
               "they",
-              "becomed",
+              "became",
               {
                 "fa": "گذشتهٔ become برای they",
                 "en": "past form with they"
@@ -12504,9 +12504,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف wanna در حال ساده",
+          "titleFa": "صرف want در حال ساده",
           "titleEn": "wanna — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -12525,7 +12525,7 @@
           "rows": [
             [
               "I",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -12533,7 +12533,7 @@
             ],
             [
               "you",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -12541,7 +12541,7 @@
             ],
             [
               "he / she / it",
-              "wannas",
+              "wants",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -12549,7 +12549,7 @@
             ],
             [
               "we",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -12557,7 +12557,7 @@
             ],
             [
               "you (plural)",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -12565,7 +12565,7 @@
             ],
             [
               "they",
-              "wanna",
+              "want",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -12574,10 +12574,10 @@
           ]
         },
         {
-          "titleFa": "گذشتهٔ سادهٔ wanna",
+          "titleFa": "گذشتهٔ سادهٔ want",
           "titleEn": "wanna — Simple past",
-          "introFa": "The simple past of wanna is wannaed.",
-          "introEn": "The simple past of wanna is wannaed.",
+          "introFa": "«wanna» یعنی «want to» و صرف نمی‌شود؛ گذشتهٔ «want» می‌شود «wanted».",
+          "introEn": "“wanna” = “want to”; it never inflects. The past of “want” is “wanted”.",
           "columns": [
             {
               "fa": "فاعل",
@@ -12595,7 +12595,7 @@
           "rows": [
             [
               "I",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای I",
                 "en": "past form with I"
@@ -12603,7 +12603,7 @@
             ],
             [
               "you",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای you",
                 "en": "past form with you"
@@ -12611,7 +12611,7 @@
             ],
             [
               "he / she / it",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای he / she / it",
                 "en": "past form with he / she / it"
@@ -12619,7 +12619,7 @@
             ],
             [
               "we",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای we",
                 "en": "past form with we"
@@ -12627,7 +12627,7 @@
             ],
             [
               "you (plural)",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای you (plural)",
                 "en": "past form with you (plural)"
@@ -12635,7 +12635,7 @@
             ],
             [
               "they",
-              "wannaed",
+              "wanted",
               {
                 "fa": "گذشتهٔ wanna برای they",
                 "en": "past form with they"
@@ -12677,7 +12677,7 @@
         {
           "titleFa": "صرف let در حال ساده",
           "titleEn": "let — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -12747,8 +12747,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ let",
           "titleEn": "let — Simple past",
-          "introFa": "The simple past of let is letted.",
-          "introEn": "The simple past of let is letted.",
+          "introFa": "گذشتهٔ سادهٔ let می‌شود let.",
+          "introEn": "The simple past of let is let.",
           "columns": [
             {
               "fa": "فاعل",
@@ -12766,7 +12766,7 @@
           "rows": [
             [
               "I",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای I",
                 "en": "past form with I"
@@ -12774,7 +12774,7 @@
             ],
             [
               "you",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای you",
                 "en": "past form with you"
@@ -12782,7 +12782,7 @@
             ],
             [
               "he / she / it",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای he / she / it",
                 "en": "past form with he / she / it"
@@ -12790,7 +12790,7 @@
             ],
             [
               "we",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای we",
                 "en": "past form with we"
@@ -12798,7 +12798,7 @@
             ],
             [
               "you (plural)",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای you (plural)",
                 "en": "past form with you (plural)"
@@ -12806,7 +12806,7 @@
             ],
             [
               "they",
-              "letted",
+              "let",
               {
                 "fa": "گذشتهٔ let برای they",
                 "en": "past form with they"
@@ -12834,9 +12834,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف lost در حال ساده",
+          "titleFa": "صرف lose در حال ساده",
           "titleEn": "lost — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -12855,7 +12855,7 @@
           "rows": [
             [
               "I",
-              "lost",
+              "lose",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -12863,7 +12863,7 @@
             ],
             [
               "you",
-              "lost",
+              "lose",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -12871,7 +12871,7 @@
             ],
             [
               "he / she / it",
-              "losts",
+              "loses",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -12879,7 +12879,7 @@
             ],
             [
               "we",
-              "lost",
+              "lose",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -12887,7 +12887,7 @@
             ],
             [
               "you (plural)",
-              "lost",
+              "lose",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -12895,7 +12895,7 @@
             ],
             [
               "they",
-              "lost",
+              "lose",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -12904,10 +12904,10 @@
           ]
         },
         {
-          "titleFa": "گذشتهٔ سادهٔ lost",
+          "titleFa": "گذشتهٔ سادهٔ lose",
           "titleEn": "lost — Simple past",
-          "introFa": "The simple past of lost is losted.",
-          "introEn": "The simple past of lost is losted.",
+          "introFa": "«lost» گذشتهٔ سادهٔ «lose» است.",
+          "introEn": "“lost” is the simple past of “lose”.",
           "columns": [
             {
               "fa": "فاعل",
@@ -12925,7 +12925,7 @@
           "rows": [
             [
               "I",
-              "losted",
+              "lost",
               {
                 "fa": "گذشتهٔ lost برای I",
                 "en": "past form with I"
@@ -12933,7 +12933,7 @@
             ],
             [
               "you",
-              "losted",
+              "lost",
               {
                 "fa": "گذشتهٔ lost برای you",
                 "en": "past form with you"
@@ -12941,7 +12941,7 @@
             ],
             [
               "he / she / it",
-              "losted",
+              "lost",
               {
                 "fa": "گذشتهٔ lost برای he / she / it",
                 "en": "past form with he / she / it"
@@ -12949,7 +12949,7 @@
             ],
             [
               "we",
-              "losted",
+              "lost",
               {
                 "fa": "گذشتهٔ lost برای we",
                 "en": "past form with we"
@@ -12957,7 +12957,7 @@
             ],
             [
               "you (plural)",
-              "losted",
+              "lost",
               {
                 "fa": "گذشتهٔ lost برای you (plural)",
                 "en": "past form with you (plural)"
@@ -12965,7 +12965,7 @@
             ],
             [
               "they",
-              "losted",
+              "lost",
               {
                 "fa": "گذشتهٔ lost برای they",
                 "en": "past form with they"
@@ -13092,7 +13092,7 @@
         {
           "titleFa": "صرف breaks در حال ساده",
           "titleEn": "breaks — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -13111,7 +13111,7 @@
           "rows": [
             [
               "I",
-              "breaks",
+              "break",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -13119,7 +13119,7 @@
             ],
             [
               "you",
-              "breaks",
+              "break",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -13127,7 +13127,7 @@
             ],
             [
               "he / she / it",
-              "breakses",
+              "breaks",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -13135,7 +13135,7 @@
             ],
             [
               "we",
-              "breaks",
+              "break",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -13143,7 +13143,7 @@
             ],
             [
               "you (plural)",
-              "breaks",
+              "break",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -13151,7 +13151,7 @@
             ],
             [
               "they",
-              "breaks",
+              "break",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -13162,8 +13162,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ breaks",
           "titleEn": "breaks — Simple past",
-          "introFa": "The simple past of breaks is breaksed.",
-          "introEn": "The simple past of breaks is breaksed.",
+          "introFa": "گذشتهٔ سادهٔ break می‌شود broke.",
+          "introEn": "The simple past of break is broke.",
           "columns": [
             {
               "fa": "فاعل",
@@ -13181,7 +13181,7 @@
           "rows": [
             [
               "I",
-              "breaksed",
+              "broke",
               {
                 "fa": "گذشتهٔ breaks برای I",
                 "en": "past form with I"
@@ -13189,7 +13189,7 @@
             ],
             [
               "you",
-              "breaksed",
+              "broke",
               {
                 "fa": "گذشتهٔ breaks برای you",
                 "en": "past form with you"
@@ -13197,7 +13197,7 @@
             ],
             [
               "he / she / it",
-              "breaksed",
+              "broke",
               {
                 "fa": "گذشتهٔ breaks برای he / she / it",
                 "en": "past form with he / she / it"
@@ -13205,7 +13205,7 @@
             ],
             [
               "we",
-              "breaksed",
+              "broke",
               {
                 "fa": "گذشتهٔ breaks برای we",
                 "en": "past form with we"
@@ -13213,7 +13213,7 @@
             ],
             [
               "you (plural)",
-              "breaksed",
+              "broke",
               {
                 "fa": "گذشتهٔ breaks برای you (plural)",
                 "en": "past form with you (plural)"
@@ -13221,7 +13221,7 @@
             ],
             [
               "they",
-              "breaksed",
+              "broke",
               {
                 "fa": "گذشتهٔ breaks برای they",
                 "en": "past form with they"
@@ -13280,7 +13280,7 @@
         {
           "titleFa": "صرف crack در حال ساده",
           "titleEn": "crack — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -13350,7 +13350,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ crack",
           "titleEn": "crack — Simple past",
-          "introFa": "The simple past of crack is cracked.",
+          "introFa": "گذشتهٔ سادهٔ crack می‌شود cracked.",
           "introEn": "The simple past of crack is cracked.",
           "columns": [
             {
@@ -13456,7 +13456,7 @@
         {
           "titleFa": "صرف see در حال ساده",
           "titleEn": "see — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -13526,7 +13526,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ see",
           "titleEn": "see — Simple past",
-          "introFa": "The simple past of see is saw.",
+          "introFa": "گذشتهٔ سادهٔ see می‌شود saw.",
           "introEn": "The simple past of see is saw.",
           "columns": [
             {
@@ -13644,7 +13644,7 @@
         {
           "titleFa": "صرف celebrate در حال ساده",
           "titleEn": "celebrate — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -13714,7 +13714,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ celebrate",
           "titleEn": "celebrate — Simple past",
-          "introFa": "The simple past of celebrate is celebrated.",
+          "introFa": "گذشتهٔ سادهٔ celebrate می‌شود celebrated.",
           "introEn": "The simple past of celebrate is celebrated.",
           "columns": [
             {
@@ -13815,7 +13815,7 @@
         {
           "titleFa": "صرف touched در حال ساده",
           "titleEn": "touched — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -13834,7 +13834,7 @@
           "rows": [
             [
               "I",
-              "touched",
+              "touch",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -13842,7 +13842,7 @@
             ],
             [
               "you",
-              "touched",
+              "touch",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -13850,7 +13850,7 @@
             ],
             [
               "he / she / it",
-              "toucheds",
+              "touches",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -13858,7 +13858,7 @@
             ],
             [
               "we",
-              "touched",
+              "touch",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -13866,7 +13866,7 @@
             ],
             [
               "you (plural)",
-              "touched",
+              "touch",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -13874,7 +13874,7 @@
             ],
             [
               "they",
-              "touched",
+              "touch",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -13885,8 +13885,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ touched",
           "titleEn": "touched — Simple past",
-          "introFa": "The simple past of touched is toucheded.",
-          "introEn": "The simple past of touched is toucheded.",
+          "introFa": "«touched» خودش یک شکلِ گذشته است.",
+          "introEn": "“touched” is already a past form.",
           "columns": [
             {
               "fa": "فاعل",
@@ -13904,7 +13904,7 @@
           "rows": [
             [
               "I",
-              "toucheded",
+              "touched",
               {
                 "fa": "گذشتهٔ touched برای I",
                 "en": "past form with I"
@@ -13912,7 +13912,7 @@
             ],
             [
               "you",
-              "toucheded",
+              "touched",
               {
                 "fa": "گذشتهٔ touched برای you",
                 "en": "past form with you"
@@ -13920,7 +13920,7 @@
             ],
             [
               "he / she / it",
-              "toucheded",
+              "touched",
               {
                 "fa": "گذشتهٔ touched برای he / she / it",
                 "en": "past form with he / she / it"
@@ -13928,7 +13928,7 @@
             ],
             [
               "we",
-              "toucheded",
+              "touched",
               {
                 "fa": "گذشتهٔ touched برای we",
                 "en": "past form with we"
@@ -13936,7 +13936,7 @@
             ],
             [
               "you (plural)",
-              "toucheded",
+              "touched",
               {
                 "fa": "گذشتهٔ touched برای you (plural)",
                 "en": "past form with you (plural)"
@@ -13944,7 +13944,7 @@
             ],
             [
               "they",
-              "toucheded",
+              "touched",
               {
                 "fa": "گذشتهٔ touched برای they",
                 "en": "past form with they"
@@ -14033,7 +14033,7 @@
         {
           "titleFa": "صرف drunk در حال ساده",
           "titleEn": "drunk — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -14103,8 +14103,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ drunk",
           "titleEn": "drunk — Simple past",
-          "introFa": "The simple past of drunk is drunked.",
-          "introEn": "The simple past of drunk is drunked.",
+          "introFa": "«drunk» خودش یک شکلِ گذشته است.",
+          "introEn": "“drunk” is already a past form.",
           "columns": [
             {
               "fa": "فاعل",
@@ -14122,7 +14122,7 @@
           "rows": [
             [
               "I",
-              "drunked",
+              "drunk",
               {
                 "fa": "گذشتهٔ drunk برای I",
                 "en": "past form with I"
@@ -14130,7 +14130,7 @@
             ],
             [
               "you",
-              "drunked",
+              "drunk",
               {
                 "fa": "گذشتهٔ drunk برای you",
                 "en": "past form with you"
@@ -14138,7 +14138,7 @@
             ],
             [
               "he / she / it",
-              "drunked",
+              "drunk",
               {
                 "fa": "گذشتهٔ drunk برای he / she / it",
                 "en": "past form with he / she / it"
@@ -14146,7 +14146,7 @@
             ],
             [
               "we",
-              "drunked",
+              "drunk",
               {
                 "fa": "گذشتهٔ drunk برای we",
                 "en": "past form with we"
@@ -14154,7 +14154,7 @@
             ],
             [
               "you (plural)",
-              "drunked",
+              "drunk",
               {
                 "fa": "گذشتهٔ drunk برای you (plural)",
                 "en": "past form with you (plural)"
@@ -14162,7 +14162,7 @@
             ],
             [
               "they",
-              "drunked",
+              "drunk",
               {
                 "fa": "گذشتهٔ drunk برای they",
                 "en": "past form with they"
@@ -14204,7 +14204,7 @@
         {
           "titleFa": "صرف stopped در حال ساده",
           "titleEn": "stopped — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -14223,7 +14223,7 @@
           "rows": [
             [
               "I",
-              "stopped",
+              "stop",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -14231,7 +14231,7 @@
             ],
             [
               "you",
-              "stopped",
+              "stop",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -14239,7 +14239,7 @@
             ],
             [
               "he / she / it",
-              "stoppeds",
+              "stops",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -14247,7 +14247,7 @@
             ],
             [
               "we",
-              "stopped",
+              "stop",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -14255,7 +14255,7 @@
             ],
             [
               "you (plural)",
-              "stopped",
+              "stop",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -14263,7 +14263,7 @@
             ],
             [
               "they",
-              "stopped",
+              "stop",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -14274,8 +14274,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ stopped",
           "titleEn": "stopped — Simple past",
-          "introFa": "The simple past of stopped is stoppeded.",
-          "introEn": "The simple past of stopped is stoppeded.",
+          "introFa": "«stopped» گذشتهٔ سادهٔ «stop» است.",
+          "introEn": "“stopped” is the simple past of “stop”.",
           "columns": [
             {
               "fa": "فاعل",
@@ -14293,7 +14293,7 @@
           "rows": [
             [
               "I",
-              "stoppeded",
+              "stopped",
               {
                 "fa": "گذشتهٔ stopped برای I",
                 "en": "past form with I"
@@ -14301,7 +14301,7 @@
             ],
             [
               "you",
-              "stoppeded",
+              "stopped",
               {
                 "fa": "گذشتهٔ stopped برای you",
                 "en": "past form with you"
@@ -14309,7 +14309,7 @@
             ],
             [
               "he / she / it",
-              "stoppeded",
+              "stopped",
               {
                 "fa": "گذشتهٔ stopped برای he / she / it",
                 "en": "past form with he / she / it"
@@ -14317,7 +14317,7 @@
             ],
             [
               "we",
-              "stoppeded",
+              "stopped",
               {
                 "fa": "گذشتهٔ stopped برای we",
                 "en": "past form with we"
@@ -14325,7 +14325,7 @@
             ],
             [
               "you (plural)",
-              "stoppeded",
+              "stopped",
               {
                 "fa": "گذشتهٔ stopped برای you (plural)",
                 "en": "past form with you (plural)"
@@ -14333,7 +14333,7 @@
             ],
             [
               "they",
-              "stoppeded",
+              "stopped",
               {
                 "fa": "گذشتهٔ stopped برای they",
                 "en": "past form with they"
@@ -14390,9 +14390,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف laid در حال ساده",
+          "titleFa": "صرف lay در حال ساده",
           "titleEn": "laid — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -14411,7 +14411,7 @@
           "rows": [
             [
               "I",
-              "laid",
+              "lay",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -14419,7 +14419,7 @@
             ],
             [
               "you",
-              "laid",
+              "lay",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -14427,7 +14427,7 @@
             ],
             [
               "he / she / it",
-              "laids",
+              "lays",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -14435,7 +14435,7 @@
             ],
             [
               "we",
-              "laid",
+              "lay",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -14443,7 +14443,7 @@
             ],
             [
               "you (plural)",
-              "laid",
+              "lay",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -14451,7 +14451,7 @@
             ],
             [
               "they",
-              "laid",
+              "lay",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -14460,10 +14460,10 @@
           ]
         },
         {
-          "titleFa": "گذشتهٔ سادهٔ laid",
+          "titleFa": "گذشتهٔ سادهٔ lay",
           "titleEn": "laid — Simple past",
-          "introFa": "The simple past of laid is laided.",
-          "introEn": "The simple past of laid is laided.",
+          "introFa": "«laid» گذشتهٔ سادهٔ «lay» است.",
+          "introEn": "“laid” is the simple past of “lay”.",
           "columns": [
             {
               "fa": "فاعل",
@@ -14481,7 +14481,7 @@
           "rows": [
             [
               "I",
-              "laided",
+              "laid",
               {
                 "fa": "گذشتهٔ laid برای I",
                 "en": "past form with I"
@@ -14489,7 +14489,7 @@
             ],
             [
               "you",
-              "laided",
+              "laid",
               {
                 "fa": "گذشتهٔ laid برای you",
                 "en": "past form with you"
@@ -14497,7 +14497,7 @@
             ],
             [
               "he / she / it",
-              "laided",
+              "laid",
               {
                 "fa": "گذشتهٔ laid برای he / she / it",
                 "en": "past form with he / she / it"
@@ -14505,7 +14505,7 @@
             ],
             [
               "we",
-              "laided",
+              "laid",
               {
                 "fa": "گذشتهٔ laid برای we",
                 "en": "past form with we"
@@ -14513,7 +14513,7 @@
             ],
             [
               "you (plural)",
-              "laided",
+              "laid",
               {
                 "fa": "گذشتهٔ laid برای you (plural)",
                 "en": "past form with you (plural)"
@@ -14521,7 +14521,7 @@
             ],
             [
               "they",
-              "laided",
+              "laid",
               {
                 "fa": "گذشتهٔ laid برای they",
                 "en": "past form with they"
@@ -14551,7 +14551,7 @@
         {
           "titleFa": "صرف rest در حال ساده",
           "titleEn": "rest — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -14621,7 +14621,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ rest",
           "titleEn": "rest — Simple past",
-          "introFa": "The simple past of rest is rested.",
+          "introFa": "گذشتهٔ سادهٔ rest می‌شود rested.",
           "introEn": "The simple past of rest is rested.",
           "columns": [
             {
@@ -14887,7 +14887,7 @@
         {
           "titleFa": "صرف passed در حال ساده",
           "titleEn": "passed — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -14906,7 +14906,7 @@
           "rows": [
             [
               "I",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -14914,7 +14914,7 @@
             ],
             [
               "you",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -14922,7 +14922,7 @@
             ],
             [
               "he / she / it",
-              "passeds",
+              "passes",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -14930,7 +14930,7 @@
             ],
             [
               "we",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -14938,7 +14938,7 @@
             ],
             [
               "you (plural)",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -14946,7 +14946,7 @@
             ],
             [
               "they",
-              "passed",
+              "pass",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -14957,8 +14957,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ passed",
           "titleEn": "passed — Simple past",
-          "introFa": "The simple past of passed is passeded.",
-          "introEn": "The simple past of passed is passeded.",
+          "introFa": "«passed» خودش یک شکلِ گذشته است.",
+          "introEn": "“passed” is already a past form.",
           "columns": [
             {
               "fa": "فاعل",
@@ -14976,7 +14976,7 @@
           "rows": [
             [
               "I",
-              "passeded",
+              "passed",
               {
                 "fa": "گذشتهٔ passed برای I",
                 "en": "past form with I"
@@ -14984,7 +14984,7 @@
             ],
             [
               "you",
-              "passeded",
+              "passed",
               {
                 "fa": "گذشتهٔ passed برای you",
                 "en": "past form with you"
@@ -14992,7 +14992,7 @@
             ],
             [
               "he / she / it",
-              "passeded",
+              "passed",
               {
                 "fa": "گذشتهٔ passed برای he / she / it",
                 "en": "past form with he / she / it"
@@ -15000,7 +15000,7 @@
             ],
             [
               "we",
-              "passeded",
+              "passed",
               {
                 "fa": "گذشتهٔ passed برای we",
                 "en": "past form with we"
@@ -15008,7 +15008,7 @@
             ],
             [
               "you (plural)",
-              "passeded",
+              "passed",
               {
                 "fa": "گذشتهٔ passed برای you (plural)",
                 "en": "past form with you (plural)"
@@ -15016,7 +15016,7 @@
             ],
             [
               "they",
-              "passeded",
+              "passed",
               {
                 "fa": "گذشتهٔ passed برای they",
                 "en": "past form with they"
@@ -15143,7 +15143,7 @@
         {
           "titleFa": "صرف feel در حال ساده",
           "titleEn": "feel — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -15213,7 +15213,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ feel",
           "titleEn": "feel — Simple past",
-          "introFa": "The simple past of feel is felt.",
+          "introFa": "گذشتهٔ سادهٔ feel می‌شود felt.",
           "introEn": "The simple past of feel is felt.",
           "columns": [
             {
@@ -15333,7 +15333,7 @@
         {
           "titleFa": "صرف moved در حال ساده",
           "titleEn": "moved — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -15352,7 +15352,7 @@
           "rows": [
             [
               "I",
-              "moved",
+              "move",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -15360,7 +15360,7 @@
             ],
             [
               "you",
-              "moved",
+              "move",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -15368,7 +15368,7 @@
             ],
             [
               "he / she / it",
-              "moveds",
+              "moves",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -15376,7 +15376,7 @@
             ],
             [
               "we",
-              "moved",
+              "move",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -15384,7 +15384,7 @@
             ],
             [
               "you (plural)",
-              "moved",
+              "move",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -15392,7 +15392,7 @@
             ],
             [
               "they",
-              "moved",
+              "move",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -15403,8 +15403,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ moved",
           "titleEn": "moved — Simple past",
-          "introFa": "The simple past of moved is moveded.",
-          "introEn": "The simple past of moved is moveded.",
+          "introFa": "«moved» خودش یک شکلِ گذشته است.",
+          "introEn": "“moved” is already a past form.",
           "columns": [
             {
               "fa": "فاعل",
@@ -15422,7 +15422,7 @@
           "rows": [
             [
               "I",
-              "moveded",
+              "moved",
               {
                 "fa": "گذشتهٔ moved برای I",
                 "en": "past form with I"
@@ -15430,7 +15430,7 @@
             ],
             [
               "you",
-              "moveded",
+              "moved",
               {
                 "fa": "گذشتهٔ moved برای you",
                 "en": "past form with you"
@@ -15438,7 +15438,7 @@
             ],
             [
               "he / she / it",
-              "moveded",
+              "moved",
               {
                 "fa": "گذشتهٔ moved برای he / she / it",
                 "en": "past form with he / she / it"
@@ -15446,7 +15446,7 @@
             ],
             [
               "we",
-              "moveded",
+              "moved",
               {
                 "fa": "گذشتهٔ moved برای we",
                 "en": "past form with we"
@@ -15454,7 +15454,7 @@
             ],
             [
               "you (plural)",
-              "moveded",
+              "moved",
               {
                 "fa": "گذشتهٔ moved برای you (plural)",
                 "en": "past form with you (plural)"
@@ -15462,7 +15462,7 @@
             ],
             [
               "they",
-              "moveded",
+              "moved",
               {
                 "fa": "گذشتهٔ moved برای they",
                 "en": "past form with they"
@@ -15492,7 +15492,7 @@
         {
           "titleFa": "صرف assumed در حال ساده",
           "titleEn": "assumed — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -15511,7 +15511,7 @@
           "rows": [
             [
               "I",
-              "assumed",
+              "assume",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -15519,7 +15519,7 @@
             ],
             [
               "you",
-              "assumed",
+              "assume",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -15527,7 +15527,7 @@
             ],
             [
               "he / she / it",
-              "assumeds",
+              "assumes",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -15535,7 +15535,7 @@
             ],
             [
               "we",
-              "assumed",
+              "assume",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -15543,7 +15543,7 @@
             ],
             [
               "you (plural)",
-              "assumed",
+              "assume",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -15551,7 +15551,7 @@
             ],
             [
               "they",
-              "assumed",
+              "assume",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -15562,8 +15562,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ assumed",
           "titleEn": "assumed — Simple past",
-          "introFa": "The simple past of assumed is assumeded.",
-          "introEn": "The simple past of assumed is assumeded.",
+          "introFa": "«assumed» خودش یک شکلِ گذشته است.",
+          "introEn": "“assumed” is already a past form.",
           "columns": [
             {
               "fa": "فاعل",
@@ -15581,7 +15581,7 @@
           "rows": [
             [
               "I",
-              "assumeded",
+              "assumed",
               {
                 "fa": "گذشتهٔ assumed برای I",
                 "en": "past form with I"
@@ -15589,7 +15589,7 @@
             ],
             [
               "you",
-              "assumeded",
+              "assumed",
               {
                 "fa": "گذشتهٔ assumed برای you",
                 "en": "past form with you"
@@ -15597,7 +15597,7 @@
             ],
             [
               "he / she / it",
-              "assumeded",
+              "assumed",
               {
                 "fa": "گذشتهٔ assumed برای he / she / it",
                 "en": "past form with he / she / it"
@@ -15605,7 +15605,7 @@
             ],
             [
               "we",
-              "assumeded",
+              "assumed",
               {
                 "fa": "گذشتهٔ assumed برای we",
                 "en": "past form with we"
@@ -15613,7 +15613,7 @@
             ],
             [
               "you (plural)",
-              "assumeded",
+              "assumed",
               {
                 "fa": "گذشتهٔ assumed برای you (plural)",
                 "en": "past form with you (plural)"
@@ -15621,7 +15621,7 @@
             ],
             [
               "they",
-              "assumeded",
+              "assumed",
               {
                 "fa": "گذشتهٔ assumed برای they",
                 "en": "past form with they"
@@ -15748,7 +15748,7 @@
         {
           "titleFa": "صرف ache در حال ساده",
           "titleEn": "ache — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -15818,7 +15818,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ ache",
           "titleEn": "ache — Simple past",
-          "introFa": "The simple past of ache is ached.",
+          "introFa": "گذشتهٔ سادهٔ ache می‌شود ached.",
           "introEn": "The simple past of ache is ached.",
           "columns": [
             {
@@ -15941,7 +15941,7 @@
         {
           "titleFa": "صرف heal در حال ساده",
           "titleEn": "heal — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -16011,7 +16011,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ heal",
           "titleEn": "heal — Simple past",
-          "introFa": "The simple past of heal is healed.",
+          "introFa": "گذشتهٔ سادهٔ heal می‌شود healed.",
           "introEn": "The simple past of heal is healed.",
           "columns": [
             {
@@ -16129,7 +16129,7 @@
         {
           "titleFa": "صرف break در حال ساده",
           "titleEn": "break — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -16199,7 +16199,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ break",
           "titleEn": "break — Simple past",
-          "introFa": "The simple past of break is broke.",
+          "introFa": "گذشتهٔ سادهٔ break می‌شود broke.",
           "introEn": "The simple past of break is broke.",
           "columns": [
             {
@@ -16300,7 +16300,7 @@
         {
           "titleFa": "صرف praying در حال ساده",
           "titleEn": "praying — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -16319,7 +16319,7 @@
           "rows": [
             [
               "I",
-              "praying",
+              "pray",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -16327,7 +16327,7 @@
             ],
             [
               "you",
-              "praying",
+              "pray",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -16335,7 +16335,7 @@
             ],
             [
               "he / she / it",
-              "prayings",
+              "prays",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -16343,7 +16343,7 @@
             ],
             [
               "we",
-              "praying",
+              "pray",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -16351,7 +16351,7 @@
             ],
             [
               "you (plural)",
-              "praying",
+              "pray",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -16359,7 +16359,7 @@
             ],
             [
               "they",
-              "praying",
+              "pray",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -16370,8 +16370,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ praying",
           "titleEn": "praying — Simple past",
-          "introFa": "The simple past of praying is prayinged.",
-          "introEn": "The simple past of praying is prayinged.",
+          "introFa": "گذشتهٔ سادهٔ pray می‌شود prayed.",
+          "introEn": "The simple past of pray is prayed.",
           "columns": [
             {
               "fa": "فاعل",
@@ -16389,7 +16389,7 @@
           "rows": [
             [
               "I",
-              "prayinged",
+              "prayed",
               {
                 "fa": "گذشتهٔ praying برای I",
                 "en": "past form with I"
@@ -16397,7 +16397,7 @@
             ],
             [
               "you",
-              "prayinged",
+              "prayed",
               {
                 "fa": "گذشتهٔ praying برای you",
                 "en": "past form with you"
@@ -16405,7 +16405,7 @@
             ],
             [
               "he / she / it",
-              "prayinged",
+              "prayed",
               {
                 "fa": "گذشتهٔ praying برای he / she / it",
                 "en": "past form with he / she / it"
@@ -16413,7 +16413,7 @@
             ],
             [
               "we",
-              "prayinged",
+              "prayed",
               {
                 "fa": "گذشتهٔ praying برای we",
                 "en": "past form with we"
@@ -16421,7 +16421,7 @@
             ],
             [
               "you (plural)",
-              "prayinged",
+              "prayed",
               {
                 "fa": "گذشتهٔ praying برای you (plural)",
                 "en": "past form with you (plural)"
@@ -16429,7 +16429,7 @@
             ],
             [
               "they",
-              "prayinged",
+              "prayed",
               {
                 "fa": "گذشتهٔ praying برای they",
                 "en": "past form with they"
@@ -16459,7 +16459,7 @@
         {
           "titleFa": "صرف shovel در حال ساده",
           "titleEn": "shovel — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -16529,7 +16529,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ shovel",
           "titleEn": "shovel — Simple past",
-          "introFa": "The simple past of shovel is shoveled.",
+          "introFa": "گذشتهٔ سادهٔ shovel می‌شود shoveled.",
           "introEn": "The simple past of shovel is shoveled.",
           "columns": [
             {
@@ -16635,7 +16635,7 @@
         {
           "titleFa": "صرف watching در حال ساده",
           "titleEn": "watching — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -16654,7 +16654,7 @@
           "rows": [
             [
               "I",
-              "watching",
+              "watch",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -16662,7 +16662,7 @@
             ],
             [
               "you",
-              "watching",
+              "watch",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -16670,7 +16670,7 @@
             ],
             [
               "he / she / it",
-              "watchings",
+              "watches",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -16678,7 +16678,7 @@
             ],
             [
               "we",
-              "watching",
+              "watch",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -16686,7 +16686,7 @@
             ],
             [
               "you (plural)",
-              "watching",
+              "watch",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -16694,7 +16694,7 @@
             ],
             [
               "they",
-              "watching",
+              "watch",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -16705,8 +16705,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ watching",
           "titleEn": "watching — Simple past",
-          "introFa": "The simple past of watching is watchinged.",
-          "introEn": "The simple past of watching is watchinged.",
+          "introFa": "گذشتهٔ سادهٔ watch می‌شود watched.",
+          "introEn": "The simple past of watch is watched.",
           "columns": [
             {
               "fa": "فاعل",
@@ -16724,7 +16724,7 @@
           "rows": [
             [
               "I",
-              "watchinged",
+              "watched",
               {
                 "fa": "گذشتهٔ watching برای I",
                 "en": "past form with I"
@@ -16732,7 +16732,7 @@
             ],
             [
               "you",
-              "watchinged",
+              "watched",
               {
                 "fa": "گذشتهٔ watching برای you",
                 "en": "past form with you"
@@ -16740,7 +16740,7 @@
             ],
             [
               "he / she / it",
-              "watchinged",
+              "watched",
               {
                 "fa": "گذشتهٔ watching برای he / she / it",
                 "en": "past form with he / she / it"
@@ -16748,7 +16748,7 @@
             ],
             [
               "we",
-              "watchinged",
+              "watched",
               {
                 "fa": "گذشتهٔ watching برای we",
                 "en": "past form with we"
@@ -16756,7 +16756,7 @@
             ],
             [
               "you (plural)",
-              "watchinged",
+              "watched",
               {
                 "fa": "گذشتهٔ watching برای you (plural)",
                 "en": "past form with you (plural)"
@@ -16764,7 +16764,7 @@
             ],
             [
               "they",
-              "watchinged",
+              "watched",
               {
                 "fa": "گذشتهٔ watching برای they",
                 "en": "past form with they"
@@ -16811,7 +16811,7 @@
         {
           "titleFa": "صرف stop در حال ساده",
           "titleEn": "stop — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -16881,7 +16881,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ stop",
           "titleEn": "stop — Simple past",
-          "introFa": "The simple past of stop is stopped.",
+          "introFa": "گذشتهٔ سادهٔ stop می‌شود stopped.",
           "introEn": "The simple past of stop is stopped.",
           "columns": [
             {
@@ -16987,7 +16987,7 @@
         {
           "titleFa": "صرف say در حال ساده",
           "titleEn": "say — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -17057,7 +17057,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ say",
           "titleEn": "say — Simple past",
-          "introFa": "The simple past of say is said.",
+          "introFa": "گذشتهٔ سادهٔ say می‌شود said.",
           "introEn": "The simple past of say is said.",
           "columns": [
             {
@@ -17163,7 +17163,7 @@
         {
           "titleFa": "صرف turn در حال ساده",
           "titleEn": "turn — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -17233,7 +17233,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ turn",
           "titleEn": "turn — Simple past",
-          "introFa": "The simple past of turn is turned.",
+          "introFa": "گذشتهٔ سادهٔ turn می‌شود turned.",
           "introEn": "The simple past of turn is turned.",
           "columns": [
             {
@@ -17322,7 +17322,7 @@
         {
           "titleFa": "صرف train در حال ساده",
           "titleEn": "train — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -17392,7 +17392,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ train",
           "titleEn": "train — Simple past",
-          "introFa": "The simple past of train is trained.",
+          "introFa": "گذشتهٔ سادهٔ train می‌شود trained.",
           "introEn": "The simple past of train is trained.",
           "columns": [
             {
@@ -17515,7 +17515,7 @@
         {
           "titleFa": "صرف experience در حال ساده",
           "titleEn": "experience — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -17585,7 +17585,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ experience",
           "titleEn": "experience — Simple past",
-          "introFa": "The simple past of experience is experienced.",
+          "introFa": "گذشتهٔ سادهٔ experience می‌شود experienced.",
           "introEn": "The simple past of experience is experienced.",
           "columns": [
             {
@@ -17674,7 +17674,7 @@
         {
           "titleFa": "صرف moves در حال ساده",
           "titleEn": "moves — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -17693,7 +17693,7 @@
           "rows": [
             [
               "I",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -17701,7 +17701,7 @@
             ],
             [
               "you",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -17709,7 +17709,7 @@
             ],
             [
               "he / she / it",
-              "moveses",
+              "moves",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -17717,7 +17717,7 @@
             ],
             [
               "we",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -17725,7 +17725,7 @@
             ],
             [
               "you (plural)",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -17733,7 +17733,7 @@
             ],
             [
               "they",
-              "moves",
+              "move",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -17744,8 +17744,8 @@
         {
           "titleFa": "گذشتهٔ سادهٔ moves",
           "titleEn": "moves — Simple past",
-          "introFa": "The simple past of moves is movesed.",
-          "introEn": "The simple past of moves is movesed.",
+          "introFa": "گذشتهٔ سادهٔ move می‌شود moved.",
+          "introEn": "The simple past of move is moved.",
           "columns": [
             {
               "fa": "فاعل",
@@ -17763,7 +17763,7 @@
           "rows": [
             [
               "I",
-              "movesed",
+              "moved",
               {
                 "fa": "گذشتهٔ moves برای I",
                 "en": "past form with I"
@@ -17771,7 +17771,7 @@
             ],
             [
               "you",
-              "movesed",
+              "moved",
               {
                 "fa": "گذشتهٔ moves برای you",
                 "en": "past form with you"
@@ -17779,7 +17779,7 @@
             ],
             [
               "he / she / it",
-              "movesed",
+              "moved",
               {
                 "fa": "گذشتهٔ moves برای he / she / it",
                 "en": "past form with he / she / it"
@@ -17787,7 +17787,7 @@
             ],
             [
               "we",
-              "movesed",
+              "moved",
               {
                 "fa": "گذشتهٔ moves برای we",
                 "en": "past form with we"
@@ -17795,7 +17795,7 @@
             ],
             [
               "you (plural)",
-              "movesed",
+              "moved",
               {
                 "fa": "گذشتهٔ moves برای you (plural)",
                 "en": "past form with you (plural)"
@@ -17803,7 +17803,7 @@
             ],
             [
               "they",
-              "movesed",
+              "moved",
               {
                 "fa": "گذشتهٔ moves برای they",
                 "en": "past form with they"
@@ -17831,9 +17831,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف felt در حال ساده",
+          "titleFa": "صرف feel در حال ساده",
           "titleEn": "felt — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -17852,7 +17852,7 @@
           "rows": [
             [
               "I",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -17860,7 +17860,7 @@
             ],
             [
               "you",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -17868,7 +17868,7 @@
             ],
             [
               "he / she / it",
-              "felts",
+              "feels",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -17876,7 +17876,7 @@
             ],
             [
               "we",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -17884,7 +17884,7 @@
             ],
             [
               "you (plural)",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -17892,7 +17892,7 @@
             ],
             [
               "they",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -17901,10 +17901,10 @@
           ]
         },
         {
-          "titleFa": "گذشتهٔ سادهٔ felt",
+          "titleFa": "گذشتهٔ سادهٔ feel",
           "titleEn": "felt — Simple past",
-          "introFa": "The simple past of felt is felted.",
-          "introEn": "The simple past of felt is felted.",
+          "introFa": "«felt» گذشتهٔ سادهٔ «feel» است.",
+          "introEn": "“felt” is the simple past of “feel”.",
           "columns": [
             {
               "fa": "فاعل",
@@ -17922,7 +17922,7 @@
           "rows": [
             [
               "I",
-              "felted",
+              "felt",
               {
                 "fa": "گذشتهٔ felt برای I",
                 "en": "past form with I"
@@ -17930,7 +17930,7 @@
             ],
             [
               "you",
-              "felted",
+              "felt",
               {
                 "fa": "گذشتهٔ felt برای you",
                 "en": "past form with you"
@@ -17938,7 +17938,7 @@
             ],
             [
               "he / she / it",
-              "felted",
+              "felt",
               {
                 "fa": "گذشتهٔ felt برای he / she / it",
                 "en": "past form with he / she / it"
@@ -17946,7 +17946,7 @@
             ],
             [
               "we",
-              "felted",
+              "felt",
               {
                 "fa": "گذشتهٔ felt برای we",
                 "en": "past form with we"
@@ -17954,7 +17954,7 @@
             ],
             [
               "you (plural)",
-              "felted",
+              "felt",
               {
                 "fa": "گذشتهٔ felt برای you (plural)",
                 "en": "past form with you (plural)"
@@ -17962,7 +17962,7 @@
             ],
             [
               "they",
-              "felted",
+              "felt",
               {
                 "fa": "گذشتهٔ felt برای they",
                 "en": "past form with they"

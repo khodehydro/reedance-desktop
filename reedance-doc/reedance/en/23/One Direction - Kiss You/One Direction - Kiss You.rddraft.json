@@ -412,7 +412,7 @@
         },
         {
           "surface": "shout",
-          "translationFa": "shout",
+          "translationFa": "فریاد زدن",
           "translationEn": "shout"
         },
         {
@@ -429,7 +429,7 @@
         },
         {
           "surface": "shout",
-          "translationFa": "shout",
+          "translationFa": "فریاد زدن",
           "translationEn": "shout"
         },
         {
@@ -466,7 +466,7 @@
         },
         {
           "surface": "shout",
-          "translationFa": "shout",
+          "translationFa": "فریاد زدن",
           "translationEn": "shout"
         },
         {
@@ -1251,7 +1251,7 @@
         },
         {
           "surface": "drool",
-          "translationFa": "drool",
+          "translationFa": "آب دهان ریختن",
           "translationEn": "drool"
         },
         {
@@ -1268,7 +1268,7 @@
         },
         {
           "surface": "chinny-chin-chins",
-          "translationFa": "chinny-chin-chins",
+          "translationFa": "چینی-چین-چین",
           "translationEn": "chinny-chin-chins"
         }
       ]
@@ -1649,7 +1649,7 @@
         },
         {
           "surface": "(c'mon)",
-          "translationFa": "(c'mon)",
+          "translationFa": "(بیا)",
           "translationEn": "(c'mon)"
         }
       ]
@@ -1795,7 +1795,7 @@
     {
       "id": "line-35",
       "text": "Let me kiss you",
-      "translationFa": "(بذار ببوسمت)",
+      "translationFa": "بذار ببوسمت",
       "translationEn": "Let me kiss you",
       "tokens": [
         {
@@ -1827,7 +1827,7 @@
     {
       "id": "line-36",
       "text": "Let me kiss you",
-      "translationFa": "(بذار ببوسمت)",
+      "translationFa": "بذار ببوسمت",
       "translationEn": "Let me kiss you",
       "tokens": [
         {
@@ -1859,7 +1859,7 @@
     {
       "id": "line-37",
       "text": "Let me kiss you",
-      "translationFa": "(بذار ببوسمت)",
+      "translationFa": "بذار ببوسمت",
       "translationEn": "Let me kiss you",
       "tokens": [
         {
@@ -1920,7 +1920,7 @@
         },
         {
           "surface": "c'mon",
-          "translationFa": "c'mon",
+          "translationFa": "بیا",
           "translationEn": "c'mon"
         }
       ]
@@ -1933,7 +1933,7 @@
       "tokens": [
         {
           "surface": "Na-na-na-na-na-na-na-na",
-          "translationFa": "Na-na-na-na-na-na-na-na",
+          "translationFa": "نا-نا-نا-نا-نا-نا-نا-نا",
           "translationEn": "Na-na-na-na-na-na-na-na"
         }
       ]
@@ -1946,7 +1946,7 @@
       "tokens": [
         {
           "surface": "Na-na-na-na-na-na-na-na",
-          "translationFa": "Na-na-na-na-na-na-na-na",
+          "translationFa": "نا-نا-نا-نا-نا-نا-نا-نا",
           "translationEn": "Na-na-na-na-na-na-na-na"
         }
       ]
@@ -1959,7 +1959,7 @@
       "tokens": [
         {
           "surface": "Na-na-na-na-na-na-na-na",
-          "translationFa": "Na-na-na-na-na-na-na-na",
+          "translationFa": "نا-نا-نا-نا-نا-نا-نا-نا",
           "translationEn": "Na-na-na-na-na-na-na-na"
         }
       ]
@@ -2084,7 +2084,7 @@
         },
         {
           "surface": "(ru-u-ush)",
-          "translationFa": "(ru-u-ush)",
+          "translationFa": "(رو-اُ-اُش)",
           "translationEn": "(ru-u-ush)"
         }
       ]

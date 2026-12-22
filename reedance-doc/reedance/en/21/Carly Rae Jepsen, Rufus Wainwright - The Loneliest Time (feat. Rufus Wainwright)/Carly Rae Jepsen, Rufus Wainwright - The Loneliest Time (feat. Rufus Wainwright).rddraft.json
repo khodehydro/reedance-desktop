@@ -96,7 +96,7 @@
         },
         {
           "surface": "standin'",
-          "translationFa": "standin'",
+          "translationFa": "ایستاده",
           "translationEn": "standin'"
         },
         {
@@ -133,12 +133,12 @@
         },
         {
           "surface": "quit",
-          "translationFa": "quit",
+          "translationFa": "ترک کردن",
           "translationEn": "quit"
         },
         {
           "surface": "smokin'",
-          "translationFa": "smokin'",
+          "translationFa": "سیگار کشیدن",
           "translationEn": "smokin'"
         },
         {
@@ -280,7 +280,7 @@
         },
         {
           "surface": "tragedy",
-          "translationFa": "tragedy",
+          "translationFa": "تراژدی",
           "translationEn": "tragedy"
         }
       ]
@@ -567,7 +567,7 @@
         },
         {
           "surface": "loneliest",
-          "translationFa": "loneliest",
+          "translationFa": "تنهاترین",
           "translationEn": "loneliest"
         },
         {
@@ -578,7 +578,7 @@
         },
         {
           "surface": "(loneliest",
-          "translationFa": "(loneliest",
+          "translationFa": "(تنهاترین",
           "translationEn": "(loneliest"
         },
         {
@@ -715,7 +715,7 @@
       "tokens": [
         {
           "surface": "Rewrite",
-          "translationFa": "Rewrite",
+          "translationFa": "بازنویسی",
           "translationEn": "Rewrite"
         },
         {
@@ -764,7 +764,7 @@
         },
         {
           "surface": "loneliest",
-          "translationFa": "loneliest",
+          "translationFa": "تنهاترین",
           "translationEn": "loneliest"
         },
         {
@@ -1235,7 +1235,7 @@
         },
         {
           "surface": "shadow",
-          "translationFa": "shadow",
+          "translationFa": "سایه",
           "translationEn": "shadow"
         },
         {
@@ -1358,7 +1358,7 @@
         },
         {
           "surface": "unpack",
-          "translationFa": "unpack",
+          "translationFa": "باز کردن",
           "translationEn": "unpack"
         },
         {
@@ -1674,7 +1674,7 @@
         },
         {
           "surface": "loneliest",
-          "translationFa": "loneliest",
+          "translationFa": "تنهاترین",
           "translationEn": "loneliest"
         },
         {
@@ -1685,7 +1685,7 @@
         },
         {
           "surface": "(loneliest",
-          "translationFa": "(loneliest",
+          "translationFa": "(تنهاترین",
           "translationEn": "(loneliest"
         },
         {
@@ -1822,7 +1822,7 @@
       "tokens": [
         {
           "surface": "Rewrite",
-          "translationFa": "Rewrite",
+          "translationFa": "بازنویسی",
           "translationEn": "Rewrite"
         },
         {
@@ -1871,7 +1871,7 @@
         },
         {
           "surface": "loneliest",
-          "translationFa": "loneliest",
+          "translationFa": "تنهاترین",
           "translationEn": "loneliest"
         },
         {
@@ -2454,7 +2454,7 @@
         },
         {
           "surface": "moon",
-          "translationFa": "moon",
+          "translationFa": "ماه",
           "translationEn": "moon"
         }
       ]
@@ -5624,9 +5624,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف spoke در حال ساده",
+          "titleFa": "صرف speak در حال ساده",
           "titleEn": "spoke — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5645,7 +5645,7 @@
           "rows": [
             [
               "I",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -5653,7 +5653,7 @@
             ],
             [
               "you",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -5661,7 +5661,7 @@
             ],
             [
               "he / she / it",
-              "spokes",
+              "speaks",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -5669,7 +5669,7 @@
             ],
             [
               "we",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -5677,7 +5677,7 @@
             ],
             [
               "you (plural)",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -5685,7 +5685,7 @@
             ],
             [
               "they",
-              "spoke",
+              "speak",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -5783,7 +5783,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5807,7 +5807,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -5816,7 +5816,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -5825,7 +5825,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -5834,7 +5834,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -5843,7 +5843,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -5852,7 +5852,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -6129,8 +6129,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -6718,98 +6718,15 @@
       "translationFa": "صبح",
       "translationEn": "mornin",
       "faReading": "مورنین",
-      "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
-      "partEn": "verb (gerund/participle)",
+      "partFa": "اسم",
+      "partEn": "noun",
       "tone": "blue",
       "example": {
         "text": "Good mornin', sleep well?",
         "translationFa": "صبح بخیر، خوب خوابیدی؟",
         "translationEn": "Good mornin', sleep well?"
       },
-      "ipa": "/ˈmɔrnɪn/",
-      "tables": [
-        {
-          "titleFa": "صرف mornin — حال ساده",
-          "titleEn": "mornin — Present simple",
-          "rowHeader": true,
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل فعل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "من …",
-                "en": "I …"
-              }
-            ],
-            [
-              "you",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "تو …",
-                "en": "you …"
-              }
-            ],
-            [
-              "he/she/it",
-              "mornins",
-              "مُرنِنس",
-              {
-                "fa": "او …",
-                "en": "he/she/it …"
-              }
-            ],
-            [
-              "we",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "ما …",
-                "en": "we …"
-              }
-            ],
-            [
-              "you (plural)",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "شما …",
-                "en": "you (plural) …"
-              }
-            ],
-            [
-              "they",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "آن‌ها …",
-                "en": "they …"
-              }
-            ]
-          ],
-          "introFa": "در آهنگ: «And in the mornin'».",
-          "introEn": "In the song: “And in the mornin'”."
-        }
-      ]
+      "ipa": "/ˈmɔrnɪn/"
     },
     {
       "lexemeId": "en:sun",
@@ -6847,7 +6764,7 @@
       "ipa": "/hɪts/",
       "tables": [
         {
-          "titleFa": "صرف hit — حال ساده",
+          "titleFa": "صرف hits — حال ساده",
           "titleEn": "Hit — Present simple",
           "columns": [
             {
@@ -6870,7 +6787,7 @@
           "rows": [
             [
               "I",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص من",
@@ -6879,7 +6796,7 @@
             ],
             [
               "you",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص تو",
@@ -6888,7 +6805,7 @@
             ],
             [
               "he/she/it",
-              "hits",
+              "hitses",
               "هیتس",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص او",
@@ -6897,7 +6814,7 @@
             ],
             [
               "we",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص ما",
@@ -6906,7 +6823,7 @@
             ],
             [
               "you (plural)",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص شما",
@@ -6915,7 +6832,7 @@
             ],
             [
               "they",
-              "hit",
+              "hits",
               "هیت",
               {
                 "fa": "ضربه می‌زندن، مطابق شخص اونا",

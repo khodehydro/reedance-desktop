@@ -2694,7 +2694,7 @@
         {
           "titleFa": "صرف crack در حال ساده",
           "titleEn": "crack — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -2915,8 +2915,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please bring the book back tomorrow.",
@@ -4363,7 +4363,7 @@
       },
       "tables": [
         {
-          "titleFa": "صرف sp — استمراری",
+          "titleFa": "صرف spin — استمراری",
           "titleEn": "Sp — Present progressive",
           "columns": [
             {
@@ -4386,7 +4386,7 @@
           "rows": [
             [
               "I",
-              "am sping",
+              "am spinning",
               "اَم اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص من",
@@ -4395,7 +4395,7 @@
             ],
             [
               "you",
-              "are sping",
+              "are spinning",
               "آر اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص تو",
@@ -4404,7 +4404,7 @@
             ],
             [
               "he/she/it",
-              "is sping",
+              "is spinning",
               "ایز اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص او",
@@ -4413,7 +4413,7 @@
             ],
             [
               "we",
-              "are sping",
+              "are spinning",
               "آر اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص ما",
@@ -4422,7 +4422,7 @@
             ],
             [
               "you (plural)",
-              "are sping",
+              "are spinning",
               "آر اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص شما",
@@ -4431,7 +4431,7 @@
             ],
             [
               "they",
-              "are sping",
+              "are spinning",
               "آر اِسپینینگینگ",
               {
                 "fa": "در حال چرخیدن، مطابق شخص اونا",
@@ -5495,7 +5495,7 @@
           "rows": [
             [
               "I",
-              "am dreaminging",
+              "am dreaming",
               "َمدریمِنگِنگ",
               {
                 "fa": "من …",
@@ -5504,7 +5504,7 @@
             ],
             [
               "you",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "تو …",
@@ -5513,7 +5513,7 @@
             ],
             [
               "he/she/it",
-              "is dreaminging",
+              "is dreaming",
               "ِسدریمِنگِنگ",
               {
                 "fa": "او …",
@@ -5522,7 +5522,7 @@
             ],
             [
               "we",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "ما …",
@@ -5531,7 +5531,7 @@
             ],
             [
               "you (plural)",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "شما …",
@@ -5540,7 +5540,7 @@
             ],
             [
               "they",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -6026,7 +6026,7 @@
       "ipa": "/kɑːt/",
       "tables": [
         {
-          "titleFa": "صرف caught — حال ساده",
+          "titleFa": "صرف catch — حال ساده",
           "titleEn": "caught — Present simple",
           "rowHeader": true,
           "columns": [
@@ -6050,7 +6050,7 @@
           "rows": [
             [
               "I",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "من …",
@@ -6059,7 +6059,7 @@
             ],
             [
               "you",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "تو …",
@@ -6068,7 +6068,7 @@
             ],
             [
               "he/she/it",
-              "caughts",
+              "catches",
               "کَُگهتس",
               {
                 "fa": "او …",
@@ -6077,7 +6077,7 @@
             ],
             [
               "we",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "ما …",
@@ -6086,7 +6086,7 @@
             ],
             [
               "you (plural)",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "شما …",
@@ -6095,7 +6095,7 @@
             ],
             [
               "they",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "آن‌ها …",

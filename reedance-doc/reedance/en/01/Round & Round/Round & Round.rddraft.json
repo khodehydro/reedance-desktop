@@ -3120,8 +3120,8 @@
       "translationEn": "back; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partEn": "adverb / particle",
-      "partFa": "قید / جزء فعلی",
+      "partEn": "noun / adverb",
+      "partFa": "اسم / قید",
       "tone": "apricot",
       "example": {
         "text": "Please bring the book back tomorrow.",
@@ -3531,7 +3531,7 @@
           "footerEn": "Principal parts: get – got – gotten (US) / got (UK)."
         },
         {
-          "titleFa": "got — مقایسهٔ گذشته و حالتِ اکنون",
+          "titleFa": "get — مقایسهٔ گذشته و حالتِ اکنون",
           "titleEn": "Got — Past form and current-state use",
           "columns": [
             {

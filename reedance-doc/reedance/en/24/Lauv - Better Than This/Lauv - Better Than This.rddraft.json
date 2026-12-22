@@ -158,7 +158,7 @@
         },
         {
           "surface": "sick",
-          "translationFa": "sick",
+          "translationFa": "مریض، حالم به هم می‌خوره",
           "translationEn": "sick"
         }
       ]
@@ -207,7 +207,7 @@
         },
         {
           "surface": "listenin'",
-          "translationFa": "listenin'",
+          "translationFa": "گوش دادن",
           "translationEn": "listenin'"
         }
       ]
@@ -406,7 +406,7 @@
         },
         {
           "surface": "vision",
-          "translationFa": "vision",
+          "translationFa": "دید",
           "translationEn": "vision"
         }
       ]
@@ -693,7 +693,7 @@
         },
         {
           "surface": "sick",
-          "translationFa": "sick",
+          "translationFa": "مریض، حالم به هم می‌خوره",
           "translationEn": "sick"
         }
       ]
@@ -898,7 +898,7 @@
         },
         {
           "surface": "sick",
-          "translationFa": "sick",
+          "translationFa": "مریض، حالم به هم می‌خوره",
           "translationEn": "sick"
         }
       ]
@@ -1153,7 +1153,7 @@
         },
         {
           "surface": "source",
-          "translationFa": "source",
+          "translationFa": "منبع",
           "translationEn": "source"
         }
       ]
@@ -1258,7 +1258,7 @@
         },
         {
           "surface": "supposed",
-          "translationFa": "supposed",
+          "translationFa": "قرار بود",
           "translationEn": "supposed"
         },
         {
@@ -1613,7 +1613,7 @@
         },
         {
           "surface": "sick",
-          "translationFa": "sick",
+          "translationFa": "مریض، حالم به هم می‌خوره",
           "translationEn": "sick"
         }
       ]
@@ -1818,7 +1818,7 @@
         },
         {
           "surface": "sick",
-          "translationFa": "sick",
+          "translationFa": "مریض، حالم به هم می‌خوره",
           "translationEn": "sick"
         }
       ]
@@ -2569,7 +2569,7 @@
         },
         {
           "surface": "sick",
-          "translationFa": "sick",
+          "translationFa": "مریض، حالم به هم می‌خوره",
           "translationEn": "sick"
         }
       ]
@@ -2780,7 +2780,7 @@
         },
         {
           "surface": "sick",
-          "translationFa": "sick",
+          "translationFa": "مریض، حالم به هم می‌خوره",
           "translationEn": "sick"
         }
       ]
@@ -5410,7 +5410,7 @@
       "ipa": "/meɪkɪŋ/",
       "tables": [
         {
-          "titleFa": "صرف making — حال استمراری",
+          "titleFa": "صرف make — حال استمراری",
           "titleEn": "making — Present continuous",
           "rowHeader": true,
           "columns": [
@@ -5434,7 +5434,7 @@
           "rows": [
             [
               "I",
-              "am makinging",
+              "am making",
               "َممَکِنگِنگ",
               {
                 "fa": "من …",
@@ -5443,7 +5443,7 @@
             ],
             [
               "you",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "تو …",
@@ -5452,7 +5452,7 @@
             ],
             [
               "he/she/it",
-              "is makinging",
+              "is making",
               "ِسمَکِنگِنگ",
               {
                 "fa": "او …",
@@ -5461,7 +5461,7 @@
             ],
             [
               "we",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "ما …",
@@ -5470,7 +5470,7 @@
             ],
             [
               "you (plural)",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "شما …",
@@ -5479,7 +5479,7 @@
             ],
             [
               "they",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5778,7 +5778,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5802,7 +5802,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -5811,7 +5811,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -5820,7 +5820,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -5829,7 +5829,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -5838,7 +5838,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -5847,7 +5847,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",

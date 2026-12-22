@@ -76,7 +76,7 @@
         },
         {
           "surface": "lunchtime",
-          "translationFa": "lunchtime",
+          "translationFa": "موقع ناهار",
           "translationEn": "lunchtime"
         }
       ]
@@ -113,7 +113,7 @@
         },
         {
           "surface": "noise",
-          "translationFa": "noise",
+          "translationFa": "صدا",
           "translationEn": "noise"
         }
       ]
@@ -156,7 +156,7 @@
         },
         {
           "surface": "yard",
-          "translationFa": "yard",
+          "translationFa": "حیاط",
           "translationEn": "yard"
         },
         {
@@ -223,7 +223,7 @@
         },
         {
           "surface": "rowdy",
-          "translationFa": "rowdy",
+          "translationFa": "شلوغ‌کار",
           "translationEn": "rowdy"
         },
         {
@@ -266,7 +266,7 @@
         },
         {
           "surface": "neighbor",
-          "translationFa": "neighbor",
+          "translationFa": "همسایه",
           "translationEn": "neighbor"
         },
         {
@@ -362,7 +362,7 @@
         },
         {
           "surface": "machine",
-          "translationFa": "machine",
+          "translationFa": "ماشین",
           "translationEn": "machine"
         }
       ]
@@ -399,7 +399,7 @@
         },
         {
           "surface": "film",
-          "translationFa": "film",
+          "translationFa": "فیلم",
           "translationEn": "film"
         },
         {
@@ -480,7 +480,7 @@
         },
         {
           "surface": "3000",
-          "translationFa": "3000",
+          "translationFa": "۳۰۰۰",
           "translationEn": "3000"
         }
       ]
@@ -567,7 +567,7 @@
         },
         {
           "surface": "great-great-great-granddaughter",
-          "translationFa": "great-great-great-granddaughter",
+          "translationFa": "نوهٔ نوهٔ نوهٔ دختر",
           "translationEn": "great-great-great-granddaughter"
         }
       ]
@@ -592,7 +592,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         },
         {
@@ -603,7 +603,7 @@
         },
         {
           "surface": "fine)",
-          "translationFa": "fine)",
+          "translationFa": "خوب، حله)",
           "translationEn": "fine)"
         }
       ]
@@ -664,7 +664,7 @@
         },
         {
           "surface": "flux",
-          "translationFa": "flux",
+          "translationFa": "آشوب",
           "translationEn": "flux"
         },
         {
@@ -919,7 +919,7 @@
         },
         {
           "surface": "machine",
-          "translationFa": "machine",
+          "translationFa": "ماشین",
           "translationEn": "machine"
         }
       ]
@@ -962,7 +962,7 @@
         },
         {
           "surface": "film",
-          "translationFa": "film",
+          "translationFa": "فیلم",
           "translationEn": "film"
         },
         {
@@ -993,7 +993,7 @@
         },
         {
           "surface": "woah",
-          "translationFa": "woah",
+          "translationFa": "ووه",
           "translationEn": "woah"
         }
       ]
@@ -1048,7 +1048,7 @@
         },
         {
           "surface": "3000",
-          "translationFa": "3000",
+          "translationFa": "۳۰۰۰",
           "translationEn": "3000"
         }
       ]
@@ -1135,7 +1135,7 @@
         },
         {
           "surface": "great-great-great-granddaughter",
-          "translationFa": "great-great-great-granddaughter",
+          "translationFa": "نوهٔ نوهٔ نوهٔ دختر",
           "translationEn": "great-great-great-granddaughter"
         }
       ]
@@ -1160,7 +1160,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         },
         {
@@ -1171,7 +1171,7 @@
         },
         {
           "surface": "fine)",
-          "translationFa": "fine)",
+          "translationFa": "خوب، حله)",
           "translationEn": "fine)"
         }
       ]
@@ -1226,7 +1226,7 @@
         },
         {
           "surface": "3000",
-          "translationFa": "3000",
+          "translationFa": "۳۰۰۰",
           "translationEn": "3000"
         }
       ]
@@ -1263,7 +1263,7 @@
         },
         {
           "surface": "multi-platinum",
-          "translationFa": "multi-platinum",
+          "translationFa": "چند پلاتینی",
           "translationEn": "multi-platinum"
         }
       ]
@@ -1294,7 +1294,7 @@
         },
         {
           "surface": "7th",
-          "translationFa": "7th",
+          "translationFa": "هفتم",
           "translationEn": "7th"
         },
         {
@@ -1325,7 +1325,7 @@
         },
         {
           "surface": "outsold",
-          "translationFa": "outsold",
+          "translationFa": "پرفروش‌تر شد",
           "translationEn": "outsold"
         },
         {
@@ -1390,7 +1390,7 @@
         },
         {
           "surface": "3000",
-          "translationFa": "3000",
+          "translationFa": "۳۰۰۰",
           "translationEn": "3000"
         }
       ]
@@ -1427,7 +1427,7 @@
         },
         {
           "surface": "multi-platinum",
-          "translationFa": "multi-platinum",
+          "translationFa": "چند پلاتینی",
           "translationEn": "multi-platinum"
         }
       ]
@@ -1458,7 +1458,7 @@
         },
         {
           "surface": "7th",
-          "translationFa": "7th",
+          "translationFa": "هفتم",
           "translationEn": "7th"
         },
         {
@@ -1469,7 +1469,7 @@
         },
         {
           "surface": "(7th",
-          "translationFa": "(7th",
+          "translationFa": "(هفتم",
           "translationEn": "(7th"
         },
         {
@@ -1480,7 +1480,7 @@
         },
         {
           "surface": "7th",
-          "translationFa": "7th",
+          "translationFa": "هفتم",
           "translationEn": "7th"
         },
         {
@@ -1541,7 +1541,7 @@
         },
         {
           "surface": "machine",
-          "translationFa": "machine",
+          "translationFa": "ماشین",
           "translationEn": "machine"
         }
       ]
@@ -1584,7 +1584,7 @@
         },
         {
           "surface": "film",
-          "translationFa": "film",
+          "translationFa": "فیلم",
           "translationEn": "film"
         },
         {
@@ -1653,7 +1653,7 @@
         },
         {
           "surface": "3000",
-          "translationFa": "3000",
+          "translationFa": "۳۰۰۰",
           "translationEn": "3000"
         }
       ]
@@ -1740,7 +1740,7 @@
         },
         {
           "surface": "great-great-grand-granddaughter",
-          "translationFa": "great-great-grand-granddaughter",
+          "translationFa": "نوهٔ نوهٔ نوهٔ دختر",
           "translationEn": "great-great-grand-granddaughter"
         }
       ]
@@ -1765,7 +1765,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         },
         {
@@ -1776,7 +1776,7 @@
         },
         {
           "surface": "fine)",
-          "translationFa": "fine)",
+          "translationFa": "خوب، حله)",
           "translationEn": "fine)"
         }
       ]
@@ -1831,7 +1831,7 @@
         },
         {
           "surface": "3000",
-          "translationFa": "3000",
+          "translationFa": "۳۰۰۰",
           "translationEn": "3000"
         },
         {
@@ -1947,7 +1947,7 @@
         },
         {
           "surface": "great-great-great-granddaughter",
-          "translationFa": "great-great-great-granddaughter",
+          "translationFa": "نوهٔ نوهٔ نوهٔ دختر",
           "translationEn": "great-great-great-granddaughter"
         },
         {
@@ -1977,7 +1977,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         },
         {
@@ -1988,7 +1988,7 @@
         },
         {
           "surface": "fine,",
-          "translationFa": "fine,",
+          "translationFa": "خوب، حله،",
           "translationEn": "fine,"
         },
         {
@@ -1999,7 +1999,7 @@
         },
         {
           "surface": "fine)",
-          "translationFa": "fine)",
+          "translationFa": "خوب، حله)",
           "translationEn": "fine)"
         }
       ]
@@ -2054,7 +2054,7 @@
         },
         {
           "surface": "3000",
-          "translationFa": "3000",
+          "translationFa": "۳۰۰۰",
           "translationEn": "3000"
         }
       ]
@@ -2172,7 +2172,7 @@
         },
         {
           "surface": "great-great-great-granddaughter",
-          "translationFa": "great-great-great-granddaughter",
+          "translationFa": "نوهٔ نوهٔ نوهٔ دختر",
           "translationEn": "great-great-great-granddaughter"
         }
       ]
@@ -2197,7 +2197,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         },
         {
@@ -2208,7 +2208,7 @@
         },
         {
           "surface": "fine)",
-          "translationFa": "fine)",
+          "translationFa": "خوب، حله)",
           "translationEn": "fine)"
         }
       ]
@@ -2263,7 +2263,7 @@
         },
         {
           "surface": "3000",
-          "translationFa": "3000",
+          "translationFa": "۳۰۰۰",
           "translationEn": "3000"
         }
       ]
@@ -2350,7 +2350,7 @@
         },
         {
           "surface": "great-great-great-granddaughter",
-          "translationFa": "great-great-great-granddaughter",
+          "translationFa": "نوهٔ نوهٔ نوهٔ دختر",
           "translationEn": "great-great-great-granddaughter"
         }
       ]
@@ -2375,7 +2375,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         }
       ]
@@ -2394,7 +2394,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         }
       ]
@@ -2495,7 +2495,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came — حال ساده",
+          "titleFa": "صرف come — حال ساده",
           "titleEn": "came — Present simple",
           "rowHeader": true,
           "columns": [
@@ -2519,7 +2519,7 @@
           "rows": [
             [
               "I",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "من …",
@@ -2528,7 +2528,7 @@
             ],
             [
               "you",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "تو …",
@@ -2537,7 +2537,7 @@
             ],
             [
               "he/she/it",
-              "cames",
+              "comes",
               "کَمِس",
               {
                 "fa": "او …",
@@ -2546,7 +2546,7 @@
             ],
             [
               "we",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "ما …",
@@ -2555,7 +2555,7 @@
             ],
             [
               "you (plural)",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "شما …",
@@ -2564,7 +2564,7 @@
             ],
             [
               "they",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "آن‌ها …",
@@ -2961,8 +2961,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -3420,7 +3420,7 @@
           "rows": [
             [
               "I",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "من …",
@@ -3429,7 +3429,7 @@
             ],
             [
               "you",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "تو …",
@@ -3438,7 +3438,7 @@
             ],
             [
               "he/she/it",
-              "calleds",
+              "calls",
               "کَللدس",
               {
                 "fa": "او …",
@@ -3447,7 +3447,7 @@
             ],
             [
               "we",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "ما …",
@@ -3456,7 +3456,7 @@
             ],
             [
               "you (plural)",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "شما …",
@@ -3465,7 +3465,7 @@
             ],
             [
               "they",
-              "called",
+              "call",
               "کَللد",
               {
                 "fa": "آن‌ها …",
@@ -4447,7 +4447,7 @@
           "rows": [
             [
               "I",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "من …",
@@ -4456,7 +4456,7 @@
             ],
             [
               "you",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "تو …",
@@ -4465,7 +4465,7 @@
             ],
             [
               "he/she/it",
-              "changeds",
+              "changes",
               "چَنگدس",
               {
                 "fa": "او …",
@@ -4474,7 +4474,7 @@
             ],
             [
               "we",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "ما …",
@@ -4483,7 +4483,7 @@
             ],
             [
               "you (plural)",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "شما …",
@@ -4492,7 +4492,7 @@
             ],
             [
               "they",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "آن‌ها …",
@@ -4749,7 +4749,7 @@
           "rows": [
             [
               "I",
-              "am doinging",
+              "am doing",
               "َمداِینگِنگ",
               {
                 "fa": "من …",
@@ -4758,7 +4758,7 @@
             ],
             [
               "you",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "تو …",
@@ -4767,7 +4767,7 @@
             ],
             [
               "he/she/it",
-              "is doinging",
+              "is doing",
               "ِسداِینگِنگ",
               {
                 "fa": "او …",
@@ -4776,7 +4776,7 @@
             ],
             [
               "we",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "ما …",
@@ -4785,7 +4785,7 @@
             ],
             [
               "you (plural)",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "شما …",
@@ -4794,7 +4794,7 @@
             ],
             [
               "they",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4830,7 +4830,7 @@
           "rows": [
             [
               "I",
-              "doing",
+              "do",
               "داِینگ",
               {
                 "fa": "من …",
@@ -4839,7 +4839,7 @@
             ],
             [
               "you",
-              "doing",
+              "do",
               "داِینگ",
               {
                 "fa": "تو …",
@@ -4848,7 +4848,7 @@
             ],
             [
               "he/she/it",
-              "doings",
+              "does",
               "داِینگس",
               {
                 "fa": "او …",
@@ -4857,7 +4857,7 @@
             ],
             [
               "we",
-              "doing",
+              "do",
               "داِینگ",
               {
                 "fa": "ما …",
@@ -4866,7 +4866,7 @@
             ],
             [
               "you (plural)",
-              "doing",
+              "do",
               "داِینگ",
               {
                 "fa": "شما …",
@@ -4875,7 +4875,7 @@
             ],
             [
               "they",
-              "doing",
+              "do",
               "داِینگ",
               {
                 "fa": "آن‌ها …",

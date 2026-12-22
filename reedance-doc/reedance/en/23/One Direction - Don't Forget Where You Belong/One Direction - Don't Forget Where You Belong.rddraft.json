@@ -204,7 +204,7 @@
         },
         {
           "surface": "horizon",
-          "translationFa": "horizon",
+          "translationFa": "افق",
           "translationEn": "horizon"
         }
       ]
@@ -373,7 +373,7 @@
         },
         {
           "surface": "packing",
-          "translationFa": "packing",
+          "translationFa": "جمع کردن",
           "translationEn": "packing"
         },
         {
@@ -504,7 +504,7 @@
         },
         {
           "surface": "horizon",
-          "translationFa": "horizon",
+          "translationFa": "افق",
           "translationEn": "horizon"
         }
       ]
@@ -591,7 +591,7 @@
         },
         {
           "surface": "moon",
-          "translationFa": "moon",
+          "translationFa": "ماه",
           "translationEn": "moon"
         },
         {
@@ -822,7 +822,7 @@
         },
         {
           "surface": "proof",
-          "translationFa": "proof",
+          "translationFa": "مدرک",
           "translationEn": "proof"
         },
         {
@@ -947,7 +947,7 @@
         },
         {
           "surface": "flicking",
-          "translationFa": "flicking",
+          "translationFa": "تکان دادن",
           "translationEn": "flicking"
         },
         {
@@ -984,7 +984,7 @@
         },
         {
           "surface": "written",
-          "translationFa": "written",
+          "translationFa": "نوشته‌شده",
           "translationEn": "written"
         },
         {
@@ -1373,7 +1373,7 @@
         },
         {
           "surface": "proof",
-          "translationFa": "proof",
+          "translationFa": "مدرک",
           "translationEn": "proof"
         },
         {
@@ -2148,7 +2148,7 @@
         },
         {
           "surface": "proof",
-          "translationFa": "proof",
+          "translationFa": "مدرک",
           "translationEn": "proof"
         },
         {
@@ -2357,7 +2357,7 @@
         },
         {
           "surface": "proof",
-          "translationFa": "proof",
+          "translationFa": "مدرک",
           "translationEn": "proof"
         },
         {
@@ -2912,7 +2912,7 @@
           "rows": [
             [
               "I",
-              "knowing",
+              "know",
               "کناوِنگ",
               {
                 "fa": "من …",
@@ -2921,7 +2921,7 @@
             ],
             [
               "you",
-              "knowing",
+              "know",
               "کناوِنگ",
               {
                 "fa": "تو …",
@@ -2930,7 +2930,7 @@
             ],
             [
               "he/she/it",
-              "knowings",
+              "knows",
               "کناوِنگس",
               {
                 "fa": "او …",
@@ -2939,7 +2939,7 @@
             ],
             [
               "we",
-              "knowing",
+              "know",
               "کناوِنگ",
               {
                 "fa": "ما …",
@@ -2948,7 +2948,7 @@
             ],
             [
               "you (plural)",
-              "knowing",
+              "know",
               "کناوِنگ",
               {
                 "fa": "شما …",
@@ -2957,7 +2957,7 @@
             ],
             [
               "they",
-              "knowing",
+              "know",
               "کناوِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3354,8 +3354,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -3879,7 +3879,7 @@
       "ipa": "/tʃeɪndʒʌz/",
       "tables": [
         {
-          "titleFa": "صرف change — حال ساده",
+          "titleFa": "صرف changes — حال ساده",
           "titleEn": "Change — Present simple",
           "columns": [
             {
@@ -3902,7 +3902,7 @@
           "rows": [
             [
               "I",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنم",
@@ -3911,7 +3911,7 @@
             ],
             [
               "you",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنی",
@@ -3920,7 +3920,7 @@
             ],
             [
               "he/she/it",
-              "changes",
+              "changeses",
               "چِینجز",
               {
                 "fa": "می‌عوض کند",
@@ -3929,7 +3929,7 @@
             ],
             [
               "we",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنیم",
@@ -3938,7 +3938,7 @@
             ],
             [
               "you (plural)",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنید",
@@ -3947,7 +3947,7 @@
             ],
             [
               "they",
-              "change",
+              "changes",
               "چِینج",
               {
                 "fa": "می‌عوض کنند",
@@ -5078,7 +5078,7 @@
           "rows": [
             [
               "I",
-              "am dreaminging",
+              "am dreaming",
               "َمدریمِنگِنگ",
               {
                 "fa": "من …",
@@ -5087,7 +5087,7 @@
             ],
             [
               "you",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "تو …",
@@ -5096,7 +5096,7 @@
             ],
             [
               "he/she/it",
-              "is dreaminging",
+              "is dreaming",
               "ِسدریمِنگِنگ",
               {
                 "fa": "او …",
@@ -5105,7 +5105,7 @@
             ],
             [
               "we",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "ما …",
@@ -5114,7 +5114,7 @@
             ],
             [
               "you (plural)",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "شما …",
@@ -5123,7 +5123,7 @@
             ],
             [
               "they",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "آن‌ها …",

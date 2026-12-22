@@ -5249,7 +5249,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5273,7 +5273,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -5282,7 +5282,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -5291,7 +5291,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -5300,7 +5300,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -5309,7 +5309,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -5318,7 +5318,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -5453,7 +5453,7 @@
       "ipa": "/bɹɪŋz/",
       "tables": [
         {
-          "titleFa": "صرف bring — حال ساده",
+          "titleFa": "صرف brings — حال ساده",
           "titleEn": "Bring — Present simple",
           "columns": [
             {
@@ -5476,7 +5476,7 @@
           "rows": [
             [
               "I",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص من",
@@ -5485,7 +5485,7 @@
             ],
             [
               "you",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص تو",
@@ -5494,7 +5494,7 @@
             ],
             [
               "he/she/it",
-              "brings",
+              "bringses",
               "برینگز",
               {
                 "fa": "می‌آوردن، مطابق شخص او",
@@ -5503,7 +5503,7 @@
             ],
             [
               "we",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص ما",
@@ -5512,7 +5512,7 @@
             ],
             [
               "you (plural)",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص شما",
@@ -5521,7 +5521,7 @@
             ],
             [
               "they",
-              "bring",
+              "brings",
               "برینگ",
               {
                 "fa": "می‌آوردن، مطابق شخص اونا",
@@ -5689,7 +5689,7 @@
       "ipa": "/meɪkɪŋ/",
       "tables": [
         {
-          "titleFa": "صرف making — حال استمراری",
+          "titleFa": "صرف make — حال استمراری",
           "titleEn": "making — Present continuous",
           "rowHeader": true,
           "columns": [
@@ -5713,7 +5713,7 @@
           "rows": [
             [
               "I",
-              "am makinging",
+              "am making",
               "َممَکِنگِنگ",
               {
                 "fa": "من …",
@@ -5722,7 +5722,7 @@
             ],
             [
               "you",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "تو …",
@@ -5731,7 +5731,7 @@
             ],
             [
               "he/she/it",
-              "is makinging",
+              "is making",
               "ِسمَکِنگِنگ",
               {
                 "fa": "او …",
@@ -5740,7 +5740,7 @@
             ],
             [
               "we",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "ما …",
@@ -5749,7 +5749,7 @@
             ],
             [
               "you (plural)",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "شما …",
@@ -5758,7 +5758,7 @@
             ],
             [
               "they",
-              "are makinging",
+              "are making",
               "َرِمَکِنگِنگ",
               {
                 "fa": "آن‌ها …",

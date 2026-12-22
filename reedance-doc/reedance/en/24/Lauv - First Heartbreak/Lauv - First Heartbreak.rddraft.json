@@ -116,7 +116,7 @@
         },
         {
           "surface": "angry",
-          "translationFa": "angry",
+          "translationFa": "عصبانی",
           "translationEn": "angry"
         },
         {
@@ -319,7 +319,7 @@
         },
         {
           "surface": "therapist",
-          "translationFa": "therapist",
+          "translationFa": "درمانگر",
           "translationEn": "therapist"
         },
         {
@@ -374,7 +374,7 @@
         },
         {
           "surface": "insane",
-          "translationFa": "insane",
+          "translationFa": "دیوانه",
           "translationEn": "insane"
         }
       ]
@@ -411,7 +411,7 @@
         },
         {
           "surface": "narcissist",
-          "translationFa": "narcissist",
+          "translationFa": "خودشیفته",
           "translationEn": "narcissist"
         }
       ]
@@ -628,7 +628,7 @@
         },
         {
           "surface": "heartbreak",
-          "translationFa": "heartbreak",
+          "translationFa": "دل‌شکستگی",
           "translationEn": "heartbreak"
         }
       ]
@@ -735,12 +735,12 @@
         },
         {
           "surface": "strange",
-          "translationFa": "strange",
+          "translationFa": "عجیب",
           "translationEn": "strange"
         },
         {
           "surface": "wall",
-          "translationFa": "wall",
+          "translationFa": "دیوار",
           "translationEn": "wall"
         },
         {
@@ -1039,7 +1039,7 @@
         },
         {
           "surface": "bigger",
-          "translationFa": "bigger",
+          "translationFa": "بزرگ‌تر",
           "translationEn": "bigger"
         },
         {
@@ -1050,7 +1050,7 @@
         },
         {
           "surface": "bigger",
-          "translationFa": "bigger",
+          "translationFa": "بزرگ‌تر",
           "translationEn": "bigger"
         }
       ]
@@ -1205,7 +1205,7 @@
         },
         {
           "surface": "insane",
-          "translationFa": "insane",
+          "translationFa": "دیوانه",
           "translationEn": "insane"
         }
       ]
@@ -1242,7 +1242,7 @@
         },
         {
           "surface": "heartbreak",
-          "translationFa": "heartbreak",
+          "translationFa": "دل‌شکستگی",
           "translationEn": "heartbreak"
         }
       ]
@@ -3272,7 +3272,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -3296,7 +3296,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -3305,7 +3305,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -3314,7 +3314,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -3323,7 +3323,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -3332,7 +3332,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -3341,7 +3341,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -5422,7 +5422,7 @@
           "rows": [
             [
               "I",
-              "am leting",
+              "am letting",
               "َملِتِنگ",
               {
                 "fa": "من …",
@@ -5431,7 +5431,7 @@
             ],
             [
               "you",
-              "are leting",
+              "are letting",
               "َرِلِتِنگ",
               {
                 "fa": "تو …",
@@ -5440,7 +5440,7 @@
             ],
             [
               "he/she/it",
-              "is leting",
+              "is letting",
               "ِسلِتِنگ",
               {
                 "fa": "او …",
@@ -5449,7 +5449,7 @@
             ],
             [
               "we",
-              "are leting",
+              "are letting",
               "َرِلِتِنگ",
               {
                 "fa": "ما …",
@@ -5458,7 +5458,7 @@
             ],
             [
               "you (plural)",
-              "are leting",
+              "are letting",
               "َرِلِتِنگ",
               {
                 "fa": "شما …",
@@ -5467,7 +5467,7 @@
             ],
             [
               "they",
-              "are leting",
+              "are letting",
               "َرِلِتِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5539,7 +5539,7 @@
           "rows": [
             [
               "I",
-              "am holdinging",
+              "am holding",
               "َمهُلدِنگِنگ",
               {
                 "fa": "من …",
@@ -5548,7 +5548,7 @@
             ],
             [
               "you",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "تو …",
@@ -5557,7 +5557,7 @@
             ],
             [
               "he/she/it",
-              "is holdinging",
+              "is holding",
               "ِسهُلدِنگِنگ",
               {
                 "fa": "او …",
@@ -5566,7 +5566,7 @@
             ],
             [
               "we",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "ما …",
@@ -5575,7 +5575,7 @@
             ],
             [
               "you (plural)",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "شما …",
@@ -5584,7 +5584,7 @@
             ],
             [
               "they",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "آن‌ها …",

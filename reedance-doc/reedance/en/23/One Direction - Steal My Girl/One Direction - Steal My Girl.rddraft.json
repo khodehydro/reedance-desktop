@@ -76,7 +76,7 @@
         },
         {
           "surface": "16",
-          "translationFa": "16",
+          "translationFa": "۱۶",
           "translationEn": "16"
         }
       ]
@@ -2141,13 +2141,13 @@
     },
     {
       "id": "line-47",
-      "text": "Wel find another one 'cause she belongs to me",
+      "text": "Well, find another one 'cause she belongs to me",
       "translationFa": "یکی دیگه پیدا کن چون مالِ منه",
       "translationEn": "Wel find another one 'cause she belongs to me",
       "tokens": [
         {
-          "surface": "Wel",
-          "translationFa": "Wel",
+          "surface": "Well,",
+          "translationFa": "خب",
           "translationEn": "Wel"
         },
         {
@@ -4278,7 +4278,7 @@
       "ipa": "/bɪlɔːŋz/",
       "tables": [
         {
-          "titleFa": "صرف belong — حال ساده",
+          "titleFa": "صرف belongs — حال ساده",
           "titleEn": "Belong — Present simple",
           "columns": [
             {
@@ -4301,7 +4301,7 @@
           "rows": [
             [
               "I",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص من",
@@ -4310,7 +4310,7 @@
             ],
             [
               "you",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص تو",
@@ -4319,7 +4319,7 @@
             ],
             [
               "he/she/it",
-              "belongs",
+              "belongses",
               "بِلاُنگس",
               {
                 "fa": "تعلق داردن، مطابق شخص او",
@@ -4328,7 +4328,7 @@
             ],
             [
               "we",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص ما",
@@ -4337,7 +4337,7 @@
             ],
             [
               "you (plural)",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص شما",
@@ -4346,7 +4346,7 @@
             ],
             [
               "they",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص اونا",

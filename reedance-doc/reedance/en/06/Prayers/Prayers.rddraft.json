@@ -4074,7 +4074,7 @@
           "rows": [
             [
               "I",
-              "am beinging",
+              "am being",
               "َمبِِنگِنگ",
               {
                 "fa": "من …",
@@ -4083,7 +4083,7 @@
             ],
             [
               "you",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "تو …",
@@ -4092,7 +4092,7 @@
             ],
             [
               "he/she/it",
-              "is beinging",
+              "is being",
               "ِسبِِنگِنگ",
               {
                 "fa": "او …",
@@ -4101,7 +4101,7 @@
             ],
             [
               "we",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "ما …",
@@ -4110,7 +4110,7 @@
             ],
             [
               "you (plural)",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "شما …",
@@ -4119,7 +4119,7 @@
             ],
             [
               "they",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4998,7 +4998,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5022,7 +5022,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -5031,7 +5031,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -5040,7 +5040,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -5049,7 +5049,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -5058,7 +5058,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -5067,7 +5067,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",

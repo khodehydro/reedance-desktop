@@ -140,7 +140,7 @@
         },
         {
           "surface": "mood",
-          "translationFa": "mood",
+          "translationFa": "خلق‌و‌خو",
           "translationEn": "mood"
         },
         {
@@ -253,7 +253,7 @@
       "tokens": [
         {
           "surface": "Findin'",
-          "translationFa": "Findin'",
+          "translationFa": "پیدا کردن",
           "translationEn": "Findin'"
         },
         {
@@ -264,7 +264,7 @@
         },
         {
           "surface": "standin'",
-          "translationFa": "standin'",
+          "translationFa": "ایستاده",
           "translationEn": "standin'"
         },
         {
@@ -621,7 +621,7 @@
         },
         {
           "surface": "fancy",
-          "translationFa": "fancy",
+          "translationFa": "فانتزی، شیک",
           "translationEn": "fancy"
         },
         {
@@ -670,7 +670,7 @@
         },
         {
           "surface": "pronounce",
-          "translationFa": "pronounce",
+          "translationFa": "تلفظ کردن",
           "translationEn": "pronounce"
         }
       ]
@@ -1118,7 +1118,7 @@
         },
         {
           "surface": "jump",
-          "translationFa": "jump",
+          "translationFa": "بپر",
           "translationEn": "jump"
         },
         {
@@ -1141,7 +1141,7 @@
         },
         {
           "surface": "chest",
-          "translationFa": "chest",
+          "translationFa": "سینه",
           "translationEn": "chest"
         }
       ]
@@ -1578,7 +1578,7 @@
         },
         {
           "surface": "fancy",
-          "translationFa": "fancy",
+          "translationFa": "فانتزی، شیک",
           "translationEn": "fancy"
         },
         {
@@ -1627,7 +1627,7 @@
         },
         {
           "surface": "pronounce",
-          "translationFa": "pronounce",
+          "translationFa": "تلفظ کردن",
           "translationEn": "pronounce"
         }
       ]
@@ -1953,7 +1953,7 @@
         },
         {
           "surface": "mood",
-          "translationFa": "mood",
+          "translationFa": "خلق‌و‌خو",
           "translationEn": "mood"
         },
         {
@@ -1984,7 +1984,7 @@
         },
         {
           "surface": "moonlight",
-          "translationFa": "moonlight",
+          "translationFa": "نور ماه",
           "translationEn": "moonlight"
         }
       ]
@@ -2139,7 +2139,7 @@
         },
         {
           "surface": "obvious?",
-          "translationFa": "obvious?",
+          "translationFa": "بدیهی؟",
           "translationEn": "obvious?"
         },
         {
@@ -2156,7 +2156,7 @@
         },
         {
           "surface": "obvious?",
-          "translationFa": "obvious?",
+          "translationFa": "بدیهی؟",
           "translationEn": "obvious?"
         }
       ]
@@ -2193,7 +2193,7 @@
         },
         {
           "surface": "mood",
-          "translationFa": "mood",
+          "translationFa": "خلق‌و‌خو",
           "translationEn": "mood"
         },
         {
@@ -2224,7 +2224,7 @@
         },
         {
           "surface": "moonlight",
-          "translationFa": "moonlight",
+          "translationFa": "نور ماه",
           "translationEn": "moonlight"
         }
       ]
@@ -2413,7 +2413,7 @@
       "tokens": [
         {
           "surface": "Puddles",
-          "translationFa": "Puddles",
+          "translationFa": "گودال‌ها",
           "translationEn": "Puddles"
         },
         {
@@ -3688,7 +3688,7 @@
           "rows": [
             [
               "I",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "من …",
@@ -3697,7 +3697,7 @@
             ],
             [
               "you",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "تو …",
@@ -3706,7 +3706,7 @@
             ],
             [
               "he/she/it",
-              "watchings",
+              "watches",
               "وَتچِنگس",
               {
                 "fa": "او …",
@@ -3715,7 +3715,7 @@
             ],
             [
               "we",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "ما …",
@@ -3724,7 +3724,7 @@
             ],
             [
               "you (plural)",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "شما …",
@@ -3733,7 +3733,7 @@
             ],
             [
               "they",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "آن‌ها …",

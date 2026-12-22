@@ -46,7 +46,7 @@
         },
         {
           "surface": "playin'",
-          "translationFa": "playin'",
+          "translationFa": "بازی کردن",
           "translationEn": "playin'"
         },
         {
@@ -139,7 +139,7 @@
         },
         {
           "surface": "brave",
-          "translationFa": "brave",
+          "translationFa": "شجاع",
           "translationEn": "brave"
         }
       ]
@@ -196,7 +196,7 @@
       "tokens": [
         {
           "surface": "Shot",
-          "translationFa": "Shot",
+          "translationFa": "شات",
           "translationEn": "Shot"
         },
         {
@@ -251,7 +251,7 @@
         },
         {
           "surface": "kryptonite",
-          "translationFa": "kryptonite",
+          "translationFa": "کریپتونایت",
           "translationEn": "kryptonite"
         }
       ]
@@ -288,7 +288,7 @@
         },
         {
           "surface": "weak",
-          "translationFa": "weak",
+          "translationFa": "ضعیف",
           "translationEn": "weak"
         }
       ]
@@ -813,7 +813,7 @@
         },
         {
           "surface": "walls",
-          "translationFa": "walls",
+          "translationFa": "دیوارها",
           "translationEn": "walls"
         }
       ]
@@ -1644,7 +1644,7 @@
       "tokens": [
         {
           "surface": "Woah-oh-oh-oh",
-          "translationFa": "Woah-oh-oh-oh",
+          "translationFa": "ووه-اوه-اوه-اوه",
           "translationEn": "Woah-oh-oh-oh"
         }
       ]
@@ -1657,12 +1657,12 @@
       "tokens": [
         {
           "surface": "Oh-ooh,",
-          "translationFa": "Oh-ooh,",
+          "translationFa": "اوه-اوه،",
           "translationEn": "Oh-ooh,"
         },
         {
           "surface": "oh-oh-oh-oh",
-          "translationFa": "oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh"
         }
       ]
@@ -1675,12 +1675,12 @@
       "tokens": [
         {
           "surface": "Oh-ooh,",
-          "translationFa": "Oh-ooh,",
+          "translationFa": "اوه-اوه،",
           "translationEn": "Oh-ooh,"
         },
         {
           "surface": "oh-oh-oh-oh",
-          "translationFa": "oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "oh-oh-oh-oh"
         }
       ]
@@ -3709,7 +3709,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف dying — حال استمراری",
+          "titleFa": "صرف die — حال استمراری",
           "titleEn": "dying — Present continuous",
           "rowHeader": true,
           "columns": [
@@ -3733,7 +3733,7 @@
           "rows": [
             [
               "I",
-              "am dyinging",
+              "am dying",
               "َمدیِنگِنگ",
               {
                 "fa": "من …",
@@ -3742,7 +3742,7 @@
             ],
             [
               "you",
-              "are dyinging",
+              "are dying",
               "َرِدیِنگِنگ",
               {
                 "fa": "تو …",
@@ -3751,7 +3751,7 @@
             ],
             [
               "he/she/it",
-              "is dyinging",
+              "is dying",
               "ِسدیِنگِنگ",
               {
                 "fa": "او …",
@@ -3760,7 +3760,7 @@
             ],
             [
               "we",
-              "are dyinging",
+              "are dying",
               "َرِدیِنگِنگ",
               {
                 "fa": "ما …",
@@ -3769,7 +3769,7 @@
             ],
             [
               "you (plural)",
-              "are dyinging",
+              "are dying",
               "َرِدیِنگِنگ",
               {
                 "fa": "شما …",
@@ -3778,7 +3778,7 @@
             ],
             [
               "they",
-              "are dyinging",
+              "are dying",
               "َرِدیِنگِنگ",
               {
                 "fa": "آن‌ها …",

@@ -5806,7 +5806,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came — حال ساده",
+          "titleFa": "صرف come — حال ساده",
           "titleEn": "came — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5830,7 +5830,7 @@
           "rows": [
             [
               "I",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "من …",
@@ -5839,7 +5839,7 @@
             ],
             [
               "you",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "تو …",
@@ -5848,7 +5848,7 @@
             ],
             [
               "he/she/it",
-              "cames",
+              "comes",
               "کَمِس",
               {
                 "fa": "او …",
@@ -5857,7 +5857,7 @@
             ],
             [
               "we",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "ما …",
@@ -5866,7 +5866,7 @@
             ],
             [
               "you (plural)",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "شما …",
@@ -5875,7 +5875,7 @@
             ],
             [
               "they",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "آن‌ها …",

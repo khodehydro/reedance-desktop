@@ -78,7 +78,7 @@
         },
         {
           "surface": "season",
-          "translationFa": "season",
+          "translationFa": "فصل",
           "translationEn": "season"
         },
         {
@@ -127,7 +127,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         }
       ]
@@ -262,7 +262,7 @@
         },
         {
           "surface": "able",
-          "translationFa": "able",
+          "translationFa": "قادر",
           "translationEn": "able"
         }
       ]
@@ -695,7 +695,7 @@
       "tokens": [
         {
           "surface": "Apparently",
-          "translationFa": "Apparently",
+          "translationFa": "ظاهراً",
           "translationEn": "Apparently"
         },
         {
@@ -844,7 +844,7 @@
         },
         {
           "surface": "closet",
-          "translationFa": "closet",
+          "translationFa": "کمد",
           "translationEn": "closet"
         },
         {
@@ -3253,7 +3253,7 @@
           "rows": [
             [
               "I",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "من …",
@@ -3262,7 +3262,7 @@
             ],
             [
               "you",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "تو …",
@@ -3271,7 +3271,7 @@
             ],
             [
               "he/she/it",
-              "turnings",
+              "turns",
               "تُرنِنگس",
               {
                 "fa": "او …",
@@ -3280,7 +3280,7 @@
             ],
             [
               "we",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "ما …",
@@ -3289,7 +3289,7 @@
             ],
             [
               "you (plural)",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "شما …",
@@ -3298,7 +3298,7 @@
             ],
             [
               "they",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3319,8 +3319,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -4752,7 +4752,7 @@
           "rows": [
             [
               "I",
-              "am doinging",
+              "am doing",
               "َمداِینگِنگ",
               {
                 "fa": "من …",
@@ -4761,7 +4761,7 @@
             ],
             [
               "you",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "تو …",
@@ -4770,7 +4770,7 @@
             ],
             [
               "he/she/it",
-              "is doinging",
+              "is doing",
               "ِسداِینگِنگ",
               {
                 "fa": "او …",
@@ -4779,7 +4779,7 @@
             ],
             [
               "we",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "ما …",
@@ -4788,7 +4788,7 @@
             ],
             [
               "you (plural)",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "شما …",
@@ -4797,7 +4797,7 @@
             ],
             [
               "they",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "آن‌ها …",

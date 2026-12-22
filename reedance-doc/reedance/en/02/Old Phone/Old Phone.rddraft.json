@@ -5061,8 +5061,8 @@
       "translationFa": "بازگشت",
       "translationEn": "back",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
@@ -5070,91 +5070,6 @@
         "translationEn": "Come back soon."
       },
       "ipa": "/bæk/",
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "بازگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "«I put it back inside there from whence it came» شکل «back» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
-          "introEn": "“back” in «I put it back inside there from whence it came» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",
@@ -6624,7 +6539,7 @@
       "ipa": "/bɪlɔːŋz/",
       "tables": [
         {
-          "titleFa": "صرف belong — حال ساده",
+          "titleFa": "صرف belongs — حال ساده",
           "titleEn": "Belong — Present simple",
           "columns": [
             {
@@ -6647,7 +6562,7 @@
           "rows": [
             [
               "I",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص من",
@@ -6656,7 +6571,7 @@
             ],
             [
               "you",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص تو",
@@ -6665,7 +6580,7 @@
             ],
             [
               "he/she/it",
-              "belongs",
+              "belongses",
               "بِلاُنگس",
               {
                 "fa": "تعلق داردن، مطابق شخص او",
@@ -6674,7 +6589,7 @@
             ],
             [
               "we",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص ما",
@@ -6683,7 +6598,7 @@
             ],
             [
               "you (plural)",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص شما",
@@ -6692,7 +6607,7 @@
             ],
             [
               "they",
-              "belong",
+              "belongs",
               "بِلاُنگ",
               {
                 "fa": "تعلق داردن، مطابق شخص اونا",
@@ -7216,7 +7131,7 @@
           "rows": [
             [
               "I",
-              "am moving",
+              "am movining",
               "اَم موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص من",
@@ -7225,7 +7140,7 @@
             ],
             [
               "you",
-              "are moving",
+              "are movining",
               "آر موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص تو",
@@ -7234,7 +7149,7 @@
             ],
             [
               "he/she/it",
-              "is moving",
+              "is movining",
               "ایز موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص او",
@@ -7243,7 +7158,7 @@
             ],
             [
               "we",
-              "are moving",
+              "are movining",
               "آر موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص ما",
@@ -7252,7 +7167,7 @@
             ],
             [
               "you (plural)",
-              "are moving",
+              "are movining",
               "آر موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص شما",
@@ -7261,7 +7176,7 @@
             ],
             [
               "they",
-              "are moving",
+              "are movining",
               "آر موفینگ",
               {
                 "fa": "در حال حرکت‌کردن، مطابق شخص اونا",
@@ -7555,7 +7470,7 @@
       "ipa": "/ɑːɹɡjʌmʌnts/",
       "tables": [
         {
-          "titleFa": "صرف argument — حال ساده",
+          "titleFa": "صرف arguments — حال ساده",
           "titleEn": "Argument — Present simple",
           "columns": [
             {
@@ -7578,7 +7493,7 @@
           "rows": [
             [
               "I",
-              "argument",
+              "arguments",
               "اَرگاُمِنت",
               {
                 "fa": "بحث‌ها، مطابق شخص من",
@@ -7587,7 +7502,7 @@
             ],
             [
               "you",
-              "argument",
+              "arguments",
               "اَرگاُمِنت",
               {
                 "fa": "بحث‌ها، مطابق شخص تو",
@@ -7596,7 +7511,7 @@
             ],
             [
               "he/she/it",
-              "arguments",
+              "argumentses",
               "اَرگاُمِنتس",
               {
                 "fa": "بحث‌ها، مطابق شخص او",
@@ -7605,7 +7520,7 @@
             ],
             [
               "we",
-              "argument",
+              "arguments",
               "اَرگاُمِنت",
               {
                 "fa": "بحث‌ها، مطابق شخص ما",
@@ -7614,7 +7529,7 @@
             ],
             [
               "you (plural)",
-              "argument",
+              "arguments",
               "اَرگاُمِنت",
               {
                 "fa": "بحث‌ها، مطابق شخص شما",
@@ -7623,7 +7538,7 @@
             ],
             [
               "they",
-              "argument",
+              "arguments",
               "اَرگاُمِنت",
               {
                 "fa": "بحث‌ها، مطابق شخص اونا",
@@ -8436,7 +8351,7 @@
       "ipa": "/ɡɛts/",
       "tables": [
         {
-          "titleFa": "صرف get — حال ساده",
+          "titleFa": "صرف gets — حال ساده",
           "titleEn": "Get — Present simple",
           "columns": [
             {
@@ -8459,7 +8374,7 @@
           "rows": [
             [
               "I",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص من",
@@ -8468,7 +8383,7 @@
             ],
             [
               "you",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص تو",
@@ -8477,7 +8392,7 @@
             ],
             [
               "he/she/it",
-              "gets",
+              "getses",
               "گِتس",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص او",
@@ -8486,7 +8401,7 @@
             ],
             [
               "we",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص ما",
@@ -8495,7 +8410,7 @@
             ],
             [
               "you (plural)",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص شما",
@@ -8504,7 +8419,7 @@
             ],
             [
               "they",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص اونا",

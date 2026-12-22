@@ -3983,7 +3983,7 @@
           "rows": [
             [
               "I",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "من …",
@@ -3992,7 +3992,7 @@
             ],
             [
               "you",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "تو …",
@@ -4001,7 +4001,7 @@
             ],
             [
               "he/she/it",
-              "knowns",
+              "knows",
               "کناونس",
               {
                 "fa": "او …",
@@ -4010,7 +4010,7 @@
             ],
             [
               "we",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "ما …",
@@ -4019,7 +4019,7 @@
             ],
             [
               "you (plural)",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "شما …",
@@ -4028,7 +4028,7 @@
             ],
             [
               "they",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "آن‌ها …",
@@ -4699,7 +4699,7 @@
           "rows": [
             [
               "I",
-              "am moveing",
+              "am moving",
               "َممُوِِنگ",
               {
                 "fa": "من …",
@@ -4708,7 +4708,7 @@
             ],
             [
               "you",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "تو …",
@@ -4717,7 +4717,7 @@
             ],
             [
               "he/she/it",
-              "is moveing",
+              "is moving",
               "ِسمُوِِنگ",
               {
                 "fa": "او …",
@@ -4726,7 +4726,7 @@
             ],
             [
               "we",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "ما …",
@@ -4735,7 +4735,7 @@
             ],
             [
               "you (plural)",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "شما …",
@@ -4744,7 +4744,7 @@
             ],
             [
               "they",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5379,8 +5379,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -5710,7 +5710,7 @@
           "rows": [
             [
               "I",
-              "am doinging",
+              "am doing",
               "َمداِینگِنگ",
               {
                 "fa": "من …",
@@ -5719,7 +5719,7 @@
             ],
             [
               "you",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "تو …",
@@ -5728,7 +5728,7 @@
             ],
             [
               "he/she/it",
-              "is doinging",
+              "is doing",
               "ِسداِینگِنگ",
               {
                 "fa": "او …",
@@ -5737,7 +5737,7 @@
             ],
             [
               "we",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "ما …",
@@ -5746,7 +5746,7 @@
             ],
             [
               "you (plural)",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "شما …",
@@ -5755,7 +5755,7 @@
             ],
             [
               "they",
-              "are doinging",
+              "are doing",
               "َرِداِینگِنگ",
               {
                 "fa": "آن‌ها …",

@@ -108,7 +108,7 @@
         },
         {
           "surface": "weighing",
-          "translationFa": "weighing",
+          "translationFa": "وزن کردن",
           "translationEn": "weighing"
         },
         {
@@ -125,7 +125,7 @@
         },
         {
           "surface": "chest",
-          "translationFa": "chest",
+          "translationFa": "سینه",
           "translationEn": "chest"
         }
       ]
@@ -162,7 +162,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -261,7 +261,7 @@
         },
         {
           "surface": "middle",
-          "translationFa": "middle",
+          "translationFa": "وسط",
           "translationEn": "middle"
         },
         {
@@ -390,7 +390,7 @@
         },
         {
           "surface": "middle",
-          "translationFa": "middle",
+          "translationFa": "وسط",
           "translationEn": "middle"
         },
         {
@@ -905,7 +905,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -1016,7 +1016,7 @@
         },
         {
           "surface": "middle",
-          "translationFa": "middle",
+          "translationFa": "وسط",
           "translationEn": "middle"
         },
         {
@@ -1145,7 +1145,7 @@
         },
         {
           "surface": "middle",
-          "translationFa": "middle",
+          "translationFa": "وسط",
           "translationEn": "middle"
         },
         {
@@ -1718,7 +1718,7 @@
         },
         {
           "surface": "middle",
-          "translationFa": "middle",
+          "translationFa": "وسط",
           "translationEn": "middle"
         },
         {
@@ -3273,7 +3273,7 @@
           "rows": [
             [
               "I",
-              "was driveing",
+              "was driving",
               "وَسدرِوِِنگ",
               {
                 "fa": "من …",
@@ -3282,7 +3282,7 @@
             ],
             [
               "you",
-              "were driveing",
+              "were driving",
               "ورِدرِوِِنگ",
               {
                 "fa": "تو …",
@@ -3291,7 +3291,7 @@
             ],
             [
               "he/she/it",
-              "was driveing",
+              "was driving",
               "وَسدرِوِِنگ",
               {
                 "fa": "او …",
@@ -3300,7 +3300,7 @@
             ],
             [
               "we",
-              "were driveing",
+              "were driving",
               "ورِدرِوِِنگ",
               {
                 "fa": "ما …",
@@ -3309,7 +3309,7 @@
             ],
             [
               "you (plural)",
-              "were driveing",
+              "were driving",
               "ورِدرِوِِنگ",
               {
                 "fa": "شما …",
@@ -3318,7 +3318,7 @@
             ],
             [
               "they",
-              "were driveing",
+              "were driving",
               "ورِدرِوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5031,7 +5031,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {

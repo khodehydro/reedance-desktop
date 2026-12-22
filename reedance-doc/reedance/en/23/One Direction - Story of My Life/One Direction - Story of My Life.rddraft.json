@@ -34,7 +34,7 @@
       "tokens": [
         {
           "surface": "Written",
-          "translationFa": "Written",
+          "translationFa": "نوشته‌شده",
           "translationEn": "Written"
         },
         {
@@ -51,7 +51,7 @@
         },
         {
           "surface": "walls",
-          "translationFa": "walls",
+          "translationFa": "دیوارها",
           "translationEn": "walls"
         },
         {
@@ -368,7 +368,7 @@
         },
         {
           "surface": "written",
-          "translationFa": "written",
+          "translationFa": "نوشته‌شده",
           "translationEn": "written"
         },
         {
@@ -547,7 +547,7 @@
         },
         {
           "surface": "tight",
-          "translationFa": "tight",
+          "translationFa": "سفت، چسبان",
           "translationEn": "tight"
         }
       ]
@@ -962,7 +962,7 @@
       "tokens": [
         {
           "surface": "Written",
-          "translationFa": "Written",
+          "translationFa": "نوشته‌شده",
           "translationEn": "Written"
         },
         {
@@ -979,7 +979,7 @@
         },
         {
           "surface": "walls",
-          "translationFa": "walls",
+          "translationFa": "دیوارها",
           "translationEn": "walls"
         },
         {
@@ -996,7 +996,7 @@
         },
         {
           "surface": "colors",
-          "translationFa": "colors",
+          "translationFa": "رنگ‌ها",
           "translationEn": "colors"
         },
         {
@@ -1099,7 +1099,7 @@
         },
         {
           "surface": "cage",
-          "translationFa": "cage",
+          "translationFa": "قفس",
           "translationEn": "cage"
         }
       ]
@@ -1258,7 +1258,7 @@
         },
         {
           "surface": "untamed",
-          "translationFa": "untamed",
+          "translationFa": "رام‌نشده",
           "translationEn": "untamed"
         },
         {
@@ -1425,7 +1425,7 @@
         },
         {
           "surface": "tight",
-          "translationFa": "tight",
+          "translationFa": "سفت، چسبان",
           "translationEn": "tight"
         }
       ]
@@ -3627,7 +3627,7 @@
       "ipa": "/siːmz/",
       "tables": [
         {
-          "titleFa": "صرف seem — حال ساده",
+          "titleFa": "صرف seems — حال ساده",
           "titleEn": "Seem — Present simple",
           "columns": [
             {
@@ -3650,7 +3650,7 @@
           "rows": [
             [
               "I",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص من",
@@ -3659,7 +3659,7 @@
             ],
             [
               "you",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص تو",
@@ -3668,7 +3668,7 @@
             ],
             [
               "he/she/it",
-              "seems",
+              "seemses",
               "سیمز",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص او",
@@ -3677,7 +3677,7 @@
             ],
             [
               "we",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص ما",
@@ -3686,7 +3686,7 @@
             ],
             [
               "you (plural)",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص شما",
@@ -3695,7 +3695,7 @@
             ],
             [
               "they",
-              "seem",
+              "seems",
               "سیم",
               {
                 "fa": "به‌نظر می‌رسدن، مطابق شخص اونا",
@@ -4178,7 +4178,7 @@
           "rows": [
             [
               "I",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "من …",
@@ -4187,7 +4187,7 @@
             ],
             [
               "you",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "تو …",
@@ -4196,7 +4196,7 @@
             ],
             [
               "he/she/it",
-              "holdings",
+              "holds",
               "هُلدِنگس",
               {
                 "fa": "او …",
@@ -4205,7 +4205,7 @@
             ],
             [
               "we",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "ما …",
@@ -4214,7 +4214,7 @@
             ],
             [
               "you (plural)",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "شما …",
@@ -4223,7 +4223,7 @@
             ],
             [
               "they",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5940,7 +5940,7 @@
           "rows": [
             [
               "I",
-              "am burninging",
+              "am burning",
               "َمبُرنِنگِنگ",
               {
                 "fa": "من …",
@@ -5949,7 +5949,7 @@
             ],
             [
               "you",
-              "are burninging",
+              "are burning",
               "َرِبُرنِنگِنگ",
               {
                 "fa": "تو …",
@@ -5958,7 +5958,7 @@
             ],
             [
               "he/she/it",
-              "is burninging",
+              "is burning",
               "ِسبُرنِنگِنگ",
               {
                 "fa": "او …",
@@ -5967,7 +5967,7 @@
             ],
             [
               "we",
-              "are burninging",
+              "are burning",
               "َرِبُرنِنگِنگ",
               {
                 "fa": "ما …",
@@ -5976,7 +5976,7 @@
             ],
             [
               "you (plural)",
-              "are burninging",
+              "are burning",
               "َرِبُرنِنگِنگ",
               {
                 "fa": "شما …",
@@ -5985,7 +5985,7 @@
             ],
             [
               "they",
-              "are burninging",
+              "are burning",
               "َرِبُرنِنگِنگ",
               {
                 "fa": "آن‌ها …",

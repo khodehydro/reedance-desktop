@@ -6089,7 +6089,7 @@
           "rows": [
             [
               "I",
-              "packed",
+              "pack",
               "پَکد",
               {
                 "fa": "من …",
@@ -6098,7 +6098,7 @@
             ],
             [
               "you",
-              "packed",
+              "pack",
               "پَکد",
               {
                 "fa": "تو …",
@@ -6107,7 +6107,7 @@
             ],
             [
               "he/she/it",
-              "packeds",
+              "packs",
               "پَکدس",
               {
                 "fa": "او …",
@@ -6116,7 +6116,7 @@
             ],
             [
               "we",
-              "packed",
+              "pack",
               "پَکد",
               {
                 "fa": "ما …",
@@ -6125,7 +6125,7 @@
             ],
             [
               "you (plural)",
-              "packed",
+              "pack",
               "پَکد",
               {
                 "fa": "شما …",
@@ -6134,7 +6134,7 @@
             ],
             [
               "they",
-              "packed",
+              "pack",
               "پَکد",
               {
                 "fa": "آن‌ها …",
@@ -6423,8 +6423,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please bring the book back tomorrow.",
@@ -7129,7 +7129,7 @@
           "rows": [
             [
               "I",
-              "am comeing",
+              "am coming",
               "َمکُمِِنگ",
               {
                 "fa": "من …",
@@ -7138,7 +7138,7 @@
             ],
             [
               "you",
-              "are comeing",
+              "are coming",
               "َرِکُمِِنگ",
               {
                 "fa": "تو …",
@@ -7147,7 +7147,7 @@
             ],
             [
               "he/she/it",
-              "is comeing",
+              "is coming",
               "ِسکُمِِنگ",
               {
                 "fa": "او …",
@@ -7156,7 +7156,7 @@
             ],
             [
               "we",
-              "are comeing",
+              "are coming",
               "َرِکُمِِنگ",
               {
                 "fa": "ما …",
@@ -7165,7 +7165,7 @@
             ],
             [
               "you (plural)",
-              "are comeing",
+              "are coming",
               "َرِکُمِِنگ",
               {
                 "fa": "شما …",
@@ -7174,7 +7174,7 @@
             ],
             [
               "they",
-              "are comeing",
+              "are coming",
               "َرِکُمِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -9542,7 +9542,7 @@
           "rows": [
             [
               "I",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "من …",
@@ -9551,7 +9551,7 @@
             ],
             [
               "you",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "تو …",
@@ -9560,7 +9560,7 @@
             ],
             [
               "he/she/it",
-              "lockeds",
+              "locks",
               "لُکدس",
               {
                 "fa": "او …",
@@ -9569,7 +9569,7 @@
             ],
             [
               "we",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "ما …",
@@ -9578,7 +9578,7 @@
             ],
             [
               "you (plural)",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "شما …",
@@ -9587,7 +9587,7 @@
             ],
             [
               "they",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "آن‌ها …",

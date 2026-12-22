@@ -349,7 +349,7 @@
         },
         {
           "surface": "cross",
-          "translationFa": "cross",
+          "translationFa": "عبور کردن، رد شدن",
           "translationEn": "cross"
         },
         {
@@ -538,17 +538,17 @@
       "tokens": [
         {
           "surface": "Mmm,",
-          "translationFa": "Mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "Mmm,"
         },
         {
           "surface": "mmm,",
-          "translationFa": "mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "mmm,"
         },
         {
           "surface": "mmm",
-          "translationFa": "mmm",
+          "translationFa": "اِمم",
           "translationEn": "mmm"
         }
       ]
@@ -605,17 +605,17 @@
       "tokens": [
         {
           "surface": "Mmm,",
-          "translationFa": "Mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "Mmm,"
         },
         {
           "surface": "mmm,",
-          "translationFa": "mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "mmm,"
         },
         {
           "surface": "mmm",
-          "translationFa": "mmm",
+          "translationFa": "اِمم",
           "translationEn": "mmm"
         }
       ]
@@ -690,7 +690,7 @@
         },
         {
           "surface": "chest",
-          "translationFa": "chest",
+          "translationFa": "سینه",
           "translationEn": "chest"
         }
       ]
@@ -709,7 +709,7 @@
         },
         {
           "surface": "tiny",
-          "translationFa": "tiny",
+          "translationFa": "کوچک",
           "translationEn": "tiny"
         },
         {
@@ -914,7 +914,7 @@
         },
         {
           "surface": "cross",
-          "translationFa": "cross",
+          "translationFa": "عبور کردن، رد شدن",
           "translationEn": "cross"
         },
         {
@@ -1103,17 +1103,17 @@
       "tokens": [
         {
           "surface": "Mmm,",
-          "translationFa": "Mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "Mmm,"
         },
         {
           "surface": "mmm,",
-          "translationFa": "mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "mmm,"
         },
         {
           "surface": "mmm",
-          "translationFa": "mmm",
+          "translationFa": "اِمم",
           "translationEn": "mmm"
         }
       ]
@@ -1170,17 +1170,17 @@
       "tokens": [
         {
           "surface": "Mmm,",
-          "translationFa": "Mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "Mmm,"
         },
         {
           "surface": "mmm,",
-          "translationFa": "mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "mmm,"
         },
         {
           "surface": "mmm",
-          "translationFa": "mmm",
+          "translationFa": "اِمم",
           "translationEn": "mmm"
         }
       ]
@@ -1757,7 +1757,7 @@
         },
         {
           "surface": "cross",
-          "translationFa": "cross",
+          "translationFa": "عبور کردن، رد شدن",
           "translationEn": "cross"
         },
         {
@@ -1946,17 +1946,17 @@
       "tokens": [
         {
           "surface": "Mmm,",
-          "translationFa": "Mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "Mmm,"
         },
         {
           "surface": "mmm,",
-          "translationFa": "mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "mmm,"
         },
         {
           "surface": "mmm",
-          "translationFa": "mmm",
+          "translationFa": "اِمم",
           "translationEn": "mmm"
         }
       ]
@@ -2013,17 +2013,17 @@
       "tokens": [
         {
           "surface": "Mmm,",
-          "translationFa": "Mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "Mmm,"
         },
         {
           "surface": "mmm,",
-          "translationFa": "mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "mmm,"
         },
         {
           "surface": "mmm",
-          "translationFa": "mmm",
+          "translationFa": "اِمم",
           "translationEn": "mmm"
         }
       ]
@@ -3156,7 +3156,7 @@
           "rows": [
             [
               "I",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "من …",
@@ -3165,7 +3165,7 @@
             ],
             [
               "you",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "تو …",
@@ -3174,7 +3174,7 @@
             ],
             [
               "he/she/it",
-              "wanteds",
+              "wants",
               "وَنتدس",
               {
                 "fa": "او …",
@@ -3183,7 +3183,7 @@
             ],
             [
               "we",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "ما …",
@@ -3192,7 +3192,7 @@
             ],
             [
               "you (plural)",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "شما …",
@@ -3201,7 +3201,7 @@
             ],
             [
               "they",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "آن‌ها …",

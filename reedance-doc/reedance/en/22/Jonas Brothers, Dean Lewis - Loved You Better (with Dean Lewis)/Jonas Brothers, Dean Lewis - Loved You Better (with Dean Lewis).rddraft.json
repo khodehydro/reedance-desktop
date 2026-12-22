@@ -40,7 +40,7 @@
         },
         {
           "surface": "four",
-          "translationFa": "four",
+          "translationFa": "چهار",
           "translationEn": "four"
         }
       ]
@@ -151,7 +151,7 @@
         },
         {
           "surface": "softness",
-          "translationFa": "softness",
+          "translationFa": "نرمی",
           "translationEn": "softness"
         },
         {
@@ -404,12 +404,12 @@
         },
         {
           "surface": "toxic",
-          "translationFa": "toxic",
+          "translationFa": "سمّی",
           "translationEn": "toxic"
         },
         {
           "surface": "heartbroken",
-          "translationFa": "heartbroken",
+          "translationFa": "دل‌شکسته",
           "translationEn": "heartbroken"
         },
         {
@@ -508,7 +508,7 @@
         },
         {
           "surface": "shoulda",
-          "translationFa": "shoulda",
+          "translationFa": "باید می‌شد",
           "translationEn": "shoulda"
         },
         {
@@ -769,7 +769,7 @@
         },
         {
           "surface": "shoulda",
-          "translationFa": "shoulda",
+          "translationFa": "باید می‌شد",
           "translationEn": "shoulda"
         },
         {
@@ -800,7 +800,7 @@
       "tokens": [
         {
           "surface": "Shoulda",
-          "translationFa": "Shoulda",
+          "translationFa": "باید می‌شد",
           "translationEn": "Shoulda"
         },
         {
@@ -1283,7 +1283,7 @@
         },
         {
           "surface": "shoulda",
-          "translationFa": "shoulda",
+          "translationFa": "باید می‌شد",
           "translationEn": "shoulda"
         },
         {
@@ -1538,7 +1538,7 @@
         },
         {
           "surface": "shoulda",
-          "translationFa": "shoulda",
+          "translationFa": "باید می‌شد",
           "translationEn": "shoulda"
         },
         {
@@ -1569,7 +1569,7 @@
       "tokens": [
         {
           "surface": "Shoulda",
-          "translationFa": "Shoulda",
+          "translationFa": "باید می‌شد",
           "translationEn": "Shoulda"
         },
         {
@@ -1706,7 +1706,7 @@
         },
         {
           "surface": "knees",
-          "translationFa": "knees",
+          "translationFa": "زانوها",
           "translationEn": "knees"
         }
       ]
@@ -1805,7 +1805,7 @@
         },
         {
           "surface": "shoulda",
-          "translationFa": "shoulda",
+          "translationFa": "باید می‌شد",
           "translationEn": "shoulda"
         },
         {
@@ -2066,7 +2066,7 @@
         },
         {
           "surface": "shoulda",
-          "translationFa": "shoulda",
+          "translationFa": "باید می‌شد",
           "translationEn": "shoulda"
         },
         {
@@ -2097,7 +2097,7 @@
       "tokens": [
         {
           "surface": "Shoulda",
-          "translationFa": "Shoulda",
+          "translationFa": "باید می‌شد",
           "translationEn": "Shoulda"
         },
         {
@@ -2952,9 +2952,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف felt در حال ساده",
+          "titleFa": "صرف feel در حال ساده",
           "titleEn": "felt — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -2973,7 +2973,7 @@
           "rows": [
             [
               "I",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -2981,7 +2981,7 @@
             ],
             [
               "you",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -2989,7 +2989,7 @@
             ],
             [
               "he / she / it",
-              "felts",
+              "feels",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -2997,7 +2997,7 @@
             ],
             [
               "we",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -3005,7 +3005,7 @@
             ],
             [
               "you (plural)",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -3013,7 +3013,7 @@
             ],
             [
               "they",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -3228,7 +3228,7 @@
           "rows": [
             [
               "I",
-              "pictured",
+              "picture",
               "پِکتُرد",
               {
                 "fa": "من …",
@@ -3237,7 +3237,7 @@
             ],
             [
               "you",
-              "pictured",
+              "picture",
               "پِکتُرد",
               {
                 "fa": "تو …",
@@ -3246,7 +3246,7 @@
             ],
             [
               "he/she/it",
-              "pictureds",
+              "pictures",
               "پِکتُردس",
               {
                 "fa": "او …",
@@ -3255,7 +3255,7 @@
             ],
             [
               "we",
-              "pictured",
+              "picture",
               "پِکتُرد",
               {
                 "fa": "ما …",
@@ -3264,7 +3264,7 @@
             ],
             [
               "you (plural)",
-              "pictured",
+              "picture",
               "پِکتُرد",
               {
                 "fa": "شما …",
@@ -3273,7 +3273,7 @@
             ],
             [
               "they",
-              "pictured",
+              "picture",
               "پِکتُرد",
               {
                 "fa": "آن‌ها …",
@@ -3345,7 +3345,7 @@
           "rows": [
             [
               "I",
-              "growin",
+              "grow",
               "گراوِن",
               {
                 "fa": "من …",
@@ -3354,7 +3354,7 @@
             ],
             [
               "you",
-              "growin",
+              "grow",
               "گراوِن",
               {
                 "fa": "تو …",
@@ -3363,7 +3363,7 @@
             ],
             [
               "he/she/it",
-              "growins",
+              "grows",
               "گراوِنس",
               {
                 "fa": "او …",
@@ -3372,7 +3372,7 @@
             ],
             [
               "we",
-              "growin",
+              "grow",
               "گراوِن",
               {
                 "fa": "ما …",
@@ -3381,7 +3381,7 @@
             ],
             [
               "you (plural)",
-              "growin",
+              "grow",
               "گراوِن",
               {
                 "fa": "شما …",
@@ -3390,7 +3390,7 @@
             ],
             [
               "they",
-              "growin",
+              "grow",
               "گراوِن",
               {
                 "fa": "آن‌ها …",
@@ -5840,7 +5840,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5864,7 +5864,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -5873,7 +5873,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -5882,7 +5882,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -5891,7 +5891,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -5900,7 +5900,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -5909,7 +5909,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",

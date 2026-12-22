@@ -196,7 +196,7 @@
         },
         {
           "surface": "false",
-          "translationFa": "false",
+          "translationFa": "کذب",
           "translationEn": "false"
         },
         {
@@ -401,7 +401,7 @@
         },
         {
           "surface": "playground",
-          "translationFa": "playground",
+          "translationFa": "زمین بازی",
           "translationEn": "playground"
         }
       ]
@@ -456,7 +456,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -761,7 +761,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -880,7 +880,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         }
       ]
@@ -955,7 +955,7 @@
         },
         {
           "surface": "split",
-          "translationFa": "split",
+          "translationFa": "دو نیم شدن",
           "translationEn": "split"
         },
         {
@@ -1060,17 +1060,17 @@
         },
         {
           "surface": "motion,",
-          "translationFa": "motion,",
+          "translationFa": "حرکت،",
           "translationEn": "motion,"
         },
         {
           "surface": "motion,",
-          "translationFa": "motion,",
+          "translationFa": "حرکت،",
           "translationEn": "motion,"
         },
         {
           "surface": "motion",
-          "translationFa": "motion",
+          "translationFa": "حرکت",
           "translationEn": "motion"
         }
       ]
@@ -1207,7 +1207,7 @@
         },
         {
           "surface": "playground",
-          "translationFa": "playground",
+          "translationFa": "زمین بازی",
           "translationEn": "playground"
         }
       ]
@@ -1262,7 +1262,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -1485,7 +1485,7 @@
         },
         {
           "surface": "oh-oh-oh",
-          "translationFa": "oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه",
           "translationEn": "oh-oh-oh"
         }
       ]
@@ -1578,7 +1578,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -1609,7 +1609,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -1652,7 +1652,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -1783,7 +1783,7 @@
         },
         {
           "surface": "playground",
-          "translationFa": "playground",
+          "translationFa": "زمین بازی",
           "translationEn": "playground"
         }
       ]
@@ -1838,7 +1838,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -2149,7 +2149,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -2236,7 +2236,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -2323,7 +2323,7 @@
         },
         {
           "surface": "18",
-          "translationFa": "18",
+          "translationFa": "۱۸",
           "translationEn": "18"
         }
       ]
@@ -4727,7 +4727,7 @@
           "rows": [
             [
               "I",
-              "am holdinging",
+              "am holding",
               "َمهُلدِنگِنگ",
               {
                 "fa": "من …",
@@ -4736,7 +4736,7 @@
             ],
             [
               "you",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "تو …",
@@ -4745,7 +4745,7 @@
             ],
             [
               "he/she/it",
-              "is holdinging",
+              "is holding",
               "ِسهُلدِنگِنگ",
               {
                 "fa": "او …",
@@ -4754,7 +4754,7 @@
             ],
             [
               "we",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "ما …",
@@ -4763,7 +4763,7 @@
             ],
             [
               "you (plural)",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "شما …",
@@ -4772,7 +4772,7 @@
             ],
             [
               "they",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5155,7 +5155,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5179,7 +5179,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -5188,7 +5188,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -5197,7 +5197,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -5206,7 +5206,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -5215,7 +5215,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -5224,7 +5224,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",

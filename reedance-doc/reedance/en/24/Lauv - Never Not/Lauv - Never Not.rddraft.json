@@ -84,7 +84,7 @@
         },
         {
           "surface": "tragic",
-          "translationFa": "tragic",
+          "translationFa": "تراژیک",
           "translationEn": "tragic"
         }
       ]
@@ -135,7 +135,7 @@
         },
         {
           "surface": "compare",
-          "translationFa": "compare",
+          "translationFa": "مقایسه کردن",
           "translationEn": "compare"
         }
       ]
@@ -256,7 +256,7 @@
         },
         {
           "surface": "compare",
-          "translationFa": "compare",
+          "translationFa": "مقایسه کردن",
           "translationEn": "compare"
         }
       ]
@@ -895,7 +895,7 @@
         },
         {
           "surface": "lifetime",
-          "translationFa": "lifetime",
+          "translationFa": "یک عمر",
           "translationEn": "lifetime"
         }
       ]
@@ -952,7 +952,7 @@
         },
         {
           "surface": "compare",
-          "translationFa": "compare",
+          "translationFa": "مقایسه کردن",
           "translationEn": "compare"
         }
       ]
@@ -1065,12 +1065,12 @@
         },
         {
           "surface": "inbetween",
-          "translationFa": "inbetween",
+          "translationFa": "بینابینی",
           "translationEn": "inbetween"
         },
         {
           "surface": "B",
-          "translationFa": "B",
+          "translationFa": "بی",
           "translationEn": "B"
         },
         {
@@ -1851,7 +1851,7 @@
         },
         {
           "surface": "tragic",
-          "translationFa": "tragic",
+          "translationFa": "تراژیک",
           "translationEn": "tragic"
         }
       ]
@@ -1902,7 +1902,7 @@
         },
         {
           "surface": "compare",
-          "translationFa": "compare",
+          "translationFa": "مقایسه کردن",
           "translationEn": "compare"
         }
       ]
@@ -2271,7 +2271,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came — حال ساده",
+          "titleFa": "صرف come — حال ساده",
           "titleEn": "came — Present simple",
           "rowHeader": true,
           "columns": [
@@ -2295,7 +2295,7 @@
           "rows": [
             [
               "I",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "من …",
@@ -2304,7 +2304,7 @@
             ],
             [
               "you",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "تو …",
@@ -2313,7 +2313,7 @@
             ],
             [
               "he/she/it",
-              "cames",
+              "comes",
               "کَمِس",
               {
                 "fa": "او …",
@@ -2322,7 +2322,7 @@
             ],
             [
               "we",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "ما …",
@@ -2331,7 +2331,7 @@
             ],
             [
               "you (plural)",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "شما …",
@@ -2340,7 +2340,7 @@
             ],
             [
               "they",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "آن‌ها …",
@@ -3674,7 +3674,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -3698,7 +3698,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -3707,7 +3707,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -3716,7 +3716,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -3725,7 +3725,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -3734,7 +3734,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -3743,7 +3743,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",
@@ -4723,8 +4723,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",

@@ -11155,7 +11155,7 @@
       "ipa": "/sɪŋɪŋ/",
       "tables": [
         {
-          "titleFa": "صرف sing — استمراری",
+          "titleFa": "صرف singe — استمراری",
           "titleEn": "Sing — Present progressive",
           "columns": [
             {
@@ -11558,7 +11558,7 @@
       "ipa": "/bɪɡɪn/",
       "tables": [
         {
-          "titleFa": "صرف beg — استمراری",
+          "titleFa": "صرف begin — استمراری",
           "titleEn": "Beg — Present progressive",
           "columns": [
             {
@@ -11581,7 +11581,7 @@
           "rows": [
             [
               "I",
-              "am beging",
+              "am beginning",
               "اَم بِگینگ",
               {
                 "fa": "در حال آغازکردن، مطابق شخص من",
@@ -11590,7 +11590,7 @@
             ],
             [
               "you",
-              "are beging",
+              "are beginning",
               "آر بِگینگ",
               {
                 "fa": "در حال آغازکردن، مطابق شخص تو",
@@ -11599,7 +11599,7 @@
             ],
             [
               "he/she/it",
-              "is beging",
+              "is beginning",
               "ایز بِگینگ",
               {
                 "fa": "در حال آغازکردن، مطابق شخص او",
@@ -11608,7 +11608,7 @@
             ],
             [
               "we",
-              "are beging",
+              "are beginning",
               "آر بِگینگ",
               {
                 "fa": "در حال آغازکردن، مطابق شخص ما",
@@ -11617,7 +11617,7 @@
             ],
             [
               "you (plural)",
-              "are beging",
+              "are beginning",
               "آر بِگینگ",
               {
                 "fa": "در حال آغازکردن، مطابق شخص شما",
@@ -11626,7 +11626,7 @@
             ],
             [
               "they",
-              "are beging",
+              "are beginning",
               "آر بِگینگ",
               {
                 "fa": "در حال آغازکردن، مطابق شخص اونا",

@@ -76,7 +76,7 @@
         },
         {
           "surface": "lifetime?",
-          "translationFa": "lifetime?",
+          "translationFa": "یک عمر؟",
           "translationEn": "lifetime?"
         }
       ]
@@ -137,7 +137,7 @@
         },
         {
           "surface": "fine",
-          "translationFa": "fine",
+          "translationFa": "خوب، حله",
           "translationEn": "fine"
         }
       ]
@@ -1686,7 +1686,7 @@
         },
         {
           "surface": "anymore",
-          "translationFa": "anymore",
+          "translationFa": "دیگر",
           "translationEn": "anymore"
         }
       ]
@@ -4465,7 +4465,7 @@
           "rows": [
             [
               "I",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "من …",
@@ -4474,7 +4474,7 @@
             ],
             [
               "you",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "تو …",
@@ -4483,7 +4483,7 @@
             ],
             [
               "he/she/it",
-              "turnings",
+              "turns",
               "تُرنِنگس",
               {
                 "fa": "او …",
@@ -4492,7 +4492,7 @@
             ],
             [
               "we",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "ما …",
@@ -4501,7 +4501,7 @@
             ],
             [
               "you (plural)",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "شما …",
@@ -4510,7 +4510,7 @@
             ],
             [
               "they",
-              "turning",
+              "turn",
               "تُرنِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4531,8 +4531,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -4988,7 +4988,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5237,100 +5237,15 @@
       "translationFa": "همه‌جا",
       "translationEn": "everywhere",
       "faReading": "اِورایواِر",
-      "partFa": "اسم / فعل؛ وابسته به بافت",
-      "partEn": "noun / verb (context-dependent)",
+      "partFa": "قید",
+      "partEn": "adverb",
       "tone": "blue",
       "example": {
         "text": "There were flowers everywhere in spring.",
         "translationFa": "بهار همه‌جا گل بود.",
         "translationEn": "There were flowers everywhere in spring."
       },
-      "ipa": "/ɛvɹiːwɛɹ/",
-      "tables": [
-        {
-          "titleFa": "صرف everywhere — حال ساده",
-          "titleEn": "Everywhere — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص من",
-                "en": "I everywhere"
-              }
-            ],
-            [
-              "you",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص تو",
-                "en": "you everywhere"
-              }
-            ],
-            [
-              "he/she/it",
-              "everywheres",
-              "ِوِریوهِرِس",
-              {
-                "fa": "همه‌جا، مطابق شخص او",
-                "en": "he/she/it everywheres"
-              }
-            ],
-            [
-              "we",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص ما",
-                "en": "we everywhere"
-              }
-            ],
-            [
-              "you (plural)",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص شما",
-                "en": "you (plural) everywhere"
-              }
-            ],
-            [
-              "they",
-              "everywhere",
-              "ِوِریوهِرِ",
-              {
-                "fa": "همه‌جا، مطابق شخص اونا",
-                "en": "they everywhere"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "«'Cause everywhere I look, I still see you» شکل «everywhere» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
-          "introEn": "“everywhere” in «'Cause everywhere I look, I still see you» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
-          "footerFa": "everywhere – everywhered – everywhered.",
-          "footerEn": "Principal parts: everywhere – everywhered – everywhered."
-        }
-      ]
+      "ipa": "/ɛvɹiːwɛɹ/"
     },
     {
       "lexemeId": "en:go",

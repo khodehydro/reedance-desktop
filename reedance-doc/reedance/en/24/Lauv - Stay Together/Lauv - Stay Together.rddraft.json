@@ -250,7 +250,7 @@
       "tokens": [
         {
           "surface": "Apologize,",
-          "translationFa": "Apologize,",
+          "translationFa": "عذرخواهی کن،",
           "translationEn": "Apologize,"
         },
         {
@@ -341,7 +341,7 @@
         },
         {
           "surface": "bending",
-          "translationFa": "bending",
+          "translationFa": "خم شدن",
           "translationEn": "bending"
         },
         {
@@ -352,7 +352,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -407,7 +407,7 @@
         },
         {
           "surface": "password,",
-          "translationFa": "password,",
+          "translationFa": "رمز عبور،",
           "translationEn": "password,"
         },
         {
@@ -456,7 +456,7 @@
         },
         {
           "surface": "evidence",
-          "translationFa": "evidence",
+          "translationFa": "مدرک",
           "translationEn": "evidence"
         }
       ]
@@ -589,7 +589,7 @@
         },
         {
           "surface": "thank",
-          "translationFa": "thank",
+          "translationFa": "ممنون",
           "translationEn": "thank"
         },
         {
@@ -700,7 +700,7 @@
       "tokens": [
         {
           "surface": "Thank",
-          "translationFa": "Thank",
+          "translationFa": "ممنون",
           "translationEn": "Thank"
         },
         {
@@ -811,7 +811,7 @@
       "tokens": [
         {
           "surface": "Thank",
-          "translationFa": "Thank",
+          "translationFa": "ممنون",
           "translationEn": "Thank"
         },
         {
@@ -922,7 +922,7 @@
       "tokens": [
         {
           "surface": "Thank",
-          "translationFa": "Thank",
+          "translationFa": "ممنون",
           "translationEn": "Thank"
         },
         {
@@ -1039,7 +1039,7 @@
       "tokens": [
         {
           "surface": "Mmm,",
-          "translationFa": "Mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "Mmm,"
         },
         {
@@ -1248,7 +1248,7 @@
         },
         {
           "surface": "evidence",
-          "translationFa": "evidence",
+          "translationFa": "مدرک",
           "translationEn": "evidence"
         }
       ]
@@ -1381,7 +1381,7 @@
         },
         {
           "surface": "thank",
-          "translationFa": "thank",
+          "translationFa": "ممنون",
           "translationEn": "thank"
         },
         {
@@ -1492,7 +1492,7 @@
       "tokens": [
         {
           "surface": "Thank",
-          "translationFa": "Thank",
+          "translationFa": "ممنون",
           "translationEn": "Thank"
         },
         {
@@ -1603,7 +1603,7 @@
       "tokens": [
         {
           "surface": "Thank",
-          "translationFa": "Thank",
+          "translationFa": "ممنون",
           "translationEn": "Thank"
         },
         {
@@ -1714,7 +1714,7 @@
       "tokens": [
         {
           "surface": "Thank",
-          "translationFa": "Thank",
+          "translationFa": "ممنون",
           "translationEn": "Thank"
         },
         {
@@ -2061,7 +2061,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -2085,7 +2085,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -2094,7 +2094,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -2103,7 +2103,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -2112,7 +2112,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -2121,7 +2121,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -2130,7 +2130,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",
@@ -3077,7 +3077,7 @@
         {
           "titleFa": "صرف crack در حال ساده",
           "titleEn": "crack — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3318,8 +3318,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -3629,7 +3629,7 @@
           "rows": [
             [
               "I",
-              "stayed",
+              "stay",
               "ستید",
               {
                 "fa": "من …",
@@ -3638,7 +3638,7 @@
             ],
             [
               "you",
-              "stayed",
+              "stay",
               "ستید",
               {
                 "fa": "تو …",
@@ -3647,7 +3647,7 @@
             ],
             [
               "he/she/it",
-              "stayeds",
+              "stays",
               "ستیدس",
               {
                 "fa": "او …",
@@ -3656,7 +3656,7 @@
             ],
             [
               "we",
-              "stayed",
+              "stay",
               "ستید",
               {
                 "fa": "ما …",
@@ -3665,7 +3665,7 @@
             ],
             [
               "you (plural)",
-              "stayed",
+              "stay",
               "ستید",
               {
                 "fa": "شما …",
@@ -3674,7 +3674,7 @@
             ],
             [
               "they",
-              "stayed",
+              "stay",
               "ستید",
               {
                 "fa": "آن‌ها …",

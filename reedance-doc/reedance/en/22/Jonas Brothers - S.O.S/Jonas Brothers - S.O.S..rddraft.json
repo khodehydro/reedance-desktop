@@ -58,7 +58,7 @@
         },
         {
           "surface": "dinner",
-          "translationFa": "dinner",
+          "translationFa": "شام",
           "translationEn": "dinner"
         },
         {
@@ -145,7 +145,7 @@
         },
         {
           "surface": "include",
-          "translationFa": "include",
+          "translationFa": "شامل شدن",
           "translationEn": "include"
         },
         {
@@ -208,12 +208,12 @@
         },
         {
           "surface": "awkward",
-          "translationFa": "awkward",
+          "translationFa": "آزاردهنده، ناجور",
           "translationEn": "awkward"
         },
         {
           "surface": "situation's",
-          "translationFa": "situation's",
+          "translationFa": "موقعیتِ",
           "translationEn": "situation's"
         },
         {
@@ -262,7 +262,7 @@
         },
         {
           "surface": "S.O.S.",
-          "translationFa": "S.O.S.",
+          "translationFa": "اس‌اوس، پیام اضطراری",
           "translationEn": "S.O.S."
         }
       ]
@@ -325,7 +325,7 @@
         },
         {
           "surface": "bottom",
-          "translationFa": "bottom",
+          "translationFa": "ته، کف",
           "translationEn": "bottom"
         },
         {
@@ -564,7 +564,7 @@
         },
         {
           "surface": "bled",
-          "translationFa": "bled",
+          "translationFa": "خونریزی کرد",
           "translationEn": "bled"
         }
       ]
@@ -677,7 +677,7 @@
         },
         {
           "surface": "conversation",
-          "translationFa": "conversation",
+          "translationFa": "گفتگو، مکالمه",
           "translationEn": "conversation"
         },
         {
@@ -688,7 +688,7 @@
         },
         {
           "surface": "IM",
-          "translationFa": "IM",
+          "translationFa": "پیام‌رسان",
           "translationEn": "IM"
         }
       ]
@@ -764,7 +764,7 @@
         },
         {
           "surface": "miscommunication",
-          "translationFa": "miscommunication",
+          "translationFa": "سوءتفاهم",
           "translationEn": "miscommunication"
         }
       ]
@@ -801,7 +801,7 @@
         },
         {
           "surface": "S.O.S.",
-          "translationFa": "S.O.S.",
+          "translationFa": "اس‌اوس، پیام اضطراری",
           "translationEn": "S.O.S."
         }
       ]
@@ -864,7 +864,7 @@
         },
         {
           "surface": "bottom",
-          "translationFa": "bottom",
+          "translationFa": "ته، کف",
           "translationEn": "bottom"
         },
         {
@@ -1103,7 +1103,7 @@
         },
         {
           "surface": "bled",
-          "translationFa": "bled",
+          "translationFa": "خونریزی کرد",
           "translationEn": "bled"
         }
       ]
@@ -1228,7 +1228,7 @@
         },
         {
           "surface": "five",
-          "translationFa": "five",
+          "translationFa": "پنج",
           "translationEn": "five"
         }
       ]
@@ -1247,7 +1247,7 @@
         },
         {
           "surface": "hugs",
-          "translationFa": "hugs",
+          "translationFa": "بغل‌ها",
           "translationEn": "hugs"
         },
         {
@@ -1258,7 +1258,7 @@
         },
         {
           "surface": "overrated,",
-          "translationFa": "overrated,",
+          "translationFa": "زیادی تعریف‌شده،",
           "translationEn": "overrated,"
         },
         {
@@ -1269,7 +1269,7 @@
         },
         {
           "surface": "FYI",
-          "translationFa": "FYI",
+          "translationFa": "برای اطلاع شما",
           "translationEn": "FYI"
         }
       ]
@@ -1306,7 +1306,7 @@
         },
         {
           "surface": "S.O.S.",
-          "translationFa": "S.O.S.",
+          "translationFa": "اس‌اوس، پیام اضطراری",
           "translationEn": "S.O.S."
         }
       ]
@@ -1369,7 +1369,7 @@
         },
         {
           "surface": "bottom",
-          "translationFa": "bottom",
+          "translationFa": "ته، کف",
           "translationEn": "bottom"
         },
         {
@@ -1485,7 +1485,7 @@
     {
       "id": "line-40",
       "text": "Yeah",
-      "translationFa": "(آره)",
+      "translationFa": "آره",
       "translationEn": "Yeah",
       "tokens": [
         {
@@ -1528,7 +1528,7 @@
         },
         {
           "surface": "S.O.S.",
-          "translationFa": "S.O.S.",
+          "translationFa": "اس‌اوس، پیام اضطراری",
           "translationEn": "S.O.S."
         }
       ]
@@ -1591,7 +1591,7 @@
         },
         {
           "surface": "bottom",
-          "translationFa": "bottom",
+          "translationFa": "ته، کف",
           "translationEn": "bottom"
         },
         {
@@ -1830,16 +1830,16 @@
         },
         {
           "surface": "bled",
-          "translationFa": "bled",
+          "translationFa": "خونریزی کرد",
           "translationEn": "bled"
         }
       ]
     },
     {
       "id": "line-50",
-      "text": "It's a call I'll never get(call I'll never get)(call I'll never get)",
+      "text": "It's a call I'll never get (call I'll never get) (call I'll never get)",
       "translationFa": "زنگیه که هیچ‌وقت نمی‌زنن(زنگیه که هیچ‌وقت نمی‌زنن)(زنگیه که هیچ‌وقت نمی‌زنن)",
-      "translationEn": "It's a call I'll never get(call I'll never get)(call I'll never get)",
+      "translationEn": "It's a call I'll never get (call I'll never get) (call I'll never get)",
       "tokens": [
         {
           "surface": "It's",
@@ -1872,8 +1872,13 @@
           "lexemeId": "en:never"
         },
         {
-          "surface": "get(call",
-          "translationFa": "get(call",
+          "surface": "get",
+          "translationFa": "رسیدن، شدن، گرفتن",
+          "translationEn": "get"
+        },
+        {
+          "surface": "(call",
+          "translationFa": "(صدا زدن، تماس گرفتن",
           "translationEn": "get(call"
         },
         {
@@ -1889,8 +1894,13 @@
           "lexemeId": "en:never"
         },
         {
-          "surface": "get)(call",
-          "translationFa": "get)(call",
+          "surface": "get)",
+          "translationFa": "رسیدن، شدن، گرفتن",
+          "translationEn": "get)"
+        },
+        {
+          "surface": "(call",
+          "translationFa": "(صدا زدن، تماس گرفتن",
           "translationEn": "get)(call"
         },
         {
@@ -3149,7 +3159,7 @@
           "rows": [
             [
               "I",
-              "am giveing",
+              "am giving",
               "َمجِوِِنگ",
               {
                 "fa": "من …",
@@ -3158,7 +3168,7 @@
             ],
             [
               "you",
-              "are giveing",
+              "are giving",
               "َرِجِوِِنگ",
               {
                 "fa": "تو …",
@@ -3167,7 +3177,7 @@
             ],
             [
               "he/she/it",
-              "is giveing",
+              "is giving",
               "ِسجِوِِنگ",
               {
                 "fa": "او …",
@@ -3176,7 +3186,7 @@
             ],
             [
               "we",
-              "are giveing",
+              "are giving",
               "َرِجِوِِنگ",
               {
                 "fa": "ما …",
@@ -3185,7 +3195,7 @@
             ],
             [
               "you (plural)",
-              "are giveing",
+              "are giving",
               "َرِجِوِِنگ",
               {
                 "fa": "شما …",
@@ -3194,7 +3204,7 @@
             ],
             [
               "they",
-              "are giveing",
+              "are giving",
               "َرِجِوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4322,7 +4332,7 @@
         {
           "titleFa": "صرف text در حال ساده",
           "titleEn": "text — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -4392,7 +4402,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ text",
           "titleEn": "text — Simple past",
-          "introFa": "The simple past of text is texted.",
+          "introFa": "گذشتهٔ سادهٔ text می‌شود texted.",
           "introEn": "The simple past of text is texted.",
           "columns": [
             {

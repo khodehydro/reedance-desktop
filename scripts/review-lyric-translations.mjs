@@ -21,6 +21,7 @@
  *            Arabic ي/ك, extreme length ratio.
  *  - register: written-style (کتابی) verbs — a song subtitle should read in
  *            colloquial Persian (می‌خوام، نمی‌دونم), not «می‌خواهم/نمی‌دانم».
+ *  - untranslated: a token gloss with zero Persian letters (must be Persian)
  *  - names:   proper-name gloss traps — a name must be glossed as the name
  *            in Persian (Jam → «جمال»), not via a dictionary of the same
  *            spelling («مربا») and not left in English ('Tom').
@@ -334,7 +335,7 @@ const only = onlyArg ? new Set(onlyArg.split(",")) : null;
 const want = (name) => !only || only.has(name);
 
 const dirs = readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory());
-const candidates = { idioms: [], ff: [], anomaly: [], register: [], names: [] };
+const candidates = { idioms: [], ff: [], anomaly: [], register: [], names: [], untranslated: [] };
 let lines = 0;
 
 for (const dir of dirs) {
@@ -382,6 +383,15 @@ for (const dir of dirs) {
         const flags = [];
         for (const tok of line.tokens || []) flags.push(...nameChecks(en, tok));
         if (flags.length) candidates.names.push({ ...ref, match: [...new Set(flags)].join(",") });
+      }
+      if (want("untranslated")) {
+        for (const tok of line.tokens || []) {
+          const g = tok.translationFa ?? "";
+          const wordish = /[A-Za-z0-9]/.test(tok.surface ?? "");
+          if (wordish && g && !/[\u0600-\u06FF]/.test(g)) {
+            candidates.untranslated.push({ ...ref, match: `"${tok.surface}" -> "${g}"` });
+          }
+        }
       }
     }
   }

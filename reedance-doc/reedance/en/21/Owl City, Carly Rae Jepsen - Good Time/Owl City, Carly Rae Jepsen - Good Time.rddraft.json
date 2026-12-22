@@ -34,12 +34,12 @@
       "tokens": [
         {
           "surface": "Hum",
-          "translationFa": "Hum",
+          "translationFa": "زمزمه",
           "translationEn": "Hum"
         },
         {
           "surface": "hum,",
-          "translationFa": "hum,",
+          "translationFa": "زمزمه،",
           "translationEn": "hum,"
         },
         {
@@ -442,7 +442,7 @@
       "tokens": [
         {
           "surface": "Hopped",
-          "translationFa": "Hopped",
+          "translationFa": "پرید",
           "translationEn": "Hopped"
         },
         {
@@ -459,7 +459,7 @@
         },
         {
           "surface": "cab,",
-          "translationFa": "cab,",
+          "translationFa": "تاکسی،",
           "translationEn": "cab,"
         },
         {
@@ -658,7 +658,7 @@
         },
         {
           "surface": "twilight",
-          "translationFa": "twilight",
+          "translationFa": "غروب",
           "translationEn": "twilight"
         }
       ]
@@ -790,7 +790,7 @@
       "tokens": [
         {
           "surface": "Woah-oh-oh-oh,",
-          "translationFa": "Woah-oh-oh-oh,",
+          "translationFa": "ووه-اوه-اوه-اوه،",
           "translationEn": "Woah-oh-oh-oh,"
         },
         {
@@ -1036,7 +1036,7 @@
       "tokens": [
         {
           "surface": "Freaked",
-          "translationFa": "Freaked",
+          "translationFa": "وحشت‌زده",
           "translationEn": "Freaked"
         },
         {
@@ -1077,7 +1077,7 @@
         },
         {
           "surface": "pool",
-          "translationFa": "pool",
+          "translationFa": "استخر",
           "translationEn": "pool"
         },
         {
@@ -1138,7 +1138,7 @@
         },
         {
           "surface": "ATM",
-          "translationFa": "ATM",
+          "translationFa": "خودپرداز",
           "translationEn": "ATM"
         }
       ]
@@ -1325,7 +1325,7 @@
         },
         {
           "surface": "twilight",
-          "translationFa": "twilight",
+          "translationFa": "غروب",
           "translationEn": "twilight"
         }
       ]
@@ -1457,7 +1457,7 @@
       "tokens": [
         {
           "surface": "Woah-oh-oh-oh,",
-          "translationFa": "Woah-oh-oh-oh,",
+          "translationFa": "ووه-اوه-اوه-اوه،",
           "translationEn": "Woah-oh-oh-oh,"
         },
         {
@@ -1608,7 +1608,7 @@
       "tokens": [
         {
           "surface": "Woah-oh-oh-oh,",
-          "translationFa": "Woah-oh-oh-oh,",
+          "translationFa": "ووه-اوه-اوه-اوه،",
           "translationEn": "Woah-oh-oh-oh,"
         },
         {
@@ -2007,7 +2007,7 @@
       "tokens": [
         {
           "surface": "Woah-oh-oh-oh,",
-          "translationFa": "Woah-oh-oh-oh,",
+          "translationFa": "ووه-اوه-اوه-اوه،",
           "translationEn": "Woah-oh-oh-oh,"
         },
         {
@@ -2158,7 +2158,7 @@
       "tokens": [
         {
           "surface": "Woah-oh-oh-oh,",
-          "translationFa": "Woah-oh-oh-oh,",
+          "translationFa": "ووه-اوه-اوه-اوه،",
           "translationEn": "Woah-oh-oh-oh,"
         },
         {

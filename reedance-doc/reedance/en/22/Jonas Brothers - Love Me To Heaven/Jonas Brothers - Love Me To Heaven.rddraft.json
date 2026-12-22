@@ -52,7 +52,7 @@
         },
         {
           "surface": "vintage",
-          "translationFa": "vintage",
+          "translationFa": "کلاسیک، قدیمی",
           "translationEn": "vintage"
         },
         {
@@ -75,7 +75,7 @@
         },
         {
           "surface": "chest",
-          "translationFa": "chest",
+          "translationFa": "سینه",
           "translationEn": "chest"
         }
       ]
@@ -156,7 +156,7 @@
         },
         {
           "surface": "holy,",
-          "translationFa": "holy,",
+          "translationFa": "مقدس،",
           "translationEn": "holy,"
         },
         {
@@ -223,7 +223,7 @@
         },
         {
           "surface": "crime",
-          "translationFa": "crime",
+          "translationFa": "جنایت",
           "translationEn": "crime"
         },
         {
@@ -278,7 +278,7 @@
       "tokens": [
         {
           "surface": "Microdosin',",
-          "translationFa": "Microdosin',",
+          "translationFa": "میکرودوز کردن،",
           "translationEn": "Microdosin',"
         },
         {
@@ -307,7 +307,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -320,7 +320,7 @@
       "tokens": [
         {
           "surface": "Somehow",
-          "translationFa": "Somehow",
+          "translationFa": "به‌نوعی",
           "translationEn": "Somehow"
         },
         {
@@ -617,7 +617,7 @@
         },
         {
           "surface": "northern",
-          "translationFa": "northern",
+          "translationFa": "شمالی",
           "translationEn": "northern"
         },
         {
@@ -634,7 +634,7 @@
         },
         {
           "surface": "impress",
-          "translationFa": "impress",
+          "translationFa": "تحت تأثیر قرار دادن",
           "translationEn": "impress"
         },
         {
@@ -1081,7 +1081,7 @@
         },
         {
           "surface": "alarm",
-          "translationFa": "alarm",
+          "translationFa": "هشدار",
           "translationEn": "alarm"
         }
       ]
@@ -1162,7 +1162,7 @@
       "tokens": [
         {
           "surface": "Microdosin',",
-          "translationFa": "Microdosin',",
+          "translationFa": "میکرودوز کردن،",
           "translationEn": "Microdosin',"
         },
         {
@@ -1191,7 +1191,7 @@
         },
         {
           "surface": "emotion",
-          "translationFa": "emotion",
+          "translationFa": "احساس",
           "translationEn": "emotion"
         }
       ]
@@ -1204,7 +1204,7 @@
       "tokens": [
         {
           "surface": "Somehow",
-          "translationFa": "Somehow",
+          "translationFa": "به‌نوعی",
           "translationEn": "Somehow"
         },
         {
@@ -1513,7 +1513,7 @@
         },
         {
           "surface": "northern",
-          "translationFa": "northern",
+          "translationFa": "شمالی",
           "translationEn": "northern"
         },
         {
@@ -1530,7 +1530,7 @@
         },
         {
           "surface": "impress",
-          "translationFa": "impress",
+          "translationFa": "تحت تأثیر قرار دادن",
           "translationEn": "impress"
         },
         {
@@ -2201,7 +2201,7 @@
         },
         {
           "surface": "northern",
-          "translationFa": "northern",
+          "translationFa": "شمالی",
           "translationEn": "northern"
         },
         {
@@ -2218,7 +2218,7 @@
         },
         {
           "surface": "impress",
-          "translationFa": "impress",
+          "translationFa": "تحت تأثیر قرار دادن",
           "translationEn": "impress"
         },
         {
@@ -2706,7 +2706,7 @@
         {
           "titleFa": "صرف ache در حال ساده",
           "titleEn": "ache — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -2776,7 +2776,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ ache",
           "titleEn": "ache — Simple past",
-          "introFa": "The simple past of ache is ached.",
+          "introFa": "گذشتهٔ سادهٔ ache می‌شود ached.",
           "introEn": "The simple past of ache is ached.",
           "columns": [
             {

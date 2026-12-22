@@ -3409,7 +3409,7 @@
           "rows": [
             [
               "I",
-              "am loseing",
+              "am losing",
               "َملُسِِنگ",
               {
                 "fa": "من …",
@@ -3418,7 +3418,7 @@
             ],
             [
               "you",
-              "are loseing",
+              "are losing",
               "َرِلُسِِنگ",
               {
                 "fa": "تو …",
@@ -3427,7 +3427,7 @@
             ],
             [
               "he/she/it",
-              "is loseing",
+              "is losing",
               "ِسلُسِِنگ",
               {
                 "fa": "او …",
@@ -3436,7 +3436,7 @@
             ],
             [
               "we",
-              "are loseing",
+              "are losing",
               "َرِلُسِِنگ",
               {
                 "fa": "ما …",
@@ -3445,7 +3445,7 @@
             ],
             [
               "you (plural)",
-              "are loseing",
+              "are losing",
               "َرِلُسِِنگ",
               {
                 "fa": "شما …",
@@ -3454,7 +3454,7 @@
             ],
             [
               "they",
-              "are loseing",
+              "are losing",
               "َرِلُسِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4886,7 +4886,7 @@
       "ipa": "/kɑːt/",
       "tables": [
         {
-          "titleFa": "صرف caught — حال ساده",
+          "titleFa": "صرف catch — حال ساده",
           "titleEn": "caught — Present simple",
           "rowHeader": true,
           "columns": [
@@ -4910,7 +4910,7 @@
           "rows": [
             [
               "I",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "من …",
@@ -4919,7 +4919,7 @@
             ],
             [
               "you",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "تو …",
@@ -4928,7 +4928,7 @@
             ],
             [
               "he/she/it",
-              "caughts",
+              "catches",
               "کَُگهتس",
               {
                 "fa": "او …",
@@ -4937,7 +4937,7 @@
             ],
             [
               "we",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "ما …",
@@ -4946,7 +4946,7 @@
             ],
             [
               "you (plural)",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "شما …",
@@ -4955,7 +4955,7 @@
             ],
             [
               "they",
-              "caught",
+              "catch",
               "کَُگهت",
               {
                 "fa": "آن‌ها …",

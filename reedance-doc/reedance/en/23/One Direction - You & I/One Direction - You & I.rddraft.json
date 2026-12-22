@@ -360,7 +360,7 @@
         },
         {
           "surface": "tight",
-          "translationFa": "tight",
+          "translationFa": "سفت، چسبان",
           "translationEn": "tight"
         },
         {
@@ -635,7 +635,7 @@
         },
         {
           "surface": "separate",
-          "translationFa": "separate",
+          "translationFa": "جدا",
           "translationEn": "separate"
         },
         {
@@ -860,7 +860,7 @@
         },
         {
           "surface": "middle",
-          "translationFa": "middle",
+          "translationFa": "وسط",
           "translationEn": "middle"
         }
       ]
@@ -897,7 +897,7 @@
         },
         {
           "surface": "common",
-          "translationFa": "common",
+          "translationFa": "مشترک، رایج",
           "translationEn": "common"
         },
         {
@@ -1348,7 +1348,7 @@
         },
         {
           "surface": "separate",
-          "translationFa": "separate",
+          "translationFa": "جدا",
           "translationEn": "separate"
         },
         {
@@ -1380,7 +1380,7 @@
     {
       "id": "line-31",
       "text": "Two of us, two of us, two of us, two of us",
-      "translationFa": "(ما دوتا، ما دوتا، ما دوتا، ما دوتا)",
+      "translationFa": "ما دوتا، ما دوتا، ما دوتا، ما دوتا",
       "translationEn": "Two of us, two of us, two of us, two of us",
       "tokens": [
         {
@@ -1685,7 +1685,7 @@
         },
         {
           "surface": "separate",
-          "translationFa": "separate",
+          "translationFa": "جدا",
           "translationEn": "separate"
         },
         {
@@ -2989,7 +2989,7 @@
         {
           "titleFa": "صرف sound در حال ساده",
           "titleEn": "sound — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3132,7 +3132,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {

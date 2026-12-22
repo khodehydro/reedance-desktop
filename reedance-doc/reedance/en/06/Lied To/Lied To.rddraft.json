@@ -1375,9 +1375,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف felt در حال ساده",
+          "titleFa": "صرف feel در حال ساده",
           "titleEn": "felt — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -1396,7 +1396,7 @@
           "rows": [
             [
               "I",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -1404,7 +1404,7 @@
             ],
             [
               "you",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -1412,7 +1412,7 @@
             ],
             [
               "he / she / it",
-              "felts",
+              "feels",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -1420,7 +1420,7 @@
             ],
             [
               "we",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -1428,7 +1428,7 @@
             ],
             [
               "you (plural)",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -1436,7 +1436,7 @@
             ],
             [
               "they",
-              "felt",
+              "feel",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -1634,7 +1634,7 @@
       "ipa": "/kɹæks/",
       "tables": [
         {
-          "titleFa": "صرف crack — حال ساده",
+          "titleFa": "صرف cracks — حال ساده",
           "titleEn": "Crack — Present simple",
           "columns": [
             {
@@ -1657,7 +1657,7 @@
           "rows": [
             [
               "I",
-              "crack",
+              "cracks",
               "کراَکک",
               {
                 "fa": "ترک‌ها، مطابق شخص من",
@@ -1666,7 +1666,7 @@
             ],
             [
               "you",
-              "crack",
+              "cracks",
               "کراَکک",
               {
                 "fa": "ترک‌ها، مطابق شخص تو",
@@ -1675,7 +1675,7 @@
             ],
             [
               "he/she/it",
-              "cracks",
+              "crackses",
               "کراَککس",
               {
                 "fa": "ترک‌ها، مطابق شخص او",
@@ -1684,7 +1684,7 @@
             ],
             [
               "we",
-              "crack",
+              "cracks",
               "کراَکک",
               {
                 "fa": "ترک‌ها، مطابق شخص ما",
@@ -1693,7 +1693,7 @@
             ],
             [
               "you (plural)",
-              "crack",
+              "cracks",
               "کراَکک",
               {
                 "fa": "ترک‌ها، مطابق شخص شما",
@@ -1702,7 +1702,7 @@
             ],
             [
               "they",
-              "crack",
+              "cracks",
               "کراَکک",
               {
                 "fa": "ترک‌ها، مطابق شخص اونا",

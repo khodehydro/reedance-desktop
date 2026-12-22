@@ -158,7 +158,7 @@
         },
         {
           "surface": "denying",
-          "translationFa": "denying",
+          "translationFa": "انکار کردن",
           "translationEn": "denying"
         },
         {
@@ -201,7 +201,7 @@
         },
         {
           "surface": "denying",
-          "translationFa": "denying",
+          "translationFa": "انکار کردن",
           "translationEn": "denying"
         },
         {
@@ -250,7 +250,7 @@
         },
         {
           "surface": "satisfaction,",
-          "translationFa": "satisfaction,",
+          "translationFa": "رضایت،",
           "translationEn": "satisfaction,"
         },
         {
@@ -305,17 +305,17 @@
         },
         {
           "surface": "ahh,",
-          "translationFa": "ahh,",
+          "translationFa": "آه،",
           "translationEn": "ahh,"
         },
         {
           "surface": "ahh,",
-          "translationFa": "ahh,",
+          "translationFa": "آه،",
           "translationEn": "ahh,"
         },
         {
           "surface": "ahh",
-          "translationFa": "ahh",
+          "translationFa": "آه",
           "translationEn": "ahh"
         }
       ]
@@ -328,17 +328,17 @@
       "tokens": [
         {
           "surface": "Ahh,",
-          "translationFa": "Ahh,",
+          "translationFa": "آه،",
           "translationEn": "Ahh,"
         },
         {
           "surface": "ahh,",
-          "translationFa": "ahh,",
+          "translationFa": "آه،",
           "translationEn": "ahh,"
         },
         {
           "surface": "ahh",
-          "translationFa": "ahh",
+          "translationFa": "آه",
           "translationEn": "ahh"
         }
       ]
@@ -443,7 +443,7 @@
         },
         {
           "surface": "roof,",
-          "translationFa": "roof,",
+          "translationFa": "سقف،",
           "translationEn": "roof,"
         },
         {
@@ -702,7 +702,7 @@
         },
         {
           "surface": "tangles,",
-          "translationFa": "tangles,",
+          "translationFa": "گره می‌خوره،",
           "translationEn": "tangles,"
         },
         {
@@ -833,7 +833,7 @@
       "tokens": [
         {
           "surface": "Cancel",
-          "translationFa": "Cancel",
+          "translationFa": "لغو کن",
           "translationEn": "Cancel"
         },
         {
@@ -870,7 +870,7 @@
         },
         {
           "surface": "hesitations,",
-          "translationFa": "hesitations,",
+          "translationFa": "تردیدها،",
           "translationEn": "hesitations,"
         },
         {
@@ -957,7 +957,7 @@
         },
         {
           "surface": "in-between,",
-          "translationFa": "in-between,",
+          "translationFa": "بینابینی،",
           "translationEn": "in-between,"
         },
         {
@@ -1000,7 +1000,7 @@
         },
         {
           "surface": "reaction,",
-          "translationFa": "reaction,",
+          "translationFa": "واکنش،",
           "translationEn": "reaction,"
         },
         {
@@ -1061,17 +1061,17 @@
         },
         {
           "surface": "ahh,",
-          "translationFa": "ahh,",
+          "translationFa": "آه،",
           "translationEn": "ahh,"
         },
         {
           "surface": "ahh,",
-          "translationFa": "ahh,",
+          "translationFa": "آه،",
           "translationEn": "ahh,"
         },
         {
           "surface": "ahh",
-          "translationFa": "ahh",
+          "translationFa": "آه",
           "translationEn": "ahh"
         }
       ]
@@ -1084,17 +1084,17 @@
       "tokens": [
         {
           "surface": "Ahh,",
-          "translationFa": "Ahh,",
+          "translationFa": "آه،",
           "translationEn": "Ahh,"
         },
         {
           "surface": "ahh,",
-          "translationFa": "ahh,",
+          "translationFa": "آه،",
           "translationEn": "ahh,"
         },
         {
           "surface": "ahh",
-          "translationFa": "ahh",
+          "translationFa": "آه",
           "translationEn": "ahh"
         }
       ]
@@ -1199,7 +1199,7 @@
         },
         {
           "surface": "roof,",
-          "translationFa": "roof,",
+          "translationFa": "سقف،",
           "translationEn": "roof,"
         },
         {
@@ -1458,7 +1458,7 @@
         },
         {
           "surface": "tangles,",
-          "translationFa": "tangles,",
+          "translationFa": "گره می‌خوره،",
           "translationEn": "tangles,"
         },
         {
@@ -1601,7 +1601,7 @@
         },
         {
           "surface": "woo!",
-          "translationFa": "woo!",
+          "translationFa": "وو!",
           "translationEn": "woo!"
         }
       ]
@@ -1632,7 +1632,7 @@
         },
         {
           "surface": "emotion,",
-          "translationFa": "emotion,",
+          "translationFa": "احساس،",
           "translationEn": "emotion,"
         },
         {
@@ -1699,7 +1699,7 @@
         },
         {
           "surface": "devotion",
-          "translationFa": "devotion",
+          "translationFa": "وفاداری",
           "translationEn": "devotion"
         },
         {
@@ -1766,7 +1766,7 @@
         },
         {
           "surface": "emotion,",
-          "translationFa": "emotion,",
+          "translationFa": "احساس،",
           "translationEn": "emotion,"
         },
         {
@@ -1833,7 +1833,7 @@
         },
         {
           "surface": "devotion",
-          "translationFa": "devotion",
+          "translationFa": "وفاداری",
           "translationEn": "devotion"
         },
         {
@@ -2098,7 +2098,7 @@
         },
         {
           "surface": "roof,",
-          "translationFa": "roof,",
+          "translationFa": "سقف،",
           "translationEn": "roof,"
         },
         {
@@ -2357,7 +2357,7 @@
         },
         {
           "surface": "tangles,",
-          "translationFa": "tangles,",
+          "translationFa": "گره می‌خوره،",
           "translationEn": "tangles,"
         },
         {
@@ -2532,7 +2532,7 @@
       "tokens": [
         {
           "surface": "Mmm,",
-          "translationFa": "Mmm,",
+          "translationFa": "اِمم،",
           "translationEn": "Mmm,"
         },
         {
@@ -2599,7 +2599,7 @@
         },
         {
           "surface": "roof,",
-          "translationFa": "roof,",
+          "translationFa": "سقف،",
           "translationEn": "roof,"
         },
         {
@@ -2997,7 +2997,7 @@
         {
           "titleFa": "صرف crossed در حال ساده",
           "titleEn": "crossed — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3016,7 +3016,7 @@
           "rows": [
             [
               "I",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -3024,7 +3024,7 @@
             ],
             [
               "you",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -3032,7 +3032,7 @@
             ],
             [
               "he / she / it",
-              "crosseds",
+              "crosses",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -3040,7 +3040,7 @@
             ],
             [
               "we",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -3048,7 +3048,7 @@
             ],
             [
               "you (plural)",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -3056,7 +3056,7 @@
             ],
             [
               "they",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"

@@ -288,7 +288,7 @@
         },
         {
           "surface": "anniversary",
-          "translationFa": "anniversary",
+          "translationFa": "سالگرد",
           "translationEn": "anniversary"
         }
       ]
@@ -319,7 +319,7 @@
         },
         {
           "surface": "treat",
-          "translationFa": "treat",
+          "translationFa": "پذیرایی کردن",
           "translationEn": "treat"
         },
         {
@@ -380,7 +380,7 @@
         },
         {
           "surface": "groceries,",
-          "translationFa": "groceries,",
+          "translationFa": "مایحتاج،",
           "translationEn": "groceries,"
         },
         {
@@ -441,7 +441,7 @@
         },
         {
           "surface": "9",
-          "translationFa": "9",
+          "translationFa": "۹",
           "translationEn": "9"
         },
         {
@@ -452,7 +452,7 @@
         },
         {
           "surface": "5,",
-          "translationFa": "5,",
+          "translationFa": "۵،",
           "translationEn": "5,"
         },
         {
@@ -543,17 +543,17 @@
         },
         {
           "surface": "bakin'",
-          "translationFa": "bakin'",
+          "translationFa": "پختن",
           "translationEn": "bakin'"
         },
         {
           "surface": "apple",
-          "translationFa": "apple",
+          "translationFa": "سیب",
           "translationEn": "apple"
         },
         {
           "surface": "pies",
-          "translationFa": "pies",
+          "translationFa": "پای‌ها",
           "translationEn": "pies"
         }
       ]
@@ -590,7 +590,7 @@
         },
         {
           "surface": "cook,",
-          "translationFa": "cook,",
+          "translationFa": "غذا درست کردن،",
           "translationEn": "cook,"
         },
         {
@@ -625,7 +625,7 @@
         },
         {
           "surface": "hook",
-          "translationFa": "hook",
+          "translationFa": "قلاب",
           "translationEn": "hook"
         }
       ]
@@ -736,7 +736,7 @@
         },
         {
           "surface": "treat",
-          "translationFa": "treat",
+          "translationFa": "پذیرایی کردن",
           "translationEn": "treat"
         },
         {
@@ -1155,7 +1155,7 @@
         },
         {
           "surface": "apologize",
-          "translationFa": "apologize",
+          "translationFa": "عذرخواهی کردن",
           "translationEn": "apologize"
         }
       ]
@@ -1322,7 +1322,7 @@
         },
         {
           "surface": "disagree?",
-          "translationFa": "disagree?",
+          "translationFa": "مخالفی؟",
           "translationEn": "disagree?"
         },
         {
@@ -1339,7 +1339,7 @@
         },
         {
           "surface": "disagree?",
-          "translationFa": "disagree?",
+          "translationFa": "مخالفی؟",
           "translationEn": "disagree?"
         }
       ]
@@ -1382,7 +1382,7 @@
         },
         {
           "surface": "treat",
-          "translationFa": "treat",
+          "translationFa": "پذیرایی کردن",
           "translationEn": "treat"
         },
         {
@@ -1481,7 +1481,7 @@
         },
         {
           "surface": "ohh",
-          "translationFa": "ohh",
+          "translationFa": "اوه",
           "translationEn": "ohh"
         }
       ]
@@ -1972,7 +1972,7 @@
         },
         {
           "surface": "dirty",
-          "translationFa": "dirty",
+          "translationFa": "کثیف",
           "translationEn": "dirty"
         },
         {
@@ -2001,7 +2001,7 @@
         },
         {
           "surface": "classy",
-          "translationFa": "classy",
+          "translationFa": "شیک",
           "translationEn": "classy"
         },
         {
@@ -2118,7 +2118,7 @@
         },
         {
           "surface": "treat",
-          "translationFa": "treat",
+          "translationFa": "پذیرایی کردن",
           "translationEn": "treat"
         },
         {
@@ -7176,7 +7176,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — آیندهٔ ساده",
+          "titleFa": "صرف leave — آیندهٔ ساده",
           "titleEn": "left — Future simple",
           "rowHeader": true,
           "columns": [
@@ -7200,7 +7200,7 @@
           "rows": [
             [
               "I",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "من …",
@@ -7209,7 +7209,7 @@
             ],
             [
               "you",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "تو …",
@@ -7218,7 +7218,7 @@
             ],
             [
               "he/she/it",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "او …",
@@ -7227,7 +7227,7 @@
             ],
             [
               "we",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "ما …",
@@ -7236,7 +7236,7 @@
             ],
             [
               "you (plural)",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "شما …",
@@ -7245,7 +7245,7 @@
             ],
             [
               "they",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "آن‌ها …",

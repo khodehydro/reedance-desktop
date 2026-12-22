@@ -2855,7 +2855,7 @@
           "rows": [
             [
               "I",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "من …",
@@ -2864,7 +2864,7 @@
             ],
             [
               "you",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "تو …",
@@ -2873,7 +2873,7 @@
             ],
             [
               "he/she/it",
-              "reachings",
+              "reaches",
               "ریچِنگس",
               {
                 "fa": "او …",
@@ -2882,7 +2882,7 @@
             ],
             [
               "we",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "ما …",
@@ -2891,7 +2891,7 @@
             ],
             [
               "you (plural)",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "شما …",
@@ -2900,7 +2900,7 @@
             ],
             [
               "they",
-              "reaching",
+              "reach",
               "ریچِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4644,7 +4644,7 @@
           "rows": [
             [
               "I",
-              "am holdinging",
+              "am holding",
               "َمهُلدِنگِنگ",
               {
                 "fa": "من …",
@@ -4653,7 +4653,7 @@
             ],
             [
               "you",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "تو …",
@@ -4662,7 +4662,7 @@
             ],
             [
               "he/she/it",
-              "is holdinging",
+              "is holding",
               "ِسهُلدِنگِنگ",
               {
                 "fa": "او …",
@@ -4671,7 +4671,7 @@
             ],
             [
               "we",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "ما …",
@@ -4680,7 +4680,7 @@
             ],
             [
               "you (plural)",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "شما …",
@@ -4689,7 +4689,7 @@
             ],
             [
               "they",
-              "are holdinging",
+              "are holding",
               "َرِهُلدِنگِنگ",
               {
                 "fa": "آن‌ها …",

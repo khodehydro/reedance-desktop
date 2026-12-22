@@ -5048,99 +5048,14 @@
       "translationEn": "back",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
         "translationFa": "زود برگرد.",
         "translationEn": "Come back soon."
       },
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "جدول شکل‌های back را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
-          "introEn": "The table shows back in the present simple; in the song the word appears where the verb is not fully inflected.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",
@@ -6670,7 +6585,7 @@
       "ipa": "/bɹɪŋɪŋ/",
       "tables": [
         {
-          "titleFa": "صرف bring — استمراری",
+          "titleFa": "صرف bringe — استمراری",
           "titleEn": "Bring — Present progressive",
           "columns": [
             {
@@ -6789,7 +6704,7 @@
       "ipa": "/tʃɛks/",
       "tables": [
         {
-          "titleFa": "صرف check — حال ساده",
+          "titleFa": "صرف checks — حال ساده",
           "titleEn": "Check — Present simple",
           "columns": [
             {
@@ -6812,7 +6727,7 @@
           "rows": [
             [
               "I",
-              "check",
+              "checks",
               "چِکک",
               {
                 "fa": "بررسی می‌کندن، مطابق شخص من",
@@ -6821,7 +6736,7 @@
             ],
             [
               "you",
-              "check",
+              "checks",
               "چِکک",
               {
                 "fa": "بررسی می‌کندن، مطابق شخص تو",
@@ -6830,7 +6745,7 @@
             ],
             [
               "he/she/it",
-              "checks",
+              "checkses",
               "چِککس",
               {
                 "fa": "بررسی می‌کندن، مطابق شخص او",
@@ -6839,7 +6754,7 @@
             ],
             [
               "we",
-              "check",
+              "checks",
               "چِکک",
               {
                 "fa": "بررسی می‌کندن، مطابق شخص ما",
@@ -6848,7 +6763,7 @@
             ],
             [
               "you (plural)",
-              "check",
+              "checks",
               "چِکک",
               {
                 "fa": "بررسی می‌کندن، مطابق شخص شما",
@@ -6857,7 +6772,7 @@
             ],
             [
               "they",
-              "check",
+              "checks",
               "چِکک",
               {
                 "fa": "بررسی می‌کندن، مطابق شخص اونا",
@@ -7024,7 +6939,7 @@
       "ipa": "/kɔːɹnɝz/",
       "tables": [
         {
-          "titleFa": "صرف corner — حال ساده",
+          "titleFa": "صرف corners — حال ساده",
           "titleEn": "Corner — Present simple",
           "columns": [
             {
@@ -7047,7 +6962,7 @@
           "rows": [
             [
               "I",
-              "corner",
+              "corners",
               "کاُرنِر",
               {
                 "fa": "گوشهها، مطابق شخص من",
@@ -7056,7 +6971,7 @@
             ],
             [
               "you",
-              "corner",
+              "corners",
               "کاُرنِر",
               {
                 "fa": "گوشهها، مطابق شخص تو",
@@ -7065,7 +6980,7 @@
             ],
             [
               "he/she/it",
-              "corners",
+              "cornerses",
               "کاُرنِرس",
               {
                 "fa": "گوشهها، مطابق شخص او",
@@ -7074,7 +6989,7 @@
             ],
             [
               "we",
-              "corner",
+              "corners",
               "کاُرنِر",
               {
                 "fa": "گوشهها، مطابق شخص ما",
@@ -7083,7 +6998,7 @@
             ],
             [
               "you (plural)",
-              "corner",
+              "corners",
               "کاُرنِر",
               {
                 "fa": "گوشهها، مطابق شخص شما",
@@ -7092,7 +7007,7 @@
             ],
             [
               "they",
-              "corner",
+              "corners",
               "کاُرنِر",
               {
                 "fa": "گوشهها، مطابق شخص اونا",
@@ -7177,7 +7092,7 @@
       "ipa": "/daʊts/",
       "tables": [
         {
-          "titleFa": "صرف doubt — حال ساده",
+          "titleFa": "صرف doubts — حال ساده",
           "titleEn": "Doubt — Present simple",
           "columns": [
             {
@@ -7200,7 +7115,7 @@
           "rows": [
             [
               "I",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص من",
@@ -7209,7 +7124,7 @@
             ],
             [
               "you",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص تو",
@@ -7218,7 +7133,7 @@
             ],
             [
               "he/she/it",
-              "doubts",
+              "doubtses",
               "داوبتس",
               {
                 "fa": "تردیدها، مطابق شخص او",
@@ -7227,7 +7142,7 @@
             ],
             [
               "we",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص ما",
@@ -7236,7 +7151,7 @@
             ],
             [
               "you (plural)",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص شما",
@@ -7245,7 +7160,7 @@
             ],
             [
               "they",
-              "doubt",
+              "doubts",
               "داوبت",
               {
                 "fa": "تردیدها، مطابق شخص اونا",
@@ -7429,7 +7344,7 @@
       "ipa": "/flɔːz/",
       "tables": [
         {
-          "titleFa": "صرف flaw — حال ساده",
+          "titleFa": "صرف flaws — حال ساده",
           "titleEn": "Flaw — Present simple",
           "columns": [
             {
@@ -7452,7 +7367,7 @@
           "rows": [
             [
               "I",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص من",
@@ -7461,7 +7376,7 @@
             ],
             [
               "you",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص تو",
@@ -7470,7 +7385,7 @@
             ],
             [
               "he/she/it",
-              "flaws",
+              "flawses",
               "فلاَوس",
               {
                 "fa": "عیب‌ها، مطابق شخص او",
@@ -7479,7 +7394,7 @@
             ],
             [
               "we",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص ما",
@@ -7488,7 +7403,7 @@
             ],
             [
               "you (plural)",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص شما",
@@ -7497,7 +7412,7 @@
             ],
             [
               "they",
-              "flaw",
+              "flaws",
               "فلاَو",
               {
                 "fa": "عیب‌ها، مطابق شخص اونا",
@@ -7763,7 +7678,7 @@
       "ipa": "/hoʊps/",
       "tables": [
         {
-          "titleFa": "صرف hope — حال ساده",
+          "titleFa": "صرف hopes — حال ساده",
           "titleEn": "Hope — Present simple",
           "columns": [
             {
@@ -7786,7 +7701,7 @@
           "rows": [
             [
               "I",
-              "hope",
+              "hopes",
               "هوپ",
               {
                 "fa": "امید داشتن، مطابق شخص من",
@@ -7795,7 +7710,7 @@
             ],
             [
               "you",
-              "hope",
+              "hopes",
               "هوپ",
               {
                 "fa": "امید داشتن، مطابق شخص تو",
@@ -7804,7 +7719,7 @@
             ],
             [
               "he/she/it",
-              "hopes",
+              "hopeses",
               "هوپس",
               {
                 "fa": "امید داشتن، مطابق شخص او",
@@ -7813,7 +7728,7 @@
             ],
             [
               "we",
-              "hope",
+              "hopes",
               "هوپ",
               {
                 "fa": "امید داشتن، مطابق شخص ما",
@@ -7822,7 +7737,7 @@
             ],
             [
               "you (plural)",
-              "hope",
+              "hopes",
               "هوپ",
               {
                 "fa": "امید داشتن، مطابق شخص شما",
@@ -7831,7 +7746,7 @@
             ],
             [
               "they",
-              "hope",
+              "hopes",
               "هوپ",
               {
                 "fa": "امید داشتن، مطابق شخص اونا",

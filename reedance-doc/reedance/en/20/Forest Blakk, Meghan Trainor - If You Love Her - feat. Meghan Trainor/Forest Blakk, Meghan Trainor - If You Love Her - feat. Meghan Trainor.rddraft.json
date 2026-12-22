@@ -276,7 +276,7 @@
         },
         {
           "surface": "asleep",
-          "translationFa": "asleep",
+          "translationFa": "خوابیده",
           "translationEn": "asleep"
         }
       ]
@@ -313,7 +313,7 @@
         },
         {
           "surface": "cuddle",
-          "translationFa": "cuddle",
+          "translationFa": "بغل کردن",
           "translationEn": "cuddle"
         },
         {
@@ -362,7 +362,7 @@
         },
         {
           "surface": "pop",
-          "translationFa": "pop",
+          "translationFa": "بزن",
           "translationEn": "pop"
         },
         {
@@ -397,12 +397,12 @@
         },
         {
           "surface": "trash",
-          "translationFa": "trash",
+          "translationFa": "زباله",
           "translationEn": "trash"
         },
         {
           "surface": "TV",
-          "translationFa": "TV",
+          "translationFa": "تلویزیون",
           "translationEn": "TV"
         }
       ]
@@ -513,7 +513,7 @@
         },
         {
           "surface": "gifts",
-          "translationFa": "gifts",
+          "translationFa": "هدایا",
           "translationEn": "gifts"
         }
       ]
@@ -550,7 +550,7 @@
         },
         {
           "surface": "accepting",
-          "translationFa": "accepting",
+          "translationFa": "پذیرا",
           "translationEn": "accepting"
         },
         {
@@ -567,7 +567,7 @@
         },
         {
           "surface": "compliment",
-          "translationFa": "compliment",
+          "translationFa": "تعریف",
           "translationEn": "compliment"
         }
       ]
@@ -1040,7 +1040,7 @@
         },
         {
           "surface": "cave",
-          "translationFa": "cave",
+          "translationFa": "غار",
           "translationEn": "cave"
         },
         {
@@ -1269,7 +1269,7 @@
         },
         {
           "surface": "kissin'",
-          "translationFa": "kissin'",
+          "translationFa": "بوسیدن",
           "translationEn": "kissin'"
         },
         {
@@ -1828,7 +1828,7 @@
         },
         {
           "surface": "cave",
-          "translationFa": "cave",
+          "translationFa": "غار",
           "translationEn": "cave"
         },
         {
@@ -2483,7 +2483,7 @@
         },
         {
           "surface": "cave",
-          "translationFa": "cave",
+          "translationFa": "غار",
           "translationEn": "cave"
         },
         {
@@ -5145,98 +5145,15 @@
       "translationFa": "صبح",
       "translationEn": "mornin",
       "faReading": "مورنین",
-      "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
-      "partEn": "verb (gerund/participle)",
+      "partFa": "اسم",
+      "partEn": "noun",
       "tone": "blue",
       "example": {
         "text": "Good mornin', sleep well?",
         "translationFa": "صبح بخیر، خوب خوابیدی؟",
         "translationEn": "Good mornin', sleep well?"
       },
-      "ipa": "/ˈmɔrnɪn/",
-      "tables": [
-        {
-          "titleFa": "صرف mornin — حال ساده",
-          "titleEn": "mornin — Present simple",
-          "rowHeader": true,
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل فعل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "من …",
-                "en": "I …"
-              }
-            ],
-            [
-              "you",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "تو …",
-                "en": "you …"
-              }
-            ],
-            [
-              "he/she/it",
-              "mornins",
-              "مُرنِنس",
-              {
-                "fa": "او …",
-                "en": "he/she/it …"
-              }
-            ],
-            [
-              "we",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "ما …",
-                "en": "we …"
-              }
-            ],
-            [
-              "you (plural)",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "شما …",
-                "en": "you (plural) …"
-              }
-            ],
-            [
-              "they",
-              "mornin",
-              "مُرنِن",
-              {
-                "fa": "آن‌ها …",
-                "en": "they …"
-              }
-            ]
-          ],
-          "introFa": "در آهنگ: «He wakes me each mornin' by kissin' my cheeks».",
-          "introEn": "In the song: “He wakes me each mornin' by kissin' my cheeks”."
-        }
-      ]
+      "ipa": "/ˈmɔrnɪn/"
     },
     {
       "lexemeId": "en:my",

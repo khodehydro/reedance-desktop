@@ -4183,8 +4183,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -4510,7 +4510,7 @@
       "ipa": "/lʌvɝz/",
       "tables": [
         {
-          "titleFa": "صرف lover — حال ساده",
+          "titleFa": "صرف lovers — حال ساده",
           "titleEn": "Lover — Present simple",
           "columns": [
             {
@@ -4533,7 +4533,7 @@
           "rows": [
             [
               "I",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص من",
@@ -4542,7 +4542,7 @@
             ],
             [
               "you",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص تو",
@@ -4551,7 +4551,7 @@
             ],
             [
               "he/she/it",
-              "lovers",
+              "loverses",
               "لاُوِرس",
               {
                 "fa": "معشوقها، مطابق شخص او",
@@ -4560,7 +4560,7 @@
             ],
             [
               "we",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص ما",
@@ -4569,7 +4569,7 @@
             ],
             [
               "you (plural)",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص شما",
@@ -4578,7 +4578,7 @@
             ],
             [
               "they",
-              "lover",
+              "lovers",
               "لاُوِر",
               {
                 "fa": "معشوقها، مطابق شخص اونا",

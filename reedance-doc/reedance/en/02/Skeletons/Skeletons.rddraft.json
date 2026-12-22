@@ -2383,7 +2383,7 @@
     {
       "id": "line-41",
       "text": "Put it off",
-      "translationFa": "(عقبش بینداز)",
+      "translationFa": "عقبش بینداز",
       "translationEn": "(Put it off)",
       "tokens": [
         {
@@ -2409,7 +2409,7 @@
     {
       "id": "line-42",
       "text": "Put it off",
-      "translationFa": "(عقبش بینداز)",
+      "translationFa": "عقبش بینداز",
       "translationEn": "(Put it off)",
       "tokens": [
         {
@@ -2435,7 +2435,7 @@
     {
       "id": "line-43",
       "text": "Put it off",
-      "translationFa": "(عقبش بینداز)",
+      "translationFa": "عقبش بینداز",
       "translationEn": "(Put it off)",
       "tokens": [
         {
@@ -5507,8 +5507,8 @@
       "translationFa": "بازگشت",
       "translationEn": "back",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
@@ -5516,91 +5516,6 @@
         "translationEn": "Come back soon."
       },
       "ipa": "/bæk/",
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "بازگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "بازگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "«We took a bottle and a fight back to ours, mm» شکل «back» آمده؛ جدول همین صورت را با ضمیرهای دیگر تکرار می‌کند، بی‌آنکه شکلش عوض شود.",
-          "introEn": "“back” in «We took a bottle and a fight back to ours, mm» is the form this table teaches; the rows repeat it for the other persons without changing shape.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",
@@ -6909,100 +6824,15 @@
       "translationFa": "صبح",
       "translationEn": "mornin",
       "faReading": "مورنین",
-      "partFa": "فعل؛ مصدر -ing / صفت مفعولی",
-      "partEn": "verb (gerund/participle)",
+      "partFa": "اسم",
+      "partEn": "noun",
       "tone": "blue",
       "example": {
         "text": "Good mornin', sleep well?",
         "translationFa": "صبح بخیر، خوب خوابیدی؟",
         "translationEn": "Good mornin', sleep well?"
       },
-      "ipa": "/ˈmɔrnɪn/",
-      "tables": [
-        {
-          "titleFa": "صرف morn — استمراری",
-          "titleEn": "Morn — Present progressive",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "am morning",
-              "اَم ماُرنینگ",
-              {
-                "fa": "در حال صبح، مطابق شخص من",
-                "en": "I am morning"
-              }
-            ],
-            [
-              "you",
-              "are morning",
-              "آر ماُرنینگ",
-              {
-                "fa": "در حال صبح، مطابق شخص تو",
-                "en": "you are morning"
-              }
-            ],
-            [
-              "he/she/it",
-              "is morning",
-              "ایز ماُرنینگ",
-              {
-                "fa": "در حال صبح، مطابق شخص او",
-                "en": "he/she/it is morning"
-              }
-            ],
-            [
-              "we",
-              "are morning",
-              "آر ماُرنینگ",
-              {
-                "fa": "در حال صبح، مطابق شخص ما",
-                "en": "we are morning"
-              }
-            ],
-            [
-              "you (plural)",
-              "are morning",
-              "آر ماُرنینگ",
-              {
-                "fa": "در حال صبح، مطابق شخص شما",
-                "en": "you (plural) are morning"
-              }
-            ],
-            [
-              "they",
-              "are morning",
-              "آر ماُرنینگ",
-              {
-                "fa": "در حال صبح، مطابق شخص اونا",
-                "en": "they are morning"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "جدول شکل‌های morn را در زمان استمراری نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
-          "introEn": "The table shows morn in the present progressive; in the song the word appears where the verb is not fully inflected.",
-          "footerFa": "morn – morned – morned. (mornin در آهنگ همین شکل است)",
-          "footerEn": "Principal parts: morn – morned – morned."
-        }
-      ]
+      "ipa": "/ˈmɔrnɪn/"
     },
     {
       "lexemeId": "en:til",
@@ -7311,7 +7141,7 @@
       "ipa": "/ˈdɪɡɪn/",
       "tables": [
         {
-          "titleFa": "صرف digg — استمراری",
+          "titleFa": "صرف diggin — استمراری",
           "titleEn": "Digg — Present progressive",
           "columns": [
             {
@@ -7334,7 +7164,7 @@
           "rows": [
             [
               "I",
-              "am digging",
+              "am diggining",
               "اَم دیگگینگ",
               {
                 "fa": "در حال کندن، مطابق شخص من",
@@ -7343,7 +7173,7 @@
             ],
             [
               "you",
-              "are digging",
+              "are diggining",
               "آر دیگگینگ",
               {
                 "fa": "در حال کندن، مطابق شخص تو",
@@ -7352,7 +7182,7 @@
             ],
             [
               "he/she/it",
-              "is digging",
+              "is diggining",
               "ایز دیگگینگ",
               {
                 "fa": "در حال کندن، مطابق شخص او",
@@ -7361,7 +7191,7 @@
             ],
             [
               "we",
-              "are digging",
+              "are diggining",
               "آر دیگگینگ",
               {
                 "fa": "در حال کندن، مطابق شخص ما",
@@ -7370,7 +7200,7 @@
             ],
             [
               "you (plural)",
-              "are digging",
+              "are diggining",
               "آر دیگگینگ",
               {
                 "fa": "در حال کندن، مطابق شخص شما",
@@ -7379,7 +7209,7 @@
             ],
             [
               "they",
-              "are digging",
+              "are diggining",
               "آر دیگگینگ",
               {
                 "fa": "در حال کندن، مطابق شخص اونا",
@@ -7835,7 +7665,7 @@
           "rows": [
             [
               "I",
-              "make",
+              "makin",
               "مِیک",
               {
                 "fa": "در حال ساختن، مطابق شخص من",
@@ -7844,7 +7674,7 @@
             ],
             [
               "you",
-              "make",
+              "makin",
               "مِیک",
               {
                 "fa": "در حال ساختن، مطابق شخص تو",
@@ -7853,7 +7683,7 @@
             ],
             [
               "he/she/it",
-              "makes",
+              "makins",
               "مِیکس",
               {
                 "fa": "در حال ساختن، مطابق شخص او",
@@ -7862,7 +7692,7 @@
             ],
             [
               "we",
-              "make",
+              "makin",
               "مِیک",
               {
                 "fa": "در حال ساختن، مطابق شخص ما",
@@ -7871,7 +7701,7 @@
             ],
             [
               "you (plural)",
-              "make",
+              "makin",
               "مِیک",
               {
                 "fa": "در حال ساختن، مطابق شخص شما",
@@ -7880,7 +7710,7 @@
             ],
             [
               "they",
-              "make",
+              "makin",
               "مِیک",
               {
                 "fa": "در حال ساختن، مطابق شخص اونا",
@@ -8560,7 +8390,7 @@
           "rows": [
             [
               "I",
-              "am driving",
+              "am drivining",
               "اَم درایوینگ",
               {
                 "fa": "در حال رانندگی‌کردن، مطابق شخص من",
@@ -8569,7 +8399,7 @@
             ],
             [
               "you",
-              "are driving",
+              "are drivining",
               "آر درایوینگ",
               {
                 "fa": "در حال رانندگی‌کردن، مطابق شخص تو",
@@ -8578,7 +8408,7 @@
             ],
             [
               "he/she/it",
-              "is driving",
+              "is drivining",
               "ایز درایوینگ",
               {
                 "fa": "در حال رانندگی‌کردن، مطابق شخص او",
@@ -8587,7 +8417,7 @@
             ],
             [
               "we",
-              "are driving",
+              "are drivining",
               "آر درایوینگ",
               {
                 "fa": "در حال رانندگی‌کردن، مطابق شخص ما",
@@ -8596,7 +8426,7 @@
             ],
             [
               "you (plural)",
-              "are driving",
+              "are drivining",
               "آر درایوینگ",
               {
                 "fa": "در حال رانندگی‌کردن، مطابق شخص شما",
@@ -8605,7 +8435,7 @@
             ],
             [
               "they",
-              "are driving",
+              "are drivining",
               "آر درایوینگ",
               {
                 "fa": "در حال رانندگی‌کردن، مطابق شخص اونا",
@@ -9280,7 +9110,7 @@
       "ipa": "/aʊɝz/",
       "tables": [
         {
-          "titleFa": "صرف our — حال ساده",
+          "titleFa": "صرف ours — حال ساده",
           "titleEn": "Our — Present simple",
           "columns": [
             {
@@ -9303,7 +9133,7 @@
           "rows": [
             [
               "I",
-              "our",
+              "ours",
               "اور",
               {
                 "fa": "مال ما، مطابق شخص من",
@@ -9312,7 +9142,7 @@
             ],
             [
               "you",
-              "our",
+              "ours",
               "اور",
               {
                 "fa": "مال ما، مطابق شخص تو",
@@ -9321,7 +9151,7 @@
             ],
             [
               "he/she/it",
-              "ours",
+              "ourses",
               "اورس",
               {
                 "fa": "مال ما، مطابق شخص او",
@@ -9330,7 +9160,7 @@
             ],
             [
               "we",
-              "our",
+              "ours",
               "اور",
               {
                 "fa": "مال ما، مطابق شخص ما",
@@ -9339,7 +9169,7 @@
             ],
             [
               "you (plural)",
-              "our",
+              "ours",
               "اور",
               {
                 "fa": "مال ما، مطابق شخص شما",
@@ -9348,7 +9178,7 @@
             ],
             [
               "they",
-              "our",
+              "ours",
               "اور",
               {
                 "fa": "مال ما، مطابق شخص اونا",

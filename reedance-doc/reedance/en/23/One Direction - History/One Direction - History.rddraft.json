@@ -816,7 +816,7 @@
         },
         {
           "surface": "rumours,",
-          "translationFa": "rumours,",
+          "translationFa": "شایعات،",
           "translationEn": "rumours,"
         },
         {
@@ -1335,12 +1335,12 @@
       "tokens": [
         {
           "surface": "Minibars,",
-          "translationFa": "Minibars,",
+          "translationFa": "مینی‌بارها،",
           "translationEn": "Minibars,"
         },
         {
           "surface": "expensive",
-          "translationFa": "expensive",
+          "translationFa": "گران",
           "translationEn": "expensive"
         },
         {
@@ -1383,7 +1383,7 @@
         },
         {
           "surface": "tattoos",
-          "translationFa": "tattoos",
+          "translationFa": "خالکوبی‌ها",
           "translationEn": "tattoos"
         }
       ]
@@ -1408,7 +1408,7 @@
         },
         {
           "surface": "champagne",
-          "translationFa": "champagne",
+          "translationFa": "شامپاین",
           "translationEn": "champagne"
         },
         {
@@ -1419,7 +1419,7 @@
         },
         {
           "surface": "private",
-          "translationFa": "private",
+          "translationFa": "خصوصی",
           "translationEn": "private"
         },
         {
@@ -1512,7 +1512,7 @@
         },
         {
           "surface": "realise",
-          "translationFa": "realise",
+          "translationFa": "بفهمم",
           "translationEn": "realise"
         }
       ]
@@ -2767,7 +2767,7 @@
           "rows": [
             [
               "I",
-              "am loseing",
+              "am losing",
               "َملُسِِنگ",
               {
                 "fa": "من …",
@@ -2776,7 +2776,7 @@
             ],
             [
               "you",
-              "are loseing",
+              "are losing",
               "َرِلُسِِنگ",
               {
                 "fa": "تو …",
@@ -2785,7 +2785,7 @@
             ],
             [
               "he/she/it",
-              "is loseing",
+              "is losing",
               "ِسلُسِِنگ",
               {
                 "fa": "او …",
@@ -2794,7 +2794,7 @@
             ],
             [
               "we",
-              "are loseing",
+              "are losing",
               "َرِلُسِِنگ",
               {
                 "fa": "ما …",
@@ -2803,7 +2803,7 @@
             ],
             [
               "you (plural)",
-              "are loseing",
+              "are losing",
               "َرِلُسِِنگ",
               {
                 "fa": "شما …",
@@ -2812,7 +2812,7 @@
             ],
             [
               "they",
-              "are loseing",
+              "are losing",
               "َرِلُسِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3830,7 +3830,7 @@
           "rows": [
             [
               "I",
-              "was holdinging",
+              "was holding",
               "وَسهُلدِنگِنگ",
               {
                 "fa": "من …",
@@ -3839,7 +3839,7 @@
             ],
             [
               "you",
-              "were holdinging",
+              "were holding",
               "ورِهُلدِنگِنگ",
               {
                 "fa": "تو …",
@@ -3848,7 +3848,7 @@
             ],
             [
               "he/she/it",
-              "was holdinging",
+              "was holding",
               "وَسهُلدِنگِنگ",
               {
                 "fa": "او …",
@@ -3857,7 +3857,7 @@
             ],
             [
               "we",
-              "were holdinging",
+              "were holding",
               "ورِهُلدِنگِنگ",
               {
                 "fa": "ما …",
@@ -3866,7 +3866,7 @@
             ],
             [
               "you (plural)",
-              "were holdinging",
+              "were holding",
               "ورِهُلدِنگِنگ",
               {
                 "fa": "شما …",
@@ -3875,7 +3875,7 @@
             ],
             [
               "they",
-              "were holdinging",
+              "were holding",
               "ورِهُلدِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4212,7 +4212,7 @@
           "rows": [
             [
               "I",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "من …",
@@ -4221,7 +4221,7 @@
             ],
             [
               "you",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "تو …",
@@ -4230,7 +4230,7 @@
             ],
             [
               "he/she/it",
-              "breakings",
+              "breaks",
               "بریکِنگس",
               {
                 "fa": "او …",
@@ -4239,7 +4239,7 @@
             ],
             [
               "we",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "ما …",
@@ -4248,7 +4248,7 @@
             ],
             [
               "you (plural)",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "شما …",
@@ -4257,7 +4257,7 @@
             ],
             [
               "they",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "آن‌ها …",

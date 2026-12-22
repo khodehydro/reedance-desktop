@@ -4195,7 +4195,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — حال ساده",
+          "titleFa": "صرف leave — حال ساده",
           "titleEn": "left — Present simple",
           "rowHeader": true,
           "columns": [
@@ -4219,7 +4219,7 @@
           "rows": [
             [
               "I",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "من …",
@@ -4228,7 +4228,7 @@
             ],
             [
               "you",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "تو …",
@@ -4237,7 +4237,7 @@
             ],
             [
               "he/she/it",
-              "lefts",
+              "leaves",
               "لِفتس",
               {
                 "fa": "او …",
@@ -4246,7 +4246,7 @@
             ],
             [
               "we",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "ما …",
@@ -4255,7 +4255,7 @@
             ],
             [
               "you (plural)",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "شما …",
@@ -4264,7 +4264,7 @@
             ],
             [
               "they",
-              "left",
+              "leave",
               "لِفت",
               {
                 "fa": "آن‌ها …",
@@ -5607,7 +5607,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -6865,7 +6865,7 @@
           "rows": [
             [
               "I",
-              "am wining",
+              "am winning",
               "َموِنِنگ",
               {
                 "fa": "من …",
@@ -6874,7 +6874,7 @@
             ],
             [
               "you",
-              "are wining",
+              "are winning",
               "َرِوِنِنگ",
               {
                 "fa": "تو …",
@@ -6883,7 +6883,7 @@
             ],
             [
               "he/she/it",
-              "is wining",
+              "is winning",
               "ِسوِنِنگ",
               {
                 "fa": "او …",
@@ -6892,7 +6892,7 @@
             ],
             [
               "we",
-              "are wining",
+              "are winning",
               "َرِوِنِنگ",
               {
                 "fa": "ما …",
@@ -6901,7 +6901,7 @@
             ],
             [
               "you (plural)",
-              "are wining",
+              "are winning",
               "َرِوِنِنگ",
               {
                 "fa": "شما …",
@@ -6910,7 +6910,7 @@
             ],
             [
               "they",
-              "are wining",
+              "are winning",
               "َرِوِنِنگ",
               {
                 "fa": "آن‌ها …",

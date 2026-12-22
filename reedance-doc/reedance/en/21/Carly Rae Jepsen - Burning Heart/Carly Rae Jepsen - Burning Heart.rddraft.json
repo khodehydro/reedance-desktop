@@ -143,7 +143,7 @@
         },
         {
           "surface": "autumn",
-          "translationFa": "autumn",
+          "translationFa": "پاییز",
           "translationEn": "autumn"
         }
       ]
@@ -180,7 +180,7 @@
         },
         {
           "surface": "windows",
-          "translationFa": "windows",
+          "translationFa": "پنجره‌ها",
           "translationEn": "windows"
         },
         {
@@ -291,7 +291,7 @@
         },
         {
           "surface": "miracle",
-          "translationFa": "miracle",
+          "translationFa": "معجزه",
           "translationEn": "miracle"
         },
         {
@@ -732,7 +732,7 @@
         },
         {
           "surface": "afar",
-          "translationFa": "afar",
+          "translationFa": "دور",
           "translationEn": "afar"
         }
       ]
@@ -917,7 +917,7 @@
         },
         {
           "surface": "bottom",
-          "translationFa": "bottom",
+          "translationFa": "ته، کف",
           "translationEn": "bottom"
         }
       ]
@@ -986,7 +986,7 @@
         },
         {
           "surface": "canyon",
-          "translationFa": "canyon",
+          "translationFa": "دره",
           "translationEn": "canyon"
         },
         {
@@ -1545,7 +1545,7 @@
         },
         {
           "surface": "afar",
-          "translationFa": "afar",
+          "translationFa": "دور",
           "translationEn": "afar"
         }
       ]
@@ -1620,7 +1620,7 @@
         },
         {
           "surface": "river",
-          "translationFa": "river",
+          "translationFa": "رودخانه",
           "translationEn": "river"
         },
         {
@@ -1849,7 +1849,7 @@
         },
         {
           "surface": "afar",
-          "translationFa": "afar",
+          "translationFa": "دور",
           "translationEn": "afar"
         }
       ]
@@ -1924,7 +1924,7 @@
         },
         {
           "surface": "river",
-          "translationFa": "river",
+          "translationFa": "رودخانه",
           "translationEn": "river"
         },
         {
@@ -3783,7 +3783,7 @@
           "rows": [
             [
               "I",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "من …",
@@ -3792,7 +3792,7 @@
             ],
             [
               "you",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "تو …",
@@ -3801,7 +3801,7 @@
             ],
             [
               "he/she/it",
-              "burnings",
+              "burns",
               "بُرنِنگس",
               {
                 "fa": "او …",
@@ -3810,7 +3810,7 @@
             ],
             [
               "we",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "ما …",
@@ -3819,7 +3819,7 @@
             ],
             [
               "you (plural)",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "شما …",
@@ -3828,7 +3828,7 @@
             ],
             [
               "they",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4180,7 +4180,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -4204,7 +4204,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -4213,7 +4213,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -4222,7 +4222,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -4231,7 +4231,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -4240,7 +4240,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -4249,7 +4249,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",
@@ -4977,7 +4977,7 @@
           "rows": [
             [
               "I",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "من …",
@@ -4986,7 +4986,7 @@
             ],
             [
               "you",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "تو …",
@@ -4995,7 +4995,7 @@
             ],
             [
               "he/she/it",
-              "knowns",
+              "knows",
               "کناونس",
               {
                 "fa": "او …",
@@ -5004,7 +5004,7 @@
             ],
             [
               "we",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "ما …",
@@ -5013,7 +5013,7 @@
             ],
             [
               "you (plural)",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "شما …",
@@ -5022,7 +5022,7 @@
             ],
             [
               "they",
-              "known",
+              "know",
               "کناون",
               {
                 "fa": "آن‌ها …",

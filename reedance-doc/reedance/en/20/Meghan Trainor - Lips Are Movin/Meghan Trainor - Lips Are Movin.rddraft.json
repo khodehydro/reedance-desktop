@@ -144,17 +144,17 @@
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
@@ -295,17 +295,17 @@
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
@@ -422,7 +422,7 @@
         },
         {
           "surface": "bass",
-          "translationFa": "bass",
+          "translationFa": "باس",
           "translationEn": "bass"
         }
       ]
@@ -547,7 +547,7 @@
         },
         {
           "surface": "classy",
-          "translationFa": "classy",
+          "translationFa": "شیک",
           "translationEn": "classy"
         },
         {
@@ -676,7 +676,7 @@
         },
         {
           "surface": "overdue",
-          "translationFa": "overdue",
+          "translationFa": "دیرکرد",
           "translationEn": "overdue"
         }
       ]
@@ -751,7 +751,7 @@
         },
         {
           "surface": "earrings",
-          "translationFa": "earrings",
+          "translationFa": "گوشواره",
           "translationEn": "earrings"
         },
         {
@@ -762,7 +762,7 @@
         },
         {
           "surface": "deny-ny-ny",
-          "translationFa": "deny-ny-ny",
+          "translationFa": "دنای-نای-نای",
           "translationEn": "deny-ny-ny"
         }
       ]
@@ -775,12 +775,12 @@
       "tokens": [
         {
           "surface": "Ny-ny-ny,",
-          "translationFa": "Ny-ny-ny,",
+          "translationFa": "نای-نای-نای،",
           "translationEn": "Ny-ny-ny,"
         },
         {
           "surface": "deny-ny",
-          "translationFa": "deny-ny",
+          "translationFa": "دنای-نای",
           "translationEn": "deny-ny"
         }
       ]
@@ -829,7 +829,7 @@
         },
         {
           "surface": "collar",
-          "translationFa": "collar",
+          "translationFa": "یقه",
           "translationEn": "collar"
         },
         {
@@ -840,7 +840,7 @@
         },
         {
           "surface": "goodbye-bye-bye",
-          "translationFa": "goodbye-bye-bye",
+          "translationFa": "خداحافظ-بای-بای",
           "translationEn": "goodbye-bye-bye"
         }
       ]
@@ -853,7 +853,7 @@
       "tokens": [
         {
           "surface": "Bye-bye-bye",
-          "translationFa": "Bye-bye-bye",
+          "translationFa": "بای-بای-بای",
           "translationEn": "Bye-bye-bye"
         }
       ]
@@ -884,12 +884,12 @@
         },
         {
           "surface": "lyin'",
-          "translationFa": "lyin'",
+          "translationFa": "دروغ میگه، دراز کشیده",
           "translationEn": "lyin'"
         },
         {
           "surface": "(lyin')",
-          "translationFa": "(lyin')",
+          "translationFa": "(دروغ میگه، دراز کشیده)",
           "translationEn": "(lyin')"
         },
         {
@@ -974,7 +974,7 @@
         },
         {
           "surface": "dumb?",
-          "translationFa": "dumb?",
+          "translationFa": "گنگ، احمق؟",
           "translationEn": "dumb?"
         }
       ]
@@ -1035,12 +1035,12 @@
         },
         {
           "surface": "stupid",
-          "translationFa": "stupid",
+          "translationFa": "احمق",
           "translationEn": "stupid"
         },
         {
           "surface": "(stupid)",
-          "translationFa": "(stupid)",
+          "translationFa": "(احمق)",
           "translationEn": "(stupid)"
         }
       ]
@@ -1089,7 +1089,7 @@
         },
         {
           "surface": "tongue",
-          "translationFa": "tongue",
+          "translationFa": "زبان",
           "translationEn": "tongue"
         }
       ]
@@ -1120,12 +1120,12 @@
         },
         {
           "surface": "bass",
-          "translationFa": "bass",
+          "translationFa": "باس",
           "translationEn": "bass"
         },
         {
           "surface": "(bass),",
-          "translationFa": "(bass),",
+          "translationFa": "(باس)،",
           "translationEn": "(bass),"
         },
         {
@@ -1204,7 +1204,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -1247,12 +1247,12 @@
         },
         {
           "surface": "lyin'",
-          "translationFa": "lyin'",
+          "translationFa": "دروغ میگه، دراز کشیده",
           "translationEn": "lyin'"
         },
         {
           "surface": "(lyin')",
-          "translationFa": "(lyin')",
+          "translationFa": "(دروغ میگه، دراز کشیده)",
           "translationEn": "(lyin')"
         },
         {
@@ -1455,17 +1455,17 @@
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
@@ -1606,17 +1606,17 @@
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
@@ -1803,12 +1803,12 @@
         },
         {
           "surface": "two-faced,",
-          "translationFa": "two-faced,",
+          "translationFa": "دوچهره،",
           "translationEn": "two-faced,"
         },
         {
           "surface": "two-faced",
-          "translationFa": "two-faced",
+          "translationFa": "دوچهره",
           "translationEn": "two-faced"
         },
         {
@@ -1863,7 +1863,7 @@
         },
         {
           "surface": "earrings",
-          "translationFa": "earrings",
+          "translationFa": "گوشواره",
           "translationEn": "earrings"
         },
         {
@@ -1874,7 +1874,7 @@
         },
         {
           "surface": "deny-ny-ny",
-          "translationFa": "deny-ny-ny",
+          "translationFa": "دنای-نای-نای",
           "translationEn": "deny-ny-ny"
         }
       ]
@@ -1887,12 +1887,12 @@
       "tokens": [
         {
           "surface": "Ny-ny-ny,",
-          "translationFa": "Ny-ny-ny,",
+          "translationFa": "نای-نای-نای،",
           "translationEn": "Ny-ny-ny,"
         },
         {
           "surface": "deny-ny",
-          "translationFa": "deny-ny",
+          "translationFa": "دنای-نای",
           "translationEn": "deny-ny"
         },
         {
@@ -1965,7 +1965,7 @@
         },
         {
           "surface": "collar",
-          "translationFa": "collar",
+          "translationFa": "یقه",
           "translationEn": "collar"
         },
         {
@@ -1976,7 +1976,7 @@
         },
         {
           "surface": "goodbye-bye-bye",
-          "translationFa": "goodbye-bye-bye",
+          "translationFa": "خداحافظ-بای-بای",
           "translationEn": "goodbye-bye-bye"
         }
       ]
@@ -1989,7 +1989,7 @@
       "tokens": [
         {
           "surface": "Bye-bye-bye",
-          "translationFa": "Bye-bye-bye",
+          "translationFa": "بای-بای-بای",
           "translationEn": "Bye-bye-bye"
         },
         {
@@ -2026,12 +2026,12 @@
         },
         {
           "surface": "lyin'",
-          "translationFa": "lyin'",
+          "translationFa": "دروغ میگه، دراز کشیده",
           "translationEn": "lyin'"
         },
         {
           "surface": "(lyin')",
-          "translationFa": "(lyin')",
+          "translationFa": "(دروغ میگه، دراز کشیده)",
           "translationEn": "(lyin')"
         },
         {
@@ -2116,7 +2116,7 @@
         },
         {
           "surface": "dumb?",
-          "translationFa": "dumb?",
+          "translationFa": "گنگ، احمق؟",
           "translationEn": "dumb?"
         }
       ]
@@ -2177,12 +2177,12 @@
         },
         {
           "surface": "stupid",
-          "translationFa": "stupid",
+          "translationFa": "احمق",
           "translationEn": "stupid"
         },
         {
           "surface": "(stupid)",
-          "translationFa": "(stupid)",
+          "translationFa": "(احمق)",
           "translationEn": "(stupid)"
         }
       ]
@@ -2231,7 +2231,7 @@
         },
         {
           "surface": "tongue",
-          "translationFa": "tongue",
+          "translationFa": "زبان",
           "translationEn": "tongue"
         }
       ]
@@ -2262,12 +2262,12 @@
         },
         {
           "surface": "bass",
-          "translationFa": "bass",
+          "translationFa": "باس",
           "translationEn": "bass"
         },
         {
           "surface": "(bass),",
-          "translationFa": "(bass),",
+          "translationFa": "(باس)،",
           "translationEn": "(bass),"
         },
         {
@@ -2346,7 +2346,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -2389,12 +2389,12 @@
         },
         {
           "surface": "lyin'",
-          "translationFa": "lyin'",
+          "translationFa": "دروغ میگه، دراز کشیده",
           "translationEn": "lyin'"
         },
         {
           "surface": "(lyin')",
-          "translationFa": "(lyin')",
+          "translationFa": "(دروغ میگه، دراز کشیده)",
           "translationEn": "(lyin')"
         },
         {
@@ -2647,17 +2647,17 @@
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
@@ -2786,17 +2786,17 @@
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
           "surface": "lyin',",
-          "translationFa": "lyin',",
+          "translationFa": "دروغ میگه، دراز کشیده،",
           "translationEn": "lyin',"
         },
         {
@@ -2851,12 +2851,12 @@
         },
         {
           "surface": "lyin'",
-          "translationFa": "lyin'",
+          "translationFa": "دروغ میگه، دراز کشیده",
           "translationEn": "lyin'"
         },
         {
           "surface": "(lyin')",
-          "translationFa": "(lyin')",
+          "translationFa": "(دروغ میگه، دراز کشیده)",
           "translationEn": "(lyin')"
         },
         {
@@ -2941,7 +2941,7 @@
         },
         {
           "surface": "dumb?",
-          "translationFa": "dumb?",
+          "translationFa": "گنگ، احمق؟",
           "translationEn": "dumb?"
         },
         {
@@ -3008,12 +3008,12 @@
         },
         {
           "surface": "stupid",
-          "translationFa": "stupid",
+          "translationFa": "احمق",
           "translationEn": "stupid"
         },
         {
           "surface": "(stupid)",
-          "translationFa": "(stupid)",
+          "translationFa": "(احمق)",
           "translationEn": "(stupid)"
         }
       ]
@@ -3062,7 +3062,7 @@
         },
         {
           "surface": "tongue",
-          "translationFa": "tongue",
+          "translationFa": "زبان",
           "translationEn": "tongue"
         }
       ]
@@ -3093,12 +3093,12 @@
         },
         {
           "surface": "bass",
-          "translationFa": "bass",
+          "translationFa": "باس",
           "translationEn": "bass"
         },
         {
           "surface": "(bass),",
-          "translationFa": "(bass),",
+          "translationFa": "(باس)،",
           "translationEn": "(bass),"
         },
         {
@@ -3177,7 +3177,7 @@
         },
         {
           "surface": "number",
-          "translationFa": "number",
+          "translationFa": "شماره",
           "translationEn": "number"
         },
         {
@@ -3220,7 +3220,7 @@
         },
         {
           "surface": "lyin'",
-          "translationFa": "lyin'",
+          "translationFa": "دروغ میگه، دراز کشیده",
           "translationEn": "lyin'"
         },
         {
@@ -3237,7 +3237,7 @@
         },
         {
           "surface": "lyin')",
-          "translationFa": "lyin')",
+          "translationFa": "دروغ میگه، دراز کشیده)",
           "translationEn": "lyin')"
         }
       ]
@@ -4808,7 +4808,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {

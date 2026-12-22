@@ -66,7 +66,7 @@
       "tokens": [
         {
           "surface": "Tied",
-          "translationFa": "Tied",
+          "translationFa": "گره خورده",
           "translationEn": "Tied"
         },
         {
@@ -89,7 +89,7 @@
         },
         {
           "surface": "ships",
-          "translationFa": "ships",
+          "translationFa": "کشتی‌ها",
           "translationEn": "ships"
         }
       ]
@@ -108,7 +108,7 @@
         },
         {
           "surface": "weightless",
-          "translationFa": "weightless",
+          "translationFa": "بی‌وزن",
           "translationEn": "weightless"
         }
       ]
@@ -297,7 +297,7 @@
         },
         {
           "surface": "tight",
-          "translationFa": "tight",
+          "translationFa": "سفت، چسبان",
           "translationEn": "tight"
         },
         {
@@ -308,7 +308,7 @@
         },
         {
           "surface": "bookends",
-          "translationFa": "bookends",
+          "translationFa": "کتاب‌گیر",
           "translationEn": "bookends"
         }
       ]
@@ -347,7 +347,7 @@
       "tokens": [
         {
           "surface": "Written",
-          "translationFa": "Written",
+          "translationFa": "نوشته‌شده",
           "translationEn": "Written"
         },
         {
@@ -504,7 +504,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسفم",
           "translationEn": "sorry"
         },
         {
@@ -657,7 +657,7 @@
         },
         {
           "surface": "weaker",
-          "translationFa": "weaker",
+          "translationFa": "ضعیف‌تر",
           "translationEn": "weaker"
         }
       ]
@@ -1012,7 +1012,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسفم",
           "translationEn": "sorry"
         },
         {
@@ -1165,7 +1165,7 @@
         },
         {
           "surface": "weaker",
-          "translationFa": "weaker",
+          "translationFa": "ضعیف‌تر",
           "translationEn": "weaker"
         }
       ]
@@ -1422,7 +1422,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسفم",
           "translationEn": "sorry"
         },
         {
@@ -1575,7 +1575,7 @@
         },
         {
           "surface": "weaker",
-          "translationFa": "weaker",
+          "translationFa": "ضعیف‌تر",
           "translationEn": "weaker"
         }
       ]
@@ -1650,7 +1650,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسفم",
           "translationEn": "sorry"
         },
         {
@@ -1803,7 +1803,7 @@
         },
         {
           "surface": "weaker",
-          "translationFa": "weaker",
+          "translationFa": "ضعیف‌تر",
           "translationEn": "weaker"
         }
       ]
@@ -1910,7 +1910,7 @@
         },
         {
           "surface": "sorry",
-          "translationFa": "sorry",
+          "translationFa": "متأسفم",
           "translationEn": "sorry"
         },
         {
@@ -2063,7 +2063,7 @@
         },
         {
           "surface": "weaker",
-          "translationFa": "weaker",
+          "translationFa": "ضعیف‌تر",
           "translationEn": "weaker"
         }
       ]
@@ -2324,7 +2324,7 @@
           "rows": [
             [
               "I",
-              "drifting",
+              "drift",
               "درِفتِنگ",
               {
                 "fa": "من …",
@@ -2333,7 +2333,7 @@
             ],
             [
               "you",
-              "drifting",
+              "drift",
               "درِفتِنگ",
               {
                 "fa": "تو …",
@@ -2342,7 +2342,7 @@
             ],
             [
               "he/she/it",
-              "driftings",
+              "drifts",
               "درِفتِنگس",
               {
                 "fa": "او …",
@@ -2351,7 +2351,7 @@
             ],
             [
               "we",
-              "drifting",
+              "drift",
               "درِفتِنگ",
               {
                 "fa": "ما …",
@@ -2360,7 +2360,7 @@
             ],
             [
               "you (plural)",
-              "drifting",
+              "drift",
               "درِفتِنگ",
               {
                 "fa": "شما …",
@@ -2369,7 +2369,7 @@
             ],
             [
               "they",
-              "drifting",
+              "drift",
               "درِفتِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5067,7 +5067,7 @@
           "rows": [
             [
               "I",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "من …",
@@ -5076,7 +5076,7 @@
             ],
             [
               "you",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "تو …",
@@ -5085,7 +5085,7 @@
             ],
             [
               "he/she/it",
-              "breakings",
+              "breaks",
               "بریکِنگس",
               {
                 "fa": "او …",
@@ -5094,7 +5094,7 @@
             ],
             [
               "we",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "ما …",
@@ -5103,7 +5103,7 @@
             ],
             [
               "you (plural)",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "شما …",
@@ -5112,7 +5112,7 @@
             ],
             [
               "they",
-              "breaking",
+              "break",
               "بریکِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5352,7 +5352,7 @@
         {
           "titleFa": "صرف hold در حال ساده",
           "titleEn": "hold — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {

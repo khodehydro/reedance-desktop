@@ -3139,7 +3139,7 @@
       "ipa": "/stɑːɹts/",
       "tables": [
         {
-          "titleFa": "صرف start — حال ساده",
+          "titleFa": "صرف starts — حال ساده",
           "titleEn": "Start — Present simple",
           "columns": [
             {
@@ -3162,7 +3162,7 @@
           "rows": [
             [
               "I",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنم",
@@ -3171,7 +3171,7 @@
             ],
             [
               "you",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنی",
@@ -3180,7 +3180,7 @@
             ],
             [
               "he/she/it",
-              "starts",
+              "startses",
               "ستارتس",
               {
                 "fa": "می‌شروع کند",
@@ -3189,7 +3189,7 @@
             ],
             [
               "we",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنیم",
@@ -3198,7 +3198,7 @@
             ],
             [
               "you (plural)",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنید",
@@ -3207,7 +3207,7 @@
             ],
             [
               "they",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنند",
@@ -4365,7 +4365,7 @@
           "rows": [
             [
               "I",
-              "was beging",
+              "was begging",
               "وَسبِجِنگ",
               {
                 "fa": "من …",
@@ -4374,7 +4374,7 @@
             ],
             [
               "you",
-              "were beging",
+              "were begging",
               "ورِبِجِنگ",
               {
                 "fa": "تو …",
@@ -4383,7 +4383,7 @@
             ],
             [
               "he/she/it",
-              "was beging",
+              "was begging",
               "وَسبِجِنگ",
               {
                 "fa": "او …",
@@ -4392,7 +4392,7 @@
             ],
             [
               "we",
-              "were beging",
+              "were begging",
               "ورِبِجِنگ",
               {
                 "fa": "ما …",
@@ -4401,7 +4401,7 @@
             ],
             [
               "you (plural)",
-              "were beging",
+              "were begging",
               "ورِبِجِنگ",
               {
                 "fa": "شما …",
@@ -4410,7 +4410,7 @@
             ],
             [
               "they",
-              "were beging",
+              "were begging",
               "ورِبِجِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4923,7 +4923,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left — آیندهٔ ساده",
+          "titleFa": "صرف leave — آیندهٔ ساده",
           "titleEn": "left — Future simple",
           "rowHeader": true,
           "columns": [
@@ -4947,7 +4947,7 @@
           "rows": [
             [
               "I",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "من …",
@@ -4956,7 +4956,7 @@
             ],
             [
               "you",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "تو …",
@@ -4965,7 +4965,7 @@
             ],
             [
               "he/she/it",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "او …",
@@ -4974,7 +4974,7 @@
             ],
             [
               "we",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "ما …",
@@ -4983,7 +4983,7 @@
             ],
             [
               "you (plural)",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "شما …",
@@ -4992,7 +4992,7 @@
             ],
             [
               "they",
-              "will left",
+              "will leave",
               "وِلللِفت",
               {
                 "fa": "آن‌ها …",
@@ -5639,7 +5639,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5663,7 +5663,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -5672,7 +5672,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -5681,7 +5681,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -5690,7 +5690,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -5699,7 +5699,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -5708,7 +5708,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",
@@ -6692,7 +6692,7 @@
           "rows": [
             [
               "I",
-              "was comeing",
+              "was coming",
               "وَسکُمِِنگ",
               {
                 "fa": "من …",
@@ -6701,7 +6701,7 @@
             ],
             [
               "you",
-              "were comeing",
+              "were coming",
               "ورِکُمِِنگ",
               {
                 "fa": "تو …",
@@ -6710,7 +6710,7 @@
             ],
             [
               "he/she/it",
-              "was comeing",
+              "was coming",
               "وَسکُمِِنگ",
               {
                 "fa": "او …",
@@ -6719,7 +6719,7 @@
             ],
             [
               "we",
-              "were comeing",
+              "were coming",
               "ورِکُمِِنگ",
               {
                 "fa": "ما …",
@@ -6728,7 +6728,7 @@
             ],
             [
               "you (plural)",
-              "were comeing",
+              "were coming",
               "ورِکُمِِنگ",
               {
                 "fa": "شما …",
@@ -6737,7 +6737,7 @@
             ],
             [
               "they",
-              "were comeing",
+              "were coming",
               "ورِکُمِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -6927,7 +6927,7 @@
           "rows": [
             [
               "I",
-              "was fadeing",
+              "was fading",
               "وَسفَدِِنگ",
               {
                 "fa": "من …",
@@ -6936,7 +6936,7 @@
             ],
             [
               "you",
-              "were fadeing",
+              "were fading",
               "ورِفَدِِنگ",
               {
                 "fa": "تو …",
@@ -6945,7 +6945,7 @@
             ],
             [
               "he/she/it",
-              "was fadeing",
+              "was fading",
               "وَسفَدِِنگ",
               {
                 "fa": "او …",
@@ -6954,7 +6954,7 @@
             ],
             [
               "we",
-              "were fadeing",
+              "were fading",
               "ورِفَدِِنگ",
               {
                 "fa": "ما …",
@@ -6963,7 +6963,7 @@
             ],
             [
               "you (plural)",
-              "were fadeing",
+              "were fading",
               "ورِفَدِِنگ",
               {
                 "fa": "شما …",
@@ -6972,7 +6972,7 @@
             ],
             [
               "they",
-              "were fadeing",
+              "were fading",
               "ورِفَدِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -7017,9 +7017,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف met در حال ساده",
+          "titleFa": "صرف meet در حال ساده",
           "titleEn": "met — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -7038,7 +7038,7 @@
           "rows": [
             [
               "I",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -7046,7 +7046,7 @@
             ],
             [
               "you",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -7054,7 +7054,7 @@
             ],
             [
               "he / she / it",
-              "mets",
+              "meets",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -7062,7 +7062,7 @@
             ],
             [
               "we",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -7070,7 +7070,7 @@
             ],
             [
               "you (plural)",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -7078,7 +7078,7 @@
             ],
             [
               "they",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"

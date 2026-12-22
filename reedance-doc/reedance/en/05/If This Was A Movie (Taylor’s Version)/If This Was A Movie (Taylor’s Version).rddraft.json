@@ -3440,7 +3440,7 @@
           "rows": [
             [
               "I",
-              "beating",
+              "beat",
               "بیتِنگ",
               {
                 "fa": "من …",
@@ -3449,7 +3449,7 @@
             ],
             [
               "you",
-              "beating",
+              "beat",
               "بیتِنگ",
               {
                 "fa": "تو …",
@@ -3458,7 +3458,7 @@
             ],
             [
               "he/she/it",
-              "beatings",
+              "beats",
               "بیتِنگس",
               {
                 "fa": "او …",
@@ -3467,7 +3467,7 @@
             ],
             [
               "we",
-              "beating",
+              "beat",
               "بیتِنگ",
               {
                 "fa": "ما …",
@@ -3476,7 +3476,7 @@
             ],
             [
               "you (plural)",
-              "beating",
+              "beat",
               "بیتِنگ",
               {
                 "fa": "شما …",
@@ -3485,7 +3485,7 @@
             ],
             [
               "they",
-              "beating",
+              "beat",
               "بیتِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3518,7 +3518,7 @@
         {
           "titleFa": "صرف sound در حال ساده",
           "titleEn": "sound — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3588,7 +3588,7 @@
         {
           "titleFa": "گذشتهٔ سادهٔ sound",
           "titleEn": "sound — Simple past",
-          "introFa": "The simple past of sound is sounded.",
+          "introFa": "گذشتهٔ سادهٔ sound می‌شود sounded.",
           "introEn": "The simple past of sound is sounded.",
           "columns": [
             {
@@ -3858,7 +3858,7 @@
           "rows": [
             [
               "I",
-              "am reachinging",
+              "am reaching",
               "َمریچِنگِنگ",
               {
                 "fa": "من …",
@@ -3867,7 +3867,7 @@
             ],
             [
               "you",
-              "are reachinging",
+              "are reaching",
               "َرِریچِنگِنگ",
               {
                 "fa": "تو …",
@@ -3876,7 +3876,7 @@
             ],
             [
               "he/she/it",
-              "is reachinging",
+              "is reaching",
               "ِسریچِنگِنگ",
               {
                 "fa": "او …",
@@ -3885,7 +3885,7 @@
             ],
             [
               "we",
-              "are reachinging",
+              "are reaching",
               "َرِریچِنگِنگ",
               {
                 "fa": "ما …",
@@ -3894,7 +3894,7 @@
             ],
             [
               "you (plural)",
-              "are reachinging",
+              "are reaching",
               "َرِریچِنگِنگ",
               {
                 "fa": "شما …",
@@ -3903,7 +3903,7 @@
             ],
             [
               "they",
-              "are reachinging",
+              "are reaching",
               "َرِریچِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4320,8 +4320,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please bring the book back tomorrow.",
@@ -5502,7 +5502,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came — حال ساده",
+          "titleFa": "صرف come — حال ساده",
           "titleEn": "came — Present simple",
           "rowHeader": true,
           "columns": [
@@ -5526,7 +5526,7 @@
           "rows": [
             [
               "I",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "من …",
@@ -5535,7 +5535,7 @@
             ],
             [
               "you",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "تو …",
@@ -5544,7 +5544,7 @@
             ],
             [
               "he/she/it",
-              "cames",
+              "comes",
               "کَمِس",
               {
                 "fa": "او …",
@@ -5553,7 +5553,7 @@
             ],
             [
               "we",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "ما …",
@@ -5562,7 +5562,7 @@
             ],
             [
               "you (plural)",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "شما …",
@@ -5571,7 +5571,7 @@
             ],
             [
               "they",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "آن‌ها …",
@@ -6489,7 +6489,7 @@
           "rows": [
             [
               "I",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "من …",
@@ -6498,7 +6498,7 @@
             ],
             [
               "you",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "تو …",
@@ -6507,7 +6507,7 @@
             ],
             [
               "he/she/it",
-              "wrappeds",
+              "wraps",
               "ورَپپدس",
               {
                 "fa": "او …",
@@ -6516,7 +6516,7 @@
             ],
             [
               "we",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "ما …",
@@ -6525,7 +6525,7 @@
             ],
             [
               "you (plural)",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "شما …",
@@ -6534,7 +6534,7 @@
             ],
             [
               "they",
-              "wrapped",
+              "wrap",
               "ورَپپد",
               {
                 "fa": "آن‌ها …",
@@ -7040,7 +7040,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -7064,7 +7064,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -7073,7 +7073,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -7082,7 +7082,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -7091,7 +7091,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -7100,7 +7100,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -7109,7 +7109,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",
@@ -7329,7 +7329,7 @@
           "rows": [
             [
               "I",
-              "am moveing",
+              "am moving",
               "َممُوِِنگ",
               {
                 "fa": "من …",
@@ -7338,7 +7338,7 @@
             ],
             [
               "you",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "تو …",
@@ -7347,7 +7347,7 @@
             ],
             [
               "he/she/it",
-              "is moveing",
+              "is moving",
               "ِسمُوِِنگ",
               {
                 "fa": "او …",
@@ -7356,7 +7356,7 @@
             ],
             [
               "we",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "ما …",
@@ -7365,7 +7365,7 @@
             ],
             [
               "you (plural)",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "شما …",
@@ -7374,7 +7374,7 @@
             ],
             [
               "they",
-              "are moveing",
+              "are moving",
               "َرِمُوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -8053,7 +8053,7 @@
           "rows": [
             [
               "I",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "من …",
@@ -8062,7 +8062,7 @@
             ],
             [
               "you",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "تو …",
@@ -8071,7 +8071,7 @@
             ],
             [
               "he/she/it",
-              "lockeds",
+              "locks",
               "لُکدس",
               {
                 "fa": "او …",
@@ -8080,7 +8080,7 @@
             ],
             [
               "we",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "ما …",
@@ -8089,7 +8089,7 @@
             ],
             [
               "you (plural)",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "شما …",
@@ -8098,7 +8098,7 @@
             ],
             [
               "they",
-              "locked",
+              "lock",
               "لُکد",
               {
                 "fa": "آن‌ها …",

@@ -40,7 +40,7 @@
         },
         {
           "surface": "ayy",
-          "translationFa": "ayy",
+          "translationFa": "اِی",
           "translationEn": "ayy"
         }
       ]
@@ -321,7 +321,7 @@
       "tokens": [
         {
           "surface": "Slave",
-          "translationFa": "Slave",
+          "translationFa": "برده",
           "translationEn": "Slave"
         },
         {
@@ -394,7 +394,7 @@
         },
         {
           "surface": "(ayy)",
-          "translationFa": "(ayy)",
+          "translationFa": "(اِی)",
           "translationEn": "(ayy)"
         }
       ]
@@ -469,7 +469,7 @@
         },
         {
           "surface": "attitude",
-          "translationFa": "attitude",
+          "translationFa": "رفتار، برخورد",
           "translationEn": "attitude"
         }
       ]
@@ -500,17 +500,17 @@
         },
         {
           "surface": "'80s",
-          "translationFa": "'80s",
+          "translationFa": "دههٔ هشتاد",
           "translationEn": "'80s"
         },
         {
           "surface": "groove",
-          "translationFa": "groove",
+          "translationFa": "گروو",
           "translationEn": "groove"
         },
         {
           "surface": "(ayy)",
-          "translationFa": "(ayy)",
+          "translationFa": "(اِی)",
           "translationEn": "(ayy)"
         }
       ]
@@ -573,7 +573,7 @@
       "tokens": [
         {
           "surface": "Slave",
-          "translationFa": "Slave",
+          "translationFa": "برده",
           "translationEn": "Slave"
         },
         {
@@ -646,7 +646,7 @@
         },
         {
           "surface": "(ayy-ayy)",
-          "translationFa": "(ayy-ayy)",
+          "translationFa": "(اِی-اِی)",
           "translationEn": "(ayy-ayy)"
         }
       ]
@@ -715,7 +715,7 @@
         },
         {
           "surface": "attitude",
-          "translationFa": "attitude",
+          "translationFa": "رفتار، برخورد",
           "translationEn": "attitude"
         }
       ]
@@ -854,7 +854,7 @@
         },
         {
           "surface": "deny",
-          "translationFa": "deny",
+          "translationFa": "انکار",
           "translationEn": "deny"
         },
         {
@@ -1079,7 +1079,7 @@
       "tokens": [
         {
           "surface": "Early",
-          "translationFa": "Early",
+          "translationFa": "زود",
           "translationEn": "Early"
         },
         {
@@ -1090,7 +1090,7 @@
         },
         {
           "surface": "li-li-light",
-          "translationFa": "li-li-light",
+          "translationFa": "لی-لی-لایت",
           "translationEn": "li-li-light"
         }
       ]
@@ -1365,7 +1365,7 @@
       "tokens": [
         {
           "surface": "Slave",
-          "translationFa": "Slave",
+          "translationFa": "برده",
           "translationEn": "Slave"
         },
         {
@@ -1538,7 +1538,7 @@
         },
         {
           "surface": "attitude",
-          "translationFa": "attitude",
+          "translationFa": "رفتار، برخورد",
           "translationEn": "attitude"
         }
       ]
@@ -1569,17 +1569,17 @@
         },
         {
           "surface": "'80s",
-          "translationFa": "'80s",
+          "translationFa": "دههٔ هشتاد",
           "translationEn": "'80s"
         },
         {
           "surface": "groove",
-          "translationFa": "groove",
+          "translationFa": "گروو",
           "translationEn": "groove"
         },
         {
           "surface": "(ayy)",
-          "translationFa": "(ayy)",
+          "translationFa": "(اِی)",
           "translationEn": "(ayy)"
         }
       ]
@@ -1642,7 +1642,7 @@
       "tokens": [
         {
           "surface": "Slave",
-          "translationFa": "Slave",
+          "translationFa": "برده",
           "translationEn": "Slave"
         },
         {
@@ -1715,7 +1715,7 @@
         },
         {
           "surface": "(ayy-ayy)",
-          "translationFa": "(ayy-ayy)",
+          "translationFa": "(اِی-اِی)",
           "translationEn": "(ayy-ayy)"
         }
       ]
@@ -1776,7 +1776,7 @@
         },
         {
           "surface": "attitude",
-          "translationFa": "attitude",
+          "translationFa": "رفتار، برخورد",
           "translationEn": "attitude"
         }
       ]
@@ -1939,7 +1939,7 @@
         },
         {
           "surface": "deny",
-          "translationFa": "deny",
+          "translationFa": "انکار",
           "translationEn": "deny"
         },
         {
@@ -2214,12 +2214,12 @@
         },
         {
           "surface": "(woo,",
-          "translationFa": "(woo,",
+          "translationFa": "(وو،",
           "translationEn": "(woo,"
         },
         {
           "surface": "ayy)",
-          "translationFa": "ayy)",
+          "translationFa": "اِی)",
           "translationEn": "ayy)"
         }
       ]
@@ -2720,7 +2720,7 @@
       "ipa": "/kloʊzɪŋ/",
       "tables": [
         {
-          "titleFa": "صرف closing — حال ساده",
+          "titleFa": "صرف close — حال ساده",
           "titleEn": "closing — Present simple",
           "rowHeader": true,
           "columns": [
@@ -2744,7 +2744,7 @@
           "rows": [
             [
               "I",
-              "closing",
+              "close",
               "کلُسِنگ",
               {
                 "fa": "من …",
@@ -2753,7 +2753,7 @@
             ],
             [
               "you",
-              "closing",
+              "close",
               "کلُسِنگ",
               {
                 "fa": "تو …",
@@ -2762,7 +2762,7 @@
             ],
             [
               "he/she/it",
-              "closings",
+              "closes",
               "کلُسِنگس",
               {
                 "fa": "او …",
@@ -2771,7 +2771,7 @@
             ],
             [
               "we",
-              "closing",
+              "close",
               "کلُسِنگ",
               {
                 "fa": "ما …",
@@ -2780,7 +2780,7 @@
             ],
             [
               "you (plural)",
-              "closing",
+              "close",
               "کلُسِنگ",
               {
                 "fa": "شما …",
@@ -2789,7 +2789,7 @@
             ],
             [
               "they",
-              "closing",
+              "close",
               "کلُسِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3760,7 +3760,7 @@
       "ipa": "/bɪɡɪnz/",
       "tables": [
         {
-          "titleFa": "صرف begin — حال ساده",
+          "titleFa": "صرف begins — حال ساده",
           "titleEn": "Begin — Present simple",
           "columns": [
             {
@@ -3783,7 +3783,7 @@
           "rows": [
             [
               "I",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنم",
@@ -3792,7 +3792,7 @@
             ],
             [
               "you",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنی",
@@ -3801,7 +3801,7 @@
             ],
             [
               "he/she/it",
-              "begins",
+              "beginses",
               "بیگِنز",
               {
                 "fa": "می‌شروع کند",
@@ -3810,7 +3810,7 @@
             ],
             [
               "we",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنیم",
@@ -3819,7 +3819,7 @@
             ],
             [
               "you (plural)",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنید",
@@ -3828,7 +3828,7 @@
             ],
             [
               "they",
-              "begin",
+              "begins",
               "بیگِن",
               {
                 "fa": "می‌شروع کنند",
@@ -5919,7 +5919,7 @@
           "rows": [
             [
               "I",
-              "blinds",
+              "blind",
               "بلِندس",
               {
                 "fa": "من …",
@@ -5928,7 +5928,7 @@
             ],
             [
               "you",
-              "blinds",
+              "blind",
               "بلِندس",
               {
                 "fa": "تو …",
@@ -5937,7 +5937,7 @@
             ],
             [
               "he/she/it",
-              "blindses",
+              "blinds",
               "بلِندسِس",
               {
                 "fa": "او …",
@@ -5946,7 +5946,7 @@
             ],
             [
               "we",
-              "blinds",
+              "blind",
               "بلِندس",
               {
                 "fa": "ما …",
@@ -5955,7 +5955,7 @@
             ],
             [
               "you (plural)",
-              "blinds",
+              "blind",
               "بلِندس",
               {
                 "fa": "شما …",
@@ -5964,7 +5964,7 @@
             ],
             [
               "they",
-              "blinds",
+              "blind",
               "بلِندس",
               {
                 "fa": "آن‌ها …",
@@ -6019,7 +6019,7 @@
           "rows": [
             [
               "I",
-              "am prayinging",
+              "am praying",
               "َمپریِنگِنگ",
               {
                 "fa": "من …",
@@ -6028,7 +6028,7 @@
             ],
             [
               "you",
-              "are prayinging",
+              "are praying",
               "َرِپریِنگِنگ",
               {
                 "fa": "تو …",
@@ -6037,7 +6037,7 @@
             ],
             [
               "he/she/it",
-              "is prayinging",
+              "is praying",
               "ِسپریِنگِنگ",
               {
                 "fa": "او …",
@@ -6046,7 +6046,7 @@
             ],
             [
               "we",
-              "are prayinging",
+              "are praying",
               "َرِپریِنگِنگ",
               {
                 "fa": "ما …",
@@ -6055,7 +6055,7 @@
             ],
             [
               "you (plural)",
-              "are prayinging",
+              "are praying",
               "َرِپریِنگِنگ",
               {
                 "fa": "شما …",
@@ -6064,7 +6064,7 @@
             ],
             [
               "they",
-              "are prayinging",
+              "are praying",
               "َرِپریِنگِنگ",
               {
                 "fa": "آن‌ها …",

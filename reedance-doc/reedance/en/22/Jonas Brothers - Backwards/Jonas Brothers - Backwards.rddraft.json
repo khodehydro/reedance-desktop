@@ -388,7 +388,7 @@
         },
         {
           "surface": "throw",
-          "translationFa": "throw",
+          "translationFa": "پرت کردن",
           "translationEn": "throw"
         },
         {
@@ -473,7 +473,7 @@
         },
         {
           "surface": "fear",
-          "translationFa": "fear",
+          "translationFa": "ترس",
           "translationEn": "fear"
         },
         {
@@ -622,7 +622,7 @@
         },
         {
           "surface": "chest,",
-          "translationFa": "chest,",
+          "translationFa": "سینه،",
           "translationEn": "chest,"
         },
         {
@@ -683,7 +683,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -720,7 +720,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -821,7 +821,7 @@
         },
         {
           "surface": "replaying",
-          "translationFa": "replaying",
+          "translationFa": "پخش دوباره",
           "translationEn": "replaying"
         },
         {
@@ -912,7 +912,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -949,7 +949,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -1328,7 +1328,7 @@
         },
         {
           "surface": "chest,",
-          "translationFa": "chest,",
+          "translationFa": "سینه،",
           "translationEn": "chest,"
         },
         {
@@ -1389,7 +1389,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -1426,7 +1426,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -1527,7 +1527,7 @@
         },
         {
           "surface": "replaying",
-          "translationFa": "replaying",
+          "translationFa": "پخش دوباره",
           "translationEn": "replaying"
         },
         {
@@ -1618,7 +1618,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -1655,7 +1655,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -1680,7 +1680,7 @@
         },
         {
           "surface": "(ohh-oh),",
-          "translationFa": "(ohh-oh),",
+          "translationFa": "(اوه-اوه)،",
           "translationEn": "(ohh-oh),"
         },
         {
@@ -1717,12 +1717,12 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         },
         {
           "surface": "(ohh-oh)",
-          "translationFa": "(ohh-oh)",
+          "translationFa": "(اوه-اوه)",
           "translationEn": "(ohh-oh)"
         }
       ]
@@ -1759,7 +1759,7 @@
         },
         {
           "surface": "backwards",
-          "translationFa": "backwards",
+          "translationFa": "رو به عقب",
           "translationEn": "backwards"
         }
       ]
@@ -3207,7 +3207,7 @@
           "rows": [
             [
               "I",
-              "am geting",
+              "am getting",
               "َمجِتِنگ",
               {
                 "fa": "من …",
@@ -3216,7 +3216,7 @@
             ],
             [
               "you",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "تو …",
@@ -3225,7 +3225,7 @@
             ],
             [
               "he/she/it",
-              "is geting",
+              "is getting",
               "ِسجِتِنگ",
               {
                 "fa": "او …",
@@ -3234,7 +3234,7 @@
             ],
             [
               "we",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "ما …",
@@ -3243,7 +3243,7 @@
             ],
             [
               "you (plural)",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "شما …",
@@ -3252,7 +3252,7 @@
             ],
             [
               "they",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4465,7 +4465,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف lying — گذشتهٔ استمراری",
+          "titleFa": "صرف lie — گذشتهٔ استمراری",
           "titleEn": "lying — Past continuous",
           "rowHeader": true,
           "columns": [
@@ -4489,7 +4489,7 @@
           "rows": [
             [
               "I",
-              "was lyinging",
+              "was lying",
               "وَسلیِنگِنگ",
               {
                 "fa": "من …",
@@ -4498,7 +4498,7 @@
             ],
             [
               "you",
-              "were lyinging",
+              "were lying",
               "ورِلیِنگِنگ",
               {
                 "fa": "تو …",
@@ -4507,7 +4507,7 @@
             ],
             [
               "he/she/it",
-              "was lyinging",
+              "was lying",
               "وَسلیِنگِنگ",
               {
                 "fa": "او …",
@@ -4516,7 +4516,7 @@
             ],
             [
               "we",
-              "were lyinging",
+              "were lying",
               "ورِلیِنگِنگ",
               {
                 "fa": "ما …",
@@ -4525,7 +4525,7 @@
             ],
             [
               "you (plural)",
-              "were lyinging",
+              "were lying",
               "ورِلیِنگِنگ",
               {
                 "fa": "شما …",
@@ -4534,7 +4534,7 @@
             ],
             [
               "they",
-              "were lyinging",
+              "were lying",
               "ورِلیِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4716,7 +4716,7 @@
           "rows": [
             [
               "I",
-              "was moveing",
+              "was moving",
               "وَسمُوِِنگ",
               {
                 "fa": "من …",
@@ -4725,7 +4725,7 @@
             ],
             [
               "you",
-              "were moveing",
+              "were moving",
               "ورِمُوِِنگ",
               {
                 "fa": "تو …",
@@ -4734,7 +4734,7 @@
             ],
             [
               "he/she/it",
-              "was moveing",
+              "was moving",
               "وَسمُوِِنگ",
               {
                 "fa": "او …",
@@ -4743,7 +4743,7 @@
             ],
             [
               "we",
-              "were moveing",
+              "were moving",
               "ورِمُوِِنگ",
               {
                 "fa": "ما …",
@@ -4752,7 +4752,7 @@
             ],
             [
               "you (plural)",
-              "were moveing",
+              "were moving",
               "ورِمُوِِنگ",
               {
                 "fa": "شما …",
@@ -4761,7 +4761,7 @@
             ],
             [
               "they",
-              "were moveing",
+              "were moving",
               "ورِمُوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5728,7 +5728,7 @@
           "rows": [
             [
               "I",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "من …",
@@ -5737,7 +5737,7 @@
             ],
             [
               "you",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "تو …",
@@ -5746,7 +5746,7 @@
             ],
             [
               "he/she/it",
-              "beings",
+              "is",
               "بِِنگس",
               {
                 "fa": "او …",
@@ -5755,7 +5755,7 @@
             ],
             [
               "we",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "ما …",
@@ -5764,7 +5764,7 @@
             ],
             [
               "you (plural)",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "شما …",
@@ -5773,7 +5773,7 @@
             ],
             [
               "they",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5903,8 +5903,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",

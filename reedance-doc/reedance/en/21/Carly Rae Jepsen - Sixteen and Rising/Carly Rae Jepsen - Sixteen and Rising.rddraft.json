@@ -34,7 +34,7 @@
       "tokens": [
         {
           "surface": "Written",
-          "translationFa": "Written",
+          "translationFa": "نوشته‌شده",
           "translationEn": "Written"
         },
         {
@@ -51,7 +51,7 @@
         },
         {
           "surface": "horizon",
-          "translationFa": "horizon",
+          "translationFa": "افق",
           "translationEn": "horizon"
         }
       ]
@@ -226,7 +226,7 @@
         },
         {
           "surface": "dare,",
-          "translationFa": "dare,",
+          "translationFa": "جرأت،",
           "translationEn": "dare,"
         },
         {
@@ -243,7 +243,7 @@
         },
         {
           "surface": "dare",
-          "translationFa": "dare",
+          "translationFa": "جرأت",
           "translationEn": "dare"
         }
       ]
@@ -294,7 +294,7 @@
         },
         {
           "surface": "unafraid",
-          "translationFa": "unafraid",
+          "translationFa": "بی‌ترس",
           "translationEn": "unafraid"
         },
         {
@@ -305,7 +305,7 @@
         },
         {
           "surface": "unaware",
-          "translationFa": "unaware",
+          "translationFa": "ناآگاه",
           "translationEn": "unaware"
         }
       ]
@@ -404,7 +404,7 @@
         },
         {
           "surface": "island,",
-          "translationFa": "island,",
+          "translationFa": "جزیره،",
           "translationEn": "island,"
         },
         {
@@ -427,7 +427,7 @@
         },
         {
           "surface": "ferry",
-          "translationFa": "ferry",
+          "translationFa": "کشتی باری",
           "translationEn": "ferry"
         }
       ]
@@ -494,7 +494,7 @@
         },
         {
           "surface": "marry",
-          "translationFa": "marry",
+          "translationFa": "ازدواج کردن",
           "translationEn": "marry"
         }
       ]
@@ -667,7 +667,7 @@
         },
         {
           "surface": "ordinary",
-          "translationFa": "ordinary",
+          "translationFa": "معمولی",
           "translationEn": "ordinary"
         }
       ]
@@ -822,7 +822,7 @@
         },
         {
           "surface": "often",
-          "translationFa": "often",
+          "translationFa": "اغلب",
           "translationEn": "often"
         }
       ]
@@ -971,7 +971,7 @@
         },
         {
           "surface": "chew",
-          "translationFa": "chew",
+          "translationFa": "جویدن",
           "translationEn": "chew"
         },
         {
@@ -1020,7 +1020,7 @@
         },
         {
           "surface": "spit",
-          "translationFa": "spit",
+          "translationFa": "تف کردن",
           "translationEn": "spit"
         },
         {
@@ -1187,7 +1187,7 @@
         },
         {
           "surface": "hungry",
-          "translationFa": "hungry",
+          "translationFa": "گرسنه",
           "translationEn": "hungry"
         },
         {
@@ -1224,7 +1224,7 @@
         },
         {
           "surface": "mic",
-          "translationFa": "mic",
+          "translationFa": "میکروفون",
           "translationEn": "mic"
         },
         {
@@ -1291,7 +1291,7 @@
         },
         {
           "surface": "magazines",
-          "translationFa": "magazines",
+          "translationFa": "مجلات",
           "translationEn": "magazines"
         },
         {
@@ -1340,7 +1340,7 @@
         },
         {
           "surface": "dreamers",
-          "translationFa": "dreamers",
+          "translationFa": "رؤیاپردازان",
           "translationEn": "dreamers"
         }
       ]
@@ -1383,7 +1383,7 @@
         },
         {
           "surface": "business",
-          "translationFa": "business",
+          "translationFa": "کسب‌وکار",
           "translationEn": "business"
         },
         {
@@ -1452,7 +1452,7 @@
         },
         {
           "surface": "unafraid",
-          "translationFa": "unafraid",
+          "translationFa": "بی‌ترس",
           "translationEn": "unafraid"
         },
         {
@@ -1463,7 +1463,7 @@
         },
         {
           "surface": "unaware",
-          "translationFa": "unaware",
+          "translationFa": "ناآگاه",
           "translationEn": "unaware"
         }
       ]
@@ -1562,7 +1562,7 @@
         },
         {
           "surface": "island,",
-          "translationFa": "island,",
+          "translationFa": "جزیره،",
           "translationEn": "island,"
         },
         {
@@ -1585,7 +1585,7 @@
         },
         {
           "surface": "ferry",
-          "translationFa": "ferry",
+          "translationFa": "کشتی باری",
           "translationEn": "ferry"
         }
       ]
@@ -1652,7 +1652,7 @@
         },
         {
           "surface": "marry",
-          "translationFa": "marry",
+          "translationFa": "ازدواج کردن",
           "translationEn": "marry"
         }
       ]
@@ -1825,7 +1825,7 @@
         },
         {
           "surface": "ordinary",
-          "translationFa": "ordinary",
+          "translationFa": "معمولی",
           "translationEn": "ordinary"
         }
       ]
@@ -1980,7 +1980,7 @@
         },
         {
           "surface": "often",
-          "translationFa": "often",
+          "translationFa": "اغلب",
           "translationEn": "often"
         }
       ]
@@ -2129,7 +2129,7 @@
         },
         {
           "surface": "chew",
-          "translationFa": "chew",
+          "translationFa": "جویدن",
           "translationEn": "chew"
         },
         {
@@ -2178,7 +2178,7 @@
         },
         {
           "surface": "spit",
-          "translationFa": "spit",
+          "translationFa": "تف کردن",
           "translationEn": "spit"
         },
         {
@@ -2905,7 +2905,7 @@
           "rows": [
             [
               "I",
-              "was riseing",
+              "was rising",
               "وَسرِسِِنگ",
               {
                 "fa": "من …",
@@ -2914,7 +2914,7 @@
             ],
             [
               "you",
-              "were riseing",
+              "were rising",
               "ورِرِسِِنگ",
               {
                 "fa": "تو …",
@@ -2923,7 +2923,7 @@
             ],
             [
               "he/she/it",
-              "was riseing",
+              "was rising",
               "وَسرِسِِنگ",
               {
                 "fa": "او …",
@@ -2932,7 +2932,7 @@
             ],
             [
               "we",
-              "were riseing",
+              "were rising",
               "ورِرِسِِنگ",
               {
                 "fa": "ما …",
@@ -2941,7 +2941,7 @@
             ],
             [
               "you (plural)",
-              "were riseing",
+              "were rising",
               "ورِرِسِِنگ",
               {
                 "fa": "شما …",
@@ -2950,7 +2950,7 @@
             ],
             [
               "they",
-              "were riseing",
+              "were rising",
               "ورِرِسِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3388,7 +3388,7 @@
           "rows": [
             [
               "I",
-              "was surviveing",
+              "was surviving",
               "وَسسُروِوِِنگ",
               {
                 "fa": "من …",
@@ -3397,7 +3397,7 @@
             ],
             [
               "you",
-              "were surviveing",
+              "were surviving",
               "ورِسُروِوِِنگ",
               {
                 "fa": "تو …",
@@ -3406,7 +3406,7 @@
             ],
             [
               "he/she/it",
-              "was surviveing",
+              "was surviving",
               "وَسسُروِوِِنگ",
               {
                 "fa": "او …",
@@ -3415,7 +3415,7 @@
             ],
             [
               "we",
-              "were surviveing",
+              "were surviving",
               "ورِسُروِوِِنگ",
               {
                 "fa": "ما …",
@@ -3424,7 +3424,7 @@
             ],
             [
               "you (plural)",
-              "were surviveing",
+              "were surviving",
               "ورِسُروِوِِنگ",
               {
                 "fa": "شما …",
@@ -3433,7 +3433,7 @@
             ],
             [
               "they",
-              "were surviveing",
+              "were surviving",
               "ورِسُروِوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3578,7 +3578,7 @@
       "ipa": "/nuː/",
       "tables": [
         {
-          "titleFa": "صرف knew — حال ساده",
+          "titleFa": "صرف know — حال ساده",
           "titleEn": "knew — Present simple",
           "rowHeader": true,
           "columns": [
@@ -3602,7 +3602,7 @@
           "rows": [
             [
               "I",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "من …",
@@ -3611,7 +3611,7 @@
             ],
             [
               "you",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "تو …",
@@ -3620,7 +3620,7 @@
             ],
             [
               "he/she/it",
-              "knews",
+              "knows",
               "کنِوس",
               {
                 "fa": "او …",
@@ -3629,7 +3629,7 @@
             ],
             [
               "we",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "ما …",
@@ -3638,7 +3638,7 @@
             ],
             [
               "you (plural)",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "شما …",
@@ -3647,7 +3647,7 @@
             ],
             [
               "they",
-              "knew",
+              "know",
               "کنِو",
               {
                 "fa": "آن‌ها …",
@@ -4859,7 +4859,7 @@
           "rows": [
             [
               "I",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "من …",
@@ -4868,7 +4868,7 @@
             ],
             [
               "you",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "تو …",
@@ -4877,7 +4877,7 @@
             ],
             [
               "he/she/it",
-              "wanteds",
+              "wants",
               "وَنتدس",
               {
                 "fa": "او …",
@@ -4886,7 +4886,7 @@
             ],
             [
               "we",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "ما …",
@@ -4895,7 +4895,7 @@
             ],
             [
               "you (plural)",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "شما …",
@@ -4904,7 +4904,7 @@
             ],
             [
               "they",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "آن‌ها …",
@@ -6033,7 +6033,7 @@
           "rows": [
             [
               "I",
-              "was hopeing",
+              "was hoping",
               "وَسهُپِِنگ",
               {
                 "fa": "من …",
@@ -6042,7 +6042,7 @@
             ],
             [
               "you",
-              "were hopeing",
+              "were hoping",
               "ورِهُپِِنگ",
               {
                 "fa": "تو …",
@@ -6051,7 +6051,7 @@
             ],
             [
               "he/she/it",
-              "was hopeing",
+              "was hoping",
               "وَسهُپِِنگ",
               {
                 "fa": "او …",
@@ -6060,7 +6060,7 @@
             ],
             [
               "we",
-              "were hopeing",
+              "were hoping",
               "ورِهُپِِنگ",
               {
                 "fa": "ما …",
@@ -6069,7 +6069,7 @@
             ],
             [
               "you (plural)",
-              "were hopeing",
+              "were hoping",
               "ورِهُپِِنگ",
               {
                 "fa": "شما …",
@@ -6078,7 +6078,7 @@
             ],
             [
               "they",
-              "were hopeing",
+              "were hoping",
               "ورِهُپِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -6201,8 +6201,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please come back later.",
@@ -6546,7 +6546,7 @@
       "ipa": "/kɛpt/",
       "tables": [
         {
-          "titleFa": "صرف kept — حال ساده",
+          "titleFa": "صرف keep — حال ساده",
           "titleEn": "kept — Present simple",
           "rowHeader": true,
           "columns": [
@@ -6570,7 +6570,7 @@
           "rows": [
             [
               "I",
-              "kept",
+              "keep",
               "کِپت",
               {
                 "fa": "من …",
@@ -6579,7 +6579,7 @@
             ],
             [
               "you",
-              "kept",
+              "keep",
               "کِپت",
               {
                 "fa": "تو …",
@@ -6588,7 +6588,7 @@
             ],
             [
               "he/she/it",
-              "kepts",
+              "keeps",
               "کِپتس",
               {
                 "fa": "او …",
@@ -6597,7 +6597,7 @@
             ],
             [
               "we",
-              "kept",
+              "keep",
               "کِپت",
               {
                 "fa": "ما …",
@@ -6606,7 +6606,7 @@
             ],
             [
               "you (plural)",
-              "kept",
+              "keep",
               "کِپت",
               {
                 "fa": "شما …",
@@ -6615,7 +6615,7 @@
             ],
             [
               "they",
-              "kept",
+              "keep",
               "کِپت",
               {
                 "fa": "آن‌ها …",
@@ -7171,7 +7171,7 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came — حال ساده",
+          "titleFa": "صرف come — حال ساده",
           "titleEn": "came — Present simple",
           "rowHeader": true,
           "columns": [
@@ -7195,7 +7195,7 @@
           "rows": [
             [
               "I",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "من …",
@@ -7204,7 +7204,7 @@
             ],
             [
               "you",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "تو …",
@@ -7213,7 +7213,7 @@
             ],
             [
               "he/she/it",
-              "cames",
+              "comes",
               "کَمِس",
               {
                 "fa": "او …",
@@ -7222,7 +7222,7 @@
             ],
             [
               "we",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "ما …",
@@ -7231,7 +7231,7 @@
             ],
             [
               "you (plural)",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "شما …",
@@ -7240,7 +7240,7 @@
             ],
             [
               "they",
-              "came",
+              "come",
               "کَمِ",
               {
                 "fa": "آن‌ها …",

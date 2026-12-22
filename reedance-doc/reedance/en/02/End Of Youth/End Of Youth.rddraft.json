@@ -5936,99 +5936,14 @@
       "translationEn": "back",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
         "translationFa": "زود برگرد.",
         "translationEn": "Come back soon."
       },
-      "tables": [
-        {
-          "titleFa": "صرف back — حال ساده",
-          "titleEn": "Back — Present simple",
-          "columns": [
-            {
-              "fa": "ضمیر",
-              "en": "Pronoun"
-            },
-            {
-              "fa": "شکل",
-              "en": "Form"
-            },
-            {
-              "fa": "تلفظ فارسی",
-              "en": "Persian reading"
-            },
-            {
-              "fa": "معنی",
-              "en": "Meaning"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص من",
-                "en": "I back"
-              }
-            ],
-            [
-              "you",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص تو",
-                "en": "you back"
-              }
-            ],
-            [
-              "he/she/it",
-              "backs",
-              "بَکس",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص او",
-                "en": "he/she/it backs"
-              }
-            ],
-            [
-              "we",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص ما",
-                "en": "we back"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص شما",
-                "en": "you (plural) back"
-              }
-            ],
-            [
-              "they",
-              "back",
-              "بَک",
-              {
-                "fa": "پشت / برگشتن، مطابق شخص اونا",
-                "en": "they back"
-              }
-            ]
-          ],
-          "rowHeader": true,
-          "introFa": "جدول شکل‌های back را در حال ساده نشان می‌دهد؛ در آهنگ این واژه در موقعیت‌هایی آمده که صرف کامل نمی‌شود.",
-          "introEn": "The table shows back in the present simple; in the song the word appears where the verb is not fully inflected.",
-          "footerFa": "back – backed – backed.",
-          "footerEn": "Principal parts: back – backed – backed."
-        }
-      ],
       "synonyms": [
         {
           "text": "backward",
@@ -7503,7 +7418,7 @@
       "ipa": "/ɡɛts/",
       "tables": [
         {
-          "titleFa": "صرف get — حال ساده",
+          "titleFa": "صرف gets — حال ساده",
           "titleEn": "Get — Present simple",
           "columns": [
             {
@@ -7526,7 +7441,7 @@
           "rows": [
             [
               "I",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص من",
@@ -7535,7 +7450,7 @@
             ],
             [
               "you",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص تو",
@@ -7544,7 +7459,7 @@
             ],
             [
               "he/she/it",
-              "gets",
+              "getses",
               "گِتس",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص او",
@@ -7553,7 +7468,7 @@
             ],
             [
               "we",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص ما",
@@ -7562,7 +7477,7 @@
             ],
             [
               "you (plural)",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص شما",
@@ -7571,7 +7486,7 @@
             ],
             [
               "they",
-              "get",
+              "gets",
               "گِت",
               {
                 "fa": "می‌شه / به‌دست می‌آوردن، مطابق شخص اونا",
@@ -8856,7 +8771,7 @@
       "ipa": "/stɑːɹts/",
       "tables": [
         {
-          "titleFa": "صرف start — حال ساده",
+          "titleFa": "صرف starts — حال ساده",
           "titleEn": "Start — Present simple",
           "columns": [
             {
@@ -8879,7 +8794,7 @@
           "rows": [
             [
               "I",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنم",
@@ -8888,7 +8803,7 @@
             ],
             [
               "you",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنی",
@@ -8897,7 +8812,7 @@
             ],
             [
               "he/she/it",
-              "starts",
+              "startses",
               "ستارتس",
               {
                 "fa": "می‌شروع کند",
@@ -8906,7 +8821,7 @@
             ],
             [
               "we",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنیم",
@@ -8915,7 +8830,7 @@
             ],
             [
               "you (plural)",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنید",
@@ -8924,7 +8839,7 @@
             ],
             [
               "they",
-              "start",
+              "starts",
               "ستارت",
               {
                 "fa": "می‌شروع کنند",

@@ -3460,7 +3460,7 @@
           "rows": [
             [
               "I",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "من …",
@@ -3469,7 +3469,7 @@
             ],
             [
               "you",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "تو …",
@@ -3478,7 +3478,7 @@
             ],
             [
               "he/she/it",
-              "watchings",
+              "watches",
               "وَتچِنگس",
               {
                 "fa": "او …",
@@ -3487,7 +3487,7 @@
             ],
             [
               "we",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "ما …",
@@ -3496,7 +3496,7 @@
             ],
             [
               "you (plural)",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "شما …",
@@ -3505,7 +3505,7 @@
             ],
             [
               "they",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3877,7 +3877,7 @@
           "rows": [
             [
               "I",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "من …",
@@ -3886,7 +3886,7 @@
             ],
             [
               "you",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "تو …",
@@ -3895,7 +3895,7 @@
             ],
             [
               "he/she/it",
-              "beings",
+              "is",
               "بِِنگس",
               {
                 "fa": "او …",
@@ -3904,7 +3904,7 @@
             ],
             [
               "we",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "ما …",
@@ -3913,7 +3913,7 @@
             ],
             [
               "you (plural)",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "شما …",
@@ -3922,7 +3922,7 @@
             ],
             [
               "they",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4089,8 +4089,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please bring the book back tomorrow.",
@@ -4631,7 +4631,7 @@
           "rows": [
             [
               "I",
-              "am dreaminging",
+              "am dreaming",
               "َمدریمِنگِنگ",
               {
                 "fa": "من …",
@@ -4640,7 +4640,7 @@
             ],
             [
               "you",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "تو …",
@@ -4649,7 +4649,7 @@
             ],
             [
               "he/she/it",
-              "is dreaminging",
+              "is dreaming",
               "ِسدریمِنگِنگ",
               {
                 "fa": "او …",
@@ -4658,7 +4658,7 @@
             ],
             [
               "we",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "ما …",
@@ -4667,7 +4667,7 @@
             ],
             [
               "you (plural)",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "شما …",
@@ -4676,7 +4676,7 @@
             ],
             [
               "they",
-              "are dreaminging",
+              "are dreaming",
               "َرِدریمِنگِنگ",
               {
                 "fa": "آن‌ها …",

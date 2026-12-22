@@ -2081,7 +2081,7 @@
           "rows": [
             [
               "I",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "من …",
@@ -2090,7 +2090,7 @@
             ],
             [
               "you",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "تو …",
@@ -2099,7 +2099,7 @@
             ],
             [
               "he/she/it",
-              "changeds",
+              "changes",
               "چَنگدس",
               {
                 "fa": "او …",
@@ -2108,7 +2108,7 @@
             ],
             [
               "we",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "ما …",
@@ -2117,7 +2117,7 @@
             ],
             [
               "you (plural)",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "شما …",
@@ -2126,7 +2126,7 @@
             ],
             [
               "they",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "آن‌ها …",
@@ -3345,7 +3345,7 @@
           "rows": [
             [
               "I",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "من …",
@@ -3354,7 +3354,7 @@
             ],
             [
               "you",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "تو …",
@@ -3363,7 +3363,7 @@
             ],
             [
               "he/she/it",
-              "watchings",
+              "watches",
               "وَتچِنگس",
               {
                 "fa": "او …",
@@ -3372,7 +3372,7 @@
             ],
             [
               "we",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "ما …",
@@ -3381,7 +3381,7 @@
             ],
             [
               "you (plural)",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "شما …",
@@ -3390,7 +3390,7 @@
             ],
             [
               "they",
-              "watching",
+              "watch",
               "وَتچِنگ",
               {
                 "fa": "آن‌ها …",
@@ -4389,8 +4389,8 @@
       "translationEn": "toward the rear; returning",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "قید / حرفِ اضافه",
-      "partEn": "adverb / particle",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "blue",
       "example": {
         "text": "Please bring the book back tomorrow.",
@@ -4503,9 +4503,9 @@
       },
       "tables": [
         {
-          "titleFa": "صرف met در حال ساده",
+          "titleFa": "صرف meet در حال ساده",
           "titleEn": "met — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -4524,7 +4524,7 @@
           "rows": [
             [
               "I",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -4532,7 +4532,7 @@
             ],
             [
               "you",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -4540,7 +4540,7 @@
             ],
             [
               "he / she / it",
-              "mets",
+              "meets",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -4548,7 +4548,7 @@
             ],
             [
               "we",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -4556,7 +4556,7 @@
             ],
             [
               "you (plural)",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -4564,7 +4564,7 @@
             ],
             [
               "they",
-              "met",
+              "meet",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -4779,7 +4779,7 @@
           "rows": [
             [
               "I",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "من …",
@@ -4788,7 +4788,7 @@
             ],
             [
               "you",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "تو …",
@@ -4797,7 +4797,7 @@
             ],
             [
               "he/she/it",
-              "burnings",
+              "burns",
               "بُرنِنگس",
               {
                 "fa": "او …",
@@ -4806,7 +4806,7 @@
             ],
             [
               "we",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "ما …",
@@ -4815,7 +4815,7 @@
             ],
             [
               "you (plural)",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "شما …",
@@ -4824,7 +4824,7 @@
             ],
             [
               "they",
-              "burning",
+              "burn",
               "بُرنِنگ",
               {
                 "fa": "آن‌ها …",

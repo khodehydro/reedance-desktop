@@ -2302,7 +2302,7 @@
         {
           "titleFa": "صرف have در حال ساده",
           "titleEn": "have — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -2443,7 +2443,7 @@
         {
           "titleFa": "صرف not در حال ساده",
           "titleEn": "not — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -2586,79 +2586,6 @@
           "translationFa": "به‌خوبی",
           "translationEn": "in a good or satisfactory way"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف well در حال ساده",
-          "titleEn": "well — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "well",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "well",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "wells",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "well",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "well",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "well",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -2682,79 +2609,6 @@
           "text": "therefore",
           "translationFa": "بنابراین",
           "translationEn": "for that reason"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف so در حال ساده",
-          "titleEn": "so — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "so",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "so",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "sos",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "so",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "so",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "so",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -2780,79 +2634,6 @@
           "translationFa": "فقط؛ به‌سادگی",
           "translationEn": "only or simply"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف just در حال ساده",
-          "titleEn": "just — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "just",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "just",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "justs",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "just",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "just",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "just",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -2877,79 +2658,6 @@
           "translationFa": "در حال حاضر",
           "translationEn": "at the present time"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف now در حال ساده",
-          "titleEn": "now — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "now",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "now",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "nows",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "now",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "now",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "now",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -2972,7 +2680,7 @@
         {
           "titleFa": "صرف when در حال ساده",
           "titleEn": "when — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3096,7 +2804,7 @@
         {
           "titleFa": "صرف how در حال ساده",
           "titleEn": "how — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3312,7 +3020,7 @@
         {
           "titleFa": "صرف more در حال ساده",
           "titleEn": "more — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3404,79 +3112,6 @@
           "translationFa": "بسیار؛ به‌شدت",
           "translationEn": "to a high degree"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف very در حال ساده",
-          "titleEn": "very — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "very",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "very",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "verys",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "very",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "very",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "very",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -3500,79 +3135,6 @@
           "text": "excessively",
           "translationFa": "بیش از اندازه",
           "translationEn": "more than is appropriate"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف too در حال ساده",
-          "titleEn": "too — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "too",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "too",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "toos",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "too",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "too",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "too",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -3598,79 +3160,6 @@
           "translationFa": "همچنین",
           "translationEn": "in addition"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف also در حال ساده",
-          "titleEn": "also — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "also",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "also",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "alsos",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "also",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "also",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "also",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -3695,79 +3184,6 @@
           "translationFa": "فقط؛ تنها",
           "translationEn": "with no one or nothing else included"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف only در حال ساده",
-          "titleEn": "only — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "only",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "only",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "onlys",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "only",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "only",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "only",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -3791,79 +3207,6 @@
           "text": "yet",
           "translationFa": "هنوز",
           "translationEn": "up to the present time"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف still در حال ساده",
-          "titleEn": "still — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "still",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "still",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "stills",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "still",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "still",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "still",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -3894,7 +3237,7 @@
         {
           "titleFa": "صرف up در حال ساده",
           "titleEn": "up — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3991,7 +3334,7 @@
         {
           "titleFa": "صرف down در حال ساده",
           "titleEn": "down — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -4088,7 +3431,7 @@
         {
           "titleFa": "صرف out در حال ساده",
           "titleEn": "out — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -4219,7 +3562,7 @@
         {
           "titleFa": "صرف over در حال ساده",
           "titleEn": "over — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -4333,7 +3676,7 @@
         {
           "titleFa": "صرف then در حال ساده",
           "titleEn": "then — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -4425,79 +3768,6 @@
           "translationFa": "آنجا",
           "translationEn": "at that location"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف there در حال ساده",
-          "titleEn": "there — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "there",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "there",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "theres",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "there",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "there",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "there",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -4521,79 +3791,6 @@
           "text": "in this place",
           "translationFa": "اینجا",
           "translationEn": "at this location"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف here در حال ساده",
-          "titleEn": "here — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "here",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "here",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "heres",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "here",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "here",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "here",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -4624,7 +3821,7 @@
         {
           "titleFa": "صرف love در حال ساده",
           "titleEn": "love — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -4749,79 +3946,6 @@
           "text": "house",
           "translationFa": "خانه",
           "translationEn": "the place where someone lives"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف home در حال ساده",
-          "titleEn": "home — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "home",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "home",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "homes",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "home",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "home",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "home",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -4995,7 +4119,7 @@
         {
           "titleFa": "صرف live در حال ساده",
           "titleEn": "live — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5218,7 +4342,7 @@
         {
           "titleFa": "صرف play در حال ساده",
           "titleEn": "play — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5315,7 +4439,7 @@
         {
           "titleFa": "صرف find در حال ساده",
           "titleEn": "find — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5429,7 +4553,7 @@
         {
           "titleFa": "صرف take در حال ساده",
           "titleEn": "take — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5543,7 +4667,7 @@
         {
           "titleFa": "صرف kiss در حال ساده",
           "titleEn": "kiss — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5672,8 +4796,8 @@
       "translationEn": "back",
       "ipa": "/bæk/",
       "faReading": "بَک",
-      "partFa": "اسم / قید / فعل",
-      "partEn": "noun / adverb / verb",
+      "partFa": "اسم / قید",
+      "partEn": "noun / adverb",
       "tone": "apricot",
       "example": {
         "text": "Come back soon.",
@@ -5685,79 +4809,6 @@
           "text": "return",
           "translationFa": "برگشتن",
           "translationEn": "to go or come back"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف back در حال ساده",
-          "titleEn": "back — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "back",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "back",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "backs",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "back",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "back",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "back",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -5788,7 +4839,7 @@
         {
           "titleFa": "صرف work در حال ساده",
           "titleEn": "work — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5885,7 +4936,7 @@
         {
           "titleFa": "صرف before در حال ساده",
           "titleEn": "before — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -5982,7 +5033,7 @@
         {
           "titleFa": "صرف off در حال ساده",
           "titleEn": "off — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -6079,7 +5130,7 @@
         {
           "titleFa": "صرف place در حال ساده",
           "titleEn": "place — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -6176,7 +5227,7 @@
         {
           "titleFa": "صرف tell در حال ساده",
           "titleEn": "tell — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -6314,7 +5365,7 @@
         {
           "titleFa": "صرف keep در حال ساده",
           "titleEn": "keep — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -6411,7 +5462,7 @@
         {
           "titleFa": "صرف make در حال ساده",
           "titleEn": "make — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -6508,7 +5559,7 @@
         {
           "titleFa": "صرف hope در حال ساده",
           "titleEn": "hope — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -6605,7 +5656,7 @@
         {
           "titleFa": "صرف think در حال ساده",
           "titleEn": "think — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -6697,79 +5748,6 @@
           "translationFa": "درست",
           "translationEn": "free from error"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف right در حال ساده",
-          "titleEn": "right — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "right",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "right",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "rights",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "right",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "right",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "right",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -6793,79 +5771,6 @@
           "text": "difficult",
           "translationFa": "سخت",
           "translationEn": "not easy to do"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف hard در حال ساده",
-          "titleEn": "hard — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "hard",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "hard",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "hards",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "hard",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "hard",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "hard",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -6896,7 +5801,7 @@
         {
           "titleFa": "صرف loud در حال ساده",
           "titleEn": "loud — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -7061,7 +5966,7 @@
         {
           "titleFa": "صرف break در آینده",
           "titleEn": "break — Future with will",
-          "introFa": "After will, every subject uses will + the base verb.",
+          "introFa": "بعد از will، برای همهٔ فاعل‌ها will + فعل پایه می‌آید.",
           "introEn": "After will, every subject uses will + the base verb.",
           "columns": [
             {
@@ -7182,7 +6087,7 @@
         {
           "titleFa": "صرف know در حال ساده",
           "titleEn": "know — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -7279,7 +6184,7 @@
         {
           "titleFa": "صرف feel در حال ساده",
           "titleEn": "feel — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -7376,7 +6281,7 @@
         {
           "titleFa": "صرف heal در آینده",
           "titleEn": "heal — Future with will",
-          "introFa": "After will, every subject uses will + the base verb.",
+          "introFa": "بعد از will، برای همهٔ فاعل‌ها will + فعل پایه می‌آید.",
           "introEn": "After will, every subject uses will + the base verb.",
           "columns": [
             {
@@ -7473,7 +6378,7 @@
         {
           "titleFa": "صرف jumped در گذشتهٔ ساده",
           "titleEn": "jumped — Past simple",
-          "introFa": "The simple past form is the same for every subject.",
+          "introFa": "شکلِ گذشتهٔ ساده برای همهٔ فاعل‌ها یکسان است.",
           "introEn": "The simple past form is the same for every subject.",
           "columns": [
             {
@@ -7594,7 +6499,7 @@
         {
           "titleFa": "صرف maybe در حال ساده",
           "titleEn": "maybe — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -7686,79 +6591,6 @@
           "translationFa": "هرگز",
           "translationEn": "at no time"
         }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف never در حال ساده",
-          "titleEn": "never — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "never",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "never",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "nevers",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "never",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "never",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "never",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
-        }
       ]
     },
     {
@@ -7812,7 +6644,7 @@
         {
           "titleFa": "صرف say در حال ساده",
           "titleEn": "say — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -7981,7 +6813,7 @@
         {
           "titleFa": "صرف need در حال ساده",
           "titleEn": "need — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -8072,79 +6904,6 @@
           "text": "constantly",
           "translationFa": "همیشه؛ پیوسته",
           "translationEn": "at all times or very often"
-        }
-      ],
-      "tables": [
-        {
-          "titleFa": "صرف always در حال ساده",
-          "titleEn": "always — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
-          "introEn": "In the simple present, add -s or -es with he, she, or it.",
-          "columns": [
-            {
-              "fa": "فاعل",
-              "en": "Subject"
-            },
-            {
-              "fa": "صورت فعل",
-              "en": "Verb form"
-            },
-            {
-              "fa": "یادداشت",
-              "en": "Note"
-            }
-          ],
-          "rows": [
-            [
-              "I",
-              "always",
-              {
-                "fa": "صورت فعل برای I",
-                "en": "verb form with I"
-              }
-            ],
-            [
-              "you",
-              "always",
-              {
-                "fa": "صورت فعل برای you",
-                "en": "verb form with you"
-              }
-            ],
-            [
-              "he / she / it",
-              "alwayss",
-              {
-                "fa": "صورت فعل برای he / she / it",
-                "en": "verb form with he / she / it"
-              }
-            ],
-            [
-              "we",
-              "always",
-              {
-                "fa": "صورت فعل برای we",
-                "en": "verb form with we"
-              }
-            ],
-            [
-              "you (plural)",
-              "always",
-              {
-                "fa": "صورت فعل برای you (plural)",
-                "en": "verb form with you (plural)"
-              }
-            ],
-            [
-              "they",
-              "always",
-              {
-                "fa": "صورت فعل برای they",
-                "en": "verb form with they"
-              }
-            ]
-          ],
-          "rowHeader": true
         }
       ]
     },
@@ -8247,7 +7006,7 @@
         {
           "titleFa": "صرف breathe در حال ساده",
           "titleEn": "breathe — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -8390,9 +7149,9 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف came در گذشتهٔ ساده",
+          "titleFa": "صرف come در گذشتهٔ ساده",
           "titleEn": "came — Past simple",
-          "introFa": "The simple past form is the same for every subject.",
+          "introFa": "شکلِ گذشتهٔ ساده برای همهٔ فاعل‌ها یکسان است.",
           "introEn": "The simple past form is the same for every subject.",
           "columns": [
             {
@@ -8506,7 +7265,7 @@
         {
           "titleFa": "صرف crash در حال ساده",
           "titleEn": "crash — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -8637,7 +7396,7 @@
         {
           "titleFa": "صرف fall در حال ساده",
           "titleEn": "fall — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -8773,9 +7532,9 @@
       ],
       "tables": [
         {
-          "titleFa": "صرف left در گذشتهٔ ساده",
+          "titleFa": "صرف leave در گذشتهٔ ساده",
           "titleEn": "left — Past simple",
-          "introFa": "The simple past form is the same for every subject.",
+          "introFa": "شکلِ گذشتهٔ ساده برای همهٔ فاعل‌ها یکسان است.",
           "introEn": "The simple past form is the same for every subject.",
           "columns": [
             {
@@ -8899,7 +7658,7 @@
         {
           "titleFa": "صرف peeled در گذشتهٔ ساده",
           "titleEn": "peeled — Past simple",
-          "introFa": "The simple past form is the same for every subject.",
+          "introFa": "شکلِ گذشتهٔ ساده برای همهٔ فاعل‌ها یکسان است.",
           "introEn": "The simple past form is the same for every subject.",
           "columns": [
             {
@@ -8989,7 +7748,7 @@
         {
           "titleFa": "صرف remind در حال ساده",
           "titleEn": "remind — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -9079,7 +7838,7 @@
         {
           "titleFa": "صرف rush در حال ساده",
           "titleEn": "rush — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -9193,7 +7952,7 @@
         {
           "titleFa": "صرف stayed در گذشتهٔ ساده",
           "titleEn": "stayed — Past simple",
-          "introFa": "The simple past form is the same for every subject.",
+          "introFa": "شکلِ گذشتهٔ ساده برای همهٔ فاعل‌ها یکسان است.",
           "introEn": "The simple past form is the same for every subject.",
           "columns": [
             {
@@ -9548,7 +8307,7 @@
     {
       "id": "n-theme",
       "kind": "usage",
-      "titleFa": "keep your eyes peeled",
+      "titleFa": "چشمات رو خوب باز نگه دار",
       "titleEn": "Keep your eyes peeled",
       "bodyFa": "keep your eyes peeled یعنی حواست جمع باشه و خوب نگاه کن؛ peeled اینجا معنی پوست‌کنده نمی‌دهد. این ترکیب محاوره‌ای برای هوشیارماندن و مراقب چیزی بودن است.",
       "bodyEn": "Keep your eyes peeled means stay alert and watch carefully; peeled is not literal.",
@@ -9582,7 +8341,7 @@
     {
       "id": "n-imagery",
       "kind": "usage",
-      "titleFa": "last call",
+      "titleFa": "آخرین زنگ",
       "titleEn": "Last call",
       "bodyFa": "last call معمولاً آخرین فرصت سفارش پیش از بسته‌شدن بار است. در بافت‌های دیگر می‌تواند به آخرین فرصت برای انجام کاری هم اشاره کند.",
       "bodyEn": "Last call is usually the final chance to order before a bar closes; more broadly, it can mean a final opportunity.",

@@ -46,7 +46,7 @@
         },
         {
           "surface": "shadow",
-          "translationFa": "shadow",
+          "translationFa": "سایه",
           "translationEn": "shadow"
         },
         {
@@ -63,7 +63,7 @@
         },
         {
           "surface": "hostage?",
-          "translationFa": "hostage?",
+          "translationFa": "گروگان؟",
           "translationEn": "hostage?"
         }
       ]
@@ -262,7 +262,7 @@
         },
         {
           "surface": "fear",
-          "translationFa": "fear",
+          "translationFa": "ترس",
           "translationEn": "fear"
         },
         {
@@ -510,12 +510,12 @@
     {
       "id": "line-9",
       "text": "Oh-oh-oh-oh",
-      "translationFa": "(آه-آه-آه-آه)",
+      "translationFa": "آه-آه-آه-آه",
       "translationEn": "Oh-oh-oh-oh",
       "tokens": [
         {
           "surface": "Oh-oh-oh-oh",
-          "translationFa": "Oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "Oh-oh-oh-oh"
         }
       ]
@@ -614,7 +614,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -708,12 +708,12 @@
     {
       "id": "line-13",
       "text": "Oh-oh-oh-oh",
-      "translationFa": "(آه-آه-آه-آه)",
+      "translationFa": "آه-آه-آه-آه",
       "translationEn": "Oh-oh-oh-oh",
       "tokens": [
         {
           "surface": "Oh-oh-oh-oh",
-          "translationFa": "Oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "Oh-oh-oh-oh"
         }
       ]
@@ -991,7 +991,7 @@
         },
         {
           "surface": "syndrome",
-          "translationFa": "syndrome",
+          "translationFa": "سندرم",
           "translationEn": "syndrome"
         },
         {
@@ -1253,12 +1253,12 @@
     {
       "id": "line-24",
       "text": "Oh-oh-oh-oh",
-      "translationFa": "(آه-آه-آه-آه)",
+      "translationFa": "آه-آه-آه-آه",
       "translationEn": "Oh-oh-oh-oh",
       "tokens": [
         {
           "surface": "Oh-oh-oh-oh",
-          "translationFa": "Oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "Oh-oh-oh-oh"
         }
       ]
@@ -1357,7 +1357,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -1451,12 +1451,12 @@
     {
       "id": "line-28",
       "text": "Oh-oh-oh-oh",
-      "translationFa": "(آه-آه-آه-آه)",
+      "translationFa": "آه-آه-آه-آه",
       "translationEn": "Oh-oh-oh-oh",
       "tokens": [
         {
           "surface": "Oh-oh-oh-oh",
-          "translationFa": "Oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "Oh-oh-oh-oh"
         }
       ]
@@ -1560,7 +1560,7 @@
         },
         {
           "surface": "guide",
-          "translationFa": "guide",
+          "translationFa": "راهنما",
           "translationEn": "guide"
         },
         {
@@ -1690,7 +1690,7 @@
     {
       "id": "line-33",
       "text": "Look what you've done to me",
-      "translationFa": "(نگاه کن چیکارم کردی)",
+      "translationFa": "نگاه کن چیکارم کردی",
       "translationEn": "Look what you've done to me",
       "tokens": [
         {
@@ -1958,12 +1958,12 @@
     {
       "id": "line-38",
       "text": "Oh-oh-oh-oh",
-      "translationFa": "(آه-آه-آه-آه)",
+      "translationFa": "آه-آه-آه-آه",
       "translationEn": "Oh-oh-oh-oh",
       "tokens": [
         {
           "surface": "Oh-oh-oh-oh",
-          "translationFa": "Oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "Oh-oh-oh-oh"
         }
       ]
@@ -2062,7 +2062,7 @@
         },
         {
           "surface": "tied",
-          "translationFa": "tied",
+          "translationFa": "گره خورده",
           "translationEn": "tied"
         },
         {
@@ -2156,12 +2156,12 @@
     {
       "id": "line-42",
       "text": "Oh-oh-oh-oh",
-      "translationFa": "(آه-آه-آه-آه)",
+      "translationFa": "آه-آه-آه-آه",
       "translationEn": "Oh-oh-oh-oh",
       "tokens": [
         {
           "surface": "Oh-oh-oh-oh",
-          "translationFa": "Oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "Oh-oh-oh-oh"
         }
       ]
@@ -2169,7 +2169,7 @@
     {
       "id": "line-43",
       "text": "Oh, look what you've done to me, baby",
-      "translationFa": "(آه، نگاه کن چیکارم کردی، عزیزم)",
+      "translationFa": "آه، نگاه کن چیکارم کردی، عزیزم",
       "translationEn": "Oh, look what you've done to me, baby",
       "tokens": [
         {
@@ -2287,12 +2287,12 @@
     {
       "id": "line-45",
       "text": "Oh-oh-oh-oh",
-      "translationFa": "(آه-آه-آه-آه)",
+      "translationFa": "آه-آه-آه-آه",
       "translationEn": "Oh-oh-oh-oh",
       "tokens": [
         {
           "surface": "Oh-oh-oh-oh",
-          "translationFa": "Oh-oh-oh-oh",
+          "translationFa": "اوه-اوه-اوه-اوه",
           "translationEn": "Oh-oh-oh-oh"
         }
       ]
@@ -2488,7 +2488,7 @@
           "rows": [
             [
               "I",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "من …",
@@ -2497,7 +2497,7 @@
             ],
             [
               "you",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "تو …",
@@ -2506,7 +2506,7 @@
             ],
             [
               "he/she/it",
-              "holdings",
+              "holds",
               "هُلدِنگس",
               {
                 "fa": "او …",
@@ -2515,7 +2515,7 @@
             ],
             [
               "we",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "ما …",
@@ -2524,7 +2524,7 @@
             ],
             [
               "you (plural)",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "شما …",
@@ -2533,7 +2533,7 @@
             ],
             [
               "they",
-              "holding",
+              "hold",
               "هُلدِنگ",
               {
                 "fa": "آن‌ها …",
@@ -2569,7 +2569,7 @@
           "rows": [
             [
               "I",
-              "will holding",
+              "will hold",
               "وِللهُلدِنگ",
               {
                 "fa": "من …",
@@ -2578,7 +2578,7 @@
             ],
             [
               "you",
-              "will holding",
+              "will hold",
               "وِللهُلدِنگ",
               {
                 "fa": "تو …",
@@ -2587,7 +2587,7 @@
             ],
             [
               "he/she/it",
-              "will holding",
+              "will hold",
               "وِللهُلدِنگ",
               {
                 "fa": "او …",
@@ -2596,7 +2596,7 @@
             ],
             [
               "we",
-              "will holding",
+              "will hold",
               "وِللهُلدِنگ",
               {
                 "fa": "ما …",
@@ -2605,7 +2605,7 @@
             ],
             [
               "you (plural)",
-              "will holding",
+              "will hold",
               "وِللهُلدِنگ",
               {
                 "fa": "شما …",
@@ -2614,7 +2614,7 @@
             ],
             [
               "they",
-              "will holding",
+              "will hold",
               "وِللهُلدِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3239,7 +3239,7 @@
           "rows": [
             [
               "I",
-              "am geting",
+              "am getting",
               "َمجِتِنگ",
               {
                 "fa": "من …",
@@ -3248,7 +3248,7 @@
             ],
             [
               "you",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "تو …",
@@ -3257,7 +3257,7 @@
             ],
             [
               "he/she/it",
-              "is geting",
+              "is getting",
               "ِسجِتِنگ",
               {
                 "fa": "او …",
@@ -3266,7 +3266,7 @@
             ],
             [
               "we",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "ما …",
@@ -3275,7 +3275,7 @@
             ],
             [
               "you (plural)",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "شما …",
@@ -3284,7 +3284,7 @@
             ],
             [
               "they",
-              "are geting",
+              "are getting",
               "َرِجِتِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3824,7 +3824,7 @@
           "rows": [
             [
               "I",
-              "am beinging",
+              "am being",
               "َمبِِنگِنگ",
               {
                 "fa": "من …",
@@ -3833,7 +3833,7 @@
             ],
             [
               "you",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "تو …",
@@ -3842,7 +3842,7 @@
             ],
             [
               "he/she/it",
-              "is beinging",
+              "is being",
               "ِسبِِنگِنگ",
               {
                 "fa": "او …",
@@ -3851,7 +3851,7 @@
             ],
             [
               "we",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "ما …",
@@ -3860,7 +3860,7 @@
             ],
             [
               "you (plural)",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "شما …",
@@ -3869,7 +3869,7 @@
             ],
             [
               "they",
-              "are beinging",
+              "are being",
               "َرِبِِنگِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3905,7 +3905,7 @@
           "rows": [
             [
               "I",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "من …",
@@ -3914,7 +3914,7 @@
             ],
             [
               "you",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "تو …",
@@ -3923,7 +3923,7 @@
             ],
             [
               "he/she/it",
-              "beings",
+              "is",
               "بِِنگس",
               {
                 "fa": "او …",
@@ -3932,7 +3932,7 @@
             ],
             [
               "we",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "ما …",
@@ -3941,7 +3941,7 @@
             ],
             [
               "you (plural)",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "شما …",
@@ -3950,7 +3950,7 @@
             ],
             [
               "they",
-              "being",
+              "be",
               "بِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -5044,7 +5044,7 @@
           "rows": [
             [
               "I",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "من …",
@@ -5053,7 +5053,7 @@
             ],
             [
               "you",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "تو …",
@@ -5062,7 +5062,7 @@
             ],
             [
               "he/she/it",
-              "changeds",
+              "changes",
               "چَنگدس",
               {
                 "fa": "او …",
@@ -5071,7 +5071,7 @@
             ],
             [
               "we",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "ما …",
@@ -5080,7 +5080,7 @@
             ],
             [
               "you (plural)",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "شما …",
@@ -5089,7 +5089,7 @@
             ],
             [
               "they",
-              "changed",
+              "change",
               "چَنگد",
               {
                 "fa": "آن‌ها …",

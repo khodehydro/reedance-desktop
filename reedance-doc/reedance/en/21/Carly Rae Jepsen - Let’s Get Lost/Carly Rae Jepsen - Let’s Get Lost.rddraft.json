@@ -120,7 +120,7 @@
         },
         {
           "surface": "completely",
-          "translationFa": "completely",
+          "translationFa": "کاملاً",
           "translationEn": "completely"
         }
       ]
@@ -447,7 +447,7 @@
         },
         {
           "surface": "fingers",
-          "translationFa": "fingers",
+          "translationFa": "انگشت‌ها",
           "translationEn": "fingers"
         },
         {
@@ -604,7 +604,7 @@
         },
         {
           "surface": "fingers",
-          "translationFa": "fingers",
+          "translationFa": "انگشت‌ها",
           "translationEn": "fingers"
         },
         {
@@ -859,7 +859,7 @@
         },
         {
           "surface": "discourage",
-          "translationFa": "discourage",
+          "translationFa": "دلسرد کردن",
           "translationEn": "discourage"
         }
       ]
@@ -890,12 +890,12 @@
         },
         {
           "surface": "encouraged",
-          "translationFa": "encouraged",
+          "translationFa": "تشویق‌شده",
           "translationEn": "encouraged"
         },
         {
           "surface": "silently",
-          "translationFa": "silently",
+          "translationFa": "بی‌صدا",
           "translationEn": "silently"
         }
       ]
@@ -1104,7 +1104,7 @@
         },
         {
           "surface": "fingers",
-          "translationFa": "fingers",
+          "translationFa": "انگشت‌ها",
           "translationEn": "fingers"
         },
         {
@@ -1261,7 +1261,7 @@
         },
         {
           "surface": "fingers",
-          "translationFa": "fingers",
+          "translationFa": "انگشت‌ها",
           "translationEn": "fingers"
         },
         {
@@ -1706,7 +1706,7 @@
         },
         {
           "surface": "fingers",
-          "translationFa": "fingers",
+          "translationFa": "انگشت‌ها",
           "translationEn": "fingers"
         },
         {
@@ -1863,7 +1863,7 @@
         },
         {
           "surface": "fingers",
-          "translationFa": "fingers",
+          "translationFa": "انگشت‌ها",
           "translationEn": "fingers"
         },
         {
@@ -3449,7 +3449,7 @@
           "rows": [
             [
               "I",
-              "am driveing",
+              "am driving",
               "َمدرِوِِنگ",
               {
                 "fa": "من …",
@@ -3458,7 +3458,7 @@
             ],
             [
               "you",
-              "are driveing",
+              "are driving",
               "َرِدرِوِِنگ",
               {
                 "fa": "تو …",
@@ -3467,7 +3467,7 @@
             ],
             [
               "he/she/it",
-              "is driveing",
+              "is driving",
               "ِسدرِوِِنگ",
               {
                 "fa": "او …",
@@ -3476,7 +3476,7 @@
             ],
             [
               "we",
-              "are driveing",
+              "are driving",
               "َرِدرِوِِنگ",
               {
                 "fa": "ما …",
@@ -3485,7 +3485,7 @@
             ],
             [
               "you (plural)",
-              "are driveing",
+              "are driving",
               "َرِدرِوِِنگ",
               {
                 "fa": "شما …",
@@ -3494,7 +3494,7 @@
             ],
             [
               "they",
-              "are driveing",
+              "are driving",
               "َرِدرِوِِنگ",
               {
                 "fa": "آن‌ها …",
@@ -3680,7 +3680,7 @@
         {
           "titleFa": "صرف crossed در حال ساده",
           "titleEn": "crossed — Simple present",
-          "introFa": "In the simple present, add -s or -es with he, she, or it.",
+          "introFa": "در حال ساده، با he/she/it فعل به s یا es می‌گیرد.",
           "introEn": "In the simple present, add -s or -es with he, she, or it.",
           "columns": [
             {
@@ -3699,7 +3699,7 @@
           "rows": [
             [
               "I",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای I",
                 "en": "verb form with I"
@@ -3707,7 +3707,7 @@
             ],
             [
               "you",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای you",
                 "en": "verb form with you"
@@ -3715,7 +3715,7 @@
             ],
             [
               "he / she / it",
-              "crosseds",
+              "crosses",
               {
                 "fa": "صورت فعل برای he / she / it",
                 "en": "verb form with he / she / it"
@@ -3723,7 +3723,7 @@
             ],
             [
               "we",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای we",
                 "en": "verb form with we"
@@ -3731,7 +3731,7 @@
             ],
             [
               "you (plural)",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای you (plural)",
                 "en": "verb form with you (plural)"
@@ -3739,7 +3739,7 @@
             ],
             [
               "they",
-              "crossed",
+              "cross",
               {
                 "fa": "صورت فعل برای they",
                 "en": "verb form with they"
@@ -4478,7 +4478,7 @@
           "rows": [
             [
               "I",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "من …",
@@ -4487,7 +4487,7 @@
             ],
             [
               "you",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "تو …",
@@ -4496,7 +4496,7 @@
             ],
             [
               "he/she/it",
-              "wanteds",
+              "wants",
               "وَنتدس",
               {
                 "fa": "او …",
@@ -4505,7 +4505,7 @@
             ],
             [
               "we",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "ما …",
@@ -4514,7 +4514,7 @@
             ],
             [
               "you (plural)",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "شما …",
@@ -4523,7 +4523,7 @@
             ],
             [
               "they",
-              "wanted",
+              "want",
               "وَنتد",
               {
                 "fa": "آن‌ها …",
