@@ -29,7 +29,7 @@
     {
       "id": "line-1",
       "text": "We're a long way from home",
-      "translationFa": "خیلی دور از خونه‌ایم",
+      "translationFa": "از خونه خیلی دوریم",
       "translationEn": "We're a long way from home",
       "tokens": [
         {
@@ -73,7 +73,7 @@
     {
       "id": "line-2",
       "text": "Haven't seen you in so long",
-      "translationFa": "خیلی وقته که ندیدمت",
+      "translationFa": "خیلی مدته تو رو ندیدم",
       "translationEn": "Haven't seen you in so long",
       "tokens": [
         {
@@ -117,7 +117,7 @@
     {
       "id": "line-3",
       "text": "But it all came back in one moment",
-      "translationFa": "ولی همه‌ش در یک لحظه برگشت",
+      "translationFa": "ولی تو یه لحظه، همه‌چی دوباره اومد سراغم",
       "translationEn": "But it all came back in one moment",
       "tokens": [
         {
@@ -172,7 +172,7 @@
     {
       "id": "line-4",
       "text": "And the year started cold",
-      "translationFa": "و سال با سردی شروع شد",
+      "translationFa": "و سال با سرما شروع شد",
       "translationEn": "And the year started cold",
       "tokens": [
         {
@@ -210,7 +210,7 @@
     {
       "id": "line-5",
       "text": "But I didn't notice at all",
-      "translationFa": "ولی اصلاً متوجه نشدم",
+      "translationFa": "ولی من اصلاً متوجهش نشدم",
       "translationEn": "But I didn't notice at all",
       "tokens": [
         {
@@ -316,7 +316,7 @@
     {
       "id": "line-7",
       "text": "We get Chinese food in small white boxes",
-      "translationFa": "غذای چینی می‌گیریم تو جعبه‌های کوچیک سفید",
+      "translationFa": "غذای چینی می‌گیریم، تو جعبه‌های سفیدِ کوچیک",
       "translationEn": "We get Chinese food in small white boxes",
       "tokens": [
         {
@@ -369,7 +369,7 @@
     {
       "id": "line-8",
       "text": "Live the life we saw in Friends",
-      "translationFa": "زندگی‌ای رو زندگی می‌کنیم که در سریال «فرندز» دیدیم",
+      "translationFa": "همون زندگی‌ای رو می‌کنیم که توی «فرندز» دیده بودیم",
       "translationEn": "Live the life we saw in Friends",
       "tokens": [
         {
@@ -418,7 +418,7 @@
     {
       "id": "line-9",
       "text": "Your room, it barely fits the mattress",
-      "translationFa": "اتاقت به‌زور تشک رو جا می‌ده",
+      "translationFa": "اتاقت به زور جای یه تشکو میده",
       "translationEn": "Your room, it barely fits the mattress",
       "tokens": [
         {
@@ -468,7 +468,7 @@
     {
       "id": "line-10",
       "text": "Wake up, leave for work again",
-      "translationFa": "بیدار شو، دوباره برو سر کار",
+      "translationFa": "بیدار میشیم، دوباره میریم سر کار",
       "translationEn": "Wake up, leave for work again",
       "tokens": [
         {
@@ -511,7 +511,7 @@
     {
       "id": "line-11",
       "text": "The wind, it seems to blow right through us",
-      "translationFa": "باد، انگار مستقیم از لایِ ما رد می‌شه",
+      "translationFa": "باد انگار راست از توی ما رد میشه",
       "translationEn": "The wind, it seems to blow right through us",
       "tokens": [
         {
@@ -572,7 +572,7 @@
     {
       "id": "line-12",
       "text": "Down jackets are the trend",
-      "translationFa": "ژاکت‌های پرکره مد شده",
+      "translationFa": "کاپشنای پفی مد شده",
       "translationEn": "Down jackets are the trend",
       "tokens": [
         {
@@ -610,7 +610,7 @@
     {
       "id": "line-13",
       "text": "The rush of rushing deep into love",
-      "translationFa": "شتابِ پرتاب شدن عمیق به عشق",
+      "translationFa": "هیجانِ شتابانِ غرق شدن توی عشق",
       "translationEn": "The rush of rushing deep into love",
       "tokens": [
         {
@@ -660,7 +660,7 @@
     {
       "id": "line-14",
       "text": "English girl in an American town",
-      "translationFa": "دخترِ انگلیسی تو شهری آمریکایی",
+      "translationFa": "دختر انگلیسی، تو یه شهر آمریکایی",
       "translationEn": "English girl in an American town",
       "tokens": [
         {
@@ -704,7 +704,7 @@
     {
       "id": "line-15",
       "text": "No elevator to the fifth floor",
-      "translationFa": "آسانسوری تا طبقهٔ پنجم نیست",
+      "translationFa": "هیچ آسانسوری تا طبقه پنج نمیرسه",
       "translationEn": "No elevator to the fifth floor",
       "tokens": [
         {
@@ -748,7 +748,7 @@
     {
       "id": "line-16",
       "text": "I'll ring on the buzzer, then you'll be right down",
-      "translationFa": "زنگ می‌زنم به زنگِ در، بعد چشم‌به‌راه پایین می‌آی",
+      "translationFa": "زنگ درو میزنم، بعد تو همون لحظه میای پایین",
       "translationEn": "I'll ring on the buzzer, then you'll be right down",
       "tokens": [
         {
@@ -816,7 +816,7 @@
     {
       "id": "line-17",
       "text": "I wish time would freeze",
-      "translationFa": "کاش زمان یخ می‌زد",
+      "translationFa": "کاش زمان یخ میزد",
       "translationEn": "I wish time would freeze",
       "tokens": [
         {
@@ -853,7 +853,7 @@
     {
       "id": "line-18",
       "text": "Dungarees over the hoodie, we're out",
-      "translationFa": "شلوارِ جین رو روی هودی، داریم می‌ریم بیرون",
+      "translationFa": "اورال رو انداختیم رو هودی، افتادیم بیرون",
       "translationEn": "Dungarees over the hoodie, we're out",
       "tokens": [
         {
@@ -897,7 +897,7 @@
     {
       "id": "line-19",
       "text": "Feet are three feet off the ground",
-      "translationFa": "پامون سه پا از زمین بالاتره",
+      "translationFa": "پاهامون سه فوت بالاتر از زمینه",
       "translationEn": "Feet are three feet off the ground",
       "tokens": [
         {
@@ -946,7 +946,7 @@
     {
       "id": "line-20",
       "text": "Lost in love, and we don't wanna be found",
-      "translationFa": "گم‌شده توی عشق، و نمی‌خوایم پیدا بشیم",
+      "translationFa": "توی عشق گم شدیم، و اصلاً دلمون نمیخواد پیدا شیم",
       "translationEn": "Lost in love, and we don't wanna be found",
       "tokens": [
         {
@@ -1045,7 +1045,7 @@
     {
       "id": "line-22",
       "text": "My English girl in an American town",
-      "translationFa": "دخترِ انگلیسی‌ام تو شهری آمریکایی",
+      "translationFa": "دختر انگلیسی من، تو یه شهر آمریکایی",
       "translationEn": "My English girl in an American town",
       "tokens": [
         {
@@ -1095,7 +1095,7 @@
     {
       "id": "line-23",
       "text": "In an American town",
-      "translationFa": "توی یه شهرِ آمریکایی",
+      "translationFa": "تو یه شهر آمریکایی",
       "translationEn": "In an American town",
       "tokens": [
         {
@@ -1127,7 +1127,7 @@
     {
       "id": "line-24",
       "text": "The days come and go",
-      "translationFa": "روزها میان و می‌رون",
+      "translationFa": "روزا میان و میرن",
       "translationEn": "The days come and go",
       "tokens": [
         {
@@ -1163,7 +1163,7 @@
     {
       "id": "line-25",
       "text": "But it ends when doors closed",
-      "translationFa": "ولی وقتی درها بسته می‌شه تموم می‌شه",
+      "translationFa": "ولی وقتی درها بسته میشن، تموم میشه",
       "translationEn": "But it ends when doors closed",
       "tokens": [
         {
@@ -1207,7 +1207,7 @@
     {
       "id": "line-26",
       "text": "And a scent of your perfume's on me",
-      "translationFa": "و بوی عطرت روم مونده",
+      "translationFa": "و بوی عطرت هنوز رو منه",
       "translationEn": "And a scent of your perfume's on me",
       "tokens": [
         {
@@ -1263,7 +1263,7 @@
     {
       "id": "line-27",
       "text": "You're useless with your phone",
-      "translationFa": "با گوشیت افتضاحی",
+      "translationFa": "تو با گوشیت اصلاً راه نمیری",
       "translationEn": "You're useless with your phone",
       "tokens": [
         {
@@ -1301,7 +1301,7 @@
     {
       "id": "line-28",
       "text": "Electric when one on one",
-      "translationFa": "وقتی تک‌به‌تکیم برقی‌ای",
+      "translationFa": "اما وقتی تنها باشیم، برق میزنه",
       "translationEn": "Electric when one on one",
       "tokens": [
         {
@@ -1339,7 +1339,7 @@
     {
       "id": "line-29",
       "text": "I thought I would be more nervous, darling",
-      "translationFa": "فکر می‌کردم بیشتر قراره نگران باشم، عزیزم",
+      "translationFa": "فکر می‌کردم خیلی بیشتر استرس بگیرم، عزیزم",
       "translationEn": "I thought I would be more nervous, darling",
       "tokens": [
         {
@@ -1394,7 +1394,7 @@
     {
       "id": "line-30",
       "text": "We watch comedies and miss the endings",
-      "translationFa": "کمدی می‌بینیم و آخرهاش رو از دست می‌دیم",
+      "translationFa": "کمدی میبینیم و آخرشو از دست میدیم",
       "translationEn": "We watch comedies and miss the endings",
       "tokens": [
         {
@@ -1443,7 +1443,7 @@
     {
       "id": "line-31",
       "text": "Conversations 'til the dawn",
-      "translationFa": "حرف زدن تا سپیده‌دم",
+      "translationFa": "حرف میزنیم تا صبح",
       "translationEn": "Conversations 'til the dawn",
       "tokens": [
         {
@@ -1474,7 +1474,7 @@
     {
       "id": "line-32",
       "text": "Any change in tide, we push against it",
-      "translationFa": "هر تغییری توی جزر و مد، ما می‌ریم جلوش",
+      "translationFa": "هر بار جریان برگرده، ما جلوش رو میگیریم",
       "translationEn": "Any change in tide, we push against it",
       "tokens": [
         {
@@ -1530,7 +1530,7 @@
     {
       "id": "line-33",
       "text": "Challenge meanings in the song",
-      "translationFa": "معناهای توی آهنگ رو به چالش می‌کشیم",
+      "translationFa": "روی معنیای آهنگ بحثمون میگیره",
       "translationEn": "Challenge meanings in the song",
       "tokens": [
         {
@@ -1568,7 +1568,7 @@
     {
       "id": "line-34",
       "text": "Then head out without a reservation",
-      "translationFa": "بعد بدونِ رزرو بیرون می‌زنیم",
+      "translationFa": "بعد، بدون هیچ رزروی، بیرون میزنیم",
       "translationEn": "Then head out without a reservation",
       "tokens": [
         {
@@ -1611,7 +1611,7 @@
     {
       "id": "line-35",
       "text": "Drinking out of paper bags",
-      "translationFa": "از تو کیسه‌های کاغذی می‌خوریم",
+      "translationFa": "نوشیدنی میخوریم، تو کیسهٔ کاغذی",
       "translationEn": "Drinking out of paper bags",
       "tokens": [
         {
@@ -1648,7 +1648,7 @@
     {
       "id": "line-36",
       "text": "And wasting time is time not wasted",
-      "translationFa": "و تلف کردنِ وقت، وقتیه که هدر نرفته",
+      "translationFa": "و وقت تلف کردنمون، تلف شدن نیست",
       "translationEn": "And wasting time is time not wasted",
       "tokens": [
         {
@@ -1697,7 +1697,7 @@
     {
       "id": "line-37",
       "text": "With my English girl in an American town",
-      "translationFa": "با دخترِ انگلیسی‌ام تو شهری آمریکایی",
+      "translationFa": "با دختر انگلیسی من، تو یه شهر آمریکایی",
       "translationEn": "With my English girl in an American town",
       "tokens": [
         {
@@ -1753,7 +1753,7 @@
     {
       "id": "line-38",
       "text": "No elevator to the fifth floor",
-      "translationFa": "آسانسوری تا طبقهٔ پنجم نیست",
+      "translationFa": "هیچ آسانسوری تا طبقه پنج نمیرسه",
       "translationEn": "No elevator to the fifth floor",
       "tokens": [
         {
@@ -1797,7 +1797,7 @@
     {
       "id": "line-39",
       "text": "I'll ring on the buzzer, then you'll be right down",
-      "translationFa": "زنگ می‌زنم به زنگِ در، بعد چشم‌به‌راه پایین می‌آی",
+      "translationFa": "زنگ درو میزنم، بعد تو همون لحظه میای پایین",
       "translationEn": "I'll ring on the buzzer, then you'll be right down",
       "tokens": [
         {
@@ -1865,7 +1865,7 @@
     {
       "id": "line-40",
       "text": "I wish time would freeze",
-      "translationFa": "کاش زمان یخ می‌زد",
+      "translationFa": "کاش زمان یخ میزد",
       "translationEn": "I wish time would freeze",
       "tokens": [
         {
@@ -1902,7 +1902,7 @@
     {
       "id": "line-41",
       "text": "Dungarees over the hoodie, we're out",
-      "translationFa": "شلوارِ جین رو روی هودی، داریم می‌ریم بیرون",
+      "translationFa": "اورال رو انداختیم رو هودی، افتادیم بیرون",
       "translationEn": "Dungarees over the hoodie, we're out",
       "tokens": [
         {
@@ -1946,7 +1946,7 @@
     {
       "id": "line-42",
       "text": "Feet are three feet off the ground",
-      "translationFa": "پامون سه پا از زمین بالاتره",
+      "translationFa": "پاهامون سه فوت بالاتر از زمینه",
       "translationEn": "Feet are three feet off the ground",
       "tokens": [
         {
@@ -1995,7 +1995,7 @@
     {
       "id": "line-43",
       "text": "Lost in love, and we don't wanna be found",
-      "translationFa": "گم‌شده توی عشق، و نمی‌خوایم پیدا بشیم",
+      "translationFa": "توی عشق گم شدیم، و اصلاً دلمون نمیخواد پیدا شیم",
       "translationEn": "Lost in love, and we don't wanna be found",
       "tokens": [
         {
@@ -2094,7 +2094,7 @@
     {
       "id": "line-45",
       "text": "My English girl in an American town",
-      "translationFa": "دخترِ انگلیسی‌ام تو شهری آمریکایی",
+      "translationFa": "دختر انگلیسی من، تو یه شهر آمریکایی",
       "translationEn": "My English girl in an American town",
       "tokens": [
         {
@@ -2144,7 +2144,7 @@
     {
       "id": "line-46",
       "text": "And when our eyes are closed together, I can't explain",
-      "translationFa": "و وقتی چشم‌هامون با هم بسته‌ست، نمی‌تونم توضیح بدم",
+      "translationFa": "و وقتی هر دومون چشمامون بسته‌ست، نمیتونم توضیحش بدم",
       "translationEn": "And when our eyes are closed together, I can't explain",
       "tokens": [
         {
@@ -2210,7 +2210,7 @@
     {
       "id": "line-47",
       "text": "How the scent of your perfume takes me to a higher place",
-      "translationFa": "چطور بوی عطرت می‌بره‌م به جایی بالاتر",
+      "translationFa": "که بوی عطرت چطور منو میبره به یه جای بالاتر",
       "translationEn": "How the scent of your perfume takes me to a higher place",
       "tokens": [
         {
@@ -2289,7 +2289,7 @@
     {
       "id": "line-48",
       "text": "We can watch it unfold, or we can change how it tastes",
-      "translationFa": "می‌تونیم تماشاش کنیم که باز می‌شه، یا طعمش رو عوض کنیم",
+      "translationFa": "میتونیم ببینیم چطور پیش میره، یا مزه‌اشو عوض کنیم",
       "translationEn": "We can watch it unfold, or we can change how it tastes",
       "tokens": [
         {
@@ -2366,7 +2366,7 @@
     {
       "id": "line-49",
       "text": "And rebuild when it breaks down",
-      "translationFa": "و وقتی خراب می‌شه دوباره بسازیمش",
+      "translationFa": "و وقتی فرو ریخت، دوباره بسازیمش",
       "translationEn": "And rebuild when it breaks down",
       "tokens": [
         {
@@ -2408,7 +2408,7 @@
     {
       "id": "line-50",
       "text": "We drink Moscow mules and steal the cups",
-      "translationFa": "مسکو مول می‌خوریم و لیوان‌ها رو می‌دزدیم",
+      "translationFa": "مسکو مول میخوریم و لیواناشو دزدیم",
       "translationEn": "We drink Moscow mules and steal the cups",
       "tokens": [
         {
@@ -2461,7 +2461,7 @@
     {
       "id": "line-51",
       "text": "From, mostly, the Bowery Bar",
-      "translationFa": "بیشترش از بووری بار",
+      "translationFa": "بیشتر هم از «باوری بار»",
       "translationEn": "From, mostly, the Bowery Bar",
       "tokens": [
         {
@@ -2497,7 +2497,7 @@
     {
       "id": "line-52",
       "text": "What a perfect day to fall in love on",
-      "translationFa": "چه روزِ عالی‌ای برای عاشق شدن",
+      "translationFa": "چه روز کاملی بود برای عاشق شدن",
       "translationEn": "What a perfect day to fall in love on",
       "tokens": [
         {
@@ -2557,7 +2557,7 @@
     {
       "id": "line-53",
       "text": "What a way to make a start",
-      "translationFa": "چه شروعِ خوبی",
+      "translationFa": "و چه شروعی!",
       "translationEn": "What a way to make a start",
       "tokens": [
         {
@@ -2606,7 +2606,7 @@
     {
       "id": "line-54",
       "text": "It appears when you think all is lost",
-      "translationFa": "وقتی فکر می‌کنی همه‌چی رفته، پیدا می‌شه",
+      "translationFa": "وقتی فکر می‌کنی همه‌چی از دست رفته، پیداش میشه",
       "translationEn": "It appears when you think all is lost",
       "tokens": [
         {
@@ -2662,7 +2662,7 @@
     {
       "id": "line-55",
       "text": "Then you don't remember when it started",
-      "translationFa": "بعد یادت نمی‌آد کی شروع شد",
+      "translationFa": "بعد دیگه یادت نمیمونه کی شروع شد",
       "translationEn": "Then you don't remember when it started",
       "tokens": [
         {
@@ -2712,7 +2712,7 @@
     {
       "id": "line-56",
       "text": "Never have to pretend",
-      "translationFa": "هیچ‌وقت لازم نیست واکنش نشون بدی",
+      "translationFa": "هیچ وقت لازم نبود نقش بازی کنیم",
       "translationEn": "Never have to pretend",
       "tokens": [
         {
@@ -2743,7 +2743,7 @@
     {
       "id": "line-57",
       "text": "With my English girl in an American town",
-      "translationFa": "با دخترِ انگلیسی‌ام تو شهری آمریکایی",
+      "translationFa": "با دختر انگلیسی من، تو یه شهر آمریکایی",
       "translationEn": "With my English girl in an American town",
       "tokens": [
         {
@@ -2799,7 +2799,7 @@
     {
       "id": "line-58",
       "text": "No elevator to the fifth floor",
-      "translationFa": "آسانسوری تا طبقهٔ پنجم نیست",
+      "translationFa": "هیچ آسانسوری تا طبقه پنج نمیرسه",
       "translationEn": "No elevator to the fifth floor",
       "tokens": [
         {
@@ -2843,7 +2843,7 @@
     {
       "id": "line-59",
       "text": "I'll ring on the buzzer, then you'll be right down",
-      "translationFa": "زنگ می‌زنم به زنگِ در، بعد چشم‌به‌راه پایین می‌آی",
+      "translationFa": "زنگ درو میزنم، بعد تو همون لحظه میای پایین",
       "translationEn": "I'll ring on the buzzer, then you'll be right down",
       "tokens": [
         {
@@ -2911,7 +2911,7 @@
     {
       "id": "line-60",
       "text": "I wish time would freeze",
-      "translationFa": "کاش زمان یخ می‌زد",
+      "translationFa": "کاش زمان یخ میزد",
       "translationEn": "I wish time would freeze",
       "tokens": [
         {
@@ -2948,7 +2948,7 @@
     {
       "id": "line-61",
       "text": "Dungarees over the hoodie, we're out",
-      "translationFa": "شلوارِ جین رو روی هودی، داریم می‌ریم بیرون",
+      "translationFa": "اورال رو انداختیم رو هودی، افتادیم بیرون",
       "translationEn": "Dungarees over the hoodie, we're out",
       "tokens": [
         {
@@ -2992,7 +2992,7 @@
     {
       "id": "line-62",
       "text": "Feet are three feet off the ground",
-      "translationFa": "پامون سه پا از زمین بالاتره",
+      "translationFa": "پاهامون سه فوت بالاتر از زمینه",
       "translationEn": "Feet are three feet off the ground",
       "tokens": [
         {
@@ -3041,7 +3041,7 @@
     {
       "id": "line-63",
       "text": "Lost in love, and we don't wanna be found",
-      "translationFa": "گم‌شده توی عشق، و نمی‌خوایم پیدا بشیم",
+      "translationFa": "توی عشق گم شدیم، و اصلاً دلمون نمیخواد پیدا شیم",
       "translationEn": "Lost in love, and we don't wanna be found",
       "tokens": [
         {
@@ -3140,7 +3140,7 @@
     {
       "id": "line-65",
       "text": "English girl in an American town",
-      "translationFa": "دخترِ انگلیسی تو شهری آمریکایی",
+      "translationFa": "دختر انگلیسی، تو یه شهر آمریکایی",
       "translationEn": "English girl in an American town",
       "tokens": [
         {
@@ -3184,7 +3184,7 @@
     {
       "id": "line-66",
       "text": "No elevator to the fifth floor",
-      "translationFa": "آسانسوری تا طبقهٔ پنجم نیست",
+      "translationFa": "هیچ آسانسوری تا طبقه پنج نمیرسه",
       "translationEn": "No elevator to the fifth floor",
       "tokens": [
         {
@@ -3228,7 +3228,7 @@
     {
       "id": "line-67",
       "text": "I'll ring on the buzzer, then you'll be right down",
-      "translationFa": "زنگ می‌زنم به زنگِ در، بعد چشم‌به‌راه پایین می‌آی",
+      "translationFa": "زنگ درو میزنم، بعد تو همون لحظه میای پایین",
       "translationEn": "I'll ring on the buzzer, then you'll be right down",
       "tokens": [
         {
@@ -3296,7 +3296,7 @@
     {
       "id": "line-68",
       "text": "I wish time would freeze",
-      "translationFa": "کاش زمان یخ می‌زد",
+      "translationFa": "کاش زمان یخ میزد",
       "translationEn": "I wish time would freeze",
       "tokens": [
         {
@@ -3333,7 +3333,7 @@
     {
       "id": "line-69",
       "text": "Dungarees over the hoodie, we're out",
-      "translationFa": "شلوارِ جین رو روی هودی، داریم می‌ریم بیرون",
+      "translationFa": "اورال رو انداختیم رو هودی، افتادیم بیرون",
       "translationEn": "Dungarees over the hoodie, we're out",
       "tokens": [
         {
@@ -3377,7 +3377,7 @@
     {
       "id": "line-70",
       "text": "Feet are three feet off the ground",
-      "translationFa": "پامون سه پا از زمین بالاتره",
+      "translationFa": "پاهامون سه فوت بالاتر از زمینه",
       "translationEn": "Feet are three feet off the ground",
       "tokens": [
         {
@@ -3426,7 +3426,7 @@
     {
       "id": "line-71",
       "text": "Lost in love, and we don't wanna be found",
-      "translationFa": "گم‌شده توی عشق، و نمی‌خوایم پیدا بشیم",
+      "translationFa": "توی عشق گم شدیم، و اصلاً دلمون نمیخواد پیدا شیم",
       "translationEn": "Lost in love, and we don't wanna be found",
       "tokens": [
         {
@@ -3525,7 +3525,7 @@
     {
       "id": "line-73",
       "text": "My English girl in an American town",
-      "translationFa": "دخترِ انگلیسی‌ام تو شهری آمریکایی",
+      "translationFa": "دختر انگلیسی من، تو یه شهر آمریکایی",
       "translationEn": "My English girl in an American town",
       "tokens": [
         {
@@ -7844,7 +7844,7 @@
       "tone": "mint",
       "example": {
         "text": "Started cold.",
-        "translationFa": "با سردی شروع شد.",
+        "translationFa": "با سرما شروع شد.",
         "translationEn": "Started cold."
       },
       "synonyms": [
@@ -8076,7 +8076,7 @@
       "tone": "apricot",
       "example": {
         "text": "Barely fits.",
-        "translationFa": "به‌زور جا می‌ده.",
+        "translationFa": "به زور جا می‌ده.",
         "translationEn": "Barely fits."
       }
     },
@@ -8580,7 +8580,7 @@
       "tone": "amber",
       "example": {
         "text": "Down jackets.",
-        "translationFa": "ژاکت‌های پرکره.",
+        "translationFa": "کاپشنای پفی.",
         "translationEn": "Down jackets."
       }
     },
@@ -8767,7 +8767,7 @@
       "tone": "blue",
       "example": {
         "text": "I'll ring the buzzer.",
-        "translationFa": "زنگ می‌زنم به زنگِ در.",
+        "translationFa": "زنگ درو میزنم.",
         "translationEn": "I'll ring the buzzer."
       },
       "tables": [
@@ -8883,7 +8883,7 @@
       "tone": "amber",
       "example": {
         "text": "Ring the buzzer.",
-        "translationFa": "زنگِ در رو بزن.",
+        "translationFa": "زنگ درو بزن.",
         "translationEn": "Ring the buzzer."
       }
     },
@@ -9084,7 +9084,7 @@
       "tone": "mint",
       "example": {
         "text": "Lost in love.",
-        "translationFa": "گم‌شده توی عشق.",
+        "translationFa": "توی عشق گم شدیم.",
         "translationEn": "Lost in love."
       }
     },
@@ -9390,7 +9390,7 @@
       "tone": "mint",
       "example": {
         "text": "Electric one on one.",
-        "translationFa": "وقتی تک‌به‌تکیم برقی‌ای.",
+        "translationFa": "اما وقتی تنها باشیم، برق میزنه.",
         "translationEn": "Electric one on one."
       }
     },
@@ -9591,7 +9591,7 @@
       "tone": "amber",
       "example": {
         "text": "Conversations 'til dawn.",
-        "translationFa": "حرف زدن تا سپیده‌دم.",
+        "translationFa": "حرف میزنیم تا صبح.",
         "translationEn": "Conversations 'til dawn."
       }
     },
@@ -10681,7 +10681,7 @@
       "bodyEn": "Present simple for daily life: We get Chinese food; Your room barely fits; Down jackets are the trend. Repetition shows habit.",
       "example": {
         "text": "We get Chinese food in small white boxes.",
-        "translationFa": "غذای چینی می‌گیریم تو جعبه‌های سفید.",
+        "translationFa": "غذای چینی می‌گیریم، تو جعبه‌های سفیدِ کوچیک.",
         "translationEn": "We get Chinese food in small white boxes."
       },
       "lineIds": [
@@ -10731,7 +10731,7 @@
       "bodyEn": "For past events: it all came back; the year started; I didn't notice; we found; I thought; we saw.",
       "example": {
         "text": "It all came back in one moment.",
-        "translationFa": "همه‌ش در یک لحظه برگشت.",
+        "translationFa": "تو یه لحظه، همه‌چی دوباره اومد سراغم.",
         "translationEn": "It all came back in one moment."
       },
       "lineIds": [
@@ -10767,7 +10767,7 @@
       "bodyEn": "be + verb-ing for ongoing now: We're a long way; we're out; Haven't seen (present perfect continuous).",
       "example": {
         "text": "Dungarees over the hoodie, we're out.",
-        "translationFa": "شلوارِ جین روی هودی، داریم می‌ریم بیرون.",
+        "translationFa": "اورال رو انداختیم رو هودی، افتادیم بیرون.",
         "translationEn": "Dungarees over the hoodie, we're out."
       },
       "lineIds": [
@@ -10827,7 +10827,7 @@
       "bodyEn": "I wish + would for wishing a change would happen: I wish time would freeze.",
       "example": {
         "text": "I wish time would freeze.",
-        "translationFa": "کاش زمان یخ می‌زد.",
+        "translationFa": "کاش زمان یخ میزد.",
         "translationEn": "I wish time would freeze."
       },
       "lineIds": [
@@ -10856,7 +10856,7 @@
       "bodyEn": "we're=we are, it's=it is, you'll=you will, I'll=I will, don't=do not, wanna=want to.",
       "example": {
         "text": "You'll be right down.",
-        "translationFa": "چشم‌به‌راه پایین می‌آی.",
+        "translationFa": "همون لحظه پایین میای.",
         "translationEn": "You'll be right down."
       },
       "lineIds": [
@@ -10898,7 +10898,7 @@
       "bodyEn": "a long way from home = far from home — both physical distance and homesickness.",
       "example": {
         "text": "We're a long way from home.",
-        "translationFa": "خیلی دور از خونه‌ایم.",
+        "translationFa": "از خونه خیلی دوریم.",
         "translationEn": "We're a long way from home."
       },
       "lineIds": [
@@ -10921,11 +10921,11 @@
       "tagEn": "Metaphor",
       "titleFa": "the rush of rushing deep into love",
       "titleEn": "the rush of rushing into love",
-      "bodyFa": "rush اینجا یعنی شتابِ هیجان‌انگیزِ وارد شدن به عشق. rushing deep into love = پرتاب شدنِ عمیق به عشق.",
+      "bodyFa": "rush اینجا یعنی شتابِ هیجان‌انگیزِ وارد شدن به عشق. rushing deep into love = هیجانِ شتابانِ غرق شدن توی عشق.",
       "bodyEn": "rush here = the thrilling hurry of falling into love. rushing deep into love = being thrown deep into love.",
       "example": {
         "text": "The rush of rushing deep into love.",
-        "translationFa": "شتابِ پرتاب شدن عمیق به عشق.",
+        "translationFa": "هیجانِ شتابانِ غرق شدن توی عشق.",
         "translationEn": "The rush of rushing deep into love."
       },
       "lineIds": [
@@ -10951,7 +10951,7 @@
       "bodyEn": "No elevator to the fifth floor = a cheap old NYC walk-up with many stairs. An image of simple, intimate life.",
       "example": {
         "text": "No elevator to the fifth floor.",
-        "translationFa": "آسانسوری تا طبقهٔ پنجم نیست.",
+        "translationFa": "هیچ آسانسوری تا طبقه پنج نمیرسه.",
         "translationEn": "No elevator to the fifth floor."
       },
       "lineIds": [
@@ -10980,11 +10980,11 @@
       "tagEn": "Phrase",
       "titleFa": "lost in love",
       "titleEn": "lost in love",
-      "bodyFa": "lost in love = گم‌شده توی عشق (غرقِ عشق). و don't wanna be found = نمی‌خوایم پیدا بشیم (نمی‌خوایم از این حس دربیایم).",
+      "bodyFa": "lost in love = توی عشق گم شدن (غرقِ عشق). و don't wanna be found = نمی‌خوایم پیدا بشیم (نمی‌خوایم از این حس دربیایم).",
       "bodyEn": "lost in love = absorbed in love. don't wanna be found = don't want to be pulled out of it.",
       "example": {
         "text": "Lost in love, and we don't wanna be found.",
-        "translationFa": "گم‌شده توی عشق، و نمی‌خوایم پیدا بشیم.",
+        "translationFa": "توی عشق گم شدیم، و اصلاً دلمون نمیخواد پیدا شیم.",
         "translationEn": "Lost in love, and we don't wanna be found."
       },
       "lineIds": [
@@ -11042,7 +11042,7 @@
       "bodyEn": "Spending time together = time not wasted. The song's sweet paradox: doing nothing with someone you love is still worthwhile.",
       "example": {
         "text": "And wasting time is time not wasted.",
-        "translationFa": "و تلف کردنِ وقت، وقتیه که هدر نرفته.",
+        "translationFa": "و وقت تلف کردنمون، تلف شدن نیست.",
         "translationEn": "And wasting time is time not wasted."
       },
       "lineIds": [
@@ -11064,11 +11064,11 @@
       "tagEn": "Verb",
       "titleFa": "it appears — پیدا شدن",
       "titleEn": "it appears — to show up",
-      "bodyFa": "it appears = پیدا می‌شه / ظاهر می‌شه: It appears when you think all is lost (عشق وقتی پیدا می‌شه که فکر می‌کنی همه رفته).",
+      "bodyFa": "it appears = پیدا می‌شه / ظاهر می‌شه: It appears when you think all is lost (عشق وقتی پیدا می‌شه که فکر می‌کنی همه‌چی از دست رفته).",
       "bodyEn": "it appears = shows up: It appears when you think all is lost.",
       "example": {
         "text": "It appears when you think all is lost.",
-        "translationFa": "وقتی فکر می‌کنی همه رفته، پیدا می‌شه.",
+        "translationFa": "وقتی فکر می‌کنی همه‌چی از دست رفته، پیداش میشه.",
         "translationEn": "It appears when you think all is lost."
       },
       "lineIds": [
@@ -11094,7 +11094,7 @@
       "bodyEn": "pretend here = 'put on an act / fake a reaction'. never have to pretend = never need to fake it.",
       "example": {
         "text": "Never have to pretend.",
-        "translationFa": "هیچ‌وقت لازم نیست واکنش نشون بدی.",
+        "translationFa": "هیچ وقت لازم نبود نقش بازی کنیم.",
         "translationEn": "Never have to pretend."
       },
       "lineIds": [
@@ -11120,7 +11120,7 @@
       "bodyEn": "tide = ebb and flow; push against it = going against change. A metaphor for resisting life's current.",
       "example": {
         "text": "Any change in tide, we push against it.",
-        "translationFa": "هر تغییری توی جزر و مد، ما می‌ریم جلوش.",
+        "translationFa": "هر بار جریان برگرده، ما جلوش رو میگیریم.",
         "translationEn": "Any change in tide, we push against it."
       },
       "lineIds": [
@@ -11145,7 +11145,7 @@
       "id": "s1",
       "kind": "sentence",
       "text": "We're a long way from home",
-      "translationFa": "خیلی دور از خونه‌ایم",
+      "translationFa": "از خونه خیلی دوریم",
       "translationEn": "We're a long way from home",
       "contextFa": "آغاز با حسِ دوری و غربت.",
       "contextEn": "Opens with distance and homesickness.",
@@ -11155,7 +11155,7 @@
       "id": "s2",
       "kind": "idiom",
       "text": "it all came back in one moment",
-      "translationFa": "همه‌ش در یک لحظه برگشت",
+      "translationFa": "تو یه لحظه، همه‌چی دوباره اومد سراغم",
       "translationEn": "it all came back in one moment",
       "contextFa": "خاطرات با دیدنِ دوبارهٔ طرف زنده شد.",
       "contextEn": "Memories flooded back on seeing them again.",
@@ -11165,7 +11165,7 @@
       "id": "s3",
       "kind": "sentence",
       "text": "Live the life we saw in Friends",
-      "translationFa": "زندگیِ شبیهِ اونی که توی Friends دیدیم رو زندگی می‌کنیم",
+      "translationFa": "همون زندگی‌ای رو می‌کنیم که توی «فرندز» دیده بودیم",
       "translationEn": "Live the life we saw in Friends",
       "contextFa": "زندگیِ جوونیِ نیویورک مثل سریالی تلویزیونی.",
       "contextEn": "Young NYC life like a TV show.",
@@ -11175,7 +11175,7 @@
       "id": "s4",
       "kind": "expression",
       "text": "No elevator to the fifth floor",
-      "translationFa": "آسانسوری تا طبقهٔ پنجم نیست",
+      "translationFa": "هیچ آسانسوری تا طبقه پنج نمیرسه",
       "translationEn": "No elevator to the fifth floor",
       "contextFa": "تصویرِ آپارتمانِ قدیمیِ پله‌دار.",
       "contextEn": "Image of an old walk-up apartment.",
@@ -11185,7 +11185,7 @@
       "id": "s5",
       "kind": "sentence",
       "text": "I wish time would freeze",
-      "translationFa": "کاش زمان یخ می‌زد",
+      "translationFa": "کاش زمان یخ میزد",
       "translationEn": "I wish time would freeze",
       "contextFa": "آرزوی ماندن در لحظهٔ شیرین.",
       "contextEn": "Wishing to stay in the sweet moment.",
@@ -11195,7 +11195,7 @@
       "id": "s6",
       "kind": "sentence",
       "text": "Dungarees over the hoodie, we're out",
-      "translationFa": "شلوارِ جین روی هودی، داریم می‌ریم بیرون",
+      "translationFa": "اورال رو انداختیم رو هودی، افتادیم بیرون",
       "translationEn": "Dungarees over the hoodie, we're out",
       "contextFa": "تصویرِ صمیمیِ دو نفرهٔ خیابونی.",
       "contextEn": "An intimate street-scene of the two.",
@@ -11205,7 +11205,7 @@
       "id": "s7",
       "kind": "idiom",
       "text": "Lost in love, and we don't wanna be found",
-      "translationFa": "گم‌شده توی عشق، و نمی‌خوایم پیدا بشیم",
+      "translationFa": "توی عشق گم شدیم، و اصلاً دلمون نمیخواد پیدا شیم",
       "translationEn": "Lost in love, and we don't wanna be found",
       "contextFa": "غرق شدنِ لذت‌بخش در عشق.",
       "contextEn": "A blissful sinking into love.",
@@ -11225,7 +11225,7 @@
       "id": "s9",
       "kind": "sentence",
       "text": "And wasting time is time not wasted",
-      "translationFa": "و تلف کردنِ وقت، وقتیه که هدر نرفته",
+      "translationFa": "و وقت تلف کردنمون، تلف شدن نیست",
       "translationEn": "And wasting time is time not wasted",
       "contextFa": "پارادوکسِ زیبای ترانه.",
       "contextEn": "The song's sweet paradox.",
@@ -11235,7 +11235,7 @@
       "id": "s10",
       "kind": "sentence",
       "text": "How the scent of your perfume takes me to a higher place",
-      "translationFa": "چطور بوی عطرت می‌بره‌م به جایی بالاتر",
+      "translationFa": "که بوی عطرت چطور منو میبره به یه جای بالاتر",
       "translationEn": "How the scent of your perfume takes me to a higher place",
       "contextFa": "حسِ عطر به‌عنوان پُل به حسِ خوب.",
       "contextEn": "Scent as a bridge to good feeling.",
@@ -11245,7 +11245,7 @@
       "id": "s11",
       "kind": "sentence",
       "text": "We drink Moscow mules and steal the cups",
-      "translationFa": "مسکو مول می‌خوریم و لیوان‌ها رو می‌دزدیم",
+      "translationFa": "مسکو مول میخوریم و لیواناشو دزدیم",
       "translationEn": "We drink Moscow mules and steal the cups",
       "contextFa": "شیطنتِ دوست‌داشتنیِ جوونی.",
       "contextEn": "Playful youthful mischief.",
@@ -11255,7 +11255,7 @@
       "id": "s12",
       "kind": "sentence",
       "text": "What a perfect day to fall in love on",
-      "translationFa": "چه روزِ عالی‌ای برای عاشق شدن",
+      "translationFa": "چه روز کاملی بود برای عاشق شدن",
       "translationEn": "What a perfect day to fall in love on",
       "contextFa": "تحسینِ لحظهٔ شروعِ عشق.",
       "contextEn": "Praising the start of love.",
@@ -11265,7 +11265,7 @@
       "id": "s13",
       "kind": "sentence",
       "text": "It appears when you think all is lost",
-      "translationFa": "وقتی فکر می‌کنی همه رفته، پیدا می‌شه",
+      "translationFa": "وقتی فکر می‌کنی همه‌چی از دست رفته، پیداش میشه",
       "translationEn": "It appears when you think all is lost",
       "contextFa": "عشق وقتی پیدا می‌شه که آدم ناامیده.",
       "contextEn": "Love shows up when you're hopeless.",
@@ -11275,7 +11275,7 @@
       "id": "s14",
       "kind": "expression",
       "text": "Never have to pretend",
-      "translationFa": "هیچ‌وقت لازم نیست واکنش نشون بدی",
+      "translationFa": "هیچ وقت لازم نبود نقش بازی کنیم",
       "translationEn": "Never have to pretend",
       "contextFa": "راحتیِ بودن با هم بدون نقش بازی.",
       "contextEn": "Ease of being together without faking.",
@@ -11668,7 +11668,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "خیلی دور از خونه‌ایم",
+          "fa": "از خونه خیلی دوریم",
           "en": "We're a long way from home"
         },
         {
@@ -11703,7 +11703,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "ولی همه‌ش در یک لحظه برگشت",
+          "fa": "ولی تو یه لحظه، همه‌چی دوباره اومد سراغم",
           "en": "But it all came back in one moment"
         },
         {
@@ -11738,7 +11738,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "زندگی‌ای رو زندگی می‌کنیم که در سریال «فرندز» دیدیم",
+          "fa": "همون زندگی‌ای رو می‌کنیم که توی «فرندز» دیده بودیم",
           "en": "Live the life we saw in Friends"
         },
         {
@@ -11773,7 +11773,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "آسانسوری تا طبقهٔ پنجم نیست",
+          "fa": "هیچ آسانسوری تا طبقه پنج نمیرسه",
           "en": "No elevator to the fifth floor"
         },
         {
@@ -11808,7 +11808,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "کاش زمان یخ می‌زد",
+          "fa": "کاش زمان یخ میزد",
           "en": "I wish time would freeze"
         },
         {
@@ -11843,7 +11843,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "شلوارِ جین رو روی هودی، داریم می‌ریم بیرون",
+          "fa": "اورال رو انداختیم رو هودی، افتادیم بیرون",
           "en": "Dungarees over the hoodie, we're out"
         },
         {
@@ -11878,7 +11878,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "گم‌شده توی عشق، و نمی‌خوایم پیدا بشیم",
+          "fa": "توی عشق گم شدیم، و اصلاً دلمون نمیخواد پیدا شیم",
           "en": "Lost in love, and we don't wanna be found"
         },
         {
@@ -11948,7 +11948,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "و تلف کردنِ وقت، وقتیه که هدر نرفته",
+          "fa": "و وقت تلف کردنمون، تلف شدن نیست",
           "en": "And wasting time is time not wasted"
         },
         {
@@ -11982,7 +11982,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "چطور بوی عطرت می‌بره‌م به جایی بالاتر",
+          "fa": "که بوی عطرت چطور منو میبره به یه جای بالاتر",
           "en": "How the scent of your perfume takes me to a higher place"
         },
         {
@@ -12017,7 +12017,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "مسکو مول می‌خوریم و لیوان‌ها رو می‌دزدیم",
+          "fa": "مسکو مول میخوریم و لیواناشو دزدیم",
           "en": "We drink Moscow mules and steal the cups"
         },
         {
@@ -12052,7 +12052,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "چه روزِ عالی‌ای برای عاشق شدن",
+          "fa": "چه روز کاملی بود برای عاشق شدن",
           "en": "What a perfect day to fall in love on"
         },
         {
@@ -12087,7 +12087,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "وقتی فکر می‌کنی همه‌چی رفته، پیدا می‌شه",
+          "fa": "وقتی فکر می‌کنی همه‌چی از دست رفته، پیداش میشه",
           "en": "It appears when you think all is lost"
         },
         {
@@ -12122,7 +12122,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "هیچ‌وقت لازم نیست واکنش نشون بدی",
+          "fa": "هیچ وقت لازم نبود نقش بازی کنیم",
           "en": "Never have to pretend"
         },
         {
@@ -12168,7 +12168,7 @@
         "c-2",
         "c-1"
       ],
-      "translationFa": "خیلی دور از خونه‌ایم"
+      "translationFa": "از خونه خیلی دوریم"
     },
     {
       "id": "order-line-9",
@@ -12194,7 +12194,7 @@
         "c-1",
         "c-2"
       ],
-      "translationFa": "اتاقت به‌زور تشک رو جا می‌ده"
+      "translationFa": "اتاقت به زور جای یه تشکو میده"
     },
     {
       "id": "order-line-17",
@@ -12220,7 +12220,7 @@
         "c-1",
         "c-2"
       ],
-      "translationFa": "کاش زمان یخ می‌زد"
+      "translationFa": "کاش زمان یخ میزد"
     },
     {
       "id": "order-line-25",
@@ -12246,7 +12246,7 @@
         "c-1",
         "c-2"
       ],
-      "translationFa": "ولی وقتی درها بسته می‌شه تموم می‌شه"
+      "translationFa": "ولی وقتی درها بسته میشن، تموم میشه"
     },
     {
       "id": "order-line-33",
@@ -12272,7 +12272,7 @@
         "c-2",
         "c-1"
       ],
-      "translationFa": "معناهای توی آهنگ رو به چالش می‌کشیم"
+      "translationFa": "روی معنیای آهنگ بحثمون میگیره"
     },
     {
       "id": "order-line-41",
@@ -12298,7 +12298,7 @@
         "c-1",
         "c-2"
       ],
-      "translationFa": "شلوارِ جین رو روی هودی، داریم می‌ریم بیرون"
+      "translationFa": "اورال رو انداختیم رو هودی، افتادیم بیرون"
     },
     {
       "id": "order-line-49",
@@ -12324,7 +12324,7 @@
         "c-2",
         "c-1"
       ],
-      "translationFa": "مسکو مول می‌خوریم و لیوان‌ها رو می‌دزدیم"
+      "translationFa": "مسکو مول میخوریم و لیواناشو دزدیم"
     },
     {
       "id": "order-line-57",
@@ -12350,7 +12350,7 @@
         "c-2",
         "c-1"
       ],
-      "translationFa": "آسانسوری تا طبقهٔ پنجم نیست"
+      "translationFa": "هیچ آسانسوری تا طبقه پنج نمیرسه"
     },
     {
       "id": "typing-line-1-we-re",
@@ -12492,9 +12492,9 @@
       "relatedLexemeIds": [],
       "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the sentence with the right pieces.",
-      "explanationFa": "ولی اصلاً متوجه نشدم",
+      "explanationFa": "ولی من اصلاً متوجهش نشدم",
       "explanationEn": "But I didn't notice at all",
-      "translationFa": "ولی اصلاً متوجه نشدم",
+      "translationFa": "ولی من اصلاً متوجهش نشدم",
       "chunks": [
         {
           "id": "part-1",
@@ -12547,16 +12547,16 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«English girl in an American town» یعنی «دخترِ انگلیسی تو شهری آمریکایی»",
+      "explanationFa": "«English girl in an American town» یعنی «دختر انگلیسی، تو یه شهر آمریکایی»",
       "explanationEn": "\"English girl in an American town\" means \"English girl in an American town\"",
       "chunks": [
         {
           "id": "part-1",
-          "text": "دخترِ"
+          "text": "دختر"
         },
         {
           "id": "part-2",
-          "text": "انگلیسی"
+          "text": "انگلیسی،"
         },
         {
           "id": "part-3",
@@ -12564,10 +12564,14 @@
         },
         {
           "id": "part-4",
-          "text": "شهری"
+          "text": "یه"
         },
         {
           "id": "part-5",
+          "text": "شهر"
+        },
+        {
+          "id": "part-6",
           "text": "آمریکایی"
         }
       ],
@@ -12596,10 +12600,10 @@
       "relatedLexemeIds": [],
       "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
       "promptEn": "Listen and write the missing word.",
-      "explanationFa": "In an American town — توی یه شهرِ آمریکایی",
+      "explanationFa": "In an American town — تو یه شهر آمریکایی",
       "explanationEn": "In an American town — In an American town",
       "context": "In an ____ town",
-      "translationFa": "توی یه شهرِ آمریکایی",
+      "translationFa": "تو یه شهر آمریکایی",
       "accepted": [
         "American"
       ]
@@ -12618,9 +12622,9 @@
       "relatedLexemeIds": [],
       "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the sentence with the right pieces.",
-      "explanationFa": "هر تغییری توی جزر و مد، ما می‌ریم جلوش",
+      "explanationFa": "هر بار جریان برگرده، ما جلوش رو میگیریم",
       "explanationEn": "Any change in tide, we push against it",
-      "translationFa": "هر تغییری توی جزر و مد، ما می‌ریم جلوش",
+      "translationFa": "هر بار جریان برگرده، ما جلوش رو میگیریم",
       "chunks": [
         {
           "id": "part-1",
@@ -12681,12 +12685,12 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«Feet are three feet off the ground» یعنی «پامون سه پا از زمین بالاتره»",
+      "explanationFa": "«Feet are three feet off the ground» یعنی «پاهامون سه فوت بالاتر از زمینه»",
       "explanationEn": "\"Feet are three feet off the ground\" means \"Feet are three feet off the ground\"",
       "chunks": [
         {
           "id": "part-1",
-          "text": "پامون"
+          "text": "پاهامون"
         },
         {
           "id": "part-2",
@@ -12694,19 +12698,19 @@
         },
         {
           "id": "part-3",
-          "text": "پا"
+          "text": "فوت"
         },
         {
           "id": "part-4",
-          "text": "از"
+          "text": "بالاتر"
         },
         {
           "id": "part-5",
-          "text": "زمین"
+          "text": "از"
         },
         {
           "id": "part-6",
-          "text": "بالاتره"
+          "text": "زمینه"
         }
       ],
       "extraChunks": [
@@ -12734,10 +12738,10 @@
       "relatedLexemeIds": [],
       "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
       "promptEn": "Listen and write the missing word.",
-      "explanationFa": "From, mostly, the Bowery Bar — بیشترش از بووری بار",
+      "explanationFa": "From, mostly, the Bowery Bar — بیشتر هم از «باوری بار»",
       "explanationEn": "From, mostly, the Bowery Bar — From, mostly, the Bowery Bar",
       "context": "From, ____, the Bowery Bar",
-      "translationFa": "بیشترش از بووری بار",
+      "translationFa": "بیشتر هم از «باوری بار»",
       "accepted": [
         "mostly"
       ]
@@ -12756,9 +12760,9 @@
       "relatedLexemeIds": [],
       "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the sentence with the right pieces.",
-      "explanationFa": "کاش زمان یخ می‌زد",
+      "explanationFa": "کاش زمان یخ میزد",
       "explanationEn": "I wish time would freeze",
-      "translationFa": "کاش زمان یخ می‌زد",
+      "translationFa": "کاش زمان یخ میزد",
       "chunks": [
         {
           "id": "part-1",
@@ -12807,24 +12811,24 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«Dungarees over the hoodie, we're out» یعنی «شلوارِ جین رو روی هودی، داریم می‌ریم بیرون»",
+      "explanationFa": "«Dungarees over the hoodie, we're out» یعنی «اورال رو انداختیم رو هودی، افتادیم بیرون»",
       "explanationEn": "\"Dungarees over the hoodie, we're out\" means \"Dungarees over the hoodie, we're out\"",
       "chunks": [
         {
           "id": "part-1",
-          "text": "شلوارِ"
+          "text": "اورال"
         },
         {
           "id": "part-2",
-          "text": "جین"
-        },
-        {
-          "id": "part-3",
           "text": "رو"
         },
         {
+          "id": "part-3",
+          "text": "انداختیم"
+        },
+        {
           "id": "part-4",
-          "text": "روی"
+          "text": "رو"
         },
         {
           "id": "part-5",
@@ -12832,14 +12836,10 @@
         },
         {
           "id": "part-6",
-          "text": "داریم"
+          "text": "افتادیم"
         },
         {
           "id": "part-7",
-          "text": "می‌ریم"
-        },
-        {
-          "id": "part-8",
           "text": "بیرون"
         }
       ],
@@ -13084,7 +13084,7 @@
         "en:a",
         "en:place"
       ],
-      "translationFa": "چطور بوی عطرت می‌بره‌م به جایی بالاتر",
+      "translationFa": "که بوی عطرت چطور منو میبره به یه جای بالاتر",
       "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
       "explanationEn": "Link the words naturally; stress the key words of the line."
     },
@@ -13110,7 +13110,7 @@
         "en:right",
         "en:down"
       ],
-      "translationFa": "زنگ می‌زنم به زنگِ در، بعد چشم‌به‌راه پایین می‌آی",
+      "translationFa": "زنگ درو میزنم، بعد تو همون لحظه میای پایین",
       "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
       "explanationEn": "Link the words naturally; stress the key words of the line."
     }
@@ -13283,7 +13283,7 @@
             "explainFa": "حال ساده برای عادت‌های روزمره (We get Chinese food) و استمراری برای اتفاقی که الان داره رخ می‌ده (we're out)."
           }
         ],
-        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «We're a long way from home / We get Chinese food in small white boxes». معنیِ سطر در اینجا: «خیلی دور از خونه‌ایم / غذای چینی می‌گیریم تو جعبه‌های کوچیک سفید». عنوانِ نکته «حال ساده در برابر استمراری» است. حال ساده برای عادت‌های روزمره (We get Chinese food) و استمراری برای اتفاقی که الان داره رخ می‌ده (we're out). به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «We get Chinese food.» یعنی «غذای چینی می‌گیریم.». «We're out.» یعنی «داریم می‌ریم بیرون.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
+        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «We're a long way from home / We get Chinese food in small white boxes». معنیِ سطر در اینجا: «از خونه خیلی دوریم / غذای چینی می‌گیریم، تو جعبه‌های سفیدِ کوچیک». عنوانِ نکته «حال ساده در برابر استمراری» است. حال ساده برای عادت‌های روزمره (We get Chinese food) و استمراری برای اتفاقی که الان داره رخ می‌ده (we're out). به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «We get Chinese food.» یعنی «غذای چینی می‌گیریم.». «We're out.» یعنی «داریم می‌ریم بیرون.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
       },
       {
         "id": "v-2",
@@ -13299,11 +13299,11 @@
         "examples": [
           {
             "text": "English girl in an American town.",
-            "meaningFa": "دخترِ انگلیسی تو شهری آمریکایی."
+            "meaningFa": "دختر انگلیسی، تو یه شهر آمریکایی."
           },
           {
             "text": "We're a long way from home.",
-            "meaningFa": "خیلی دور از خونه‌ایم."
+            "meaningFa": "از خونه خیلی دوریم."
           }
         ],
         "links": {
@@ -13351,7 +13351,7 @@
             "explainFa": "ترانه دربارهٔ عشقِ دو نفر جوونه توی نیویورکه. «دور از خونه» هم فیزیکیه هم حسِ غربت."
           }
         ],
-        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «English girl in an American town / My English girl in an American town» و ترجمهٔ آن: «دخترِ انگلیسی تو شهری آمریکایی / دخترِ انگلیسی‌ام تو شهری آمریکایی». عنوانِ این بخش «دخترِ انگلیسی در شهری آمریکایی» است. ترانه دربارهٔ عشقِ دو نفر جوونه توی نیویورکه. «دور از خونه» هم فیزیکیه هم حسِ غربت. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «English girl in an American town.» یعنی «دخترِ انگلیسی تو شهری آمریکایی.». «We're a long way from home.» یعنی «خیلی دور از خونه‌ایم.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «English girl in an American town / My English girl in an American town» و ترجمهٔ آن: «دختر انگلیسی، تو یه شهر آمریکایی / دختر انگلیسی من، تو یه شهر آمریکایی». عنوانِ این بخش «دخترِ انگلیسی در شهری آمریکایی» است. ترانه دربارهٔ عشقِ دو نفر جوونه توی نیویورکه. «دور از خونه» هم فیزیکیه هم حسِ غربت. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «English girl in an American town.» یعنی «دختر انگلیسی، تو یه شهر آمریکایی.». «We're a long way from home.» یعنی «از خونه خیلی دوریم.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
       },
       {
         "id": "v-3",
@@ -13367,11 +13367,11 @@
         "examples": [
           {
             "text": "No elevator to the fifth floor.",
-            "meaningFa": "آسانسوری تا طبقهٔ پنجم نیست."
+            "meaningFa": "هیچ آسانسوری تا طبقه پنج نمیرسه."
           },
           {
             "text": "Lost in love, don't wanna be found.",
-            "meaningFa": "گم‌شده توی عشق، نمی‌خوایم پیدا بشیم."
+            "meaningFa": "توی عشق گم شدیم، دلمون نمیخواد پیدا شیم."
           }
         ],
         "links": {
@@ -13419,7 +13419,7 @@
             "explainFa": "no elevator to the fifth floor تصویرِ آپارتمانِ ارزانِ پله‌داره. و lost in love یعنی غرقِ عشق و نمی‌خوایم ازش دربیایم."
           }
         ],
-        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «No elevator to the fifth floor / Lost in love, and we don't wanna be found». معنیِ سطر در اینجا: «آسانسوری تا طبقهٔ پنجم نیست / گم‌شده توی عشق، و نمی‌خوایم پیدا بشیم». عنوانِ نکته «بدون آسانسور / غرقِ عشق» است. no elevator to the fifth floor تصویرِ آپارتمانِ ارزانِ پله‌داره. و lost in love یعنی غرقِ عشق و نمی‌خوایم ازش دربیایم. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «No elevator to the fifth floor.» یعنی «آسانسوری تا طبقهٔ پنجم نیست.». «Lost in love, don't wanna be found.» یعنی «گم‌شده توی عشق، نمی‌خوایم پیدا بشیم.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
+        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «No elevator to the fifth floor / Lost in love, and we don't wanna be found». معنیِ سطر در اینجا: «هیچ آسانسوری تا طبقه پنج نمیرسه / توی عشق گم شدیم، و اصلاً دلمون نمیخواد پیدا شیم». عنوانِ نکته «بدون آسانسور / غرقِ عشق» است. no elevator to the fifth floor تصویرِ آپارتمانِ ارزانِ پله‌داره. و lost in love یعنی غرقِ عشق و نمی‌خوایم ازش دربیایم. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «No elevator to the fifth floor.» یعنی «هیچ آسانسوری تا طبقه پنج نمیرسه.». «Lost in love, don't wanna be found.» یعنی «توی عشق گم شدیم، دلمون نمیخواد پیدا شیم.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
       },
       {
         "id": "v-4",
@@ -13484,7 +13484,7 @@
             "explainFa": "wasting time is time not wasted یعنی با هم بودن حتی بی‌کاری هم ارزشمنده. و never have to pretend یعنی لازم نیست نقش بازی کنی."
           }
         ],
-        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «And wasting time is time not wasted / Never have to pretend» و ترجمهٔ آن: «و تلف کردنِ وقت، وقتیه که هدر نرفته / هیچ‌وقت لازم نیست واکنش نشون بدی». عنوانِ این بخش «وقتی تلف کردن = هدر نرفتن» است. wasting time is time not wasted یعنی با هم بودن حتی بی‌کاری هم ارزشمنده. و never have to pretend یعنی لازم نیست نقش بازی کنی. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Wasting time is time not wasted.» یعنی «تلف کردن وقت، هدر نرفتنه.». «Never have to pretend.» یعنی «هیچ‌وقت لازم نیست وانمود کنی.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «And wasting time is time not wasted / Never have to pretend» و ترجمهٔ آن: «و وقت تلف کردنمون، تلف شدن نیست / هیچ وقت لازم نبود نقش بازی کنیم». عنوانِ این بخش «وقتی تلف کردن = هدر نرفتن» است. wasting time is time not wasted یعنی با هم بودن حتی بی‌کاری هم ارزشمنده. و never have to pretend یعنی لازم نیست نقش بازی کنی. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Wasting time is time not wasted.» یعنی «تلف کردن وقت، هدر نرفتنه.». «Never have to pretend.» یعنی «هیچ‌وقت لازم نیست وانمود کنی.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
       }
     ]
   },
