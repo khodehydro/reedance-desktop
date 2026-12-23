@@ -802,7 +802,7 @@
     {
       "id": "line-13",
       "text": "Blame it on your history",
-      "translationFa": "گردنش رو بنداز گردنِ گذشته‌ات",
+      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
       "translationEn": "Blame it on your history",
       "tokens": [
         {
@@ -2275,7 +2275,7 @@
     {
       "id": "line-38",
       "text": "Blame it on your history",
-      "translationFa": "گردنش رو بنداز گردنِ گذشته‌ات",
+      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
       "translationEn": "Blame it on your history",
       "tokens": [
         {
@@ -3100,7 +3100,7 @@
     {
       "id": "line-52",
       "text": "Blame it on your history",
-      "translationFa": "گردنش رو بنداز گردنِ گذشته‌ات",
+      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
       "translationEn": "Blame it on your history",
       "tokens": [
         {
@@ -10462,7 +10462,7 @@
       "bodyEn": "blame it on + noun = 'blame it on': Blame it on your history. (Then says it's not your fault — an ironic contrast.)",
       "example": {
         "text": "Blame it on your history.",
-        "translationFa": "گردنِ گذشته‌ات بنداز.",
+        "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز.",
         "translationEn": "Blame it on your history."
       },
       "lineIds": [
@@ -10478,7 +10478,7 @@
       "check": {
         "promptFa": "'blame it on your history' یعنی؟",
         "promptEn": "'blame it on your history' means?",
-        "answerFa": "گردنِ گذشته‌ات بنداز",
+        "answerFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
         "answerEn": "blame your past"
       }
     },
@@ -10756,7 +10756,7 @@
       "id": "s6",
       "kind": "sentence",
       "text": "Blame it on your history",
-      "translationFa": "گردنِ گذشته‌ات بنداز",
+      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
       "translationEn": "Blame it on your history",
       "contextFa": "کنایه: طرف تقصیر رو گردن گذشته می‌اندازه ولی باز هم تقصیر خودشه.",
       "contextEn": "Irony: he blames the past but it's still his fault.",
@@ -11395,7 +11395,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "گردنش رو بنداز گردنِ گذشته‌ات",
+          "fa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
           "en": "Blame it on your history"
         },
         {
@@ -11780,7 +11780,7 @@
         "c-2",
         "c-1"
       ],
-      "translationFa": "گردنش رو بنداز گردنِ گذشته‌ات"
+      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز"
     },
     {
       "id": "order-line-19",
