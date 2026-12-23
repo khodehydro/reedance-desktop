@@ -29,7 +29,7 @@
     {
       "id": "line-1",
       "text": "You think I was born to ruin your life",
-      "translationFa": "فکر می‌کنی برای خراب کردن زندگیت به دنیا اومدم",
+      "translationFa": "فکر می‌کنی من به دنیا اومدم تا زندگیتو خراب کنم",
       "translationEn": "You think I was born to ruin your life",
       "tokens": [
         {
@@ -91,7 +91,7 @@
     {
       "id": "line-2",
       "text": "But you did most of that before I arrived",
-      "translationFa": "ولی بیشترش رو قبل از اینکه بیام خودت کردی",
+      "translationFa": "ولی اکثرشو تو، قبل از اینکه من بیام، خودت کرده بودی",
       "translationEn": "But you did most of that before I arrived",
       "tokens": [
         {
@@ -152,7 +152,7 @@
     {
       "id": "line-3",
       "text": "Some things are broken when you open a box",
-      "translationFa": "بعضی چیزا وقتی جعبه رو باز می‌کنی می‌شکنن",
+      "translationFa": "بعضی چیزا وقتی جعبه رو باز می‌کنی، از قبل خرابن",
       "translationEn": "Some things are broken when you open a box",
       "tokens": [
         {
@@ -213,7 +213,7 @@
     {
       "id": "line-4",
       "text": "So stop this, you've gone too far, enough is enough",
-      "translationFa": "بسه دیگه، از حد گذشتی، بسه دیگه",
+      "translationFa": "پس دیگه بس کن، خیلی از حدت رد شدی، بسه دیگه",
       "translationEn": "So stop this, you've gone too far, enough is enough",
       "tokens": [
         {
@@ -280,7 +280,7 @@
     {
       "id": "line-5",
       "text": "I wish I didn't care this much, but I do",
-      "translationFa": "کاش این‌قدر برام مهم نبود، ولی هست",
+      "translationFa": "کاش این‌قدر اهمیت نمی‌دادم، ولی می‌دم",
       "translationEn": "I wish I didn't care this much, but I do",
       "tokens": [
         {
@@ -347,7 +347,7 @@
     {
       "id": "line-6",
       "text": "No one knows the half of it, what you put me through",
-      "translationFa": "هیچ‌کس نمی‌دونه نصفش رو هم، چه بلایی سرم آوردی",
+      "translationFa": "هیچ‌کس حتی نصفشو هم نمی‌دونه، سرم چی آوردی",
       "translationEn": "No one knows the half of it, what you put me through",
       "tokens": [
         {
@@ -426,7 +426,7 @@
     {
       "id": "line-7",
       "text": "And I, I sometimes wonder, do you live with regret?",
-      "translationFa": "و من، گاهی می‌پرسم، با حسرت زندگی می‌کنی؟",
+      "translationFa": "و من، بعضی وقتا فکر می‌کنم، تو اصلاً با پشیمونی زندگی می‌کنی؟",
       "translationEn": "And I, I sometimes wonder, do you live with regret?",
       "tokens": [
         {
@@ -493,7 +493,7 @@
     {
       "id": "line-8",
       "text": "Wish I could say, \"I wish you the best\", 'cause",
-      "translationFa": "کاش می‌تونستم بگم «بهترین‌ها رو برات آرزو می‌کنم»، چون",
+      "translationFa": "کاش می‌تونستم بگم «برات بهترین‌ها رو آرزو دارم»، چون…",
       "translationEn": "Wish I could say, 'I wish you the best', 'cause",
       "tokens": [
         {
@@ -559,7 +559,7 @@
     {
       "id": "line-9",
       "text": "I used to love you",
-      "translationFa": "قبلاً دوستت داشتم",
+      "translationFa": "یه زمانی عاشقت بودم",
       "translationEn": "I used to love you",
       "tokens": [
         {
@@ -597,7 +597,7 @@
     {
       "id": "line-10",
       "text": "Now every day I hate you just a little more",
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
+      "translationFa": "و حالا هر روز یه کمی بیشتر ازت متنفرم",
       "translationEn": "Now every day I hate you just a little more",
       "tokens": [
         {
@@ -664,7 +664,7 @@
     {
       "id": "line-11",
       "text": "Life got better when I lost you",
-      "translationFa": "وقتی از دستت دادمت، زندگی بهتر شد",
+      "translationFa": "وقتی از دستت دادم، زندگیم بهتر شد",
       "translationEn": "Life got better when I lost you",
       "tokens": [
         {
@@ -711,7 +711,7 @@
     {
       "id": "line-12",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
+      "translationFa": "ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -802,7 +802,7 @@
     {
       "id": "line-13",
       "text": "Blame it on your history",
-      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
+      "translationFa": "تقصیرشو بنداز به گذشته‌ت",
       "translationEn": "Blame it on your history",
       "tokens": [
         {
@@ -840,7 +840,7 @@
     {
       "id": "line-14",
       "text": "And say it's not your fault",
-      "translationFa": "و بگو تقصیر خودت نیست",
+      "translationFa": "و بگو تقصیر تو نیست",
       "translationEn": "And say it's not your fault",
       "tokens": [
         {
@@ -920,7 +920,7 @@
     {
       "id": "line-16",
       "text": "'Cause you could be diagnosed",
-      "translationFa": "چون ممکنه تشخیصِ بیماریِ روانی بگیری",
+      "translationFa": "چون ممکنه برات تشخیص پزشکی بدهن",
       "translationEn": "'Cause you could be diagnosed",
       "tokens": [
         {
@@ -958,7 +958,7 @@
     {
       "id": "line-17",
       "text": "Oh, I used to love you",
-      "translationFa": "آه، قبلاً دوستت داشتم",
+      "translationFa": "آخ، یه زمانی عاشقت بودم",
       "translationEn": "Oh, I used to love you",
       "tokens": [
         {
@@ -1002,7 +1002,7 @@
     {
       "id": "line-18",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
+      "translationFa": "ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -1093,7 +1093,7 @@
     {
       "id": "line-19",
       "text": "I wish that you would look in the mirror 'cause, if you did",
-      "translationFa": "آرزو می‌کنم یه بار تو آینه نگاه کنی چون، اگه می‌کردی",
+      "translationFa": "کاش یه نگاهی به آینه می‌زدی، چون اگه می‌زدی",
       "translationEn": "I wish that you would look in the mirror 'cause, if you did",
       "tokens": [
         {
@@ -1178,7 +1178,7 @@
     {
       "id": "line-20",
       "text": "You'd see the problem is you 'cause you're a prick",
-      "translationFa": "می‌دیدی مشکل خودتی چون یه لجنی",
+      "translationFa": "می‌دیدی مشکل خودتی، چون تو واقعاً آدم مزخرفی هستی",
       "translationEn": "You'd see the problem is you 'cause you're a prick",
       "tokens": [
         {
@@ -1245,7 +1245,7 @@
     {
       "id": "line-21",
       "text": "I know that I'm your scapegoat whenever the rain falls",
-      "translationFa": "می‌دونم هر وقت بارون میاد، من قربونی‌اتم",
+      "translationFa": "می‌دونم هر وقت بارون میاد، من بزن‌باکتِ توئم",
       "translationEn": "I know that I'm your scapegoat whenever the rain falls",
       "tokens": [
         {
@@ -1311,7 +1311,7 @@
     {
       "id": "line-22",
       "text": "Whenever you slip or when you're in a dip",
-      "translationFa": "هر وقت لیز می‌خوری یا تو ورطه‌ای",
+      "translationFa": "هر وقت پات می‌لغزه یا حالت افت می‌کنه",
       "translationEn": "Whenever you slip or when you're in a dip",
       "tokens": [
         {
@@ -1372,7 +1372,7 @@
     {
       "id": "line-23",
       "text": "I was there to lean on when I was a kid",
-      "translationFa": "وقتی بچه بودم اونجا بودم که بهت تکیه کنی",
+      "translationFa": "وقتی خودم هنوز بچه بودم، من تکیه‌گاهت بودم",
       "translationEn": "I was there to lean on when I was a kid",
       "tokens": [
         {
@@ -1446,7 +1446,7 @@
     {
       "id": "line-24",
       "text": "But, now that I'm an adult, I see it for what it is",
-      "translationFa": "ولی حالا که بزرگ شدم، دارم می‌بینم که چیه",
+      "translationFa": "ولی حالا که بزرگ شدم، دیگه همون‌طور که هست می‌بینمش",
       "translationEn": "But, now that I'm an adult, I see it for what it is",
       "tokens": [
         {
@@ -1531,7 +1531,7 @@
     {
       "id": "line-25",
       "text": "I have to lock the door now, fuck building a bridge",
-      "translationFa": "مجبورم در رو قفل کنم، لعنت به ساختنِ پُل",
+      "translationFa": "حالا مجبورم درو قفل کنم، لعنت به پل ساختن",
       "translationEn": "I have to lock the door now, fuck building a bridge",
       "tokens": [
         {
@@ -1604,7 +1604,7 @@
     {
       "id": "line-26",
       "text": "Take all your apologies and put 'em in a bin",
-      "translationFa": "همهٔ عذرخواهی‌هات رو بذار تو سطل آشغال",
+      "translationFa": "همه عذرخواهی‌هاتو بگیر و بریزشون تو سطل آشغال",
       "translationEn": "Take all your apologies and put 'em in a bin",
       "tokens": [
         {
@@ -1671,7 +1671,7 @@
     {
       "id": "line-27",
       "text": "For your dad's sake, please move out your dad's place",
-      "translationFa": "به‌خاطر بابات، لطفاً از خونهٔ بابات نقل مکان کن",
+      "translationFa": "به خاطر بابات، لطفاً از خونه بابات بیرون برو",
       "translationEn": "For your dad's sake, please move out your dad's place",
       "tokens": [
         {
@@ -1738,7 +1738,7 @@
     {
       "id": "line-28",
       "text": "Stop bringing drama there with your mates",
-      "translationFa": "دیگه با دوستات دردسر درست نکن و اون رو اونجا نکشون",
+      "translationFa": "دیگه با رفقات اونجا جنجال نیار",
       "translationEn": "Stop bringing drama there with your mates",
       "tokens": [
         {
@@ -1787,7 +1787,7 @@
     {
       "id": "line-29",
       "text": "Your sister's got enough to manage on her plate",
-      "translationFa": "خواهرت به‌اندازهٔ کافی برای سر و سامون دادن داره",
+      "translationFa": "خواهرت به اندازه کافی سرش شلوغه",
       "translationEn": "Your sister's got enough to manage on her plate",
       "tokens": [
         {
@@ -1848,7 +1848,7 @@
     {
       "id": "line-30",
       "text": "To worry 'bout you controlling your rage",
-      "translationFa": "که نگرانِ کنترلِ خشمت باشه",
+      "translationFa": "دیگه لازم نیست نگران اینم باشه که تو خشمتو کنترل می‌کنی یا نه",
       "translationEn": "To worry 'bout you controlling your rage",
       "tokens": [
         {
@@ -1897,7 +1897,7 @@
     {
       "id": "line-31",
       "text": "And, one day, we'll all be dead",
-      "translationFa": "و یه روزی همه‌مون می‌میریم",
+      "translationFa": "و یه روزی، همه‌مون می‌میریم",
       "translationEn": "And, one day, we'll all be dead",
       "tokens": [
         {
@@ -1947,7 +1947,7 @@
     {
       "id": "line-32",
       "text": "But, between now and then",
-      "translationFa": "ولی، بین حالا و اون موقع",
+      "translationFa": "ولی از همین حالا تا اون روز…",
       "translationEn": "But, between now and then",
       "tokens": [
         {
@@ -1985,7 +1985,7 @@
     {
       "id": "line-33",
       "text": "I never want to see you again",
-      "translationFa": "دیگه هرگز نمی‌خوام ببینمت",
+      "translationFa": "دیگه هیچ‌وقت نمی‌خوام تو رو ببینم",
       "translationEn": "I never want to see you again",
       "tokens": [
         {
@@ -2032,7 +2032,7 @@
     {
       "id": "line-34",
       "text": "I used to love you",
-      "translationFa": "قبلاً دوستت داشتم",
+      "translationFa": "یه زمانی عاشقت بودم",
       "translationEn": "I used to love you",
       "tokens": [
         {
@@ -2070,7 +2070,7 @@
     {
       "id": "line-35",
       "text": "Now every day I hate you just a little more",
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
+      "translationFa": "و حالا هر روز یه کمی بیشتر ازت متنفرم",
       "translationEn": "Now every day I hate you just a little more",
       "tokens": [
         {
@@ -2137,7 +2137,7 @@
     {
       "id": "line-36",
       "text": "Life got better when I lost you",
-      "translationFa": "وقتی از دستت دادمت، زندگی بهتر شد",
+      "translationFa": "وقتی از دستت دادم، زندگیم بهتر شد",
       "translationEn": "Life got better when I lost you",
       "tokens": [
         {
@@ -2184,7 +2184,7 @@
     {
       "id": "line-37",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
+      "translationFa": "ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -2275,7 +2275,7 @@
     {
       "id": "line-38",
       "text": "Blame it on your history",
-      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
+      "translationFa": "تقصیرشو بنداز به گذشته‌ت",
       "translationEn": "Blame it on your history",
       "tokens": [
         {
@@ -2313,7 +2313,7 @@
     {
       "id": "line-39",
       "text": "And say it's not your fault",
-      "translationFa": "و بگو تقصیر خودت نیست",
+      "translationFa": "و بگو تقصیر تو نیست",
       "translationEn": "And say it's not your fault",
       "tokens": [
         {
@@ -2393,7 +2393,7 @@
     {
       "id": "line-41",
       "text": "'Cause you could be diagnosed",
-      "translationFa": "چون ممکنه تشخیصِ بیماریِ روانی بگیری",
+      "translationFa": "چون ممکنه برات تشخیص پزشکی بدهن",
       "translationEn": "'Cause you could be diagnosed",
       "tokens": [
         {
@@ -2431,7 +2431,7 @@
     {
       "id": "line-42",
       "text": "Oh, I used to love you",
-      "translationFa": "آه، قبلاً دوستت داشتم",
+      "translationFa": "آخ، یه زمانی عاشقت بودم",
       "translationEn": "Oh, I used to love you",
       "tokens": [
         {
@@ -2475,7 +2475,7 @@
     {
       "id": "line-43",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
+      "translationFa": "ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -2566,7 +2566,7 @@
     {
       "id": "line-44",
       "text": "I wish I didn't care this much, but I do",
-      "translationFa": "کاش این‌قدر برام مهم نبود، ولی هست",
+      "translationFa": "کاش این‌قدر اهمیت نمی‌دادم، ولی می‌دم",
       "translationEn": "I wish I didn't care this much, but I do",
       "tokens": [
         {
@@ -2633,7 +2633,7 @@
     {
       "id": "line-45",
       "text": "No one knows the half of it, what you put me through",
-      "translationFa": "هیچ‌کس نمی‌دونه نصفش رو هم، چه بلایی سرم آوردی",
+      "translationFa": "هیچ‌کس حتی نصفشو هم نمی‌دونه، سرم چی آوردی",
       "translationEn": "No one knows the half of it, what you put me through",
       "tokens": [
         {
@@ -2712,7 +2712,7 @@
     {
       "id": "line-46",
       "text": "And I, I sometimes wonder, do you live with regret?",
-      "translationFa": "و من، گاهی می‌پرسم، با حسرت زندگی می‌کنی؟",
+      "translationFa": "و من، بعضی وقتا فکر می‌کنم، تو اصلاً با پشیمونی زندگی می‌کنی؟",
       "translationEn": "And I, I sometimes wonder, do you live with regret?",
       "tokens": [
         {
@@ -2779,7 +2779,7 @@
     {
       "id": "line-47",
       "text": "Wish I could say, \"I wish you the best\", but I don't",
-      "translationFa": "کاش می‌تونستم بگم «بهترین‌ها رو برات آرزو می‌کنم»، ولی نمی‌تونم",
+      "translationFa": "کاش می‌تونستم بگم «برات بهترین‌ها رو آرزو دارم»، ولی نمی‌تونم",
       "translationEn": "Wish I could say, 'I wish you the best', but I don't",
       "tokens": [
         {
@@ -2857,7 +2857,7 @@
     {
       "id": "line-48",
       "text": "I used to love you",
-      "translationFa": "قبلاً دوستت داشتم",
+      "translationFa": "یه زمانی عاشقت بودم",
       "translationEn": "I used to love you",
       "tokens": [
         {
@@ -2895,7 +2895,7 @@
     {
       "id": "line-49",
       "text": "Now every day I hate you just a little more",
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
+      "translationFa": "و حالا هر روز یه کمی بیشتر ازت متنفرم",
       "translationEn": "Now every day I hate you just a little more",
       "tokens": [
         {
@@ -2962,7 +2962,7 @@
     {
       "id": "line-50",
       "text": "Life got better when I lost you",
-      "translationFa": "وقتی از دستت دادمت، زندگی بهتر شد",
+      "translationFa": "وقتی از دستت دادم، زندگیم بهتر شد",
       "translationEn": "Life got better when I lost you",
       "tokens": [
         {
@@ -3009,7 +3009,7 @@
     {
       "id": "line-51",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
+      "translationFa": "ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -3100,7 +3100,7 @@
     {
       "id": "line-52",
       "text": "Blame it on your history",
-      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
+      "translationFa": "تقصیرشو بنداز به گذشته‌ت",
       "translationEn": "Blame it on your history",
       "tokens": [
         {
@@ -3138,7 +3138,7 @@
     {
       "id": "line-53",
       "text": "And say it's not your fault",
-      "translationFa": "و بگو تقصیر خودت نیست",
+      "translationFa": "و بگو تقصیر تو نیست",
       "translationEn": "And say it's not your fault",
       "tokens": [
         {
@@ -3218,7 +3218,7 @@
     {
       "id": "line-55",
       "text": "'Cause you could be diagnosed",
-      "translationFa": "چون ممکنه تشخیصِ بیماریِ روانی بگیری",
+      "translationFa": "چون ممکنه برات تشخیص پزشکی بدهن",
       "translationEn": "'Cause you could be diagnosed",
       "tokens": [
         {
@@ -3256,7 +3256,7 @@
     {
       "id": "line-56",
       "text": "Oh, I used to love you",
-      "translationFa": "آه، قبلاً دوستت داشتم",
+      "translationFa": "آخ، یه زمانی عاشقت بودم",
       "translationEn": "Oh, I used to love you",
       "tokens": [
         {
@@ -3300,7 +3300,7 @@
     {
       "id": "line-57",
       "text": "But every day I hate you just a little more and more and more",
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
+      "translationFa": "ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم",
       "translationEn": "But every day I hate you just a little more and more and more",
       "tokens": [
         {
@@ -7812,7 +7812,7 @@
       "tone": "mint",
       "example": {
         "text": "Gone too far.",
-        "translationFa": "از حد گذشتی.",
+        "translationFa": "خیلی از حدت رد شدی.",
         "translationEn": "Gone too far."
       }
     },
@@ -10271,7 +10271,7 @@
       "bodyEn": "For past events/states: I was born; you did; I was a kid; I lost you. Regular -ed or irregular (was/lost).",
       "example": {
         "text": "I was born to ruin your life.",
-        "translationFa": "برای خراب کردن زندگیت به دنیا اومدم.",
+        "translationFa": "من به دنیا اومدم تا زندگیتو خراب کنم.",
         "translationEn": "I was born to ruin your life."
       },
       "lineIds": [
@@ -10304,7 +10304,7 @@
       "bodyEn": "used to + base verb = a past habit now stopped: I used to love you. Always followed by the base verb.",
       "example": {
         "text": "I used to love you.",
-        "translationFa": "قبلاً دوستت داشتم.",
+        "translationFa": "یه زمانی عاشقت بودم.",
         "translationEn": "I used to love you."
       },
       "lineIds": [
@@ -10344,7 +10344,7 @@
       "bodyEn": "I wish + past tense for an unreal wish: I wish I didn't care; I wish I could say. (Not present simple!)",
       "example": {
         "text": "I wish I didn't care this much.",
-        "translationFa": "کاش این‌قدر برام مهم نبود.",
+        "translationFa": "کاش این‌قدر اهمیت نمی‌دادم.",
         "translationEn": "I wish I didn't care this much."
       },
       "lineIds": [
@@ -10378,7 +10378,7 @@
       "bodyEn": "Present simple for current truths/habits: I hate you; Life got better; Some things are broken. 'every day' stresses the habit.",
       "example": {
         "text": "Now every day I hate you just a little more.",
-        "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم.",
+        "translationFa": "و حالا هر روز یه کمی بیشتر ازت متنفرم.",
         "translationEn": "Now every day I hate you just a little more."
       },
       "lineIds": [
@@ -10424,7 +10424,7 @@
       "bodyEn": "you've=you have, it's=it is, you're=you are, I'm=I am, 'cause=because, we'll=we will, don't=do not.",
       "example": {
         "text": "You've gone too far.",
-        "translationFa": "از حد گذشتی.",
+        "translationFa": "خیلی از حدت رد شدی.",
         "translationEn": "You've gone too far."
       },
       "lineIds": [
@@ -10458,11 +10458,11 @@
       "tagEn": "Blame",
       "titleFa": "blame it on",
       "titleEn": "blame it on",
-      "bodyFa": "blame it on + اسم = گردنِ فلان انداختن: Blame it on your history. (و بعدش می‌گه تقصیر خودت نیست — تضادِ کنایه‌آمیز).",
+      "bodyFa": "blame it on + اسم = گردنِ فلان انداختن: Blame it on your history. (و بعدش می‌گه تقصیر تو نیست — تضادِ کنایه‌آمیز).",
       "bodyEn": "blame it on + noun = 'blame it on': Blame it on your history. (Then says it's not your fault — an ironic contrast.)",
       "example": {
         "text": "Blame it on your history.",
-        "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز.",
+        "translationFa": "تقصیرشو بنداز به گذشته‌ت.",
         "translationEn": "Blame it on your history."
       },
       "lineIds": [
@@ -10478,7 +10478,7 @@
       "check": {
         "promptFa": "'blame it on your history' یعنی؟",
         "promptEn": "'blame it on your history' means?",
-        "answerFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
+        "answerFa": "تقصیرشو بنداز به گذشته‌ت",
         "answerEn": "blame your past"
       }
     },
@@ -10493,7 +10493,7 @@
       "bodyEn": "For unreal condition: if you did, you'd see. if + past, would + base.",
       "example": {
         "text": "If you did, you'd see the problem is you.",
-        "translationFa": "اگه می‌کردی، می‌دیدی مشکل خودتی.",
+        "translationFa": "اگه می‌زدی، می‌دیدی مشکل خودتی.",
         "translationEn": "If you did, you'd see the problem is you."
       },
       "lineIds": [
@@ -10547,7 +10547,7 @@
       "bodyEn": "a little more, then more and more and more for gradual escalation. more is the comparative of much/many/hate.",
       "example": {
         "text": "I hate you just a little more and more.",
-        "translationFa": "یه ذره بیشتر و بیشتر ازت متنفرم.",
+        "translationFa": "یه کمی بیشتر، و بیشتر ازت متنفرم.",
         "translationEn": "I hate you just a little more and more."
       },
       "lineIds": [
@@ -10581,7 +10581,7 @@
       "bodyEn": "scapegoat = someone blamed for others: I'm your scapegoat whenever the rain falls. Means I'm blamed when things go wrong.",
       "example": {
         "text": "I'm your scapegoat.",
-        "translationFa": "من قربونی‌اتم.",
+        "translationFa": "من بزن‌باکتِ توئم.",
         "translationEn": "I'm your scapegoat."
       },
       "lineIds": [
@@ -10607,7 +10607,7 @@
       "bodyEn": "prick here is a contemptuous insult. 'the problem is you 'cause you're a prick' = the problem is you because you're worthless.",
       "example": {
         "text": "You're a prick.",
-        "translationFa": "یه لجنی.",
+        "translationFa": "تو آدم مزخرفی هستی.",
         "translationEn": "You're a prick."
       },
       "lineIds": [
@@ -10685,7 +10685,7 @@
       "bodyEn": "again = 'once more': I never want to see you again. With never = 'never again'.",
       "example": {
         "text": "I never want to see you again.",
-        "translationFa": "دیگه هرگز نمی‌خوام ببینمت.",
+        "translationFa": "دیگه هیچ‌وقت نمی‌خوام تو رو ببینم.",
         "translationEn": "I never want to see you again."
       },
       "lineIds": [
@@ -10706,7 +10706,7 @@
       "id": "s1",
       "kind": "sentence",
       "text": "You think I was born to ruin your life",
-      "translationFa": "فکر می‌کنی برای خراب کردن زندگیت به دنیا اومدم",
+      "translationFa": "فکر می‌کنی من به دنیا اومدم تا زندگیتو خراب کنم",
       "translationEn": "You think I was born to ruin your life",
       "contextFa": "آغازِ دفاعیِ راوی در برابرِ متهم‌کردن.",
       "contextEn": "The narrator's defensive opening against being blamed.",
@@ -10716,7 +10716,7 @@
       "id": "s2",
       "kind": "idiom",
       "text": "I used to love you",
-      "translationFa": "قبلاً دوستت داشتم",
+      "translationFa": "یه زمانی عاشقت بودم",
       "translationEn": "I used to love you",
       "contextFa": "تضادِ اصلی ترانه: از عشق به نفرت.",
       "contextEn": "The song's core contrast: from love to hate.",
@@ -10726,7 +10726,7 @@
       "id": "s3",
       "kind": "sentence",
       "text": "Now every day I hate you just a little more",
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
+      "translationFa": "و حالا هر روز یه کمی بیشتر ازت متنفرم",
       "translationEn": "Now every day I hate you just a little more",
       "contextFa": "تشدیدِ تدریجیِ نفرت.",
       "contextEn": "Gradual escalation of hatred.",
@@ -10736,7 +10736,7 @@
       "id": "s4",
       "kind": "idiom",
       "text": "Life got better when I lost you",
-      "translationFa": "وقتی از دستت دادمت، زندگی بهتر شد",
+      "translationFa": "وقتی از دستت دادم، زندگیم بهتر شد",
       "translationEn": "Life got better when I lost you",
       "contextFa": "رها شدن = رهایی.",
       "contextEn": "Losing them = relief.",
@@ -10746,7 +10746,7 @@
       "id": "s5",
       "kind": "expression",
       "text": "every day I hate you just a little more and more and more",
-      "translationFa": "هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
+      "translationFa": "هر روز یه کمی بیشتر و بیشتر و بیشتر ازت متنفرم",
       "translationEn": "every day I hate you just a little more and more and more",
       "contextFa": "هم‌خوانی (hook) تکرارشونده.",
       "contextEn": "The repeated hook.",
@@ -10756,7 +10756,7 @@
       "id": "s6",
       "kind": "sentence",
       "text": "Blame it on your history",
-      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
+      "translationFa": "تقصیرشو بنداز به گذشته‌ت",
       "translationEn": "Blame it on your history",
       "contextFa": "کنایه: طرف تقصیر رو گردن گذشته می‌اندازه ولی باز هم تقصیر خودشه.",
       "contextEn": "Irony: he blames the past but it's still his fault.",
@@ -10766,7 +10766,7 @@
       "id": "s7",
       "kind": "sentence",
       "text": "I wish that you would look in the mirror 'cause, if you did",
-      "translationFa": "آرزو می‌کنم یه بار تو آینه نگاه کنی چون، اگه می‌کردی",
+      "translationFa": "کاش یه نگاهی به آینه می‌زدی، چون اگه می‌زدی",
       "translationEn": "I wish that you would look in the mirror 'cause, if you did",
       "contextFa": "دعوت به خودشناسی.",
       "contextEn": "A call for self-awareness.",
@@ -10776,7 +10776,7 @@
       "id": "s8",
       "kind": "idiom",
       "text": "you're a prick",
-      "translationFa": "یه لجنی",
+      "translationFa": "تو آدم مزخرفی هستی",
       "translationEn": "you're a prick",
       "contextFa": "دشنامِ صریح پایانِ بند.",
       "contextEn": "A blunt insult closing the verse.",
@@ -10786,7 +10786,7 @@
       "id": "s9",
       "kind": "idiom",
       "text": "I'm your scapegoat whenever the rain falls",
-      "translationFa": "من قربونی‌اتم هر وقت بارون میاد",
+      "translationFa": "می‌دونم هر وقت بارون میاد، من بزن‌باکتِ توئم",
       "translationEn": "I'm your scapegoat whenever the rain falls",
       "contextFa": "راوی همیشه مقصرِ اوضاع خرابه.",
       "contextEn": "The narrator is always blamed when things go wrong.",
@@ -10796,7 +10796,7 @@
       "id": "s10",
       "kind": "sentence",
       "text": "I was there to lean on when I was a kid",
-      "translationFa": "وقتی بچه بودم اونجا بودم که بهت تکیه کنی",
+      "translationFa": "وقتی خودم هنوز بچه بودم، من تکیه‌گاهت بودم",
       "translationEn": "I was there to lean on when I was a kid",
       "contextFa": "خاطرهٔ حمایتِ گذشته.",
       "contextEn": "A memory of past support.",
@@ -10806,7 +10806,7 @@
       "id": "s11",
       "kind": "sentence",
       "text": "now that I'm an adult, I see it for what it is",
-      "translationFa": "حالا که بزرگ شدم، دارم می‌بینم که چیه",
+      "translationFa": "حالا که بزرگ شدم، دیگه همون‌طور که هست می‌بینمش",
       "translationEn": "now that I'm an adult, I see it for what it is",
       "contextFa": "بلوغ = دیدنِ واقعیت.",
       "contextEn": "Adulthood = seeing reality.",
@@ -10816,7 +10816,7 @@
       "id": "s12",
       "kind": "sentence",
       "text": "I have to lock the door now, fuck building a bridge",
-      "translationFa": "مجبورم در رو قفل کنم، لعنت به ساختنِ پُل",
+      "translationFa": "حالا مجبورم درو قفل کنم، لعنت به پل ساختن",
       "translationEn": "I have to lock the door now, fuck building a bridge",
       "contextFa": "قطعِ رابطه به‌جای آشتی.",
       "contextEn": "Cutting contact instead of reconciling.",
@@ -10826,7 +10826,7 @@
       "id": "s13",
       "kind": "sentence",
       "text": "I never want to see you again",
-      "translationFa": "دیگه هرگز نمی‌خوام ببینمت",
+      "translationFa": "دیگه هیچ‌وقت نمی‌خوام تو رو ببینم",
       "translationEn": "I never want to see you again",
       "contextFa": "پایانِ قطعی.",
       "contextEn": "A final cut-off.",
@@ -10849,7 +10849,7 @@
       "kind": "usage",
       "titleFa": "از عشق تا نفرت",
       "titleEn": "From love to hate",
-      "bodyFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "bodyFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "bodyEn": "The theme is the sharp contrast 'I used to love you / now I hate you more each day'. The narrator says losing them improved his life — the relationship was toxic.",
       "lineIds": [
         "line-9",
@@ -11215,12 +11215,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«You think I was born to ruin your life» یعنی چه؟",
       "promptEn": "What does “You think I was born to ruin your life” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The narrator's defensive opening against being blamed.",
       "options": [
         {
           "id": "o-1",
-          "fa": "فکر می‌کنی برای خراب کردن زندگیت به دنیا اومدم",
+          "fa": "فکر می‌کنی من به دنیا اومدم تا زندگیتو خراب کنم",
           "en": "You think I was born to ruin your life"
         },
         {
@@ -11250,12 +11250,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«I used to love you» یعنی چه؟",
       "promptEn": "What does “I used to love you” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The song's core contrast: from love to hate.",
       "options": [
         {
           "id": "o-1",
-          "fa": "قبلاً دوستت داشتم",
+          "fa": "یه زمانی عاشقت بودم",
           "en": "I used to love you"
         },
         {
@@ -11285,12 +11285,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«Now every day I hate you just a little more» یعنی چه؟",
       "promptEn": "What does “Now every day I hate you just a little more” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Gradual escalation of hatred.",
       "options": [
         {
           "id": "o-1",
-          "fa": "حالا هر روز یه ذره بیشتر ازت متنفرم",
+          "fa": "و حالا هر روز یه کمی بیشتر ازت متنفرم",
           "en": "Now every day I hate you just a little more"
         },
         {
@@ -11320,12 +11320,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«Life got better when I lost you» یعنی چه؟",
       "promptEn": "What does “Life got better when I lost you” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Losing them = relief.",
       "options": [
         {
           "id": "o-1",
-          "fa": "وقتی از دستت دادمت، زندگی بهتر شد",
+          "fa": "وقتی از دستت دادم، زندگیم بهتر شد",
           "en": "Life got better when I lost you"
         },
         {
@@ -11355,12 +11355,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«every day I hate you just a little more and more and more» یعنی چه؟",
       "promptEn": "What does “every day I hate you just a little more and more and more” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The repeated hook.",
       "options": [
         {
           "id": "o-1",
-          "fa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
+          "fa": "ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم",
           "en": "But every day I hate you just a little more and more and more"
         },
         {
@@ -11390,12 +11390,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«Blame it on your history» یعنی چه؟",
       "promptEn": "What does “Blame it on your history” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Irony: he blames the past but it's still his fault.",
       "options": [
         {
           "id": "o-1",
-          "fa": "تقصیرش رو گردنِ گذشته‌ات بنداز",
+          "fa": "تقصیرشو بنداز به گذشته‌ت",
           "en": "Blame it on your history"
         },
         {
@@ -11425,12 +11425,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«I wish that you would look in the mirror 'cause, if you did» یعنی چه؟",
       "promptEn": "What does “I wish that you would look in the mirror 'cause, if you did” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "A call for self-awareness.",
       "options": [
         {
           "id": "o-1",
-          "fa": "آرزو می‌کنم یه بار تو آینه نگاه کنی چون، اگه می‌کردی",
+          "fa": "کاش یه نگاهی به آینه می‌زدی، چون اگه می‌زدی",
           "en": "I wish that you would look in the mirror 'cause, if you did"
         },
         {
@@ -11460,12 +11460,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«you're a prick» یعنی چه؟",
       "promptEn": "What does “you're a prick” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "A blunt insult closing the verse.",
       "options": [
         {
           "id": "o-1",
-          "fa": "می‌دیدی مشکل خودتی چون یه لجنی",
+          "fa": "می‌دیدی مشکل خودتی، چون تو واقعاً آدم مزخرفی هستی",
           "en": "You'd see the problem is you 'cause you're a prick"
         },
         {
@@ -11494,12 +11494,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«I'm your scapegoat whenever the rain falls» یعنی چه؟",
       "promptEn": "What does “I'm your scapegoat whenever the rain falls” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The narrator is always blamed when things go wrong.",
       "options": [
         {
           "id": "o-1",
-          "fa": "می‌دونم هر وقت بارون میاد، من قربونی‌اتم",
+          "fa": "می‌دونم هر وقت بارون میاد، من بزن‌باکتِ توئم",
           "en": "I know that I'm your scapegoat whenever the rain falls"
         },
         {
@@ -11529,12 +11529,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«I was there to lean on when I was a kid» یعنی چه؟",
       "promptEn": "What does “I was there to lean on when I was a kid” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "A memory of past support.",
       "options": [
         {
           "id": "o-1",
-          "fa": "وقتی بچه بودم اونجا بودم که بهت تکیه کنی",
+          "fa": "وقتی خودم هنوز بچه بودم، من تکیه‌گاهت بودم",
           "en": "I was there to lean on when I was a kid"
         },
         {
@@ -11564,12 +11564,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«now that I'm an adult, I see it for what it is» یعنی چه؟",
       "promptEn": "What does “now that I'm an adult, I see it for what it is” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Adulthood = seeing reality.",
       "options": [
         {
           "id": "o-1",
-          "fa": "ولی حالا که بزرگ شدم، دارم می‌بینم که چیه",
+          "fa": "ولی حالا که بزرگ شدم، دیگه همون‌طور که هست می‌بینمش",
           "en": "But, now that I'm an adult, I see it for what it is"
         },
         {
@@ -11599,12 +11599,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«I have to lock the door now, fuck building a bridge» یعنی چه؟",
       "promptEn": "What does “I have to lock the door now, fuck building a bridge” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Cutting contact instead of reconciling.",
       "options": [
         {
           "id": "o-1",
-          "fa": "مجبورم در رو قفل کنم، لعنت به ساختنِ پُل",
+          "fa": "حالا مجبورم درو قفل کنم، لعنت به پل ساختن",
           "en": "I have to lock the door now, fuck building a bridge"
         },
         {
@@ -11634,12 +11634,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«I never want to see you again» یعنی چه؟",
       "promptEn": "What does “I never want to see you again” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "A final cut-off.",
       "options": [
         {
           "id": "o-1",
-          "fa": "دیگه هرگز نمی‌خوام ببینمت",
+          "fa": "دیگه هیچ‌وقت نمی‌خوام تو رو ببینم",
           "en": "I never want to see you again"
         },
         {
@@ -11669,12 +11669,12 @@
       "skillEn": "Phrase meaning",
       "promptFa": "«enough is enough» یعنی چه؟",
       "promptEn": "What does “enough is enough” mean?",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "An idiom to end bad behaviour.",
       "options": [
         {
           "id": "o-1",
-          "fa": "بسه دیگه، از حد گذشتی، بسه دیگه",
+          "fa": "پس دیگه بس کن، خیلی از حدت رد شدی، بسه دیگه",
           "en": "So stop this, you've gone too far, enough is enough"
         },
         {
@@ -11701,7 +11701,7 @@
       "skillEn": "Sentence order",
       "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
       "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Correct order: You think I + was born to + ruin your life",
       "lineId": "line-1",
       "chunks": [
@@ -11723,7 +11723,7 @@
         "c-3",
         "c-2"
       ],
-      "translationFa": "فکر می‌کنی برای خراب کردن زندگیت به دنیا اومدم"
+      "translationFa": "فکر می‌کنی من به دنیا اومدم تا زندگیتو خراب کنم"
     },
     {
       "id": "order-line-7",
@@ -11732,7 +11732,7 @@
       "skillEn": "Sentence order",
       "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
       "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Correct order: And I, I + sometimes wonder, do you + live with regret?",
       "lineId": "line-7",
       "chunks": [
@@ -11754,7 +11754,7 @@
         "c-1",
         "c-2"
       ],
-      "translationFa": "و من، گاهی می‌پرسم، با حسرت زندگی می‌کنی؟"
+      "translationFa": "و من، بعضی وقتا فکر می‌کنم، تو اصلاً با پشیمونی زندگی می‌کنی؟"
     },
     {
       "id": "order-line-13",
@@ -11763,7 +11763,7 @@
       "skillEn": "Sentence order",
       "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
       "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Correct order: Blame it + on your history",
       "lineId": "line-13",
       "chunks": [
@@ -11780,7 +11780,7 @@
         "c-2",
         "c-1"
       ],
-      "translationFa": "تقصیرش رو گردنِ گذشته‌ات بنداز"
+      "translationFa": "تقصیرشو بنداز به گذشته‌ت"
     },
     {
       "id": "order-line-19",
@@ -11789,7 +11789,7 @@
       "skillEn": "Sentence order",
       "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
       "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Correct order: I wish that + you would look + in the mirror 'cause, + if you did",
       "lineId": "line-19",
       "chunks": [
@@ -11816,7 +11816,7 @@
         "c-1",
         "c-3"
       ],
-      "translationFa": "آرزو می‌کنم یه بار تو آینه نگاه کنی چون، اگه می‌کردی"
+      "translationFa": "کاش یه نگاهی به آینه می‌زدی، چون اگه می‌زدی"
     },
     {
       "id": "order-line-25",
@@ -11825,7 +11825,7 @@
       "skillEn": "Sentence order",
       "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
       "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Correct order: I have to lock + the door now, + fuck building a bridge",
       "lineId": "line-25",
       "chunks": [
@@ -11847,7 +11847,7 @@
         "c-3",
         "c-1"
       ],
-      "translationFa": "مجبورم در رو قفل کنم، لعنت به ساختنِ پُل"
+      "translationFa": "حالا مجبورم درو قفل کنم، لعنت به پل ساختن"
     },
     {
       "id": "order-line-31",
@@ -11856,7 +11856,7 @@
       "skillEn": "Sentence order",
       "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
       "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Correct order: And, one day, we'll + all be dead",
       "lineId": "line-31",
       "chunks": [
@@ -11873,7 +11873,7 @@
         "c-1",
         "c-2"
       ],
-      "translationFa": "و یه روزی همه‌مون می‌میریم"
+      "translationFa": "و یه روزی، همه‌مون می‌میریم"
     },
     {
       "id": "order-line-37",
@@ -11882,7 +11882,7 @@
       "skillEn": "Sentence order",
       "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
       "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Correct order: But every day I + hate you just + a little more + and more and more",
       "lineId": "line-37",
       "chunks": [
@@ -11909,7 +11909,7 @@
         "c-1",
         "c-3"
       ],
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم"
+      "translationFa": "ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم"
     },
     {
       "id": "order-line-49",
@@ -11918,7 +11918,7 @@
       "skillEn": "Sentence order",
       "promptFa": "تکه‌ها رو به ترتیب سطر آهنگ بچین.",
       "promptEn": "Arrange the chunks to reconstruct the lyric line.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "Correct order: Now every day + I hate you just + a little more",
       "lineId": "line-49",
       "chunks": [
@@ -11940,7 +11940,7 @@
         "c-2",
         "c-1"
       ],
-      "translationFa": "حالا هر روز یه ذره بیشتر ازت متنفرم"
+      "translationFa": "و حالا هر روز یه کمی بیشتر ازت متنفرم"
     },
     {
       "id": "typing-line-4-you-ve",
@@ -11949,7 +11949,7 @@
       "skillEn": "Complete the word form",
       "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
       "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The sung text uses the spoken form “you've”.",
       "lineId": "line-4",
       "relatedLexemeIds": [
@@ -11967,7 +11967,7 @@
       "skillEn": "Complete the word form",
       "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
       "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The sung text uses the spoken form “it's”.",
       "lineId": "line-14",
       "relatedLexemeIds": [
@@ -11985,7 +11985,7 @@
       "skillEn": "Complete the word form",
       "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
       "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The sung text uses the spoken form “'cause”.",
       "lineId": "line-20",
       "relatedLexemeIds": [
@@ -12003,7 +12003,7 @@
       "skillEn": "Complete the word form",
       "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
       "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The sung text uses the spoken form “you're”.",
       "lineId": "line-22",
       "relatedLexemeIds": [
@@ -12021,7 +12021,7 @@
       "skillEn": "Complete the word form",
       "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
       "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The sung text uses the spoken form “dad's”.",
       "lineId": "line-27",
       "relatedLexemeIds": [
@@ -12039,7 +12039,7 @@
       "skillEn": "Complete the word form",
       "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
       "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The sung text uses the spoken form “sister's”.",
       "lineId": "line-29",
       "relatedLexemeIds": [
@@ -12057,7 +12057,7 @@
       "skillEn": "Complete the word form",
       "promptFa": "جای خالی رو مطابق آهنگ کامل کن.",
       "promptEn": "Complete the gap as in the song.",
-      "explanationFa": "تمِ ترانه تضادِ تندِ «قبلاً دوستت داشتم / حالا هر روز بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
+      "explanationFa": "تمِ ترانه تضادِ تندِ «یه زمانی عاشقت بودم / و حالا هر روز یه کمی بیشتر ازت متنفرم»‌ست. راوی می‌گه رها شدن از این رابطه زندگیش رو بهتر کرد — یعنی اون رابطه سمی بوده.",
       "explanationEn": "The sung text uses the spoken form “we'll”.",
       "lineId": "line-31",
       "relatedLexemeIds": [
@@ -12082,9 +12082,9 @@
       "relatedLexemeIds": [],
       "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the sentence with the right pieces.",
-      "explanationFa": "بسه دیگه، از حد گذشتی، بسه دیگه",
+      "explanationFa": "پس دیگه بس کن، خیلی از حدت رد شدی، بسه دیگه",
       "explanationEn": "So stop this, you've gone too far, enough is enough",
-      "translationFa": "بسه دیگه، از حد گذشتی، بسه دیگه",
+      "translationFa": "پس دیگه بس کن، خیلی از حدت رد شدی، بسه دیگه",
       "chunks": [
         {
           "id": "part-1",
@@ -12153,39 +12153,43 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«Now every day I hate you just a little more» یعنی «حالا هر روز یه ذره بیشتر ازت متنفرم»",
+      "explanationFa": "«Now every day I hate you just a little more» یعنی «و حالا هر روز یه کمی بیشتر ازت متنفرم»",
       "explanationEn": "\"Now every day I hate you just a little more\" means \"Now every day I hate you just a little more\"",
       "chunks": [
         {
           "id": "part-1",
-          "text": "حالا"
+          "text": "و"
         },
         {
           "id": "part-2",
-          "text": "هر"
+          "text": "حالا"
         },
         {
           "id": "part-3",
-          "text": "روز"
+          "text": "هر"
         },
         {
           "id": "part-4",
-          "text": "یه"
+          "text": "روز"
         },
         {
           "id": "part-5",
-          "text": "ذره"
+          "text": "یه"
         },
         {
           "id": "part-6",
-          "text": "بیشتر"
+          "text": "کمی"
         },
         {
           "id": "part-7",
-          "text": "ازت"
+          "text": "بیشتر"
         },
         {
           "id": "part-8",
+          "text": "ازت"
+        },
+        {
+          "id": "part-9",
           "text": "متنفرم"
         }
       ],
@@ -12196,7 +12200,7 @@
         },
         {
           "id": "extra-2",
-          "text": "و"
+          "text": "ذره"
         }
       ]
     },
@@ -12214,10 +12218,10 @@
       "relatedLexemeIds": [],
       "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
       "promptEn": "Listen and write the missing word.",
-      "explanationFa": "Oh, I used to love you — آه، قبلاً دوستت داشتم",
+      "explanationFa": "Oh, I used to love you — آخ، یه زمانی عاشقت بودم",
       "explanationEn": "Oh, I used to love you — Oh, I used to love you",
       "context": "Oh, I ____ to love you",
-      "translationFa": "آه، قبلاً دوستت داشتم",
+      "translationFa": "آخ، یه زمانی عاشقت بودم",
       "accepted": [
         "used"
       ]
@@ -12236,9 +12240,9 @@
       "relatedLexemeIds": [],
       "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the sentence with the right pieces.",
-      "explanationFa": "همهٔ عذرخواهی‌هات رو بذار تو سطل آشغال",
+      "explanationFa": "همه عذرخواهی‌هاتو بگیر و بریزشون تو سطل آشغال",
       "explanationEn": "Take all your apologies and put 'em in a bin",
-      "translationFa": "همهٔ عذرخواهی‌هات رو بذار تو سطل آشغال",
+      "translationFa": "همه عذرخواهی‌هاتو بگیر و بریزشون تو سطل آشغال",
       "chunks": [
         {
           "id": "part-1",
@@ -12307,32 +12311,36 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«But, between now and then» یعنی «ولی، بین حالا و اون موقع»",
+      "explanationFa": "«But, between now and then» یعنی «ولی از همین حالا تا اون روز…»",
       "explanationEn": "\"But, between now and then\" means \"But, between now and then\"",
       "chunks": [
         {
           "id": "part-1",
-          "text": "ولی،"
+          "text": "ولی"
         },
         {
           "id": "part-2",
-          "text": "بین"
+          "text": "از"
         },
         {
           "id": "part-3",
-          "text": "حالا"
+          "text": "همین"
         },
         {
           "id": "part-4",
-          "text": "و"
+          "text": "حالا"
         },
         {
           "id": "part-5",
-          "text": "اون"
+          "text": "تا"
         },
         {
           "id": "part-6",
-          "text": "موقع"
+          "text": "اون"
+        },
+        {
+          "id": "part-7",
+          "text": "روز…"
         }
       ],
       "extraChunks": [
@@ -12360,10 +12368,10 @@
       "relatedLexemeIds": [],
       "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
       "promptEn": "Listen and write the missing word.",
-      "explanationFa": "And say it's not your fault — و بگو تقصیر خودت نیست",
+      "explanationFa": "And say it's not your fault — و بگو تقصیر تو نیست",
       "explanationEn": "And say it's not your fault — And say it's not your fault",
       "context": "And say it's not your ____",
-      "translationFa": "و بگو تقصیر خودت نیست",
+      "translationFa": "و بگو تقصیر تو نیست",
       "accepted": [
         "fault"
       ]
@@ -12382,9 +12390,9 @@
       "relatedLexemeIds": [],
       "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the sentence with the right pieces.",
-      "explanationFa": "و من، گاهی می‌پرسم، با حسرت زندگی می‌کنی؟",
+      "explanationFa": "و من، بعضی وقتا فکر می‌کنم، تو اصلاً با پشیمونی زندگی می‌کنی؟",
       "explanationEn": "And I, I sometimes wonder, do you live with regret?",
-      "translationFa": "و من، گاهی می‌پرسم، با حسرت زندگی می‌کنی؟",
+      "translationFa": "و من، بعضی وقتا فکر می‌کنم، تو اصلاً با پشیمونی زندگی می‌کنی؟",
       "chunks": [
         {
           "id": "part-1",
@@ -12453,7 +12461,7 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«And say it's not your fault» یعنی «و بگو تقصیر خودت نیست»",
+      "explanationFa": "«And say it's not your fault» یعنی «و بگو تقصیر تو نیست»",
       "explanationEn": "\"And say it's not your fault\" means \"And say it's not your fault\"",
       "chunks": [
         {
@@ -12470,7 +12478,7 @@
         },
         {
           "id": "part-4",
-          "text": "خودت"
+          "text": "تو"
         },
         {
           "id": "part-5",
@@ -12717,7 +12725,7 @@
         "en:more",
         "en:and"
       ],
-      "translationFa": "ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم",
+      "translationFa": "ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم",
       "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
       "explanationEn": "Link the words naturally; stress the key words of the line."
     },
@@ -12744,7 +12752,7 @@
         "en:if",
         "en:do"
       ],
-      "translationFa": "آرزو می‌کنم یه بار تو آینه نگاه کنی چون، اگه می‌کردی",
+      "translationFa": "کاش یه نگاهی به آینه می‌زدی، چون اگه می‌زدی",
       "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
       "explanationEn": "Link the words naturally; stress the key words of the line."
     },
@@ -12930,7 +12938,7 @@
         "examples": [
           {
             "text": "I used to love you.",
-            "meaningFa": "قبلاً دوستت داشتم."
+            "meaningFa": "یه زمانی عاشقت بودم."
           },
           {
             "text": "He used to call.",
@@ -12979,11 +12987,11 @@
             "explainFa": "used to + مصدرِ ساده برای کاری که قبلاً انجام می‌شد ولی الان نه. در ترانه: I used to love you. بعدش همیشه مصدرِ ساده‌ست، نه -ing."
           }
         ],
-        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «I used to love you / Oh, I used to love you». معنیِ سطر در اینجا: «قبلاً دوستت داشتم / آه، قبلاً دوستت داشتم». عنوانِ نکته «used to — عادت گذشته» است. used to + مصدرِ ساده برای کاری که قبلاً انجام می‌شد ولی الان نه. در ترانه: I used to love you. بعدش همیشه مصدرِ ساده‌ست، نه -ing. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «I used to love you.» یعنی «قبلاً دوستت داشتم.». «He used to call.» یعنی «قبلاً زنگ می‌زد.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
+        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «I used to love you / Oh, I used to love you». معنیِ سطر در اینجا: «یه زمانی عاشقت بودم / آخ، یه زمانی عاشقت بودم». عنوانِ نکته «used to — عادت گذشته» است. used to + مصدرِ ساده برای کاری که قبلاً انجام می‌شد ولی الان نه. در ترانه: I used to love you. بعدش همیشه مصدرِ ساده‌ست، نه -ing. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «I used to love you.» یعنی «یه زمانی عاشقت بودم.». «He used to call.» یعنی «قبلاً زنگ می‌زد.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
       },
       {
         "id": "v-2",
-        "titleFa": "هر روز یه ذره بیشتر",
+        "titleFa": "هر روز یه کمی بیشتر",
         "focus": "meaning",
         "lineIds": [
           "line-10",
@@ -12995,7 +13003,7 @@
         "examples": [
           {
             "text": "I hate you just a little more.",
-            "meaningFa": "یه ذره بیشتر ازت متنفرم."
+            "meaningFa": "یه کمی بیشتر ازت متنفرم."
           },
           {
             "text": "More and more and more.",
@@ -13046,7 +13054,7 @@
             "explainFa": "ترانه با تکرارِ «a little more and more and more» نفرت رو مثل پلکان تشدید می‌کنه. more تفضیلیِ much/hateـه."
           }
         ],
-        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «Now every day I hate you just a little more / But every day I hate you just a little more and more and more» و ترجمهٔ آن: «حالا هر روز یه ذره بیشتر ازت متنفرم / ولی هر روز یه ذره بیشتر و بیشتر و بیشتر ازت متنفرم». عنوانِ این بخش «هر روز یه ذره بیشتر» است. ترانه با تکرارِ «a little more and more and more» نفرت رو مثل پلکان تشدید می‌کنه. more تفضیلیِ much/hateـه. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «I hate you just a little more.» یعنی «یه ذره بیشتر ازت متنفرم.». «More and more and more.» یعنی «بیشتر و بیشتر و بیشتر.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «Now every day I hate you just a little more / But every day I hate you just a little more and more and more» و ترجمهٔ آن: «و حالا هر روز یه کمی بیشتر ازت متنفرم / ولی هر روز یه کمی بیشتر، و بیشتر، و بیشتر ازت متنفرم». عنوانِ این بخش «هر روز یه کمی بیشتر» است. ترانه با تکرارِ «a little more and more and more» نفرت رو مثل پلکان تشدید می‌کنه. more تفضیلیِ much/hateـه. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «I hate you just a little more.» یعنی «یه کمی بیشتر ازت متنفرم.». «More and more and more.» یعنی «بیشتر و بیشتر و بیشتر.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
       },
       {
         "id": "v-3",
@@ -13060,11 +13068,11 @@
         "examples": [
           {
             "text": "You're a prick.",
-            "meaningFa": "یه لجنی."
+            "meaningFa": "تو آدم مزخرفی هستی."
           },
           {
             "text": "I'm your scapegoat.",
-            "meaningFa": "من قربونی‌اتم."
+            "meaningFa": "من بزن‌باکتِ توئم."
           }
         ],
         "links": {
@@ -13111,7 +13119,7 @@
             "explainFa": "prick دشنامِ تحقیرآمیزه و scapegoat یعنی کسی که گردنش می‌اندازن. راوی می‌گه هر وقت اوضاع خرابه، تقصیرِ منه."
           }
         ],
-        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «You'd see the problem is you 'cause you're a prick / I know that I'm your scapegoat whenever the rain falls». معنیِ سطر در اینجا: «می‌دیدی مشکل خودتی چون یه لجنی / می‌دونم هر وقت بارون میاد، من قربونی‌اتم». عنوانِ نکته «تو عوضی هستی / بلاگردان» است. prick دشنامِ تحقیرآمیزه و scapegoat یعنی کسی که گردنش می‌اندازن. راوی می‌گه هر وقت اوضاع خرابه، تقصیرِ منه. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «You're a prick.» یعنی «یه لجنی.». «I'm your scapegoat.» یعنی «من قربونی‌اتم.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
+        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «You'd see the problem is you 'cause you're a prick / I know that I'm your scapegoat whenever the rain falls». معنیِ سطر در اینجا: «می‌دیدی مشکل خودتی، چون تو واقعاً آدم مزخرفی هستی / می‌دونم هر وقت بارون میاد، من بزن‌باکتِ توئم». عنوانِ نکته «تو عوضی هستی / بلاگردان» است. prick دشنامِ تحقیرآمیزه و scapegoat یعنی کسی که گردنش می‌اندازن. راوی می‌گه هر وقت اوضاع خرابه، تقصیرِ منه. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «You're a prick.» یعنی «تو آدم مزخرفی هستی.». «I'm your scapegoat.» یعنی «من بزن‌باکتِ توئم.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
       },
       {
         "id": "v-4",
@@ -13130,7 +13138,7 @@
           },
           {
             "text": "I have to lock the door now.",
-            "meaningFa": "مجبورم در رو قفل کنم."
+            "meaningFa": "مجبورم درو قفل کنم."
           }
         ],
         "links": {
@@ -13179,7 +13187,7 @@
             "explainFa": "enough is enough یعنی «بسه دیگه» — پایان دادن به رفتار بد. و قفل کردنِ در یعنی قطع رابطه، نه ساختنِ پُلِ آشتی."
           }
         ],
-        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «So stop this, you've gone too far, enough is enough / I have to lock the door now, fuck building a bridge» و ترجمهٔ آن: «بسه دیگه، از حد گذشتی، بسه دیگه / مجبورم در رو قفل کنم، لعنت به ساختنِ پُل». عنوانِ این بخش «enough is enough / قفل کردن در» است. enough is enough یعنی «بسه دیگه» — پایان دادن به رفتار بد. و قفل کردنِ در یعنی قطع رابطه، نه ساختنِ پُلِ آشتی. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Enough is enough.» یعنی «بسه دیگه.». «I have to lock the door now.» یعنی «مجبورم در رو قفل کنم.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «So stop this, you've gone too far, enough is enough / I have to lock the door now, fuck building a bridge» و ترجمهٔ آن: «پس دیگه بس کن، خیلی از حدت رد شدی، بسه دیگه / حالا مجبورم درو قفل کنم، لعنت به پل ساختن». عنوانِ این بخش «enough is enough / قفل کردن در» است. enough is enough یعنی «بسه دیگه» — پایان دادن به رفتار بد. و قفل کردنِ در یعنی قطع رابطه، نه ساختنِ پُلِ آشتی. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Enough is enough.» یعنی «بسه دیگه.». «I have to lock the door now.» یعنی «مجبورم درو قفل کنم.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
       }
     ]
   },
