@@ -29,7 +29,7 @@
     {
       "id": "line-1",
       "text": "Azizam (get up, get up)",
-      "translationFa": "عزیزم (بلند شو، بلند شو)",
+      "translationFa": "عزیزم (پا شو، پا شو)",
       "translationEn": "Azizam (my dear) (get up, get up)",
       "tokens": [
         {
@@ -67,7 +67,7 @@
     {
       "id": "line-2",
       "text": "Meet me on the floor tonight (get up, get up, get up)",
-      "translationFa": "امشب وسطِ رقص بیا پیشم (بلند شو، بلند شو، بلند شو)",
+      "translationFa": "امشب بیا پیشم، رو کفِ رقص (پا شو، پا شو، پا شو)",
       "translationEn": "Meet me on the floor tonight (get up, get up, get up)",
       "tokens": [
         {
@@ -147,7 +147,7 @@
     {
       "id": "line-3",
       "text": "Show me how to move like the water (get up, get up)",
-      "translationFa": "بهم یاد بده چطوری مثلِ آب تکون بخورم (بلند شو، بلند شو)",
+      "translationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "translationEn": "Show me how to move like the water (get up, get up)",
       "tokens": [
         {
@@ -227,7 +227,7 @@
     {
       "id": "line-4",
       "text": "In between the dancin' lights (get up)",
-      "translationFa": "لابلای نورهای رقصان (بلند شو)",
+      "translationFa": "لای نورای رقصنده (پا شو)",
       "translationEn": "In between the dancing lights (get up)",
       "tokens": [
         {
@@ -277,7 +277,7 @@
     {
       "id": "line-5",
       "text": "Be mine (get up), be mine (get up)",
-      "translationFa": "مالِ من باش (بلند شو)، مالِ من باش (بلند شو)",
+      "translationFa": "مالِ من باش (پا شو)، مالِ من باش (پا شو)",
       "translationEn": "Be mine (get up), be mine (get up)",
       "tokens": [
         {
@@ -347,7 +347,7 @@
     {
       "id": "line-7",
       "text": "I wanna be nowhere but here with you now",
-      "translationFa": "الان هیچ‌جا نمی‌خوام باشم، جز اینجا کنار تو",
+      "translationFa": "هیچ جا نمی‌خوام باشم، جز همینجا پیش تو، همین حالا",
       "translationEn": "I wanna be nowhere but here with you now",
       "tokens": [
         {
@@ -409,7 +409,7 @@
     {
       "id": "line-8",
       "text": "I wanna be one in the space",
-      "translationFa": "می‌خوام تو این فضا با تو یکی بشم",
+      "translationFa": "می‌خوام توی اون فضا باهات یکی بشم",
       "translationEn": "I wanna be one in the space",
       "tokens": [
         {
@@ -459,7 +459,7 @@
     {
       "id": "line-9",
       "text": "I wanna be tangled and wrapped in your cloud",
-      "translationFa": "می‌خوام تو ابرِ تو گره بخورم و بپیچم",
+      "translationFa": "می‌خوام توی ابرت گره بخورم، ابرت دورم بپیچی",
       "translationEn": "I wanna be tangled and wrapped in your cloud",
       "tokens": [
         {
@@ -521,7 +521,7 @@
     {
       "id": "line-10",
       "text": "I wanna be close to your face",
-      "translationFa": "می‌خوام نزدیکِ صورتت باشم",
+      "translationFa": "می‌خوام خیلی نزدیکِ صورتت باشم",
       "translationEn": "I wanna be close to your face",
       "tokens": [
         {
@@ -571,7 +571,7 @@
     {
       "id": "line-11",
       "text": "Well, tomorrow can wait, freezin' time in this place",
-      "translationFa": "خب، فردا می‌تونه صبر کنه، اینجا زمان رو نگه می‌داریم",
+      "translationFa": "فردا می‌تونه صبر کنه، وقتو همینجا یخ بزنیم",
       "translationEn": "Well, tomorrow can wait, freezin' time in this place",
       "tokens": [
         {
@@ -633,7 +633,7 @@
     {
       "id": "line-12",
       "text": "'Til the sun is awake, be like a magnet on me",
-      "translationFa": "تا خورشید بیدار شه، مثل آهنربا بهم بچسب",
+      "translationFa": "تا آفتاب بیدار بشه، مثلِ آهنربا منو بکش سمتِ خودت",
       "translationEn": "'Til the sun is awake, be like a magnet on me",
       "tokens": [
         {
@@ -707,7 +707,7 @@
     {
       "id": "line-13",
       "text": "I don't care what they say, we can do it our way",
-      "translationFa": "مهم نیست چی می‌گن، می‌تونیم به روش خودمون انجامش بدیم",
+      "translationFa": "مهم نیست بقیه چی می‌گن، به سبکِ خودمونش پیش می‌ریم",
       "translationEn": "I don't care what they say, we can do it our way",
       "tokens": [
         {
@@ -787,7 +787,7 @@
     {
       "id": "line-14",
       "text": "And if love's just a game, then come and play",
-      "translationFa": "و اگه عشق فقط یه بازیه، پس بیا و بازی کن",
+      "translationFa": "و اگه عشق فقط یه بازیه، پس بیا بازی کنیم",
       "translationEn": "And if love's just a game, then come and play",
       "tokens": [
         {
@@ -855,7 +855,7 @@
     {
       "id": "line-15",
       "text": "Azizam (get up, get up)",
-      "translationFa": "عزیزم (بلند شو، بلند شو)",
+      "translationFa": "عزیزم (پا شو، پا شو)",
       "translationEn": "Azizam (get up, get up)",
       "tokens": [
         {
@@ -893,7 +893,7 @@
     {
       "id": "line-16",
       "text": "Meet me on the floor tonight (get up, get up, get up)",
-      "translationFa": "امشب وسطِ رقص بیا پیشم (بلند شو، بلند شو، بلند شو)",
+      "translationFa": "امشب بیا پیشم، رو کفِ رقص (پا شو، پا شو، پا شو)",
       "translationEn": "Meet me on the floor tonight (get up, get up, get up)",
       "tokens": [
         {
@@ -973,7 +973,7 @@
     {
       "id": "line-17",
       "text": "Show me how to move like the water (get up, get up)",
-      "translationFa": "بهم یاد بده چطوری مثلِ آب تکون بخورم (بلند شو، بلند شو)",
+      "translationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "translationEn": "Show me how to move like the water (get up, get up)",
       "tokens": [
         {
@@ -1053,7 +1053,7 @@
     {
       "id": "line-18",
       "text": "In between the dancin' lights (get up)",
-      "translationFa": "لابلای نورهای رقصان (بلند شو)",
+      "translationFa": "لای نورای رقصنده (پا شو)",
       "translationEn": "In between the dancin' lights (get up)",
       "tokens": [
         {
@@ -1103,7 +1103,7 @@
     {
       "id": "line-19",
       "text": "Be mine (get up), be mine (get up)",
-      "translationFa": "مالِ من باش (بلند شو)، مالِ من باش (بلند شو)",
+      "translationFa": "مالِ من باش (پا شو)، مالِ من باش (پا شو)",
       "translationEn": "Be mine (get up), be mine (get up)",
       "tokens": [
         {
@@ -1201,7 +1201,7 @@
     {
       "id": "line-23",
       "text": "I wanna get lost in your ocean and drown",
-      "translationFa": "می‌خوام تو اقیانوست گم بشم و غرق بشم",
+      "translationFa": "می‌خوام توی اقیانوسِ تو گم بشم و غرق بشم",
       "translationEn": "I wanna get lost in your ocean and drown",
       "tokens": [
         {
@@ -1307,7 +1307,7 @@
     {
       "id": "line-25",
       "text": "I wanna live here in the moment we found",
-      "translationFa": "می‌خوام همین‌جا تو لحظه‌ای که پیدا کردیم زندگی کنم",
+      "translationFa": "می‌خوام تو لحظهٔ پیدا کردنمون، همینجا زندگی کنم",
       "translationEn": "I wanna live here in the moment we found",
       "tokens": [
         {
@@ -1369,7 +1369,7 @@
     {
       "id": "line-26",
       "text": "I wanna be all that you see",
-      "translationFa": "می‌خوام همه‌چیزی باشم که می‌بینی",
+      "translationFa": "می‌خوام تمامِ اونی باشم که تو می‌بینی",
       "translationEn": "I wanna be all that you see",
       "tokens": [
         {
@@ -1419,7 +1419,7 @@
     {
       "id": "line-27",
       "text": "Well, tomorrow can wait, freezin' time in this place",
-      "translationFa": "خب، فردا می‌تونه صبر کنه، اینجا زمان رو نگه می‌داریم",
+      "translationFa": "فردا می‌تونه صبر کنه، وقتو همینجا یخ بزنیم",
       "translationEn": "Well, tomorrow can wait, freezin' time in this place",
       "tokens": [
         {
@@ -1481,7 +1481,7 @@
     {
       "id": "line-28",
       "text": "'Til the sun is awake, be like a magnet on me",
-      "translationFa": "تا خورشید بیدار شه، مثل آهنربا بهم بچسب",
+      "translationFa": "تا آفتاب بیدار بشه، مثلِ آهنربا منو بکش سمتِ خودت",
       "translationEn": "'Til the sun is awake, be like a magnet on me",
       "tokens": [
         {
@@ -1555,7 +1555,7 @@
     {
       "id": "line-29",
       "text": "I don't care what they say, we can do it our way",
-      "translationFa": "مهم نیست چی می‌گن، می‌تونیم به روش خودمون انجامش بدیم",
+      "translationFa": "مهم نیست بقیه چی می‌گن، به سبکِ خودمونش پیش می‌ریم",
       "translationEn": "I don't care what they say, we can do it our way",
       "tokens": [
         {
@@ -1635,7 +1635,7 @@
     {
       "id": "line-30",
       "text": "And if love's just a game, then come and play",
-      "translationFa": "و اگه عشق فقط یه بازیه، پس بیا و بازی کن",
+      "translationFa": "و اگه عشق فقط یه بازیه، پس بیا بازی کنیم",
       "translationEn": "And if love's just a game, then come and play",
       "tokens": [
         {
@@ -1703,7 +1703,7 @@
     {
       "id": "line-31",
       "text": "Azizam (get up, get up)",
-      "translationFa": "عزیزم (بلند شو، بلند شو)",
+      "translationFa": "عزیزم (پا شو، پا شو)",
       "translationEn": "Azizam (get up, get up)",
       "tokens": [
         {
@@ -1741,7 +1741,7 @@
     {
       "id": "line-32",
       "text": "Meet me on the floor tonight (get up, get up, get up)",
-      "translationFa": "امشب وسطِ رقص بیا پیشم (بلند شو، بلند شو، بلند شو)",
+      "translationFa": "امشب بیا پیشم، رو کفِ رقص (پا شو، پا شو، پا شو)",
       "translationEn": "Meet me on the floor tonight (get up, get up, get up)",
       "tokens": [
         {
@@ -1821,7 +1821,7 @@
     {
       "id": "line-33",
       "text": "Show me how to move like the water (get up, get up)",
-      "translationFa": "بهم یاد بده چطوری مثلِ آب تکون بخورم (بلند شو، بلند شو)",
+      "translationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "translationEn": "Show me how to move like the water (get up, get up)",
       "tokens": [
         {
@@ -1901,7 +1901,7 @@
     {
       "id": "line-34",
       "text": "In between the dancin' lights (get up)",
-      "translationFa": "لابلای نورهای رقصان (بلند شو)",
+      "translationFa": "لای نورای رقصنده (پا شو)",
       "translationEn": "In between the dancin' lights (get up)",
       "tokens": [
         {
@@ -1951,7 +1951,7 @@
     {
       "id": "line-35",
       "text": "Be mine (get up), be mine (get up)",
-      "translationFa": "مالِ من باش (بلند شو)، مالِ من باش (بلند شو)",
+      "translationFa": "مالِ من باش (پا شو)، مالِ من باش (پا شو)",
       "translationEn": "Be mine (get up), be mine (get up)",
       "tokens": [
         {
@@ -2007,7 +2007,7 @@
     {
       "id": "line-36",
       "text": "Azizam (get up, get up)",
-      "translationFa": "عزیزم (بلند شو، بلند شو)",
+      "translationFa": "عزیزم (پا شو، پا شو)",
       "translationEn": "Azizam (get up, get up)",
       "tokens": [
         {
@@ -2045,7 +2045,7 @@
     {
       "id": "line-37",
       "text": "Meet me on the floor tonight (get up, get up, get up)",
-      "translationFa": "امشب وسطِ رقص بیا پیشم (بلند شو، بلند شو، بلند شو)",
+      "translationFa": "امشب بیا پیشم، رو کفِ رقص (پا شو، پا شو، پا شو)",
       "translationEn": "Meet me on the floor tonight (get up, get up, get up)",
       "tokens": [
         {
@@ -2125,7 +2125,7 @@
     {
       "id": "line-38",
       "text": "Show me how to move like the water (get up, get up)",
-      "translationFa": "بهم یاد بده چطوری مثلِ آب تکون بخورم (بلند شو، بلند شو)",
+      "translationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "translationEn": "Show me how to move like the water (get up, get up)",
       "tokens": [
         {
@@ -2205,7 +2205,7 @@
     {
       "id": "line-39",
       "text": "In between the dancin' lights (get up)",
-      "translationFa": "لابلای نورهای رقصان (بلند شو)",
+      "translationFa": "لای نورای رقصنده (پا شو)",
       "translationEn": "In between the dancin' lights (get up)",
       "tokens": [
         {
@@ -2255,7 +2255,7 @@
     {
       "id": "line-40",
       "text": "Be mine (get up), be mine (get up)",
-      "translationFa": "مالِ من باش (بلند شو)، مالِ من باش (بلند شو)",
+      "translationFa": "مالِ من باش (پا شو)، مالِ من باش (پا شو)",
       "translationEn": "Be mine (get up), be mine (get up)",
       "tokens": [
         {
@@ -2311,7 +2311,7 @@
     {
       "id": "line-41",
       "text": "Azizam (get up, get up)",
-      "translationFa": "عزیزم (بلند شو، بلند شو)",
+      "translationFa": "عزیزم (پا شو، پا شو)",
       "translationEn": "Azizam (get up, get up)",
       "tokens": [
         {
@@ -2349,7 +2349,7 @@
     {
       "id": "line-42",
       "text": "Azizam (get up, get up)",
-      "translationFa": "عزیزم (بلند شو، بلند شو)",
+      "translationFa": "عزیزم (پا شو، پا شو)",
       "translationEn": "Azizam (get up, get up)",
       "tokens": [
         {
@@ -2387,7 +2387,7 @@
     {
       "id": "line-43",
       "text": "Get up, get up",
-      "translationFa": "بلند شو، بلند شو",
+      "translationFa": "(پا شو، پا شو)",
       "translationEn": "(Get up, get up)",
       "tokens": [
         {
@@ -2419,7 +2419,7 @@
     {
       "id": "line-44",
       "text": "Get up, get up",
-      "translationFa": "بلند شو، بلند شو",
+      "translationFa": "(پا شو، پا شو)",
       "translationEn": "(Get up, get up)",
       "tokens": [
         {
@@ -2451,7 +2451,7 @@
     {
       "id": "line-45",
       "text": "Get up, get up",
-      "translationFa": "بلند شو، بلند شو",
+      "translationFa": "(پا شو، پا شو)",
       "translationEn": "(Get up, get up)",
       "tokens": [
         {
@@ -4456,7 +4456,7 @@
       "tone": "amber",
       "example": {
         "text": "The dancing lights.",
-        "translationFa": "چراغ‌های رقص.",
+        "translationFa": "نورای رقصنده.",
         "translationEn": "The dancing lights."
       }
     },
@@ -6964,7 +6964,7 @@
       "tone": "blue",
       "example": {
         "text": "Tangled in your cloud.",
-        "translationFa": "گره‌خورده تو ابرِ تو.",
+        "translationFa": "توی ابرت گره خورده.",
         "translationEn": "Tangled in your cloud."
       },
       "tables": [
@@ -9036,7 +9036,7 @@
       "bodyEn": "get up = stand up / rise. Here it's repeated as a dance hook, urging the listener to get up and dance.",
       "example": {
         "text": "Get up, get up.",
-        "translationFa": "بلند شو، بلند شو.",
+        "translationFa": "(پا شو، پا شو).",
         "translationEn": "Get up, get up."
       },
       "lineIds": [
@@ -9144,11 +9144,11 @@
       "tagEn": "Preposition",
       "titleFa": "'Til = until",
       "titleEn": "'Til = until",
-      "bodyFa": "'Til مخففِ untilـه = تا (زمانی که): 'Til the sun is awake = تا وقتی خورشید بیداره.",
+      "bodyFa": "'Til مخففِ untilـه = تا (زمانی که): 'Til the sun is awake = تا آفتاب بیدار بشه.",
       "bodyEn": "'Til is short for until = up to the time when: 'Til the sun is awake.",
       "example": {
         "text": "'Til the sun is awake.",
-        "translationFa": "تا وقتی خورشید بیداره.",
+        "translationFa": "تا آفتاب بیدار بشه.",
         "translationEn": "'Til the sun is awake."
       },
       "lineIds": [
@@ -9175,7 +9175,7 @@
       "bodyEn": "Simile: being like a magnet on me — drawn together, unable to pull apart. like = like.",
       "example": {
         "text": "Be like a magnet on me.",
-        "translationFa": "مثلِ یه آهنربا روی من باش.",
+        "translationFa": "مثلِ آهنربا منو بکش سمتِ خودت.",
         "translationEn": "Be like a magnet on me."
       },
       "lineIds": [
@@ -9202,7 +9202,7 @@
       "bodyEn": "I don't care what they say = I don't mind what others say. we can do it our way = we can do it our own way. A message of independence.",
       "example": {
         "text": "I don't care what they say, we can do it our way.",
-        "translationFa": "اهمیتی نمی‌دم چی می‌گن، می‌تونیم به روشِ خودمون انجامش بدیم.",
+        "translationFa": "مهم نیست بقیه چی می‌گن، به سبکِ خودمونش پیش می‌ریم.",
         "translationEn": "I don't care what they say, we can do it our way."
       },
       "lineIds": [
@@ -9225,11 +9225,11 @@
       "tagEn": "Conditional",
       "titleFa": "if love's a game, then come and play",
       "titleEn": "if love's a game, then come and play",
-      "bodyFa": "ساختار شرطی: اگه عشق یه بازیه (love's = love is)، پس بیا و بازی کن. if ... then = اگه ... پس.",
+      "bodyFa": "ساختار شرطی: اگه عشق یه بازیه (love's = love is)، پس بیا بازی کنیم. if ... then = اگه ... پس.",
       "bodyEn": "Conditional structure: if love's (= love is) just a game, then come and play. if ... then = if ... then.",
       "example": {
         "text": "And if love's just a game, then come and play.",
-        "translationFa": "و اگه عشق فقط یه بازیه، پس بیا و بازی کن.",
+        "translationFa": "و اگه عشق فقط یه بازیه، پس بیا بازی کنیم.",
         "translationEn": "And if love's just a game, then come and play."
       },
       "lineIds": [
@@ -9282,7 +9282,7 @@
       "bodyEn": "tangled and wrapped are past-participle adjectives conveying being entwined and close.",
       "example": {
         "text": "I wanna be tangled and wrapped in your cloud.",
-        "translationFa": "می‌خوam درهم و گره‌خورده تو ابرِ تو باشم.",
+        "translationFa": "می‌خوام توی ابرت گره بخورم، ابرت دورم بپیچی.",
         "translationEn": "I wanna be tangled and wrapped in your cloud."
       },
       "lineIds": [
@@ -9308,7 +9308,7 @@
       "bodyEn": "get lost = become lost (absorbed); drown = sink. A metaphor for being swallowed by love.",
       "example": {
         "text": "I wanna get lost in your ocean and drown.",
-        "translationFa": "می‌خوam تو اقیانوست گم بشم و غرق بشم.",
+        "translationFa": "می‌خوام توی اقیانوسِ تو گم بشم و غرق بشم.",
         "translationEn": "I wanna get lost in your ocean and drown."
       },
       "lineIds": [
@@ -9334,7 +9334,7 @@
       "bodyEn": "freezin' = freezing. Freezing time means stopping it so the moment lasts. (freezin' is the casual pronunciation of freezing.)",
       "example": {
         "text": "Well, tomorrow can wait, freezin' time in this place.",
-        "translationFa": "خب، فردا می‌تونه صبر کنه، زمان رو تو اینجا یخ می‌زنیم.",
+        "translationFa": "فردا می‌تونه صبر کنه، وقتو همینجا یخ بزنیم.",
         "translationEn": "Well, tomorrow can wait, freezin' time in this place."
       },
       "lineIds": [
@@ -9361,7 +9361,7 @@
       "bodyEn": "the moment we found = the moment we discovered (this feeling/togetherness). found is the past of find.",
       "example": {
         "text": "I wanna live here in the moment we found.",
-        "translationFa": "می‌خوam همین‌جا تو لحظه‌ای که پیدا کردیم زندگی کنم.",
+        "translationFa": "می‌خوام تو لحظهٔ پیدا کردنمون، همینجا زندگی کنم.",
         "translationEn": "I wanna live here in the moment we found."
       },
       "lineIds": [
@@ -9387,7 +9387,7 @@
       "bodyEn": "close to = near. Conveys physical intimacy in dancing/love.",
       "example": {
         "text": "I wanna be close to your face.",
-        "translationFa": "می‌خوam نزدیکِ صورتت باشم.",
+        "translationFa": "می‌خوام خیلی نزدیکِ صورتت باشم.",
         "translationEn": "I wanna be close to your face."
       },
       "lineIds": [
@@ -9418,7 +9418,7 @@
       "id": "s2",
       "kind": "sentence",
       "text": "Meet me on the floor tonight",
-      "translationFa": "امشب روی پیست به من ملحق شو",
+      "translationFa": "امشب بیا پیشم، رو کفِ رقص",
       "translationEn": "Meet me on the floor tonight",
       "contextFa": "دعوت به رقص.",
       "contextEn": "An invitation to dance.",
@@ -9428,7 +9428,7 @@
       "id": "s3",
       "kind": "sentence",
       "text": "Show me how to move like the water",
-      "translationFa": "به من یاد بده چطور مثلِ آب حرکت کنم",
+      "translationFa": "نشونم بده چطوری مثلِ آب حرکت کنم",
       "translationEn": "Show me how to move like the water",
       "contextFa": "یادگیریِ حرکتِ روان مثل آب.",
       "contextEn": "Learning fluid, water-like movement.",
@@ -9438,7 +9438,7 @@
       "id": "s4",
       "kind": "sentence",
       "text": "In between the dancin' lights",
-      "translationFa": "بینِ چراغ‌های رقص",
+      "translationFa": "لای نورای رقصنده",
       "translationEn": "In between the dancing lights",
       "contextFa": "فضای باشگاه/پیست.",
       "contextEn": "The club/dance-floor setting.",
@@ -9458,7 +9458,7 @@
       "id": "s6",
       "kind": "sentence",
       "text": "I wanna be nowhere but here with you now",
-      "translationFa": "نمی‌خوam جایی باشم جز اینجا، الان با تو",
+      "translationFa": "هیچ جا نمی‌خوام باشم، جز همینجا پیش تو، همین حالا",
       "translationEn": "I wanna be nowhere but here with you now",
       "contextFa": "تمرکز روی حالِ با هم بودن.",
       "contextEn": "Focus on being together in the now.",
@@ -9468,7 +9468,7 @@
       "id": "s7",
       "kind": "sentence",
       "text": "I wanna be tangled and wrapped in your cloud",
-      "translationFa": "می‌خوam درهم و گره‌خورده تو ابرِ تو باشم",
+      "translationFa": "می‌خوام توی ابرت گره بخورم، ابرت دورم بپیچی",
       "translationEn": "I wanna be tangled and wrapped in your cloud",
       "contextFa": "تصویرِ درهم‌تنیدگیِ عاشقانه.",
       "contextEn": "An image of loving entanglement.",
@@ -9478,7 +9478,7 @@
       "id": "s8",
       "kind": "sentence",
       "text": "Well, tomorrow can wait, freezin' time in this place",
-      "translationFa": "خب، فردا می‌تونه صبر کنه، زمان رو تو اینجا یخ می‌زنیم",
+      "translationFa": "فردا می‌تونه صبر کنه، وقتو همینجا یخ بزنیم",
       "translationEn": "Well, tomorrow can wait, freezin' time in this place",
       "contextFa": "اولویت دادن به لحظهٔ حال.",
       "contextEn": "Prioritising the present moment.",
@@ -9488,7 +9488,7 @@
       "id": "s9",
       "kind": "sentence",
       "text": "'Til the sun is awake, be like a magnet on me",
-      "translationFa": "تا وقتی خورشید بیداره، مثلِ یه آهنربا روی من باش",
+      "translationFa": "تا آفتاب بیدار بشه، مثلِ آهنربا منو بکش سمتِ خودت",
       "translationEn": "'Til the sun is awake, be like a magnet on me",
       "contextFa": "تشبیه به جذبِ آهنربایی.",
       "contextEn": "A magnet-like attraction image.",
@@ -9498,7 +9498,7 @@
       "id": "s10",
       "kind": "sentence",
       "text": "I don't care what they say, we can do it our way",
-      "translationFa": "اهمیتی نمی‌دم چی می‌گن، می‌تونیم به روشِ خودمون انجامش بدیم",
+      "translationFa": "مهم نیست بقیه چی می‌گن، به سبکِ خودمونش پیش می‌ریم",
       "translationEn": "I don't care what they say, we can do it our way",
       "contextFa": "استقلالِ زوج.",
       "contextEn": "A couple's independence.",
@@ -9508,7 +9508,7 @@
       "id": "s11",
       "kind": "sentence",
       "text": "And if love's just a game, then come and play",
-      "translationFa": "و اگه عشق فقط یه بازیه، پس بیا و بازی کن",
+      "translationFa": "و اگه عشق فقط یه بازیه، پس بیا بازی کنیم",
       "translationEn": "And if love's just a game, then come and play",
       "contextFa": "شرطیِ بازی‌گونه.",
       "contextEn": "A playful conditional.",
@@ -9518,7 +9518,7 @@
       "id": "s12",
       "kind": "sentence",
       "text": "I wanna get lost in your ocean and drown",
-      "translationFa": "می‌خوam تو اقیانوست گم بشم و غرق بشم",
+      "translationFa": "می‌خوام توی اقیانوسِ تو گم بشم و غرق بشم",
       "translationEn": "I wanna get lost in your ocean and drown",
       "contextFa": "استعاره از غرق شدن در عشق.",
       "contextEn": "Metaphor for being lost in love.",
@@ -9528,7 +9528,7 @@
       "id": "s13",
       "kind": "sentence",
       "text": "I wanna be careless and free",
-      "translationFa": "می‌خوam بی‌خیال و آزاد باشم",
+      "translationFa": "می‌خوام بی‌خیال و آزاد باشم",
       "translationEn": "I wanna be careless and free",
       "contextFa": "آزادیِ بی‌دغدغه.",
       "contextEn": "Carefree freedom.",
@@ -9538,7 +9538,7 @@
       "id": "s14",
       "kind": "sentence",
       "text": "I wanna live here in the moment we found",
-      "translationFa": "می‌خوam همین‌جا تو لحظه‌ای که پیدا کردیم زندگی کنم",
+      "translationFa": "می‌خوام تو لحظهٔ پیدا کردنمون، همینجا زندگی کنم",
       "translationEn": "I wanna live here in the moment we found",
       "contextFa": "زندگی کردن در لحظهٔ کشف‌شده.",
       "contextEn": "Living in the discovered moment.",
@@ -9938,7 +9938,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "عزیزم (بلند شو، بلند شو)",
+          "fa": "عزیزم (پا شو، پا شو)",
           "en": "Azizam (get up, get up)"
         },
         {
@@ -9970,7 +9970,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "امشب روی پیست به من ملحق شو (بلند شو، بلند شو، بلند شو)",
+          "fa": "امشب بیا پیشم، رو کفِ رقص (پا شو، پا شو، پا شو)",
           "en": "Meet me on the floor tonight (get up, get up, get up)"
         },
         {
@@ -10005,7 +10005,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+          "fa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
           "en": "Show me how to move like the water (get up, get up)"
         },
         {
@@ -10040,7 +10040,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "بینِ چراغ‌های رقص (بلند شو)",
+          "fa": "لای نورای رقصنده (پا شو)",
           "en": "In between the dancin' lights (get up)"
         },
         {
@@ -10075,7 +10075,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "مالِ من باش (بلند شو)، مالِ من باش (بلند شو)",
+          "fa": "مالِ من باش (پا شو)، مالِ من باش (پا شو)",
           "en": "Be mine (get up), be mine (get up)"
         },
         {
@@ -10143,7 +10143,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "می‌خوام درهم و گره‌خورده تو ابرِ تو باشم",
+          "fa": "می‌خوام توی ابرت گره بخورم، ابرت دورم بپیچی",
           "en": "I wanna be tangled and wrapped in your cloud"
         },
         {
@@ -10178,7 +10178,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "خب، فردا می‌تونه صبر کنه، زمان رو تو اینجا یخ می‌زنیم",
+          "fa": "فردا می‌تونه صبر کنه، وقتو همینجا یخ بزنیم",
           "en": "Well, tomorrow can wait, freezin' time in this place"
         },
         {
@@ -10213,7 +10213,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "تا وقتی خورشید بیداره، مثلِ یه آهنربا روی من باش",
+          "fa": "تا آفتاب بیدار بشه، مثلِ آهنربا منو بکش سمتِ خودت",
           "en": "'Til the sun is awake, be like a magnet on me"
         },
         {
@@ -10248,7 +10248,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "اهمیتی نمی‌دم چی می‌گن، می‌تونیم به روشِ خودمون انجامش بدیم",
+          "fa": "مهم نیست بقیه چی می‌گن، به سبکِ خودمونش پیش می‌ریم",
           "en": "I don't care what they say, we can do it our way"
         },
         {
@@ -10283,7 +10283,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "و اگه عشق فقط یه بازیه، پس بیا و بازی کن",
+          "fa": "و اگه عشق فقط یه بازیه، پس بیا بازی کنیم",
           "en": "And if love's just a game, then come and play"
         },
         {
@@ -10318,7 +10318,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "می‌خوام تو اقیانوست گم بشم و غرق بشم",
+          "fa": "می‌خوام توی اقیانوسِ تو گم بشم و غرق بشم",
           "en": "I wanna get lost in your ocean and drown"
         },
         {
@@ -10388,7 +10388,7 @@
       "options": [
         {
           "id": "o-1",
-          "fa": "می‌خوام همین‌جا تو لحظه‌ای که پیدا کردیم زندگی کنم",
+          "fa": "می‌خوام تو لحظهٔ پیدا کردنمون، همینجا زندگی کنم",
           "en": "I wanna live here in the moment we found"
         },
         {
@@ -10435,7 +10435,7 @@
         "c-2",
         "c-1"
       ],
-      "translationFa": "عزیزم (بلند شو، بلند شو)"
+      "translationFa": "عزیزم (پا شو، پا شو)"
     },
     {
       "id": "order-line-11",
@@ -10466,7 +10466,7 @@
         "c-2",
         "c-3"
       ],
-      "translationFa": "خب، فردا می‌تونه صبر کنه، زمان رو تو اینجا یخ می‌زنیم"
+      "translationFa": "فردا می‌تونه صبر کنه، وقتو همینجا یخ بزنیم"
     },
     {
       "id": "order-line-16",
@@ -10502,7 +10502,7 @@
         "c-4",
         "c-2"
       ],
-      "translationFa": "امشب روی پیست به من ملحق شو (بلند شو، بلند شو، بلند شو)"
+      "translationFa": "امشب بیا پیشم، رو کفِ رقص (پا شو، پا شو، پا شو)"
     },
     {
       "id": "order-line-26",
@@ -10528,7 +10528,7 @@
         "c-1",
         "c-2"
       ],
-      "translationFa": "می‌خوام همه‌چیزی باشم که می‌بینی"
+      "translationFa": "می‌خوام تمامِ اونی باشم که تو می‌بینی"
     },
     {
       "id": "typing-line-14-love-s",
@@ -10562,9 +10562,9 @@
       "relatedLexemeIds": [],
       "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the sentence with the right pieces.",
-      "explanationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "explanationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "explanationEn": "Show me how to move like the water (get up, get up)",
-      "translationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "translationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "chunks": [
         {
           "id": "part-1",
@@ -10617,7 +10617,7 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«I wanna be tangled and wrapped in your cloud» یعنی «می‌خوام درهم و گره‌خورده تو ابرِ تو باشم»",
+      "explanationFa": "«I wanna be tangled and wrapped in your cloud» یعنی «می‌خوام توی ابرت گره بخورم، ابرت دورم بپیچی»",
       "explanationEn": "\"I wanna be tangled and wrapped in your cloud\" means \"I wanna be tangled and wrapped in your cloud\"",
       "chunks": [
         {
@@ -10626,31 +10626,31 @@
         },
         {
           "id": "part-2",
-          "text": "درهم"
+          "text": "توی"
         },
         {
           "id": "part-3",
-          "text": "و"
+          "text": "ابرت"
         },
         {
           "id": "part-4",
-          "text": "گره‌خورده"
+          "text": "گره"
         },
         {
           "id": "part-5",
-          "text": "تو"
+          "text": "بخورم،"
         },
         {
           "id": "part-6",
-          "text": "ابرِ"
+          "text": "ابرت"
         },
         {
           "id": "part-7",
-          "text": "تو"
+          "text": "دورم"
         },
         {
           "id": "part-8",
-          "text": "باشم"
+          "text": "بپیچی"
         }
       ],
       "extraChunks": [
@@ -10678,10 +10678,10 @@
       "relatedLexemeIds": [],
       "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
       "promptEn": "Listen and write the missing word.",
-      "explanationFa": "And if love's just a game, then come and play — و اگه عشق فقط یه بازیه، پس بیا و بازی کن",
+      "explanationFa": "And if love's just a game, then come and play — و اگه عشق فقط یه بازیه، پس بیا بازی کنیم",
       "explanationEn": "And if love's just a game, then come and play — And if love's just a game, then come and play",
       "context": "And if ____ just a game, then come and play",
-      "translationFa": "و اگه عشق فقط یه بازیه، پس بیا و بازی کن",
+      "translationFa": "و اگه عشق فقط یه بازیه، پس بیا بازی کنیم",
       "accepted": [
         "love's"
       ]
@@ -10700,9 +10700,9 @@
       "relatedLexemeIds": [],
       "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the sentence with the right pieces.",
-      "explanationFa": "مالِ من باش (بلند شو)، مالِ من باش (بلند شو)",
+      "explanationFa": "مالِ من باش (پا شو)، مالِ من باش (پا شو)",
       "explanationEn": "Be mine (get up), be mine (get up)",
-      "translationFa": "مالِ من باش (بلند شو)، مالِ من باش (بلند شو)",
+      "translationFa": "مالِ من باش (پا شو)، مالِ من باش (پا شو)",
       "chunks": [
         {
           "id": "part-1",
@@ -10763,7 +10763,7 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«'Til the sun is awake, be like a magnet on me» یعنی «تا وقتی خورشید بیداره، مثلِ یه آهنربا روی من باش»",
+      "explanationFa": "«'Til the sun is awake, be like a magnet on me» یعنی «تا آفتاب بیدار بشه، مثلِ آهنربا منو بکش سمتِ خودت»",
       "explanationEn": "\"'Til the sun is awake, be like a magnet on me\" means \"'Til the sun is awake, be like a magnet on me\"",
       "chunks": [
         {
@@ -10772,15 +10772,15 @@
         },
         {
           "id": "part-2",
-          "text": "وقتی"
+          "text": "آفتاب"
         },
         {
           "id": "part-3",
-          "text": "خورشید"
+          "text": "بیدار"
         },
         {
           "id": "part-4",
-          "text": "بیداره،"
+          "text": "بشه،"
         },
         {
           "id": "part-5",
@@ -10788,23 +10788,23 @@
         },
         {
           "id": "part-6",
-          "text": "یه"
-        },
-        {
-          "id": "part-7",
           "text": "آهنربا"
         },
         {
+          "id": "part-7",
+          "text": "منو"
+        },
+        {
           "id": "part-8",
-          "text": "روی"
+          "text": "بکش"
         },
         {
           "id": "part-9",
-          "text": "من"
+          "text": "سمتِ"
         },
         {
           "id": "part-10",
-          "text": "باش"
+          "text": "خودت"
         }
       ],
       "extraChunks": [
@@ -10832,10 +10832,10 @@
       "relatedLexemeIds": [],
       "promptFa": "گوش کن و واژهٔ جاافتاده رو بنویس.",
       "promptEn": "Listen and write the missing word.",
-      "explanationFa": "Show me how to move like the water (get up, get up) — به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "explanationFa": "Show me how to move like the water (get up, get up) — نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "explanationEn": "Show me how to move like the water (get up, get up) — Show me how to move like the water (get up, get up)",
       "context": "Show me how to move like the ____ (get up, get up)",
-      "translationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "translationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "accepted": [
         "water"
       ]
@@ -10854,9 +10854,9 @@
       "relatedLexemeIds": [],
       "promptFa": "به آهنگ گوش کن و جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the sentence with the right pieces.",
-      "explanationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "explanationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "explanationEn": "Show me how to move like the water (get up, get up)",
-      "translationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "translationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "chunks": [
         {
           "id": "part-1",
@@ -10909,12 +10909,12 @@
       "chunksLanguage": "fa",
       "promptFa": "به آهنگ گوش کن و معنی فارسی جمله رو با قطعه‌های درست بساز.",
       "promptEn": "Listen to the song and build the Persian meaning with the right pieces.",
-      "explanationFa": "«(Get up, get up)» یعنی «(بلند شو، بلند شو)»",
+      "explanationFa": "«Get up, get up» یعنی «(پا شو، پا شو)»",
       "explanationEn": "\"(Get up, get up)\" means \"(Get up, get up)\"",
       "chunks": [
         {
           "id": "part-1",
-          "text": "(بلند"
+          "text": "(پا"
         },
         {
           "id": "part-2",
@@ -10922,7 +10922,7 @@
         },
         {
           "id": "part-3",
-          "text": "بلند"
+          "text": "پا"
         },
         {
           "id": "part-4",
@@ -11167,7 +11167,7 @@
         "en:get",
         "en:up"
       ],
-      "translationFa": "امشب روی پیست به من ملحق شو (بلند شو، بلند شو، بلند شو)",
+      "translationFa": "امشب بیا پیشم، رو کفِ رقص (پا شو، پا شو، پا شو)",
       "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
       "explanationEn": "Link the words naturally; stress the key words of the line."
     },
@@ -11193,7 +11193,7 @@
         "en:get",
         "en:up"
       ],
-      "translationFa": "به من یاد بده چطور مثلِ آب حرکت کنم (بلند شو، بلند شو)",
+      "translationFa": "نشونم بده چطوری مثلِ آب حرکت کنم (پا شو، پا شو)",
       "explanationFa": "واژه‌ها را پیوسته بخوان؛ تکیه روی واژه‌های محوری جمله است.",
       "explanationEn": "Link the words naturally; stress the key words of the line."
     },
@@ -11419,7 +11419,7 @@
             "explainFa": "Azizam کلمهٔ فارسی «عزیزم»‌ـه. اد شیرن این کلمهٔ صمیمی رو مستقیم توی ترانه به کار برده."
           }
         ],
-        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «Azizam (get up, get up) / Azizam» و ترجمهٔ آن: «عزیزم (بلند شو، بلند شو) / عزیزم». عنوانِ این بخش «Azizam = عزیزم» است. Azizam کلمهٔ فارسی «عزیزم»‌ـه. اد شیرن این کلمهٔ صمیمی رو مستقیم توی ترانه به کار برده. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Azizam, be mine.» یعنی «عزیزم، مالِ من باش.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «Azizam (get up, get up) / Azizam» و ترجمهٔ آن: «عزیزم (پا شو، پا شو) / عزیزم». عنوانِ این بخش «Azizam = عزیزم» است. Azizam کلمهٔ فارسی «عزیزم»‌ـه. اد شیرن این کلمهٔ صمیمی رو مستقیم توی ترانه به کار برده. برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Azizam, be mine.» یعنی «عزیزم، مالِ من باش.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
       },
       {
         "id": "v-2",
@@ -11435,11 +11435,11 @@
         "examples": [
           {
             "text": "Get up, get up.",
-            "meaningFa": "بلند شو، بلند شو."
+            "meaningFa": "(پا شو، پا شو)."
           },
           {
             "text": "Meet me on the floor tonight.",
-            "meaningFa": "امشب روی پیست به من ملحق شو."
+            "meaningFa": "امشب بیا پیشم، رو کفِ رقص."
           }
         ],
         "links": {
@@ -11485,7 +11485,7 @@
             "explainFa": "(get up, get up) مثل یه شعارِ رقص توی همهٔ بیت‌ها تکرار می‌شه و شنونده رو به بلند شدن تشویق می‌کنه."
           }
         ],
-        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «Azizam (get up, get up) / Meet me on the floor tonight (get up, get up, get up)». معنیِ سطر در اینجا: «عزیزم (بلند شو، بلند شو) / امشب روی پیست به من ملحق شو (بلند شو، بلند شو، بلند شو)». عنوانِ نکته «هوکِ get up» است. (get up, get up) مثل یه شعارِ رقص توی همهٔ بیت‌ها تکرار می‌شه و شنونده رو به بلند شدن تشویق می‌کنه. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Get up, get up.» یعنی «بلند شو، بلند شو.». «Meet me on the floor tonight.» یعنی «امشب روی پیست به من ملحق شو.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
+        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «Azizam (get up, get up) / Meet me on the floor tonight (get up, get up, get up)». معنیِ سطر در اینجا: «عزیزم (پا شو، پا شو) / امشب بیا پیشم، رو کفِ رقص (پا شو، پا شو، پا شو)». عنوانِ نکته «هوکِ get up» است. (get up, get up) مثل یه شعارِ رقص توی همهٔ بیت‌ها تکرار می‌شه و شنونده رو به بلند شدن تشویق می‌کنه. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Get up, get up.» یعنی «(پا شو، پا شو).». «Meet me on the floor tonight.» یعنی «امشب بیا پیشم، رو کفِ رقص.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
       },
       {
         "id": "v-3",
@@ -11501,11 +11501,11 @@
         "examples": [
           {
             "text": "I wanna be close to your face.",
-            "meaningFa": "می‌خوam نزدیکِ صورتت باشم."
+            "meaningFa": "می‌خوام خیلی نزدیکِ صورتت باشم."
           },
           {
             "text": "Freezin' time in this place.",
-            "meaningFa": "زمان رو تو اینجا یخ می‌زنیم."
+            "meaningFa": "وقتو همینجا یخ بزنیم."
           }
         ],
         "links": {
@@ -11531,7 +11531,7 @@
             "options": [
               {
                 "id": "o-1",
-                "text": "می‌خوam باشم"
+                "text": "می‌خوام باشم"
               },
               {
                 "id": "o-2",
@@ -11553,7 +11553,7 @@
             "explainFa": "wanna = want to؛ freezin' = freezing؛ dancin' = dancing؛ 'til = until. اینا تلفظ‌های محاوره‌ای‌ان."
           }
         ],
-        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «I wanna be nowhere but here with you now / I wanna be one in the space». معنیِ سطر در اینجا: «نمی‌خوام جایی باشم جز اینجا، الان با تو / می‌خوام یه نفر با تو باشم تو این فضا». عنوانِ نکته «wanna و محاوره‌ها» است. wanna = want to؛ freezin' = freezing؛ dancin' = dancing؛ 'til = until. اینا تلفظ‌های محاوره‌ای‌ان. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «I wanna be close to your face.» یعنی «می‌خوam نزدیکِ صورتت باشم.». «Freezin' time in this place.» یعنی «زمان رو تو اینجا یخ می‌زنیم.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
+        "scriptFa": "بیا این ساخت رو در ترانه باز کنیم: «I wanna be nowhere but here with you now / I wanna be one in the space». معنیِ سطر در اینجا: «هیچ جا نمی‌خوام باشم، جز همینجا پیش تو، همین حالا / می‌خوام توی اون فضا باهات یکی بشم». عنوانِ نکته «wanna و محاوره‌ها» است. wanna = want to؛ freezin' = freezing؛ dancin' = dancing؛ 'til = until. اینا تلفظ‌های محاوره‌ای‌ان. به جای ترجمهٔ جزءبه‌جزء، اول کل عبارت رو یک‌جا معنی کن؛ بعد ببین اجزایش چه نقشی دارند. اگه فعل عبارتی یا ترکیبِ ثابت باشه، معنیِ کل از کنار هم گذاشتنِ معنیِ تک‌تک واژه‌ها به دست نمی‌آید. اگه نکته دربارهٔ دستور باشه، ترتیبِ واژه‌ها رو حفظ کن و به شکلِ فعل، جای مفعول و واژه‌های کمکی دقت کن؛ همین‌ها الگو رو می‌سازند. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «I wanna be close to your face.» یعنی «می‌خوام خیلی نزدیکِ صورتت باشم.». «Freezin' time in this place.» یعنی «وقتو همینجا یخ بزنیم.». یک اشتباه رایج این است که معنی یا ترتیبِ فارسی رو مستقیم به انگلیسی منتقل کنیم. برای جلوگیری از آن، الگو رو با صدای بلند در همین جمله تمرین کن و بعد فقط یک جزء رو عوض کن؛ مثلاً فاعل یا زمان رو تغییر بده، نه همه‌چیز رو با هم. اگه با تغییر، ساختار دیگر درست به گوش نمی‌رسد، به قاعدهٔ بالا برگرد. تمرین پایانی: یک جملهٔ کوتاه از زندگی روزمره بساز که همین ساخت رو داشته باشه. حالا دوباره به خطِ ترانه برگرد و آن رو با معنیِ درست بخوان. جمع‌بندی: عبارت رو در بافت بفهم، الگویش رو دقیق نگه دار و در یک جملهٔ تازه به کار ببر.برای تمرینِ فعال، عبارت رو در دو جملهٔ تازه به کار ببر: در جملهٔ اول زمان یا فاعل رو عوض کن، اما ترتیبِ اجزای کلیدی رو نگه دار؛ در جملهٔ دوم آن رو در یک موقعیت واقعیِ روزمره استفاده کن. اگه جمله با این تغییرها طبیعی نماند، تفاوتِ ساختار رو دوباره با سطرِ ترانه مقایسه کن. "
       },
       {
         "id": "v-4",
@@ -11569,7 +11569,7 @@
         "examples": [
           {
             "text": "Be like a magnet on me.",
-            "meaningFa": "مثلِ یه آهنربا روی من باش."
+            "meaningFa": "مثلِ آهنربا منو بکش سمتِ خودت."
           },
           {
             "text": "If love's just a game, then come and play.",
@@ -11626,7 +11626,7 @@
             "explainFa": "'Til the sun is awake, be like a magnet on me — تشبیه به آهنربا. و if love's just a game, then come and play — شرطیِ بازی‌گونه (love's = love is)."
           }
         ],
-        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «'Til the sun is awake, be like a magnet on me / I don't care what they say, we can do it our way» و ترجمهٔ آن: «تا وقتی خورشید بیداره، مثلِ یه آهنربا روی من باش / اهمیتی نمی‌دم چی می‌گن، می‌تونیم به روشِ خودمون انجامش بدیم». عنوانِ این بخش «اگه عشق بازیه، بیا بازی کن» است. 'Til the sun is awake, be like a magnet on me — تشبیه به آهنربا. و if love's just a game, then come and play — شرطیِ بازی‌گونه (love's = love is). برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Be like a magnet on me.» یعنی «مثلِ یه آهنربا روی من باش.». «If love's just a game, then come and play.» یعنی «اگه عشق فقط یه بازیه، پس بیا بازی کن.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
+        "scriptFa": "بیا یک نکتهٔ معنایی رو با خودِ متن یاد بگیریم. سطر این است: «'Til the sun is awake, be like a magnet on me / I don't care what they say, we can do it our way» و ترجمهٔ آن: «تا آفتاب بیدار بشه، مثلِ آهنربا منو بکش سمتِ خودت / مهم نیست بقیه چی می‌گن، به سبکِ خودمونش پیش می‌ریم». عنوانِ این بخش «اگه عشق بازیه، بیا بازی کن» است. 'Til the sun is awake, be like a magnet on me — تشبیه به آهنربا. و if love's just a game, then come and play — شرطیِ بازی‌گونه (love's = love is). برای فهم عبارت، سه مرحله رو انجام بده. اول جمله رو کامل بشنو؛ بعد معنیِ واژه یا ترکیبِ هدف رو در همین جمله پیدا کن؛ در آخر آن رو با معنیِ ظاهریِ جداگانهٔ واژه‌ها مقایسه کن. اگه این دو یکی نبودند، بافتِ جمله راهنمای ماست، نه حدسِ کلمه‌به‌کلمه. حواست باشه این توضیح دربارهٔ همین کاربرد است؛ یک واژه ممکن است در جمله‌ای دیگر معنی یا نقشِ متفاوتی داشته باشه. پس به شکلِ جمله، واژه‌های اطراف و حسِ گوینده توجه کن. برای دیدن کاربرد در جملهٔ مستقل، این مثال رو هم بشنو: «Be like a magnet on me.» یعنی «مثلِ آهنربا منو بکش سمتِ خودت.». «If love's just a game, then come and play.» یعنی «اگه عشق فقط یه بازیه، پس بیا بازی کن.». حالا یک بار بدون نگاه‌کردن به ترجمه، معنیِ سطر رو با زبان خودت بگو. بعد آن رو با ترجمه مقایسه کن: آیا رابطهٔ واژه‌ها رو درست گرفته‌ای؟ آیا چیزی به معنی اضافه کرده‌ای که در متن نیست؟ این بررسی کمک می‌کند هم از ترجمهٔ خشک فاصله بگیری و هم برداشتِ بی‌پایه نسازی. یک بار دیگر سطر رو بلند بخوان و روی عبارتِ هدف تأکید کن؛ حالا باید هم معنی و هم دلیلِ انتخابِ این عبارت برایت روشن‌تر باشه.یک تمرینِ دقیق‌تر: عبارت رو یک بار در بافتِ همین ترانه معنی کن و بارِ دوم در یک موقعیتِ روزمره. ببین آیا معنی ثابت می‌ماند یا بافت آن رو تغییر می‌دهد؛ اگه مطمئن نیستی، ادعای کلی نکن و فقط همین کاربرد رو توضیح بده. این روش کمک می‌کند معنیِ ترانه رو بفهمی، نه اینکه برای همهٔ موقعیت‌ها یک قاعدهٔ بی‌استثنا بسازی. "
       }
     ]
   },
